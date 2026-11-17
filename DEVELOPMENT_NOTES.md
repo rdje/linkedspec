@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-17 — keep finite path candidates separate from evaluated IO
+
+TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.0: Preserve the finite-path parent and every old task contract. Ordered slices own direct-open constructions, helper/caller target candidates and complete reconciliation. Inherited source/site/helper populations and all unresolved/generated/semantic/native limits remain; this plan executes no inspected helper and resolves no path. Evidence: `docs/checkpoints/perl-finite-path-plan-2026-11-17/REVIEW.md`.
+
 ## 2026-11-17 — qualify every task definition before narrative extraction
 
 TYPE-REFERENCE-BOOK.1.2.23.4.40: PHASE6-DOCUMENTATION epoch preserves9 ordered IDs/all CORE, one full unselected body, prefix and entire15683-byte frontier/tail. Eight commentary pointers reduce26685 to23730 bytes, renewing2955. All ten public queries, independent seven controls and current target/manifest check pass. MEDIUM projection loses two indented definitions; source unchanged, excluded and guard/history audit41 owned. Original May claims stay historical. Root-only ID inventories miss indented definitions. The pure MEDIUM projection and nested/flat distinguishing controls are retained; no MEDIUM migration occurs. Default historical reader uses retained after-images; optional current mode is separate. Legacy commit/status contradictions route to8 without changing old claims. Evidence: `docs/checkpoints/task-headroom-qualified-2026-11-17/REVIEW.md`.

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-PNT: qualified capacity renewed; finite-path split next.
+PNT: finite-path plan complete; direct-open source constructions next.
 
 ## Latest Completed Slice
 
-TYPE-REFERENCE-BOOK.1.2.23.4.40 — PHASE6-DOCUMENTATION epoch preserves9 ordered IDs/all CORE, one full unselected body, prefix and entire15683-byte frontier/tail. Eight commentary pointers reduce26685 to23730 bytes, renewing2955. All ten public queries, independent seven controls and current target/manifest check pass. MEDIUM projection loses two indented definitions; source unchanged, excluded and guard/history audit41 owned. Original May claims stay historical.
+TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.0 — Preserve the finite-path parent and every old task contract. Ordered slices own direct-open constructions, helper/caller target candidates and complete reconciliation. Inherited source/site/helper populations and all unresolved/generated/semantic/native limits remain; this plan executes no inspected helper and resolves no path.
 
 ## Next Action
 
-Activate TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2: split direct-open, helper construction and finite caller paths safely before implementation; preserve all159 sources and current unqualified/phase/native owners.
+Activate TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1: qualify finite direct-open literal/root/File::Spec constructions and exact retained targets; preserve every inherited source/site and unresolved IO role.
 
 ## Recent Completions
 
+- TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.0 — finite path contracts preserved; direct1/helper2/reconciliation3 ordered.
 - TYPE-REFERENCE-BOOK.1.2.23.4.40 — PHASE6 9/8 pointers/ten queries/seven controls/2955 bytes; unsafe nested MEDIUM excluded,41 owns repair/audit.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.1 — full159/IO322/defs83/formal82/callForms243;12 specimens+phase/source RED/nine controls/current159; finite paths next.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.0 — preserved helper parent/all159; formal1/path2/reconciliation3 ordered; no source classification.
@@ -29,7 +30,6 @@ Activate TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2: split dir
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.1.0 — Perl literal34/input32/output2/unmatched157/current189; five specimens/eight controls/actual mode RED.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.0 — Perl named14/suites12/libraries2/child1/current31/eight controls; no execution.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.0 — Perl145 PPI roundtrips/current162; lexical groups122/143/84/127/3; four specimens/promoted-source RED/compiler255.
-- TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.0 — Lua eleven named routes absent/1107 scoped blobs;44 commands per ABI block/83 dofile/current23/two Bash REDs; reader epoch gap disclosed.
 
 
 ## History

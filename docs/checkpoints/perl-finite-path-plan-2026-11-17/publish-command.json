@@ -1,0 +1,5 @@
+{
+  "argv": ["bash", "tools/run_python_project_data.sh", "docs/checkpoints/perl-finite-path-plan-2026-11-17/publish.py"],
+  "cwd": ".",
+  "capture": "Separate native stdout/stderr files; outer execution result is recorded after collection. Full external/outer-first-use custody remains4.2/SESSION5."
+}

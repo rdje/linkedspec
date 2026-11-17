@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.0",
+  "claims": [
+    {
+      "name": "finite-path-plan-preservation",
+      "statement": "Preserve the finite-path parent and every old task contract. Ordered slices own direct-open constructions, helper/caller target candidates and complete reconciliation. Inherited source/site/helper populations and all unresolved/generated/semantic/native limits remain; this plan executes no inspected helper and resolves no path.",
+      "scope": "Task-contract preservation and ordered obligations only. Prior source/site/helper populations are inherited contract data, not new measurements.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/perl-finite-path-plan-2026-11-17/review.py",
+        "granularity": "Every old ordered ID/node, exact parent Goal/Acceptance, ordered children/statuses, retained frontier/pointer/live action and actual public stable-ID lookup.",
+        "result": "{\"boundary\": \"retained plan epoch\", \"children\": [\"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.0\", \"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1\", \"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.2\", \"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.3\"], \"current_boundary\": false, \"limits\": \"Inherited source/site/helper cohorts unchanged. No new source classification, evaluated path, callee, reached IO, graph or native/registration admission.\", \"next_action\": \"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1\", \"preserved_parent\": [\"Goal\", \"Acceptance\"], \"public_queries\": 1, \"rejected_controls\": [\"parent Goal\", \"parent Acceptance\", \"future child status\", \"frontier\", \"clean pointer\"], \"result\": \"PASS\"}"
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "A changed parent obligation, lost old node, prematurely completed child, wrong frontier or dirty pointer could pass.",
+        "oracle": "Independent line-state node and clean-base Git comparison against retained plan images and actual public lookup.",
+        "red_control": "Five changed Goal/Acceptance/future-status/frontier/clean-pointer controls reject at their named assertions."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Actual project producers/before-images, retained after-docs, clean-base Git identities/modes and public-query channels survive. Selected preceding normal/monitor metadata is copied after use. Complete external/native/transitive/cache/toolchain/OS/inherited-environment/physical/outer-first-use/per-read/source-origin custody remains4.2/SESSION5. No source classification or admission."
+      }
+    },
+    {
+      "name": "post-qualified-capacity-outgoing-estimate",
+      "statement": "Actual committedb91855c9 estimates17582401 non-thin bytes/six ahead versus cached published3e04, excluding this plan.",
+      "scope": "Committed HEAD against cached origin/main only; all uncommitted changes excluded. No network remote refresh or negotiated wire/server/future-size promise. Source/policy/config/ref/command and logical-object metadata retained before pack use; native/physical Git/cache/compressor/toolchain/OS closure remains4.2/SESSION5. Raw diagnostic pack remains ignored on this volume. Preparation100MB is advisory, not a bound on future work or CI receipt growth.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/publication-size-monitor-2026-11-12/measure.py",
+        "granularity": "Dated committed/cached-origin range with actual producer/ref/config/command/logical-object metadata; later invocation measures a new epoch.",
+        "result": "{\"ahead\": 6, \"cached_origin_main\": \"3e04f0830abb0338542027d7bf2d2634c34596e7\", \"decimal_gb\": 0.017582401, \"early_push_trigger_bytes\": 1500000000, \"estimated_non_thin_pack_bytes\": 17582401, \"evidence\": \".linkedspec-data/push-monitor/20261117T214246.085376Z\", \"gib\": 0.016374886967241764, \"head\": \"b91855c990d271efcd01b8ea9e09e6c22bb243f9\", \"largest_outgoing_blob_bytes\": 7313022, \"largest_outgoing_blob_oid\": \"866cfdae394eff6c75c5cc5f4e1982b08b8c2eb0\", \"limits\": \"Committed HEAD against cached origin/main only; all uncommitted changes excluded. No network remote refresh or negotiated wire/server/future-size promise. Source/policy/config/ref/command and logical-object metadata retained before pack use; native/physical Git/cache/compressor/toolchain/OS closure remains4.2/SESSION5. Raw diagnostic pack remains ignored on this volume. Preparation100MB is advisory, not a bound on future work or CI receipt growth.\", \"object_format\": \"sha1\", \"object_rows\": 841, \"pack_footer\": \"8d0409e594abf2060b813f9e94c0711964e37bf3\", \"pack_sha256\": \"3b99a1db4cac2be80f64dd9fc8b5513e21ab51ca3a06bc48acc38d0210b227e9\", \"packed_objects\": 841, \"preparation_due\": false, \"preparation_threshold_bytes\": 1400000000, \"remaining_to_trigger_bytes\": 1482417599, \"trigger_reached\": false, \"unique_object_ids\": 841}"
+      },
+      "falsify": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.30",
+        "reason": "Stream/stat/footer/empty-range metadata retained; independent actual-file falsification remains30. Raw diagnostic pack stays ignored on this repository volume."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Actual project producers/before-images, retained after-docs, clean-base Git identities/modes and public-query channels survive. Selected preceding normal/monitor metadata is copied after use. Complete external/native/transitive/cache/toolchain/OS/inherited-environment/physical/outer-first-use/per-read/source-origin custody remains4.2/SESSION5. No source classification or admission."
+      }
+    }
+  ]
+}

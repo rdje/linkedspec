@@ -1,0 +1,25 @@
+{
+  "boundary": "retained plan epoch",
+  "children": [
+    "TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.0",
+    "TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1",
+    "TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.2",
+    "TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.3"
+  ],
+  "current_boundary": true,
+  "limits": "Inherited source/site/helper cohorts unchanged. No new source classification, evaluated path, callee, reached IO, graph or native/registration admission.",
+  "next_action": "TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1",
+  "preserved_parent": [
+    "Goal",
+    "Acceptance"
+  ],
+  "public_queries": 1,
+  "rejected_controls": [
+    "parent Goal",
+    "parent Acceptance",
+    "future child status",
+    "frontier",
+    "clean pointer"
+  ],
+  "result": "PASS"
+}

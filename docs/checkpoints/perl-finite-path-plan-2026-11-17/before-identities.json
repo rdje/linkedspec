@@ -1,0 +1,27 @@
+{
+  "MEMORY.md": {
+    "bytes": 1640,
+    "mode": 420,
+    "sha256": "79ef28543bfe26adf4efe354c892f7c96b7c4d105a2d6b16c7eb616ea58d192f"
+  },
+  "docs/checkpoints/perl-finite-path-plan-2026-11-17/git-inputs.json": {
+    "bytes": 5280,
+    "mode": 420,
+    "sha256": "fb0074e3879aacd5eca81dce788d177f8b42b0b5405b9dc8680a92ee1e15b252"
+  },
+  "docs/checkpoints/perl-finite-path-plan-2026-11-17/publish.py": {
+    "bytes": 12839,
+    "mode": 420,
+    "sha256": "bb984562490c2488158a2af60815bb6dd19726995107020fd2428de7dacebe14"
+  },
+  "docs/checkpoints/perl-finite-path-plan-2026-11-17/review.py": {
+    "bytes": 6788,
+    "mode": 420,
+    "sha256": "7e747faa721577206022b764baffa78ac42ba0fc890cfa6e294f17e6f8025225"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.overview.md": {
+    "bytes": 625999,
+    "mode": 420,
+    "sha256": "66176730bfcca812e2e9537ec53cc7f9e31c41fd75f5119e387906f5f18bb47f"
+  }
+}

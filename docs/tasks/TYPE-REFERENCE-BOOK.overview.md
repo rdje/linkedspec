@@ -2218,9 +2218,35 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Metadata correction: Mutable header still named November13 after November17 edits; refreshed to November17 for accurate continuity.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2`
-  Status: `pending`
+  Status: `active`
   Goal: Resolve finite literal/root/File::Spec paths for direct opens and qualified helper callers.
   Acceptance: Exact source expressions/selection/conditions and target bodies/modes; preserve generated/output/readback and dynamic origin limits. Split before implementation when needed.
+  Children: `.0` plan; `.1` direct-open paths; `.2` helper/caller paths; `.3` reconciliation (ID suffixes).
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.0`
+  Status: `completed`
+  Goal: Bound finite-path qualification before implementation.
+  Acceptance: Preserve parent/old contracts and inherited cohorts; order safe slices with semantic/native limits.
+  Verification tier: `focused`
+  Focused checks: Exact plan preservation, public lookup and altered-plan controls; book/scope/memory/history/pressure and hooks.
+  Canonical trigger: Registration4.1.2/final clean push; no shared tool/runtime/contract change.
+  Claim verification: `docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.0.json`
+  Outcome: Contracts/cohorts preserved; direct1/helper2/reconciliation3 ordered. Evidence: docs/checkpoints/perl-finite-path-plan-2026-11-17/REVIEW.md.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1`
+  Status: `pending`
+  Goal: Qualify finite direct-open path constructions and retained targets.
+  Acceptance: Exact expressions/roots/conditions/target modes; preserve all sources/sites, IO roles and unresolved forms.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.2`
+  Status: `pending`
+  Goal: Qualify constructed helper operands and finite caller target candidates.
+  Acceptance: Exact source/formal/group relations and target bytes/modes; no inferred callee, evaluated value or reached IO. Split when needed.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.3`
+  Status: `pending`
+  Goal: Reconcile every finite-path candidate and remaining origin.
+  Acceptance: Complete inherited cohorts/roles/selections; retain library/generated/broader3.2/native4.2 and registration owners.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.3`
   Status: `pending`

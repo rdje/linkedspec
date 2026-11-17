@@ -1,0 +1,52 @@
+{
+  "CHANGES.md": {
+    "bytes": 42213,
+    "mode": 420,
+    "sha256": "bcf3b141f3b54a3bc3196d0c404b2b97124a66e0588c0fe4d3e242674ce2b8ae"
+  },
+  "DEVELOPMENT_NOTES.md": {
+    "bytes": 40387,
+    "mode": 420,
+    "sha256": "3e09c0dfdb85f58a7feee1d45640da37ed95b70e539f84eec85903933a064f4d"
+  },
+  "LIVE_ACHIEVEMENT_STATUS.md": {
+    "bytes": 4021,
+    "mode": 420,
+    "sha256": "11b24d233cbe0ffb328bd19667e5f0594b3ef7be0260d66749f835969a8dc052"
+  },
+  "MEMORY.md": {
+    "bytes": 1767,
+    "mode": 420,
+    "sha256": "02cfde1482d77053d608f0fe40f9e286d472fceedaa264014e344f9503581872"
+  },
+  "ROADMAP_V2.md": {
+    "bytes": 273976,
+    "mode": 420,
+    "sha256": "ddd8ef943b2afabb2f8b07f829d2c8909582684e5f2bbe8ea620649917da8cd9"
+  },
+  "docs/TASK_TREE.md": {
+    "bytes": 347766,
+    "mode": 420,
+    "sha256": "2222c7738acb1b40ed37c98a611a3a93fe47cb2d14fdc3f9da49904674cfa03e"
+  },
+  "docs/linkedspec-book/src/development/documentation-workflow.md": {
+    "bytes": 88752,
+    "mode": 420,
+    "sha256": "b5a78c7ee51508809c5cc3a87f8975454754cfcf37924d5b325cf46225188ebd"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.index.jsonl": {
+    "bytes": 1294,
+    "mode": 420,
+    "sha256": "a4b007e4e02c222ec3fc8ad60f1eeec3a5fed19d9e4185e6483094f962305377"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.md": {
+    "bytes": 20898,
+    "mode": 420,
+    "sha256": "84b40499a33046e052bd5ffd1a03b411fce44835b470447ea741438b3bbcdac0"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.overview.md": {
+    "bytes": 626154,
+    "mode": 420,
+    "sha256": "cc503589e7b73d83cadbf3a8beea7f10074d7790e153a5b9bf20c9a9ea885a9d"
+  }
+}

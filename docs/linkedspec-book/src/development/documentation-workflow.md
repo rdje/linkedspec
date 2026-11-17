@@ -220,6 +220,8 @@ Replacing the middle statement with `$path = 'tests/changed.json';` excludes tha
 
 Resolve an unresolved input cohort in bounded stages: fixed variable declarations, helper formal/caller bindings, then library, process and handle origins. Each stage preserves the complete source population and its unresolved sites; a successful lexical stage does not close independent semantic or native-input verification.
 
+Finite path qualification proceeds in separate source passes. First retain each direct open’s literal or root/File::Spec construction, conditions and target bytes and mode. Then relate constructed helper operands and finite caller candidates to the qualified formal slots, preserving missing or list-expanded arguments. Reconcile every original source and IO site, including output, generated and unresolved roles. A finite source candidate does not establish an evaluated path, resolved callee or reached read.
+
 For a file-read helper, qualify the definition, formal argument slot and open operand before resolving caller targets. A separate pass binds direct caller arguments and finite literal or root/File::Spec constructions to retained target bodies. Anonymous or aliased calls, namespace lookup, generated paths and output readbacks remain explicit until their own source and phase evidence exists. A declaration or caller argument alone does not prove a read happened.
 
 
