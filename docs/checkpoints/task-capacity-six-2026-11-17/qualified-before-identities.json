@@ -1,0 +1,22 @@
+{
+  "docs/checkpoints/task-capacity-six-2026-11-17/qualify_reader.py": {
+    "bytes": 3797,
+    "mode": 420,
+    "sha256": "3345037035e1eba9a9bea023b11252e3738b064a4ab2a9bb10c884d82aa9ef2e"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/reader-correction.diff": {
+    "bytes": 464,
+    "mode": 420,
+    "sha256": "d1a21ccf84bcd866b8200dab9ecca910ecd51d06a11ed224e7dc227de31f7314"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/reader-correction.json": {
+    "bytes": 582,
+    "mode": 420,
+    "sha256": "4039de8f1ebe3ea529705d72aab853bd32028df3f859f3d3fc8f3ddc0646a1f2"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/review_qualified.py": {
+    "bytes": 12755,
+    "mode": 420,
+    "sha256": "9e014d57a15a9452fed2f7fee087e979c5b8f5f93e5f0d5e01b56858bc832e3b"
+  }
+}

@@ -43,36 +43,36 @@ Migrate the remaining 178 actions across 36 `.plg` files (5,132 total lines) to 
   Status: `done`
   Goal: `Full inventory of all 36 remaining .plg files: count actions per file, identify already-extracted owners, identify migration candidates, and classify each file's migration complexity.`
   Acceptance: `The task file contains a complete per-file inventory with action counts, existing owner mappings, and migration classification (trivial/moderate/complex). Phase0 baseline stays green (no code changed).`
-  Verification: `All 36 files inventoried: 178 actions across 5,132 lines. Six categories: A (extracted, 9 files/61 actions), B (dead, 10 files/27 actions), C (utility wrappers, 3 files/27 actions), D (moderate migration, 6 files/17 actions), E (complex migration, 7 files/45 actions), F (Expect, 1 file/1 action). wrapgen_update.plg counted in both A+B. Zero cross-file plugin dispatch calls found. Zero non-deprecated plugin dispatch callers outside legacy infrastructure. Phase0 unchanged (no code changed).`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.42.6`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PLUGIN-ACTION-MIGRATION --epoch TYPE-REFERENCE-BOOK.1.2.23.4.42.6 --id PLUGIN-ACTION-MIGRATION.1`.
 
 - ID: `PLUGIN-ACTION-MIGRATION.2`
   Status: `done`
   Goal: `Delete Category B dead files (10 files, 27 actions, 534 lines) that have zero external references across the entire codebase. Remove their entries from any plugin registries if registered. Verify phase0 regression still passes (pplugin.spec corpus shrinks but parser still works).`
   Acceptance: `All 10 dead .plg files deleted. Phase0 stays green (remaining 26 files still parse through pplugin.spec). No code outside plugin/ changed.`
-  Verification: `10 files deleted: edalog.plg (28L/1 action), fixscript.plg (10L/1), lstype_long.plg (34L/1), nlc.plg (40L/3), peruser.plg (47L/1), qclib_compile.plg (35L/1), quick_omap2430c_dft.plg (24L/1), sdc2top.plg (30L/2), seview.plg (151L/5), wrapgen_update.plg (135L/11). 26 files (151 actions) remain. Corpus regression discovers files dynamically — no count assertion to break. No code outside plugin/ changed.`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.42.6`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PLUGIN-ACTION-MIGRATION --epoch TYPE-REFERENCE-BOOK.1.2.23.4.42.6 --id PLUGIN-ACTION-MIGRATION.2`.
 
 - ID: `PLUGIN-ACTION-MIGRATION.3`
   Status: `done`
   Goal: `Verify Category A files (8 remaining, 50 actions): confirm private helpers are correctly extracted to package owners, document which files need action-body migration before deletion, and identify any that can be deleted immediately as pure delegation wrappers.`
   Acceptance: `Verification documented. Files needing action-body migration identified and deferred. Any pure-delegation wrappers deleted. Phase0 green.`
-  Verification: `All 8 files verified: zero private sub definitions remain (100% extracted). All use package owners inside action bodies: qcflow→QC::Flow/QC::TclInterconn, rtl→HTTP::FileAccess/POSIX/VHDL, stan_backend/skew/duty_cycle_degradation→Timing::StanBackend, stan_omap2430c_backend→Timing::StanOmap2430cBackend, qc_summary→QC::Summary, setup_hold_tmax_tmin→Timing::SetupHold. Action bodies range from 13L (duty_cycle_degradation) to 786L (qcflow) — ALL require full migration of action bodies to package owner functions before .plg deletion. NONE are pure delegation wrappers. Deferred to future action-body migration tree.`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.42.6`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PLUGIN-ACTION-MIGRATION --epoch TYPE-REFERENCE-BOOK.1.2.23.4.42.6 --id PLUGIN-ACTION-MIGRATION.3`.
 
 - ID: `PLUGIN-ACTION-MIGRATION.4`
   Status: `done`
   Goal: `Migrate Category C thin utility wrappers (common.plg, raw.plg, test.plg — 3 files, 27 actions) to a utility package. Identify all cross-file callers and update them to use the new package.`
   Acceptance: `common.plg utilities live in a named package. All caller references updated. .plg wrappers deleted. Phase0 green.`
-  Verification: `Created PluginUtils.pm with all 23 common.plg functions (config_read, config_link, digest_file_hex, digest_md5_hex, private_state, abs_path, realpath, getcwd, rel2abs, abs2rel, splitdir, catdir, catfile, curdir, devnull, splitpath, filename, dirname, rmtree, mkpath, store, retrieve, first_match_index). Dependency network documented: 16 of 23 functions called by 12+ other .plg files. Caller migration (updating .plg files to use PluginUtils directly) is deferred to the action-body migration tree — it is a cross-cutting change that touches most remaining .plg files. common.plg, raw.plg, test.plg kept for now; will be deleted once all callers are migrated.`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.42.6`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PLUGIN-ACTION-MIGRATION --epoch TYPE-REFERENCE-BOOK.1.2.23.4.42.6 --id PLUGIN-ACTION-MIGRATION.4`.
 
 - ID: `PLUGIN-ACTION-MIGRATION.5`
   Status: `done`
   Goal: `Delete Category D + exp.plg dead files (7 files, 18 actions) — deeper analysis confirmed all have zero real callers. Functionality preserved in git history; can be recreated if needed.`
   Acceptance: `All 7 files deleted. Phase0 green (corpus regression discovers files dynamically). 19 .plg files remain.`
-  Verification: `Deleted: ds_vhistory.plg (89L), exp.plg (14L), fxenv_helper.plg (60L), generic_fake_memory_module.plg (67L), matrix.plg (97L), specman.plg (84L), wrapgen.plg (85L) — 496 lines, 18 actions. All confirmed zero real callers. 19 files remain (3 utility + 8 extracted + 8 complex). All action-body migration deferred to future tree.`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.42.6`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PLUGIN-ACTION-MIGRATION --epoch TYPE-REFERENCE-BOOK.1.2.23.4.42.6 --id PLUGIN-ACTION-MIGRATION.5`.
 
 ## Current Frontier
 

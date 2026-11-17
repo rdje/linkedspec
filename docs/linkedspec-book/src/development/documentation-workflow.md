@@ -245,6 +245,21 @@ Historical recovery readers should bind task status, frontier and resume-pointer
 
 A closed-tree epoch can renew current text capacity while preserving its full source. One Perl AST migration tree keeps all28 IDs and CORE fields, five complete unselected bodies and its52263-byte frontier/tail;23 closed commentary pointers reduce current text from88302 to75228 bytes. Whole-source and every ID query recover original bytes. That13074-byte reduction is text capacity under existing limits, with original SDK observations still historical.
 
+Several independently qualified sources can use separate data epochs under one capacity task. The six-source renewal keeps 33 IDs and every CORE field, complete unselected bodies, prefixes and full frontiers. Twenty-five commentary pointers free 9,649 current-text bytes; all 39 original-source/node queries and 48 preservation controls pass. Original audits, tests, retirement decisions and publication claims remain historical.
+
+| Historical source | Data epoch suffix | IDs kept | Pointers | Bytes freed |
+| --- | --- | --- | --- | --- |
+| `METHOD-LIKE-DSL-MIGRATION` | `.42.1` | 6 | 5 | 2110 |
+| `MDBOOK-FORMAT-CORRECTNESS` | `.42.2` | 4 | 3 | 1372 |
+| `MEMORY-ARCHITECTURE-DOC` | `.42.3` | 6 | 3 | 1454 |
+| `PHASE1-PARSER-CORE-ISOLATION` | `.42.4` | 4 | 3 | 1408 |
+| `CONSUMER-REPORT-DELIVERY` | `.42.5` | 7 | 6 | 1973 |
+| `PLUGIN-ACTION-MIGRATION` | `.42.6` | 6 | 5 | 1332 |
+
+For example, recover the complete method-migration source with `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree METHOD-LIKE-DSL-MIGRATION --epoch TYPE-REFERENCE-BOOK.1.2.23.4.42.1 --all`. A data epoch preserves even contradictory old status fields; legacy reconciliation task 8 must audit their relevant Git/verification history separately. This does not reopen the retired plugin migration. The global pointer guard also scans the wider task namespace; complete before-use custody of that wildcard population remains native-input task 4.2, beyond these scoped data snapshots.
+
+Preserve actual native diagnostics as lossless compressed evidence with repository-relative filenames and byte identities. Observed machine paths remain historical payload data; relative metadata locates the artifact. The six-source landing retains its original traceback bytes and an independent recovery check while satisfying the unchanged portability gate. This logical representation proof leaves native-input custody under task 4.2.
+
 The qualified Phase6 documentation epoch keeps nine ordered IDs, every CORE field, one complete unselected body and the full 15,683-byte frontier and tail. Eight commentary pointers reduce the current text from 26,685 to 23,730 bytes, freeing 2,955 bytes under the existing limits. Ten public source and node queries recover the exact original bytes. Its May documentation audit and tests remain historical. Recover the complete source with `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PHASE6-DOCUMENTATION --epoch TYPE-REFERENCE-BOOK.1.2.23.4.40 --all`.
 
 Inventory indented task definitions as well as column-zero IDs before extracting narrative. A pure MEDIUM projection drops the indented child definitions `MEDIUM-IMPACT.3.4.1` and `MEDIUM-IMPACT.3.4.4` while preserving their parent references; a flat control preserves the same declared IDs. That source remains unchanged and excluded. Guard/recovery repair and retained-epoch impact audit are owned by task 41. The current Phase6 source has only flat definitions and dated Verification commentary outside CORE. No finding here establishes that an earlier accepted epoch lost data; the impact audit remains open.

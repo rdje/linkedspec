@@ -62,6 +62,7 @@
 {"bytes":1948,"lines":30,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/short-wrapper-alias-retirement-policy.md","sha256":"1e7869aef2373a7ad165b8fe9ae83e32c84227444d99ee23f8a53773e75f855b","type":"member"}
 {"bytes":4672,"lines":70,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/simenv-variable-dispatch-mismatch.md","sha256":"4687335776d8d9e699559fb611cf53b3bead6feb27ac591ae34c2689fee1873f","type":"member"}
 {"bytes":3648,"lines":52,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/single-quoted-action-strings-variant-contract.md","sha256":"647376592e9322f8678f5cc2f7cd36cdd25187f48db0157f15e07526ed3f5870","type":"member"}
+{"bytes":2149,"lines":25,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.42","path":"docs/knowledge/six-source-task-data-epoch-boundary.md","sha256":"9094767ddf2c6635e79b22fde37979f1ca7b1390bc462c2dfc473225c9ddd4c6","type":"member"}
 {"bytes":1344,"lines":24,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/six-variant-unicode-17-case-parity.md","sha256":"69a880919afc9db79fb64cde9c191edfc6444fea2c4fe6394156c803e7639ccd","type":"member"}
 {"bytes":3421,"lines":46,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/sparse-and-outgoing-edge-sequence-gap.md","sha256":"0f7d8bd9dafc9443b95935110939b5f0b6224b9622a877c1c900544a12012be0","type":"member"}
 {"bytes":6099,"lines":75,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/spec-arithmetic-call-surface-ground-truth.md","sha256":"3021beab11eb8e283328a77ea98e10741227ff64cff2efe53c8ede90d97a779f","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":3805,"lines":37,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/terse-array-numeric-reducer-receiver-methods.md","sha256":"3f9ac5646c143e412612dc46c4a3d3e1446c0bb4b15cccaaf83cf0ed6d251328","type":"member"}
 {"bytes":8738,"lines":110,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/terse-array-receiver-value-chains.md","sha256":"8fb03b10a6004b696a9278e82b1ec147c74df5fc90bfbf9dec23d814ad5b3836","type":"member"}
 {"bytes":3224,"lines":44,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/terse-assignment-expression-closure.md","sha256":"54371372bc5a2ccf9cca43e9b558dd243a4d71068d915198b79c87c62f8b2a68","type":"member"}
-{"bytes":3852,"lines":48,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/terse-attached-switch-split-ground-truth.md","sha256":"706f6ba7256cdae6ee1816615019c8a80cad11f551fd0437c9adb3e1d17f77e2","type":"member"}

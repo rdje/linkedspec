@@ -1,0 +1,12 @@
+{
+  "original_path": "docs/checkpoints/task-capacity-six-2026-11-17/publication-stderr.txt",
+  "compressed_path": "docs/checkpoints/task-capacity-six-2026-11-17/publication-stderr.txt.gz",
+  "encoding": "gzip",
+  "bytes": 247,
+  "sha256": "2444d79b8a1c49d1560c9eac2947425f760ff057d3a2e4bf1d37e0324bd6dfe0",
+  "mode": 420,
+  "compressed_sha256": "3cffb543d1ef323edaebf8869a7eaae346a5b3c19fa08884b02bbe29d841f64f",
+  "staged_before_patch_sha256": "600c84cfdf77a3061418652103e3d9b14c4161c57c1944ffbcba7439f3a9b75b",
+  "reason": "Keep actual native traceback bytes without treating its observed checkout path as a portable project operand.",
+  "limits": "Logical representation only. No checker/policy exemption or path substitution; no complete native/physical custody or global artifact-cleanup census."
+}

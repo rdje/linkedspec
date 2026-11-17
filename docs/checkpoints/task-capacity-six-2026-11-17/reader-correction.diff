@@ -1,0 +1,8 @@
+--- docs/checkpoints/task-capacity-six-2026-11-17/review.py
++++ docs/checkpoints/task-capacity-six-2026-11-17/review_qualified.py
+@@ -27 +27,2 @@
+-    identities = json.loads((BASE / (label + '-identities.json')).read_bytes())
++    identity_name = 'qualification-identities.json' if label == 'qualification-before' else label + '-identities.json'
++    identities = json.loads((BASE / identity_name).read_bytes())
+@@ -105,0 +107 @@
++    archive('qualified-before')

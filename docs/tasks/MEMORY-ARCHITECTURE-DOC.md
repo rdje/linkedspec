@@ -55,22 +55,22 @@ reference implementation in the sibling `specforge` project.
   Status: `done`
   Goal: `Author the portable standard: add MEMORY_ARCHITECTURE.md (project-agnostic, verbatim from the cross-project standard) at the repo root, and add doc-map pointers from README.md (and the SESSION_BOOTSTRAP.md chain) so the tool-neutral entrypoint reaches it.`
   Acceptance: `MEMORY_ARCHITECTURE.md present at root; README.md documentation map references it; SESSION_BOOTSTRAP.md routes to it. No behavior/code change.`
-  Verification: `2026-06-04: MEMORY_ARCHITECTURE.md copied verbatim (419 lines, byte-identical to the cross-project source) with one added note marking the optional Knowledge Map (§5) as not-adopted-here to avoid a dangling reference. README.md updated in three places: a new "durable memory architecture" + docs/decisions layer bullet under Documentation Layers, MEMORY.md reframed as the bounded layer-A resume pointer, ramp-up map item 1 now points to MEMORY_ARCHITECTURE.md, and the top-level docs path map lists MEMORY_ARCHITECTURE.md / docs/decisions/ / AGENTS.md+mirrors. SESSION_BOOTSTRAP.md now reads MEMORY_ARCHITECTURE.md first and references docs/decisions/. No code touched — perl -c perl/LinkedSpec.pm OK; phase0 1004 PASS baseline holds.`
   Commit: `pending (leaf ID in commit subject)`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.42.3`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree MEMORY-ARCHITECTURE-DOC --epoch TYPE-REFERENCE-BOOK.1.2.23.4.42.3 --id MEMORY-ARCHITECTURE-DOC.1`.
 
 - ID: `MEMORY-ARCHITECTURE-DOC.2`
   Status: `done`
   Goal: `Create layer C: docs/decisions/ with INDEX.md and seed it by migrating durable cross-cutting facts out of harness-only/home-dir memory and buried MEMORY.md prose into dated ADR-style records (Context → Decision → Consequences). At minimum: the task-tree-ownership + commit doctrine (currently in ~/.claude harness memory), the all-target language_agnostic_ready_ratio==1.0000 corpus invariant, and the no-drift roadmap/codebase/book rule.`
   Acceptance: `docs/decisions/INDEX.md plus the seed records exist; each record is dated with Context/Decision/Consequences and linked from the relevant task-trees/docs.`
-  Verification: `2026-06-04: Created docs/decisions/ with INDEX.md (layer C) plus 4 dated ADR records: 0001 task-tree-ownership + strict commit workflow + zero-drift doctrine (migrated out of harness ~/.claude memory into the tracked repo), 0002 all-target ActionIR-ready invariant (ratio==1.0000, zero compatibility-surface rules), 0003 raw-Perl-free .spec authoring policy, 0004 hosted-CI-disabled / local-gate-is-source-of-truth. Each is Context→Decision→Consequences→Links and points at the authoritative tracked docs rather than duplicating them. INDEX rows match the 4 record files exactly. No code change — perl -c OK; phase0 1004 PASS baseline holds.`
   Commit: `pending (leaf ID in commit subject)`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.42.3`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree MEMORY-ARCHITECTURE-DOC --epoch TYPE-REFERENCE-BOOK.1.2.23.4.42.3 --id MEMORY-ARCHITECTURE-DOC.2`.
 
 - ID: `MEMORY-ARCHITECTURE-DOC.3`
   Status: `done`
   Goal: `Demote MEMORY.md (currently 5202 lines, cumulative) to the bounded overwrite-only resume-pointer template (≤ ~50–60 lines), with history preserved in git. Reconcile COMMIT.md, which currently mandates MEMORY.md as "cumulative and not reset", to the new resume-pointer role.`
   Acceptance: `MEMORY.md matches the §6 resume-pointer template and is ≤ the line cap; COMMIT.md describes MEMORY.md as the overwrite-only bounded resume pointer (history in git + task-trees + decisions). No prior MEMORY.md content lost (it remains in git history).`
-  Verification: `2026-06-04: MEMORY.md rewritten to the §6 resume-pointer template — now 25 lines (was 5204; cap 60). Contains How-to-resume + an overwrite-only Current-state block (latest_commit, active_work_unit→frontier leaf, next_action, regression baseline, in_flight, blockers). git show HEAD:MEMORY.md confirms the prior 5204-line history is intact in git (layer D) — nothing lost. COMMIT.md reconciled: the "### 4) MEMORY.md" section now defines it as the layer-A resume pointer (overwrite-only, capped, not cumulative), and step 2 of the workflow now says overwrite the MEMORY.md current-state block (vs append) and route durable facts to docs/decisions/. README ramp-up item 9 reframed to match. No code change — perl -c perl/LinkedSpec.pm OK; phase0 1004 PASS baseline holds.`
   Commit: `pending (leaf ID in commit subject)`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.42.3`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree MEMORY-ARCHITECTURE-DOC --epoch TYPE-REFERENCE-BOOK.1.2.23.4.42.3 --id MEMORY-ARCHITECTURE-DOC.3`.
 
 - ID: `MEMORY-ARCHITECTURE-DOC.4`
   Status: `pending`

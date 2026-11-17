@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "bash",
+    "tools/run_python_project_data.sh",
+    "docs/checkpoints/task-capacity-six-2026-11-17/review_qualified.py",
+    "--current"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-17T22:41:57.276663+00:00"
+}

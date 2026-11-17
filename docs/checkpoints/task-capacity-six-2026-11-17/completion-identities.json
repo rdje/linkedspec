@@ -1,0 +1,47 @@
+{
+  "MEMORY.md": {
+    "bytes": 1681,
+    "mode": 420,
+    "sha256": "b525bc1c74f66a22954deedd50d36f0dea10ca5dc849987ca37a75a1f945a2db"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/REVIEW.md": {
+    "bytes": 5100,
+    "mode": 420,
+    "sha256": "cb3dcb724148ce1dd0bf9f08dea68f941dfcf98add674c5017d169d46c4788bb"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/complete_publication.py": {
+    "bytes": 5964,
+    "mode": 420,
+    "sha256": "f25acc5c36efad3673d2ee8fe2a7724bdd90034d92e0aa13d3b617d54852db42"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/legacy-intake-qualified.json": {
+    "bytes": 2172,
+    "mode": 420,
+    "sha256": "a4a213c95487b0622547fbb2131a269ae9029ef8f97d4a8fb9617deaf65caf5d"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/legacy-intake.json": {
+    "bytes": 2181,
+    "mode": 420,
+    "sha256": "f78482a266453abe629ef9fd0ba4fdbc5905b5d1475dc7296b6450a494e19d0d"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/publication-correction.diff": {
+    "bytes": 1173,
+    "mode": 420,
+    "sha256": "bdb05dba66de0a4c6289e94a53f30436e1d698a861ec9ff26e236487448dcb27"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/publish.py": {
+    "bytes": 16116,
+    "mode": 420,
+    "sha256": "e36c932ead9c89cdb4feea870d0af6c88964f163155c9348e69213878ed618f2"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/publish_qualified.py": {
+    "bytes": 16290,
+    "mode": 420,
+    "sha256": "6f8f18845d524cf282c8ab83a6e8f9f9e03cf14c86f61a5314f745958b25aad9"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.overview.md": {
+    "bytes": 626464,
+    "mode": 420,
+    "sha256": "5530df4184ed24e8f4c53d6c40e97d2f53b70aa00bac778ad4e90342b5e458cd"
+  }
+}

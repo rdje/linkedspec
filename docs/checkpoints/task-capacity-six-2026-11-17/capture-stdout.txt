@@ -1,0 +1,1 @@
+{"ids": 33, "public_queries": 39, "renewed_bytes": 9649, "result": "PASS", "selected": 25, "sources": 6}

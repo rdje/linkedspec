@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "perl",
+    "tools/read_task_tree.pl",
+    "--tree",
+    "TYPE-REFERENCE-BOOK",
+    "--id",
+    "TYPE-REFERENCE-BOOK.8"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-17T22:47:34.687504+00:00"
+}

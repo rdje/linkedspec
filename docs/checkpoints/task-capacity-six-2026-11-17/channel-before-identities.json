@@ -1,0 +1,27 @@
+{
+  ".linkedspec-data/task-capacity42-commit.log": {
+    "bytes": 600,
+    "mode": 420,
+    "sha256": "20a3287aaf2ecab811239605f834aed39a6d206957035d03a5ff3ee26f5c2d64"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/normalize_channel.py": {
+    "bytes": 4519,
+    "mode": 420,
+    "sha256": "16d09545a2204b924b6b098e47c1bc768d20956be79b7bd2564de9c05ec46c63"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/publication-stderr.txt": {
+    "bytes": 247,
+    "mode": 420,
+    "sha256": "2444d79b8a1c49d1560c9eac2947425f760ff057d3a2e4bf1d37e0324bd6dfe0"
+  },
+  "docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.42.json": {
+    "bytes": 10154,
+    "mode": 420,
+    "sha256": "ad340ed7eada151ab57a8170fffe739b9f627a18863cbb754e62c6ebfdb1a7f9"
+  },
+  "scripts/check_repo_root_path_portability.sh": {
+    "bytes": 6594,
+    "mode": 493,
+    "sha256": "c1aec097c7a7f86bce666644a1e67d9f74e8fe89648b0a5f94b120e9fb9a89ad"
+  }
+}

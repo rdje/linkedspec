@@ -42,36 +42,36 @@ Complete the method-like DSL surface — backend-neutral method-style `.spec` ac
   Status: `done`
   Goal: `Compatibility alias retirement policy audit — inventory all active compatibility aliases, document their current usage, deprecation timeline, and retirement criteria.`
   Acceptance: `Policy documented in DEVELOPMENT_NOTES.md. Each alias has a stated retirement condition (e.g., "when zero .spec/.plg references remain" or "when all shipped docs/tests use canonical form"). Alias inventory covers: tail→drop_front, drop_last→drop_back, flatten→flat, array_values→array_copy, declare a/s/h→array/scalar/hash, legacy return helpers (return_a, return_m, return_ma, return_imatch/return_im), and any additional aliases discovered during audit.`
-  Verification: `2026-05-17: Comprehensive audit complete. 11 aliases inventoried across 4 implementation layers (BootstrapSpec/Core.pm, MethodLowering.pm, FlowExpr.pm, DeclareMethod.pm) plus 3 scanner/contract layers (LegacyRules.pm, Contracts.pm, CanonicalEvents/Core.pm). All 19 shipped .spec files use zero aliases — canonical forms exclusively. Retirement policy defined with 6-step retirement process. Full POLICY section appended to DEVELOPMENT_NOTES.md covering guiding principle, retirement process, alias inventory (11 entries), implementation layers affected (summary table), and current state assessment. Two retirement tiers identified: short-term (tail/drop_last/flatten/array_values — simple regex updates) and medium-term (return_a/m/ma/imatch — dedicated scanner/contract infrastructure). declare(a/s/h) classified as intentional ergonomic shorthand, not legacy debt — retained indefinitely.`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.42.1`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree METHOD-LIKE-DSL-MIGRATION --epoch TYPE-REFERENCE-BOOK.1.2.23.4.42.1 --id METHOD-LIKE-DSL-MIGRATION.1`.
 
 - ID: `METHOD-LIKE-DSL-MIGRATION.2`
   Status: `done`
   Goal: `Legacy return-helper cleanup — audit remaining return_a, return_m, return_ma, return_imatch/return_im references in docs/tests/deferred specs. Migrate or document as intentionally preserved compatibility coverage.`
   Acceptance: `All legacy return-helper references are either migrated to canonical return(...) or explicitly documented as preserved compatibility regression coverage with rationale. Tests that exercise legacy helpers for regression coverage are clearly marked.`
-  Verification: `2026-05-17: Comprehensive audit complete. 4 categories of references found: (1) ~15 incidental spec-content uses in lazy-load tests — preserved, not testing action syntax; (2) ~11 intentional compatibility infrastructure tests — preserved, regression locks for compat path; (3) 6 book references — already documented as legacy with canonical alternatives; (4) ~15 USER_GUIDE references — authoritative compat contract reference docs. Zero references require migration. Full audit documented in DEVELOPMENT_NOTES.md with per-category breakdown and summary table.`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.42.1`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree METHOD-LIKE-DSL-MIGRATION --epoch TYPE-REFERENCE-BOOK.1.2.23.4.42.1 --id METHOD-LIKE-DSL-MIGRATION.2`.
 
 - ID: `METHOD-LIKE-DSL-MIGRATION.3`
   Status: `done`
   Goal: `Convention-based accumulator audit — audit implicit $retv, rule-level array target, and @capt patterns across shipped specs. Document current conventions and determine whether any should be made explicit through new helpers.`
   Acceptance: `Audit findings documented. For each convention: stated whether it remains a supported convention or needs an explicit helper. Any new helpers needed are proposed as follow-on leaves.`
-  Verification: `2026-05-17: Audit complete. 4 conventions audited: (1) retv scalar — explicitly declared, naming convention only, keep; (2) capt array — explicitly declared, naming convention only, keep; (3) rule-level accumulator array — implicit framework convention, deeply embedded in all 19 shipped specs, fundamental design decision, keep; (4) @IMATCH_LIST — internal implementation detail, not user-facing. Zero new helpers needed. Audit documented in DEVELOPMENT_NOTES.md with per-convention usage patterns, code examples from shipped specs, and summary table.`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.42.1`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree METHOD-LIKE-DSL-MIGRATION --epoch TYPE-REFERENCE-BOOK.1.2.23.4.42.1 --id METHOD-LIKE-DSL-MIGRATION.3`.
 
 - ID: `METHOD-LIKE-DSL-MIGRATION.4`
   Status: `done`
   Goal: `Missing user-facing DSL features inventory — compare current helper surface against the design direction (functional-expression style, unlimited composition) and identify concrete gaps.`
   Acceptance: `Inventory lists any DSL features still expressed as raw Perl in shipped specs, or any helper families missing for functional-expression coverage. If gaps are found, follow-on leaves are created. If no gaps remain, track can proceed to close-out.`
-  Verification: `2026-05-17: Inventory complete across 3 axes. Axis 1: All 19 shipped specs report zero compatibility-surface rules. Axis 2: All 10 helper families complete with 100+ helpers, all regression-locked on both fluent-chain and structured-block surfaces. Axis 3: ROADMAP_V2 near-term priorities — no concrete gaps identified. All 3 follow-up audit targets from ROADMAP_V2 line 180 addressed by leaves .1/.2/.3. No new DSL features needed for shipped corpus. Track can proceed to close-out (.5). Full inventory documented in DEVELOPMENT_NOTES.md with per-family completeness table and gap-analysis table.`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.42.1`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree METHOD-LIKE-DSL-MIGRATION --epoch TYPE-REFERENCE-BOOK.1.2.23.4.42.1 --id METHOD-LIKE-DSL-MIGRATION.4`.
 
 - ID: `METHOD-LIKE-DSL-MIGRATION.5`
   Status: `done`
   Goal: `Formally defer deeper cross-nesting parity — document the deferred status of marker if(...)/switch(...) cross-nesting parity expansion with explicit reactivation criteria.`
   Acceptance: `Deferred item documented in DEVELOPMENT_NOTES.md (or task file) with: what is deferred, why, and what conditions would reactivate it (concrete feature request or bug). Track close-out proceeds with this deferred item acknowledged.`
-  Verification: `2026-05-17: Cross-nesting parity formally deferred in DEVELOPMENT_NOTES.md. Documented: what is deferred (deeper marker if/switch cross-nesting parity expansion), current state (existing surface sufficient for all 19 shipped specs), why deferred (ROADMAP_V2 priority shift — functional-expression style over structural nesting), 3 reactivation criteria (concrete feature request, bug, new spec requirement). Tree close-out section added with per-leaf summary, remaining open items (compat alias retirement — now resolved via COMPAT-ALIAS-RETIREMENT-V2; PLUGIN-ACTION-MIGRATION — retired; Phase 1 parser-core isolation — done). METHOD-LIKE-DSL-MIGRATION tree COMPLETE (5/5 leaves).`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.42.1`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree METHOD-LIKE-DSL-MIGRATION --epoch TYPE-REFERENCE-BOOK.1.2.23.4.42.1 --id METHOD-LIKE-DSL-MIGRATION.5`.
 
 ## Current Frontier
 

@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "bash",
+    "scripts/check_repo_root_path_portability.sh"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-17T23:05:45.848107+00:00"
+}

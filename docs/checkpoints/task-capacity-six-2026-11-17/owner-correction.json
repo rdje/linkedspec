@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "correct_owner": "TYPE-REFERENCE-BOOK.8",
+  "wrong_owner_rejected": "TYPE-REFERENCE-BOOK.1.2.23.4.8",
+  "intake_changed_fields": [
+    "repair_owner"
+  ],
+  "original_exit": 1,
+  "original_boundary": "Native publication stdout/stderr retained; assertion stopped before project-doc writes."
+}

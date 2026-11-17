@@ -1,0 +1,42 @@
+{
+  "docs/checkpoints/task-capacity-six-2026-11-17/capture_epochs.py": {
+    "bytes": 6309,
+    "mode": 420,
+    "sha256": "f5229fb64c2232fe11db0856c9b17908030adf17b90c129dd13de4cf4db3aadc"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/epoch-results.json": {
+    "bytes": 7076,
+    "mode": 420,
+    "sha256": "be289f3df0ae67a311efa770e8e572b7f85f8bb123ec7bd5bc7daa1f3fdfda05"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/legacy-intake.json": {
+    "bytes": 2181,
+    "mode": 420,
+    "sha256": "f78482a266453abe629ef9fd0ba4fdbc5905b5d1475dc7296b6450a494e19d0d"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/prepare_review.py": {
+    "bytes": 1883,
+    "mode": 420,
+    "sha256": "918849d01719d084b0868d87358aabd6246d1753bc2d797600e99b5739e4dd68"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/qualification.json": {
+    "bytes": 5637,
+    "mode": 420,
+    "sha256": "27c562a14d3a7e68ea6675ecbd6b32dd9994687c46b111a6b8f9aafb84118ffd"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/qualify.py": {
+    "bytes": 8465,
+    "mode": 420,
+    "sha256": "f8c79d41eefa4f1606bef3d7d0c781c775e822c399a8923918ccb559660e4db0"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/queries.json": {
+    "bytes": 10558,
+    "mode": 420,
+    "sha256": "72c221abc93a2030503f401f5529ed503c0ecd390229a93561a5320f85ae160d"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/review.py": {
+    "bytes": 12619,
+    "mode": 420,
+    "sha256": "bb6f977a72a875d577f8bf29c5ec0cd03e805d8aa02a56f8f069237257806661"
+  }
+}

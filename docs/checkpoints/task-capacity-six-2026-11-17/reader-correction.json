@@ -1,0 +1,7 @@
+{
+  "result": "exact source correction prepared",
+  "original_exit": 1,
+  "cause": "Reader derived qualification-before-identities.json; the retained qualifier actually writes qualification-identities.json.",
+  "change": "Use the actual ledger filename for that archive and verify this separate corrected source before recovery. No old source, result, archive, hash or native data is rewritten.",
+  "original_outer_boundary": "prepare_review.py outer assertion was observed via the tool, without separate outer channels; the actual child command/exit/full channels are retained."
+}

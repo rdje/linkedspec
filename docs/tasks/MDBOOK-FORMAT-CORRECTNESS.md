@@ -50,22 +50,22 @@ rule-paragraph members — siblings of the `->`/`=>` edges**, never nested insid
   Status: `done`
   Goal: Fix the confirmed lifecycle-nesting bug in `appendix/runtime-semantics.md` §5.2/§5.3
   Acceptance: §5.2 and §5.3 show lifecycle blocks as top-level siblings of the `->` edge (not nested), grounded in `tablegrep.spec` / `value-container-flow-helper-reference.md`; `mdbook build` exit 0
-  Verification: `done` — §5.2 rewritten to `-> Bar {push(Bar)}` + top-level `LX {return(array_copy(array(Foo)))}` (mirrors `value-container`'s implicit-accumulator form + `tablegrep`'s LX return); §5.3 rewritten to top-level `I {declare(array, results)}` + `-> Bar {push_value(array(results), call(Bar))}` + top-level `E {return(...)}`. Added a clarifying note that the lifecycle blocks are top-level siblings of the edges. `git diff --check` clean; `mdbook build` exit 0.
   Commit: `MDBOOK-FORMAT-CORRECTNESS.1 — fix lifecycle-nesting bug in runtime-semantics §5.2/§5.3`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.42.2`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree MDBOOK-FORMAT-CORRECTNESS --epoch TYPE-REFERENCE-BOOK.1.2.23.4.42.2 --id MDBOOK-FORMAT-CORRECTNESS.1`.
 
 - ID: `MDBOOK-FORMAT-CORRECTNESS.2`
   Status: `done`
   Goal: Full format-validity sweep of all remaining book `.spec` snippets; fix any other errors
   Acceptance: every `.spec` code fence audited against the bootstrap grammar + shipped specs; all structural errors fixed (or page confirmed clean); findings recorded
-  Verification: `done` — read-only Explore audit over all 41 `src/**.md` pages against the format contract (rule headers, edges, lifecycle placement, split markers, helpers), checking four violation classes: lifecycle-in-edge-block, mixed `->`/`=>`, header-in-block, malformed syntax. Found 2 MORE instances of the SAME lifecycle-nesting class — both in `appendix/formal-grammar.md` (§8.1 "Structured Block Form" + §12 "Complete Example") — and ZERO of the other classes. Verified each against the source (not trusted blindly), then fixed: §8.1 → `I {…}` sibling + `-> Child {push_value(array(results), call(Child))}` + `LX {…}` sibling, with §8.2 realigned as the matched fluent form (`-> Child .push_value(…)`) and an §8 intro note stating lifecycle blocks are siblings of the edges; §12 `DemoParser::` → full tablegrep-style sibling layout (`I`/`LS` + `/pattern1/ -> Child {assign(scalar(retv), call(Child))}` + `LE`/`E`). Whole-book re-scan after the fixes: zero genuine lifecycle-nesting remains (only correct sibling false positives). `git diff --check` clean; `mdbook build` exit 0.
   Commit: `MDBOOK-FORMAT-CORRECTNESS.2 — fix lifecycle-nesting in formal-grammar §8.1/§12; full-book format sweep`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.42.2`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree MDBOOK-FORMAT-CORRECTNESS --epoch TYPE-REFERENCE-BOOK.1.2.23.4.42.2 --id MDBOOK-FORMAT-CORRECTNESS.2`.
 
 - ID: `MDBOOK-FORMAT-CORRECTNESS.3`
   Status: `done`
   Goal: Finalize — build, live docs, close tree
   Acceptance: `mdbook build` exit 0; CHANGES/DEVELOPMENT_NOTES/MEMORY updated; tree moved to Completed
-  Verification: `done` — `mdbook build` exit 0 (confirmed in `.2`; no book changes in `.3`). Added a DEVELOPMENT_NOTES entry capturing the format rule (lifecycle markers are top-level paragraph members, siblings of the edges, never nested in an edge `{ }`) + two reusable lessons (format-validity is a distinct audit from variant-agnostic framing; verify embedded `.spec` snippets against the shipped specs, not the surrounding prose). CHANGES finalize entry added; tree moved to Completed in `docs/TASK_TREE.md`. `scripts/check_memory_architecture.sh` exit 0.
   Commit: `MDBOOK-FORMAT-CORRECTNESS.3 — finalize; close the format-correctness tree`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.42.2`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree MDBOOK-FORMAT-CORRECTNESS --epoch TYPE-REFERENCE-BOOK.1.2.23.4.42.2 --id MDBOOK-FORMAT-CORRECTNESS.3`.
 
 ## Current Frontier
 

@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "bash",
+    "tools/run_python_project_data.sh",
+    "tools/read_task_narrative.py",
+    "--tree",
+    "MEMORY-ARCHITECTURE-DOC",
+    "--epoch",
+    "TYPE-REFERENCE-BOOK.1.2.23.4.42.3",
+    "--id",
+    "MEMORY-ARCHITECTURE-DOC"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-17T22:36:20.088915+00:00"
+}

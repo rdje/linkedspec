@@ -39,8 +39,8 @@ blocked SEMULITH/ARCHOGEN consumers over separately discovered validator work.
   Focused checks: Source-qualified report hashes and task/KM/ADR reconciliation; published main identity; managed current-source Rust integration build, workspace and historical/new file consumers; exact authored report cases, public-loader path and documentation commands; memory/Knowledge/histories/book/doctrines/diff.
   Canonical trigger: None for this bounded delivery preparation; .3 owns exact final canonical verification and push after .1/.2 are committed.
   Acceptance: Identify which fixes are local versus published, give source-qualified report dispositions and explain SExprDocumentV1/sexpr_file opt-in. Preserve upstream and downstream acceptance boundaries; commit reproducible evidence without falsely closing LS-004.
-  Verification: Report snapshots are unchanged: ARCHOGEN43 files/75512 bytes, manifest7d791417288694ec44c969e7bd683dbbd71f0eaac6b1740496a70dba7b719df5; SEMULITH29/26871, manifesta77e92fedc744643db03edea346d3619c60c1ac3cb20dc97ab444f7cd82ed3af. Live git ls-remote returns main87b35665e1a8e0de1f03a27e31dbd4d34d8e2d94, before the local quote/document repairs. PASS current-source locked/offline native build, three adapter tests, historical26 file values/18 groups, document37 authored cases/36 file groups and Rust public-loader37/21, workspace9 and rendered migration links/pin. All diagnostic artifacts remain repository-local; the sampled final empty test target wait is before Rust main, not a consumer failure. Memory/Knowledge/history/diff and all registered doctrines govern landing.
   Commit: `CONSUMER-REPORT-DELIVERY.1 - verify consumer remedies and migration` (this slice; base f60a70df3).
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.42.5`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree CONSUMER-REPORT-DELIVERY --epoch TYPE-REFERENCE-BOOK.1.2.23.4.42.5 --id CONSUMER-REPORT-DELIVERY.1`.
 
 - ID: `CONSUMER-REPORT-DELIVERY.2`
   Status: `done`
@@ -50,8 +50,8 @@ blocked SEMULITH/ARCHOGEN consumers over separately discovered validator work.
   Focused checks: Current published integration instructions and pinned public make bootstrap behavior, exact overall exit/output, isolated repository-local failure fixture, successful supported preparation control and unchanged source/pins. No dependency implementation inspection or internal build reconstruction.
   Canonical trigger: None; .3 owns the final delivery boundary.
   Acceptance: Distinguish the actual preparation failure from misleading progress text, preserve an actionable report, and request explicit external-post authorization only after that report is reviewable. Verification/report preparation does not close the upstream bug.
-  Verification: PASS current pinned public-interface recurrence on macOS27.0/Cargo1.95/Make3.81. Fresh local empty-store failure exits2 with missing-package error and misleading seed line, without final completion. Prepared control and repeat exit0 with the public already-generated no-op message. Correct the diagnostic-only fresh-banner assumption; no implementation change. Dependency pin stays exact. Refreshed report preserves full log hashes. At this checkpoint external-post authorization had been requested; .4 records the subsequent director-owned relay. Book/memory/Knowledge/history/diff and normal doctrines govern landing.
   Commit: `CONSUMER-REPORT-DELIVERY.2 - reverify the public RGX report` (this slice; base01b04138a).
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.42.5`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree CONSUMER-REPORT-DELIVERY --epoch TYPE-REFERENCE-BOOK.1.2.23.4.42.5 --id CONSUMER-REPORT-DELIVERY.2`.
 
 - ID: `CONSUMER-REPORT-DELIVERY.3`
   Status: `done`
@@ -61,8 +61,8 @@ blocked SEMULITH/ARCHOGEN consumers over separately discovered validator work.
   Focused checks: Consumer handoff commands and report dispositions; clean Git and commit-message hygiene; exact canonical receipt, push and read-back of remote main.
   Canonical trigger: Final three-slice consumer-delivery batch and pre-push boundary.
   Acceptance: Publish a reproducible fixed revision and clear migration instructions; distinguish local public-integration proof from downstream adoption, and retain LS-004 under RGX ownership until a verified upstream remedy exists.
-  Verification: PASS tools/run_ci_local.sh, exit0; nine doctrines, both CLI66/66 routes and Phase0 1032/1032 in1113s. Twenty-five opt-in gates remain skipped. The exact staged receipt was promoted to a8d34c84595d46c24cd1820d5fc0414261706412; the clean push reused it. Live git ls-remote and origin/main both match that commit, and tested baseline f60a70df37159c0e42d66ee5f08a959821c7e08d is an ancestor. Commit body records the staged fingerprint and canonical log hash. LS-004 remains open; .4 records the director-owned relay.
   Commit: `a8d34c84595d46c24cd1820d5fc0414261706412` — `CONSUMER-REPORT-DELIVERY.3 - admit and publish consumer remedies`; published to origin/main.
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.42.5`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree CONSUMER-REPORT-DELIVERY --epoch TYPE-REFERENCE-BOOK.1.2.23.4.42.5 --id CONSUMER-REPORT-DELIVERY.3`.
 
 - ID: `CONSUMER-REPORT-DELIVERY.4`
   Status: `done`
@@ -72,8 +72,8 @@ blocked SEMULITH/ARCHOGEN consumers over separately discovered validator work.
   Focused checks: Exact remote identity and tested-baseline ancestry; report/task/KM/resume consistency; memory architecture, Knowledge generation, bounded histories, all registered doctrines and diff hygiene. Public behavior and book migration instructions remain unchanged.
   Canonical trigger: None for this local administrative follow-up after completed canonical publication. Any later push requires canonical proof for its exact HEAD.
   Acceptance: Give the director a concrete local report and open repair owner, record the published fixes, remove the obsolete pending-permission state, and preserve public post-fix acceptance criteria. Do not post externally or claim upstream repair or downstream acceptance.
-  Verification: PASS exact remote main read-back and tested-baseline ancestry at published a8d34c845. Current report/task/KM/resume pointers agree on director-owned relay and pending upstream repair. Memory architecture, Knowledge generation, both bounded-history checks, all nine registered doctrines and diff hygiene govern this focused landing; the commit body records their result. No public behavior or book migration change requires another runtime test run.
   Commit: `CONSUMER-REPORT-DELIVERY.4 - record director-owned RGX handoff` (local follow-up; base a8d34c845).
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.42.5`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree CONSUMER-REPORT-DELIVERY --epoch TYPE-REFERENCE-BOOK.1.2.23.4.42.5 --id CONSUMER-REPORT-DELIVERY.4`.
 
 - ID: `CONSUMER-REPORT-DELIVERY.5`
   Status: `done`
@@ -83,8 +83,8 @@ blocked SEMULITH/ARCHOGEN consumers over separately discovered validator work.
   Focused checks: Compare original report attribution, public failure status/output and published dependency ownership; align report/task/KM/resume/book wording; memory, Knowledge, bounded histories, book rendering, all doctrines and diff hygiene.
   Canonical trigger: None for this local documentation correction. No implementation, contract or dependency pin changes; a future push still requires exact-HEAD canonical proof.
   Acceptance: State that no RGX implementation defect has been established, the observed RGX command correctly propagates failure, and ARCHOGEN identifies PGEN bootstrap as the affected component. Keep original reporter provenance and LinkedSpec tracking ownership. Treat RGX as the integration contact; do not demand it modify its read-only PGEN dependency or claim independent internal root-cause proof.
-  Verification: Original report names PGEN bootstrap; retained public output returns exit2 and no final completion; RGX published guide keeps PGEN read-only. Workspace build remedy is effe3e7b2544abf79f7786a7aa54e77b1893880e, verified as an ancestor of published origin/main; it does not fix LS-004. Report/task/KM/resume/book wording now distinguishes these facts. Focused memory/Knowledge/history/book/diff proof and all nine doctrine hooks govern landing, with results recorded in the commit body.
   Commit: `CONSUMER-REPORT-DELIVERY.5 - distinguish integration contact from defect attribution` (local follow-up; base dc46151be).
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.42.5`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree CONSUMER-REPORT-DELIVERY --epoch TYPE-REFERENCE-BOOK.1.2.23.4.42.5 --id CONSUMER-REPORT-DELIVERY.5`.
 
 - ID: `CONSUMER-REPORT-DELIVERY.6`
   Status: `done`
@@ -94,8 +94,8 @@ blocked SEMULITH/ARCHOGEN consumers over separately discovered validator work.
   Focused checks: Relevant task/KM/ADR records; commit bodies and first-party changed-path scopes; public Gitlink adoption metadata and published-main ancestry; exact ten-report mapping; memory/Knowledge/history/book/doctrines/diff.
   Canonical trigger: None for this bounded historical evidence and documentation audit. No source, dependency pin, runtime contract or checker changes. Future push requires canonical exact-HEAD proof.
   Acceptance: Name the June15 cold-build adoption c4926f871 and its upstream public resolution separately from workspace fix effe3e7b2 and September LS-004. Give each original report its actual implementation/documentation commits or explicit no-fix disposition. Distinguish opt-in document delivery, admission and publication from defect fixes, and retain original reporter provenance.
-  Verification: PASS task/KM/ADR0124 and commit-body/changed-path reconciliation. RGX-BUILD-REPRO.1 and Gitlink adoption metadata identify c4926f871 as the June build closeout; a1166ee1d explicitly discards an uncommitted helper and leaves September LS-004 open. All eight relevant LinkedSpec references are ancestors of published a8d34c845. The ten-report mapping and exact hashes are in docs/knowledge/consumer-report-fix-commits.md. Memory/Knowledge/history/book/diff checks and all nine doctrine hooks govern landing; commit body records results. No dependency implementation read or pin change.
   Commit: `CONSUMER-REPORT-DELIVERY.6 - audit consumer fix commits and bootstrap history` (local follow-up; base4e2598d1e).
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.42.5`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree CONSUMER-REPORT-DELIVERY --epoch TYPE-REFERENCE-BOOK.1.2.23.4.42.5 --id CONSUMER-REPORT-DELIVERY.6`.
 
 ## Current Frontier
 

@@ -1,0 +1,77 @@
+{
+  "CHANGES.md": {
+    "bytes": 42213,
+    "mode": 420,
+    "sha256": "bcf3b141f3b54a3bc3196d0c404b2b97124a66e0588c0fe4d3e242674ce2b8ae"
+  },
+  "DEVELOPMENT_NOTES.md": {
+    "bytes": 40387,
+    "mode": 420,
+    "sha256": "3e09c0dfdb85f58a7feee1d45640da37ed95b70e539f84eec85903933a064f4d"
+  },
+  "LIVE_ACHIEVEMENT_STATUS.md": {
+    "bytes": 4021,
+    "mode": 420,
+    "sha256": "11b24d233cbe0ffb328bd19667e5f0594b3ef7be0260d66749f835969a8dc052"
+  },
+  "MEMORY.md": {
+    "bytes": 1681,
+    "mode": 420,
+    "sha256": "b525bc1c74f66a22954deedd50d36f0dea10ca5dc849987ca37a75a1f945a2db"
+  },
+  "ROADMAP_V2.md": {
+    "bytes": 273976,
+    "mode": 420,
+    "sha256": "ddd8ef943b2afabb2f8b07f829d2c8909582684e5f2bbe8ea620649917da8cd9"
+  },
+  "docs/TASK_TREE.md": {
+    "bytes": 347766,
+    "mode": 420,
+    "sha256": "2222c7738acb1b40ed37c98a611a3a93fe47cb2d14fdc3f9da49904674cfa03e"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/REVIEW.md": {
+    "bytes": 5599,
+    "mode": 420,
+    "sha256": "54a6bfed39cc9b8a852ebdf4d135b56daaea0a584ff257aa7543c5fb0c5dbf97"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/epoch-results.json": {
+    "bytes": 7076,
+    "mode": 420,
+    "sha256": "be289f3df0ae67a311efa770e8e572b7f85f8bb123ec7bd5bc7daa1f3fdfda05"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/legacy-intake.json": {
+    "bytes": 2181,
+    "mode": 420,
+    "sha256": "f78482a266453abe629ef9fd0ba4fdbc5905b5d1475dc7296b6450a494e19d0d"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/publish_qualified.py": {
+    "bytes": 16290,
+    "mode": 420,
+    "sha256": "6f8f18845d524cf282c8ab83a6e8f9f9e03cf14c86f61a5314f745958b25aad9"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/review_qualified.py": {
+    "bytes": 12755,
+    "mode": 420,
+    "sha256": "9e014d57a15a9452fed2f7fee087e979c5b8f5f93e5f0d5e01b56858bc832e3b"
+  },
+  "docs/linkedspec-book/src/development/documentation-workflow.md": {
+    "bytes": 88752,
+    "mode": 420,
+    "sha256": "b5a78c7ee51508809c5cc3a87f8975454754cfcf37924d5b325cf46225188ebd"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.index.jsonl": {
+    "bytes": 1294,
+    "mode": 420,
+    "sha256": "f7498d10157f8423a3345fc4db6b73bb1890d4fbf881618102eea3b28441b9d1"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.md": {
+    "bytes": 20898,
+    "mode": 420,
+    "sha256": "84b40499a33046e052bd5ffd1a03b411fce44835b470447ea741438b3bbcdac0"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.overview.md": {
+    "bytes": 626464,
+    "mode": 420,
+    "sha256": "5530df4184ed24e8f4c53d6c40e97d2f53b70aa00bac778ad4e90342b5e458cd"
+  }
+}

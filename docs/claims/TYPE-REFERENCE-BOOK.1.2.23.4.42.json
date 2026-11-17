@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.42",
+  "claims": [
+    {
+      "name": "six-source-data-preservation",
+      "statement": "Six source-qualified data epochs preserve33 IDs/all CORE, complete unselected bodies/prefixes/tails;25 commentary pointers renew9649 bytes and39 source queries recover exact originals. Independent48 controls pass. Original audits/tests remain historical; wildcard/native custody4.2, legacy8 and guards39/41 remain open.",
+      "scope": "Six exact historical data sources and their current accepted projection only; no fresh audit/test/retirement/publication/runtime conclusion or full namespace/native admission.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/task-capacity-six-2026-11-17/review_landing.py",
+        "granularity": "Every ordered ID/CORE field/full unselected body/prefix/tail, source Git/blob/mode/bytes, separate native manifests/queries and exact byte reductions. The existing data result fields remain exact; the additional channel_representation output has its own claim below.",
+        "result": "{\"boundary\": \"retained six-source data epoch\", \"current_boundary\": false, \"ids\": 33, \"limits\": \"Original audits/tests/publications/retirement remain historical. No runtime/parity/native/physical/full input-origin admission; guards39/41 and legacy8 remain open.\", \"namespace_input_custody\": \"gap4.2: per-call retained tools/catalogues/declared-target/cohort inputs do not establish before-use custody for the complete wildcard task namespace\", \"public_queries\": 39, \"rejected_controls\": [[\"METHOD-LIKE-DSL-MIGRATION\", \"source identity\"], [\"METHOD-LIKE-DSL-MIGRATION\", \"manifest selection\"], [\"METHOD-LIKE-DSL-MIGRATION\", \"complete frontier and tail\"], [\"METHOD-LIKE-DSL-MIGRATION\", \"complete prefix\"], [\"METHOD-LIKE-DSL-MIGRATION\", \"ordered complete IDs\"], [\"METHOD-LIKE-DSL-MIGRATION\", \"contract Goal\"], [\"METHOD-LIKE-DSL-MIGRATION\", \"exact selected pointer\"], [\"METHOD-LIKE-DSL-MIGRATION\", \"complete unselected body\"], [\"MDBOOK-FORMAT-CORRECTNESS\", \"source identity\"], [\"MDBOOK-FORMAT-CORRECTNESS\", \"manifest selection\"], [\"MDBOOK-FORMAT-CORRECTNESS\", \"complete frontier and tail\"], [\"MDBOOK-FORMAT-CORRECTNESS\", \"complete prefix\"], [\"MDBOOK-FORMAT-CORRECTNESS\", \"ordered complete IDs\"], [\"MDBOOK-FORMAT-CORRECTNESS\", \"contract Goal\"], [\"MDBOOK-FORMAT-CORRECTNESS\", \"exact selected pointer\"], [\"MDBOOK-FORMAT-CORRECTNESS\", \"complete unselected body\"], [\"MEMORY-ARCHITECTURE-DOC\", \"source identity\"], [\"MEMORY-ARCHITECTURE-DOC\", \"manifest selection\"], [\"MEMORY-ARCHITECTURE-DOC\", \"complete frontier and tail\"], [\"MEMORY-ARCHITECTURE-DOC\", \"complete prefix\"], [\"MEMORY-ARCHITECTURE-DOC\", \"ordered complete IDs\"], [\"MEMORY-ARCHITECTURE-DOC\", \"contract Goal\"], [\"MEMORY-ARCHITECTURE-DOC\", \"exact selected pointer\"], [\"MEMORY-ARCHITECTURE-DOC\", \"complete unselected body\"], [\"PHASE1-PARSER-CORE-ISOLATION\", \"source identity\"], [\"PHASE1-PARSER-CORE-ISOLATION\", \"manifest selection\"], [\"PHASE1-PARSER-CORE-ISOLATION\", \"complete frontier and tail\"], [\"PHASE1-PARSER-CORE-ISOLATION\", \"complete prefix\"], [\"PHASE1-PARSER-CORE-ISOLATION\", \"ordered complete IDs\"], [\"PHASE1-PARSER-CORE-ISOLATION\", \"contract Goal\"], [\"PHASE1-PARSER-CORE-ISOLATION\", \"exact selected pointer\"], [\"PHASE1-PARSER-CORE-ISOLATION\", \"complete unselected body\"], [\"CONSUMER-REPORT-DELIVERY\", \"source identity\"], [\"CONSUMER-REPORT-DELIVERY\", \"manifest selection\"], [\"CONSUMER-REPORT-DELIVERY\", \"complete frontier and tail\"], [\"CONSUMER-REPORT-DELIVERY\", \"complete prefix\"], [\"CONSUMER-REPORT-DELIVERY\", \"ordered complete IDs\"], [\"CONSUMER-REPORT-DELIVERY\", \"contract Goal\"], [\"CONSUMER-REPORT-DELIVERY\", \"exact selected pointer\"], [\"CONSUMER-REPORT-DELIVERY\", \"complete unselected body\"], [\"PLUGIN-ACTION-MIGRATION\", \"source identity\"], [\"PLUGIN-ACTION-MIGRATION\", \"manifest selection\"], [\"PLUGIN-ACTION-MIGRATION\", \"complete frontier and tail\"], [\"PLUGIN-ACTION-MIGRATION\", \"complete prefix\"], [\"PLUGIN-ACTION-MIGRATION\", \"ordered complete IDs\"], [\"PLUGIN-ACTION-MIGRATION\", \"contract Goal\"], [\"PLUGIN-ACTION-MIGRATION\", \"exact selected pointer\"], [\"PLUGIN-ACTION-MIGRATION\", \"complete unselected body\"]], \"renewed_bytes\": 9649, \"result\": \"PASS\", \"selected\": 25, \"sources\": [{\"epoch\": \"TYPE-REFERENCE-BOOK.1.2.23.4.42.1\", \"ids\": 6, \"public_queries\": 7, \"renewed_bytes\": 2110, \"selected\": 5, \"tail_bytes\": 7762, \"tree\": \"METHOD-LIKE-DSL-MIGRATION\"}, {\"epoch\": \"TYPE-REFERENCE-BOOK.1.2.23.4.42.2\", \"ids\": 4, \"public_queries\": 5, \"renewed_bytes\": 1372, \"selected\": 3, \"tail_bytes\": 4620, \"tree\": \"MDBOOK-FORMAT-CORRECTNESS\"}, {\"epoch\": \"TYPE-REFERENCE-BOOK.1.2.23.4.42.3\", \"ids\": 6, \"public_queries\": 7, \"renewed_bytes\": 1454, \"selected\": 3, \"tail_bytes\": 6691, \"tree\": \"MEMORY-ARCHITECTURE-DOC\"}, {\"epoch\": \"TYPE-REFERENCE-BOOK.1.2.23.4.42.4\", \"ids\": 4, \"public_queries\": 5, \"renewed_bytes\": 1408, \"selected\": 3, \"tail_bytes\": 6212, \"tree\": \"PHASE1-PARSER-CORE-ISOLATION\"}, {\"epoch\": \"TYPE-REFERENCE-BOOK.1.2.23.4.42.5\", \"ids\": 7, \"public_queries\": 8, \"renewed_bytes\": 1973, \"selected\": 6, \"tail_bytes\": 2915, \"tree\": \"CONSUMER-REPORT-DELIVERY\"}, {\"epoch\": \"TYPE-REFERENCE-BOOK.1.2.23.4.42.6\", \"ids\": 6, \"public_queries\": 7, \"renewed_bytes\": 1332, \"selected\": 5, \"tail_bytes\": 12929, \"tree\": \"PLUGIN-ACTION-MIGRATION\"}]}"
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "Lost source identity, altered selection/prefix/tail/ID/Goal/pointer/unselected body could pass the data recovery.",
+        "oracle": "Independent complete line-state definition/field recovery versus retained Git sources, actual data after-images and all native public queries.",
+        "red_control": "Eight reason-sensitive corruptions reject for each of six sources (48 actual assertions); original ledger-name reader failure is separately retained and corrected without changing evidence."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Scoped actual project producers/source bodies/modes, per-operation catalogue/declared-target/cohort snapshots and native/public-query channels are retained. They do not establish before-use custody of the whole docs/tasks/*.md wildcard namespace. Complete external/native/transitive/cache/toolchain/OS/inherited-environment/per-read/physical/outer-first-use/source-origin closure remains4.2/SESSION5. Original reader failure remains; qualified source is distinct. Selected preceding normal/monitor metadata is copied after use."
+      }
+    },
+    {
+      "name": "post-finite-path-plan-outgoing-estimate",
+      "statement": "Actual committedb22c39a0 estimates18445356 non-thin bytes/seven ahead against cached published3e04, excluding42.",
+      "scope": "Committed HEAD against cached origin/main only; all uncommitted changes excluded. No network remote refresh or negotiated wire/server/future-size promise. Source/policy/config/ref/command and logical-object metadata retained before pack use; native/physical Git/cache/compressor/toolchain/OS closure remains4.2/SESSION5. Raw diagnostic pack remains ignored on this volume. Preparation100MB is advisory, not a bound on future work or CI receipt growth.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/publication-size-monitor-2026-11-12/measure.py",
+        "granularity": "Dated committed/cached-origin range and actual producer/ref/config/command/logical-object metadata; future invocation measures another epoch.",
+        "result": "{\"ahead\": 7, \"cached_origin_main\": \"3e04f0830abb0338542027d7bf2d2634c34596e7\", \"decimal_gb\": 0.018445356, \"early_push_trigger_bytes\": 1500000000, \"estimated_non_thin_pack_bytes\": 18445356, \"evidence\": \".linkedspec-data/push-monitor/20261117T222748.790241Z\", \"gib\": 0.017178576439619064, \"head\": \"b22c39a0620024b49561a883de44048bf8afc310\", \"largest_outgoing_blob_bytes\": 7313022, \"largest_outgoing_blob_oid\": \"866cfdae394eff6c75c5cc5f4e1982b08b8c2eb0\", \"limits\": \"Committed HEAD against cached origin/main only; all uncommitted changes excluded. No network remote refresh or negotiated wire/server/future-size promise. Source/policy/config/ref/command and logical-object metadata retained before pack use; native/physical Git/cache/compressor/toolchain/OS closure remains4.2/SESSION5. Raw diagnostic pack remains ignored on this volume. Preparation100MB is advisory, not a bound on future work or CI receipt growth.\", \"object_format\": \"sha1\", \"object_rows\": 927, \"pack_footer\": \"37e4e40093c4a7c9fd3defcb427e5ecb89dfcd03\", \"pack_sha256\": \"60fc15c2b07989f40bc4187b12d75b6899a05bca9a060201a255602251978017\", \"packed_objects\": 927, \"preparation_due\": false, \"preparation_threshold_bytes\": 1400000000, \"remaining_to_trigger_bytes\": 1481554644, \"trigger_reached\": false, \"unique_object_ids\": 927}"
+      },
+      "falsify": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.30",
+        "reason": "Stream/stat/footer/empty-range metadata retained; independent actual-file falsification remains30. Raw diagnostic pack stays ignored on this repository volume."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Scoped actual project producers/source bodies/modes, per-operation catalogue/declared-target/cohort snapshots and native/public-query channels are retained. They do not establish before-use custody of the whole docs/tasks/*.md wildcard namespace. Complete external/native/transitive/cache/toolchain/OS/inherited-environment/per-read/physical/outer-first-use/source-origin closure remains4.2/SESSION5. Original reader failure remains; qualified source is distinct. Selected preceding normal/monitor metadata is copied after use."
+      }
+    },
+    {
+      "name": "native-channel-lossless-representation",
+      "statement": "The original publication traceback is retained byte-for-byte as gzip with relative metadata. The unchanged portability gate rejects the indexed raw channel and accepts the repaired indexed candidate; data-epoch observations are unchanged.",
+      "scope": "One exact historical native stderr channel and the real focused gate observations, plus independent logical identity controls. No physical reclamation, all-input custody or complete normal-hook/canonical admission is asserted.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/task-capacity-six-2026-11-17/review_landing.py",
+        "granularity": "Independent original archive body/mode versus decompressed native channel and declared byte/SHA256 identity; original RED1/repaired GREEN0 and unchanged checker source.",
+        "result": "{\"bytes\": 247, \"limits\": \"Lossless historical channel representation only; full native/physical/namespace custody remains4.2/SESSION5. No gate exception or path substitution.\", \"native_path_gate\": \"original RED1/repaired GREEN0\", \"rejected_controls\": [\"native channel bytes\", \"native channel identity\"], \"result\": \"PASS\", \"sha256\": \"2444d79b8a1c49d1560c9eac2947425f760ff057d3a2e4bf1d37e0324bd6dfe0\"}"
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "Changed native bytes or a refreshed identity could pass, or a policy exception could hide the original path failure.",
+        "oracle": "Original before-use archive body compared directly with the current decompressed channel, independently of the conversion producer; unchanged real portability checker.",
+        "red_control": "Original indexed raw channel genuinely fails the existing gate. Wrong recovered body and wrong declared hash independently reject; the repaired indexed candidate exits0 with no checker change."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Actual original channel/producer/checker/first failed hook/old claim inputs are retained before the representation repair, with the original full-index candidate patch and actual RED/GREEN channels. The independent landing reader is separately frozen before use. Full wildcard/native/transitive/OS/cache/physical/per-read/outer-first-use/source-origin custody remains4.2/SESSION5; this logical bridge does not close it."
+      }
+    }
+  ]
+}

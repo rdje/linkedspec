@@ -1,0 +1,1237 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Documentation Workflow - The LinkedSpec Book</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Public-facing, living documentation for LinkedSpec.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../css/chrome-d279d366.css">
+        <link rel="stylesheet" href="../css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-7417033d.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc-d1ceee2b.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The LinkedSpec Book</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/richarddje/linkedspec" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="documentation-workflow"><a class="header" href="#documentation-workflow">Documentation Workflow</a></h1>
+<p>LinkedSpec needs both public documentation and internal continuity documentation.</p>
+<p>Those two documentation families are intentionally separate.</p>
+<p>The repository landing page is a third, deliberately smaller surface. Root <code>README.md</code> is for stable purpose,
+one first-use path, top-level architecture, canonical navigation, contribution/support entry points, and accurate
+notices. It is not another public manual, roadmap, status ledger, file inventory, or gate catalog. Route detail to
+the book or continuity owner first, then link from README only when that destination is part of stable navigation.</p>
+<p>ADR <code>0063</code> and <code>README_POLICY.md</code> govern that boundary. The adopted budget is at most 128 lines and 6,144 bytes,
+derived from a reviewed 105-line / 5,072-byte lossless prototype. The registered <code>README-STABILITY</code> doctrine
+enforces both limits; raising either requires a new accepted, indexed decision record rather than an ordinary
+feature edit. Policy/checker admission was implemented by <code>README-STABILITY-POLICY.1</code>, recomposed unchanged and
+closed by <code>.2</code>, and is checked with:</p>
+<pre><code class="language-bash">bash scripts/check_readme_stability.sh
+</code></pre>
+<p>Routing-pressure revision <code>.4.0</code> audited the next boundary before changing that checker. Implementation <code>.4.1</code>
+introduced <code>doctrine/readme_stability/routes.jsonl</code> and an unconditional core-Perl resulting-tree check. The current routing checker also invokes project-managed Python standard-library scope admission under ADR <code>0139</code>. It classifies
+reader navigation separately from author-overflow destinations, follows routes transitively, assigns
+lifecycle-specific controls, and records legacy high-water marks as debt rather than healthy targets. Every focused run now
+proves 62 exact routes over 20 surfaces and all 40 mutation classes before the README doctrine can pass.</p>
+<p>The audit also found and traced a stale root <code>test_input/</code> layout entry introduced during the original README
+trim. LinkedSpec’s current fixture roots are <code>t/</code> and <code>tests/</code>; <code>.4.1</code> removes the false route and checks every local
+target for existence and symlinks. Four already-large neighboring families—live status, task evidence, changes, and engineering
+notes—have a separate <code>LIVE-DOCUMENT-PRESSURE-CONTAINMENT</code> owner so the README revision does not silently bless
+their present size or mix semantic migration into doctrine admission.</p>
+<p>The implementation’s definitive local gate passes all seven doctrines, repository containment and moved-root
+proof, primary CLI 66/66 in both option environments, and Phase 0 1,031/1,031 in 694 seconds. This closes
+implementation signoff without changing parser, runtime, backend, fixture, MCP, or CLI behavior.</p>
+<p>Closeout <code>.4.2</code> then byte-compares the seven admitted policy/README/registry/checker/doctrine/gate owners with
+commit <code>5c570719</code> and reruns the full proof without a replacement implementation. The independent gate passes
+primary CLI 66/66 twice and Phase 0 1,031/1,031 in 673 seconds, closing routing-pressure revision <code>.4</code> unchanged.
+<code>LIVE-DOCUMENT-PRESSURE-CONTAINMENT.0-.4</code> then preserve exact live/change/note history, partition future task
+evidence by stable ID, install bounded current views and complete-record rollover, and independently recompose
+the four current routes unchanged. That documentation-sustainability program is composition-closed. Historical admission counts and lifetime limits in the dated examples below remain provenance, not current growth allowances.</p>
+<p>Accepted ADR <code>0139</code> adopts exact query archives for the two author histories and task-owned maintained scope for decisions, Knowledge cards and public references. It retains all canonical browsing paths and original per-file/hot-root/segment limits. Catalog pages and source-bound closed narratives preserve exact retrieval; current task collection ceilings stay unchanged. TYPE now joins FUTURE and STARTUP as a partitioned tree. Update a changed maintained reference’s ledger before staging with <code>bash tools/run_python_project_data.sh tools/update_reference_scope.py --owner &lt;leaf-id&gt;</code>; the routing doctrine rejects stale, unknown, symbolic or unowned members. The integrated restoration requires normal hooks and an exact staged canonical receipt; no temporary waiver or cap refresh is used.</p>
+<p>The public book explains LinkedSpec to the outside world. The continuity docs help the project survive crashes, handoffs, and long refactoring sessions.</p>
+<h2 id="accepted-decision-authority"><a class="header" href="#accepted-decision-authority">Accepted decision authority</a></h2>
+<p>An authority record must contain exactly one canonical <code>- Status:</code> field whose first state word is <code>accepted</code>.
+Both of these forms are accepted:</p>
+<pre><code class="language-text">- Status: accepted
+- Status: accepted; qualified engineering decision
+</code></pre>
+<p>These are alternatives, not two fields to put in one record. A proposed or missing status, two Status fields
+(even two accepted fields), and a word such as <code>acceptedish</code> reject admission. The same rule governs new routed
+limit or lifecycle changes, new README-cap increases, and the initial ADR <code>0063</code> authority paths. Accepted status
+does not replace the indexed filename, newly added staged record where required, or exact previous/new markers.
+For example, a proposed record with otherwise correct old/new cap values still fails the README doctrine.
+The wrapper’s recurring tests exercise both actual cap-authority helpers; the routing oracle exercises all three
+actual routing-authority branches. Pressure, generated-owner freshness, and staged/worktree agreement remain
+separate checks.</p>
+<p>A new archive slot admits only one measured rollover.
+Keep root, per-file and aggregate limits unchanged unless their own accepted authority changes.
+Add decision-index rows inside the existing table, before its authoring instructions.
+When repairing placement, retain accepted row text and decision files exactly.</p>
+<p>A complete record can trigger rollover through line count even when bytes remain
+below the byte boundary. For example, adding four lines to a root with460 lines
+crosses the mandatory461-line boundary. Retain the actual <code>--check</code> failure before
+running <code>--apply</code>; inspect the clean-Git suffix, source blob, line range and digest.
+If the collection has no archive slot, own a separate finite admission before
+continuing feature work. Its exact manifest growth and sole decision/index overhead
+need accepted authority; an earlier finite allowance supplies no future reserve.</p>
+<p>Rollover generation and capacity admission are separate steps. After the roller
+creates an exact archive, the existing routing gate can reject the additional
+member and manifest growth. Retain that rejection before adding the finite
+accepted decision and exact limits; then stage the whole proposal and run
+canonical CI. A successful generation alone grants no capacity.</p>
+<h3 id="finite-continuity-example"><a class="header" href="#finite-continuity-example">Finite continuity example</a></h3>
+<p>ADR0136 combines one measured change-history member with one finite engineering-note
+envelope. The roller preserves a complete 257-line suffix from the accepted source;
+the unchanged checker rejects the added member, manifest growth and exhausted note
+aggregate before any allowance changes.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Surface</th><th>Previous allowance</th><th>Finite allowance</th></tr>
+</thead>
+<tbody>
+<tr><td>Change-history files</td><td>50</td><td>51</td></tr>
+<tr><td>Change-history manifest lines</td><td>49</td><td>50</td></tr>
+<tr><td>Change-history manifest bytes</td><td>27983</td><td>28559</td></tr>
+<tr><td>Engineering-note aggregate lines</td><td>29512</td><td>30024</td></tr>
+<tr><td>Decision files</td><td>136</td><td>137</td></tr>
+<tr><td>Decision aggregate lines</td><td>13285</td><td>13326</td></tr>
+</tbody>
+</table>
+</div>
+<p>The 512-line note envelope covers the declared maintenance, due artifact review,
+fixture admission, pipeline and metadata continuation, including bounded child splits.
+The sole decision adds 40 physical lines and one index row. Root, byte, per-file and
+engineering membership/manifest limits stay fixed; this grants no future archive slot.</p>
+<p>Check the control instrument’s actual population independently. In this example,
+the first instrument’s arithmetic checks passed while it read the wrong history
+manifest. A separate census rejected both affected populations. The exact two-line
+correction then passed the real census, inclusive boundary observations and authority
+denials. Preserve that rejected source and output alongside the corrected producer.</p>
+<h3 id="dated-retention-and-reported-output-example"><a class="header" href="#dated-retention-and-reported-output-example">Dated retention and reported-output example</a></h3>
+<p>The current dated review retained 16443 parent artifact rows and 483 Rust incremental rows, with zero removals. Independent live
+census and per-file metadata checks ran before publication. Keep the dated snapshot,
+complete command channels and reusable caches; a retention review supplies no
+content-ownership, disposability or liveness permission.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Public compiler summary</th><th>Occurrences in captured log</th><th>Reported count per summary</th></tr>
+</thead>
+<tbody>
+<tr><td>pgen</td><td>12</td><td>7093</td></tr>
+<tr><td>rgx-core</td><td>12</td><td>26</td></tr>
+</tbody>
+</table>
+</div>
+<p>Each row records compiler reports from the warranted canonical run. Distinct
+diagnostics, defects, comparable configurations and internal causes remain unassessed.
+The earlier dated 1870/26 account stays preserved. The upstream-owned warning census
+and reporting tasks remain open; this observation introduces no new dependency build,
+implementation inspection, pin change or warning suppression.</p>
+<h3 id="explicit-fixture-selection"><a class="header" href="#explicit-fixture-selection">Explicit fixture selection</a></h3>
+<p>The canonical runner selects an explicit supplied population. Adding a file alone
+does not add its test execution. The retained original direct-command inventory is:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Population</th><th>Paths</th><th>Original presence</th><th>Original syntax</th><th>Original direct prove</th></tr>
+</thead>
+<tbody>
+<tr><td>Supplied suites</td><td>91</td><td>4</td><td>5</td><td>5</td></tr>
+<tr><td>Supplied test helpers</td><td>46</td><td>1</td><td>1</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+<p>These counts describe literal tracked-file, syntax and prove commands; indirect
+coverage was not inventoried. The admitted block lists all 91 suites and 46 test
+helpers, checks each of the 137 paths through Git presence and Perl syntax, then
+runs all 91 suites. One suite is a historical checkpoint fixture. All 363 supplied
+input bytes and modes stay unchanged. The .7 canonical admission at <code>64b66167c</code> passes 30,394 assertions; the later focused pipeline extension is described below.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Actual selected-block experiment</th><th>Syntax paths</th><th>Suites</th><th>Shell exit</th><th>Population oracle</th></tr>
+</thead>
+<tbody>
+<tr><td>Complete block</td><td>137</td><td>91</td><td>0</td><td>PASS</td></tr>
+<tr><td>Suite omitted</td><td>136</td><td>90</td><td>0</td><td>RED</td></tr>
+<tr><td>Helper omitted</td><td>136</td><td>91</td><td>0</td><td>RED</td></tr>
+<tr><td>Suite duplicated</td><td>138</td><td>91</td><td>0</td><td>RED</td></tr>
+<tr><td>Execution disabled</td><td>137</td><td>—</td><td>0</td><td>RED</td></tr>
+</tbody>
+</table>
+</div>
+<p>Each row retains the actual Bash script and full command channels. A successful
+shell exit alone permits missing or extra work; independent ordered syntax and
+test-path populations plus the harness summary distinguish it. The recurring
+historical auditor removes only the exact 150-line insertion before its older
+inverses and still requires every original runner byte. Its per-path mutations
+operate within that block, because six names also occur in older commands.</p>
+<p>The current source preparation retains 952 candidate consumer files and 221 classifier proposals; 131 proposed Perl paths have no direct unconditional selector. Actual Bash argument extraction uses stubs, with five missing/duplicate/disabled-command controls and five independent evidence controls. These are preparation results. Target ownership, actual loaders, automatic backend discovery, SDK tests and canonical inclusion still need their own proof.</p>
+<p>A bounded Dart loader review covers six named consumers: ten fixture inputs, six grammar dependencies, one support import and one optional capture readback. The <code>with</code> fixture expands its extension to separate spec and JSON inputs. Four normals read grammar explicitly; constructor/<code>with</code> rely on the cached default parser, which searches upward from the current directory before the script directory. The callable-transform capture writes serialized input before reading it back when its capture environment variable is set. Source interpretation and the earlier fixture ledger agree, with eight omission/role/path controls. These facts describe source routes; actual runtime lookup, cache state, package resolution, complete loader coverage and canonical execution remain separately verified work.</p>
+<p>Source discovery also distinguishes a Perl test selected directly by <code>prove</code> from a test included inside another selected suite. For example, the callable suite loads the pipeline-value contract in a subtest; its <code>done_testing() unless caller</code> supports that include route. The bounded role review retains feature, compatibility and maintenance candidates separately. The default-literal contract has no direct or named-callable selection in that review and is owned for registration repair. Source routes and retained omission controls do not establish executed tests, complete dynamic loader coverage or canonical admission.</p>
+<p>Native source routes also require distinct evidence. A Rust package test command and a Dart package test command can select files by documented conventions; Julia package tests enter <code>test/runtests.jl</code> and its named includes; Lua local tests use explicit operands or named <code>dofile</code> calls. A convention-compatible filename alone establishes no execution. Inert shell recorders can verify optional flag selection, including missing, duplicated and disabled commands, while leaving SDK discovery and test results unclaimed. Remaining transitive routes and direct artifact loaders must be resolved before freezing canonical registration input.</p>
+<p>Lua direct input review separates immutable fixtures from generated capture outputs. A suite may iterate literal fixture paths, obtain a cached module-relative function grammar, or explicitly supply that grammar. A <code>dofile</code> returning observation functions is a support input. Optional capture helpers may write parsed JSON or emitted source before reading those bytes back; those paths are outputs with readback dependencies. Retain the source expressions and conditions, then compare earlier input ledgers without assigning new execution or canonical-selection credit.</p>
+<p>Dart guard normals can read cases, domain profiles and an explicitly supplied grammar from a declared package cwd. Optional one-shot captures have a different role: they require an allowed phase and an absent target, write parsed JSON, then read and check it before target compilation and restoration. Parsing precedes that write. Preserve those conditions and the original source epoch when qualifying the loader graph; matching historical file identities does not renew an earlier execution or custody claim.</p>
+<p>A constructed fixture path needs its caller vocabulary as well as its read expression. For example, a <code>fixture(extension)</code> helper called with <code>spec</code> and <code>json</code> reads two files; a stem helper or literal loop may expand one read site into several targets. Keep inline observations and AST/domain snapshots in their actual roles. Registering a suite that skips named runtime cases or preserves a backend-specific expected value does not close those independently owned qualifications. An older broad root snapshot can corroborate file identities without proving that every captured test ran.</p>
+<p>Lua <code>assert(loadfile(path))</code> compiles a chunk and returns it; calling that chunk requires a separate invocation. A syntax check of the shared runner therefore supplies no test-selection evidence. Keep an input-root-prefixed fixture or syntax path separate from <code>require("linkedspec")</code>, whose actual package/cache resolution needs its own origin proof. Likewise, distinguish write-only captures from bytes that are read back and then supplied to restoration or emitted-code loading, and record which earlier SDK operations already happened. An optional environment condition may accept an empty string in Lua; preserve the actual branch condition.</p>
+<p>A Julia generated parser included with <code>Base.include_string(Module(...), emitted)</code> gets a new module in the same process. Keep that role separate from file reads and fresh-process execution. Also distinguish restoring parsed JSON into an AST from compiling that restored AST: an optional write after AST restoration can still precede the restored compilation. Capture timing must name the exact operation. For evidence controls, verify which semantic row was removed; deleting the first row can reject a ledger while testing a different qualification from the label.</p>
+<p>Rust <code>include_str!</code> supplies compile-time source dependencies; verifying the current file is separate from proving bytes embedded in an older binary. An optional readback can check equality without replacing the object passed to compilation. Follow the actual next argument: restoring from <code>retained</code> and calling a plan with <code>serialized</code> have distinct provenance even when their values agree. Keep observation-only exports and emitted source strings in their actual roles. Historical packet selection must use that producer’s documented schema, such as an exact archive locator.</p>
+<p>A generated-source classifier has both a parent program and programs assembled as strings. The Rust full-manifest source has three parent tests; its two child-test templates are written into generated modules. Its manifest names105 cases, each with <code>input.spec</code>, <code>input.txt</code> and <code>expected.json</code>: these315 paths are potential preparation inputs. Only successfully prepared cases reach generated module writing. Extra manifest provenance metadata is not another file dependency.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Rust parent route</th><th>Source inputs and generated artifacts</th><th>Child-process check</th></tr>
+</thead>
+<tbody>
+<tr><td>Full manifest</td><td>Runtime manifest/corpus, embedded function grammar, generated crate/modules/index</td><td>Compile status required; run markers counted while run status is diagnostic. Known repair: <code>SESSION-STARTUP-READING.77</code>.</td></tr>
+<tr><td>Focused emitted Count</td><td>Two embedded fixtures containing16+1 rows, generated crate/modules/index</td><td>Separate <code>cargo test --lib</code> requires successful exit.</td></tr>
+<tr><td>Native Count trace</td><td>Two named rows from the16-row fixture; Engine writes then reads trace files</td><td>No Cargo launch in this parent.</td></tr>
+</tbody>
+</table>
+</div>
+<p>The source-level Cargo helper requests offline/quiet execution, a generated-project cwd and its own target directory. Actual Cargo identity, dependency resolution, effective temporary root, embedded bytes and successful test execution require separate runtime evidence. A current source/fixture identity match with an older ledger supplies none of those execution results.</p>
+<p>Named test selection needs more than a file census. For Lua, <code>assert(loadfile(path))</code> returns a compiled chunk; the caller must invoke that chunk to run its body. Keep the syntax loop separate from explicit test operands and the shared runner’s <code>dofile</code> calls. The current isolated primary and secondary command blocks each select44 operands, while the shared source contains83 literal <code>dofile</code> calls. Inert Bash recording can expose a missing or duplicated runner even when the shell exits0; it establishes operand selection, not successful Lua execution or host availability. A literal-reference census also leaves computed names and callers outside its declared source roots unresolved.</p>
+<p>Freeze each evidence instrument before using it. Adding readonly recovery support creates a new instrument epoch. If a probe already imported a changed reader, retain the actual body and compare the helpers it called with the frozen original. Later recovery can qualify the saved observations while honestly retaining the missing before-use capture; it cannot recreate that earlier custody event.</p>
+<p>Perl source inventory also needs token context. The same text <code>open</code> can appear in a builtin-like word, a method name, a hash key, a declaration or an expected-code string. A static PPI census round-trips145 retained sources and freezes overlapping follow-up groups:122 files with IO/readline candidates,143 with eval/process candidates,84 with named helper candidates,127 with non-Word/heredoc contexts and three with non-block <code>do</code> sites. These counts describe source candidates, not reached operations or resolved input files. The vocabulary is bounded; retain the full145-source population when resolving custom helper and library loaders.</p>
+<p>Preserve heredocs through document serialization: token or statement <code>content</code> alone omits their payload. Quoted and interpolated payloads can also carry later execution and need separate analysis. Controlled examples can distinguish static inspection from compiling a <code>BEGIN</code> block without running the LinkedSpec tests. Resolve each candidate’s exact caller, target, mode and phase before treating it as a fixture dependency or a selected suite.</p>
+<p>Named Perl includes need caller roles as well as paths. The fourteen inspected <code>do</code> sites name twelve suite files and two package probe libraries. Each suite imports <code>Test::More</code> and ends with <code>done_testing() unless caller;</code>: including it suppresses its final plan while leaving assertions in the source. The AST and callable parents wrap their suite includes in subtests. The two libraries guard standalone <code>observe</code> output with <code>unless (caller)</code> and expose observation functions to the parent. One declares a cold Perl subprocess; retain that child separately as context. Source-derived paths, guards and selection multiplicity establish neither actual execution nor native input custody.</p>
+<p>Literal file opens need mode and token context. In the inspected Perl population, a deliberately bounded grammar accepts34 of191 <code>open</code> Word sites:32 literal input reads and two declared output writes. All157 unmatched sites remain in the follow-up inventory. For example, <code>open my $fh, '&lt;:raw', 'tests/fixtures/example.json' or die $!;</code> declares an input, while a <code>'&gt;'</code> mode declares output. A scalar reference such as <code>\$buffer</code> names an in-memory capture; a variable or concatenated path needs separate binding analysis. Quoted expected code, method names and heredoc payloads do not automatically qualify as literal opens. Retaining source-declared paths proves neither actual reachability nor complete file origins.</p>
+<p>Variable-bound paths need a narrower source claim. Across159 retained original and named-support files, a bounded adjacent lexical-initializer grammar qualifies one read among192 open sites. It requires a simple quoted ASCII path, matching source symbol and the same PPI parent, while preserving191 unmatched sites for other analyses. The read supplies a historical JSON comparison baseline; a stored successful result is not a new execution verdict. PPI quote strings strip delimiters and do not generally evaluate Perl escapes or interpolation. Controlled source changes can test adjacency without running the application.</p>
+<p>IO syntax also needs operand roles. A subsequent159-source inventory retains322 sites, including the same34 direct literal sites,35 scalar-output declarations and one process-pipe declaration. It leaves122 variable or constructed file operands and130 non-open sites explicit:121 readline forms plus nine glob, directory, pipe or sysread Words. Scalar-backed output captures supply no input file; a handle read needs its handle origin resolved before it can identify an input. A source-shape role alone establishes neither the selected callee nor runtime reachability. Controlled scalar-reference removal distinguishes a capture declaration from a variable file operand without running the application.</p>
+<p>A nonadjacent declaration pass retains the same159 sources and322 IO sites. It examines3218 quoted variable statements, including188 restricted single-my literal declarations, and adds no binding beyond the adjacent baseline. The122 unresolved file operands stay explicit. A quoted path used as an <code>INC</code> lookup key is part of a dynamic expression, rather than a fixed initializer. Raw symbol cooccurrence across scopes is not binding evidence.</p>
+<p>For this bounded source shape, an unrelated literal declaration can separate a path declaration from an open:</p>
+<pre><code class="language-perl">my $path = 'tests/input.json';
+my $marker = 'unchanged';
+open my $fh, '&lt;:raw', $path or die $!;
+</code></pre>
+<p>Replacing the middle statement with <code>$path = 'tests/changed.json';</code> excludes that source binding. Opaque intervening calls, outer-scope lookup and shadowing also need explicit treatment. These examples test source classification without opening a file; complete Perl scope, alias, callee and phase semantics remain separate verification work.</p>
+<p>Resolve an unresolved input cohort in bounded stages: fixed variable declarations, helper formal/caller bindings, then library, process and handle origins. Each stage preserves the complete source population and its unresolved sites; a successful lexical stage does not close independent semantic or native-input verification.</p>
+<p>Finite path qualification proceeds in separate source passes. First retain each direct open’s literal or root/File::Spec construction, conditions and target bytes and mode. Then relate constructed helper operands and finite caller candidates to the qualified formal slots, preserving missing or list-expanded arguments. Reconcile every original source and IO site, including output, generated and unresolved roles. A finite source candidate does not establish an evaluated path, resolved callee or reached read.</p>
+<p>For a file-read helper, qualify the definition, formal argument slot and open operand before resolving caller targets. A separate pass binds direct caller arguments and finite literal or root/File::Spec constructions to retained target bodies. Anonymous or aliased calls, namespace lookup, generated paths and output readbacks remain explicit until their own source and phase evidence exists. A declaration or caller argument alone does not prove a read happened.</p>
+<p>The bounded read-helper source pass retains all159 files and322 IO sites. Its128 file-read source routes include83 named read-helper definitions:81 adjacent formal/open relations, one direct <code>$_[0]</code> operand and one constructed operand retained for path resolution. The other45 read sites have no named-helper context. The observed tails are <code>bytes</code>, <code>load_json</code>, <code>packet</code>, <code>read_file</code>, <code>read_fixture</code>, <code>read_json</code> and <code>slurp</code>. They delimit this source vocabulary; unknown library and generated loaders remain separate.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Matching source words</th><th>Disposition</th></tr>
+</thead>
+<tbody>
+<tr><td>83 declarations and14 hash keys</td><td>Retained as source words, without call credit</td></tr>
+<tr><td>243 same-source named call forms</td><td>Retained with formal slots and comma-separated source groups</td></tr>
+<tr><td>Two words without a bounded formal relation</td><td>Constructed helper operand remains for the next path stage</td></tr>
+</tbody>
+</table>
+</div>
+<p>Of the243 caller relations,172 have a syntactically scalar prefix;71 remain unqualified for missing arguments or possible list expansion. For example, <code>read_file($path)</code> preserves a scalar source group, while <code>read_file(@paths)</code> requires expansion evidence. <code>read_file(File::Spec-&gt;catfile($root, 'tests', 'input.json'))</code> retains a constructed group for later target resolution. These source forms establish neither evaluated argument values/counts nor actual callee dispatch or reached IO. An actual formal-slot swap can reject a source oracle while the lexer still exits0.</p>
+<p>Validate instrument payloads as well as exit status. A location helper named <code>pos</code> selected Perl’s regex-position operation and returned null; an independent source-location oracle and opcode trace exposed it. Renaming that helper restored the expected locations. Preserve the original result and new instrument epoch rather than replacing old hashes.</p>
+<p>A PPI Sub-family query also returns scheduled blocks. In PPI1.270, two retained <code>BEGIN</code> entries and a controlled example are <code>PPI::Statement::Scheduled</code> objects satisfying the Sub predicate. Keep those unnamed phase entries separate from named helper declarations. The controlled <code>BEGIN</code> body remains inert during inspection. Full source slices preserve heredoc payloads even when token content does not; a payload spelling a helper call is not automatically a source Word call.</p>
+<p>A dated retention review can also reuse a clean Git input without copying its full packet. Compare the actual index stream with the exact mode/object/path inverse of the retained base tree before interpreting it, and preserve byte identity plus an altered-input RED control. This proves logical input recovery; it does not establish physical index, native-tool or filesystem custody, and a metadata census grants no deletion authority.</p>
+<p>Historical recovery readers should bind task status, frontier and resume-pointer checks to the accepted input epoch. Later pointer movement can invalidate an old live boundary without invalidating the earlier plan. Make that current-boundary check explicit and keep it separate from default historical recovery.</p>
+<p>A closed-tree epoch can renew current text capacity while preserving its full source. One Perl AST migration tree keeps all28 IDs and CORE fields, five complete unselected bodies and its52263-byte frontier/tail;23 closed commentary pointers reduce current text from88302 to75228 bytes. Whole-source and every ID query recover original bytes. That13074-byte reduction is text capacity under existing limits, with original SDK observations still historical.</p>
+<p>Several independently qualified sources can use separate data epochs under one capacity task. The six-source renewal keeps 33 IDs and every CORE field, complete unselected bodies, prefixes and full frontiers. Twenty-five commentary pointers free 9,649 current-text bytes; all 39 original-source/node queries and 48 preservation controls pass. Original audits, tests, retirement decisions and publication claims remain historical.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Historical source</th><th>Data epoch suffix</th><th>IDs kept</th><th>Pointers</th><th>Bytes freed</th></tr>
+</thead>
+<tbody>
+<tr><td><code>METHOD-LIKE-DSL-MIGRATION</code></td><td><code>.42.1</code></td><td>6</td><td>5</td><td>2110</td></tr>
+<tr><td><code>MDBOOK-FORMAT-CORRECTNESS</code></td><td><code>.42.2</code></td><td>4</td><td>3</td><td>1372</td></tr>
+<tr><td><code>MEMORY-ARCHITECTURE-DOC</code></td><td><code>.42.3</code></td><td>6</td><td>3</td><td>1454</td></tr>
+<tr><td><code>PHASE1-PARSER-CORE-ISOLATION</code></td><td><code>.42.4</code></td><td>4</td><td>3</td><td>1408</td></tr>
+<tr><td><code>CONSUMER-REPORT-DELIVERY</code></td><td><code>.42.5</code></td><td>7</td><td>6</td><td>1973</td></tr>
+<tr><td><code>PLUGIN-ACTION-MIGRATION</code></td><td><code>.42.6</code></td><td>6</td><td>5</td><td>1332</td></tr>
+</tbody>
+</table>
+</div>
+<p>For example, recover the complete method-migration source with <code>bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree METHOD-LIKE-DSL-MIGRATION --epoch TYPE-REFERENCE-BOOK.1.2.23.4.42.1 --all</code>. A data epoch preserves even contradictory old status fields; legacy reconciliation task 8 must audit their relevant Git/verification history separately. This does not reopen the retired plugin migration. The global pointer guard also scans the wider task namespace; complete before-use custody of that wildcard population remains native-input task 4.2, beyond these scoped data snapshots.</p>
+<p>Preserve actual native diagnostics as lossless compressed evidence with repository-relative filenames and byte identities. Observed machine paths remain historical payload data; relative metadata locates the artifact. The six-source landing retains its original traceback bytes and an independent recovery check while satisfying the unchanged portability gate. This logical representation proof leaves native-input custody under task 4.2.</p>
+<p>The qualified Phase6 documentation epoch keeps nine ordered IDs, every CORE field, one complete unselected body and the full 15,683-byte frontier and tail. Eight commentary pointers reduce the current text from 26,685 to 23,730 bytes, freeing 2,955 bytes under the existing limits. Ten public source and node queries recover the exact original bytes. Its May documentation audit and tests remain historical. Recover the complete source with <code>bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PHASE6-DOCUMENTATION --epoch TYPE-REFERENCE-BOOK.1.2.23.4.40 --all</code>.</p>
+<p>Inventory indented task definitions as well as column-zero IDs before extracting narrative. A pure MEDIUM projection drops the indented child definitions <code>MEDIUM-IMPACT.3.4.1</code> and <code>MEDIUM-IMPACT.3.4.4</code> while preserving their parent references; a flat control preserves the same declared IDs. That source remains unchanged and excluded. Guard/recovery repair and retained-epoch impact audit are owned by task 41. The current Phase6 source has only flat definitions and dated Verification commentary outside CORE. No finding here establishes that an earlier accepted epoch lost data; the impact audit remains open.</p>
+<p>The closed staged-parsing tree uses the same source-retaining interface:15 ordered IDs and all CORE fields, two full unselected bodies and the19108-byte frontier/tail remain current. Thirteen commentary pointers renew11972 text bytes. The whole-source query and every node query reproduce the original bytes. For this dated source, run <code>bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree STAGED-LINKED-PARSING --epoch TYPE-REFERENCE-BOOK.1.2.23.4.36 --all</code>. This changes task text capacity, with original runtime observations still historical.</p>
+<p>Closed-task commentary can use the existing explicit epoch interface while every current contract, unselected body and complete frontier stays in place. The helper-purge epoch retains its original source and every stable-ID query; it changes no helper behavior or old delivery date. Historical pressure recovery similarly reads the archived task view, while the original strict current-view reader remains dated. Neither form supplies fresh SDK or canonical-admission credit. For the complete helper-purge source, run <code>bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree NONCURRENT-HELPER-CODE-PURGE --epoch TYPE-REFERENCE-BOOK.1.2.23.4.34 --all</code>.</p>
+<p>Archive member names must be derived relative to the repository before adding source images. The planning capture used an absolute self-source name and retained the checkout prefix in that one archive member. A separate qualified archive restores the canonical namespace while retaining all226 member bodies/modes; native tar independently recovers every body/mode. The original capture stays historical, with no new original first-use or native-custody credit. Recovery: <code>bash tools/run_python_project_data.sh docs/checkpoints/canonical-discovery-inventory-2026-11-16/review_portable.py</code>.</p>
+<p>Accumulated feature regressions enter canonical CI in two steps: first freeze the current consumer/helper/fixture inventory and distinguish direct, automatic and optional backend selection; then repair the proven omissions with an exact historical CI inverse and current-source admission. Source inventory supplies no runtime or canonical-execution credit. The registration slice requires an exact staged receipt and actual required backend routes; declared-host and native-custody gaps retain their separate owners.</p>
+<p>Keep future tests task-owned and explicitly registered. Exact staged canonical
+CI and normal hooks govern admission. Pipeline scope and broader private/mapped
+execution retain their separate owners.</p>
+<p>Preserve any live evidence that binds the root or book before changing them.
+Keep its original hashes at the accepted Git revision, then separately verify the
+new rollover against that revision. A healthy render also checks recursive local
+includes: mdBook can report an include error while returning exit0.</p>
+<p>A historical review command requires its original logical inputs.
+Use the current Knowledge card’s readonly entrypoint when documents have changed;
+it should preserve and check the accepted publication separately. Updating a
+command must not refresh an earlier observation or silently change its boundary.</p>
+<p>Recurring CI can also check current runtime compatibility against unchanged
+semantic expectations, as the native and fresh factory probes do. Keep historical
+byte-preservation and source-calibration checks tied to their frozen epochs.
+Current compatibility must still reject changed values, kinds and effects;
+it does not require later feature implementations to reproduce old source bytes.</p>
+<p>The historical objective audit separately admits exact committed source images.
+Keep the original image table and earlier inverse checks; a successor record names
+the accepted commit, path and SHA-256 of later source while retaining its old
+predecessor oracle. A first-image record retains the exact historical predecessor,
+as for the Dart emitter test changed by Count73.3. Unknown historical members,
+noncommit revisions, symbolic file modes and unreviewed current bytes reject.
+Fixture calibration keeps its own boundary. Source identity admission does not
+advance the original runtime observations; feature tests own current behavior.</p>
+<h3 id="pipeline-scope-proof"><a class="header" href="#pipeline-scope-proof">Pipeline scope proof</a></h3>
+<p>The pipeline extension uses the already selected factory-capture suite, so the
+canonical selector remains 91 suites and 46 test helpers. Its focused proof keeps
+the earlier canonical admission’s original inputs/results at <code>64b66167c</code> and
+preserves the complete publication (603 inputs, 115,985 bytes) before changing shared files.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Current focused observation</th><th>Retained population</th></tr>
+</thead>
+<tbody>
+<tr><td>Native context, aliases, ordering, values and errors</td><td>96 original rows</td></tr>
+<tr><td>Callable, tied lookup and release behavior</td><td>9 rows in distinct original/load-context epochs</td></tr>
+<tr><td>Positive pipeline fixture</td><td>2,065 assertions</td></tr>
+<tr><td>Exact syntax-valid semantic source inverses</td><td>13, each with the same plan of 2,065 assertions</td></tr>
+<tr><td>Complete supplied runtime inputs</td><td>426 files with saved bytes and permissions</td></tr>
+<tr><td>All previously selected direct suites</td><td>91 suites, 32,235 assertions</td></tr>
+</tbody>
+</table>
+</div>
+<p>The source controls remove either scope, move it outside the original-source
+invocation, remove each actual callback boundary, duplicate an apply lookup,
+retain opaque callbacks, register supplied callbacks, move native non-CODE
+diagnostics or coerce body context. Same-source opaque publication, actual
+identities, independently authored Unicode argument intervals and complete
+native ledgers distinguish these faults. The public lowering facade selects an
+actual native callback with its source origin and matching invocation registries.</p>
+<p>Retain failed instruments too. The initial fixture require lacked a runtime root
+anchor; an initial assertion plan depended on observed captures. Separate native
+diagnostic epochs exposed the actual <code>prove</code> include conversion before imports,
+and a later oracle reader added its own line context until explicitly closed.
+Whole used sources, inputs, raw channels and exact repairs remain distinct.
+Portable comparison projects only the expected historical owned-module filename
+to the current verified module; actual errors and native lines remain exact.</p>
+<p>This is focused invocation/callback integration. Native output composition,
+mapping, the quoted-first replacement fix and complete private/parent admission
+keep their separate owners. No selector, public language or budget change follows.</p>
+<h3 id="pipeline-observation-transport"><a class="header" href="#pipeline-observation-transport">Pipeline observation transport</a></h3>
+<p>The native load-context record retains the actual include argument used by Perl.
+Its standard JSON transport escapes solidus characters without changing any
+decoded value. Exact original bytes, arguments and channels remain recoverable;
+the unchanged original readers verify a restored copy on repository storage.</p>
+<p>That restoration exposed an input declaration gap. The original draft declared
+625 bindings in 123,401 bytes, but its reader also inspected a fixed Git claim
+namespace. The current proof supplies all 161 missing claim inputs, including the
+actual prior-claim freeze, and retains the first failed replay. It gives no Git
+revision to the original uncommitted draft. Original runtime measurements keep
+their original sources and dates; the current factory suite also checks the
+decoded transport. Production code, the path gate and native observations stay
+unchanged by this representation repair.</p>
+<h3 id="checkpoint-artifact-parts"><a class="header" href="#checkpoint-artifact-parts">Checkpoint artifact parts</a></h3>
+<p>The original packed preservation has 127,191,037 bytes. GitHub’s
+<a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github">ordinary Git file limit</a>
+is 100 MiB, so this checkpoint stores four exact parts, each at most 32 MiB. A manifest
+retains aggregate identity, permissions, the complete original 669-input claim and
+the before source images needed to recover its supplied context.</p>
+<p>The unchanged original reader executes against bytes recovered from those parts;
+every supplied input and the whole claim retain their bytes and permissions.
+Current verification assembles a compatibility copy during the command and
+removes that known copy afterward. The tracked parts retain every durable byte.
+No native observation, gate or repository history is rewritten, and no oversized
+push is attempted. Corrupted, missing or reordered parts must be rejected.</p>
+<h3 id="historical-claim-populations"><a class="header" href="#historical-claim-populations">Historical claim populations</a></h3>
+<p>Current Knowledge cards keep their factual explanation and one current verification
+route. Repeated historical route headers belong in the owning checkpoint archive,
+with exact original bytes and a readonly replay route. This keeps the bounded live-card
+collection useful without discarding earlier evidence or raising its size limits.
+A first uncommitted candidate is recovered from its supplied bytes; it must never
+be assigned an invented accepted Git revision.</p>
+<p>A review of an accepted claim population must enumerate files from that same Git
+boundary. Listing today’s claim files and then reading each from an older commit
+fails as soon as an unrelated newer claim is added. Keep the historical population
+fixed; verify newer files separately. For example, adding a daily maintenance claim
+must leave an accepted callback review usable without substituting its old inputs.</p>
+<p>An accepted publication replay can also require published historical inputs beyond
+its immediate live bindings. Supply those inputs from their recorded revisions,
+verify their original hashes, and retain any incomplete replay and its failure.
+Keep complete diagnostic channels byte-exact and portable, including tracebacks.
+Encode raw diagnostic bytes when they contain checkout identity, and decode them
+for review. Changing that representation must retain the original publication
+and prove that altered diagnostic bytes are rejected.</p>
+<p>A corrected reader has its own executed source and identity. A historical report
+continues to identify the producer that originally captured it; changing the reader
+must never relabel or refresh that observation.</p>
+<p>The current verification entrypoint checks this explicit supplied fixture selection
+and preserves the complete 175-input retained-review publication and its actual successful
+baseline at <code>858eba97c</code>. That review retains the complete 550-input finite-capacity
+publication at <code>e953f69a9</code>. The complete 565-input mixed-default/package-object
+publication remains at <code>54bb5eb65</code>, retaining native observations, exact definition-owned
+selection, full-source faults, supplied consumers and the public Perl diagnostic contract.
+Administrative maintenance refreshes none of those observations.
+The complete initial546-input logical draft is preserved with every input byte/mode.
+Its actual original publisher replays from2020 supplied files; this is an uncommitted
+logical draft, not a historical Git revision or admission for object targets.
+The last committed predecessor is the complete525-input direct/rule publication at
+<code>ce9eaf32e</code>. The complete506-input optional-kind publication remains at <code>2b35b77ea</code>. The earlier output-helper publication at <code>dadce45ac8</code> retains its
+495-input compiler claim and separately scoped historical wrapper sample. The
+complete480-input switch publication remains at <code>4a8e92aef</code>, and the complete463-input
+if/while publication remains at <code>09000223f</code>,
+the earlier155-input artifact publication at <code>a60764c11</code>, and the finite
+engineering-history publication at <code>e2ec1e96b</code>. No historical observation is
+refreshed. The finite example above changes only its listed allowances; this dated
+fixture admission changes no budget or DSL semantics:</p>
+<pre><code class="language-bash">bash tools/run_python_project_data.sh docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.7/publish.py
+</code></pre>
+<p>Its default is readonly. The earlier fixed-population reader under <code>.3.2.1.10</code>
+requires its accepted <code>de02b83a1</code> logical inputs when rechecking that historical
+publication; it must not substitute later runtime or documentation bytes.
+Capture, preservation, supplied-replay and source-fault writers are one-shot
+evidence producers, not resume commands. Each accepted record retains its own
+scope, source identity and historical boundary.</p>
+<p>When a diagnostic input proves unstable, retain its first producer and actual
+observations. For example, the optional AST probe’s ordinary tied-hash iterator
+changed only clone FETCH order across unchanged-source runs. Its distinct sorted
+iterator input was observed twice before regression expectations or production
+edits. The reader checks complete native rows and byte-identical recurrence;
+it does not normalize or replace the original unordered observations.</p>
+<h3 id="knowledge-header-lists"><a class="header" href="#knowledge-header-lists">Knowledge header lists</a></h3>
+<p>Fact cards use a small documented YAML subset. A block list starts after a key
+whose value is empty; a scalar or inline list completes that key. For example:</p>
+<pre><code class="language-yaml">answers:
+  - where is capture authority checked
+tags: [parser, capture]
+reverify: printf ok
+</code></pre>
+<p>Adding an indented list item after that <code>reverify</code> scalar is malformed:</p>
+<pre><code class="language-yaml">reverify: printf ok
+  - another command
+</code></pre>
+<p>The Knowledge checker rejects the orphan item and names its line number. It also
+rejects a scalar <code>answers</code> field followed by detached questions, keeping that
+mistake visible to validation. Ordinary documents without a fact list remain
+outside the Knowledge Map.</p>
+<p>Run the gate and its public-interface regression fixture with:</p>
+<pre><code class="language-bash">bash knowledge-map/scripts/check_knowledge_map.sh
+bash tools/project_data_run.sh prove t/knowledge_map_header_lists.t
+</code></pre>
+<p>Canonical CI runs the fixture. Regenerating the derived index and validating its
+source headers serve separate purposes; both are required. The checker covers
+required fields, list association, unique IDs and map synchronization. The
+constrained format and its limits are documented in
+<code>knowledge-map/KNOWLEDGE_MAP_ARCHITECTURE.md</code>.</p>
+<h3 id="scoped-question-aliases"><a class="header" href="#scoped-question-aliases">Scoped question aliases</a></h3>
+<p>Precise question aliases lead to the existing canonical fact and its recorded
+evidence boundary. Search the problem words, then read that card before choosing
+a verification command. For example:</p>
+<pre><code class="language-bash">rg -n '128KiB|twenty assertion inverse' KNOWLEDGE_MAP.md
+</code></pre>
+<p>Adding aliases updates the derived question-total header while preserving the
+existing routes and fact entries. Historical commands use their declared Git
+capture or supplied logical artifact epoch. A frozen input bundle retains that
+named epoch; its replay and the current implementation’s verification have their
+own scope. The alias examples point to already recorded bounded proof.</p>
+<h3 id="evidence-and-verification-lists"><a class="header" href="#evidence-and-verification-lists">Evidence and verification lists</a></h3>
+<p>The map displays scalar and list values for <code>evidence</code> and <code>reverify</code>. Lists keep
+their authored order and repeated entries. For example:</p>
+<pre><code class="language-yaml">evidence: ["source, notes.md", tests/evidence.t]
+reverify:
+  - bash scripts/check_memory_architecture.sh
+  - bash knowledge-map/scripts/check_knowledge_map.sh
+</code></pre>
+<p>The fact entry shows each value in its own code span:</p>
+<pre><code class="language-markdown">- **evidence:** `source, notes.md` · `tests/evidence.t`
+- **reverify:** `bash scripts/check_memory_architecture.sh` · `bash knowledge-map/scripts/check_knowledge_map.sh`
+</code></pre>
+<p>Question rows link to the complete fact list with an <code>N entries</code> label. A scalar
+command keeps its existing inline presentation. Generation and validation display
+these commands without running or combining them; follow the context written in
+the fact when choosing a check. Code-span delimiters preserve backticks inside
+list values. Double-quoted evidence/reverify inline items can protect commas and
+escaped quotes; block lists keep complex commands readable. Questions containing
+commas continue to use the existing block-list form.</p>
+<h2 id="later-task-narrative-epochs"><a class="header" href="#later-task-narrative-epochs">Later task-narrative epochs</a></h2>
+<p>Closed task evidence can grow after an earlier archive snapshot. Keep every
+current ID, contract field and open task body visible, then name a new extraction
+epoch explicitly. Existing queries without an epoch keep their original source.</p>
+<p>For example, this reads the complete accepted historical body of one closed node:</p>
+<pre><code class="language-bash">bash tools/run_python_project_data.sh tools/read_task_narrative.py \
+  --tree PERL-PRIVATE-FACTORY-CAPTURE --epoch TYPE-REFERENCE-BOOK.1.2.20.2 \
+  --id PERL-PRIVATE-FACTORY-CAPTURE.1
+</code></pre>
+<p>Replace <code>--id ...</code> with <code>--all</code> to read that epoch’s whole source file. The current
+graph remains in <code>docs/tasks/PERL-PRIVATE-FACTORY-CAPTURE.md</code>; the query returns the
+explicit historical snapshot, including its original dates and statuses.</p>
+<p>The bounded immutable manifest under <code>docs/history/task-narrative-epochs/</code> names
+the accepted commit, source path, Git blob, SHA-256 and selected IDs. Git retains
+the complete body through that ancestor commit. A full-history clone supplies
+the source; the reader verifies its identity and ancestry before returning it.
+The task metadata gate rejects lost contracts, wrong or missing pointers,
+corrupted source identities and changed committed manifests. Open bodies stay
+complete. The one-shot migration requires its own task owner and explicit source
+commit. It checks repository/volume boundaries and retained ancestry before writing,
+rejects symlink and nonregular targets, and refuses repeated original migration
+before creating a candidate. Existing data extractions use their declared focused preservation checks and
+normal hooks. Reader, migrator or doctrine infrastructure changes require canonical
+acceptance under the commit workflow.</p>
+<p>The later Dart milestone epoch preserves all 68 IDs, 58 closed contracts and ten
+unchanged short bodies. Its entire current frontier and trailing sections remain
+unchanged at 54,718 bytes. The source shrinks from 171,451 to 106,515 bytes under
+unchanged limits. Read the
+original closed commentary with:</p>
+<pre><code class="language-bash">bash tools/run_python_project_data.sh tools/read_task_narrative.py \
+  --tree DART-BACKEND-PARITY --epoch TYPE-REFERENCE-BOOK.1.2.23.4.21 --all
+</code></pre>
+<p>All 69 public source and node queries match exact original bytes; an independent
+readonly recovery rejects ten deliberate preservation faults. Tools, registries,
+limits and runtime behavior are unchanged. Original SDK observations and milestone
+dates remain historical, and this data migration supplies no fresh Dart parity or
+whole-project reading credit. The separate lowercase frontier/query repair remains
+owned; this source has the exact uppercase boundary.</p>
+<p>This renews the bounded current document collection. The full Git history remains
+retained, and the text reduction supplies no disk-reclamation or upload-size claim.</p>
+<p>The hygiene epoch uses the same unchanged data interface:</p>
+<pre><code class="language-bash">bash tools/run_python_project_data.sh tools/read_task_narrative.py \
+  --tree REPO-HYGIENE --epoch TYPE-REFERENCE-BOOK.1.2.23.4.29 --all
+</code></pre>
+<p>All 25 IDs/contracts, three complete unselected bodies and the full 22339-byte
+frontier/trailing section stay exact; 22 closed narratives gain source pointers.
+All 26 public queries and independent recovery with ten corruption controls pass.
+Current text changes from 110217 to 61280 bytes, renewing 48937 under unchanged
+limits. The epoch interface requires an unpartitioned tree. Original cleanup dates,
+totals and frontier words remain historical; current work resumes from MEMORY.md.
+This preserves task data, with no new cleanup, runtime or parity claim.</p>
+<p>The storage-locality epoch preserves all22 IDs/CORE fields, five complete unselected
+bodies and the full35225-byte frontier/trailing section.17 closed narratives gain
+source pointers; current text changes from98757 to58170 bytes, renewing40587 under
+unchanged limits. Recover the exact original source with:</p>
+<pre><code class="language-bash">bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PROJECT-DATA-SSD-ROOTING --epoch TYPE-REFERENCE-BOOK.1.2.23.4.32 --all
+</code></pre>
+<p>All23 source/node queries and independent recovery with ten corruption controls
+pass. The first terse attempt is retained as a guarded refusal: its189 records
+already had original archive pointers, so it supplied no new capacity. Readiness
+checks must exclude both original and epoch pointers and confirm a shorter
+eligible body. Original source/producer/command/mode evidence remains exact.
+This data epoch preserves dated storage evidence; current deletion, SDK and parity authority stays with its existing owners.</p>
+<p>The later book-framing task epoch preserves all eight IDs and canonical contract
+fields, two complete unselected bodies and the full 18,599-byte frontier/tail.
+Six closed narratives gain source pointers; 31,804 becomes 25,283 current-text
+bytes. All nine source/node queries and ten independent corruption controls pass.
+Recover the dated source with:</p>
+<pre><code class="language-bash">bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree MDBOOK-VARIANT-AGNOSTIC --epoch TYPE-REFERENCE-BOOK.1.2.23.4.38 --all
+</code></pre>
+<p>Original chapter counts and audit dates remain historical. This renews task text
+under the existing limits; it supplies no new book audit or runtime admission.
+Candidate qualification must also inspect contract labels: the current projection
+keeps its canonical field set. An actual older <code>Depends on</code> declaration disappears,
+while the canonical <code>Dependencies</code> control survives. Capacity 38 excludes that
+input; shared guard repair is owned by task 39 before any epoch needing the legacy
+spelling. The retained diagnostic does not claim that repair is implemented.</p>
+<h2 id="public-book"><a class="header" href="#public-book">Public book</a></h2>
+<p>This book is for:</p>
+<ul>
+<li>users</li>
+<li>adopters</li>
+<li>contributors</li>
+<li>evaluators</li>
+<li>future readers outside the immediate implementation loop</li>
+</ul>
+<p>It should explain the project clearly and transparently.</p>
+<p>The public book lives at:</p>
+<pre><code class="language-text">docs/linkedspec-book/
+</code></pre>
+<p>Its job is to answer questions like:</p>
+<ul>
+<li>What is LinkedSpec?</li>
+<li>How do I write and read <code>.spec</code> files?</li>
+<li>How do I call <code>Get(...)</code> and <code>get_parser(...)</code>?</li>
+<li>What does descriptor introspection expose?</li>
+<li>What helper DSL methods exist and why?</li>
+<li>How does compilation work internally?</li>
+<li>How does runtime context and tracing work?</li>
+<li>What shipped material exists?</li>
+<li>What are the real architectural boundaries?</li>
+</ul>
+<p>If the outside world needs to understand it, it belongs in the book.</p>
+<h2 id="internal-continuity-docs"><a class="header" href="#internal-continuity-docs">Internal continuity docs</a></h2>
+<p>The repo continuity docs are for:</p>
+<ul>
+<li>crash recovery</li>
+<li>session handoff</li>
+<li>implementation continuity</li>
+<li>commit hygiene</li>
+</ul>
+<p>Examples:</p>
+<ul>
+<li><code>CHANGES.md</code></li>
+<li><code>DEVELOPMENT_NOTES.md</code></li>
+<li><code>MEMORY.md</code></li>
+<li><code>COMMIT.md</code></li>
+</ul>
+<p>The latest artifact-maintenance date and disposition live in <code>docs/ARTIFACT_CLEANUP.md</code>. Each cleanup has a task-tree owner, exact targets, retained evidence and permitted
+process/open-file checks. Ignored status, age and size alone never authorize removal. Preserve reusable dependency caches and every unresolved experiment. Never follow
+symlinks or traverse another Git repository; an inaccessible liveness check means retain. For rebuildable Rust output, quarantine only the parent target on the same filesystem,
+build a fresh locked/offline primary executable, and run public examples before using native Cargo clean on the old quarantine. Preserve the new usable target and package store.
+For repeated fixture trees, copy all unique file bytes and per-path metadata first;
+verify every payload, restore a sample and run its actual public readers before deletion.
+The October25 cleanup removed 112,969,338,880 allocated bytes of old Rust output and
+119,213,043,712 allocated bytes of history fixtures, retaining a 55,259,061-byte archive.
+Those are dated per-target measurements. Cargo’s larger logical deletion summary and
+the volume’s free-space movement are different quantities; other projects may use that volume.
+The remaining large scratch area containing a nested repository stays protected.
+The successful history regression’s recurring fixture accumulation has a separately
+owned repair, <code>REPO-HYGIENE.24</code>; the cleanup itself does not prevent future growth.
+Review the retained cleanup without rerunning any capture or removal command:</p>
+<pre><code class="language-bash">bash tools/run_python_project_data.sh docs/checkpoints/REPO-HYGIENE.23/review.py
+</code></pre>
+<p>All other Git repositories and submodules are excluded before traversal. A project task or
+notification does not authorize modifying them; their owners apply any upstream repair.
+Retained verification logs and canonical receipts are evidence, so their size or age
+alone does not authorize deletion. A handoff finishes the current slice, clears
+<code>git_message_brief.txt</code>, and verifies clean Git state and no required background job
+before leaving the next task in <code>MEMORY.md</code>.
+An explicit pause also records that work must wait for a resume instruction.
+If a host rejects publication, retain the actual error and remote boundary,
+schedule publication recovery before feature work, and distinguish the verified
+commit from later documentation commits that require their own exact-HEAD proof.
+On resume, recheck the host and independent Git/API refs before changing
+authentication or retrying publication. Commit the recovered-access checkpoint,
+then obtain canonical proof for that exact clean HEAD and retain the actual push
+and read-back afterward. A later outcome record needs fresh proof at its own
+publication boundary.</p>
+<p>The November5 recovery record at <code>docs/checkpoints/publication-recovery-2026-11-05/</code>
+retains the successful default canonical gate, exact committed receipt, normal
+push and independent ref/workflow responses. The later focused event record
+separately resumes feature work; publication proof stays bound to the actual
+published commit. Quiet test output alone establishes neither success nor a hang.</p>
+<p>The November12 review retains all1316 matching metadata rows in eight named
+scopes. Separately, three completed own normal-commit logs preserve133480
+content bytes/full modes in compressed evidence before independent recovery and
+removal of only their plain copies. Postdelete recovery and16 metadata/
+log/channel/task-link corruption controls pass. Caches, native products and other
+proof remain retained; no physical reclamation claim follows. The latest-only
+record is <code>docs/ARTIFACT_CLEANUP.md</code>. Review without rerunning capture/retirement:</p>
+<pre><code class="language-sh">bash tools/project_data_run.sh env PYTHONPATH= python3 -P docs/checkpoints/artifact-review-2026-11-12/review.py
+</code></pre>
+<p>The November16 retention review compares 1316 dated path/suffix/byte rows in the same eight scopes with independent scandir/lstat, rejects five altered-evidence controls, and removes nothing. Source images precede helper import and scanning; the complete native/OS custody leg remains open. Its readonly recovery is <code>bash tools/run_python_project_data.sh docs/checkpoints/artifact-review-2026-11-16/review.py</code>.</p>
+<p>A daily review can retain every candidate. The November10 bounded review compares 1,181 rows in eight named artifact scopes with an independent metadata walk, verifies the configured Rust target is covered, and removes nothing: cache usefulness and unresolved proof obligations take precedence over filename, age or size. Its dated snapshot, complete command channels and readonly reader live under <code>docs/checkpoints/artifact-review-2026-11-10/</code>; earlier observations remain unchanged, and the latest-only record remains <code>docs/ARTIFACT_CLEANUP.md</code>. Project census producer bodies are retained before helper import and checked unchanged afterward. Five metadata and four channel counterexamples reject. Before editing this shared chapter, the eight checked claims of the accepted prior checkpoint are preserved at their actual Git capture; their original logical epochs, results and input hashes remain unchanged. The complete native/OS input-custody leg is separately owned and is not supplied by source or channel retention. The new declaration is authored directly, with its script-composition templates explicit. The November7 review retains its original draft and qualified prior-template disclosure. The earlier November4 review preserves its original publication messages; the separate <code>docs/checkpoints/publication-custody-2026-11-04/</code> record retains the original planner, actual ref-update logs and complete logical Git-object identities. Its readonly review distinguishes raw object bytes from packed estimates, original grouping fields from runtime counts, and repeated batch inputs from required-object coverage. Exact wire size and transitive toolchain closure remain unassessed. A rejected new task narrative can be shortened while retaining its full prior wording and unchanged acceptance fields; this preserves the fixed collection cap while its scheduled headroom task renews capacity. The accepted large-file warning has a dated assessment under <code>docs/checkpoints/artifact-growth-2026-11-05/</code>; prospective input reuse remains scheduled after feature coverage. Historical evidence stays retained.</p>
+<p>Continuity docs answer different questions:</p>
+<ul>
+<li>What changed in this slice?</li>
+<li>Why was the implementation shaped this way?</li>
+<li>What should a future session remember after interruption?</li>
+<li>What validation was run before the commit?</li>
+<li>What workflow rules should be followed when committing?</li>
+</ul>
+<p>They are optimized for execution continuity, not public onboarding.</p>
+<h2 id="history-rollover-and-byte-reconstruction"><a class="header" href="#history-rollover-and-byte-reconstruction">History rollover and byte reconstruction</a></h2>
+<p>Rollover removes terminal LF separators from the mutable hot root, leaving one
+final LF. Immutable archive bytes remain exact clean-source slices. The manifest’s
+source commit and blob preserve the original prefix, including its separator;
+use those identities when reconstructing historical bytes rather than assuming
+that the current hot root concatenated with its archive equals an older source.
+<code>--all</code> returns archive bytes only, without the current hot root.</p>
+<p>Both history formats exercise actual rollover, ordinary Git whitespace checks,
+exact source reconstruction, orphan and pending recovery, and rejection before
+publication. A pending segment ID remains a four-character JSON string after its
+numeric eligibility check. Otherwise its comparison with the published row would
+fail and a rerun could archive the same suffix twice. Contradictory same-HEAD
+pending metadata is rejected before any new publication.</p>
+<p>Check both current author surfaces before committing:</p>
+<pre><code class="language-sh">perl tools/roll_document_history.pl --surface change_history --check
+perl tools/roll_document_history.pl --surface engineering_notes --check
+</code></pre>
+<p>For exact historical reconstruction, verify the newest archive against its bound
+Git source. This example includes the original separator without changing any
+archive or normalizing historical bytes:</p>
+<pre><code class="language-sh">bash tools/project_data_run.sh python3 - &lt;&lt;'HISTORY_SOURCE'
+from pathlib import Path
+import json, subprocess
+rows = json.loads(subprocess.check_output([
+    'perl', 'tools/read_document_history.pl', '--surface', 'change_history', '--catalog-json'
+]))
+row = rows[1]
+source = subprocess.check_output(['git', 'show', row['source_commit'] + ':' + row['source_path']])
+archive = Path(row['target_path']).read_bytes()
+assert source.endswith(archive)
+original_prefix = source[:-len(archive)]
+assert original_prefix + archive == source
+print(row['source_commit'])
+HISTORY_SOURCE
+</code></pre>
+<h3 id="replaying-historical-evidence-after-a-repair"><a class="header" href="#replaying-historical-evidence-after-a-repair">Replaying historical evidence after a repair</a></h3>
+<p>Historical recovery keeps the original hashes. A later accepted repair can evolve
+an executable input only through an explicit source-bound compatibility check.
+The quoted-boundary decoder import and loop replacement recover the original
+<code>Contracts.pm</code> bytes when reversed. Removing the exact committed nested-boundary
+subtest recovers the earlier Phase0 source before its existing compatibility checks.
+Missing, duplicated or changed additions and unrelated edits fail the audit.</p>
+<p>Current source-image admission is separate from historical execution. The closed table at
+<code>tests/language-readiness/current-source-images.json.gz</code> binds 18 exact committed images at <code>0db5e9e87</code> to
+owner <code>TYPE-REFERENCE-BOOK.1.2.20.1.11</code>. Each entry preserves the historical boundary and last admitted predecessor. Git path, regular-file
+mode, commit and bytes are checked; any later byte change rejects until a new reviewed owner admits it.
+The report’s <code>source_image_evolutions</code> names actual current images. Older inverse/falsifier rows explicitly
+name their preserved predecessor <code>source_stage</code>; those original controls and all original results remain.</p>
+<p>For example, the historical ZIP can still recover every selected input while a later Compiler edit causes
+<code>unreviewed current source image: perl/LinkedSpec/Compiler.pm</code>. Restoring the admitted current image passes;
+refreshing an old historical hash is never the repair. The new path-wise current-image mutations exercise that
+rejection, while original-log reads and tracked writes remain denied. Source identity admission does not
+re-execute old runtime producers or promote feature/objective compatibility; that verification remains deferred
+under its existing owners.</p>
+<p>Run the isolated recovery proof to check the archived inputs and current audit:</p>
+<pre><code class="language-sh">bash tools/run_python_project_data.sh docs/checkpoints/SPEC-LANGUAGE-SELF-CONTAINMENT.1.3.3.0.4.2.1-proof.py
+</code></pre>
+<p>It does not re-execute historical runtime producers. Their runtime results remain
+bound to the original checkpoints; fresh behavior checks belong to each repair.</p>
+<h2 id="commit-identity-and-the-resume-pointer"><a class="header" href="#commit-identity-and-the-resume-pointer">Commit identity and the resume pointer</a></h2>
+<p>A tracked file cannot contain the literal hash of the Git commit that contains it: changing that literal changes
+the tree and therefore changes the content-addressed commit identity. Current commit identity belongs to Git and
+is obtained with <code>git rev-parse HEAD</code> or <code>git log</code>, never copied back into the same commit.</p>
+<p>ADR <code>0065</code> adopts a satisfiable boundary for <code>MEMORY.md</code>. The bounded pointer names the clean
+<code>activation_commit</code> from which a leaf started. That value equals <code>HEAD</code> while the leaf is being prepared and
+equals <code>HEAD^1</code> after its normal commit lands. The leaf ID in the commit subject is the durable join key from the
+activation boundary to the landing commit. Before committing, the rest of <code>MEMORY.md</code> is written as the intended
+clean post-landing handoff: the latest leaf has completed task-tree status; an idle pointer has no uncommitted work;
+and a completed active leaf is not still described as staged/uncommitted or scheduled for another commit/push.</p>
+<p><code>MEMORY-COMMIT-POINTER-ENFORCEMENT.0</code> ratifies this contract, and <code>.1</code> implements it through one
+read-only phase-aware checker. The pre-commit hook is a hard gate over staged <code>MEMORY.md</code> and current
+<code>HEAD</code>. The post-commit hook is a non-mutating verification signal over committed <code>HEAD:MEMORY.md</code>
+and <code>HEAD^1</code>. The canonical local gate uses an automatic mode that selects a worktree, staged, or clean
+committed view and rejects ambiguous staged-plus-unstaged pointer edits. Hermetic tests cover the initial
+<code>root</code> sentinel, ordinary success, malformed/duplicate fields, genuine drift, and phase ambiguity.
+The composed memory doctrine also runs <code>tools/check_memory_handoff_state.py</code>: three active/clean/idle twins pass,
+while six mutations reject task-status and post-landing contradictions that commit ancestry alone cannot detect.
+Closeout <code>.2</code> independently recomposed the committed checker, both hook views, all eleven cases, and the current
+and historical documentation owners without implementation change; it found no current contradiction and made
+the only two unqualified historical task statements point explicitly to ADR <code>0065</code>.</p>
+<h2 id="outgoing-publication-byte-budget"><a class="header" href="#outgoing-publication-byte-budget">Outgoing publication byte budget</a></h2>
+<p>The director’s 1,500,000,000-byte early push trigger takes precedence over the batch
+or PNT cadence. Measure after each committed leaf and before large growth:</p>
+<pre><code class="language-sh">bash tools/project_data_run.sh env PYTHONPATH= python3 -P docs/checkpoints/publication-size-monitor-2026-11-12/measure.py
+</code></pre>
+<p>The command prints the actual committed HEAD/cached origin refs, non-thin pack
+estimate, byte margin and preparation state. It keeps raw diagnostics on the
+repository volume outside Git, with one pack worker and a <code>64m</code> window-memory limit. All
+uncommitted changes are excluded. Start canonical discovery/publication preparation
+around 1,400,000,000 bytes or earlier if the next slice or CI receipts need more
+margin; this 100 MB reserve is advisory. Publish around 1.5 GB even before the batch
+ends. GitHub’s <a href="https://docs.github.com/en/get-started/using-git/troubleshooting-the-2-gb-push-limit">single-push limit</a>
+is 2 GiB. Full CI and a clean exact HEAD through normal hooks remain required for
+every push. Current canonical test discovery remains the normal admission prerequisite.
+For the November 17 checkpoint, the director clarifies that 1.5 GB is approximate:
+a little below or above is fine. Finish the current leaf, run full canonical CI
+and normal workflow, then publish the checkpoint while discovery/registration
+and native-admission work remain open. Those owners are not closed by the push;
+resume PNT afterward. Check fresh remote identity before transfer.</p>
+<p>For example, checkpoint <code>3e04f083</code> published after the default canonical gate and
+normal hooks using its exact receipt, at a local estimate of 1.49967 GB. Fresh
+Git and API reads agreed on <code>main</code>; the unfinished admission owners stayed open.</p>
+<p>The estimate concerns a local serialized artifact; remote negotiation and wire
+bytes can differ. Source/config/ref/object metadata and independent validation are
+retained, while full native/physical/cache/toolchain custody remains separately
+owned. The canonical record at <code>docs/knowledge/github-size-safe-publication.md</code>
+links the scoped proof and preserved index-stem failure. The historical one-off
+backlog publisher remains retired. The publication task owns the required checks and transfer.</p>
+<h2 id="publishing-a-measured-result"><a class="header" href="#publishing-a-measured-result">Publishing a measured result</a></h2>
+<p>A published measurement carries three different checks: re-derive it from the actual
+source at the claim’s granularity, falsify a competing hypothesis with a distinguishing
+oracle and a control observed failing, then retain the producer and gate all artifact
+inputs. A count of search hits is a population to classify; it is not automatically a
+count of defects. Aggregate conservation cannot establish correct per-item assignment.</p>
+<p>The local contract is <code>DOCTRINE_ENFORCEMENT.md</code> section 12, adopted under ADR0126.
+<code>COMMIT.md</code> contains the review template. New task leaves declare a bounded record in
+<code>docs/claims/</code>, or explain why no measured claim is published. Checked records name the
+command/result, hypothesis/oracle/RED and tracked producer/input hashes. Missing legs
+name a reason and an open repair task. The adoption record is a complete schema example.</p>
+<p>For instance, an output-count assertion should identify the exact source population and
+command, a deliberate dropped/wrong-row control, and the tracked observer that wrote the
+result. If the observer exists only in ignored scratch, publish <strong>durability gap</strong> and its
+repair owner until its source is retained. Repeating that observer does not cure the gap.
+For stochastic performance use intervals and method; named cases and contract counts
+require exact agreement. Explain differences from earlier adjudicated sibling cases.</p>
+<pre><code class="language-bash">bash scripts/check_claim_verification.sh
+</code></pre>
+<p>A claim’s repair task uses status <code>pending</code>, <code>active</code>, or <code>blocked</code>. Use <code>active</code>
+while that repair work is in progress.</p>
+<p>The registered checker validates disclosure and declared regular tracked byte identities;
+it never executes commands from a record. <code>live</code> hashes watch index inputs; <code>historical</code>
+hashes preserve an explicit existing Git capture rather than today’s counter. Re-measure
+or explicitly preserve/supersede a stale record; changing its hash alone is not verification.
+The selected tests and canonical gate still establish actual behavior. The checker cannot
+establish that a source list is complete, a RED happened, or an oracle is independent.</p>
+<p>A test can read more than its own source file. Phase 0 discovers shipped specs,
+corpora and book Markdown, reads JSON contracts and runs nested consumers. A
+file hash for the named suite therefore does not identify every input. Retain
+both the contents and directory membership of its input trees. A fixed input
+capsule also lets continuity documents change after a run without changing the
+bytes that the run actually examined. Gate the capsule against its declared Git
+boundary and any explicit candidate overlays before and after execution; retain
+complete output channels and reject missing inputs or incomplete TAP plans.
+Passing older transcripts retain their original boundary until remeasurement
+supersedes them. Preparation alone is not consumer acceptance.</p>
+<p>Checkpoint JSON belongs to the measured input tree. A guard over Perl, specs and
+tests can omit a case file opened under a checkpoint directory. Retain every
+actual reader edge and exercise the selected tests in a supplied tree containing
+those artifacts; removing a required case file must fail its unchanged reader.
+Inspect earlier manifests individually: a wider producer may already include the
+same artifact. Preserve an incomplete historical transcript as an observation,
+qualify its missing evidence, and use a complete new recurrence for acceptance.
+Current hashes cannot identify an earlier unrecorded read. Book rendering likewise
+needs its complete configuration and source tree, including every chapter.</p>
+<p>The selected thirteen-suite remeasurement preserves two actual input boundaries.
+Twelve suites complete 1,298 groups using the original fixed capsule. The last
+suite initially fails before its first assertion because its checkpoint case
+file is absent. Its probe, fresh-process program and shared observer are also
+required inputs. Adding those four exact files from the same Git revision lets
+that suite complete its 39 groups. Every shared input byte and mode stays the
+same; the earlier passing runs retain their original capsule identity. Independent
+review checks complete plans, ordered results, exits, producer identities and
+input membership, and rejects missing inputs and altered or incomplete evidence.
+The combined result is 1,337 groups across thirteen unchanged suites. The failed
+run remains available; the new result supersedes the older broader observation
+without inventing its unretained document reads. The final public book has its
+own complete input capsule and render, separate from historical test inputs.</p>
+<p>This bounded working-rule/checker adoption does not finish the broader published-constant,
+ignored-producer, control and alignment audit owned by startup task .5. Diagnostic path
+repair .29 remains required before that audit closeout. Older checkpoints and their
+historical results retain their original scope and bytes.</p>
+<h3 id="replayed-diagnostic-source"><a class="header" href="#replayed-diagnostic-source">Replayed diagnostic source</a></h3>
+<p>A logical compile filename supplies coordinates; it does not bind the source text
+that Python displays in a traceback. If retained bytes contain
+<code>raise RuntimeError("original")</code> but a newer file at that filename contains
+<code>raise RuntimeError("newer")</code>, a replay can raise the original exception while
+printing the newer line. That displayed line is another artifact input.</p>
+<p>The retained reviewer replay supplies the exact original text to the traceback
+formatter before execution and independently compares every displayed logical frame
+with the executed source at its reported line number. Its source hashes, commands,
+input guards, exit codes and both channels are retained. Two original diagnostics
+with mismatched context remain explicitly limited historical evidence; fresh bound
+replays reproduce their same failures with the correct original lines. Distinguishing
+controls reject the old context, incomplete runs, changed producers, erased failures
+and forged channels. A filename alone is never evidence of diagnostic source identity.</p>
+<h3 id="reference-identity-in-provenance-probes"><a class="header" href="#reference-identity-in-provenance-probes">Reference identity in provenance probes</a></h3>
+<p>An origin must reference the actual event returned by the scanner. Comparing
+<code>origin.event</code> with a local variable assigned from that same field checks the object
+against itself; it cannot establish the returned-event relationship. Compare against
+<code>result.events[index]</code> instead. Equal JSON values do not establish reference identity.</p>
+<p>The retained original pipeline diagnosis contains that limited self-comparison marker.
+Its original bytes and adjudication remain available. A corrected probe compares the
+actual returned array, and a distinguishing control copies that array while preserving
+the origins: values remain equal, the old marker still passes, and the required reference
+relationship fails. Dedicated constructor/argument identity tests retain their own scope.</p>
+<h2 id="definition-of-done"><a class="header" href="#definition-of-done">Definition of done</a></h2>
+<p>If a slice changes what the outside world needs to understand about LinkedSpec, the book should move too.</p>
+<p>If a slice changes implementation continuity, rationale, or crash-recovery knowledge, the continuity docs should move too.</p>
+<p>Those two obligations overlap sometimes, but they are not the same obligation.</p>
+<p>Examples:</p>
+<ul>
+<li>Adding or renaming a public DSL helper should update the relevant public helper docs and continuity docs.</li>
+<li>Refactoring an internal owner boundary should update the architecture section if the public mental model changes, plus continuity docs.</li>
+<li>Tightening a diagnostics payload should update compiler/runtime docs if users can observe it, plus continuity docs.</li>
+<li>A purely internal cleanup with no public story may only need continuity docs and validation notes.</li>
+<li>A book-only documentation slice still needs continuity docs so future sessions know what public area was expanded.</li>
+</ul>
+<h2 id="mdbook-workflow"><a class="header" href="#mdbook-workflow">mdBook workflow</a></h2>
+<p>Build the book with:</p>
+<pre><code class="language-bash">bash tools/run_mdbook_local.sh
+</code></pre>
+<p>The wrapper derives the checkout at runtime, keeps default/generated output on the repository filesystem, and
+rejects an external <code>MDBOOK_BUILD__BUILD_DIR</code> or <code>-d</code>/<code>--dest-dir</code> before mdBook starts.</p>
+<p>The source files live under:</p>
+<pre><code class="language-text">docs/linkedspec-book/src/
+</code></pre>
+<p>The generated HTML output goes under:</p>
+<pre><code class="language-text">docs/linkedspec-book/book/
+</code></pre>
+<p>When adding a new chapter, update:</p>
+<pre><code class="language-text">docs/linkedspec-book/src/SUMMARY.md
+</code></pre>
+<p>When editing existing chapters, keep the chapter in the section where a reader would naturally look first. If a subject crosses boundaries, prefer a short cross-reference over duplicating a long explanation in several places.</p>
+<h2 id="documentation-style"><a class="header" href="#documentation-style">Documentation style</a></h2>
+<p>The public book should be:</p>
+<ul>
+<li>explicit about current behavior,</li>
+<li>transparent about historical or legacy surfaces,</li>
+<li>example-heavy for user-facing APIs and DSL methods,</li>
+<li>clear about maturity and caveats,</li>
+<li>honest about current backend limits such as generated Perl handlers,</li>
+<li>organized by reader need rather than implementation accident.</li>
+</ul>
+<p>Avoid hiding transitional areas. If a surface is legacy, say so. If a spec is a placeholder, say so. If a chapter is only a map and deeper walkthroughs still need to be written, say so.</p>
+<h2 id="dsl-documentation-bar"><a class="header" href="#dsl-documentation-bar">DSL documentation bar</a></h2>
+<p>DSL methods need especially strong documentation.</p>
+<p>For each public DSL method or method family, the public docs should eventually explain:</p>
+<ul>
+<li>rationale,</li>
+<li>semantics,</li>
+<li>when to use it,</li>
+<li>when not to use it,</li>
+<li>expected input/output shape,</li>
+<li>how it lowers conceptually,</li>
+<li>several worked <code>.spec</code> examples,</li>
+<li>interaction with related methods.</li>
+</ul>
+<p>New methods are not fully landed until users can understand and adopt them from the docs. Older methods are held to the same bar as they are revisited.</p>
+<h2 id="continuity-update-pattern"><a class="header" href="#continuity-update-pattern">Continuity update pattern</a></h2>
+<p>For each committed slice, continuity docs usually need:</p>
+<ul>
+<li>a <code>CHANGES.md</code> entry with concrete changes and validation commands,</li>
+<li>a <code>DEVELOPMENT_NOTES.md</code> entry with rationale and future guidance,</li>
+<li>a <code>MEMORY.md</code> entry with interruption-safe resume context.</li>
+</ul>
+<p>Keep these entries concise but specific. They should tell the next session what happened and what should be done next.</p>
+<h2 id="validation-pattern"><a class="header" href="#validation-pattern">Validation pattern</a></h2>
+<p>For documentation-only book work, run:</p>
+<pre><code class="language-bash">git diff --check
+bash tools/run_mdbook_local.sh
+</code></pre>
+<p>For implementation work, run the relevant code/spec tests. The full shared gate is:</p>
+<pre><code class="language-bash">bash tools/run_ci_local.sh
+</code></pre>
+<p>If validation could not be run, say so in the final answer and record the limitation when appropriate.</p>
+<p>The current main-method kind proof preserves the complete earlier <code>.3.2.1.9</code>
+publication, all490 bindings and its actual readonly baseline before changing
+bound inputs. Rechecking that historical publication requires its accepted
+<code>61a73324</code> logical inputs. Its original producers and observations remain exact;
+the current proof uses a separate corrected parent-packet oracle and reviewer.</p>
+<p>The local CI runner selects the Knowledge header fixture and verifies that its source is tracked. Historical artifact audits admit that exact insertion by reversing it and comparing the complete original runner bytes. The managed-storage inventory also includes the fixture: its temporary files must use repository-derived scratch. Missing or duplicated registrations, changed commands, wrong allocator names and unrelated source edits fail the compatibility checks. The current review retains the first candidate and its observations, then checks the final source and documentation separately.</p>
+<p>The ControlFlow foundation proof preserves the complete accepted FlowExpr default publication at <code>aa88233432976a019b41d05578f8e6a5f6e3c082</code>. Its first native instrument and ordinary observations precede behavioral assertions and production edits; the native switch tag list context is retained alongside the scalar callback controls. Later ControlFlow children and independent admissions remain separately owned.</p>
+<h3 id="type-inventory-and-execution-evidence"><a class="header" href="#type-inventory-and-execution-evidence">Type inventory and execution evidence</a></h3>
+<p>A shared call-name registry checks vocabulary presence in source, fixtures and prose.
+It does not count all language operations, certify per-type documentation depth, or
+execute every operation. Keep literals, operators, constructors, free helpers,
+receiver methods and callable invocation distinct. Resolve surprising results with
+public descriptor/emitted-source tools and distinguishing controls; give confirmed
+defects repair owners before publishing a healthy taxonomy. Preserve complete prior
+live claims before updating any of their bound documentation inputs.</p>
+<h3 id="test-inputs-and-rejected-oracles"><a class="header" href="#test-inputs-and-rejected-oracles">Test inputs and rejected oracles</a></h3>
+<p>An explicit suffix selection can be useful source custody while omitting <code>.t</code>
+scripts or fixture data in another tree. Before running a supplied test context,
+retain the actual selected scripts, their data dependencies and modes. A failed
+file lookup is not a behavioral RED. Keep that incomplete reconstruction and use
+a separate complete-input epoch.</p>
+<p>Likewise, a baseline observation is not automatically the intended behavior.
+Distinguish a late variable read from container mutation with a saved-binding
+control and the existing mutation contract before choosing the expected value.
+Retain rejected expectations and actual failures. When internal emitted text
+changes, execute the relevant AST-derived values while preserving poisoned-source
+denials and trace checks.
+For a rule aggregate copy, compare snapshot values, distinct outer storage,
+shared nested containers and the original array-read trace. These checks preserve
+the contract when emitted temporaries change.</p>
+<p>Historical audits keep the original executable source hashes when test
+representations evolve. Give each reviewed delta an owning task and an exact
+inverse that recovers the complete original file. Keep the existing denial
+controls and add missing, duplicated, altered and unrelated-edit controls.
+Retain the inverse table as an explicit input to the recurring proof, then
+run that proof before retrying canonical CI. Preserve rejected instruments
+and their channels separately from behavioral RED evidence.
+For count/first, a separate table reverses ten generated guard expectations before
+the older inverses run. Earlier falsifiers keep their original source stages;
+the ten new hunks add omission, duplication and corruption controls. Table bytes
+are explicit audit inputs, with actual inverse and hash-check faults retained.
+Publish loader paths relative to the repository root. Preserve exact raw loader
+observations separately before normalization, and run the production portability
+check on the resulting summaries before canonical CI.</p>
+<p>Private diagnostic tests retain their original native captures when unrelated
+source insertions move a diagnostic. Translate only fresh error coordinates
+through byte-identical statements in the same named routine at an explicit
+Git anchor; preserve callback names, paths and all other row fields. Reject
+unmatched statements. For source formatting changes, execute the expression
+against an independent value expectation. A test invocation observer covers
+its declared argument and binding ABI; it does not establish runtime dispatch.
+For generated count guards, select only reviewed rows and execute both array
+and nonarray operands; retain the original capture and every other row field.
+Prove wrong callbacks, files and lines still differ, then bypass the actual
+mapper and observe failing assertions before restoring it.</p>
+<p>When maintained diagnostic tests change, retain their historical scanner registrations.
+An exact reviewed admission must identify its owner, original digest and current digest.
+Compare the old and new selector occurrences, then reject edited files, copies, extra
+selectors and wrong or missing registrations. Removing each admission check must expose
+false acceptances to the control probe.</p>
+<p>Large immutable checkpoints can retain their exact bytes as bounded payload chunks.
+Gate physical chunk hashes, decoded payload hashes, order, offsets, whole-stream hash,
+byte count and original mode. Copy and verify first, use the retained reader in its
+explicit original source context, then remove only the verified duplicate originals.
+Keep rejected attempts distinct. Record the physical input migration while preserving
+every original logical identity; an uncommitted draft has no historical Git revision.</p>
+<p>An exact emitted-source snapshot can lag an accepted lowering implementation.
+Before calibrating it, compare the exact committed activation module with the
+candidate through the same public AST/lowering probes. Verify the module actually
+loaded: facade initialization can prepend its own SDK root ahead of a private
+overlay. A rejected image-identity check earns no baseline credit. Retain every
+original fixture byte, change only the demonstrated stale source field, and keep
+AST/errors/warnings, unresolved-helper ownership and non-ready metadata unchanged.
+Equal legacy runtime values do not admit an unsupported expression. A diagnostic
+collector must also preserve Trace prefixes separately from its complete JSON
+frame; a framing failure is not a behavioral RED.</p>
+<h3 id="canonical-execution-prerequisites-on-macos"><a class="header" href="#canonical-execution-prerequisites-on-macos">Canonical execution prerequisites on macOS</a></h3>
+<p>Run canonical CI in approved host execution so its process-locality oracle can install its own kernel sandbox.
+The read-only initialization control is:</p>
+<pre><code class="language-sh">/usr/bin/sandbox-exec -p '(version 1) (allow default)' /usr/bin/true
+</code></pre>
+<p>CI runs this control before doctrines. If initialization is denied, rerun the complete staged candidate
+in approved host execution with <code>bash tools/run_ci_local.sh</code>. Preserve the oracle’s containment profile and
+negative checks. An early failure supplies no canonical receipt; a focused host pass does not replace the
+complete run. The execution requirement is canonical in <code>docs/knowledge/project-data-process-locality-proof.md</code>.</p>
+<h3 id="host-ram-admission-and-trend-monitoring"><a class="header" href="#host-ram-admission-and-trend-monitoring">Host RAM admission and trend monitoring</a></h3>
+<p>RAM guard and canonical CI share tools/host_ram_usage.sh. On macOS, a denied or
+invalid sysctl query falls back to actual capacity from memory_pressure -Q.
+Page size and available free/inactive/speculative pages come from one vm_stat
+response. Linux uses one /proc/meminfo response. Missing or invalid data refuses
+admission rather than substituting an invented host size.</p>
+<pre><code class="language-sh">bash tools/host_ram_usage.sh
+bash tools/ram_guard.sh --ceiling-mb 4096 --danger-pct 88 -- bash tools/run_python_project_data.sh tools/test_ram_guard.py
+</code></pre>
+<p>The first command prints the upward-rounded availability-based used percentage.
+The wrapper’s configured threshold defaults to88%; it exits77 without starting
+the child when usage is unknown or reaches that threshold, otherwise preserves
+the child’s exit code. Its attempted virtual-memory ceiling is not an RSS bound.
+Canonical CI runs the capacity/arithmetic/admission controls before its heavy
+suite and uses the same producer with LINKEDSPEC_TEST_DANGER_PCT.</p>
+<p>These are snapshot admission checks. Check headroom for the expected peak, use
+conservative concurrency and run at most one intensive job of our own. Observe
+host-wide trends while it runs. If usage exceeds90% and keeps increasing, tell
+the director and reduce or stop our driving jobs; stable high80s alone do not
+require intervention. After a pressure stop, aim for stable80% or less before
+resuming with lower concurrency or smaller batches. Never stop another project’s
+jobs. If other projects keep usage above90%, defer our intensive work.</p>
+<p>Request a confirmed quiet window only when required headroom is unavailable or
+background activity could skew a measurement. State purpose, proposed start and
+duration, and required free memory/background limit; verify readiness and announce
+when the window ends. Keep all monitoring data in managed repository storage.
+The current operating authority is docs/knowledge/shared-host-ram-budget.md.</p>
+<h3 id="later-source-images-and-exact-ci-inverses"><a class="header" href="#later-source-images-and-exact-ci-inverses">Later source images and exact CI inverses</a></h3>
+<p>Historical objective recovery checks source identities separately from fresh
+runtime results. A later accepted runtime image needs a closed successor entry:
+retain the original image and intermediate committed predecessor, then bind the
+latest path, commit, regular mode and full digest. Keep the original Phase0
+activation and calibration. Nested reports must identify the effective latest
+image while exposing the intermediate lineage.</p>
+<p>An owned CI change can instead have an exact source inverse. The RAM preflight
+stage restores its two reviewed hunks to committed b370 bytes before exercising
+every older CI falsifier. Current candidate bytes are distinct from a committed
+historical image. Missing registration, unrelated edits and changed support
+inputs reject; old tables, recovered logs and runtime observations stay intact.</p>
+<pre><code class="language-sh">bash tools/run_python_project_data.sh tools/test_historical_objective_images.py
+bash tools/run_python_project_data.sh docs/checkpoints/SPEC-LANGUAGE-SELF-CONTAINMENT.1.3.3.0.4.2.1-proof.py
+</code></pre>
+<p>The first command checks source-admission/inverse mechanics. The second performs
+actual isolated historical recovery under original-log/tracked-write denial.
+Neither reruns the historical runtime objectives or promotes feature coverage.
+Source/data integrity, current runtime proof and the exact canonical receipt
+remain separate. New CI stages must preserve the earlier inverses and controls.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../development/codegen-inspector.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../development/codegen-inspector.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../mark-09e88c2c.min.js"></script>
+        <script src="../searcher-09f2665d.js"></script>
+
+        <script src="../clipboard-1626706a.min.js"></script>
+        <script src="../highlight-abc7f01d.js"></script>
+        <script src="../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

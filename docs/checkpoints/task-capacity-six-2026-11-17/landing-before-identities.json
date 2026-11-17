@@ -1,0 +1,77 @@
+{
+  "docs/checkpoints/task-capacity-six-2026-11-17/channel-GREEN-command.json": {
+    "bytes": 149,
+    "mode": 420,
+    "sha256": "64cc577725faec20b2327cd2eb99c78ae39a3efd264b69ab339a992cf6bf71ce"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/channel-GREEN-result.json": {
+    "bytes": 213,
+    "mode": 420,
+    "sha256": "08da861fd11003ffeaa167168abf6e46011f83b7f9d6f8701178214108352c4c"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/channel-GREEN-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/channel-GREEN-stdout.gz": {
+    "bytes": 105,
+    "mode": 420,
+    "sha256": "d1809e007e6112925e343010992ab307da110204cc2565972ca55485393e80f1"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/channel-RED-command.json": {
+    "bytes": 149,
+    "mode": 420,
+    "sha256": "4a6d31b756455ce2e75a82092bae70ed8ca790f2d18af03058ec831cca2f6929"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/channel-RED-result.json": {
+    "bytes": 213,
+    "mode": 420,
+    "sha256": "b9f02e778d17950c7b87e154f22dbadf2d2deaabe4449cf5fef930bd630b293e"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/channel-RED-stderr.gz": {
+    "bytes": 255,
+    "mode": 420,
+    "sha256": "046493e9f51f7a8e6057f8c215be271309bf7705fab7c0661f4ada9cbc736d85"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/channel-RED-stdout.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/channel-before-identities.json": {
+    "bytes": 920,
+    "mode": 420,
+    "sha256": "4b9c6b795081148290ec94883b7ae746605747fafed37b2c7f724b597923b7f3"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/channel-before.tar.gz": {
+    "bytes": 7542,
+    "mode": 420,
+    "sha256": "922f0c28ac5cd6d904e8e8c0aaf35e51bb581de2ea9b831d1c774c0ed9a33efa"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/channel-representation.json": {
+    "bytes": 804,
+    "mode": 420,
+    "sha256": "fef66f7ebccf4325e1918d17628ec7e04436418efe518fc0096b9eadc36ab1e6"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/normalize_channel.py": {
+    "bytes": 4519,
+    "mode": 420,
+    "sha256": "16d09545a2204b924b6b098e47c1bc768d20956be79b7bd2564de9c05ec46c63"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/prepare_landing.py": {
+    "bytes": 2203,
+    "mode": 420,
+    "sha256": "6d61769d598a8ff9c433cd52284f5395f38f0a598cdb6fcabee142a738588959"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/publication-stderr.txt.gz": {
+    "bytes": 206,
+    "mode": 420,
+    "sha256": "3cffb543d1ef323edaebf8869a7eaae346a5b3c19fa08884b02bbe29d841f64f"
+  },
+  "docs/checkpoints/task-capacity-six-2026-11-17/review_landing.py": {
+    "bytes": 3149,
+    "mode": 420,
+    "sha256": "31e11bca13e6ed3c715d5fbc4a2dbc148e076c551b2eceebefc661d99892f884"
+  }
+}

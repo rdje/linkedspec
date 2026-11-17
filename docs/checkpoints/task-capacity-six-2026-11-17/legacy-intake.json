@@ -1,0 +1,14 @@
+{
+  "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.8",
+  "priority": "Existing legacy documentation reconciliation schedule after current feature work; no task pivot or historical claim refresh",
+  "impact": "Dated task-status, contract and table inconsistencies can misdirect resumption; no current runtime defect or missing implementation is inferred",
+  "sources": {
+    "METHOD-LIKE-DSL-MIGRATION": "Metadata/tree-complete frontier says done while root Status is active and leaf Commit fields are pending; alias/background prose remains dated May data.",
+    "MEMORY-ARCHITECTURE-DOC": "Leaves4/5 say pending despite dated completed verification, done frontier and complete root. Commit fields remain pending while the Commit Log supplies references.",
+    "PHASE1-PARSER-CORE-ISOLATION": "Metadata/frontier complete versus active root; stale pending Commit fields; duplicate Commit Log headings and mismatched header/delimiter/body columns. Acceptance asks1010+ but dated verification says1004; audit the relevant historical acceptance, do not infer a present test failure.",
+    "MDBOOK-FORMAT-CORRECTNESS": "The source names runtime5.2/5.3 and formal8.1/12 fixes but closeout says3 malformed examples. Reconcile counting unit and relevant historical evidence without re-running or refreshing the June audit.",
+    "CONSUMER-REPORT-DELIVERY": "Updated completion metadata/frontier references the published LS004 remedy, while dated publication/boundary prose still says upstream open. Preserve reporter/public-interface attribution and the existing read-only/relay boundaries; qualify chronology against canonical records.",
+    "PLUGIN-ACTION-MIGRATION": "Leaf4 original full caller migration/deletion Acceptance contrasts its deferred Verification and later retired-root Resolution. Audit scope supersession/metadata rather than reopening the director-retired plugin workstream; stale Commit fields also remain."
+  },
+  "boundary": "These source-text observations are intake for owner8. Exact legacy bytes/contracts are retained; no implementation history audit, current corpus census, fresh book audit, backend test or dependency implementation inspection has occurred."
+}

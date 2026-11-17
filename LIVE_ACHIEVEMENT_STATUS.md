@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-PNT: finite-path plan complete; direct-open source constructions next.
+PNT: six-source task capacity renewal complete; finite direct-open source qualification next.
 
 ## Latest Completed Slice
 
-TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.0 — Preserve the finite-path parent and every old task contract. Ordered slices own direct-open constructions, helper/caller target candidates and complete reconciliation. Inherited source/site/helper populations and all unresolved/generated/semantic/native limits remain; this plan executes no inspected helper and resolves no path.
+TYPE-REFERENCE-BOOK.1.2.23.4.42 — Six source-qualified data epochs preserve33 IDs/all CORE, complete unselected bodies/prefixes/tails;25 commentary pointers renew9649 bytes and39 source queries recover exact originals. Independent48 controls pass. Original audits/tests remain historical; wildcard/native custody4.2, legacy8 and guards39/41 remain open.
 
 ## Next Action
 
-Activate TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1: qualify finite direct-open literal/root/File::Spec constructions and exact retained targets; preserve every inherited source/site and unresolved IO role.
+Activate TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1: qualify finite direct-open literal/root/File::Spec source constructions and exact retained targets; preserve every inherited source/site and unresolved IO role.
 
 ## Recent Completions
 
+- TYPE-REFERENCE-BOOK.1.2.23.4.42 — six source epochs/33 IDs/25 pointers/39 queries/48 controls; wider4.2/legacy8 remain open.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.0 — finite path contracts preserved; direct1/helper2/reconciliation3 ordered.
 - TYPE-REFERENCE-BOOK.1.2.23.4.40 — PHASE6 9/8 pointers/ten queries/seven controls/2955 bytes; unsafe nested MEDIUM excluded,41 owns repair/audit.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.1 — full159/IO322/defs83/formal82/callForms243;12 specimens+phase/source RED/nine controls/current159; finite paths next.
@@ -29,7 +30,6 @@ Activate TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1: qualify
 - TYPE-REFERENCE-BOOK.1.2.23.4.36 — staged epoch15/13 pointers/two bodies/16 queries/ten controls/11972 text bytes; parent links35/36 repaired.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.1.0 — Perl literal34/input32/output2/unmatched157/current189; five specimens/eight controls/actual mode RED.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.0 — Perl named14/suites12/libraries2/child1/current31/eight controls; no execution.
-- TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.0 — Perl145 PPI roundtrips/current162; lexical groups122/143/84/127/3; four specimens/promoted-source RED/compiler255.
 
 
 ## History

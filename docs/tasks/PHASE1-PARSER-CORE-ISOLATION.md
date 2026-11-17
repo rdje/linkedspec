@@ -40,21 +40,21 @@ Finish the last parser-core isolation cleanup around remaining compile-path comp
   Status: `done`
   Goal: `Survey and inventory remaining compile-path compatibility seams — confirm the survey findings and identify any additional seams not captured.`
   Acceptance: `Inventory includes: ActionRewriter.pm forwarding shim (118 lines, 59 generated forwarders + call_spec_handler_subst), rewrite_action_code_for_compat in EmitContext.pm (line 485, s/h/a fallback), output format conversions in Compiler.pm/CompilerState.pm (assessed as intentional API adapters, not cleanup targets), dual-path input normalizers in CompilerState.pm (assessed as intentional). Test references to compat paths identified.`
-  Verification: `2026-05-17: Full inventory complete. 4 seams identified: (1) ActionRewriter.pm — 118 lines, 59 generated forwarders all delegating to EmitContext via _delegate_emit_context_call, 1 explicit call_spec_handler_subst. Zero non-test external callers. Public facade LinkedSpec.pm line 186 has own call_spec_handler_subst going directly to EmitContext via OwnerDispatch — bypassing ActionRewriter entirely. Tests (phase0_regression.t) verify ActionRewriter is lazily loaded, excluded from compile pipeline, owner callbacks trapped. Verdict: REMOVABLE. (2) rewrite_action_code_for_compat — EmitContext.pm lines 485-504, wraps _rewrite_action_code_with_diagnostics with s/h/a fallback via _lower_method_value_expr. Called from LinkedSpec.pm line 188 and ActionRewriter.pm line 114. Verdict: NEEDS EVALUATION (.3). (3) Output format conversions — compiled_spec_state_to_legacy_spec, compiled_descriptor_state_to_legacy_descriptor, normalize_compiled_spec_input, normalize_compiled_dependency_regex_output. Intentional adapters between internal state objects and public API legacy flat-hash format. Verdict: KEEP. (4) PluginBridge legacy functions — _load_legacy_plugin_runtime, _exec_legacy_plugin, _get_legacy_plugin. Runtime plugin dispatch, not compile path. Verdict: OUT OF SCOPE. No additional seams found beyond original survey.`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.42.4`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PHASE1-PARSER-CORE-ISOLATION --epoch TYPE-REFERENCE-BOOK.1.2.23.4.42.4 --id PHASE1-PARSER-CORE-ISOLATION.1`.
 
 - ID: `PHASE1-PARSER-CORE-ISOLATION.2`
   Status: `done`
   Goal: `Evaluate and remove/simplify ActionRewriter.pm forwarding shim — if no external callers depend on it, delete the 118-line file; otherwise, document why it must stay.`
   Acceptance: `ActionRewriter.pm is either deleted or explicitly retained with rationale. If deleted, all test references are updated. If retained, the file has a comment explaining why it cannot yet be removed.`
-  Verification: `2026-05-18: ActionRewriter.pm (118 lines, 59 generated forwarders + call_spec_handler_subst) DELETED. Zero non-test callers confirmed. All 451 test references updated (217 LinkedSpec::ActionRewriter:: → LinkedSpec::RuleIR::EmitContext::, 13 call_spec_handler_subst → rewrite_action_code_for_compat, 6 ActionRewriter-specific subtests removed). 1004 PASS.`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.42.4`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PHASE1-PARSER-CORE-ISOLATION --epoch TYPE-REFERENCE-BOOK.1.2.23.4.42.4 --id PHASE1-PARSER-CORE-ISOLATION.2`.
 
 - ID: `PHASE1-PARSER-CORE-ISOLATION.3`
   Status: `done`
   Goal: `Evaluate rewrite_action_code_for_compat fallback in EmitContext.pm — verify the canonical pipeline covers its behavior, then remove or inline.`
   Acceptance: `rewrite_action_code_for_compat is either removed (if canonical pipeline covers its s/h/a fallback) or its residual need is explicitly documented. Full regression gate passes.`
-  Verification: `2026-05-18: Evaluated. Fallback retained with documentation. The canonical pipeline handles s()/a()/h() correctly inside recognized contracts (e.g. return(s(foo))). The fallback only triggers for bare s/a/h with no contract wrapper — malformed standalone value accessors. No shipped .spec hits this path, no test exercises it. Fallback is a 20-line defensive compatibility measure. Comment added to EmitContext.pm explaining the residual need. 1004 PASS.`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.42.4`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PHASE1-PARSER-CORE-ISOLATION --epoch TYPE-REFERENCE-BOOK.1.2.23.4.42.4 --id PHASE1-PARSER-CORE-ISOLATION.3`.
 
 ## Current Frontier
 

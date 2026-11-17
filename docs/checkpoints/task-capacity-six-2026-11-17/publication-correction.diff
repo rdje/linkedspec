@@ -1,0 +1,19 @@
+--- docs/checkpoints/task-capacity-six-2026-11-17/publish.py
++++ docs/checkpoints/task-capacity-six-2026-11-17/publish_qualified.py
+@@ -22 +22 @@
+-assert not (BASE / 'publication-before.tar.gz').exists(), 'one-shot publisher'
++assert not (BASE / 'qualified-publication-before.tar.gz').exists(), 'one-shot publisher'
+@@ -26 +26 @@
+-with tarfile.open(BASE / 'publication-before.tar.gz', 'x:gz') as archive:
++with tarfile.open(BASE / 'qualified-publication-before.tar.gz', 'x:gz') as archive:
+@@ -31 +31 @@
+-(BASE / 'publication-identities.json').write_text(json.dumps(identities, indent=2, sort_keys=True) + '\n')
++(BASE / 'qualified-publication-identities.json').write_text(json.dumps(identities, indent=2, sort_keys=True) + '\n')
+@@ -54 +54 @@
+-start = text.index('- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.8`')
++start = text.index('- ID: `TYPE-REFERENCE-BOOK.8`')
+@@ -56,0 +57 @@
++assert '  Goal: Reconcile the exact legacy documentation task-status contradictions encountered during intake.' in legacy, 'legacy owner Goal'
+@@ -59 +60 @@
+-intake = json.loads((BASE / 'legacy-intake.json').read_bytes())
++intake = json.loads((BASE / 'legacy-intake-qualified.json').read_bytes())

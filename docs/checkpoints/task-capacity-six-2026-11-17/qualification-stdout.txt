@@ -1,0 +1,1 @@
+{"proposed_renewed_bytes": 9649, "qualification_only": true, "qualified_sources": 6, "result": "PASS", "targets_unchanged": true}
