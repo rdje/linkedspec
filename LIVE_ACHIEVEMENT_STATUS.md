@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-PNT: original nonadjacent source qualification after verified publication and capacity renewal.
+PNT: bounded nonadjacent source qualification complete; helper/caller paths next.
 
 ## Latest Completed Slice
 
-TYPE-REFERENCE-BOOK.1.2.23.4.38 — Existing MDBOOK-VARIANT-AGNOSTIC epoch preserves8 IDs/all CORE/two complete bodies/full18599-byte tail; six pointers renew6521 current-text bytes. All nine public queries, independent ten-control recovery and current target/manifest check pass. The actual legacy dependency alias RED/canonical GREEN is excluded here and owned by pending39; no shared tool, cap, runtime or original book-proof change.
+TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.1 — Bounded single-my literal source pass:159 sources/322 IO sites/192 opens/3218 quoted variable statements/188 literal declarations; no new nonadjacent binding, one adjacent baseline preserved and122 unresolved file operands retained. Eight source specimens, actual intervening-write RED, eight evidence controls and current160 input identities pass. No source program executes; broader semantics/native/registration admission remains open.
 
 ## Next Action
 
-Activate TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.1: qualify nonadjacent fixed literal declarations across the retained159-source cohort; keep other helper/generated/native/registration owners open.
+Activate TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2: qualify file-read helper formals and finite literal/constructed caller paths across all159 retained sources; split before implementation if needed.
 
 ## Recent Completions
 
+- TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.1 — bounded188 literals/no new nonadjacent binding; adjacent1/IO322/unresolved122 retained; eight specimens/write RED/eight controls/current160.
 - TYPE-REFERENCE-BOOK.1.2.23.4.38 — exact MDBOOK epoch renews6521 text bytes; alias guard39 owned; original source next.
 - TYPE-REFERENCE-BOOK.1.2.23.4.30.2.1 — canonical checkpoint3e04f083 published; fresh refs match, admission open.
 - TYPE-REFERENCE-BOOK.1.2.23.4.30.2.0 — canonical preparation and scoped budget note; actual push/outcome remains separate.
@@ -29,7 +30,6 @@ Activate TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.1: qualify non
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.2 — Rust generated:320 bindings/319 targets/three parents/two templates/three commands/current442/historical321/twelve controls; original reader refusal retained, no SDK.
 - TYPE-REFERENCE-BOOK.1.2.23.4.35 — existing Perl AST epoch:28 IDs/23 pointers/five unchanged bodies/29 queries/ten controls;13074 current bytes renewed.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.1 — Rust21/bindings59/targets39/filesystem21/readbacks5/exports6/current159/historical61/eleven controls/two refusals; no SDK.
-- TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.0 — Julia20/read-sites52/bindings69/targets49/modules14/captures12/qualifications3/current169/thirteen corrected controls and victim oracle; no SDK.
 
 
 ## History

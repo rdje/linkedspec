@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-17 — preserve negative source results and dynamic quote context
+
+TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.1: Bounded single-my literal source pass:159 sources/322 IO sites/192 opens/3218 quoted variable statements/188 literal declarations; no new nonadjacent binding, one adjacent baseline preserved and122 unresolved file operands retained. Eight source specimens, actual intervening-write RED, eight evidence controls and current160 input identities pass. No source program executes; broader semantics/native/registration admission remains open. The retained wide declaration census preserves841 raw symbol cooccurrences; these are deliberately not bindings. A quoted key inside an INC lookup remains a dynamic expression. The original verbose reader/result and exact bounded-output delta are retained; result values remain identical. Evidence: `docs/checkpoints/perl-nonadjacent-literals-2026-11-17/REVIEW.md`.
+
 ## 2026-11-17 — qualify exact epoch fields and own legacy dependency loss
 
 TYPE-REFERENCE-BOOK.1.2.23.4.38: Existing MDBOOK-VARIANT-AGNOSTIC epoch preserves8 IDs/all CORE/two complete bodies/full18599-byte tail; six pointers renew6521 current-text bytes. All nine public queries, independent ten-control recovery and current target/manifest check pass. The actual legacy dependency alias RED/canonical GREEN is excluded here and owned by pending39; no shared tool, cap, runtime or original book-proof change. Larger source proposals and the actual failed legacy-field preservation probe remain intact; current writer uses only qualified canonical contract fields. Guard39 is P2 after agreed coverage, earlier before any epoch needing that legacy dependency spelling. Evidence: `docs/checkpoints/task-headroom-closed-2026-11-17/REVIEW.md`.

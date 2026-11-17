@@ -1,0 +1,62 @@
+{
+  "MEMORY.md": {
+    "bytes": 1729,
+    "mode": 420,
+    "sha256": "df1145d9a7db00a06c5ef539bf6968b3e630f9542cce34fffedb0c80ee882e6c"
+  },
+  "docs/checkpoints/perl-nonadjacent-literals-2026-11-17/logic.py": {
+    "bytes": 2302,
+    "mode": 420,
+    "sha256": "e0cde8de481a8ff11eed57ba489e031ebbc769bc3db67662201014e50b5e36cd"
+  },
+  "docs/checkpoints/perl-nonadjacent-literals-2026-11-17/review.py": {
+    "bytes": 14352,
+    "mode": 420,
+    "sha256": "72d7ba7a30e0ce856840567cf37e5ab45c939312e719a78645e94ae01ca8a27e"
+  },
+  "docs/checkpoints/perl-nonadjacent-literals-2026-11-17/validate.py": {
+    "bytes": 2723,
+    "mode": 420,
+    "sha256": "a42745b34c8d0ab7bc36eefa32af519d56ddb0bbca67125ff2434f26f9546470"
+  },
+  "docs/linkedspec-book/src/development/documentation-workflow.md": {
+    "bytes": 84295,
+    "mode": 420,
+    "sha256": "68aaee5c86621567377f7947e06dce2614349b457743da80ae82d62bf467aff2"
+  },
+  "scripts/check_memory_architecture.sh": {
+    "bytes": 3833,
+    "mode": 493,
+    "sha256": "4496a79f81339a904174d5dfb422fcfb95489579f684a43827803143fc367992"
+  },
+  "scripts/check_readme_routing_pressure.pl": {
+    "bytes": 50959,
+    "mode": 493,
+    "sha256": "fd520f23545803ea57304abfd10f127f1a7480eb0e5d08a4e4bbb21cccb8d144"
+  },
+  "tools/project_data_env.sh": {
+    "bytes": 9311,
+    "mode": 493,
+    "sha256": "a389533fd1e80737091a10eeea08ec807c429f9ce212a42f47a4f02c9b4cef73"
+  },
+  "tools/project_data_run.sh": {
+    "bytes": 11043,
+    "mode": 493,
+    "sha256": "65f2b526b3547e00fa57b11dc9ef3d11e719a4ad5dcc383cb5a87e3104e9b82f"
+  },
+  "tools/roll_document_history.pl": {
+    "bytes": 14589,
+    "mode": 493,
+    "sha256": "2e7d20efd52fbdb82bcb367c9b8e63686f614b16597df5fca74c1f06108f20e6"
+  },
+  "tools/run_mdbook_local.sh": {
+    "bytes": 1731,
+    "mode": 493,
+    "sha256": "ef232c0bcb54fd2b32478b97e2ed98ede533873bf60332226e0c1af319780515"
+  },
+  "tools/run_python_project_data.sh": {
+    "bytes": 1486,
+    "mode": 493,
+    "sha256": "0bc03bb8f4ce550397da9fda086215a1d9f6f452ec413605fbcb8976c06af604"
+  }
+}

@@ -206,6 +206,18 @@ Variable-bound paths need a narrower source claim. Across159 retained original a
 
 IO syntax also needs operand roles. A subsequent159-source inventory retains322 sites, including the same34 direct literal sites,35 scalar-output declarations and one process-pipe declaration. It leaves122 variable or constructed file operands and130 non-open sites explicit:121 readline forms plus nine glob, directory, pipe or sysread Words. Scalar-backed output captures supply no input file; a handle read needs its handle origin resolved before it can identify an input. A source-shape role alone establishes neither the selected callee nor runtime reachability. Controlled scalar-reference removal distinguishes a capture declaration from a variable file operand without running the application.
 
+A nonadjacent declaration pass retains the same159 sources and322 IO sites. It examines3218 quoted variable statements, including188 restricted single-my literal declarations, and adds no binding beyond the adjacent baseline. The122 unresolved file operands stay explicit. A quoted path used as an `INC` lookup key is part of a dynamic expression, rather than a fixed initializer. Raw symbol cooccurrence across scopes is not binding evidence.
+
+For this bounded source shape, an unrelated literal declaration can separate a path declaration from an open:
+
+```perl
+my $path = 'tests/input.json';
+my $marker = 'unchanged';
+open my $fh, '<:raw', $path or die $!;
+```
+
+Replacing the middle statement with `$path = 'tests/changed.json';` excludes that source binding. Opaque intervening calls, outer-scope lookup and shadowing also need explicit treatment. These examples test source classification without opening a file; complete Perl scope, alias, callee and phase semantics remain separate verification work.
+
 Resolve an unresolved input cohort in bounded stages: fixed variable declarations, helper formal/caller bindings, then library, process and handle origins. Each stage preserves the complete source population and its unresolved sites; a successful lexical stage does not close independent semantic or native-input verification.
 
 A dated retention review can also reuse a clean Git input without copying its full packet. Compare the actual index stream with the exact mode/object/path inverse of the retained base tree before interpreting it, and preserve byte identity plus an altered-input RED control. This proves logical input recovery; it does not establish physical index, native-tool or filesystem custody, and a metadata census grants no deletion authority.

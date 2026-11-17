@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "bash",
+    "tools/project_data_run.sh",
+    "env",
+    "PERL5LIB=",
+    "PERL5OPT=",
+    "perl",
+    "docs/checkpoints/perl-nonadjacent-literals-2026-11-17/inventory.pl"
+  ],
+  "cwd": ".",
+  "stdin_bytes": 1800,
+  "stdin_sha256": "974addd53cacb03f5ba874276a86407e697597bd381cda2f827ddc5143fa5f5a"
+}

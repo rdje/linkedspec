@@ -1,0 +1,5 @@
+{
+  "original_sha256": "d2bf379adcc6e2b7e63bf56e1f9a571d78ca7d93c2476245a1238d89d4258130",
+  "qualified_sha256": "72d7ba7a30e0ce856840567cf37e5ab45c939312e719a78645e94ae01ca8a27e",
+  "scope": "Remove one unused dead expression; gate retained original and new instrument epochs; bound CLI output only. Computation and full first result remain unchanged."
+}

@@ -1,0 +1,52 @@
+{
+  "CHANGES.md": {
+    "bytes": 38972,
+    "mode": 420,
+    "sha256": "3462b7b2a5bc6dab01abfd7c287df91c7d7c85183306869b415f4ee0de8a9439"
+  },
+  "DEVELOPMENT_NOTES.md": {
+    "bytes": 35891,
+    "mode": 420,
+    "sha256": "931fae2f8e96b4de51270ac3399479b33904f5619c676d9f43d559b6efa732ee"
+  },
+  "LIVE_ACHIEVEMENT_STATUS.md": {
+    "bytes": 4186,
+    "mode": 420,
+    "sha256": "1d13d2d49343dee5a79c942d9b938462aa27af19eaa8144747e3515408c972a3"
+  },
+  "MEMORY.md": {
+    "bytes": 1609,
+    "mode": 420,
+    "sha256": "c3b09741ea360925e875f9d2ce46e4cf91cdb6f240befcaed81bdbfc46e122bb"
+  },
+  "ROADMAP_V2.md": {
+    "bytes": 274062,
+    "mode": 420,
+    "sha256": "1a55fd835831aca563c88e3794bd7c3911149c0c98b30b4728a4d540f2895f86"
+  },
+  "docs/TASK_TREE.md": {
+    "bytes": 347726,
+    "mode": 420,
+    "sha256": "c3a7511ee0a242e52bf79daa263d0fb22f3256cf301f74e52e1e8f7778e00bf1"
+  },
+  "docs/checkpoints/perl-nonadjacent-literals-2026-11-17/publish_complete.py": {
+    "bytes": 12657,
+    "mode": 420,
+    "sha256": "7b39ed232391bfc6828da03419b5a160d2c72cd7aa3f3768eea21daa4fab6785"
+  },
+  "docs/linkedspec-book/src/development/documentation-workflow.md": {
+    "bytes": 83286,
+    "mode": 420,
+    "sha256": "d9fecc126a2b5794b0d9a0c600a5b794eed80e8d839c45109ff717de60a052a8"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.md": {
+    "bytes": 20908,
+    "mode": 420,
+    "sha256": "1326f35263e28dfd3cf7f36ff2a63bfcdc5e634e4d153fc6e046ab0925b4211c"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.overview.md": {
+    "bytes": 619090,
+    "mode": 420,
+    "sha256": "a902168df3857b1d0a6847e0f796727754a5fdf410dfec6c7925b378c1cc4485"
+  }
+}

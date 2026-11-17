@@ -1,0 +1,7 @@
+{
+  "argv": [
+    "perl",
+    "scripts/check_readme_routing_pressure.pl"
+  ],
+  "cwd": "."
+}

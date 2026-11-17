@@ -1,0 +1,16 @@
+{
+  "result": "REFUSED",
+  "exception": "ValueError: substring not found",
+  "source": "publish.py",
+  "source_sha256": "8b80cf21ff0b80acad89108aa984ab7bc84cd3f1bfda40ab9557c0b823e436d1",
+  "location": "docs/TASK_TREE.md assumed November17 marker; actual canonical markers are Current frontier and Latest PNT slice",
+  "publisher_exit": 1,
+  "outer_shell_exit": 0,
+  "outer_limitation": "Following index refresh succeeded; outer shell exit0 is not publisher success. Original outer tool channels were observed in session, without a separate complete retained subprocess log.",
+  "partial_writes": [
+    "docs/tasks/TYPE-REFERENCE-BOOK.overview.md",
+    "docs/tasks/TYPE-REFERENCE-BOOK.md",
+    "ROADMAP_V2.md"
+  ],
+  "repair": "Separate publish_complete.py continues remaining writes after inspecting exact partial diff; original publisher/source/before-image stay unchanged."
+}

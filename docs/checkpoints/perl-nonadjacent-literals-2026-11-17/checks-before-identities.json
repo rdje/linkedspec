@@ -1,0 +1,27 @@
+{
+  "docs/checkpoints/perl-nonadjacent-literals-2026-11-17/capture_checks.py": {
+    "bytes": 2785,
+    "mode": 420,
+    "sha256": "3ae58c1e0ad088c7e48a9a051021ffa23dcbab3ead0e044dc70bd48191141209"
+  },
+  "docs/checkpoints/perl-nonadjacent-literals-2026-11-17/capture_inventory.py": {
+    "bytes": 2350,
+    "mode": 420,
+    "sha256": "cffe3f2884c3ddb3477aeb9300d62b1de6abfb383dd5bec8ef57fbd0daf5147a"
+  },
+  "docs/checkpoints/perl-nonadjacent-literals-2026-11-17/capture_probe.py": {
+    "bytes": 4122,
+    "mode": 420,
+    "sha256": "2e3123512aa21f4c3c62f27857b8c9af575367083c4715baffaab094fe0ef4bd"
+  },
+  "docs/checkpoints/perl-nonadjacent-literals-2026-11-17/logic.py": {
+    "bytes": 2302,
+    "mode": 420,
+    "sha256": "e0cde8de481a8ff11eed57ba489e031ebbc769bc3db67662201014e50b5e36cd"
+  },
+  "docs/checkpoints/perl-nonadjacent-literals-2026-11-17/specimens.json": {
+    "bytes": 1786,
+    "mode": 420,
+    "sha256": "73cb761a7400b17df3af90e0af0a98ef7de63036c7d281823115bf1547112ba0"
+  }
+}

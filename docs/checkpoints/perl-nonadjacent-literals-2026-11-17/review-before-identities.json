@@ -1,0 +1,47 @@
+{
+  "docs/checkpoints/perl-nonadjacent-literals-2026-11-17/additional-git-inputs.json": {
+    "bytes": 1624,
+    "mode": 420,
+    "sha256": "e3a66656641905ff408b9d526400fde618db58c61e67396cb3eb69d5a8746f45"
+  },
+  "docs/checkpoints/perl-nonadjacent-literals-2026-11-17/capture_checks.py": {
+    "bytes": 2785,
+    "mode": 420,
+    "sha256": "3ae58c1e0ad088c7e48a9a051021ffa23dcbab3ead0e044dc70bd48191141209"
+  },
+  "docs/checkpoints/perl-nonadjacent-literals-2026-11-17/capture_inventory.py": {
+    "bytes": 2350,
+    "mode": 420,
+    "sha256": "cffe3f2884c3ddb3477aeb9300d62b1de6abfb383dd5bec8ef57fbd0daf5147a"
+  },
+  "docs/checkpoints/perl-nonadjacent-literals-2026-11-17/capture_probe.py": {
+    "bytes": 4122,
+    "mode": 420,
+    "sha256": "2e3123512aa21f4c3c62f27857b8c9af575367083c4715baffaab094fe0ef4bd"
+  },
+  "docs/checkpoints/perl-nonadjacent-literals-2026-11-17/logic.py": {
+    "bytes": 2302,
+    "mode": 420,
+    "sha256": "e0cde8de481a8ff11eed57ba489e031ebbc769bc3db67662201014e50b5e36cd"
+  },
+  "docs/checkpoints/perl-nonadjacent-literals-2026-11-17/prepare_review.py": {
+    "bytes": 1647,
+    "mode": 420,
+    "sha256": "883114c4a74da986f8a79466ecbc61ceba36e26020cfa2ec743ed7874742f4e8"
+  },
+  "docs/checkpoints/perl-nonadjacent-literals-2026-11-17/review.py": {
+    "bytes": 14204,
+    "mode": 420,
+    "sha256": "d2bf379adcc6e2b7e63bf56e1f9a571d78ca7d93c2476245a1238d89d4258130"
+  },
+  "docs/checkpoints/perl-nonadjacent-literals-2026-11-17/source-controls.json": {
+    "bytes": 1538,
+    "mode": 420,
+    "sha256": "d94f6851ad1533e19c2f456bfc34b43b299204fae772a61f38107f63ee770b53"
+  },
+  "docs/checkpoints/perl-nonadjacent-literals-2026-11-17/sources.json": {
+    "bytes": 26085,
+    "mode": 420,
+    "sha256": "dbfcd323df91aed77424edd0526aa53527e9d6f5dc5f1031ff764c8dacb7b726"
+  }
+}

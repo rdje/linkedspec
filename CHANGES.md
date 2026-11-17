@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-17 — qualify nonadjacent Perl literal source candidates
+
+TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.1: Bounded single-my literal source pass:159 sources/322 IO sites/192 opens/3218 quoted variable statements/188 literal declarations; no new nonadjacent binding, one adjacent baseline preserved and122 unresolved file operands retained. Eight source specimens, actual intervening-write RED, eight evidence controls and current160 input identities pass. No source program executes; broader semantics/native/registration admission remains open. Evidence: `docs/checkpoints/perl-nonadjacent-literals-2026-11-17/REVIEW.md`.
+
 ## 2026-11-17 — renew closed book-task narrative capacity
 
 TYPE-REFERENCE-BOOK.1.2.23.4.38: Existing MDBOOK-VARIANT-AGNOSTIC epoch preserves8 IDs/all CORE/two complete bodies/full18599-byte tail; six pointers renew6521 current-text bytes. All nine public queries, independent ten-control recovery and current target/manifest check pass. The actual legacy dependency alias RED/canonical GREEN is excluded here and owned by pending39; no shared tool, cap, runtime or original book-proof change. Larger source proposals and the actual failed legacy-field preservation probe remain intact; current writer uses only qualified canonical contract fields. Guard39 is P2 after agreed coverage, earlier before any epoch needing that legacy dependency spelling. Evidence: `docs/checkpoints/task-headroom-closed-2026-11-17/REVIEW.md`.

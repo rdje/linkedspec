@@ -1,0 +1,48 @@
+[
+  {
+    "content": "my $legacy_native_path='docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.3.1.6.0.1-native.json';",
+    "declaration": [
+      74,
+      1,
+      1
+    ],
+    "open": [
+      75,
+      1,
+      1
+    ],
+    "operand": "$legacy_native_path",
+    "parent": "t/actionir_receiver_scalar_copy.t",
+    "quotes": [
+      {
+        "class": "PPI::Token::Quote::Single",
+        "content": "'docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.3.1.6.0.1-native.json'",
+        "literal": "docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.3.1.6.0.1-native.json"
+      }
+    ],
+    "scope": []
+  },
+  {
+    "content": "my $owner = $INC{'LinkedSpec/ActionIR/MethodLowering.pm'};",
+    "declaration": [
+      15,
+      1,
+      1
+    ],
+    "open": [
+      16,
+      1,
+      1
+    ],
+    "operand": "$owner",
+    "parent": "t/array_concat_open_arity_result_guard_composition.t",
+    "quotes": [
+      {
+        "class": "PPI::Token::Quote::Single",
+        "content": "'LinkedSpec/ActionIR/MethodLowering.pm'",
+        "literal": "LinkedSpec/ActionIR/MethodLowering.pm"
+      }
+    ],
+    "scope": []
+  }
+]

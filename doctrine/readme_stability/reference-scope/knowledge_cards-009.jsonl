@@ -26,6 +26,7 @@
 {"bytes":4545,"lines":66,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-nested-raw-readiness-diagnosis.md","sha256":"b4aae022d9d8d6ebfa08a30e118546f9553fba964113e47c8375a94095d30a07","type":"member"}
 {"bytes":4784,"lines":55,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-newline-statement-separator-coverage-gap.md","sha256":"346ebd8b7f649be9f2e13acaac841b56c615e4edcf940131c0771c637b66be1f","type":"member"}
 {"bytes":2961,"lines":32,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-newline-switch-close-terminator-gap.md","sha256":"dad24ead2f364fe84ec7b5b3eba12dc84ea7c88e2782d8425efe514af59cf5e2","type":"member"}
+{"bytes":2656,"lines":40,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.1","path":"docs/knowledge/perl-nonadjacent-literal-source-boundary.md","sha256":"1a8f06bd94e0e4314bffda39bd66f18e761377bdaee622dd8aebe2e68e707eb2","type":"member"}
 {"bytes":5786,"lines":83,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-normalization-call-grammar.md","sha256":"a4ec8114e3f6c5f9c850747b023eacb8efb5d2b710cccfe654f51f2cb7bff492","type":"member"}
 {"bytes":6214,"lines":91,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-numeric-reducer-direct-read-rejection.md","sha256":"f5998287e7b5921d06653648985dfef5f7696e552d85a27c3ffb203803a1794c","type":"member"}
 {"bytes":2622,"lines":40,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-numeric-reducer-string-result-kinds.md","sha256":"07743a905ac3ea277b3d69e5befc246dd7c2f2719cfddac4368d7572374ef4b0","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":6086,"lines":84,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-trace-wrapper-source-observation-gap.md","sha256":"025b0939c814b4935a34c50d221aef5f9f8a4194d55b4e63334eb750d513873c","type":"member"}
 {"bytes":4135,"lines":58,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-typed-error-json-observation-boundary.md","sha256":"3fc5eda9e3752596b5dcde88e3c2a3da0b3610804c47676c7901cb73572780bf","type":"member"}
 {"bytes":1633,"lines":24,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-unicode-artifact-filename-aliases.md","sha256":"48fd9e73cf77d15669d22bca8b72239f8c23f6f9b0f9bc03f7a2e93918a61b48","type":"member"}
-{"bytes":3313,"lines":50,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-unicode-recognition-operand-extraction.md","sha256":"4df1d2dbd521d5294f2373a3c5b43f90675d12aa6114546cfc711a98c36fcb81","type":"member"}

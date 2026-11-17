@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.1",
+  "claims": [
+    {
+      "name": "bounded-nonadjacent-perl-source-forms",
+      "statement": "Bounded single-my literal source pass:159 sources/322 IO sites/192 opens/3218 quoted variable statements/188 literal declarations; no new nonadjacent binding, one adjacent baseline preserved and122 unresolved file operands retained. Eight source specimens, actual intervening-write RED, eight evidence controls and current160 input identities pass. No source program executes; broader semantics/native/registration admission remains open.",
+      "scope": "Only restricted source grammar over retained159 originals/named contexts; no complete Perl binding, scope, alias, phase, callee, path evaluation, reached IO or dependency-graph closure.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/perl-nonadjacent-literals-2026-11-17/review.py",
+        "granularity": "Every source and322 IO/192 open identities, all3218 quoted-variable records/188 bounded declarations, exact adjacent declaration/baseline target and122 unresolved file operands.",
+        "result": "{\"actual_changed_source\": \"RED at both lexer exits0: intervening path write\", \"baseline\": {\"bytes\": 41492, \"mode\": 420, \"path\": \"docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.3.1.6.0.1-native.json\", \"sha256\": \"c086f46ae36b5ee58902de82cc5384fc77f91ece5282c98323e919cf5ed11e78\"}, \"boundary\": \"historical retained source forms\", \"bounded_literal_declarations\": 188, \"current_inputs\": 160, \"new_nonadjacent_bindings\": 0, \"open_words\": 192, \"preserved_adjacent_bindings\": 1, \"quoted_symbol_cooccurrences\": 841, \"quoted_variable_statements\": 3218, \"rejected_controls\": [\"document population\", \"source body\", \"site population\", \"source site role\", \"source site operand\", \"quoted literal identity\", \"binding qualification\", \"target body\"], \"result\": \"PASS\", \"sites\": 322, \"source_documents\": 159, \"specimens\": 8, \"unresolved_file_operands\": 122}"
+      },
+      "falsify": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.2",
+        "reason": "Eight independent source specimens, actual intervening-write RED and eight reason-sensitive evidence mutations establish the bounded source rule. Full independent Perl/callee/alias/scope/phase/interpolation semantics remain broader3.2; raw841 symbol cooccurrences are deliberately not bindings."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Actual project producers/input modes, source requests and all command channels are retained before use or recovered through exact Git/blob/SHA256 references. Original reader/result and qualified before-use epoch remain distinct. External PPI/Perl/Python/library/toolchain/OS, inherited environment, outer-first-use/per-read/source-origin/physical and original baseline custody remain4.2/SESSION5. No program execution or canonical admission."
+      }
+    },
+    {
+      "name": "nonadjacent-source-and-evidence-controls",
+      "statement": "Eight independent source specimens pass; replacing an unrelated literal declaration with a path write rejects the original binding oracle at both lexer exits0. Eight evidence corruptions reject, current160 source/target identities pass.",
+      "scope": "Exact retained source requests and observations, scoped grammar and evidence oracles; no inspected source execution.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/perl-nonadjacent-literals-2026-11-17/review.py --current",
+        "granularity": "Each specimen, changed-source request/output and separate altered-evidence victim; exact160 current source/target bodies/modes.",
+        "result": "{\"changed_source\": \"RED at both lexer exits0: intervening path write\", \"current_inputs\": 160, \"rejected_controls\": [\"document population\", \"source body\", \"site population\", \"source site role\", \"source site operand\", \"quoted literal identity\", \"binding qualification\", \"target body\"], \"specimens\": 8}"
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "Intervening mutation, shadowing, outer scope, opaque calls or quoted expressions could be accepted as a fixed nonadjacent binding, or missing/altered retained evidence could pass.",
+        "oracle": "Independent source expectations plus actual source substitution; earlier IO and adjacent ledgers and baseline target archive; independent raw-quote/source-slice checks.",
+        "red_control": "Actual path-write substitution causes RED at parser exits0; document/source/site/role/operand/quote/qualification/target alterations reject."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Actual project producers/input modes, source requests and all command channels are retained before use or recovered through exact Git/blob/SHA256 references. Original reader/result and qualified before-use epoch remain distinct. External PPI/Perl/Python/library/toolchain/OS, inherited environment, outer-first-use/per-read/source-origin/physical and original baseline custody remain4.2/SESSION5. No program execution or canonical admission."
+      }
+    },
+    {
+      "name": "post-capacity-outgoing-estimate",
+      "statement": "Actual committed193cf737 monitor estimates11334895 non-thin bytes/two ahead versus cached published3e04f083; this slice is excluded.",
+      "scope": "Committed HEAD against cached origin/main only; all uncommitted changes excluded. No network remote refresh or negotiated wire/server/future-size promise. Source/policy/config/ref/command and logical-object metadata retained before pack use; native/physical Git/cache/compressor/toolchain/OS closure remains4.2/SESSION5. Raw diagnostic pack remains ignored on this volume. Preparation100MB is advisory, not a bound on future work or CI receipt growth.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/publication-size-monitor-2026-11-12/measure.py",
+        "granularity": "Actual retained committed/cached-origin range, producer/config/ref/command channels and logical object metadata. A future monitor invocation measures a different epoch.",
+        "result": "{\"ahead\": 2, \"cached_origin_main\": \"3e04f0830abb0338542027d7bf2d2634c34596e7\", \"decimal_gb\": 0.011334895, \"early_push_trigger_bytes\": 1500000000, \"estimated_non_thin_pack_bytes\": 11334895, \"evidence\": \".linkedspec-data/push-monitor/20261117T173723.167674Z\", \"gib\": 0.010556443594396114, \"head\": \"193cf737dc4de027728146ab7bbdf7687cf2d0a7\", \"largest_outgoing_blob_bytes\": 7302997, \"largest_outgoing_blob_oid\": \"729b5770f2445afdb6c5de9598e2782896a3a1ea\", \"limits\": \"Committed HEAD against cached origin/main only; all uncommitted changes excluded. No network remote refresh or negotiated wire/server/future-size promise. Source/policy/config/ref/command and logical-object metadata retained before pack use; native/physical Git/cache/compressor/toolchain/OS closure remains4.2/SESSION5. Raw diagnostic pack remains ignored on this volume. Preparation100MB is advisory, not a bound on future work or CI receipt growth.\", \"object_format\": \"sha1\", \"object_rows\": 337, \"pack_footer\": \"ad01782aad309288b0faf7d14298085798ff8b87\", \"pack_sha256\": \"270466aa53c27204a6f34b346c5dae4676a2f63c4f6b67e296b2713cce5cb07a\", \"packed_objects\": 337, \"preparation_due\": false, \"preparation_threshold_bytes\": 1400000000, \"remaining_to_trigger_bytes\": 1488665105, \"trigger_reached\": false, \"unique_object_ids\": 337}"
+      },
+      "falsify": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.30",
+        "reason": "Metadata/empty-range/stream/stat/footer checks remain retained; independent actual-file falsification remains30. Raw diagnostic pack stays ignored on this repository volume."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Selected monitor metadata and producers are copied after use; no original before-use or physical/native provenance credit is added. Full external Git/compressor/library/cache/toolchain/OS/inherited environment/outer-first-use/per-read/source-origin custody remains4.2/SESSION5. No fresh remote, wire/server or future-size promise."
+      }
+    }
+  ]
+}

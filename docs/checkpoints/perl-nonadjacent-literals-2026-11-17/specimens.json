@@ -1,0 +1,10 @@
+[
+ {"id":"nonadjacent","source":"my $path='tests/input.json'; my $marker='unchanged'; open my $fh, '<:raw', $path or die $!;\n","expected":[{"symbol":"$path","source_path":"tests/input.json","qualification":"nonadjacent-source-shape","gap":1,"scope":[]}]},
+ {"id":"write","source":"my $path='tests/input.json'; $path='tests/other.json'; open my $fh, '<', $path or die $!;\n","expected":[{"symbol":"$path","source_path":"tests/input.json","qualification":"excluded-gap","gap":1,"scope":[]}]},
+ {"id":"opaque-call","source":"my $path='tests/input.json'; arbitrary_call(); open my $fh, '<', $path or die $!;\n","expected":[{"symbol":"$path","source_path":"tests/input.json","qualification":"excluded-gap","gap":1,"scope":[]}]},
+ {"id":"outer-scope","source":"my $path='tests/input.json'; if ($condition) { open my $fh, '<', $path or die $!; }\n","expected":[]},
+ {"id":"quoted-only","source":"my $expected=q{my $path='tests/input.json'; my $marker='x'; open my $fh, '<', $path or die $!;};\n","expected":[]},
+ {"id":"inc-lookup","source":"my $path=$INC{'LinkedSpec/ActionIR/MethodLowering.pm'}; my $marker='x'; open my $fh, '<', $path or die $!;\n","expected":[]},
+ {"id":"adjacent-and-inert-begin","source":"BEGIN { die 'must not execute'; } my $path='tests/input.json'; open my $fh, '<', $path or die $!;\n","expected":[{"symbol":"$path","source_path":"tests/input.json","qualification":"adjacent-source-shape","gap":0,"scope":[]}]},
+ {"id":"shadow","source":"my $path='tests/input.json'; my $path='tests/shadow.json'; open my $fh, '<', $path or die $!;\n","expected":[{"symbol":"$path","source_path":"tests/shadow.json","qualification":"adjacent-source-shape","gap":0,"scope":[]},{"symbol":"$path","source_path":"tests/input.json","qualification":"excluded-gap","gap":1,"scope":[]}]}
+]

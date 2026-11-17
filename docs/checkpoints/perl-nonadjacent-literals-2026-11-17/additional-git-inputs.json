@@ -1,0 +1,37 @@
+{
+  "docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.3.1.6.0.1-native.json": {
+    "blob": "156015fbb5a980418311ea1cf50f745ea19b76a0",
+    "bytes": 41492,
+    "mode": 420,
+    "revision": "193cf737dc4de027728146ab7bbdf7687cf2d0a7",
+    "sha256": "c086f46ae36b5ee58902de82cc5384fc77f91ece5282c98323e919cf5ed11e78"
+  },
+  "docs/checkpoints/perl-other-io-2026-11-17/commands/corpus-stdout.gz": {
+    "blob": "028854ce6ba014ec3aa0a9a8c269c1be94804e2d",
+    "bytes": 13278,
+    "mode": 420,
+    "revision": "193cf737dc4de027728146ab7bbdf7687cf2d0a7",
+    "sha256": "090152b10834c194385109b92aa4d653bc7990505734549fe0d652072e55137a"
+  },
+  "docs/checkpoints/perl-variable-literal-qualification-2026-11-17/commands/corpus-stdout.gz": {
+    "blob": "d566af3570c7df2214afc153de64bc37ec07dc34",
+    "bytes": 12415,
+    "mode": 420,
+    "revision": "193cf737dc4de027728146ab7bbdf7687cf2d0a7",
+    "sha256": "c23265bfdf7e644ef4a1fcaefc11491661da9a42b6d02d31e8341f458a3a43d7"
+  },
+  "docs/checkpoints/perl-variable-literal-qualification-2026-11-17/targets-identities.json": {
+    "blob": "4bc358574b19f8d631e7bd11b73d7b363eb104cf",
+    "bytes": 201,
+    "mode": 420,
+    "revision": "193cf737dc4de027728146ab7bbdf7687cf2d0a7",
+    "sha256": "7dfd98f39abfeaa9d3c2dd9b2a0b2c8bdb1002a66dea5f695650b09f11b250bd"
+  },
+  "docs/checkpoints/perl-variable-literal-qualification-2026-11-17/targets.tar.gz": {
+    "blob": "898392117b88904573d4034854e63267557d5bc5",
+    "bytes": 13596,
+    "mode": 420,
+    "revision": "193cf737dc4de027728146ab7bbdf7687cf2d0a7",
+    "sha256": "268512e0c89444ed13a927e81ea57a4bfa42c6f761226cf5ef029ad5d7bdcb7a"
+  }
+}

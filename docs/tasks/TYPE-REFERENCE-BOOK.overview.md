@@ -2177,10 +2177,15 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Outcome: Parent contract and full inherited cohort preserved; nonadjacent1, helper/caller2, library/process/non-open3 and reconciliation4 are ordered. No source classification, runtime or admission promoted. Evidence: docs/checkpoints/perl-helper-path-plan-2026-11-17/.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.1`
-  Status: `pending`
+  Status: `completed`
   Goal: Qualify nonadjacent fixed literal variable declarations at open operands.
   Acceptance: Full159 sources; exact declaration/use/scope/conditions and intervening-write exclusions, retained target bodies and independent source controls. Preserve adjacent1 and unresolved sites; no evaluated values or reached IO.
-  Schedule: Resume after headroom38; checkpoint publication no longer blocks.
+  Activation: Clean193cf737; all159 retained sources. Static source forms only.
+  Verification tier: `focused`
+  Focused checks: Frozen PPI source/site/declaration/condition ledger, independent specimens and changed-source RED; target identities, book/scope/memory/history and normal hooks.
+  Canonical trigger: Registration4.1.2/final clean push; no shared runtime, tool, contract or policy change.
+  Claim verification: `docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.1.json`
+  Outcome: Bounded188 literals add no nonadjacent binding; adjacent1/sites322/unresolved122 preserved. Eight specimens/write RED/eight controls/current160 PASS. Evidence: docs/checkpoints/perl-nonadjacent-literals-2026-11-17/REVIEW.md. Broader scope/callee/alias forms remain3.2; helper2 next.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2`
   Status: `pending`

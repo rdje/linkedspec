@@ -1,0 +1,27 @@
+{
+  "docs/checkpoints/perl-nonadjacent-literals-2026-11-17/capture_inventory.py": {
+    "bytes": 2350,
+    "mode": 420,
+    "sha256": "cffe3f2884c3ddb3477aeb9300d62b1de6abfb383dd5bec8ef57fbd0daf5147a"
+  },
+  "docs/checkpoints/perl-nonadjacent-literals-2026-11-17/inventory.pl": {
+    "bytes": 6145,
+    "mode": 420,
+    "sha256": "04fa93e8738b6695fcd1175822ac0027c788acb3e9dc952608cd4a12de132675"
+  },
+  "tools/project_data_env.sh": {
+    "bytes": 9311,
+    "mode": 493,
+    "sha256": "a389533fd1e80737091a10eeea08ec807c429f9ce212a42f47a4f02c9b4cef73"
+  },
+  "tools/project_data_run.sh": {
+    "bytes": 11043,
+    "mode": 493,
+    "sha256": "65f2b526b3547e00fa57b11dc9ef3d11e719a4ad5dcc383cb5a87e3104e9b82f"
+  },
+  "tools/run_python_project_data.sh": {
+    "bytes": 1486,
+    "mode": 493,
+    "sha256": "0bc03bb8f4ce550397da9fda086215a1d9f6f452ec413605fbcb8976c06af604"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "bash",
+    "tools/run_mdbook_local.sh",
+    "--dest-dir",
+    "book"
+  ],
+  "cwd": "."
+}

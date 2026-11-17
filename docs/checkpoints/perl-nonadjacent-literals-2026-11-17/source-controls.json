@@ -1,0 +1,80 @@
+{
+  "actual_changed_source": {
+    "native_exits": [
+      0,
+      0
+    ],
+    "oracle": "RED",
+    "reason": "intervening path write replaces independent declaration"
+  },
+  "observed": [
+    [
+      {
+        "gap": 1,
+        "qualification": "nonadjacent-source-shape",
+        "scope": [],
+        "source_path": "tests/input.json",
+        "symbol": "$path"
+      }
+    ],
+    [
+      {
+        "gap": 1,
+        "qualification": "excluded-gap",
+        "scope": [],
+        "source_path": "tests/input.json",
+        "symbol": "$path"
+      }
+    ],
+    [
+      {
+        "gap": 1,
+        "qualification": "excluded-gap",
+        "scope": [],
+        "source_path": "tests/input.json",
+        "symbol": "$path"
+      }
+    ],
+    [],
+    [],
+    [],
+    [
+      {
+        "gap": 0,
+        "qualification": "adjacent-source-shape",
+        "scope": [],
+        "source_path": "tests/input.json",
+        "symbol": "$path"
+      }
+    ],
+    [
+      {
+        "gap": 0,
+        "qualification": "adjacent-source-shape",
+        "scope": [],
+        "source_path": "tests/shadow.json",
+        "symbol": "$path"
+      },
+      {
+        "gap": 1,
+        "qualification": "excluded-gap",
+        "scope": [],
+        "source_path": "tests/input.json",
+        "symbol": "$path"
+      }
+    ]
+  ],
+  "red": [
+    [
+      {
+        "gap": 1,
+        "qualification": "excluded-gap",
+        "scope": [],
+        "source_path": "tests/input.json",
+        "symbol": "$path"
+      }
+    ]
+  ],
+  "result": "PASS",
+  "specimens": 8
+}

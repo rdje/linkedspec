@@ -1,0 +1,22 @@
+{
+  "docs/checkpoints/perl-nonadjacent-literals-2026-11-17/qualify_reader.py": {
+    "bytes": 3461,
+    "mode": 420,
+    "sha256": "4d97a33ec0445cc9bb193e3d90e90ccf8093d0ab31e353d0582f017cdf4a7cd0"
+  },
+  "docs/checkpoints/perl-nonadjacent-literals-2026-11-17/reader-delta.json": {
+    "bytes": 356,
+    "mode": 420,
+    "sha256": "6415dbd83c32055eaface6758c1cf263547e6ebc680650de2c7818478b7df8ef"
+  },
+  "docs/checkpoints/perl-nonadjacent-literals-2026-11-17/reader-presentation.diff": {
+    "bytes": 2046,
+    "mode": 420,
+    "sha256": "8ccd343b40fce4a78f171b19e0aa689fb01bbb5a13d9f8132347f07a72597b8e"
+  },
+  "docs/checkpoints/perl-nonadjacent-literals-2026-11-17/review.py": {
+    "bytes": 14352,
+    "mode": 420,
+    "sha256": "72d7ba7a30e0ce856840567cf37e5ab45c939312e719a78645e94ae01ca8a27e"
+  }
+}
