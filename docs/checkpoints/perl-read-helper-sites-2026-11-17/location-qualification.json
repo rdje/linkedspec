@@ -1,0 +1,24 @@
+{
+  "candidate_definitions": 83,
+  "helper_words": 342,
+  "opcodes": "pos and entersub distinguish native builtin from named function call",
+  "original_location": null,
+  "original_native_exit": 0,
+  "qualified_location": [
+    1,
+    1,
+    1
+  ],
+  "qualified_native_exit": 0,
+  "result": "PASS",
+  "root": "Unqualified pos uses the Perl regex-position operation; the custom function is bypassed. Exact rename alone restores source locations.",
+  "vocabulary": [
+    "bytes",
+    "load_json",
+    "packet",
+    "read_file",
+    "read_fixture",
+    "read_json",
+    "slurp"
+  ]
+}

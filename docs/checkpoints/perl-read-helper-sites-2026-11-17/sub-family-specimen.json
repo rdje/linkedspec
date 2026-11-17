@@ -1,0 +1,7 @@
+{
+  "source": "BEGIN { die 'must not execute'; }\nsub read_file { my ($path)=@_; open my $fh, '<', $path or die $!; }\n",
+  "expected_heads": [
+    "BEGIN",
+    "sub"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "result": "PASS",
+  "historical_current_field": null,
+  "dated_current_field": 159,
+  "every_other_field_identical": true,
+  "before_image": "validation-before.tar.gz",
+  "source_observations_unchanged": true
+}

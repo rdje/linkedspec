@@ -1,0 +1,481 @@
+{
+  "result": "PASS",
+  "specimens": [
+    {
+      "actual": {
+        "calls": [
+          [
+            "same-source-named-call-form",
+            [
+              [
+                0,
+                "scalar-source-prefix",
+                "'tests/input.json'"
+              ]
+            ]
+          ],
+          [
+            "unbounded-call-form",
+            []
+          ]
+        ],
+        "routes": [
+          [
+            "adjacent-formal-open-source",
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "calls": [
+          [
+            "same-source-named-call-form",
+            [
+              [
+                0,
+                "scalar-source-prefix",
+                "'tests/input.json'"
+              ]
+            ]
+          ],
+          [
+            "unbounded-call-form",
+            []
+          ]
+        ],
+        "routes": [
+          [
+            "adjacent-formal-open-source",
+            0
+          ]
+        ]
+      },
+      "id": "tuple-and-bare",
+      "result": "PASS"
+    },
+    {
+      "actual": {
+        "calls": [
+          [
+            "same-source-named-call-form",
+            [
+              [
+                1,
+                "scalar-source-prefix",
+                "'tests/input.json'"
+              ]
+            ]
+          ]
+        ],
+        "routes": [
+          [
+            "adjacent-formal-open-source",
+            1
+          ]
+        ]
+      },
+      "expected": {
+        "calls": [
+          [
+            "same-source-named-call-form",
+            [
+              [
+                1,
+                "scalar-source-prefix",
+                "'tests/input.json'"
+              ]
+            ]
+          ]
+        ],
+        "routes": [
+          [
+            "adjacent-formal-open-source",
+            1
+          ]
+        ]
+      },
+      "id": "second-slot",
+      "result": "PASS"
+    },
+    {
+      "actual": {
+        "calls": [
+          [
+            "no-bounded-formal-open-relation",
+            []
+          ]
+        ],
+        "routes": [
+          [
+            "intervening-or-nested-source",
+            null
+          ]
+        ]
+      },
+      "expected": {
+        "calls": [
+          [
+            "no-bounded-formal-open-relation",
+            []
+          ]
+        ],
+        "routes": [
+          [
+            "intervening-or-nested-source",
+            null
+          ]
+        ]
+      },
+      "id": "intervening-write",
+      "result": "PASS"
+    },
+    {
+      "actual": {
+        "calls": [
+          [
+            "no-bounded-formal-open-relation",
+            []
+          ]
+        ],
+        "routes": [
+          [
+            "anonymous-before-named",
+            null
+          ]
+        ]
+      },
+      "expected": {
+        "calls": [
+          [
+            "no-bounded-formal-open-relation",
+            []
+          ]
+        ],
+        "routes": [
+          [
+            "anonymous-before-named",
+            null
+          ]
+        ]
+      },
+      "id": "anonymous",
+      "result": "PASS"
+    },
+    {
+      "actual": {
+        "calls": [
+          [
+            "excluded-hash-key-word",
+            []
+          ],
+          [
+            "excluded-method-word",
+            []
+          ],
+          [
+            "excluded-namespace-word",
+            []
+          ]
+        ],
+        "routes": [
+          [
+            "adjacent-formal-open-source",
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "calls": [
+          [
+            "excluded-hash-key-word",
+            []
+          ],
+          [
+            "excluded-method-word",
+            []
+          ],
+          [
+            "excluded-namespace-word",
+            []
+          ]
+        ],
+        "routes": [
+          [
+            "adjacent-formal-open-source",
+            0
+          ]
+        ]
+      },
+      "id": "word-roles",
+      "result": "PASS"
+    },
+    {
+      "actual": {
+        "calls": [
+          [
+            "ambiguous-local-definitions",
+            []
+          ]
+        ],
+        "routes": [
+          [
+            "adjacent-formal-open-source",
+            0
+          ],
+          [
+            "adjacent-formal-open-source",
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "calls": [
+          [
+            "ambiguous-local-definitions",
+            []
+          ]
+        ],
+        "routes": [
+          [
+            "adjacent-formal-open-source",
+            0
+          ],
+          [
+            "adjacent-formal-open-source",
+            0
+          ]
+        ]
+      },
+      "id": "duplicate-definitions",
+      "result": "PASS"
+    },
+    {
+      "actual": {
+        "calls": [
+          [
+            "package-lookup-unqualified",
+            []
+          ]
+        ],
+        "routes": [
+          [
+            "adjacent-formal-open-source",
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "calls": [
+          [
+            "package-lookup-unqualified",
+            []
+          ]
+        ],
+        "routes": [
+          [
+            "adjacent-formal-open-source",
+            0
+          ]
+        ]
+      },
+      "id": "package",
+      "result": "PASS"
+    },
+    {
+      "actual": {
+        "calls": [
+          [
+            "same-source-named-call-form",
+            [
+              [
+                0,
+                "missing-or-list-expansion-unqualified",
+                "@paths"
+              ]
+            ]
+          ]
+        ],
+        "routes": [
+          [
+            "adjacent-formal-open-source",
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "calls": [
+          [
+            "same-source-named-call-form",
+            [
+              [
+                0,
+                "missing-or-list-expansion-unqualified",
+                "@paths"
+              ]
+            ]
+          ]
+        ],
+        "routes": [
+          [
+            "adjacent-formal-open-source",
+            0
+          ]
+        ]
+      },
+      "id": "shift-and-array",
+      "result": "PASS"
+    },
+    {
+      "actual": {
+        "calls": [
+          [
+            "same-source-named-call-form",
+            [
+              [
+                0,
+                "scalar-source-prefix",
+                "'tests/input.json'"
+              ]
+            ]
+          ]
+        ],
+        "routes": [
+          [
+            "direct-argument-open-source",
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "calls": [
+          [
+            "same-source-named-call-form",
+            [
+              [
+                0,
+                "scalar-source-prefix",
+                "'tests/input.json'"
+              ]
+            ]
+          ]
+        ],
+        "routes": [
+          [
+            "direct-argument-open-source",
+            0
+          ]
+        ]
+      },
+      "id": "direct-argument",
+      "result": "PASS"
+    },
+    {
+      "actual": {
+        "calls": [
+          [
+            "guarded-definition-unqualified",
+            []
+          ]
+        ],
+        "routes": [
+          [
+            "adjacent-formal-open-source",
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "calls": [
+          [
+            "guarded-definition-unqualified",
+            []
+          ]
+        ],
+        "routes": [
+          [
+            "adjacent-formal-open-source",
+            0
+          ]
+        ]
+      },
+      "id": "guarded-definition",
+      "result": "PASS"
+    },
+    {
+      "actual": {
+        "calls": [
+          [
+            "same-source-named-call-form",
+            [
+              [
+                0,
+                "missing-or-list-expansion-unqualified",
+                "File::Spec->catfile($root,'tests','input.json')"
+              ]
+            ]
+          ]
+        ],
+        "routes": [
+          [
+            "adjacent-formal-open-source",
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "calls": [
+          [
+            "same-source-named-call-form",
+            [
+              [
+                0,
+                "missing-or-list-expansion-unqualified",
+                "File::Spec->catfile($root,'tests','input.json')"
+              ]
+            ]
+          ]
+        ],
+        "routes": [
+          [
+            "adjacent-formal-open-source",
+            0
+          ]
+        ]
+      },
+      "id": "constructed-group",
+      "result": "PASS"
+    },
+    {
+      "actual": {
+        "calls": [
+          [
+            "no-bounded-formal-open-relation",
+            []
+          ]
+        ],
+        "routes": [
+          [
+            "intervening-or-nested-source",
+            null
+          ]
+        ]
+      },
+      "expected": {
+        "calls": [
+          [
+            "no-bounded-formal-open-relation",
+            []
+          ]
+        ],
+        "routes": [
+          [
+            "intervening-or-nested-source",
+            null
+          ]
+        ]
+      },
+      "id": "heredoc-body",
+      "result": "PASS"
+    }
+  ]
+}

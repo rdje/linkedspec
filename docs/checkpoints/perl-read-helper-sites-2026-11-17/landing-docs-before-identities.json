@@ -1,0 +1,52 @@
+{
+  "CHANGES.md": {
+    "bytes": 40953,
+    "mode": 420,
+    "sha256": "c90edf4005d51f947ad36ba708c264399d6d79aa2044f6f560beb1f1a7d9b734"
+  },
+  "DEVELOPMENT_NOTES.md": {
+    "bytes": 38785,
+    "mode": 420,
+    "sha256": "ce2276bf5d06e635045cf9ff38951aa736a836e1bc9792cb65cbabb4d556646b"
+  },
+  "MEMORY.md": {
+    "bytes": 1862,
+    "mode": 420,
+    "sha256": "8c0eef99a0221567c69688d2221027cb0520a1f7debbb9c456d5dbadbbf18f54"
+  },
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/REVIEW.md": {
+    "bytes": 6332,
+    "mode": 420,
+    "sha256": "c32b84bc527f2b21803c16bf23153aa5f91d8647b3801d885154f744919c1d58"
+  },
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/finish_landing_docs.py": {
+    "bytes": 5269,
+    "mode": 420,
+    "sha256": "8d559f04ef10bbd67514a71f2736e2e61b1577c6279d614c35eba3de388e4f4f"
+  },
+  "docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.1.json": {
+    "bytes": 10919,
+    "mode": 420,
+    "sha256": "71943e66054a81f3ed50af1c28b74d1cd6a3b6b4a1e38b8adf8035ec7c4136cf"
+  },
+  "docs/knowledge/perl-read-helper-source-relations.md": {
+    "bytes": 1781,
+    "mode": 420,
+    "sha256": "8fc31b384bc62a44dc96b943ae3f8f5a3415f2a583c9eb9643454e68f43d0903"
+  },
+  "docs/knowledge/perl-source-location-helper-pos-collision.md": {
+    "bytes": 1523,
+    "mode": 420,
+    "sha256": "9c7a45408ca1086cdd87a10df05de2b50970aad896af4296685b2f87f2f92fa0"
+  },
+  "docs/knowledge/ppi-sub-query-scheduled-source-heads.md": {
+    "bytes": 1559,
+    "mode": 420,
+    "sha256": "f26487a87f29f837755494b91e02da6152525190a4672cbebdba6c5e817d4efc"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.overview.md": {
+    "bytes": 622446,
+    "mode": 420,
+    "sha256": "623cec8f3f30dd50bc2c9be29f77775c4de2d2e6e0a166d7e01c608c6387c418"
+  }
+}

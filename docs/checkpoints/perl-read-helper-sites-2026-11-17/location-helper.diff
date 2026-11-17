@@ -1,0 +1,33 @@
+--- original/lexer.pl
++++ qualified/lexer.pl
+@@ -64 +64 @@
+-sub pos {
++sub source_position {
+@@ -73 +73 @@
+-    return [map { {class => ref($_), location => pos($_),
++    return [map { {class => ref($_), location => source_position($_),
+@@ -92 +92 @@
+-            $named = {name => sub_name($node), location => pos($node)};
++            $named = {name => sub_name($node), location => source_position($node)};
+@@ -100,2 +100,2 @@
+-            push @blocks, {block_location => pos($node), parent_class => ref($parent),
+-                parent_location => pos($parent), parts => $head};
++            push @blocks, {block_location => source_position($node), parent_class => ref($parent),
++                parent_location => source_position($parent), parts => $head};
+@@ -162 +162 @@
+-        push @subroutines, {name => sub_name($sub), location => pos($sub), parts => parts($sub),
++        push @subroutines, {name => sub_name($sub), location => source_position($sub), parts => parts($sub),
+@@ -164,2 +164,2 @@
+-            body_location => ref($body) ? pos($body) : undef,
+-            body_statements => ref($body) ? [map { {class => ref($_), location => pos($_),
++            body_location => ref($body) ? source_position($body) : undef,
++            body_statements => ref($body) ? [map { {class => ref($_), location => source_position($_),
+@@ -172 +172 @@
+-        packages => [map { {location => pos($_), content => $_->content, parts => parts($_)} }
++        packages => [map { {location => source_position($_), content => $_->content, parts => parts($_)} }
+@@ -214 +214 @@
+-        push @calls, {ordinal => $ordinal, raw => $raw, location => pos($token), role => $role,
++        push @calls, {ordinal => $ordinal, raw => $raw, location => source_position($token), role => $role,
+@@ -216 +216 @@
+-            statement_location => pos($statement), source_region => region($statement, $source, $offsets),
++            statement_location => source_position($statement), source_region => region($statement, $source, $offsets),

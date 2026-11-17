@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "git",
+    "rev-list",
+    "--objects",
+    "--no-object-names",
+    "48daa024ba9b51ca45dec54499f3a377d34bfd3a",
+    "^3e04f0830abb0338542027d7bf2d2634c34596e7"
+  ],
+  "cwd": ".",
+  "environment": {
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "LC_ALL": "C"
+  }
+}

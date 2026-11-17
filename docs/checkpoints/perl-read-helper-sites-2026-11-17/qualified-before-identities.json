@@ -1,0 +1,37 @@
+{
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/capture_probe.py": {
+    "bytes": 4927,
+    "mode": 420,
+    "sha256": "5212d4f6c8cdf7c1f816b3b03d2fb3546daf8e8edf9678f774668832894dfa95"
+  },
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/capture_qualified.py": {
+    "bytes": 5629,
+    "mode": 420,
+    "sha256": "9e1336df4a7044dce1c392b9f04efcf3becf6cae641b6c326d596f79d31323f7"
+  },
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/diagnose-position.pl": {
+    "bytes": 308,
+    "mode": 420,
+    "sha256": "46c465b34949e75490e8c25c912dd4c6b9c8b5592cdfd097c18dc414c0ea7cc8"
+  },
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/lexer-qualified.pl": {
+    "bytes": 10645,
+    "mode": 420,
+    "sha256": "98e7ecf7394fb7156b96777433fcc871c5a609c93139990425e2f03de2785cfd"
+  },
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/lexer.pl": {
+    "bytes": 10513,
+    "mode": 420,
+    "sha256": "d5574f97b9247fcb3a87c0bfb4d9a1bdf9a467ff1a498901394f25cb1d430735"
+  },
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/location-helper.diff": {
+    "bytes": 4068,
+    "mode": 420,
+    "sha256": "a46f1a74a850e370f87bf312bbdd21235442b7b41efc00d27e08fee463bde180"
+  },
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/location-specimen.json": {
+    "bytes": 216,
+    "mode": 420,
+    "sha256": "d56f2e42e7371f5459b32ed4dc2a3e87d3c825ccf9c17e6b77bba226ff19dc40"
+  }
+}

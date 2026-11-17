@@ -1,0 +1,12 @@
+{
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/finalize.py": {
+    "bytes": 7372,
+    "sha256": "e0a8806631b69defec3200f923afab04f2d1df5adcf1453316213745d7011f4a",
+    "mode": 420
+  },
+  "docs/linkedspec-book/src/development/documentation-workflow.md": {
+    "bytes": 86960,
+    "sha256": "f51b235c0201734d627c4795729afefd8947e8df3141813a3b310dcd3c0a265d",
+    "mode": 420
+  }
+}

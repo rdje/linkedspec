@@ -1,0 +1,47 @@
+{
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/capture_analysis.py": {
+    "bytes": 1735,
+    "mode": 420,
+    "sha256": "484564f3538b1fddc25b3305e5e1258994abf9b20335a0a61217a15e662f6992"
+  },
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/capture_controls.py": {
+    "bytes": 4303,
+    "mode": 420,
+    "sha256": "003134f3159a4b662052575bf3714c5ffef38bdece19d19cdb2eca3e29bf99cf"
+  },
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/capture_probe.py": {
+    "bytes": 4927,
+    "mode": 420,
+    "sha256": "5212d4f6c8cdf7c1f816b3b03d2fb3546daf8e8edf9678f774668832894dfa95"
+  },
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/capture_qualified.py": {
+    "bytes": 5629,
+    "mode": 420,
+    "sha256": "9e1336df4a7044dce1c392b9f04efcf3becf6cae641b6c326d596f79d31323f7"
+  },
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/location-qualification.json": {
+    "bytes": 582,
+    "mode": 420,
+    "sha256": "49b39ebe53c4c2fda4301292e4c6c6c3cc2b02d9765a35dd5956a4c4512149f8"
+  },
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/logic.py": {
+    "bytes": 8183,
+    "mode": 420,
+    "sha256": "f1ed7b0cc9f293bdff8d6c2e61aa631a22f50b78aebbd0f11c5a330f0c219160"
+  },
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/prepare_review.py": {
+    "bytes": 721,
+    "mode": 420,
+    "sha256": "1ea30a96a887271c911d5d234a01c33c2ee50219f46338827080c1479353000b"
+  },
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/relations.py": {
+    "bytes": 8620,
+    "mode": 420,
+    "sha256": "c2a9708fa4a8832837e6d1f9541955811524e76cc96064ec6b67fc6916d1d784"
+  },
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/review.py": {
+    "bytes": 14324,
+    "mode": 420,
+    "sha256": "185dcf15311cb46b68a858fa3ef43150b6cdd32ae7432e1c01c2e31b44719992"
+  }
+}

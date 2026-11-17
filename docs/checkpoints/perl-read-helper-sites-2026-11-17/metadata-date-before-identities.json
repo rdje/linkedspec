@@ -1,0 +1,17 @@
+{
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/refresh_metadata_date.py": {
+    "bytes": 1575,
+    "sha256": "bbb202c39e121e7a8c7207a9a38cf3f98b80cfa4b639f1ca175e2641a0b15796",
+    "mode": 420
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.overview.md": {
+    "bytes": 622312,
+    "sha256": "19eec816d91e8631fe3bb97e6d1b083cbccb80010bb2b813995ef1e1df83f5d2",
+    "mode": 420
+  },
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/REVIEW.md": {
+    "bytes": 6096,
+    "sha256": "5576bd105794dc71143d104e96d86f64c0baf6da24436760ccb4d5edc11bf4f4",
+    "mode": 420
+  }
+}

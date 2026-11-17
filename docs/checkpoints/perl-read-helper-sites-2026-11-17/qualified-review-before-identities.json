@@ -1,0 +1,22 @@
+{
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/capture_review_qualification.py": {
+    "bytes": 2905,
+    "mode": 420,
+    "sha256": "3e705da0bcc4214e6ba263f0efa542bcff0befcc14bef137af377ef44a66b8eb"
+  },
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/diagnose-sub-family.pl": {
+    "bytes": 1229,
+    "mode": 420,
+    "sha256": "c13ac5caebd7d53d264bfe6503bff1205941e8b26e3bec1a9fb4e5ac77b7cf58"
+  },
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/review_qualified.py": {
+    "bytes": 4818,
+    "mode": 420,
+    "sha256": "3228efa7777a85069c60269134c985e1d107eaa7ca5c4fbddb10b7fb6cf13f6a"
+  },
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/sub-family-specimen.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "f7244880d856afb5f218d2d0f14f08ec97349be447a5744a93e6f7d28491241b"
+  }
+}

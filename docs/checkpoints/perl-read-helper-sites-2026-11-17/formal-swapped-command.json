@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "bash",
+    "tools/project_data_run.sh",
+    "env",
+    "PERL5LIB=",
+    "PERL5OPT=",
+    "perl",
+    "docs/checkpoints/perl-read-helper-sites-2026-11-17/lexer-qualified.pl"
+  ],
+  "cwd": ".",
+  "stdin_bytes": 285,
+  "stdin_sha256": "263622c74f36a17cd8792ca878f67be090ccfa86231fd9b31b35da9eee4e3582"
+}

@@ -1,0 +1,17 @@
+{
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/analysis-inputs.json": {
+    "bytes": 212,
+    "mode": 420,
+    "sha256": "1b31a02e914ca4cf062af721ce521eeb2b2620bdfad3f54179aa4ea58ac85de9"
+  },
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/capture_analysis.py": {
+    "bytes": 1735,
+    "mode": 420,
+    "sha256": "484564f3538b1fddc25b3305e5e1258994abf9b20335a0a61217a15e662f6992"
+  },
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/logic.py": {
+    "bytes": 8183,
+    "mode": 420,
+    "sha256": "f1ed7b0cc9f293bdff8d6c2e61aa631a22f50b78aebbd0f11c5a330f0c219160"
+  }
+}

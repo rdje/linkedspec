@@ -1,0 +1,240 @@
+[
+  {
+    "id": "tuple-and-bare",
+    "source": "sub read_file { my ($path)=@_; open my $fh, '<', $path or die $!; }\nmy $value=read_file('tests/input.json'); read_file 'tests/another.json';\n",
+    "routes": [
+      [
+        "adjacent-formal-open-source",
+        0
+      ]
+    ],
+    "calls": [
+      [
+        "same-source-named-call-form",
+        [
+          [
+            0,
+            "scalar-source-prefix",
+            "'tests/input.json'"
+          ]
+        ]
+      ],
+      [
+        "unbounded-call-form",
+        []
+      ]
+    ]
+  },
+  {
+    "id": "second-slot",
+    "source": "sub read_file { my ($label,$path)=@_; open my $fh, '<:raw', $path or die $!; }\nread_file('label','tests/input.json');\n",
+    "routes": [
+      [
+        "adjacent-formal-open-source",
+        1
+      ]
+    ],
+    "calls": [
+      [
+        "same-source-named-call-form",
+        [
+          [
+            1,
+            "scalar-source-prefix",
+            "'tests/input.json'"
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "intervening-write",
+    "source": "sub read_file { my ($path)=@_; $path='tests/other.json'; open my $fh, '<', $path or die $!; }\nread_file('tests/input.json');\n",
+    "routes": [
+      [
+        "intervening-or-nested-source",
+        null
+      ]
+    ],
+    "calls": [
+      [
+        "no-bounded-formal-open-relation",
+        []
+      ]
+    ]
+  },
+  {
+    "id": "anonymous",
+    "source": "sub factory { return sub { my ($path)=@_; open my $fh, '<', $path or die $!; }; }\nfactory();\n",
+    "routes": [
+      [
+        "anonymous-before-named",
+        null
+      ]
+    ],
+    "calls": [
+      [
+        "no-bounded-formal-open-relation",
+        []
+      ]
+    ]
+  },
+  {
+    "id": "word-roles",
+    "source": "sub read_file { my ($path)=@_; open my $fh, '<', $path or die $!; }\nmy $quoted=q{read_file('inert')}; my %key=(read_file=>'value'); $object->read_file('tests/a'); Other::read_file('tests/b');\n",
+    "routes": [
+      [
+        "adjacent-formal-open-source",
+        0
+      ]
+    ],
+    "calls": [
+      [
+        "excluded-hash-key-word",
+        []
+      ],
+      [
+        "excluded-method-word",
+        []
+      ],
+      [
+        "excluded-namespace-word",
+        []
+      ]
+    ]
+  },
+  {
+    "id": "duplicate-definitions",
+    "source": "sub read_file { my ($path)=@_; open my $fh, '<', $path or die $!; }\nsub read_file { my ($path)=@_; open my $fh, '<', $path or die $!; }\nread_file('tests/input.json');\n",
+    "routes": [
+      [
+        "adjacent-formal-open-source",
+        0
+      ],
+      [
+        "adjacent-formal-open-source",
+        0
+      ]
+    ],
+    "calls": [
+      [
+        "ambiguous-local-definitions",
+        []
+      ]
+    ]
+  },
+  {
+    "id": "package",
+    "source": "package Example;\nsub read_file { my ($path)=@_; open my $fh, '<', $path or die $!; }\nread_file('tests/input.json');\n",
+    "routes": [
+      [
+        "adjacent-formal-open-source",
+        0
+      ]
+    ],
+    "calls": [
+      [
+        "package-lookup-unqualified",
+        []
+      ]
+    ]
+  },
+  {
+    "id": "shift-and-array",
+    "source": "sub read_file { my $path=shift; open my $fh, '<', $path or die $!; }\nread_file(@paths);\n",
+    "routes": [
+      [
+        "adjacent-formal-open-source",
+        0
+      ]
+    ],
+    "calls": [
+      [
+        "same-source-named-call-form",
+        [
+          [
+            0,
+            "missing-or-list-expansion-unqualified",
+            "@paths"
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "direct-argument",
+    "source": "sub read_file { open my $fh, '<:raw', $_[0] or die $!; local $/; return <$fh>; }\nread_file('tests/input.json');\n",
+    "routes": [
+      [
+        "direct-argument-open-source",
+        0
+      ]
+    ],
+    "calls": [
+      [
+        "same-source-named-call-form",
+        [
+          [
+            0,
+            "scalar-source-prefix",
+            "'tests/input.json'"
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "guarded-definition",
+    "source": "if ($condition) { sub read_file { my ($path)=@_; open my $fh, '<', $path or die $!; }\n}\nread_file('tests/input.json');\n",
+    "routes": [
+      [
+        "adjacent-formal-open-source",
+        0
+      ]
+    ],
+    "calls": [
+      [
+        "guarded-definition-unqualified",
+        []
+      ]
+    ]
+  },
+  {
+    "id": "constructed-group",
+    "source": "sub read_file { my ($path)=@_; open my $fh, '<', $path or die $!; }\nread_file(File::Spec->catfile($root,'tests','input.json'));\n",
+    "routes": [
+      [
+        "adjacent-formal-open-source",
+        0
+      ]
+    ],
+    "calls": [
+      [
+        "same-source-named-call-form",
+        [
+          [
+            0,
+            "missing-or-list-expansion-unqualified",
+            "File::Spec->catfile($root,'tests','input.json')"
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "heredoc-body",
+    "source": "sub read_file {\n my ($path)=@_;\n my $note=<<'TEXT';\nread_file('inert');\nTEXT\n open my $fh, '<', $path or die $!;\n}\nread_file('tests/input.json');\n",
+    "routes": [
+      [
+        "intervening-or-nested-source",
+        null
+      ]
+    ],
+    "calls": [
+      [
+        "no-bounded-formal-open-relation",
+        []
+      ]
+    ]
+  }
+]

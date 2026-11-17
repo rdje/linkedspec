@@ -1,0 +1,22 @@
+{
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/lexer-qualified.pl": {
+    "bytes": 10644,
+    "mode": 420,
+    "sha256": "8eb9d0bffe830e6300ac80b352063f6722cf39cf3757a9f59d1e24aeec9f2c0b"
+  },
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/lexer.pl": {
+    "bytes": 10512,
+    "mode": 420,
+    "sha256": "4abdf816d4492ee07f96c1e8475cd3bf084cb8d86d74e2f704bd70be7a191aac"
+  },
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/location-helper.diff": {
+    "bytes": 2027,
+    "mode": 420,
+    "sha256": "edc6c0bea058d4c73f615990f2574e16d39fea5071d010f345e09fb25d7e29f2"
+  },
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/review_landing.py": {
+    "bytes": 4734,
+    "mode": 420,
+    "sha256": "17df3eaeac5c0a700ae818803e41219f703a3941c84cc08fed9d35d0017adba4"
+  }
+}

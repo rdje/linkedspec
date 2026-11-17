@@ -1,0 +1,2160 @@
+[
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $file, '<:raw', $path or die \"cannot read $path: $!\";",
+      "my $rows = $json->decode(do { local $/; <$file> });"
+    ],
+    "location": [
+      16,
+      1,
+      1
+    ],
+    "name": "read_json",
+    "parent": "t/array_transform_result_guard_composition.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          18,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $file, '<:raw', $path or die \"cannot read $path: $!\";",
+      "my $rows = $json->decode(do { local $/; <$file> });"
+    ],
+    "location": [
+      16,
+      1,
+      1
+    ],
+    "name": "read_json",
+    "parent": "t/array_transform_source_isolation.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          18,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/boundary_capture_fluent_results.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/capture_advance_number_results.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/capture_advance_text_results.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/capture_boundary_number_results.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          2,
+          2
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/capture_boundary_text_results.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $file, '<:encoding(UTF-8)', $path or die \"$path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "slurp",
+    "parent": "t/capture_collection_selection.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          2,
+          2
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      12,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/capture_reset_value_block.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          14,
+          2,
+          2
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path)=@_;",
+      "open my $file,'<:encoding(UTF-8)',$path or die \"$path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      12,
+      1,
+      1
+    ],
+    "name": "slurp",
+    "parent": "t/computed_selection_functions.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          14,
+          2,
+          2
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $file, '<:encoding(UTF-8)', $path or die \"$path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      9,
+      1,
+      1
+    ],
+    "name": "slurp",
+    "parent": "t/computed_selection_noncall_contract.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          11,
+          2,
+          2
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $file, '<:encoding(UTF-8)', $path or die \"$path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      12,
+      1,
+      1
+    ],
+    "name": "slurp",
+    "parent": "t/conditional_selection.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          14,
+          2,
+          2
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/constructor_result_composition.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/contains_block_operand_composition.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/contains_result_guard_composition.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/copied_null_contains_composition.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/copied_null_index_composition.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/copied_null_presence_composition.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $file, '<:raw', $path or die \"cannot read $path: $!\";",
+      "my $rows = $json->decode(do { local $/; <$file> });"
+    ],
+    "location": [
+      12,
+      1,
+      1
+    ],
+    "name": "read_json",
+    "parent": "t/copy_result_guard_composition.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          14,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/count_block_source_composition.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/count_copy_source_composition.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/count_logical_source_composition.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/cursor_rewind_result.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/cursor_statement_scope.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $file, '<', $path or die \"$path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      7,
+      1,
+      1
+    ],
+    "name": "read_fixture",
+    "parent": "t/defined_default_receiver_contract.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          9,
+          2,
+          2
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/definedness_native_numeric_contract.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/definedness_result_guard_composition.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "open my $fh, '<:raw', $_[0] or die $!;",
+      "local $/;",
+      "return <$fh>;"
+    ],
+    "location": [
+      23,
+      1,
+      1
+    ],
+    "name": "bytes",
+    "parent": "t/document_history_catalog.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          24,
+          5,
+          5
+        ],
+        "operand": "$_[0]",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/emptiness_result_guard_composition.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path)=@_;",
+      "open my $fh,'<',$path or die \"$path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      6,
+      1,
+      1
+    ],
+    "name": "read_fixture",
+    "parent": "t/emptiness_result_receiver_contract.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          6,
+          34,
+          34
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      10,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/entry_match_number_result_continuations.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          12,
+          2,
+          2
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/free_default_result_composition.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/free_numeric_comparison_result_composition.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/free_numeric_result_composition.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/free_string_result_composition.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/gap_slot_record_selection.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/gap_string_result.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/has_key_result_guard_composition.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path)=@_;",
+      "open my $fh,'<',$path or die \"$path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      6,
+      1,
+      1
+    ],
+    "name": "read_fixture",
+    "parent": "t/has_key_result_receiver_contract.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          6,
+          34,
+          34
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $file, '<:raw', $path or die \"cannot read $path: $!\";",
+      "my $value = $json->decode(do { local $/; <$file> });"
+    ],
+    "location": [
+      16,
+      1,
+      1
+    ],
+    "name": "read_json",
+    "parent": "t/hash_helper_source_isolation.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          18,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $file, '<:raw', $path or die \"cannot read $path: $!\";",
+      "my $rows = $json->decode(do { local $/; <$file> });"
+    ],
+    "location": [
+      16,
+      1,
+      1
+    ],
+    "name": "read_json",
+    "parent": "t/hash_value_result_guard_composition.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          18,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $file, '<:raw', $path or die \"cannot read $path: $!\";",
+      "my $rows = $json->decode(do { local $/; <$file> });"
+    ],
+    "location": [
+      12,
+      1,
+      1
+    ],
+    "name": "read_json",
+    "parent": "t/hash_view_receiver_source_policy.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          14,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $file, '<:raw', $path or die \"cannot read $path: $!\";",
+      "my $rows = $json->decode(do { local $/; <$file> });"
+    ],
+    "location": [
+      12,
+      1,
+      1
+    ],
+    "name": "read_json",
+    "parent": "t/hash_view_result_guard_composition.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          14,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/index_block_operand_composition.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/index_result_guard_composition.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($name) = @_;",
+      "open my $file, '<', 'docs/checkpoints/type-operation-inventory/'.$name.'.json' or die $!;",
+      "local $/;"
+    ],
+    "location": [
+      10,
+      1,
+      1
+    ],
+    "name": "packet",
+    "parent": "t/inline_condition_value_blocks.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          12,
+          2,
+          2
+        ],
+        "operand": "'docs/checkpoints/type-operation-inventory/'.$name.'.json'",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path)=@_;",
+      "open my $file,'<:encoding(UTF-8)',$path or die \"$path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "slurp",
+    "parent": "t/input_cursor_result_continuations.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          12,
+          16,
+          16
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      12,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/input_mark_value_block_statements.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          14,
+          2,
+          2
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      12,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/key_count_block_source_composition.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          14,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      12,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/key_count_callable_result_guard_composition.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          14,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      12,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/key_count_result_guard_composition.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          14,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      12,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/key_count_source_domain.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          14,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      12,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/length_count_source_ownership.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          14,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      12,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/length_result_guard_composition.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          14,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/lexical_result_guard_composition.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path)=@_;",
+      "open my $file,'<',$path or die \"$path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      7,
+      1,
+      1
+    ],
+    "name": "slurp",
+    "parent": "t/logical_receiver_method_contract.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          9,
+          2,
+          2
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/logical_result_guard_composition.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      12,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/mark_name_advance_arguments.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          14,
+          2,
+          2
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      12,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/mark_name_number_arguments.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          14,
+          2,
+          2
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      12,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/mark_name_text_arguments.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          14,
+          2,
+          2
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      12,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/mark_name_write_arguments.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          14,
+          2,
+          2
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      12,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/named_mark_number_results.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          14,
+          2,
+          2
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      12,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/named_take_reversed_span.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          14,
+          2,
+          2
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/perl_sort_scope.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open(my $fh, '<', $path) or die \"Cannot read '$path': $!\";",
+      "local $/;"
+    ],
+    "location": [
+      49191,
+      1,
+      1
+    ],
+    "name": "slurp",
+    "parent": "t/phase0_regression.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          49193,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"Could not read '$path': $!\";",
+      "local $/;"
+    ],
+    "location": [
+      13,
+      1,
+      1
+    ],
+    "name": "slurp",
+    "parent": "t/punctuation_light_zero_arg_contract.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          15,
+          2,
+          2
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/push_payload_values.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/push_result_fluent.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/push_result_selection.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/receiver_string_bridge_guards.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path)=@_;",
+      "open my $file,'<',$path or die \"$path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      7,
+      1,
+      1
+    ],
+    "name": "slurp",
+    "parent": "t/reduction_result_receiver_contract.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          9,
+          2,
+          2
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/rule_call_result_selection.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $file, '<:encoding(UTF-8)', $path or die \"$path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      8,
+      1,
+      1
+    ],
+    "name": "read_fixture",
+    "parent": "t/scalar_string_result_receiver_contract.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          10,
+          2,
+          2
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $file, '<:encoding(UTF-8)', $path or die \"$path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      12,
+      1,
+      1
+    ],
+    "name": "slurp",
+    "parent": "t/set_key_block_operands.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          14,
+          2,
+          2
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/set_result_composition.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:raw', $path or die \"Read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      22,
+      1,
+      1
+    ],
+    "name": "load_json",
+    "parent": "t/signed_array_selector_perl_contract.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          24,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<:encoding(UTF-8)', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/string_predicate_result_guard_composition.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          5,
+          5
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path)=@_;",
+      "open my $fh,'<',$path or die \"$path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      6,
+      1,
+      1
+    ],
+    "name": "read_fixture",
+    "parent": "t/string_predicate_result_receiver_contract.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          6,
+          34,
+          34
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path)=@_;",
+      "open my $file,'<',$path or die \"$path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      7,
+      1,
+      1
+    ],
+    "name": "slurp",
+    "parent": "t/tagged_record_producer_contract.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          9,
+          2,
+          2
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path)=@_;",
+      "open my $file,'<',$path or die \"$path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      7,
+      1,
+      1
+    ],
+    "name": "slurp",
+    "parent": "t/tagged_record_receiver_contract.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          9,
+          2,
+          2
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path)=@_;",
+      "open my $fh,'<:encoding(UTF-8)',$path or die \"$path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      11,
+      1,
+      1
+    ],
+    "name": "read_json",
+    "parent": "t/unicode_rule_recognition_runtime.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          13,
+          2,
+          2
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      10,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/with_hash_result_continuations.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          12,
+          2,
+          2
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  },
+  {
+    "first_statements": [
+      "my ($path) = @_;",
+      "open my $fh, '<', $path or die \"cannot read $path: $!\";",
+      "local $/;"
+    ],
+    "location": [
+      14,
+      1,
+      1
+    ],
+    "name": "read_file",
+    "parent": "t/with_result_selection.t",
+    "sites": [
+      {
+        "anonymous": false,
+        "location": [
+          16,
+          2,
+          2
+        ],
+        "operand": "$path",
+        "role": "unresolved-file-input-operand"
+      }
+    ]
+  }
+]

@@ -222,6 +222,21 @@ Resolve an unresolved input cohort in bounded stages: fixed variable declaration
 
 For a file-read helper, qualify the definition, formal argument slot and open operand before resolving caller targets. A separate pass binds direct caller arguments and finite literal or root/File::Spec constructions to retained target bodies. Anonymous or aliased calls, namespace lookup, generated paths and output readbacks remain explicit until their own source and phase evidence exists. A declaration or caller argument alone does not prove a read happened.
 
+
+The bounded read-helper source pass retains all159 files and322 IO sites. Its128 file-read source routes include83 named read-helper definitions:81 adjacent formal/open relations, one direct `$_[0]` operand and one constructed operand retained for path resolution. The other45 read sites have no named-helper context. The observed tails are `bytes`, `load_json`, `packet`, `read_file`, `read_fixture`, `read_json` and `slurp`. They delimit this source vocabulary; unknown library and generated loaders remain separate.
+
+| Matching source words | Disposition |
+| --- | --- |
+| 83 declarations and14 hash keys | Retained as source words, without call credit |
+| 243 same-source named call forms | Retained with formal slots and comma-separated source groups |
+| Two words without a bounded formal relation | Constructed helper operand remains for the next path stage |
+
+Of the243 caller relations,172 have a syntactically scalar prefix;71 remain unqualified for missing arguments or possible list expansion. For example, `read_file($path)` preserves a scalar source group, while `read_file(@paths)` requires expansion evidence. `read_file(File::Spec->catfile($root, 'tests', 'input.json'))` retains a constructed group for later target resolution. These source forms establish neither evaluated argument values/counts nor actual callee dispatch or reached IO. An actual formal-slot swap can reject a source oracle while the lexer still exits0.
+
+Validate instrument payloads as well as exit status. A location helper named `pos` selected Perl's regex-position operation and returned null; an independent source-location oracle and opcode trace exposed it. Renaming that helper restored the expected locations. Preserve the original result and new instrument epoch rather than replacing old hashes.
+
+A PPI Sub-family query also returns scheduled blocks. In PPI1.270, two retained `BEGIN` entries and a controlled example are `PPI::Statement::Scheduled` objects satisfying the Sub predicate. Keep those unnamed phase entries separate from named helper declarations. The controlled `BEGIN` body remains inert during inspection. Full source slices preserve heredoc payloads even when token content does not; a payload spelling a helper call is not automatically a source Word call.
+
 A dated retention review can also reuse a clean Git input without copying its full packet. Compare the actual index stream with the exact mode/object/path inverse of the retained base tree before interpreting it, and preserve byte identity plus an altered-input RED control. This proves logical input recovery; it does not establish physical index, native-tool or filesystem custody, and a metadata census grants no deletion authority.
 
 Historical recovery readers should bind task status, frontier and resume-pointer checks to the accepted input epoch. Later pointer movement can invalidate an old live boundary without invalidating the earlier plan. Make that current-boundary check explicit and keep it separate from default historical recovery.

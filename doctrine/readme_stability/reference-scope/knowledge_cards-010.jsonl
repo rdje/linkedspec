@@ -1,4 +1,6 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":4135,"lines":58,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-typed-error-json-observation-boundary.md","sha256":"3fc5eda9e3752596b5dcde88e3c2a3da0b3610804c47676c7901cb73572780bf","type":"member"}
+{"bytes":1633,"lines":24,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-unicode-artifact-filename-aliases.md","sha256":"48fd9e73cf77d15669d22bca8b72239f8c23f6f9b0f9bc03f7a2e93918a61b48","type":"member"}
 {"bytes":3313,"lines":50,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-unicode-recognition-operand-extraction.md","sha256":"4df1d2dbd521d5294f2373a3c5b43f90675d12aa6114546cfc711a98c36fcb81","type":"member"}
 {"bytes":5728,"lines":69,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-uniform-binding-runtime.md","sha256":"c9dd64a353925b8362f02a2a103a554ba54c291f19801df2d8bfbdd4252cd950","type":"member"}
 {"bytes":5057,"lines":77,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-user-function-caller-shadowing.md","sha256":"122ce9aede690546f1bce499f32adcb3ab9e8cd87159aa667237cd398f1be6bf","type":"member"}
@@ -20,6 +22,7 @@
 {"bytes":10890,"lines":185,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/phase0-working-variable-observation-drift.md","sha256":"8c58010ff5286a68a9dd5c12576b05061391d037531e1d78bb77c84aa5c23079","type":"member"}
 {"bytes":5683,"lines":69,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/portable-parse-job-public-authoring.md","sha256":"7df178a3b1f49959f622ce5b387f9f5292afeaaf250971a62839ecaea5f8f5e2","type":"member"}
 {"bytes":7646,"lines":91,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/post-parity-structured-text-program.md","sha256":"f96baefd9a112c23a15c6b4bc90c74a4b24f604f489b94c69fc2fe1197686587","type":"member"}
+{"bytes":1557,"lines":15,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.1","path":"docs/knowledge/ppi-sub-query-scheduled-source-heads.md","sha256":"4f3506a8ab7e748f1e19f0366151d17cf8e502b2d521b2574d68921ac4b614d8","type":"member"}
 {"bytes":2976,"lines":36,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/pplugin-descriptor-ready-legacy-runtime-boundary.md","sha256":"cdaa04e9f1555d1f357817a0b40ec8c048851901642c27d1de0b73ec6be42d8b","type":"member"}
 {"bytes":6731,"lines":98,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/pplugin-pluginbridge-transition-machinery.md","sha256":"12c408f5d68c9c4c6c30571d902c7aaae4e2fedc2215e088dc4f005719e3c24b","type":"member"}
 {"bytes":6081,"lines":34,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/presence-result-source-guards.md","sha256":"78af1e3e6ab12099cae98d4916b05a833a6f6ff38fb819a90243a30eaebaf4cd","type":"member"}
@@ -124,6 +127,3 @@
 {"bytes":3782,"lines":52,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.79.6.2","path":"docs/knowledge/rust-callable-pipeline-result-guards.md","sha256":"d9999ec4b220800f8e4eb21dadfa9848889951dbc209e0898778a8eeec5ff785","type":"member"}
 {"bytes":4965,"lines":74,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-canonical-primary-cli-trace.md","sha256":"655ccae44aadf93b90b26ebed81f372649612f8bcd269725a855e6c9c828217f","type":"member"}
 {"bytes":2574,"lines":38,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-canonical-set-result-guards.md","sha256":"5bfb6596e9d90e02798eff5b65417902a3e9ba42e8960ba6849a12512f308bb6","type":"member"}
-{"bytes":2934,"lines":41,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-capture-endpoint-match-presence-repair.md","sha256":"b005e8f031a470c5df31fb6a7f843e73b74d12fb7dc5b3c5374fc2a8eaff224b","type":"member"}
-{"bytes":5135,"lines":71,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-capture-group-helper-indexing.md","sha256":"b407cdae404441b39939fa643139650c78a32248573047b4893e98297a324aac","type":"member"}
-{"bytes":4942,"lines":76,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-char-based-offsets.md","sha256":"bc8d5086b1abe43788bf3f72b50c4d4fb2af8280b5a79d7412623fc93cab8025","type":"member"}

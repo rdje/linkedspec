@@ -1,0 +1,27 @@
+{
+  "MEMORY.md": {
+    "bytes": 1631,
+    "mode": 420,
+    "sha256": "1825f1c5be73e55973f8e1c2746ad0b1dc29ca8757bbbc1bb1d8c5463ace233f"
+  },
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/capture_probe.py": {
+    "bytes": 4927,
+    "mode": 420,
+    "sha256": "5212d4f6c8cdf7c1f816b3b03d2fb3546daf8e8edf9678f774668832894dfa95"
+  },
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/git-inputs.json": {
+    "bytes": 2036,
+    "mode": 420,
+    "sha256": "38e201a1fbfe7b19e9c2a5ec5a593760b40c454e6d03ee834a8b0442aa01da5a"
+  },
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/lexer.pl": {
+    "bytes": 10513,
+    "mode": 420,
+    "sha256": "d5574f97b9247fcb3a87c0bfb4d9a1bdf9a467ff1a498901394f25cb1d430735"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.overview.md": {
+    "bytes": 621777,
+    "mode": 420,
+    "sha256": "dc85d5c55696750ec30a1605f6307e1240075c7426c450d03e2d31b2381006fb"
+  }
+}

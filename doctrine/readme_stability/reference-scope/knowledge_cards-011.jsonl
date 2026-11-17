@@ -1,4 +1,7 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":2934,"lines":41,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-capture-endpoint-match-presence-repair.md","sha256":"b005e8f031a470c5df31fb6a7f843e73b74d12fb7dc5b3c5374fc2a8eaff224b","type":"member"}
+{"bytes":5135,"lines":71,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-capture-group-helper-indexing.md","sha256":"b407cdae404441b39939fa643139650c78a32248573047b4893e98297a324aac","type":"member"}
+{"bytes":4942,"lines":76,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-char-based-offsets.md","sha256":"bc8d5086b1abe43788bf3f72b50c4d4fb2af8280b5a79d7412623fc93cab8025","type":"member"}
 {"bytes":3563,"lines":59,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-ci-pgen-missing-input-rebuilds.md","sha256":"ca64a1d759b87a8780e9757a874aca51c6afa2c84a1ff348df55f5c84bd2b1b8","type":"member"}
 {"bytes":2534,"lines":37,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.25","path":"docs/knowledge/rust-closed-task-narrative-headroom.md","sha256":"6322fa6771dac46a866a265e639b28d41433e29aaa6f9637db1767c52d15b8ad","type":"member"}
 {"bytes":9055,"lines":124,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-coalesce-evaluation-drift.md","sha256":"565c2f71643672c7a38da145650897b51b1e1b6bb791b743f78d1038d8af82df","type":"member"}
@@ -124,6 +127,3 @@
 {"bytes":6833,"lines":81,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-semantic-static-projection.md","sha256":"444711d26669f79decf49aed2b1067539fc7e6badd2b186595dea7b67ebbcf7c","type":"member"}
 {"bytes":8187,"lines":65,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-simple-spec-structural-owners.md","sha256":"2ab56ad83f7d27c985ea7e580c327af9896ec83ff2b55daf21474db234bea220","type":"member"}
 {"bytes":3569,"lines":50,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-single-index-read-bypasses-typed-binding.md","sha256":"165ee61113c72f339b4541d17ce39dd1eacb5702ad33c1b0ef54252959f3d7e6","type":"member"}
-{"bytes":6255,"lines":70,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-source-emitter-lane-split.md","sha256":"1c31c99c309543076c993001119b92297ba404db0223038794df30b2a6b0b8c9","type":"member"}
-{"bytes":7901,"lines":110,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-sparse-and-required-step-gaps.md","sha256":"154ff9612d619b957237d1377ab9987120437f0a14fc5c4bc5b50d40935a43a9","type":"member"}
-{"bytes":11275,"lines":104,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-staged-ast-enrichment-carriers-admission.md","sha256":"28b26e7d472c932f50027f668d9b1f6c8b65ac0aeabd7699eb77c4f0fd01f8cb","type":"member"}

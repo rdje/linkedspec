@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.1",
+  "claims": [
+    {
+      "name": "bounded-read-helper-source-relations",
+      "statement": "Retained159 sources/322 IO sites:128 file-read source routes,83 named read-helper definitions,81 adjacent-formal and one direct-argument relation. All342 matching Words remain:83 declarations/14 keys/243 same-source named call forms/two without a bounded formal relation. Of243 caller relations,172 have a syntactically scalar prefix and71 remain missing/list-expansion unqualified. Twelve source specimens plus phase control, actual formal-swap RED, nine evidence controls/promotion RED and current159 pass. No evaluated path, callee, phase or runtime/admission closure.",
+      "scope": "Only retained159-source bounded syntax,83 named definitions/82 formal routes and243 source call forms. Source groups do not establish actual argument expansion/count/value, dispatch, phase, complete graph or reached IO. The current-source leg is dated to this retained body epoch; default readonly recovery remains historical when source versions advance.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/perl-read-helper-sites-2026-11-17/review_landing.py --current",
+        "granularity": "Every159 source and322 previous IO identity, each definition/body/formal/open/caller/guard/group, all342 vocabulary Words and retained unknowns; exact source slices and modes.",
+        "result": "{\"IO_sites\": 322, \"actual_formal_swap\": \"RED at native lexer exit0\", \"boundary\": \"retained source forms; no inspected program execution\", \"counts\": {\"definitions\": 83, \"documents\": 159, \"file_read_routes\": 128, \"helper_words\": 342, \"relation_cardinalities\": {\"missing-or-list-expansion-unqualified\": 71, \"scalar-source-prefix\": 172}, \"route_qualifications\": {\"adjacent-formal-open-source\": 81, \"direct-argument-open-source\": 1, \"no-named-helper-context\": 45, \"operand-not-a-bounded-formal\": 1}, \"word_qualifications\": {\"excluded-declaration-word\": 83, \"excluded-hash-key-word\": 14, \"no-bounded-formal-open-relation\": 2, \"same-source-named-call-form\": 243}}, \"current_source_inputs\": 159, \"landing_controls\": [\"normalization population\", \"one EOF-only normalization\", \"equivalent zero-context diff\"], \"landing_normalization\": \"Two exact EOF-LF removals and equivalent zero-context diff; actual original producer bytes stay archived. Native controlled outputs identical.\", \"limits\": \"No evaluated paths, actual argument expansion/arity, resolved callee or source phase, full graph or native/registration admission.\", \"position_correction\": \"actual pos opcode/null RED versus entersub/named location GREEN, both native0\", \"rejected_controls\": [\"definition population\", \"read route population\", \"caller population\", \"formal source slot\", \"read source qualification\", \"caller source identity\", \"caller source context\", \"caller argument relation\", \"definition source body\"], \"result\": \"PASS\", \"retained_unnamed_BEGIN\": 2, \"scheduled_promotion_control\": \"RED\", \"source_head_qualification\": \"Original head-assumption RED; public Scheduled isa-Sub oracle and qualified recovery GREEN. Source data/roles unchanged.\", \"source_specimens\": 12, \"source_specimens_with_phase_control\": 13, \"vocabulary\": [\"bytes\", \"load_json\", \"packet\", \"read_file\", \"read_fixture\", \"read_json\", \"slurp\"]}"
+      },
+      "falsify": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.2",
+        "reason": "Twelve independent source oracles, actual formal-swap RED, prior IO ledger, typed phase/source-location oracles and nine artifact controls qualify the bounded grammar. Full independent Perl/list expansion/prototype/namespace/callee/alias/phase semantics remain broader3.2; constructed packet and finite caller paths remain2."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Actual project producers/source requests/modes, frozen old/qualified instrument epochs, all native lexer/diagnostic/control channels and exact clean-base Git inputs remain recoverable. Original summary refusal is retained by source/native null fields and observed exception, without a separate full original outer channel capture. Selected telemetry/preceding hook log are copied after use. Full external Perl/PPI/Python/debugger/library/cache/toolchain/OS/inherited environment/outer-first-use/per-read/source-origin/physical and inherited custody remain4.2/SESSION5; no runtime or canonical admission. Exact native-used sources/diff remain archived; two EOF-LF removals and equivalent zero-context diff have a strict current-comparison bridge and observed controlled output identity. No original hash/result is refreshed."
+      }
+    },
+    {
+      "name": "helper-source-and-instrument-controls",
+      "statement": "Twelve source specimens plus scheduled control pass; actual formal swap is RED at lexer0. Nine evidence controls and scheduled-to-helper promotion reject. Original pos/null versus renamed location GREEN and original source-head reader RED versus qualified recovery GREEN remain distinct. Three landing controls reject and both normalized lexer control outputs match retained native channels byte for byte.",
+      "scope": "Retained exact project instruments, source data and declared independent source expectations only.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/perl-read-helper-sites-2026-11-17/review_landing.py",
+        "granularity": "Every controlled source/changed formal request, original/renamed location and opcode, both actual plus controlled Scheduled class observations, original reader refusal and separate altered-evidence victims.",
+        "result": "{\"controls\": [\"definition population\", \"read route population\", \"caller population\", \"formal source slot\", \"read source qualification\", \"caller source identity\", \"caller source context\", \"caller argument relation\", \"definition source body\"], \"formal_swap\": \"RED at native lexer exit0\", \"landing_controls\": [\"normalization population\", \"one EOF-only normalization\", \"equivalent zero-context diff\"], \"native_landing_equivalence\": \"original location and twelve-specimen outputs byte-identical\", \"phase_control\": 1, \"position\": \"actual pos opcode/null RED versus entersub/named location GREEN, both native0\", \"promotion\": \"RED\", \"source_head\": \"Original head-assumption RED; public Scheduled isa-Sub oracle and qualified recovery GREEN. Source data/roles unchanged.\", \"source_specimens\": 12}"
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "Wrong formal slots, list-expansion assumptions, anonymous/guarded/duplicate/package/method/key/namespace contexts, null locations or scheduled blocks could be admitted as equivalent named helper evidence.",
+        "oracle": "Independent manually declared source forms, actual formal-slot swap, native pos/entersub diagnostic, exact source locations and public Scheduled isa-Sub/class counterexamples; retained prior IO ledger.",
+        "red_control": "Formal-slot swap/native0, original null location/native0, original source-head reader1, nine distinct altered-evidence assertions and scheduled-row promotion each produce observed RED. Normalization population/EOF-only/diff-equivalence corruptions separately reject."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Actual project producers/source requests/modes, frozen old/qualified instrument epochs, all native lexer/diagnostic/control channels and exact clean-base Git inputs remain recoverable. Original summary refusal is retained by source/native null fields and observed exception, without a separate full original outer channel capture. Selected telemetry/preceding hook log are copied after use. Full external Perl/PPI/Python/debugger/library/cache/toolchain/OS/inherited environment/outer-first-use/per-read/source-origin/physical and inherited custody remain4.2/SESSION5; no runtime or canonical admission. Exact native-used sources/diff remain archived; two EOF-LF removals and equivalent zero-context diff have a strict current-comparison bridge and observed controlled output identity. No original hash/result is refreshed."
+      }
+    },
+    {
+      "name": "post-helper-plan-outgoing-estimate",
+      "statement": "Actual committed48daa024 monitor estimates13600490 non-thin bytes/four ahead versus cached published3e04f083, excluding this slice.",
+      "scope": "Committed HEAD against cached origin/main only; all uncommitted changes excluded. No network remote refresh or negotiated wire/server/future-size promise. Source/policy/config/ref/command and logical-object metadata retained before pack use; native/physical Git/cache/compressor/toolchain/OS closure remains4.2/SESSION5. Raw diagnostic pack remains ignored on this volume. Preparation100MB is advisory, not a bound on future work or CI receipt growth.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/publication-size-monitor-2026-11-12/measure.py",
+        "granularity": "Dated committed/cached-origin range, retained producer/ref/config/command/logical-object metadata. Future invocation measures a new epoch.",
+        "result": "{\"ahead\": 4, \"cached_origin_main\": \"3e04f0830abb0338542027d7bf2d2634c34596e7\", \"decimal_gb\": 0.01360049, \"early_push_trigger_bytes\": 1500000000, \"estimated_non_thin_pack_bytes\": 13600490, \"evidence\": \".linkedspec-data/push-monitor/20261117T184850.328196Z\", \"gib\": 0.01266644336283207, \"head\": \"48daa024ba9b51ca45dec54499f3a377d34bfd3a\", \"largest_outgoing_blob_bytes\": 7304882, \"largest_outgoing_blob_oid\": \"f459110d48634780d9d0f8e66d16c7f8b09900f5\", \"limits\": \"Committed HEAD against cached origin/main only; all uncommitted changes excluded. No network remote refresh or negotiated wire/server/future-size promise. Source/policy/config/ref/command and logical-object metadata retained before pack use; native/physical Git/cache/compressor/toolchain/OS closure remains4.2/SESSION5. Raw diagnostic pack remains ignored on this volume. Preparation100MB is advisory, not a bound on future work or CI receipt growth.\", \"object_format\": \"sha1\", \"object_rows\": 519, \"pack_footer\": \"4337cf27e2c732068887b8eb463c9ddf8bd6139f\", \"pack_sha256\": \"7eb0502d6869a4bbbcf31adbb9771876e2574af6419900d822fdb68b700e60ae\", \"packed_objects\": 519, \"preparation_due\": false, \"preparation_threshold_bytes\": 1400000000, \"remaining_to_trigger_bytes\": 1486399510, \"trigger_reached\": false, \"unique_object_ids\": 519}"
+      },
+      "falsify": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.30",
+        "reason": "Stream/stat/footer/empty-range metadata retained; independent actual-file falsification remains30. Raw pack stays ignored on this repository volume."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Actual project producers/source requests/modes, frozen old/qualified instrument epochs, all native lexer/diagnostic/control channels and exact clean-base Git inputs remain recoverable. Original summary refusal is retained by source/native null fields and observed exception, without a separate full original outer channel capture. Selected telemetry/preceding hook log are copied after use. Full external Perl/PPI/Python/debugger/library/cache/toolchain/OS/inherited environment/outer-first-use/per-read/source-origin/physical and inherited custody remain4.2/SESSION5; no runtime or canonical admission. Exact native-used sources/diff remain archived; two EOF-LF removals and equivalent zero-context diff have a strict current-comparison bridge and observed controlled output identity. No original hash/result is refreshed."
+      }
+    }
+  ]
+}

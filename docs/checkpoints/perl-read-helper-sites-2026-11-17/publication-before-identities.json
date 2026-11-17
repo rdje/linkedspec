@@ -1,0 +1,52 @@
+{
+  "CHANGES.md": {
+    "bytes": 40169,
+    "mode": 420,
+    "sha256": "7d43899afefcf5322add2cd9d637eee59b9f6fdf874516bfebc002c24c081e50"
+  },
+  "DEVELOPMENT_NOTES.md": {
+    "bytes": 37572,
+    "mode": 420,
+    "sha256": "9db40009320984d24a51ad25601fd46e8bb9f5c75c51964b4c8ef04aeded64d2"
+  },
+  "LIVE_ACHIEVEMENT_STATUS.md": {
+    "bytes": 4160,
+    "mode": 420,
+    "sha256": "846e5759dd76ad4ebf980a6f64baccf2f75ecc48eeea01529c71f1d6cec17982"
+  },
+  "MEMORY.md": {
+    "bytes": 1631,
+    "mode": 420,
+    "sha256": "1825f1c5be73e55973f8e1c2746ad0b1dc29ca8757bbbc1bb1d8c5463ace233f"
+  },
+  "ROADMAP_V2.md": {
+    "bytes": 274042,
+    "mode": 420,
+    "sha256": "86a91350fef50733f02ab6e79bdf5c2c54dbba4e5d81da28f26329e8539a180a"
+  },
+  "docs/TASK_TREE.md": {
+    "bytes": 347780,
+    "mode": 420,
+    "sha256": "701f6e1b3e074e62124af29708c4104145be8dea41bf1b9c8a69dfec82e2061e"
+  },
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/publish.py": {
+    "bytes": 19501,
+    "mode": 420,
+    "sha256": "9170fdd1a8d922d8e8bf64dd908c6ec5026fd0d66c17a7bc54e54c6fa07dfa45"
+  },
+  "docs/linkedspec-book/src/development/documentation-workflow.md": {
+    "bytes": 84760,
+    "mode": 420,
+    "sha256": "696bc15e1c7147a155682e76afb09c5e3257349c4cd2fd2f09cc2e8d985092c6"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.md": {
+    "bytes": 20923,
+    "mode": 420,
+    "sha256": "55ad56f75944a8799e15f51f9ea2e6bd5ac3a292c8f93a8fc0792f38316ce642"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.overview.md": {
+    "bytes": 622043,
+    "mode": 420,
+    "sha256": "68a1958e6427f879f81b479f5ba90d9c655e1ef6732d881db8194abe6dfc8e36"
+  }
+}

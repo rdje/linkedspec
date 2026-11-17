@@ -6,7 +6,7 @@
 - Status: `active` / remaining fluent-family and inter-type feature selection; full reference/admission open
 - Roadmap lane: `.spec language documentation / complete type and method reference`
 - Created: `2026-10-10`
-- Last updated: `2026-11-13`
+- Last updated: `2026-11-17`
 - Owner: LinkedSpec repo-local PNT
 - Priority: P1 discovered runtime repairs; P2 documentation completeness; P3 legacy status repair
 - Intake owner: `PERL-PRIVATE-FACTORY-CAPTURE.3.1.3.2`
@@ -2204,9 +2204,17 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Outcome: Parent/old nodes preserved; concrete formal1/path2/reconciliation3 owners. Evidence: docs/checkpoints/perl-helper-caller-plan-2026-11-17/REVIEW.md. No source/runtime/native admission.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.1`
-  Status: `pending`
+  Status: `completed`
   Goal: Qualify owned file-read helper definitions, formal/open operands and direct caller sites.
   Acceptance: All159 sources; exact definition/formal/use/caller/guard identities and anonymous/alias/namespace exclusions. Preserve every unmatched site; no execution or evaluated values.
+  Activation: Clean48daa024; static source only.
+  Verification tier: `focused`
+  Focused checks: Retained full-cohort PPI/helper/formal/caller/source observations, independent source controls and actual RED; exact prior sites/current inputs, book/scope/memory/history and normal hooks.
+  Canonical trigger: Registration4.1.2/final clean push; no shared runtime/tool/contract/policy change.
+  Claim verification: `docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.1.json`
+  Instrument corrections (fixed): Native pos/location, Scheduled source-head and staged EOF/diff whitespace refusals retain old bytes/channels and qualified recoveries. Evidence records RED/GREEN, exact landing bridge and native output identity.
+  Outcome: 159/IO322/read128/defs83/formal82/Words342/callForms243/scalar172/unqualified71;12 specimens+phase, source RED, nine controls/promotion RED/current159 PASS. Evidence: docs/checkpoints/perl-read-helper-sites-2026-11-17/REVIEW.md. Finite paths2 next; no native/semantic admission.
+  Metadata correction: Mutable header still named November13 after November17 edits; refreshed to November17 for accurate continuity.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2`
   Status: `pending`

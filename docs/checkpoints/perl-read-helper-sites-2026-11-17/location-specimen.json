@@ -1,0 +1,9 @@
+{
+  "id": "location-oracle",
+  "source": "sub read_text {\n my ($path)=@_;\n open my $fh, '<', $path or die $!;\n}\nmy $value=read_text('tests/input.json');\n",
+  "expected_sub_location": [
+    1,
+    1,
+    1
+  ]
+}

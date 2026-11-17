@@ -1,0 +1,49 @@
+{
+  "result": "RED",
+  "specimens": [
+    {
+      "actual": {
+        "calls": [
+          [
+            "same-source-named-call-form",
+            [
+              [
+                0,
+                "scalar-source-prefix",
+                "'label'"
+              ]
+            ]
+          ]
+        ],
+        "routes": [
+          [
+            "adjacent-formal-open-source",
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "calls": [
+          [
+            "same-source-named-call-form",
+            [
+              [
+                1,
+                "scalar-source-prefix",
+                "'tests/input.json'"
+              ]
+            ]
+          ]
+        ],
+        "routes": [
+          [
+            "adjacent-formal-open-source",
+            1
+          ]
+        ]
+      },
+      "id": "second-slot",
+      "result": "RED"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+[
+  {
+    "first_part": {
+      "class": "PPI::Token::Word",
+      "content": "BEGIN",
+      "location": [
+        10,
+        1,
+        1
+      ]
+    },
+    "head": "BEGIN {\n my $repo_root = File::Spec->rel2abs(File::Spec->catdir(dirname(__FILE__), '..'));\n unshift ",
+    "location": [
+      10,
+      1,
+      1
+    ],
+    "name": null,
+    "parent": "t/scalar_numeric_contract.t"
+  },
+  {
+    "first_part": {
+      "class": "PPI::Token::Word",
+      "content": "BEGIN",
+      "location": [
+        10,
+        1,
+        1
+      ]
+    },
+    "head": "BEGIN {\n my $repo_root = File::Spec->rel2abs(File::Spec->catdir(dirname(__FILE__), '..'));\n unshift ",
+    "location": [
+      10,
+      1,
+      1
+    ],
+    "name": null,
+    "parent": "t/scalar_text_contract.t"
+  }
+]

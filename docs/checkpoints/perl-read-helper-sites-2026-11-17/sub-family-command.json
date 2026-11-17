@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "bash",
+    "tools/project_data_run.sh",
+    "env",
+    "PERL5LIB=",
+    "PERL5OPT=",
+    "perl",
+    "docs/checkpoints/perl-read-helper-sites-2026-11-17/diagnose-sub-family.pl"
+  ],
+  "cwd": ".",
+  "stdin_bytes": 8499,
+  "stdin_sha256": "77706aab2e66337f982ca0356342df8a9aa267f8b5feb19ad1c3d01aeb0d9d5c"
+}
