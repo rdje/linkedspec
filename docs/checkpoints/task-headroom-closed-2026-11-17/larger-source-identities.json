@@ -1,0 +1,810 @@
+{
+  "ACCUMULATOR-CONVENTION-AUDIT": {
+    "blob": "dbeb15a6fd84e722a3eda9828eba50e0eb9ea90b",
+    "bytes": 24820,
+    "mode": "100644",
+    "path": "docs/tasks/ACCUMULATOR-CONVENTION-AUDIT.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "8c7a8555b14a31ca2351e8746bbe4a4fd2efdddd684716eef14965161b3d88ae"
+  },
+  "ALIAS-RETIREMENT-DOC-SYNC": {
+    "blob": "bac98cfc5d9645aef1f65a70d1ddb50f834092cd",
+    "bytes": 6460,
+    "mode": "100644",
+    "path": "docs/tasks/ALIAS-RETIREMENT-DOC-SYNC.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "7734f8aaa62ff9b24ce1a02d973a2d2052dc1fc52be174127f7ef6392a2c21bb"
+  },
+  "BACKBONE-ACTION-IR-LOWERING": {
+    "blob": "cb44ad442cf5417279a0210d9bee816a4b0e4d43",
+    "bytes": 7469,
+    "mode": "100644",
+    "path": "docs/tasks/BACKBONE-ACTION-IR-LOWERING.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "455072dea2b0b450fa0f88eea48d6489d7bf184cb8a77d37dc8cf6409993fe73"
+  },
+  "BACKEND-COMPANION-BOOKS": {
+    "blob": "1289ae202df7f81264cda690c8f0d9ac68c4b234",
+    "bytes": 12033,
+    "mode": "100644",
+    "path": "docs/tasks/BACKEND-COMPANION-BOOKS.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "805fd825415677804694d812a29cdf1cb9b3158c2f2454d25edc49a871d1d4df"
+  },
+  "BACKEND-INTEGRATION-GUIDES": {
+    "blob": "b534f762f1155d4287b59b36f7c861795d0c680b",
+    "bytes": 136594,
+    "mode": "100644",
+    "path": "docs/tasks/BACKEND-INTEGRATION-GUIDES.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "95ffd026d04a59f0c2df66aea21b29cd00a86086a07c99c7b4716eb6bf8ccf4d"
+  },
+  "BACKTRACK-SURFACE-RUST-ALIGNMENT": {
+    "blob": "f2cc4a36f444ffd0ba61d7d5714deac35c6bc883",
+    "bytes": 8612,
+    "mode": "100644",
+    "path": "docs/tasks/BACKTRACK-SURFACE-RUST-ALIGNMENT.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "5487d50b705f0eae396f7eb797a5169eb2e3218e59285a7324c3fb54741326bc"
+  },
+  "BOOK-DOCUMENTATION-SYNC": {
+    "blob": "293b6e1213cf2411297c9a109edce1f5633918fe",
+    "bytes": 7090,
+    "mode": "100644",
+    "path": "docs/tasks/BOOK-DOCUMENTATION-SYNC.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "c1d53f9e61de984adc604a9bb82a23d1f306066d9733dff137d5d68df719e03b"
+  },
+  "BOOTSTRAP-RESUME-SYNC": {
+    "blob": "bde0cb81d3aedbd05b0287bf62ee247a378a1481",
+    "bytes": 3218,
+    "mode": "100644",
+    "path": "docs/tasks/BOOTSTRAP-RESUME-SYNC.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "be5d67cbe206925c30fc281252ea95a1bfd4bbe4180c266d6e5e34ee9d718704"
+  },
+  "COMPAT-ALIAS-RETIREMENT": {
+    "blob": "d06f6079619510480516799980be567c0603213b",
+    "bytes": 8501,
+    "mode": "100644",
+    "path": "docs/tasks/COMPAT-ALIAS-RETIREMENT.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "52b0efee6f868c4c0355a02096cdf450439758a4d8acbc89745bbe51faa5bb05"
+  },
+  "COMPAT-ALIAS-RETIREMENT-V2": {
+    "blob": "08ee641e5d85fdadc122912d2cd1bd3517b2e3bb",
+    "bytes": 9919,
+    "mode": "100644",
+    "path": "docs/tasks/COMPAT-ALIAS-RETIREMENT-V2.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "8632e53dcb2a98bfa1743322cff5c407cd2cad81098331db89fb164ff4db802c"
+  },
+  "COMPAT-ALIAS-TEST-CLEANUP": {
+    "blob": "400a054bb973208584dca40ab40d758f65d0968c",
+    "bytes": 5712,
+    "mode": "100644",
+    "path": "docs/tasks/COMPAT-ALIAS-TEST-CLEANUP.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "3a036a9191a7cbb59ae1b629f192f2b14b1e3000bbc237b03324efc1a87a6839"
+  },
+  "CONFORMANCE-SOURCE-READING": {
+    "blob": "3e4bd896ef8433ecb3604c5f1ef17b3eab3bcf59",
+    "bytes": 607639,
+    "mode": "100644",
+    "path": "docs/tasks/CONFORMANCE-SOURCE-READING.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "2dc355ed4d889f754261a71b906e588b141bbee244a670485a5056b85ea11be9"
+  },
+  "CONSUMER-REPORT-DELIVERY": {
+    "blob": "c08f81037b10eba35a692a229772eb7a9701bd8c",
+    "bytes": 15261,
+    "mode": "100644",
+    "path": "docs/tasks/CONSUMER-REPORT-DELIVERY.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "4a3c907b7aee12f3415890d4e027e1cb112636c884b6474cce6fe95baa4f8a4b"
+  },
+  "DART-BACKEND-PARITY": {
+    "blob": "a198d1ea04d61e8cf2a2a829f45c46d5b7316ab3",
+    "bytes": 106515,
+    "mode": "100644",
+    "path": "docs/tasks/DART-BACKEND-PARITY.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "b1487e85e679e4caa6e30eb2ca87d9ba6522ab1c06541465d05ed7d223e2d349"
+  },
+  "DART-STARTUP-READING": {
+    "blob": "e229eff2b7a81d1abcb6ce9f14b4735827b2a3da",
+    "bytes": 315839,
+    "mode": "100644",
+    "path": "docs/tasks/DART-STARTUP-READING.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "6adb019205c984eb0a9fc84fc7bf6c67fe9cd63c2862418432e77b50d52b1208"
+  },
+  "DOC-BOOK-SYNC": {
+    "blob": "03e8836827e4a607735a9e119bcb6a877f64dcd4",
+    "bytes": 9833,
+    "mode": "100644",
+    "path": "docs/tasks/DOC-BOOK-SYNC.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "9716355bbf1bf55822b68708b53cc6db63fbeeaa28f8d4b7e8b5459997140e4e"
+  },
+  "DOC-CODEBASE-ALIGNMENT": {
+    "blob": "521a92ac2dce218083fece00ad59b7699f761649",
+    "bytes": 15685,
+    "mode": "100644",
+    "path": "docs/tasks/DOC-CODEBASE-ALIGNMENT.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "cf7f4e9b3c49bdc29886ae0ddbf29e093efdef4f825691b679fd161bfb129ccf"
+  },
+  "DOC-DRIFT-SYNC": {
+    "blob": "adbf9a9fe9091c175eca6002fa9798e1ba9034bf",
+    "bytes": 9989,
+    "mode": "100644",
+    "path": "docs/tasks/DOC-DRIFT-SYNC.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "0338dd1597fbf58bc3882149c7eb690f466ef6313c9194e627da11c799b6f2b1"
+  },
+  "DOCTRINE-ENFORCEMENT-ADOPT": {
+    "blob": "a9ad3dd2ca725800a9981ed1e2ffd5e678f43945",
+    "bytes": 17235,
+    "mode": "100644",
+    "path": "docs/tasks/DOCTRINE-ENFORCEMENT-ADOPT.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "c5ee38bd1b6f76d86b695788cc78bb7806295edaca13bf4d408e7f2c3a78ee03"
+  },
+  "FLUENT-BLOCK-EQUIVALENCE": {
+    "blob": "6fe95284dcf000fab0adfabdef3bd1ceb312c78a",
+    "bytes": 12102,
+    "mode": "100644",
+    "path": "docs/tasks/FLUENT-BLOCK-EQUIVALENCE.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "a804a2669047f2d4dc9d8b56b8ef9f3af204c297d4ea276af3b1ecbf657b2481"
+  },
+  "FUTURE-PARITY-PARTITION-CAPACITY": {
+    "blob": "d956fc6bcd368be53da29376845a5568697ac3a9",
+    "bytes": 19429,
+    "mode": "100644",
+    "path": "docs/tasks/FUTURE-PARITY-PARTITION-CAPACITY.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "2d70bea92779d9b76b1819a566d4c9930352c3a6d4f6df1f9593120e97ff9969"
+  },
+  "INTER-MATCH-GAP-CAPTURE": {
+    "blob": "9ce55d828dbe85136ace39d8d7543ae9c5476b50",
+    "bytes": 315605,
+    "mode": "100644",
+    "path": "docs/tasks/INTER-MATCH-GAP-CAPTURE.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "8b6dfe1a33f1b4b500fa9dbf1da38306933319ab57cda0d9ec91464f1df637b3"
+  },
+  "JULIA-BACKEND-PARITY": {
+    "blob": "8ea4fbf7f28179b0466f21969f02b45b8fbe4729",
+    "bytes": 282692,
+    "mode": "100644",
+    "path": "docs/tasks/JULIA-BACKEND-PARITY.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "f82409a93ff2dd3b7aef1caebc731aea00f72c81120859bfe8046a10a1609b43"
+  },
+  "JULIA-STARTUP-READING": {
+    "blob": "3869b0ff8749b8122a7d23eaa508b1aa89faee37",
+    "bytes": 342866,
+    "mode": "100644",
+    "path": "docs/tasks/JULIA-STARTUP-READING.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "e7e7f72bebad2d73f06a54001a0fccd93af75bfd43b917a68f97c6d06b435af2"
+  },
+  "KNOWLEDGE-MAP-DOC": {
+    "blob": "638e2790706873d2fc09bbb49cbc487a1b19d5b0",
+    "bytes": 13874,
+    "mode": "100644",
+    "path": "docs/tasks/KNOWLEDGE-MAP-DOC.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "7f066b36724466ef2075b46bd12c22e38a8a5566963ace8713949e5bf7c4731d"
+  },
+  "LEGACY-VHDL-RETIRE": {
+    "blob": "c80a3bee6ebeefce8b0e3786ee0cc7eb6395cf52",
+    "bytes": 21836,
+    "mode": "100644",
+    "path": "docs/tasks/LEGACY-VHDL-RETIRE.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "9a9554c0b733877d7d5b31cffefb7b2424e06ea8e6e10882457380ea183bd1a7"
+  },
+  "LIFECYCLE-FAMILY-AUDIT": {
+    "blob": "5d2868ccd0c9e15ac8b576aac3e8b9d757d7b6df",
+    "bytes": 6258,
+    "mode": "100644",
+    "path": "docs/tasks/LIFECYCLE-FAMILY-AUDIT.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "571a2c90f2e1efa45368a61682b15df87aafa96e2561c22e0267a816fa3f782e"
+  },
+  "LINKEDSPEC-ENHANCEMENTS": {
+    "blob": "2cf0adecc7edb6748b11d7c0ddd849682a088691",
+    "bytes": 4938,
+    "mode": "100644",
+    "path": "docs/tasks/LINKEDSPEC-ENHANCEMENTS.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "1327f9fbfeba0bb2ed179c23c89b228c20ee8e51aa023c36dd6136fa04da032b"
+  },
+  "LINKEDSPEC-LOW-EFFORT": {
+    "blob": "e7db459b2af6f7754fad847dc04032d6539a9651",
+    "bytes": 5673,
+    "mode": "100644",
+    "path": "docs/tasks/LINKEDSPEC-LOW-EFFORT.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "4c6f506cbcc9815a3d823198d5491a712e3ee021f06fab174170fbc4a2c57225"
+  },
+  "LIVE-DOCUMENT-PRESSURE-CONTAINMENT": {
+    "blob": "762dfc1b5c8a172c47ca5f2214184f51d121348f",
+    "bytes": 106935,
+    "mode": "100644",
+    "path": "docs/tasks/LIVE-DOCUMENT-PRESSURE-CONTAINMENT.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "3712e049cc29fc0b7ff81ec8c591b3a3bbb9b57354345e4b45abfc276cfd719a"
+  },
+  "LUA-BACKEND-PARITY": {
+    "blob": "406d85d5876e92cfb156ad06c9ac278b0f7d8a76",
+    "bytes": 362317,
+    "mode": "100644",
+    "path": "docs/tasks/LUA-BACKEND-PARITY.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "76c2e43f73c275f8471ff7dd8ad748c30a06d26cb850bd1825e3c5d6a3f863f6"
+  },
+  "LUA-STARTUP-READING": {
+    "blob": "5996d49aec00587430f95617fb0991ebdec9492c",
+    "bytes": 375993,
+    "mode": "100644",
+    "path": "docs/tasks/LUA-STARTUP-READING.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "40c9a36f7b23142f6b7872061d33a991a3006f1134cabe4fa0124a008d7cb36b"
+  },
+  "MDBOOK-DESTINATION-ROOT-ALIGNMENT": {
+    "blob": "6a6a6575c5d3cb91fc1fab1d9cd2221ba8dbf64e",
+    "bytes": 10958,
+    "mode": "100644",
+    "path": "docs/tasks/MDBOOK-DESTINATION-ROOT-ALIGNMENT.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "565ddfdbf1ed498850e0b922bc3b3d4401c554613c65c22b01f40de79da32757"
+  },
+  "MDBOOK-FORMAT-CORRECTNESS": {
+    "blob": "191f29bd8454c510d638d5aab2237735dc366ff9",
+    "bytes": 10173,
+    "mode": "100644",
+    "path": "docs/tasks/MDBOOK-FORMAT-CORRECTNESS.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "1ec9555e735cb856b239a2cea987333439768d0c84ea17ac9314dc5edbcf853c"
+  },
+  "MDBOOK-RENDERED-READABILITY": {
+    "blob": "9efb5192b494eb79b99301e337d526f257bb8531",
+    "bytes": 5523,
+    "mode": "100644",
+    "path": "docs/tasks/MDBOOK-RENDERED-READABILITY.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "800011d60554769b4354fa06c9fab16bb489e48b7106f0bac86ce831c7c92315"
+  },
+  "MDBOOK-VARIANT-AGNOSTIC": {
+    "blob": "da31ef7b65310424ce4cb6f33e85a2fb44feff03",
+    "bytes": 31804,
+    "mode": "100644",
+    "path": "docs/tasks/MDBOOK-VARIANT-AGNOSTIC.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "f3e6ecec82ce319397e08b62f4f8bd92c54fd031c0e1fc82bf8c16c38f50bb8f"
+  },
+  "MEDIUM-IMPACT": {
+    "blob": "4f8f29aabdfb58c17b6920ae99e6d5323411070e",
+    "bytes": 38105,
+    "mode": "100644",
+    "path": "docs/tasks/MEDIUM-IMPACT.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "755d016bd757e36496918e3e477fc847ad40d68c4c8fe1858f2d7cbce0f9369d"
+  },
+  "MEMORY-ARCHITECTURE-DOC": {
+    "blob": "cdfd01edf8b6b5add3952ac06936b89ca7dbf1c1",
+    "bytes": 16702,
+    "mode": "100644",
+    "path": "docs/tasks/MEMORY-ARCHITECTURE-DOC.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "b6190a05e59556c51cb990651a6d3b4888332a87f2d54eb828cd352a72435847"
+  },
+  "MEMORY-COMMIT-POINTER-ENFORCEMENT": {
+    "blob": "ac7dc4480daec45685500d31b39b5d97363c8537",
+    "bytes": 13427,
+    "mode": "100644",
+    "path": "docs/tasks/MEMORY-COMMIT-POINTER-ENFORCEMENT.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "08c9ce8a7d386e1c16ef55b8cddca7fe19c315be7d336ecaa68a3b820297fbdc"
+  },
+  "MEMORY-PUSH-POINTER-SYNC": {
+    "blob": "660923e58dd52c0826b057731dd493eb948023ba",
+    "bytes": 3797,
+    "mode": "100644",
+    "path": "docs/tasks/MEMORY-PUSH-POINTER-SYNC.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "63bcab0b32be984ba4e01f9087510086012be5b2e66aaab7f7475b76feaaa9cf"
+  },
+  "METHOD-LIKE-DSL-MIGRATION": {
+    "blob": "f92f0fe3b68d9bcfc4640441c04e8fb15e7418e8",
+    "bytes": 16390,
+    "mode": "100644",
+    "path": "docs/tasks/METHOD-LIKE-DSL-MIGRATION.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "d75b008b5ed1e195a42833af9bed2cbb89ffb039115c1b8cdd0942fa6b2b400c"
+  },
+  "NATIVE-PARSER-ACCELERATOR": {
+    "blob": "091f51c2a054cdf38bbe47f1f629e440af0f17f1",
+    "bytes": 8097,
+    "mode": "100644",
+    "path": "docs/tasks/NATIVE-PARSER-ACCELERATOR.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "81274d52d73df7c7c417a5c424b28f88fd1d1e09ffe0d5165f361d784f17b8ec"
+  },
+  "NONCORE-QUARANTINE": {
+    "blob": "d0050b7b8ed76ad0c63351e85cbdbbe59f2c6250",
+    "bytes": 15708,
+    "mode": "100644",
+    "path": "docs/tasks/NONCORE-QUARANTINE.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "7e13852a543b3f9282ae8f02a34734a506cc3708c4194ed999113a582db1c815"
+  },
+  "NONCURRENT-HELPER-CODE-PURGE": {
+    "blob": "811f911fa39e147f07e9b0ab8de880a77e075906",
+    "bytes": 18106,
+    "mode": "100644",
+    "path": "docs/tasks/NONCURRENT-HELPER-CODE-PURGE.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "f7ed1891d5047ac86126c46044a237b21c0ea03e86f7ef763a176cef371cecea"
+  },
+  "OPENAI-TOOL-API": {
+    "blob": "9e0ea56a5cc27e252f34ad4c4ee4e8c56cd03074",
+    "bytes": 20433,
+    "mode": "100644",
+    "path": "docs/tasks/OPENAI-TOOL-API.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "e96b876fd9675460b2b0fe729db248c3c30659ff4a37448d31a09f3f2676b4c6"
+  },
+  "PARSER-AUTHORING-APIS": {
+    "blob": "7cf5aef7726e622bd0b2900a9e83ba0f46ba64f5",
+    "bytes": 11056,
+    "mode": "100644",
+    "path": "docs/tasks/PARSER-AUTHORING-APIS.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "982e9ea7cef5194761139727735635b31586dec7c2bb430b830bc65d48f32f8a"
+  },
+  "PERL-ACTIONIR-AST-MIGRATION": {
+    "blob": "6167df22262811afcc3cd7a880f86b0d120f83b6",
+    "bytes": 75228,
+    "mode": "100644",
+    "path": "docs/tasks/PERL-ACTIONIR-AST-MIGRATION.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "dbd3950a0a1aafc04cdcdb8b516b95f40187703f6eaf7e8b14420d4e4ca6807d"
+  },
+  "PERL-PRIVATE-FACTORY-CAPTURE": {
+    "blob": "a6ff7fdf5e10f52b9be9d9e1d11a470cdd9cac37",
+    "bytes": 345547,
+    "mode": "100644",
+    "path": "docs/tasks/PERL-PRIVATE-FACTORY-CAPTURE.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "99088bb8f4d2b9d4b2a31133a0559a79543cb33632b176c7fa6503215a3b35c8"
+  },
+  "PERL-TRACE-UNICODE-SINK": {
+    "blob": "eda48ebc93311066309e778afb31aa975406a280",
+    "bytes": 2404,
+    "mode": "100644",
+    "path": "docs/tasks/PERL-TRACE-UNICODE-SINK.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "bb403eed7b9d90ce14f26b4c52a6dbbef3176bfd21adea1cbd304cc2d59efe26"
+  },
+  "PHASE0-BACKHALF-TRIAGE": {
+    "blob": "267c335a86276da45c33f83c3cf0818d0b3c32f5",
+    "bytes": 92586,
+    "mode": "100644",
+    "path": "docs/tasks/PHASE0-BACKHALF-TRIAGE.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "9752fd9b2add06baf3825cc5ff124bb96567986610f3a940ad5eff9f5f49a4ce"
+  },
+  "PHASE1-PARSER-CORE-ISOLATION": {
+    "blob": "53a6fcdb8475d0d1361b21cbdfa9c16c3f767419",
+    "bytes": 11875,
+    "mode": "100644",
+    "path": "docs/tasks/PHASE1-PARSER-CORE-ISOLATION.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "8767012cc929f08bc7876cc930de119e87d977a51f065a62af81ecb686720653"
+  },
+  "PHASE1A-CLOSE-OUT": {
+    "blob": "6d812ec7574eac303be4d3723f3c238effba8dfd",
+    "bytes": 8287,
+    "mode": "100644",
+    "path": "docs/tasks/PHASE1A-CLOSE-OUT.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "1088c822f86d616cd685aa8cf1b954c0f7f8c4674f1b6db6840b810f2805df88"
+  },
+  "PHASE2-DSL-FRONTEND": {
+    "blob": "5281dd368bd07e6d0a6a3a7eebfbfb765dd59ac0",
+    "bytes": 26550,
+    "mode": "100644",
+    "path": "docs/tasks/PHASE2-DSL-FRONTEND.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "9b973b446c4a604a78170ca16f2c9b7f0984bde71988a42ccf39ba0bae389335"
+  },
+  "PHASE3-EXECUTION-SEMANTICS": {
+    "blob": "8fa7e1a628d11357fcecab080112acc62bf039be",
+    "bytes": 18028,
+    "mode": "100644",
+    "path": "docs/tasks/PHASE3-EXECUTION-SEMANTICS.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "00ee0be99f484bb5d7cfe35f3a1a81b1171ef349c83485bb07c2da555fd676f0"
+  },
+  "PHASE4-CAPTURE-MARK-API": {
+    "blob": "613c74af8d754754cd5273a0b43dbdddff6ed151",
+    "bytes": 14879,
+    "mode": "100644",
+    "path": "docs/tasks/PHASE4-CAPTURE-MARK-API.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "c97f3d1769b721d3ea53266f81214d8de25b4afc2a8675c344b50b6d57d730a4"
+  },
+  "PHASE5-RUNTIME-DIAGNOSTICS": {
+    "blob": "19c25098ab57246051fa7fd50d0900e21485f29f",
+    "bytes": 10416,
+    "mode": "100644",
+    "path": "docs/tasks/PHASE5-RUNTIME-DIAGNOSTICS.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "c8c0d82e63d9a412718d3309b22936cffea10d20983a923f02dd730461349e85"
+  },
+  "PHASE6-DOCUMENTATION": {
+    "blob": "957605c57ce7fea5b4e54db00124fe27ea554d57",
+    "bytes": 26685,
+    "mode": "100644",
+    "path": "docs/tasks/PHASE6-DOCUMENTATION.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "fa4a316739b09a2c4f93bdfd3f42f5452773322f4cef77244e8bdc8254ad429f"
+  },
+  "PHASE7-SELF-HOSTED-SPEC": {
+    "blob": "d55145dd654d61e80905063ed9286b9bfb7fc717",
+    "bytes": 17807,
+    "mode": "100644",
+    "path": "docs/tasks/PHASE7-SELF-HOSTED-SPEC.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "f97aa37de3f20397ca0ca01ae7a8fe6b6cfa9704bae3785d7ba526f1b2021a6c"
+  },
+  "PHASE8-MULTI-BACKEND-HANDOFF": {
+    "blob": "edcbc8cbb9c3fab64f75f5641d0806d412bf2e76",
+    "bytes": 12707,
+    "mode": "100644",
+    "path": "docs/tasks/PHASE8-MULTI-BACKEND-HANDOFF.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "c2a14d630df564a2ade9fee8986233267a08e37fc89501801b16c75f3830c664"
+  },
+  "PHASE9-RUST-VARIANT": {
+    "blob": "d258a4883cc9452b079688bd4816e62cc2451e41",
+    "bytes": 13071,
+    "mode": "100644",
+    "path": "docs/tasks/PHASE9-RUST-VARIANT.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "c4e214dc2b6c2c3d623a895bba248084fd6cd806e9908cd7ae6da2026de754aa"
+  },
+  "PLUGIN-ACTION-MIGRATION": {
+    "blob": "4901dad0110ba1491851ab282243dec77d46e2a5",
+    "bytes": 20814,
+    "mode": "100644",
+    "path": "docs/tasks/PLUGIN-ACTION-MIGRATION.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "94fe5a575ab7f636485083f0d081438fc17853164979faac09a300d29f47d5f9"
+  },
+  "PLUGIN-ACTION-MIGRATION-STALE-REFERENCES": {
+    "blob": "0933376f855b908c407ee7f70e8792bb1e70fc09",
+    "bytes": 2730,
+    "mode": "100644",
+    "path": "docs/tasks/PLUGIN-ACTION-MIGRATION-STALE-REFERENCES.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "b2f0dc09e599d503ffb5fe0d6b695d74824a55c3a6880b1d2d357ea28b7bcacb"
+  },
+  "PLUGIN-MODERNIZATION": {
+    "blob": "d274b4864fefb4f06b91508f447912547f219c11",
+    "bytes": 19665,
+    "mode": "100644",
+    "path": "docs/tasks/PLUGIN-MODERNIZATION.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "fa8da47f9f74ebe3807e944180037f13285c5d8178f2095b9f3fa916663ee83e"
+  },
+  "PPLUGIN-WALKTHROUGH-DRIFT": {
+    "blob": "657b4b1e0c0b848f30dcc0152d148b9b021eed54",
+    "bytes": 6314,
+    "mode": "100644",
+    "path": "docs/tasks/PPLUGIN-WALKTHROUGH-DRIFT.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "08742c892d19206524a9b178d58bee91eadedaa5935e6276509fc19eb11e41fd"
+  },
+  "PROJECT-DATA-SSD-ROOTING": {
+    "blob": "308772758f7ab910d40400105b59e7c89c4f18c3",
+    "bytes": 58170,
+    "mode": "100644",
+    "path": "docs/tasks/PROJECT-DATA-SSD-ROOTING.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "80d718e47ec7c6f21aaa93cd3860543de91dffb0a5cab44f6b4a10db0305518a"
+  },
+  "PUBLIC-STATUS-DRIFT-SYNC": {
+    "blob": "b7375f846cd64b122de9766d4b8112f5a03eecbf",
+    "bytes": 8421,
+    "mode": "100644",
+    "path": "docs/tasks/PUBLIC-STATUS-DRIFT-SYNC.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "9fff9ba2e093181da2ca2dac5f3af5cd59e83d327d4f510904f5aa8ea14cfa37"
+  },
+  "README-STABILITY-POLICY": {
+    "blob": "3feed241d914cce07b28bb7df015e9e1ec0de5f5",
+    "bytes": 54514,
+    "mode": "100644",
+    "path": "docs/tasks/README-STABILITY-POLICY.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "faaf093fd21110d2ca2e1f83fcdfe93a0cef6dfa08a43ba6a414d9345bc3107e"
+  },
+  "REPO-HYGIENE": {
+    "blob": "76932050ef2587912766c9cb29ee3bf85fad4ca0",
+    "bytes": 61280,
+    "mode": "100644",
+    "path": "docs/tasks/REPO-HYGIENE.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "7f0a16512ae970d6eefb9680dae92cd1c62fe7128d02b578c4057d019a1c1ea3"
+  },
+  "REPO-ROOT-PATH-PORTABILITY": {
+    "blob": "da18e10607b3665f19dde0c1e26cd83907af6be8",
+    "bytes": 32136,
+    "mode": "100644",
+    "path": "docs/tasks/REPO-ROOT-PATH-PORTABILITY.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "e7ad65f63d5cd8ec515a915ad969dbee0584333ba32bf701a7007fca3243d043"
+  },
+  "RGX-ADOPTION": {
+    "blob": "a3364c02df06fa3b1b00a9c4eedadac1767cddb8",
+    "bytes": 4361,
+    "mode": "100644",
+    "path": "docs/tasks/RGX-ADOPTION.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "ddf32db8a906d76e25aa0ffea2bb88c5653e6a102ae2aed4308ad4d6d24a9648"
+  },
+  "RGX-BRANCH-TRACKING": {
+    "blob": "cc67df360222b467f6418f87f32b42f3bda13f4b",
+    "bytes": 4825,
+    "mode": "100644",
+    "path": "docs/tasks/RGX-BRANCH-TRACKING.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "718080edacaa312ba0d24cc4579edea990174b3c7cd7b048b12c54493d77c7e1"
+  },
+  "RGX-BUILD-REPRO": {
+    "blob": "d76b1ab4280419bcd098832c5120303c52bf63c1",
+    "bytes": 3279,
+    "mode": "100644",
+    "path": "docs/tasks/RGX-BUILD-REPRO.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "4b7b229937c99414eda2c94646fee444124af55e2e8c946b58b950781689b6c3"
+  },
+  "RGX-CONSUMER-BUILD-REPORTS": {
+    "blob": "37e2a892d25204e083b18db36ca311864954c66c",
+    "bytes": 30634,
+    "mode": "100644",
+    "path": "docs/tasks/RGX-CONSUMER-BUILD-REPORTS.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "83774f63fc42e336356e4390d5fc9adc0f8c63b328c6c9a0cae1526af401fbae"
+  },
+  "ROADMAP-DRIFT-RECONCILE": {
+    "blob": "5201124084a0e3ce7d7f69fafb44272d24014b93",
+    "bytes": 10334,
+    "mode": "100644",
+    "path": "docs/tasks/ROADMAP-DRIFT-RECONCILE.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "d73cb15e86b83dae4a0e66b5ffaf21513dfac1787c62e6eef86fefaec100ddc8"
+  },
+  "ROADMAP-POST-12-DRIFT-SYNC": {
+    "blob": "baec5c59317149637ddd9196e7aa1a3bd060764a",
+    "bytes": 4066,
+    "mode": "100644",
+    "path": "docs/tasks/ROADMAP-POST-12-DRIFT-SYNC.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "a5ca7b6e59c3cb788a00052cbf1c1d7787caaa2f8217676e826cd7318c9a6af1"
+  },
+  "ROADMAP-V2-TRACKER-SYNC": {
+    "blob": "9def72250c86ce6b1720c46cb9a578baf11bb0a3",
+    "bytes": 8871,
+    "mode": "100644",
+    "path": "docs/tasks/ROADMAP-V2-TRACKER-SYNC.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "b2941b6bc073c03a2d54ba8ef5327d839092b89a19a736e90219330723b9f804"
+  },
+  "RUST-DEPENDENCY-WARNING-ZERO": {
+    "blob": "5c40460b8760129c34c91ca607cbf83d57a875f3",
+    "bytes": 16497,
+    "mode": "100644",
+    "path": "docs/tasks/RUST-DEPENDENCY-WARNING-ZERO.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "2a64b2f6c3e560e867c9ae51f7237e136816855d6a000e34ebec5a094aaf9e3a"
+  },
+  "RUST-DIAGNOSTICS": {
+    "blob": "c91c3a81f420502e0366fb2b5ad936acb0a447ae",
+    "bytes": 3107,
+    "mode": "100644",
+    "path": "docs/tasks/RUST-DIAGNOSTICS.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "1ba2d0b73f30faedd7a47f111775d99217b28d3c862db270d08bf03591b87d3a"
+  },
+  "RUST-EDGE-SEMANTICS": {
+    "blob": "ebfc914ed3b244ef5083f7dd0b929812af5d0a94",
+    "bytes": 17002,
+    "mode": "100644",
+    "path": "docs/tasks/RUST-EDGE-SEMANTICS.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "9a75e1936ad20888fa6aaa9e918a277db00bd3f8e0a69859cf0e0ea8108380c6"
+  },
+  "RUST-FUNCTIONAL-PARITY": {
+    "blob": "f6495b3d3ca2762e15fd6a8fa0f69470581525fb",
+    "bytes": 25142,
+    "mode": "100644",
+    "path": "docs/tasks/RUST-FUNCTIONAL-PARITY.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "8b4531033347d84fdc74f03c65f06fc4bace481587d5035aa23ba0d3ac7fbf98"
+  },
+  "RUST-MUTATION-TESTING": {
+    "blob": "3ba96c8521c252bb31c9f0a20f0ca6fc0f8bd98b",
+    "bytes": 8599,
+    "mode": "100644",
+    "path": "docs/tasks/RUST-MUTATION-TESTING.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "693117b2e8f1609707c6b88192f34044a6b222ffed7e0baf7ebd1203f31073db"
+  },
+  "RUST-PARITY": {
+    "blob": "d413cd715919136650faba0e81f78300bd9d50c9",
+    "bytes": 164092,
+    "mode": "100644",
+    "path": "docs/tasks/RUST-PARITY.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "92d8b4ae6f7f8ec0ec571933a87b75927e659b2d4a453ed731edf5cc42db2a5b"
+  },
+  "RUST-README-DRIFT-SYNC": {
+    "blob": "d517b242c214a8f402df9ec21eb6c6cbc5bed827",
+    "bytes": 4600,
+    "mode": "100644",
+    "path": "docs/tasks/RUST-README-DRIFT-SYNC.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "f10656904252bc9343489cbb39dcb1dd06d6d4c2f599695f097493eb9bfdfcef"
+  },
+  "RUST-STATUS-DRIFT-SYNC": {
+    "blob": "65ce04dd8ac1c851b0f71450466705200a5b1b8d",
+    "bytes": 5971,
+    "mode": "100644",
+    "path": "docs/tasks/RUST-STATUS-DRIFT-SYNC.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "0403c7acc90ba4c3bdd7a072adc4830e7fc3ac3563d49e3cead9cf09f94cf4e0"
+  },
+  "SCALAREF-RETIREMENT": {
+    "blob": "28f1de12c9b68e7d3c1548ee07221b1bcfffb0a4",
+    "bytes": 15382,
+    "mode": "100644",
+    "path": "docs/tasks/SCALAREF-RETIREMENT.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "51aaaa5cc4ee19b71d02abed995f533c69f8f92e8947378e8cfa2ed3aee7fd81"
+  },
+  "SEXPR-DOCUMENT-INTEGRATION": {
+    "blob": "25413133fe266d906f83f7c87b40fd3c4d5905e6",
+    "bytes": 12753,
+    "mode": "100644",
+    "path": "docs/tasks/SEXPR-DOCUMENT-INTEGRATION.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "fe07d3f02fbbfe1e2470201806db5decd697fe394895e491a24e961754abbf7c"
+  },
+  "SPEC-FORMAT-TERSE": {
+    "blob": "7c35e2674399784391a8d77f27509bd600e3b681",
+    "bytes": 379669,
+    "mode": "100644",
+    "path": "docs/tasks/SPEC-FORMAT-TERSE.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "dfb0421de17e164a23380c33b0a513bb595310fbae96bbcd8337fe835bd28946"
+  },
+  "SPEC-LANG-REFERENCE": {
+    "blob": "0800f6c405a143190096ea26a048c95054667a46",
+    "bytes": 117394,
+    "mode": "100644",
+    "path": "docs/tasks/SPEC-LANG-REFERENCE.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "7e083b81a51e0f96d6c0409eff2324f0c7a23607e52d487b4f6baac7a9541e44"
+  },
+  "SPEC-LANGUAGE-SELF-CONTAINMENT": {
+    "blob": "3ccea871184b69d78fde217127394dde4edc4672",
+    "bytes": 325385,
+    "mode": "100644",
+    "path": "docs/tasks/SPEC-LANGUAGE-SELF-CONTAINMENT.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "66d815fe01de38337688b1464fb7591a4ec6cd759d749098c163f752fb4be822"
+  },
+  "SPEC-SOURCE-TERSE-CLOSEOUT": {
+    "blob": "d2cdffe2f9451285fb1eb17d4ac50ebc8d142fc0",
+    "bytes": 7661,
+    "mode": "100644",
+    "path": "docs/tasks/SPEC-SOURCE-TERSE-CLOSEOUT.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "a0be6b06abb2468c2bbac2129e06bed8743be4a4f19f1f4d0511542a7f6842e0"
+  },
+  "SPEC-SPEC-SELFHOST": {
+    "blob": "b62ad23822d830a9a0069311bab7745ab872a434",
+    "bytes": 10794,
+    "mode": "100644",
+    "path": "docs/tasks/SPEC-SPEC-SELFHOST.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "c8cd564d0769516084c76c984e8560559676e6b455ac26f4d3c6a225f79974f5"
+  },
+  "STAGED-LINKED-PARSING": {
+    "blob": "17f6afc010d9da06f955bfb7b5435380f5f6c785",
+    "bytes": 31551,
+    "mode": "100644",
+    "path": "docs/tasks/STAGED-LINKED-PARSING.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "3dfb8c4d7260de13cf04a32868574b4be5fb87b956a7aae51ec54ae537cf89f0"
+  },
+  "STATEMENT-SEPARATOR-EXAMPLE-ALIGNMENT": {
+    "blob": "416496af5e4cdcf28f742cd72d898ac834d00b36",
+    "bytes": 3331,
+    "mode": "100644",
+    "path": "docs/tasks/STATEMENT-SEPARATOR-EXAMPLE-ALIGNMENT.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "fae548e50bdd89cace1f571b387d5dc5fd6575e5412407018d984faf53f0f98a"
+  },
+  "STRUCTURED-TEXT-FORMAT-PROGRAM": {
+    "blob": "cdbb69b10b38b3d7c0cab8bc4d43b40223c985ca",
+    "bytes": 32636,
+    "mode": "100644",
+    "path": "docs/tasks/STRUCTURED-TEXT-FORMAT-PROGRAM.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "3d6795cfe1b590fb0695748b6b08474fcedea5a86e928a41a7165eca315d86a6"
+  },
+  "SUPPORTING-SOURCE-READING": {
+    "blob": "0bbb5826a85cc46e08841e95a013fb987fc91184",
+    "bytes": 84158,
+    "mode": "100644",
+    "path": "docs/tasks/SUPPORTING-SOURCE-READING.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "61c4aef0c8fdf020966f0cb6b7fc2fceeecd8e35a9827f22b182379b59eb8d8b"
+  },
+  "TASK-TREE-INDEX-SYNC": {
+    "blob": "4aa63b046e0330d8f3b957764aae715651e2c894",
+    "bytes": 3641,
+    "mode": "100644",
+    "path": "docs/tasks/TASK-TREE-INDEX-SYNC.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "e8a41455491d33e48000676f78142fb80ababbc071186a777dc3262a87149526"
+  },
+  "TASK-TREE-METADATA-HYGIENE": {
+    "blob": "d413b4ed560232dc93bb92450753c4f8109c205c",
+    "bytes": 16121,
+    "mode": "100644",
+    "path": "docs/tasks/TASK-TREE-METADATA-HYGIENE.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "09a33d7ccf5161606f0a254c17659e3de189c369309cac8e82ab06d8626f44ed"
+  },
+  "TEMPLATE": {
+    "blob": "7c3ba3094efb9c0d316c56e9c8bb4b19224f8e4c",
+    "bytes": 1547,
+    "mode": "100644",
+    "path": "docs/tasks/TEMPLATE.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "aed71696b27bfdc0709ba8146a614920a8da6b05cffad4ebd0889713d57872b1"
+  },
+  "TOP-RULE-AS-NORMAL": {
+    "blob": "84be7a5947344808e6d680f0ebb3f680be550057",
+    "bytes": 44239,
+    "mode": "100644",
+    "path": "docs/tasks/TOP-RULE-AS-NORMAL.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "1bfb25a938165a5ea8dc67a62312599626182eb957e166d20fd5dfe265097119"
+  },
+  "TRACE-OBSERVABILITY": {
+    "blob": "5a537d715c7e4c5af494ca247d45f6a40673cf99",
+    "bytes": 84075,
+    "mode": "100644",
+    "path": "docs/tasks/TRACE-OBSERVABILITY.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "cfb3b768ae91d765e9abbfef521f8cc4d18f917480b7e9b900ee497232e3e801"
+  },
+  "VERIFICATION-CADENCE-POLICY": {
+    "blob": "e4e9625f0a4568ced8e19e026617c6a303a96243",
+    "bytes": 8876,
+    "mode": "100644",
+    "path": "docs/tasks/VERIFICATION-CADENCE-POLICY.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "2303907075571d4f922c1617efe3f92c1703ef9a03b5c3b5a4b5b0d4c8719941"
+  }
+}

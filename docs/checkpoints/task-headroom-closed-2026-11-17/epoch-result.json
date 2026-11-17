@@ -1,0 +1,16 @@
+{
+  "after_bytes": 25283,
+  "after_sha256": "54a68af065364a2d9c5bdaeaa10a0a4f5a3b3558a1c65c5c22cc55b0ae7bcb96",
+  "before_bytes": 31804,
+  "ids": 8,
+  "limits": "Exact task-data/public-query observations only. No fresh book audit, runtime/parity, physical reclamation or native/full input-origin admission.",
+  "manifest_sha256": "6b098f2dc95e9f115a1544f3454472b27b7ed9b24c64e10034b51ba82faef221",
+  "mode": 420,
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.38",
+  "public_queries": 9,
+  "renewed_bytes": 6521,
+  "selected": 6,
+  "source_commit": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+  "source_sha256": "f3e6ecec82ce319397e08b62f4f8bd92c54fd031c0e1fc82bf8c16c38f50bb8f",
+  "tree": "MDBOOK-VARIANT-AGNOSTIC"
+}

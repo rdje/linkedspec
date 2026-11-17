@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "bash",
+    "knowledge-map/scripts/gen_knowledge_map.sh"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-17T17:07:18.823663+00:00",
+  "exit": 0,
+  "ended_utc": "2026-11-17T17:07:24.467653+00:00"
+}

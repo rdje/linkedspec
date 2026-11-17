@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":2534,"lines":37,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.25","path":"docs/knowledge/rust-closed-task-narrative-headroom.md","sha256":"6322fa6771dac46a866a265e639b28d41433e29aaa6f9637db1767c52d15b8ad","type":"member"}
 {"bytes":9055,"lines":124,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-coalesce-evaluation-drift.md","sha256":"565c2f71643672c7a38da145650897b51b1e1b6bb791b743f78d1038d8af82df","type":"member"}
 {"bytes":2049,"lines":29,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-constructor-result-guards.md","sha256":"ded3246ddea7c6cca3c9ed7160ab761338016aeb64e50c3314826c1cd4a88aff","type":"member"}
 {"bytes":3387,"lines":20,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-contains-source-guards.md","sha256":"28c9d278ab46688e6215af2495e41248d51210394b02ba8cf8790a4e15d67e1b","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":7901,"lines":110,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-sparse-and-required-step-gaps.md","sha256":"154ff9612d619b957237d1377ab9987120437f0a14fc5c4bc5b50d40935a43a9","type":"member"}
 {"bytes":11275,"lines":104,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-staged-ast-enrichment-carriers-admission.md","sha256":"28b26e7d472c932f50027f668d9b1f6c8b65ac0aeabd7699eb77c4f0fd01f8cb","type":"member"}
 {"bytes":10929,"lines":118,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-staged-ast-enrichment-current-depth-authority.md","sha256":"f91ec51f41dc25b93b3db54345f2ef361c4869c96a94f4e06c56ce3b751ab84e","type":"member"}
-{"bytes":6881,"lines":55,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-staged-ast-enrichment-dormant-red.md","sha256":"429ab7228fc31f0fe860daf0bbe09a079c74be12819250bde84ebe8ead1f516c","type":"member"}

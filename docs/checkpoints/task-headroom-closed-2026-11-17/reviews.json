@@ -1,0 +1,56 @@
+{
+  "review": {
+    "boundary": "historical retained source and observations",
+    "ids": 8,
+    "public_queries": 9,
+    "rejected_controls": [
+      "source-hash",
+      "source-blob",
+      "wrong-mode",
+      "lost-tail",
+      "changed-goal",
+      "duplicate-goal",
+      "missing-pointer",
+      "unselected-body",
+      "manifest-selection",
+      "duplicate-id"
+    ],
+    "renewed_bytes": 6521,
+    "result": "PASS",
+    "selected": 6,
+    "tail_bytes": 18599,
+    "tree": "MDBOOK-VARIANT-AGNOSTIC",
+    "unselected": 2
+  },
+  "review-current": {
+    "boundary": "current target/manifest also checked",
+    "ids": 8,
+    "public_queries": 9,
+    "rejected_controls": [
+      "source-hash",
+      "source-blob",
+      "wrong-mode",
+      "lost-tail",
+      "changed-goal",
+      "duplicate-goal",
+      "missing-pointer",
+      "unselected-body",
+      "manifest-selection",
+      "duplicate-id"
+    ],
+    "renewed_bytes": 6521,
+    "result": "PASS",
+    "selected": 6,
+    "tail_bytes": 18599,
+    "tree": "MDBOOK-VARIANT-AGNOSTIC",
+    "unselected": 2
+  },
+  "review-dependency": {
+    "actual_alias": "RED1",
+    "canonical_spelling": "GREEN0",
+    "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.39",
+    "result": "PASS",
+    "scope": "One actual dependency declaration and one spelling control; shared guard repair remains pending.",
+    "source": "unchanged retained14faadc4 node"
+  }
+}

@@ -1,4 +1,4 @@
-November17 current PNT frontier: Checkpoint3e04f083 is published with exact default canonical proof, normal hooks and fresh Git/API/local equality. Renew task headroom38 before original nonadjacent source continuation; discovery/registration/native admission remains open.
+November17 current PNT frontier: Published checkpoint3e04f083/outcome14faadc4 retained. Capacity38 is focused-verified through the existing MDBOOK narrative epoch; original nonadjacent source work resumes. Legacy dependency guard39 is scheduled before affected epochs; discovery/registration/native admission stays open.
 
 October5 BasicRules family closeout: SPEC-LANGUAGE-SELF-CONTAINMENT.1.3.3.0.7.2.2.0.1.1.2.1 accepts3921-input immutable20-contract recurrence with exact original source/argument/occurrence identities,144 unchanged groups and28 proof/render controls. Exact staged canonical CI receipt gates parent closeout; remaining pipeline provenance .1.2 follows.
 

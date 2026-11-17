@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "git",
+    "cat-file",
+    "--batch"
+  ],
+  "cwd": ".",
+  "expected_exit": 0
+}

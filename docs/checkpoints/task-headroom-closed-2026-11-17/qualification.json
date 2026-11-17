@@ -1,0 +1,72 @@
+{
+  "activation": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+  "candidates": [
+    {
+      "after_bytes": 16935,
+      "before_bytes": 18028,
+      "compatible": true,
+      "excluded_contracts": [],
+      "ids": 5,
+      "proposed_saved_bytes": 1093,
+      "selected": [
+        "PHASE3-EXECUTION-SEMANTICS.1",
+        "PHASE3-EXECUTION-SEMANTICS.2",
+        "PHASE3-EXECUTION-SEMANTICS.3",
+        "PHASE3-EXECUTION-SEMANTICS.4"
+      ],
+      "selected_noncore_labels": [
+        "Verification"
+      ],
+      "tail_bytes": 12620,
+      "tree": "PHASE3-EXECUTION-SEMANTICS"
+    },
+    {
+      "after_bytes": 14273,
+      "before_bytes": 15685,
+      "compatible": true,
+      "excluded_contracts": [],
+      "ids": 6,
+      "proposed_saved_bytes": 1412,
+      "selected": [
+        "DOC-CODEBASE-ALIGNMENT.1",
+        "DOC-CODEBASE-ALIGNMENT.2",
+        "DOC-CODEBASE-ALIGNMENT.3"
+      ],
+      "selected_noncore_labels": [
+        "Verification"
+      ],
+      "tail_bytes": 6527,
+      "tree": "DOC-CODEBASE-ALIGNMENT"
+    },
+    {
+      "after_bytes": 18579,
+      "before_bytes": 19665,
+      "compatible": true,
+      "excluded_contracts": [],
+      "ids": 6,
+      "proposed_saved_bytes": 1086,
+      "selected": [
+        "PLUGIN-MODERNIZATION.1",
+        "PLUGIN-MODERNIZATION.2",
+        "PLUGIN-MODERNIZATION.3",
+        "PLUGIN-MODERNIZATION.4",
+        "PLUGIN-MODERNIZATION.5"
+      ],
+      "selected_noncore_labels": [
+        "Verification"
+      ],
+      "tail_bytes": 13094,
+      "tree": "PLUGIN-MODERNIZATION"
+    }
+  ],
+  "dependency_alias": {
+    "actual_red_exit": 1,
+    "canonical_green_exit": 0,
+    "ownership": "Current38 owns exclusion/intake; shared generic guard repair must be separately scheduled.",
+    "root_cause": "Depends on is outside CORE; compact_epoch keeps only canonical fields.",
+    "source_unchanged": true
+  },
+  "limits": "Source proposals and one finite pure projection diagnostic only. No epoch mutation/capacity credit, runtime/parity or full native/input-origin closure;4.2/SESSION5 remains open.",
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.38",
+  "proposed_tree": "DOC-CODEBASE-ALIGNMENT"
+}

@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "git",
+    "ls-tree",
+    "-rz",
+    "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "--",
+    "docs/tasks"
+  ],
+  "cwd": ".",
+  "expected_exit": 0
+}

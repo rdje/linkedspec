@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "bash",
+    "tools/run_python_project_data.sh",
+    "tools/read_task_narrative.py",
+    "--tree",
+    "MDBOOK-VARIANT-AGNOSTIC",
+    "--epoch",
+    "TYPE-REFERENCE-BOOK.1.2.23.4.38",
+    "--id",
+    "MDBOOK-VARIANT-AGNOSTIC"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-17T16:44:45.779671+00:00",
+  "exit": 0,
+  "ended_utc": "2026-11-17T16:44:46.027383+00:00"
+}

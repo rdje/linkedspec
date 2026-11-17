@@ -1,0 +1,34 @@
+{
+  "DOC-CODEBASE-ALIGNMENT": {
+    "blob": "521a92ac2dce218083fece00ad59b7699f761649",
+    "bytes": 15685,
+    "mode": "100644",
+    "path": "docs/tasks/DOC-CODEBASE-ALIGNMENT.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "cf7f4e9b3c49bdc29886ae0ddbf29e093efdef4f825691b679fd161bfb129ccf"
+  },
+  "PHASE3-EXECUTION-SEMANTICS": {
+    "blob": "8fa7e1a628d11357fcecab080112acc62bf039be",
+    "bytes": 18028,
+    "mode": "100644",
+    "path": "docs/tasks/PHASE3-EXECUTION-SEMANTICS.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "00ee0be99f484bb5d7cfe35f3a1a81b1171ef349c83485bb07c2da555fd676f0"
+  },
+  "PLUGIN-MODERNIZATION": {
+    "blob": "d274b4864fefb4f06b91508f447912547f219c11",
+    "bytes": 19665,
+    "mode": "100644",
+    "path": "docs/tasks/PLUGIN-MODERNIZATION.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "fa8da47f9f74ebe3807e944180037f13285c5d8178f2095b9f3fa916663ee83e"
+  },
+  "REPO-ROOT-PATH-PORTABILITY": {
+    "blob": "da18e10607b3665f19dde0c1e26cd83907af6be8",
+    "bytes": 32136,
+    "mode": "100644",
+    "path": "docs/tasks/REPO-ROOT-PATH-PORTABILITY.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "e7ad65f63d5cd8ec515a915ad969dbee0584333ba32bf701a7007fca3243d043"
+  }
+}

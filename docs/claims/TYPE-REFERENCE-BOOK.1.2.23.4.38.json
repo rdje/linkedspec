@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.38",
+  "claims": [
+    {
+      "name": "closed-book-task-narrative-epoch",
+      "statement": "The existing data interface preserves8 ordered IDs/all CORE fields, two complete unselected bodies, prefix and the entire18599-byte frontier/tail. Six closed narratives gain exact source pointers;31804 becomes25283 bytes, renewing6521. All nine public source/node queries and ten independent preservation controls pass.",
+      "scope": "Only MDBOOK-VARIANT-AGNOSTIC task data at retained14faadc4 and this epoch. Original June book observations stay historical; no fresh variant audit, behavior, physical reclamation or upload-size claim.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/task-headroom-closed-2026-11-17/review.py",
+        "granularity": "Whole original source, every ordered ID/CORE field, both complete unselected bodies, every selected pointer, exact prefix/full tail/mode and each actual public query.",
+        "result": "{\"boundary\": \"historical retained source and observations\", \"ids\": 8, \"public_queries\": 9, \"rejected_controls\": [\"source-hash\", \"source-blob\", \"wrong-mode\", \"lost-tail\", \"changed-goal\", \"duplicate-goal\", \"missing-pointer\", \"unselected-body\", \"manifest-selection\", \"duplicate-id\"], \"renewed_bytes\": 6521, \"result\": \"PASS\", \"selected\": 6, \"tail_bytes\": 18599, \"tree\": \"MDBOOK-VARIANT-AGNOSTIC\", \"unselected\": 2}"
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "A lost/changed ID, contract, unselected body, frontier, source identity/mode, selected pointer or selection could be accepted.",
+        "oracle": "Independent line-state reconstruction and retained Git source versus actual public writer/query observations; no production parser is imported by readonly recovery.",
+        "red_control": "Ten reason-sensitive source-hash, source-blob, mode, tail, changed/duplicate Goal, pointer, unselected-body, manifest-selection and duplicate-ID controls reject."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Actual project producer bodies/modes, retained source revisions/blobs, before-images, all declared epoch manifests/current target inputs, native commands/full channels and readonly controls are retained. Full external Python/Git/library/cache/toolchain/OS/inherited-environment/physical/outer-first-use/per-read/source-origin closure remains4.2/SESSION5. Monitor metadata is copied after use; raw diagnostic pack stays ignored and independent actual-file falsification remains30. No fresh book audit, runtime/parity or native admission."
+      }
+    },
+    {
+      "name": "legacy-dependency-field-projection-intake",
+      "statement": "Actual retained REPO-ROOT-PATH-PORTABILITY.1.1 loses Depends on during the pure closed-node projection and returns observed RED1. Changing only that field spelling to canonical Dependencies yields GREEN0 and preserves it. The actual source remains unchanged; this candidate is excluded and shared guard repair is owned by39.",
+      "scope": "One original closed node and one field-spelling control at retained tool/source bytes. This is a pending guard defect/intake, not a completed shared repair or an exhaustive alias policy. Current38 selects a different source with only Verification commentary outside CORE.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/task-headroom-closed-2026-11-17/review_dependency.py",
+        "granularity": "Exact original/canonical input and actual rendered output, source Git identity, actual exits/full channels and the one changed spelling.",
+        "result": "{\"actual_alias\": \"RED1\", \"canonical_spelling\": \"GREEN0\", \"repair_owner\": \"TYPE-REFERENCE-BOOK.1.2.23.4.39\", \"result\": \"PASS\", \"scope\": \"One actual dependency declaration and one spelling control; shared guard repair remains pending.\", \"source\": \"unchanged retained14faadc4 node\"}"
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "The legacy dependency declaration survives projection, or its absence reflects an unrelated invalid invocation.",
+        "oracle": "Actual native compact_epoch output versus the original declaration; the single-spelling canonical control distinguishes field selection from unrelated failure.",
+        "red_control": "The original preservation assertion actually exits1 with dependency contract removed; the canonical-only spelling control exits0 with the declaration retained."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Actual project producer bodies/modes, retained source revisions/blobs, before-images, all declared epoch manifests/current target inputs, native commands/full channels and readonly controls are retained. Full external Python/Git/library/cache/toolchain/OS/inherited-environment/physical/outer-first-use/per-read/source-origin closure remains4.2/SESSION5. Monitor metadata is copied after use; raw diagnostic pack stays ignored and independent actual-file falsification remains30. No fresh book audit, runtime/parity or native admission."
+      }
+    },
+    {
+      "name": "postpublication-outgoing-estimate",
+      "statement": "The actual post-leaf monitor estimates7490489 non-thin bytes for committed14faadc4 against cached published3e04f083.",
+      "scope": "Historical actual monitor invocation only; uncommitted work excluded. Current refs later advance, so its writer is not a replay command for this old result. No fresh remote, negotiated wire/server or future-size claim.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/publication-size-monitor-2026-11-12/measure.py",
+        "granularity": "Actual dated committed/cached-origin serialized range, with original producer/config/ref/object metadata and command/channels retained.",
+        "result": "{\"ahead\": 1, \"cached_origin_main\": \"3e04f0830abb0338542027d7bf2d2634c34596e7\", \"decimal_gb\": 0.007490489, \"early_push_trigger_bytes\": 1500000000, \"estimated_non_thin_pack_bytes\": 7490489, \"evidence\": \".linkedspec-data/push-monitor/20261117T160659.125953Z\", \"gib\": 0.006976061500608921, \"head\": \"14faadc4af41ef84216ebe7001a1eb68c3ce06da\", \"largest_outgoing_blob_bytes\": 7299485, \"largest_outgoing_blob_oid\": \"b64a42d73c54381d2d4e847319996c7f982c7bfb\", \"limits\": \"Committed HEAD against cached origin/main only; all uncommitted changes excluded. No network remote refresh or negotiated wire/server/future-size promise. Source/policy/config/ref/command and logical-object metadata retained before pack use; native/physical Git/cache/compressor/toolchain/OS closure remains4.2/SESSION5. Raw diagnostic pack remains ignored on this volume. Preparation100MB is advisory, not a bound on future work or CI receipt growth.\", \"object_format\": \"sha1\", \"object_rows\": 152, \"pack_footer\": \"87b1d504d3bb1b56f1a83e58599066185d634cda\", \"pack_sha256\": \"ac94d79e314ae1530311364bd9bb3db17aaf9ef92f10342f5612a41bbe9677b8\", \"packed_objects\": 152, \"preparation_due\": false, \"preparation_threshold_bytes\": 1400000000, \"remaining_to_trigger_bytes\": 1492509511, \"trigger_reached\": false, \"unique_object_ids\": 152}"
+      },
+      "falsify": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.30",
+        "reason": "Stream/stat/footer/empty-range metadata remains retained; this data slice does not run complete independent actual-file falsification. Raw pack stays on this repository volume outside Git."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Actual project producer bodies/modes, retained source revisions/blobs, before-images, all declared epoch manifests/current target inputs, native commands/full channels and readonly controls are retained. Full external Python/Git/library/cache/toolchain/OS/inherited-environment/physical/outer-first-use/per-read/source-origin closure remains4.2/SESSION5. Monitor metadata is copied after use; raw diagnostic pack stays ignored and independent actual-file falsification remains30. No fresh book audit, runtime/parity or native admission."
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "limits": "Text-capacity renewal only; original book audit dates/counts remain historical. Current AGENTS/locality/dependency authority is unchanged.",
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.38",
+  "proposal": {
+    "compatible": true,
+    "duplicate_core": [],
+    "extra_contract_exclusions": [],
+    "ids": 8,
+    "proposed_saved_bytes": 6521,
+    "reason": "qualified source proposal only",
+    "selected": [
+      {
+        "after": 690,
+        "before": 1278,
+        "id": "MDBOOK-VARIANT-AGNOSTIC.2",
+        "saved": 588
+      },
+      {
+        "after": 747,
+        "before": 2047,
+        "id": "MDBOOK-VARIANT-AGNOSTIC.3",
+        "saved": 1300
+      },
+      {
+        "after": 707,
+        "before": 1606,
+        "id": "MDBOOK-VARIANT-AGNOSTIC.4",
+        "saved": 899
+      },
+      {
+        "after": 695,
+        "before": 2492,
+        "id": "MDBOOK-VARIANT-AGNOSTIC.5",
+        "saved": 1797
+      },
+      {
+        "after": 671,
+        "before": 2038,
+        "id": "MDBOOK-VARIANT-AGNOSTIC.6",
+        "saved": 1367
+      },
+      {
+        "after": 607,
+        "before": 1177,
+        "id": "MDBOOK-VARIANT-AGNOSTIC.7",
+        "saved": 570
+      }
+    ],
+    "selected_noncore_labels": [
+      "Verification"
+    ],
+    "selected_scope_loss": [],
+    "tail_bytes": 18599,
+    "tree": "MDBOOK-VARIANT-AGNOSTIC"
+  },
+  "reason": "Closed proof commentary only; every non-CORE selected field is Verification. The slightly larger MEDIUM-IMPACT proposal also has Decision/Investigation labels and is not selected.",
+  "source": {
+    "blob": "da31ef7b65310424ce4cb6f33e85a2fb44feff03",
+    "bytes": 31804,
+    "mode": "100644",
+    "path": "docs/tasks/MDBOOK-VARIANT-AGNOSTIC.md",
+    "revision": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+    "sha256": "f3e6ecec82ce319397e08b62f4f8bd92c54fd031c0e1fc82bf8c16c38f50bb8f"
+  },
+  "tree": "MDBOOK-VARIANT-AGNOSTIC"
+}

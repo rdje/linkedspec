@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "bash",
+    "tools/run_python_project_data.sh",
+    "tools/migrate_task_narrative.py",
+    "--apply",
+    "--epoch",
+    "TYPE-REFERENCE-BOOK.1.2.23.4.38",
+    "--tree",
+    "MDBOOK-VARIANT-AGNOSTIC",
+    "--source-commit",
+    "14faadc4af41ef84216ebe7001a1eb68c3ce06da"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-17T16:44:44.573847+00:00",
+  "exit": 0,
+  "ended_utc": "2026-11-17T16:44:45.533103+00:00"
+}

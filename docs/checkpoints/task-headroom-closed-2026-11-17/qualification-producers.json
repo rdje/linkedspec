@@ -1,0 +1,47 @@
+{
+  "docs/checkpoints/task-headroom-closed-2026-11-17/probe_dependency.py": {
+    "bytes": 1736,
+    "mode": 420,
+    "sha256": "388cb17aad7d87c0a0ba26f004585cc307d2e85521c07b6de0dcc5123f20c553"
+  },
+  "docs/checkpoints/task-headroom-closed-2026-11-17/qualify.py": {
+    "bytes": 9279,
+    "mode": 420,
+    "sha256": "298417388c31238e4b1c80f0b5b4910262a4ad37812b02b415d40557e486239d"
+  },
+  "docs/checkpoints/task-headroom-staged-2026-11-17/scan.py": {
+    "bytes": 7381,
+    "mode": 420,
+    "sha256": "8578b74352a36d5594dd93b929d0acf3c5353ff4831545f7015a6176cbb0952b"
+  },
+  "tools/migrate_task_narrative.py": {
+    "bytes": 9787,
+    "mode": 420,
+    "sha256": "16c355f4ca32ecd32cb8061f2c1ecb0d63db64bd9eaa73d73d173aa702684d31"
+  },
+  "tools/project_data_env.sh": {
+    "bytes": 9311,
+    "mode": 493,
+    "sha256": "a389533fd1e80737091a10eeea08ec807c429f9ce212a42f47a4f02c9b4cef73"
+  },
+  "tools/project_data_run.sh": {
+    "bytes": 11043,
+    "mode": 493,
+    "sha256": "65f2b526b3547e00fa57b11dc9ef3d11e719a4ad5dcc383cb5a87e3104e9b82f"
+  },
+  "tools/read_task_narrative.py": {
+    "bytes": 1175,
+    "mode": 420,
+    "sha256": "7c4db09cfa3928e030b3e77c15f7d28fab797c036be9b2d6d6309c955e278bf9"
+  },
+  "tools/run_python_project_data.sh": {
+    "bytes": 1486,
+    "mode": 493,
+    "sha256": "0bc03bb8f4ce550397da9fda086215a1d9f6f452ec413605fbcb8976c06af604"
+  },
+  "tools/task_narrative.py": {
+    "bytes": 17058,
+    "mode": 420,
+    "sha256": "4e5e7d88f1d3a6eed8dbd69aeb39feab8268ede07f3aa509cc92644d6ea42ce5"
+  }
+}

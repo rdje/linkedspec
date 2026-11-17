@@ -1,0 +1,9 @@
+{
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.38",
+  "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.39",
+  "actual_probe": "qualification.json and dependency-alias/canonical commands, exit records and full channels",
+  "cause": "tools/task_narrative.py CORE and compact_epoch retain canonical fields while an older Depends on declaration falls outside that set.",
+  "mitigation": "Exclude that source in current38; select a fully preserved candidate.",
+  "schedule": "P2 after agreed feature coverage, earlier before any epoch needing legacy dependency fields.",
+  "scope": "One retained actual node and one field-name control; no generic alias or framework repair is claimed."
+}

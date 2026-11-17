@@ -1,0 +1,13 @@
+{
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.38",
+  "activation": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+  "at_utc": "2026-11-17T16:23:35.290034+00:00",
+  "candidates": [
+    "PHASE3-EXECUTION-SEMANTICS",
+    "DOC-CODEBASE-ALIGNMENT",
+    "PLUGIN-MODERNIZATION"
+  ],
+  "qualification": "One exact uppercase frontier; no index; closed eligible bodies only; preserve all contract labels, CORE values, unselected bodies and complete tail.",
+  "concern": "REPO-ROOT-PATH-PORTABILITY uses Depends on outside the canonical CORE list. Qualify actual projection before considering that source; do not mutate it.",
+  "limits": "Existing data interface only. Native/full input-origin custody remains4.2/SESSION5. No runtime, tool, policy, cap or dependency change."
+}

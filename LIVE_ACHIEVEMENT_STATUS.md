@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-PNT resumes after verified publication; task headroom precedes source work.
+PNT: original nonadjacent source qualification after verified publication and capacity renewal.
 
 ## Latest Completed Slice
 
-TYPE-REFERENCE-BOOK.1.2.23.4.30.2.1 — Published checkpoint3e04f083 after the exact default canonical gate and normal hooks. Fresh Git/API/local refs agree; hosted runs0 matches disabled CI. The local outgoing estimate was1499665864 bytes, not wire size. Historical event recovery and six controls pass; source discovery/registration/native admission and monitor gaps remain open.
+TYPE-REFERENCE-BOOK.1.2.23.4.38 — Existing MDBOOK-VARIANT-AGNOSTIC epoch preserves8 IDs/all CORE/two complete bodies/full18599-byte tail; six pointers renew6521 current-text bytes. All nine public queries, independent ten-control recovery and current target/manifest check pass. The actual legacy dependency alias RED/canonical GREEN is excluded here and owned by pending39; no shared tool, cap, runtime or original book-proof change.
 
 ## Next Action
 
-Activate TYPE-REFERENCE-BOOK.1.2.23.4.38 and renew task narrative headroom through the existing ADR0139 data interface; then resume the original nonadjacent literal source leaf TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.1.
+Activate TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.1: qualify nonadjacent fixed literal declarations across the retained159-source cohort; keep other helper/generated/native/registration owners open.
 
 ## Recent Completions
 
+- TYPE-REFERENCE-BOOK.1.2.23.4.38 — exact MDBOOK epoch renews6521 text bytes; alias guard39 owned; original source next.
 - TYPE-REFERENCE-BOOK.1.2.23.4.30.2.1 — canonical checkpoint3e04f083 published; fresh refs match, admission open.
 - TYPE-REFERENCE-BOOK.1.2.23.4.30.2.0 — canonical preparation and scoped budget note; actual push/outcome remains separate.
 - TYPE-REFERENCE-BOOK.1.2.23.4.37 — retention1322/eight scopes/six controls/source RED/zero removals; director approximate-budget checkpoint clarification recorded.
@@ -29,7 +30,6 @@ Activate TYPE-REFERENCE-BOOK.1.2.23.4.38 and renew task narrative headroom throu
 - TYPE-REFERENCE-BOOK.1.2.23.4.35 — existing Perl AST epoch:28 IDs/23 pointers/five unchanged bodies/29 queries/ten controls;13074 current bytes renewed.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.1 — Rust21/bindings59/targets39/filesystem21/readbacks5/exports6/current159/historical61/eleven controls/two refusals; no SDK.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.0 — Julia20/read-sites52/bindings69/targets49/modules14/captures12/qualifications3/current169/thirteen corrected controls and victim oracle; no SDK.
-- TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.0 — Lua16/io-sites43/bindings87/targets43/syntax30/support3/current165/fourteen controls and header inverse; no SDK body.
 
 
 ## History

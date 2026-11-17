@@ -52,6 +52,7 @@
 {"bytes":10304,"lines":62,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/mcp-native-server-topology.md","sha256":"86e2f60d46cedd12ba08067196a65629d8dda942c60a6e505451e020d6dbf772","type":"member"}
 {"bytes":7683,"lines":83,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/mcp-recurring-six-runtime-plan.md","sha256":"88859667d7a40f600c8e81ec6fabd198a5a81fa3c7ac8f2cfb19fda08c0bb355","type":"member"}
 {"bytes":2288,"lines":31,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/mdbook-mechanical-migration-contrast-drift.md","sha256":"70e98e2994e18f010ba8e8af077d41753c1d6aeba4a599d2be01a5bc81de3f78","type":"member"}
+{"bytes":2200,"lines":33,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.38","path":"docs/knowledge/mdbook-variant-task-narrative-headroom.md","sha256":"3a9614d561b5cb955ccfb81e800e1c8ac7d03bd4f60c1a7c68ea4e2ecae37c9c","type":"member"}
 {"bytes":1872,"lines":33,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/medium-term-alias-retirement-deferred.md","sha256":"eac535acd7067990a3fe1db2933631844b438ff7c146f6ede5ff12dab298e17f","type":"member"}
 {"bytes":2486,"lines":33,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/memory-commit-pointer-self-hash-and-activation-boundary.md","sha256":"f8e24060a7ccef7b1ed9af98865c5144c2cb926ea67c75ad163fb56d6a3fc377","type":"member"}
 {"bytes":2111,"lines":28,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/memory-handoff-task-status-consistency.md","sha256":"f676ce242569c4d89dac7a614d579bc9e7268c721ec3f24c513ab5cb307e1018","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":2032,"lines":30,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.35","path":"docs/knowledge/perl-ast-closed-task-narrative-headroom.md","sha256":"ac22ebd43019d5680fef6f5c04199b7308240d923e47a6af010c5d7fba0d98fa","type":"member"}
 {"bytes":3680,"lines":61,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-bare-explicit-edge-order-drift.md","sha256":"de4af144ef87ddfcd1510e8561ee725436e265f17fdf8f74857895ff2ebf6f2d","type":"member"}
 {"bytes":4108,"lines":53,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-basic-family-mixed-source-provenance.md","sha256":"96625a87e8fdd0ba3f407ddf10c21822420c61ac7c847ffa5975c091552f4d07","type":"member"}
-{"bytes":3736,"lines":42,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-basic-regex-source-provenance.md","sha256":"a2b9294610841934ac8b3f75654bae929e794cd8e6eec03ab03c612ffb1c444d","type":"member"}

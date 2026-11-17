@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":5728,"lines":69,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-uniform-binding-runtime.md","sha256":"c9dd64a353925b8362f02a2a103a554ba54c291f19801df2d8bfbdd4252cd950","type":"member"}
 {"bytes":5057,"lines":77,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-user-function-caller-shadowing.md","sha256":"122ce9aede690546f1bce499f32adcb3ab9e8cd87159aa667237cd398f1be6bf","type":"member"}
 {"bytes":3366,"lines":40,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-validation-diagnostic-source-drift.md","sha256":"2312b25002947fb7448e15664297ec92b37d272b44f1cbf1d67f60262fa6de18","type":"member"}
 {"bytes":2763,"lines":34,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-variadic-user-functions.md","sha256":"0fc45642937bb9596b2d9a54cec7a3dd4ef41a005dfda486096a411726e38341","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":5135,"lines":71,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-capture-group-helper-indexing.md","sha256":"b407cdae404441b39939fa643139650c78a32248573047b4893e98297a324aac","type":"member"}
 {"bytes":4942,"lines":76,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-char-based-offsets.md","sha256":"bc8d5086b1abe43788bf3f72b50c4d4fb2af8280b5a79d7412623fc93cab8025","type":"member"}
 {"bytes":3563,"lines":59,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-ci-pgen-missing-input-rebuilds.md","sha256":"ca64a1d759b87a8780e9757a874aca51c6afa2c84a1ff348df55f5c84bd2b1b8","type":"member"}
-{"bytes":2534,"lines":37,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.25","path":"docs/knowledge/rust-closed-task-narrative-headroom.md","sha256":"6322fa6771dac46a866a265e639b28d41433e29aaa6f9637db1767c52d15b8ad","type":"member"}

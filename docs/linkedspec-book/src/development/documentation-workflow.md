@@ -548,6 +548,25 @@ eligible body. Original source/producer/command/mode evidence remains exact.
 This data epoch preserves dated storage evidence; current deletion, SDK and parity authority stays with its existing owners.
 
 
+The later book-framing task epoch preserves all eight IDs and canonical contract
+fields, two complete unselected bodies and the full 18,599-byte frontier/tail.
+Six closed narratives gain source pointers; 31,804 becomes 25,283 current-text
+bytes. All nine source/node queries and ten independent corruption controls pass.
+Recover the dated source with:
+
+```bash
+bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree MDBOOK-VARIANT-AGNOSTIC --epoch TYPE-REFERENCE-BOOK.1.2.23.4.38 --all
+```
+
+Original chapter counts and audit dates remain historical. This renews task text
+under the existing limits; it supplies no new book audit or runtime admission.
+Candidate qualification must also inspect contract labels: the current projection
+keeps its canonical field set. An actual older `Depends on` declaration disappears,
+while the canonical `Dependencies` control survives. Capacity 38 excludes that
+input; shared guard repair is owned by task 39 before any epoch needing the legacy
+spelling. The retained diagnostic does not claim that repair is implemented.
+
+
 ## Public book
 
 This book is for:

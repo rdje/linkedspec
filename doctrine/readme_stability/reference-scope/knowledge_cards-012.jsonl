@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":6881,"lines":55,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-staged-ast-enrichment-dormant-red.md","sha256":"429ab7228fc31f0fe860daf0bbe09a079c74be12819250bde84ebe8ead1f516c","type":"member"}
 {"bytes":8296,"lines":87,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-staged-ast-enrichment-marker-provenance.md","sha256":"4a6e47ca6082f3c6d55a17a46df0c82cac2937a0fd0c9b18c2c609a64c4b9811","type":"member"}
 {"bytes":9194,"lines":102,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-staged-ast-enrichment-recursive-authority.md","sha256":"4038b0cc01dcde2882cb68ad634f8444e91f8065304aba435a125546e1d57397","type":"member"}
 {"bytes":2839,"lines":44,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-staged-call-counter-saturation.md","sha256":"fba75ce2e09988816ab94dadc9480d3bf7b58252dc58c0a91378c71022886831","type":"member"}
@@ -107,6 +108,7 @@
 {"bytes":2234,"lines":34,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.0","path":"docs/knowledge/tar-source-image-root-relative-paths.md","sha256":"b3493fa0d5adcb56ccc7fd4ae58865b0418839b6155862cf425270bb42fdaa99","type":"member"}
 {"bytes":3651,"lines":49,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/targeted-session-startup.md","sha256":"fdfcadf09c6d5ce25f14bc10f8d7f2202f8142eec1b43137ab11515164e1b388","type":"member"}
 {"bytes":6203,"lines":87,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.3","path":"docs/knowledge/task-acceptance-evidence-gate-boundary.md","sha256":"ca8601711769ac7fc7dd6ec9e339c13d8971bc7aa22ffc698442a9a05d0b98cc","type":"member"}
+{"bytes":2028,"lines":30,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.38","path":"docs/knowledge/task-epoch-legacy-dependency-field-boundary.md","sha256":"0abe18f6e64e48293b0ad3b2bdd8c09b0192ecce85f371f8706eb8a3877249fc","type":"member"}
 {"bytes":6342,"lines":68,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/task-index-marker-anchor-hazard.md","sha256":"e6e135adc3c9d6d35b0308a7904794ae5b33521e2ed77193dc895779b9df39d8","type":"member"}
 {"bytes":2359,"lines":35,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.16","path":"docs/knowledge/task-narrative-legacy-frontier-boundary.md","sha256":"122ef9f1639b6b1ebd6cf3e4ece2ad4aeddd98cecc9d39d4e6722a9d322383e0","type":"member"}
 {"bytes":21168,"lines":363,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/task-partition-capacity-registry-drift.md","sha256":"6dfc8e83cd9569dc27c0fa7adb4ab0b541d91d7a4dffc1cab42c359e08290001","type":"member"}
@@ -125,5 +127,3 @@
 {"bytes":13601,"lines":140,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/terse-bare-working-vars-engine-gaps.md","sha256":"63e1291705261d1fd68893894ebe2057413a20a5b937ce4b1de5666e3bf533ff","type":"member"}
 {"bytes":3092,"lines":33,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/terse-block-valued-receiver-chains.md","sha256":"f8ee49d1e08797e987b1db74edce217566328e26331b2c1d2848ae7de471e38c","type":"member"}
 {"bytes":2710,"lines":38,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/terse-call-spacing-contract.md","sha256":"f1102c714c520cfb6233abd6e50cb0e5d37b2536b006b13a9606708761897b2d","type":"member"}
-{"bytes":6422,"lines":82,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/terse-channel2-value-read-split.md","sha256":"f1a9b5b866490e4d578e1ec5dbbab12697625c5f4f10c8303bd24d116db50d8b","type":"member"}
-{"bytes":2822,"lines":35,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/terse-colon-scalar-slot-removal-audit.md","sha256":"c75a9ff543975ac23d06637f75c65d5c87de91f069b163b610cc5f90eb549925","type":"member"}

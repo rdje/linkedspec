@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "perl",
+    "tools/roll_document_history.pl",
+    "--surface",
+    "change_history",
+    "--check"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-17T17:07:25.971719+00:00",
+  "exit": 0,
+  "ended_utc": "2026-11-17T17:07:26.004538+00:00"
+}

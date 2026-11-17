@@ -1,0 +1,265 @@
+{
+  "limits": "All currently declared epoch manifests/target bodies and selected project producers are frozen before the call. Explicit historical Git source references are retained. Native/toolchain/OS/outer-first-use/per-read/source-origin/physical closure remains4.2/SESSION5.",
+  "project_inputs": {
+    "MEMORY.md": {
+      "bytes": 1436,
+      "mode": 420,
+      "sha256": "2a6d39cf6a4792d1ebd13a0fcd62691927f8b3495b8a9a24b21d22003e25ce41"
+    },
+    "docs/checkpoints/task-headroom-closed-2026-11-17/capture_epoch.py": {
+      "bytes": 7942,
+      "mode": 420,
+      "sha256": "b291c4ba8976f23bc5dd427016383b50ab6d7970684bba81e2d8dd8868e53fa2"
+    },
+    "docs/checkpoints/task-headroom-closed-2026-11-17/selection.json": {
+      "bytes": 1894,
+      "mode": 420,
+      "sha256": "5634ae5d648ea510ebf9e501444370d3959bc836c888c3e3082673bb4df05413"
+    },
+    "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.20.2.json": {
+      "bytes": 3110,
+      "mode": 420,
+      "sha256": "9dcdf2a24c1c1bb3334583b0803f9b50c21dd0dcabdd3f0a7904f07f2a9ce37a"
+    },
+    "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.16.json": {
+      "bytes": 4535,
+      "mode": 420,
+      "sha256": "17fc11f782908f1fc9e3f38518802d6e36e4480c3ce3b2b22bbd648c660cb9cd"
+    },
+    "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.21.json": {
+      "bytes": 1980,
+      "mode": 420,
+      "sha256": "cd5a8379654b040c340eef775b1fa47d6e536c25c1cd3d0b5018029eb08bacb6"
+    },
+    "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.23.json": {
+      "bytes": 2147,
+      "mode": 420,
+      "sha256": "7254230662257f092d412b1fef6627c65520803e6c72c0a55f05ffb415782efc"
+    },
+    "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.25.json": {
+      "bytes": 1230,
+      "mode": 420,
+      "sha256": "8cca1c63725ec3cfec418b68c436fbcecd424947fd501afc9038b2d08909b69c"
+    },
+    "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.27.json": {
+      "bytes": 1518,
+      "mode": 420,
+      "sha256": "15ab0a9d27873c3525d677e29bc4efb453bc1e85de3363b8ae8d57f1db17a607"
+    },
+    "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.29.json": {
+      "bytes": 741,
+      "mode": 420,
+      "sha256": "e8b8ed9ab4db2840af5a227c92dc8d9e5d82eb1212da6d502c4c1272cea1d693"
+    },
+    "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.32.json": {
+      "bytes": 901,
+      "mode": 420,
+      "sha256": "9377386485465f92f3ad8ac316ee482f8698a638fc36e9c6e4d73702ffadcd43"
+    },
+    "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.34.json": {
+      "bytes": 656,
+      "mode": 420,
+      "sha256": "6b2c77ac0c0d2c4a9fc2593dc955611e580e1998ba713b2cedabda83791129db"
+    },
+    "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.35.json": {
+      "bytes": 1173,
+      "mode": 420,
+      "sha256": "d7c8eeee2e2e2df20e6b8a46484b9c445a3253fe24cee60325a4c79b95836975"
+    },
+    "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.36.json": {
+      "bytes": 726,
+      "mode": 420,
+      "sha256": "b600d57228671e4fba4f43e22bea78f8afe87718b6369e38d362df63d1c9007e"
+    },
+    "docs/tasks/DART-BACKEND-PARITY.md": {
+      "bytes": 106515,
+      "mode": 420,
+      "sha256": "b1487e85e679e4caa6e30eb2ca87d9ba6522ab1c06541465d05ed7d223e2d349"
+    },
+    "docs/tasks/JULIA-BACKEND-PARITY.md": {
+      "bytes": 282692,
+      "mode": 420,
+      "sha256": "f82409a93ff2dd3b7aef1caebc731aea00f72c81120859bfe8046a10a1609b43"
+    },
+    "docs/tasks/LUA-BACKEND-PARITY.md": {
+      "bytes": 362317,
+      "mode": 420,
+      "sha256": "76c2e43f73c275f8471ff7dd8ad748c30a06d26cb850bd1825e3c5d6a3f863f6"
+    },
+    "docs/tasks/MDBOOK-VARIANT-AGNOSTIC.md": {
+      "bytes": 31804,
+      "mode": 420,
+      "sha256": "f3e6ecec82ce319397e08b62f4f8bd92c54fd031c0e1fc82bf8c16c38f50bb8f"
+    },
+    "docs/tasks/NONCURRENT-HELPER-CODE-PURGE.md": {
+      "bytes": 18106,
+      "mode": 420,
+      "sha256": "f7ed1891d5047ac86126c46044a237b21c0ea03e86f7ef763a176cef371cecea"
+    },
+    "docs/tasks/PERL-ACTIONIR-AST-MIGRATION.md": {
+      "bytes": 75228,
+      "mode": 420,
+      "sha256": "dbd3950a0a1aafc04cdcdb8b516b95f40187703f6eaf7e8b14420d4e4ca6807d"
+    },
+    "docs/tasks/PERL-PRIVATE-FACTORY-CAPTURE.md": {
+      "bytes": 345547,
+      "mode": 420,
+      "sha256": "99088bb8f4d2b9d4b2a31133a0559a79543cb33632b176c7fa6503215a3b35c8"
+    },
+    "docs/tasks/PROJECT-DATA-SSD-ROOTING.md": {
+      "bytes": 58170,
+      "mode": 420,
+      "sha256": "80d718e47ec7c6f21aaa93cd3860543de91dffb0a5cab44f6b4a10db0305518a"
+    },
+    "docs/tasks/REPO-HYGIENE.md": {
+      "bytes": 61280,
+      "mode": 420,
+      "sha256": "7f0a16512ae970d6eefb9680dae92cd1c62fe7128d02b578c4057d019a1c1ea3"
+    },
+    "docs/tasks/RUST-PARITY.md": {
+      "bytes": 164092,
+      "mode": 420,
+      "sha256": "92d8b4ae6f7f8ec0ec571933a87b75927e659b2d4a453ed731edf5cc42db2a5b"
+    },
+    "docs/tasks/SPEC-LANG-REFERENCE.md": {
+      "bytes": 117394,
+      "mode": 420,
+      "sha256": "7e083b81a51e0f96d6c0409eff2324f0c7a23607e52d487b4f6baac7a9541e44"
+    },
+    "docs/tasks/STAGED-LINKED-PARSING.md": {
+      "bytes": 31551,
+      "mode": 420,
+      "sha256": "3dfb8c4d7260de13cf04a32868574b4be5fb87b956a7aae51ec54ae537cf89f0"
+    },
+    "docs/tasks/TYPE-REFERENCE-BOOK.overview.md": {
+      "bytes": 618087,
+      "mode": 420,
+      "sha256": "3266f28d51c7f87b483c180eb3525d6a0aa2c5a8174473e06e60695ea8489702"
+    },
+    "tools/migrate_task_narrative.py": {
+      "bytes": 9787,
+      "mode": 420,
+      "sha256": "16c355f4ca32ecd32cb8061f2c1ecb0d63db64bd9eaa73d73d173aa702684d31"
+    },
+    "tools/project_data_env.sh": {
+      "bytes": 9311,
+      "mode": 493,
+      "sha256": "a389533fd1e80737091a10eeea08ec807c429f9ce212a42f47a4f02c9b4cef73"
+    },
+    "tools/project_data_run.sh": {
+      "bytes": 11043,
+      "mode": 493,
+      "sha256": "65f2b526b3547e00fa57b11dc9ef3d11e719a4ad5dcc383cb5a87e3104e9b82f"
+    },
+    "tools/read_task_narrative.py": {
+      "bytes": 1175,
+      "mode": 420,
+      "sha256": "7c4db09cfa3928e030b3e77c15f7d28fab797c036be9b2d6d6309c955e278bf9"
+    },
+    "tools/run_python_project_data.sh": {
+      "bytes": 1486,
+      "mode": 493,
+      "sha256": "0bc03bb8f4ce550397da9fda086215a1d9f6f452ec413605fbcb8976c06af604"
+    },
+    "tools/task_narrative.py": {
+      "bytes": 17058,
+      "mode": 420,
+      "sha256": "4e5e7d88f1d3a6eed8dbd69aeb39feab8268ede07f3aa509cc92644d6ea42ce5"
+    },
+    "tools/update_task_tree_index.pl": {
+      "bytes": 3790,
+      "mode": 493,
+      "sha256": "70a296bf960be17bcafbe0b31d423b8acd85f53539e73b0ac099d044f630e78a"
+    }
+  },
+  "reused_historical_sources": [
+    {
+      "bytes": 726526,
+      "manifest": "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.20.2.json",
+      "sha256": "730e165295a55a345d9a884fec22e7406a7306b1c484079fae5193fd0abb3acc",
+      "source_blob": "26b3f4da684cf5fef69db068a4b371a99b3a303a",
+      "source_commit": "659f19d748ddc9ddd6bc1c40c2c7b2d63107b138",
+      "source_path": "docs/tasks/PERL-PRIVATE-FACTORY-CAPTURE.md"
+    },
+    {
+      "bytes": 477660,
+      "manifest": "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.16.json",
+      "sha256": "a453820dcf298a68654df59bd7af193dbcdabf6cbb255f1c276c70e308ac55b2",
+      "source_blob": "16464a577419e8db593bfd7b40d8df261da04903",
+      "source_commit": "2286c6606a9fb86290801e1c8a0053e59d342a1f",
+      "source_path": "docs/tasks/LUA-BACKEND-PARITY.md"
+    },
+    {
+      "bytes": 171451,
+      "manifest": "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.21.json",
+      "sha256": "add1b2e49e5d93d2944847f0d19ddd9658bab0971fff696eaa17c1959bf2828d",
+      "source_blob": "42b920b73dd37fc22108a94caf89ada0995347df",
+      "source_commit": "3906078befb43dcc2c2536c516a81d46de37f8c5",
+      "source_path": "docs/tasks/DART-BACKEND-PARITY.md"
+    },
+    {
+      "bytes": 298069,
+      "manifest": "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.23.json",
+      "sha256": "522b514bd399133daa4d0d95cf6385518607434cebefcf1980ecfa1596e605fb",
+      "source_blob": "e9f35d6f1c43e58b442f34c0ef51bc40a6d7cc0d",
+      "source_commit": "d34acedac2583bd7ef7ab805880710cd806afbdd",
+      "source_path": "docs/tasks/JULIA-BACKEND-PARITY.md"
+    },
+    {
+      "bytes": 212629,
+      "manifest": "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.25.json",
+      "sha256": "0ae92d2f6a2ac4b9c38d45a0612bc0b992ce182a3af26e4bbc44a0b9d0d59d8a",
+      "source_blob": "3a5e8da62d9903da1228c167b495c47261f7e67a",
+      "source_commit": "c97b864fe9e9de16eaff5bcc840e46e97afe1699",
+      "source_path": "docs/tasks/RUST-PARITY.md"
+    },
+    {
+      "bytes": 169647,
+      "manifest": "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.27.json",
+      "sha256": "fc85c0be55d5d75aee150d2cdb403e2483ad498e5ba84cb1735f10e6dc28938e",
+      "source_blob": "510c50a8da3ffffbd14aac03761584949aa9cd88",
+      "source_commit": "398d723bfb5e4e7960141944957e72a4335c7e35",
+      "source_path": "docs/tasks/SPEC-LANG-REFERENCE.md"
+    },
+    {
+      "bytes": 110217,
+      "manifest": "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.29.json",
+      "sha256": "f9549c6a0323bf750056ae60849447b80941fc59f2fc71850bb35792b2089684",
+      "source_blob": "fdb0ce3ecb9c51fdb52a21961d424f555ce39539",
+      "source_commit": "bf01d855bf913a5a839670669d9ad91e9c6314df",
+      "source_path": "docs/tasks/REPO-HYGIENE.md"
+    },
+    {
+      "bytes": 98757,
+      "manifest": "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.32.json",
+      "sha256": "6a6ae8f525305e3a19289639805965fbfda3dd5e06fcac8528f05421fe70ed2d",
+      "source_blob": "307f2de5e433df5b65736b6092942ae8e98034ea",
+      "source_commit": "9f11029e5af9d6168925f532d4c1911637421af3",
+      "source_path": "docs/tasks/PROJECT-DATA-SSD-ROOTING.md"
+    },
+    {
+      "bytes": 34947,
+      "manifest": "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.34.json",
+      "sha256": "0ba388f8556edd9c6c5ac4f697b917bb89a0e8af1d47f308ebc04f2276c0b250",
+      "source_blob": "0beb2aeac71d3d74df69684494307ee88857f36f",
+      "source_commit": "e476d208dcee58f67ca4d0d7a950d5aa8bdcab00",
+      "source_path": "docs/tasks/NONCURRENT-HELPER-CODE-PURGE.md"
+    },
+    {
+      "bytes": 88302,
+      "manifest": "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.35.json",
+      "sha256": "99277d2bdf68371abf3f5b59d08923456480873474d30f94d4b174ada7488f36",
+      "source_blob": "ef8f86fcefa93dae0e338399c447c3ac7311d6fa",
+      "source_commit": "08c39a2dfb4be628af24a445a7fdbb98a82e962f",
+      "source_path": "docs/tasks/PERL-ACTIONIR-AST-MIGRATION.md"
+    },
+    {
+      "bytes": 43523,
+      "manifest": "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.36.json",
+      "sha256": "8b831287bc84d1fca9640902d9b224263c8da9026c0572e5b725ac1a8261f1e8",
+      "source_blob": "7ba1c115b5cd5aa61f95cf234e5cbe6622a47154",
+      "source_commit": "873003e8901e2b48fd0a289db2540e94bc4d5039",
+      "source_path": "docs/tasks/STAGED-LINKED-PARSING.md"
+    }
+  ]
+}

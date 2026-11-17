@@ -1,0 +1,19 @@
+{
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.38",
+  "activation": "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+  "prior_proposal": "qualification.json",
+  "reason": "The first safe proposals renew at most1412 bytes before continuity updates; inspect remaining unpartitioned source data for a useful epoch.",
+  "tree_input": {
+    "path": "docs/checkpoints/task-headroom-closed-2026-11-17/qualification-tree-stdout.gz",
+    "sha256": "3ae04f09a0c6b04530ece649fab98ad6c93bd381ce9cccee4ef20321bc9db911",
+    "bytes": 11381
+  },
+  "helper": {
+    "path": "docs/checkpoints/task-headroom-staged-2026-11-17/scan.py",
+    "sha256": "8578b74352a36d5594dd93b929d0acf3c5353ff4831545f7015a6176cbb0952b",
+    "call": "propose only; original main is not invoked",
+    "owner_parameter_before": "TYPE-REFERENCE-BOOK.1.2.23.4.36",
+    "owner_parameter_after": "TYPE-REFERENCE-BOOK.1.2.23.4.38"
+  },
+  "limits": "Immutable task-data eligibility only, not source-code reading or a verification campaign. No migration/capacity credit yet; native/full input-origin custody remains4.2/SESSION5."
+}
