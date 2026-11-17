@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.40",
+  "claims": [
+    {
+      "name": "qualified-phase6-task-epoch",
+      "statement": "PHASE6-DOCUMENTATION epoch preserves9 ordered IDs/all CORE, one full unselected body, prefix and entire15683-byte frontier/tail. Eight commentary pointers reduce26685 to23730 bytes, renewing2955. All ten public queries, independent seven controls and current target/manifest check pass. MEDIUM projection loses two indented definitions; source unchanged, excluded and guard/history audit41 owned. Original May claims stay historical.",
+      "scope": "Only current task text capacity and exact retained Phase6 source/contracts/queries. May observations stay historical.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/task-headroom-qualified-2026-11-17/review_historical.py",
+        "granularity": "Every9 ordered ID/CORE, complete root body, prefix/full15683-byte tail, eight exact pointers, source Git/blob/body/mode and ten public queries.",
+        "result": "{\"boundary\": \"retained task-data epoch\", \"current_boundary\": false, \"ids\": 9, \"limits\": \"No fresh May documentation audit/test/runtime/parity or physical/native/full input-origin admission. Guard/history audit41 remains pending; unsafe source excluded.\", \"nested_intake\": {\"flat\": \"GREEN\", \"lost_ids\": [\"MEDIUM-IMPACT.3.4.1\", \"MEDIUM-IMPACT.3.4.4\"], \"nested\": \"RED\", \"repair_owner\": \"TYPE-REFERENCE-BOOK.1.2.23.4.41\", \"source_unchanged\": true, \"unsafe_tree\": \"MEDIUM-IMPACT\"}, \"public_queries\": 10, \"rejected_controls\": [\"source hash\", \"manifest selection\", \"frontier and full tail\", \"ordered ID population\", \"current contract Goal\", \"exact selected pointer\", \"complete unselected body\"], \"renewed_bytes\": 2955, \"result\": \"PASS\", \"selected\": 8, \"tail_bytes\": 15683, \"tree\": \"PHASE6-DOCUMENTATION\", \"unselected\": 1}"
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "A lost/changed ID, contract, unselected body, tail, source identity, selection or pointer could pass.",
+        "oracle": "Independent line-state contract recovery versus exact native after-image/Git source and public queries; every definition inventoried without indentation assumptions.",
+        "red_control": "Seven source-hash/selection/tail/ID/Goal/pointer/unselected-body corruptions reject at their named assertions."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Project producers, selected before/after images, all declared epoch manifests/current targets, exact Git source and public native command channels survive. Pressure/monitor/preceding-hook metadata copied after use; full external Python/Perl/Git/library/cache/toolchain/OS/inherited environment/physical/outer-first-use/per-read/source-origin custody remains4.2/SESSION5. No fresh May audit/runtime/parity, physical reclamation or native admission."
+      }
+    },
+    {
+      "name": "indented-node-projection-intake",
+      "statement": "Pure MEDIUM projection drops two indented definitions; actual source stays unchanged. Nested source control is RED while flat spelling is GREEN. Guard/recovery and retained-epoch audit41 remain pending.",
+      "scope": "One actual source projection and one distinguishing formatting control pair, with no MEDIUM target mutation or claim of past accepted loss.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/task-headroom-qualified-2026-11-17/review_historical.py",
+        "granularity": "Exact original/proposed MEDIUM definitions, both known lost IDs, nested/flat source and output, source unchanged snapshot and root code location.",
+        "result": "{\"flat\": \"GREEN\", \"lost_ids\": [\"MEDIUM-IMPACT.3.4.1\", \"MEDIUM-IMPACT.3.4.4\"], \"nested\": \"RED\", \"repair_owner\": \"TYPE-REFERENCE-BOOK.1.2.23.4.41\", \"source_unchanged\": true, \"unsafe_tree\": \"MEDIUM-IMPACT\"}"
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "Every declared task ID survives the existing projection, or the apparent loss is an unrelated invalid invocation.",
+        "oracle": "Whitespace-tolerant ID-definition oracle versus native nodes()/compact_epoch outputs, with nested/flat controlled source differing only in node layout.",
+        "red_control": "Actual MEDIUM .3.4.1/.3.4.4 are absent after projection; nested control loses its child while flat control preserves both. No actual source file is mutated."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Project producers, selected before/after images, all declared epoch manifests/current targets, exact Git source and public native command channels survive. Pressure/monitor/preceding-hook metadata copied after use; full external Python/Perl/Git/library/cache/toolchain/OS/inherited environment/physical/outer-first-use/per-read/source-origin custody remains4.2/SESSION5. No fresh May audit/runtime/parity, physical reclamation or native admission."
+      }
+    },
+    {
+      "name": "activation-task-capacity-pressure",
+      "statement": "Canonical clean10c report records12581668 task-collection bytes under12582912, leaving1244 before this activation.",
+      "scope": "Dated clean committed snapshot only; this epoch and its continuity changes are excluded.",
+      "rederive": {
+        "status": "checked",
+        "command": "perl scripts/check_readme_routing_pressure.pl --report",
+        "granularity": "Actual canonical task_evidence surface report and unchanged adopted aggregate contract; historical clean10c input tree remains recoverable through Git.",
+        "result": "task_evidence files123/lines103966/bytes12581668; cap12582912; remaining1244"
+      },
+      "falsify": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.18.2",
+        "reason": "Canonical forty mutation classes pass, but this capacity slice does not supply independent full member-by-member reaggregation/falsification of the dated report. Broader routing/pressure admission remains18.2."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Project producers, selected before/after images, all declared epoch manifests/current targets, exact Git source and public native command channels survive. Pressure/monitor/preceding-hook metadata copied after use; full external Python/Perl/Git/library/cache/toolchain/OS/inherited environment/physical/outer-first-use/per-read/source-origin custody remains4.2/SESSION5. No fresh May audit/runtime/parity, physical reclamation or native admission."
+      }
+    },
+    {
+      "name": "post-helper-source-outgoing-estimate",
+      "statement": "Actual committed10c48d48 estimates15579787 non-thin bytes/five ahead against cached published3e04f083, excluding40.",
+      "scope": "Committed HEAD against cached origin/main only; all uncommitted changes excluded. No network remote refresh or negotiated wire/server/future-size promise. Source/policy/config/ref/command and logical-object metadata retained before pack use; native/physical Git/cache/compressor/toolchain/OS closure remains4.2/SESSION5. Raw diagnostic pack remains ignored on this volume. Preparation100MB is advisory, not a bound on future work or CI receipt growth.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/publication-size-monitor-2026-11-12/measure.py",
+        "granularity": "Dated committed/cached-origin range with original producer/ref/config/command/logical-object metadata; future invocation measures a new epoch.",
+        "result": "{\"ahead\": 5, \"cached_origin_main\": \"3e04f0830abb0338542027d7bf2d2634c34596e7\", \"decimal_gb\": 0.015579787, \"early_push_trigger_bytes\": 1500000000, \"estimated_non_thin_pack_bytes\": 15579787, \"evidence\": \".linkedspec-data/push-monitor/20261117T202414.998608Z\", \"gib\": 0.014509807340800762, \"head\": \"10c48d48f8c24fb095e047b71f29f0819177ad74\", \"largest_outgoing_blob_bytes\": 7310422, \"largest_outgoing_blob_oid\": \"931d9d62ed086e453038665f3a5481beefd18065\", \"limits\": \"Committed HEAD against cached origin/main only; all uncommitted changes excluded. No network remote refresh or negotiated wire/server/future-size promise. Source/policy/config/ref/command and logical-object metadata retained before pack use; native/physical Git/cache/compressor/toolchain/OS closure remains4.2/SESSION5. Raw diagnostic pack remains ignored on this volume. Preparation100MB is advisory, not a bound on future work or CI receipt growth.\", \"object_format\": \"sha1\", \"object_rows\": 674, \"pack_footer\": \"4f7bce18cf2e4974b25ca368a07d60dcbf29af31\", \"pack_sha256\": \"17ad55202409142f291c00705043af32f9191493d93107095028b1367ae5142f\", \"packed_objects\": 674, \"preparation_due\": false, \"preparation_threshold_bytes\": 1400000000, \"remaining_to_trigger_bytes\": 1484420213, \"trigger_reached\": false, \"unique_object_ids\": 674}"
+      },
+      "falsify": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.30",
+        "reason": "Stream/stat/footer/empty-range metadata retained; independent actual-file falsification remains30. Raw diagnostic pack stays ignored on this repository volume."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Project producers, selected before/after images, all declared epoch manifests/current targets, exact Git source and public native command channels survive. Pressure/monitor/preceding-hook metadata copied after use; full external Python/Perl/Git/library/cache/toolchain/OS/inherited environment/physical/outer-first-use/per-read/source-origin custody remains4.2/SESSION5. No fresh May audit/runtime/parity, physical reclamation or native admission."
+      }
+    }
+  ]
+}

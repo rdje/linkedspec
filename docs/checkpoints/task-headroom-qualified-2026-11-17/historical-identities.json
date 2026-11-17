@@ -1,0 +1,22 @@
+{
+  "docs/checkpoints/task-headroom-qualified-2026-11-17/historical-reader.diff": {
+    "bytes": 602,
+    "mode": 420,
+    "sha256": "e144bd7697801954785d5ba22fbd4d1b2c731e5de6d07c21960057c6e22edef0"
+  },
+  "docs/checkpoints/task-headroom-qualified-2026-11-17/medium-after.md.gz": {
+    "bytes": 11434,
+    "mode": 420,
+    "sha256": "d2647ba7a6d224133d338206ca196b3e0602d82590e7eb3ef8da730b86bff800"
+  },
+  "docs/checkpoints/task-headroom-qualified-2026-11-17/qualify_historical_reader.py": {
+    "bytes": 3386,
+    "mode": 420,
+    "sha256": "2541b72db80caf3867bd14d739dd2dd1b72a5a9b20577e7218611bd08e90b722"
+  },
+  "docs/checkpoints/task-headroom-qualified-2026-11-17/review_historical.py": {
+    "bytes": 9927,
+    "mode": 420,
+    "sha256": "519c9cf5bcf57658f14d5731f5fbf617f22565252b9cc11dfb805d0e50e8a914"
+  }
+}

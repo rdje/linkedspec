@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "bash",
+    "tools/run_python_project_data.sh",
+    "tools/read_task_narrative.py",
+    "--tree",
+    "PHASE6-DOCUMENTATION",
+    "--epoch",
+    "TYPE-REFERENCE-BOOK.1.2.23.4.40",
+    "--all"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-17T20:50:37.447008+00:00",
+  "exit": 0,
+  "ended_utc": "2026-11-17T20:50:37.712065+00:00"
+}

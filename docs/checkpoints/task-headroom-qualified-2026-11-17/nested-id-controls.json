@@ -1,0 +1,27 @@
+{
+  "flat": {
+    "after_ids": [
+      "EPOCH-CONTROL.1",
+      "EPOCH-CONTROL.1.1"
+    ],
+    "before_ids": [
+      "EPOCH-CONTROL.1",
+      "EPOCH-CONTROL.1.1"
+    ],
+    "preserved": true,
+    "projected": "- ID: `EPOCH-CONTROL.1`\n  Status: `done`\n  Goal: keep parent\n  Acceptance: keep contracts\n  Children: `EPOCH-CONTROL.1.1`\n  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.40`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree EPOCH-CONTROL --epoch TYPE-REFERENCE-BOOK.1.2.23.4.40 --id EPOCH-CONTROL.1`.\n\n- ID: `EPOCH-CONTROL.1.1`\n  Status: `done`\n  Goal: keep child\n  Acceptance: child contract survives\n\n## Current Frontier\nnone\n",
+    "source": "- ID: `EPOCH-CONTROL.1`\n  Status: `done`\n  Goal: keep parent\n  Acceptance: keep contracts\n  Children: `EPOCH-CONTROL.1.1`\n  Verification: historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation \n\n- ID: `EPOCH-CONTROL.1.1`\n  Status: `done`\n  Goal: keep child\n  Acceptance: child contract survives\n\n## Current Frontier\nnone\n"
+  },
+  "nested": {
+    "after_ids": [
+      "EPOCH-CONTROL.1"
+    ],
+    "before_ids": [
+      "EPOCH-CONTROL.1",
+      "EPOCH-CONTROL.1.1"
+    ],
+    "preserved": false,
+    "projected": "- ID: `EPOCH-CONTROL.1`\n  Status: `done`\n  Goal: keep parent\n  Acceptance: keep contracts\n  Children: `EPOCH-CONTROL.1.1`\n  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.40`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree EPOCH-CONTROL --epoch TYPE-REFERENCE-BOOK.1.2.23.4.40 --id EPOCH-CONTROL.1`.\n\n## Current Frontier\nnone\n",
+    "source": "- ID: `EPOCH-CONTROL.1`\n  Status: `done`\n  Goal: keep parent\n  Acceptance: keep contracts\n  Children: `EPOCH-CONTROL.1.1`\n  Verification: historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation historical observation \n\n  - ID: `EPOCH-CONTROL.1.1`\n    Status: `done`\n    Goal: keep child\n    Acceptance: child contract survives\n  \n## Current Frontier\nnone\n"
+  }
+}

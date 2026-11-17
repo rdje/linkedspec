@@ -1,0 +1,23 @@
+{
+  "ahead": 5,
+  "cached_origin_main": "3e04f0830abb0338542027d7bf2d2634c34596e7",
+  "decimal_gb": 0.015579787,
+  "early_push_trigger_bytes": 1500000000,
+  "estimated_non_thin_pack_bytes": 15579787,
+  "evidence": ".linkedspec-data/push-monitor/20261117T202414.998608Z",
+  "gib": 0.014509807340800762,
+  "head": "10c48d48f8c24fb095e047b71f29f0819177ad74",
+  "largest_outgoing_blob_bytes": 7310422,
+  "largest_outgoing_blob_oid": "931d9d62ed086e453038665f3a5481beefd18065",
+  "limits": "Committed HEAD against cached origin/main only; all uncommitted changes excluded. No network remote refresh or negotiated wire/server/future-size promise. Source/policy/config/ref/command and logical-object metadata retained before pack use; native/physical Git/cache/compressor/toolchain/OS closure remains4.2/SESSION5. Raw diagnostic pack remains ignored on this volume. Preparation100MB is advisory, not a bound on future work or CI receipt growth.",
+  "object_format": "sha1",
+  "object_rows": 674,
+  "pack_footer": "4f7bce18cf2e4974b25ca368a07d60dcbf29af31",
+  "pack_sha256": "17ad55202409142f291c00705043af32f9191493d93107095028b1367ae5142f",
+  "packed_objects": 674,
+  "preparation_due": false,
+  "preparation_threshold_bytes": 1400000000,
+  "remaining_to_trigger_bytes": 1484420213,
+  "trigger_reached": false,
+  "unique_object_ids": 674
+}

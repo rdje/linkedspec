@@ -1,0 +1,52 @@
+{
+  "CHANGES.md": {
+    "bytes": 41068,
+    "mode": 420,
+    "sha256": "f41dbadf18113d5a9da5ba31f1688181714289587213568412851883dedaa533"
+  },
+  "DEVELOPMENT_NOTES.md": {
+    "bytes": 38900,
+    "mode": 420,
+    "sha256": "0fe797ae794624b847d065a20fe0d5cd699ceb361632b091b8a6ad1d13ec2e42"
+  },
+  "LIVE_ACHIEVEMENT_STATUS.md": {
+    "bytes": 4474,
+    "mode": 420,
+    "sha256": "a146c6b4602d9b2949d7fd3c97f681c37100f55ae10977d6b61bbae040de4a27"
+  },
+  "MEMORY.md": {
+    "bytes": 1778,
+    "mode": 420,
+    "sha256": "9898f7b3e63dd50e5d4b8c049016556ad7be866cb21e7967945e7b4a02783fe9"
+  },
+  "ROADMAP_V2.md": {
+    "bytes": 274032,
+    "mode": 420,
+    "sha256": "b48192393252a9ffbe68225de2ca71bf9653d45b962582022975209308be625d"
+  },
+  "docs/TASK_TREE.md": {
+    "bytes": 347756,
+    "mode": 420,
+    "sha256": "d579759a2d42938724317152aa80c71bed31e0b947e086a020f1c036325590fc"
+  },
+  "docs/checkpoints/task-headroom-qualified-2026-11-17/publish.py": {
+    "bytes": 16606,
+    "mode": 420,
+    "sha256": "d87d2ebac1727cfe7f71052deaed6fda92183cc630ec46282680ab672af5b2db"
+  },
+  "docs/linkedspec-book/src/development/documentation-workflow.md": {
+    "bytes": 87037,
+    "mode": 420,
+    "sha256": "46c493fe6b552134a3331f7da57fc203218dfe09f159e38860b32536522cb8af"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.md": {
+    "bytes": 20929,
+    "mode": 420,
+    "sha256": "1fe15e9d2a68ca52559c1bd01fccf0481fdb595c3183c56597ee9c45553045a9"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.overview.md": {
+    "bytes": 623510,
+    "mode": 420,
+    "sha256": "8fd1b7d09f26fbcaa41ecdfeeaac494771d0181db1e9dd43e8085d6e18c29784"
+  }
+}

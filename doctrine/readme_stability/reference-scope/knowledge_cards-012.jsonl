@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":3569,"lines":50,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-single-index-read-bypasses-typed-binding.md","sha256":"165ee61113c72f339b4541d17ce39dd1eacb5702ad33c1b0ef54252959f3d7e6","type":"member"}
 {"bytes":6255,"lines":70,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-source-emitter-lane-split.md","sha256":"1c31c99c309543076c993001119b92297ba404db0223038794df30b2a6b0b8c9","type":"member"}
 {"bytes":7901,"lines":110,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-sparse-and-required-step-gaps.md","sha256":"154ff9612d619b957237d1377ab9987120437f0a14fc5c4bc5b50d40935a43a9","type":"member"}
 {"bytes":11275,"lines":104,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-staged-ast-enrichment-carriers-admission.md","sha256":"28b26e7d472c932f50027f668d9b1f6c8b65ac0aeabd7699eb77c4f0fd01f8cb","type":"member"}
@@ -112,6 +113,7 @@
 {"bytes":2234,"lines":34,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.0","path":"docs/knowledge/tar-source-image-root-relative-paths.md","sha256":"b3493fa0d5adcb56ccc7fd4ae58865b0418839b6155862cf425270bb42fdaa99","type":"member"}
 {"bytes":3651,"lines":49,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/targeted-session-startup.md","sha256":"fdfcadf09c6d5ce25f14bc10f8d7f2202f8142eec1b43137ab11515164e1b388","type":"member"}
 {"bytes":6203,"lines":87,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.3","path":"docs/knowledge/task-acceptance-evidence-gate-boundary.md","sha256":"ca8601711769ac7fc7dd6ec9e339c13d8971bc7aa22ffc698442a9a05d0b98cc","type":"member"}
+{"bytes":1316,"lines":15,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.40","path":"docs/knowledge/task-epoch-indented-node-boundary.md","sha256":"6fa221522b56c05b41e37a35657a693d8f4d5371c58c40e447130b595722a883","type":"member"}
 {"bytes":2028,"lines":30,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.38","path":"docs/knowledge/task-epoch-legacy-dependency-field-boundary.md","sha256":"0abe18f6e64e48293b0ad3b2bdd8c09b0192ecce85f371f8706eb8a3877249fc","type":"member"}
 {"bytes":6342,"lines":68,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/task-index-marker-anchor-hazard.md","sha256":"e6e135adc3c9d6d35b0308a7904794ae5b33521e2ed77193dc895779b9df39d8","type":"member"}
 {"bytes":2359,"lines":35,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.16","path":"docs/knowledge/task-narrative-legacy-frontier-boundary.md","sha256":"122ef9f1639b6b1ebd6cf3e4ece2ad4aeddd98cecc9d39d4e6722a9d322383e0","type":"member"}
@@ -125,5 +127,3 @@
 {"bytes":8738,"lines":110,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/terse-array-receiver-value-chains.md","sha256":"8fb03b10a6004b696a9278e82b1ec147c74df5fc90bfbf9dec23d814ad5b3836","type":"member"}
 {"bytes":3224,"lines":44,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/terse-assignment-expression-closure.md","sha256":"54371372bc5a2ccf9cca43e9b558dd243a4d71068d915198b79c87c62f8b2a68","type":"member"}
 {"bytes":3852,"lines":48,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/terse-attached-switch-split-ground-truth.md","sha256":"706f6ba7256cdae6ee1816615019c8a80cad11f551fd0437c9adb3e1d17f77e2","type":"member"}
-{"bytes":3765,"lines":34,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/terse-attached-while-split-ground-truth.md","sha256":"1b68c6d609dc7334998c8f19d264caaaf4d201ee99e5fb85089950c48f61a8c8","type":"member"}
-{"bytes":2495,"lines":42,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/terse-bare-direct-access-channel2-merge.md","sha256":"5ac81e2778bb4f076ab6520085fa39f6ec87eac6c2b4b310134f6df3fac9f86b","type":"member"}

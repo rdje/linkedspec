@@ -1,0 +1,31 @@
+--- docs/checkpoints/task-headroom-qualified-2026-11-17/record_validation.py
++++ docs/checkpoints/task-headroom-qualified-2026-11-17/record_completion_checks.py
+@@ -13 +13 @@
+-assert not (BASE / 'validation-before.tar.gz').exists()
++assert not (BASE / 'completion-validation-before.tar.gz').exists()
+@@ -23 +23 @@
+-with tarfile.open(BASE / 'validation-before.tar.gz', 'x:gz') as archive:
++with tarfile.open(BASE / 'completion-validation-before.tar.gz', 'x:gz') as archive:
+@@ -40,15 +40 @@
+-for label, suffix in [('historical', []), ('current', ['--current'])]:
+-    run('validation-' + label, ['bash', 'tools/run_python_project_data.sh',
+-        str(BASE / 'review_historical.py'), *suffix])
+-run('validation-index', ['perl', 'tools/update_task_tree_index.pl', '--tree', 'TYPE-REFERENCE-BOOK'])
+-query = run('validation-repair41', ['perl', 'tools/read_task_tree.pl', '--tree', 'TYPE-REFERENCE-BOOK',
+-                                   '--id', 'TYPE-REFERENCE-BOOK.1.2.23.4.41']).decode()
+-start = query.index('- ID: `TYPE-REFERENCE-BOOK.1.2.23.4`\n')
+-end = query.index('\n- ID:', start + 1)
+-parent = query[start:end]
+-children = next(line for line in parent.splitlines() if line.startswith('  Children:'))
+-assert children.count('`TYPE-REFERENCE-BOOK.1.2.23.4.41`') == 1
+-assert '- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.41`\n  Status: `pending`\n' in query
+-assert 'Priority: P2 after feature coverage; before affected epochs.' in query
+-run('validation-knowledge', ['bash', 'knowledge-map/scripts/gen_knowledge_map.sh'])
+-run('validation-book', ['bash', 'tools/run_mdbook_local.sh', '--dest-dir', 'book'])
++run('completion-validation-book', ['bash', 'tools/run_mdbook_local.sh', '--dest-dir', 'book'])
+@@ -57 +43 @@
+-assert '26,685 becomes 23,730' in plain
++assert 'from 26,685 to 23,730 bytes' in plain
+@@ -61 +47 @@
+-(BASE / 'book-note.html').write_bytes(rendered)
++(BASE / 'completion-book-note.html').write_bytes(rendered)

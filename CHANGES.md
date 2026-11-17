@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-17 — renew qualified task capacity without nested contract loss
+
+TYPE-REFERENCE-BOOK.1.2.23.4.40: PHASE6-DOCUMENTATION epoch preserves9 ordered IDs/all CORE, one full unselected body, prefix and entire15683-byte frontier/tail. Eight commentary pointers reduce26685 to23730 bytes, renewing2955. All ten public queries, independent seven controls and current target/manifest check pass. MEDIUM projection loses two indented definitions; source unchanged, excluded and guard/history audit41 owned. Original May claims stay historical. Evidence: `docs/checkpoints/task-headroom-qualified-2026-11-17/REVIEW.md`.
+
 ## 2026-11-17 — qualify Perl read-helper formal and caller source forms
 
 TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.1: Retained159 sources/322 IO sites:128 file-read source routes,83 named read-helper definitions,81 adjacent-formal and one direct-argument relation. All342 matching Words remain:83 declarations/14 keys/243 same-source named call forms/two without a bounded formal relation. Of243 caller relations,172 have a syntactically scalar prefix and71 remain missing/list-expansion unqualified. Twelve source specimens plus phase control, actual formal-swap RED, nine evidence controls/promotion RED and current159 pass. No evaluated path, callee, phase or runtime/admission closure. Staged whitespace repair uses an exact archived-source landing bridge; controlled native outputs remain identical. Evidence: `docs/checkpoints/perl-read-helper-sites-2026-11-17/REVIEW.md`.

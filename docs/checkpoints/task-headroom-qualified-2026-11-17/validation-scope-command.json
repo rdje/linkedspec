@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "bash",
+    "tools/run_python_project_data.sh",
+    "tools/update_reference_scope.py",
+    "--owner",
+    "TYPE-REFERENCE-BOOK.1.2.23.4.40"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-17T21:06:36.574247+00:00"
+}

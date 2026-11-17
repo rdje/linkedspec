@@ -1,0 +1,22 @@
+{
+  "docs/checkpoints/task-headroom-qualified-2026-11-17/capture_epoch.py": {
+    "bytes": 5573,
+    "mode": 420,
+    "sha256": "a4c0fb80c90a8e9009a525c1e22a01762c405fd315c6fc6ddedf4e335acf64cf"
+  },
+  "docs/checkpoints/task-headroom-qualified-2026-11-17/prepare_review.py": {
+    "bytes": 662,
+    "mode": 420,
+    "sha256": "e498586c953975d8199bc41ee1cb84b92b3e1cfd2650968e81cb5948d9863596"
+  },
+  "docs/checkpoints/task-headroom-qualified-2026-11-17/qualify.py": {
+    "bytes": 5657,
+    "mode": 420,
+    "sha256": "56619931985f18f7c883b83f7eff5d42381a93cada8bdef7a71496b248a08c24"
+  },
+  "docs/checkpoints/task-headroom-qualified-2026-11-17/review.py": {
+    "bytes": 9727,
+    "mode": 420,
+    "sha256": "8038c9a20e752061b146f1bd7e88bf6f027392df0d5ab6ac157d2d43ac460807"
+  }
+}

@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":2574,"lines":38,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-canonical-set-result-guards.md","sha256":"5bfb6596e9d90e02798eff5b65417902a3e9ba42e8960ba6849a12512f308bb6","type":"member"}
 {"bytes":2934,"lines":41,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-capture-endpoint-match-presence-repair.md","sha256":"b005e8f031a470c5df31fb6a7f843e73b74d12fb7dc5b3c5374fc2a8eaff224b","type":"member"}
 {"bytes":5135,"lines":71,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-capture-group-helper-indexing.md","sha256":"b407cdae404441b39939fa643139650c78a32248573047b4893e98297a324aac","type":"member"}
 {"bytes":4942,"lines":76,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-char-based-offsets.md","sha256":"bc8d5086b1abe43788bf3f72b50c4d4fb2af8280b5a79d7412623fc93cab8025","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":8155,"lines":105,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-semantic-runtime-observation.md","sha256":"832a7a23abec87287b1e135b4a02f1aeb320ce54a45c0245024072a9e68fc986","type":"member"}
 {"bytes":6833,"lines":81,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-semantic-static-projection.md","sha256":"444711d26669f79decf49aed2b1067539fc7e6badd2b186595dea7b67ebbcf7c","type":"member"}
 {"bytes":8187,"lines":65,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-simple-spec-structural-owners.md","sha256":"2ab56ad83f7d27c985ea7e580c327af9896ec83ff2b55daf21474db234bea220","type":"member"}
-{"bytes":3569,"lines":50,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-single-index-read-bypasses-typed-binding.md","sha256":"165ee61113c72f339b4541d17ce39dd1eacb5702ad33c1b0ef54252959f3d7e6","type":"member"}

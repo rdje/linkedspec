@@ -1,0 +1,6 @@
+{
+  "result": "PASS",
+  "old_and_new_current_equal": true,
+  "historical_only_boundary_flag_differs": true,
+  "actual_medium_snapshot_unchanged": true
+}

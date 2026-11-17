@@ -1,0 +1,8 @@
+{
+  "exit": 1,
+  "observed_exception": "AssertionError",
+  "statement": "assert '26,685 becomes 23,730' in plain",
+  "source": "record_validation.py:57; original source frozen in validation-before.tar.gz",
+  "channel_boundary": "Outer tool traceback observed; no separate native outer-channel capture. Nested commands retain native channels.",
+  "cause": "The producer expected a presentation phrase absent from the actual from26685 to23730 book paragraph; native book build exited0."
+}

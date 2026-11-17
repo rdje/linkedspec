@@ -39,57 +39,57 @@ Maintain and expand project documentation so every user-facing surface, architec
   Status: `done`
   Goal: `Inventory documentation coverage: map each user-facing DSL surface, architecture component, and workflow to its current doc coverage, identify thin spots, and name the highest-priority backfill leaf.`
   Acceptance: `Task file lists doc gaps with priority ordering, and the next executable documentation leaf is defined.`
-  Verification: `2026-05-17: Full inventory complete (see inventory section below). Audited 30 mdBook chapters, 10 USER_GUIDE files, 6 live docs, ARCHITECTURE_STATE.md, and README.md. Found 7 doc gaps: LinkedRE zero docs, Validation.pm thin, public API incomplete, book/USER_GUIDE silos, overview chapters thin, ActionIR lowering thin, per-spec walkthroughs incomplete. Created 7 follow-on leaves (.2–.8). Full suite: Files=1, Tests=1007, PASS (no code changes).`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.40`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PHASE6-DOCUMENTATION --epoch TYPE-REFERENCE-BOOK.1.2.23.4.40 --id PHASE6-DOCUMENTATION.1`.
 
 - ID: `PHASE6-DOCUMENTATION.2`
   Status: `done`
   Goal: `Document LinkedRE.pm: add a section to ARCHITECTURE_STATE.md covering its API (or, oredRE), its consumers (Compiler, SpecEntry, BootstrapSpec::Core), and its role as the regex composition utility. Optionally add a brief mention in the book where regex dispatch is discussed.`
   Acceptance: `LinkedRE.pm has a dedicated section in ARCHITECTURE_STATE.md. Its API contract, purpose, and consumers are clearly stated.`
-  Verification: `2026-05-17: Added 11-line LinkedRE section to ARCHITECTURE_STATE.md under "What the Main Owners Do." Covers both functions (or, oredRE), position-tracking mechanism, seek vs consume modes, match-info return shape, three consumers and their local wrapper names, OwnerDispatch loading, and re 'eval' pragma. Added 3-line explanatory note to book's generated-handlers-and-dispatch.md linking code examples to the LinkedRE utility. Full suite: Files=1, Tests=1007, PASS (no code changes).`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.40`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PHASE6-DOCUMENTATION --epoch TYPE-REFERENCE-BOOK.1.2.23.4.40 --id PHASE6-DOCUMENTATION.2`.
 
 - ID: `PHASE6-DOCUMENTATION.3`
   Status: `done`
   Goal: `Document Validation.pm DSL validation surface. Add a section to ARCHITECTURE_STATE.md covering its 1,368-line surface: envelope validation, rule-paragraph validation, edge-target validation, reference diagnostics (unused/undefined rules), strict_syntax mode, and how to debug validation failures. Optionally expand the book's pipeline-overview.md Stage 2 paragraph.`
   Acceptance: `Validation.pm has a substantive section in ARCHITECTURE_STATE.md covering its validation checks, error categories, and debugging guidance. The book's pipeline-overview.md Stage 2 section is expanded beyond the current one-paragraph treatment.`
-  Verification: `2026-05-17: Expanded Validation section in ARCHITECTURE_STATE.md from 4 bullets to a 30-line entry covering all 5 public entry points (validate_spec_content, validate_dsl_syntax, validate_dependency_regex_references, validate_compiled_descriptor_state, validate_rule_definition), error reporting path, context helpers, rule-label parser, edge scanner, strict_syntax mode, and debugging guidance. Expanded book's pipeline-overview.md Stage 2 from a 4-line paragraph to a 16-line structured description covering the three validation layers (envelope, paragraph-level, cross-reference) with error payload routing. Full suite: Files=1, Tests=1007, PASS (no code changes).`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.40`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PHASE6-DOCUMENTATION --epoch TYPE-REFERENCE-BOOK.1.2.23.4.40 --id PHASE6-DOCUMENTATION.3`.
 
 - ID: `PHASE6-DOCUMENTATION.4`
   Status: `done`
   Goal: `Complete public API documentation in the book. Add chapters or sections covering the trace API band (configure_trace, trace_enter, trace_exit, trace_decision, log_output, log_dump, should_dump) and the registry maintenance band (register_plugin, register_plugins, clear_registered_plugins). Document whether legacy transition methods (run_plugin, get_plugin, dispatch_plugin_autoload_name, AUTOLOAD) are public or internal.`
   Acceptance: `Book's Public API section covers all 4 facade bands or explicitly declares some as internal. A reader can discover every public method on the LinkedSpec facade.`
-  Verification: `2026-05-17: Created public-api/trace-api.md (7 entry points documented: configure_trace, trace_enter, trace_exit, trace_decision, log_output, log_dump, should_dump, plus verbosity levels, trace state variables, and scope-chain diagram). Created public-api/plugin-registry.md (3 registry methods, 4 legacy transition methods with status note). Updated get-and-get-parser.md with build_compiled_rule_table and call_spec_handler_subst documentation. Updated SUMMARY.md to add both new chapters. Full suite: Files=1, Tests=1007, PASS (no code changes).`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.40`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PHASE6-DOCUMENTATION --epoch TYPE-REFERENCE-BOOK.1.2.23.4.40 --id PHASE6-DOCUMENTATION.4`.
 
 - ID: `PHASE6-DOCUMENTATION.5`
   Status: `done`
   Goal: `Bridge the book and USER_GUIDE cross-linking gap. Add cross-references from relevant book chapters to USER_GUIDE files and from USER_GUIDE.md to the book. Ensure readers following either path can discover the other.`
   Acceptance: `At least 5 book chapters link to relevant USER_GUIDE files. USER_GUIDE.md links to the book. Readers following either documentation path can discover the other surface.`
-  Verification: `2026-05-17: Added "Deeper reference" cross-links to 5 book chapters (action-and-lifecycle-placement → USER_GUIDE_Contracts + EmittedPerl, capture-marks-and-source-locations → USER_GUIDE_Contracts, source-boundary-helper-reference → USER_GUIDE_Contracts, declaration-helper-reference → USER_GUIDE_DeclareMethod, actionir-lowering-mental-model → 4 USER_GUIDE files). Added book link to USER_GUIDE.md with reading-order guidance. Combined with existing action-model-and-helper-surface links, now 6 book chapters cross-reference USER_GUIDE files. Full suite: Files=1, Tests=1007, PASS (no code changes — doc-only leaf).`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.40`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PHASE6-DOCUMENTATION --epoch TYPE-REFERENCE-BOOK.1.2.23.4.40 --id PHASE6-DOCUMENTATION.5`.
 
 - ID: `PHASE6-DOCUMENTATION.6`
   Status: `done`
   Goal: `Expand the four overview chapters (what-is-linkedspec.md, design-rationale.md, documentation-layers.md, project-status.md) from 153 total lines to substantive entry points. what-is-linkedspec should clearly state the project's value proposition. design-rationale should explain the key architectural decisions. project-status should reflect current roadmap state.`
   Acceptance: `Each overview chapter is at least 50 lines of substantive prose. A new reader landing on the book index gets a clear picture of what LinkedSpec is, why it was built this way, and what state it's in.`
-  Verification: `2026-05-17: Expanded what-is-linkedspec.md (29→69 lines): added minimal worked example, "where LinkedSpec fits" section, and output description. Expanded design-rationale.md (50→80 lines): added 5th bet (state-first compiler), expanded each bet with more concrete detail. Expanded project-status.md (19→52 lines): added completed phases table (1-5), active work, planned Phase 7, backbone items, and project health assessment. Expanded documentation-layers.md (55→74 lines): added reading-order guidance for new users and contributors, expanded layer descriptions with specific file names and purposes. Total overview section: 153→275 lines. Full suite: Files=1, Tests=1007, PASS (no code changes — doc-only leaf).`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.40`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PHASE6-DOCUMENTATION --epoch TYPE-REFERENCE-BOOK.1.2.23.4.40 --id PHASE6-DOCUMENTATION.6`.
 
 - ID: `PHASE6-DOCUMENTATION.7`
   Status: `done`
   Goal: `Expand ActionIR lowering pipeline conceptual documentation. Expand actionir-lowering-mental-model.md (95 lines) and action-model-and-helper-surface.md (76 lines) to cover the full lowering pipeline (Scanner → StatementSplit → CanonicalEvents → RewritePipeline → FlowExpr/ValueExpr/ControlFlow/MethodLowering/DeclareMethod/ArrayPipeline/EmittedPerl).`
   Acceptance: `The two ActionIR book chapters together exceed 300 lines. A reader understands the lowering pipeline stages, contract families, and how ActionIR relates to the DSL surface.`
-  Verification: `2026-05-17: Expanded actionir-lowering-mental-model.md (107→164 lines): added "The lowering pipeline" section covering Scanner, StatementSplit, CanonicalEvents, RewritePipeline, 6 lowering owners, and the Contracts catalog with 8-family table. Expanded action-model-and-helper-surface.md (77→183 lines): expanded each helper family with purpose/usage descriptions and representative helpers, added "How helpers reach emitted code" section tracing the full pipeline flow. Combined: 347 lines (above 300 threshold). Full suite: Files=1, Tests=1007, PASS (no code changes — doc-only leaf).`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.40`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PHASE6-DOCUMENTATION --epoch TYPE-REFERENCE-BOOK.1.2.23.4.40 --id PHASE6-DOCUMENTATION.7`.
 
 - ID: `PHASE6-DOCUMENTATION.8`
   Status: `done`
   Goal: `Backfill per-spec walkthroughs for the highest-value remaining shipped specs. Priority order: vhdl.spec (largest at 3500+ lines), one tablegrep/portmap/simenv spec, one plugin-family spec (pplugin/tkgui). Add walkthrough chapters to the book's specs-and-corpora section.`
   Acceptance: `At least 3 new per-spec walkthrough chapters exist in the book. Each covers: how to run the parser, output shape, rule inventory with role table, and descriptor readiness. The shipped-specs-and-corpora chapter's reading order is updated.`
-  Verification: `2026-05-17: Created 3 new per-spec walkthrough chapters: tablegrep-spec-walkthrough.md (grep-like expression parser, 5 rules, descriptor ratio 1.0000), portmap-spec-walkthrough.md (VHDL/Verilog port-map parser, 3 rules, descriptor ratio 1.0000), pplugin-spec-walkthrough.md (.plg plugin file parser, 6 rules, descriptor ratio below 1.0000 due to eval). Each covers how to run, output shape, rule inventory with role table, key design points, descriptor readiness, and why interesting. Updated SUMMARY.md with 3 new chapters. Updated shipped-specs-and-corpora.md reading order to include walkthrough links. Full suite: Files=1, Tests=1007, PASS (no code changes — doc-only leaf).`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.40`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PHASE6-DOCUMENTATION --epoch TYPE-REFERENCE-BOOK.1.2.23.4.40 --id PHASE6-DOCUMENTATION.8`.
 
 ## Current Frontier
 

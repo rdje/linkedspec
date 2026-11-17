@@ -1,0 +1,1 @@
+{"argv":["perl","scripts/check_readme_routing_pressure.pl","--report"],"cwd":".","base":"10c48d48f8c24fb095e047b71f29f0819177ad74","purpose":"finite-path split capacity selection; clean committed snapshot"}

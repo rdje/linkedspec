@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "bash",
+    "scripts/check_readme_stability.sh"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-17T21:06:43.141102+00:00"
+}

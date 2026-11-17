@@ -1465,7 +1465,7 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4`
   Status: `pending`
-  Children: `TYPE-REFERENCE-BOOK.1.2.23.4.1`, `TYPE-REFERENCE-BOOK.1.2.23.4.2`, `TYPE-REFERENCE-BOOK.1.2.23.4.3`, `TYPE-REFERENCE-BOOK.1.2.23.4.4`, `TYPE-REFERENCE-BOOK.1.2.23.4.5`, `TYPE-REFERENCE-BOOK.1.2.23.4.6`, `TYPE-REFERENCE-BOOK.1.2.23.4.7`, `TYPE-REFERENCE-BOOK.1.2.23.4.8`, `TYPE-REFERENCE-BOOK.1.2.23.4.9`, `TYPE-REFERENCE-BOOK.1.2.23.4.10`, `TYPE-REFERENCE-BOOK.1.2.23.4.11`, `TYPE-REFERENCE-BOOK.1.2.23.4.12`, `TYPE-REFERENCE-BOOK.1.2.23.4.13`, `TYPE-REFERENCE-BOOK.1.2.23.4.14`, `TYPE-REFERENCE-BOOK.1.2.23.4.15`, `TYPE-REFERENCE-BOOK.1.2.23.4.16`, `TYPE-REFERENCE-BOOK.1.2.23.4.17`, `TYPE-REFERENCE-BOOK.1.2.23.4.18`, `TYPE-REFERENCE-BOOK.1.2.23.4.19`, `TYPE-REFERENCE-BOOK.1.2.23.4.20`, `TYPE-REFERENCE-BOOK.1.2.23.4.21`, `TYPE-REFERENCE-BOOK.1.2.23.4.22`, `TYPE-REFERENCE-BOOK.1.2.23.4.23`, `TYPE-REFERENCE-BOOK.1.2.23.4.24`, `TYPE-REFERENCE-BOOK.1.2.23.4.25`, `TYPE-REFERENCE-BOOK.1.2.23.4.26`, `TYPE-REFERENCE-BOOK.1.2.23.4.27`, `TYPE-REFERENCE-BOOK.1.2.23.4.28`, `TYPE-REFERENCE-BOOK.1.2.23.4.29`, `TYPE-REFERENCE-BOOK.1.2.23.4.30`, `TYPE-REFERENCE-BOOK.1.2.23.4.31`, `TYPE-REFERENCE-BOOK.1.2.23.4.32`, `TYPE-REFERENCE-BOOK.1.2.23.4.33`, `TYPE-REFERENCE-BOOK.1.2.23.4.34`, `TYPE-REFERENCE-BOOK.1.2.23.4.35`, `TYPE-REFERENCE-BOOK.1.2.23.4.36`, `TYPE-REFERENCE-BOOK.1.2.23.4.37`, `TYPE-REFERENCE-BOOK.1.2.23.4.38`, `TYPE-REFERENCE-BOOK.1.2.23.4.39`; remaining admission leaves split at activation.
+  Children: `TYPE-REFERENCE-BOOK.1.2.23.4.1`, `TYPE-REFERENCE-BOOK.1.2.23.4.2`, `TYPE-REFERENCE-BOOK.1.2.23.4.3`, `TYPE-REFERENCE-BOOK.1.2.23.4.4`, `TYPE-REFERENCE-BOOK.1.2.23.4.5`, `TYPE-REFERENCE-BOOK.1.2.23.4.6`, `TYPE-REFERENCE-BOOK.1.2.23.4.7`, `TYPE-REFERENCE-BOOK.1.2.23.4.8`, `TYPE-REFERENCE-BOOK.1.2.23.4.9`, `TYPE-REFERENCE-BOOK.1.2.23.4.10`, `TYPE-REFERENCE-BOOK.1.2.23.4.11`, `TYPE-REFERENCE-BOOK.1.2.23.4.12`, `TYPE-REFERENCE-BOOK.1.2.23.4.13`, `TYPE-REFERENCE-BOOK.1.2.23.4.14`, `TYPE-REFERENCE-BOOK.1.2.23.4.15`, `TYPE-REFERENCE-BOOK.1.2.23.4.16`, `TYPE-REFERENCE-BOOK.1.2.23.4.17`, `TYPE-REFERENCE-BOOK.1.2.23.4.18`, `TYPE-REFERENCE-BOOK.1.2.23.4.19`, `TYPE-REFERENCE-BOOK.1.2.23.4.20`, `TYPE-REFERENCE-BOOK.1.2.23.4.21`, `TYPE-REFERENCE-BOOK.1.2.23.4.22`, `TYPE-REFERENCE-BOOK.1.2.23.4.23`, `TYPE-REFERENCE-BOOK.1.2.23.4.24`, `TYPE-REFERENCE-BOOK.1.2.23.4.25`, `TYPE-REFERENCE-BOOK.1.2.23.4.26`, `TYPE-REFERENCE-BOOK.1.2.23.4.27`, `TYPE-REFERENCE-BOOK.1.2.23.4.28`, `TYPE-REFERENCE-BOOK.1.2.23.4.29`, `TYPE-REFERENCE-BOOK.1.2.23.4.30`, `TYPE-REFERENCE-BOOK.1.2.23.4.31`, `TYPE-REFERENCE-BOOK.1.2.23.4.32`, `TYPE-REFERENCE-BOOK.1.2.23.4.33`, `TYPE-REFERENCE-BOOK.1.2.23.4.34`, `TYPE-REFERENCE-BOOK.1.2.23.4.35`, `TYPE-REFERENCE-BOOK.1.2.23.4.36`, `TYPE-REFERENCE-BOOK.1.2.23.4.37`, `TYPE-REFERENCE-BOOK.1.2.23.4.38`, `TYPE-REFERENCE-BOOK.1.2.23.4.39`, `TYPE-REFERENCE-BOOK.1.2.23.4.40`, `TYPE-REFERENCE-BOOK.1.2.23.4.41`; remaining admission leaves split at activation.
   Count/length prerequisite: Bounded result rollout23.3.3 must land before complete fluent admission; the frozen contract is23.2.2 and bounded implementations23.3.3.1-.5 are targeted-checked; complete context/portable admission remains here.
   Known admission prerequisite: Rust scalar/default and bounded copy-arity implementations are targeted-checked; broad61.3/62.3/.62.4/copy23.3.2.5 remain open. Selected/count result implementations do not establish complete scalar families. Lua declared5.4 runtime/header proof remains LUA-STARTUP-READING.2.2.
   Goal: Independently admit complete fluent families and inter-type chains for the selected scope.
@@ -1543,11 +1543,12 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Goal: Reconcile the exact legacy documentation task-status contradictions encountered during intake.
   Reproduce: BOOK-DOCUMENTATION-SYNC metadata says done while its root node says active and all children/frontier are done. DOC-DRIFT-SYNC.2 says pending despite its dated Done verification and done frontier/tree-complete assertion. DOC-CODEBASE-ALIGNMENT.4/.5 say pending despite completed verification and done frontier/tree-complete assertion; several commit fields still say pending. BOOK-DOCUMENTATION-SYNC also has a four-cell Commit Log delimiter under a three-cell header, impairing table rendering.
   Impact: Contradictory task definitions can misdirect resumption or falsely reopen/close historical work; no runtime defect is inferred.
-  Owned paths: `docs/tasks/BOOK-DOCUMENTATION-SYNC.md`, `docs/tasks/DOC-DRIFT-SYNC.md`, `docs/tasks/DOC-CODEBASE-ALIGNMENT.md`, exact related index/history projections and this owner.
+  Owned paths: `docs/tasks/BOOK-DOCUMENTATION-SYNC.md`, `docs/tasks/DOC-DRIFT-SYNC.md`, `docs/tasks/DOC-CODEBASE-ALIGNMENT.md`, `docs/tasks/MEDIUM-IMPACT.md`, `docs/tasks/PHASE6-DOCUMENTATION.md`, exact related index/history projections and this owner.
   Schedule: Repair during the first documentation phase after the active private callback lane, alongside the reference inventory; not an active-task pivot.
   Acceptance: Audit only relevant Git subjects/diffs and dated verification records, reconcile root/leaf/frontier/commit metadata to actual accepted work, preserve every old result and historical claim, check current definitions and ordinary task/memory doctrines, and commit separately. Do not treat a stale pending field as proof that implementation is missing.
   Planned tier: `focused`
   Claim verification: none: Qualitative contradiction intake only; any new historical census or measured repair proof is declared before publication.
+  Additional intake40: MEDIUM/PHASE6 done leaves retain pending Commit fields; MEDIUM primary-versus-side-channel statements conflict. Preserve dated values until relevant Git/verification audit; no runtime conclusion or backfill is claimed.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.5`
   Status: `completed` / accepted only through normal hooks and exact staged canonical receipt for20.1.10
@@ -3582,3 +3583,20 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Goal: Safely retain or refuse legacy dependency contract fields before epoch mutation.
   Reproduction: Retained REPO-ROOT-PATH-PORTABILITY.1.1 Depends on projection is RED1; canonical Dependencies spelling is GREEN0. CORE/compact_epoch drops the alias. Proof: task-headroom-closed-2026-11-17.
   Acceptance: Guard before mutation; preserve existing immutable epochs/contracts/readers and add distinguishing alias/control proof. Infrastructure canonical receipt at activation; no historical claim refresh.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.40`
+  Status: `completed`
+  Goal: Renew task capacity before finite-path decomposition.
+  Acceptance: Existing lossless data epoch; all IDs/contracts/open bodies/prefix/frontier/source queries preserved. Exclude unsafe custom fields; no cap/tool change.
+  Verification tier: `focused`
+  Focused checks: Independent source/contract/query preservation and controls; book/index/scope/memory/history/pressure and normal hooks.
+  Canonical trigger: Final clean push; infrastructure changes need separate ownership.
+  Claim verification: `docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.40.json`
+  Outcome: PHASE6 9 IDs/all CORE/root body/full15683 tail;8 pointers renew2955 bytes. Native0/ten queries/seven controls/current check pass. MEDIUM unchanged/excluded;41 owns nested loss. Evidence: docs/checkpoints/task-headroom-qualified-2026-11-17/REVIEW.md.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.41`
+  Status: `pending`
+  Priority: P2 after feature coverage; before affected epochs.
+  Goal: Retain or refuse indented task-node contracts before epoch mutation.
+  Acceptance: Reproduce MEDIUM nested-node projection, audit retained epochs for lost contracts, repair guard/recovery and obtain canonical proof. Intake/evidence owned40.
+  Reproduction/impact: Pure MEDIUM projection removes definitions .3.4.1/.3.4.4 while retaining parent references; column-zero nodes() omits indented children. Actual source unchanged. Evidence: qualification.json/nested-id-controls.json under task-headroom-qualified-2026-11-17.

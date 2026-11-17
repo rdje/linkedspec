@@ -1,0 +1,143 @@
+{
+  "candidates": {
+    "MEDIUM-IMPACT": {
+      "after_all_ids": [
+        "MEDIUM-IMPACT",
+        "MEDIUM-IMPACT.1",
+        "MEDIUM-IMPACT.1.1",
+        "MEDIUM-IMPACT.1.2",
+        "MEDIUM-IMPACT.1.3",
+        "MEDIUM-IMPACT.1.4",
+        "MEDIUM-IMPACT.1.5",
+        "MEDIUM-IMPACT.2",
+        "MEDIUM-IMPACT.2.1",
+        "MEDIUM-IMPACT.2.2",
+        "MEDIUM-IMPACT.2.3",
+        "MEDIUM-IMPACT.2.4",
+        "MEDIUM-IMPACT.3",
+        "MEDIUM-IMPACT.3.1",
+        "MEDIUM-IMPACT.3.2",
+        "MEDIUM-IMPACT.3.3",
+        "MEDIUM-IMPACT.3.4",
+        "MEDIUM-IMPACT.3.4.2",
+        "MEDIUM-IMPACT.3.4.3",
+        "MEDIUM-IMPACT.3.5",
+        "MEDIUM-IMPACT.3.6"
+      ],
+      "after_bytes": 31143,
+      "before_all_ids": [
+        "MEDIUM-IMPACT",
+        "MEDIUM-IMPACT.1",
+        "MEDIUM-IMPACT.1.1",
+        "MEDIUM-IMPACT.1.2",
+        "MEDIUM-IMPACT.1.3",
+        "MEDIUM-IMPACT.1.4",
+        "MEDIUM-IMPACT.1.5",
+        "MEDIUM-IMPACT.2",
+        "MEDIUM-IMPACT.2.1",
+        "MEDIUM-IMPACT.2.2",
+        "MEDIUM-IMPACT.2.3",
+        "MEDIUM-IMPACT.2.4",
+        "MEDIUM-IMPACT.3",
+        "MEDIUM-IMPACT.3.1",
+        "MEDIUM-IMPACT.3.2",
+        "MEDIUM-IMPACT.3.3",
+        "MEDIUM-IMPACT.3.4",
+        "MEDIUM-IMPACT.3.4.1",
+        "MEDIUM-IMPACT.3.4.4",
+        "MEDIUM-IMPACT.3.4.2",
+        "MEDIUM-IMPACT.3.4.3",
+        "MEDIUM-IMPACT.3.5",
+        "MEDIUM-IMPACT.3.6"
+      ],
+      "before_bytes": 38105,
+      "lost_ids": [
+        "MEDIUM-IMPACT.3.4.1",
+        "MEDIUM-IMPACT.3.4.4"
+      ],
+      "noncore_labels": [
+        "Decision",
+        "Investigation",
+        "Verification"
+      ],
+      "saved_bytes": 6962,
+      "selected": [
+        "MEDIUM-IMPACT.1.1",
+        "MEDIUM-IMPACT.1.2",
+        "MEDIUM-IMPACT.1.3",
+        "MEDIUM-IMPACT.1.4",
+        "MEDIUM-IMPACT.1.5",
+        "MEDIUM-IMPACT.2.1",
+        "MEDIUM-IMPACT.2.2",
+        "MEDIUM-IMPACT.2.3",
+        "MEDIUM-IMPACT.2.4",
+        "MEDIUM-IMPACT.3.3",
+        "MEDIUM-IMPACT.3.4",
+        "MEDIUM-IMPACT.3.6"
+      ],
+      "source_blob": "4f8f29aabdfb58c17b6920ae99e6d5323411070e",
+      "source_path": "docs/tasks/MEDIUM-IMPACT.md",
+      "source_sha256": "755d016bd757e36496918e3e477fc847ad40d68c4c8fe1858f2d7cbce0f9369d"
+    },
+    "PHASE6-DOCUMENTATION": {
+      "after_all_ids": [
+        "PHASE6-DOCUMENTATION",
+        "PHASE6-DOCUMENTATION.1",
+        "PHASE6-DOCUMENTATION.2",
+        "PHASE6-DOCUMENTATION.3",
+        "PHASE6-DOCUMENTATION.4",
+        "PHASE6-DOCUMENTATION.5",
+        "PHASE6-DOCUMENTATION.6",
+        "PHASE6-DOCUMENTATION.7",
+        "PHASE6-DOCUMENTATION.8"
+      ],
+      "after_bytes": 23730,
+      "before_all_ids": [
+        "PHASE6-DOCUMENTATION",
+        "PHASE6-DOCUMENTATION.1",
+        "PHASE6-DOCUMENTATION.2",
+        "PHASE6-DOCUMENTATION.3",
+        "PHASE6-DOCUMENTATION.4",
+        "PHASE6-DOCUMENTATION.5",
+        "PHASE6-DOCUMENTATION.6",
+        "PHASE6-DOCUMENTATION.7",
+        "PHASE6-DOCUMENTATION.8"
+      ],
+      "before_bytes": 26685,
+      "lost_ids": [],
+      "noncore_labels": [
+        "Verification"
+      ],
+      "saved_bytes": 2955,
+      "selected": [
+        "PHASE6-DOCUMENTATION.1",
+        "PHASE6-DOCUMENTATION.2",
+        "PHASE6-DOCUMENTATION.3",
+        "PHASE6-DOCUMENTATION.4",
+        "PHASE6-DOCUMENTATION.5",
+        "PHASE6-DOCUMENTATION.6",
+        "PHASE6-DOCUMENTATION.7",
+        "PHASE6-DOCUMENTATION.8"
+      ],
+      "source_blob": "957605c57ce7fea5b4e54db00124fe27ea554d57",
+      "source_path": "docs/tasks/PHASE6-DOCUMENTATION.md",
+      "source_sha256": "fa4a316739b09a2c4f93bdfd3f42f5452773322f4cef77244e8bdc8254ad429f"
+    }
+  },
+  "limits": "Pure proposals only. No capacity/migration/public-query/native or fresh documentation/runtime admission yet.",
+  "nested_intake": {
+    "actual_lost_ids": [
+      "MEDIUM-IMPACT.3.4.1",
+      "MEDIUM-IMPACT.3.4.4"
+    ],
+    "actual_source_unchanged": true,
+    "controlled_flat": "GREEN",
+    "controlled_nested": "RED",
+    "pending": "Guard/recovery repair and retained-epoch audit stay41-owned. MEDIUM is excluded; no actual epoch migration of it occurs.",
+    "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.41",
+    "root": "nodes() recognizes only column-zero IDs; compact_epoch retains only fields from that parent span and omits indented child definitions."
+  },
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.40",
+  "selected_tree": "PHASE6-DOCUMENTATION",
+  "source_commit": "10c48d48f8c24fb095e047b71f29f0819177ad74"
+}

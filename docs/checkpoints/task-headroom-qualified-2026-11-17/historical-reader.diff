@@ -1,0 +1,11 @@
+--- original/review.py
++++ historical/review.py
+@@ -100 +100,2 @@
+-    for rows in (epoch,qualified,recovered):
++    historical=archive('historical-before','historical-identities.json')
++    for rows in (epoch,qualified,recovered,historical):
+@@ -135 +136 @@
+-    assert Path('docs/tasks/MEDIUM-IMPACT.md').read_bytes()==medium,'excluded MEDIUM source unchanged'
++    assert gzip.decompress((BASE/'medium-after.md.gz').read_bytes())==medium,'excluded MEDIUM source unchanged'
+@@ -157,0 +159 @@
++        assert Path('docs/tasks/MEDIUM-IMPACT.md').read_bytes()==medium,'current excluded-source boundary'

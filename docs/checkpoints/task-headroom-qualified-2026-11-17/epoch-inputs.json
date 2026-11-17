@@ -1,0 +1,182 @@
+{
+  "MEMORY.md": {
+    "bytes": 1764,
+    "mode": 420,
+    "sha256": "6bfb3cdf2cd4b8708870b7d56daafe8a663f83b65378a5a77eaa643983b66beb"
+  },
+  "docs/checkpoints/task-headroom-qualified-2026-11-17/capture_epoch.py": {
+    "bytes": 5573,
+    "mode": 420,
+    "sha256": "a4c0fb80c90a8e9009a525c1e22a01762c405fd315c6fc6ddedf4e335acf64cf"
+  },
+  "docs/checkpoints/task-headroom-qualified-2026-11-17/qualification.json": {
+    "bytes": 4475,
+    "mode": 420,
+    "sha256": "b13314e2dbbbf0ce3d29d8ef52921989869750019632f85b53bcd265015b80c8"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.20.2.json": {
+    "bytes": 3110,
+    "mode": 420,
+    "sha256": "9dcdf2a24c1c1bb3334583b0803f9b50c21dd0dcabdd3f0a7904f07f2a9ce37a"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.16.json": {
+    "bytes": 4535,
+    "mode": 420,
+    "sha256": "17fc11f782908f1fc9e3f38518802d6e36e4480c3ce3b2b22bbd648c660cb9cd"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.21.json": {
+    "bytes": 1980,
+    "mode": 420,
+    "sha256": "cd5a8379654b040c340eef775b1fa47d6e536c25c1cd3d0b5018029eb08bacb6"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.23.json": {
+    "bytes": 2147,
+    "mode": 420,
+    "sha256": "7254230662257f092d412b1fef6627c65520803e6c72c0a55f05ffb415782efc"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.25.json": {
+    "bytes": 1230,
+    "mode": 420,
+    "sha256": "8cca1c63725ec3cfec418b68c436fbcecd424947fd501afc9038b2d08909b69c"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.27.json": {
+    "bytes": 1518,
+    "mode": 420,
+    "sha256": "15ab0a9d27873c3525d677e29bc4efb453bc1e85de3363b8ae8d57f1db17a607"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.29.json": {
+    "bytes": 741,
+    "mode": 420,
+    "sha256": "e8b8ed9ab4db2840af5a227c92dc8d9e5d82eb1212da6d502c4c1272cea1d693"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.32.json": {
+    "bytes": 901,
+    "mode": 420,
+    "sha256": "9377386485465f92f3ad8ac316ee482f8698a638fc36e9c6e4d73702ffadcd43"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.34.json": {
+    "bytes": 656,
+    "mode": 420,
+    "sha256": "6b2c77ac0c0d2c4a9fc2593dc955611e580e1998ba713b2cedabda83791129db"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.35.json": {
+    "bytes": 1173,
+    "mode": 420,
+    "sha256": "d7c8eeee2e2e2df20e6b8a46484b9c445a3253fe24cee60325a4c79b95836975"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.36.json": {
+    "bytes": 726,
+    "mode": 420,
+    "sha256": "b600d57228671e4fba4f43e22bea78f8afe87718b6369e38d362df63d1c9007e"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.38.json": {
+    "bytes": 542,
+    "mode": 420,
+    "sha256": "6b098f2dc95e9f115a1544f3454472b27b7ed9b24c64e10034b51ba82faef221"
+  },
+  "docs/tasks/DART-BACKEND-PARITY.md": {
+    "bytes": 106515,
+    "mode": 420,
+    "sha256": "b1487e85e679e4caa6e30eb2ca87d9ba6522ab1c06541465d05ed7d223e2d349"
+  },
+  "docs/tasks/JULIA-BACKEND-PARITY.md": {
+    "bytes": 282692,
+    "mode": 420,
+    "sha256": "f82409a93ff2dd3b7aef1caebc731aea00f72c81120859bfe8046a10a1609b43"
+  },
+  "docs/tasks/LUA-BACKEND-PARITY.md": {
+    "bytes": 362317,
+    "mode": 420,
+    "sha256": "76c2e43f73c275f8471ff7dd8ad748c30a06d26cb850bd1825e3c5d6a3f863f6"
+  },
+  "docs/tasks/MDBOOK-VARIANT-AGNOSTIC.md": {
+    "bytes": 25283,
+    "mode": 420,
+    "sha256": "54a68af065364a2d9c5bdaeaa10a0a4f5a3b3558a1c65c5c22cc55b0ae7bcb96"
+  },
+  "docs/tasks/NONCURRENT-HELPER-CODE-PURGE.md": {
+    "bytes": 18106,
+    "mode": 420,
+    "sha256": "f7ed1891d5047ac86126c46044a237b21c0ea03e86f7ef763a176cef371cecea"
+  },
+  "docs/tasks/PERL-ACTIONIR-AST-MIGRATION.md": {
+    "bytes": 75228,
+    "mode": 420,
+    "sha256": "dbd3950a0a1aafc04cdcdb8b516b95f40187703f6eaf7e8b14420d4e4ca6807d"
+  },
+  "docs/tasks/PERL-PRIVATE-FACTORY-CAPTURE.md": {
+    "bytes": 345547,
+    "mode": 420,
+    "sha256": "99088bb8f4d2b9d4b2a31133a0559a79543cb33632b176c7fa6503215a3b35c8"
+  },
+  "docs/tasks/PHASE6-DOCUMENTATION.md": {
+    "bytes": 26685,
+    "mode": 420,
+    "sha256": "fa4a316739b09a2c4f93bdfd3f42f5452773322f4cef77244e8bdc8254ad429f"
+  },
+  "docs/tasks/PROJECT-DATA-SSD-ROOTING.md": {
+    "bytes": 58170,
+    "mode": 420,
+    "sha256": "80d718e47ec7c6f21aaa93cd3860543de91dffb0a5cab44f6b4a10db0305518a"
+  },
+  "docs/tasks/REPO-HYGIENE.md": {
+    "bytes": 61280,
+    "mode": 420,
+    "sha256": "7f0a16512ae970d6eefb9680dae92cd1c62fe7128d02b578c4057d019a1c1ea3"
+  },
+  "docs/tasks/RUST-PARITY.md": {
+    "bytes": 164092,
+    "mode": 420,
+    "sha256": "92d8b4ae6f7f8ec0ec571933a87b75927e659b2d4a453ed731edf5cc42db2a5b"
+  },
+  "docs/tasks/SPEC-LANG-REFERENCE.md": {
+    "bytes": 117394,
+    "mode": 420,
+    "sha256": "7e083b81a51e0f96d6c0409eff2324f0c7a23607e52d487b4f6baac7a9541e44"
+  },
+  "docs/tasks/STAGED-LINKED-PARSING.md": {
+    "bytes": 31551,
+    "mode": 420,
+    "sha256": "3dfb8c4d7260de13cf04a32868574b4be5fb87b956a7aae51ec54ae537cf89f0"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.overview.md": {
+    "bytes": 623510,
+    "mode": 420,
+    "sha256": "8fd1b7d09f26fbcaa41ecdfeeaac494771d0181db1e9dd43e8085d6e18c29784"
+  },
+  "tools/migrate_task_narrative.py": {
+    "bytes": 9787,
+    "mode": 420,
+    "sha256": "16c355f4ca32ecd32cb8061f2c1ecb0d63db64bd9eaa73d73d173aa702684d31"
+  },
+  "tools/project_data_env.sh": {
+    "bytes": 9311,
+    "mode": 493,
+    "sha256": "a389533fd1e80737091a10eeea08ec807c429f9ce212a42f47a4f02c9b4cef73"
+  },
+  "tools/project_data_run.sh": {
+    "bytes": 11043,
+    "mode": 493,
+    "sha256": "65f2b526b3547e00fa57b11dc9ef3d11e719a4ad5dcc383cb5a87e3104e9b82f"
+  },
+  "tools/read_task_narrative.py": {
+    "bytes": 1175,
+    "mode": 420,
+    "sha256": "7c4db09cfa3928e030b3e77c15f7d28fab797c036be9b2d6d6309c955e278bf9"
+  },
+  "tools/run_python_project_data.sh": {
+    "bytes": 1486,
+    "mode": 493,
+    "sha256": "0bc03bb8f4ce550397da9fda086215a1d9f6f452ec413605fbcb8976c06af604"
+  },
+  "tools/task_narrative.py": {
+    "bytes": 17058,
+    "mode": 420,
+    "sha256": "4e5e7d88f1d3a6eed8dbd69aeb39feab8268ede07f3aa509cc92644d6ea42ce5"
+  },
+  "tools/update_task_tree_index.pl": {
+    "bytes": 3790,
+    "mode": 493,
+    "sha256": "70a296bf960be17bcafbe0b31d423b8acd85f53539e73b0ac099d044f630e78a"
+  }
+}
