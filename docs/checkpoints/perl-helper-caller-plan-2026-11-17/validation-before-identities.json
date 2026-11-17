@@ -1,0 +1,57 @@
+{
+  "docs/checkpoints/perl-helper-caller-plan-2026-11-17/review.py": {
+    "bytes": 6308,
+    "mode": 420,
+    "sha256": "00a3cdf169823d3f20e569139cdd55afa0a90e226226b970f9eb8e85c15073b4"
+  },
+  "docs/checkpoints/perl-helper-caller-plan-2026-11-17/validate.py": {
+    "bytes": 3947,
+    "mode": 420,
+    "sha256": "bf51c1015e7916370f2d06239e31adc08a224091d54dcb16d6eb423b57446afb"
+  },
+  "docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.0.json": {
+    "bytes": 6137,
+    "mode": 420,
+    "sha256": "b415b83a1c0bc6a8d85c1b6eeca4d10c66e0ea688f4da1366e52e5d1c17db5bc"
+  },
+  "docs/linkedspec-book/src/development/documentation-workflow.md": {
+    "bytes": 84760,
+    "mode": 420,
+    "sha256": "696bc15e1c7147a155682e76afb09c5e3257349c4cd2fd2f09cc2e8d985092c6"
+  },
+  "scripts/check_memory_architecture.sh": {
+    "bytes": 3833,
+    "mode": 493,
+    "sha256": "4496a79f81339a904174d5dfb422fcfb95489579f684a43827803143fc367992"
+  },
+  "scripts/check_readme_routing_pressure.pl": {
+    "bytes": 50959,
+    "mode": 493,
+    "sha256": "fd520f23545803ea57304abfd10f127f1a7480eb0e5d08a4e4bbb21cccb8d144"
+  },
+  "tools/project_data_env.sh": {
+    "bytes": 9311,
+    "mode": 493,
+    "sha256": "a389533fd1e80737091a10eeea08ec807c429f9ce212a42f47a4f02c9b4cef73"
+  },
+  "tools/project_data_run.sh": {
+    "bytes": 11043,
+    "mode": 493,
+    "sha256": "65f2b526b3547e00fa57b11dc9ef3d11e719a4ad5dcc383cb5a87e3104e9b82f"
+  },
+  "tools/roll_document_history.pl": {
+    "bytes": 14589,
+    "mode": 493,
+    "sha256": "2e7d20efd52fbdb82bcb367c9b8e63686f614b16597df5fca74c1f06108f20e6"
+  },
+  "tools/run_mdbook_local.sh": {
+    "bytes": 1731,
+    "mode": 493,
+    "sha256": "ef232c0bcb54fd2b32478b97e2ed98ede533873bf60332226e0c1af319780515"
+  },
+  "tools/run_python_project_data.sh": {
+    "bytes": 1486,
+    "mode": 493,
+    "sha256": "0bc03bb8f4ce550397da9fda086215a1d9f6f452ec413605fbcb8976c06af604"
+  }
+}

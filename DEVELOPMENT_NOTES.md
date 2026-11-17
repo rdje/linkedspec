@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-17 — separate helper formals from finite caller target paths
+
+TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.0: Preserve the full helper/caller parent contract and all159 inherited sources. Ordered children own formal/open/call-site qualification, finite literal/root/File::Spec target paths, then reconciliation. All unmatched, library/process/generated, broader semantics and native/registration owners stay open; no new source classification or execution. Default plan recovery uses retained after-images and clean-base Git inputs; optional current mode is a separate pointer boundary. The earlier plan-reader drift is not repeated. Evidence: `docs/checkpoints/perl-helper-caller-plan-2026-11-17/REVIEW.md`.
+
 ## 2026-11-17 — preserve negative source results and dynamic quote context
 
 TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.1: Bounded single-my literal source pass:159 sources/322 IO sites/192 opens/3218 quoted variable statements/188 literal declarations; no new nonadjacent binding, one adjacent baseline preserved and122 unresolved file operands retained. Eight source specimens, actual intervening-write RED, eight evidence controls and current160 input identities pass. No source program executes; broader semantics/native/registration admission remains open. The retained wide declaration census preserves841 raw symbol cooccurrences; these are deliberately not bindings. A quoted key inside an INC lookup remains a dynamic expression. The original verbose reader/result and exact bounded-output delta are retained; result values remain identical. Evidence: `docs/checkpoints/perl-nonadjacent-literals-2026-11-17/REVIEW.md`.

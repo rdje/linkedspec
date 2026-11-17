@@ -1,0 +1,27 @@
+{
+  "MEMORY.md": {
+    "bytes": 1740,
+    "mode": 420,
+    "sha256": "0336cea520fcdcb43450edfafc4479c24e7dc7bac8f24d1f98635d0749ed5554"
+  },
+  "docs/checkpoints/perl-helper-caller-plan-2026-11-17/git-inputs.json": {
+    "bytes": 4984,
+    "mode": 420,
+    "sha256": "9b173584c6f7b20c61c226c74b21ffe866e378906edb96f6eb7f6bd8e470673b"
+  },
+  "docs/checkpoints/perl-helper-caller-plan-2026-11-17/publish.py": {
+    "bytes": 12622,
+    "mode": 420,
+    "sha256": "ede73dcabd49ffce9d8dc00c088dab94eb04ab90b5bd8b6f7e071799d0a9fb27"
+  },
+  "docs/checkpoints/perl-helper-caller-plan-2026-11-17/review.py": {
+    "bytes": 6308,
+    "mode": 420,
+    "sha256": "00a3cdf169823d3f20e569139cdd55afa0a90e226226b970f9eb8e85c15073b4"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.overview.md": {
+    "bytes": 621087,
+    "mode": 420,
+    "sha256": "13bac3681db2e82e8789e124aef8eb9f6cbbf2cb2a403a29da5b63cf7140a9ef"
+  }
+}

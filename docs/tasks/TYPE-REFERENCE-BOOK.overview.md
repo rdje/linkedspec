@@ -2188,9 +2188,35 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Outcome: Bounded188 literals add no nonadjacent binding; adjacent1/sites322/unresolved122 preserved. Eight specimens/write RED/eight controls/current160 PASS. Evidence: docs/checkpoints/perl-nonadjacent-literals-2026-11-17/REVIEW.md. Broader scope/callee/alias forms remain3.2; helper2 next.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2`
-  Status: `pending`
+  Status: `active`
   Goal: Resolve declared file-read helper bodies and finite literal/constructed caller path sets.
   Acceptance: Bind each owned helper formal/operand/caller to exact source and target bodies, including root/File::Spec construction and source selections. Preserve dynamic/alias/conditional limits and full159 coverage; split further when required.
+  Children: `.0` bounded plan; `.1` formal/open/call-site index; `.2` finite target paths; `.3` reconciliation (ID suffixes).
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.0`
+  Status: `completed`
+  Goal: Bound helper/caller qualification before implementation.
+  Acceptance: Preserve parent requirements/all159 sources and unresolved cohorts; ordered concrete slices and semantic/native/generated limits.
+  Verification tier: `focused`
+  Focused checks: Exact parent/old-node preservation, child/frontier recovery and public lookup; book/scope/memory/history/pressure and normal hooks.
+  Canonical trigger: Registration4.1.2/final clean push; no shared runtime/tool/contract/policy change.
+  Claim verification: `docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.0.json`
+  Outcome: Parent/old nodes preserved; concrete formal1/path2/reconciliation3 owners. Evidence: docs/checkpoints/perl-helper-caller-plan-2026-11-17/REVIEW.md. No source/runtime/native admission.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.1`
+  Status: `pending`
+  Goal: Qualify owned file-read helper definitions, formal/open operands and direct caller sites.
+  Acceptance: All159 sources; exact definition/formal/use/caller/guard identities and anonymous/alias/namespace exclusions. Preserve every unmatched site; no execution or evaluated values.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2`
+  Status: `pending`
+  Goal: Resolve finite literal/root/File::Spec paths for direct opens and qualified helper callers.
+  Acceptance: Exact source expressions/selection/conditions and target bodies/modes; preserve generated/output/readback and dynamic origin limits. Split before implementation when needed.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.3`
+  Status: `pending`
+  Goal: Reconcile the complete helper/caller population and remaining origins.
+  Acceptance: Every159 source and unresolved file operand remains accounted for; preserve earlier literals/adjacent binding, target roles and source selections. Coordinate library/process3, generated sibling3.1.2, broader3.2 and native4.2; no admission transfer.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.3`
   Status: `pending`

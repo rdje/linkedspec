@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.0",
+  "claims": [
+    {
+      "name": "bounded-helper-caller-plan-preservation",
+      "statement": "Preserve the full helper/caller parent contract and all159 inherited sources. Ordered children own formal/open/call-site qualification, finite literal/root/File::Spec target paths, then reconciliation. All unmatched, library/process/generated, broader semantics and native/registration owners stay open; no new source classification or execution.",
+      "scope": "Task contract and ordered source qualification obligations only; inherited source populations are reused, not remeasured.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/perl-helper-caller-plan-2026-11-17/review.py",
+        "granularity": "Every old task node and ordered ID, exact parent Goal/Acceptance, all new children/statuses, retained frontier/pointer/live next action and actual public lookup.",
+        "result": "{\"boundary\": \"retained plan epoch\", \"children\": [\"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.0\", \"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.1\", \"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2\", \"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.3\"], \"current_boundary\": false, \"limits\": \"No new source classification, evaluated path, helper/test execution, full graph or registration/native admission.\", \"next_action\": \"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.1\", \"preserved_parent\": [\"Goal\", \"Acceptance\"], \"public_queries\": 1, \"rejected_controls\": [\"parent Goal\", \"parent Acceptance\", \"future child status\", \"frontier\", \"clean pointer\"], \"result\": \"PASS\"}"
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "A changed parent obligation, lost old node, premature child completion, wrong frontier or dirty handoff pointer could pass.",
+        "oracle": "Independent line-state node recovery versus clean bb22b36e Git source and actual retained after-images/public query.",
+        "red_control": "Five separate parent-Goal/Acceptance, future-status, frontier and clean-pointer mutations reject their exact expected assertion."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Actual project producer/before-images, retained after-docs and exact clean-base Git inputs/modes are retained; native public query and selected after-use monitor/preceding-hook metadata survive. Full external Python/Perl/Git/library/cache/toolchain/OS/inherited environment/physical/outer-first-use/per-read/source-origin custody remains4.2/SESSION5. No runtime/source classification or canonical admission."
+      }
+    },
+    {
+      "name": "post-nonadjacent-outgoing-estimate",
+      "statement": "Actual committedbb22b36e monitor estimates12755118 non-thin bytes/three ahead versus cached published3e04f083, excluding this plan.",
+      "scope": "Committed HEAD against cached origin/main only; all uncommitted changes excluded. No network remote refresh or negotiated wire/server/future-size promise. Source/policy/config/ref/command and logical-object metadata retained before pack use; native/physical Git/cache/compressor/toolchain/OS closure remains4.2/SESSION5. Raw diagnostic pack remains ignored on this volume. Preparation100MB is advisory, not a bound on future work or CI receipt growth.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/publication-size-monitor-2026-11-12/measure.py",
+        "granularity": "Dated committed/cached-origin range with actual producer/ref/config/command/logical-object metadata; future invocation measures a new epoch.",
+        "result": "{\"ahead\": 3, \"cached_origin_main\": \"3e04f0830abb0338542027d7bf2d2634c34596e7\", \"decimal_gb\": 0.012755118, \"early_push_trigger_bytes\": 1500000000, \"estimated_non_thin_pack_bytes\": 12755118, \"evidence\": \".linkedspec-data/push-monitor/20261117T181340.641167Z\", \"gib\": 0.011879129335284233, \"head\": \"bb22b36e7497ae02f17838e3c67201598ae6b7b3\", \"largest_outgoing_blob_bytes\": 7304882, \"largest_outgoing_blob_oid\": \"f459110d48634780d9d0f8e66d16c7f8b09900f5\", \"limits\": \"Committed HEAD against cached origin/main only; all uncommitted changes excluded. No network remote refresh or negotiated wire/server/future-size promise. Source/policy/config/ref/command and logical-object metadata retained before pack use; native/physical Git/cache/compressor/toolchain/OS closure remains4.2/SESSION5. Raw diagnostic pack remains ignored on this volume. Preparation100MB is advisory, not a bound on future work or CI receipt growth.\", \"object_format\": \"sha1\", \"object_rows\": 456, \"pack_footer\": \"52edc57cbd9c48c2f2093743bb42ffdfb2f83cbb\", \"pack_sha256\": \"eb56eea104ed1a18d4fbf51158f4eed6e5c7c7cb1437e0f49330c54eeb4a6f96\", \"packed_objects\": 456, \"preparation_due\": false, \"preparation_threshold_bytes\": 1400000000, \"remaining_to_trigger_bytes\": 1487244882, \"trigger_reached\": false, \"unique_object_ids\": 456}"
+      },
+      "falsify": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.30",
+        "reason": "Stream/stat/footer/empty-range metadata retained; independent actual-file falsification remains30. Raw diagnostic pack stays ignored on this repository volume."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Actual project producer/before-images, retained after-docs and exact clean-base Git inputs/modes are retained; native public query and selected after-use monitor/preceding-hook metadata survive. Full external Python/Perl/Git/library/cache/toolchain/OS/inherited environment/physical/outer-first-use/per-read/source-origin custody remains4.2/SESSION5. No runtime/source classification or canonical admission."
+      }
+    }
+  ]
+}

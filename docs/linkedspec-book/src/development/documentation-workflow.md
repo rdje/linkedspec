@@ -220,6 +220,8 @@ Replacing the middle statement with `$path = 'tests/changed.json';` excludes tha
 
 Resolve an unresolved input cohort in bounded stages: fixed variable declarations, helper formal/caller bindings, then library, process and handle origins. Each stage preserves the complete source population and its unresolved sites; a successful lexical stage does not close independent semantic or native-input verification.
 
+For a file-read helper, qualify the definition, formal argument slot and open operand before resolving caller targets. A separate pass binds direct caller arguments and finite literal or root/File::Spec constructions to retained target bodies. Anonymous or aliased calls, namespace lookup, generated paths and output readbacks remain explicit until their own source and phase evidence exists. A declaration or caller argument alone does not prove a read happened.
+
 A dated retention review can also reuse a clean Git input without copying its full packet. Compare the actual index stream with the exact mode/object/path inverse of the retained base tree before interpreting it, and preserve byte identity plus an altered-input RED control. This proves logical input recovery; it does not establish physical index, native-tool or filesystem custody, and a metadata census grants no deletion authority.
 
 Historical recovery readers should bind task status, frontier and resume-pointer checks to the accepted input epoch. Later pointer movement can invalidate an old live boundary without invalidating the earlier plan. Make that current-boundary check explicit and keep it separate from default historical recovery.

@@ -1,0 +1,7 @@
+{
+  "result": "PASS",
+  "actual_first_current": true,
+  "actual_default_historical": false,
+  "every_other_result_identical": true,
+  "original_preserved": "plan-review.json and validation-before.tar.gz"
+}
