@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.30.2.1",
+  "claims": [
+    {
+      "name": "dated-canonical-checkpoint-publication",
+      "statement": "The exact default canonical candidate passed, normal commit hooks promoted its receipt to3e04f083, and the normal root-only push was accepted. Fresh Git/API and local refs agreed on that checkpoint; the dated actions query returned no hosted runs.",
+      "scope": "Historical command/channel/candidate/receipt/ref observations only. No future remote guarantee, optional expanded-matrix result, source registration or native/provenance admission. The readonly reader uses accepted Git objects and retained events rather than live MEMORY/task state.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/publication-outcome-2026-11-17/review.py",
+        "granularity": "Every retained event byte/mode and the exact parent-diff/tree, receipt, normal-hook/push and dated ref boundary.",
+        "result": "{\"published_head\": \"3e04f0830abb0338542027d7bf2d2634c34596e7\", \"rejected_controls\": [\"gate-exit\", \"gate-fingerprint\", \"staged-receipt\", \"ssh-readback\", \"api-readback\", \"pack-scope\"], \"result\": \"PASS\", \"scope\": \"Historical retained event/source/receipt/ref evidence only; no live-state, wire-size, optional-matrix or source/native admission claim.\"}"
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "A failed gate, changed candidate fingerprint, wrong staged receipt or different SSH/API ref could be accepted as this publication.",
+        "oracle": "Immutable committed Git diff/tree versus actual staged patch/receipts/channels; separate fresh Git and authenticated API reads plus local refs.",
+        "red_control": "Actual readonly recovery rejects gate-exit, gate-fingerprint, staged-receipt, ssh-readback, api-readback and pack-scope evidence controls. These are finite evidence controls, not network/server fault injection."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Actual project producers, original before-use packets, source revisions, commands, modes and full channels are retained. The event/monitor corpus was copied after the events, without retrospective first-use credit. Complete external native/Git/Python/Perl/gh/library/cache/toolchain/OS/physical/outer-first-use/per-read/source-origin and inherited-environment closure remains4.2/SESSION5. Raw pack independent recovery remains30; original source registration/admission is not closed."
+      }
+    },
+    {
+      "name": "prepush-committed-outgoing-estimate",
+      "statement": "The dated monitor serialized1,499,665,864 non-thin bytes for committed3e04f083 against cached4683555e before transfer.",
+      "scope": "Actual historical pre-push monitor invocation, excluding uncommitted work. The native writer is not a replay command for this old observation after origin advanced. Readonly review recovers retained metadata; it does not recompute the ignored raw pack. No negotiated wire/server/future-size claim.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/publication-size-monitor-2026-11-12/measure.py",
+        "granularity": "The actual dated committed/cached-origin serialized range; original producer/refs/object metadata/command/channels retained.",
+        "result": "{\"ahead\": 134, \"cached_origin_main\": \"4683555ec51f04b8977812ce4e984c5cc6e6f42c\", \"decimal_gb\": 1.499665864, \"early_push_trigger_bytes\": 1500000000, \"estimated_non_thin_pack_bytes\": 1499665864, \"evidence\": \".linkedspec-data/push-monitor/20261117T150115.671118Z\", \"gib\": 1.396672673523426, \"head\": \"3e04f0830abb0338542027d7bf2d2634c34596e7\", \"largest_outgoing_blob_bytes\": 31374498, \"largest_outgoing_blob_oid\": \"0cfb5a3f83829851cd9c4ac2366b4243ce1e7da1\", \"limits\": \"Committed HEAD against cached origin/main only; all uncommitted changes excluded. No network remote refresh or negotiated wire/server/future-size promise. Source/policy/config/ref/command and logical-object metadata retained before pack use; native/physical Git/cache/compressor/toolchain/OS closure remains4.2/SESSION5. Raw diagnostic pack remains ignored on this volume. Preparation100MB is advisory, not a bound on future work or CI receipt growth.\", \"object_format\": \"sha1\", \"object_rows\": 49958, \"pack_footer\": \"99c8fb132f648fdf3aef8f2fb9619d0c6bd4b2eb\", \"pack_sha256\": \"e02f8884315c897cc862e5e3555b36bd792cf8b33645962ef3a8a288dec61912\", \"packed_objects\": 49958, \"preparation_due\": true, \"preparation_threshold_bytes\": 1400000000, \"remaining_to_trigger_bytes\": 334136, \"trigger_reached\": false, \"unique_object_ids\": 49958}"
+      },
+      "falsify": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.30",
+        "reason": "The actual monitor retains streamed/stat/footer/empty-range observations and logical object tables. This leaf does not run complete independent actual-file falsification or infer wire size; that existing monitor repair owner remains active."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Actual project producers, original before-use packets, source revisions, commands, modes and full channels are retained. The event/monitor corpus was copied after the events, without retrospective first-use credit. Complete external native/Git/Python/Perl/gh/library/cache/toolchain/OS/physical/outer-first-use/per-read/source-origin and inherited-environment closure remains4.2/SESSION5. Raw pack independent recovery remains30; original source registration/admission is not closed."
+      }
+    },
+    {
+      "name": "selected-manual-parent-routing-repair",
+      "statement": "The parent manual Children field omitted existing37. The handoff adds37/new38 once, preserves the old child list and complete37 body, and resolves the selected parent/new child through the public reader.",
+      "scope": "Only the dated parent23.4 manual field, existing37 and new38. Fresh indexed lookup alone does not establish global manual hierarchy completeness; no new checker rule or broad hierarchy audit.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/publication-outcome-2026-11-17/review_links.py",
+        "granularity": "Actual before/after public parent queries, new38 lookup, exact parent bytes and unchanged37 source body.",
+        "result": "{\"existing37_preserved\": true, \"rejected_controls\": [\"missing37\", \"missing38\"], \"result\": \"PASS\", \"scope\": \"Finite historical manual-parent correction and public lookups; no global hierarchy enforcement claim.\", \"selected_routes\": [\"TYPE-REFERENCE-BOOK.1.2.23.4.37\", \"TYPE-REFERENCE-BOOK.1.2.23.4.38\"]}"
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "A parent missing37 or38 could be accepted as the corrected handoff.",
+        "oracle": "Original published parent/task source and actual public queries versus the retained after image; all old parent bytes except the selected field remain exact.",
+        "red_control": "Both missing37 and missing38 alterations are observed RED at their distinguishing omission checks."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Actual project producers, original before-use packets, source revisions, commands, modes and full channels are retained. The event/monitor corpus was copied after the events, without retrospective first-use credit. Complete external native/Git/Python/Perl/gh/library/cache/toolchain/OS/physical/outer-first-use/per-read/source-origin and inherited-environment closure remains4.2/SESSION5. Raw pack independent recovery remains30; original source registration/admission is not closed."
+      }
+    }
+  ]
+}

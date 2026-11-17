@@ -11,7 +11,10 @@ date: 2026-11-12
 status: dated focused maintenance verified; native custody and full admission separate
 tags: [artifacts, cleanup, logs, evidence, tasks, custody]
 evidence: "TYPE-REFERENCE-BOOK.1.2.23.4.31;docs/checkpoints/artifact-review-2026-11-12/REVIEW.md;1316 named-scope rows retained, three exact completed combined logs/133480 content bytes/modes independently used before plain retirement; readonly16/three public task queries."
-reverify: "bash tools/project_data_run.sh env PYTHONPATH= python3 -P docs/checkpoints/artifact-review-2026-11-12/review.py"
+evidence_update_2026_11_17: "Publication outcome30.2.1 repairs the same finite routing omission for existing37/new38; actual queries and controls are retained in docs/checkpoints/publication-outcome-2026-11-17/."
+reverify:
+  - "bash tools/project_data_run.sh env PYTHONPATH= python3 -P docs/checkpoints/artifact-review-2026-11-12/review.py"
+  - "bash tools/run_python_project_data.sh docs/checkpoints/publication-outcome-2026-11-17/review_links.py"
 ---
 
 The dated primary/independent walks agree on1316 matching rows in eight named
@@ -40,3 +43,7 @@ schedule: docs/ARTIFACT_CLEANUP.md. All writer modes are one-shot history.
 
 Related: [[daily-artifact-log-archival-2026-11-11]],
 [[repo-generated-artifact-cleanup-boundary]], [[github-size-safe-publication]].
+
+The November17 publication handoff finds the same known data boundary: existing37
+was absent from its manual parent list. Outcome30.2.1 repairs37/new38 once with
+public-query and omission controls; no global hierarchy enforcement is inferred.

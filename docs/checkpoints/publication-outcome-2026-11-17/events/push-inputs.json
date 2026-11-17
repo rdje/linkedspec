@@ -1,0 +1,122 @@
+[
+  {
+    "path": ".linkedspec-data/publication-checkpoint-2026-11-17/push_checkpoint.py",
+    "bytes": 5749,
+    "sha256": "7387d93af528805d3fdbb1d1c129922dcecb7059f316eecb1c18b8a7215edae5",
+    "mode": "0o644"
+  },
+  {
+    "path": ".linkedspec-data/publication-checkpoint-2026-11-17/remote_probe.py",
+    "bytes": 2236,
+    "sha256": "16d4f0a09c93c01e8f2c6bf02a776113fd0e09e2d6b0659b410775a196a182f8",
+    "mode": "0o644"
+  },
+  {
+    "path": ".githooks/pre-push",
+    "bytes": 1107,
+    "sha256": "6ba05fd269961c9022431887194d28775ca758acbbc807d3f7548039a184b7e4",
+    "mode": "0o755"
+  },
+  {
+    "path": "tools/verification_receipt.sh",
+    "bytes": 6069,
+    "sha256": "731a69ecdcd7b44a5fe021629de946b49499e81391505704e1b618335cda67cb",
+    "mode": "0o755"
+  },
+  {
+    "path": "tools/project_data_env.sh",
+    "bytes": 9311,
+    "sha256": "a389533fd1e80737091a10eeea08ec807c429f9ce212a42f47a4f02c9b4cef73",
+    "mode": "0o755"
+  },
+  {
+    "path": "tools/project_data_run.sh",
+    "bytes": 11043,
+    "sha256": "65f2b526b3547e00fa57b11dc9ef3d11e719a4ad5dcc383cb5a87e3104e9b82f",
+    "mode": "0o755"
+  },
+  {
+    "path": "tools/run_python_project_data.sh",
+    "bytes": 1486,
+    "sha256": "0bc03bb8f4ce550397da9fda086215a1d9f6f452ec413605fbcb8976c06af604",
+    "mode": "0o755"
+  },
+  {
+    "path": "tools/host_ram_usage.sh",
+    "bytes": 3101,
+    "sha256": "4cc355439d1c61cd6bf86cfa6aaafc86f79f08d697b3150e3a3c7cd0781e5131",
+    "mode": "0o644"
+  },
+  {
+    "path": "docs/checkpoints/publication-size-monitor-2026-11-12/measure.py",
+    "bytes": 7957,
+    "sha256": "1a9d0ead11c944cc7d30ba7038a18342631bda4a09d1a5342433d7bd37179668",
+    "mode": "0o644"
+  },
+  {
+    "path": "docs/tasks/TYPE-REFERENCE-BOOK.overview.md",
+    "bytes": 615948,
+    "sha256": "fde3b1f3e6b5d92cc4961c2c38bf383c4573201902871a9c2598daa4d85f1364",
+    "mode": "0o644"
+  },
+  {
+    "path": "MEMORY.md",
+    "bytes": 1724,
+    "sha256": "f743f14b449771ad89a99aaa0ea31fd42672bc0793922272b64838c42c839266",
+    "mode": "0o644"
+  },
+  {
+    "path": "docs/knowledge/publication-approximate-budget.md",
+    "bytes": 1671,
+    "sha256": "a39efdc1a2d72670855d6a49fe51f1cf586c990104346cdb57600f39e16eadc4",
+    "mode": "0o644"
+  },
+  {
+    "path": "docs/knowledge/github-size-safe-publication.md",
+    "bytes": 10002,
+    "sha256": "7b1ee290f89af3057ceef2fac07b12ff71530b7196d4e9954107f551c2ad57d5",
+    "mode": "0o644"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "bytes": 715,
+    "sha256": "250dddeb1d60987cad99e8290e92ac1536100fbb47dce05a67536a8a20fe3fa5",
+    "mode": "0o644"
+  },
+  {
+    "path": "docs/decisions/0004-hosted-ci-disabled-local-gate.md",
+    "bytes": 1707,
+    "sha256": "23ef8b13356097904cfa7f03fe968e306830867521c5af4629765b9b6c91cc9b",
+    "mode": "0o644"
+  },
+  {
+    "path": ".linkedspec-data/publication-checkpoint-2026-11-17/ci-command.json",
+    "bytes": 694,
+    "sha256": "a49c50ca9df7880b2e22c7c0b1055c5e53120d80a4e3fd1d4481667a8761079e",
+    "mode": "0o644"
+  },
+  {
+    "path": ".linkedspec-data/publication-checkpoint-2026-11-17/ci-result.json",
+    "bytes": 758,
+    "sha256": "2429bd4c4da75879ece71531636bb85f2bfd6abf171767e68a0457e5b9e1bd82",
+    "mode": "0o644"
+  },
+  {
+    "path": ".linkedspec-data/publication-checkpoint-2026-11-17/prepush-size.stdout",
+    "bytes": 1293,
+    "sha256": "0e36d23ac179e8f5727cade9b461bf9d5fe2fad94f43bca031bcedaf6da5ed1a",
+    "mode": "0o644"
+  },
+  {
+    "path": ".linkedspec-data/publication-checkpoint-2026-11-17/prepush-size.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mode": "0o644"
+  },
+  {
+    "path": ".linkedspec-data/publication-checkpoint-2026-11-17/committed.receipt",
+    "bytes": 148,
+    "sha256": "d648d56a5370675a5b095ec00569ac348b0417e8fc781ad16d991a1242707bea",
+    "mode": "0o644"
+  }
+]

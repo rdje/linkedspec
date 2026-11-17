@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-PNT: exact canonical checkpoint preparation, then authorized publication.
+PNT resumes after verified publication; task headroom precedes source work.
 
 ## Latest Completed Slice
 
-TYPE-REFERENCE-BOOK.1.2.23.4.30.2.0 — Prepare the exact staged checkpoint and align the public budget paragraph with the received director clarification. Full canonical CI and normal hooks remain mandatory; original discovery/registration/native-admission owners stay open. No push or new test/coverage/wire metric is claimed by preparation.
+TYPE-REFERENCE-BOOK.1.2.23.4.30.2.1 — Published checkpoint3e04f083 after the exact default canonical gate and normal hooks. Fresh Git/API/local refs agree; hosted runs0 matches disabled CI. The local outgoing estimate was1499665864 bytes, not wire size. Historical event recovery and six controls pass; source discovery/registration/native admission and monitor gaps remain open.
 
 ## Next Action
 
-After the exact canonical preparation lands, publish the clean checkpoint through normal hooks under TYPE-REFERENCE-BOOK.1.2.23.4.30.2.1, verify remote/local refs and record the receipt/outcome; then resume PNT.
+Activate TYPE-REFERENCE-BOOK.1.2.23.4.38 and renew task narrative headroom through the existing ADR0139 data interface; then resume the original nonadjacent literal source leaf TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.1.
 
 ## Recent Completions
 
+- TYPE-REFERENCE-BOOK.1.2.23.4.30.2.1 — canonical checkpoint3e04f083 published; fresh refs match, admission open.
 - TYPE-REFERENCE-BOOK.1.2.23.4.30.2.0 — canonical preparation and scoped budget note; actual push/outcome remains separate.
 - TYPE-REFERENCE-BOOK.1.2.23.4.37 — retention1322/eight scopes/six controls/source RED/zero removals; director approximate-budget checkpoint clarification recorded.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.0 — helper/path work split with full parent/source scope preserved; no new runtime verdict.
@@ -29,7 +30,6 @@ After the exact canonical preparation lands, publish the clean checkpoint throug
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.1 — Rust21/bindings59/targets39/filesystem21/readbacks5/exports6/current159/historical61/eleven controls/two refusals; no SDK.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.0 — Julia20/read-sites52/bindings69/targets49/modules14/captures12/qualifications3/current169/thirteen corrected controls and victim oracle; no SDK.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.0 — Lua16/io-sites43/bindings87/targets43/syntax30/support3/current165/fourteen controls and header inverse; no SDK body.
-- TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.0 — Dart16/read-sites23/bindings46/targets30/qualifications4/inline2/current152/twelve controls; no SDK.
 
 
 ## History

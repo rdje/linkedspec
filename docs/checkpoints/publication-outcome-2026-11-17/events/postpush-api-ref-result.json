@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "gh",
+    "api",
+    "repos/rdje/linkedspec/git/ref/heads/main",
+    "--jq",
+    "{ref,object:{sha:.object.sha,type:.object.type}}"
+  ],
+  "cwd": ".",
+  "environment_overrides": {
+    "GIT_TERMINAL_PROMPT": "0",
+    "CARGO_BUILD_JOBS": "1",
+    "RUST_TEST_THREADS": "1"
+  },
+  "started_utc": "2026-11-17T15:18:25.690835+00:00",
+  "exit": 0,
+  "ended_utc": "2026-11-17T15:18:26.226453+00:00"
+}

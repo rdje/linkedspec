@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "git",
+    "ls-remote",
+    "--refs",
+    "origin",
+    "refs/heads/main"
+  ],
+  "cwd": ".",
+  "environment_overrides": {
+    "GIT_TERMINAL_PROMPT": "0",
+    "GIT_OPTIONAL_LOCKS": "0"
+  },
+  "at_utc": "2026-11-17T15:18:24.412515+00:00",
+  "target": "github.com/rdje/linkedspec.git",
+  "source_url_sha256": "c1229b5631419b923b7e4646c10fb52a94763a73ffa262105fcd54589fda5818",
+  "limits": "Configured origin URL is sanitized; credentials/config/native/OS input custody is not claimed.",
+  "head": "3e04f0830abb0338542027d7bf2d2634c34596e7",
+  "ref": "refs/heads/main",
+  "exit": 0
+}

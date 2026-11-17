@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "published_head": "3e04f0830abb0338542027d7bf2d2634c34596e7",
+  "previous_remote": "4683555ec51f04b8977812ce4e984c5cc6e6f42c",
+  "ssh_head": "3e04f0830abb0338542027d7bf2d2634c34596e7",
+  "api_head": "3e04f0830abb0338542027d7bf2d2634c34596e7",
+  "local_refs": [
+    "3e04f0830abb0338542027d7bf2d2634c34596e7",
+    "3e04f0830abb0338542027d7bf2d2634c34596e7"
+  ],
+  "hosted_runs": 0,
+  "observed_utc": "2026-11-17T15:18:27.456175+00:00",
+  "estimated_non_thin_pack_bytes": 1499665864,
+  "limits": "Dated publication/read-back and default canonical proof only. Estimate is not wire size. Optional expanded matrices, source discovery/registration and full native/physical/input-origin admission remain separately open."
+}

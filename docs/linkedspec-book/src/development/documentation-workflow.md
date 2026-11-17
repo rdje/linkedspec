@@ -789,6 +789,10 @@ and normal workflow, then publish the checkpoint while discovery/registration
 and native-admission work remain open. Those owners are not closed by the push;
 resume PNT afterward. Check fresh remote identity before transfer.
 
+For example, checkpoint `3e04f083` published after the default canonical gate and
+normal hooks using its exact receipt, at a local estimate of 1.49967 GB. Fresh
+Git and API reads agreed on `main`; the unfinished admission owners stayed open.
+
 The estimate concerns a local serialized artifact; remote negotiation and wire
 bytes can differ. Source/config/ref/object metadata and independent validation are
 retained, while full native/physical/cache/toolchain custody remains separately

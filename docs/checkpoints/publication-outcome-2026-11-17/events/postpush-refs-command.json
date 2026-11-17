@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "git",
+    "rev-parse",
+    "HEAD",
+    "refs/remotes/origin/main"
+  ],
+  "cwd": ".",
+  "environment_overrides": {
+    "GIT_TERMINAL_PROMPT": "0",
+    "CARGO_BUILD_JOBS": "1",
+    "RUST_TEST_THREADS": "1"
+  },
+  "started_utc": "2026-11-17T15:18:26.695315+00:00"
+}

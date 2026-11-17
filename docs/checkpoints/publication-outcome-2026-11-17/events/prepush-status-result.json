@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "git",
+    "status",
+    "--porcelain=v1"
+  ],
+  "cwd": ".",
+  "environment_overrides": {
+    "GIT_TERMINAL_PROMPT": "0",
+    "CARGO_BUILD_JOBS": "1",
+    "RUST_TEST_THREADS": "1"
+  },
+  "started_utc": "2026-11-17T15:03:39.553580+00:00",
+  "exit": 0,
+  "ended_utc": "2026-11-17T15:03:39.769117+00:00"
+}

@@ -1465,7 +1465,7 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4`
   Status: `pending`
-  Children: `TYPE-REFERENCE-BOOK.1.2.23.4.1`, `TYPE-REFERENCE-BOOK.1.2.23.4.2`, `TYPE-REFERENCE-BOOK.1.2.23.4.3`, `TYPE-REFERENCE-BOOK.1.2.23.4.4`, `TYPE-REFERENCE-BOOK.1.2.23.4.5`, `TYPE-REFERENCE-BOOK.1.2.23.4.6`, `TYPE-REFERENCE-BOOK.1.2.23.4.7`, `TYPE-REFERENCE-BOOK.1.2.23.4.8`, `TYPE-REFERENCE-BOOK.1.2.23.4.9`, `TYPE-REFERENCE-BOOK.1.2.23.4.10`, `TYPE-REFERENCE-BOOK.1.2.23.4.11`, `TYPE-REFERENCE-BOOK.1.2.23.4.12`, `TYPE-REFERENCE-BOOK.1.2.23.4.13`, `TYPE-REFERENCE-BOOK.1.2.23.4.14`, `TYPE-REFERENCE-BOOK.1.2.23.4.15`, `TYPE-REFERENCE-BOOK.1.2.23.4.16`, `TYPE-REFERENCE-BOOK.1.2.23.4.17`, `TYPE-REFERENCE-BOOK.1.2.23.4.18`, `TYPE-REFERENCE-BOOK.1.2.23.4.19`, `TYPE-REFERENCE-BOOK.1.2.23.4.20`, `TYPE-REFERENCE-BOOK.1.2.23.4.21`, `TYPE-REFERENCE-BOOK.1.2.23.4.22`, `TYPE-REFERENCE-BOOK.1.2.23.4.23`, `TYPE-REFERENCE-BOOK.1.2.23.4.24`, `TYPE-REFERENCE-BOOK.1.2.23.4.25`, `TYPE-REFERENCE-BOOK.1.2.23.4.26`, `TYPE-REFERENCE-BOOK.1.2.23.4.27`, `TYPE-REFERENCE-BOOK.1.2.23.4.28`, `TYPE-REFERENCE-BOOK.1.2.23.4.29`, `TYPE-REFERENCE-BOOK.1.2.23.4.30`, `TYPE-REFERENCE-BOOK.1.2.23.4.31`, `TYPE-REFERENCE-BOOK.1.2.23.4.32`, `TYPE-REFERENCE-BOOK.1.2.23.4.33`, `TYPE-REFERENCE-BOOK.1.2.23.4.34`, `TYPE-REFERENCE-BOOK.1.2.23.4.35`, `TYPE-REFERENCE-BOOK.1.2.23.4.36`; remaining admission leaves split at activation.
+  Children: `TYPE-REFERENCE-BOOK.1.2.23.4.1`, `TYPE-REFERENCE-BOOK.1.2.23.4.2`, `TYPE-REFERENCE-BOOK.1.2.23.4.3`, `TYPE-REFERENCE-BOOK.1.2.23.4.4`, `TYPE-REFERENCE-BOOK.1.2.23.4.5`, `TYPE-REFERENCE-BOOK.1.2.23.4.6`, `TYPE-REFERENCE-BOOK.1.2.23.4.7`, `TYPE-REFERENCE-BOOK.1.2.23.4.8`, `TYPE-REFERENCE-BOOK.1.2.23.4.9`, `TYPE-REFERENCE-BOOK.1.2.23.4.10`, `TYPE-REFERENCE-BOOK.1.2.23.4.11`, `TYPE-REFERENCE-BOOK.1.2.23.4.12`, `TYPE-REFERENCE-BOOK.1.2.23.4.13`, `TYPE-REFERENCE-BOOK.1.2.23.4.14`, `TYPE-REFERENCE-BOOK.1.2.23.4.15`, `TYPE-REFERENCE-BOOK.1.2.23.4.16`, `TYPE-REFERENCE-BOOK.1.2.23.4.17`, `TYPE-REFERENCE-BOOK.1.2.23.4.18`, `TYPE-REFERENCE-BOOK.1.2.23.4.19`, `TYPE-REFERENCE-BOOK.1.2.23.4.20`, `TYPE-REFERENCE-BOOK.1.2.23.4.21`, `TYPE-REFERENCE-BOOK.1.2.23.4.22`, `TYPE-REFERENCE-BOOK.1.2.23.4.23`, `TYPE-REFERENCE-BOOK.1.2.23.4.24`, `TYPE-REFERENCE-BOOK.1.2.23.4.25`, `TYPE-REFERENCE-BOOK.1.2.23.4.26`, `TYPE-REFERENCE-BOOK.1.2.23.4.27`, `TYPE-REFERENCE-BOOK.1.2.23.4.28`, `TYPE-REFERENCE-BOOK.1.2.23.4.29`, `TYPE-REFERENCE-BOOK.1.2.23.4.30`, `TYPE-REFERENCE-BOOK.1.2.23.4.31`, `TYPE-REFERENCE-BOOK.1.2.23.4.32`, `TYPE-REFERENCE-BOOK.1.2.23.4.33`, `TYPE-REFERENCE-BOOK.1.2.23.4.34`, `TYPE-REFERENCE-BOOK.1.2.23.4.35`, `TYPE-REFERENCE-BOOK.1.2.23.4.36`, `TYPE-REFERENCE-BOOK.1.2.23.4.37`, `TYPE-REFERENCE-BOOK.1.2.23.4.38`; remaining admission leaves split at activation.
   Count/length prerequisite: Bounded result rollout23.3.3 must land before complete fluent admission; the frozen contract is23.2.2 and bounded implementations23.3.3.1-.5 are targeted-checked; complete context/portable admission remains here.
   Known admission prerequisite: Rust scalar/default and bounded copy-arity implementations are targeted-checked; broad61.3/62.3/.62.4/copy23.3.2.5 remain open. Selected/count result implementations do not establish complete scalar families. Lua declared5.4 runtime/header proof remains LUA-STARTUP-READING.2.2.
   Goal: Independently admit complete fluent families and inter-type chains for the selected scope.
@@ -2177,10 +2177,10 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Outcome: Parent contract and full inherited cohort preserved; nonadjacent1, helper/caller2, library/process/non-open3 and reconciliation4 are ordered. No source classification, runtime or admission promoted. Evidence: docs/checkpoints/perl-helper-path-plan-2026-11-17/.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.1`
-  Status: `blocked`
+  Status: `pending`
   Goal: Qualify nonadjacent fixed literal variable declarations at open operands.
   Acceptance: Full159 sources; exact declaration/use/scope/conditions and intervening-write exclusions, retained target bodies and independent source controls. Preserve adjacent1 and unresolved sites; no evaluated values or reached IO.
-  Blocker: Director prioritizes the clean checkpoint after slice37/full CI. Resume this source leaf after publication, first checking task-text capacity. No implementation started.
+  Schedule: Resume after headroom38; checkpoint publication no longer blocks.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2`
   Status: `pending`
@@ -3408,7 +3408,7 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
 
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.30`
-  Status: `active` / director priority publication-size guard; bounded monitor30.1 focused-complete, publication30.2 pending
+  Status: `active` / checkpoint30.2 published; ongoing monitor and independent pack gaps remain
   Goal: Keep every outgoing push comfortably below GitHub's2GiB single-push limit; publish around1,500,000,000 estimated bytes even before PNT/batch cadence completes.
   Authority: Director2026-11-12 overrides earlier push-only-at-batch-end/PNT-boundary wording; full CI before every push remains mandatory. Official limit: https://docs.github.com/en/get-started/using-git/troubleshooting-the-2-gb-push-limit.
   Dependencies: Current feature must be handoff-ready before pivot; implemented-normal canonical discovery23.4.1 and existing before-push prerequisites must be satisfied for the exact early publication candidate.
@@ -3446,7 +3446,7 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Final qualified checks: Actual rendered CI link/workflow target/command/budgets0 with HTML inputs retained before inspection; CI2048/workflow1013 and both existing budget contracts pass. Knowledge1750/12476 keys; scope1952/17 pages; final mdBook0/known18.2 index warning; memory0/history0/16 recent rows/whitespace0. Unchanged production-parser probe and source/log/mode landing recovery0-three controls confirm both corrections. Normal retry still governs landing; no checker/registry/measurement or SDK change.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.30.2`
-  Status: `active`
+  Status: `completed`
   Goal: Publish the exact clean checkpoint around the director approximate1.5GB target after current37/full canonical CI and normal workflow; keep original source-admission owners open.
   Dependencies: Monitor30.1; completed current37; sufficient shared-host RAM; fully staged exact candidate/canonical receipt/normal commit/clean tree. Director2026-11-17 authorizes this checkpoint before discovery23.4.1/registration closeout; those full-admission owners remain open.
   Acceptance: Recheck fresh remote identity and outgoing serialized size before data transfer, preserve required producer-reuse policy, run full canonical CI for exact staged/committed candidate, push only root main through normal hooks without force/tags/submodule recursion, and observe remote success/local equality/post-push CI status under hosted-disabled policy. Record receipts/ref identities/size uncertainty and resume PNT. Never approach GitHub2GiB or use retired one-off publishers/history rewrites. No duplicated canonical run when an exact receipt is reusable.
@@ -3461,12 +3461,18 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Focused checks: Book/scope/memory/history/diff and full canonical gate.
   Canonical trigger: Authorized clean checkpoint push.
   Claim verification: none: Preparation publishes no new metric; the canonical receipt gates landing and push/outcome1 owns measured results.
-  Outcome: Preparation only; exact canonical receipt is required before landing. Push/outcome1 remains pending.
+  Outcome: Exact CI/normal hooks landed3e04f083; publication outcome is1.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.30.2.1`
-  Status: `pending`
+  Status: `completed`
   Goal: Push the prepared checkpoint and record actual refs/receipt.
   Acceptance: Normal root push and remote read-back; scoped three-leg evidence, no wire-size inference or admission promotion; resume PNT.
+  Verification tier: `focused`
+  Focused checks: Historical event recovery/six controls, selected parent routes, book/index/scope/memory/history/diff and normal hooks.
+  Canonical trigger: Next actual push; this outcome record does not inherit the published receipt.
+  Claim verification: `docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.30.2.1.json`
+  Tracking defect: Parent4 Children omitted existing37. Repair37/new38 once; public query and source-preservation proof in REVIEW.
+  Outcome: Published3e04f083 with canonical0/normal hooks and matching fresh Git/API/local refs; admission stays open. Evidence: docs/checkpoints/publication-outcome-2026-11-17/REVIEW.md.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.31`
   Status: `completed` / dated focused maintenance; full native custody separate
@@ -3519,3 +3525,8 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   - [x] **LOCKSTEP** — Book/Knowledge/roadmaps/task/index/live/pointer/scope/history align; normal hooks govern clean landing before resource4.14/current discovery/publication.
   Outcome: docs/checkpoints/task-headroom-rooting-2026-11-12/REVIEW.md; default review.py/review_refusal.py and public epoch queries. Current identity is pre-staging only. Earlier docs/checkpoints/task-headroom-terse-2026-11-12 stays immutable with no migration credit. Actual before-use producer/report/document images and publication recovery retained.
   Claim boundary: Finite named task/byte-preservation controls; separate operational telemetry record discloses actual9f pack1,352,197,517/106 and current-falsification30/native4.2 gaps.211 accepted records/207 historical intersections/zero live/eight injected REDs precede rooting/book edits after task activation. Original hashes/revisions remain. Full source/context/admission23.4/historical4.24/raw-error4.28/launcher/SESSION7/literal/excluded/declared5.4/formatter remain owned. Fresh size after commit; canonical publication preempts cadence near1.4-1.5GB.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.38`
+  Status: `pending`
+  Goal: Renew task collection headroom before original source work.
+  Acceptance: One existing lossless narrative data epoch; preserve all IDs/contracts/open bodies and source recovery. No cap/tool change; commit before source continuation.

@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-17 — publish the approximate-budget checkpoint
+
+TYPE-REFERENCE-BOOK.1.2.23.4.30.2.1: Published checkpoint3e04f083 after the exact default canonical gate and normal hooks. Fresh Git/API/local refs agree; hosted runs0 matches disabled CI. The local outgoing estimate was1499665864 bytes, not wire size. Historical event recovery and six controls pass; source discovery/registration/native admission and monitor gaps remain open. The parent manual list omitted37; this handoff repairs37/new38 using bounded public-query proof. This later focused record needs fresh canonical proof at its own next push. Evidence: `docs/checkpoints/publication-outcome-2026-11-17/REVIEW.md`.
+
 ## 2026-11-17 — prepare the director-authorized canonical checkpoint
 
 TYPE-REFERENCE-BOOK.1.2.23.4.30.2.0: Prepare the exact staged checkpoint and align the public budget paragraph with the received director clarification. Full canonical CI and normal hooks remain mandatory; original discovery/registration/native-admission owners stay open. No push or new test/coverage/wire metric is claimed by preparation. Exact staged-candidate receipt and normal hooks gate this canonical leaf. Actual publication observations belong to push/outcome1. Evidence: `docs/checkpoints/publication-checkpoint-2026-11-17/REVIEW.md`.
