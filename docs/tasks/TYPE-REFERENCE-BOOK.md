@@ -20,7 +20,7 @@ Bounded selected/copy/count/length/aggregate/joined/default/index/has_key/emptin
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `TYPE-REFERENCE-BOOK.1.2.23.4.45.3` | `pending` | Verify remaining generated-output families; preserve authored inputs and regenerate locally. |
+| 1 | `TYPE-REFERENCE-BOOK.1.2.23.4.45.2.1` | `pending` | Monitor disposal45.2.0 complete; quarantine and regenerate the Rust target before disposal, then repair the known fixture leak. |
 | 2 | `TYPE-REFERENCE-BOOK.1.2.23.1.42` | `completed` | Own84/66 contract passes/18 terminal-supported concat composition failures;84 module-dump pairs/first readonly14/current126; frozen bounded80, no production change. |
 | 3 | `TYPE-REFERENCE-BOOK.1.2.23.4.28` | `completed` | Selected route-specific raw fields/normal128 per host/legacyRED1/rawGREEN0; historical scope qualified, full admission separate. |
 | 4 | `TYPE-REFERENCE-BOOK.1.2.23.4.18` | `active` | Bounded18.1 canonical/lookup18.3 are committed; broader routing/pressure18.2 follows feature coverage. |
@@ -57,7 +57,7 @@ These are evidence questions owned by `.1`, not blockers requiring a director de
 
 ## Blockers
 
-No director input required. Implemented17 backends/14/16/19/21 lead to inventory1 and fluent gaps23. Latest feature-first steering defers policy20, hygiene24 and exhaustive17.7 until feature coverage. No dirty pivot.
+No director input required. The November18 renewed safe-cleanup directive supersedes the older hygiene24 scheduling deferral: physical cleanup45.2.0/.1 precedes that P1 fixture repair, bounded monitor retention and tracked-output audit45.3. Policy20/exhaustive17.7 and remaining feature/admission owners stay separate. No dirty pivot.
 
 ## Historical narrative
 

@@ -3777,11 +3777,13 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Outcome:1410 names/inodes/6585719947 logical/6588628992 allocated metadata bytes;25720 retained entries. Rust6 PASS; eight retained outside-link losses qualified, selected original-exact, post-Rust retained identity exact, roots restored/no quarantine. Recreated cache retained. Evidence: docs/checkpoints/compiler-cache-cleanup45-2026-11-18/REVIEW.md.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.1`
-  Status: `active`
+  Status: `superseded`
   Goal: Qualify safe recovery of the large older outgoing-pack estimates before disposal or lossless storage consolidation.
   Acceptance: Preserve every original pack byte identity and metadata/repair owner, prove independent complete recovery before deleting any original, keep current monitoring usable and inspect live/proof bindings. Do not treat ignored status or published ancestry as sufficient authority.
   Intake: Readonly preview finds about55 million allocated KiB of monitor data. Broader original actual-pack/native custody owners30/4.2 remain; a bounded recovery plan precedes mutation.
   Children: `.0` bounded non-destructive prototype; `.1` full named-cohort recoverable copy after successful qualification. Originals remain until canonical admission/disposal45.2; no native/pack-correctness admission transfer.
+
+  Disposition (2026-11-18): Director policy0140 supersedes this payload-retention plan. Verified raw diagnostic outputs retired by45.2.0; bounded prospective retention belongs to45.2.2. Earlier completed prototype/seed results remain dated observations, with no whole-cohort recovery or cold historical replay promise. Native30/4.2 remain open.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.1.0`
   Status: `completed`
@@ -3797,11 +3799,13 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Outcome: Two dated monitor packs independently restore175920419 original bytes; qualified2841 ranges/121 recipes/47583349 payload bytes, excluding supporting evidence and existing Git dictionaries. Eight semantic controls, actual-original ordering RED and native private-cap ordering pass. Original conservative epoch/refusal retained; originals untouched. Full cohort45.1.1 and canonical disposal45.2 remain open. Evidence: docs/checkpoints/monitor-pack-recovery45-2026-11-18/REVIEW.md.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1`
-  Status: `active`
+  Status: `superseded`
   Goal: Construct and independently verify an exact recoverable copy for the frozen older-monitor cohort.
   Acceptance: Retain all original bytes and metadata plus every owned input; complete inverse checks and effective corruptions precede admission. Keep originals and current monitoring available; scope native30/4.2/physical limits honestly. Split before unsafe growth or budget pressure.
 
   Children: `.0` seed; `.1` remaining cohort; originals to45.2.
+
+  Disposition (2026-11-18): Director policy0140 supersedes this payload-retention plan. Verified raw diagnostic outputs retired by45.2.0; bounded prospective retention belongs to45.2.2. Earlier completed prototype/seed results remain dated observations, with no whole-cohort recovery or cold historical replay promise. Native30/4.2 remain open.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.0`
   Status: `completed`
@@ -3815,11 +3819,13 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Outcome: Seed verified; remaining cohort open.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1`
-  Status: `active`
+  Status: `superseded`
   Goal: Recover remaining cohort.
   Acceptance: Preserve originals to45.2; details: docs/checkpoints/monitor-cohort-seed45-2026-11-18/task-record-before.md.
 
   Children: `.0` bounded current-monitor exact recovery; `.1` canonical prospective-retention admission; `.2` remaining frozen sources. The seed FOLLOWUP.md governs new-monitor retention before extended cohort execution.
+
+  Disposition (2026-11-18): Director policy0140 supersedes this payload-retention plan. Verified raw diagnostic outputs retired by45.2.0; bounded prospective retention belongs to45.2.2. Earlier completed prototype/seed results remain dated observations, with no whole-cohort recovery or cold historical replay promise. Native30/4.2 remain open.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.0`
   Status: `completed`
@@ -3863,16 +3869,53 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Source-reference boundary: The policy commit introduces exact claim/CI capture references to809ce9e. A later unpublished rewrite must explicitly inventory/rebind these in addition to epoch/MEM pointers and preserve each preimage. The current one-time repair refuses unsupported claim/CI references; extend and verify that migration before reuse. Do not rely on dangling local objects that a fresh clone cannot recover.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.1`
-  Status: `pending`
+  Status: `superseded`
   Goal: Admit prospective compact monitor retention and its safe raw-disposition profile.
   Acceptance: Complete supported producer/recovery, strict local path/link/binding/liveness controls, actual quarantine/use/disposition and interrupted recovery proof; exact canonical admission before promotion. Preserve historical producers and native30/4.2 ownership.
 
+  Disposition (2026-11-18): Director policy0140 supersedes this payload-retention plan. Verified raw diagnostic outputs retired by45.2.0; bounded prospective retention belongs to45.2.2. Earlier completed prototype/seed results remain dated observations, with no whole-cohort recovery or cold historical replay promise. Native30/4.2 remain open.
+
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.2`
-  Status: `pending`
+  Status: `superseded`
   Goal: Integrate remaining frozen sources in measured budget-bounded data slices.
   Acceptance: Exact complete coverage and effective independent inverse/controls before original disposition; reuse only activation-reachable inputs, including already qualified cases. Preserve raw sources until applicable canonical admission.
 
+  Disposition (2026-11-18): Director policy0140 supersedes this payload-retention plan. Verified raw diagnostic outputs retired by45.2.0; bounded prospective retention belongs to45.2.2. Earlier completed prototype/seed results remain dated observations, with no whole-cohort recovery or cold historical replay promise. Native30/4.2 remain open.
+
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.2`
-  Status: `pending`
+  Status: `active`
   Goal: Reconcile safe cleanup, remaining retained storage and the conditional-path frontier.
   Acceptance: Latest-only cleanup record, actual selected/removal/remaining evidence and honest limits; retain lifecycle24/native4.2 ownership for source/proof views and every repository boundary. Resume conditional root paths2 from a clean commit.
+  Children: `.0` inactive monitor packs; `.1` regenerable Rust target; `.2` bounded prospective diagnostic retention. The renewed November18 cleanup request precedes further feature work; REPO-HYGIENE.24 owns the existing fixture leak after the physical cleanup slices.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.2.0`
+  Status: `done`
+  Priority: P1; director renews safe cleanup at a reported331GB workspace.
+  Goal: Retire verified inactive older monitor packs without losing authored inputs or current diagnostics.
+  Activation: Clean4c6b84506bbc37ad47b58dc6dff0d8fef8899649; full canonical CI, all11 normal hooks, post-pointer, promoted receipt and brief0 pass. The prior generated-artifact policy supersedes bulk proof archival.
+  Scope: Only main outgoing-estimate.pack files older than20261118T092858.330138Z, the dated52-source cohort. Preserve current/later estimates, the separate native proof pack, adjacent receipts, authored recipes, package stores and other repositories. Rust target disposal belongs to the next leaf.
+  Acceptance: Verify producer receipts, stream hashes, confined regular-file identity and current liveness before exact unlink; retain any ambiguous or busy input. Regenerate a current diagnostic estimate from retained sources. Record concise outcomes and unavailable historical replay, never another payload archive. Align the older recovery tasks/cards with retirement and schedule the known fixture leak before feature work.
+  Verification tier: `focused`
+  Focused checks: Real generated PACK/receipt validation and corruption, symbolic-path and held-file refusal controls; exact selected absence/retained-pack identity; current public measure.py regeneration; deduplicated metadata accounting; task/index, book, Knowledge, memory, histories, whitespace and normal doctrine hooks.
+  Canonical trigger: Final clean publication; any shared generator, lifecycle, hook, CI or policy change requires its own canonical leaf. This slice disposes local generated files and changes no shared workflow.
+  Claim verification: `docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.45.2.0.json`
+  Accounting finding: Cargo's dry-run reports822736 names/207.2GiB. Independent GNU du reports42526095984 apparent unique bytes versus222484956197 counting hard links repeatedly, with42762395648 allocated unique bytes. This is filename alias accounting, not207GiB of physical reclamation. Exact commands/results remain ignored locally; the Rust leaf will measure its own disposition.
+  Next: Rust target45.2.1, then P1 fixture lifecycle REPO-HYGIENE.24, prospective retention45.2.2 and remaining tracked-output audit45.3. No feature pivot while this slice is dirty.
+
+  Outcome: All52 streams matched producer SHA256/size and PACK headers; final inode/receipt/lsof checks passed before unlink. Removed55471996809 logical/55472107520 allocated metadata bytes; eight excluded packs unchanged and no busy selections. Current measure.py regenerated146735949 bytes/18 ahead at4c6b845 versus cached3e04. Real held-file, wrong-hash/header, link/boundary and replacement controls pass; tiny fixture descriptor-unlink/fsync passes. Historical raw replay intentionally unavailable; no physical/APFS or native admission. REVIEW.md and claim record retain concise observations, with plans/journal/logs ignored locally.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.2.1`
+  Status: `pending`
+  Priority: P1; after monitor disposal45.2.0.
+  Goal: Reclaim inactive Rust build output after proving regeneration with retained source/package inputs.
+  Acceptance: Preview through public Cargo clean; reject repository-boundary or live-output ambiguity; quarantine the old target on the repository volume, pass the existing six rule_call_result_selection tests from a new target, then clean the old target through the public Cargo interface. Restore the old target if regeneration fails. Preserve dependency preparation/package stores and disclose smoke/physical-space limits.
+  Planned tier: `focused`; canonical if shared build/storage behavior changes.
+  Claim verification: none: Pending scope only; declare actual source-bound measurements before implementation.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.2.2`
+  Status: `pending`
+  Priority: P1; after physical cleanup and REPO-HYGIENE.24.
+  Goal: Bound new monitor diagnostic retention so repeated measurements do not accumulate another raw-pack cohort.
+  Acceptance: Preserve the current measurement and necessary active consumers, clean only verified inactive generated outputs, retain concise outcomes/recipes, and use ignored same-volume storage. Supersede obsolete tracked-payload retention assumptions without changing native-pack admission30 or provenance4.2.
+  Planned tier: `canonical`; shared producer/storage lifecycle movement.
+  Claim verification: none: Pending scope only; declare actual producer/liveness/control measurements before implementation.

@@ -6,11 +6,12 @@ answers:
   - "where is the two-pack recovery prototype verified"
   - "why did the first monitor recipe abandon useful matches"
 date: 2026-11-18
-status: two-case focused recovery verified; full cohort and disposal remain open
+status: historical focused observation; raw diagnostic originals retired by45.2.0
 tags: [cleanup, recovery, git, provenance]
 evidence: "TYPE-REFERENCE-BOOK.1.2.23.4.45.1.0; docs/checkpoints/monitor-pack-recovery45-2026-11-18/REVIEW.md"
-reverify: "bash tools/run_python_project_data.sh docs/checkpoints/monitor-pack-recovery45-2026-11-18/review.py"
 ---
+
+The following paragraphs describe the earlier observation, before retirement.
 
 An ordered literal/COPY byte recipe preserves two original dated monitor packs
 without reproducing an old compressor. Public Git segmentation hints are optional;
@@ -41,3 +42,14 @@ Generated payloads/archives are now ignored local data; their historical replay
 is not promised by a fresh checkout. Authored recipes and concise observations
 remain. The extra current-case payload commit was canceled. Further cleanup
 must verify outputs before untracking; task45.3 owns remaining candidates.
+
+## Subsequent verified retirement
+
+Leaf45.2.0 rehashed all52 main diagnostic PACKs against their actual producer
+receipts and retired those files after identity/open-file checks; eight excluded
+packs are unchanged. The old recovery plan is superseded, not completed. The
+authored recipes remain, but original-byte historical replay is unavailable.
+Current estimates regenerate through
+`bash tools/run_python_project_data.sh docs/checkpoints/publication-size-monitor-2026-11-12/measure.py`.
+This command measures the current committed/cached-ref range, not the old bytes.
+See docs/checkpoints/local-monitor-cleanup45-2026-11-18/REVIEW.md.

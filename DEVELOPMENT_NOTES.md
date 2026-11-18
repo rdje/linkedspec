@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-18 — retire verified inactive diagnostic packs
+
+TYPE-REFERENCE-BOOK.1.2.23.4.45.2.0: Removed52 verified generated PACKs after producer stream hashes and final identity/lsof checks:55471996809 logical/55472107520 allocated metadata bytes; eight excluded packs unchanged. Current monitor regenerated146735949 bytes/18 ahead at4c6. Real corruption/link/boundary/held-file/replacement/unlink controls pass. Earlier cohort archive plans superseded by policy0140; authored recipes retained, historical raw replay unavailable. Cargo207.2GiB dry-run counts hardlinked names; unique target allocated42.76GB, not207GiB recoverable. Rust45.2.1 then P1 fixture leak REPO-HYGIENE.24 precede retention/audit. No physical/APFS or native admission. Evidence: docs/checkpoints/local-monitor-cleanup45-2026-11-18/REVIEW.md.
+
 ## 2026-11-18 — keep generated artifacts out of Git
 
 TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.0: Adopted GENERATED_ARTIFACT_POLICY.md and global instructions for Codex, Claude Code and Gemini CLI. Registered an index-based guard with actual forced-add RED/authored-source GREEN; removed automatic Knowledge Map staging and regenerate it locally. Removed verified monitor archives/payloads, ten CPython cache files and canceled current-case generated additions from tracking, retaining authored sources and all local files. Replayed only17 unpublished commits, rebinding epoch pointers to identical source blobs; cached origin/main unchanged. Same monitor recipe:1100581449 ->146541681 bytes before the corrective commit. Unclassified checkpoint candidates remain owned45.3; no published-history rewrite or physical-space claim. Canonical CI is required for landing.

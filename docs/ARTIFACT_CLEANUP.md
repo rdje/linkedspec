@@ -1,4 +1,4 @@
 # Latest artifact cleanup
 
-- Date: 2026-11-18T07:24:02.831059+00:00
-- Summary: TYPE-REFERENCE-BOOK.1.2.23.4.45.0: Removed1410 closed/unbound compiler-cache inodes:6585719947 logical/6588628992 allocated metadata bytes;25720 other entries retained. Rust6 passes with both old caches unavailable. Eight outside-link losses independently qualified; selected inodes original-exact, retained post-Rust stat identities exact. Twelve private/ten transition/five recovery controls pass; roots restored/no quarantine. Recreated cache retained; no physical/APFS net-space or full native claim. Evidence: docs/checkpoints/compiler-cache-cleanup45-2026-11-18/REVIEW.md. Older monitor packs/source/proof views remain retained;45.1 is next.
+- Date: 2026-11-18T18:52:24Z
+- Summary: TYPE-REFERENCE-BOOK.1.2.23.4.45.2.0 removed52 verified inactive monitor PACKs:55471996809 logical/55472107520 allocated metadata bytes; eight excluded packs unchanged. Current estimate regenerated; hash/link/liveness/replacement/unlink controls pass. No physical/APFS net-space or historical raw replay claim. Recipe/outcome: docs/checkpoints/local-monitor-cleanup45-2026-11-18/REVIEW.md. Rust45.2.1 and fixture leak REPO-HYGIENE.24 follow.

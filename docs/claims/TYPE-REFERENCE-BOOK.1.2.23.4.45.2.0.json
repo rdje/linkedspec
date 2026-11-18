@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.45.2.0",
+  "claims": [
+    {
+      "name": "verified-diagnostic-pack-retirement",
+      "statement": "Retired52 verified generated PACK files:55471996809 logical/55472107520 allocated metadata bytes; eight excluded packs unchanged, no busy selection. Root du dated totals361113448448 before/305641373696 after.",
+      "scope": "Primary checkout named older diagnostic namespace only. Metadata outcomes, not physical/APFS net-space/native correctness or old-byte recovery.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/local-monitor-cleanup45-2026-11-18/cleanup.py --review",
+        "granularity": "Every selected stream/producer identity before disposal; journal-backed absence afterward; exact eight retained stat identities. Root deduplicated GNU du -x -s -B1 observations separately retained locally.",
+        "result": "52 removed; eight excluded unchanged; zero busy. Source-sealed plan and flushed intent/removal records agree."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "A plausible receipt, replaced inode, linked/boundary path or open file could authorize unintended deletion.",
+        "oracle": "Real PACK receipt/header and descriptor identity checks; actual host held-file observation and tiny-fixture unlink.",
+        "red_control": "Wrong hash/coherent invalid header, hardlink, symlink, nested Git marker and replacement inode reject. Real held file RED, closed GREEN; replacement survives; qualified fixture actually unlinks/fsyncs."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.45.3",
+        "reason": "Authored producer and current recipes are tracked; dated plan/journal/receipts/logs are ignored local output and selected raw bytes were deliberately retired. Exact historical replay is unavailable. No bulk evidence archive is created;45.3 owns remaining consumer/input classification."
+      }
+    },
+    {
+      "name": "current-monitor-regeneration",
+      "statement": "At4c6b845 versus cached3e04,18 ahead, current public monitor generated146735949 non-thin bytes.",
+      "scope": "Dated committed cached-ref range only; uncommitted disposal excluded. Not a wire-size promise, historical raw replay or native admission.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/publication-size-monitor-2026-11-12/measure.py",
+        "granularity": "Actual Git producer exit/footer/stream identity; exact committed range.",
+        "result": "Exit0; SHA2564038de1945ef0ca42415c7e023cbda8fa9996c8d8c415ce296de298d42fe9e02,7272 packed objects; new pack excluded from disposal."
+      },
+      "falsify": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.30",
+        "reason": "Producer footer/empty-range controls pass, but independent native actual-pack admission remains30. No diagnostic-to-native admission transfer."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.45.3",
+        "reason": "Authored producer and current recipes are tracked; dated plan/journal/receipts/logs are ignored local output and selected raw bytes were deliberately retired. Exact historical replay is unavailable. No bulk evidence archive is created;45.3 owns remaining consumer/input classification."
+      }
+    },
+    {
+      "name": "rust-hardlink-accounting",
+      "statement": "Cargo dry-run822736 names/207.2GiB; GNU du rust/target unique allocated42762395648, unique apparent42526095984 and repeated-link apparent222484956197 bytes.",
+      "scope": "Dated before-disposal namespace accounting only. No207GiB physical-recovery claim.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_cargo_local.sh clean --manifest-path rust/Cargo.toml --target-dir rust/target --locked --offline --dry-run; du -x -s -B1 rust/target; du -x -s -B1 --apparent-size rust/target; du -x -s -B1 --apparent-size --count-links rust/target",
+        "granularity": "Cargo name-based summary versus independently deduplicated/repeated-link directory totals.",
+        "result": "Public dry-run and all three du modes exit0; repeated-link apparent total agrees with rounded207.2GiB. No Rust file deleted."
+      },
+      "falsify": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.45.2.1",
+        "reason": "Independent count-links comparison distinguishes alias accounting; no historical RED mutation of the real target performed. Rust regeneration/disposition receives separate guarded proof in45.2.1."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.45.3",
+        "reason": "Authored producer and current recipes are tracked; dated plan/journal/receipts/logs are ignored local output and selected raw bytes were deliberately retired. Exact historical replay is unavailable. No bulk evidence archive is created;45.3 owns remaining consumer/input classification."
+      }
+    }
+  ]
+}

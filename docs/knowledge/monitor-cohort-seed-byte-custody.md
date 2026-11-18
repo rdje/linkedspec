@@ -7,11 +7,12 @@ answers:
   - "can native Git dictionary stdout be retained without another body copy"
   - "where is the largest monitor pack exact inverse verified"
 date: 2026-11-18
-status: one selected source focused recovery; remaining cohort and disposal pending
+status: historical focused observation; raw diagnostic originals retired by45.2.0
 tags: [cleanup, recovery, git, storage, provenance]
 evidence: "TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.0; docs/checkpoints/monitor-cohort-seed45-2026-11-18/REVIEW.md"
-reverify: "bash tools/run_python_project_data.sh docs/checkpoints/monitor-cohort-seed45-2026-11-18/review.py"
 ---
+
+The following paragraphs describe the earlier observation, before retirement.
 
 The dated freezer hashes52 older main estimates against their receipts, totaling
 55471996809 bytes. The latest092858 estimate and separate no-sparse pack remain
@@ -62,3 +63,14 @@ Generated payloads/archives are now ignored local data; their historical replay
 is not promised by a fresh checkout. Authored recipes and concise observations
 remain. The extra current-case payload commit was canceled. Further cleanup
 must verify outputs before untracking; task45.3 owns remaining candidates.
+
+## Subsequent verified retirement
+
+Leaf45.2.0 rehashed all52 main diagnostic PACKs against their actual producer
+receipts and retired those files after identity/open-file checks; eight excluded
+packs are unchanged. The old recovery plan is superseded, not completed. The
+authored recipes remain, but original-byte historical replay is unavailable.
+Current estimates regenerate through
+`bash tools/run_python_project_data.sh docs/checkpoints/publication-size-monitor-2026-11-12/measure.py`.
+This command measures the current committed/cached-ref range, not the old bytes.
+See docs/checkpoints/local-monitor-cleanup45-2026-11-18/REVIEW.md.

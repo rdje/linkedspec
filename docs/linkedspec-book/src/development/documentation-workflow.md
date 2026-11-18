@@ -1286,11 +1286,13 @@ remain separate. New CI stages must preserve the earlier inverses and controls.
 
 An explicitly requested November18 cleanup removes only inactive, unbound, fully closed compiler-cache groups from the two current incremental directories. Opaque compiler headers, payload hashes, all-mode claim bindings and successful alias-aware process inspection qualify the selection. Both old caches are quarantined before one offline Rust target passes all six tests. The actual disposal removes 1,410 inodes totaling 6,588,628,992 allocated metadata bytes and retains 25,720 other entries; those totals do not establish physical/APFS free-space causality. Original disposable bytes are not archived. A cache recreated during verification remains retained separately.
 
-A passing rebuild can remove outside hardlinks of a retained cache inode. In this cleanup, eight files keep their mode, device, inode, size, modification time and allocated blocks while link count decreases and ctime changes. A same-volume hardlink control distinguishes that transition from payload or selected-inode movement. The post-Rust retained metadata epoch is sealed before disposal, independently reconciled afterward, and both original roots are restored with no quarantine residue. Older monitor packs and larger source/proof views stay retained until their own recovery obligations are resolved.
+A passing rebuild can remove outside hardlinks of a retained cache inode. In this cleanup, eight files keep their mode, device, inode, size, modification time and allocated blocks while link count decreases and ctime changes. A same-volume hardlink control distinguishes that transition from payload or selected-inode movement. The post-Rust retained metadata epoch is sealed before disposal, independently reconciled afterward, and both original roots are restored with no quarantine residue. This describes the earlier compiler-cache slice; the subsequent monitor disposition is recorded below. Larger source/proof views remain separately owned.
 
-### Exact recovery before monitor-pack disposal
+### Historical monitor recovery experiments
 
-Older monitor estimates retain actual encoded bytes. A bounded November18
+The following experiments predate policy0140. Their old original-retention plans
+are superseded by the verified diagnostic retirement below; the results are dated
+observations, not current replay promises. A bounded November18
 prototype preserves two dated packs as ordered literal/COPY byte ranges. COPY
 reads a hash-verified Git blob reachable from the activation; literals retain
 unmatched bytes. For example, `["copy", 64, 128]` copies exactly 128 dictionary
@@ -1315,7 +1317,7 @@ in docs/checkpoints/monitor-pack-recovery45-2026-11-18/REVIEW.md; replaying its
 one-shot writers is unnecessary. Broader native/per-read/physical custody remains
 with its existing repair owners.
 
-### Frozen cohorts and bounded recovery
+### Historical frozen cohort and bounded seed
 
 The next cleanup slice freezes52 older main monitor estimates, totaling
 55,471,996,809 bytes, by hashing each against its captured operational receipt.
@@ -1352,6 +1354,38 @@ unchanged. Further capacity precedes task-tree expansion. New-monitor retention
 and reuse also precedes a long cohort cleanup sequence: the current monitor
 creates another raw pack for each run, so those outputs need their own verified
 custody and admission path. Raw outputs remain until that path is admitted.
+
+### Verified diagnostic retirement
+
+Under the director's November18 policy, regenerable diagnostic outputs need no
+permanent byte archive. The subsequent cleanup rehashed all52 older main PACKs
+against their producer receipts and retired55,471,996,809 logical bytes after
+fresh identity/open-file checks. Eight excluded packs, including the separate
+native proof pack and latest estimate, stayed unchanged. Authored sources,
+recipes and adjacent metadata remain. The earlier full-cohort recovery plan is
+superseded; exact historical raw bytes are no longer promised.
+
+A current estimate regenerated successfully from retained sources at committed
+4c6b845 versus cached origin/main3e04f08:146,735,949 non-thin bytes/18 ahead.
+Run the current recipe when needed:
+
+```bash
+bash tools/run_python_project_data.sh docs/checkpoints/publication-size-monitor-2026-11-12/measure.py
+```
+
+This excludes uncommitted changes and does not predict a negotiated network
+transfer. The cleanup source has real receipt/header, link/boundary, held-file,
+replacement and tiny-fixture unlink controls. Its one-shot plan and disposition
+journal remain ignored local data, with concise scope/results in
+`docs/checkpoints/local-monitor-cleanup45-2026-11-18/REVIEW.md`.
+Allocated metadata totals do not establish physical/APFS net-space recovery.
+
+Cargo clean --dry-run also counts hardlinked filenames repeatedly: a207.2GiB
+summary corresponded to42.76GB of allocated unique Rust target data, confirmed
+by independent du modes. Do not present the former as unique space reclaimable.
+Rust fresh-build/disposition and the known document-history fixture leak are
+separate next cleanup tasks. Bounded prospective monitor retention prevents a
+new diagnostic cohort; the current measurement command still creates a new pack.
 
 ### Preserve operative task fields when extracting narrative
 
