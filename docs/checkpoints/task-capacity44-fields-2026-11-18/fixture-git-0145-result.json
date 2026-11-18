@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "git",
+    "ls-tree",
+    "-r",
+    "--name-only",
+    "HEAD",
+    "--",
+    "docs/history/task-narrative-epochs"
+  ],
+  "cwd": ".",
+  "ended_utc": "2026-11-18T10:40:37.878302+00:00",
+  "exit": 0,
+  "started_utc": "2026-11-18T10:40:37.864280+00:00"
+}

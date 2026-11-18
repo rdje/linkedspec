@@ -1,0 +1,47 @@
+{
+  "docs/checkpoints/task-capacity44-fields-2026-11-18/consumer.py": {
+    "bytes": 2075,
+    "mode": 420,
+    "sha256": "b9e0536f4593fa1905b9fd0f7c5d009de02265aee22fd477255ab0847bb8b2f5"
+  },
+  "docs/checkpoints/task-capacity44-fields-2026-11-18/proposal.md.gz": {
+    "bytes": 129007,
+    "mode": 420,
+    "sha256": "c98826f3b3808211804d06e657a66e81af23cadc09a841a390b60300fead7713"
+  },
+  "docs/checkpoints/task-capacity44-fields-2026-11-18/scope_consumer.py": {
+    "bytes": 890,
+    "mode": 420,
+    "sha256": "f13dd01dfe80f079ea1bccc420adac2142da536b37e98e80734e1d37d7a20e1a"
+  },
+  "docs/checkpoints/task-capacity44-fields-2026-11-18/source.md.gz": {
+    "bytes": 139377,
+    "mode": 420,
+    "sha256": "4397911a65f75627a9bf7fc312b578750ad1af2033032c1dd6985e2d08c77e1d"
+  },
+  "docs/knowledge/conformance-source-reading-coverage.md": {
+    "bytes": 31417,
+    "mode": 420,
+    "sha256": "c0c6e73a57039ae5980c4b444b00e4f089c712061655e99f501bc3e7bd10bde2"
+  },
+  "docs/tasks/CONFORMANCE-SOURCE-READING.md": {
+    "bytes": 569923,
+    "mode": 420,
+    "sha256": "6df9f79e168ad45917f40c29e89e8c1bf73af6b54b13c379cb84095536aab91a"
+  },
+  "tools/project_data_env.sh": {
+    "bytes": 9311,
+    "mode": 493,
+    "sha256": "a389533fd1e80737091a10eeea08ec807c429f9ce212a42f47a4f02c9b4cef73"
+  },
+  "tools/project_data_run.sh": {
+    "bytes": 11043,
+    "mode": 493,
+    "sha256": "65f2b526b3547e00fa57b11dc9ef3d11e719a4ad5dcc383cb5a87e3104e9b82f"
+  },
+  "tools/run_python_project_data.sh": {
+    "bytes": 1486,
+    "mode": 493,
+    "sha256": "0bc03bb8f4ce550397da9fda086215a1d9f6f452ec413605fbcb8976c06af604"
+  }
+}

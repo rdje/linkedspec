@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "git",
+    "rev-parse",
+    "4f721495bfd12cc40f58c6d9545c0050d0711ef6:docs/tasks/COMPAT-ALIAS-RETIREMENT-V2.md"
+  ],
+  "cwd": ".",
+  "ended_utc": "2026-11-18T10:40:37.556534+00:00",
+  "exit": 0,
+  "started_utc": "2026-11-18T10:40:37.544372+00:00"
+}

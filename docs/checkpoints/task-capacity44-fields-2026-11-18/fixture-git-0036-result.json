@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "git",
+    "rev-parse",
+    "9f11029e5af9d6168925f532d4c1911637421af3:docs/tasks/PROJECT-DATA-SSD-ROOTING.md"
+  ],
+  "cwd": ".",
+  "ended_utc": "2026-11-18T10:40:36.145797+00:00",
+  "exit": 0,
+  "started_utc": "2026-11-18T10:40:36.136306+00:00"
+}

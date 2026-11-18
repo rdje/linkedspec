@@ -1,0 +1,3144 @@
+{
+  "activation": "121a3730a1df8f1a664ee52d07c5ab326b41bcc5",
+  "controls": 9,
+  "fixture_git_calls": [
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "659f19d748ddc9ddd6bc1c40c2c7b2d63107b138",
+        "HEAD"
+      ],
+      "label": "fixture-git-0000"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "659f19d748ddc9ddd6bc1c40c2c7b2d63107b138:docs/tasks/PERL-PRIVATE-FACTORY-CAPTURE.md"
+      ],
+      "label": "fixture-git-0001"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "26b3f4da684cf5fef69db068a4b371a99b3a303a"
+      ],
+      "label": "fixture-git-0002"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.20.2.json"
+      ],
+      "label": "fixture-git-0003"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.20.2.json"
+      ],
+      "label": "fixture-git-0004"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "2286c6606a9fb86290801e1c8a0053e59d342a1f",
+        "HEAD"
+      ],
+      "label": "fixture-git-0005"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "2286c6606a9fb86290801e1c8a0053e59d342a1f:docs/tasks/LUA-BACKEND-PARITY.md"
+      ],
+      "label": "fixture-git-0006"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "16464a577419e8db593bfd7b40d8df261da04903"
+      ],
+      "label": "fixture-git-0007"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.16.json"
+      ],
+      "label": "fixture-git-0008"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.16.json"
+      ],
+      "label": "fixture-git-0009"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "3906078befb43dcc2c2536c516a81d46de37f8c5",
+        "HEAD"
+      ],
+      "label": "fixture-git-0010"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "3906078befb43dcc2c2536c516a81d46de37f8c5:docs/tasks/DART-BACKEND-PARITY.md"
+      ],
+      "label": "fixture-git-0011"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "42b920b73dd37fc22108a94caf89ada0995347df"
+      ],
+      "label": "fixture-git-0012"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.21.json"
+      ],
+      "label": "fixture-git-0013"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.21.json"
+      ],
+      "label": "fixture-git-0014"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "d34acedac2583bd7ef7ab805880710cd806afbdd",
+        "HEAD"
+      ],
+      "label": "fixture-git-0015"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "d34acedac2583bd7ef7ab805880710cd806afbdd:docs/tasks/JULIA-BACKEND-PARITY.md"
+      ],
+      "label": "fixture-git-0016"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "e9f35d6f1c43e58b442f34c0ef51bc40a6d7cc0d"
+      ],
+      "label": "fixture-git-0017"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.23.json"
+      ],
+      "label": "fixture-git-0018"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.23.json"
+      ],
+      "label": "fixture-git-0019"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "c97b864fe9e9de16eaff5bcc840e46e97afe1699",
+        "HEAD"
+      ],
+      "label": "fixture-git-0020"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "c97b864fe9e9de16eaff5bcc840e46e97afe1699:docs/tasks/RUST-PARITY.md"
+      ],
+      "label": "fixture-git-0021"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "3a5e8da62d9903da1228c167b495c47261f7e67a"
+      ],
+      "label": "fixture-git-0022"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.25.json"
+      ],
+      "label": "fixture-git-0023"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.25.json"
+      ],
+      "label": "fixture-git-0024"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "398d723bfb5e4e7960141944957e72a4335c7e35",
+        "HEAD"
+      ],
+      "label": "fixture-git-0025"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "398d723bfb5e4e7960141944957e72a4335c7e35:docs/tasks/SPEC-LANG-REFERENCE.md"
+      ],
+      "label": "fixture-git-0026"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "510c50a8da3ffffbd14aac03761584949aa9cd88"
+      ],
+      "label": "fixture-git-0027"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.27.json"
+      ],
+      "label": "fixture-git-0028"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.27.json"
+      ],
+      "label": "fixture-git-0029"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "bf01d855bf913a5a839670669d9ad91e9c6314df",
+        "HEAD"
+      ],
+      "label": "fixture-git-0030"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "bf01d855bf913a5a839670669d9ad91e9c6314df:docs/tasks/REPO-HYGIENE.md"
+      ],
+      "label": "fixture-git-0031"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "fdb0ce3ecb9c51fdb52a21961d424f555ce39539"
+      ],
+      "label": "fixture-git-0032"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.29.json"
+      ],
+      "label": "fixture-git-0033"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.29.json"
+      ],
+      "label": "fixture-git-0034"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "9f11029e5af9d6168925f532d4c1911637421af3",
+        "HEAD"
+      ],
+      "label": "fixture-git-0035"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "9f11029e5af9d6168925f532d4c1911637421af3:docs/tasks/PROJECT-DATA-SSD-ROOTING.md"
+      ],
+      "label": "fixture-git-0036"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "307f2de5e433df5b65736b6092942ae8e98034ea"
+      ],
+      "label": "fixture-git-0037"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.32.json"
+      ],
+      "label": "fixture-git-0038"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.32.json"
+      ],
+      "label": "fixture-git-0039"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "e476d208dcee58f67ca4d0d7a950d5aa8bdcab00",
+        "HEAD"
+      ],
+      "label": "fixture-git-0040"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "e476d208dcee58f67ca4d0d7a950d5aa8bdcab00:docs/tasks/NONCURRENT-HELPER-CODE-PURGE.md"
+      ],
+      "label": "fixture-git-0041"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "0beb2aeac71d3d74df69684494307ee88857f36f"
+      ],
+      "label": "fixture-git-0042"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.34.json"
+      ],
+      "label": "fixture-git-0043"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.34.json"
+      ],
+      "label": "fixture-git-0044"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "08c39a2dfb4be628af24a445a7fdbb98a82e962f",
+        "HEAD"
+      ],
+      "label": "fixture-git-0045"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "08c39a2dfb4be628af24a445a7fdbb98a82e962f:docs/tasks/PERL-ACTIONIR-AST-MIGRATION.md"
+      ],
+      "label": "fixture-git-0046"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "ef8f86fcefa93dae0e338399c447c3ac7311d6fa"
+      ],
+      "label": "fixture-git-0047"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.35.json"
+      ],
+      "label": "fixture-git-0048"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.35.json"
+      ],
+      "label": "fixture-git-0049"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "873003e8901e2b48fd0a289db2540e94bc4d5039",
+        "HEAD"
+      ],
+      "label": "fixture-git-0050"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "873003e8901e2b48fd0a289db2540e94bc4d5039:docs/tasks/STAGED-LINKED-PARSING.md"
+      ],
+      "label": "fixture-git-0051"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "7ba1c115b5cd5aa61f95cf234e5cbe6622a47154"
+      ],
+      "label": "fixture-git-0052"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.36.json"
+      ],
+      "label": "fixture-git-0053"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.36.json"
+      ],
+      "label": "fixture-git-0054"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+        "HEAD"
+      ],
+      "label": "fixture-git-0055"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "14faadc4af41ef84216ebe7001a1eb68c3ce06da:docs/tasks/MDBOOK-VARIANT-AGNOSTIC.md"
+      ],
+      "label": "fixture-git-0056"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "da31ef7b65310424ce4cb6f33e85a2fb44feff03"
+      ],
+      "label": "fixture-git-0057"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.38.json"
+      ],
+      "label": "fixture-git-0058"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.38.json"
+      ],
+      "label": "fixture-git-0059"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "10c48d48f8c24fb095e047b71f29f0819177ad74",
+        "HEAD"
+      ],
+      "label": "fixture-git-0060"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "10c48d48f8c24fb095e047b71f29f0819177ad74:docs/tasks/PHASE6-DOCUMENTATION.md"
+      ],
+      "label": "fixture-git-0061"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "957605c57ce7fea5b4e54db00124fe27ea554d57"
+      ],
+      "label": "fixture-git-0062"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.40.json"
+      ],
+      "label": "fixture-git-0063"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.40.json"
+      ],
+      "label": "fixture-git-0064"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "b22c39a0620024b49561a883de44048bf8afc310",
+        "HEAD"
+      ],
+      "label": "fixture-git-0065"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "b22c39a0620024b49561a883de44048bf8afc310:docs/tasks/METHOD-LIKE-DSL-MIGRATION.md"
+      ],
+      "label": "fixture-git-0066"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "f92f0fe3b68d9bcfc4640441c04e8fb15e7418e8"
+      ],
+      "label": "fixture-git-0067"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.42.1.json"
+      ],
+      "label": "fixture-git-0068"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.42.1.json"
+      ],
+      "label": "fixture-git-0069"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "b22c39a0620024b49561a883de44048bf8afc310",
+        "HEAD"
+      ],
+      "label": "fixture-git-0070"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "b22c39a0620024b49561a883de44048bf8afc310:docs/tasks/MDBOOK-FORMAT-CORRECTNESS.md"
+      ],
+      "label": "fixture-git-0071"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "191f29bd8454c510d638d5aab2237735dc366ff9"
+      ],
+      "label": "fixture-git-0072"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.42.2.json"
+      ],
+      "label": "fixture-git-0073"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.42.2.json"
+      ],
+      "label": "fixture-git-0074"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "b22c39a0620024b49561a883de44048bf8afc310",
+        "HEAD"
+      ],
+      "label": "fixture-git-0075"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "b22c39a0620024b49561a883de44048bf8afc310:docs/tasks/MEMORY-ARCHITECTURE-DOC.md"
+      ],
+      "label": "fixture-git-0076"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "cdfd01edf8b6b5add3952ac06936b89ca7dbf1c1"
+      ],
+      "label": "fixture-git-0077"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.42.3.json"
+      ],
+      "label": "fixture-git-0078"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.42.3.json"
+      ],
+      "label": "fixture-git-0079"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "b22c39a0620024b49561a883de44048bf8afc310",
+        "HEAD"
+      ],
+      "label": "fixture-git-0080"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "b22c39a0620024b49561a883de44048bf8afc310:docs/tasks/PHASE1-PARSER-CORE-ISOLATION.md"
+      ],
+      "label": "fixture-git-0081"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "53a6fcdb8475d0d1361b21cbdfa9c16c3f767419"
+      ],
+      "label": "fixture-git-0082"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.42.4.json"
+      ],
+      "label": "fixture-git-0083"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.42.4.json"
+      ],
+      "label": "fixture-git-0084"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "b22c39a0620024b49561a883de44048bf8afc310",
+        "HEAD"
+      ],
+      "label": "fixture-git-0085"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "b22c39a0620024b49561a883de44048bf8afc310:docs/tasks/CONSUMER-REPORT-DELIVERY.md"
+      ],
+      "label": "fixture-git-0086"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "c08f81037b10eba35a692a229772eb7a9701bd8c"
+      ],
+      "label": "fixture-git-0087"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.42.5.json"
+      ],
+      "label": "fixture-git-0088"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.42.5.json"
+      ],
+      "label": "fixture-git-0089"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "b22c39a0620024b49561a883de44048bf8afc310",
+        "HEAD"
+      ],
+      "label": "fixture-git-0090"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "b22c39a0620024b49561a883de44048bf8afc310:docs/tasks/PLUGIN-ACTION-MIGRATION.md"
+      ],
+      "label": "fixture-git-0091"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "4901dad0110ba1491851ab282243dec77d46e2a5"
+      ],
+      "label": "fixture-git-0092"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.42.6.json"
+      ],
+      "label": "fixture-git-0093"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.42.6.json"
+      ],
+      "label": "fixture-git-0094"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+        "HEAD"
+      ],
+      "label": "fixture-git-0095"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6:docs/tasks/DOC-CODEBASE-ALIGNMENT.md"
+      ],
+      "label": "fixture-git-0096"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "521a92ac2dce218083fece00ad59b7699f761649"
+      ],
+      "label": "fixture-git-0097"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.1.json"
+      ],
+      "label": "fixture-git-0098"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.1.json"
+      ],
+      "label": "fixture-git-0099"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+        "HEAD"
+      ],
+      "label": "fixture-git-0100"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6:docs/tasks/ALIAS-RETIREMENT-DOC-SYNC.md"
+      ],
+      "label": "fixture-git-0101"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "bac98cfc5d9645aef1f65a70d1ddb50f834092cd"
+      ],
+      "label": "fixture-git-0102"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.10.json"
+      ],
+      "label": "fixture-git-0103"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.10.json"
+      ],
+      "label": "fixture-git-0104"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+        "HEAD"
+      ],
+      "label": "fixture-git-0105"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6:docs/tasks/SPEC-SPEC-SELFHOST.md"
+      ],
+      "label": "fixture-git-0106"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "b62ad23822d830a9a0069311bab7745ab872a434"
+      ],
+      "label": "fixture-git-0107"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.2.json"
+      ],
+      "label": "fixture-git-0108"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.2.json"
+      ],
+      "label": "fixture-git-0109"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+        "HEAD"
+      ],
+      "label": "fixture-git-0110"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6:docs/tasks/PHASE3-EXECUTION-SEMANTICS.md"
+      ],
+      "label": "fixture-git-0111"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "8fa7e1a628d11357fcecab080112acc62bf039be"
+      ],
+      "label": "fixture-git-0112"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.3.json"
+      ],
+      "label": "fixture-git-0113"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.3.json"
+      ],
+      "label": "fixture-git-0114"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+        "HEAD"
+      ],
+      "label": "fixture-git-0115"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6:docs/tasks/PLUGIN-MODERNIZATION.md"
+      ],
+      "label": "fixture-git-0116"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "d274b4864fefb4f06b91508f447912547f219c11"
+      ],
+      "label": "fixture-git-0117"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.4.json"
+      ],
+      "label": "fixture-git-0118"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.4.json"
+      ],
+      "label": "fixture-git-0119"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+        "HEAD"
+      ],
+      "label": "fixture-git-0120"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6:docs/tasks/PHASE7-SELF-HOSTED-SPEC.md"
+      ],
+      "label": "fixture-git-0121"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "d55145dd654d61e80905063ed9286b9bfb7fc717"
+      ],
+      "label": "fixture-git-0122"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.5.json"
+      ],
+      "label": "fixture-git-0123"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.5.json"
+      ],
+      "label": "fixture-git-0124"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+        "HEAD"
+      ],
+      "label": "fixture-git-0125"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6:docs/tasks/COMPAT-ALIAS-RETIREMENT-V2.md"
+      ],
+      "label": "fixture-git-0126"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "08ee641e5d85fdadc122912d2cd1bd3517b2e3bb"
+      ],
+      "label": "fixture-git-0127"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.6.json"
+      ],
+      "label": "fixture-git-0128"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.6.json"
+      ],
+      "label": "fixture-git-0129"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+        "HEAD"
+      ],
+      "label": "fixture-git-0130"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6:docs/tasks/PHASE4-CAPTURE-MARK-API.md"
+      ],
+      "label": "fixture-git-0131"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "613c74af8d754754cd5273a0b43dbdddff6ed151"
+      ],
+      "label": "fixture-git-0132"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.7.json"
+      ],
+      "label": "fixture-git-0133"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.7.json"
+      ],
+      "label": "fixture-git-0134"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+        "HEAD"
+      ],
+      "label": "fixture-git-0135"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6:docs/tasks/TASK-TREE-METADATA-HYGIENE.md"
+      ],
+      "label": "fixture-git-0136"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "d413b4ed560232dc93bb92450753c4f8109c205c"
+      ],
+      "label": "fixture-git-0137"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.8.json"
+      ],
+      "label": "fixture-git-0138"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.8.json"
+      ],
+      "label": "fixture-git-0139"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+        "HEAD"
+      ],
+      "label": "fixture-git-0140"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6:docs/tasks/LEGACY-VHDL-RETIRE.md"
+      ],
+      "label": "fixture-git-0141"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "c80a3bee6ebeefce8b0e3786ee0cc7eb6395cf52"
+      ],
+      "label": "fixture-git-0142"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.9.json"
+      ],
+      "label": "fixture-git-0143"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.9.json"
+      ],
+      "label": "fixture-git-0144"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "-r",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs"
+      ],
+      "label": "fixture-git-0145"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "659f19d748ddc9ddd6bc1c40c2c7b2d63107b138",
+        "HEAD"
+      ],
+      "label": "fixture-git-0146"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "659f19d748ddc9ddd6bc1c40c2c7b2d63107b138:docs/tasks/PERL-PRIVATE-FACTORY-CAPTURE.md"
+      ],
+      "label": "fixture-git-0147"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "26b3f4da684cf5fef69db068a4b371a99b3a303a"
+      ],
+      "label": "fixture-git-0148"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.20.2.json"
+      ],
+      "label": "fixture-git-0149"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.20.2.json"
+      ],
+      "label": "fixture-git-0150"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "2286c6606a9fb86290801e1c8a0053e59d342a1f",
+        "HEAD"
+      ],
+      "label": "fixture-git-0151"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "2286c6606a9fb86290801e1c8a0053e59d342a1f:docs/tasks/LUA-BACKEND-PARITY.md"
+      ],
+      "label": "fixture-git-0152"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "16464a577419e8db593bfd7b40d8df261da04903"
+      ],
+      "label": "fixture-git-0153"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.16.json"
+      ],
+      "label": "fixture-git-0154"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.16.json"
+      ],
+      "label": "fixture-git-0155"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "3906078befb43dcc2c2536c516a81d46de37f8c5",
+        "HEAD"
+      ],
+      "label": "fixture-git-0156"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "3906078befb43dcc2c2536c516a81d46de37f8c5:docs/tasks/DART-BACKEND-PARITY.md"
+      ],
+      "label": "fixture-git-0157"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "42b920b73dd37fc22108a94caf89ada0995347df"
+      ],
+      "label": "fixture-git-0158"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.21.json"
+      ],
+      "label": "fixture-git-0159"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.21.json"
+      ],
+      "label": "fixture-git-0160"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "d34acedac2583bd7ef7ab805880710cd806afbdd",
+        "HEAD"
+      ],
+      "label": "fixture-git-0161"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "d34acedac2583bd7ef7ab805880710cd806afbdd:docs/tasks/JULIA-BACKEND-PARITY.md"
+      ],
+      "label": "fixture-git-0162"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "e9f35d6f1c43e58b442f34c0ef51bc40a6d7cc0d"
+      ],
+      "label": "fixture-git-0163"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.23.json"
+      ],
+      "label": "fixture-git-0164"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.23.json"
+      ],
+      "label": "fixture-git-0165"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "c97b864fe9e9de16eaff5bcc840e46e97afe1699",
+        "HEAD"
+      ],
+      "label": "fixture-git-0166"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "c97b864fe9e9de16eaff5bcc840e46e97afe1699:docs/tasks/RUST-PARITY.md"
+      ],
+      "label": "fixture-git-0167"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "3a5e8da62d9903da1228c167b495c47261f7e67a"
+      ],
+      "label": "fixture-git-0168"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.25.json"
+      ],
+      "label": "fixture-git-0169"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.25.json"
+      ],
+      "label": "fixture-git-0170"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "398d723bfb5e4e7960141944957e72a4335c7e35",
+        "HEAD"
+      ],
+      "label": "fixture-git-0171"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "398d723bfb5e4e7960141944957e72a4335c7e35:docs/tasks/SPEC-LANG-REFERENCE.md"
+      ],
+      "label": "fixture-git-0172"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "510c50a8da3ffffbd14aac03761584949aa9cd88"
+      ],
+      "label": "fixture-git-0173"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.27.json"
+      ],
+      "label": "fixture-git-0174"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.27.json"
+      ],
+      "label": "fixture-git-0175"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "bf01d855bf913a5a839670669d9ad91e9c6314df",
+        "HEAD"
+      ],
+      "label": "fixture-git-0176"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "bf01d855bf913a5a839670669d9ad91e9c6314df:docs/tasks/REPO-HYGIENE.md"
+      ],
+      "label": "fixture-git-0177"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "fdb0ce3ecb9c51fdb52a21961d424f555ce39539"
+      ],
+      "label": "fixture-git-0178"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.29.json"
+      ],
+      "label": "fixture-git-0179"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.29.json"
+      ],
+      "label": "fixture-git-0180"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "9f11029e5af9d6168925f532d4c1911637421af3",
+        "HEAD"
+      ],
+      "label": "fixture-git-0181"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "9f11029e5af9d6168925f532d4c1911637421af3:docs/tasks/PROJECT-DATA-SSD-ROOTING.md"
+      ],
+      "label": "fixture-git-0182"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "307f2de5e433df5b65736b6092942ae8e98034ea"
+      ],
+      "label": "fixture-git-0183"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.32.json"
+      ],
+      "label": "fixture-git-0184"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.32.json"
+      ],
+      "label": "fixture-git-0185"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "e476d208dcee58f67ca4d0d7a950d5aa8bdcab00",
+        "HEAD"
+      ],
+      "label": "fixture-git-0186"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "e476d208dcee58f67ca4d0d7a950d5aa8bdcab00:docs/tasks/NONCURRENT-HELPER-CODE-PURGE.md"
+      ],
+      "label": "fixture-git-0187"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "0beb2aeac71d3d74df69684494307ee88857f36f"
+      ],
+      "label": "fixture-git-0188"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.34.json"
+      ],
+      "label": "fixture-git-0189"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.34.json"
+      ],
+      "label": "fixture-git-0190"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "08c39a2dfb4be628af24a445a7fdbb98a82e962f",
+        "HEAD"
+      ],
+      "label": "fixture-git-0191"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "08c39a2dfb4be628af24a445a7fdbb98a82e962f:docs/tasks/PERL-ACTIONIR-AST-MIGRATION.md"
+      ],
+      "label": "fixture-git-0192"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "ef8f86fcefa93dae0e338399c447c3ac7311d6fa"
+      ],
+      "label": "fixture-git-0193"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.35.json"
+      ],
+      "label": "fixture-git-0194"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.35.json"
+      ],
+      "label": "fixture-git-0195"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "873003e8901e2b48fd0a289db2540e94bc4d5039",
+        "HEAD"
+      ],
+      "label": "fixture-git-0196"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "873003e8901e2b48fd0a289db2540e94bc4d5039:docs/tasks/STAGED-LINKED-PARSING.md"
+      ],
+      "label": "fixture-git-0197"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "7ba1c115b5cd5aa61f95cf234e5cbe6622a47154"
+      ],
+      "label": "fixture-git-0198"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.36.json"
+      ],
+      "label": "fixture-git-0199"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.36.json"
+      ],
+      "label": "fixture-git-0200"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "14faadc4af41ef84216ebe7001a1eb68c3ce06da",
+        "HEAD"
+      ],
+      "label": "fixture-git-0201"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "14faadc4af41ef84216ebe7001a1eb68c3ce06da:docs/tasks/MDBOOK-VARIANT-AGNOSTIC.md"
+      ],
+      "label": "fixture-git-0202"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "da31ef7b65310424ce4cb6f33e85a2fb44feff03"
+      ],
+      "label": "fixture-git-0203"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.38.json"
+      ],
+      "label": "fixture-git-0204"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.38.json"
+      ],
+      "label": "fixture-git-0205"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "10c48d48f8c24fb095e047b71f29f0819177ad74",
+        "HEAD"
+      ],
+      "label": "fixture-git-0206"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "10c48d48f8c24fb095e047b71f29f0819177ad74:docs/tasks/PHASE6-DOCUMENTATION.md"
+      ],
+      "label": "fixture-git-0207"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "957605c57ce7fea5b4e54db00124fe27ea554d57"
+      ],
+      "label": "fixture-git-0208"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.40.json"
+      ],
+      "label": "fixture-git-0209"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.40.json"
+      ],
+      "label": "fixture-git-0210"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "b22c39a0620024b49561a883de44048bf8afc310",
+        "HEAD"
+      ],
+      "label": "fixture-git-0211"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "b22c39a0620024b49561a883de44048bf8afc310:docs/tasks/METHOD-LIKE-DSL-MIGRATION.md"
+      ],
+      "label": "fixture-git-0212"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "f92f0fe3b68d9bcfc4640441c04e8fb15e7418e8"
+      ],
+      "label": "fixture-git-0213"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.42.1.json"
+      ],
+      "label": "fixture-git-0214"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.42.1.json"
+      ],
+      "label": "fixture-git-0215"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "b22c39a0620024b49561a883de44048bf8afc310",
+        "HEAD"
+      ],
+      "label": "fixture-git-0216"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "b22c39a0620024b49561a883de44048bf8afc310:docs/tasks/MDBOOK-FORMAT-CORRECTNESS.md"
+      ],
+      "label": "fixture-git-0217"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "191f29bd8454c510d638d5aab2237735dc366ff9"
+      ],
+      "label": "fixture-git-0218"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.42.2.json"
+      ],
+      "label": "fixture-git-0219"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.42.2.json"
+      ],
+      "label": "fixture-git-0220"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "b22c39a0620024b49561a883de44048bf8afc310",
+        "HEAD"
+      ],
+      "label": "fixture-git-0221"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "b22c39a0620024b49561a883de44048bf8afc310:docs/tasks/MEMORY-ARCHITECTURE-DOC.md"
+      ],
+      "label": "fixture-git-0222"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "cdfd01edf8b6b5add3952ac06936b89ca7dbf1c1"
+      ],
+      "label": "fixture-git-0223"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.42.3.json"
+      ],
+      "label": "fixture-git-0224"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.42.3.json"
+      ],
+      "label": "fixture-git-0225"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "b22c39a0620024b49561a883de44048bf8afc310",
+        "HEAD"
+      ],
+      "label": "fixture-git-0226"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "b22c39a0620024b49561a883de44048bf8afc310:docs/tasks/PHASE1-PARSER-CORE-ISOLATION.md"
+      ],
+      "label": "fixture-git-0227"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "53a6fcdb8475d0d1361b21cbdfa9c16c3f767419"
+      ],
+      "label": "fixture-git-0228"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.42.4.json"
+      ],
+      "label": "fixture-git-0229"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.42.4.json"
+      ],
+      "label": "fixture-git-0230"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "b22c39a0620024b49561a883de44048bf8afc310",
+        "HEAD"
+      ],
+      "label": "fixture-git-0231"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "b22c39a0620024b49561a883de44048bf8afc310:docs/tasks/CONSUMER-REPORT-DELIVERY.md"
+      ],
+      "label": "fixture-git-0232"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "c08f81037b10eba35a692a229772eb7a9701bd8c"
+      ],
+      "label": "fixture-git-0233"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.42.5.json"
+      ],
+      "label": "fixture-git-0234"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.42.5.json"
+      ],
+      "label": "fixture-git-0235"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "b22c39a0620024b49561a883de44048bf8afc310",
+        "HEAD"
+      ],
+      "label": "fixture-git-0236"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "b22c39a0620024b49561a883de44048bf8afc310:docs/tasks/PLUGIN-ACTION-MIGRATION.md"
+      ],
+      "label": "fixture-git-0237"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "4901dad0110ba1491851ab282243dec77d46e2a5"
+      ],
+      "label": "fixture-git-0238"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.42.6.json"
+      ],
+      "label": "fixture-git-0239"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.42.6.json"
+      ],
+      "label": "fixture-git-0240"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+        "HEAD"
+      ],
+      "label": "fixture-git-0241"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6:docs/tasks/DOC-CODEBASE-ALIGNMENT.md"
+      ],
+      "label": "fixture-git-0242"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "521a92ac2dce218083fece00ad59b7699f761649"
+      ],
+      "label": "fixture-git-0243"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.1.json"
+      ],
+      "label": "fixture-git-0244"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.1.json"
+      ],
+      "label": "fixture-git-0245"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+        "HEAD"
+      ],
+      "label": "fixture-git-0246"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6:docs/tasks/ALIAS-RETIREMENT-DOC-SYNC.md"
+      ],
+      "label": "fixture-git-0247"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "bac98cfc5d9645aef1f65a70d1ddb50f834092cd"
+      ],
+      "label": "fixture-git-0248"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.10.json"
+      ],
+      "label": "fixture-git-0249"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.10.json"
+      ],
+      "label": "fixture-git-0250"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+        "HEAD"
+      ],
+      "label": "fixture-git-0251"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6:docs/tasks/SPEC-SPEC-SELFHOST.md"
+      ],
+      "label": "fixture-git-0252"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "b62ad23822d830a9a0069311bab7745ab872a434"
+      ],
+      "label": "fixture-git-0253"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.2.json"
+      ],
+      "label": "fixture-git-0254"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.2.json"
+      ],
+      "label": "fixture-git-0255"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+        "HEAD"
+      ],
+      "label": "fixture-git-0256"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6:docs/tasks/PHASE3-EXECUTION-SEMANTICS.md"
+      ],
+      "label": "fixture-git-0257"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "8fa7e1a628d11357fcecab080112acc62bf039be"
+      ],
+      "label": "fixture-git-0258"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.3.json"
+      ],
+      "label": "fixture-git-0259"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.3.json"
+      ],
+      "label": "fixture-git-0260"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+        "HEAD"
+      ],
+      "label": "fixture-git-0261"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6:docs/tasks/PLUGIN-MODERNIZATION.md"
+      ],
+      "label": "fixture-git-0262"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "d274b4864fefb4f06b91508f447912547f219c11"
+      ],
+      "label": "fixture-git-0263"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.4.json"
+      ],
+      "label": "fixture-git-0264"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.4.json"
+      ],
+      "label": "fixture-git-0265"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+        "HEAD"
+      ],
+      "label": "fixture-git-0266"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6:docs/tasks/PHASE7-SELF-HOSTED-SPEC.md"
+      ],
+      "label": "fixture-git-0267"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "d55145dd654d61e80905063ed9286b9bfb7fc717"
+      ],
+      "label": "fixture-git-0268"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.5.json"
+      ],
+      "label": "fixture-git-0269"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.5.json"
+      ],
+      "label": "fixture-git-0270"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+        "HEAD"
+      ],
+      "label": "fixture-git-0271"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6:docs/tasks/COMPAT-ALIAS-RETIREMENT-V2.md"
+      ],
+      "label": "fixture-git-0272"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "08ee641e5d85fdadc122912d2cd1bd3517b2e3bb"
+      ],
+      "label": "fixture-git-0273"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.6.json"
+      ],
+      "label": "fixture-git-0274"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.6.json"
+      ],
+      "label": "fixture-git-0275"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+        "HEAD"
+      ],
+      "label": "fixture-git-0276"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6:docs/tasks/PHASE4-CAPTURE-MARK-API.md"
+      ],
+      "label": "fixture-git-0277"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "613c74af8d754754cd5273a0b43dbdddff6ed151"
+      ],
+      "label": "fixture-git-0278"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.7.json"
+      ],
+      "label": "fixture-git-0279"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.7.json"
+      ],
+      "label": "fixture-git-0280"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+        "HEAD"
+      ],
+      "label": "fixture-git-0281"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6:docs/tasks/TASK-TREE-METADATA-HYGIENE.md"
+      ],
+      "label": "fixture-git-0282"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "d413b4ed560232dc93bb92450753c4f8109c205c"
+      ],
+      "label": "fixture-git-0283"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.8.json"
+      ],
+      "label": "fixture-git-0284"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.8.json"
+      ],
+      "label": "fixture-git-0285"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+        "HEAD"
+      ],
+      "label": "fixture-git-0286"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "4f721495bfd12cc40f58c6d9545c0050d0711ef6:docs/tasks/LEGACY-VHDL-RETIRE.md"
+      ],
+      "label": "fixture-git-0287"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "c80a3bee6ebeefce8b0e3786ee0cc7eb6395cf52"
+      ],
+      "label": "fixture-git-0288"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.9.json"
+      ],
+      "label": "fixture-git-0289"
+    },
+    {
+      "args": [
+        "show",
+        "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.9.json"
+      ],
+      "label": "fixture-git-0290"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "121a3730a1df8f1a664ee52d07c5ab326b41bcc5",
+        "HEAD"
+      ],
+      "label": "fixture-git-0291"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "121a3730a1df8f1a664ee52d07c5ab326b41bcc5:docs/tasks/CONFORMANCE-SOURCE-READING.md"
+      ],
+      "label": "fixture-git-0292"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "3e4bd896ef8433ecb3604c5f1ef17b3eab3bcf59"
+      ],
+      "label": "fixture-git-0293"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.44.0.json"
+      ],
+      "label": "fixture-git-0294"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "-r",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs"
+      ],
+      "label": "fixture-git-0295"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "121a3730a1df8f1a664ee52d07c5ab326b41bcc5",
+        "HEAD"
+      ],
+      "label": "fixture-git-0296"
+    },
+    {
+      "args": [
+        "rev-parse",
+        "121a3730a1df8f1a664ee52d07c5ab326b41bcc5:docs/tasks/CONFORMANCE-SOURCE-READING.md"
+      ],
+      "label": "fixture-git-0297"
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "3e4bd896ef8433ecb3604c5f1ef17b3eab3bcf59"
+      ],
+      "label": "fixture-git-0298"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "--name-only",
+        "HEAD",
+        "--",
+        "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.44.0.json"
+      ],
+      "label": "fixture-git-0299"
+    }
+  ],
+  "manifest_sha256": "6453759f6b32fc9f07970939db9b3ee362d1cfd3744fd18967f8aa1a634b833d",
+  "native_after": 679,
+  "native_before": 587,
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.44.0",
+  "proof": {
+    "ids": 180,
+    "renewed_bytes": 37716,
+    "selected": 92,
+    "tail_bytes": 125283,
+    "unselected": 88
+  },
+  "proposal_sha256": "6df9f79e168ad45917f40c29e89e8c1bf73af6b54b13c379cb84095536aab91a",
+  "result": "PASS",
+  "seeded_epochs": 29,
+  "seeded_task_inputs": 124,
+  "selected": [
+    "CONFORMANCE-SOURCE-READING.1.1",
+    "CONFORMANCE-SOURCE-READING.1.2",
+    "CONFORMANCE-SOURCE-READING.1.3",
+    "CONFORMANCE-SOURCE-READING.1.4",
+    "CONFORMANCE-SOURCE-READING.1.5",
+    "CONFORMANCE-SOURCE-READING.1.6",
+    "CONFORMANCE-SOURCE-READING.1.7",
+    "CONFORMANCE-SOURCE-READING.1.8",
+    "CONFORMANCE-SOURCE-READING.1.9",
+    "CONFORMANCE-SOURCE-READING.1.10",
+    "CONFORMANCE-SOURCE-READING.1.11",
+    "CONFORMANCE-SOURCE-READING.1.12",
+    "CONFORMANCE-SOURCE-READING.1.13",
+    "CONFORMANCE-SOURCE-READING.1.14",
+    "CONFORMANCE-SOURCE-READING.1.15",
+    "CONFORMANCE-SOURCE-READING.1.16",
+    "CONFORMANCE-SOURCE-READING.1.17",
+    "CONFORMANCE-SOURCE-READING.1.18",
+    "CONFORMANCE-SOURCE-READING.1.19",
+    "CONFORMANCE-SOURCE-READING.1.20",
+    "CONFORMANCE-SOURCE-READING.1.21",
+    "CONFORMANCE-SOURCE-READING.1.22",
+    "CONFORMANCE-SOURCE-READING.1.23",
+    "CONFORMANCE-SOURCE-READING.1.24",
+    "CONFORMANCE-SOURCE-READING.1.25",
+    "CONFORMANCE-SOURCE-READING.1.26",
+    "CONFORMANCE-SOURCE-READING.1.27",
+    "CONFORMANCE-SOURCE-READING.1.28",
+    "CONFORMANCE-SOURCE-READING.1.29",
+    "CONFORMANCE-SOURCE-READING.1.30",
+    "CONFORMANCE-SOURCE-READING.1.31",
+    "CONFORMANCE-SOURCE-READING.1.32",
+    "CONFORMANCE-SOURCE-READING.1.33",
+    "CONFORMANCE-SOURCE-READING.1.34",
+    "CONFORMANCE-SOURCE-READING.1.35",
+    "CONFORMANCE-SOURCE-READING.1.36",
+    "CONFORMANCE-SOURCE-READING.1.37",
+    "CONFORMANCE-SOURCE-READING.1.38",
+    "CONFORMANCE-SOURCE-READING.1.39",
+    "CONFORMANCE-SOURCE-READING.1.40",
+    "CONFORMANCE-SOURCE-READING.1.41",
+    "CONFORMANCE-SOURCE-READING.1.42",
+    "CONFORMANCE-SOURCE-READING.1.43",
+    "CONFORMANCE-SOURCE-READING.1.44",
+    "CONFORMANCE-SOURCE-READING.1.45",
+    "CONFORMANCE-SOURCE-READING.1.46",
+    "CONFORMANCE-SOURCE-READING.1.47",
+    "CONFORMANCE-SOURCE-READING.1.48",
+    "CONFORMANCE-SOURCE-READING.1.49",
+    "CONFORMANCE-SOURCE-READING.1.50",
+    "CONFORMANCE-SOURCE-READING.1.51",
+    "CONFORMANCE-SOURCE-READING.1.52",
+    "CONFORMANCE-SOURCE-READING.1.53",
+    "CONFORMANCE-SOURCE-READING.1.54",
+    "CONFORMANCE-SOURCE-READING.1.55",
+    "CONFORMANCE-SOURCE-READING.1.56",
+    "CONFORMANCE-SOURCE-READING.1.57",
+    "CONFORMANCE-SOURCE-READING.1.58",
+    "CONFORMANCE-SOURCE-READING.1.59",
+    "CONFORMANCE-SOURCE-READING.1.60",
+    "CONFORMANCE-SOURCE-READING.1.61",
+    "CONFORMANCE-SOURCE-READING.1.62",
+    "CONFORMANCE-SOURCE-READING.1.63",
+    "CONFORMANCE-SOURCE-READING.1.64",
+    "CONFORMANCE-SOURCE-READING.1.65",
+    "CONFORMANCE-SOURCE-READING.1.66",
+    "CONFORMANCE-SOURCE-READING.1.67",
+    "CONFORMANCE-SOURCE-READING.1.68",
+    "CONFORMANCE-SOURCE-READING.1.69",
+    "CONFORMANCE-SOURCE-READING.1.70",
+    "CONFORMANCE-SOURCE-READING.1.71",
+    "CONFORMANCE-SOURCE-READING.1.72",
+    "CONFORMANCE-SOURCE-READING.1.73",
+    "CONFORMANCE-SOURCE-READING.1.74",
+    "CONFORMANCE-SOURCE-READING.1.75",
+    "CONFORMANCE-SOURCE-READING.1.76",
+    "CONFORMANCE-SOURCE-READING.1.77",
+    "CONFORMANCE-SOURCE-READING.1.78",
+    "CONFORMANCE-SOURCE-READING.1.79",
+    "CONFORMANCE-SOURCE-READING.1.80",
+    "CONFORMANCE-SOURCE-READING.1.81",
+    "CONFORMANCE-SOURCE-READING.1.82",
+    "CONFORMANCE-SOURCE-READING.1.83",
+    "CONFORMANCE-SOURCE-READING.1.84",
+    "CONFORMANCE-SOURCE-READING.1.85",
+    "CONFORMANCE-SOURCE-READING.1.86",
+    "CONFORMANCE-SOURCE-READING.1.87",
+    "CONFORMANCE-SOURCE-READING.1.88",
+    "CONFORMANCE-SOURCE-READING.1.89",
+    "CONFORMANCE-SOURCE-READING.4",
+    "CONFORMANCE-SOURCE-READING.4.1",
+    "CONFORMANCE-SOURCE-READING.4.2"
+  ],
+  "shared_tool_changed": false,
+  "source_blob": "3e4bd896ef8433ecb3604c5f1ef17b3eab3bcf59",
+  "source_mode": 420,
+  "source_mutated": false,
+  "source_path": "docs/tasks/CONFORMANCE-SOURCE-READING.md",
+  "source_sha256": "2dc355ed4d889f754261a71b906e588b141bbee244a670485a5056b85ea11be9",
+  "spans": {
+    "CONFORMANCE-SOURCE-READING.1.1": {
+      "bytes": 756,
+      "end": 2702,
+      "sha256": "f7ed043d8a4488c0aebd0e6f01cfac2ce9397b4fdec715c3a7d2be7d383da113",
+      "start": 1946
+    },
+    "CONFORMANCE-SOURCE-READING.1.10": {
+      "bytes": 429,
+      "end": 3464,
+      "sha256": "b037aaee990c4368d0d2857be15a2a1366c7ed36db8b64220f12838a72213e5c",
+      "start": 3035
+    },
+    "CONFORMANCE-SOURCE-READING.1.11": {
+      "bytes": 539,
+      "end": 2939,
+      "sha256": "8b2b06884693b184cfc542d706324047ab93cee1879d4b1d12774a31688f6232",
+      "start": 2400
+    },
+    "CONFORMANCE-SOURCE-READING.1.12": {
+      "bytes": 479,
+      "end": 3081,
+      "sha256": "789ebb49645fce4c426d26d4c000c5011818caea17a3215c1b2638141b159af4",
+      "start": 2602
+    },
+    "CONFORMANCE-SOURCE-READING.1.13": {
+      "bytes": 534,
+      "end": 3687,
+      "sha256": "d129b316961fe2f23d810719eefb22fccff774a2227abadf46f94b72cee9d3cb",
+      "start": 3153
+    },
+    "CONFORMANCE-SOURCE-READING.1.14": {
+      "bytes": 548,
+      "end": 2913,
+      "sha256": "fa4e0aac036f14af14813c7840043f01a4d119a535ed21ece230e2d38f71f600",
+      "start": 2365
+    },
+    "CONFORMANCE-SOURCE-READING.1.15": {
+      "bytes": 546,
+      "end": 2464,
+      "sha256": "f0292f83241c889e7a22176510039421255a68df4ea0b50a91491f7ee697a42a",
+      "start": 1918
+    },
+    "CONFORMANCE-SOURCE-READING.1.16": {
+      "bytes": 427,
+      "end": 2393,
+      "sha256": "d4fc70a1abf5a6f6f66872b8cf8d3e553c062f12aa58b71796fcaad99efaf58d",
+      "start": 1966
+    },
+    "CONFORMANCE-SOURCE-READING.1.17": {
+      "bytes": 427,
+      "end": 2409,
+      "sha256": "d4fc70a1abf5a6f6f66872b8cf8d3e553c062f12aa58b71796fcaad99efaf58d",
+      "start": 1982
+    },
+    "CONFORMANCE-SOURCE-READING.1.18": {
+      "bytes": 427,
+      "end": 2482,
+      "sha256": "d4fc70a1abf5a6f6f66872b8cf8d3e553c062f12aa58b71796fcaad99efaf58d",
+      "start": 2055
+    },
+    "CONFORMANCE-SOURCE-READING.1.19": {
+      "bytes": 427,
+      "end": 2578,
+      "sha256": "d4fc70a1abf5a6f6f66872b8cf8d3e553c062f12aa58b71796fcaad99efaf58d",
+      "start": 2151
+    },
+    "CONFORMANCE-SOURCE-READING.1.2": {
+      "bytes": 674,
+      "end": 3043,
+      "sha256": "cf73a99a9ff0689991361136abfe6289e58b36ac53bff5ea04fe7fde307e4914",
+      "start": 2369
+    },
+    "CONFORMANCE-SOURCE-READING.1.20": {
+      "bytes": 427,
+      "end": 2952,
+      "sha256": "d4fc70a1abf5a6f6f66872b8cf8d3e553c062f12aa58b71796fcaad99efaf58d",
+      "start": 2525
+    },
+    "CONFORMANCE-SOURCE-READING.1.21": {
+      "bytes": 427,
+      "end": 2543,
+      "sha256": "d4fc70a1abf5a6f6f66872b8cf8d3e553c062f12aa58b71796fcaad99efaf58d",
+      "start": 2116
+    },
+    "CONFORMANCE-SOURCE-READING.1.22": {
+      "bytes": 427,
+      "end": 2551,
+      "sha256": "d4fc70a1abf5a6f6f66872b8cf8d3e553c062f12aa58b71796fcaad99efaf58d",
+      "start": 2124
+    },
+    "CONFORMANCE-SOURCE-READING.1.23": {
+      "bytes": 427,
+      "end": 2576,
+      "sha256": "d4fc70a1abf5a6f6f66872b8cf8d3e553c062f12aa58b71796fcaad99efaf58d",
+      "start": 2149
+    },
+    "CONFORMANCE-SOURCE-READING.1.24": {
+      "bytes": 427,
+      "end": 2493,
+      "sha256": "d4fc70a1abf5a6f6f66872b8cf8d3e553c062f12aa58b71796fcaad99efaf58d",
+      "start": 2066
+    },
+    "CONFORMANCE-SOURCE-READING.1.25": {
+      "bytes": 427,
+      "end": 2569,
+      "sha256": "d4fc70a1abf5a6f6f66872b8cf8d3e553c062f12aa58b71796fcaad99efaf58d",
+      "start": 2142
+    },
+    "CONFORMANCE-SOURCE-READING.1.26": {
+      "bytes": 620,
+      "end": 3236,
+      "sha256": "13be380416587a348b56ced322d9adf78ecfdea0014f6d62cc7572cdbe0817fd",
+      "start": 2616
+    },
+    "CONFORMANCE-SOURCE-READING.1.27": {
+      "bytes": 427,
+      "end": 3185,
+      "sha256": "d4fc70a1abf5a6f6f66872b8cf8d3e553c062f12aa58b71796fcaad99efaf58d",
+      "start": 2758
+    },
+    "CONFORMANCE-SOURCE-READING.1.28": {
+      "bytes": 528,
+      "end": 2923,
+      "sha256": "146975b9a16c0602873aed939ddbdb439eb4237e040b7532584dcfa7b997fb67",
+      "start": 2395
+    },
+    "CONFORMANCE-SOURCE-READING.1.29": {
+      "bytes": 501,
+      "end": 2706,
+      "sha256": "211878f52e2852426dddbba837fa7b5b8ee2ed062ef50d8d4a8142b75dbe9c31",
+      "start": 2205
+    },
+    "CONFORMANCE-SOURCE-READING.1.3": {
+      "bytes": 934,
+      "end": 4256,
+      "sha256": "29938e1b50d7557bb43973a410ee96cd2c265409042df690730dce22c039d6f5",
+      "start": 3322
+    },
+    "CONFORMANCE-SOURCE-READING.1.30": {
+      "bytes": 579,
+      "end": 3121,
+      "sha256": "005b2be874334ae2fc78097e91f34a4185b7a506827caf469e3a2de4e7c9ccca",
+      "start": 2542
+    },
+    "CONFORMANCE-SOURCE-READING.1.31": {
+      "bytes": 638,
+      "end": 4737,
+      "sha256": "7041a0c27b03721ec2ec8f5b7ffdf82d27481930d9158ce79866d9f1cdf7e8b2",
+      "start": 4099
+    },
+    "CONFORMANCE-SOURCE-READING.1.32": {
+      "bytes": 520,
+      "end": 2979,
+      "sha256": "67b56d2928ee8590cf0150e5ea3fed924d41f456dbfd9bc3118e0464abe759c6",
+      "start": 2459
+    },
+    "CONFORMANCE-SOURCE-READING.1.33": {
+      "bytes": 554,
+      "end": 3244,
+      "sha256": "7347fda2a7ab34c3dd05ca502df50e8baccd6866cdd709bbfff50198516ecc4f",
+      "start": 2690
+    },
+    "CONFORMANCE-SOURCE-READING.1.34": {
+      "bytes": 734,
+      "end": 4681,
+      "sha256": "17de9c3e8ad54d2b399d22c5d719ffa15ea6dc0600d63fe5d4c696825784d955",
+      "start": 3947
+    },
+    "CONFORMANCE-SOURCE-READING.1.35": {
+      "bytes": 448,
+      "end": 3513,
+      "sha256": "6717a114b3b230994df3db9e03a60a24a3b30633d193f1e74596f321c6a4fdc9",
+      "start": 3065
+    },
+    "CONFORMANCE-SOURCE-READING.1.36": {
+      "bytes": 480,
+      "end": 3566,
+      "sha256": "0ed0ffb56535fe747fc413feb455dc53f7a16dd99be5c7a8605e18f6556ddace",
+      "start": 3086
+    },
+    "CONFORMANCE-SOURCE-READING.1.37": {
+      "bytes": 463,
+      "end": 3199,
+      "sha256": "1cfe2ff8347536be260e7166a49539426675e096937cf2da6187c454b37ad1b1",
+      "start": 2736
+    },
+    "CONFORMANCE-SOURCE-READING.1.38": {
+      "bytes": 430,
+      "end": 2697,
+      "sha256": "08c212b8e2248d43c99b6cd190d691df674b71c737d1c6e6eb40fc65183ea728",
+      "start": 2267
+    },
+    "CONFORMANCE-SOURCE-READING.1.39": {
+      "bytes": 503,
+      "end": 2773,
+      "sha256": "2fd5468e4eeeb5036fd69c2af2531d7fba8a18ceaec6aaba8e5cdf3e8832aabb",
+      "start": 2270
+    },
+    "CONFORMANCE-SOURCE-READING.1.4": {
+      "bytes": 847,
+      "end": 3215,
+      "sha256": "90cdc7c090e0271561979a4cc3e021b7520630a579db9ed0806a1ba47da37e34",
+      "start": 2368
+    },
+    "CONFORMANCE-SOURCE-READING.1.40": {
+      "bytes": 466,
+      "end": 2706,
+      "sha256": "693d5d3f32ef7926081c299e99ac59dc97210309e9c89a63e1f0b1e91a9952a1",
+      "start": 2240
+    },
+    "CONFORMANCE-SOURCE-READING.1.41": {
+      "bytes": 467,
+      "end": 2951,
+      "sha256": "9c7fc9697805fb1bc57c4d4267ed32f0ca556e180658c0dc9d75311da98e393f",
+      "start": 2484
+    },
+    "CONFORMANCE-SOURCE-READING.1.42": {
+      "bytes": 498,
+      "end": 2965,
+      "sha256": "5a7bd48edca4c73baebd7af5147a6056e67c3dd042b7a5c2ef978440911865f8",
+      "start": 2467
+    },
+    "CONFORMANCE-SOURCE-READING.1.43": {
+      "bytes": 489,
+      "end": 2845,
+      "sha256": "4aaeba300864e83ddf8e35fa4b0d54d0790e21f04d2000247650d6623fb0aacd",
+      "start": 2356
+    },
+    "CONFORMANCE-SOURCE-READING.1.44": {
+      "bytes": 590,
+      "end": 2992,
+      "sha256": "ddadeee4a4b23ecf9e1e4a39e721fde457aff8c50e739a7fdc807e120e48ef51",
+      "start": 2402
+    },
+    "CONFORMANCE-SOURCE-READING.1.45": {
+      "bytes": 537,
+      "end": 2895,
+      "sha256": "2c425596698d905c3596f0571a60c1cf80544e5f49884d01ec416cdfbf49c851",
+      "start": 2358
+    },
+    "CONFORMANCE-SOURCE-READING.1.46": {
+      "bytes": 551,
+      "end": 2996,
+      "sha256": "fc6789fea5812b829f6c72710a1cf6a1e09824a3d0f5cec38d3447cf65dd561e",
+      "start": 2445
+    },
+    "CONFORMANCE-SOURCE-READING.1.47": {
+      "bytes": 541,
+      "end": 3003,
+      "sha256": "0d319055e0b3ed1d5ffbb102dbb125382e8ec612c7439d2270ac47a70ca1cf1c",
+      "start": 2462
+    },
+    "CONFORMANCE-SOURCE-READING.1.48": {
+      "bytes": 563,
+      "end": 3086,
+      "sha256": "cadf2aea6ee8ce7682809f830e876daae2f910c3174d6f4a3f90bd9949ad94c7",
+      "start": 2523
+    },
+    "CONFORMANCE-SOURCE-READING.1.49": {
+      "bytes": 761,
+      "end": 3296,
+      "sha256": "8eb62f9d713b8242c4b1d3ae92d1d88034ad07195a5b724a3fd817905ddabcda",
+      "start": 2535
+    },
+    "CONFORMANCE-SOURCE-READING.1.5": {
+      "bytes": 706,
+      "end": 3851,
+      "sha256": "4d81ac56ed71341faf091272dbd8c49c0f54111e7c9dbfaca8ca79b54794ad31",
+      "start": 3145
+    },
+    "CONFORMANCE-SOURCE-READING.1.50": {
+      "bytes": 735,
+      "end": 3353,
+      "sha256": "2e6f4fefa263e6f377a0a5431e0148d1f06e2e3bdf531940bdde1bcf62631ec0",
+      "start": 2618
+    },
+    "CONFORMANCE-SOURCE-READING.1.51": {
+      "bytes": 824,
+      "end": 3171,
+      "sha256": "c10895df9cf862f33b11825b52c7fc58f2c4ec247cb599babaadfb6db2d1c455",
+      "start": 2347
+    },
+    "CONFORMANCE-SOURCE-READING.1.52": {
+      "bytes": 785,
+      "end": 3370,
+      "sha256": "dd10fbfeb5e7dc8359d7b26b86f6dd4f8d42728d8ada8f24a6cdeb3420c175c3",
+      "start": 2585
+    },
+    "CONFORMANCE-SOURCE-READING.1.53": {
+      "bytes": 798,
+      "end": 3467,
+      "sha256": "1aed00a3cbc2a9511ab3196768fe4c731b4b59d418a870e0c68398819a75e7da",
+      "start": 2669
+    },
+    "CONFORMANCE-SOURCE-READING.1.54": {
+      "bytes": 744,
+      "end": 3253,
+      "sha256": "b94b1c207e9bf609d71a9bb14623bfbf2d09c4c562e688895f95c9f00de03e0e",
+      "start": 2509
+    },
+    "CONFORMANCE-SOURCE-READING.1.55": {
+      "bytes": 682,
+      "end": 3134,
+      "sha256": "0230cc2696de1064cd54267c0c3c2def11da332de51b1f725dab15ce9832f6e2",
+      "start": 2452
+    },
+    "CONFORMANCE-SOURCE-READING.1.56": {
+      "bytes": 812,
+      "end": 3352,
+      "sha256": "5038cd34b9ebbe10fe33b6cd2362287e14e922d4bcde3f528408b825a330c7bd",
+      "start": 2540
+    },
+    "CONFORMANCE-SOURCE-READING.1.57": {
+      "bytes": 688,
+      "end": 3187,
+      "sha256": "98e00451281da3d7544559ad0ed43a452f3eaed4621c9a64566271a0687d85d6",
+      "start": 2499
+    },
+    "CONFORMANCE-SOURCE-READING.1.58": {
+      "bytes": 627,
+      "end": 3163,
+      "sha256": "b5cfa2fc8a1fe16d7e9a8e354acd193c17bfd3004bcc6d897ffe95e696584263",
+      "start": 2536
+    },
+    "CONFORMANCE-SOURCE-READING.1.59": {
+      "bytes": 673,
+      "end": 3173,
+      "sha256": "52ef88df8440268e948e235a1ecd15316712bb437946a52babf9fb010acf8be6",
+      "start": 2500
+    },
+    "CONFORMANCE-SOURCE-READING.1.6": {
+      "bytes": 669,
+      "end": 3122,
+      "sha256": "b3479fc9024098f362b16e17953ebd264a432435139fffb64b11126e0fa065b2",
+      "start": 2453
+    },
+    "CONFORMANCE-SOURCE-READING.1.60": {
+      "bytes": 709,
+      "end": 3091,
+      "sha256": "59b042edeec7f5a20b4874f4d88d9313e0f6175cf812921bc7fa21948181bff6",
+      "start": 2382
+    },
+    "CONFORMANCE-SOURCE-READING.1.61": {
+      "bytes": 756,
+      "end": 3179,
+      "sha256": "99b73ccee71e3f704358b736dbb456d76fc87fbd42406e02f0029119882fc339",
+      "start": 2423
+    },
+    "CONFORMANCE-SOURCE-READING.1.62": {
+      "bytes": 815,
+      "end": 3292,
+      "sha256": "54937777a97ce09f370d0fca57344ef5b5b3f0f698de6aedcb3d2352cf8a1a88",
+      "start": 2477
+    },
+    "CONFORMANCE-SOURCE-READING.1.63": {
+      "bytes": 837,
+      "end": 3351,
+      "sha256": "57f13473da53d853c55eecbf7a11d893acd6ec239c038c1ca5e7407b4fb54c3a",
+      "start": 2514
+    },
+    "CONFORMANCE-SOURCE-READING.1.64": {
+      "bytes": 796,
+      "end": 3327,
+      "sha256": "8e81ecb5ed130ff9b1df1f048a40201dad12fca29abf3443973e183c425065bd",
+      "start": 2531
+    },
+    "CONFORMANCE-SOURCE-READING.1.65": {
+      "bytes": 830,
+      "end": 2854,
+      "sha256": "1c6ff4d3afeef41440b65706421383aa877cb638d6d5d7a1f74499077577bfbf",
+      "start": 2024
+    },
+    "CONFORMANCE-SOURCE-READING.1.66": {
+      "bytes": 842,
+      "end": 2789,
+      "sha256": "79ca214aca041b7305b6f72a49ca1fb3cbf3042e08a71b941986a3b64125efe8",
+      "start": 1947
+    },
+    "CONFORMANCE-SOURCE-READING.1.67": {
+      "bytes": 818,
+      "end": 2839,
+      "sha256": "678eedef0450c04bcc3a06b04d6c956882d183129797d184dc7f002311666dbb",
+      "start": 2021
+    },
+    "CONFORMANCE-SOURCE-READING.1.68": {
+      "bytes": 863,
+      "end": 2989,
+      "sha256": "1e3efa8f31853a67cc9343112390b013455e9e4b3dc68feeecbc0a4572ef4198",
+      "start": 2126
+    },
+    "CONFORMANCE-SOURCE-READING.1.69": {
+      "bytes": 850,
+      "end": 3029,
+      "sha256": "19d81635d4566a26cc13b9a5ea26fa82c402b71eb0586427d8e728ca8294abcf",
+      "start": 2179
+    },
+    "CONFORMANCE-SOURCE-READING.1.7": {
+      "bytes": 557,
+      "end": 3067,
+      "sha256": "9a96c12ab313d9052cb19ad2a3e621a52ede39bd73dbeb533a070ac45b94f17e",
+      "start": 2510
+    },
+    "CONFORMANCE-SOURCE-READING.1.70": {
+      "bytes": 851,
+      "end": 2937,
+      "sha256": "c001b050236682d5f8f1fd1ad98d78102400c6f4f0718806ea6dee97ca1761c4",
+      "start": 2086
+    },
+    "CONFORMANCE-SOURCE-READING.1.71": {
+      "bytes": 841,
+      "end": 3081,
+      "sha256": "420dcb91edde77671fc20ca0e29285ad1cb3b52cf505fc8dd9f3a8be7f63ffa9",
+      "start": 2240
+    },
+    "CONFORMANCE-SOURCE-READING.1.72": {
+      "bytes": 849,
+      "end": 3278,
+      "sha256": "af3c16249e5589cbe8913175b57a08cac47dbe0540a19bee9edb88e42f471101",
+      "start": 2429
+    },
+    "CONFORMANCE-SOURCE-READING.1.73": {
+      "bytes": 930,
+      "end": 3264,
+      "sha256": "836e77749105c873920d7ffbb2b2d9c3810ad07f1169c7a9447318111be33697",
+      "start": 2334
+    },
+    "CONFORMANCE-SOURCE-READING.1.74": {
+      "bytes": 915,
+      "end": 3339,
+      "sha256": "fe44eb63455e141637056ec8c83aba21647abb2efe96d50d8185aac56baf8f00",
+      "start": 2424
+    },
+    "CONFORMANCE-SOURCE-READING.1.75": {
+      "bytes": 816,
+      "end": 3169,
+      "sha256": "e80473d5ea08400d9b988b49d0e74117c1b2ef96d8385afc58aa920151be8b5d",
+      "start": 2353
+    },
+    "CONFORMANCE-SOURCE-READING.1.76": {
+      "bytes": 780,
+      "end": 3094,
+      "sha256": "f58e347e9f6913ba8666b692c3aec48db5dcf1fba6e4f07f7162964f967c0aca",
+      "start": 2314
+    },
+    "CONFORMANCE-SOURCE-READING.1.77": {
+      "bytes": 902,
+      "end": 3244,
+      "sha256": "1a4845cfbce13651be69396cad11130d5395d91e06b4f6acd9c1f16df44f524a",
+      "start": 2342
+    },
+    "CONFORMANCE-SOURCE-READING.1.78": {
+      "bytes": 932,
+      "end": 3371,
+      "sha256": "65e221826bcd1fc7d6e0815b91068883221f41272c8eb5ea79cdbe68a29a672c",
+      "start": 2439
+    },
+    "CONFORMANCE-SOURCE-READING.1.79": {
+      "bytes": 849,
+      "end": 2692,
+      "sha256": "c6f18cdfa3f0023ccd219f2b20749331676591e152d1fecded8ab15e21b6831b",
+      "start": 1843
+    },
+    "CONFORMANCE-SOURCE-READING.1.8": {
+      "bytes": 634,
+      "end": 3394,
+      "sha256": "a112635e0f0c814d7db1688b8577f4ecdf5c34ac09ede07860334dc244aaee8d",
+      "start": 2760
+    },
+    "CONFORMANCE-SOURCE-READING.1.80": {
+      "bytes": 1082,
+      "end": 3150,
+      "sha256": "b1cff235b79988d707bed82a973de05325f5fcfa112fecf12529ed01669f1db1",
+      "start": 2068
+    },
+    "CONFORMANCE-SOURCE-READING.1.81": {
+      "bytes": 1056,
+      "end": 3055,
+      "sha256": "f9fb3170cb06119ef2e1aa487c30e98053838af158d0188916ca6cef5d77b19c",
+      "start": 1999
+    },
+    "CONFORMANCE-SOURCE-READING.1.82": {
+      "bytes": 1177,
+      "end": 3371,
+      "sha256": "4bfd3a86cb5fa3c1a4ce657cafd69e2d5ae204cad8ec1842a5a4694d8e4a5994",
+      "start": 2194
+    },
+    "CONFORMANCE-SOURCE-READING.1.83": {
+      "bytes": 1535,
+      "end": 4121,
+      "sha256": "de184f6af10df5da263b7681911fc8e46eb745cef38a67dbf726670401df4810",
+      "start": 2586
+    },
+    "CONFORMANCE-SOURCE-READING.1.84": {
+      "bytes": 864,
+      "end": 3402,
+      "sha256": "a0726f064c1d7f69534886be22be7e42aa4990b3fdcf934b5da912ae73a1002c",
+      "start": 2538
+    },
+    "CONFORMANCE-SOURCE-READING.1.85": {
+      "bytes": 1035,
+      "end": 3554,
+      "sha256": "d13de4548bda50d1911cc7cd0b1725ff445e4ee85dbbd9775a9a555130b63fa5",
+      "start": 2519
+    },
+    "CONFORMANCE-SOURCE-READING.1.86": {
+      "bytes": 602,
+      "end": 3132,
+      "sha256": "77bfd54494c58586b33720d0ff0c0b616c86dca94f343e0303a4e88c8b997d7d",
+      "start": 2530
+    },
+    "CONFORMANCE-SOURCE-READING.1.87": {
+      "bytes": 847,
+      "end": 3203,
+      "sha256": "b9a3fa683f75b0983304c0e1b0b553d247cf1044f6b37688921db51fc69b4699",
+      "start": 2356
+    },
+    "CONFORMANCE-SOURCE-READING.1.88": {
+      "bytes": 918,
+      "end": 3647,
+      "sha256": "01234e3421eafb19cc9f79a86393600bcbb70a2bd054e9da95222624cf2c3fdd",
+      "start": 2729
+    },
+    "CONFORMANCE-SOURCE-READING.1.89": {
+      "bytes": 961,
+      "end": 3712,
+      "sha256": "69213da532509747baaf10c78ff2fbb34c58e57e579f0359b2432c18de9532a9",
+      "start": 2751
+    },
+    "CONFORMANCE-SOURCE-READING.1.9": {
+      "bytes": 570,
+      "end": 2930,
+      "sha256": "96c7ab556b328da7ac5669a5e1d3d98a9bec42e9eaf9ef14c91f3f7cdb665e35",
+      "start": 2360
+    },
+    "CONFORMANCE-SOURCE-READING.4": {
+      "bytes": 372,
+      "end": 881,
+      "sha256": "4d044d762a066849369f852f773bafc961cd1182684b8c3cb787cfd3c091afba",
+      "start": 509
+    },
+    "CONFORMANCE-SOURCE-READING.4.1": {
+      "bytes": 624,
+      "end": 1791,
+      "sha256": "9a73f088554768cf3f18fe33464915205798ab21ebc2197913d64acc592d8418",
+      "start": 1167
+    },
+    "CONFORMANCE-SOURCE-READING.4.2": {
+      "bytes": 372,
+      "end": 1341,
+      "sha256": "4d044d762a066849369f852f773bafc961cd1182684b8c3cb787cfd3c091afba",
+      "start": 969
+    }
+  },
+  "tree": "CONFORMANCE-SOURCE-READING"
+}

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-PNT: frozen monitor cohort and largest-pack seed verified; remaining cohort integration next.
+PNT: field-preserving capacity data route focused-verified; safe monitor retention/reuse next.
 
 ## Latest Completed Slice
 
-TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.0 — Frozen52 older main estimates total55471996809 bytes; selected largest1499665864-byte source independently restores through50923 ranges/1524 recipes/670490328 payload bytes. Eight corruptions/actual-original order RED pass;662 native dictionary stdout bodies recover by verified Git identities. Actual encoder-work denial passes and restores both sidecars/alias after an initial strict sidecar refusal. Originals intact; remaining51 cohort members and canonical45.2 admission/disposal stay open.
+TYPE-REFERENCE-BOOK.1.2.23.4.44.0 — Field-preserving v1 data epoch retains180 IDs/all88 unselected bodies/every non-Verification byte and complete prefix/frontier/125283-byte tail. Exactly92 closed fields renew37716 bytes. Nine controls/93 exact public queries/seeded29-epoch native587-to679 validation pass; canonical parser retains143 Scope inputs and detects a changed Scope. Reading stays deferred89/143; tools/CORE/format/caps unchanged. Parent admission44.1/shared operative-field guard44.2 and39/41 remain open.
 
 ## Next Action
 
-Capacity44 precedes further task-tree expansion after the seed's new prose exceeded the fixed aggregate limit. Then45.1.1.1 qualifies new-monitor reuse/retention before extended frozen-cohort integration; see the seed FOLLOWUP.md. Originals remain until canonical45.2; conditional paths2/lifecycle24/native4.2 stay open.
+Activate TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1 in bounded child slices: qualify new-monitor retention/reuse before extended frozen-cohort integration. Use immutable seed payload/Git dictionaries and actual independent byte recovery; originals remain until canonical storage admission. Capacity parent admission44.1/operative-field guard44.2 and39/41 remain deferred; conditional root paths resume after cleanup.
 
 ## Recent Completions
 
+- TYPE-REFERENCE-BOOK.1.2.23.4.44.0 —180 IDs/92 fields/37716 bytes; nine controls/93 queries/143 Scope inputs retained; no reading/tool/cap change.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.0 — frozen52/one exact largest seed; eight controls/order RED/actual work denial; originals intact.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.1.0 — two-pack byte-exact inverse; eight corruptions/order RED/native private-cap ordering; originals intact.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.0 —1410 selected/25720 retained; Rust6/12 private/10 transition/5 recovery controls, restored roots/no quarantine.
@@ -29,7 +30,6 @@ Capacity44 precedes further task-tree expansion after the seed's new prose excee
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.0 — preserved helper parent/all159; formal1/path2/reconciliation3 ordered; no source classification.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.1 — bounded188 literals/no new nonadjacent binding; adjacent1/IO322/unresolved122 retained; eight specimens/write RED/eight controls/current160.
 - TYPE-REFERENCE-BOOK.1.2.23.4.38 — exact MDBOOK epoch renews6521 text bytes; alias guard39 owned; original source next.
-- TYPE-REFERENCE-BOOK.1.2.23.4.30.2.1 — canonical checkpoint3e04f083 published; fresh refs match, admission open.
 
 ## History
 

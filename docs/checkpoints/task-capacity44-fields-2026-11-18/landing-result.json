@@ -1,0 +1,9 @@
+{
+  "manifest_sha256": "6453759f6b32fc9f07970939db9b3ee362d1cfd3744fd18967f8aa1a634b833d",
+  "queries": 93,
+  "result": "PASS",
+  "selected": 92,
+  "shared_tool_changed": false,
+  "source_mode": 420,
+  "source_sha256": "6df9f79e168ad45917f40c29e89e8c1bf73af6b54b13c379cb84095536aab91a"
+}

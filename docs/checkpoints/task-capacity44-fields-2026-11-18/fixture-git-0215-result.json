@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "HEAD:docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.42.1.json"
+  ],
+  "cwd": ".",
+  "ended_utc": "2026-11-18T10:40:39.407800+00:00",
+  "exit": 0,
+  "started_utc": "2026-11-18T10:40:39.393789+00:00"
+}

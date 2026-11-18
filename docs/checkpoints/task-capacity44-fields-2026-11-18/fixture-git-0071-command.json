@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "git",
+    "rev-parse",
+    "b22c39a0620024b49561a883de44048bf8afc310:docs/tasks/MDBOOK-FORMAT-CORRECTNESS.md"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-18T10:40:36.648140+00:00"
+}

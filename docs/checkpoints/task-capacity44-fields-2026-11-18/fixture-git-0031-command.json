@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "git",
+    "rev-parse",
+    "bf01d855bf913a5a839670669d9ad91e9c6314df:docs/tasks/REPO-HYGIENE.md"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-18T10:40:36.060478+00:00"
+}

@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "git",
+    "rev-parse",
+    "4f721495bfd12cc40f58c6d9545c0050d0711ef6:docs/tasks/ALIAS-RETIREMENT-DOC-SYNC.md"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-18T10:40:39.929890+00:00"
+}

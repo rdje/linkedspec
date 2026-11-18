@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "git",
+    "merge-base",
+    "--is-ancestor",
+    "121a3730a1df8f1a664ee52d07c5ab326b41bcc5",
+    "HEAD"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-18T10:40:40.810479+00:00"
+}

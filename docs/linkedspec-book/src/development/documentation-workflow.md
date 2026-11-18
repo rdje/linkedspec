@@ -1352,3 +1352,35 @@ unchanged. Further capacity precedes task-tree expansion. New-monitor retention
 and reuse also precedes a long cohort cleanup sequence: the current monitor
 creates another raw pack for each run, so those outputs need their own verified
 custody and admission path. Raw outputs remain until that path is admitted.
+
+### Preserve operative task fields when extracting narrative
+
+An existing v1 task epoch can keep additional current fields. The generic
+projector selects CORE, so a scope-bearing reading tree needs a more conservative
+qualified data view. This route removes only the exact closed Verification field
+and appends the existing source pointer. Every other byte remains current:
+
+```text
+  Scope: `capability_conformance/README.md` lines 1-770
+  Reading evidence: original windows, byte count and ordered digest
+  Comprehension: original recorded understanding
+```
+
+The pointer retrieves the complete original node, including its dated
+Verification text. Scope, goals, acceptance, evidence and open tasks retain their
+current meaning; source reading does not resume. The conformance tree retains
+all180 IDs and88 unselected bodies. Ninety-two closed fields renew37,716 bytes,
+with complete prefix/frontier/tail preservation. Nine corruption controls reject
+operative-field or boundary loss. A fully seeded fixture passes the unmodified
+native v1 validator, and93 real public source/node queries pass. The canonical
+coverage parser receives identical Scope inputs for all143 groups and detects
+a changed Scope. This is metadata proof, without a fresh source audit or reading
+credit; the89/143 reading status remains.
+
+Shared tools, CORE, v1 format and numerical ceilings remain unchanged. Historical
+recovery and optional dated current checks are documented in
+docs/checkpoints/task-capacity44-fields-2026-11-18/REVIEW.md. Canonical parent
+admission remains separate. The generic producer's operative-field guard remains
+owned work; future guard changes must preserve accepted v1 readonly replay,
+because source loading currently shares projector preconditions. Safe monitor
+retention/reuse and remaining cleanup now continue with restored task headroom.

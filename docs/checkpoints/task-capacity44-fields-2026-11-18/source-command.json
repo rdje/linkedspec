@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "121a3730a1df8f1a664ee52d07c5ab326b41bcc5:docs/tasks/CONFORMANCE-SOURCE-READING.md"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-18T10:40:35.160524+00:00"
+}

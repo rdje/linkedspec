@@ -1,0 +1,4 @@
+{"phase": "qualified", "source_sha256": "2dc355ed4d889f754261a71b906e588b141bbee244a670485a5056b85ea11be9", "proposal_sha256": "6df9f79e168ad45917f40c29e89e8c1bf73af6b54b13c379cb84095536aab91a", "manifest_sha256": "6453759f6b32fc9f07970939db9b3ee362d1cfd3744fd18967f8aa1a634b833d"}
+{"phase": "manifest", "utc": "2026-11-18T10:46:08.506977+00:00"}
+{"phase": "source", "utc": "2026-11-18T10:46:08.507918+00:00"}
+{"phase": "verified", "utc": "2026-11-18T10:46:55.895033+00:00"}

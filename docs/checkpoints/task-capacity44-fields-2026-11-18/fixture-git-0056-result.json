@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "git",
+    "rev-parse",
+    "14faadc4af41ef84216ebe7001a1eb68c3ce06da:docs/tasks/MDBOOK-VARIANT-AGNOSTIC.md"
+  ],
+  "cwd": ".",
+  "ended_utc": "2026-11-18T10:40:36.444737+00:00",
+  "exit": 0,
+  "started_utc": "2026-11-18T10:40:36.434680+00:00"
+}

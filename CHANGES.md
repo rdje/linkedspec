@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-18 — retain operative fields in a v1 task-data epoch
+
+TYPE-REFERENCE-BOOK.1.2.23.4.44.0: Field-preserving v1 data epoch retains180 IDs/all88 unselected bodies/every non-Verification byte and complete prefix/frontier/125283-byte tail. Exactly92 closed fields renew37716 bytes. Nine controls/93 exact public queries/seeded29-epoch native587-to679 validation pass; canonical parser retains143 Scope inputs and detects a changed Scope. Reading stays deferred89/143; tools/CORE/format/caps unchanged. Parent admission44.1/shared operative-field guard44.2 and39/41 remain open. Evidence: `docs/checkpoints/task-capacity44-fields-2026-11-18/REVIEW.md`.
+
 ## 2026-11-18 — recover the bounded largest-pack seed
 
 TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.0: Frozen52 older main estimates total55471996809 bytes; selected largest1499665864-byte source independently restores through50923 ranges/1524 recipes/670490328 payload bytes. Eight corruptions/actual-original order RED pass;662 native dictionary stdout bodies recover by verified Git identities. Actual encoder-work denial passes and restores both sidecars/alias after an initial strict sidecar refusal. Originals intact; remaining51 cohort members and canonical45.2 admission/disposal stay open. Evidence: `docs/checkpoints/monitor-cohort-seed45-2026-11-18/REVIEW.md`. First hook aggregate refusal is retained; only new prose is routed with exact reconstruction/four controls, accepted predecessors unchanged. Capacity44 precedes further growth, then new-monitor retention/reuse under45.1.1.1.

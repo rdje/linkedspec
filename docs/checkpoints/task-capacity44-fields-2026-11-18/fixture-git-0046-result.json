@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "git",
+    "rev-parse",
+    "08c39a2dfb4be628af24a445a7fdbb98a82e962f:docs/tasks/PERL-ACTIONIR-AST-MIGRATION.md"
+  ],
+  "cwd": ".",
+  "ended_utc": "2026-11-18T10:40:36.299105+00:00",
+  "exit": 0,
+  "started_utc": "2026-11-18T10:40:36.289348+00:00"
+}

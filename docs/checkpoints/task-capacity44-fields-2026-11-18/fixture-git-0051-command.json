@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "git",
+    "rev-parse",
+    "873003e8901e2b48fd0a289db2540e94bc4d5039:docs/tasks/STAGED-LINKED-PARSING.md"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-18T10:40:36.363869+00:00"
+}

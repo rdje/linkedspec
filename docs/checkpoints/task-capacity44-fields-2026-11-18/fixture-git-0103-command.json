@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "git",
+    "ls-tree",
+    "--name-only",
+    "HEAD",
+    "--",
+    "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.10.json"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-18T10:40:37.166244+00:00"
+}

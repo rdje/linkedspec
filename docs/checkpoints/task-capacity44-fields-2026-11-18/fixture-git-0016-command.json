@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "git",
+    "rev-parse",
+    "d34acedac2583bd7ef7ab805880710cd806afbdd:docs/tasks/JULIA-BACKEND-PARITY.md"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-18T10:40:35.804552+00:00"
+}

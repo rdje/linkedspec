@@ -3720,12 +3720,40 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Outcome: Ten source epochs/52 IDs/37 commentary pointers/9383 bytes/62 public queries/80 controls PASS. Scope-bearing Conformance source unchanged; finite-route capacity44 scheduled. Evidence: docs/checkpoints/task-capacity43-2026-11-18/REVIEW.md.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.44`
-  Status: `pending`
+  Status: `active`
   Priority: P2 enabling prerequisite; before capacity exhaustion.
   Goal: Deliver a verified route for further task capacity beyond strict commentary-only extraction.
   Acceptance: Preserve current contracts/direct consumers, complete original queries and open bodies; qualify historical fields before relocation. Any shared-tool/contract repair uses a canonical child; no ceiling increase or native admission.
   Intake43: Frozen fixed-label resource selection finds33 alternatives/projected15079 bytes, not a joint or future bound. Scope-bearing candidates remain unchanged.
   Schedule: After root source anchors, before helper/caller expansion, or earlier if a bounded slice cannot fit safely. Current root work continues.
+
+  Children: `.0` qualify a data-only Verification-field epoch that retains all other fields; any actual shared-tool/contract repair still needs a canonical child.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.44.0`
+  Status: `completed`
+  Goal: Qualify and apply a field-preserving source epoch for scope-bearing closed conformance-reading records.
+  Acceptance: Remove only profitable closed Verification field bytes; retain every other field/body byte, IDs, scopes, reading/provenance data, prefix/frontier/open bodies and prior source identity. Qualify with unmodified native readers/metadata before mutation; public original queries and independent corruption controls must pass. No reading/runtime admission, tool/contract/cap change or unsafe39/41 route.
+  Activation: Clean121a3730a1df8f1a664ee52d07c5ab326b41bcc5; raw source remains unchanged until before-use inputs and the complete proposal are qualified. If existing format rejects preservation, split before mechanical repair.
+
+  Verification tier: `focused`
+  Focused checks: Independent full-source/field preservation and nine controls; complete seeded unmodified native v1 registry,93 exact public queries, actual metadata validator, canonical143-Scope parser/RED, historical/current readonly recovery; book/Knowledge/scope/memory/history/pressure/whitespace and normal hooks.
+  Canonical trigger: Parent admission44.1, shared repair44.2 and final clean push; this is data-only existing-v1 use with no shared tool/contract/cap change.
+  Claim verification: `docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.44.0.json`
+  Outcome: Field-preserving v1 data epoch retains180 IDs/all88 unselected bodies/every non-Verification byte and complete prefix/frontier/125283-byte tail. Exactly92 closed fields renew37716 bytes. Nine controls/93 exact public queries/seeded29-epoch native587-to679 validation pass; canonical parser retains143 Scope inputs and detects a changed Scope. Reading stays deferred89/143; tools/CORE/format/caps unchanged. Parent admission44.1/shared operative-field guard44.2 and39/41 remain open. Evidence: docs/checkpoints/task-capacity44-fields-2026-11-18/REVIEW.md.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.44.1`
+  Status: `pending`
+  Priority: Deferred verification after agreed cleanup implementation, or at the next required canonical publication boundary.
+  Goal: Complete canonical admission and parent closeout for the field-preserving task-data route.
+  Acceptance: Exact clean staged/HEAD receipt, preserved source/manifests/current operative fields and public original-source queries. No renewed reading/runtime claim; retain separate39/41/44.2 ownership and native4.2 gaps.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.44.2`
+  Status: `pending`
+  Priority: P2 after agreed feature coverage; before any unqualified operative-extra-field epoch.
+  Goal: Guard generic source-epoch mutation against operative extra-field loss while retaining accepted v1 replay.
+  Reproduction: Actual compact_epoch projection of frozen CONFORMANCE-SOURCE-READING.1.1 drops Scope/reading evidence; the independent44.0 preservation oracle is RED. Private qualified44.0 data remains safe; no past accepted loss is asserted.
+  Root cause: Generic projection retains CORE only. epoch_source also calls compact_epoch for source preconditions, coupling a future admission guard to historical readonly recovery.
+  Acceptance: Preserve or refuse operative fields before mutation; retain all accepted v1 manifests/readers and44.0 exact queries; audit affected historical contracts under preserved sources. Use a canonical mechanical child; leave distinct alias39/indented-definition41 owners explicit.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45`
   Status: `active`

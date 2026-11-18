@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "git",
+    "rev-parse",
+    "4f721495bfd12cc40f58c6d9545c0050d0711ef6:docs/tasks/TASK-TREE-METADATA-HYGIENE.md"
+  ],
+  "cwd": ".",
+  "ended_utc": "2026-11-18T10:40:37.724837+00:00",
+  "exit": 0,
+  "started_utc": "2026-11-18T10:40:37.713168+00:00"
+}

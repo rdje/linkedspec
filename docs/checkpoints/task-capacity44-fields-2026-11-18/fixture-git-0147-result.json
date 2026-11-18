@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "git",
+    "rev-parse",
+    "659f19d748ddc9ddd6bc1c40c2c7b2d63107b138:docs/tasks/PERL-PRIVATE-FACTORY-CAPTURE.md"
+  ],
+  "cwd": ".",
+  "ended_utc": "2026-11-18T10:40:37.977256+00:00",
+  "exit": 0,
+  "started_utc": "2026-11-18T10:40:37.933058+00:00"
+}

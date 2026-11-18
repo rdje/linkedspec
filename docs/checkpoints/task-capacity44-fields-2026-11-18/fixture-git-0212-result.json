@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "git",
+    "rev-parse",
+    "b22c39a0620024b49561a883de44048bf8afc310:docs/tasks/METHOD-LIKE-DSL-MIGRATION.md"
+  ],
+  "cwd": ".",
+  "ended_utc": "2026-11-18T10:40:39.352821+00:00",
+  "exit": 0,
+  "started_utc": "2026-11-18T10:40:39.340725+00:00"
+}

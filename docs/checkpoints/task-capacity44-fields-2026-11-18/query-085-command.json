@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "bash",
+    "tools/run_python_project_data.sh",
+    "tools/read_task_narrative.py",
+    "--tree",
+    "CONFORMANCE-SOURCE-READING",
+    "--epoch",
+    "TYPE-REFERENCE-BOOK.1.2.23.4.44.0",
+    "--id",
+    "CONFORMANCE-SOURCE-READING.1.86"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-18T10:46:47.834040+00:00"
+}

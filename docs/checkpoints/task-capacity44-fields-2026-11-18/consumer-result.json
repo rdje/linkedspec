@@ -1,0 +1,8 @@
+{
+  "canonical_scope_inputs_unchanged": true,
+  "card_sha256": "c0c6e73a57039ae5980c4b444b00e4f089c712061655e99f501bc3e7bd10bde2",
+  "groups": 143,
+  "limits": "Task parser inputs only; no current source-identity/range audit, new reading credit or runtime proof.",
+  "result": "PASS",
+  "scope_change": "RED"
+}

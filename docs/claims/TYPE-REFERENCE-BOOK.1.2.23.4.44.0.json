@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.44.0",
+  "claims": [
+    {
+      "name": "field-preserving-task-data-epoch",
+      "statement": "Field-preserving v1 data epoch retains180 IDs/all88 unselected bodies/every non-Verification byte and complete prefix/frontier/125283-byte tail. Exactly92 closed fields renew37716 bytes. Nine controls/93 exact public queries/seeded29-epoch native587-to679 validation pass; canonical parser retains143 Scope inputs and detects a changed Scope. Reading stays deferred89/143; tools/CORE/format/caps unchanged. Parent admission44.1/shared operative-field guard44.2 and39/41 remain open.",
+      "scope": "Exact CONFORMANCE-SOURCE-READING source at121a, selected92 profitable closed Verification intervals, retained complete original, qualified current data image and direct Scope parser. No new reading/runtime/native admission, shared producer/guard repair or cap/format change; parent canonical admission deferred.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/task-capacity44-fields-2026-11-18/review.py --current",
+        "granularity": "Every ordered ID/body/field interval and untouched byte; complete seeded epoch population, actual public query bodies, data/source identities and the143-group canonical Scope parser.",
+        "result": "{\"consumer_groups\": 143, \"consumer_scope_control\": \"RED\", \"controls\": 9, \"current_boundary\": true, \"ids\": 180, \"limits\": \"Exact task-data epoch only. Every non-Verification byte retained; reading/runtime/native admission and shared39/41 repairs unchanged. Full namespace/native/per-read/physical/outer/source-origin closure remains4.2/SESSION5.\", \"native_after\": 679, \"native_before\": 587, \"queries\": 93, \"renewed_bytes\": 37716, \"result\": \"PASS\", \"seeded_epochs\": 29, \"selected\": 92, \"tail_bytes\": 125283, \"unselected\": 88}"
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "A CORE-only projection or plausible marker could hide Scope/provenance loss, changed fields/open bodies/tails or altered coverage parser inputs.",
+        "oracle": "Independent raw-line before/after reconstruction plus the actual canonical coverage expressions and retained Git source; unmodified native v1 consumer acceptance is checked separately from preservation.",
+        "red_control": "Actual generic projector is RED at all-non-Verification preservation. Nine effective source/field/body/pointer/ID/prefix/tail controls reject; the canonical parser detects an actual in-memory Scope change."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Before-use qualification/landing/consumer inputs, actual native commands/results/full channels, complete logical Git source and final reader/data seals retained. Earlier unused reader image survives in landing inputs; actual final reader is sealed before its first use. Wider wildcard task namespace, complete native/toolchain/library/cache/OS/environment, per-read/physical/outer-first-use/source-origin closure remains4.2/SESSION5. Historical reading/runtime/canonical claims are not renewed."
+      }
+    },
+    {
+      "name": "post-seed-outgoing-estimate",
+      "statement": "Committed121a estimates1095384877 non-thin bytes/16 ahead versus cached3e04, excluding this capacity slice.",
+      "scope": "Committed HEAD against cached origin/main only; all uncommitted changes excluded. No network remote refresh or negotiated wire/server/future-size promise. Source/policy/config/ref/command and logical-object metadata retained before pack use; native/physical Git/cache/compressor/toolchain/OS closure remains4.2/SESSION5. Raw diagnostic pack remains ignored on this volume. Preparation100MB is advisory, not a bound on future work or CI receipt growth.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/publication-size-monitor-2026-11-12/measure.py",
+        "granularity": "Dated committed/cached-ref range, source/ref/config/command/logical-object metadata and actual observed pack identities.",
+        "result": "{\"ahead\": 16, \"cached_origin_main\": \"3e04f0830abb0338542027d7bf2d2634c34596e7\", \"decimal_gb\": 1.095384877, \"early_push_trigger_bytes\": 1500000000, \"estimated_non_thin_pack_bytes\": 1095384877, \"evidence\": \".linkedspec-data/push-monitor/20261118T103037.956259Z\", \"gib\": 1.0201566638424993, \"head\": \"121a3730a1df8f1a664ee52d07c5ab326b41bcc5\", \"largest_outgoing_blob_bytes\": 32505407, \"largest_outgoing_blob_oid\": \"b597ca8892f112ced3df728d1e4a54ad221d962c\", \"limits\": \"Committed HEAD against cached origin/main only; all uncommitted changes excluded. No network remote refresh or negotiated wire/server/future-size promise. Source/policy/config/ref/command and logical-object metadata retained before pack use; native/physical Git/cache/compressor/toolchain/OS closure remains4.2/SESSION5. Raw diagnostic pack remains ignored on this volume. Preparation100MB is advisory, not a bound on future work or CI receipt growth.\", \"object_format\": \"sha1\", \"object_rows\": 7647, \"pack_footer\": \"815290efe2569416d74584fc7a6536b2e70e5cce\", \"pack_sha256\": \"ecc4439b1f64530c22e2f0a7bad2695a67df2b4b802ef6ecd58304fc3810a28a\", \"packed_objects\": 7647, \"preparation_due\": false, \"preparation_threshold_bytes\": 1400000000, \"remaining_to_trigger_bytes\": 404615123, \"trigger_reached\": false, \"unique_object_ids\": 7647}"
+      },
+      "falsify": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.30",
+        "reason": "Independent native actual-pack falsification/admission remains30. Raw operational pack remains retained; no wire/server/future-size guarantee."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Before-use qualification/landing/consumer inputs, actual native commands/results/full channels, complete logical Git source and final reader/data seals retained. Earlier unused reader image survives in landing inputs; actual final reader is sealed before its first use. Wider wildcard task namespace, complete native/toolchain/library/cache/OS/environment, per-read/physical/outer-first-use/source-origin closure remains4.2/SESSION5. Historical reading/runtime/canonical claims are not renewed."
+      }
+    }
+  ]
+}

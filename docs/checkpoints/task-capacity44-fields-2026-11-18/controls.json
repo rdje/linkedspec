@@ -1,0 +1,41 @@
+{
+  "controls": [
+    {
+      "control": "actual generic projector drops operative fields",
+      "refusal": "all non-Verification bytes retained"
+    },
+    {
+      "control": "Scope",
+      "refusal": "all non-Verification bytes retained"
+    },
+    {
+      "control": "reading evidence",
+      "refusal": "all non-Verification bytes retained"
+    },
+    {
+      "control": "Goal",
+      "refusal": "all non-Verification bytes retained"
+    },
+    {
+      "control": "open/unselected body",
+      "refusal": "complete open/unselected body"
+    },
+    {
+      "control": "missing epoch pointer",
+      "refusal": "all non-Verification bytes retained"
+    },
+    {
+      "control": "missing selected ID",
+      "refusal": "ordered complete definitions"
+    },
+    {
+      "control": "complete prefix",
+      "refusal": "complete prefix"
+    },
+    {
+      "control": "complete frontier/tail",
+      "refusal": "complete frontier/tail"
+    }
+  ],
+  "result": "PASS"
+}

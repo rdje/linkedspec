@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "git",
+    "rev-parse",
+    "c97b864fe9e9de16eaff5bcc840e46e97afe1699:docs/tasks/RUST-PARITY.md"
+  ],
+  "cwd": ".",
+  "ended_utc": "2026-11-18T10:40:38.565761+00:00",
+  "exit": 0,
+  "started_utc": "2026-11-18T10:40:38.555632+00:00"
+}
