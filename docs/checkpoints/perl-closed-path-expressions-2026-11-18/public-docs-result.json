@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "bash",
+    "tools/project_data_run.sh",
+    "env",
+    "PERL5LIB=",
+    "PERL5OPT=",
+    "perldoc",
+    "-u",
+    "File::Spec"
+  ],
+  "cwd": ".",
+  "ended_utc": "2026-11-18T00:57:55.852044+00:00",
+  "exit": 0,
+  "started_utc": "2026-11-18T00:57:55.599331+00:00"
+}

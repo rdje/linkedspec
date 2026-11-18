@@ -28,6 +28,7 @@
 {"bytes":2068,"lines":31,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-canonical-set-result-composition.md","sha256":"71294c4ec7ea36c74e90c44106ff0841af83bfd470bb9a4cc47f5220473e14b1","type":"member"}
 {"bytes":2710,"lines":38,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-capture-endpoint-local-register-repair.md","sha256":"4d847d9576a2c849a98686ae08aa8d5cf8dfe0d235914968e4c4435f2f367766","type":"member"}
 {"bytes":2960,"lines":50,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-capture-slice-delimiter-seek-boundary.md","sha256":"a448dbc16227f14d91e34544efc624ed3397b5f2dce4c0bb0f3156338e847fa5","type":"member"}
+{"bytes":1964,"lines":17,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.1","path":"docs/knowledge/perl-closed-path-expression-boundaries.md","sha256":"93fb93d84b80d9aff78fb0073b5b536393d96c3e8613e08acef90d3df943ed76","type":"member"}
 {"bytes":3470,"lines":51,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-codeblock-boolean-literal-kind-drift.md","sha256":"9141a3c3f4f56903229bf37f5e6cb6bf38d96619ba7a7ae0c93b4f20a84e8d1b","type":"member"}
 {"bytes":6591,"lines":104,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-codeblock-composition-dispatch-gap.md","sha256":"f2280f1bfff1e02364b99aa9098df6a72d29ef1f686fe8d0dce36e2bb77db3f3","type":"member"}
 {"bytes":5252,"lines":74,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-codeblock-push-composition.md","sha256":"56ae8e36bd252c345eebaea1b6668b6afc5767af03c3c30a1e031a3a84634035","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":3308,"lines":45,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-mapped-replacement-nested-continuation.md","sha256":"42f58aafaefc7e15947a49c1d5bbbba920ff3757c9983d1a26c8a2eb731741dd","type":"member"}
 {"bytes":12622,"lines":187,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-mark-name-argument-readiness-gap.md","sha256":"129bbc3a71c35128fdc2dd906bdb0d61cc02da41098c86003f077672664ffb9f","type":"member"}
 {"bytes":2991,"lines":43,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-match-alias-writability.md","sha256":"26c7e28e0703b2f94171c586bec100964d062f764db3534ffe5a4c119d9f89c8","type":"member"}
-{"bytes":9233,"lines":120,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-mcp-decoded-server.md","sha256":"34eb9ec7909362b322f35e62321587b47d88b7dc0d66055d2e7d408b8d6e8c64","type":"member"}

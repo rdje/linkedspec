@@ -1,0 +1,47 @@
+{
+  "docs/checkpoints/perl-closed-path-expressions-2026-11-18/REVIEW.md": {
+    "bytes": 4944,
+    "mode": 420,
+    "sha256": "6821524e04f7aca7a6077ca2a99f7e7f701f2728d84881dbeb93f5b0526f5591"
+  },
+  "docs/checkpoints/perl-closed-path-expressions-2026-11-18/render_landing.py": {
+    "bytes": 3418,
+    "mode": 420,
+    "sha256": "f3c155fb8ce75dd1807b7c1f044e0c57666326b7f70a57ad5cb5a92d37f83ea0"
+  },
+  "docs/checkpoints/perl-closed-path-expressions-2026-11-18/validation.json": {
+    "bytes": 563,
+    "mode": 420,
+    "sha256": "18fc4f96a3afe83c90653df235707ec38bdb48150a0f5b3db5ecc5e89b132242"
+  },
+  "docs/knowledge/perl-closed-path-expression-boundaries.md": {
+    "bytes": 1964,
+    "mode": 420,
+    "sha256": "93fb93d84b80d9aff78fb0073b5b536393d96c3e8613e08acef90d3df943ed76"
+  },
+  "docs/linkedspec-book/src/development/documentation-workflow.md": {
+    "bytes": 93771,
+    "mode": 420,
+    "sha256": "cd7b07916aa1fbc61b6e920d95b636be10bde876f7a46bf637c86bd8abd8b28e"
+  },
+  "knowledge-map/scripts/gen_knowledge_map.sh": {
+    "bytes": 8949,
+    "mode": 493,
+    "sha256": "22dd291a01e14a011e6a634193ba50fcfc627a02e843befded64f517eb808f4c"
+  },
+  "tools/reference_scope.py": {
+    "bytes": 18534,
+    "mode": 420,
+    "sha256": "43f98dab9de01d70437ca4baa2a597caf3de9b7b20442d1a4391663a2ea8255a"
+  },
+  "tools/run_mdbook_local.sh": {
+    "bytes": 1731,
+    "mode": 493,
+    "sha256": "ef232c0bcb54fd2b32478b97e2ed98ede533873bf60332226e0c1af319780515"
+  },
+  "tools/update_reference_scope.py": {
+    "bytes": 2325,
+    "mode": 420,
+    "sha256": "f3d35bf43ec43d283759f57a962f98b1ed830df31a4c7c86d75a550e04b5b412"
+  }
+}

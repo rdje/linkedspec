@@ -1,0 +1,62 @@
+{
+  "docs/checkpoints/perl-closed-path-expressions-2026-11-18/capture.py": {
+    "bytes": 10079,
+    "mode": 420,
+    "sha256": "271de1c17026da6dc38f7902daa2fb1576b6694b8cd5b36da371fa702577c655"
+  },
+  "docs/checkpoints/perl-closed-path-expressions-2026-11-18/constructor_probe.pl": {
+    "bytes": 907,
+    "mode": 420,
+    "sha256": "40dc54a7116abd08ebaa6838ff851ad838c79dd532a8c7177a7d392251e94f93"
+  },
+  "docs/checkpoints/perl-closed-path-expressions-2026-11-18/model.py": {
+    "bytes": 9910,
+    "mode": 420,
+    "sha256": "d71d2fccc5cd11dba7597dacfddbcd7ae9bfa7417c33e107f662fa949d03cb32"
+  },
+  "docs/checkpoints/perl-closed-path-expressions-2026-11-18/oracle.py": {
+    "bytes": 1296,
+    "mode": 420,
+    "sha256": "d6117310213a6a7e4fc9e5d4b704380c17308f2d9ff63ea0c00ecf06264dd35c"
+  },
+  "docs/checkpoints/perl-closed-path-expressions-2026-11-18/specimens.json": {
+    "bytes": 2729,
+    "mode": 420,
+    "sha256": "738276d81d626eb6b60f1911c2ce2528b31676f892d1b3689df7852b2eca847f"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/full-stdout.gz": {
+    "bytes": 2200456,
+    "mode": 420,
+    "sha256": "198a04a6e453a09eca517adeec378f55705acde79dab26e2a652f3e7eb797524"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/lexer-full.pl": {
+    "bytes": 12486,
+    "mode": 420,
+    "sha256": "0d8a4d30b690a96d83ea7116b5b326ac98eede1f999013e238371cafbefd9d56"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/source-inputs.json": {
+    "bytes": 44529,
+    "mode": 420,
+    "sha256": "d6453f88d3d64f6917e086a54b84acc905a6468e552c6a4a630d1b46bb766f20"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/source-request.gz": {
+    "bytes": 446983,
+    "mode": 420,
+    "sha256": "522da46d2628762f256459e39da94cab3bdb5365652685b2a2cb0005a8ad2e6b"
+  },
+  "tools/project_data_env.sh": {
+    "bytes": 9311,
+    "mode": 493,
+    "sha256": "a389533fd1e80737091a10eeea08ec807c429f9ce212a42f47a4f02c9b4cef73"
+  },
+  "tools/project_data_run.sh": {
+    "bytes": 11043,
+    "mode": 493,
+    "sha256": "65f2b526b3547e00fa57b11dc9ef3d11e719a4ad5dcc383cb5a87e3104e9b82f"
+  },
+  "tools/run_python_project_data.sh": {
+    "bytes": 1486,
+    "mode": 493,
+    "sha256": "0bc03bb8f4ce550397da9fda086215a1d9f6f452ec413605fbcb8976c06af604"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "bash",
+    "tools/run_python_project_data.sh",
+    "docs/checkpoints/perl-closed-path-expressions-2026-11-18/review.py"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-18T01:03:06.568989+00:00",
+  "exit": 0,
+  "ended_utc": "2026-11-18T01:03:11.464350+00:00"
+}

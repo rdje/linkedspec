@@ -2254,9 +2254,15 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Outcome: 159/IO322/fullStmt322/operand192/Variable-family10128;88579 source spans/eight specimens/source RED/ten corruptions/current159 PASS. Original count refusal and qualified companion retained. Evidence: docs/checkpoints/perl-direct-paths-2026-11-18/REVIEW.md.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.1`
-  Status: `pending`
+  Status: `completed`
   Goal: Qualify closed literal/concatenation/public-constructor source expressions and retained targets.
   Acceptance: Exact expression/argument boundaries, source conditions and target bytes/modes; preserve all unqualified roots, output/readback roles and complete cohorts. No application-value/callee claim.
+  Activation: Clean b248ad010; structure0 and inherited159-source/322-site observations remain exact. Source-expression candidates only; root/scope2 qualifies bindings separately.
+  Verification tier: `focused`
+  Focused checks: Closed-expression grammar and full-statement boundaries, authored native source controls/changed-source RED, exact source/target identities and unresolved cohorts; rendered book, scope, memory, histories and normal hooks.
+  Canonical trigger: Registration4.1.2/final clean push; no shared runtime/tool/contract/policy changes.
+  Claim verification: `docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.1.json`
+  Outcome: Exact159/IO322/open192;closed direct34(input32/output2),52 unbound spelling candidates/one closed initializer/no corpus constructor request. Conditional targets33 equal earlier32+baseline bytes/modes;12 specimens/source RED/11 controls/current pass. Evidence: docs/checkpoints/perl-closed-path-expressions-2026-11-18/REVIEW.md.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2`
   Status: `pending`

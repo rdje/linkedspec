@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "bash",
+    "tools/project_data_run.sh",
+    "env",
+    "PERL5LIB=",
+    "PERL5OPT=",
+    "perl",
+    "docs/checkpoints/perl-direct-paths-2026-11-18/lexer-full.pl"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-18T00:57:58.447587+00:00"
+}

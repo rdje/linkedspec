@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":3782,"lines":52,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.79.6.2","path":"docs/knowledge/rust-callable-pipeline-result-guards.md","sha256":"d9999ec4b220800f8e4eb21dadfa9848889951dbc209e0898778a8eeec5ff785","type":"member"}
 {"bytes":4965,"lines":74,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-canonical-primary-cli-trace.md","sha256":"655ccae44aadf93b90b26ebed81f372649612f8bcd269725a855e6c9c828217f","type":"member"}
 {"bytes":2574,"lines":38,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-canonical-set-result-guards.md","sha256":"5bfb6596e9d90e02798eff5b65417902a3e9ba42e8960ba6849a12512f308bb6","type":"member"}
 {"bytes":2934,"lines":41,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-capture-endpoint-match-presence-repair.md","sha256":"b005e8f031a470c5df31fb6a7f843e73b74d12fb7dc5b3c5374fc2a8eaff224b","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":6475,"lines":84,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-semantic-query-evaluator.md","sha256":"100f04900699bbc1e24dcdf9bb094821a8aec4ac8091abe072d56b6816138a1e","type":"member"}
 {"bytes":4771,"lines":67,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-semantic-repeated-binding-identity-gap.md","sha256":"7e147fe259d6d42c2d2f3f86cfddc91132fbe5e0bb9bba22eadcda2a4ccd44a4","type":"member"}
 {"bytes":8155,"lines":105,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-semantic-runtime-observation.md","sha256":"832a7a23abec87287b1e135b4a02f1aeb320ce54a45c0245024072a9e68fc986","type":"member"}
-{"bytes":6833,"lines":81,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-semantic-static-projection.md","sha256":"444711d26669f79decf49aed2b1067539fc7e6badd2b186595dea7b67ebbcf7c","type":"member"}

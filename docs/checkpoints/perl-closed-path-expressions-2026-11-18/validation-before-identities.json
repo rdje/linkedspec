@@ -1,0 +1,77 @@
+{
+  "MEMORY.md": {
+    "bytes": 1820,
+    "mode": 420,
+    "sha256": "b0e425e83cf6ff08fc0e841b4e8b7ffb0d34aad9c3c41aa042dceed9af841a4e"
+  },
+  "docs/checkpoints/perl-closed-path-expressions-2026-11-18/REVIEW.md": {
+    "bytes": 4625,
+    "mode": 420,
+    "sha256": "6a72140e7dd98785af023524ce64e911dc85be6eaaa4089b25f5be6ad5e7d3d6"
+  },
+  "docs/checkpoints/perl-closed-path-expressions-2026-11-18/record_validation.py": {
+    "bytes": 5838,
+    "mode": 420,
+    "sha256": "a6b2fbb8d3586da352e0ff7a34a8b7b4b167ae4538a783bab228950979eb6734"
+  },
+  "docs/checkpoints/perl-closed-path-expressions-2026-11-18/review.py": {
+    "bytes": 16726,
+    "mode": 420,
+    "sha256": "51f2773e064958f0a23af93c0f80507fe78de43fdb5a5449661c9bbac47b6d1c"
+  },
+  "docs/knowledge/perl-closed-path-expression-boundaries.md": {
+    "bytes": 1880,
+    "mode": 420,
+    "sha256": "959168b53775652f11fb836717122064a2abcb430661d56e6a07bb834f6561a6"
+  },
+  "docs/linkedspec-book/src/development/documentation-workflow.md": {
+    "bytes": 93579,
+    "mode": 420,
+    "sha256": "d50dcc7c34d6292fc5545ad5b21e1b6439c57f60a99785efdee0905015fe312a"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.overview.md": {
+    "bytes": 632049,
+    "mode": 420,
+    "sha256": "53e3ffdf8a62c5445815203b6baa5137d5f753d59c81695907f9bb01c0c3dab8"
+  },
+  "knowledge-map/scripts/gen_knowledge_map.sh": {
+    "bytes": 8949,
+    "mode": 493,
+    "sha256": "22dd291a01e14a011e6a634193ba50fcfc627a02e843befded64f517eb808f4c"
+  },
+  "scripts/check_memory_architecture.sh": {
+    "bytes": 3833,
+    "mode": 493,
+    "sha256": "4496a79f81339a904174d5dfb422fcfb95489579f684a43827803143fc367992"
+  },
+  "tools/read_task_tree.pl": {
+    "bytes": 5138,
+    "mode": 493,
+    "sha256": "370f3dac2f8252fc87bb958ee2de1592116c64529773ce8a3f5d790df23acf79"
+  },
+  "tools/reference_scope.py": {
+    "bytes": 18534,
+    "mode": 420,
+    "sha256": "43f98dab9de01d70437ca4baa2a597caf3de9b7b20442d1a4391663a2ea8255a"
+  },
+  "tools/roll_document_history.pl": {
+    "bytes": 14589,
+    "mode": 493,
+    "sha256": "2e7d20efd52fbdb82bcb367c9b8e63686f614b16597df5fca74c1f06108f20e6"
+  },
+  "tools/run_mdbook_local.sh": {
+    "bytes": 1731,
+    "mode": 493,
+    "sha256": "ef232c0bcb54fd2b32478b97e2ed98ede533873bf60332226e0c1af319780515"
+  },
+  "tools/update_reference_scope.py": {
+    "bytes": 2325,
+    "mode": 420,
+    "sha256": "f3d35bf43ec43d283759f57a962f98b1ed830df31a4c7c86d75a550e04b5b412"
+  },
+  "tools/update_task_tree_index.pl": {
+    "bytes": 3790,
+    "mode": 493,
+    "sha256": "70a296bf960be17bcafbe0b31d423b8acd85f53539e73b0ac099d044f630e78a"
+  }
+}

@@ -212,6 +212,18 @@ Retain the complete source statement as well as a bounded open-operand projectio
 
 PPI's Variable-family node count does not count standalone initializer statements. In `open(my $fh, '<', $path)`, PPI1.270 returns an inner Variable statement containing `my $fh, '<', $path` under the argument list. Keep that container and raw text before treating a node as `my $path = ...`. A controlled bare `open my $fh, '<', '0' || 'fallback.json';` also shows why the full statement matters: the inherited bounded operand view keeps the first quoted term while the full tree retains the operator and fallback. These are source views, with no evaluated argument or reached-read claim.
 
+Closed source expressions still need separate binding and root evidence. The bounded expression pass preserves all 159 sources and 322 I/O sites, including 192 `open` records. It models restricted ASCII quoted strings, grouping, concatenation, and calls to the public `File::Spec->catfile` or `File::Spec->catdir` methods with closed scalar arguments. For example, these spellings name the same conditional repository file under the recorded public constructor on Darwin:
+
+```perl
+use File::Spec ();
+my $concatenated = 'tests/' . ('fixtures/' . 'nested_handler_error.json');
+my $constructed = File::Spec->catfile('tests', 'fixtures', 'nested_handler_error.json');
+```
+
+The actual corpus has 34 closed direct source expressions: 32 inputs and two outputs. Among 52 initializer candidates matched by scalar spelling in the same source file, only one has a closed expression. Every variable binding remains unqualified. No corpus constructor request is closed under this bounded model. The 33 conditional target files exactly match the earlier 32 literal inputs plus one historical baseline, including bytes and modes. Twelve inert specimens, an actual changed-source RED and eleven evidence corruptions pass. This strengthens the existing source qualification without adding fixture coverage or proving a successful application run.
+
+`File::Spec->catfile($repo_root, 'tests', 'cases.json')` still needs evidence for its root, scope and phase. Matching a scalar name elsewhere in the file does not resolve that binding. Output paths supply no input-body credit, and every relative lookup retains its assumption that the working directory is the repository root. For a bare `open`, an operand containing `||` remains unqualified, as do interpolation, escapes, unknown roots, expanded lists and nested constructors. These source checks do not execute the inspected programs or helpers. A separate probe executes the public File::Spec API on the recorded host.
+
 For this bounded source shape, an unrelated literal declaration can separate a path declaration from an open:
 
 ```perl

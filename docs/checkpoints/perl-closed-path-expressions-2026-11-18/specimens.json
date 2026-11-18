@@ -1,0 +1,75 @@
+[
+  {
+    "id": "literal",
+    "source": "open my $fh, '<:raw', 'tests/fixtures/nested_handler_error.json' or die 'read';\n",
+    "direct": ["tests/fixtures/nested_handler_error.json"],
+    "closed_initializers": []
+  },
+  {
+    "id": "concat",
+    "source": "open my $fh, '<', 'tests/' . ('fixtures/' . 'nested_handler_error.json') or die 'read';\n",
+    "direct": ["tests/fixtures/nested_handler_error.json"],
+    "closed_initializers": []
+  },
+  {
+    "id": "constructor",
+    "source": "open(my $fh, '<', File::Spec->catfile('tests', 'fixtures', 'nested_handler_error.json')) or die 'read';\n",
+    "direct": ["tests/fixtures/nested_handler_error.json"],
+    "closed_initializers": []
+  },
+  {
+    "id": "directory-concat",
+    "source": "my $path = File::Spec->catdir('tests', 'fixtures') . '/nested_handler_error.json';\nopen my $fh, '<', $path or die 'read';\n",
+    "direct": [null],
+    "closed_initializers": ["tests/fixtures/nested_handler_error.json"]
+  },
+  {
+    "id": "literal-quote",
+    "source": "open my $fh, '<', q{tests/fixtures/nested_handler_error.json} or die 'read';\n",
+    "direct": ["tests/fixtures/nested_handler_error.json"],
+    "closed_initializers": []
+  },
+  {
+    "id": "boolean-boundary",
+    "source": "open my $fh, '<', '0' || 'tests/fixtures/nested_handler_error.json';\n",
+    "direct": [null],
+    "closed_initializers": [],
+    "projection_match": false
+  },
+  {
+    "id": "unknown-root",
+    "source": "my $path = File::Spec->catfile($root, 'tests', 'cases.json');\nopen my $fh, '<', $path or die 'read';\n",
+    "direct": [null],
+    "closed_initializers": []
+  },
+  {
+    "id": "list-expansion",
+    "source": "open my $fh, '<', File::Spec->catfile(qw(tests fixtures x.json)) or die 'read';\n",
+    "direct": [null],
+    "closed_initializers": []
+  },
+  {
+    "id": "interpolation",
+    "source": "open my $fh, '<', \"tests/$name.json\" or die 'read';\n",
+    "direct": [null],
+    "closed_initializers": []
+  },
+  {
+    "id": "escape",
+    "source": "open my $fh, '<', 'tests/fixtures/x\\x2ejson' or die 'read';\n",
+    "direct": [null],
+    "closed_initializers": []
+  },
+  {
+    "id": "scope-write-candidates",
+    "source": "my $path = 'tests/outer.json';\n{ my $path = 'tests/inner.json'; $path = 'changed.json'; open my $fh, '<', $path; }\n",
+    "direct": [null],
+    "closed_initializers": ["tests/outer.json", "tests/inner.json"]
+  },
+  {
+    "id": "output-phase",
+    "source": "BEGIN { open my $marker, '>', '.linkedspec-data/closed-path-expression.marker'; }\nopen my $fh, '<', 'tests/fixtures/nested_handler_error.json';\n",
+    "direct": [".linkedspec-data/closed-path-expression.marker", "tests/fixtures/nested_handler_error.json"],
+    "closed_initializers": []
+  }
+]

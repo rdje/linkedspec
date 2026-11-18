@@ -1,0 +1,52 @@
+{
+  "docs/checkpoints/perl-closed-path-expressions-2026-11-18/capture-summary.json": {
+    "bytes": 528,
+    "mode": 420,
+    "sha256": "1bd2238417bad982aa025efeb0e0ff766c919aa9f4ee90baf6e00be4403d487f"
+  },
+  "docs/checkpoints/perl-closed-path-expressions-2026-11-18/capture_recovery.py": {
+    "bytes": 2373,
+    "mode": 420,
+    "sha256": "29a342cfe0e989744afeb527361c718b9b58a12b6adafa92beda69656a70a429"
+  },
+  "docs/checkpoints/perl-closed-path-expressions-2026-11-18/model.py": {
+    "bytes": 9910,
+    "mode": 420,
+    "sha256": "d71d2fccc5cd11dba7597dacfddbcd7ae9bfa7417c33e107f662fa949d03cb32"
+  },
+  "docs/checkpoints/perl-closed-path-expressions-2026-11-18/oracle.py": {
+    "bytes": 1296,
+    "mode": 420,
+    "sha256": "d6117310213a6a7e4fc9e5d4b704380c17308f2d9ff63ea0c00ecf06264dd35c"
+  },
+  "docs/checkpoints/perl-closed-path-expressions-2026-11-18/review.py": {
+    "bytes": 16726,
+    "mode": 420,
+    "sha256": "51f2773e064958f0a23af93c0f80507fe78de43fdb5a5449661c9bbac47b6d1c"
+  },
+  "docs/checkpoints/perl-closed-path-expressions-2026-11-18/source-identities.json": {
+    "bytes": 44529,
+    "mode": 420,
+    "sha256": "25649e0471c9d6ac841463d11d660f975c708d05006be9a5a602ff7724f08870"
+  },
+  "docs/checkpoints/perl-closed-path-expressions-2026-11-18/target-identities.json": {
+    "bytes": 19588,
+    "mode": 420,
+    "sha256": "b7ea15e99c412f057cec55c45fecb444ebb2f4475a6dcc3af485d8be4c2384ae"
+  },
+  "docs/checkpoints/perl-closed-path-expressions-2026-11-18/target-lookups.json": {
+    "bytes": 6284,
+    "mode": 420,
+    "sha256": "0bcbeea8b36e570e55e6805dfd68efe740ecb4226691b9ae4ccfa3431ab08483"
+  },
+  "docs/checkpoints/perl-literal-open-qualification-2026-11-17/targets-identities.json": {
+    "bytes": 5933,
+    "mode": 420,
+    "sha256": "adde6c3a4113c0dcf3edbc08512fa6686e8f94b8a508215f0f69c07ae4bc17f1"
+  },
+  "docs/checkpoints/perl-variable-literal-qualification-2026-11-17/targets-identities.json": {
+    "bytes": 201,
+    "mode": 420,
+    "sha256": "7dfd98f39abfeaa9d3c2dd9b2a0b2c8bdb1002a66dea5f695650b09f11b250bd"
+  }
+}

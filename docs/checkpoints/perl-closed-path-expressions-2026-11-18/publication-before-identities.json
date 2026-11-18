@@ -1,0 +1,87 @@
+{
+  "CHANGES.md": {
+    "bytes": 43435,
+    "mode": 420,
+    "sha256": "dcb97982537596fabaf49ac99be056e44cc499f1154646b27fc79a1ddec992b7"
+  },
+  "DEVELOPMENT_NOTES.md": {
+    "bytes": 41622,
+    "mode": 420,
+    "sha256": "cff76dc1447be80d86eb85ced8d9ef080782d5d12edb15e1906f56493bb352be"
+  },
+  "LIVE_ACHIEVEMENT_STATUS.md": {
+    "bytes": 4087,
+    "mode": 420,
+    "sha256": "f830afa10662ac2eb83567beb59f57fcb0267457a31f23a8fa545b29cca327ea"
+  },
+  "MEMORY.md": {
+    "bytes": 1817,
+    "mode": 420,
+    "sha256": "87bf26284db471aa1cff3cc909dde26e3036c5fa086fd679c102bb221c8a44ac"
+  },
+  "ROADMAP_V2.md": {
+    "bytes": 274003,
+    "mode": 420,
+    "sha256": "3fa30d810e984c3e578e4e4fe8b5292a4272e94416d5898a14e129e417e8c8cd"
+  },
+  "docs/TASK_TREE.md": {
+    "bytes": 347781,
+    "mode": 420,
+    "sha256": "168998a81e7ab2238e1f7f208d2ef7891fa36a71a3fe383a8d234dd41cc24c96"
+  },
+  "docs/checkpoints/perl-closed-path-expressions-2026-11-18/REVIEW.md": {
+    "bytes": 4625,
+    "mode": 420,
+    "sha256": "6a72140e7dd98785af023524ce64e911dc85be6eaaa4089b25f5be6ad5e7d3d6"
+  },
+  "docs/checkpoints/perl-closed-path-expressions-2026-11-18/current-result.json": {
+    "bytes": 293,
+    "mode": 420,
+    "sha256": "6e4a09813025d1f0de20521b8dda10da535466295b63397bace9e821af9a43b6"
+  },
+  "docs/checkpoints/perl-closed-path-expressions-2026-11-18/current-stdout.gz": {
+    "bytes": 503,
+    "mode": 420,
+    "sha256": "ba8b0b8915e0a578ae181fc5dce6b54ffc533af35522298ff1befc8731c92c76"
+  },
+  "docs/checkpoints/perl-closed-path-expressions-2026-11-18/historical-result.json": {
+    "bytes": 276,
+    "mode": 420,
+    "sha256": "ee9a87f19588812da6eda16afd284062931e9190156926c5e64cab78d9e2ed61"
+  },
+  "docs/checkpoints/perl-closed-path-expressions-2026-11-18/historical-stdout.gz": {
+    "bytes": 504,
+    "mode": 420,
+    "sha256": "a647f94f3ebd78201a0fd8418809981ed322c7bc09b98858f4ea9c40d032758b"
+  },
+  "docs/checkpoints/perl-closed-path-expressions-2026-11-18/publish.py": {
+    "bytes": 16979,
+    "mode": 420,
+    "sha256": "2f93c0945265c746765323b31cb1f075580738018e731bede9e92e9bedbec2cf"
+  },
+  "docs/checkpoints/perl-closed-path-expressions-2026-11-18/review.py": {
+    "bytes": 16726,
+    "mode": 420,
+    "sha256": "51f2773e064958f0a23af93c0f80507fe78de43fdb5a5449661c9bbac47b6d1c"
+  },
+  "docs/linkedspec-book/src/development/documentation-workflow.md": {
+    "bytes": 91815,
+    "mode": 420,
+    "sha256": "a4c6d99ad65a48d0bffdba66b2bc7d6eec690549338289e9f1f8edefc059a980"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.index.jsonl": {
+    "bytes": 1294,
+    "mode": 420,
+    "sha256": "a0a8df4d1539388ace072b75bff537638738f3c167c3a5e0a50f669be0bf87ee"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.md": {
+    "bytes": 20923,
+    "mode": 420,
+    "sha256": "7a85b8380fab82b886355e83c849463f517b551a390448a40ed21bd4628c0e6b"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.overview.md": {
+    "bytes": 631707,
+    "mode": 420,
+    "sha256": "782d71f4ea70045700a792240bcd116413fcfde2e6dea794467b0742e8ced6c4"
+  }
+}

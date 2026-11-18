@@ -1,0 +1,203 @@
+[
+  {
+    "declaration_index": 24,
+    "kind": "unqualified-initializer-candidate",
+    "site_indices": [
+      0
+    ],
+    "source": "t/actionir_receiver_scalar_copy.t",
+    "value": "docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.3.1.6.0.1-native.json"
+  },
+  {
+    "kind": "direct-expression",
+    "site_index": 2,
+    "source": "t/array_concat_open_arity_result_guard_composition.t",
+    "value": "tests/fixtures/array_concat_open_arity_result_guard_perl_cases.json"
+  },
+  {
+    "kind": "direct-expression",
+    "site_index": 0,
+    "source": "t/array_pipeline_callable_arity.t",
+    "value": "tests/fixtures/array_pipeline_callable_arity_perl_cases.json"
+  },
+  {
+    "kind": "direct-expression",
+    "site_index": 0,
+    "source": "t/array_pipeline_callable_result_guard_composition.t",
+    "value": "tests/fixtures/array_pipeline_callable_result_guard_perl_cases.json"
+  },
+  {
+    "kind": "direct-expression",
+    "site_index": 0,
+    "source": "t/array_pipeline_result_guard_composition.t",
+    "value": "tests/fixtures/array_pipeline_result_guard_perl_cases.json"
+  },
+  {
+    "kind": "direct-expression",
+    "site_index": 0,
+    "source": "t/array_pipeline_source_isolation.t",
+    "value": "tests/fixtures/array_pipeline_source_isolation_perl_cases.json"
+  },
+  {
+    "kind": "direct-expression",
+    "site_index": 0,
+    "source": "t/array_transform_callable_result_guard_composition.t",
+    "value": "tests/fixtures/array_transform_callable_result_guard_perl_cases.json"
+  },
+  {
+    "kind": "direct-expression",
+    "site_index": 0,
+    "source": "t/capture_endpoint_absence.t",
+    "value": "tests/fixtures/capture_endpoint_absence.json"
+  },
+  {
+    "kind": "direct-expression",
+    "site_index": 0,
+    "source": "t/computed_selection_callable_compat.t",
+    "value": "tests/numeric-codeblocks/signed-array-selectors.json"
+  },
+  {
+    "kind": "direct-expression",
+    "site_index": 0,
+    "source": "t/contains_result_guard_source_fences.t",
+    "value": "tests/fixtures/contains_result_guard_excluded_ast.json"
+  },
+  {
+    "kind": "direct-expression",
+    "site_index": 0,
+    "source": "t/count_result_guard_source_fences.t",
+    "value": "tests/fixtures/count_result_guard_excluded_ast.json"
+  },
+  {
+    "kind": "direct-expression",
+    "site_index": 0,
+    "source": "t/definedness_result_guard_source_fences.t",
+    "value": "tests/fixtures/definedness_result_guard_excluded_ast.json"
+  },
+  {
+    "kind": "direct-expression",
+    "site_index": 0,
+    "source": "t/emitted_boundary_catalog.t",
+    "value": "tests/fixtures/emitted_boundary_catalog.json"
+  },
+  {
+    "kind": "direct-expression",
+    "site_index": 0,
+    "source": "t/emptiness_result_guard_source_fences.t",
+    "value": "tests/fixtures/emptiness_result_guard_excluded_ast.json"
+  },
+  {
+    "kind": "direct-expression",
+    "site_index": 0,
+    "source": "t/free_numeric_comparison_source_fences.t",
+    "value": "tests/fixtures/free_numeric_comparison_excluded_source_ast.json"
+  },
+  {
+    "kind": "direct-expression",
+    "site_index": 0,
+    "source": "t/free_numeric_source_fences.t",
+    "value": "tests/fixtures/free_numeric_excluded_source_ast.json"
+  },
+  {
+    "kind": "direct-expression",
+    "site_index": 0,
+    "source": "t/free_string_source_fences.t",
+    "value": "tests/fixtures/free_string_excluded_source_ast.json"
+  },
+  {
+    "kind": "direct-expression",
+    "site_index": 0,
+    "source": "t/has_key_result_guard_source_fences.t",
+    "value": "tests/fixtures/has_key_result_guard_excluded_ast.json"
+  },
+  {
+    "kind": "direct-expression",
+    "site_index": 0,
+    "source": "t/index_result_guard_source_fences.t",
+    "value": "tests/fixtures/index_result_guard_excluded_ast.json"
+  },
+  {
+    "kind": "direct-expression",
+    "site_index": 2,
+    "source": "t/knowledge_map_header_lists.t",
+    "value": "docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.3.2.1.8-headers-census.json"
+  },
+  {
+    "kind": "direct-expression",
+    "site_index": 0,
+    "source": "t/lexical_result_guard_source_fences.t",
+    "value": "tests/fixtures/lexical_result_guard_excluded_ast.json"
+  },
+  {
+    "kind": "direct-expression",
+    "site_index": 0,
+    "source": "t/logical_result_guard_source_fences.t",
+    "value": "tests/fixtures/logical_result_guard_excluded_ast.json"
+  },
+  {
+    "kind": "direct-expression",
+    "site_index": 0,
+    "source": "t/named_capture_endpoint_absence.t",
+    "value": "tests/fixtures/named_capture_endpoint_absence.json"
+  },
+  {
+    "kind": "direct-expression",
+    "site_index": 0,
+    "source": "t/named_writer_endpoint_absence.t",
+    "value": "tests/fixtures/named_writer_endpoint_absence.json"
+  },
+  {
+    "kind": "direct-expression",
+    "site_index": 0,
+    "source": "t/nested_handler_error.t",
+    "value": "tests/fixtures/nested_handler_error.json"
+  },
+  {
+    "kind": "direct-expression",
+    "site_index": 0,
+    "source": "t/perl_blind_scalar_declarations.t",
+    "value": "tests/fixtures/perl_blind_scalar_declarations.json"
+  },
+  {
+    "kind": "direct-expression",
+    "site_index": 0,
+    "source": "t/perl_match_local_declarations.t",
+    "value": "tests/fixtures/perl_match_local_declarations.json"
+  },
+  {
+    "kind": "direct-expression",
+    "site_index": 0,
+    "source": "t/perl_or_match_local_declarations.t",
+    "value": "tests/fixtures/perl_or_match_local_declarations.json"
+  },
+  {
+    "kind": "direct-expression",
+    "site_index": 0,
+    "source": "t/pick_keys_operand_isolation.t",
+    "value": "tests/fixtures/pick_keys_operand_isolation.json"
+  },
+  {
+    "kind": "direct-expression",
+    "site_index": 0,
+    "source": "t/receiver_string_bridge_source_fences.t",
+    "value": "tests/fixtures/receiver_string_bridge_excluded_ast.json"
+  },
+  {
+    "kind": "direct-expression",
+    "site_index": 0,
+    "source": "t/referenced_blind_intermediate.t",
+    "value": "tests/fixtures/referenced_blind_intermediate.json"
+  },
+  {
+    "kind": "direct-expression",
+    "site_index": 0,
+    "source": "t/sorted_values_scalar_isolation.t",
+    "value": "tests/fixtures/sorted_values_scalar_isolation.json"
+  },
+  {
+    "kind": "direct-expression",
+    "site_index": 0,
+    "source": "t/string_predicate_result_guard_source_fences.t",
+    "value": "tests/fixtures/string_predicate_result_guard_excluded_ast.json"
+  }
+]
