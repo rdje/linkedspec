@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.45.2.1",
+  "claims": [
+    {
+      "name": "rust-target-regeneration-disposition",
+      "statement": "Original822736 generated Rust file names/115915 unique inodes/42762395648 allocated file bytes removed after fresh six PASS;42508267520 allocated file bytes had no outside links at the census,967 inodes had outside links. A focused reproduction passes six again and preserves3708 payloads/full stat rows across cleanup; final2737 unique payloads and all logical stat fields stay exact during six allocation-only changes. Current target1980317696 allocated file bytes.",
+      "scope": "Primary target and explicitly quarantined generated replacements only. Source/package/dependency preparation retained. Prepared reuse and focused six-test proof, not cold bootstrap/full Rust/native admission or physical/APFS net free space. The earlier strict aggregate-only post-check remains a refusal.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/rust-target-cleanup45-2026-11-18/reproduce_transition.py; bash tools/run_python_project_data.sh docs/checkpoints/rust-target-cleanup45-2026-11-18/adjudicate.py --fsync --report-name adjudication-final.json",
+        "granularity": "Dated one-shot actual source/HEAD-bound quarantine, one-worker offline six tests, public Cargo exits, exact old-root absence, every replacement path/hash/logical stat field. Native reconstruction outputs remain local and one-shot commands refuse reexecution after completion.",
+        "result": "Both fresh six-test commands exit0. Original Cargo removes822736 names; reproduction clean exits0 and backup absent. All3708 payload hashes and complete metadata exact across reproduction cleanup. Later six entries change only st_blocks; final payload/logical identity PASS. Actual reader payload/inode corruptions RED. No owned quarantine remains."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "An open/boundary path, wrong expected byte hash, changed inode or allocation-only observation could incorrectly pass or conceal lost payload.",
+        "oracle": "Actual host held-file/closed controls, symbolic/nested-marker refusals; native full per-path pre/post hash/stat epochs and actual reader with isolated in-memory input corruptions.",
+        "red_control": "Held file RED/closed GREEN; symbolic child/nested marker RED; corrupt expected SHA rejects at payload gate, corrupt inode rejects at logical-stat gate. Original target/observation files unchanged by controls. Counter.update mapping/list defect caught by inode control is repaired and both controls rerun PASS."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored guards/readers/recipes and Git source activation are retained. Native compiler/toolchain/OS and changing host state are not a complete tracked replay closure. Plans, full per-path hash/stat epochs and command logs remain ignored local output. The first aggregate-only refusal has no retained per-path preimage and is not retroactively passed. No generated payload archive or exact historical raw-output replay is promised; native/outer4.2 remains open."
+      }
+    },
+    {
+      "name": "cargo-hardlink-and-dry-run-cache-controls",
+      "statement": "Tiny2432-byte generated payload with two hardlinked names remains one unique file. Independent apparent du count-links gains2432 bytes. Default Cargo dry-run creates352-byte .rustc_info.json; documented cache-disabled previews report0/1/2 files with unchanged descendant identities.",
+      "scope": "Actual same-volume tiny generated fixtures and current Cargo interface only. No directory-count explanation, native dependency implementation inference or universal future-version promise.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/rust-target-cleanup45-2026-11-18/cleanup.py --control --expected-head 9cb37953e4020335244ecbe437c03a9183060ce1",
+        "granularity": "Actual empty/one-name/two-name Cargo previews; unique inode/byte counts, independent du modes, generated compiler-cache identity; alias unlink and held/closed controls.",
+        "result": "Controls PASS; duplicate name adds no unique bytes/allocation. Default extra cache observed and identified. CARGO_CACHE_RUSTC_INFO=0 prevents that file; no preview input/metadata changes in qualified fixtures. Public documentation linked in REVIEW.md."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "Cargo207.2GiB represents unique target data, or a preview cannot create a generated file.",
+        "oracle": "Real hardlink fixture with independent inode-based/du observations; empty target before and after actual default/cache-disabled dry-runs.",
+        "red_control": "Naive unique-byte model RED; default no-side-effects assumption RED at unexpected extra file. Exact compiler-cache identity resolves that observation; cache-disabled GREEN. Alias removal preserves original bytes."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored guards/readers/recipes and Git source activation are retained. Native compiler/toolchain/OS and changing host state are not a complete tracked replay closure. Plans, full per-path hash/stat epochs and command logs remain ignored local output. The first aggregate-only refusal has no retained per-path preimage and is not retroactively passed. No generated payload archive or exact historical raw-output replay is promised; native/outer4.2 remains open."
+      }
+    },
+    {
+      "name": "allocation-identity-observer-repair",
+      "statement": "Original post-clean fingerprint refuses at allocated1995493376 ->1980317696 while aggregate counts stay equal. Initial per-path data was not retained. Focused reproduction later captures six allocation-only transitions from1993121792 to1980317696 with every payload and all other fields exact.",
+      "scope": "The actual later per-path counterexample invalidates allocation-as-logical-identity. It does not reconstruct the first epoch, explain a specific filesystem implementation, or establish physical free-space causality.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/rust-target-cleanup45-2026-11-18/adjudicate.py --fsync --report-name adjudication-final.json",
+        "granularity": "Every current path/payload hash and nonallocation stat field against actual reproduction records; actual six st_blocks-only rows. Original failed aggregate producer/state retained separately.",
+        "result": "3708 paths/2737 unique payloads PASS; six st_blocks-only differences. Initial single-inode, uniform and selected rounding hypotheses did not match the original fingerprint; mapped controls also change other fields and get no allocation-only credit."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "Allocated blocks are stable logical file identity, or ignoring that metric permits wrong bytes/inodes.",
+        "oracle": "Actual later per-path allocation changes with unchanged complete payload/logical-stat epochs; actual original reader on corrupt expected byte/inode inputs.",
+        "red_control": "Rigid allocation-identity model contradicted by actual six-file epoch. Wrong SHA/inode each RED at intended guard; all healthy bytes preserve. Original first refusal remains unpassed."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored guards/readers/recipes and Git source activation are retained. Native compiler/toolchain/OS and changing host state are not a complete tracked replay closure. Plans, full per-path hash/stat epochs and command logs remain ignored local output. The first aggregate-only refusal has no retained per-path preimage and is not retroactively passed. No generated payload archive or exact historical raw-output replay is promised; native/outer4.2 remains open."
+      }
+    },
+    {
+      "name": "dated-cleanup-footprint-and-ram-observations",
+      "statement": "GNU du root totals361113448448 before monitor cleanup,305641373696 afterward,265335283712 after Rust cleanup. Immediate build preflights found14734131200 and15438528512 bytes available including file cache; only one worker used.",
+      "scope": "Dated host/directory metadata observations. About95.78GB lower root accounting by the same method; no physical/APFS causal, portable-memory-peak, performance or benchmark claim. First preparation stopped143 before quarantine during rising host usage; other projects untouched.",
+      "rederive": {
+        "status": "checked",
+        "command": "du -x -s -B1 .; vm_stat; sysctl -n hw.memsize",
+        "granularity": "Root GNU du deduplicated allocation metadata; RAM estimate total minus free/file-backed pages, actual immediate snapshots and conservative6GB peak/2GB reserve selection.",
+        "result": "Root totals retained ignored locally. Native resource checks precede single-worker builds; rising usage caused an owned-process-only stop, then stable recovered headroom allowed restart. Reproduction observed82.5 then79.5 percent and no90-percent rising crossing from owned build."
+      },
+      "falsify": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Independent unique/repeated-link du comparison qualifies the accounting model, but no whole-host or physical-free-space causal experiment was performed. Changing host samples are not a replayable benchmark."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored guards/readers/recipes and Git source activation are retained. Native compiler/toolchain/OS and changing host state are not a complete tracked replay closure. Plans, full per-path hash/stat epochs and command logs remain ignored local output. The first aggregate-only refusal has no retained per-path preimage and is not retroactively passed. No generated payload archive or exact historical raw-output replay is promised; native/outer4.2 remains open."
+      }
+    }
+  ]
+}

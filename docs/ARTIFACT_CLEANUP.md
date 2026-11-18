@@ -1,4 +1,4 @@
 # Latest artifact cleanup
 
-- Date: 2026-11-18T18:52:24Z
-- Summary: TYPE-REFERENCE-BOOK.1.2.23.4.45.2.0 removed52 verified inactive monitor PACKs:55471996809 logical/55472107520 allocated metadata bytes; eight excluded packs unchanged. Current estimate regenerated; hash/link/liveness/replacement/unlink controls pass. No physical/APFS net-space or historical raw replay claim. Recipe/outcome: docs/checkpoints/local-monitor-cleanup45-2026-11-18/REVIEW.md. Rust45.2.1 and fixture leak REPO-HYGIENE.24 follow.
+- Date: 2026-11-18T20:20:09Z
+- Summary: TYPE-REFERENCE-BOOK.1.2.23.4.45.2.1 removed original822736 Rust target names/42762395648 allocated unique file bytes through Cargo after fresh six PASS; focused reproduction six PASS and3708 byte/stat checks preserve the replacement, final target1980317696 allocated bytes. Six allocation-only transitions qualified with exact payload/logical metadata; original aggregate refusal disclosed. No original/reproduction quarantine remains. No physical/APFS net-space or full native claim. Recipe: docs/checkpoints/rust-target-cleanup45-2026-11-18/REVIEW.md. Next P1 REPO-HYGIENE.24 fixes recurring fixture growth.

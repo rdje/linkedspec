@@ -56,9 +56,10 @@
         "result": "Public dry-run and all three du modes exit0; repeated-link apparent total agrees with rounded207.2GiB. No Rust file deleted."
       },
       "falsify": {
-        "status": "gap",
-        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.45.2.1",
-        "reason": "Independent count-links comparison distinguishes alias accounting; no historical RED mutation of the real target performed. Rust regeneration/disposition receives separate guarded proof in45.2.1."
+        "status": "checked",
+        "hypothesis": "The207.2GiB Cargo name-based total represents unique file data rather than repeated hardlink aliases.",
+        "oracle": "Actual tiny one-file/two-name fixture: native Cargo preview counts0/1/2 with compiler cache disabled; inode-based census and independent apparent du keep unique bytes unchanged while count-links gains2432 bytes.",
+        "red_control": "Naive unique-byte interpretation RED; unlinking the second alias preserves original bytes. Default preview creates an extra352-byte compiler cache, independently identified; documented cache-disabled previews leave every descendant stat identity unchanged. This qualifies the alias mechanism, not a mutation or exact historical replay of the real207GiB namespace. Leaf45.2.1 owns the actual control."
       },
       "durability": {
         "status": "gap",

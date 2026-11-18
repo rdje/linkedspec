@@ -1487,3 +1487,44 @@ CI/support stage, then runs the unchanged RAM and older governance inverses.
 New corruption controls remain separate from every earlier falsifier population.
 This preserves historical integrity without treating old observations as fresh
 runtime execution or placing new proof payloads in Git.
+
+### Cargo cleanup previews and compiler-information caches
+
+A Cargo dry-run can still create `.rustc_info.json` in an empty target. A tiny
+actual fixture exposed this extra352-byte file; it was a compiler-information
+cache, not another authored input. Cargo's [documented environment switch](https://doc.rust-lang.org/cargo/reference/environment-variables.html)
+disables that cache for a preview:
+
+```bash
+CARGO_CACHE_RUSTC_INFO=0 bash tools/run_cargo_local.sh clean \
+  --manifest-path rust/Cargo.toml --target-dir rust/target \
+  --locked --offline --dry-run
+```
+
+Actual empty/one-name/two-hardlink-name controls report0/1/2 files with this
+switch, without changing descendant metadata. Independent `du --count-links`
+gains exactly the2432-byte fixture payload while unique file data stays fixed.
+A held file, symbolic child or nested Git marker refuses cleanup. These controls
+qualify the accounting and boundary checks; the old real target stays available
+until a fresh existing test target succeeds.
+
+### Regenerate before retiring Rust build output
+
+The November18 Rust cleanup quarantines the old target and passes the existing
+six rule-call selection tests from an empty replacement with one worker. Cargo
+then removes822,736 generated file names, whose unique allocated file total was
+42.76GB. Package stores and RGX preparation remain available. The current target
+uses about1.98GB. This is a focused regression with prepared dependencies, not
+a cold bootstrap or the complete Rust suite.
+
+A preservation check must distinguish output bytes from allocated disk blocks.
+The first aggregate stat check refused, and its missing per-path preimage is
+explicitly disclosed. A focused reproduction captures every output hash/stat
+before and after cleanup: all3,708 file hashes and metadata remain exact. Later,
+six entries change only their allocated-block counts while every payload and
+logical stat field stays identical. The corrected observer compares payload
+hashes and logical identity and reports allocation separately; actual corrupt
+byte/inode expectations reject. This does not identify a filesystem
+implementation cause or prove physical free-space recovery. Recipes and concise
+outcomes are in `docs/checkpoints/rust-target-cleanup45-2026-11-18/REVIEW.md`;
+generated ledgers/logs remain ignored local data.

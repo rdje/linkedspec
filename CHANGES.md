@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-18 — regenerate and clean the Rust target
+
+TYPE-REFERENCE-BOOK.1.2.23.4.45.2.1: Removed original822736 target names/42762395648 allocated unique file bytes after fresh six PASS; stores/dependency preparation preserved. One focused reproduction passes six again, with all3708 payloads/full metadata exact across cleanup. Later six allocation-only transitions preserve every payload/logical stat field; actual payload/inode corruptions reject. Per-path byte proof replaces the invalid allocation-as-identity assumption; original aggregate refusal remains disclosed under4.2. Current target1.98GB; dated root du265335283712 bytes, about95.78GB lower than before monitor cleanup by that method. No physical/APFS net-space or full Rust/native admission. P1 fixture leak REPO-HYGIENE.24 follows. Evidence: docs/checkpoints/rust-target-cleanup45-2026-11-18/REVIEW.md.
+
 ## 2026-11-18 — retire verified inactive diagnostic packs
 
 TYPE-REFERENCE-BOOK.1.2.23.4.45.2.0: Removed52 verified generated PACKs after producer stream hashes and final identity/lsof checks:55471996809 logical/55472107520 allocated metadata bytes; eight excluded packs unchanged. Current monitor regenerated146735949 bytes/18 ahead at4c6. Real corruption/link/boundary/held-file/replacement/unlink controls pass. Earlier cohort archive plans superseded by policy0140; authored recipes retained, historical raw replay unavailable. Cargo207.2GiB dry-run counts hardlinked names; unique target allocated42.76GB, not207GiB recoverable. Rust45.2.1 then P1 fixture leak REPO-HYGIENE.24 precede retention/audit. No physical/APFS or native admission. Evidence: docs/checkpoints/local-monitor-cleanup45-2026-11-18/REVIEW.md.
