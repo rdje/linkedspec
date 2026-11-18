@@ -55,8 +55,8 @@ the user: the book/doc must be variant-agnostic and correct, not deferred as "Pe
   Status: `done`
   Goal: Fix the stale "compatibility alias" claims for `tail`/`drop_last`/`flatten`/`array_values` in the book (`appendix/formal-grammar.md`), `ROADMAP_V2.md`, and `ROADMAP.md`
   Acceptance: the audited stale lines (book formal-grammar.md:357; ROADMAP_V2 182/256/257/260/262; ROADMAP 735/736/993/994/997/999/1189/1190/1191/1242) state retirement; `mdbook build` exit 0; gates pass; committed.
-  Verification: Done — 2026-06-16. Corrected 16 lines across 3 files: book `appendix/formal-grammar.md:357` (`array_values` → "retired alias of array_copy"; the book Helper Contract Catalog §Compatibility-Aliases already said "Retired", so the book is now internally consistent), `ROADMAP_V2.md` (182 ×3 claims, 256, 257, 260, 262, + the "follow-up audit targets" mention), and `ROADMAP.md` (735, 736, 993, 994, 997, 999, 1189, 1190, 1191, 1242). Each false present-tense "remains/preserving … compatibility alias/syntax" claim → "was a compatibility alias, since **retired** (`COMPAT-ALIAS-RETIREMENT.1`)", preserving the historical "Landed …" record. Verified zero remaining stale array-edge retention claims (grep clean); `mdbook build` exit 0; memory-arch + knowledge-map gates pass. USER_GUIDE.md and ROADMAP.md:253 matches were a different alias category (capture / named-map aliases) — left out of scope per Non-Goals.
   Commit: `ALIAS-RETIREMENT-DOC-SYNC.1` (see Commit Log)
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.10`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree ALIAS-RETIREMENT-DOC-SYNC --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.10 --id ALIAS-RETIREMENT-DOC-SYNC.1`.
 
 ## Current Frontier
 

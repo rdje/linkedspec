@@ -36,36 +36,36 @@ Complete plugin/resource-resolution modernization: retire dynamic `.plg`/`PPlugi
   Status: `done`
   Goal: `Inventory current plugin surface: list every remaining .plg reference, PPlugin dependency, and dynamic-plugin code path. Map each to its replacement domain owner or retirement plan.`
   Acceptance: `Task file lists each plugin artifact, its current status, its replacement owner (if applicable), and names the next executable retirement leaf.`
-  Verification: `2026-05-17: Full inventory complete (see inventory section below). 38 .plg files remain on disk (mostly legacy action files). PPlugin.pm (288 lines) still serves as lazy-loaded .plg adapter. PluginBridge.pm (199 lines) provides registry-first/legacy-fallback. PluginRegistry.pm (130 lines) manages in-memory registrations. LinkedSpec.pm facade exposes 7 legacy methods. FSMGen.pm is the only external get_plugin caller (optional default). 3 regression subtests lock legacy plugin behavior. Created follow-on leaves .2–.5. Full suite: Files=1, Tests=1007, PASS (no code changes — audit-only leaf).`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.4`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PLUGIN-MODERNIZATION --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.4 --id PLUGIN-MODERNIZATION.1`.
 
 - ID: `PLUGIN-MODERNIZATION.2`
   Status: `done`
   Goal: `Identify and remove .plg files whose helpers have already been fully extracted to domain owners. Per ROADMAP_V2.md, string.plg, cgi.plg, genericfilter.plg, msoffice.plg, vhdconst_eval.plg, yesno.plg, http.plg, lighttpd.plg, httpd.plg, tcl4interconn.plg, tssio.plg, table.plg, spec.plg, and plugin.plg are already gone. Audit the remaining 38 .plg files for extraction status.`
   Acceptance: `Each remaining .plg file is classified as: (a) already-extracted — safe to delete, (b) partially-extracted — helpers moved but visible actions remain, (c) not-yet-extracted — still carries plugin subdefs. Deleted files are removed from disk and regression tests updated.`
-  Verification: `2026-05-17: Removed 2 .plg files: hutils.plg (zero references, all thin HUtils:: passthroughs — callers use HUtils:: directly) and quick_sdf_hack.plg (zero external callers, dead qsdf_hack action). 36 .plg files remain (see inventory update below). Full suite: Files=1, Tests=1007, PASS.`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.4`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PLUGIN-MODERNIZATION --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.4 --id PLUGIN-MODERNIZATION.2`.
 
 - ID: `PLUGIN-MODERNIZATION.3`
   Status: `done`
   Goal: `De-scope FSMGen.pm from LinkedSpec::get_plugin dependency. FSMGen::getop_plugin_list already accepts an optional get_plugin callback (defaulting to \&LinkedSpec::get_plugin). Verify no caller relies on the default and remove the dependency or document the transition path.`
   Acceptance: `FSMGen.pm no longer has a hard dependency on LinkedSpec::get_plugin, or the dependency is documented as an explicit opt-in with no default.`
-  Verification: `2026-05-17: Replaced \&LinkedSpec::get_plugin default with sub {} no-op in FSMGen.pm line 68. Internal caller at line 3054 passes no explicit get_plugin but no .fsm files exist in the repo to trigger the +type=plugin syntax, so the default is dead code. Tests at t/phase0_regression.t:4261 and :4282 always pass explicit get_plugin. Updated 2 regression assertions (lines 4229, 4415) to match new no-op default. Full suite: Files=1, Tests=1007, PASS.`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.4`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PLUGIN-MODERNIZATION --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.4 --id PLUGIN-MODERNIZATION.3`.
 
 - ID: `PLUGIN-MODERNIZATION.4`
   Status: `done`
   Goal: `Reduce public facade plugin surface. The LinkedSpec.pm facade currently exposes 7 legacy plugin methods (run_plugin, get_plugin, dispatch_plugin_autoload_name, AUTOLOAD, register_plugin, register_plugins, clear_registered_plugins). Evaluate which can be removed, which need deprecation warnings, and which must remain as transition stubs.`
   Acceptance: `Each legacy facade method is either removed, marked with a deprecation warning, or documented as an explicit transition stub with a retirement timeline.`
-  Verification: `2026-05-17: Marked all 7 legacy plugin methods as DEPRECATED with retirement timeline tied to PLUGIN-MODERNIZATION.5. None can be removed yet: FSMGen::AUTOLOAD still depends on dispatch_plugin_autoload_name, and test regression locks still exercise the plugin infrastructure. Replaced verbose per-method comment blocks with compact DEPRECATED annotations and a single deprecation-section header. Full suite: Files=1, Tests=1007, PASS.`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.4`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PLUGIN-MODERNIZATION --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.4 --id PLUGIN-MODERNIZATION.4`.
 
 - ID: `PLUGIN-MODERNIZATION.5`
   Status: `done`
   Goal: `Evaluate PPlugin.pm and PluginBridge.pm retirement feasibility. PPlugin.pm (288 lines) is the legacy .plg adapter loaded lazily by PluginBridge. PluginBridge.pm (199 lines) is the compatibility bridge. If all .plg files are retired or converted, both can be removed.`
   Acceptance: `If all .plg consumers are gone: PPlugin.pm is deleted, PluginBridge.pm is reduced to a registry-only stub or deleted, and regression tests are updated. If consumers remain: a retirement plan with timeline is documented.`
-  Verification: `2026-05-17: Full retirement evaluation complete (see Retirement Evaluation section below). 36 .plg files with ~1,200+ actions remain — PPlugin/PluginBridge cannot be retired yet. Documented retirement path: (1) migrate .plg actions to package owners, (2) retire PPlugin, (3) reduce PluginBridge to registry-only or delete. PluginRegistry can survive independently. Full suite: Files=1, Tests=1007, PASS (no code changes — evaluation-only leaf).`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.4`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PLUGIN-MODERNIZATION --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.4 --id PLUGIN-MODERNIZATION.5`.
 
 ## Current Frontier
 

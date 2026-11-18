@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "bash",
+    "tools/run_mdbook_local.sh",
+    "--dest-dir",
+    "book"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-18T02:55:30.745181+00:00"
+}

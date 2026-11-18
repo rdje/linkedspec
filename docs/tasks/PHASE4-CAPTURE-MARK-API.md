@@ -38,22 +38,22 @@ Complete the capture/mark API formalization: finish the first-class mark/checkpo
   Status: `completed`
   Goal: `Inventory current capture/mark surface: list every shipped helper, its documentation status, remaining compatibility-alias surface, and any gap between what is implemented and what the roadmap promised.`
   Acceptance: `Task file maps each helper family (anonymous boundary, named mark, cursor, whole-input, immediate-match, local-match) to implementation status, doc coverage, and remaining work.`
-  Verification: `2026-05-17: Full inventory complete (see below). Audited 163 Contracts.pm entries (~100+ capture/mark/position-specific). Shipped specs: zero legacy usage (no raw pos(), no $CAPTURE, no capture(label), no capture_slice, no @mark). Documentation: 2 book chapters (594 lines) covering all families with comprehensive reference. ~12 compatibility aliases identified across 6 pairs. Created 3 follow-on leaves (.2 legacy alias doc cleanup, .3 mark-family completeness check, .4 Phase 4 finalize).`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.7`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PHASE4-CAPTURE-MARK-API --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.7 --id PHASE4-CAPTURE-MARK-API.1`.
 
 - ID: `PHASE4-CAPTURE-MARK-API.2`
   Status: `completed`
   Goal: `Verify all compatibility aliases are documented as legacy in source-boundary-helper-reference.md, and add entries for any missing ones.`
   Acceptance: `Every compatibility alias pair (capture_slice_length/capture_slice_len, capture_len_from_rule_start/capture_slice_len, capture_from_rule_start/capture_slice, capture_slice_here/start_capture_slice, capture_rest_length/capture_rest_len, entry_named_map/entry_map, match_named_map/match_map) has the legacy spelling documented in the reference.`
-  Verification: `2026-05-17: All 7 alias pairs already documented. capture_slice_here, capture_slice_length, capture_rest_length, capture_from_rule_start, capture_len_from_rule_start in capture-helper tables (lines 95-99). entry_named_map (line 317) and match_named_map (line 342) marked as compatibility aliases. Legacy helpers table (lines 380-387) already covers $CAPTURE, capture(label), capture_if(label), CAPTURE_IF(), ibacktrack/IBACKTRACK, backtrack/BACKTRACK. No documentation additions needed.`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.7`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PHASE4-CAPTURE-MARK-API --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.7 --id PHASE4-CAPTURE-MARK-API.2`.
 
 - ID: `PHASE4-CAPTURE-MARK-API.3`
   Status: `completed`
   Goal: `Verify mark-family completeness: all 14 mark_* helpers are documented with clear semantics in source-boundary-helper-reference.md.`
   Acceptance: `Each mark helper (mark_here, mark_entry_start, mark_entry_end, mark_match_start, mark_match_end, mark_input_start, mark_input_end, mark_capture_slice, mark_copy, mark_pos, mark_line, mark_col, mark_exists, clear_mark) has its own entry in the reference table with a clear description of what it does.`
-  Verification: `2026-05-17: All 14 mark helpers documented in source-boundary-helper-reference.md lines 156-169. Each has a dedicated table row with direction (read/write) and a clear one-line description. mark_input_start/end, mark_here, mark_entry_start/end, mark_match_start/end, mark_copy, mark_capture_slice, clear_mark, mark_exists, mark_pos, mark_line, mark_col all present. Additional usage examples at lines 200-257. No documentation additions needed.`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.7`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PHASE4-CAPTURE-MARK-API --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.7 --id PHASE4-CAPTURE-MARK-API.3`.
 
 - ID: `PHASE4-CAPTURE-MARK-API.4`
   Status: `completed`

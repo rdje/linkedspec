@@ -1,0 +1,172 @@
+{
+  "MEMORY.md": {
+    "bytes": 1804,
+    "mode": 420,
+    "sha256": "df298a684e48499d309ea84b3970021e811a3714d79773004ecdf0bfc68f00e9"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/ALIAS-RETIREMENT-DOC-SYNC-source.md.gz": {
+    "bytes": 2574,
+    "mode": 420,
+    "sha256": "384524a90c712a436e882a26f8162b78164b00f3db820f9373b502012ac6eb3c"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/COMPAT-ALIAS-RETIREMENT-V2-source.md.gz": {
+    "bytes": 3289,
+    "mode": 420,
+    "sha256": "8fc8f43e0a6b12829f27a507dde48621e05fcea61b73e39ce7c60f72e1afe69e"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/DOC-CODEBASE-ALIGNMENT-source.md.gz": {
+    "bytes": 4907,
+    "mode": 420,
+    "sha256": "6c8acc6e5fb00e94a24a395b2c5ad645dff095109be505f322db70ceed5f4f33"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/LEGACY-VHDL-RETIRE-source.md.gz": {
+    "bytes": 7461,
+    "mode": 420,
+    "sha256": "cbf9780df1951cd19b695ab8661d2c004102e5de13dc019d1af34f83d483ae42"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/PHASE3-EXECUTION-SEMANTICS-source.md.gz": {
+    "bytes": 5402,
+    "mode": 420,
+    "sha256": "7ab7a1abea53d8ef1eef38635d082dd58ce514005e637d62663d8da31563f413"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/PHASE4-CAPTURE-MARK-API-source.md.gz": {
+    "bytes": 4373,
+    "mode": 420,
+    "sha256": "e12282a3ae083ffb22f938cf0a7e37bfb7a133bb05c4f5231845361adbc3269a"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/PHASE7-SELF-HOSTED-SPEC-source.md.gz": {
+    "bytes": 5832,
+    "mode": 420,
+    "sha256": "fb1b81f1bd89b21c1f0072f9a0ecf0c885bcad8f297e76331685efecbc2a10b0"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/PLUGIN-MODERNIZATION-source.md.gz": {
+    "bytes": 5807,
+    "mode": 420,
+    "sha256": "108e35d0e666bd75aabe28a7993d32b50bfa0156aa3530fa0f847ae70d781e00"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/SPEC-SPEC-SELFHOST-source.md.gz": {
+    "bytes": 4259,
+    "mode": 420,
+    "sha256": "a4dc2f5a764d54922ccf0d982db61ae82834a197e54d065da50b623b0f9cb2f5"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/TASK-TREE-METADATA-HYGIENE-source.md.gz": {
+    "bytes": 5207,
+    "mode": 420,
+    "sha256": "b82cd8e369b64fc8a17f2bbae9c798a867e17865b6f84a3610ca9219da4ac0f6"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/oracle.py": {
+    "bytes": 3398,
+    "mode": 420,
+    "sha256": "d5e61ca0d6848813cc04a49589c7dc4ca9913ea5aa3e946d20df49c60a40561e"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/qualify_chosen.py": {
+    "bytes": 4907,
+    "mode": 420,
+    "sha256": "20504ec5ee76177c5953aa1f0372835776772f2372c15749cf3923522691a4ee"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/select_sources.py": {
+    "bytes": 5458,
+    "mode": 420,
+    "sha256": "234a1df47e00a82d12cf451e024de01ab37d78f2f2586170597bd2147acc68b2"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/selection-before-identities.json": {
+    "bytes": 18755,
+    "mode": 420,
+    "sha256": "0b1d2760b93b7b89056af19c4a8d977dede13425b9a9589940c97648ddee0f51"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/selection-before.tar.gz": {
+    "bytes": 1683183,
+    "mode": 420,
+    "sha256": "71fde1c7bf704551bff7d34c28e4b4e63ce23223777cd4bc3f1503cecc72e79b"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/selection.json": {
+    "bytes": 70495,
+    "mode": 420,
+    "sha256": "94df5980c656b8350b687fe2e0f1a77a3976a138dfa4fead8b91e13506a8921e"
+  },
+  "docs/tasks/ALIAS-RETIREMENT-DOC-SYNC.md": {
+    "bytes": 6460,
+    "mode": 420,
+    "sha256": "7734f8aaa62ff9b24ce1a02d973a2d2052dc1fc52be174127f7ef6392a2c21bb"
+  },
+  "docs/tasks/COMPAT-ALIAS-RETIREMENT-V2.md": {
+    "bytes": 9919,
+    "mode": 420,
+    "sha256": "8632e53dcb2a98bfa1743322cff5c407cd2cad81098331db89fb164ff4db802c"
+  },
+  "docs/tasks/DOC-CODEBASE-ALIGNMENT.md": {
+    "bytes": 15685,
+    "mode": 420,
+    "sha256": "cf7f4e9b3c49bdc29886ae0ddbf29e093efdef4f825691b679fd161bfb129ccf"
+  },
+  "docs/tasks/LEGACY-VHDL-RETIRE.md": {
+    "bytes": 21836,
+    "mode": 420,
+    "sha256": "9a9554c0b733877d7d5b31cffefb7b2424e06ea8e6e10882457380ea183bd1a7"
+  },
+  "docs/tasks/PHASE3-EXECUTION-SEMANTICS.md": {
+    "bytes": 18028,
+    "mode": 420,
+    "sha256": "00ee0be99f484bb5d7cfe35f3a1a81b1171ef349c83485bb07c2da555fd676f0"
+  },
+  "docs/tasks/PHASE4-CAPTURE-MARK-API.md": {
+    "bytes": 14879,
+    "mode": 420,
+    "sha256": "c97f3d1769b721d3ea53266f81214d8de25b4afc2a8675c344b50b6d57d730a4"
+  },
+  "docs/tasks/PHASE7-SELF-HOSTED-SPEC.md": {
+    "bytes": 17807,
+    "mode": 420,
+    "sha256": "f97aa37de3f20397ca0ca01ae7a8fe6b6cfa9704bae3785d7ba526f1b2021a6c"
+  },
+  "docs/tasks/PLUGIN-MODERNIZATION.md": {
+    "bytes": 19665,
+    "mode": 420,
+    "sha256": "fa8da47f9f74ebe3807e944180037f13285c5d8178f2095b9f3fa916663ee83e"
+  },
+  "docs/tasks/SPEC-SPEC-SELFHOST.md": {
+    "bytes": 10794,
+    "mode": 420,
+    "sha256": "c8cd564d0769516084c76c984e8560559676e6b455ac26f4d3c6a225f79974f5"
+  },
+  "docs/tasks/TASK-TREE-METADATA-HYGIENE.md": {
+    "bytes": 16121,
+    "mode": 420,
+    "sha256": "09a33d7ccf5161606f0a254c17659e3de189c369309cac8e82ab06d8626f44ed"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.overview.md": {
+    "bytes": 636425,
+    "mode": 420,
+    "sha256": "9fd67a0fd6cc192a4519030703bbe136e8e22705863d986f673f3b4c6ebdccbe"
+  },
+  "tools/migrate_task_narrative.py": {
+    "bytes": 9787,
+    "mode": 420,
+    "sha256": "16c355f4ca32ecd32cb8061f2c1ecb0d63db64bd9eaa73d73d173aa702684d31"
+  },
+  "tools/project_data_env.sh": {
+    "bytes": 9311,
+    "mode": 493,
+    "sha256": "a389533fd1e80737091a10eeea08ec807c429f9ce212a42f47a4f02c9b4cef73"
+  },
+  "tools/project_data_run.sh": {
+    "bytes": 11043,
+    "mode": 493,
+    "sha256": "65f2b526b3547e00fa57b11dc9ef3d11e719a4ad5dcc383cb5a87e3104e9b82f"
+  },
+  "tools/read_task_narrative.py": {
+    "bytes": 1175,
+    "mode": 420,
+    "sha256": "7c4db09cfa3928e030b3e77c15f7d28fab797c036be9b2d6d6309c955e278bf9"
+  },
+  "tools/run_python_project_data.sh": {
+    "bytes": 1486,
+    "mode": 493,
+    "sha256": "0bc03bb8f4ce550397da9fda086215a1d9f6f452ec413605fbcb8976c06af604"
+  },
+  "tools/task_narrative.py": {
+    "bytes": 17058,
+    "mode": 420,
+    "sha256": "4e5e7d88f1d3a6eed8dbd69aeb39feab8268ede07f3aa509cc92644d6ea42ce5"
+  }
+}

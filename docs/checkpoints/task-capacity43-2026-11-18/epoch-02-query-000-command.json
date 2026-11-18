@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "bash",
+    "tools/run_python_project_data.sh",
+    "tools/read_task_narrative.py",
+    "--tree",
+    "SPEC-SPEC-SELFHOST",
+    "--epoch",
+    "TYPE-REFERENCE-BOOK.1.2.23.4.43.2",
+    "--all"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-18T02:41:44.000437+00:00"
+}

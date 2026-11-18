@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "bash",
+    "scripts/check_memory_architecture.sh"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-18T02:55:31.696304+00:00",
+  "exit": 0,
+  "ended_utc": "2026-11-18T02:55:32.256121+00:00"
+}

@@ -44,10 +44,8 @@ agents can determine the true open/closed task state without re-auditing old tas
   Acceptance: This file exists, is registered in `docs/TASK_TREE.md`, and records both the authoritative non-closed
     tree inventory and the stale per-file metadata candidates found during the audit. Tracking-only: no old task
     file is modified in this leaf.
-  Verification: Done - read-only audit of `docs/TASK_TREE.md`, active task files, `MEMORY.md`, and focused
-    `rg`/`sed` scans over stale metadata candidates. Closeout checks: `bash scripts/check_memory_architecture.sh`,
-    `bash scripts/check_doctrines.sh`, and `git diff --check` all pass.
   Commit: `TASK-TREE-METADATA-HYGIENE.0 - own task-tree metadata audit` (see Commit Log)
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.8`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree TASK-TREE-METADATA-HYGIENE --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.8 --id TASK-TREE-METADATA-HYGIENE.0`.
 
 - ID: `TASK-TREE-METADATA-HYGIENE.1`
   Status: `done`
@@ -55,12 +53,8 @@ agents can determine the true open/closed task state without re-auditing old tas
   Acceptance: `docs/tasks/FLUENT-BLOCK-EQUIVALENCE.md`, `docs/tasks/MEDIUM-IMPACT.md`, and
     `docs/tasks/PHASE0-BACKHALF-TRIAGE.md` no longer contradict their own internal status/body text. Any surviving
     `active` wording is justified by an explicit live frontier or an explicit deferral.
-  Verification: Done - 2026-07-07. Reconciled stale top metadata in all three named task files:
-    `FLUENT-BLOCK-EQUIVALENCE` now reports tree exhausted/done, `MEDIUM-IMPACT` now reports done with empty
-    frontier and stale `.3.4` active status closed, and `PHASE0-BACKHALF-TRIAGE` now reports done with stale
-    active current-frontier rows for `.2.2`, `.2.2.2`, `.5.3`, and `.5.3.2` closed. No parser/runtime/public-book
-    behavior changed.
   Commit: `TASK-TREE-METADATA-HYGIENE.1 - reconcile top task metadata`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.8`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree TASK-TREE-METADATA-HYGIENE --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.8 --id TASK-TREE-METADATA-HYGIENE.1`.
 
 - ID: `TASK-TREE-METADATA-HYGIENE.2`
   Status: `done`
@@ -70,24 +64,16 @@ agents can determine the true open/closed task state without re-auditing old tas
     `RGX-BRANCH-TRACKING.md`, `PHASE8-MULTI-BACKEND-HANDOFF.md`,
     `COMPAT-ALIAS-RETIREMENT-V2.md`. `COMPAT-ALIAS-RETIREMENT.md` and `NONCORE-QUARANTINE.md` are classified as
     explicit deferred/non-goal cases before any edit.
-  Verification: Done - 2026-07-08. Reconciled stale frontier, verification, and commit metadata in the named
-    completed/completed-like task files. `COMPAT-ALIAS-RETIREMENT` is classified as completed with intentionally
-    deferred medium-term alias leaves; `NONCORE-QUARANTINE` is classified as done with `.N` as an explicit
-    deferred non-goal and needed no edit. Also corrected stale `LINKEDSPEC-LOW-EFFORT.2` wording: the
-    post-commit hook verifies/warns about `MEMORY.md` drift but does not auto-regenerate it.
   Commit: `TASK-TREE-METADATA-HYGIENE.2 - reconcile stale frontier rows`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.8`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree TASK-TREE-METADATA-HYGIENE --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.8 --id TASK-TREE-METADATA-HYGIENE.2`.
 
 - ID: `TASK-TREE-METADATA-HYGIENE.3`
   Status: `done`
   Goal: Decide whether to add a lightweight doctrine/check for stale task-tree metadata.
   Acceptance: Either a focused check is added to the doctrine registry with low false-positive risk, or the tree
     records why a manual audit is the safer policy for now.
-  Verification: Done - 2026-07-08. Added `scripts/check_task_tree_metadata.sh`, registered it as
-    `TASK-TREE-METADATA` in `scripts/check_doctrines.sh`, documented it in `DOCTRINE_ENFORCEMENT.md`, and added a
-    Knowledge fact for the check boundary. The check is intentionally narrow: completed/exhausted/done task files
-    must not have live status cells in `Current Frontier`, while historical prose and old per-leaf commit backfill
-    fields remain manual cleanup territory.
   Commit: `TASK-TREE-METADATA-HYGIENE.3 - gate completed-tree frontiers`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.8`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree TASK-TREE-METADATA-HYGIENE --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.8 --id TASK-TREE-METADATA-HYGIENE.3`.
 
 - ID: `TASK-TREE-METADATA-HYGIENE.4`
   Status: `done`
@@ -95,10 +81,8 @@ agents can determine the true open/closed task state without re-auditing old tas
     confirmed the commit landed.
   Acceptance: `docs/tasks/SPEC-SOURCE-TERSE-CLOSEOUT.md` no longer says its completed `.1` commit is pending;
     live continuity docs identify this metadata-only slice and the clean next action.
-  Verification: Done - 2026-07-08. Focused scans confirmed the stale commit-pending wording was isolated to
-    `docs/tasks/SPEC-SOURCE-TERSE-CLOSEOUT.md`; this leaf updates that task file plus the required live docs. No
-    parser/runtime/source/book behavior changed.
   Commit: `TASK-TREE-METADATA-HYGIENE.4 - reconcile closeout commit metadata`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.8`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree TASK-TREE-METADATA-HYGIENE --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.8 --id TASK-TREE-METADATA-HYGIENE.4`.
 
 - ID: `TASK-TREE-METADATA-HYGIENE.5`
   Status: `pending`

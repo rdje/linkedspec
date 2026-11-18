@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "perl",
+    "tools/update_task_tree_index.pl",
+    "--tree",
+    "TYPE-REFERENCE-BOOK"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-18T02:55:25.334898+00:00"
+}

@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "bash",
+    "tools/run_python_project_data.sh",
+    "tools/read_task_narrative.py",
+    "--tree",
+    "PHASE4-CAPTURE-MARK-API",
+    "--epoch",
+    "TYPE-REFERENCE-BOOK.1.2.23.4.43.7",
+    "--id",
+    "PHASE4-CAPTURE-MARK-API"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-18T02:42:00.102115+00:00"
+}

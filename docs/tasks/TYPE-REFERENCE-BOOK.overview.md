@@ -3700,7 +3700,22 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Claim verification: `docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.42.json`
   Outcome: 6 sources/33 IDs/25 pointers/9649 bytes/39 queries/48 controls PASS. Reader/owner/path draft refusals corrected with originals and lossless channel retained; legacy8/wildcard4.2 scheduled. Evidence: docs/checkpoints/task-capacity-six-2026-11-17/REVIEW.md.
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.43`
-  Status: `pending`
+  Status: `completed`
   Goal: Renew task capacity before conditional root/path interpretation.
   Acceptance: Independently retained closed-source epochs preserve every contract/ID/query/open body; no tool/cap change or use of unsafe guard39/41 routes.
   Schedule: After the root plan, before root anchors and conditional constructions; preserve existing limits.
+  Activation: Clean4f721495b; qualify CONFORMANCE-SOURCE-READING as historical data before mutation. Its deferred reading activity is not resumed.
+  Verification tier: `focused`
+  Focused checks: Independent source/ID/CORE/open-body/prefix/tail qualification before epoch mutation; public original-source/node queries and effective corruption controls, book/scope/memory/histories and normal hooks.
+  Canonical trigger: Final clean push; no shared tool/runtime/policy/cap change.
+  Claim verification: `docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.43.json`
+  Qualification: CONFORMANCE source unchanged/excluded: Scope and reading/provenance fields exceed the strict Verification-only route. Ten qualified commentary-only alternatives are selected; finite-route follow-up44 owns further capacity.
+  Outcome: Ten source epochs/52 IDs/37 commentary pointers/9383 bytes/62 public queries/80 controls PASS. Scope-bearing Conformance source unchanged; finite-route capacity44 scheduled. Evidence: docs/checkpoints/task-capacity43-2026-11-18/REVIEW.md.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.44`
+  Status: `pending`
+  Priority: P2 enabling prerequisite; before capacity exhaustion.
+  Goal: Deliver a verified route for further task capacity beyond strict commentary-only extraction.
+  Acceptance: Preserve current contracts/direct consumers, complete original queries and open bodies; qualify historical fields before relocation. Any shared-tool/contract repair uses a canonical child; no ceiling increase or native admission.
+  Intake43: Frozen fixed-label resource selection finds33 alternatives/projected15079 bytes, not a joint or future bound. Scope-bearing candidates remain unchanged.
+  Schedule: After root source anchors, before helper/caller expansion, or earlier if a bounded slice cannot fit safely. Current root work continues.

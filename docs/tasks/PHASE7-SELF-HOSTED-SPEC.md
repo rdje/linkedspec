@@ -37,36 +37,36 @@ Define and maintain `spec.spec` — a first-class LinkedSpec grammar that captur
   Status: `done`
   Goal: `Survey the current .spec language surface: inventory every supported syntax element, rule form, action form, block form, and lifecycle marker that must be representable in spec.spec.`
   Acceptance: `Task file lists all .spec language elements with their current implementation status and names the first grammar-authoring leaf.`
-  Verification: `2026-05-17: Full language surface inventory complete (see Language Surface Inventory section below). 37 syntax categories identified across rule forms, modes, body elements, lifecycle markers, helper DSL, block structure, and comments. Created follow-on leaves .2–.5 for grammar authoring, validation parity, regression, and extension-surface policy. Full suite: 1007 PASS (audit-only leaf).`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.5`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PHASE7-SELF-HOSTED-SPEC --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.5 --id PHASE7-SELF-HOSTED-SPEC.1`.
 
 - ID: `PHASE7-SELF-HOSTED-SPEC.2`
   Status: `done`
   Goal: `Author spec.spec rule paragraphs for all structural/syntactic elements: rule labels (single/double colon), rule modes (AND/OR with bounded/unbounded/shorthand variants), regex anchors, action edges (-> and =>), block structure (action blocks, lifecycle blocks, blind-code blocks), and paragraph-level layout.`
   Acceptance: `spec.spec compiles to a descriptor with language_agnostic_ready_ratio == 1.0000. All structural elements from .1 inventory have corresponding rules.`
-  Verification: `2026-05-17: spec.spec (3 rules: spec_file::AND+, rule_paragraph:AND, body_element:*) compiles cleanly with language_agnostic_ready_ratio == 1.0000. Captures rule labels with 11 mode variants, 5 body element regex-anchored alternatives, subdefs (body_edge_ast, body_blind_edge_ast). Full suite: 1007 PASS.`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.5`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PHASE7-SELF-HOSTED-SPEC --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.5 --id PHASE7-SELF-HOSTED-SPEC.2`.
 
 - ID: `PHASE7-SELF-HOSTED-SPEC.3`
   Status: `done`
   Goal: `Author spec.spec rule paragraphs for action/helper DSL surface: lifecycle markers (I/LS/LE/E/EX/IT/LX), split/capture markers (@capture_slice, @capture_from_here, @move_pos, @mark), fluent chains (.method().method()), conditional markers (-? word), helper function calls, blind-code-block fluent chains.`
   Acceptance: `spec.spec captures the full helper-DSL placement rules. Lifecycle markers, split markers, and fluent chains are all representable.`
-  Verification: `2026-05-17: Extended body_element:* from 5 to 9 regex-anchored alternatives. Added conditional marker (-? word), lifecycle marker (I/LS/LE/LX/E/EX/IT), fluent chain (.word), and word-based catch-all (word(/word{/word.) alternatives. body_element re: [9]. language_agnostic_ready_ratio 1.0000. Full suite: 1007 PASS.`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.5`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PHASE7-SELF-HOSTED-SPEC --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.5 --id PHASE7-SELF-HOSTED-SPEC.3`.
 
 - ID: `PHASE7-SELF-HOSTED-SPEC.4`
   Status: `done`
   Goal: `Add regression coverage: verify spec.spec correctly parses all 19 shipped .spec files (or at minimum a representative sample) and produces descriptor state consistent with the bootstrap grammar.`
   Acceptance: `Regression test proves spec.spec parses shipped .spec files. Descriptor comparison validates equivalence with bootstrap-parsed descriptors.`
-  Verification: `2026-05-17: Fixed AND++LX parser hang — replaced LX with E in spec_file. The generated parser hung because LX (Late Exit) in AND+ mode triggers loop re-entry after the repetition completes. Added 3 regression subtests (15 assertions) to t/phase0_regression.t: (1) no-hang parse of 6 shipped .spec files (tclite, ifelse, Lispish, tablegrep, pplugin, portmap), (2) structural element recognition (minimal input, self-parse with comments stripped, lifecycle/blind-edge specs), (3) language_agnostic_ready_ratio lock at 1.0000. Known bootstrapping gap documented: no top-level comment/blank-line skip rule — tests strip leading comments as workaround. Full suite: 1010 PASS.`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.5`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PHASE7-SELF-HOSTED-SPEC --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.5 --id PHASE7-SELF-HOSTED-SPEC.4`.
 
 - ID: `PHASE7-SELF-HOSTED-SPEC.5`
   Status: `done`
   Goal: `Define the extension-surface policy: spec.spec becomes the required change surface for .spec language evolution. Touching bootstrap grammar for .spec changes is exception-only and explicitly justified.`
   Acceptance: `Policy documented in spec.spec header comments and in DEVELOPMENT_NOTES.md. Bootstrap grammar changes for .spec evolution require explicit justification.`
-  Verification: `2026-05-17: Expanded spec.spec header from 2-line policy statement to a full extension-surface policy section. Added: 3-step change procedure (author in spec.spec first, pass regression gate at 1.0000, include coverage), exception criteria ((a) bootstrapping gap, (b) coordinated parity update), known bootstrapping gaps inventory (comment skip, AND++LX). Added formal policy section to DEVELOPMENT_NOTES.md with rationale, exception path detail, and gap inventory. PHASE7-SELF-HOSTED-SPEC tree COMPLETE (5 leaves). Full suite: 1010 PASS.`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.5`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PHASE7-SELF-HOSTED-SPEC --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.5 --id PHASE7-SELF-HOSTED-SPEC.5`.
 
 ## Current Frontier
 

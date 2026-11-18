@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "bash",
+    "tools/run_python_project_data.sh",
+    "tools/read_task_narrative.py",
+    "--tree",
+    "ALIAS-RETIREMENT-DOC-SYNC",
+    "--epoch",
+    "TYPE-REFERENCE-BOOK.1.2.23.4.43.10",
+    "--id",
+    "ALIAS-RETIREMENT-DOC-SYNC.1"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-18T02:42:10.630662+00:00"
+}

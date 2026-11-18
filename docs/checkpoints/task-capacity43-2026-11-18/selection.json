@@ -1,0 +1,1955 @@
+{
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.43",
+  "qualified": [
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 6,
+      "mode": 420,
+      "proposal_bytes": 14285,
+      "proposal_sha256": "6b0aa2da6cccf96e6d9357f39ec264085f99e84203b005aff134af6250e7715b",
+      "renewed_bytes": 1400,
+      "result": "qualified-proposal",
+      "selected": 3,
+      "selected_ids": [
+        "DOC-CODEBASE-ALIGNMENT.1",
+        "DOC-CODEBASE-ALIGNMENT.2",
+        "DOC-CODEBASE-ALIGNMENT.3"
+      ],
+      "source_blob": "521a92ac2dce218083fece00ad59b7699f761649",
+      "source_bytes": 15685,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/DOC-CODEBASE-ALIGNMENT.md",
+      "source_sha256": "cf7f4e9b3c49bdc29886ae0ddbf29e093efdef4f825691b679fd161bfb129ccf",
+      "tail_bytes": 6527,
+      "tree": "DOC-CODEBASE-ALIGNMENT",
+      "unselected": 3
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 5,
+      "mode": 420,
+      "proposal_bytes": 9689,
+      "proposal_sha256": "80e439d427fe60e70319ae3d74015af7ba46aae1a5cc5b281072d451c1d174ce",
+      "renewed_bytes": 1105,
+      "result": "qualified-proposal",
+      "selected": 4,
+      "selected_ids": [
+        "SPEC-SPEC-SELFHOST.1",
+        "SPEC-SPEC-SELFHOST.2",
+        "SPEC-SPEC-SELFHOST.3",
+        "SPEC-SPEC-SELFHOST.4"
+      ],
+      "source_blob": "b62ad23822d830a9a0069311bab7745ab872a434",
+      "source_bytes": 10794,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/SPEC-SPEC-SELFHOST.md",
+      "source_sha256": "c8cd564d0769516084c76c984e8560559676e6b455ac26f4d3c6a225f79974f5",
+      "tail_bytes": 4543,
+      "tree": "SPEC-SPEC-SELFHOST",
+      "unselected": 1
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 5,
+      "mode": 420,
+      "proposal_bytes": 16951,
+      "proposal_sha256": "b842abb985340e28e2ab4da2ec9ab2487e8cd1800827634ab9126f7a9517fd01",
+      "renewed_bytes": 1077,
+      "result": "qualified-proposal",
+      "selected": 4,
+      "selected_ids": [
+        "PHASE3-EXECUTION-SEMANTICS.1",
+        "PHASE3-EXECUTION-SEMANTICS.2",
+        "PHASE3-EXECUTION-SEMANTICS.3",
+        "PHASE3-EXECUTION-SEMANTICS.4"
+      ],
+      "source_blob": "8fa7e1a628d11357fcecab080112acc62bf039be",
+      "source_bytes": 18028,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/PHASE3-EXECUTION-SEMANTICS.md",
+      "source_sha256": "00ee0be99f484bb5d7cfe35f3a1a81b1171ef349c83485bb07c2da555fd676f0",
+      "tail_bytes": 12620,
+      "tree": "PHASE3-EXECUTION-SEMANTICS",
+      "unselected": 1
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 6,
+      "mode": 420,
+      "proposal_bytes": 18599,
+      "proposal_sha256": "3c5b988b01c8150b84f64038ae1a24eba442e2f5cfaaf26f320d0c7b5b64f036",
+      "renewed_bytes": 1066,
+      "result": "qualified-proposal",
+      "selected": 5,
+      "selected_ids": [
+        "PLUGIN-MODERNIZATION.1",
+        "PLUGIN-MODERNIZATION.2",
+        "PLUGIN-MODERNIZATION.3",
+        "PLUGIN-MODERNIZATION.4",
+        "PLUGIN-MODERNIZATION.5"
+      ],
+      "source_blob": "d274b4864fefb4f06b91508f447912547f219c11",
+      "source_bytes": 19665,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/PLUGIN-MODERNIZATION.md",
+      "source_sha256": "fa8da47f9f74ebe3807e944180037f13285c5d8178f2095b9f3fa916663ee83e",
+      "tail_bytes": 13094,
+      "tree": "PLUGIN-MODERNIZATION",
+      "unselected": 1
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 6,
+      "mode": 420,
+      "proposal_bytes": 16768,
+      "proposal_sha256": "c7f5b8f469fe167da9ae3ec92c358bc4d891af8196f78678d1d3f9d9dc2e6d73",
+      "renewed_bytes": 1039,
+      "result": "qualified-proposal",
+      "selected": 5,
+      "selected_ids": [
+        "PHASE7-SELF-HOSTED-SPEC.1",
+        "PHASE7-SELF-HOSTED-SPEC.2",
+        "PHASE7-SELF-HOSTED-SPEC.3",
+        "PHASE7-SELF-HOSTED-SPEC.4",
+        "PHASE7-SELF-HOSTED-SPEC.5"
+      ],
+      "source_blob": "d55145dd654d61e80905063ed9286b9bfb7fc717",
+      "source_bytes": 17807,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/PHASE7-SELF-HOSTED-SPEC.md",
+      "source_sha256": "f97aa37de3f20397ca0ca01ae7a8fe6b6cfa9704bae3785d7ba526f1b2021a6c",
+      "tail_bytes": 11779,
+      "tree": "PHASE7-SELF-HOSTED-SPEC",
+      "unselected": 1
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 4,
+      "mode": 420,
+      "proposal_bytes": 9029,
+      "proposal_sha256": "a0ee352ed02727abccbb8b204e0b5425ad60761cc8bad9e55f29d95d527257e3",
+      "renewed_bytes": 890,
+      "result": "qualified-proposal",
+      "selected": 3,
+      "selected_ids": [
+        "COMPAT-ALIAS-RETIREMENT-V2.1",
+        "COMPAT-ALIAS-RETIREMENT-V2.2",
+        "COMPAT-ALIAS-RETIREMENT-V2.3"
+      ],
+      "source_blob": "08ee641e5d85fdadc122912d2cd1bd3517b2e3bb",
+      "source_bytes": 9919,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/COMPAT-ALIAS-RETIREMENT-V2.md",
+      "source_sha256": "8632e53dcb2a98bfa1743322cff5c407cd2cad81098331db89fb164ff4db802c",
+      "tail_bytes": 4452,
+      "tree": "COMPAT-ALIAS-RETIREMENT-V2",
+      "unselected": 1
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 5,
+      "mode": 420,
+      "proposal_bytes": 14168,
+      "proposal_sha256": "d3964ea5e2d2a9d8c0ffc7aa6a4997685207920f6f15dece867dc9303c6c0f30",
+      "renewed_bytes": 711,
+      "result": "qualified-proposal",
+      "selected": 3,
+      "selected_ids": [
+        "PHASE4-CAPTURE-MARK-API.1",
+        "PHASE4-CAPTURE-MARK-API.2",
+        "PHASE4-CAPTURE-MARK-API.3"
+      ],
+      "source_blob": "613c74af8d754754cd5273a0b43dbdddff6ed151",
+      "source_bytes": 14879,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/PHASE4-CAPTURE-MARK-API.md",
+      "source_sha256": "c97f3d1769b721d3ea53266f81214d8de25b4afc2a8675c344b50b6d57d730a4",
+      "tail_bytes": 9989,
+      "tree": "PHASE4-CAPTURE-MARK-API",
+      "unselected": 2
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 7,
+      "mode": 420,
+      "proposal_bytes": 15410,
+      "proposal_sha256": "23167b099442af663b295ed03d69c39e03cffb3b45df5e3e08f9dd05e5bd8f99",
+      "renewed_bytes": 711,
+      "result": "qualified-proposal",
+      "selected": 5,
+      "selected_ids": [
+        "TASK-TREE-METADATA-HYGIENE.0",
+        "TASK-TREE-METADATA-HYGIENE.1",
+        "TASK-TREE-METADATA-HYGIENE.2",
+        "TASK-TREE-METADATA-HYGIENE.3",
+        "TASK-TREE-METADATA-HYGIENE.4"
+      ],
+      "source_blob": "d413b4ed560232dc93bb92450753c4f8109c205c",
+      "source_bytes": 16121,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/TASK-TREE-METADATA-HYGIENE.md",
+      "source_sha256": "09a33d7ccf5161606f0a254c17659e3de189c369309cac8e82ab06d8626f44ed",
+      "tail_bytes": 9046,
+      "tree": "TASK-TREE-METADATA-HYGIENE",
+      "unselected": 2
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 6,
+      "mode": 420,
+      "proposal_bytes": 21130,
+      "proposal_sha256": "9854bb867dcbe974812303f2aa6d284e3b2e1d7ca195046246f80f6ba89273ee",
+      "renewed_bytes": 706,
+      "result": "qualified-proposal",
+      "selected": 4,
+      "selected_ids": [
+        "LEGACY-VHDL-RETIRE.1",
+        "LEGACY-VHDL-RETIRE.2",
+        "LEGACY-VHDL-RETIRE.3",
+        "LEGACY-VHDL-RETIRE.5"
+      ],
+      "source_blob": "c80a3bee6ebeefce8b0e3786ee0cc7eb6395cf52",
+      "source_bytes": 21836,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/LEGACY-VHDL-RETIRE.md",
+      "source_sha256": "9a9554c0b733877d7d5b31cffefb7b2424e06ea8e6e10882457380ea183bd1a7",
+      "tail_bytes": 13665,
+      "tree": "LEGACY-VHDL-RETIRE",
+      "unselected": 2
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 2,
+      "mode": 420,
+      "proposal_bytes": 5780,
+      "proposal_sha256": "d78e27ee4b77b0c4658f750124586f16984073e0bcfebaaf273f0e3a295be499",
+      "renewed_bytes": 680,
+      "result": "qualified-proposal",
+      "selected": 1,
+      "selected_ids": [
+        "ALIAS-RETIREMENT-DOC-SYNC.1"
+      ],
+      "source_blob": "bac98cfc5d9645aef1f65a70d1ddb50f834092cd",
+      "source_bytes": 6460,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/ALIAS-RETIREMENT-DOC-SYNC.md",
+      "source_sha256": "7734f8aaa62ff9b24ce1a02d973a2d2052dc1fc52be174127f7ef6392a2c21bb",
+      "tail_bytes": 2444,
+      "tree": "ALIAS-RETIREMENT-DOC-SYNC",
+      "unselected": 1
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 4,
+      "mode": 420,
+      "proposal_bytes": 9667,
+      "proposal_sha256": "eace77ab503bca40f2ba2e9987d8307d77763da2b716f5fa703949aacc036467",
+      "renewed_bytes": 667,
+      "result": "qualified-proposal",
+      "selected": 3,
+      "selected_ids": [
+        "ROADMAP-DRIFT-RECONCILE.0",
+        "ROADMAP-DRIFT-RECONCILE.1",
+        "ROADMAP-DRIFT-RECONCILE.2"
+      ],
+      "source_blob": "5201124084a0e3ce7d7f69fafb44272d24014b93",
+      "source_bytes": 10334,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/ROADMAP-DRIFT-RECONCILE.md",
+      "source_sha256": "d73cb15e86b83dae4a0e66b5ffaf21513dfac1787c62e6eef86fefaec100ddc8",
+      "tail_bytes": 4391,
+      "tree": "ROADMAP-DRIFT-RECONCILE",
+      "unselected": 1
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 7,
+      "mode": 420,
+      "proposal_bytes": 25953,
+      "proposal_sha256": "ff573a715afe1e11cc382da177ff1e0aa70afcf0cbc5ad982676f8699d7efb0b",
+      "renewed_bytes": 597,
+      "result": "qualified-proposal",
+      "selected": 4,
+      "selected_ids": [
+        "PHASE2-DSL-FRONTEND.3",
+        "PHASE2-DSL-FRONTEND.4",
+        "PHASE2-DSL-FRONTEND.5",
+        "PHASE2-DSL-FRONTEND.6"
+      ],
+      "source_blob": "5281dd368bd07e6d0a6a3a7eebfbfb765dd59ac0",
+      "source_bytes": 26550,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/PHASE2-DSL-FRONTEND.md",
+      "source_sha256": "9b973b446c4a604a78170ca16f2c9b7f0984bde71988a42ccf39ba0bae389335",
+      "tail_bytes": 20313,
+      "tree": "PHASE2-DSL-FRONTEND",
+      "unselected": 3
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 5,
+      "mode": 420,
+      "proposal_bytes": 5694,
+      "proposal_sha256": "6edd4cee0158cb18ce23a0514606e4585139da631ec7cd56d61a44b84686eb7a",
+      "renewed_bytes": 564,
+      "result": "qualified-proposal",
+      "selected": 2,
+      "selected_ids": [
+        "LIFECYCLE-FAMILY-AUDIT.1",
+        "LIFECYCLE-FAMILY-AUDIT.2"
+      ],
+      "source_blob": "5d2868ccd0c9e15ac8b576aac3e8b9d757d7b6df",
+      "source_bytes": 6258,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/LIFECYCLE-FAMILY-AUDIT.md",
+      "source_sha256": "571a2c90f2e1efa45368a61682b15df87aafa96e2561c22e0267a816fa3f782e",
+      "tail_bytes": 1902,
+      "tree": "LIFECYCLE-FAMILY-AUDIT",
+      "unselected": 3
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 2,
+      "mode": 420,
+      "proposal_bytes": 7161,
+      "proposal_sha256": "02fdf4d7d9ebdd176c3fa4befbc23345af18194f95ad970eee89f8c3f28e77ae",
+      "renewed_bytes": 500,
+      "result": "qualified-proposal",
+      "selected": 1,
+      "selected_ids": [
+        "SPEC-SOURCE-TERSE-CLOSEOUT.1"
+      ],
+      "source_blob": "d2cdffe2f9451285fb1eb17d4ac50ebc8d142fc0",
+      "source_bytes": 7661,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/SPEC-SOURCE-TERSE-CLOSEOUT.md",
+      "source_sha256": "a0be6b06abb2468c2bbac2129e06bed8743be4a4f19f1f4d0511542a7f6842e0",
+      "tail_bytes": 4535,
+      "tree": "SPEC-SOURCE-TERSE-CLOSEOUT",
+      "unselected": 1
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 5,
+      "mode": 420,
+      "proposal_bytes": 16535,
+      "proposal_sha256": "1a1d91441d81e3d61f6b60a81f40d5eaaa9d518567b1e56f9dfe18d1f75421a4",
+      "renewed_bytes": 467,
+      "result": "qualified-proposal",
+      "selected": 3,
+      "selected_ids": [
+        "RUST-EDGE-SEMANTICS.1",
+        "RUST-EDGE-SEMANTICS.2",
+        "RUST-EDGE-SEMANTICS.3"
+      ],
+      "source_blob": "ebfc914ed3b244ef5083f7dd0b929812af5d0a94",
+      "source_bytes": 17002,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/RUST-EDGE-SEMANTICS.md",
+      "source_sha256": "9a75e1936ad20888fa6aaa9e918a277db00bd3f8e0a69859cf0e0ea8108380c6",
+      "tail_bytes": 12046,
+      "tree": "RUST-EDGE-SEMANTICS",
+      "unselected": 2
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 5,
+      "mode": 420,
+      "proposal_bytes": 13464,
+      "proposal_sha256": "a81758be8214e36d6f60afdcec98bc2dc845edf89c35f637a987f91093e59835",
+      "renewed_bytes": 410,
+      "result": "qualified-proposal",
+      "selected": 1,
+      "selected_ids": [
+        "KNOWLEDGE-MAP-DOC.1"
+      ],
+      "source_blob": "638e2790706873d2fc09bbb49cbc487a1b19d5b0",
+      "source_bytes": 13874,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/KNOWLEDGE-MAP-DOC.md",
+      "source_sha256": "7f066b36724466ef2075b46bd12c22e38a8a5566963ace8713949e5bf7c4731d",
+      "tail_bytes": 5159,
+      "tree": "KNOWLEDGE-MAP-DOC",
+      "unselected": 4
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 6,
+      "mode": 420,
+      "proposal_bytes": 8221,
+      "proposal_sha256": "df1ee12b2a20a7f4bee56258b9c5f2ba3752dd5297687f226d762935f936e277",
+      "renewed_bytes": 378,
+      "result": "qualified-proposal",
+      "selected": 1,
+      "selected_ids": [
+        "RUST-MUTATION-TESTING.0"
+      ],
+      "source_blob": "3ba96c8521c252bb31c9f0a20f0ca6fc0f8bd98b",
+      "source_bytes": 8599,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/RUST-MUTATION-TESTING.md",
+      "source_sha256": "693117b2e8f1609707c6b88192f34044a6b222ffed7e0baf7ebd1203f31073db",
+      "tail_bytes": 1509,
+      "tree": "RUST-MUTATION-TESTING",
+      "unselected": 5
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 2,
+      "mode": 420,
+      "proposal_bytes": 7123,
+      "proposal_sha256": "ec1af622a6e54d321e1bc6704b7ad4d80a203c2e5337b5e2ce6ebe594ebeb196",
+      "renewed_bytes": 346,
+      "result": "qualified-proposal",
+      "selected": 1,
+      "selected_ids": [
+        "BACKBONE-ACTION-IR-LOWERING.1"
+      ],
+      "source_blob": "cb44ad442cf5417279a0210d9bee816a4b0e4d43",
+      "source_bytes": 7469,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/BACKBONE-ACTION-IR-LOWERING.md",
+      "source_sha256": "455072dea2b0b450fa0f88eea48d6489d7bf184cb8a77d37dc8cf6409993fe73",
+      "tail_bytes": 5048,
+      "tree": "BACKBONE-ACTION-IR-LOWERING",
+      "unselected": 1
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 5,
+      "mode": 420,
+      "proposal_bytes": 8178,
+      "proposal_sha256": "076cccac95d51d1e157d9dd8a895180cab6e9f426f6aa0f368afc722def549b5",
+      "renewed_bytes": 323,
+      "result": "qualified-proposal",
+      "selected": 1,
+      "selected_ids": [
+        "COMPAT-ALIAS-RETIREMENT.1"
+      ],
+      "source_blob": "d06f6079619510480516799980be567c0603213b",
+      "source_bytes": 8501,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/COMPAT-ALIAS-RETIREMENT.md",
+      "source_sha256": "52b0efee6f868c4c0355a02096cdf450439758a4d8acbc89745bbe51faa5bb05",
+      "tail_bytes": 3203,
+      "tree": "COMPAT-ALIAS-RETIREMENT",
+      "unselected": 4
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 4,
+      "mode": 420,
+      "proposal_bytes": 6785,
+      "proposal_sha256": "2547d3f4245450ab664c986b12057da0b95555727f6add3353676c503fe4c0cc",
+      "renewed_bytes": 305,
+      "result": "qualified-proposal",
+      "selected": 2,
+      "selected_ids": [
+        "BOOK-DOCUMENTATION-SYNC.1",
+        "BOOK-DOCUMENTATION-SYNC.3"
+      ],
+      "source_blob": "293b6e1213cf2411297c9a109edce1f5633918fe",
+      "source_bytes": 7090,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/BOOK-DOCUMENTATION-SYNC.md",
+      "source_sha256": "c1d53f9e61de984adc604a9bb82a23d1f306066d9733dff137d5d68df719e03b",
+      "tail_bytes": 3339,
+      "tree": "BOOK-DOCUMENTATION-SYNC",
+      "unselected": 2
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 3,
+      "mode": 420,
+      "proposal_bytes": 11953,
+      "proposal_sha256": "7bd1fefc9844323736d0bd0cd6ec2d23c68a3efe4c4508235c64e16281f8656b",
+      "renewed_bytes": 149,
+      "result": "qualified-proposal",
+      "selected": 1,
+      "selected_ids": [
+        "FLUENT-BLOCK-EQUIVALENCE.2"
+      ],
+      "source_blob": "6fe95284dcf000fab0adfabdef3bd1ceb312c78a",
+      "source_bytes": 12102,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/FLUENT-BLOCK-EQUIVALENCE.md",
+      "source_sha256": "a804a2669047f2d4dc9d8b56b8ef9f3af204c297d4ea276af3b1ecbf657b2481",
+      "tail_bytes": 8585,
+      "tree": "FLUENT-BLOCK-EQUIVALENCE",
+      "unselected": 2
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 3,
+      "mode": 420,
+      "proposal_bytes": 10297,
+      "proposal_sha256": "d266e0d9632e5590933fb580e1d098df76c55bed6465e05e32dc07be9cbc48fa",
+      "renewed_bytes": 119,
+      "result": "qualified-proposal",
+      "selected": 1,
+      "selected_ids": [
+        "PHASE5-RUNTIME-DIAGNOSTICS.1"
+      ],
+      "source_blob": "19c25098ab57246051fa7fd50d0900e21485f29f",
+      "source_bytes": 10416,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/PHASE5-RUNTIME-DIAGNOSTICS.md",
+      "source_sha256": "c8c0d82e63d9a412718d3309b22936cffea10d20983a923f02dd730461349e85",
+      "tail_bytes": 7688,
+      "tree": "PHASE5-RUNTIME-DIAGNOSTICS",
+      "unselected": 2
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 4,
+      "mode": 420,
+      "proposal_bytes": 5601,
+      "proposal_sha256": "9c1dfea4fa37d3094c4de5b6d65bed33e8432ccc0bf6ef4e08231759e75e8be9",
+      "renewed_bytes": 111,
+      "result": "qualified-proposal",
+      "selected": 2,
+      "selected_ids": [
+        "COMPAT-ALIAS-TEST-CLEANUP.1",
+        "COMPAT-ALIAS-TEST-CLEANUP.2"
+      ],
+      "source_blob": "400a054bb973208584dca40ab40d758f65d0968c",
+      "source_bytes": 5712,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/COMPAT-ALIAS-TEST-CLEANUP.md",
+      "source_sha256": "3a036a9191a7cbb59ae1b629f192f2b14b1e3000bbc237b03324efc1a87a6839",
+      "tail_bytes": 1862,
+      "tree": "COMPAT-ALIAS-TEST-CLEANUP",
+      "unselected": 2
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 3,
+      "mode": 420,
+      "proposal_bytes": 8182,
+      "proposal_sha256": "bfc849f61266beb9226b5c49f03971cf6176422073651f66ce943baf41c3e076",
+      "renewed_bytes": 105,
+      "result": "qualified-proposal",
+      "selected": 1,
+      "selected_ids": [
+        "PHASE1A-CLOSE-OUT.1"
+      ],
+      "source_blob": "6d812ec7574eac303be4d3723f3c238effba8dfd",
+      "source_bytes": 8287,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/PHASE1A-CLOSE-OUT.md",
+      "source_sha256": "1088c822f86d616cd685aa8cf1b954c0f7f8c4674f1b6db6840b810f2805df88",
+      "tail_bytes": 5925,
+      "tree": "PHASE1A-CLOSE-OUT",
+      "unselected": 2
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 4,
+      "mode": 420,
+      "proposal_bytes": 8327,
+      "proposal_sha256": "b27cc3854e17be02e07620ec3888c7b36d42b1daabcd28e1b9236a20605df584",
+      "renewed_bytes": 94,
+      "result": "qualified-proposal",
+      "selected": 2,
+      "selected_ids": [
+        "PUBLIC-STATUS-DRIFT-SYNC.1",
+        "PUBLIC-STATUS-DRIFT-SYNC.2"
+      ],
+      "source_blob": "b7375f846cd64b122de9766d4b8112f5a03eecbf",
+      "source_bytes": 8421,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/PUBLIC-STATUS-DRIFT-SYNC.md",
+      "source_sha256": "9fff9ba2e093181da2ca2dac5f3af5cd59e83d327d4f510904f5aa8ea14cfa37",
+      "tail_bytes": 3433,
+      "tree": "PUBLIC-STATUS-DRIFT-SYNC",
+      "unselected": 2
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 6,
+      "mode": 420,
+      "proposal_bytes": 15289,
+      "proposal_sha256": "c6a7c9b991c2e8b4fea689993a75a1a2fad667a83db63d7e5c110412b6a29c2d",
+      "renewed_bytes": 93,
+      "result": "qualified-proposal",
+      "selected": 3,
+      "selected_ids": [
+        "SCALAREF-RETIREMENT.2",
+        "SCALAREF-RETIREMENT.4",
+        "SCALAREF-RETIREMENT.5"
+      ],
+      "source_blob": "28f1de12c9b68e7d3c1548ee07221b1bcfffb0a4",
+      "source_bytes": 15382,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/SCALAREF-RETIREMENT.md",
+      "source_sha256": "51aaaa5cc4ee19b71d02abed995f533c69f8f92e8947378e8cfa2ed3aee7fd81",
+      "tail_bytes": 9740,
+      "tree": "SCALAREF-RETIREMENT",
+      "unselected": 3
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 3,
+      "mode": 420,
+      "proposal_bytes": 6224,
+      "proposal_sha256": "f6ae0eb1fcfba20714fe76c4b6e1cd7eda95b8771dd986af6f1245ea22c73307",
+      "renewed_bytes": 90,
+      "result": "qualified-proposal",
+      "selected": 1,
+      "selected_ids": [
+        "PPLUGIN-WALKTHROUGH-DRIFT.1"
+      ],
+      "source_blob": "657b4b1e0c0b848f30dcc0152d148b9b021eed54",
+      "source_bytes": 6314,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/PPLUGIN-WALKTHROUGH-DRIFT.md",
+      "source_sha256": "08742c892d19206524a9b178d58bee91eadedaa5935e6276509fc19eb11e41fd",
+      "tail_bytes": 2461,
+      "tree": "PPLUGIN-WALKTHROUGH-DRIFT",
+      "unselected": 2
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 2,
+      "mode": 420,
+      "proposal_bytes": 3194,
+      "proposal_sha256": "2d06a6d30d108e3db5d19f0065b996e7a96ee8a039c21701a3158e0b79ec5f46",
+      "renewed_bytes": 85,
+      "result": "qualified-proposal",
+      "selected": 1,
+      "selected_ids": [
+        "RGX-BUILD-REPRO.1"
+      ],
+      "source_blob": "d76b1ab4280419bcd098832c5120303c52bf63c1",
+      "source_bytes": 3279,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/RGX-BUILD-REPRO.md",
+      "source_sha256": "4b7b229937c99414eda2c94646fee444124af55e2e8c946b58b950781689b6c3",
+      "tail_bytes": 1720,
+      "tree": "RGX-BUILD-REPRO",
+      "unselected": 1
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 4,
+      "mode": 420,
+      "proposal_bytes": 24739,
+      "proposal_sha256": "afbe1e46129b1fc962d051b4b589eef81c64acc10273910bf1a407160adedea8",
+      "renewed_bytes": 81,
+      "result": "qualified-proposal",
+      "selected": 1,
+      "selected_ids": [
+        "ACCUMULATOR-CONVENTION-AUDIT.1"
+      ],
+      "source_blob": "dbeb15a6fd84e722a3eda9828eba50e0eb9ea90b",
+      "source_bytes": 24820,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/ACCUMULATOR-CONVENTION-AUDIT.md",
+      "source_sha256": "8c7a8555b14a31ca2351e8746bbe4a4fd2efdddd684716eef14965161b3d88ae",
+      "tail_bytes": 20655,
+      "tree": "ACCUMULATOR-CONVENTION-AUDIT",
+      "unselected": 3
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 4,
+      "mode": 420,
+      "proposal_bytes": 4863,
+      "proposal_sha256": "544a1ef930c8cc56e725ab06db7bea9d1317c42d0c251d0b8799350ab18237c6",
+      "renewed_bytes": 75,
+      "result": "qualified-proposal",
+      "selected": 1,
+      "selected_ids": [
+        "LINKEDSPEC-ENHANCEMENTS.1"
+      ],
+      "source_blob": "2cf0adecc7edb6748b11d7c0ddd849682a088691",
+      "source_bytes": 4938,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/LINKEDSPEC-ENHANCEMENTS.md",
+      "source_sha256": "1327f9fbfeba0bb2ed179c23c89b228c20ee8e51aa023c36dd6136fa04da032b",
+      "tail_bytes": 1676,
+      "tree": "LINKEDSPEC-ENHANCEMENTS",
+      "unselected": 3
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 2,
+      "mode": 420,
+      "proposal_bytes": 5915,
+      "proposal_sha256": "fe9662ddbd2c3f09b6298de1429341743feedaf411db4c418442ca7511705d33",
+      "renewed_bytes": 56,
+      "result": "qualified-proposal",
+      "selected": 1,
+      "selected_ids": [
+        "RUST-STATUS-DRIFT-SYNC.1"
+      ],
+      "source_blob": "65ce04dd8ac1c851b0f71450466705200a5b1b8d",
+      "source_bytes": 5971,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/RUST-STATUS-DRIFT-SYNC.md",
+      "source_sha256": "0403c7acc90ba4c3bdd7a072adc4830e7fc3ac3563d49e3cead9cf09f94cf4e0",
+      "tail_bytes": 1774,
+      "tree": "RUST-STATUS-DRIFT-SYNC",
+      "unselected": 1
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 4,
+      "mode": 420,
+      "proposal_bytes": 13379,
+      "proposal_sha256": "544df0746ac71b5d6285d1eb614f59481fe5a7674dea1f9b61a7060026b5d08d",
+      "renewed_bytes": 48,
+      "result": "qualified-proposal",
+      "selected": 2,
+      "selected_ids": [
+        "MEMORY-COMMIT-POINTER-ENFORCEMENT.0",
+        "MEMORY-COMMIT-POINTER-ENFORCEMENT.2"
+      ],
+      "source_blob": "ac7dc4480daec45685500d31b39b5d97363c8537",
+      "source_bytes": 13427,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/MEMORY-COMMIT-POINTER-ENFORCEMENT.md",
+      "source_sha256": "08c9ce8a7d386e1c16ef55b8cddca7fe19c315be7d336ecaa68a3b820297fbdc",
+      "tail_bytes": 8742,
+      "tree": "MEMORY-COMMIT-POINTER-ENFORCEMENT",
+      "unselected": 2
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 2,
+      "mode": 420,
+      "proposal_bytes": 4035,
+      "proposal_sha256": "2e2dca59094867122aadf9380ca00fbefa4726e36882a19c5bb9fc6217ad3976",
+      "renewed_bytes": 31,
+      "result": "qualified-proposal",
+      "selected": 1,
+      "selected_ids": [
+        "ROADMAP-POST-12-DRIFT-SYNC.1"
+      ],
+      "source_blob": "baec5c59317149637ddd9196e7aa1a3bd060764a",
+      "source_bytes": 4066,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/ROADMAP-POST-12-DRIFT-SYNC.md",
+      "source_sha256": "a5ca7b6e59c3cb788a00052cbf1c1d7787caaa2f8217676e826cd7318c9a6af1",
+      "tail_bytes": 1715,
+      "tree": "ROADMAP-POST-12-DRIFT-SYNC",
+      "unselected": 1
+    }
+  ],
+  "result": "PASS",
+  "scope": "Metadata resource selection only; no source-reading, historical-code audit, runtime or native admission. Strict commentary-only route excludes operative/unknown fields and guard39/41 cases.",
+  "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+  "source_mutation": false,
+  "sources": [
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 4,
+      "mode": 420,
+      "proposal_bytes": 24739,
+      "proposal_sha256": "afbe1e46129b1fc962d051b4b589eef81c64acc10273910bf1a407160adedea8",
+      "renewed_bytes": 81,
+      "result": "qualified-proposal",
+      "selected": 1,
+      "selected_ids": [
+        "ACCUMULATOR-CONVENTION-AUDIT.1"
+      ],
+      "source_blob": "dbeb15a6fd84e722a3eda9828eba50e0eb9ea90b",
+      "source_bytes": 24820,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/ACCUMULATOR-CONVENTION-AUDIT.md",
+      "source_sha256": "8c7a8555b14a31ca2351e8746bbe4a4fd2efdddd684716eef14965161b3d88ae",
+      "tail_bytes": 20655,
+      "tree": "ACCUMULATOR-CONVENTION-AUDIT",
+      "unselected": 3
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 2,
+      "mode": 420,
+      "proposal_bytes": 5780,
+      "proposal_sha256": "d78e27ee4b77b0c4658f750124586f16984073e0bcfebaaf273f0e3a295be499",
+      "renewed_bytes": 680,
+      "result": "qualified-proposal",
+      "selected": 1,
+      "selected_ids": [
+        "ALIAS-RETIREMENT-DOC-SYNC.1"
+      ],
+      "source_blob": "bac98cfc5d9645aef1f65a70d1ddb50f834092cd",
+      "source_bytes": 6460,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/ALIAS-RETIREMENT-DOC-SYNC.md",
+      "source_sha256": "7734f8aaa62ff9b24ce1a02d973a2d2052dc1fc52be174127f7ef6392a2c21bb",
+      "tail_bytes": 2444,
+      "tree": "ALIAS-RETIREMENT-DOC-SYNC",
+      "unselected": 1
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 2,
+      "mode": 420,
+      "proposal_bytes": 7123,
+      "proposal_sha256": "ec1af622a6e54d321e1bc6704b7ad4d80a203c2e5337b5e2ce6ebe594ebeb196",
+      "renewed_bytes": 346,
+      "result": "qualified-proposal",
+      "selected": 1,
+      "selected_ids": [
+        "BACKBONE-ACTION-IR-LOWERING.1"
+      ],
+      "source_blob": "cb44ad442cf5417279a0210d9bee816a4b0e4d43",
+      "source_bytes": 7469,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/BACKBONE-ACTION-IR-LOWERING.md",
+      "source_sha256": "455072dea2b0b450fa0f88eea48d6489d7bf184cb8a77d37dc8cf6409993fe73",
+      "tail_bytes": 5048,
+      "tree": "BACKBONE-ACTION-IR-LOWERING",
+      "unselected": 1
+    },
+    {
+      "reason": "unqualified node content",
+      "result": "excluded",
+      "source_bytes": 12033,
+      "source_path": "docs/tasks/BACKEND-COMPANION-BOOKS.md",
+      "tree": "BACKEND-COMPANION-BOOKS"
+    },
+    {
+      "reason": "selected fields beyond Verification: Activation commit, Candidate proof, Outcome, Scope, Verification",
+      "result": "excluded",
+      "source_bytes": 136594,
+      "source_path": "docs/tasks/BACKEND-INTEGRATION-GUIDES.md",
+      "tree": "BACKEND-INTEGRATION-GUIDES"
+    },
+    {
+      "reason": "no commentary-only capacity",
+      "result": "excluded",
+      "source_bytes": 8612,
+      "source_path": "docs/tasks/BACKTRACK-SURFACE-RUST-ALIGNMENT.md",
+      "tree": "BACKTRACK-SURFACE-RUST-ALIGNMENT"
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 4,
+      "mode": 420,
+      "proposal_bytes": 6785,
+      "proposal_sha256": "2547d3f4245450ab664c986b12057da0b95555727f6add3353676c503fe4c0cc",
+      "renewed_bytes": 305,
+      "result": "qualified-proposal",
+      "selected": 2,
+      "selected_ids": [
+        "BOOK-DOCUMENTATION-SYNC.1",
+        "BOOK-DOCUMENTATION-SYNC.3"
+      ],
+      "source_blob": "293b6e1213cf2411297c9a109edce1f5633918fe",
+      "source_bytes": 7090,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/BOOK-DOCUMENTATION-SYNC.md",
+      "source_sha256": "c1d53f9e61de984adc604a9bb82a23d1f306066d9733dff137d5d68df719e03b",
+      "tail_bytes": 3339,
+      "tree": "BOOK-DOCUMENTATION-SYNC",
+      "unselected": 2
+    },
+    {
+      "reason": "no commentary-only capacity",
+      "result": "excluded",
+      "source_bytes": 3218,
+      "source_path": "docs/tasks/BOOTSTRAP-RESUME-SYNC.md",
+      "tree": "BOOTSTRAP-RESUME-SYNC"
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 4,
+      "mode": 420,
+      "proposal_bytes": 9029,
+      "proposal_sha256": "a0ee352ed02727abccbb8b204e0b5425ad60761cc8bad9e55f29d95d527257e3",
+      "renewed_bytes": 890,
+      "result": "qualified-proposal",
+      "selected": 3,
+      "selected_ids": [
+        "COMPAT-ALIAS-RETIREMENT-V2.1",
+        "COMPAT-ALIAS-RETIREMENT-V2.2",
+        "COMPAT-ALIAS-RETIREMENT-V2.3"
+      ],
+      "source_blob": "08ee641e5d85fdadc122912d2cd1bd3517b2e3bb",
+      "source_bytes": 9919,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/COMPAT-ALIAS-RETIREMENT-V2.md",
+      "source_sha256": "8632e53dcb2a98bfa1743322cff5c407cd2cad81098331db89fb164ff4db802c",
+      "tail_bytes": 4452,
+      "tree": "COMPAT-ALIAS-RETIREMENT-V2",
+      "unselected": 1
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 5,
+      "mode": 420,
+      "proposal_bytes": 8178,
+      "proposal_sha256": "076cccac95d51d1e157d9dd8a895180cab6e9f426f6aa0f368afc722def549b5",
+      "renewed_bytes": 323,
+      "result": "qualified-proposal",
+      "selected": 1,
+      "selected_ids": [
+        "COMPAT-ALIAS-RETIREMENT.1"
+      ],
+      "source_blob": "d06f6079619510480516799980be567c0603213b",
+      "source_bytes": 8501,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/COMPAT-ALIAS-RETIREMENT.md",
+      "source_sha256": "52b0efee6f868c4c0355a02096cdf450439758a4d8acbc89745bbe51faa5bb05",
+      "tail_bytes": 3203,
+      "tree": "COMPAT-ALIAS-RETIREMENT",
+      "unselected": 4
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 4,
+      "mode": 420,
+      "proposal_bytes": 5601,
+      "proposal_sha256": "9c1dfea4fa37d3094c4de5b6d65bed33e8432ccc0bf6ef4e08231759e75e8be9",
+      "renewed_bytes": 111,
+      "result": "qualified-proposal",
+      "selected": 2,
+      "selected_ids": [
+        "COMPAT-ALIAS-TEST-CLEANUP.1",
+        "COMPAT-ALIAS-TEST-CLEANUP.2"
+      ],
+      "source_blob": "400a054bb973208584dca40ab40d758f65d0968c",
+      "source_bytes": 5712,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/COMPAT-ALIAS-TEST-CLEANUP.md",
+      "source_sha256": "3a036a9191a7cbb59ae1b629f192f2b14b1e3000bbc237b03324efc1a87a6839",
+      "tail_bytes": 1862,
+      "tree": "COMPAT-ALIAS-TEST-CLEANUP",
+      "unselected": 2
+    },
+    {
+      "reason": "selected fields beyond Verification: Activation commit, Baseline evidence, Candidate proof, Comprehension, Reading evidence, Scope, Verification",
+      "result": "excluded",
+      "source_bytes": 607639,
+      "source_path": "docs/tasks/CONFORMANCE-SOURCE-READING.md",
+      "tree": "CONFORMANCE-SOURCE-READING"
+    },
+    {
+      "reason": "no commentary-only capacity",
+      "result": "excluded",
+      "source_bytes": 13288,
+      "source_path": "docs/tasks/CONSUMER-REPORT-DELIVERY.md",
+      "tree": "CONSUMER-REPORT-DELIVERY"
+    },
+    {
+      "reason": "no commentary-only capacity",
+      "result": "excluded",
+      "source_bytes": 106515,
+      "source_path": "docs/tasks/DART-BACKEND-PARITY.md",
+      "tree": "DART-BACKEND-PARITY"
+    },
+    {
+      "reason": "selected fields beyond Verification: Baseline evidence, Comprehension, Findings, Scope, Verification",
+      "result": "excluded",
+      "source_bytes": 315839,
+      "source_path": "docs/tasks/DART-STARTUP-READING.md",
+      "tree": "DART-STARTUP-READING"
+    },
+    {
+      "reason": "no commentary-only capacity",
+      "result": "excluded",
+      "source_bytes": 9833,
+      "source_path": "docs/tasks/DOC-BOOK-SYNC.md",
+      "tree": "DOC-BOOK-SYNC"
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 6,
+      "mode": 420,
+      "proposal_bytes": 14285,
+      "proposal_sha256": "6b0aa2da6cccf96e6d9357f39ec264085f99e84203b005aff134af6250e7715b",
+      "renewed_bytes": 1400,
+      "result": "qualified-proposal",
+      "selected": 3,
+      "selected_ids": [
+        "DOC-CODEBASE-ALIGNMENT.1",
+        "DOC-CODEBASE-ALIGNMENT.2",
+        "DOC-CODEBASE-ALIGNMENT.3"
+      ],
+      "source_blob": "521a92ac2dce218083fece00ad59b7699f761649",
+      "source_bytes": 15685,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/DOC-CODEBASE-ALIGNMENT.md",
+      "source_sha256": "cf7f4e9b3c49bdc29886ae0ddbf29e093efdef4f825691b679fd161bfb129ccf",
+      "tail_bytes": 6527,
+      "tree": "DOC-CODEBASE-ALIGNMENT",
+      "unselected": 3
+    },
+    {
+      "reason": "unqualified node content",
+      "result": "excluded",
+      "source_bytes": 9989,
+      "source_path": "docs/tasks/DOC-DRIFT-SYNC.md",
+      "tree": "DOC-DRIFT-SYNC"
+    },
+    {
+      "reason": "unqualified definition spelling",
+      "result": "excluded",
+      "source_bytes": 17235,
+      "source_path": "docs/tasks/DOCTRINE-ENFORCEMENT-ADOPT.md",
+      "tree": "DOCTRINE-ENFORCEMENT-ADOPT"
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 3,
+      "mode": 420,
+      "proposal_bytes": 11953,
+      "proposal_sha256": "7bd1fefc9844323736d0bd0cd6ec2d23c68a3efe4c4508235c64e16281f8656b",
+      "renewed_bytes": 149,
+      "result": "qualified-proposal",
+      "selected": 1,
+      "selected_ids": [
+        "FLUENT-BLOCK-EQUIVALENCE.2"
+      ],
+      "source_blob": "6fe95284dcf000fab0adfabdef3bd1ceb312c78a",
+      "source_bytes": 12102,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/FLUENT-BLOCK-EQUIVALENCE.md",
+      "source_sha256": "a804a2669047f2d4dc9d8b56b8ef9f3af204c297d4ea276af3b1ecbf657b2481",
+      "tail_bytes": 8585,
+      "tree": "FLUENT-BLOCK-EQUIVALENCE",
+      "unselected": 2
+    },
+    {
+      "reason": "one exact frontier boundary required",
+      "result": "excluded",
+      "source_bytes": 19429,
+      "source_path": "docs/tasks/FUTURE-PARITY-PARTITION-CAPACITY.md",
+      "tree": "FUTURE-PARITY-PARTITION-CAPACITY"
+    },
+    {
+      "reason": "unqualified node content",
+      "result": "excluded",
+      "source_bytes": 315605,
+      "source_path": "docs/tasks/INTER-MATCH-GAP-CAPTURE.md",
+      "tree": "INTER-MATCH-GAP-CAPTURE"
+    },
+    {
+      "reason": "no commentary-only capacity",
+      "result": "excluded",
+      "source_bytes": 282692,
+      "source_path": "docs/tasks/JULIA-BACKEND-PARITY.md",
+      "tree": "JULIA-BACKEND-PARITY"
+    },
+    {
+      "reason": "selected fields beyond Verification: Activation commit, Baseline evidence, Comprehension, Findings, Knowledge, Scope, Verification",
+      "result": "excluded",
+      "source_bytes": 342866,
+      "source_path": "docs/tasks/JULIA-STARTUP-READING.md",
+      "tree": "JULIA-STARTUP-READING"
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 5,
+      "mode": 420,
+      "proposal_bytes": 13464,
+      "proposal_sha256": "a81758be8214e36d6f60afdcec98bc2dc845edf89c35f637a987f91093e59835",
+      "renewed_bytes": 410,
+      "result": "qualified-proposal",
+      "selected": 1,
+      "selected_ids": [
+        "KNOWLEDGE-MAP-DOC.1"
+      ],
+      "source_blob": "638e2790706873d2fc09bbb49cbc487a1b19d5b0",
+      "source_bytes": 13874,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/KNOWLEDGE-MAP-DOC.md",
+      "source_sha256": "7f066b36724466ef2075b46bd12c22e38a8a5566963ace8713949e5bf7c4731d",
+      "tail_bytes": 5159,
+      "tree": "KNOWLEDGE-MAP-DOC",
+      "unselected": 4
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 6,
+      "mode": 420,
+      "proposal_bytes": 21130,
+      "proposal_sha256": "9854bb867dcbe974812303f2aa6d284e3b2e1d7ca195046246f80f6ba89273ee",
+      "renewed_bytes": 706,
+      "result": "qualified-proposal",
+      "selected": 4,
+      "selected_ids": [
+        "LEGACY-VHDL-RETIRE.1",
+        "LEGACY-VHDL-RETIRE.2",
+        "LEGACY-VHDL-RETIRE.3",
+        "LEGACY-VHDL-RETIRE.5"
+      ],
+      "source_blob": "c80a3bee6ebeefce8b0e3786ee0cc7eb6395cf52",
+      "source_bytes": 21836,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/LEGACY-VHDL-RETIRE.md",
+      "source_sha256": "9a9554c0b733877d7d5b31cffefb7b2424e06ea8e6e10882457380ea183bd1a7",
+      "tail_bytes": 13665,
+      "tree": "LEGACY-VHDL-RETIRE",
+      "unselected": 2
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 5,
+      "mode": 420,
+      "proposal_bytes": 5694,
+      "proposal_sha256": "6edd4cee0158cb18ce23a0514606e4585139da631ec7cd56d61a44b84686eb7a",
+      "renewed_bytes": 564,
+      "result": "qualified-proposal",
+      "selected": 2,
+      "selected_ids": [
+        "LIFECYCLE-FAMILY-AUDIT.1",
+        "LIFECYCLE-FAMILY-AUDIT.2"
+      ],
+      "source_blob": "5d2868ccd0c9e15ac8b576aac3e8b9d757d7b6df",
+      "source_bytes": 6258,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/LIFECYCLE-FAMILY-AUDIT.md",
+      "source_sha256": "571a2c90f2e1efa45368a61682b15df87aafa96e2561c22e0267a816fa3f782e",
+      "tail_bytes": 1902,
+      "tree": "LIFECYCLE-FAMILY-AUDIT",
+      "unselected": 3
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 4,
+      "mode": 420,
+      "proposal_bytes": 4863,
+      "proposal_sha256": "544a1ef930c8cc56e725ab06db7bea9d1317c42d0c251d0b8799350ab18237c6",
+      "renewed_bytes": 75,
+      "result": "qualified-proposal",
+      "selected": 1,
+      "selected_ids": [
+        "LINKEDSPEC-ENHANCEMENTS.1"
+      ],
+      "source_blob": "2cf0adecc7edb6748b11d7c0ddd849682a088691",
+      "source_bytes": 4938,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/LINKEDSPEC-ENHANCEMENTS.md",
+      "source_sha256": "1327f9fbfeba0bb2ed179c23c89b228c20ee8e51aa023c36dd6136fa04da032b",
+      "tail_bytes": 1676,
+      "tree": "LINKEDSPEC-ENHANCEMENTS",
+      "unselected": 3
+    },
+    {
+      "reason": "no commentary-only capacity",
+      "result": "excluded",
+      "source_bytes": 5673,
+      "source_path": "docs/tasks/LINKEDSPEC-LOW-EFFORT.md",
+      "tree": "LINKEDSPEC-LOW-EFFORT"
+    },
+    {
+      "reason": "unqualified node content",
+      "result": "excluded",
+      "source_bytes": 106935,
+      "source_path": "docs/tasks/LIVE-DOCUMENT-PRESSURE-CONTAINMENT.md",
+      "tree": "LIVE-DOCUMENT-PRESSURE-CONTAINMENT"
+    },
+    {
+      "reason": "one exact frontier boundary required",
+      "result": "excluded",
+      "source_bytes": 362317,
+      "source_path": "docs/tasks/LUA-BACKEND-PARITY.md",
+      "tree": "LUA-BACKEND-PARITY"
+    },
+    {
+      "reason": "selected fields beyond Verification: Activation commit, Baseline evidence, Comprehension, Findings, Physical reading, Scope, Verification",
+      "result": "excluded",
+      "source_bytes": 375993,
+      "source_path": "docs/tasks/LUA-STARTUP-READING.md",
+      "tree": "LUA-STARTUP-READING"
+    },
+    {
+      "reason": "unqualified node content",
+      "result": "excluded",
+      "source_bytes": 10958,
+      "source_path": "docs/tasks/MDBOOK-DESTINATION-ROOT-ALIGNMENT.md",
+      "tree": "MDBOOK-DESTINATION-ROOT-ALIGNMENT"
+    },
+    {
+      "reason": "no commentary-only capacity",
+      "result": "excluded",
+      "source_bytes": 8801,
+      "source_path": "docs/tasks/MDBOOK-FORMAT-CORRECTNESS.md",
+      "tree": "MDBOOK-FORMAT-CORRECTNESS"
+    },
+    {
+      "reason": "unqualified node content",
+      "result": "excluded",
+      "source_bytes": 5523,
+      "source_path": "docs/tasks/MDBOOK-RENDERED-READABILITY.md",
+      "tree": "MDBOOK-RENDERED-READABILITY"
+    },
+    {
+      "reason": "no commentary-only capacity",
+      "result": "excluded",
+      "source_bytes": 25283,
+      "source_path": "docs/tasks/MDBOOK-VARIANT-AGNOSTIC.md",
+      "tree": "MDBOOK-VARIANT-AGNOSTIC"
+    },
+    {
+      "reason": "indented definitions excluded under41",
+      "result": "excluded",
+      "source_bytes": 38105,
+      "source_path": "docs/tasks/MEDIUM-IMPACT.md",
+      "tree": "MEDIUM-IMPACT"
+    },
+    {
+      "reason": "no commentary-only capacity",
+      "result": "excluded",
+      "source_bytes": 15248,
+      "source_path": "docs/tasks/MEMORY-ARCHITECTURE-DOC.md",
+      "tree": "MEMORY-ARCHITECTURE-DOC"
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 4,
+      "mode": 420,
+      "proposal_bytes": 13379,
+      "proposal_sha256": "544df0746ac71b5d6285d1eb614f59481fe5a7674dea1f9b61a7060026b5d08d",
+      "renewed_bytes": 48,
+      "result": "qualified-proposal",
+      "selected": 2,
+      "selected_ids": [
+        "MEMORY-COMMIT-POINTER-ENFORCEMENT.0",
+        "MEMORY-COMMIT-POINTER-ENFORCEMENT.2"
+      ],
+      "source_blob": "ac7dc4480daec45685500d31b39b5d97363c8537",
+      "source_bytes": 13427,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/MEMORY-COMMIT-POINTER-ENFORCEMENT.md",
+      "source_sha256": "08c9ce8a7d386e1c16ef55b8cddca7fe19c315be7d336ecaa68a3b820297fbdc",
+      "tail_bytes": 8742,
+      "tree": "MEMORY-COMMIT-POINTER-ENFORCEMENT",
+      "unselected": 2
+    },
+    {
+      "reason": "no commentary-only capacity",
+      "result": "excluded",
+      "source_bytes": 3797,
+      "source_path": "docs/tasks/MEMORY-PUSH-POINTER-SYNC.md",
+      "tree": "MEMORY-PUSH-POINTER-SYNC"
+    },
+    {
+      "reason": "no commentary-only capacity",
+      "result": "excluded",
+      "source_bytes": 14280,
+      "source_path": "docs/tasks/METHOD-LIKE-DSL-MIGRATION.md",
+      "tree": "METHOD-LIKE-DSL-MIGRATION"
+    },
+    {
+      "reason": "unqualified node content",
+      "result": "excluded",
+      "source_bytes": 8097,
+      "source_path": "docs/tasks/NATIVE-PARSER-ACCELERATOR.md",
+      "tree": "NATIVE-PARSER-ACCELERATOR"
+    },
+    {
+      "reason": "unqualified definition spelling",
+      "result": "excluded",
+      "source_bytes": 15708,
+      "source_path": "docs/tasks/NONCORE-QUARANTINE.md",
+      "tree": "NONCORE-QUARANTINE"
+    },
+    {
+      "reason": "no commentary-only capacity",
+      "result": "excluded",
+      "source_bytes": 18106,
+      "source_path": "docs/tasks/NONCURRENT-HELPER-CODE-PURGE.md",
+      "tree": "NONCURRENT-HELPER-CODE-PURGE"
+    },
+    {
+      "reason": "selected fields beyond Verification: Activation, Owned paths, Verification",
+      "result": "excluded",
+      "source_bytes": 20433,
+      "source_path": "docs/tasks/OPENAI-TOOL-API.md",
+      "tree": "OPENAI-TOOL-API"
+    },
+    {
+      "reason": "no commentary-only capacity",
+      "result": "excluded",
+      "source_bytes": 11056,
+      "source_path": "docs/tasks/PARSER-AUTHORING-APIS.md",
+      "tree": "PARSER-AUTHORING-APIS"
+    },
+    {
+      "reason": "no commentary-only capacity",
+      "result": "excluded",
+      "source_bytes": 75228,
+      "source_path": "docs/tasks/PERL-ACTIONIR-AST-MIGRATION.md",
+      "tree": "PERL-ACTIONIR-AST-MIGRATION"
+    },
+    {
+      "reason": "no commentary-only capacity",
+      "result": "excluded",
+      "source_bytes": 345547,
+      "source_path": "docs/tasks/PERL-PRIVATE-FACTORY-CAPTURE.md",
+      "tree": "PERL-PRIVATE-FACTORY-CAPTURE"
+    },
+    {
+      "reason": "one exact frontier boundary required",
+      "result": "excluded",
+      "source_bytes": 2404,
+      "source_path": "docs/tasks/PERL-TRACE-UNICODE-SINK.md",
+      "tree": "PERL-TRACE-UNICODE-SINK"
+    },
+    {
+      "reason": "unqualified definition spelling",
+      "result": "excluded",
+      "source_bytes": 92586,
+      "source_path": "docs/tasks/PHASE0-BACKHALF-TRIAGE.md",
+      "tree": "PHASE0-BACKHALF-TRIAGE"
+    },
+    {
+      "reason": "no commentary-only capacity",
+      "result": "excluded",
+      "source_bytes": 10467,
+      "source_path": "docs/tasks/PHASE1-PARSER-CORE-ISOLATION.md",
+      "tree": "PHASE1-PARSER-CORE-ISOLATION"
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 3,
+      "mode": 420,
+      "proposal_bytes": 8182,
+      "proposal_sha256": "bfc849f61266beb9226b5c49f03971cf6176422073651f66ce943baf41c3e076",
+      "renewed_bytes": 105,
+      "result": "qualified-proposal",
+      "selected": 1,
+      "selected_ids": [
+        "PHASE1A-CLOSE-OUT.1"
+      ],
+      "source_blob": "6d812ec7574eac303be4d3723f3c238effba8dfd",
+      "source_bytes": 8287,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/PHASE1A-CLOSE-OUT.md",
+      "source_sha256": "1088c822f86d616cd685aa8cf1b954c0f7f8c4674f1b6db6840b810f2805df88",
+      "tail_bytes": 5925,
+      "tree": "PHASE1A-CLOSE-OUT",
+      "unselected": 2
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 7,
+      "mode": 420,
+      "proposal_bytes": 25953,
+      "proposal_sha256": "ff573a715afe1e11cc382da177ff1e0aa70afcf0cbc5ad982676f8699d7efb0b",
+      "renewed_bytes": 597,
+      "result": "qualified-proposal",
+      "selected": 4,
+      "selected_ids": [
+        "PHASE2-DSL-FRONTEND.3",
+        "PHASE2-DSL-FRONTEND.4",
+        "PHASE2-DSL-FRONTEND.5",
+        "PHASE2-DSL-FRONTEND.6"
+      ],
+      "source_blob": "5281dd368bd07e6d0a6a3a7eebfbfb765dd59ac0",
+      "source_bytes": 26550,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/PHASE2-DSL-FRONTEND.md",
+      "source_sha256": "9b973b446c4a604a78170ca16f2c9b7f0984bde71988a42ccf39ba0bae389335",
+      "tail_bytes": 20313,
+      "tree": "PHASE2-DSL-FRONTEND",
+      "unselected": 3
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 5,
+      "mode": 420,
+      "proposal_bytes": 16951,
+      "proposal_sha256": "b842abb985340e28e2ab4da2ec9ab2487e8cd1800827634ab9126f7a9517fd01",
+      "renewed_bytes": 1077,
+      "result": "qualified-proposal",
+      "selected": 4,
+      "selected_ids": [
+        "PHASE3-EXECUTION-SEMANTICS.1",
+        "PHASE3-EXECUTION-SEMANTICS.2",
+        "PHASE3-EXECUTION-SEMANTICS.3",
+        "PHASE3-EXECUTION-SEMANTICS.4"
+      ],
+      "source_blob": "8fa7e1a628d11357fcecab080112acc62bf039be",
+      "source_bytes": 18028,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/PHASE3-EXECUTION-SEMANTICS.md",
+      "source_sha256": "00ee0be99f484bb5d7cfe35f3a1a81b1171ef349c83485bb07c2da555fd676f0",
+      "tail_bytes": 12620,
+      "tree": "PHASE3-EXECUTION-SEMANTICS",
+      "unselected": 1
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 5,
+      "mode": 420,
+      "proposal_bytes": 14168,
+      "proposal_sha256": "d3964ea5e2d2a9d8c0ffc7aa6a4997685207920f6f15dece867dc9303c6c0f30",
+      "renewed_bytes": 711,
+      "result": "qualified-proposal",
+      "selected": 3,
+      "selected_ids": [
+        "PHASE4-CAPTURE-MARK-API.1",
+        "PHASE4-CAPTURE-MARK-API.2",
+        "PHASE4-CAPTURE-MARK-API.3"
+      ],
+      "source_blob": "613c74af8d754754cd5273a0b43dbdddff6ed151",
+      "source_bytes": 14879,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/PHASE4-CAPTURE-MARK-API.md",
+      "source_sha256": "c97f3d1769b721d3ea53266f81214d8de25b4afc2a8675c344b50b6d57d730a4",
+      "tail_bytes": 9989,
+      "tree": "PHASE4-CAPTURE-MARK-API",
+      "unselected": 2
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 3,
+      "mode": 420,
+      "proposal_bytes": 10297,
+      "proposal_sha256": "d266e0d9632e5590933fb580e1d098df76c55bed6465e05e32dc07be9cbc48fa",
+      "renewed_bytes": 119,
+      "result": "qualified-proposal",
+      "selected": 1,
+      "selected_ids": [
+        "PHASE5-RUNTIME-DIAGNOSTICS.1"
+      ],
+      "source_blob": "19c25098ab57246051fa7fd50d0900e21485f29f",
+      "source_bytes": 10416,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/PHASE5-RUNTIME-DIAGNOSTICS.md",
+      "source_sha256": "c8c0d82e63d9a412718d3309b22936cffea10d20983a923f02dd730461349e85",
+      "tail_bytes": 7688,
+      "tree": "PHASE5-RUNTIME-DIAGNOSTICS",
+      "unselected": 2
+    },
+    {
+      "reason": "no commentary-only capacity",
+      "result": "excluded",
+      "source_bytes": 23730,
+      "source_path": "docs/tasks/PHASE6-DOCUMENTATION.md",
+      "tree": "PHASE6-DOCUMENTATION"
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 6,
+      "mode": 420,
+      "proposal_bytes": 16768,
+      "proposal_sha256": "c7f5b8f469fe167da9ae3ec92c358bc4d891af8196f78678d1d3f9d9dc2e6d73",
+      "renewed_bytes": 1039,
+      "result": "qualified-proposal",
+      "selected": 5,
+      "selected_ids": [
+        "PHASE7-SELF-HOSTED-SPEC.1",
+        "PHASE7-SELF-HOSTED-SPEC.2",
+        "PHASE7-SELF-HOSTED-SPEC.3",
+        "PHASE7-SELF-HOSTED-SPEC.4",
+        "PHASE7-SELF-HOSTED-SPEC.5"
+      ],
+      "source_blob": "d55145dd654d61e80905063ed9286b9bfb7fc717",
+      "source_bytes": 17807,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/PHASE7-SELF-HOSTED-SPEC.md",
+      "source_sha256": "f97aa37de3f20397ca0ca01ae7a8fe6b6cfa9704bae3785d7ba526f1b2021a6c",
+      "tail_bytes": 11779,
+      "tree": "PHASE7-SELF-HOSTED-SPEC",
+      "unselected": 1
+    },
+    {
+      "reason": "no commentary-only capacity",
+      "result": "excluded",
+      "source_bytes": 12707,
+      "source_path": "docs/tasks/PHASE8-MULTI-BACKEND-HANDOFF.md",
+      "tree": "PHASE8-MULTI-BACKEND-HANDOFF"
+    },
+    {
+      "reason": "unqualified node content",
+      "result": "excluded",
+      "source_bytes": 13071,
+      "source_path": "docs/tasks/PHASE9-RUST-VARIANT.md",
+      "tree": "PHASE9-RUST-VARIANT"
+    },
+    {
+      "reason": "no commentary-only capacity",
+      "result": "excluded",
+      "source_bytes": 2730,
+      "source_path": "docs/tasks/PLUGIN-ACTION-MIGRATION-STALE-REFERENCES.md",
+      "tree": "PLUGIN-ACTION-MIGRATION-STALE-REFERENCES"
+    },
+    {
+      "reason": "no commentary-only capacity",
+      "result": "excluded",
+      "source_bytes": 19482,
+      "source_path": "docs/tasks/PLUGIN-ACTION-MIGRATION.md",
+      "tree": "PLUGIN-ACTION-MIGRATION"
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 6,
+      "mode": 420,
+      "proposal_bytes": 18599,
+      "proposal_sha256": "3c5b988b01c8150b84f64038ae1a24eba442e2f5cfaaf26f320d0c7b5b64f036",
+      "renewed_bytes": 1066,
+      "result": "qualified-proposal",
+      "selected": 5,
+      "selected_ids": [
+        "PLUGIN-MODERNIZATION.1",
+        "PLUGIN-MODERNIZATION.2",
+        "PLUGIN-MODERNIZATION.3",
+        "PLUGIN-MODERNIZATION.4",
+        "PLUGIN-MODERNIZATION.5"
+      ],
+      "source_blob": "d274b4864fefb4f06b91508f447912547f219c11",
+      "source_bytes": 19665,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/PLUGIN-MODERNIZATION.md",
+      "source_sha256": "fa8da47f9f74ebe3807e944180037f13285c5d8178f2095b9f3fa916663ee83e",
+      "tail_bytes": 13094,
+      "tree": "PLUGIN-MODERNIZATION",
+      "unselected": 1
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 3,
+      "mode": 420,
+      "proposal_bytes": 6224,
+      "proposal_sha256": "f6ae0eb1fcfba20714fe76c4b6e1cd7eda95b8771dd986af6f1245ea22c73307",
+      "renewed_bytes": 90,
+      "result": "qualified-proposal",
+      "selected": 1,
+      "selected_ids": [
+        "PPLUGIN-WALKTHROUGH-DRIFT.1"
+      ],
+      "source_blob": "657b4b1e0c0b848f30dcc0152d148b9b021eed54",
+      "source_bytes": 6314,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/PPLUGIN-WALKTHROUGH-DRIFT.md",
+      "source_sha256": "08742c892d19206524a9b178d58bee91eadedaa5935e6276509fc19eb11e41fd",
+      "tail_bytes": 2461,
+      "tree": "PPLUGIN-WALKTHROUGH-DRIFT",
+      "unselected": 2
+    },
+    {
+      "reason": "no commentary-only capacity",
+      "result": "excluded",
+      "source_bytes": 58170,
+      "source_path": "docs/tasks/PROJECT-DATA-SSD-ROOTING.md",
+      "tree": "PROJECT-DATA-SSD-ROOTING"
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 4,
+      "mode": 420,
+      "proposal_bytes": 8327,
+      "proposal_sha256": "b27cc3854e17be02e07620ec3888c7b36d42b1daabcd28e1b9236a20605df584",
+      "renewed_bytes": 94,
+      "result": "qualified-proposal",
+      "selected": 2,
+      "selected_ids": [
+        "PUBLIC-STATUS-DRIFT-SYNC.1",
+        "PUBLIC-STATUS-DRIFT-SYNC.2"
+      ],
+      "source_blob": "b7375f846cd64b122de9766d4b8112f5a03eecbf",
+      "source_bytes": 8421,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/PUBLIC-STATUS-DRIFT-SYNC.md",
+      "source_sha256": "9fff9ba2e093181da2ca2dac5f3af5cd59e83d327d4f510904f5aa8ea14cfa37",
+      "tail_bytes": 3433,
+      "tree": "PUBLIC-STATUS-DRIFT-SYNC",
+      "unselected": 2
+    },
+    {
+      "reason": "one exact frontier boundary required",
+      "result": "excluded",
+      "source_bytes": 54514,
+      "source_path": "docs/tasks/README-STABILITY-POLICY.md",
+      "tree": "README-STABILITY-POLICY"
+    },
+    {
+      "reason": "no commentary-only capacity",
+      "result": "excluded",
+      "source_bytes": 61280,
+      "source_path": "docs/tasks/REPO-HYGIENE.md",
+      "tree": "REPO-HYGIENE"
+    },
+    {
+      "reason": "unqualified node content",
+      "result": "excluded",
+      "source_bytes": 32136,
+      "source_path": "docs/tasks/REPO-ROOT-PATH-PORTABILITY.md",
+      "tree": "REPO-ROOT-PATH-PORTABILITY"
+    },
+    {
+      "reason": "no commentary-only capacity",
+      "result": "excluded",
+      "source_bytes": 4361,
+      "source_path": "docs/tasks/RGX-ADOPTION.md",
+      "tree": "RGX-ADOPTION"
+    },
+    {
+      "reason": "no commentary-only capacity",
+      "result": "excluded",
+      "source_bytes": 4825,
+      "source_path": "docs/tasks/RGX-BRANCH-TRACKING.md",
+      "tree": "RGX-BRANCH-TRACKING"
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 2,
+      "mode": 420,
+      "proposal_bytes": 3194,
+      "proposal_sha256": "2d06a6d30d108e3db5d19f0065b996e7a96ee8a039c21701a3158e0b79ec5f46",
+      "renewed_bytes": 85,
+      "result": "qualified-proposal",
+      "selected": 1,
+      "selected_ids": [
+        "RGX-BUILD-REPRO.1"
+      ],
+      "source_blob": "d76b1ab4280419bcd098832c5120303c52bf63c1",
+      "source_bytes": 3279,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/RGX-BUILD-REPRO.md",
+      "source_sha256": "4b7b229937c99414eda2c94646fee444124af55e2e8c946b58b950781689b6c3",
+      "tail_bytes": 1720,
+      "tree": "RGX-BUILD-REPRO",
+      "unselected": 1
+    },
+    {
+      "reason": "unqualified node content",
+      "result": "excluded",
+      "source_bytes": 30634,
+      "source_path": "docs/tasks/RGX-CONSUMER-BUILD-REPORTS.md",
+      "tree": "RGX-CONSUMER-BUILD-REPORTS"
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 4,
+      "mode": 420,
+      "proposal_bytes": 9667,
+      "proposal_sha256": "eace77ab503bca40f2ba2e9987d8307d77763da2b716f5fa703949aacc036467",
+      "renewed_bytes": 667,
+      "result": "qualified-proposal",
+      "selected": 3,
+      "selected_ids": [
+        "ROADMAP-DRIFT-RECONCILE.0",
+        "ROADMAP-DRIFT-RECONCILE.1",
+        "ROADMAP-DRIFT-RECONCILE.2"
+      ],
+      "source_blob": "5201124084a0e3ce7d7f69fafb44272d24014b93",
+      "source_bytes": 10334,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/ROADMAP-DRIFT-RECONCILE.md",
+      "source_sha256": "d73cb15e86b83dae4a0e66b5ffaf21513dfac1787c62e6eef86fefaec100ddc8",
+      "tail_bytes": 4391,
+      "tree": "ROADMAP-DRIFT-RECONCILE",
+      "unselected": 1
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 2,
+      "mode": 420,
+      "proposal_bytes": 4035,
+      "proposal_sha256": "2e2dca59094867122aadf9380ca00fbefa4726e36882a19c5bb9fc6217ad3976",
+      "renewed_bytes": 31,
+      "result": "qualified-proposal",
+      "selected": 1,
+      "selected_ids": [
+        "ROADMAP-POST-12-DRIFT-SYNC.1"
+      ],
+      "source_blob": "baec5c59317149637ddd9196e7aa1a3bd060764a",
+      "source_bytes": 4066,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/ROADMAP-POST-12-DRIFT-SYNC.md",
+      "source_sha256": "a5ca7b6e59c3cb788a00052cbf1c1d7787caaa2f8217676e826cd7318c9a6af1",
+      "tail_bytes": 1715,
+      "tree": "ROADMAP-POST-12-DRIFT-SYNC",
+      "unselected": 1
+    },
+    {
+      "reason": "unqualified node content",
+      "result": "excluded",
+      "source_bytes": 8871,
+      "source_path": "docs/tasks/ROADMAP-V2-TRACKER-SYNC.md",
+      "tree": "ROADMAP-V2-TRACKER-SYNC"
+    },
+    {
+      "reason": "selected fields beyond Verification: Signoff evidence, Verification",
+      "result": "excluded",
+      "source_bytes": 16497,
+      "source_path": "docs/tasks/RUST-DEPENDENCY-WARNING-ZERO.md",
+      "tree": "RUST-DEPENDENCY-WARNING-ZERO"
+    },
+    {
+      "reason": "no commentary-only capacity",
+      "result": "excluded",
+      "source_bytes": 3107,
+      "source_path": "docs/tasks/RUST-DIAGNOSTICS.md",
+      "tree": "RUST-DIAGNOSTICS"
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 5,
+      "mode": 420,
+      "proposal_bytes": 16535,
+      "proposal_sha256": "1a1d91441d81e3d61f6b60a81f40d5eaaa9d518567b1e56f9dfe18d1f75421a4",
+      "renewed_bytes": 467,
+      "result": "qualified-proposal",
+      "selected": 3,
+      "selected_ids": [
+        "RUST-EDGE-SEMANTICS.1",
+        "RUST-EDGE-SEMANTICS.2",
+        "RUST-EDGE-SEMANTICS.3"
+      ],
+      "source_blob": "ebfc914ed3b244ef5083f7dd0b929812af5d0a94",
+      "source_bytes": 17002,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/RUST-EDGE-SEMANTICS.md",
+      "source_sha256": "9a75e1936ad20888fa6aaa9e918a277db00bd3f8e0a69859cf0e0ea8108380c6",
+      "tail_bytes": 12046,
+      "tree": "RUST-EDGE-SEMANTICS",
+      "unselected": 2
+    },
+    {
+      "reason": "one exact frontier boundary required",
+      "result": "excluded",
+      "source_bytes": 25142,
+      "source_path": "docs/tasks/RUST-FUNCTIONAL-PARITY.md",
+      "tree": "RUST-FUNCTIONAL-PARITY"
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 6,
+      "mode": 420,
+      "proposal_bytes": 8221,
+      "proposal_sha256": "df1ee12b2a20a7f4bee56258b9c5f2ba3752dd5297687f226d762935f936e277",
+      "renewed_bytes": 378,
+      "result": "qualified-proposal",
+      "selected": 1,
+      "selected_ids": [
+        "RUST-MUTATION-TESTING.0"
+      ],
+      "source_blob": "3ba96c8521c252bb31c9f0a20f0ca6fc0f8bd98b",
+      "source_bytes": 8599,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/RUST-MUTATION-TESTING.md",
+      "source_sha256": "693117b2e8f1609707c6b88192f34044a6b222ffed7e0baf7ebd1203f31073db",
+      "tail_bytes": 1509,
+      "tree": "RUST-MUTATION-TESTING",
+      "unselected": 5
+    },
+    {
+      "reason": "no commentary-only capacity",
+      "result": "excluded",
+      "source_bytes": 164092,
+      "source_path": "docs/tasks/RUST-PARITY.md",
+      "tree": "RUST-PARITY"
+    },
+    {
+      "reason": "no commentary-only capacity",
+      "result": "excluded",
+      "source_bytes": 4600,
+      "source_path": "docs/tasks/RUST-README-DRIFT-SYNC.md",
+      "tree": "RUST-README-DRIFT-SYNC"
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 2,
+      "mode": 420,
+      "proposal_bytes": 5915,
+      "proposal_sha256": "fe9662ddbd2c3f09b6298de1429341743feedaf411db4c418442ca7511705d33",
+      "renewed_bytes": 56,
+      "result": "qualified-proposal",
+      "selected": 1,
+      "selected_ids": [
+        "RUST-STATUS-DRIFT-SYNC.1"
+      ],
+      "source_blob": "65ce04dd8ac1c851b0f71450466705200a5b1b8d",
+      "source_bytes": 5971,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/RUST-STATUS-DRIFT-SYNC.md",
+      "source_sha256": "0403c7acc90ba4c3bdd7a072adc4830e7fc3ac3563d49e3cead9cf09f94cf4e0",
+      "tail_bytes": 1774,
+      "tree": "RUST-STATUS-DRIFT-SYNC",
+      "unselected": 1
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 6,
+      "mode": 420,
+      "proposal_bytes": 15289,
+      "proposal_sha256": "c6a7c9b991c2e8b4fea689993a75a1a2fad667a83db63d7e5c110412b6a29c2d",
+      "renewed_bytes": 93,
+      "result": "qualified-proposal",
+      "selected": 3,
+      "selected_ids": [
+        "SCALAREF-RETIREMENT.2",
+        "SCALAREF-RETIREMENT.4",
+        "SCALAREF-RETIREMENT.5"
+      ],
+      "source_blob": "28f1de12c9b68e7d3c1548ee07221b1bcfffb0a4",
+      "source_bytes": 15382,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/SCALAREF-RETIREMENT.md",
+      "source_sha256": "51aaaa5cc4ee19b71d02abed995f533c69f8f92e8947378e8cfa2ed3aee7fd81",
+      "tail_bytes": 9740,
+      "tree": "SCALAREF-RETIREMENT",
+      "unselected": 3
+    },
+    {
+      "reason": "unqualified node content",
+      "result": "excluded",
+      "source_bytes": 12753,
+      "source_path": "docs/tasks/SEXPR-DOCUMENT-INTEGRATION.md",
+      "tree": "SEXPR-DOCUMENT-INTEGRATION"
+    },
+    {
+      "reason": "no commentary-only capacity",
+      "result": "excluded",
+      "source_bytes": 379669,
+      "source_path": "docs/tasks/SPEC-FORMAT-TERSE.md",
+      "tree": "SPEC-FORMAT-TERSE"
+    },
+    {
+      "reason": "unqualified node content",
+      "result": "excluded",
+      "source_bytes": 117394,
+      "source_path": "docs/tasks/SPEC-LANG-REFERENCE.md",
+      "tree": "SPEC-LANG-REFERENCE"
+    },
+    {
+      "reason": "unqualified node content",
+      "result": "excluded",
+      "source_bytes": 325385,
+      "source_path": "docs/tasks/SPEC-LANGUAGE-SELF-CONTAINMENT.md",
+      "tree": "SPEC-LANGUAGE-SELF-CONTAINMENT"
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 2,
+      "mode": 420,
+      "proposal_bytes": 7161,
+      "proposal_sha256": "02fdf4d7d9ebdd176c3fa4befbc23345af18194f95ad970eee89f8c3f28e77ae",
+      "renewed_bytes": 500,
+      "result": "qualified-proposal",
+      "selected": 1,
+      "selected_ids": [
+        "SPEC-SOURCE-TERSE-CLOSEOUT.1"
+      ],
+      "source_blob": "d2cdffe2f9451285fb1eb17d4ac50ebc8d142fc0",
+      "source_bytes": 7661,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/SPEC-SOURCE-TERSE-CLOSEOUT.md",
+      "source_sha256": "a0be6b06abb2468c2bbac2129e06bed8743be4a4f19f1f4d0511542a7f6842e0",
+      "tail_bytes": 4535,
+      "tree": "SPEC-SOURCE-TERSE-CLOSEOUT",
+      "unselected": 1
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 5,
+      "mode": 420,
+      "proposal_bytes": 9689,
+      "proposal_sha256": "80e439d427fe60e70319ae3d74015af7ba46aae1a5cc5b281072d451c1d174ce",
+      "renewed_bytes": 1105,
+      "result": "qualified-proposal",
+      "selected": 4,
+      "selected_ids": [
+        "SPEC-SPEC-SELFHOST.1",
+        "SPEC-SPEC-SELFHOST.2",
+        "SPEC-SPEC-SELFHOST.3",
+        "SPEC-SPEC-SELFHOST.4"
+      ],
+      "source_blob": "b62ad23822d830a9a0069311bab7745ab872a434",
+      "source_bytes": 10794,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/SPEC-SPEC-SELFHOST.md",
+      "source_sha256": "c8cd564d0769516084c76c984e8560559676e6b455ac26f4d3c6a225f79974f5",
+      "tail_bytes": 4543,
+      "tree": "SPEC-SPEC-SELFHOST",
+      "unselected": 1
+    },
+    {
+      "reason": "no commentary-only capacity",
+      "result": "excluded",
+      "source_bytes": 31551,
+      "source_path": "docs/tasks/STAGED-LINKED-PARSING.md",
+      "tree": "STAGED-LINKED-PARSING"
+    },
+    {
+      "reason": "no commentary-only capacity",
+      "result": "excluded",
+      "source_bytes": 3331,
+      "source_path": "docs/tasks/STATEMENT-SEPARATOR-EXAMPLE-ALIGNMENT.md",
+      "tree": "STATEMENT-SEPARATOR-EXAMPLE-ALIGNMENT"
+    },
+    {
+      "reason": "unqualified node content",
+      "result": "excluded",
+      "source_bytes": 32636,
+      "source_path": "docs/tasks/STRUCTURED-TEXT-FORMAT-PROGRAM.md",
+      "tree": "STRUCTURED-TEXT-FORMAT-PROGRAM"
+    },
+    {
+      "reason": "selected fields beyond Verification: Activation commit, Candidate proof, Director clarification, Scope, Verification",
+      "result": "excluded",
+      "source_bytes": 84158,
+      "source_path": "docs/tasks/SUPPORTING-SOURCE-READING.md",
+      "tree": "SUPPORTING-SOURCE-READING"
+    },
+    {
+      "reason": "no commentary-only capacity",
+      "result": "excluded",
+      "source_bytes": 3641,
+      "source_path": "docs/tasks/TASK-TREE-INDEX-SYNC.md",
+      "tree": "TASK-TREE-INDEX-SYNC"
+    },
+    {
+      "epoch": "TYPE-REFERENCE-BOOK.1.2.23.4.43.1",
+      "ids": 7,
+      "mode": 420,
+      "proposal_bytes": 15410,
+      "proposal_sha256": "23167b099442af663b295ed03d69c39e03cffb3b45df5e3e08f9dd05e5bd8f99",
+      "renewed_bytes": 711,
+      "result": "qualified-proposal",
+      "selected": 5,
+      "selected_ids": [
+        "TASK-TREE-METADATA-HYGIENE.0",
+        "TASK-TREE-METADATA-HYGIENE.1",
+        "TASK-TREE-METADATA-HYGIENE.2",
+        "TASK-TREE-METADATA-HYGIENE.3",
+        "TASK-TREE-METADATA-HYGIENE.4"
+      ],
+      "source_blob": "d413b4ed560232dc93bb92450753c4f8109c205c",
+      "source_bytes": 16121,
+      "source_commit": "4f721495bfd12cc40f58c6d9545c0050d0711ef6",
+      "source_path": "docs/tasks/TASK-TREE-METADATA-HYGIENE.md",
+      "source_sha256": "09a33d7ccf5161606f0a254c17659e3de189c369309cac8e82ab06d8626f44ed",
+      "tail_bytes": 9046,
+      "tree": "TASK-TREE-METADATA-HYGIENE",
+      "unselected": 2
+    },
+    {
+      "reason": "source tree identity",
+      "result": "excluded",
+      "source_bytes": 1547,
+      "source_path": "docs/tasks/TEMPLATE.md",
+      "tree": "TEMPLATE"
+    },
+    {
+      "reason": "unqualified definition spelling",
+      "result": "excluded",
+      "source_bytes": 44239,
+      "source_path": "docs/tasks/TOP-RULE-AS-NORMAL.md",
+      "tree": "TOP-RULE-AS-NORMAL"
+    },
+    {
+      "reason": "unqualified definition spelling",
+      "result": "excluded",
+      "source_bytes": 84075,
+      "source_path": "docs/tasks/TRACE-OBSERVABILITY.md",
+      "tree": "TRACE-OBSERVABILITY"
+    },
+    {
+      "reason": "no commentary-only capacity",
+      "result": "excluded",
+      "source_bytes": 8876,
+      "source_path": "docs/tasks/VERIFICATION-CADENCE-POLICY.md",
+      "tree": "VERIFICATION-CADENCE-POLICY"
+    }
+  ]
+}

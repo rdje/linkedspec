@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "bash",
+    "tools/run_python_project_data.sh",
+    "tools/read_task_narrative.py",
+    "--tree",
+    "TASK-TREE-METADATA-HYGIENE",
+    "--epoch",
+    "TYPE-REFERENCE-BOOK.1.2.23.4.43.8",
+    "--id",
+    "TASK-TREE-METADATA-HYGIENE.3"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-18T02:42:04.220260+00:00",
+  "exit": 0,
+  "ended_utc": "2026-11-18T02:42:04.462674+00:00"
+}

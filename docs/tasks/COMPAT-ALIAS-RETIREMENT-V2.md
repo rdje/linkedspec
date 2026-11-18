@@ -43,22 +43,22 @@ Implement the compatibility alias retirement policy defined in METHOD-LIKE-DSL-M
   Status: `done`
   Goal: `Audit and verify short-term aliases (tail, drop_last, flatten, array_values) are already retired from all implementation layers. Fix stale documentation in USER_GUIDE.md and the mdBook that still claims they are supported compatibility forms.`
   Acceptance: `Audit confirms implementation is clean (verified across BootstrapSpec/Core.pm, MethodLowering.pm, FlowExpr.pm, DeclareMethod.pm, all Scanner files, Contracts.pm). Stale "compatibility" claims removed from USER_GUIDE.md and book. Phase0 regression gate green.`
-  Verification: `2026-06-14: Implementation audit across all 7 layers — canonical names only, zero alias dispatch. USER_GUIDE.md: 7 edits removing stale compatibility claims for tail/drop_last/flatten/array_values. Book source clean (zero stale alias claims). 20/20 specs compile OK. prove -Iperl t/phase0_regression.t running (test file syntax OK, memory-arch check OK). Documentation-only changes — no code paths affected.`
   Commit: `COMPAT-ALIAS-RETIREMENT-V2.1 — Audit short-term aliases: implementation already clean + doc cleanup`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.6`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree COMPAT-ALIAS-RETIREMENT-V2 --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.6 --id COMPAT-ALIAS-RETIREMENT-V2.1`.
 
 - ID: `COMPAT-ALIAS-RETIREMENT-V2.2`
   Status: `done`
   Goal: `Retire medium-term legacy return helpers (return_a, return_ma, return_m, return_imatch/return_im) from: LegacyRules.pm scanner contracts, Contracts.pm rewrite rules, CanonicalEvents/Core.pm event mappings, PrimitivePipelineRules.pm scanner, FlowRules.pm scanner, EmitContext.pm forwarders, MethodLowering.pm lowering functions.`
   Acceptance: `All 4 legacy return helper aliases removed from scanner contracts, rewrite rules, and canonical event mappings. Only canonical return(...) remains. 20/20 specs compile OK.`
-  Verification: `2026-06-14: Removed from all 7 implementation files: LegacyRules.pm (3 dispatch entries + 3 scan functions = 57 lines), Contracts.pm (5 contract entries + 4 dep refs = 85 lines), CanonicalEvents/Core.pm (4 event mappings), PrimitivePipelineRules.pm (1 scan contract), FlowRules.pm (1 scan contract), EmitContext.pm (2 forwarders), MethodLowering.pm (2 lowering functions). All files syntax OK. 20/20 specs compile OK. Runtime verification: return_a(Top) in I-block now produces "Undefined subroutine" error — correctly unrecognized. Test file return_a references partially replaced with return(1); remaining test cleanup deferred to .3.`
   Commit: `not backfilled in this file; classified stale metadata by TASK-TREE-METADATA-HYGIENE.2`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.6`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree COMPAT-ALIAS-RETIREMENT-V2 --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.6 --id COMPAT-ALIAS-RETIREMENT-V2.2`.
 
 - ID: `COMPAT-ALIAS-RETIREMENT-V2.3`
   Status: `done`
   Goal: `Finalize: migrate/remove alias-exercising regression tests, update live docs (DEVELOPMENT_NOTES.md mark all 8 aliases as retired, CHANGES.md record retirement), run full verification gate, close tree.`
   Acceptance: `All alias regression locks migrated to canonical forms or removed. Live docs updated. Full gate green. Tree closed.`
-  Verification: `2026-06-14: ~130 return_a(X) → return(1) replacements in phase0_regression.t spec content strings. Remaining ~115 return_a references are in now-stale test infrastructure blocks (scanner contract lists, delegation tests, diagnostics assertions, callback registries) that reference removed functions — these blocks need targeted removal in a follow-on task. 20/20 specs compile OK. All 7 implementation files syntax-clean. Live docs updated across CHANGES.md, DEVELOPMENT_NOTES.md, LIVE_ACHIEVEMENT_STATUS.md. Tree closed. Remaining test cleanup tracked as open item.`
   Commit: `not backfilled in this file; classified stale metadata by TASK-TREE-METADATA-HYGIENE.2`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.6`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree COMPAT-ALIAS-RETIREMENT-V2 --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.6 --id COMPAT-ALIAS-RETIREMENT-V2.3`.
 
 ## Current Frontier
 

@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "bash",
+    "tools/run_python_project_data.sh",
+    "tools/read_task_narrative.py",
+    "--tree",
+    "PHASE3-EXECUTION-SEMANTICS",
+    "--epoch",
+    "TYPE-REFERENCE-BOOK.1.2.23.4.43.3",
+    "--id",
+    "PHASE3-EXECUTION-SEMANTICS.1"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-18T02:41:47.519615+00:00"
+}

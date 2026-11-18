@@ -56,41 +56,31 @@ same token forms the bootstrap recognizes and emitting equivalent structural nod
   Goal: Inventory the BootstrapSpec::Core token grammar → spec.spec node mapping
   Acceptance: A precise mapping of each bootstrap start-token rule (regex + emitted einfo tuple)
     to the spec.spec rule that must recognize it and the structural node it should emit
-  Verification: Done — 2026-06-16: full read of `perl/LinkedSpec/BootstrapSpec/Core.pm` (851 lines).
-    14 rule descriptors; SPEC_ROOT flat-scanner groups einfo tuples into paragraphs at ELABEL
-    boundaries. Token→tuple table recorded in Decisions below.
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.2`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree SPEC-SPEC-SELFHOST --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.2 --id SPEC-SPEC-SELFHOST.1`.
 
 - ID: `SPEC-SPEC-SELFHOST.2`
   Status: `done`
   Goal: Author the new specs/spec.spec (replace the garbage) — complete, faithful, documented, raw-Perl-free
   Acceptance: New `specs/spec.spec` covering all token forms; `LinkedSpec::Get` builds a parser
     coderef; descriptor ratio 1.0000, zero blocked/compatibility rules
-  Verification: Done — 2026-06-16. Hierarchical model mirroring SPEC_ROOT: `spec_file::` owns the
-    paragraph accumulators (`paragraphs`/`current`), dispatches to 12 per-token part rules, and
-    starts a new paragraph at every `rule_header` (group-at-header). 13 rules total. Descriptor:
-    `language_agnostic_ready_ratio == 1.0000`, blocked 0, compat 0.
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.2`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree SPEC-SPEC-SELFHOST --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.2 --id SPEC-SPEC-SELFHOST.2`.
 
 - ID: `SPEC-SPEC-SELFHOST.3`
   Status: `done`
   Goal: Verify — full phase0 gate green; measure + record cross-check fidelity vs bootstrap oracle; iterate
   Acceptance: `prove -Iperl t/phase0_regression.t` PASS; `tools/cross_check_spec_parsers.pl`
     fidelity measured and recorded; no regression vs prior spec.spec
-  Verification: Done — 2026-06-16. Paragraph-count fidelity vs bootstrap oracle: 19/19 shipped
-    specs match exactly (independent check); `tools/cross_check_spec_parsers.pl` reports
-    "ALL 20 specs match. spec.spec has proven output parity with BootstrapSpec" (was 2/20).
-    Self-hosting: spec.spec divides itself into 13 paragraphs == its 13 rules. Multiline fluent
-    chains fixed by using `\s*` joins (matching the bootstrap) — fixed the ebnf 40→24 over-count
-    (spurious `Error:` from `say("Error: ...")` in multiline guard chains). phase0 gate: see log.
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.2`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree SPEC-SPEC-SELFHOST --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.2 --id SPEC-SPEC-SELFHOST.3`.
 
 - ID: `SPEC-SPEC-SELFHOST.4`
   Status: `done`
   Goal: Docs sync + finalize — DEVELOPMENT_NOTES, mdBook self-hosting note, extension policy, CHANGES, MEMORY
   Acceptance: Live docs reflect the rewrite; extension-surface policy preserved; tree closed
-  Verification: `done` — 2026-06-16. Docs synced to the `.2`/`.3` rewrite (commit `4c667b7`): DEVELOPMENT_NOTES.md gained a self-hosting status note superseding the MEDIUM-IMPACT.3.x "2/20" dual-path entries (rewrite = faithful 13-rule description of BootstrapSpec::Core; ratio 1.0000; cross-check harness now full 20/20 paragraph-count parity; self-hosts 13==13); mdBook `compiler/pipeline-overview.md` dual-path note now states the paragraph-grouping parity (bootstrap still primary). Extension-surface policy confirmed PRESERVED verbatim in the new spec.spec header (EXTENSION-SURFACE POLICY block) — acceptance met without further edits. Non-Goals preserved (bootstrap = oracle/primary; spec.spec = diagnostic side channel). `git diff --check` clean; `mdbook build` exit 0; `scripts/check_memory_architecture.sh` exit 0. Docs-only (no phase0 needed; the rewrite was gated under `.3`).
   Commit: `SPEC-SPEC-SELFHOST.4 — docs sync + finalize; close the self-hosting rewrite tree`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.2`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree SPEC-SPEC-SELFHOST --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.2 --id SPEC-SPEC-SELFHOST.4`.
 
 ## Current Frontier
 

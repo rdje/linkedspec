@@ -50,22 +50,22 @@ and make `docs/TASK_TREE.md` an accurate index of the real task-file statuses.
   Status: `done`
   Goal: `Reconcile docs/TASK_TREE.md index with actual task-file statuses: register this new active tree, move PHASE7-SELF-HOSTED-SPEC from Active to Completed, and add the done trees missing from the index entirely (PHASE1-PARSER-CORE-ISOLATION, METHOD-LIKE-DSL-MIGRATION, BOOK-DOCUMENTATION-SYNC).`
   Acceptance: `Every docs/tasks/*.md tree appears in docs/TASK_TREE.md under a table whose status matches that file's own Status field; PHASE7 is no longer listed as active; the Active table contains only genuinely active trees.`
-  Verification: `2026-06-04: TASK_TREE.md Active table now lists only DOC-CODEBASE-ALIGNMENT (frontier .1); Completed table gained PHASE7-SELF-HOSTED-SPEC, PHASE1-PARSER-CORE-ISOLATION, METHOD-LIKE-DSL-MIGRATION, BOOK-DOCUMENTATION-SYNC. Also corrected a discovered sub-drift: PHASE3/4/5 metadata Status was 'active' while their top task-tree nodes already said 'completed' — flipped the metadata to 'completed' to match. Cross-check script: all 13 task files indexed under a table matching their own Status field. Baseline gate (no code changed): perl -c perl/LinkedSpec.pm OK; perl -c -Iperl t/phase0_regression.t OK; prove phase0 = Files=1, Tests=1004, Result: PASS.`
   Commit: `pending (leaf ID in commit subject)`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.1`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree DOC-CODEBASE-ALIGNMENT --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.1 --id DOC-CODEBASE-ALIGNMENT.1`.
 
 - ID: `DOC-CODEBASE-ALIGNMENT.2`
   Status: `done`
   Goal: `Refresh ARCHITECTURE_STATE.md: remove the two stale references that present deleted ActionRewriter.pm as a live owner-dispatch participant (lines ~162 and ~224), note that Phase 1 deleted it, and update the Last refreshed date.`
   Acceptance: `ARCHITECTURE_STATE.md contains no statement implying ActionRewriter.pm currently exists; the snapshot date reflects this refresh; perl -c perl/LinkedSpec.pm still clean.`
-  Verification: `2026-06-04: Last refreshed → 2026-06-04 with an explicit refresh note. The line-163 bullet now states the ActionRewriter module was deleted in Phase 1 and that rewrite_action_code_for_compat lives solely in RuleIR::EmitContext. The owner-dispatch "shares that seam" list (line ~225) no longer names ActionRewriter.pm as a live participant (parenthetical notes it was deleted). All three remaining mentions are framed as removed/historical. perl -c perl/LinkedSpec.pm OK. No code changed → phase0 1004 PASS baseline from .1 holds.`
   Commit: `pending (leaf ID in commit subject)`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.1`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree DOC-CODEBASE-ALIGNMENT --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.1 --id DOC-CODEBASE-ALIGNMENT.2`.
 
 - ID: `DOC-CODEBASE-ALIGNMENT.3`
   Status: `done`
   Goal: `Scrub stale live ActionRewriter module references from user-facing docs (USER_GUIDE.md; verify docs/linkedspec-book/). Present ActionRewriter as removed in Phase 1, not as a retained compatibility wrapper surface.`
   Acceptance: `USER_GUIDE.md and the public book no longer tell users ActionRewriter.pm exists as a live/compatibility module; any necessary mention is framed as historical/removed.`
-  Verification: `2026-06-04: docs/linkedspec-book/ already had zero ActionRewriter references (no edit needed). USER_GUIDE.md had 7 references across two clusters (load-time-cleanup notes ~260-263, compile-pipeline owner-path notes ~1209-1219) that presented ActionRewriter.pm as a live module retained "as compatibility wrapper surface for direct legacy callers". Reworked all of them: ActionRewriter is now described as a forwarding shim deleted in Phase 1 (PHASE1-PARSER-CORE-ISOLATION.2), with the focused helper-rewrite entrypoint identified as RuleIR::EmitContext::rewrite_action_code_for_compat(...). Also dropped two now-misleading "ActionRewriter-facing default callback map" labels and corrected the LinkedSpec::Deps note (Deps was removed entirely). Re-grep: all 5 remaining USER_GUIDE.md mentions are framed "deleted in Phase 1"; book clean. perl -c perl/LinkedSpec.pm OK; phase0 1004 PASS baseline holds (no code changed).`
   Commit: `pending (leaf ID in commit subject)`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.1`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree DOC-CODEBASE-ALIGNMENT --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.1 --id DOC-CODEBASE-ALIGNMENT.3`.
 
 - ID: `DOC-CODEBASE-ALIGNMENT.4`
   Status: `pending`

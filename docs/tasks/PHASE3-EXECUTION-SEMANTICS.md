@@ -37,29 +37,29 @@ Complete formal parse-mode semantics: `seek` and `consume` modes with clear docu
   Status: `completed`
   Goal: `Inventory current parse-mode surface: what is shipped, what is documented, and what gaps remain between the implemented contract and the documented contract.`
   Acceptance: `Task file lists each shipped parse-mode feature, its documentation status, known behavior gaps, and names the next executable leaf.`
-  Verification: `2026-05-17: Full inventory complete (see below). Implementation surface: 8 components across LinkedRE.pm, Compiler.pm, SpecEntry.pm, CompilerState.pm, Runtime.pm, ActionIR/Contracts.pm, ActionIR/Scanner/LegacyRules.pm. Documentation surface: 5 book chapters covering seek/consume semantics, rule-mode orthogonality, public API shape, and BACKTRACK as compatibility helper. Test surface: 4 dedicated subtests (~30 assertions) plus ~40 consume-mode subtests. Gaps identified: BACKTRACK/IBACKTRACK local-rewind contract not explicitly documented, no explicit non-backtracking forward-moving model statement, BACKTRACK+parse_mode interaction undocumented, seek-mode test coverage lighter than consume. Three follow-on leaves created (.2, .3, .4).`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.3`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PHASE3-EXECUTION-SEMANTICS --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.3 --id PHASE3-EXECUTION-SEMANTICS.1`.
 
 - ID: `PHASE3-EXECUTION-SEMANTICS.2`
   Status: `completed`
   Goal: `Document BACKTRACK/IBACKTRACK as local cursor-rewind helpers, not systemic search-tree rollback, in the mdbook source-boundary-helper-reference chapter.`
   Acceptance: `The book explicitly states BACKTRACK() rewinds to before the parent match (LSPOS - length LMATCH) and IBACKTRACK() rewinds to before the inner match (IPOS - length IMATCH), both are local pos() manipulations without search-tree state, and they exist as compatibility helpers for specs that need explicit cursor repositioning.`
-  Verification: `2026-05-17: Added "BACKTRACK and IBACKTRACK: local cursor rewind" subsection (22 lines) to source-boundary-helper-reference.md. Covers: concrete pos() assignments, parent-match vs inner-match rewind distinction, local cursor rewind vs systemic backtracking distinction (LinkedSpec does not implement search-tree rollback), parse_mode interaction after rewind, label-argument compatibility note, and guidance to prefer structural alternatives when avoidable.`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.3`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PHASE3-EXECUTION-SEMANTICS --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.3 --id PHASE3-EXECUTION-SEMANTICS.2`.
 
 - ID: `PHASE3-EXECUTION-SEMANTICS.3`
   Status: `completed`
   Goal: `Add explicit non-backtracking forward-moving model statement to rule-modes-and-parse-modes.md.`
   Acceptance: `The book explicitly states that the LinkedSpec parser model is forward-moving and non-backtracking: regex matching advances the cursor or stays put on failure, but the engine does not maintain a search tree, does not unwind partial rule matches to try alternatives, and does not implement systemic backtracking. BACKTRACK/IBACKTRACK are the sole explicit cursor-rewind mechanism and operate via local pos() manipulation.`
-  Verification: `2026-05-17: Added "Forward-moving, non-backtracking model" subsection (4 paragraphs, 18 lines) to rule-modes-and-parse-modes.md before the Parse modes section. Covers: cursor advance-or-stay dichotomy, no search tree / no partial-match unwind / no systemic backtracking, BACKTRACK/IBACKTRACK as sole rewind (pos() manipulation), design intentionality (extraction/recognition, not exhaustive ambiguity resolution), rule/parse modes operate within this framework, cross-reference to source-boundary-helper-reference.md for BACKTRACK detail.`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.3`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PHASE3-EXECUTION-SEMANTICS --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.3 --id PHASE3-EXECUTION-SEMANTICS.3`.
 
 - ID: `PHASE3-EXECUTION-SEMANTICS.4`
   Status: `completed`
   Goal: `Document BACKTRACK/IBACKTRACK interaction with seek/consume parse modes.`
   Acceptance: `The book explains that BACKTRACK/IBACKTRACK reposition the cursor regardless of parse mode; after rewind, the next match proceeds under the active mode discipline at the new cursor position. In consume mode this means the next match must succeed contiguously from the rewound position.`
-  Verification: `2026-05-17: Coverage already provided by PHASE3-EXECUTION-SEMANTICS.2 (source-boundary-helper-reference.md "BACKTRACK and IBACKTRACK" subsection) and cross-referenced from PHASE3-EXECUTION-SEMANTICS.3 (rule-modes-and-parse-modes.md "Forward-moving, non-backtracking model" subsection). No additional text needed.`
   Commit: `pending`
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.3`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PHASE3-EXECUTION-SEMANTICS --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.3 --id PHASE3-EXECUTION-SEMANTICS.4`.
 
 ## Current Frontier
 

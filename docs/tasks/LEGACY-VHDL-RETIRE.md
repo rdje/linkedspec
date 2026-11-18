@@ -59,11 +59,8 @@ better than patching a regex in a module that is being deleted anyway.
     dependency; propose the removal scope.
   Acceptance: A precise, verified inventory exists (below); a KM fact card records the durable
     structural facts; the removal scope is proposed for user confirmation. No deletion.
-  Verification: Done — 2026-06-18. Full reference sweep (`git grep`) + module inspection; see
-    Inventory + Verification Log. KM card [[rtlutils-regex-hang]] written. Self-check + KM gate
-    pass. No engine/spec/test code changed (docs/task-tree/KM only) — phase0 gate N/A to `.1`
-    (and `.1` is read-only; the suite still hangs until `.2`–`.4`).
   Commit: `LEGACY-VHDL-RETIRE.1` (see Commit Log)
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.9`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree LEGACY-VHDL-RETIRE --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.9 --id LEGACY-VHDL-RETIRE.1`.
 
 - ID: `LEGACY-VHDL-RETIRE.2`
   Status: `done`
@@ -72,22 +69,16 @@ better than patching a regex in a module that is being deleted anyway.
   Acceptance: `plugin/{fsmgen,lte_digital_rf,mbist,msword,regtest,rtl}.plg` deleted; the
     RTLUtils/FSMGen/VHDL::ConstantEval migration-smoke blocks in `t/phase0_regression.t` removed;
     `git grep` shows no remaining functional caller of the three modules.
-  Verification: Done — 2026-06-18. 6 `.plg` removed via `git rm`; 8 module-smoke subtests deleted +
-    7 mixed subtests surgically cleaned (plan counts adjusted); `git grep` = 0 module/`.plg`
-    references in phase0; `perl -c` OK; the edited subtests all PASS in a live run (e.g.
-    `http_file_access_logic_moves_into_domain_owner` ran `1..19` green). Landed with `.3`.
   Commit: `LEGACY-VHDL-RETIRE.2` (see Commit Log)
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.9`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree LEGACY-VHDL-RETIRE --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.9 --id LEGACY-VHDL-RETIRE.2`.
 
 - ID: `LEGACY-VHDL-RETIRE.3`
   Status: `done`
   Goal: Remove the three core modules and the dangling comment references.
   Acceptance: `perl/RTLUtils.pm`, `perl/FSMGen.pm`, `perl/VHDL/ConstantEval.pm` deleted; the
     stale comments at `perl/LinkedSpec.pm:246` and `tools/gen_oracle_corpus.pl:31` removed/updated.
-  Verification: Done — 2026-06-18. 3 modules removed via `git rm` (the now-empty `perl/VHDL/` is
-    gone); the `LinkedSpec.pm:246` + `gen_oracle_corpus.pl:31` comments updated (no functional
-    reference remains — only a deliberate historical comment); `perl -c perl/LinkedSpec.pm` OK;
-    `perl -c t/phase0_regression.t` OK. Landed with `.2`.
   Commit: `LEGACY-VHDL-RETIRE.2` (landed with `.2`; see Commit Log)
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.9`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree LEGACY-VHDL-RETIRE --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.9 --id LEGACY-VHDL-RETIRE.3`.
 
 - ID: `LEGACY-VHDL-RETIRE.4`
   Status: `done` (2026-06-22)
@@ -113,13 +104,8 @@ better than patching a regex in a module that is being deleted anyway.
     and the KM card are re-synced; `SPEC-FORMAT-TERSE` blocker updated to "cleared". **MET.** (The
     `SPEC-FORMAT-TERSE` blocker flip + the KM-card status update landed in
     `PHASE0-BACKHALF-TRIAGE.5.3.2.1`; the narrative-doc + book drift landed in `.5.3.2.2`.)
-  Verification: Done 2026-06-22 (`PHASE0-BACKHALF-TRIAGE.5.3.2.2`) — `ROADMAP_V2.md` + `ARCHITECTURE_STATE.md`
-    owner-tree/legacy-branch + the two mdBook files re-synced to reflect RTLUtils/FSMGen/VHDL::ConstantEval
-    DELETED + the rest relocated to `noncore/`; the stale `generic_fake_memory_module.plg`/`wrapgen.plg`/
-    `ceil_log2` prose removed; `mdbook build docs/linkedspec-book` EXIT 0; book stays variant-agnostic;
-    `git grep` confirms no deleted/relocated module is presented as a live `perl/` owner. KM `rtlutils-regex-hang`
-    card already given its Resolution section in `.5.3.2.1`.
   Commit: `PHASE0-BACKHALF-TRIAGE.5.3.2.2` (cross-tree)
+  Narrative epoch: `TYPE-REFERENCE-BOOK.1.2.23.4.43.9`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree LEGACY-VHDL-RETIRE --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.9 --id LEGACY-VHDL-RETIRE.5`.
 
 ## Current Frontier
 

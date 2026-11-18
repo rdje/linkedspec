@@ -1,0 +1,457 @@
+{
+  "MEMORY.md": {
+    "bytes": 1804,
+    "mode": 420,
+    "sha256": "df298a684e48499d309ea84b3970021e811a3714d79773004ecdf0bfc68f00e9"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/capture_epochs.py": {
+    "bytes": 6419,
+    "mode": 420,
+    "sha256": "7bc4b69a791456f9d08c1630246cd849cbd4bb4bdf42231b1e1661d882d196e3"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/chosen-01-proposal.md.gz": {
+    "bytes": 4460,
+    "mode": 420,
+    "sha256": "3cf915c008b4987494bd2188cf538dd7b1222df72e8757a3ca6027abf6e5b1be"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/chosen-01-source.md.gz": {
+    "bytes": 4907,
+    "mode": 420,
+    "sha256": "6c8acc6e5fb00e94a24a395b2c5ad645dff095109be505f322db70ceed5f4f33"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/chosen-02-proposal.md.gz": {
+    "bytes": 3700,
+    "mode": 420,
+    "sha256": "0959c40a960a4ba30936a230c6d611d1c3ef2ca367b06a699c39399ff71e2bad"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/chosen-02-source.md.gz": {
+    "bytes": 4259,
+    "mode": 420,
+    "sha256": "a4dc2f5a764d54922ccf0d982db61ae82834a197e54d065da50b623b0f9cb2f5"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/chosen-03-proposal.md.gz": {
+    "bytes": 5135,
+    "mode": 420,
+    "sha256": "55209d5175d398afca030ed01184a2e1414568bab4c0dc7d09a87c4883ff803a"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/chosen-03-source.md.gz": {
+    "bytes": 5402,
+    "mode": 420,
+    "sha256": "7ab7a1abea53d8ef1eef38635d082dd58ce514005e637d62663d8da31563f413"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/chosen-04-proposal.md.gz": {
+    "bytes": 5510,
+    "mode": 420,
+    "sha256": "ed64a9aef4f8b64e1b1742c0993757fe3790182e418c919a442b09317197cc38"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/chosen-04-source.md.gz": {
+    "bytes": 5807,
+    "mode": 420,
+    "sha256": "108e35d0e666bd75aabe28a7993d32b50bfa0156aa3530fa0f847ae70d781e00"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/chosen-05-proposal.md.gz": {
+    "bytes": 5447,
+    "mode": 420,
+    "sha256": "cf60017954847678daa304aa64afbd4d5ad1411fbb2f7c00362ccb83ea97c22d"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/chosen-05-source.md.gz": {
+    "bytes": 5832,
+    "mode": 420,
+    "sha256": "fb1b81f1bd89b21c1f0072f9a0ecf0c885bcad8f297e76331685efecbc2a10b0"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/chosen-06-proposal.md.gz": {
+    "bytes": 2913,
+    "mode": 420,
+    "sha256": "e1cc852a8931cdccfb41900905c1533313b2574b6bee9a15d8b6007ca6fdb1e8"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/chosen-06-source.md.gz": {
+    "bytes": 3289,
+    "mode": 420,
+    "sha256": "8fc8f43e0a6b12829f27a507dde48621e05fcea61b73e39ce7c60f72e1afe69e"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/chosen-07-proposal.md.gz": {
+    "bytes": 4105,
+    "mode": 420,
+    "sha256": "59c01193ce0dab80cb8984936988f674020a672ca8200d468506a9ef80baf706"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/chosen-07-source.md.gz": {
+    "bytes": 4373,
+    "mode": 420,
+    "sha256": "e12282a3ae083ffb22f938cf0a7e37bfb7a133bb05c4f5231845361adbc3269a"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/chosen-08-proposal.md.gz": {
+    "bytes": 4863,
+    "mode": 420,
+    "sha256": "f740318d6053805d529bd838be44bb47323dc3e29ca1627142a606af399d2d80"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/chosen-08-source.md.gz": {
+    "bytes": 5207,
+    "mode": 420,
+    "sha256": "b82cd8e369b64fc8a17f2bbae9c798a867e17865b6f84a3610ca9219da4ac0f6"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/chosen-09-proposal.md.gz": {
+    "bytes": 7115,
+    "mode": 420,
+    "sha256": "c7668b3aa206940edbd619631c1afb8ea057a8e5f644ced4536cf7469cdcfc19"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/chosen-09-source.md.gz": {
+    "bytes": 7461,
+    "mode": 420,
+    "sha256": "cbf9780df1951cd19b695ab8661d2c004102e5de13dc019d1af34f83d483ae42"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/chosen-10-proposal.md.gz": {
+    "bytes": 2402,
+    "mode": 420,
+    "sha256": "59517ffdef950d7c9d19d581a7c59a50c2f2a039f9ac5482ad4f22d296494911"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/chosen-10-source.md.gz": {
+    "bytes": 2574,
+    "mode": 420,
+    "sha256": "384524a90c712a436e882a26f8162b78164b00f3db820f9373b502012ac6eb3c"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/oracle.py": {
+    "bytes": 3398,
+    "mode": 420,
+    "sha256": "d5e61ca0d6848813cc04a49589c7dc4ca9913ea5aa3e946d20df49c60a40561e"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/qualification.json": {
+    "bytes": 10302,
+    "mode": 420,
+    "sha256": "559314b25478c3b8f1a11243711b3bf198e236159f11e2a877415009a974d560"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/qualify_chosen.py": {
+    "bytes": 4907,
+    "mode": 420,
+    "sha256": "20504ec5ee76177c5953aa1f0372835776772f2372c15749cf3923522691a4ee"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/select_sources.py": {
+    "bytes": 5458,
+    "mode": 420,
+    "sha256": "234a1df47e00a82d12cf451e024de01ab37d78f2f2586170597bd2147acc68b2"
+  },
+  "docs/checkpoints/task-capacity43-2026-11-18/selection-before-identities.json": {
+    "bytes": 18755,
+    "mode": 420,
+    "sha256": "0b1d2760b93b7b89056af19c4a8d977dede13425b9a9589940c97648ddee0f51"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.20.2.json": {
+    "bytes": 3110,
+    "mode": 420,
+    "sha256": "9dcdf2a24c1c1bb3334583b0803f9b50c21dd0dcabdd3f0a7904f07f2a9ce37a"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.16.json": {
+    "bytes": 4535,
+    "mode": 420,
+    "sha256": "17fc11f782908f1fc9e3f38518802d6e36e4480c3ce3b2b22bbd648c660cb9cd"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.21.json": {
+    "bytes": 1980,
+    "mode": 420,
+    "sha256": "cd5a8379654b040c340eef775b1fa47d6e536c25c1cd3d0b5018029eb08bacb6"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.23.json": {
+    "bytes": 2147,
+    "mode": 420,
+    "sha256": "7254230662257f092d412b1fef6627c65520803e6c72c0a55f05ffb415782efc"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.25.json": {
+    "bytes": 1230,
+    "mode": 420,
+    "sha256": "8cca1c63725ec3cfec418b68c436fbcecd424947fd501afc9038b2d08909b69c"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.27.json": {
+    "bytes": 1518,
+    "mode": 420,
+    "sha256": "15ab0a9d27873c3525d677e29bc4efb453bc1e85de3363b8ae8d57f1db17a607"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.29.json": {
+    "bytes": 741,
+    "mode": 420,
+    "sha256": "e8b8ed9ab4db2840af5a227c92dc8d9e5d82eb1212da6d502c4c1272cea1d693"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.32.json": {
+    "bytes": 901,
+    "mode": 420,
+    "sha256": "9377386485465f92f3ad8ac316ee482f8698a638fc36e9c6e4d73702ffadcd43"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.34.json": {
+    "bytes": 656,
+    "mode": 420,
+    "sha256": "6b2c77ac0c0d2c4a9fc2593dc955611e580e1998ba713b2cedabda83791129db"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.35.json": {
+    "bytes": 1173,
+    "mode": 420,
+    "sha256": "d7c8eeee2e2e2df20e6b8a46484b9c445a3253fe24cee60325a4c79b95836975"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.36.json": {
+    "bytes": 726,
+    "mode": 420,
+    "sha256": "b600d57228671e4fba4f43e22bea78f8afe87718b6369e38d362df63d1c9007e"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.38.json": {
+    "bytes": 542,
+    "mode": 420,
+    "sha256": "6b098f2dc95e9f115a1544f3454472b27b7ed9b24c64e10034b51ba82faef221"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.40.json": {
+    "bytes": 568,
+    "mode": 420,
+    "sha256": "e5d74d06b3df6225c3236c74d056d358f1b6d49cd0f721065fb8d534ff3ccf58"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.42.1.json": {
+    "bytes": 530,
+    "mode": 420,
+    "sha256": "738b98d8a4dbf68898552258baf29abde2b3f6789340f01a8bf5be12d2643ee0"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.42.2.json": {
+    "bytes": 470,
+    "mode": 420,
+    "sha256": "d422226c187045c81c1dfc8c77c26ccdd8bbbb427dc088658f22f4d7e349aab8"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.42.3.json": {
+    "bytes": 460,
+    "mode": 420,
+    "sha256": "05403390a8e0298b7e7e327f83c2ce30d082704eb7710f98ca9d429e668ee827"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.42.4.json": {
+    "bytes": 485,
+    "mode": 420,
+    "sha256": "ac1a809decda1c2f005f020720dbeeda72d6a19dcd9f402f43e0687701c0b74e"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.42.5.json": {
+    "bytes": 552,
+    "mode": 420,
+    "sha256": "b9b693a04c426245d5f6932effc3e79b35ee6d007ad0dd47b6806f8d0d69d4fc"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.42.6.json": {
+    "bytes": 516,
+    "mode": 420,
+    "sha256": "efc8a0d81ae0a079229719b83bdf1d45b685bfbfae344a6d345420542fb0c23c"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.1.json": {
+    "bytes": 455,
+    "mode": 420,
+    "sha256": "59b7314b377da730d7cfd130b9a657c0dc3026d7d4652d6751a12b7a53fa0cae"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.2.json": {
+    "bytes": 458,
+    "mode": 420,
+    "sha256": "21a9eb89cd48ead436db22d8b6e5a781649c58b4c18908bfb68d60cde3f2c562"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.3.json": {
+    "bytes": 506,
+    "mode": 420,
+    "sha256": "f7cd074259c22d61771de64a06681334e0629129f4370abbcfa8f5ce29f0ed1a"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.4.json": {
+    "bytes": 495,
+    "mode": 420,
+    "sha256": "0bb9201e4b2e27ebdf8b8c28398afb5c990360277693935ac5b2d2505193539f"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.5.json": {
+    "bytes": 516,
+    "mode": 420,
+    "sha256": "31da63b1e01270688a5b93f6034af7559afee11b2ed28d8d53dc77cacb08d6fd"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.6.json": {
+    "bytes": 474,
+    "mode": 420,
+    "sha256": "3f52d40d7c990e5832bd9186836f06f4a7781af7805e39b9122d1335d508eb1c"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.7.json": {
+    "bytes": 460,
+    "mode": 420,
+    "sha256": "f8f3749f173f5e4bc5036a4e6979ea74bb6bcee3df1528c7204f1044f3221a04"
+  },
+  "docs/history/task-narrative-epochs/TYPE-REFERENCE-BOOK.1.2.23.4.43.8.json": {
+    "bytes": 537,
+    "mode": 420,
+    "sha256": "5cc94c9710b0d9de660ae3bb585ec1e67129134d67a0f8bc10c0bd5ce9f04bf3"
+  },
+  "docs/tasks/ALIAS-RETIREMENT-DOC-SYNC.md": {
+    "bytes": 6460,
+    "mode": 420,
+    "sha256": "7734f8aaa62ff9b24ce1a02d973a2d2052dc1fc52be174127f7ef6392a2c21bb"
+  },
+  "docs/tasks/COMPAT-ALIAS-RETIREMENT-V2.md": {
+    "bytes": 9029,
+    "mode": 420,
+    "sha256": "8321a535224e2b48f03d02e1c4cdffed36c33b0593ca50208c7df41cdf006d8f"
+  },
+  "docs/tasks/CONSUMER-REPORT-DELIVERY.md": {
+    "bytes": 13288,
+    "mode": 420,
+    "sha256": "61e895121b91b15eee0a54390fd17d75aa25c91f9b3f6ff746112d85318933bd"
+  },
+  "docs/tasks/DART-BACKEND-PARITY.md": {
+    "bytes": 106515,
+    "mode": 420,
+    "sha256": "b1487e85e679e4caa6e30eb2ca87d9ba6522ab1c06541465d05ed7d223e2d349"
+  },
+  "docs/tasks/DOC-CODEBASE-ALIGNMENT.md": {
+    "bytes": 14285,
+    "mode": 420,
+    "sha256": "6b0aa2da6cccf96e6d9357f39ec264085f99e84203b005aff134af6250e7715b"
+  },
+  "docs/tasks/JULIA-BACKEND-PARITY.md": {
+    "bytes": 282692,
+    "mode": 420,
+    "sha256": "f82409a93ff2dd3b7aef1caebc731aea00f72c81120859bfe8046a10a1609b43"
+  },
+  "docs/tasks/LEGACY-VHDL-RETIRE.md": {
+    "bytes": 21836,
+    "mode": 420,
+    "sha256": "9a9554c0b733877d7d5b31cffefb7b2424e06ea8e6e10882457380ea183bd1a7"
+  },
+  "docs/tasks/LUA-BACKEND-PARITY.md": {
+    "bytes": 362317,
+    "mode": 420,
+    "sha256": "76c2e43f73c275f8471ff7dd8ad748c30a06d26cb850bd1825e3c5d6a3f863f6"
+  },
+  "docs/tasks/MDBOOK-FORMAT-CORRECTNESS.md": {
+    "bytes": 8801,
+    "mode": 420,
+    "sha256": "dd309dbe4846db875eea7a4c11c57a65f5324adb3eeea109a7c1a4c5e1d067d2"
+  },
+  "docs/tasks/MDBOOK-VARIANT-AGNOSTIC.md": {
+    "bytes": 25283,
+    "mode": 420,
+    "sha256": "54a68af065364a2d9c5bdaeaa10a0a4f5a3b3558a1c65c5c22cc55b0ae7bcb96"
+  },
+  "docs/tasks/MEMORY-ARCHITECTURE-DOC.md": {
+    "bytes": 15248,
+    "mode": 420,
+    "sha256": "c11a0600e961653417f644b4a2c3f3281cea16b05ea0872f330d810d3246f061"
+  },
+  "docs/tasks/METHOD-LIKE-DSL-MIGRATION.md": {
+    "bytes": 14280,
+    "mode": 420,
+    "sha256": "c09bcd4505c9b5ab51c28651a41e64a065868e7e192435aed0d0f27bb4fd41f6"
+  },
+  "docs/tasks/NONCURRENT-HELPER-CODE-PURGE.md": {
+    "bytes": 18106,
+    "mode": 420,
+    "sha256": "f7ed1891d5047ac86126c46044a237b21c0ea03e86f7ef763a176cef371cecea"
+  },
+  "docs/tasks/PERL-ACTIONIR-AST-MIGRATION.md": {
+    "bytes": 75228,
+    "mode": 420,
+    "sha256": "dbd3950a0a1aafc04cdcdb8b516b95f40187703f6eaf7e8b14420d4e4ca6807d"
+  },
+  "docs/tasks/PERL-PRIVATE-FACTORY-CAPTURE.md": {
+    "bytes": 345547,
+    "mode": 420,
+    "sha256": "99088bb8f4d2b9d4b2a31133a0559a79543cb33632b176c7fa6503215a3b35c8"
+  },
+  "docs/tasks/PHASE1-PARSER-CORE-ISOLATION.md": {
+    "bytes": 10467,
+    "mode": 420,
+    "sha256": "40305c9d59a777cc1866f82fa79d8c2b1155783029746365c02eb9676e6b67c2"
+  },
+  "docs/tasks/PHASE3-EXECUTION-SEMANTICS.md": {
+    "bytes": 16951,
+    "mode": 420,
+    "sha256": "7e611cc96f2511dc3134a4d927484c930d8bdeeb146c8f7659206ac12b0594f3"
+  },
+  "docs/tasks/PHASE4-CAPTURE-MARK-API.md": {
+    "bytes": 14168,
+    "mode": 420,
+    "sha256": "3243c4fe051391dbbe9de32c07c3e4361210fcbd92ed11a9b94658c2db7af9ae"
+  },
+  "docs/tasks/PHASE6-DOCUMENTATION.md": {
+    "bytes": 23730,
+    "mode": 420,
+    "sha256": "12a84afaab063a1eab35694e603c3039c63cff1a9ee8956379a772464748b820"
+  },
+  "docs/tasks/PHASE7-SELF-HOSTED-SPEC.md": {
+    "bytes": 16768,
+    "mode": 420,
+    "sha256": "9eea1a13ad9093d18b55ced30e74c4da3eca57f700af94a6d6818da0ca3c09cd"
+  },
+  "docs/tasks/PLUGIN-ACTION-MIGRATION.md": {
+    "bytes": 19482,
+    "mode": 420,
+    "sha256": "c9868f8aea1e224ab6900965c1ab2cbd5b4971337f6a68c1ca70d3f9c4e160b8"
+  },
+  "docs/tasks/PLUGIN-MODERNIZATION.md": {
+    "bytes": 18599,
+    "mode": 420,
+    "sha256": "8ae4cdf7571adf586a6eec3af92cebc38f836a3e91fe71984f9d155d3ad964c8"
+  },
+  "docs/tasks/PROJECT-DATA-SSD-ROOTING.md": {
+    "bytes": 58170,
+    "mode": 420,
+    "sha256": "80d718e47ec7c6f21aaa93cd3860543de91dffb0a5cab44f6b4a10db0305518a"
+  },
+  "docs/tasks/REPO-HYGIENE.md": {
+    "bytes": 61280,
+    "mode": 420,
+    "sha256": "7f0a16512ae970d6eefb9680dae92cd1c62fe7128d02b578c4057d019a1c1ea3"
+  },
+  "docs/tasks/RUST-PARITY.md": {
+    "bytes": 164092,
+    "mode": 420,
+    "sha256": "92d8b4ae6f7f8ec0ec571933a87b75927e659b2d4a453ed731edf5cc42db2a5b"
+  },
+  "docs/tasks/SPEC-LANG-REFERENCE.md": {
+    "bytes": 117394,
+    "mode": 420,
+    "sha256": "7e083b81a51e0f96d6c0409eff2324f0c7a23607e52d487b4f6baac7a9541e44"
+  },
+  "docs/tasks/SPEC-SPEC-SELFHOST.md": {
+    "bytes": 9689,
+    "mode": 420,
+    "sha256": "40d7cafbde8acab975d827e1b1612c3c091fe553cee8252117a62139dc19b459"
+  },
+  "docs/tasks/STAGED-LINKED-PARSING.md": {
+    "bytes": 31551,
+    "mode": 420,
+    "sha256": "3dfb8c4d7260de13cf04a32868574b4be5fb87b956a7aae51ec54ae537cf89f0"
+  },
+  "docs/tasks/TASK-TREE-METADATA-HYGIENE.md": {
+    "bytes": 15410,
+    "mode": 420,
+    "sha256": "433dbc4c3dcc4627042c449c0db5fe45a799e123cb0e95fb26ec35c908a8b40f"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.index.jsonl": {
+    "bytes": 1294,
+    "mode": 420,
+    "sha256": "cb0ab3b574c4653a1ad24c3c854aa787f8a020d67d2f5ca96b0f67e60d4ed86d"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.overview.md": {
+    "bytes": 636425,
+    "mode": 420,
+    "sha256": "9fd67a0fd6cc192a4519030703bbe136e8e22705863d986f673f3b4c6ebdccbe"
+  },
+  "tools/migrate_task_narrative.py": {
+    "bytes": 9787,
+    "mode": 420,
+    "sha256": "16c355f4ca32ecd32cb8061f2c1ecb0d63db64bd9eaa73d73d173aa702684d31"
+  },
+  "tools/project_data_env.sh": {
+    "bytes": 9311,
+    "mode": 493,
+    "sha256": "a389533fd1e80737091a10eeea08ec807c429f9ce212a42f47a4f02c9b4cef73"
+  },
+  "tools/project_data_run.sh": {
+    "bytes": 11043,
+    "mode": 493,
+    "sha256": "65f2b526b3547e00fa57b11dc9ef3d11e719a4ad5dcc383cb5a87e3104e9b82f"
+  },
+  "tools/read_task_narrative.py": {
+    "bytes": 1175,
+    "mode": 420,
+    "sha256": "7c4db09cfa3928e030b3e77c15f7d28fab797c036be9b2d6d6309c955e278bf9"
+  },
+  "tools/run_python_project_data.sh": {
+    "bytes": 1486,
+    "mode": 493,
+    "sha256": "0bc03bb8f4ce550397da9fda086215a1d9f6f452ec413605fbcb8976c06af604"
+  },
+  "tools/task_narrative.py": {
+    "bytes": 17058,
+    "mode": 420,
+    "sha256": "4e5e7d88f1d3a6eed8dbd69aeb39feab8268ede07f3aa509cc92644d6ea42ce5"
+  }
+}

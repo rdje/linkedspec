@@ -228,6 +228,14 @@ Capture root context before interpreting a constructed path. Retain the source f
 
 Collection and index limits are separate contracts. The TYPE task index is outside the task-evidence aggregate member patterns, while the existing task-metadata checker independently requires its canonical five records to fit 16,384 bytes. A retained-input control accepts the real index and rejects a canonical five-record oversized input at that exact bound. Existing limits and checker behavior remain unchanged; task narrative capacity is renewed before the next source-anchor slice.
 
+Ten further task-data epochs retain 52 IDs and move 37 closed verification narratives behind exact-source pointers, renewing 9,383 current-text bytes. All governing fields, open bodies, prefixes and complete frontier sections remain exact. Every original source and node is recoverable through the public reader; all 62 queries and 80 preservation controls pass. For example:
+
+```bash
+bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree DOC-CODEBASE-ALIGNMENT --epoch TYPE-REFERENCE-BOOK.1.2.23.4.43.1 --id DOC-CODEBASE-ALIGNMENT.1
+```
+
+The strict route moves verification narrative only. The conformance-reading source also contains source scopes and reading records, so it stays unchanged, with no new reading credit. The retained resource scan found 33 alternative proposals at one shared prototype label, totaling 15,079 projected bytes. That sum is not joint capacity or a future allowance. Further safe capacity has an owner and schedule before expansion requires it; historical fields need explicit contract and consumer qualification before another route can move them. Existing limits remain fixed. These data changes establish neither fresh runtime results nor complete native input custody.
+
 For this bounded source shape, an unrelated literal declaration can separate a path declaration from an open:
 
 ```perl
