@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":6086,"lines":84,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-trace-wrapper-source-observation-gap.md","sha256":"025b0939c814b4935a34c50d221aef5f9f8a4194d55b4e63334eb750d513873c","type":"member"}
 {"bytes":4135,"lines":58,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-typed-error-json-observation-boundary.md","sha256":"3fc5eda9e3752596b5dcde88e3c2a3da0b3610804c47676c7901cb73572780bf","type":"member"}
 {"bytes":1633,"lines":24,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-unicode-artifact-filename-aliases.md","sha256":"48fd9e73cf77d15669d22bca8b72239f8c23f6f9b0f9bc03f7a2e93918a61b48","type":"member"}
 {"bytes":3313,"lines":50,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-unicode-recognition-operand-extraction.md","sha256":"4df1d2dbd521d5294f2373a3c5b43f90675d12aa6114546cfc711a98c36fcb81","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":4288,"lines":62,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.75.6.5","path":"docs/knowledge/rust-callable-key-count-preservation.md","sha256":"9aeec75b384aed8a7cc592ae8e19ed99d8697889a4bbba25011c7b8bc91815f5","type":"member"}
 {"bytes":3717,"lines":55,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-callable-named-mark-scope-gap.md","sha256":"a1d6eccc01f5d11fe40d54cc28c7d1ce317489380bb6d6a25b47f64d8a2f7083","type":"member"}
 {"bytes":3782,"lines":52,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.79.6.2","path":"docs/knowledge/rust-callable-pipeline-result-guards.md","sha256":"d9999ec4b220800f8e4eb21dadfa9848889951dbc209e0898778a8eeec5ff785","type":"member"}
-{"bytes":4965,"lines":74,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-canonical-primary-cli-trace.md","sha256":"655ccae44aadf93b90b26ebed81f372649612f8bcd269725a855e6c9c828217f","type":"member"}

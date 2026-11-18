@@ -1,0 +1,6 @@
+{
+  "result": "PASS",
+  "source_commit": "7f7f263e0efa3002e266f27fe70e709c298c263e",
+  "sources": 159,
+  "scope": "Structure only; no expression interpretation, path resolution or inspected program/helper execution yet."
+}

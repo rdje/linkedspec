@@ -1,0 +1,67 @@
+{
+  "CHANGES.md": {
+    "bytes": 42875,
+    "mode": 420,
+    "sha256": "0d5557838a718fddaf2ddc952c0abf4164e91aab7f664f861180877dccaa7e30"
+  },
+  "DEVELOPMENT_NOTES.md": {
+    "bytes": 41045,
+    "mode": 420,
+    "sha256": "e3e6eb2e7272aef2cff037541864be906a9eb57b367044a2bee1d017198c3a26"
+  },
+  "LIVE_ACHIEVEMENT_STATUS.md": {
+    "bytes": 3963,
+    "mode": 420,
+    "sha256": "1d9286593853be306d288e45fdb6f32e508e42ea2aefbed4b75af7024a631cb2"
+  },
+  "MEMORY.md": {
+    "bytes": 1609,
+    "mode": 420,
+    "sha256": "b5695233c75093717e8f96c89d61b522e30307c54b5ffbc4c222a31b689acfa0"
+  },
+  "ROADMAP_V2.md": {
+    "bytes": 273965,
+    "mode": 420,
+    "sha256": "f1017a5dd1e8a96fd678517bb0747da1c0573acb2b43da7e164e64e19920164b"
+  },
+  "docs/TASK_TREE.md": {
+    "bytes": 347781,
+    "mode": 420,
+    "sha256": "6a2ae298f16e02d95afa6cbcafd26e5e6348cbc4e1b5ce88baa3b851fd22a9cf"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/REVIEW.md": {
+    "bytes": 4713,
+    "mode": 420,
+    "sha256": "f43e5e80df2cc8a21faffc306558b1924c96d4c5e126bb6c509a03728c16a1f2"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/publish.py": {
+    "bytes": 15760,
+    "mode": 420,
+    "sha256": "3bcf8df70d37eef26d21102e647f9640ec36ceed39861892de778e992bcee1d3"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/review.py": {
+    "bytes": 10343,
+    "mode": 420,
+    "sha256": "2bcb54de962200851fa40cc6b4382c2fc2c7ea3803b37c6df805892ac0e09147"
+  },
+  "docs/linkedspec-book/src/development/documentation-workflow.md": {
+    "bytes": 90678,
+    "mode": 420,
+    "sha256": "ffb5027fae739936f4b0316402367c43755f15e77aa7bb5e448bc96edbaf90b3"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.index.jsonl": {
+    "bytes": 1294,
+    "mode": 420,
+    "sha256": "bd2adff2eb6ce629d47612be71dfa7d86ff9a8f49ac90197b601617ff7403970"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.md": {
+    "bytes": 20892,
+    "mode": 420,
+    "sha256": "fc9c96a7ab7af4652c15a715bd1d8800a59eb0678279fb315177626f50d46f0c"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.overview.md": {
+    "bytes": 630775,
+    "mode": 420,
+    "sha256": "d6c12c2ff35e9d34439e24d1f164970bd09060ccba8e75ed7e2763c629b11bb6"
+  }
+}

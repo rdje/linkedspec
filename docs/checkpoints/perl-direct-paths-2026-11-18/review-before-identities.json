@@ -1,0 +1,57 @@
+{
+  "docs/checkpoints/perl-direct-paths-2026-11-18/capture_full_statements.py": {
+    "bytes": 4252,
+    "mode": 420,
+    "sha256": "22c89773bef696c4658a74692b4e3aaa647d1ba9557fca0f3dd66fb601346daf"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/capture_structural_controls.py": {
+    "bytes": 5455,
+    "mode": 420,
+    "sha256": "a3bfbe30b82ee7784844b1d140acf3fffc85e066035387e182f854d6fd07c125"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/capture_structure.py": {
+    "bytes": 3820,
+    "mode": 420,
+    "sha256": "112fa322285d38ce28c0bc6f59f17f4886b3e2864e434a56136ad02fcbc41bcf"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/prepare_lexer.py": {
+    "bytes": 5656,
+    "mode": 420,
+    "sha256": "908fd1081a1820ede26d15505f02c6209accb451189d4668eb0a9cabbc5d669b"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/prepare_review.py": {
+    "bytes": 1767,
+    "mode": 420,
+    "sha256": "66e2b9487dcb86129482519f3382c64c5fce9d2db17555da1fd2869355a34745"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/qualify_structural_controls.py": {
+    "bytes": 5388,
+    "mode": 420,
+    "sha256": "e76ebe998d6fefa340c334050ff5c269160669382370635d070d031111577680"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/review.py": {
+    "bytes": 10343,
+    "mode": 420,
+    "sha256": "2bcb54de962200851fa40cc6b4382c2fc2c7ea3803b37c6df805892ac0e09147"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/source-inputs.json": {
+    "bytes": 44529,
+    "mode": 420,
+    "sha256": "d6453f88d3d64f6917e086a54b84acc905a6468e552c6a4a630d1b46bb766f20"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/structural-controls-qualified.json": {
+    "bytes": 470,
+    "mode": 420,
+    "sha256": "fa975871337c391064abd28d526110807f6262b3841b248dc09bae55704de148"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/structural_oracle.py": {
+    "bytes": 4863,
+    "mode": 420,
+    "sha256": "bab68f041bb143061336544e4450b2b5a931a239697f7c60a31223673b216081"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/structural_oracle_qualified.py": {
+    "bytes": 5227,
+    "mode": 420,
+    "sha256": "d4f6542c41e32d0e6779cd4f2f49918e837fafbec34551bff8f7ac7aaaf6828e"
+  }
+}

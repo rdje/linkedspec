@@ -1,0 +1,44 @@
+--- docs/checkpoints/perl-read-helper-sites-2026-11-17/lexer-qualified.pl
++++ docs/checkpoints/perl-direct-paths-2026-11-18/lexer.pl
+@@ -60 +60,4 @@
+-    return {role => $role, mode => $mode, handle => $arguments[0]->content, operand => $operand};
++    return {role => $role, mode => $mode, handle => $arguments[0]->content, operand => $operand,
++        path_operand_parts => [map { path_snapshot_node($_) } @operand],
++        path_statement_location => source_position($statement), path_container => path_container($statement),
++        path_previous_peer => path_peer($statement->sprevious_sibling)};
+@@ -67,0 +71,27 @@
++}
++
++
++sub path_snapshot_node {
++    my ($node) = @_;
++    my $block = $node->isa('PPI::Structure::Block');
++    my $row = {class => ref($node), location => source_position($node),
++        content => $block ? undef : $node->content};
++    if ($node->isa('PPI::Token::Quote')) {
++        my $value = $node->string;
++        $row->{literal_ascii} = $value if defined($value) && $value =~ /\A[A-Za-z0-9_.\/-]*\z/;
++    }
++    $row->{children} = [map { path_snapshot_node($_) } $node->schildren]
++        if !$block && $node->can('schildren');
++    return $row;
++}
++
++sub path_peer {
++    my ($node) = @_;
++    return undef unless ref($node);
++    return {class => ref($node), location => source_position($node)};
++}
++
++sub path_container {
++    my ($statement) = @_;
++    my $parent = $statement->parent;
++    return {class => ref($parent), location => $parent->isa('PPI::Document') ? undef : source_position($parent)};
+@@ -168,0 +199,5 @@
++    my @path_declarations = map { {class => ref($_), location => source_position($_),
++        content => $_->content, parts => [map { path_snapshot_node($_) } $_->schildren],
++        source_region => region($_, $source, $offsets), context => context($_),
++        container => path_container($_), previous_peer => path_peer($_->sprevious_sibling)} }
++        @{$document->find('PPI::Statement::Variable') || []};
+@@ -171,0 +207 @@
++        path_declarations => \@path_declarations,

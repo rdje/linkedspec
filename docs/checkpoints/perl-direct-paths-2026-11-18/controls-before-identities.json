@@ -1,0 +1,42 @@
+{
+  "docs/checkpoints/perl-direct-paths-2026-11-18/capture_structural_controls.py": {
+    "bytes": 5455,
+    "mode": 420,
+    "sha256": "a3bfbe30b82ee7784844b1d140acf3fffc85e066035387e182f854d6fd07c125"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/full-stdout.gz": {
+    "bytes": 2200456,
+    "mode": 420,
+    "sha256": "198a04a6e453a09eca517adeec378f55705acde79dab26e2a652f3e7eb797524"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/lexer-full.pl": {
+    "bytes": 12486,
+    "mode": 420,
+    "sha256": "0d8a4d30b690a96d83ea7116b5b326ac98eede1f999013e238371cafbefd9d56"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/source-request.gz": {
+    "bytes": 446983,
+    "mode": 420,
+    "sha256": "522da46d2628762f256459e39da94cab3bdb5365652685b2a2cb0005a8ad2e6b"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/structural-specimens.json": {
+    "bytes": 1729,
+    "mode": 420,
+    "sha256": "c4fddcc1268bf00f2600899251549df6db7b879cb75726c8cb4ac0f62014caf1"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/structural_oracle.py": {
+    "bytes": 4863,
+    "mode": 420,
+    "sha256": "bab68f041bb143061336544e4450b2b5a931a239697f7c60a31223673b216081"
+  },
+  "tools/project_data_env.sh": {
+    "bytes": 9311,
+    "mode": 493,
+    "sha256": "a389533fd1e80737091a10eeea08ec807c429f9ce212a42f47a4f02c9b4cef73"
+  },
+  "tools/project_data_run.sh": {
+    "bytes": 11043,
+    "mode": 493,
+    "sha256": "65f2b526b3547e00fa57b11dc9ef3d11e719a4ad5dcc383cb5a87e3104e9b82f"
+  }
+}

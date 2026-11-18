@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "bash",
+    "tools/project_data_run.sh",
+    "env",
+    "PERL5LIB=",
+    "PERL5OPT=",
+    "perl",
+    "docs/checkpoints/perl-direct-paths-2026-11-18/lexer.pl"
+  ],
+  "cwd": ".",
+  "stdin_bytes": 3949750,
+  "stdin_sha256": "b8fa67f53b7dbeb080d9f5f1e985d6bcf9d573c554fd04abf2a0dd486765bc27",
+  "started_utc": "2026-11-17T23:55:11.029567+00:00",
+  "exit": 0,
+  "ended_utc": "2026-11-17T23:55:43.821666+00:00"
+}

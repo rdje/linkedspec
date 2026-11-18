@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-18 — qualify direct-open structural source data
+
+TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.0: Preserve all159 sources/322 inherited IO and helper fields. Add full322 statement trees/192 bounded operands/10128 Variable-family nodes;88579 leaf spans/eight authored specimens/changed-source RED/ten corruptions pass. Refine direct-open work into structure0/closed expressions1/root qualification2/reconciliation3. No finite path or native/semantic admission. Evidence: `docs/checkpoints/perl-direct-paths-2026-11-18/REVIEW.md`.
+
 ## 2026-11-18 — preserve six historical task sources within existing limits
 
 TYPE-REFERENCE-BOOK.1.2.23.4.42: Six source-qualified data epochs preserve33 IDs/all CORE, complete unselected bodies/prefixes/tails;25 commentary pointers renew9649 bytes and39 source queries recover exact originals. Independent48 controls pass. Original audits/tests remain historical; wildcard/native custody4.2, legacy8 and guards39/41 remain open. The original native traceback is preserved losslessly after an actual portability refusal; the unchanged focused path gate and independent channel bridge pass. Evidence: `docs/checkpoints/task-capacity-six-2026-11-17/REVIEW.md`.

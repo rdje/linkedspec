@@ -1,0 +1,9 @@
+{
+  "documents": 159,
+  "limits": "Source structure only. No finite-value or target qualification, callee/phase resolution, inspected-program execution or native-input admission.",
+  "open_operand_trees": 192,
+  "result": "PASS",
+  "sites": 322,
+  "unchanged": "Every inherited source/site/helper field, source digest, roundtrip and unknown-token result.",
+  "variable_declarations": 10128
+}

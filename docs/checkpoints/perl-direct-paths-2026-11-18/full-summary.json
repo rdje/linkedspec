@@ -1,0 +1,8 @@
+{
+  "documents": 159,
+  "full_statement_trees": 322,
+  "limits": "Full PPI structure plus the separate inherited bounded operand projection. Neither is evaluated argument, path, callee or reached-IO proof.",
+  "open_operand_trees": 192,
+  "result": "PASS",
+  "variable_declarations": 10128
+}

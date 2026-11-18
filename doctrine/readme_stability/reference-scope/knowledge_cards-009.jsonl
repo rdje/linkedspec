@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":8239,"lines":116,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-mcp-validation-error-order-drift.md","sha256":"37ceeb15a07c3b153191283824d32ef0a1cb7ebb742137b9aeadfd917bdc3cbb","type":"member"}
 {"bytes":27475,"lines":304,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-method-assignment-required-capture.md","sha256":"f74809dd4d9e93e90f9c8a43bba9d39351e02683e448b3dad3241ba420edc454","type":"member"}
 {"bytes":9827,"lines":124,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-method-ast-array-end-capture.md","sha256":"1c5488668f03d7165a669fb38e79aef6ca8977a0cf10f9d232cbb46e8f871b4a","type":"member"}
 {"bytes":10152,"lines":107,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-method-ast-assignment-capture.md","sha256":"2ad022242ec3a87770d85411a11fda8b6ad115a5a370982762af2c6a8003b211","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":6346,"lines":69,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-staged-ast-enrichment-recursive-authority.md","sha256":"4c2c8f7576879183f76992fe04866efd566be5d3eb6830dfb725677fdb0a1add","type":"member"}
 {"bytes":17995,"lines":165,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-staged-marker-retired-identity-risk.md","sha256":"75ff9ad2cf164bfc1e85b73118b589e7fb13cbd6826f3d44eb004369d0796279","type":"member"}
 {"bytes":3064,"lines":18,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-string-predicate-source-guards.md","sha256":"854a040955aac53e6136ccf4d6cfbc86dc5776a3731d850320b4cdf427e7d7c0","type":"member"}
-{"bytes":6086,"lines":84,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-trace-wrapper-source-observation-gap.md","sha256":"025b0939c814b4935a34c50d221aef5f9f8a4194d55b4e63334eb750d513873c","type":"member"}

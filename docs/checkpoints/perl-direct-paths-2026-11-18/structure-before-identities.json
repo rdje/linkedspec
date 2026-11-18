@@ -1,0 +1,52 @@
+{
+  "docs/checkpoints/perl-direct-paths-2026-11-18/capture_structure.py": {
+    "bytes": 3820,
+    "mode": 420,
+    "sha256": "112fa322285d38ce28c0bc6f59f17f4886b3e2864e434a56136ad02fcbc41bcf"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/lexer-extension.diff": {
+    "bytes": 2048,
+    "mode": 420,
+    "sha256": "29ac426c3318bb2cd9ac6440868e84d92fdb00cff0e11c2168c33904d153ef92"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/lexer.pl": {
+    "bytes": 12252,
+    "mode": 420,
+    "sha256": "4baeb4385a4d6849310957112b27567d0467463d3d80246d48a0b3d8f5b45b31"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/prepare_lexer.py": {
+    "bytes": 5656,
+    "mode": 420,
+    "sha256": "908fd1081a1820ede26d15505f02c6209accb451189d4668eb0a9cabbc5d669b"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/source-inputs.json": {
+    "bytes": 44529,
+    "mode": 420,
+    "sha256": "d6453f88d3d64f6917e086a54b84acc905a6468e552c6a4a630d1b46bb766f20"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/source-request.gz": {
+    "bytes": 446983,
+    "mode": 420,
+    "sha256": "522da46d2628762f256459e39da94cab3bdb5365652685b2a2cb0005a8ad2e6b"
+  },
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/qualified-corpus-stdout.gz": {
+    "bytes": 398881,
+    "mode": 420,
+    "sha256": "ef1ab5a31fc3e7d5cbb5d47ee295662cb91e1b9c0baa6ef0df6f42c4844717d6"
+  },
+  "tools/project_data_env.sh": {
+    "bytes": 9311,
+    "mode": 493,
+    "sha256": "a389533fd1e80737091a10eeea08ec807c429f9ce212a42f47a4f02c9b4cef73"
+  },
+  "tools/project_data_run.sh": {
+    "bytes": 11043,
+    "mode": 493,
+    "sha256": "65f2b526b3547e00fa57b11dc9ef3d11e719a4ad5dcc383cb5a87e3104e9b82f"
+  },
+  "tools/run_python_project_data.sh": {
+    "bytes": 1486,
+    "mode": 493,
+    "sha256": "0bc03bb8f4ce550397da9fda086215a1d9f6f452ec413605fbcb8976c06af604"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.0",
+  "claims": [
+    {
+      "name": "direct-open-structural-source-inventory",
+      "statement": "Preserve all159 sources/322 inherited IO and helper fields. Add full322 statement trees/192 bounded operands/10128 Variable-family nodes;88579 leaf spans/eight authored specimens/changed-source RED/ten corruptions pass. Refine direct-open work into structure0/closed expressions1/root qualification2/reconciliation3. No finite path or native/semantic admission.",
+      "scope": "Fixed159-source structural population only; exact source views and PPI Variable-family nodes, not standalone initializer or evaluated-path counts. Parent requirements stay unchanged and remaining path work is explicitly owned.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/perl-direct-paths-2026-11-18/review.py",
+        "granularity": "Every current/historical source Git identity/mode, inherited site/helper field, new statement/operand/declaration source structure, native source controls and source spans.",
+        "result": "{\"boundary\": \"retained structural source epoch\", \"changed_source\": \"RED at native exits0\", \"checked_leaf_source_spans\": 88579, \"current_boundary\": false, \"documents\": 159, \"full_statements\": 322, \"limits\": \"Variable-family nodes include argument-list statements. No finite path/value/target/callee/reached-IO or native/registration admission.\", \"operand_trees\": 192, \"original_oracle\": \"Variable-family count refusal retained\", \"rejected_controls\": [\"source population\", \"old IO mode\", \"full leaf source\", \"Variable-family population\", \"peer order\", \"container\", \"source region\", \"statement location\", \"operand preview\", \"old helper word\"], \"result\": \"PASS\", \"sites\": 322, \"specimens\": 8, \"variable_family_nodes\": 10128}"
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "Lost sources/sites, altered structural coordinates/container/peer/region/preview or unchanged-source assumptions could pass.",
+        "oracle": "Independent authored source specimens and token-to-original-source spans, complete prior-field comparisons and exact retained Git bodies.",
+        "red_control": "Actual constructor-root source edit rejects the authored expectation at native exits0; ten separate evidence corruptions reject. Original Variable-family count failure and exact list-container qualification are retained."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Actual project producers, source requests/previous outputs/Git mode identities, structural/qualified/control inputs and separate native commands/full channels survive before their uses. The first outer oracle assertion was observed without separately captured full outer channels. Complete Perl/PPI/Python/library/cache/toolchain/OS/inherited environment, physical/outer-first-use/per-read/source-origin custody remains4.2/SESSION5. Selected monitor/preceding normal metadata is copied after use. No inspected program or helper executes."
+      }
+    },
+    {
+      "name": "post-capacity-outgoing-estimate",
+      "statement": "Actual committed7f7f263e estimates44405651 non-thin bytes/eight ahead versus cached published3e04, excluding this slice.",
+      "scope": "Committed HEAD against cached origin/main only; all uncommitted changes excluded. No network remote refresh or negotiated wire/server/future-size promise. Source/policy/config/ref/command and logical-object metadata retained before pack use; native/physical Git/cache/compressor/toolchain/OS closure remains4.2/SESSION5. Raw diagnostic pack remains ignored on this volume. Preparation100MB is advisory, not a bound on future work or CI receipt growth.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/publication-size-monitor-2026-11-12/measure.py",
+        "granularity": "Dated committed/cached-origin range and actual producer/ref/config/command/logical-object metadata; a future invocation measures another epoch.",
+        "result": "{\"ahead\": 8, \"cached_origin_main\": \"3e04f0830abb0338542027d7bf2d2634c34596e7\", \"decimal_gb\": 0.044405651, \"early_push_trigger_bytes\": 1500000000, \"estimated_non_thin_pack_bytes\": 44405651, \"evidence\": \".linkedspec-data/push-monitor/20261117T234916.217656Z\", \"gib\": 0.0413559852167964, \"head\": \"7f7f263e0efa3002e266f27fe70e709c298c263e\", \"largest_outgoing_blob_bytes\": 17197892, \"largest_outgoing_blob_oid\": \"aa63a56636993a308bc71f26ab387c5fd19f4e03\", \"limits\": \"Committed HEAD against cached origin/main only; all uncommitted changes excluded. No network remote refresh or negotiated wire/server/future-size promise. Source/policy/config/ref/command and logical-object metadata retained before pack use; native/physical Git/cache/compressor/toolchain/OS closure remains4.2/SESSION5. Raw diagnostic pack remains ignored on this volume. Preparation100MB is advisory, not a bound on future work or CI receipt growth.\", \"object_format\": \"sha1\", \"object_rows\": 1275, \"pack_footer\": \"a8a916667c07891068ad6d5702676edb59f0b122\", \"pack_sha256\": \"76e06d6b22151a7da3293c8f85fb04b64853006eed41635a24d4b8f0ef555a71\", \"packed_objects\": 1275, \"preparation_due\": false, \"preparation_threshold_bytes\": 1400000000, \"remaining_to_trigger_bytes\": 1455594349, \"trigger_reached\": false, \"unique_object_ids\": 1275}"
+      },
+      "falsify": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.30",
+        "reason": "Stream/stat/footer/empty-range metadata retained; independent actual-file falsification stays30. Raw diagnostic pack remains ignored on this volume."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Actual project producers, source requests/previous outputs/Git mode identities, structural/qualified/control inputs and separate native commands/full channels survive before their uses. The first outer oracle assertion was observed without separately captured full outer channels. Complete Perl/PPI/Python/library/cache/toolchain/OS/inherited environment, physical/outer-first-use/per-read/source-origin custody remains4.2/SESSION5. Selected monitor/preceding normal metadata is copied after use. No inspected program or helper executes."
+      }
+    }
+  ]
+}

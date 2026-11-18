@@ -1,0 +1,6 @@
+--- docs/checkpoints/perl-direct-paths-2026-11-18/structural_oracle.py
++++ docs/checkpoints/perl-direct-paths-2026-11-18/structural_oracle_qualified.py
+@@ -32,0 +33,3 @@
++            argument = doc['path_declarations'][2]
++            assert argument['class'] == 'PPI::Statement::Variable' and argument['container'] == {'class': 'PPI::Structure::List', 'location': [3, 5, 5]}, 'argument variable container'
++            assert argument['location'] == [3, 6, 6] and argument['content'] == "my $fh, '<', $path", 'argument variable source'

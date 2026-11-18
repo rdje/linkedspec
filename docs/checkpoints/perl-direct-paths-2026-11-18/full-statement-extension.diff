@@ -1,0 +1,8 @@
+--- docs/checkpoints/perl-direct-paths-2026-11-18/lexer.pl
++++ docs/checkpoints/perl-direct-paths-2026-11-18/lexer-full.pl
+@@ -187 +187,4 @@
+-            statement => ref($statement) ? $statement->content : undef, context => context($token), %$shape};
++            statement => ref($statement) ? $statement->content : undef,
++            path_full_statement_parts => ref($statement) ? [map { path_snapshot_node($_) } $statement->schildren] : undef,
++            path_full_statement_location => ref($statement) ? source_position($statement) : undef,
++            context => context($token), %$shape};

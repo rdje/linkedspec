@@ -1,0 +1,52 @@
+{
+  "docs/checkpoints/perl-direct-paths-2026-11-18/full-stdout.gz": {
+    "bytes": 2200456,
+    "mode": 420,
+    "sha256": "198a04a6e453a09eca517adeec378f55705acde79dab26e2a652f3e7eb797524"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/lexer-full.pl": {
+    "bytes": 12486,
+    "mode": 420,
+    "sha256": "0d8a4d30b690a96d83ea7116b5b326ac98eede1f999013e238371cafbefd9d56"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/oracle-qualification.diff": {
+    "bytes": 537,
+    "mode": 420,
+    "sha256": "af9b515b2aab8c8fc2e46d0e2bd48b1eb5b60878d48920cff2e7f0782bc5743a"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/qualify_structural_controls.py": {
+    "bytes": 5388,
+    "mode": 420,
+    "sha256": "e76ebe998d6fefa340c334050ff5c269160669382370635d070d031111577680"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/source-request.gz": {
+    "bytes": 446983,
+    "mode": 420,
+    "sha256": "522da46d2628762f256459e39da94cab3bdb5365652685b2a2cb0005a8ad2e6b"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/specimens-stdout.gz": {
+    "bytes": 3097,
+    "mode": 420,
+    "sha256": "e8e1295752504676821d84d13fa8f6d49169f5d1d54bd2f052eaaf1e86af5ffb"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/structural-specimens-qualified.json": {
+    "bytes": 1729,
+    "mode": 420,
+    "sha256": "c26c85b79d44dce28784a05acd5e73d45aafef6c550a7f76bcd76571322dcf32"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/structural-specimens.json": {
+    "bytes": 1729,
+    "mode": 420,
+    "sha256": "c4fddcc1268bf00f2600899251549df6db7b879cb75726c8cb4ac0f62014caf1"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/structural_oracle.py": {
+    "bytes": 4863,
+    "mode": 420,
+    "sha256": "bab68f041bb143061336544e4450b2b5a931a239697f7c60a31223673b216081"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/structural_oracle_qualified.py": {
+    "bytes": 5227,
+    "mode": 420,
+    "sha256": "d4f6542c41e32d0e6779cd4f2f49918e837fafbec34551bff8f7ac7aaaf6828e"
+  }
+}

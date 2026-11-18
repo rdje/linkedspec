@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "specimens": 8,
+  "original_oracle": "RED: specimen declarations",
+  "qualified_oracle": "GREEN: includes exact argument-list Variable-family node",
+  "changed_source": "RED: constructor root literal at both native exits0",
+  "checked_leaf_source_spans": 88579,
+  "scheduled_marker_absent": true,
+  "limits": "Source Variable-family nodes, not a census of standalone initializer statements. No finite path/value/callee/phase/native admission."
+}

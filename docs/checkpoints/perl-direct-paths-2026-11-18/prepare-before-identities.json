@@ -1,0 +1,47 @@
+{
+  "MEMORY.md": {
+    "bytes": 1623,
+    "mode": 420,
+    "sha256": "8f47e69601a7aa2b74502a213c1fe6b990cf5ca5d88e678a5e20db4cbc848da0"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/prepare_lexer.py": {
+    "bytes": 5656,
+    "mode": 420,
+    "sha256": "908fd1081a1820ede26d15505f02c6209accb451189d4668eb0a9cabbc5d669b"
+  },
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/lexer-qualified.pl": {
+    "bytes": 10644,
+    "mode": 420,
+    "sha256": "8eb9d0bffe830e6300ac80b352063f6722cf39cf3757a9f59d1e24aeec9f2c0b"
+  },
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/qualified-corpus-stdin.gz": {
+    "bytes": 446983,
+    "mode": 420,
+    "sha256": "522da46d2628762f256459e39da94cab3bdb5365652685b2a2cb0005a8ad2e6b"
+  },
+  "docs/checkpoints/perl-read-helper-sites-2026-11-17/qualified-corpus-stdout.gz": {
+    "bytes": 398881,
+    "mode": 420,
+    "sha256": "ef1ab5a31fc3e7d5cbb5d47ee295662cb91e1b9c0baa6ef0df6f42c4844717d6"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.overview.md": {
+    "bytes": 628913,
+    "mode": 420,
+    "sha256": "dec9459f5d9019d481e3a469d58f5d98f2bbd6bbc32955a80ad1ab1bb0f442c2"
+  },
+  "tools/project_data_env.sh": {
+    "bytes": 9311,
+    "mode": 493,
+    "sha256": "a389533fd1e80737091a10eeea08ec807c429f9ce212a42f47a4f02c9b4cef73"
+  },
+  "tools/project_data_run.sh": {
+    "bytes": 11043,
+    "mode": 493,
+    "sha256": "65f2b526b3547e00fa57b11dc9ef3d11e719a4ad5dcc383cb5a87e3104e9b82f"
+  },
+  "tools/run_python_project_data.sh": {
+    "bytes": 1486,
+    "mode": 493,
+    "sha256": "0bc03bb8f4ce550397da9fda086215a1d9f6f452ec413605fbcb8976c06af604"
+  }
+}

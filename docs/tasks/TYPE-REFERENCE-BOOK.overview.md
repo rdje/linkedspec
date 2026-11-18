@@ -2236,9 +2236,37 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Outcome: Contracts/cohorts preserved; direct1/helper2/reconciliation3 ordered. Evidence: docs/checkpoints/perl-finite-path-plan-2026-11-17/REVIEW.md.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1`
-  Status: `pending`
+  Status: `active`
   Goal: Qualify finite direct-open path constructions and retained targets.
   Acceptance: Exact expressions/roots/conditions/target modes; preserve all sources/sites, IO roles and unresolved forms.
+  Activation: Clean7f7f263e; retained159-source/322-site population. Static source models only; no inspected program/helper execution.
+  Children: `.0` complete source structure; `.1` closed expressions/targets; `.2` root/scope qualification; `.3` reconciliation (ID suffixes).
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.0`
+  Status: `completed`
+  Goal: Qualify direct-open operand, full-statement and declaration structure before path interpretation.
+  Acceptance: Preserve every inherited source/site/helper field; exact source locations/containers/peers and independent structural controls. No finite-value or target-admission claim.
+  Instrument qualification: PPI Variable-family nodes include an inner parenthesized-open argument statement; original standalone-count expectation fails. Retain that refusal and qualify the exact list container/text before claiming initializer relationships.
+  Verification tier: `focused`
+  Focused checks: Full source/site identity, operand/statement/declaration/context recovery and independent source controls/changed-source RED; book/scope/memory/history and normal hooks.
+  Canonical trigger: Registration4.1.2/final clean push; no shared runtime/tool/contract/policy change.
+  Claim verification: `docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.0.json`
+  Outcome: 159/IO322/fullStmt322/operand192/Variable-family10128;88579 source spans/eight specimens/source RED/ten corruptions/current159 PASS. Original count refusal and qualified companion retained. Evidence: docs/checkpoints/perl-direct-paths-2026-11-18/REVIEW.md.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.1`
+  Status: `pending`
+  Goal: Qualify closed literal/concatenation/public-constructor source expressions and retained targets.
+  Acceptance: Exact expression/argument boundaries, source conditions and target bytes/modes; preserve all unqualified roots, output/readback roles and complete cohorts. No application-value/callee claim.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2`
+  Status: `pending`
+  Goal: Qualify source root/declaration/scope anchors and finite conditional target candidates.
+  Acceptance: Exact root expressions, source lineage, writes/shadowing/phase/caller conditions and target identities. Coordinate broader3.2/native4.2; split before unsafe scope growth.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.3`
+  Status: `pending`
+  Goal: Reconcile direct-open path qualifications before helper/caller paths.
+  Acceptance: Every source/site/role/target and unresolved origin remains; no admission transfer to generated/library/semantic/native owners.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.2`
   Status: `pending`

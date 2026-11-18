@@ -208,6 +208,10 @@ IO syntax also needs operand roles. A subsequent159-source inventory retains322 
 
 A nonadjacent declaration pass retains the same159 sources and322 IO sites. It examines3218 quoted variable statements, including188 restricted single-my literal declarations, and adds no binding beyond the adjacent baseline. The122 unresolved file operands stay explicit. A quoted path used as an `INC` lookup key is part of a dynamic expression, rather than a fixed initializer. Raw symbol cooccurrence across scopes is not binding evidence.
 
+Retain the complete source statement as well as a bounded open-operand projection. The direct-open structural pass keeps all 159 sources and 322 inherited IO/helper records, adds full statement trees for all 322 sites and operand trees for 192 opens, and retains 10,128 PPI Variable-family nodes with their containers and previous peers. Eight inert specimens, a real changed-source RED, 88,579 leaf source-span checks and ten evidence corruptions qualify this structure. Closed expressions, source roots and target bodies remain separate work.
+
+PPI's Variable-family node count does not count standalone initializer statements. In `open(my $fh, '<', $path)`, PPI1.270 returns an inner Variable statement containing `my $fh, '<', $path` under the argument list. Keep that container and raw text before treating a node as `my $path = ...`. A controlled bare `open my $fh, '<', '0' || 'fallback.json';` also shows why the full statement matters: the inherited bounded operand view keeps the first quoted term while the full tree retains the operator and fallback. These are source views, with no evaluated argument or reached-read claim.
+
 For this bounded source shape, an unrelated literal declaration can separate a path declaration from an open:
 
 ```perl

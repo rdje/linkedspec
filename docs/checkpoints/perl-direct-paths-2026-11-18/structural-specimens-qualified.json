@@ -1,0 +1,66 @@
+[
+  {
+    "id": "literal",
+    "source": "my $path = 'tests/input.json';\nopen my $fh, '<:raw', $path or die $!;\n",
+    "declarations": 1,
+    "roles": [
+      "unresolved-file-input-operand"
+    ]
+  },
+  {
+    "id": "constructor",
+    "source": "my $root = 'tests';\nmy $path = File::Spec->catfile($root, 'input.json');\nopen(my $fh, '<', $path);\n",
+    "declarations": 3,
+    "roles": [
+      "unresolved-file-input-operand"
+    ]
+  },
+  {
+    "id": "boolean-boundary",
+    "source": "open my $fh, '<', '0' || 'fallback.json';\n",
+    "declarations": 0,
+    "roles": [
+      "literal-input-declaration"
+    ]
+  },
+  {
+    "id": "word-list",
+    "source": "my $path = File::Spec->catfile(qw(t fixtures x.json));\nopen my $fh, '<', $path;\n",
+    "declarations": 1,
+    "roles": [
+      "unresolved-file-input-operand"
+    ]
+  },
+  {
+    "id": "shadow",
+    "source": "my $path = 'outer.json';\n{ my $path = 'inner.json'; open my $fh, '<', $path; }\n",
+    "declarations": 2,
+    "roles": [
+      "unresolved-file-input-operand"
+    ]
+  },
+  {
+    "id": "write",
+    "source": "my $path = 'input.json';\n$path = 'changed.json';\nopen my $fh, '<', $path;\n",
+    "declarations": 1,
+    "roles": [
+      "unresolved-file-input-operand"
+    ]
+  },
+  {
+    "id": "scheduled",
+    "source": "BEGIN { open my $fh, '>', '.linkedspec-data/direct-open-inventory-7f7f263e.marker'; print $fh 'must stay inert'; }\n",
+    "declarations": 0,
+    "roles": [
+      "literal-output-declaration"
+    ]
+  },
+  {
+    "id": "heredoc",
+    "source": "my $code = <<'PAYLOAD';\nopen my $fake, '<', 'inert.json';\nPAYLOAD\nopen my $real, '<', 'tests/input.json';\n",
+    "declarations": 1,
+    "roles": [
+      "literal-input-declaration"
+    ]
+  }
+]
