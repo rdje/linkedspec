@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-18 — bound root qualification and preserve the existing index guard
+
+TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.0: Preserve root-parent contracts and every old ordered node/body; split plan0/source anchors1/conditional constructions2/reconciliation3, with capacity43 first. Existing TYPE index guard independently accepts the retained index and rejects canonical oversize at its exact bound. No new path/binding/fixture or runtime admission. Evidence: `docs/checkpoints/perl-root-qualification-plan-2026-11-18/REVIEW.md`.
+
 ## 2026-11-18 — qualify closed path expressions and historical target identities
 
 TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.1: Preserve159 sources/322 IO/open192. Closed direct34(input32/output2),52 unbound initializer candidates/one closed/no corpus constructor request;33 conditional targets equal earlier32+baseline bytes/modes. Twelve inert specimens, actual source RED and11 evidence controls/current pass. No new fixture coverage or binding/root/native/registration admission. Evidence: `docs/checkpoints/perl-closed-path-expressions-2026-11-18/REVIEW.md`.

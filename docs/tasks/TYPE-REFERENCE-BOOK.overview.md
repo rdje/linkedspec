@@ -2265,9 +2265,36 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Outcome: Exact159/IO322/open192;closed direct34(input32/output2),52 unbound spelling candidates/one closed initializer/no corpus constructor request. Conditional targets33 equal earlier32+baseline bytes/modes;12 specimens/source RED/11 controls/current pass. Evidence: docs/checkpoints/perl-closed-path-expressions-2026-11-18/REVIEW.md.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2`
-  Status: `pending`
+  Status: `active`
   Goal: Qualify source root/declaration/scope anchors and finite conditional target candidates.
   Acceptance: Exact root expressions, source lineage, writes/shadowing/phase/caller conditions and target identities. Coordinate broader3.2/native4.2; split before unsafe scope growth.
+  Activation: Clean29c37e2bc; source models remain conditional and all52 spelling candidates unbound.
+  Children: `.0` bounded plan; `.1` source anchors; `.2` conditional constructions/targets; `.3` reconciliation (ID suffixes).
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.0`
+  Status: `completed`
+  Goal: Bound root-context capture separately from conditional path interpretation.
+  Acceptance: Preserve parent contracts/every old node and inherited cohorts; order capacity43 before anchors1/constructions2/reconciliation3.
+  Verification tier: `focused`
+  Focused checks: Plan/contract recovery and altered-plan controls; public owner lookup, existing TYPE index bound, rendered book, scope/memory/histories and normal hooks.
+  Canonical trigger: Registration/final clean push; no shared tool/runtime/contract/cap change.
+  Claim verification: `docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.0.json`
+  Outcome: Parent contracts/all old bodies/ordered children preserved; capacity43 precedes anchors1. Existing TYPE index guard accepts retained input and rejects canonical oversize. Evidence: docs/checkpoints/perl-root-qualification-plan-2026-11-18/REVIEW.md.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.1`
+  Status: `pending`
+  Goal: Qualify root/reference/write/shadow/phase source anchors before interpreting paths.
+  Acceptance: Preserve159/322/all52 candidates and exact source contexts/lineage. Distinguish file-label/CWD, generated, environment and caller conditions; no actual binding/callee/source-origin credit.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.2`
+  Status: `pending`
+  Goal: Model finite conditional root/path constructions and retain candidate target identities.
+  Acceptance: Exact public-constructor observations and file-label/root/CWD/binding conditions; retain generated/output/readback and unresolved forms. Capacity43 precedes activation; native4.2/broader3.2 remain separate.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.3`
+  Status: `pending`
+  Goal: Reconcile root/scope qualifications before direct-open reconciliation.
+  Acceptance: All sources/sites/candidates/targets/roles and unqualified origins survive; coordinate direct3/helper paths and broader semantic/native/registration owners without admission transfer.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.3`
   Status: `pending`
@@ -3672,3 +3699,8 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Canonical trigger: Final clean push; no shared tool/cap/runtime/policy change.
   Claim verification: `docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.42.json`
   Outcome: 6 sources/33 IDs/25 pointers/9649 bytes/39 queries/48 controls PASS. Reader/owner/path draft refusals corrected with originals and lossless channel retained; legacy8/wildcard4.2 scheduled. Evidence: docs/checkpoints/task-capacity-six-2026-11-17/REVIEW.md.
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.43`
+  Status: `pending`
+  Goal: Renew task capacity before conditional root/path interpretation.
+  Acceptance: Independently retained closed-source epochs preserve every contract/ID/query/open body; no tool/cap change or use of unsafe guard39/41 routes.
+  Schedule: After the root plan, before root anchors and conditional constructions; preserve existing limits.

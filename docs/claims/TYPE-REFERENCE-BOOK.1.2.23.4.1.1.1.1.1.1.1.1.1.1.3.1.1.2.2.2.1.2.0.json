@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.0",
+  "claims": [
+    {
+      "name": "bounded-root-plan-and-existing-type-index-guard",
+      "statement": "Preserve root-parent contracts and every old ordered node/body; split plan0/source anchors1/conditional constructions2/reconciliation3, with capacity43 first. Existing TYPE index guard independently accepts the retained index and rejects canonical oversize at its exact bound. No new path/binding/fixture or runtime admission.",
+      "scope": "Retained root-plan contracts/ordered task bodies and the exact existing metadata-function/input epoch. Index control uses an in-memory adapter only; no runtime, policy, cap or fixture changes.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/perl-root-qualification-plan-2026-11-18/review.py",
+        "granularity": "Every old task ID/body and parent contract, ordered future children/capacity schedule, handoff/public owner and existing five-record index cap.",
+        "result": "{\"boundary\": \"retained root plan\", \"children\": [\"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.0\", \"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.1\", \"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.2\", \"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.3\"], \"current_boundary\": false, \"limits\": \"Inherited159/322/52/33 remain the earlier source/target observations. No new binding, conditional path, reached IO, feature, semantic/native or registration admission.\", \"next_action\": \"TYPE-REFERENCE-BOOK.1.2.23.4.43\", \"preserved_parent\": [\"Goal\", \"Acceptance\"], \"public_queries\": 1, \"rejected_controls\": [\"parent Goal\", \"parent Acceptance\", \"future child status\", \"capacity status\", \"old node body\", \"capacity schedule\", \"frontier\", \"clean pointer\"], \"result\": \"PASS\", \"then\": \"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.1\", \"type_index_guard\": {\"cap\": 16384, \"conclusion\": \"The TYPE index is omitted from task_evidence aggregate membership but independently bounded by task metadata; no repair is required.\", \"normal\": \"GREEN on actual retained index/parts\", \"oversize\": \"RED: TYPE index bound\", \"scope\": \"Exact existing checker function and canonical five-record oversize control; no repository index is mutated.\"}}"
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "Root refinement could drop old contracts or change future status/order/frontier; omission from aggregate membership could leave the TYPE index unbounded.",
+        "oracle": "Exact pinned Git predecessor bodies and independent authored handoff/child conditions; actual existing metadata function on retained canonical index/parts.",
+        "red_control": "Eight distinguishing plan corruptions reject; canonical five-record oversize rejects specifically at TYPE index bound while the actual input is GREEN."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Actual project producer, existing checker/registry/index/parts, wrappers, activated before-images and logical clean Git identities/modes are retained before plan semantics. Exact after-documents and native query channels survive. Selected monitor/normal metadata is copied after use. Complete Python/Perl/toolchain/library/cache/OS/environment, physical/per-read/outer-first-use and source-origin custody remains4.2/SESSION5. No application program/helper executes and no native admission follows."
+      }
+    },
+    {
+      "name": "post-closed-expression-outgoing-estimate",
+      "statement": "Committed29c37e2bc estimates63003605 non-thin bytes/ten ahead versus cached published3e04, excluding this plan.",
+      "scope": "Committed HEAD against cached origin/main only; all uncommitted changes excluded. No network remote refresh or negotiated wire/server/future-size promise. Source/policy/config/ref/command and logical-object metadata retained before pack use; native/physical Git/cache/compressor/toolchain/OS closure remains4.2/SESSION5. Raw diagnostic pack remains ignored on this volume. Preparation100MB is advisory, not a bound on future work or CI receipt growth.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/publication-size-monitor-2026-11-12/measure.py",
+        "granularity": "Dated committed/cached-origin range and actual producer/ref/config/command/logical-object metadata; future calls measure another epoch.",
+        "result": "{\"ahead\": 10, \"cached_origin_main\": \"3e04f0830abb0338542027d7bf2d2634c34596e7\", \"decimal_gb\": 0.063003605, \"early_push_trigger_bytes\": 1500000000, \"estimated_non_thin_pack_bytes\": 63003605, \"evidence\": \".linkedspec-data/push-monitor/20261118T013356.173765Z\", \"gib\": 0.058676679618656635, \"head\": \"29c37e2bcec737788e7aebf5df774b40ebc7acf1\", \"largest_outgoing_blob_bytes\": 17197892, \"largest_outgoing_blob_oid\": \"aa63a56636993a308bc71f26ab387c5fd19f4e03\", \"limits\": \"Committed HEAD against cached origin/main only; all uncommitted changes excluded. No network remote refresh or negotiated wire/server/future-size promise. Source/policy/config/ref/command and logical-object metadata retained before pack use; native/physical Git/cache/compressor/toolchain/OS closure remains4.2/SESSION5. Raw diagnostic pack remains ignored on this volume. Preparation100MB is advisory, not a bound on future work or CI receipt growth.\", \"object_format\": \"sha1\", \"object_rows\": 1604, \"pack_footer\": \"52c5ee21a8316bdda95deecdee0863459b26a178\", \"pack_sha256\": \"6addef374e9afb92ef916fb740aac69ce775e911c996972f91b8a9af8c85fd78\", \"packed_objects\": 1604, \"preparation_due\": false, \"preparation_threshold_bytes\": 1400000000, \"remaining_to_trigger_bytes\": 1436996395, \"trigger_reached\": false, \"unique_object_ids\": 1604}"
+      },
+      "falsify": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.30",
+        "reason": "Independent actual-file pack falsification remains30; raw diagnostic pack remains ignored on this repository volume."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Actual project producer, existing checker/registry/index/parts, wrappers, activated before-images and logical clean Git identities/modes are retained before plan semantics. Exact after-documents and native query channels survive. Selected monitor/normal metadata is copied after use. Complete Python/Perl/toolchain/library/cache/OS/environment, physical/per-read/outer-first-use and source-origin custody remains4.2/SESSION5. No application program/helper executes and no native admission follows."
+      }
+    }
+  ]
+}

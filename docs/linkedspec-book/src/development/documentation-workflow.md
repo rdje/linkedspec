@@ -224,6 +224,10 @@ The actual corpus has 34 closed direct source expressions: 32 inputs and two out
 
 `File::Spec->catfile($repo_root, 'tests', 'cases.json')` still needs evidence for its root, scope and phase. Matching a scalar name elsewhere in the file does not resolve that binding. Output paths supply no input-body credit, and every relative lookup retains its assumption that the working directory is the repository root. For a bare `open`, an operand containing `||` remains unqualified, as do interpolation, escapes, unknown roots, expanded lists and nested constructors. These source checks do not execute the inspected programs or helpers. A separate probe executes the public File::Spec API on the recorded host.
 
+Capture root context before interpreting a constructed path. Retain the source file label and working directory assumptions, the declaration and reference scopes, intervening writes or shadowing, phase, and caller conditions. Then model finite conditional constructions and retain their candidate files. Generated scratch paths, environment-derived paths and output readbacks keep their separate origins. Reconciliation preserves every earlier source, I/O site and unresolved case; this sequence does not grant application-runtime or fixture-registration credit.
+
+Collection and index limits are separate contracts. The TYPE task index is outside the task-evidence aggregate member patterns, while the existing task-metadata checker independently requires its canonical five records to fit 16,384 bytes. A retained-input control accepts the real index and rejects a canonical five-record oversized input at that exact bound. Existing limits and checker behavior remain unchanged; task narrative capacity is renewed before the next source-anchor slice.
+
 For this bounded source shape, an unrelated literal declaration can separate a path declaration from an open:
 
 ```perl

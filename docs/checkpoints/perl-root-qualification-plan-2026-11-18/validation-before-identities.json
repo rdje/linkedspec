@@ -1,0 +1,67 @@
+{
+  "MEMORY.md": {
+    "bytes": 1825,
+    "mode": 420,
+    "sha256": "a2fa39e8566305470e5e167dd035574e39fd02ec0f164d7229ac352e3ea944bd"
+  },
+  "docs/checkpoints/perl-root-qualification-plan-2026-11-18/REVIEW.md": {
+    "bytes": 3452,
+    "mode": 420,
+    "sha256": "689b14d4133227101fd1125a6e3baaaec75f1fcff499fbfc27dc9e19241e7a93"
+  },
+  "docs/checkpoints/perl-root-qualification-plan-2026-11-18/record_validation.py": {
+    "bytes": 4686,
+    "mode": 420,
+    "sha256": "a25ceedd299ad39e345865d31f7a0ac3a08c0fb4d11b314230dd0fe255c6ffe3"
+  },
+  "docs/checkpoints/perl-root-qualification-plan-2026-11-18/review.py": {
+    "bytes": 9838,
+    "mode": 420,
+    "sha256": "1d107c8606e11ab348bee11bd667acc4e4e60dede47821ec99ffee3e327bac15"
+  },
+  "docs/knowledge/task-evidence-capacity-and-type-index-guard.md": {
+    "bytes": 1869,
+    "mode": 420,
+    "sha256": "633b3ca2e641c891a577f04be14880a12679c45d73aba7830ae4e2d9a4fb378d"
+  },
+  "docs/linkedspec-book/src/development/documentation-workflow.md": {
+    "bytes": 94824,
+    "mode": 420,
+    "sha256": "c15ef69a95bd55509410c8e1252b6364ea15aa5109d5dc3743135f7dba91d5ab"
+  },
+  "knowledge-map/scripts/gen_knowledge_map.sh": {
+    "bytes": 8949,
+    "mode": 493,
+    "sha256": "22dd291a01e14a011e6a634193ba50fcfc627a02e843befded64f517eb808f4c"
+  },
+  "scripts/check_memory_architecture.sh": {
+    "bytes": 3833,
+    "mode": 493,
+    "sha256": "4496a79f81339a904174d5dfb422fcfb95489579f684a43827803143fc367992"
+  },
+  "tools/reference_scope.py": {
+    "bytes": 18534,
+    "mode": 420,
+    "sha256": "43f98dab9de01d70437ca4baa2a597caf3de9b7b20442d1a4391663a2ea8255a"
+  },
+  "tools/roll_document_history.pl": {
+    "bytes": 14589,
+    "mode": 493,
+    "sha256": "2e7d20efd52fbdb82bcb367c9b8e63686f614b16597df5fca74c1f06108f20e6"
+  },
+  "tools/run_mdbook_local.sh": {
+    "bytes": 1731,
+    "mode": 493,
+    "sha256": "ef232c0bcb54fd2b32478b97e2ed98ede533873bf60332226e0c1af319780515"
+  },
+  "tools/update_reference_scope.py": {
+    "bytes": 2325,
+    "mode": 420,
+    "sha256": "f3d35bf43ec43d283759f57a962f98b1ed830df31a4c7c86d75a550e04b5b412"
+  },
+  "tools/update_task_tree_index.pl": {
+    "bytes": 3790,
+    "mode": 493,
+    "sha256": "70a296bf960be17bcafbe0b31d423b8acd85f53539e73b0ac099d044f630e78a"
+  }
+}

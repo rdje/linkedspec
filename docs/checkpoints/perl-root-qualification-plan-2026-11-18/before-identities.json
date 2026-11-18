@@ -1,0 +1,142 @@
+{
+  "CHANGES.md": {
+    "bytes": 44022,
+    "mode": 420,
+    "sha256": "9767eaef24216e1485ecd169ec1b55b1571011cf53153a8a081d2ed0986a046f"
+  },
+  "DEVELOPMENT_NOTES.md": {
+    "bytes": 42207,
+    "mode": 420,
+    "sha256": "27c3784bc49085b59fc327a0508720c7751402d210595be00a40a007dd1ceebd"
+  },
+  "LIVE_ACHIEVEMENT_STATUS.md": {
+    "bytes": 4098,
+    "mode": 420,
+    "sha256": "2d7bdf24559659144be760f1cd2c019e4b0f76099f38901e7b4f01a29af83642"
+  },
+  "MEMORY.md": {
+    "bytes": 1746,
+    "mode": 420,
+    "sha256": "f5ce5182c6d63e57aa86563a93bcd78736d497140f2172cb13142b14a7a661e2"
+  },
+  "README_POLICY.md": {
+    "bytes": 9670,
+    "mode": 420,
+    "sha256": "5fac3638e16d6aa110aad54fa857a04fb97281b7f4e27a74ac17e3da0dfcdf24"
+  },
+  "ROADMAP_V2.md": {
+    "bytes": 274008,
+    "mode": 420,
+    "sha256": "2f797886a8f829be2a04df15597e2f7fc0e70a69deff139b522e5af6b89d9b9e"
+  },
+  "TOOLBOX.md": {
+    "bytes": 170063,
+    "mode": 420,
+    "sha256": "e4254544ec0f53971745fbdb1a5045a661ddcf2346ee4d63e5aead831bd9cb95"
+  },
+  "docs/TASK_TREE.md": {
+    "bytes": 347770,
+    "mode": 420,
+    "sha256": "d868e4e7a458633e5481477ace933c1cf2151fe780156a7e44cadd7683847c53"
+  },
+  "docs/checkpoints/perl-root-qualification-plan-2026-11-18/REVIEW.md": {
+    "bytes": 3451,
+    "mode": 420,
+    "sha256": "d65b1efc2e4c88df71055b98ae2b82bd338cfe4ce58ecbf2e00df761ca5888ee"
+  },
+  "docs/checkpoints/perl-root-qualification-plan-2026-11-18/git-inputs.json": {
+    "bytes": 2747,
+    "mode": 420,
+    "sha256": "2cad86eda6a1599148f7608fe1d26622c3da8cf2da5c49618fcd40a0bce4dbfd"
+  },
+  "docs/checkpoints/perl-root-qualification-plan-2026-11-18/publish.py": {
+    "bytes": 16849,
+    "mode": 420,
+    "sha256": "d209b1d0d69831ca67f727b354d9b074af22d704c04c1d703553d9f9b8a10b06"
+  },
+  "docs/checkpoints/perl-root-qualification-plan-2026-11-18/review.py": {
+    "bytes": 9838,
+    "mode": 420,
+    "sha256": "1d107c8606e11ab348bee11bd667acc4e4e60dede47821ec99ffee3e327bac15"
+  },
+  "docs/linkedspec-book/src/development/documentation-workflow.md": {
+    "bytes": 93771,
+    "mode": 420,
+    "sha256": "cd7b07916aa1fbc61b6e920d95b636be10bde876f7a46bf637c86bd8abd8b28e"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.helpers-01-39.md": {
+    "bytes": 538670,
+    "mode": 420,
+    "sha256": "da6c1e3d97b9b97c5266870d59f54c9f9dd3d1bca9049aa882a503d43f4f1217"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.helpers-40-59.md": {
+    "bytes": 254337,
+    "mode": 420,
+    "sha256": "38a479b0fb6bf449193966883bd2a4f528c38e345f8cd369b5006760007d86dd"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.helpers-60plus.md": {
+    "bytes": 704710,
+    "mode": 420,
+    "sha256": "c0f37fec46a2eedb902e7588851c443387ca2d946b2c185944c77b776c20217a"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.index.jsonl": {
+    "bytes": 1294,
+    "mode": 420,
+    "sha256": "2b36ecaa73028b8033c86570cccaafc5ee4e2f5663d6274b37cf394d14cd4a27"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.md": {
+    "bytes": 20931,
+    "mode": 420,
+    "sha256": "c910e95780abb8cea2d67bb1aea4a6337f2e43176a218dcdc3186d3545b34fd6"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.overview.md": {
+    "bytes": 634584,
+    "mode": 420,
+    "sha256": "1bf4794698fb2004b526acc30f99d88e5a412d78dd6ddc878a59fd6e5a3d5092"
+  },
+  "doctrine/readme_stability/routes.jsonl": {
+    "bytes": 25053,
+    "mode": 420,
+    "sha256": "4e95ae25468fd01ebb57043f616a300cd0deda8cd319a8800d443e989a777248"
+  },
+  "scripts/check_task_tree_metadata.sh": {
+    "bytes": 4991,
+    "mode": 493,
+    "sha256": "32ddec56b6d0858a1ad6ac98f16c34522e1c9db77fd31e91bf8033e3cf3407f2"
+  },
+  "tools/check_task_narrative.py": {
+    "bytes": 321,
+    "mode": 420,
+    "sha256": "97666e831efb378d1a96fc75a7384c8b7d1998586b67e2e5ffd9e6413ca0494a"
+  },
+  "tools/project_data_env.sh": {
+    "bytes": 9311,
+    "mode": 493,
+    "sha256": "a389533fd1e80737091a10eeea08ec807c429f9ce212a42f47a4f02c9b4cef73"
+  },
+  "tools/project_data_run.sh": {
+    "bytes": 11043,
+    "mode": 493,
+    "sha256": "65f2b526b3547e00fa57b11dc9ef3d11e719a4ad5dcc383cb5a87e3104e9b82f"
+  },
+  "tools/read_task_tree.pl": {
+    "bytes": 5138,
+    "mode": 493,
+    "sha256": "370f3dac2f8252fc87bb958ee2de1592116c64529773ce8a3f5d790df23acf79"
+  },
+  "tools/run_python_project_data.sh": {
+    "bytes": 1486,
+    "mode": 493,
+    "sha256": "0bc03bb8f4ce550397da9fda086215a1d9f6f452ec413605fbcb8976c06af604"
+  },
+  "tools/task_narrative.py": {
+    "bytes": 17058,
+    "mode": 420,
+    "sha256": "4e5e7d88f1d3a6eed8dbd69aeb39feab8268ede07f3aa509cc92644d6ea42ce5"
+  },
+  "tools/update_task_tree_index.pl": {
+    "bytes": 3790,
+    "mode": 493,
+    "sha256": "70a296bf960be17bcafbe0b31d423b8acd85f53539e73b0ac099d044f630e78a"
+  }
+}

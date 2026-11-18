@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-PNT: closed source expressions/conditional targets verified; root/scope qualification next.
+PNT: root plan verified; capacity43 before source anchors and conditional interpretation.
 
 ## Latest Completed Slice
 
-TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.1 — Preserve159 sources/322 IO/open192. Closed direct34(input32/output2),52 unbound initializer candidates/one closed/no corpus constructor request;33 conditional targets equal earlier32+baseline bytes/modes. Twelve inert specimens, actual source RED and11 evidence controls/current pass. No new fixture coverage or binding/root/native/registration admission.
+TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.0 — Preserve root-parent contracts and every old ordered node/body; split plan0/source anchors1/conditional constructions2/reconciliation3, with capacity43 first. Existing TYPE index guard independently accepts the retained index and rejects canonical oversize at its exact bound. No new path/binding/fixture or runtime admission.
 
 ## Next Action
 
-Activate TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2: qualify source root/declaration/scope anchors, writes/shadowing/phase/caller conditions and finite conditional target candidates; preserve every source/site and unresolved form.
+Activate TYPE-REFERENCE-BOOK.1.2.23.4.43: renew bounded task capacity with independently retained closed-source epochs, then resume source anchors TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.1; preserve every contract and avoid unsafe guard39/41 routes.
 
 ## Recent Completions
 
+- TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.0 — root plan/contracts preserved; capacity43 first; existing TYPE index cap GREEN/oversize RED.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.1 — closed34/candidates52/conditional targets33;12 specimens/source RED/11 controls; all binding/root admission open.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.0 — full322 statements/192 operands/10128 Variable-family nodes; source controls pass, finite paths remain.
 - TYPE-REFERENCE-BOOK.1.2.23.4.42 — six source epochs/33 IDs/25 pointers/39 queries/48 controls; wider4.2/legacy8 remain open.
@@ -29,7 +30,6 @@ Activate TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2: quali
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.0 — helper/path work split with full parent/source scope preserved; no new runtime verdict.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.1.2 — IO322/original320/literal34/scalar-output35/process1/unresolved-file122/non-open130/current177; four specimens/source RED/six controls.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.1.1 — adjacent variable input:159 sources/192 open/one baseline/191 unmatched/current190; six specimens/changed-source RED/seven controls.
-- TYPE-REFERENCE-BOOK.1.2.23.4.36 — staged epoch15/13 pointers/two bodies/16 queries/ten controls/11972 text bytes; parent links35/36 repaired.
 
 
 ## History

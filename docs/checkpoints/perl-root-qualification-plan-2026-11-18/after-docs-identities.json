@@ -1,0 +1,57 @@
+{
+  "CHANGES.md": {
+    "bytes": 44580,
+    "mode": 420,
+    "sha256": "62b45acdac0a4ea6a0b30c2b1879d7112751deba5dafb990e35638a4229f5549"
+  },
+  "DEVELOPMENT_NOTES.md": {
+    "bytes": 42761,
+    "mode": 420,
+    "sha256": "d39efc9f81b2e4340b366ce38588a83578208557f4cf54096468e8909345b126"
+  },
+  "LIVE_ACHIEVEMENT_STATUS.md": {
+    "bytes": 4111,
+    "mode": 420,
+    "sha256": "c290bfbf34d8b37f9b304abeea442448a54415b7903121680decaf1261d4ac09"
+  },
+  "MEMORY.md": {
+    "bytes": 1825,
+    "mode": 420,
+    "sha256": "a2fa39e8566305470e5e167dd035574e39fd02ec0f164d7229ac352e3ea944bd"
+  },
+  "ROADMAP_V2.md": {
+    "bytes": 274044,
+    "mode": 420,
+    "sha256": "950c49532b04bfe7d71e10b11e3b432bd1e841cfcd53f49aed2b2558b9c2ef29"
+  },
+  "docs/TASK_TREE.md": {
+    "bytes": 347819,
+    "mode": 420,
+    "sha256": "d647778a84a90edc509ff71459bd0379374b3572aa10e114141631a63f71f75e"
+  },
+  "docs/knowledge/task-evidence-capacity-and-type-index-guard.md": {
+    "bytes": 1869,
+    "mode": 420,
+    "sha256": "633b3ca2e641c891a577f04be14880a12679c45d73aba7830ae4e2d9a4fb378d"
+  },
+  "docs/linkedspec-book/src/development/documentation-workflow.md": {
+    "bytes": 94824,
+    "mode": 420,
+    "sha256": "c15ef69a95bd55509410c8e1252b6364ea15aa5109d5dc3743135f7dba91d5ab"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.index.jsonl": {
+    "bytes": 1294,
+    "mode": 420,
+    "sha256": "71191d15b67a8ee3b93f449974deb29b875d9f02f77fbc894391e015bcfee8d6"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.md": {
+    "bytes": 20957,
+    "mode": 420,
+    "sha256": "a51f545225459a9bf1d00b627051447fc0c4843ad5e5fba53727e7eacb0c11f0"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.overview.md": {
+    "bytes": 634847,
+    "mode": 420,
+    "sha256": "8369f30fc0c0fc8ce6a700d58f1e360fcf221bf2df576ae6dd0a9a93fbe142e4"
+  }
+}

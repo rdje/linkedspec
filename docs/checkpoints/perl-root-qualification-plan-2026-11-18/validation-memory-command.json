@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "bash",
+    "scripts/check_memory_architecture.sh"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-18T01:48:00.266679+00:00"
+}

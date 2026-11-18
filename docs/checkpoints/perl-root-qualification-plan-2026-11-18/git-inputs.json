@@ -1,0 +1,72 @@
+{
+  "CHANGES.md": {
+    "blob": "77360fd0d843625fe05fcb8ff4cd3ea69359212f",
+    "bytes": 44022,
+    "mode": 420,
+    "revision": "29c37e2bcec737788e7aebf5df774b40ebc7acf1",
+    "sha256": "9767eaef24216e1485ecd169ec1b55b1571011cf53153a8a081d2ed0986a046f"
+  },
+  "DEVELOPMENT_NOTES.md": {
+    "blob": "f5ed06ee868071c7f0f93c46fdcd9ad9f6f60299",
+    "bytes": 42207,
+    "mode": 420,
+    "revision": "29c37e2bcec737788e7aebf5df774b40ebc7acf1",
+    "sha256": "27c3784bc49085b59fc327a0508720c7751402d210595be00a40a007dd1ceebd"
+  },
+  "LIVE_ACHIEVEMENT_STATUS.md": {
+    "blob": "5cf0986681faa7480f83d176383fc152a5edd56f",
+    "bytes": 4098,
+    "mode": 420,
+    "revision": "29c37e2bcec737788e7aebf5df774b40ebc7acf1",
+    "sha256": "2d7bdf24559659144be760f1cd2c019e4b0f76099f38901e7b4f01a29af83642"
+  },
+  "MEMORY.md": {
+    "blob": "cdc2781fdf7121456653da81c522294aea74f6a6",
+    "bytes": 1820,
+    "mode": 420,
+    "revision": "29c37e2bcec737788e7aebf5df774b40ebc7acf1",
+    "sha256": "b0e425e83cf6ff08fc0e841b4e8b7ffb0d34aad9c3c41aa042dceed9af841a4e"
+  },
+  "ROADMAP_V2.md": {
+    "blob": "e6f8a5627887846c55450f43b6c9a77d081aaa8a",
+    "bytes": 274008,
+    "mode": 420,
+    "revision": "29c37e2bcec737788e7aebf5df774b40ebc7acf1",
+    "sha256": "2f797886a8f829be2a04df15597e2f7fc0e70a69deff139b522e5af6b89d9b9e"
+  },
+  "docs/TASK_TREE.md": {
+    "blob": "087131e7d1dd104b98d30788c10a298760fcbc17",
+    "bytes": 347770,
+    "mode": 420,
+    "revision": "29c37e2bcec737788e7aebf5df774b40ebc7acf1",
+    "sha256": "d868e4e7a458633e5481477ace933c1cf2151fe780156a7e44cadd7683847c53"
+  },
+  "docs/linkedspec-book/src/development/documentation-workflow.md": {
+    "blob": "7a0ec43acfe9bbe878569acca8e52b25684362c2",
+    "bytes": 93771,
+    "mode": 420,
+    "revision": "29c37e2bcec737788e7aebf5df774b40ebc7acf1",
+    "sha256": "cd7b07916aa1fbc61b6e920d95b636be10bde876f7a46bf637c86bd8abd8b28e"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.index.jsonl": {
+    "blob": "b10c6b8d8426fd33be511c6428f9a93538cb4e2c",
+    "bytes": 1294,
+    "mode": 420,
+    "revision": "29c37e2bcec737788e7aebf5df774b40ebc7acf1",
+    "sha256": "07adf2222385e46f2256c232abe8e9f528dd14b5b08adf59da709fb24441e6a0"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.md": {
+    "blob": "8cbbc135a249268569cc8fdbb9a4008a591cb7af",
+    "bytes": 20931,
+    "mode": 420,
+    "revision": "29c37e2bcec737788e7aebf5df774b40ebc7acf1",
+    "sha256": "c910e95780abb8cea2d67bb1aea4a6337f2e43176a218dcdc3186d3545b34fd6"
+  },
+  "docs/tasks/TYPE-REFERENCE-BOOK.overview.md": {
+    "blob": "3c2045ba5a1735041a91b2ad0cbe6be187446f42",
+    "bytes": 632049,
+    "mode": 420,
+    "revision": "29c37e2bcec737788e7aebf5df774b40ebc7acf1",
+    "sha256": "53e3ffdf8a62c5445815203b6baa5137d5f753d59c81695907f9bb01c0c3dab8"
+  }
+}

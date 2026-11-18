@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "bash",
+    "tools/run_python_project_data.sh",
+    "docs/checkpoints/perl-root-qualification-plan-2026-11-18/review.py"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-18T01:47:49.998685+00:00"
+}
