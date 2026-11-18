@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "bash",
+    "tools/project_data_run.sh",
+    "env",
+    "PERL5LIB=",
+    "PERL5OPT=",
+    "perl",
+    "docs/checkpoints/perl-root-source-anchors-2026-11-18/anchors_qualified.pl"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-18T06:20:06.647750+00:00",
+  "exit": 0,
+  "ended_utc": "2026-11-18T06:20:06.940465+00:00"
+}

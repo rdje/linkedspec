@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":8155,"lines":105,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-semantic-runtime-observation.md","sha256":"832a7a23abec87287b1e135b4a02f1aeb320ce54a45c0245024072a9e68fc986","type":"member"}
 {"bytes":6833,"lines":81,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-semantic-static-projection.md","sha256":"444711d26669f79decf49aed2b1067539fc7e6badd2b186595dea7b67ebbcf7c","type":"member"}
 {"bytes":8187,"lines":65,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-simple-spec-structural-owners.md","sha256":"2ab56ad83f7d27c985ea7e580c327af9896ec83ff2b55daf21474db234bea220","type":"member"}
 {"bytes":3569,"lines":50,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-single-index-read-bypasses-typed-binding.md","sha256":"165ee61113c72f339b4541d17ce39dd1eacb5702ad33c1b0ef54252959f3d7e6","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":4354,"lines":50,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/task-tree-metadata-gate-boundary.md","sha256":"66b9d115ce111edfd55997927353fdcba874af0d31ab35544208a66dfa012128","type":"member"}
 {"bytes":2042,"lines":24,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/task-verification-single-owner.md","sha256":"b46df5a6cf5e5d1b20a758a763ac713673cbde5ffbd06610785169a36f237e96","type":"member"}
 {"bytes":1958,"lines":17,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.43","path":"docs/knowledge/ten-commentary-task-epochs.md","sha256":"955873d244bbb1cc709d9fb9cee42b996733edf055e60232e3c00bef6338bb5c","type":"member"}
-{"bytes":3214,"lines":38,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/terse-aggregate-assignment-expression-values.md","sha256":"79911d7c21305f46e1a299b171523f7c3c804696ee615a1286191d9b5ca8da91","type":"member"}

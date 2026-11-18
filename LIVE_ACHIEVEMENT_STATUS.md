@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-PNT: ten-source task capacity verified; root source anchors next.
+PNT: root source anchors focused-verified; director-requested safe artifact cleanup next.
 
 ## Latest Completed Slice
 
-TYPE-REFERENCE-BOOK.1.2.23.4.43 — Ten independently qualified commentary-only data epochs preserve52 IDs/all current contracts/open bodies/prefixes/tails;37 pointers renew9383 bytes. All62 public original-source queries and80 controls pass. Scope-bearing Conformance stays unchanged; further safe capacity is owned44. Historical audits/tests/retirements/reading remain historical; no tool/cap or native admission change.
+TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.1 — All159 sources/322 I/O sites/52 unbound candidates retain655547 tokens/817218 nodes/51989 symbols/1002 opaque source gaps. Nine specimens/source RED/13 controls/current159 PASS. Every binding remains unqualified. Both refused instruments remain exact.
 
 ## Next Action
 
-Activate TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.1: qualify root/reference/write/shadow/phase source anchors before conditional path interpretation. Preserve all inherited cohorts; capacity follow-up44 precedes helper/caller expansion or an earlier unsafe-fit slice.
+Activate TYPE-REFERENCE-BOOK.1.2.23.4.45: independently measure .linkedspec-data/Rust and remove only provably regenerable artifacts; then resume conditional root paths2. Capacity44/legacy8/guards39/41 and full semantic/native/registration remain open.
 
 ## Recent Completions
 
+- TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.1 — static source anchors; nine specimens/source RED/13 controls; no binding admission.
 - TYPE-REFERENCE-BOOK.1.2.23.4.43 — ten sources/52 IDs/37 pointers/9383 bytes/62 queries/80 controls; Conformance unchanged, further capacity44 owned.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.0 — root plan/contracts preserved; capacity43 first; existing TYPE index cap GREEN/oversize RED.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.1 — closed34/candidates52/conditional targets33;12 specimens/source RED/11 controls; all binding/root admission open.
@@ -29,8 +30,6 @@ Activate TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.1: qua
 - TYPE-REFERENCE-BOOK.1.2.23.4.30.2.0 — canonical preparation and scoped budget note; actual push/outcome remains separate.
 - TYPE-REFERENCE-BOOK.1.2.23.4.37 — retention1322/eight scopes/six controls/source RED/zero removals; director approximate-budget checkpoint clarification recorded.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.0 — helper/path work split with full parent/source scope preserved; no new runtime verdict.
-- TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.1.2 — IO322/original320/literal34/scalar-output35/process1/unresolved-file122/non-open130/current177; four specimens/source RED/six controls.
-
 
 ## History
 

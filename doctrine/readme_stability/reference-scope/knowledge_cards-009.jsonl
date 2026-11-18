@@ -97,6 +97,7 @@
 {"bytes":3844,"lines":46,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-root-rule-selection-core.md","sha256":"c749c26a9796f7d57e0b2eb9eb769d3f7e2c3167083650b7416b76835cd1dedd","type":"member"}
 {"bytes":6787,"lines":68,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-root-rule-selection-preflight.md","sha256":"85d11f271e9898e74935228525aae057229fa1c00680d4598571a252e4d313a7","type":"member"}
 {"bytes":3045,"lines":32,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-root-rule-selection-routes.md","sha256":"5d469af97c131d5db43d98efdc6a37b50c523f64c6e0a7223b137528c7f62602","type":"member"}
+{"bytes":2027,"lines":31,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.1","path":"docs/knowledge/perl-root-source-anchors.md","sha256":"5b7c2a3e83efcb9b03cdaef7bd90a394bf690d5740f896578d4bf8877b0d394f","type":"member"}
 {"bytes":7551,"lines":99,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-rule-local-cursor-rollout-boundaries.md","sha256":"761e45a802f463288265d4ce6afdfbd5d7b992209bd686889163888ab0e954b9","type":"member"}
 {"bytes":10959,"lines":150,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-rust-unicode-17-case-mapping.md","sha256":"38608af6dbe85076916ea8d2454d0d2d86a3b06cba8599784f3553999d49a6aa","type":"member"}
 {"bytes":7711,"lines":110,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-same-line-regex-slot-metadata.md","sha256":"0ac5ce81f9c376ca03cf87349ed2d0d1853b52421bf4c72ea6858a44a20331c9","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":6312,"lines":59,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-staged-ast-enrichment-dormant-red.md","sha256":"de52d4c4418c92a67c3cffc85652035286799a8e3f497924d729beb61672f582","type":"member"}
 {"bytes":7582,"lines":74,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-staged-ast-enrichment-marker-provenance.md","sha256":"734c7ff49c4151832b2068a574d42e26be7a2b016c3326a6b168c42760a868ec","type":"member"}
 {"bytes":6346,"lines":69,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-staged-ast-enrichment-recursive-authority.md","sha256":"4c2c8f7576879183f76992fe04866efd566be5d3eb6830dfb725677fdb0a1add","type":"member"}
-{"bytes":17995,"lines":165,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-staged-marker-retired-identity-risk.md","sha256":"75ff9ad2cf164bfc1e85b73118b589e7fb13cbd6826f3d44eb004369d0796279","type":"member"}

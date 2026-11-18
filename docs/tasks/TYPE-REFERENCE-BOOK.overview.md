@@ -2282,9 +2282,16 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Outcome: Parent contracts/all old bodies/ordered children preserved; capacity43 precedes anchors1. Existing TYPE index guard accepts retained input and rejects canonical oversize. Evidence: docs/checkpoints/perl-root-qualification-plan-2026-11-18/REVIEW.md.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.1`
-  Status: `pending`
+  Status: `completed`
   Goal: Qualify root/reference/write/shadow/phase source anchors before interpreting paths.
   Acceptance: Preserve159/322/all52 candidates and exact source contexts/lineage. Distinguish file-label/CWD, generated, environment and caller conditions; no actual binding/callee/source-origin credit.
+  Activation: Clean da7db44740b3ccef5b4a2394a95843281b7b2fa6; complete token/ancestor source anchors precede any binding/path interpretation. No inspected application/helper executes.
+  Instrument qualification: Original token-roundtrip refusal confirms known heredoc omission; distinct companions retain opaque gaps. Final oracle binds changed-source assertions to actual request text; both failed epochs remain exact.
+  Verification tier: `focused`
+  Focused checks: Complete source/site/candidate identity and source spans/lineage; nine inert specimens, actual source RED and13 corruptions/current159; rendered book, Knowledge/scope, memory/histories/whitespace and normal hooks.
+  Canonical trigger: Registration/final clean push; no shared runtime/tool/contract/cap change.
+  Claim verification: `docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.1.json`
+  Outcome:159/322/all52;655547 tokens/817218 nodes/51989 symbols/1002 opaque gaps; nine specimens/source RED/13 controls/current PASS. All bindings unqualified; conditional2 remains. Evidence: docs/checkpoints/perl-root-source-anchors-2026-11-18/REVIEW.md.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.2`
   Status: `pending`
@@ -3719,3 +3726,10 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Acceptance: Preserve current contracts/direct consumers, complete original queries and open bodies; qualify historical fields before relocation. Any shared-tool/contract repair uses a canonical child; no ceiling increase or native admission.
   Intake43: Frozen fixed-label resource selection finds33 alternatives/projected15079 bytes, not a joint or future bound. Scope-bearing candidates remain unchanged.
   Schedule: After root source anchors, before helper/caller expansion, or earlier if a bounded slice cannot fit safely. Current root work continues.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45`
+  Status: `pending`
+  Priority: Director-requested safe disk recovery; next after source anchors land cleanly.
+  Goal: Remove provably regenerable project artifacts while retaining evidence and needed dependency inputs.
+  Acceptance: Scope .linkedspec-data and Rust without entering submodules/other repositories; exact candidate/safety/size record before deletion, verify surviving required inputs and removal/residue, update cleanup date. No ambiguous cache/proof deletion.
+  Intake: Director reports321.5GB total,231.6GB mixed .linkedspec-data and39.5GB regenerable Rust. Measure current state independently; preserve the conditional-path frontier for resumption.

@@ -1,0 +1,72 @@
+{
+  "docs/checkpoints/perl-closed-path-expressions-2026-11-18/corpus-analysis.json.gz": {
+    "bytes": 29824,
+    "mode": 420,
+    "sha256": "2709731a9b37f2206b1f279834570a9f08ce982b485b6ef08854e5abdaf49795"
+  },
+  "docs/checkpoints/perl-closed-path-expressions-2026-11-18/target-identities.json": {
+    "bytes": 19588,
+    "mode": 420,
+    "sha256": "b7ea15e99c412f057cec55c45fecb444ebb2f4475a6dcc3af485d8be4c2384ae"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/full-stdout.gz": {
+    "bytes": 2200456,
+    "mode": 420,
+    "sha256": "198a04a6e453a09eca517adeec378f55705acde79dab26e2a652f3e7eb797524"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/source-inputs.json": {
+    "bytes": 44529,
+    "mode": 420,
+    "sha256": "d6453f88d3d64f6917e086a54b84acc905a6468e552c6a4a630d1b46bb766f20"
+  },
+  "docs/checkpoints/perl-direct-paths-2026-11-18/source-request.gz": {
+    "bytes": 446983,
+    "mode": 420,
+    "sha256": "522da46d2628762f256459e39da94cab3bdb5365652685b2a2cb0005a8ad2e6b"
+  },
+  "docs/checkpoints/perl-root-source-anchors-2026-11-18/anchors.pl": {
+    "bytes": 2366,
+    "mode": 420,
+    "sha256": "4cda5de59c26ce30fbb56c04f477344623dd507b6cbef901e32a917526c9cf9d"
+  },
+  "docs/checkpoints/perl-root-source-anchors-2026-11-18/capture.py": {
+    "bytes": 4605,
+    "mode": 420,
+    "sha256": "ae1cf08fbc43ec3112dcf2aac2977da7d8ed06ebca32592169b837f02d0e19f8"
+  },
+  "docs/checkpoints/perl-root-source-anchors-2026-11-18/model.py": {
+    "bytes": 5699,
+    "mode": 420,
+    "sha256": "5a80668ad1ec571118f252dd568ba087b0cdd134319a0d31375773b049d5b8b2"
+  },
+  "docs/checkpoints/perl-root-source-anchors-2026-11-18/oracle.py": {
+    "bytes": 4713,
+    "mode": 420,
+    "sha256": "cbb5f13fdd2135b619d8a8a2c7179036f7dfdfc6c63a953df627018fec661165"
+  },
+  "docs/checkpoints/perl-root-source-anchors-2026-11-18/review.py": {
+    "bytes": 9087,
+    "mode": 420,
+    "sha256": "b4d6f06c62825ff62524da54aef4b68fb715ebbd331c24e4f0f19cbfac64bd9c"
+  },
+  "docs/checkpoints/perl-root-source-anchors-2026-11-18/specimens.json": {
+    "bytes": 1590,
+    "mode": 420,
+    "sha256": "93d512dcb675cbcb8d566dc11cc1665255d7b27c0ea6870d6b75aad0b3471131"
+  },
+  "tools/project_data_env.sh": {
+    "bytes": 9311,
+    "mode": 493,
+    "sha256": "a389533fd1e80737091a10eeea08ec807c429f9ce212a42f47a4f02c9b4cef73"
+  },
+  "tools/project_data_run.sh": {
+    "bytes": 11043,
+    "mode": 493,
+    "sha256": "65f2b526b3547e00fa57b11dc9ef3d11e719a4ad5dcc383cb5a87e3104e9b82f"
+  },
+  "tools/run_python_project_data.sh": {
+    "bytes": 1486,
+    "mode": 493,
+    "sha256": "0bc03bb8f4ce550397da9fda086215a1d9f6f452ec413605fbcb8976c06af604"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "bash",
+    "tools/run_python_project_data.sh",
+    "docs/checkpoints/perl-root-source-anchors-2026-11-18/review_final.py",
+    "--current"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-18T06:21:03.842131+00:00"
+}

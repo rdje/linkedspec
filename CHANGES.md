@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-18 — retain Perl root source anchors before path interpretation
+
+TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.1: All159 sources/322 I/O sites/52 unbound candidates retain655547 tokens/817218 nodes/51989 symbols/1002 opaque source gaps. Nine specimens/source RED/13 controls/current159 PASS. Distinct refused instruments remain retained. No binding/path/runtime/fixture admission. Safe cleanup45 is next under the director request. Evidence: `docs/checkpoints/perl-root-source-anchors-2026-11-18/REVIEW.md`.
+
 ## 2026-11-18 — retain ten commentary-only task epochs within existing limits
 
 TYPE-REFERENCE-BOOK.1.2.23.4.43: Ten independently qualified commentary-only data epochs preserve52 IDs/all current contracts/open bodies/prefixes/tails;37 pointers renew9383 bytes. All62 public original-source queries and80 controls pass. Scope-bearing Conformance stays unchanged; further safe capacity is owned44. Historical audits/tests/retirements/reading remain historical; no tool/cap or native admission change. Evidence: `docs/checkpoints/task-capacity43-2026-11-18/REVIEW.md`.

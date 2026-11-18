@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.1",
+  "claims": [
+    {
+      "name": "root-source-anchors",
+      "statement": "All159 sources/322 I/O sites/52 unbound candidates retain655547 tokens/817218 nodes/51989 symbols/1002 opaque source gaps. Nine specimens/source RED/13 controls/current159 PASS.",
+      "scope": "Fixed source-model cohort only; no application execution, path/binding/callee/reached IO, fixture/native or registration admission.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/perl-root-source-anchors-2026-11-18/review_final.py",
+        "granularity": "Every original source/site/candidate, token/ancestor/raw gap, native specimen/source-change input and exact byte/mode boundary.",
+        "result": "{\"candidates\": 52, \"changed_source\": \"RED: authored symbol counts at parser exit0\", \"controls\": [{\"control\": \"source omission\", \"refusal\": \"complete derived anchor population\"}, {\"control\": \"site omission\", \"refusal\": \"complete derived anchor population\"}, {\"control\": \"candidate omission\", \"refusal\": \"complete derived anchor population\"}, {\"control\": \"binding promotion\", \"refusal\": \"complete derived anchor population\"}, {\"control\": \"symbol omission\", \"refusal\": \"complete derived anchor population\"}, {\"control\": \"opaque omission\", \"refusal\": \"complete derived anchor population\"}, {\"control\": \"root syntax omission\", \"refusal\": \"complete derived anchor population\"}, {\"control\": \"possible write omission\", \"refusal\": \"complete derived anchor population\"}, {\"control\": \"opaque source gap omission\", \"refusal\": \"complete derived anchor population\"}, {\"control\": \"condition loss\", \"refusal\": \"complete derived anchor population\"}, {\"control\": \"token coverage\", \"refusal\": \"complete opaque source gaps\"}, {\"control\": \"source location\", \"refusal\": \"source location\"}, {\"control\": \"shadow lineage\", \"refusal\": \"authored shadow scopes\"}], \"current_boundary\": true, \"limits\": \"Static PPI token/ancestor/source views only. All candidates unbound; file-label/CWD, generated/environment/caller/order/effects remain conditional. No actual application/callee/path value, fixture, native or registration admission. Full native/physical/source-origin custody stays4.2/SESSION5.\", \"nodes\": 817218, \"opaque_source_gaps\": 1002, \"result\": \"PASS\", \"sites\": 322, \"sources\": 159, \"specimens\": 9, \"symbol_anchors\": 51989, \"tokens\": 655547}"
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "Token content could cover all source, or wrong-source oracle, dropped anchors and flattened scopes could pass.",
+        "oracle": "Original source slices/Git identities, authored actual source-change and scope expectations plus complete inherited populations.",
+        "red_control": "Original token-roundtrip exit255 retained; corrected actual changed-source symbol oracle RED at native exit0;13 controls reject, including healthy-span shadow lineage."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Actual owned instruments/logical source cohorts retained before each use, with original refused epochs and full native commands/requests/exits/channels. Full native/toolchain/library/cache/OS, physical/per-read/outer-first-use and source-origin custody remains4.2/SESSION5. No inspected application/helper executes."
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "docs/checkpoints/perl-root-source-anchors-2026-11-18/finish_proof.py": {
+    "bytes": 3628,
+    "mode": 420,
+    "sha256": "ba1fdcf97848a60f95a6c503fa9ec78bf56c3f0c3ad70bbc399e66c338ff35d6"
+  },
+  "docs/checkpoints/perl-root-source-anchors-2026-11-18/oracle_final.py": {
+    "bytes": 6023,
+    "mode": 420,
+    "sha256": "e32945783185cd9733376c23a7f183d87a7105119a6fa6554b75d3418bd52056"
+  },
+  "docs/checkpoints/perl-root-source-anchors-2026-11-18/review_final.py": {
+    "bytes": 10271,
+    "mode": 420,
+    "sha256": "7686ffcd5bb3eb53d332bdfec050c923f14827a49ea230d62d0c06b5db1eff7b"
+  }
+}

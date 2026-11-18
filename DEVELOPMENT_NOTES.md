@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-18 — keep raw source gaps and actual oracle inputs explicit
+
+TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.1: PPI token/statement content omits heredoc bodies, as the existing source-token card records. The refused roundtrip instrument is preserved; distinct companions retain1002 opaque source gaps. The source-mutation oracle must inspect actual changed request text. The final authored shadow-lineage control rejects despite healthy source bytes/spans. Full native/physical custody remains4.2/SESSION5. Evidence: `docs/checkpoints/perl-root-source-anchors-2026-11-18/REVIEW.md`.
+
 ## 2026-11-18 — own further task capacity while preserving scope-bearing records
 
 TYPE-REFERENCE-BOOK.1.2.23.4.43: Ten independently qualified commentary-only data epochs preserve52 IDs/all current contracts/open bodies/prefixes/tails;37 pointers renew9383 bytes. All62 public original-source queries and80 controls pass. Scope-bearing Conformance stays unchanged; further safe capacity is owned44. Historical audits/tests/retirements/reading remain historical; no tool/cap or native admission change. Evidence: `docs/checkpoints/task-capacity43-2026-11-18/REVIEW.md`.

@@ -226,6 +226,15 @@ The actual corpus has 34 closed direct source expressions: 32 inputs and two out
 
 Capture root context before interpreting a constructed path. Retain the source file label and working directory assumptions, the declaration and reference scopes, intervening writes or shadowing, phase, and caller conditions. Then model finite conditional constructions and retain their candidate files. Generated scratch paths, environment-derived paths and output readbacks keep their separate origins. Reconciliation preserves every earlier source, I/O site and unresolved case; this sequence does not grant application-runtime or fixture-registration credit.
 
+The root source view now preserves every original source, I/O site and initializer candidate with exact token and ancestor addresses. It keeps declaration/reference scopes, possible write syntax, phase blocks, caller/environment syntax and file-label/CWD distinctions visible. All bindings remain unqualified. For example, the two declarations below have the same spelling but different scopes:
+
+```perl
+my $root = 'outer';
+{ my $root = 'inner'; open my $fh, '<', $root; }
+```
+
+PPI token and statement `content` omit heredoc bodies; document `serialize` preserves the full source. Keep raw source gaps explicitly opaque alongside token spans. A generated string or heredoc can contain later executable text, so token counts do not establish an absence of effects. Nine inert specimens, an actual changed-source RED and corruption controls qualify these source views. The source-change oracle checks actual request text, and a shadow-lineage control rejects even with healthy source spans. Conditional constructions and application execution remain separate work.
+
 Collection and index limits are separate contracts. The TYPE task index is outside the task-evidence aggregate member patterns, while the existing task-metadata checker independently requires its canonical five records to fit 16,384 bytes. A retained-input control accepts the real index and rejects a canonical five-record oversized input at that exact bound. Existing limits and checker behavior remain unchanged; task narrative capacity is renewed before the next source-anchor slice.
 
 Ten further task-data epochs retain 52 IDs and move 37 closed verification narratives behind exact-source pointers, renewing 9,383 current-text bytes. All governing fields, open bodies, prefixes and complete frontier sections remain exact. Every original source and node is recoverable through the public reader; all 62 queries and 80 preservation controls pass. For example:

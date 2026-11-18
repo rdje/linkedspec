@@ -1,0 +1,122 @@
+[
+  {
+    "id": "shadow",
+    "source": "my $root = 'outer';\n{ my $root = 'inner'; open my $fh, '<', $root; }\n",
+    "symbol_counts": {
+      "$root": 3
+    },
+    "words": [
+      "my",
+      "open"
+    ],
+    "opaque": true,
+    "scope_pair": "$root"
+  },
+  {
+    "id": "write",
+    "source": "my $path = 'before';\n$path = 'after';\nopen my $fh, '<', $path;\n",
+    "symbol_counts": {
+      "$path": 3
+    },
+    "words": [
+      "open"
+    ],
+    "opaque": true,
+    "operators": [
+      "="
+    ]
+  },
+  {
+    "id": "phase",
+    "source": "my $root;\nBEGIN { $root = __FILE__; }\nopen my $fh, '<', $root;\n",
+    "symbol_counts": {
+      "$root": 3
+    },
+    "words": [
+      "BEGIN",
+      "__FILE__",
+      "open"
+    ],
+    "opaque": true,
+    "phase_symbol": "$root"
+  },
+  {
+    "id": "caller",
+    "source": "sub load_text { my ($path) = @_; open my $fh, '<', $path; }\n",
+    "symbol_counts": {
+      "$path": 2,
+      "@_": 1
+    },
+    "words": [
+      "sub",
+      "load_text",
+      "open"
+    ],
+    "opaque": true,
+    "sub_symbol": "$path"
+  },
+  {
+    "id": "environment",
+    "source": "our $root = $ENV{ROOT};\n{ local $root = 'temporary'; open my $fh, '<', $root; }\n",
+    "symbol_counts": {
+      "$root": 3,
+      "$ENV": 1
+    },
+    "words": [
+      "our",
+      "local",
+      "open"
+    ],
+    "opaque": true
+  },
+  {
+    "id": "cwd",
+    "source": "chdir 'elsewhere';\nmy $label = __FILE__;\nopen my $fh, '<', 'relative.txt';\n",
+    "symbol_counts": {
+      "$label": 1
+    },
+    "words": [
+      "chdir",
+      "__FILE__",
+      "open"
+    ],
+    "opaque": true
+  },
+  {
+    "id": "generated",
+    "source": "my $root = 'scratch';\nmy $code = q{die 'INSPECTED_APPLICATION_EXECUTED'};\neval $code;\nopen my $fh, '>', $root;\n",
+    "symbol_counts": {
+      "$root": 2,
+      "$code": 2
+    },
+    "words": [
+      "eval",
+      "open"
+    ],
+    "opaque": true
+  },
+  {
+    "id": "interpolation",
+    "source": "my $root = 'base';\nmy $path = \"$root/input.json\";\nopen my $fh, '<', $path;\n",
+    "symbol_counts": {
+      "$root": 1,
+      "$path": 2
+    },
+    "words": [
+      "open"
+    ],
+    "opaque": true
+  },
+  {
+    "id": "heredoc",
+    "source": "my $root = <<'PAYLOAD';\ndie 'INSPECTED_APPLICATION_EXECUTED';\nPAYLOAD\nopen my $fh, '<', $root;\n",
+    "symbol_counts": {
+      "$root": 2
+    },
+    "words": [
+      "my",
+      "open"
+    ],
+    "opaque": true
+  }
+]
