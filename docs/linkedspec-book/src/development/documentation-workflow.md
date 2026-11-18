@@ -1287,3 +1287,30 @@ remain separate. New CI stages must preserve the earlier inverses and controls.
 An explicitly requested November18 cleanup removes only inactive, unbound, fully closed compiler-cache groups from the two current incremental directories. Opaque compiler headers, payload hashes, all-mode claim bindings and successful alias-aware process inspection qualify the selection. Both old caches are quarantined before one offline Rust target passes all six tests. The actual disposal removes 1,410 inodes totaling 6,588,628,992 allocated metadata bytes and retains 25,720 other entries; those totals do not establish physical/APFS free-space causality. Original disposable bytes are not archived. A cache recreated during verification remains retained separately.
 
 A passing rebuild can remove outside hardlinks of a retained cache inode. In this cleanup, eight files keep their mode, device, inode, size, modification time and allocated blocks while link count decreases and ctime changes. A same-volume hardlink control distinguishes that transition from payload or selected-inode movement. The post-Rust retained metadata epoch is sealed before disposal, independently reconciled afterward, and both original roots are restored with no quarantine residue. Older monitor packs and larger source/proof views stay retained until their own recovery obligations are resolved.
+
+### Exact recovery before monitor-pack disposal
+
+Older monitor estimates retain actual encoded bytes. A bounded November18
+prototype preserves two dated packs as ordered literal/COPY byte ranges. COPY
+reads a hash-verified Git blob reachable from the activation; literals retain
+unmatched bytes. For example, `["copy", 64, 128]` copies exactly 128 dictionary
+bytes starting at offset64. Complete source hashes and direct original-byte
+comparison check the assembled file independently of segmentation hints.
+Unsupported or unhelpful ranges stay literal. Recovery needs repository Git
+history and Python's standard library, without reproducing an old compressor.
+
+Both named inputs restore exactly 175,920,419 bytes. The qualified payload has
+47,583,349 bytes across 2,841 unique ranges, including121 recipes; supporting
+evidence and existing Git dictionary bodies are excluded. Eight corruption
+controls and a valid-range reorder against the original reject. Native Git
+metadata preflight now checks dictionary size before fetching its body; a real
+blob under a private eight-byte cap distinguishes that ordering. Parts,
+dictionaries and inflated recipes have explicit size/cache limits.
+
+These two cases establish exact byte preservation, with originals still intact.
+They establish no whole-cohort or future saving, physical net reclamation,
+original producer source-origin or native validity. Full-cohort copy and
+canonical storage admission precede any old-pack disposal. Readonly recovery is
+in docs/checkpoints/monitor-pack-recovery45-2026-11-18/REVIEW.md; replaying its
+one-shot writers is unnecessary. Broader native/per-read/physical custody remains
+with its existing repair owners.

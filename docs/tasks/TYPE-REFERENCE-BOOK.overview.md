@@ -3749,10 +3749,29 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Outcome:1410 names/inodes/6585719947 logical/6588628992 allocated metadata bytes;25720 retained entries. Rust6 PASS; eight retained outside-link losses qualified, selected original-exact, post-Rust retained identity exact, roots restored/no quarantine. Recreated cache retained. Evidence: docs/checkpoints/compiler-cache-cleanup45-2026-11-18/REVIEW.md.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.1`
-  Status: `pending`
+  Status: `active`
   Goal: Qualify safe recovery of the large older outgoing-pack estimates before disposal or lossless storage consolidation.
   Acceptance: Preserve every original pack byte identity and metadata/repair owner, prove independent complete recovery before deleting any original, keep current monitoring usable and inspect live/proof bindings. Do not treat ignored status or published ancestry as sufficient authority.
   Intake: Readonly preview finds about55 million allocated KiB of monitor data. Broader original actual-pack/native custody owners30/4.2 remain; a bounded recovery plan precedes mutation.
+  Children: `.0` bounded non-destructive prototype; `.1` full named-cohort recoverable copy after successful qualification. Originals remain until canonical admission/disposal45.2; no native/pack-correctness admission transfer.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.1.0`
+  Status: `completed`
+  Goal: Qualify a bounded opaque-byte COPY/literal recovery prototype on two dated monitor packs.
+  Acceptance: Freeze actual producer/input namespace before semantic use; preserve originals, byte-exact independently restore both inputs, require Git dictionary blobs reachable from activation with content hashes, bound workers/memory, and retain distinguishing RED controls. No projected/joint/future capacity or actual disposal claim.
+  Activation: Clean08e40f997d93e20128cf1ce22edfe531dbd3c344. Use only parent Git public APIs and opaque bytes; inspect no dependency implementation. Reject any unsupported form without removing source data.
+
+  Verification tier: `focused`
+  Focused checks: Readonly historical/original reviews; both encoder epochs, eight semantic corruptions, actual-original valid-range reorder and real Git/private8-byte preflight control; book render, memory, histories and registered commit-integrity gates.
+  Canonical trigger: Full-cohort storage admission/disposal45.2 and final clean push; this bounded non-destructive prototype promotes no storage or native fixture.
+  Claim verification: `docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.45.1.0.json`
+  Commit-integrity refusal: First normal hook rejects an unquoted verification-tier field in the maintained-scope reader; stopped only the owned failed commit process, corrected the field to the existing literal contract and reran all hooks. HEAD and original packs unchanged.
+  Outcome: Two dated monitor packs independently restore175920419 original bytes; qualified2841 ranges/121 recipes/47583349 payload bytes, excluding supporting evidence and existing Git dictionaries. Eight semantic controls, actual-original ordering RED and native private-cap ordering pass. Original conservative epoch/refusal retained; originals untouched. Full cohort45.1.1 and canonical disposal45.2 remain open. Evidence: docs/checkpoints/monitor-pack-recovery45-2026-11-18/REVIEW.md.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1`
+  Status: `pending`
+  Goal: Construct and independently verify an exact recoverable copy for the frozen older-monitor cohort.
+  Acceptance: Retain all original bytes and metadata plus every owned input; complete inverse checks and effective corruptions precede admission. Keep originals and current monitoring available; scope native30/4.2/physical limits honestly. Split before unsafe growth or budget pressure.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.2`
   Status: `pending`

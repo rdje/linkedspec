@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-18 — qualify exact two-pack byte recovery
+
+TYPE-REFERENCE-BOOK.1.2.23.4.45.1.0: Two dated monitor packs independently restore175920419 original bytes; qualified2841 ranges/121 recipes/47583349 payload bytes, excluding supporting evidence and existing Git dictionaries. Eight semantic controls, actual-original ordering RED and native private-cap ordering pass. Original conservative epoch/refusal retained; originals untouched. Full cohort45.1.1 and canonical disposal45.2 remain open. Evidence: `docs/checkpoints/monitor-pack-recovery45-2026-11-18/REVIEW.md`.
+
 ## 2026-11-18 — qualify retained outside-link loss before compiler-cache disposal
 
 TYPE-REFERENCE-BOOK.1.2.23.4.45.0: Removed1410 closed/unbound compiler-cache inodes:6585719947 logical/6588628992 allocated metadata bytes;25720 other entries retained. Rust6 passes with both old caches unavailable. Eight outside-link losses independently qualified; selected inodes original-exact, retained post-Rust stat identities exact. Twelve private/ten transition/five recovery controls pass; roots restored/no quarantine. Recreated cache retained; no physical/APFS net-space or full native claim. Evidence: `docs/checkpoints/compiler-cache-cleanup45-2026-11-18/REVIEW.md`.

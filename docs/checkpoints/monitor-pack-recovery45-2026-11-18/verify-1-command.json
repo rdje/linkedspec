@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "git",
+    "verify-pack",
+    "-v",
+    ".linkedspec-data/verification/monitor-pack-prototype45/pack-1.idx"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-18T08:22:13.270674+00:00"
+}

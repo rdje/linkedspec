@@ -1,0 +1,37 @@
+{
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/codec.py": {
+    "bytes": 1754,
+    "mode": 420,
+    "sha256": "1220ff3cdf47a76ceaad6a32c0be04722e98e58acada43d9c1bb53a7d939394a"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/diagnose.py": {
+    "bytes": 4206,
+    "mode": 420,
+    "sha256": "d62bdb8eb995ab61d821cd45673c1a1b7b088d9beb903541ca8a33940526cb56"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/diagnostic_codec.py": {
+    "bytes": 1938,
+    "mode": 420,
+    "sha256": "97ac20e4bd23ff913ffe1e527f63d613fb3dabb8b3a02af2b48e5c4f15d702a6"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/manifest.json": {
+    "bytes": 1546032,
+    "mode": 420,
+    "sha256": "bf9d96c40e9089de2efe6d4c2d83b61c897dd33751aca52bb6db65c500f1ce10"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/source-before.json": {
+    "bytes": 713,
+    "mode": 420,
+    "sha256": "0e4c3722d46ad41da9ce23ebe2931592dba72559b8529338479526e60abfea56"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/verify-0-stdout.gz": {
+    "bytes": 62050,
+    "mode": 420,
+    "sha256": "1af5aee41934bb505134f4d409c4f5391cfadfee765c81a09d64d89cc0cda1bb"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/verify-1-stdout.gz": {
+    "bytes": 82065,
+    "mode": 420,
+    "sha256": "fc6242690da2967a1e7493967abb9fc0857d194fc788a128de3c5b12aa4f2ae9"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "oracle": "Live original bytes, not the producer manifest alone",
+  "healthy_order": "GREEN",
+  "valid_range_reorder": "RED: live original byte order",
+  "original_path": ".linkedspec-data/push-monitor/20261118T020843.865866Z/outgoing-estimate.pack",
+  "original_sha256": "af49f06c5a89e9f7649499eeb828bdcbcecceda95f520d98f847d03aa3acbf4d",
+  "original_modified": false
+}

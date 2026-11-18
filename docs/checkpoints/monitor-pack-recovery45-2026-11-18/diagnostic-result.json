@@ -1,0 +1,1074 @@
+[
+  {
+    "exact_zero_anchor_matches": 0,
+    "examples": [],
+    "first_global_prefix_match": null,
+    "native_fields": [
+      "1152fc09106a82024d29aadd4e8a5450dce4c0f3",
+      "blob",
+      "7319429",
+      "1407807",
+      "36606"
+    ],
+    "oid": "1152fc09106a82024d29aadd4e8a5450dce4c0f3",
+    "raw_bytes": 1407807,
+    "refusal": {
+      "gap": 257,
+      "raw_offset": 257,
+      "refusal": "literal gap",
+      "source_position": 0
+    },
+    "resolved_bytes": 7319429,
+    "source": ".linkedspec-data/push-monitor/20261118T020843.865866Z/outgoing-estimate.pack",
+    "source_offset": 36606
+  },
+  {
+    "exact_zero_anchor_matches": 8871,
+    "examples": [
+      {
+        "dictionary_offset": 20,
+        "raw_offset": 31
+      },
+      {
+        "dictionary_offset": 369,
+        "raw_offset": 380
+      },
+      {
+        "dictionary_offset": 649,
+        "raw_offset": 660
+      },
+      {
+        "dictionary_offset": 699,
+        "raw_offset": 710
+      }
+    ],
+    "first_global_prefix_match": {
+      "dictionary_offset": 0,
+      "raw_offset": 11
+    },
+    "native_fields": [
+      "678e4fbb24cd1eaab8a67857063a65b73d3cf554",
+      "blob",
+      "2648007",
+      "2648673",
+      "1893210"
+    ],
+    "oid": "678e4fbb24cd1eaab8a67857063a65b73d3cf554",
+    "raw_bytes": 2648673,
+    "refusal": {
+      "gap": 257,
+      "raw_offset": 460250,
+      "refusal": "literal gap",
+      "source_position": 459847
+    },
+    "resolved_bytes": 2648007,
+    "source": ".linkedspec-data/push-monitor/20261118T020843.865866Z/outgoing-estimate.pack",
+    "source_offset": 1893210
+  },
+  {
+    "exact_zero_anchor_matches": 9030,
+    "examples": [
+      {
+        "dictionary_offset": 19623,
+        "raw_offset": 19537
+      },
+      {
+        "dictionary_offset": 19721,
+        "raw_offset": 19635
+      },
+      {
+        "dictionary_offset": 19810,
+        "raw_offset": 19724
+      },
+      {
+        "dictionary_offset": 19977,
+        "raw_offset": 19891
+      }
+    ],
+    "first_global_prefix_match": null,
+    "native_fields": [
+      "6a7f92a4b852df600120b0b93b75b2b5ae4cf3fe",
+      "blob",
+      "2626082",
+      "2626795",
+      "8515126"
+    ],
+    "oid": "6a7f92a4b852df600120b0b93b75b2b5ae4cf3fe",
+    "raw_bytes": 2626795,
+    "refusal": {
+      "gap": 257,
+      "raw_offset": 257,
+      "refusal": "literal gap",
+      "source_position": 0
+    },
+    "resolved_bytes": 2626082,
+    "source": ".linkedspec-data/push-monitor/20261118T020843.865866Z/outgoing-estimate.pack",
+    "source_offset": 8515126
+  },
+  {
+    "exact_zero_anchor_matches": 898,
+    "examples": [
+      {
+        "dictionary_offset": 3,
+        "raw_offset": 14
+      },
+      {
+        "dictionary_offset": 4,
+        "raw_offset": 15
+      },
+      {
+        "dictionary_offset": 5,
+        "raw_offset": 16
+      },
+      {
+        "dictionary_offset": 6,
+        "raw_offset": 17
+      }
+    ],
+    "first_global_prefix_match": {
+      "dictionary_offset": 0,
+      "raw_offset": 11
+    },
+    "native_fields": [
+      "2851c2bf665f8f1d5832b5ccc3c261b734c5b15e",
+      "blob",
+      "2200456",
+      "2165801",
+      "11145616"
+    ],
+    "oid": "2851c2bf665f8f1d5832b5ccc3c261b734c5b15e",
+    "raw_bytes": 2165801,
+    "refusal": {
+      "gap": 257,
+      "raw_offset": 16769,
+      "refusal": "literal gap",
+      "source_position": 16501
+    },
+    "resolved_bytes": 2200456,
+    "source": ".linkedspec-data/push-monitor/20261118T020843.865866Z/outgoing-estimate.pack",
+    "source_offset": 11145616
+  },
+  {
+    "exact_zero_anchor_matches": 9026,
+    "examples": [
+      {
+        "dictionary_offset": 39,
+        "raw_offset": 50
+      },
+      {
+        "dictionary_offset": 71,
+        "raw_offset": 82
+      },
+      {
+        "dictionary_offset": 417,
+        "raw_offset": 428
+      },
+      {
+        "dictionary_offset": 518,
+        "raw_offset": 529
+      }
+    ],
+    "first_global_prefix_match": {
+      "dictionary_offset": 0,
+      "raw_offset": 11
+    },
+    "native_fields": [
+      "10bceb56ce3111169a0145993fa701a18b361606",
+      "blob",
+      "2624887",
+      "2625693",
+      "14925517"
+    ],
+    "oid": "10bceb56ce3111169a0145993fa701a18b361606",
+    "raw_bytes": 2625693,
+    "refusal": {
+      "gap": 257,
+      "raw_offset": 1330006,
+      "refusal": "literal gap",
+      "source_position": 1329338
+    },
+    "resolved_bytes": 2624887,
+    "source": ".linkedspec-data/push-monitor/20261118T020843.865866Z/outgoing-estimate.pack",
+    "source_offset": 14925517
+  },
+  {
+    "exact_zero_anchor_matches": 778,
+    "examples": [
+      {
+        "dictionary_offset": 3,
+        "raw_offset": 14
+      },
+      {
+        "dictionary_offset": 4,
+        "raw_offset": 15
+      },
+      {
+        "dictionary_offset": 5,
+        "raw_offset": 16
+      },
+      {
+        "dictionary_offset": 6,
+        "raw_offset": 17
+      }
+    ],
+    "first_global_prefix_match": {
+      "dictionary_offset": 0,
+      "raw_offset": 11
+    },
+    "native_fields": [
+      "3efe470d00e3bc83085707797e55c0919ee17c05",
+      "blob",
+      "2185320",
+      "2150180",
+      "18035707"
+    ],
+    "oid": "3efe470d00e3bc83085707797e55c0919ee17c05",
+    "raw_bytes": 2150180,
+    "refusal": {
+      "gap": 257,
+      "raw_offset": 16769,
+      "refusal": "literal gap",
+      "source_position": 16501
+    },
+    "resolved_bytes": 2185320,
+    "source": ".linkedspec-data/push-monitor/20261118T020843.865866Z/outgoing-estimate.pack",
+    "source_offset": 18035707
+  },
+  {
+    "exact_zero_anchor_matches": 0,
+    "examples": [],
+    "first_global_prefix_match": null,
+    "native_fields": [
+      "463f3f8be8d4db5d1c33d50c00c2c8d0e54dfdef",
+      "blob",
+      "1471528",
+      "1411412",
+      "27330867"
+    ],
+    "oid": "463f3f8be8d4db5d1c33d50c00c2c8d0e54dfdef",
+    "raw_bytes": 1411412,
+    "refusal": {
+      "gap": 257,
+      "raw_offset": 257,
+      "refusal": "literal gap",
+      "source_position": 0
+    },
+    "resolved_bytes": 1471528,
+    "source": ".linkedspec-data/push-monitor/20261118T020843.865866Z/outgoing-estimate.pack",
+    "source_offset": 27330867
+  },
+  {
+    "exact_zero_anchor_matches": 47320,
+    "examples": [
+      {
+        "dictionary_offset": 3,
+        "raw_offset": 14
+      },
+      {
+        "dictionary_offset": 4,
+        "raw_offset": 15
+      },
+      {
+        "dictionary_offset": 5,
+        "raw_offset": 16
+      },
+      {
+        "dictionary_offset": 6,
+        "raw_offset": 17
+      }
+    ],
+    "first_global_prefix_match": {
+      "dictionary_offset": 0,
+      "raw_offset": 11
+    },
+    "native_fields": [
+      "aa63a56636993a308bc71f26ab387c5fd19f4e03",
+      "blob",
+      "17197892",
+      "17202991",
+      "32809876"
+    ],
+    "oid": "aa63a56636993a308bc71f26ab387c5fd19f4e03",
+    "raw_bytes": 17202991,
+    "refusal": {
+      "gap": 257,
+      "raw_offset": 15528701,
+      "refusal": "literal gap",
+      "source_position": 15523703
+    },
+    "resolved_bytes": 17197892,
+    "source": ".linkedspec-data/push-monitor/20261118T020843.865866Z/outgoing-estimate.pack",
+    "source_offset": 32809876
+  },
+  {
+    "exact_zero_anchor_matches": 4146,
+    "examples": [
+      {
+        "dictionary_offset": 28,
+        "raw_offset": 39
+      },
+      {
+        "dictionary_offset": 128,
+        "raw_offset": 139
+      },
+      {
+        "dictionary_offset": 146,
+        "raw_offset": 157
+      },
+      {
+        "dictionary_offset": 171,
+        "raw_offset": 182
+      }
+    ],
+    "first_global_prefix_match": {
+      "dictionary_offset": 0,
+      "raw_offset": 11
+    },
+    "native_fields": [
+      "5ce812765849299f0cd79e0a2a05c2e37829b9f1",
+      "blob",
+      "1149641",
+      "1149969",
+      "50191712"
+    ],
+    "oid": "5ce812765849299f0cd79e0a2a05c2e37829b9f1",
+    "raw_bytes": 1149969,
+    "refusal": {
+      "gap": 257,
+      "raw_offset": 689256,
+      "refusal": "literal gap",
+      "source_position": 688783
+    },
+    "resolved_bytes": 1149641,
+    "source": ".linkedspec-data/push-monitor/20261118T020843.865866Z/outgoing-estimate.pack",
+    "source_offset": 50191712
+  },
+  {
+    "exact_zero_anchor_matches": 4096,
+    "examples": [
+      {
+        "dictionary_offset": 29,
+        "raw_offset": 40
+      },
+      {
+        "dictionary_offset": 129,
+        "raw_offset": 140
+      },
+      {
+        "dictionary_offset": 147,
+        "raw_offset": 158
+      },
+      {
+        "dictionary_offset": 172,
+        "raw_offset": 183
+      }
+    ],
+    "first_global_prefix_match": {
+      "dictionary_offset": 0,
+      "raw_offset": 11
+    },
+    "native_fields": [
+      "28423f697e0045fd4ccb63b566b2f34592bd9d28",
+      "blob",
+      "1151409",
+      "1151743",
+      "51792085"
+    ],
+    "oid": "28423f697e0045fd4ccb63b566b2f34592bd9d28",
+    "raw_bytes": 1151743,
+    "refusal": {
+      "gap": 257,
+      "raw_offset": 689256,
+      "refusal": "literal gap",
+      "source_position": 688783
+    },
+    "resolved_bytes": 1151409,
+    "source": ".linkedspec-data/push-monitor/20261118T020843.865866Z/outgoing-estimate.pack",
+    "source_offset": 51792085
+  },
+  {
+    "exact_zero_anchor_matches": 5467,
+    "examples": [
+      {
+        "dictionary_offset": 3,
+        "raw_offset": 14
+      },
+      {
+        "dictionary_offset": 4,
+        "raw_offset": 15
+      },
+      {
+        "dictionary_offset": 5,
+        "raw_offset": 16
+      },
+      {
+        "dictionary_offset": 6,
+        "raw_offset": 17
+      }
+    ],
+    "first_global_prefix_match": {
+      "dictionary_offset": 0,
+      "raw_offset": 11
+    },
+    "native_fields": [
+      "9f41c3bca61d58f8afb6ee6e692673e4f02f1de9",
+      "blob",
+      "1497853",
+      "1498276",
+      "59485874"
+    ],
+    "oid": "9f41c3bca61d58f8afb6ee6e692673e4f02f1de9",
+    "raw_bytes": 1498276,
+    "refusal": {
+      "gap": 257,
+      "raw_offset": 147930,
+      "refusal": "literal gap",
+      "source_position": 147622
+    },
+    "resolved_bytes": 1497853,
+    "source": ".linkedspec-data/push-monitor/20261118T020843.865866Z/outgoing-estimate.pack",
+    "source_offset": 59485874
+  },
+  {
+    "exact_zero_anchor_matches": 0,
+    "examples": [],
+    "first_global_prefix_match": null,
+    "native_fields": [
+      "27b3f444906c2207d998dd05add91469a178cec1",
+      "blob",
+      "7322223",
+      "1408544",
+      "38340"
+    ],
+    "oid": "27b3f444906c2207d998dd05add91469a178cec1",
+    "raw_bytes": 1408544,
+    "refusal": {
+      "gap": 257,
+      "raw_offset": 257,
+      "refusal": "literal gap",
+      "source_position": 0
+    },
+    "resolved_bytes": 7322223,
+    "source": ".linkedspec-data/push-monitor/20261118T065634.561792Z/outgoing-estimate.pack",
+    "source_offset": 38340
+  },
+  {
+    "exact_zero_anchor_matches": 8871,
+    "examples": [
+      {
+        "dictionary_offset": 20,
+        "raw_offset": 31
+      },
+      {
+        "dictionary_offset": 369,
+        "raw_offset": 380
+      },
+      {
+        "dictionary_offset": 649,
+        "raw_offset": 660
+      },
+      {
+        "dictionary_offset": 699,
+        "raw_offset": 710
+      }
+    ],
+    "first_global_prefix_match": {
+      "dictionary_offset": 0,
+      "raw_offset": 11
+    },
+    "native_fields": [
+      "678e4fbb24cd1eaab8a67857063a65b73d3cf554",
+      "blob",
+      "2648007",
+      "2648673",
+      "1897015"
+    ],
+    "oid": "678e4fbb24cd1eaab8a67857063a65b73d3cf554",
+    "raw_bytes": 2648673,
+    "refusal": {
+      "gap": 257,
+      "raw_offset": 460250,
+      "refusal": "literal gap",
+      "source_position": 459847
+    },
+    "resolved_bytes": 2648007,
+    "source": ".linkedspec-data/push-monitor/20261118T065634.561792Z/outgoing-estimate.pack",
+    "source_offset": 1897015
+  },
+  {
+    "exact_zero_anchor_matches": 9030,
+    "examples": [
+      {
+        "dictionary_offset": 19623,
+        "raw_offset": 19537
+      },
+      {
+        "dictionary_offset": 19721,
+        "raw_offset": 19635
+      },
+      {
+        "dictionary_offset": 19810,
+        "raw_offset": 19724
+      },
+      {
+        "dictionary_offset": 19977,
+        "raw_offset": 19891
+      }
+    ],
+    "first_global_prefix_match": null,
+    "native_fields": [
+      "6a7f92a4b852df600120b0b93b75b2b5ae4cf3fe",
+      "blob",
+      "2626082",
+      "2626795",
+      "8518056"
+    ],
+    "oid": "6a7f92a4b852df600120b0b93b75b2b5ae4cf3fe",
+    "raw_bytes": 2626795,
+    "refusal": {
+      "gap": 257,
+      "raw_offset": 257,
+      "refusal": "literal gap",
+      "source_position": 0
+    },
+    "resolved_bytes": 2626082,
+    "source": ".linkedspec-data/push-monitor/20261118T065634.561792Z/outgoing-estimate.pack",
+    "source_offset": 8518056
+  },
+  {
+    "exact_zero_anchor_matches": 898,
+    "examples": [
+      {
+        "dictionary_offset": 3,
+        "raw_offset": 14
+      },
+      {
+        "dictionary_offset": 4,
+        "raw_offset": 15
+      },
+      {
+        "dictionary_offset": 5,
+        "raw_offset": 16
+      },
+      {
+        "dictionary_offset": 6,
+        "raw_offset": 17
+      }
+    ],
+    "first_global_prefix_match": {
+      "dictionary_offset": 0,
+      "raw_offset": 11
+    },
+    "native_fields": [
+      "2851c2bf665f8f1d5832b5ccc3c261b734c5b15e",
+      "blob",
+      "2200456",
+      "2165801",
+      "11149088"
+    ],
+    "oid": "2851c2bf665f8f1d5832b5ccc3c261b734c5b15e",
+    "raw_bytes": 2165801,
+    "refusal": {
+      "gap": 257,
+      "raw_offset": 16769,
+      "refusal": "literal gap",
+      "source_position": 16501
+    },
+    "resolved_bytes": 2200456,
+    "source": ".linkedspec-data/push-monitor/20261118T065634.561792Z/outgoing-estimate.pack",
+    "source_offset": 11149088
+  },
+  {
+    "exact_zero_anchor_matches": 9026,
+    "examples": [
+      {
+        "dictionary_offset": 39,
+        "raw_offset": 50
+      },
+      {
+        "dictionary_offset": 71,
+        "raw_offset": 82
+      },
+      {
+        "dictionary_offset": 417,
+        "raw_offset": 428
+      },
+      {
+        "dictionary_offset": 518,
+        "raw_offset": 529
+      }
+    ],
+    "first_global_prefix_match": {
+      "dictionary_offset": 0,
+      "raw_offset": 11
+    },
+    "native_fields": [
+      "10bceb56ce3111169a0145993fa701a18b361606",
+      "blob",
+      "2624887",
+      "2625693",
+      "14929328"
+    ],
+    "oid": "10bceb56ce3111169a0145993fa701a18b361606",
+    "raw_bytes": 2625693,
+    "refusal": {
+      "gap": 257,
+      "raw_offset": 1330006,
+      "refusal": "literal gap",
+      "source_position": 1329338
+    },
+    "resolved_bytes": 2624887,
+    "source": ".linkedspec-data/push-monitor/20261118T065634.561792Z/outgoing-estimate.pack",
+    "source_offset": 14929328
+  },
+  {
+    "exact_zero_anchor_matches": 778,
+    "examples": [
+      {
+        "dictionary_offset": 3,
+        "raw_offset": 14
+      },
+      {
+        "dictionary_offset": 4,
+        "raw_offset": 15
+      },
+      {
+        "dictionary_offset": 5,
+        "raw_offset": 16
+      },
+      {
+        "dictionary_offset": 6,
+        "raw_offset": 17
+      }
+    ],
+    "first_global_prefix_match": {
+      "dictionary_offset": 0,
+      "raw_offset": 11
+    },
+    "native_fields": [
+      "3efe470d00e3bc83085707797e55c0919ee17c05",
+      "blob",
+      "2185320",
+      "2150180",
+      "18040166"
+    ],
+    "oid": "3efe470d00e3bc83085707797e55c0919ee17c05",
+    "raw_bytes": 2150180,
+    "refusal": {
+      "gap": 257,
+      "raw_offset": 16769,
+      "refusal": "literal gap",
+      "source_position": 16501
+    },
+    "resolved_bytes": 2185320,
+    "source": ".linkedspec-data/push-monitor/20261118T065634.561792Z/outgoing-estimate.pack",
+    "source_offset": 18040166
+  },
+  {
+    "exact_zero_anchor_matches": 9301,
+    "examples": [
+      {
+        "dictionary_offset": 20,
+        "raw_offset": 31
+      },
+      {
+        "dictionary_offset": 376,
+        "raw_offset": 387
+      },
+      {
+        "dictionary_offset": 377,
+        "raw_offset": 388
+      },
+      {
+        "dictionary_offset": 614,
+        "raw_offset": 625
+      }
+    ],
+    "first_global_prefix_match": {
+      "dictionary_offset": 0,
+      "raw_offset": 11
+    },
+    "native_fields": [
+      "ab1f9c5bf389dc8d0286c2f4dbd8ae3d205a1816",
+      "blob",
+      "2681061",
+      "2681876",
+      "27128288"
+    ],
+    "oid": "ab1f9c5bf389dc8d0286c2f4dbd8ae3d205a1816",
+    "raw_bytes": 2681876,
+    "refusal": {
+      "gap": 257,
+      "raw_offset": 2675570,
+      "refusal": "literal gap",
+      "source_position": 2674492
+    },
+    "resolved_bytes": 2681061,
+    "source": ".linkedspec-data/push-monitor/20261118T065634.561792Z/outgoing-estimate.pack",
+    "source_offset": 27128288
+  },
+  {
+    "exact_zero_anchor_matches": 1063,
+    "examples": [
+      {
+        "dictionary_offset": 3,
+        "raw_offset": 14
+      },
+      {
+        "dictionary_offset": 4,
+        "raw_offset": 15
+      },
+      {
+        "dictionary_offset": 5,
+        "raw_offset": 16
+      },
+      {
+        "dictionary_offset": 6,
+        "raw_offset": 17
+      }
+    ],
+    "first_global_prefix_match": {
+      "dictionary_offset": 0,
+      "raw_offset": 11
+    },
+    "native_fields": [
+      "3cb9cb07fc15adff7da432edd88f3fdef3e2f854",
+      "blob",
+      "1267312",
+      "1249499",
+      "29833643"
+    ],
+    "oid": "3cb9cb07fc15adff7da432edd88f3fdef3e2f854",
+    "raw_bytes": 1249499,
+    "refusal": {
+      "gap": 257,
+      "raw_offset": 66258,
+      "refusal": "literal gap",
+      "source_position": 65975
+    },
+    "resolved_bytes": 1267312,
+    "source": ".linkedspec-data/push-monitor/20261118T065634.561792Z/outgoing-estimate.pack",
+    "source_offset": 29833643
+  },
+  {
+    "exact_zero_anchor_matches": 9105,
+    "examples": [
+      {
+        "dictionary_offset": 30,
+        "raw_offset": 41
+      },
+      {
+        "dictionary_offset": 386,
+        "raw_offset": 397
+      },
+      {
+        "dictionary_offset": 387,
+        "raw_offset": 398
+      },
+      {
+        "dictionary_offset": 478,
+        "raw_offset": 489
+      }
+    ],
+    "first_global_prefix_match": {
+      "dictionary_offset": 0,
+      "raw_offset": 11
+    },
+    "native_fields": [
+      "b5c50c7644b953ef4e61fe884731c209c3dc7f30",
+      "blob",
+      "2683613",
+      "2684286",
+      "31083142"
+    ],
+    "oid": "b5c50c7644b953ef4e61fe884731c209c3dc7f30",
+    "raw_bytes": 2684286,
+    "refusal": {
+      "gap": 257,
+      "raw_offset": 460261,
+      "refusal": "literal gap",
+      "source_position": 459858
+    },
+    "resolved_bytes": 2683613,
+    "source": ".linkedspec-data/push-monitor/20261118T065634.561792Z/outgoing-estimate.pack",
+    "source_offset": 31083142
+  },
+  {
+    "exact_zero_anchor_matches": 7654,
+    "examples": [
+      {
+        "dictionary_offset": 319101,
+        "raw_offset": 317109
+      },
+      {
+        "dictionary_offset": 319494,
+        "raw_offset": 317502
+      },
+      {
+        "dictionary_offset": 319544,
+        "raw_offset": 317552
+      },
+      {
+        "dictionary_offset": 319700,
+        "raw_offset": 317708
+      }
+    ],
+    "first_global_prefix_match": null,
+    "native_fields": [
+      "1a53b27dcad528b14e09c7dd26c92612cb088a3d",
+      "blob",
+      "21968703",
+      "21361297",
+      "33775771"
+    ],
+    "oid": "1a53b27dcad528b14e09c7dd26c92612cb088a3d",
+    "raw_bytes": 21361297,
+    "refusal": {
+      "gap": 257,
+      "raw_offset": 257,
+      "refusal": "literal gap",
+      "source_position": 0
+    },
+    "resolved_bytes": 21968703,
+    "source": ".linkedspec-data/push-monitor/20261118T065634.561792Z/outgoing-estimate.pack",
+    "source_offset": 33775771
+  },
+  {
+    "exact_zero_anchor_matches": 0,
+    "examples": [],
+    "first_global_prefix_match": null,
+    "native_fields": [
+      "463f3f8be8d4db5d1c33d50c00c2c8d0e54dfdef",
+      "blob",
+      "1471528",
+      "1411412",
+      "55378096"
+    ],
+    "oid": "463f3f8be8d4db5d1c33d50c00c2c8d0e54dfdef",
+    "raw_bytes": 1411412,
+    "refusal": {
+      "gap": 257,
+      "raw_offset": 257,
+      "refusal": "literal gap",
+      "source_position": 0
+    },
+    "resolved_bytes": 1471528,
+    "source": ".linkedspec-data/push-monitor/20261118T065634.561792Z/outgoing-estimate.pack",
+    "source_offset": 55378096
+  },
+  {
+    "exact_zero_anchor_matches": 47320,
+    "examples": [
+      {
+        "dictionary_offset": 3,
+        "raw_offset": 14
+      },
+      {
+        "dictionary_offset": 4,
+        "raw_offset": 15
+      },
+      {
+        "dictionary_offset": 5,
+        "raw_offset": 16
+      },
+      {
+        "dictionary_offset": 6,
+        "raw_offset": 17
+      }
+    ],
+    "first_global_prefix_match": {
+      "dictionary_offset": 0,
+      "raw_offset": 11
+    },
+    "native_fields": [
+      "aa63a56636993a308bc71f26ab387c5fd19f4e03",
+      "blob",
+      "17197892",
+      "17202991",
+      "60858298"
+    ],
+    "oid": "aa63a56636993a308bc71f26ab387c5fd19f4e03",
+    "raw_bytes": 17202991,
+    "refusal": {
+      "gap": 257,
+      "raw_offset": 15528701,
+      "refusal": "literal gap",
+      "source_position": 15523703
+    },
+    "resolved_bytes": 17197892,
+    "source": ".linkedspec-data/push-monitor/20261118T065634.561792Z/outgoing-estimate.pack",
+    "source_offset": 60858298
+  },
+  {
+    "exact_zero_anchor_matches": 4146,
+    "examples": [
+      {
+        "dictionary_offset": 28,
+        "raw_offset": 39
+      },
+      {
+        "dictionary_offset": 128,
+        "raw_offset": 139
+      },
+      {
+        "dictionary_offset": 146,
+        "raw_offset": 157
+      },
+      {
+        "dictionary_offset": 171,
+        "raw_offset": 182
+      }
+    ],
+    "first_global_prefix_match": {
+      "dictionary_offset": 0,
+      "raw_offset": 11
+    },
+    "native_fields": [
+      "5ce812765849299f0cd79e0a2a05c2e37829b9f1",
+      "blob",
+      "1149641",
+      "1149969",
+      "78250928"
+    ],
+    "oid": "5ce812765849299f0cd79e0a2a05c2e37829b9f1",
+    "raw_bytes": 1149969,
+    "refusal": {
+      "gap": 257,
+      "raw_offset": 689256,
+      "refusal": "literal gap",
+      "source_position": 688783
+    },
+    "resolved_bytes": 1149641,
+    "source": ".linkedspec-data/push-monitor/20261118T065634.561792Z/outgoing-estimate.pack",
+    "source_offset": 78250928
+  },
+  {
+    "exact_zero_anchor_matches": 4096,
+    "examples": [
+      {
+        "dictionary_offset": 29,
+        "raw_offset": 40
+      },
+      {
+        "dictionary_offset": 129,
+        "raw_offset": 140
+      },
+      {
+        "dictionary_offset": 147,
+        "raw_offset": 158
+      },
+      {
+        "dictionary_offset": 172,
+        "raw_offset": 183
+      }
+    ],
+    "first_global_prefix_match": {
+      "dictionary_offset": 0,
+      "raw_offset": 11
+    },
+    "native_fields": [
+      "28423f697e0045fd4ccb63b566b2f34592bd9d28",
+      "blob",
+      "1151409",
+      "1151743",
+      "79851301"
+    ],
+    "oid": "28423f697e0045fd4ccb63b566b2f34592bd9d28",
+    "raw_bytes": 1151743,
+    "refusal": {
+      "gap": 257,
+      "raw_offset": 689256,
+      "refusal": "literal gap",
+      "source_position": 688783
+    },
+    "resolved_bytes": 1151409,
+    "source": ".linkedspec-data/push-monitor/20261118T065634.561792Z/outgoing-estimate.pack",
+    "source_offset": 79851301
+  },
+  {
+    "exact_zero_anchor_matches": 7342,
+    "examples": [
+      {
+        "dictionary_offset": 34,
+        "raw_offset": 45
+      },
+      {
+        "dictionary_offset": 148,
+        "raw_offset": 159
+      },
+      {
+        "dictionary_offset": 166,
+        "raw_offset": 177
+      },
+      {
+        "dictionary_offset": 172,
+        "raw_offset": 183
+      }
+    ],
+    "first_global_prefix_match": {
+      "dictionary_offset": 0,
+      "raw_offset": 11
+    },
+    "native_fields": [
+      "c14cc07d95ed599285769a556be17601e0e675bc",
+      "blob",
+      "1981594",
+      "1982129",
+      "102698475"
+    ],
+    "oid": "c14cc07d95ed599285769a556be17601e0e675bc",
+    "raw_bytes": 1982129,
+    "refusal": {
+      "gap": 257,
+      "raw_offset": 1838083,
+      "refusal": "literal gap",
+      "source_position": 1837260
+    },
+    "resolved_bytes": 1981594,
+    "source": ".linkedspec-data/push-monitor/20261118T065634.561792Z/outgoing-estimate.pack",
+    "source_offset": 102698475
+  },
+  {
+    "exact_zero_anchor_matches": 5467,
+    "examples": [
+      {
+        "dictionary_offset": 3,
+        "raw_offset": 14
+      },
+      {
+        "dictionary_offset": 4,
+        "raw_offset": 15
+      },
+      {
+        "dictionary_offset": 5,
+        "raw_offset": 16
+      },
+      {
+        "dictionary_offset": 6,
+        "raw_offset": 17
+      }
+    ],
+    "first_global_prefix_match": {
+      "dictionary_offset": 0,
+      "raw_offset": 11
+    },
+    "native_fields": [
+      "9f41c3bca61d58f8afb6ee6e692673e4f02f1de9",
+      "blob",
+      "1497853",
+      "1498276",
+      "106243277"
+    ],
+    "oid": "9f41c3bca61d58f8afb6ee6e692673e4f02f1de9",
+    "raw_bytes": 1498276,
+    "refusal": {
+      "gap": 257,
+      "raw_offset": 147930,
+      "refusal": "literal gap",
+      "source_position": 147622
+    },
+    "resolved_bytes": 1497853,
+    "source": ".linkedspec-data/push-monitor/20261118T065634.561792Z/outgoing-estimate.pack",
+    "source_offset": 106243277
+  }
+]

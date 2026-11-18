@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "git",
+    "rev-parse",
+    "--show-object-format"
+  ],
+  "cwd": ".",
+  "ended_utc": "2026-11-18T08:22:08.204404+00:00",
+  "exit": 0,
+  "started_utc": "2026-11-18T08:22:08.194701+00:00"
+}

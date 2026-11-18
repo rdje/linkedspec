@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-PNT: safe compiler-cache disposal verified; older monitor-pack recovery next.
+PNT: bounded monitor-byte recovery qualified; full named-cohort copy next.
 
 ## Latest Completed Slice
 
-TYPE-REFERENCE-BOOK.1.2.23.4.45.0 — Removed1410 closed/unbound compiler-cache inodes:6585719947 logical/6588628992 allocated metadata bytes;25720 other entries retained. Rust6 passes with both old caches unavailable. Eight outside-link losses independently qualified; selected inodes original-exact, retained post-Rust stat identities exact. Twelve private/ten transition/five recovery controls pass; roots restored/no quarantine. Recreated cache retained; no physical/APFS net-space or full native claim.
+TYPE-REFERENCE-BOOK.1.2.23.4.45.1.0 — Two dated monitor packs independently restore175920419 original bytes; qualified2841 ranges/121 recipes/47583349 payload bytes, excluding supporting evidence and existing Git dictionaries. Eight semantic controls, actual-original ordering RED and native private-cap ordering pass. Original conservative epoch/refusal retained; originals untouched. Full cohort45.1.1 and canonical disposal45.2 remain open.
 
 ## Next Action
 
-Activate TYPE-REFERENCE-BOOK.1.2.23.4.45.1: preserve original monitor bytes until exact independent recovery is proven. Then45.2 reconciliation/conditional root paths2. Larger proof/source views remain lifecycle24/native4.2 owned.
+Activate TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1: freeze the older-monitor cohort and construct an independently exact recoverable copy. Preserve originals until canonical45.2 admission. Then resume conditional root paths2; capacity44/lifecycle24/native4.2 remain open.
 
 ## Recent Completions
 
+- TYPE-REFERENCE-BOOK.1.2.23.4.45.1.0 — two-pack byte-exact inverse; eight corruptions/order RED/native private-cap ordering; originals intact.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.0 —1410 selected/25720 retained; Rust6/12 private/10 transition/5 recovery controls, restored roots/no quarantine.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.1 — static source anchors; nine specimens/source RED/13 controls; no binding admission.
 - TYPE-REFERENCE-BOOK.1.2.23.4.43 — ten sources/52 IDs/37 pointers/9383 bytes/62 queries/80 controls; Conformance unchanged, further capacity44 owned.
@@ -29,7 +30,6 @@ Activate TYPE-REFERENCE-BOOK.1.2.23.4.45.1: preserve original monitor bytes unti
 - TYPE-REFERENCE-BOOK.1.2.23.4.38 — exact MDBOOK epoch renews6521 text bytes; alias guard39 owned; original source next.
 - TYPE-REFERENCE-BOOK.1.2.23.4.30.2.1 — canonical checkpoint3e04f083 published; fresh refs match, admission open.
 - TYPE-REFERENCE-BOOK.1.2.23.4.30.2.0 — canonical preparation and scoped budget note; actual push/outcome remains separate.
-- TYPE-REFERENCE-BOOK.1.2.23.4.37 — retention1322/eight scopes/six controls/source RED/zero removals; director approximate-budget checkpoint clarification recorded.
 
 ## History
 

@@ -1,0 +1,73 @@
+{
+  "controls": [
+    {
+      "control": "negative copy",
+      "refusal": "copy bounds"
+    },
+    {
+      "control": "outside copy",
+      "refusal": "copy bounds"
+    },
+    {
+      "control": "Boolean copy length",
+      "refusal": "copy types"
+    },
+    {
+      "control": "operation omission",
+      "refusal": "raw inverse identity"
+    },
+    {
+      "control": "in-bounds wrong copy",
+      "refusal": "raw inverse identity"
+    },
+    {
+      "control": "dictionary identity",
+      "refusal": "dictionary identity"
+    },
+    {
+      "control": "coherent trailing recipe bytes",
+      "refusal": "bounded recipe stream"
+    },
+    {
+      "control": "encoded payload corruption",
+      "refusal": "encoded identity"
+    }
+  ],
+  "resource_ordering": {
+    "dictionary_oid": "220f7ba681377ef9dce3fff46d331fd929b4b100",
+    "limits": "Existing README blob under an eight-byte private cap; not a measured 64MiB oversized-body test.",
+    "original": "RED: body fetched before cap",
+    "original_native_calls": [
+      {
+        "argv": [
+          "git",
+          "cat-file",
+          "blob",
+          "220f7ba681377ef9dce3fff46d331fd929b4b100"
+        ],
+        "exit": 0,
+        "stderr": "",
+        "stdout_bytes": 5197,
+        "stdout_sha256": "18c68a56b914d4379fff3d182cbae8b9911fa91b0d55da93a8fdd92971424154",
+        "supplied": ""
+      }
+    ],
+    "private_cap_bytes": 8,
+    "qualified": "GREEN: metadata refusal before body",
+    "qualified_native_calls": [
+      {
+        "argv": [
+          "git",
+          "cat-file",
+          "--batch-check=%(objecttype) %(objectsize)"
+        ],
+        "exit": 0,
+        "stderr": "",
+        "stdout_bytes": 10,
+        "stdout_sha256": "c1a5334f590530348975043d4a603878aa0933b030253df49bbfbb1b238c3709",
+        "supplied": "220f7ba681377ef9dce3fff46d331fd929b4b100\n"
+      }
+    ]
+  },
+  "result": "PASS"
+}

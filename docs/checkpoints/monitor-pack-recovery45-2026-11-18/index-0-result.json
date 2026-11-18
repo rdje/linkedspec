@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "git",
+    "index-pack",
+    "--threads=1",
+    "--index-version=2",
+    "-o",
+    ".linkedspec-data/verification/monitor-pack-prototype45/pack-0.idx",
+    ".linkedspec-data/push-monitor/20261118T020843.865866Z/outgoing-estimate.pack"
+  ],
+  "cwd": ".",
+  "ended_utc": "2026-11-18T08:22:09.627737+00:00",
+  "exit": 0,
+  "started_utc": "2026-11-18T08:22:09.147689+00:00"
+}

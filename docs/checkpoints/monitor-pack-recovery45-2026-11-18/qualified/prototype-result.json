@@ -1,0 +1,20 @@
+{
+  "limits": "Two named opaque-byte cases only. No whole-cohort/future savings, native pack validity, physical/source-origin custody or disposal admission.",
+  "original_comparison": true,
+  "payload_bytes": 47583349,
+  "recipe_ranges": 121,
+  "result": "PASS",
+  "sources": [
+    {
+      "bytes": 64561756,
+      "path": ".linkedspec-data/push-monitor/20261118T020843.865866Z/outgoing-estimate.pack",
+      "sha256": "af49f06c5a89e9f7649499eeb828bdcbcecceda95f520d98f847d03aa3acbf4d"
+    },
+    {
+      "bytes": 111358663,
+      "path": ".linkedspec-data/push-monitor/20261118T065634.561792Z/outgoing-estimate.pack",
+      "sha256": "c173117a2a785e74a247a2145e79f5d5133b590a1df54c23f9fa01128a576631"
+    }
+  ],
+  "unique_ranges": 2841
+}

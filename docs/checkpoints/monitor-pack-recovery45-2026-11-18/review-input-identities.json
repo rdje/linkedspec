@@ -1,0 +1,3217 @@
+{
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/PLAN.md": {
+    "bytes": 1891,
+    "mode": 420,
+    "sha256": "3501bef2955460bf0d27f757e5ccf7fe2c0bdd9e1116b29779e0314a6b46a1b7"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/before-identities.json": {
+    "bytes": 1782,
+    "mode": 420,
+    "sha256": "df02df1be4f3d1d95f0744f669b511b275a1dedd0c0118047f8edb3416e11d21"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/before.tar.gz": {
+    "bytes": 14069,
+    "mode": 420,
+    "sha256": "0ec97958dda52b46717a12edfed4be6b8856b2267f7ceab8eed97f177b79cad5"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/codec.py": {
+    "bytes": 1754,
+    "mode": 420,
+    "sha256": "1220ff3cdf47a76ceaad6a32c0be04722e98e58acada43d9c1bb53a7d939394a"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/codec_qualified.py": {
+    "bytes": 2437,
+    "mode": 420,
+    "sha256": "a0f3edb74f02319e27d731ae5905c71ed975650a598dd8a02bc835ed1bbe0a13"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/control-input-identities.json": {
+    "bytes": 1196,
+    "mode": 420,
+    "sha256": "6b28b65b6949bd81756b7ec4ab1225c85d57d19e9fbc8b7b50018532c079053e"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/control-inputs.tar.gz": {
+    "bytes": 666572,
+    "mode": 420,
+    "sha256": "f1fa85339c2cf7ad967639a4885d8b4ec367052ae08a519368ab2372c56d7700"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/controls-result.json": {
+    "bytes": 1884,
+    "mode": 420,
+    "sha256": "ae0b4b2ec8d053ed3e1940a897fcc5ad86b720f7e2d724d29b9d6b76e8dd960c"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/controls.py": {
+    "bytes": 5804,
+    "mode": 420,
+    "sha256": "103711360e20c6cbf5f483161bc7f7c802c930d999df33c00b256abbc8a65a2e"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/diagnose.py": {
+    "bytes": 4206,
+    "mode": 420,
+    "sha256": "d62bdb8eb995ab61d821cd45673c1a1b7b088d9beb903541ca8a33940526cb56"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/diagnostic-input-identities.json": {
+    "bytes": 1386,
+    "mode": 420,
+    "sha256": "b06c1d311cf74e1c151263f64d8252d8a1ce30c4841d35325ca0998ea9d778bc"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/diagnostic-inputs.tar.gz": {
+    "bytes": 473992,
+    "mode": 420,
+    "sha256": "91d4c77c3445aebe881ac976c044916a4df3094da2ceab749500a261b82ecfe7"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/diagnostic-result.json": {
+    "bytes": 24947,
+    "mode": 420,
+    "sha256": "c556410886b2fb2234c83bb0d55875e8833a43185d2429396d3651d8f6462cff"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/diagnostic_codec.py": {
+    "bytes": 1938,
+    "mode": 420,
+    "sha256": "97ac20e4bd23ff913ffe1e527f63d613fb3dabb8b3a02af2b48e5c4f15d702a6"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-08a3ee30c636fcbb515dd6502261b8927dce6168-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "9fb57490c358b5786f125003fc56356ecd686e4dcd226fa77f715f8c7b0369bf"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-08a3ee30c636fcbb515dd6502261b8927dce6168-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "8f059fcff0e4fb48c9b487f93e762bbf4ea61e7b9e30f2d7044ec824f943f6c9"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-08a3ee30c636fcbb515dd6502261b8927dce6168-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-08a3ee30c636fcbb515dd6502261b8927dce6168-stdout.gz": {
+    "bytes": 1151183,
+    "mode": 420,
+    "sha256": "110b8464f18ed73cbbb3e3eb1f72e4d93f7b33f54466cec217b647495eac278d"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-0a8ffd6d8d9855c6937bc6d455e1391473c22003-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "6e1c4fef7ab06f0511d8d581f480f9d2636f74d37861f0f087f3afb67de6cbf5"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-0a8ffd6d8d9855c6937bc6d455e1391473c22003-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "2931129facdf41b1b605cc5aa2f0f4659ed0764cd835cad9a6726c3893b17fb5"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-0a8ffd6d8d9855c6937bc6d455e1391473c22003-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-0a8ffd6d8d9855c6937bc6d455e1391473c22003-stdout.gz": {
+    "bytes": 409026,
+    "mode": 420,
+    "sha256": "873c288606c291e7c24d99e3cbd0fc2adf282a1e83cdb191143f67bad602cd2f"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-0c0792d505b7d4eb2c4d39d6bfce6f977549db2e-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "91960c90059a9c8edb49d6b13d0b428031e5f9b1aabe6ae4dc0dfd9bfe8968f5"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-0c0792d505b7d4eb2c4d39d6bfce6f977549db2e-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "b14331a19d3b0050b7b0f391fa4b6a5ab56978b0e1c80725d96c292f95b46824"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-0c0792d505b7d4eb2c4d39d6bfce6f977549db2e-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-0c0792d505b7d4eb2c4d39d6bfce6f977549db2e-stdout.gz": {
+    "bytes": 774274,
+    "mode": 420,
+    "sha256": "6cf6b49c3276601e68176d2d860b28c453f0dd82b992de12da83e89e5c6db52c"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-10bceb56ce3111169a0145993fa701a18b361606-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "ec8781715bdeae6f4552b6c04a1f8c3c95545b6aa041d51d3768f29e8f19626d"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-10bceb56ce3111169a0145993fa701a18b361606-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "0e3f9c0d78f459e6354bef860bb01a61feb8cbff6c45578e8774069ddb292b35"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-10bceb56ce3111169a0145993fa701a18b361606-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-10bceb56ce3111169a0145993fa701a18b361606-stdout.gz": {
+    "bytes": 2625701,
+    "mode": 420,
+    "sha256": "9b4e45444a4860cd64345ebeb138e881897668a5594914f16e320af576fc8c43"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-1152fc09106a82024d29aadd4e8a5450dce4c0f3-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "1513eb629aea7ea615502ec4a3cfcab2bfa9d5e6a2ca9841447dc26df2191f34"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-1152fc09106a82024d29aadd4e8a5450dce4c0f3-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "51bca6e34b71ce9986ca9147feeab9095bd3ac078d348a87a2f0c8cc6a30c637"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-1152fc09106a82024d29aadd4e8a5450dce4c0f3-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-1152fc09106a82024d29aadd4e8a5450dce4c0f3-stdout.gz": {
+    "bytes": 1402057,
+    "mode": 420,
+    "sha256": "f7fbf423a754767cb8b0fff1fd61c99f05f98e7468e12aefac3c9b4eee995e93"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-1398b88853ad123e646a271f59a323f7a4c42249-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "3818fffd366330b59ed07d27ca35b159a36e049a3996eea03ef69a526ef5e7db"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-1398b88853ad123e646a271f59a323f7a4c42249-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "4cffe912a9978456241911e0871cf5d63f5f2be7fd95dc3f8a8e50b82c5c6154"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-1398b88853ad123e646a271f59a323f7a4c42249-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-1398b88853ad123e646a271f59a323f7a4c42249-stdout.gz": {
+    "bytes": 773425,
+    "mode": 420,
+    "sha256": "016e7195dae2c4b8c8ba3f593b5bb9fd5e9e349ebcac10de4b8f5b369f3e7cd5"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-177b2ca5a1c886fa5461aecb51bb9f994ece0152-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "9ca742087ff3815f4510b1d7542abee5fef94875e3ac185b6e803bbd0d43baa1"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-177b2ca5a1c886fa5461aecb51bb9f994ece0152-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "5e28791386e922fd08720e8f71ac18bf2bf11412684423ea996858e78a7d1cd7"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-177b2ca5a1c886fa5461aecb51bb9f994ece0152-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-177b2ca5a1c886fa5461aecb51bb9f994ece0152-stdout.gz": {
+    "bytes": 1185734,
+    "mode": 420,
+    "sha256": "c9cdfdb0c3d1ba3ea2795dfe8038eccb4f698999de524e3c6af755f81de0d1ac"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-1a53b27dcad528b14e09c7dd26c92612cb088a3d-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "d2ec7e95000d2273f0dd4969a49156bed5d9ef8b5d3b493948abdd8fcd43893b"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-1a53b27dcad528b14e09c7dd26c92612cb088a3d-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "0db0a4a8e393f6314f825b96431bca78b186209286b6363ec42f71add590bd93"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-1a53b27dcad528b14e09c7dd26c92612cb088a3d-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-1a53b27dcad528b14e09c7dd26c92612cb088a3d-stdout.gz": {
+    "bytes": 21361298,
+    "mode": 420,
+    "sha256": "4228e245f4481427ed6f90b66284e17c06f4119049a9080c48936d7abc7c012b"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-1cd790ae244cf8526ab8309c55fa71e58e4c9e26-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "149d8b3beba7cce5d2b57e8d3db6876fd3416c307b188b5eab12840a034230dd"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-1cd790ae244cf8526ab8309c55fa71e58e4c9e26-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "9d87de0bbc97249ee385f4e3f978199bd840d8de2d66353037d80b1136df5d89"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-1cd790ae244cf8526ab8309c55fa71e58e4c9e26-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-1cd790ae244cf8526ab8309c55fa71e58e4c9e26-stdout.gz": {
+    "bytes": 774646,
+    "mode": 420,
+    "sha256": "2d8e80f2329f71e0e289f5ebb4a1496eace2939d1f5cce4eebb976c40e17958e"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-21c2ad6787b3a9c980081a01e900cd1f4d5a554c-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "9f23a449e2e788054d2063d7fc7987de487683bcc9cb5a51118eb90b65770fd1"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-21c2ad6787b3a9c980081a01e900cd1f4d5a554c-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "071948f68eb596d4536a3a58e1ec72e7d10c92b15b52c062113117eb0da64a63"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-21c2ad6787b3a9c980081a01e900cd1f4d5a554c-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-21c2ad6787b3a9c980081a01e900cd1f4d5a554c-stdout.gz": {
+    "bytes": 1149089,
+    "mode": 420,
+    "sha256": "c4bd4d60e8b94d909c9cff3dbca3632fa5ece0cc013f944f8883ed6c14a8ad16"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-2337c86368031d6f7b4c433b7119b4fbfe46a62f-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "0ced7a6fdf24f1e9db4360ba57d07e60f521eeff5ad47732d6b528f2df8e3db2"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-2337c86368031d6f7b4c433b7119b4fbfe46a62f-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "7de8c40fa3241a9f655ceb4251428552e9164f69da154443ceba905e57ce5d07"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-2337c86368031d6f7b4c433b7119b4fbfe46a62f-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-2337c86368031d6f7b4c433b7119b4fbfe46a62f-stdout.gz": {
+    "bytes": 311314,
+    "mode": 420,
+    "sha256": "096585aa703d79f94d2ae072230d0b2f7f1b744615cc0441ac8e238122f3fad4"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-27b3f444906c2207d998dd05add91469a178cec1-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "08be229fc9f09ee0b3b95ba70e236867ceb948e3bb5422c7bcfbfb8c09648997"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-27b3f444906c2207d998dd05add91469a178cec1-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "f423deeda080f870b82b6f4c0f60e3e8c3a6957ab1cbe67422b7d889e46208d2"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-27b3f444906c2207d998dd05add91469a178cec1-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-27b3f444906c2207d998dd05add91469a178cec1-stdout.gz": {
+    "bytes": 1402817,
+    "mode": 420,
+    "sha256": "dcd42765dafecea0cb61d1f54456bda4476cfb4c5fdbe8446be38428a9800a46"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-28423f697e0045fd4ccb63b566b2f34592bd9d28-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "a9ce5f6143ba7a0f9596fedb91e7ede273dfd354bc44d7576f3b223cd8ac2f11"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-28423f697e0045fd4ccb63b566b2f34592bd9d28-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "687c071640c2627927a20d1768518791b92ac7fa708a9f4a81ca2013aca316e0"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-28423f697e0045fd4ccb63b566b2f34592bd9d28-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-28423f697e0045fd4ccb63b566b2f34592bd9d28-stdout.gz": {
+    "bytes": 1151751,
+    "mode": 420,
+    "sha256": "0eca553ca4721974aa56439978d8a34921e594fa46a68222b8ae5cb0a66e358c"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-2851c2bf665f8f1d5832b5ccc3c261b734c5b15e-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "f702abbc83069b3b4346e28384d7cbf657d6cf443fcbf04a124571f7788f000d"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-2851c2bf665f8f1d5832b5ccc3c261b734c5b15e-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "5b25f4ff06a43813eb869cabdc9ea4b02692f6d864d1eb687d1d660bbf793e6b"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-2851c2bf665f8f1d5832b5ccc3c261b734c5b15e-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-2851c2bf665f8f1d5832b5ccc3c261b734c5b15e-stdout.gz": {
+    "bytes": 2165809,
+    "mode": 420,
+    "sha256": "1e31ff49e918093fcc3f449d62dde43c4acccd5a23e94222797ed7dc780ba873"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-2d58c973fe170ec656e272eebdef1c90f167da29-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "f3ddc5cede710f9790f6089a1ca04d96e1a835829b7d50f67041e38df7b3c758"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-2d58c973fe170ec656e272eebdef1c90f167da29-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "3c7184f389d9dd566d36a6f8ec22a78861f2f36d5cfa2e59aeac488b63e4435e"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-2d58c973fe170ec656e272eebdef1c90f167da29-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-2d58c973fe170ec656e272eebdef1c90f167da29-stdout.gz": {
+    "bytes": 532779,
+    "mode": 420,
+    "sha256": "e5caf2f19aa051c17959b8fade8388e2268abae4e0671b27636971f319cc93a4"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-34ef89752d2689d7a650ee1719f482fb88cbebe0-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "181a79fc09d85163936bcd916cb2b4048fbbd62024fb4d1a37d7d5e2d35ca798"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-34ef89752d2689d7a650ee1719f482fb88cbebe0-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "53f71da0398987c52cb3067654eb621ed87ab28339a1f2bf00952846aa318edf"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-34ef89752d2689d7a650ee1719f482fb88cbebe0-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-34ef89752d2689d7a650ee1719f482fb88cbebe0-stdout.gz": {
+    "bytes": 771662,
+    "mode": 420,
+    "sha256": "8fbfd59196863daf56d19b2134dc98331be19e8f328672a094bcc0da2db9b9b8"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-36f8f9fcf1895b39f200464913e9a8ce7b92c31e-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "88cb4d3c76843af1fb967dec1777d9ecd014bb2da0f4eb9ef36ed27980cd0fb5"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-36f8f9fcf1895b39f200464913e9a8ce7b92c31e-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "85d874f40b087fc770f69d40ceb4decfbe83735cbbaca6744a1c5fe9bd12145e"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-36f8f9fcf1895b39f200464913e9a8ce7b92c31e-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-36f8f9fcf1895b39f200464913e9a8ce7b92c31e-stdout.gz": {
+    "bytes": 1151184,
+    "mode": 420,
+    "sha256": "15600325966a38dba951383c4f3d825f9d4b8fa0caf7fd934c15e96235d26fbd"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-38df14282c8a34191a036b95f23543b19e7dc5cc-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "682328c4f912d71469cd0dfeda01c231122af66bba664e96020713fe7eeec01a"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-38df14282c8a34191a036b95f23543b19e7dc5cc-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "fe40ff3c47fe92337261ad4e60e97099a0d0b856b6b434f2a493b141ff1f33e9"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-38df14282c8a34191a036b95f23543b19e7dc5cc-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-38df14282c8a34191a036b95f23543b19e7dc5cc-stdout.gz": {
+    "bytes": 1150344,
+    "mode": 420,
+    "sha256": "113e6bd143c787ec90cc7ce606e92732e27de952662b015ae38260189f36d6f1"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-3a26e3e27bb03d59acf176dcebdea090d041fb43-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "67c15c2af9e51cba764a67081215e56837d26c265dd26c8ef9a11ffbdc222e0f"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-3a26e3e27bb03d59acf176dcebdea090d041fb43-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "bc7019d795cd863cb962528cbee9eae1c17ae7871175492e3192c21c3004c8ba"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-3a26e3e27bb03d59acf176dcebdea090d041fb43-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-3a26e3e27bb03d59acf176dcebdea090d041fb43-stdout.gz": {
+    "bytes": 407449,
+    "mode": 420,
+    "sha256": "1e61b81378eb4b3b3048df0595832f6290fa4e1f4853681302281f8845196f02"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-3a47bf629440b62047b2c93ec23758f80dba251e-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "fc564d7fc60d481738db0d89bffc14873d121e377a8323522a93b67afae1eda6"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-3a47bf629440b62047b2c93ec23758f80dba251e-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "c80654128a5d594b266dac36fb50058444b2c3e2c17a24c22417620b04b78a25"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-3a47bf629440b62047b2c93ec23758f80dba251e-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-3a47bf629440b62047b2c93ec23758f80dba251e-stdout.gz": {
+    "bytes": 412625,
+    "mode": 420,
+    "sha256": "50c4e6e404a84c1a82f1439ec7405067f05a2641169da6553f70420952df6c1b"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-3bb7b688d838ed40a1288609efa2e1c543b7436f-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "851a6f61400037c7e9d89afbe096b559defd8a35d3c3d6dcec799bb73d2ff332"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-3bb7b688d838ed40a1288609efa2e1c543b7436f-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "902d32d3cf843c293515ebf59b00823283bc305493e9ae203d53749806241cde"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-3bb7b688d838ed40a1288609efa2e1c543b7436f-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-3bb7b688d838ed40a1288609efa2e1c543b7436f-stdout.gz": {
+    "bytes": 869176,
+    "mode": 420,
+    "sha256": "f8de07d72788fedd1626d41dfb04e271e6724a3a188275504de92d85c7330eca"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-3cb9cb07fc15adff7da432edd88f3fdef3e2f854-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "baf0d56034addfda9d542fa41064acbc71c9efb922848f1d53152b14165e8982"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-3cb9cb07fc15adff7da432edd88f3fdef3e2f854-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "9034fc7ebc6a7aab2e3b65ed8770c4a253143ea9cae9733d19921359243e7538"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-3cb9cb07fc15adff7da432edd88f3fdef3e2f854-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-3cb9cb07fc15adff7da432edd88f3fdef3e2f854-stdout.gz": {
+    "bytes": 1249507,
+    "mode": 420,
+    "sha256": "60138331770d83f5393364de15c89bd98089b92150634ae575963047fa606bf6"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-3cdb908d56e5dee8d4c5b0b735686c3007c4db95-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "fdec8666ca1e5847650ed22ac084c4d0062f8be9cc0f0fc5a591adb0e0c5f1a7"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-3cdb908d56e5dee8d4c5b0b735686c3007c4db95-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "73e10d5169ab199c2adeb183e70e883931faee2f5328accea5bf7973a7f02134"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-3cdb908d56e5dee8d4c5b0b735686c3007c4db95-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-3cdb908d56e5dee8d4c5b0b735686c3007c4db95-stdout.gz": {
+    "bytes": 415364,
+    "mode": 420,
+    "sha256": "fc039ecfd0816261e64ebf9abd190342cf834ac535440ccc30132c245cd7ce1e"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-3efe470d00e3bc83085707797e55c0919ee17c05-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "1844016886a6ef6ff7bcc26b25e6528a9936fd96dc2abb05632a2371281fdc7f"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-3efe470d00e3bc83085707797e55c0919ee17c05-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "6d49e7e7809d282bec56422cd9effb8560817e464b83fc91f421c04829b5bb95"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-3efe470d00e3bc83085707797e55c0919ee17c05-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-3efe470d00e3bc83085707797e55c0919ee17c05-stdout.gz": {
+    "bytes": 2150186,
+    "mode": 420,
+    "sha256": "a56d4f14a50b5478c4a51f87c30481fb3d54f5a4574fe52562276891ed079887"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-3f434ee5036034470ef6bff1337e2385058ecfac-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "3bf58fe75a3a9167ac5056d422b68cdbbff240ba19e81c80962b6e22c151966e"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-3f434ee5036034470ef6bff1337e2385058ecfac-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "e174b79a4420c48b6b90966e15beacf676c595aae43223a23d79fc0db872ca30"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-3f434ee5036034470ef6bff1337e2385058ecfac-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-3f434ee5036034470ef6bff1337e2385058ecfac-stdout.gz": {
+    "bytes": 1149090,
+    "mode": 420,
+    "sha256": "7c7c53920efa1d684f8485adeae978ba6d5d4234ffbb52754eb47c225300c435"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-4606e325f28e3231e907da284b9a377bfbeb9a9e-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "1e90f2be3f0cd1b1da8f093dbea705af3612276da3c7301544ea31dc051dab83"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-4606e325f28e3231e907da284b9a377bfbeb9a9e-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "7feb2c77b44d65e5ec98f962cfab36a700778afe238ccb4935c784aa3ec70718"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-4606e325f28e3231e907da284b9a377bfbeb9a9e-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-4606e325f28e3231e907da284b9a377bfbeb9a9e-stdout.gz": {
+    "bytes": 377418,
+    "mode": 420,
+    "sha256": "1f37bceba0e425b498e4d64c01047c370e911ed1f7e304742cc5a8ea01be60e4"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-463f3f8be8d4db5d1c33d50c00c2c8d0e54dfdef-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "1d44ebb6d84ab88bff0e5afeea769e20b4e678c1397f94a11d53a0b66518d3bc"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-463f3f8be8d4db5d1c33d50c00c2c8d0e54dfdef-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "b4f4fe7e558687d003807aca2ec48e9be04e9b85e9644b8d8b47708f33384f63"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-463f3f8be8d4db5d1c33d50c00c2c8d0e54dfdef-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-463f3f8be8d4db5d1c33d50c00c2c8d0e54dfdef-stdout.gz": {
+    "bytes": 1411420,
+    "mode": 420,
+    "sha256": "9212e94f2f9a3ade0c2eb7c33f7cdbc918bf2dad5eaf8bf35166741ccb3f8cbd"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-4795cfce2d918f9b362483696d368433beddd0b9-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "f0684be23c5437a44ed1cad8aeba5b6a7b79e9bb5419e2abe7bff27e41367e49"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-4795cfce2d918f9b362483696d368433beddd0b9-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "1e09a19666c9cec1a495df3e50cb62a8040e4c1261ebf8f427b0eabb80be0773"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-4795cfce2d918f9b362483696d368433beddd0b9-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-4795cfce2d918f9b362483696d368433beddd0b9-stdout.gz": {
+    "bytes": 1148411,
+    "mode": 420,
+    "sha256": "d91627ec360ff3990f7a6fea8b2d414f1711ae5d7be69f9e8fbbe13b17395550"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-51f1cc1ce13fabbee972c372b770c950a9c1dd6c-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "07cb28f080130e3dc2c288c24ce4c44afa15caffc4ab1528129fb5da15d04add"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-51f1cc1ce13fabbee972c372b770c950a9c1dd6c-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "65c01be3edb515529848e42e68c0144e434e5cffbff28889ae8c87728e064588"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-51f1cc1ce13fabbee972c372b770c950a9c1dd6c-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-51f1cc1ce13fabbee972c372b770c950a9c1dd6c-stdout.gz": {
+    "bytes": 773840,
+    "mode": 420,
+    "sha256": "cbd98fe036b680bb456865d2a8c5be8709fbb7c3e423fb987ba719426d22f62b"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-559e72ca7e360e5df5f8995e46ccf2791b951310-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "2cd46282a4ea8d0392884da23915a7d5782e20d75d2dfdcac99e14984ee67db9"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-559e72ca7e360e5df5f8995e46ccf2791b951310-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "4d971bec60093504349160ad3ad914e80ed2069bcf1c35e6c8fd10b092e1e5bc"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-559e72ca7e360e5df5f8995e46ccf2791b951310-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-559e72ca7e360e5df5f8995e46ccf2791b951310-stdout.gz": {
+    "bytes": 772703,
+    "mode": 420,
+    "sha256": "6e0a30111a5c207923d78eb917aaf9e540f536688ebc312802af05457cd37c59"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-59eb393d5ca2fcb458104198ff44c6f9907679a8-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "54f431b53ec1f956085645183a2986033ed92c86ec657a7cd6752aa9dabf592b"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-59eb393d5ca2fcb458104198ff44c6f9907679a8-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "3a1654307301784246622aef33f1926c582e42455b11aa69905ce9e2a5d2f0a2"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-59eb393d5ca2fcb458104198ff44c6f9907679a8-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-59eb393d5ca2fcb458104198ff44c6f9907679a8-stdout.gz": {
+    "bytes": 1149979,
+    "mode": 420,
+    "sha256": "59c3bb5fc6dbc6c35017c9231c994a7334ef31ba195c246df5b4fbf67ded55df"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-5ce812765849299f0cd79e0a2a05c2e37829b9f1-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "0409dc403bccbf11face48f0798ebe2943d3a0fa6eadee2582751e3cffb0d071"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-5ce812765849299f0cd79e0a2a05c2e37829b9f1-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "06de45d5d1a4d54ac1a4b3142c501f30fe4e6155c061840519a5704a5190f511"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-5ce812765849299f0cd79e0a2a05c2e37829b9f1-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-5ce812765849299f0cd79e0a2a05c2e37829b9f1-stdout.gz": {
+    "bytes": 1149977,
+    "mode": 420,
+    "sha256": "ef116f8feba97a6967a6168428bc5dcc04a06a2984f598b5402585606a2683ad"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-5ef9d8b602850134bc71bd8d7765d0517185e710-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "0000f4829526be95dffe3ee66a767e70d15c72689f8bcb8d343f1dd61e1c75a8"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-5ef9d8b602850134bc71bd8d7765d0517185e710-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "95b73d971ed19e5b77db4e402dde08ed186150e2f480e735cedc9742aa2db680"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-5ef9d8b602850134bc71bd8d7765d0517185e710-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-5ef9d8b602850134bc71bd8d7765d0517185e710-stdout.gz": {
+    "bytes": 425100,
+    "mode": 420,
+    "sha256": "5753559377a1f3572c3155fd8835aba52474b22445bb2565b494faaa969b4d51"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-63f99ddf565914eea6e1dca86376e386688f87c5-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "9593949881cf89fe1889b2801315f627e3f2d90e39ecf8111f43f684c7819993"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-63f99ddf565914eea6e1dca86376e386688f87c5-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "5cd36d61706f7a9fcebe218648d01b68875327e8f24e71337f2d505ae61e9534"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-63f99ddf565914eea6e1dca86376e386688f87c5-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-63f99ddf565914eea6e1dca86376e386688f87c5-stdout.gz": {
+    "bytes": 760241,
+    "mode": 420,
+    "sha256": "660b5a004b08c0a402d1755251d21695b2948d3f220701e0e06f790cfbf6db9d"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-66b7988c3808eca3a12ba6f3d81d554ffc6fd837-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "7967039036679e701a20c8b0c180e671e6258c6446b9b303590ac8cc16939fba"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-66b7988c3808eca3a12ba6f3d81d554ffc6fd837-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "2202e4efcbb469d23c8f781652318c143b4056035c99d329bfdf0d69ef0e7ceb"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-66b7988c3808eca3a12ba6f3d81d554ffc6fd837-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-66b7988c3808eca3a12ba6f3d81d554ffc6fd837-stdout.gz": {
+    "bytes": 597358,
+    "mode": 420,
+    "sha256": "4ed0ca034a6a6445c6d5450b94cbf8021133b8c8d6ba6d25a831d9fa6037a474"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-678e4fbb24cd1eaab8a67857063a65b73d3cf554-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "76459a44a93c609e95e63ff47d4a6ae1b95f6f6145fa822d451a1b65af93cb58"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-678e4fbb24cd1eaab8a67857063a65b73d3cf554-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "a05aecfecf2dcff01a1334f89d6ce086cedfd6ded65e3930216dffe9b0ce065d"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-678e4fbb24cd1eaab8a67857063a65b73d3cf554-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-678e4fbb24cd1eaab8a67857063a65b73d3cf554-stdout.gz": {
+    "bytes": 2648681,
+    "mode": 420,
+    "sha256": "8aaad8b49d5903766908612cb55d46ad0cefa7edd1c9d275d840f1907c0e42ab"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-6a6dceda8918b8ca8dccce0d01ef53866fba3729-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "b050bc6cc47ab448ffce149269418adc1c72b0ec8aeb44b29548683b5ab43a7b"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-6a6dceda8918b8ca8dccce0d01ef53866fba3729-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "3d689c5e1a43620c2e80f36a5d1a9f582d6f6f4433297c1df5dca099d13a9f97"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-6a6dceda8918b8ca8dccce0d01ef53866fba3729-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-6a6dceda8918b8ca8dccce0d01ef53866fba3729-stdout.gz": {
+    "bytes": 773424,
+    "mode": 420,
+    "sha256": "6ed156f40a76617d37382b223035d971e011b49e74aa259aaed12791567b0f7c"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-6a7f92a4b852df600120b0b93b75b2b5ae4cf3fe-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "a5b84f7b22cee2899328e3e3d829c0e465dfd9c07ad3a220a45f32485d845188"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-6a7f92a4b852df600120b0b93b75b2b5ae4cf3fe-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "b34ea5abbff5e64dc66caa94a52eb1ae36e76bae1449c01bd4c7821a5eed7ba0"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-6a7f92a4b852df600120b0b93b75b2b5ae4cf3fe-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-6a7f92a4b852df600120b0b93b75b2b5ae4cf3fe-stdout.gz": {
+    "bytes": 2626803,
+    "mode": 420,
+    "sha256": "aef2761f94cf973861afe1fec00b9739796ed34b8fab3953acddbbebcbb5ab17"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-6ab6bc23691ada6cd223b650186a57b8de27c5fd-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "8198ffa3d785ac7ff86948a8363ba0aecae56a9f8b883a261e87d04bef3600de"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-6ab6bc23691ada6cd223b650186a57b8de27c5fd-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "ce9a0952ebe7bf267b1360e75cd759dba95377f89c7d4798a009df834a14c4b2"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-6ab6bc23691ada6cd223b650186a57b8de27c5fd-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-6ab6bc23691ada6cd223b650186a57b8de27c5fd-stdout.gz": {
+    "bytes": 591247,
+    "mode": 420,
+    "sha256": "58f7571cb6a640605d3cc9d14863458c6fd2fd4aaa638ccf2692d378790eef59"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-7663285d62b8b9a3aa509030241655c4ec266fda-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "9a1550ff694d86b2bc564b5ed3bbff4d1b7554a7beb6471dfc785d7c4bfc0007"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-7663285d62b8b9a3aa509030241655c4ec266fda-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "ee292de84e2755a2de99792d2bb1c9f1b40936e6f450e10c3e0b808311b8efae"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-7663285d62b8b9a3aa509030241655c4ec266fda-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-7663285d62b8b9a3aa509030241655c4ec266fda-stdout.gz": {
+    "bytes": 772702,
+    "mode": 420,
+    "sha256": "eca9843fa71f7c05ca49a54b33118f8911ab57d61575c1c3431975dc829c3f81"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-769481eba944ff47ff067a20972c8da07a7dde98-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "222f3955cf75413958eff8efb4856702d65d56b689488ddc9ca0a940f37734e2"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-769481eba944ff47ff067a20972c8da07a7dde98-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "d31a40c00a8823d97118e6d2105de9fbd2e9318f016e5d35d1fba34837f490d9"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-769481eba944ff47ff067a20972c8da07a7dde98-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-769481eba944ff47ff067a20972c8da07a7dde98-stdout.gz": {
+    "bytes": 772419,
+    "mode": 420,
+    "sha256": "dee348833e1c9564800a0a3f008790f73e50c4d17557708c8ad82aa46bd627c5"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-82c4e5af734963150966cca116cb43b68ef335a9-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "4bfb29b412648822aa4bf65578068a810dbbf03de76f58a7b0f486c6207b3dba"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-82c4e5af734963150966cca116cb43b68ef335a9-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "bafe2a434a25759a52a434d72489ac51cce664cfb7566acf7e0651fbd8d274f3"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-82c4e5af734963150966cca116cb43b68ef335a9-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-82c4e5af734963150966cca116cb43b68ef335a9-stdout.gz": {
+    "bytes": 2628386,
+    "mode": 420,
+    "sha256": "062900ae12663ab732179b4bdbef9fb670a945de19be8f02512c5cd537b72a35"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-841e20ae64eb608264df3a775da3925717da6f6e-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "8c7d6e2227dbb3e0d9ba7d0bbf15ee8cd3a9886d4b5f6fd65845a1135eedd01f"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-841e20ae64eb608264df3a775da3925717da6f6e-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "390ee98b093fa9e5991902682f6634469c1a19f8b7ce6fea37882f4a3f3a3876"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-841e20ae64eb608264df3a775da3925717da6f6e-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-841e20ae64eb608264df3a775da3925717da6f6e-stdout.gz": {
+    "bytes": 773839,
+    "mode": 420,
+    "sha256": "63e5ff1560bdb68be1c8f753a0d2958f1ec158a0c95291581ad61cef3ac99cc1"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-87298de397e3c1489fc967b1118a654aeb0ac512-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "2bffd5ad0c9048d5dfce386c38d6e4ffc23d7419fd5d722500d08abbc46789ea"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-87298de397e3c1489fc967b1118a654aeb0ac512-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "aa9b76860cf3faf4889440dd82b572e22643fb0c6e9b322b13d4acae277b833b"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-87298de397e3c1489fc967b1118a654aeb0ac512-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-87298de397e3c1489fc967b1118a654aeb0ac512-stdout.gz": {
+    "bytes": 771787,
+    "mode": 420,
+    "sha256": "0e50e4f53051b002b577d8f2345a2b50f306069b118f0a22e4859ee99078fdd9"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-8a3c24a34a5605b81024bb3c62a087ae1cd62311-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "9968892c2f2ea3e6b007b774e636c6252f85a240d02a37139b15f5ec05539747"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-8a3c24a34a5605b81024bb3c62a087ae1cd62311-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "b75be6e04eb4319ba98d903f7c498a0470c6ba2c1be93ba8d1af45899b5817d3"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-8a3c24a34a5605b81024bb3c62a087ae1cd62311-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-8a3c24a34a5605b81024bb3c62a087ae1cd62311-stdout.gz": {
+    "bytes": 411484,
+    "mode": 420,
+    "sha256": "18a95fc16d1e33fc9734b4518d9c65f3517eac34f9947f936cbc9fedf156df83"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-8e1dccbce035aee47a4f8a4d626464f822d24c2a-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "1ce04dd6f65e64ebe0dac3ef86fe507133a975fc046a13a6c0126530e779906f"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-8e1dccbce035aee47a4f8a4d626464f822d24c2a-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "e5ad99220b80a8cd67a57360af4af71260ef87d2e42a082c9033813280a864e1"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-8e1dccbce035aee47a4f8a4d626464f822d24c2a-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-8e1dccbce035aee47a4f8a4d626464f822d24c2a-stdout.gz": {
+    "bytes": 772094,
+    "mode": 420,
+    "sha256": "091f00a7f5c38297e8f185ad7c33da29502038f8f2d2478d4b406f400b0dd669"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-93b31d136ade2f33891be1074930ccbbf68f6a37-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "d504ffccf9639aa10b6cd446e5a7ed6f1742e41de1827faf3d99da34941b92ec"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-93b31d136ade2f33891be1074930ccbbf68f6a37-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "d28ce29e2b90ea863f0f2405e78cf100719e904410f143d74f2e741f38c3931d"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-93b31d136ade2f33891be1074930ccbbf68f6a37-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-93b31d136ade2f33891be1074930ccbbf68f6a37-stdout.gz": {
+    "bytes": 390678,
+    "mode": 420,
+    "sha256": "7d52c79a74a8f2259ce2eb0246c0cbc3bc451eb5aef481038aff8b51a4de76fa"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-9edf8863aad5c9674c24c4b8efb2422647dc45bc-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "008618e0b8f0265003d72486537e44235bf324cb9e2410c851bc16878ded1a3a"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-9edf8863aad5c9674c24c4b8efb2422647dc45bc-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "803099da88dec43eece99937ff98a6d6a99ab991791520c885664cf9e6a84b7b"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-9edf8863aad5c9674c24c4b8efb2422647dc45bc-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-9edf8863aad5c9674c24c4b8efb2422647dc45bc-stdout.gz": {
+    "bytes": 405230,
+    "mode": 420,
+    "sha256": "1a5ba292c59c3652258547251d304fb4e07da009848fc721e0dbff900897e852"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-9f41c3bca61d58f8afb6ee6e692673e4f02f1de9-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "e08e98715cbd9b980c52142ee3743a4bcce9308e12233d0abad58b96571cb9b8"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-9f41c3bca61d58f8afb6ee6e692673e4f02f1de9-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "c9b04e956554c02dfd9559ac179a917d31e05cb2c3e42894f873d3c272c9fe54"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-9f41c3bca61d58f8afb6ee6e692673e4f02f1de9-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-9f41c3bca61d58f8afb6ee6e692673e4f02f1de9-stdout.gz": {
+    "bytes": 1498284,
+    "mode": 420,
+    "sha256": "b32b10658f426bc9c225f96e5a5d1f311cd9dd690f6309c244bf9bf2ed292e29"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-9f88826feb267b794c8bdf5664595c3af32635e8-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "8076b25786e1733f2c7912143c0194c60d03a1b611f89354e5d0549b1a17e569"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-9f88826feb267b794c8bdf5664595c3af32635e8-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "fc73ab67a107c80227aac10d2e124db51f024256f0b8148522d963ced7d21510"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-9f88826feb267b794c8bdf5664595c3af32635e8-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-9f88826feb267b794c8bdf5664595c3af32635e8-stdout.gz": {
+    "bytes": 773690,
+    "mode": 420,
+    "sha256": "1db73e192fa713aac888a959598d1bd464f261309c5792e01d76a82dac7e397f"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-aa63a56636993a308bc71f26ab387c5fd19f4e03-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "773604535378e3566c3af13494e28d64f1638b279d5cbc1888583dbc33fcd9da"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-aa63a56636993a308bc71f26ab387c5fd19f4e03-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "4aae8dae9bd473b7a070d63255afcbcd8663e6ce0073c2f4ed2fe654937146ac"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-aa63a56636993a308bc71f26ab387c5fd19f4e03-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-aa63a56636993a308bc71f26ab387c5fd19f4e03-stdout.gz": {
+    "bytes": 17202999,
+    "mode": 420,
+    "sha256": "92456a891650e0d77adaec74a8a449c2c358169c5cb6a7bf84da29531af1135f"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-ab1f9c5bf389dc8d0286c2f4dbd8ae3d205a1816-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "eab779b178993407c323d71db1fc9e2a7fa87b5a256ceb816ae22e8def23fbf5"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-ab1f9c5bf389dc8d0286c2f4dbd8ae3d205a1816-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "f73800f9e22d34fa898febad90af9e967bb277e547487d64ed8d310a6df321d6"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-ab1f9c5bf389dc8d0286c2f4dbd8ae3d205a1816-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-ab1f9c5bf389dc8d0286c2f4dbd8ae3d205a1816-stdout.gz": {
+    "bytes": 2681884,
+    "mode": 420,
+    "sha256": "5e08f0dcdedfb8250f64303c8696c2465bf259caabd66142a21df718e823834f"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-ac684b5b10e78595277abb55df9051eee363f433-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "80c22f889a9fd77e3931cda54697f1b7b3546a0cf13508019edb9601289beea6"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-ac684b5b10e78595277abb55df9051eee363f433-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "ad46c1b7b337ea5679be24605421bb80564b3a31e185a6f1a8195934877818e1"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-ac684b5b10e78595277abb55df9051eee363f433-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-ac684b5b10e78595277abb55df9051eee363f433-stdout.gz": {
+    "bytes": 422779,
+    "mode": 420,
+    "sha256": "2b2bb30bf97af44a05ee39192a48fea34a1c227f17afaa7afd618b222f21009e"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-ade6c804d3a1e758ca8041cbbb9796da81e48488-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "7661a68738df7641e4d5fcd2a0c9b690f951073fce70437a4e990965e4cc585b"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-ade6c804d3a1e758ca8041cbbb9796da81e48488-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "f10d03d12e79364c2bac944c9d8f67948cfdac60b272356fca0035770b93211c"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-ade6c804d3a1e758ca8041cbbb9796da81e48488-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-ade6c804d3a1e758ca8041cbbb9796da81e48488-stdout.gz": {
+    "bytes": 1013488,
+    "mode": 420,
+    "sha256": "2731f46225bece1e0a5708ae61ce58832bb478e13651f9d6841629795d26f936"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-af0697168537a0d87b7ea3039677cfd6b5e65873-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "e2ab6700c9ffd0ade006da9a334df04df8059b28d4a12f25f0e46f2d22273ad3"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-af0697168537a0d87b7ea3039677cfd6b5e65873-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "95fc524a678839e79a9eb2ba60a54e66931ab50e799f52d26d5accf7c76f98ac"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-af0697168537a0d87b7ea3039677cfd6b5e65873-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-af0697168537a0d87b7ea3039677cfd6b5e65873-stdout.gz": {
+    "bytes": 773025,
+    "mode": 420,
+    "sha256": "6f0233476c1458a1074114622cec03eb6d281a98ccbb1d18d70b12a746fd3b5e"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-b5c50c7644b953ef4e61fe884731c209c3dc7f30-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "db6134bff6f5548feb9bb07b80070aa766dba97c987ff5b03528ab51f7ebd6c8"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-b5c50c7644b953ef4e61fe884731c209c3dc7f30-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "ce1d77299f01f2a8e94396a934aef83bf02ea41bcdedaef3be467fb2aff0c572"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-b5c50c7644b953ef4e61fe884731c209c3dc7f30-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-b5c50c7644b953ef4e61fe884731c209c3dc7f30-stdout.gz": {
+    "bytes": 2684294,
+    "mode": 420,
+    "sha256": "ffbdea7f59984293754940fdddb8875f79eeba5b7c7c9178c520312b343173cf"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-b6910e7029444c192f8a4127f4d98c7a99375dfd-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "7286f0ab2c42e0686b0ef192f26929bfb115afc426679bdb0bf6654f1caca917"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-b6910e7029444c192f8a4127f4d98c7a99375dfd-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "72e74d04b880f7be47aaa21a23f5e6f4e6ef41dd52fd3bc8648483d1c59bcf76"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-b6910e7029444c192f8a4127f4d98c7a99375dfd-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-b6910e7029444c192f8a4127f4d98c7a99375dfd-stdout.gz": {
+    "bytes": 1150846,
+    "mode": 420,
+    "sha256": "e1c908a45e3cdcf4ca02a698e4949365d097529561c4d89b581fb70f7d09ed30"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-baeeaa037a568c9a9927321e7178982dcf1d7795-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "1845937b2fbac21fc587ce23e6773ad6d709399504e14130e54f14e3d6d06bb6"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-baeeaa037a568c9a9927321e7178982dcf1d7795-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "4d149539fff79e9f2ce4520ef4e58d3655470fe683392045f5f87f7e1e2109f4"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-baeeaa037a568c9a9927321e7178982dcf1d7795-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-baeeaa037a568c9a9927321e7178982dcf1d7795-stdout.gz": {
+    "bytes": 407560,
+    "mode": 420,
+    "sha256": "5e5eb767524e793902d4bd7d076be6d240f5492115b35eaa41049c440564d092"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-c14cc07d95ed599285769a556be17601e0e675bc-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "2c1f7f26a500536b35c4e9d2323f7403b4a6aeb6ad623b079442ea7df874659b"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-c14cc07d95ed599285769a556be17601e0e675bc-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "ee26f4069d940ca7927c69a9b9ae032bf6dbc7b05b2a94cecb3e2c1e7e3cef1b"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-c14cc07d95ed599285769a556be17601e0e675bc-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-c14cc07d95ed599285769a556be17601e0e675bc-stdout.gz": {
+    "bytes": 1982137,
+    "mode": 420,
+    "sha256": "f89b10dc28ab88a61accb8c18442480b3abb06bae99afd7d192f1592b463e64b"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-c15977a1342755c65d0c93f20b4c620b7e27d63f-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "f86311b8dfa6319d259478fd09c6f5e325e8ef3b5bf7b2ed449ca94518912ef2"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-c15977a1342755c65d0c93f20b4c620b7e27d63f-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "0fdd830abafc6ca9c26203782df0c1677c0649c309eaea744b3897314251fdd9"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-c15977a1342755c65d0c93f20b4c620b7e27d63f-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-c15977a1342755c65d0c93f20b4c620b7e27d63f-stdout.gz": {
+    "bytes": 427509,
+    "mode": 420,
+    "sha256": "ac72c0035733ed339069f04e16b1e8cd3fcbc9ad7a4ceee17e5920d5d94284cf"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-ce66fb9573d802971de3a5b1ee05797a496830d4-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "30a28deed4077053fc3cb23289445d8455c413396fdcfc7eec5bb7b7760b01f5"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-ce66fb9573d802971de3a5b1ee05797a496830d4-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "747274c3751efc3d14960b624230378d6d7b9ae09ef91097db5bf98e79bda7c7"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-ce66fb9573d802971de3a5b1ee05797a496830d4-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-ce66fb9573d802971de3a5b1ee05797a496830d4-stdout.gz": {
+    "bytes": 1339159,
+    "mode": 420,
+    "sha256": "6a8ea9fdd519a00e0cb8b1bd81255b0d9fa3fd9332bbfadb9c4d741d2beca528"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-cf9c8e73ceb37314a13bde01b2f0ff0efe12c685-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "fae701dad6a18dea83201fbd889281e689432353b578ee9586d3891dcfb3c56d"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-cf9c8e73ceb37314a13bde01b2f0ff0efe12c685-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "2faf70572bdc0b7ac2d8d441877f8391e65c4264a93114752578f2695e20abcc"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-cf9c8e73ceb37314a13bde01b2f0ff0efe12c685-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-cf9c8e73ceb37314a13bde01b2f0ff0efe12c685-stdout.gz": {
+    "bytes": 774274,
+    "mode": 420,
+    "sha256": "ebdc16bc11e0d2264a86624c6803868b4506739f827cf7f67d66c9093781dfb3"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-cfdb16af8024aabb4f6b39552874445b5cf34aa0-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "d536bf4dfd2a765a460dcdc4db90348eba4e65c0f69610bbeda6e026b0f7e179"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-cfdb16af8024aabb4f6b39552874445b5cf34aa0-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "672fa2a0ebdd014fa3535eab46e4cda27a68608cd2fcba5a7280046c0dafe8e7"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-cfdb16af8024aabb4f6b39552874445b5cf34aa0-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-cfdb16af8024aabb4f6b39552874445b5cf34aa0-stdout.gz": {
+    "bytes": 420423,
+    "mode": 420,
+    "sha256": "692fb35306d1fed3029bcd384f21b163516836425d72ed322b5fae5715a54ad7"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-d6e163200634e5e7966734455d900b310feac735-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "e1e5658ecfb8e0ea6b6e6c533ef13ef7eb195004f10375b06b5334f9e9d83b1b"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-d6e163200634e5e7966734455d900b310feac735-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "f2ea08472f8f3732545bd8490a7eb8b91ee19d795c7b978c1a4b3b5730bd120d"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-d6e163200634e5e7966734455d900b310feac735-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-d6e163200634e5e7966734455d900b310feac735-stdout.gz": {
+    "bytes": 422449,
+    "mode": 420,
+    "sha256": "e0a556a8d85a94f08e51a285f54cb416abdf36e1ac77fb468fe08d06ba5d7a48"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-d9f7b19f8d6fd72b2a426b1730f074ea69a3f441-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "c2884c3f1731b6ffd5f02858e50e93866bcf611129cedea02c0be6d27e2e8575"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-d9f7b19f8d6fd72b2a426b1730f074ea69a3f441-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "56866040e5daf594783f88f8b07a1bba0a4792d5d4e944d4f945065547434245"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-d9f7b19f8d6fd72b2a426b1730f074ea69a3f441-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-d9f7b19f8d6fd72b2a426b1730f074ea69a3f441-stdout.gz": {
+    "bytes": 772093,
+    "mode": 420,
+    "sha256": "fd0435eafcf9ebeb5ed4df3adbc682a6704677aa5a4290901e303d63b2b8f21f"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-e09511597f857fe9d96c325a355b32b6ec1120df-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "e3b618d99d2ba8c313a271b1bf249ffdf39cd3b887bde316c9dbd7f57003f83c"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-e09511597f857fe9d96c325a355b32b6ec1120df-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "faf766832e79065e273c428fc0fbd907bf8efe0cf5436f4ce5c3ec48d2158873"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-e09511597f857fe9d96c325a355b32b6ec1120df-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-e09511597f857fe9d96c325a355b32b6ec1120df-stdout.gz": {
+    "bytes": 771786,
+    "mode": 420,
+    "sha256": "543d233d6f0219966d0fb127cb9a62c37c84806f8297e4f5019aafdd8e1de97f"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-e8619eb127ef52477b17979b055d7027956635b9-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "4d1244f733c943cd17d3d0741bbc6dec3fef2a56b83829d80fb85982783bdf43"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-e8619eb127ef52477b17979b055d7027956635b9-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "5e161f6fe8aad08a9f0d630ef83a8541f058722b5353c9491df5b790a85ecbab"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-e8619eb127ef52477b17979b055d7027956635b9-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-e8619eb127ef52477b17979b055d7027956635b9-stdout.gz": {
+    "bytes": 1150343,
+    "mode": 420,
+    "sha256": "0625a94b3dbf810c393cfa3d6e1e9f51448280136c044314eb60bf4b4a1dd934"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-f2d737cf1f8fa5ad42604521cf920a8b7389c158-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "84498f6179311af26e5b20a223b7a0c154947dfbc2fbae388876402bb6dae19d"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-f2d737cf1f8fa5ad42604521cf920a8b7389c158-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "76fa2d5309ffdb1e9ff8d082bfc50550f5bb86c0fb8184803390d40f6877ba9c"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-f2d737cf1f8fa5ad42604521cf920a8b7389c158-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-f2d737cf1f8fa5ad42604521cf920a8b7389c158-stdout.gz": {
+    "bytes": 1150847,
+    "mode": 420,
+    "sha256": "493be48b00fdfb9e54ad118091e6be6a1bdfea518d9c4da0142f56b275854513"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-f383cdfd6809f3591223519e5e97f1a7ab46fc3a-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "2c0e7e1e638470f595f8f1e31c5374d8335391ba598893d73135c2f83ab787ea"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-f383cdfd6809f3591223519e5e97f1a7ab46fc3a-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "524bc6636f1388d7d9501f0033e29f397656deb8a8e0cefdbf2328ba7d5a3e70"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-f383cdfd6809f3591223519e5e97f1a7ab46fc3a-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-f383cdfd6809f3591223519e5e97f1a7ab46fc3a-stdout.gz": {
+    "bytes": 773026,
+    "mode": 420,
+    "sha256": "b0512183fce9df391097a207143a9511bae814f72220864a74708f3001af88ba"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-fa2807162cb48d5efe0e4221dee802d4fae6c409-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "1c5a5fef6a003a3649092116a74e1df744a17657db300b4c11573b84992087fe"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-fa2807162cb48d5efe0e4221dee802d4fae6c409-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "ffeb07662d63d0cb5208a65d946b1e5b5fc141431cd18972e7ae2ff818fdd1e6"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-fa2807162cb48d5efe0e4221dee802d4fae6c409-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-fa2807162cb48d5efe0e4221dee802d4fae6c409-stdout.gz": {
+    "bytes": 773691,
+    "mode": 420,
+    "sha256": "cff6a0c4b7eb7c1d28b416b5e7daa26e813b62728b2957675608a5f3b5207869"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-fac69d29da85cc75b6770758a2068e16b3b63274-command.json": {
+    "bytes": 173,
+    "mode": 420,
+    "sha256": "5ab1de802e77aa837f283834b7fdcf1b1a2defb05ec2c7d3738d958258b4f69e"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-fac69d29da85cc75b6770758a2068e16b3b63274-result.json": {
+    "bytes": 237,
+    "mode": 420,
+    "sha256": "afedb04b47d670b443b21d8dda3f56a59b20a207b9e40eb1b11a2c9d74dbe00e"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-fac69d29da85cc75b6770758a2068e16b3b63274-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/dictionary-fac69d29da85cc75b6770758a2068e16b3b63274-stdout.gz": {
+    "bytes": 772420,
+    "mode": 420,
+    "sha256": "d8fa1f984ecbe4bef98531580ac47aad58374292ef6c4d0edd57ae04e5d5283d"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/index-0-command.json": {
+    "bytes": 326,
+    "mode": 420,
+    "sha256": "809b493e66c79fe69643795c1f98b80360b98c11848804f61ec936dfe31d8680"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/index-0-result.json": {
+    "bytes": 390,
+    "mode": 420,
+    "sha256": "bc0be49463133b296422f7ff273269a1cf5b15c163c9c1164d726fea37baf3c4"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/index-0-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/index-0-stdout.gz": {
+    "bytes": 59,
+    "mode": 420,
+    "sha256": "4ce27df5ab19d1dc38d9ea94c4352a40dd5a24dcb79a77a1985de756bd103979"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/index-1-command.json": {
+    "bytes": 326,
+    "mode": 420,
+    "sha256": "950f7935929bc981ea9f72cb57b62e9dff4d424cb6937c528b3744f91e9d00df"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/index-1-result.json": {
+    "bytes": 390,
+    "mode": 420,
+    "sha256": "e17d9e41d476de5dc21976dc108b72fe5fbfa720ce9f521c01498f799ae00748"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/index-1-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/index-1-stdout.gz": {
+    "bytes": 59,
+    "mode": 420,
+    "sha256": "cfde55c6b962456594c79398a96c04decad8f9737abd4c94a2132efb59bd3d2f"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/manifest.json": {
+    "bytes": 1546032,
+    "mode": 420,
+    "sha256": "bf9d96c40e9089de2efe6d4c2d83b61c897dd33751aca52bb6db65c500f1ce10"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/memory-command.json": {
+    "bytes": 129,
+    "mode": 420,
+    "sha256": "31bc73b92aaa721fb4b0f3152ca7b67a5b990c31a381b077c52f4699752473cb"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/memory-result.json": {
+    "bytes": 193,
+    "mode": 420,
+    "sha256": "d758e8a314be5d5bdae63373068f74acda904c8db5307faafe2a512abd96bc2d"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/memory-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/memory-stdout.gz": {
+    "bytes": 23,
+    "mode": 420,
+    "sha256": "90ba2cea396f0d4938197a2c30ff2ba91dcabdf8856a7b8f60ad3f80ff4bfa99"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/object-format-command.json": {
+    "bytes": 142,
+    "mode": 420,
+    "sha256": "375050b7bfce0d312d7259a2d7ce34416f50a401ee2f9e9c04980ad947fddbd6"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/object-format-result.json": {
+    "bytes": 206,
+    "mode": 420,
+    "sha256": "54e19d6f674d6796b02d6fea09e545aa455977a966b1cfad73c3ea66843adb6b"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/object-format-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/object-format-stdout.gz": {
+    "bytes": 25,
+    "mode": 420,
+    "sha256": "8a1659bbca4e5f3502b417cfb96df9868ad800f0f9665d0719d18926f0098756"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/order-input-identities.json": {
+    "bytes": 810,
+    "mode": 420,
+    "sha256": "5dc8697119807d8300fd0700edeac4b6dc696d76468cdcca20043d8e6a8c7a26"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/order-inputs.tar.gz": {
+    "bytes": 340692,
+    "mode": 420,
+    "sha256": "be36427314ecdd8146182d835b291caa4a414d31e4b4482cef8caa2f8e763edf"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/order-result.json": {
+    "bytes": 395,
+    "mode": 420,
+    "sha256": "917d7d75a85e0b6be14f8859ba203f44832e11ddcdefff869fb9b1267a74419e"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/order_control.py": {
+    "bytes": 2161,
+    "mode": 420,
+    "sha256": "bfd5bb19df9a4fe550519cd8ac7bfd73ace97f572f575012977cda0eab4841d5"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/payload-000.part": {
+    "bytes": 27660312,
+    "mode": 420,
+    "sha256": "d623f64cac22a19f45be786e4221565bf8c98f17923770f080438950e6ae3f53"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/payload-001.part": {
+    "bytes": 31784129,
+    "mode": 420,
+    "sha256": "3811c26a8f8a06ab01147eb8e5c75e9ed1f99846bf9c6fd11804407966d5a01c"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/payload-002.part": {
+    "bytes": 32487919,
+    "mode": 420,
+    "sha256": "72f7db54398c44b27fdd92d69824fba0a91fda804dce1e3a98691d9608f407d8"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/payload-003.part": {
+    "bytes": 19510753,
+    "mode": 420,
+    "sha256": "6e6b41408b23827a2e95e717b96669fd8ca978eddee55fc00153985419650f15"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/prepare_decoder.py": {
+    "bytes": 3328,
+    "mode": 420,
+    "sha256": "15f1f1daf1c398c8c5e502742383b2fc5acb50c0062c3c7b656171821e597125"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/prepare_qualified.py": {
+    "bytes": 3858,
+    "mode": 420,
+    "sha256": "6aad56c2bad2b9d674afee834903588a095719f5af630091e6070bb126d2179e"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/produce.py": {
+    "bytes": 7754,
+    "mode": 420,
+    "sha256": "7d768ffbf86dd42539868344b08d0230b2e010dc7361315a27436bae17b68e34"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/produce_qualified.py": {
+    "bytes": 8178,
+    "mode": 420,
+    "sha256": "9c5f41c8d320828a83c6b6571e89a88ee510f1956116eb097542fa02b17be35e"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/prototype-result.json": {
+    "bytes": 738,
+    "mode": 420,
+    "sha256": "19d5aa71c594eba7760bcbbfdaaf36e781048f3c575b646701c83fc9e7ef2058"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/qualified/before-identities.json": {
+    "bytes": 3814,
+    "mode": 420,
+    "sha256": "36e9954299842c1a0f7c2239c90823e6198a01ce9c15ff8ececfd0205cb494d0"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/qualified/before.tar.gz": {
+    "bytes": 4843790,
+    "mode": 420,
+    "sha256": "be071de3b4e6d03c24f31b8d51317cba5d7aeb374fe875246608216550924e07"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/qualified/manifest.json": {
+    "bytes": 1609612,
+    "mode": 420,
+    "sha256": "3d2743bf61a059c5272196d94d2158790b31777efa8bb518753f0e101a31be5c"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/qualified/memory-command.json": {
+    "bytes": 129,
+    "mode": 420,
+    "sha256": "f703e6e4feef4da08bc5b1841c66a07993c97b3cbafaa5daf2d4b645e68d6c1f"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/qualified/memory-result.json": {
+    "bytes": 193,
+    "mode": 420,
+    "sha256": "1b023c821015642aad84cafad7b2f081c892786b16ba94467a478a71f648d0f4"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/qualified/memory-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/qualified/memory-stdout.gz": {
+    "bytes": 23,
+    "mode": 420,
+    "sha256": "1e0b741473dac90df002023c7b652c316aa34b2ad18e7dcc749e278d9bd5d387"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/qualified/payload-000.part": {
+    "bytes": 32320712,
+    "mode": 420,
+    "sha256": "1f16823f30fed7e980990220e926415bee3a00ee6e02299a725699e6935db151"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/qualified/payload-001.part": {
+    "bytes": 15262637,
+    "mode": 420,
+    "sha256": "9d25a8f33c1861f45ef9f7cc143a33ad480b8ece8bcd6cadba15d5c7deb670bf"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/qualified/prototype-result.json": {
+    "bytes": 739,
+    "mode": 420,
+    "sha256": "4879215c4eddf7cc8033634afdfb48836d51f266fc14990c2fe630ca47206e1b"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/qualified/reachable-stdout.gz": {
+    "bytes": 4679941,
+    "mode": 420,
+    "sha256": "b9f5a2071c49c8078b59fa219bceae1d4b983ec4dbd4fb0aa183ed39aad0d5a3"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/qualified/source-before.json": {
+    "bytes": 713,
+    "mode": 420,
+    "sha256": "0e4c3722d46ad41da9ce23ebe2931592dba72559b8529338479526e60abfea56"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/reachable-command.json": {
+    "bytes": 178,
+    "mode": 420,
+    "sha256": "4bfdbedfd93cbe47f88c5f30d63770918c187c03717cdf62e226686b4cac7104"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/reachable-result.json": {
+    "bytes": 242,
+    "mode": 420,
+    "sha256": "6ead61976ba949a04bba35b3e8f6ddbe5ffa9f017d1c9068c68cedd130ca0c74"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/reachable-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/reachable-stdout.gz": {
+    "bytes": 4679941,
+    "mode": 420,
+    "sha256": "b9f5a2071c49c8078b59fa219bceae1d4b983ec4dbd4fb0aa183ed39aad0d5a3"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/reader-current-original.json": {
+    "bytes": 738,
+    "mode": 420,
+    "sha256": "19d5aa71c594eba7760bcbbfdaaf36e781048f3c575b646701c83fc9e7ef2058"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/reader-current-qualified.json": {
+    "bytes": 739,
+    "mode": 420,
+    "sha256": "4879215c4eddf7cc8033634afdfb48836d51f266fc14990c2fe630ca47206e1b"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/record_review.py": {
+    "bytes": 1536,
+    "mode": 420,
+    "sha256": "34957d67e18e7cb4decaf3e975037133adb71dd518a534c79a17afd482367699"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/recover.py": {
+    "bytes": 5548,
+    "mode": 420,
+    "sha256": "b7a0618d5749182e0eac803745a79868ebaa6627b66afe6343c20225c744998d"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/recover_qualified.py": {
+    "bytes": 7371,
+    "mode": 420,
+    "sha256": "d1fe6c7f7122da81e469ec591de296be629916d03a475054d49fbbc8220b6b85"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/review.py": {
+    "bytes": 4738,
+    "mode": 420,
+    "sha256": "91ac78a2fc02b0c03da73bce70a72984fb6c5dfda01b8e7502678b820ce445ba"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-08a3ee30c636fcbb515dd6502261b8927dce6168-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "94c239e0cf07d949fdc5bcf3d87c114074578ba15211b5473d596175297a1e5c"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-08a3ee30c636fcbb515dd6502261b8927dce6168-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "e33e8c5af335a3762ebf3d716d7a710e7a0f3493fc3305161e2e44e887db31af"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-08a3ee30c636fcbb515dd6502261b8927dce6168-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-08a3ee30c636fcbb515dd6502261b8927dce6168-stdout.gz": {
+    "bytes": 28,
+    "mode": 420,
+    "sha256": "c3c6d24803207bd7675fe2be77c32321dc687fe03b02e8fcab8d4b6c2329b903"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-0a8ffd6d8d9855c6937bc6d455e1391473c22003-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "a711697e15bda6501d2f36c05766099306c82af217d28103d8925a2104b0e1a5"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-0a8ffd6d8d9855c6937bc6d455e1391473c22003-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "ca9ddce0e14e4f124f1a390d620aea4beb30bcf8b3581565349cf2e47851f774"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-0a8ffd6d8d9855c6937bc6d455e1391473c22003-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-0a8ffd6d8d9855c6937bc6d455e1391473c22003-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "2897d92f809569fe4f27eca8f60d752d2c2a083af065905c78452cf89f42bf19"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-0c0792d505b7d4eb2c4d39d6bfce6f977549db2e-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "36b8509e0913e3c8cba071e3af83193f5a99d55a0ec6971156c852ca3565f2bf"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-0c0792d505b7d4eb2c4d39d6bfce6f977549db2e-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "cb7231f449fcf7a533e1ae17c188cc01d4dc202a1e26f4428dfcdfcdbf6782b2"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-0c0792d505b7d4eb2c4d39d6bfce6f977549db2e-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-0c0792d505b7d4eb2c4d39d6bfce6f977549db2e-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "a45d144b45655a748ea647312f47155c5f5d7482f041de9293ef5fe939632927"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-10bceb56ce3111169a0145993fa701a18b361606-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "62c4e3461fb9311917ab71dd8f807e35ba59a01d82675dae1a94e2fcf1c30a54"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-10bceb56ce3111169a0145993fa701a18b361606-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "c7fd0ff83f4a41f5bf6b2449864576a7c3b6b70e3f0e5e7734731258c29ae51c"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-10bceb56ce3111169a0145993fa701a18b361606-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-10bceb56ce3111169a0145993fa701a18b361606-stdout.gz": {
+    "bytes": 28,
+    "mode": 420,
+    "sha256": "bda77239028937ed4448361251838ffab3f42cd78db0b78535e591db2a14e955"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-1152fc09106a82024d29aadd4e8a5450dce4c0f3-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "da24852105187dd903ddd582cf3de1075867afc192c0ed6bb748947381616cf3"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-1152fc09106a82024d29aadd4e8a5450dce4c0f3-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "26a0fed70142bd289eb668f551886a928c25b474d43f7cf91ae6f9624f397edb"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-1152fc09106a82024d29aadd4e8a5450dce4c0f3-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-1152fc09106a82024d29aadd4e8a5450dce4c0f3-stdout.gz": {
+    "bytes": 28,
+    "mode": 420,
+    "sha256": "b9263c8972181afb3eef18a624e42209e1ff77fcf73713a998c567ed34f3fe9c"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-1398b88853ad123e646a271f59a323f7a4c42249-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "7d24b59097b8b2e26924cbb3829307d3cc249244222f7910304e585900d554d2"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-1398b88853ad123e646a271f59a323f7a4c42249-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "8062b0d2e2cdf2c5626ef9c0dc3fe463d715afdabb7aefe0bda998d790541fda"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-1398b88853ad123e646a271f59a323f7a4c42249-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-1398b88853ad123e646a271f59a323f7a4c42249-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "35206dfd3fd9001dcc5d464bbbdfc428092ce2fa277bc8b7773d5767d0b62582"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-177b2ca5a1c886fa5461aecb51bb9f994ece0152-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "05769ce7ad85461ded86ff416e510bbcec4ff527773eb11ce2c21f1fab609f7c"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-177b2ca5a1c886fa5461aecb51bb9f994ece0152-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "82eb68364c7d70c86386cc8707920445137287d034b5900e853e66df8b45248f"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-177b2ca5a1c886fa5461aecb51bb9f994ece0152-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-177b2ca5a1c886fa5461aecb51bb9f994ece0152-stdout.gz": {
+    "bytes": 28,
+    "mode": 420,
+    "sha256": "e252add37e8a5c371871523221a48d059e5076478b5a1c6ecc3220c8159cc69f"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-1a53b27dcad528b14e09c7dd26c92612cb088a3d-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "ca9e6895eed4899fd1996eeb8df72908408f039300ea0c5dcab74638af318c25"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-1a53b27dcad528b14e09c7dd26c92612cb088a3d-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "84e9b2017c3eed70dcbebb1a557fb121cbde8ede34df05755fac5977c7bfa743"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-1a53b27dcad528b14e09c7dd26c92612cb088a3d-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-1a53b27dcad528b14e09c7dd26c92612cb088a3d-stdout.gz": {
+    "bytes": 29,
+    "mode": 420,
+    "sha256": "4f4135794084e179dfe14e8c56f49f812118dfb265c1eb6f8adc93e478f1659b"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-1cd790ae244cf8526ab8309c55fa71e58e4c9e26-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "1d795eb439ecefb7c5b4766b6f6ad8c7adf32fa87c3482d34a04d0c43b0c484a"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-1cd790ae244cf8526ab8309c55fa71e58e4c9e26-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "73a51076e063e6f4c08ed9334dc360b45298a5e194a8089281bd42be6df9138b"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-1cd790ae244cf8526ab8309c55fa71e58e4c9e26-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-1cd790ae244cf8526ab8309c55fa71e58e4c9e26-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "b8d7ec2f159667ad347936d4dafff71ca3d9ed84b6d3237bda83e678b7462412"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-21c2ad6787b3a9c980081a01e900cd1f4d5a554c-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "0e3e422a2ecb00163f777bde4fe1a651c08baca5ab2a4ecc056ead1c1452a319"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-21c2ad6787b3a9c980081a01e900cd1f4d5a554c-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "20f7a88be3bf47cbd5439fab03b93ccd503a95dfbfc23345cb42eb56a9cfad3d"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-21c2ad6787b3a9c980081a01e900cd1f4d5a554c-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-21c2ad6787b3a9c980081a01e900cd1f4d5a554c-stdout.gz": {
+    "bytes": 28,
+    "mode": 420,
+    "sha256": "b77fa31a834123839d3e5afcf3d36470c416628ba12d89c48fe44511a2635990"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-2337c86368031d6f7b4c433b7119b4fbfe46a62f-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "bae014dd056d17224f0d94cc2bed91a6872aab1baa493a4c7d2e6d147118825e"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-2337c86368031d6f7b4c433b7119b4fbfe46a62f-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "c60fe2f9e517b315eff3e52eb1a621d64831a56f402a476a980e3f085f1ddc06"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-2337c86368031d6f7b4c433b7119b4fbfe46a62f-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-2337c86368031d6f7b4c433b7119b4fbfe46a62f-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "7a32510d55931272034569d50b3082ba2e124fc3c542a9d5dbcbb0e9398d1e46"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-27b3f444906c2207d998dd05add91469a178cec1-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "9aad54386f5f35a463d3b5ffa9eb688e4a00419f0147a99cb8c44f95fb336bb5"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-27b3f444906c2207d998dd05add91469a178cec1-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "5db088d19af391eb8e69e99d6f8a6b33fd6a9912166f13836c5e348bfa70616b"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-27b3f444906c2207d998dd05add91469a178cec1-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-27b3f444906c2207d998dd05add91469a178cec1-stdout.gz": {
+    "bytes": 26,
+    "mode": 420,
+    "sha256": "8d6584d606afabd107cd20529c90450311820b3b37d4245fd43e46050df45057"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-28423f697e0045fd4ccb63b566b2f34592bd9d28-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "3a4fc89445d37f8f9ca86414a7330cd209078a5d8d44556a771ffdcd0e2e8812"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-28423f697e0045fd4ccb63b566b2f34592bd9d28-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "85217be0cf3324cf1d9b57d4fac162a8e8d78f8fabb9c3ea3ec6226f6e12d980"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-28423f697e0045fd4ccb63b566b2f34592bd9d28-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-28423f697e0045fd4ccb63b566b2f34592bd9d28-stdout.gz": {
+    "bytes": 28,
+    "mode": 420,
+    "sha256": "369f23a606d1284a5a2ddb6b93d84daa9ada2f51f0e5b0b6294449011eef5059"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-2851c2bf665f8f1d5832b5ccc3c261b734c5b15e-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "10aaba4ff36af76d6167b6ab19f6f6ff53e140057a8ff07fb0e535c5e8b2bfd8"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-2851c2bf665f8f1d5832b5ccc3c261b734c5b15e-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "b8d2c407f97e707d93c56b1fd60ed345a81f9b3cd0bfea43f323bf23b5065185"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-2851c2bf665f8f1d5832b5ccc3c261b734c5b15e-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-2851c2bf665f8f1d5832b5ccc3c261b734c5b15e-stdout.gz": {
+    "bytes": 28,
+    "mode": 420,
+    "sha256": "1042624d2e05e2cc5df72703dfe0864fa7320f050123936ef2d5dc7bbc31c13f"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-2d58c973fe170ec656e272eebdef1c90f167da29-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "86fcc43f3644338c36f67e43f5538fbd330c5e37e91961ca5a19e5f5963d095d"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-2d58c973fe170ec656e272eebdef1c90f167da29-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "a52fa80e760064f294e4469b8739efc1cc6e645ceb744bc879c52ad7fb96294d"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-2d58c973fe170ec656e272eebdef1c90f167da29-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-2d58c973fe170ec656e272eebdef1c90f167da29-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "369dc3443b59081437c8a743127275b4e714776617d12235855e9fd2f1ca96bd"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-34ef89752d2689d7a650ee1719f482fb88cbebe0-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "e8935654634fd13e9b5d3d1ceee1bf6d8c08d53a47e89bf9b3503ac246364361"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-34ef89752d2689d7a650ee1719f482fb88cbebe0-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "442a6ea825fc3d3c87b17e9d16b9408822599c2fa7a795053e174877042fd02c"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-34ef89752d2689d7a650ee1719f482fb88cbebe0-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-34ef89752d2689d7a650ee1719f482fb88cbebe0-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "30f32687c060401ed9a1dd9a755c8f86838dc662095bcf72b4cb6278a2bd307c"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-36f8f9fcf1895b39f200464913e9a8ce7b92c31e-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "623623be11671cf5bcdf9bb5042abc2a5ca2fefcda4cb8f4c91ee9e641c6c1e0"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-36f8f9fcf1895b39f200464913e9a8ce7b92c31e-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "de4b3968de63014e48341648c221e90028c9bbf570c242dd8416eb79c6bea170"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-36f8f9fcf1895b39f200464913e9a8ce7b92c31e-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-36f8f9fcf1895b39f200464913e9a8ce7b92c31e-stdout.gz": {
+    "bytes": 28,
+    "mode": 420,
+    "sha256": "0237effb5dc0ef79f271c1703a574187c6b1a4cb2bb5e746d8d39aa3a6ec4a7b"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-38df14282c8a34191a036b95f23543b19e7dc5cc-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "e2a74120dee6bbb7671a58f4de51ee6a71900686e6edb00f7ec165f436337727"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-38df14282c8a34191a036b95f23543b19e7dc5cc-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "da2985089065cf64f363d50062b7c86d22f0379874c2481b0ea093e9e9ddbedb"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-38df14282c8a34191a036b95f23543b19e7dc5cc-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-38df14282c8a34191a036b95f23543b19e7dc5cc-stdout.gz": {
+    "bytes": 28,
+    "mode": 420,
+    "sha256": "af2d21eab1c2d1ee19482273ab47b5a351d63674403d16e059bcdb214aa79258"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-3a26e3e27bb03d59acf176dcebdea090d041fb43-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "4c5b716204dd05c4d5d6108a7d61c86c4575fce2117f23e1aeb15c42e7fcb830"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-3a26e3e27bb03d59acf176dcebdea090d041fb43-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "f287a6943cf28a708d0d72c21126356a5352be70b5b3cb4f71fe4a68105b0b4c"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-3a26e3e27bb03d59acf176dcebdea090d041fb43-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-3a26e3e27bb03d59acf176dcebdea090d041fb43-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "56bf875a7321664af5c6b9be955685c3424e7cdf8adf59fbcfa98431f52ba147"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-3a47bf629440b62047b2c93ec23758f80dba251e-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "f7307d24bfa9e5c9f9d1288b0cbaf4f4e4db1fb51a70403418ec353a53118e46"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-3a47bf629440b62047b2c93ec23758f80dba251e-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "d2105e23a219e7a7d2d93bae9ff911a10a3b5570dd0ad04bfc3f9cf5f0f48598"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-3a47bf629440b62047b2c93ec23758f80dba251e-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-3a47bf629440b62047b2c93ec23758f80dba251e-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "b3620e75fadc6e69052cd67474cbb570d5b9c5131e902b340773b5b550d9e231"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-3bb7b688d838ed40a1288609efa2e1c543b7436f-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "b5a54a921e9cc0b3c9181813ccf75090afbc35d2a00459b561d334fdc9e49669"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-3bb7b688d838ed40a1288609efa2e1c543b7436f-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "778a8ca196f0b759ba7609923e663af4b362d7354bba899f65fd8d3bba65e655"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-3bb7b688d838ed40a1288609efa2e1c543b7436f-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-3bb7b688d838ed40a1288609efa2e1c543b7436f-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "3e9722b25e68ea23d5aa0ac3ab6479379c5e90f9290d7fcbb4d0669698bb22f0"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-3cb9cb07fc15adff7da432edd88f3fdef3e2f854-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "2ecd6c4f864d941977e50d4be18b39329042d1666d2668e38895064a3f9a88b7"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-3cb9cb07fc15adff7da432edd88f3fdef3e2f854-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "4b5a9b9729b4c4f9fdcf7ae79c1071e932c6540c18126b81c95d336d1537a083"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-3cb9cb07fc15adff7da432edd88f3fdef3e2f854-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-3cb9cb07fc15adff7da432edd88f3fdef3e2f854-stdout.gz": {
+    "bytes": 28,
+    "mode": 420,
+    "sha256": "1ede8b77f340410cf9024cbc7faed32265f18b648bd638072ca95f4d45af9822"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-3cdb908d56e5dee8d4c5b0b735686c3007c4db95-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "24bf42f3b412bffe559518444fbcee159c9e9090fdb290d8a5983308371545de"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-3cdb908d56e5dee8d4c5b0b735686c3007c4db95-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "864c3a49ffda8784fc3b00758d3706226305b0df005a3640bfc476d548c9a2d1"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-3cdb908d56e5dee8d4c5b0b735686c3007c4db95-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-3cdb908d56e5dee8d4c5b0b735686c3007c4db95-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "011eab0f022f5920b56104af56f2fc7a67c3311258632ea46f1fadd43841a501"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-3efe470d00e3bc83085707797e55c0919ee17c05-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "eb1aa7a0e337cc53bc90804a86a47fb814dd36117e20dc67e0feb8e703d55369"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-3efe470d00e3bc83085707797e55c0919ee17c05-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "556111ae5c9b79aee22a8874002786776cbf48b80938d4f160f785fd1c6530f6"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-3efe470d00e3bc83085707797e55c0919ee17c05-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-3efe470d00e3bc83085707797e55c0919ee17c05-stdout.gz": {
+    "bytes": 28,
+    "mode": 420,
+    "sha256": "277bcec924bda149497d6b108dc03c286f1a0efe0ba50abc83463cd5133e2ba1"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-3f434ee5036034470ef6bff1337e2385058ecfac-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "a8ca655836fed3929e334ba37a8ee9a7c8b20bba0c817fd4407ed5bfe2213e99"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-3f434ee5036034470ef6bff1337e2385058ecfac-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "a169dc59756d960a4158278331e8735aae400b05b4da466b02ff74a1dc8056b6"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-3f434ee5036034470ef6bff1337e2385058ecfac-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-3f434ee5036034470ef6bff1337e2385058ecfac-stdout.gz": {
+    "bytes": 28,
+    "mode": 420,
+    "sha256": "80fde4ba2ebc00b8b21a93e58cad70a2e2df3b3c742fef98ed486ad62ccedba9"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-4606e325f28e3231e907da284b9a377bfbeb9a9e-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "6714a6929bab4aef6469edefe8e730fdffabfb715cb6d8d96e0f21399ce28046"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-4606e325f28e3231e907da284b9a377bfbeb9a9e-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "c847476d3fbeeab2834a2c15b6ad804aec9e95e5f0967db28fb0b9fb5ff88c13"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-4606e325f28e3231e907da284b9a377bfbeb9a9e-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-4606e325f28e3231e907da284b9a377bfbeb9a9e-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "8af280054859f70b84e1f39af183135dc30d1ac2a6fed86d9339bb5360a0df9e"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-463f3f8be8d4db5d1c33d50c00c2c8d0e54dfdef-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "fdad35ca1370c7fab9c1ab98158f2e2ca99052ed1209809b7451ab985517e7fc"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-463f3f8be8d4db5d1c33d50c00c2c8d0e54dfdef-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "7c59da8cc6045a06ea638c540ab91cc583cb9756fba9ae775325bb1967f1db24"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-463f3f8be8d4db5d1c33d50c00c2c8d0e54dfdef-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-463f3f8be8d4db5d1c33d50c00c2c8d0e54dfdef-stdout.gz": {
+    "bytes": 28,
+    "mode": 420,
+    "sha256": "920bab37e86085f50d56ab6e31fa8a1f8eafb4d8e517c25e38189c5ed21b0f99"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-4795cfce2d918f9b362483696d368433beddd0b9-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "0d82358f20ea3a71a65a0992823404c1f66b41ea3a8859bd65b57a5895b7c333"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-4795cfce2d918f9b362483696d368433beddd0b9-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "7671c679fcb49c7a64bee7710f724e32dd4a5add944f0d04ba346be85520ba50"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-4795cfce2d918f9b362483696d368433beddd0b9-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-4795cfce2d918f9b362483696d368433beddd0b9-stdout.gz": {
+    "bytes": 28,
+    "mode": 420,
+    "sha256": "cab603a50b81e0da6b29bbd539c7e8d189ea3d27c8a105c7990dbbd1e44e4a22"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-51f1cc1ce13fabbee972c372b770c950a9c1dd6c-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "e91b2efe62e33be1f847ad3f4c4dd4fc3e7212a00532e66d9d5a77a7565c5068"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-51f1cc1ce13fabbee972c372b770c950a9c1dd6c-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "06212701bfa0737148701358c3558cdeb18fac837fa952b7dc321a6bfe88595c"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-51f1cc1ce13fabbee972c372b770c950a9c1dd6c-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-51f1cc1ce13fabbee972c372b770c950a9c1dd6c-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "5c6e7df00f4174553567c645ac26e19d47445f83fb53978e29f36cd71a106cf0"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-559e72ca7e360e5df5f8995e46ccf2791b951310-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "91475a37950379c69c9e9f14d202324c40c07fa76501f09838fb200f136e8275"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-559e72ca7e360e5df5f8995e46ccf2791b951310-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "73348892b3369b6d60bbf56d9124982d839b211ddbe2555ef6acf35394d21ee8"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-559e72ca7e360e5df5f8995e46ccf2791b951310-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-559e72ca7e360e5df5f8995e46ccf2791b951310-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "030c23dd942714c27e6f8d5d0e7361b12dcad11a1e1139065196907589c30dc7"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-59eb393d5ca2fcb458104198ff44c6f9907679a8-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "d53ec39bdb52847d377e05bea758624217a78a6c2eb509620ed9343568288935"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-59eb393d5ca2fcb458104198ff44c6f9907679a8-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "14cd2a28ae860221fcac0a2595f2caca961c2e2c0b7c19000599e5d5c223a0ab"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-59eb393d5ca2fcb458104198ff44c6f9907679a8-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-59eb393d5ca2fcb458104198ff44c6f9907679a8-stdout.gz": {
+    "bytes": 28,
+    "mode": 420,
+    "sha256": "7101759d08e6003ec4ebe1bfcca9443fe79666eb85bcecea1ddf1994c5e790bd"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-5ce812765849299f0cd79e0a2a05c2e37829b9f1-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "00e31f56da65901b96c515ede54b3910b1484116cb3e4cdf5702eb2a7f007b77"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-5ce812765849299f0cd79e0a2a05c2e37829b9f1-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "0c89a1f74c35ba315bf19694f9c668e22a4d57e49c2605a748e988ccfd8f242a"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-5ce812765849299f0cd79e0a2a05c2e37829b9f1-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-5ce812765849299f0cd79e0a2a05c2e37829b9f1-stdout.gz": {
+    "bytes": 28,
+    "mode": 420,
+    "sha256": "4092dba149b191ee5db4326fe15e308f6227b87ed9ac2de603b8586de69e0435"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-5ef9d8b602850134bc71bd8d7765d0517185e710-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "b6545adadfed494f5c14e7a69002b097a9eef6042bce221b781cc7f794b52c87"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-5ef9d8b602850134bc71bd8d7765d0517185e710-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "a261005b69826d60cd0f50d02de5bf805e388e7cc0a54585ecff87301cd447b1"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-5ef9d8b602850134bc71bd8d7765d0517185e710-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-5ef9d8b602850134bc71bd8d7765d0517185e710-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "494daf81dc9a11937e7374dfb8fd931fda8d0fd0ce13677e10a18dc2ad5160c1"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-63f99ddf565914eea6e1dca86376e386688f87c5-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "2444a8a12977eec17a917bb9fddc02ca5d15730d98f24a4d2dca41e468e46d6c"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-63f99ddf565914eea6e1dca86376e386688f87c5-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "599010203c0e35514a07a491c947823adb847c31ab7de2b3d637ac9aa02246ce"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-63f99ddf565914eea6e1dca86376e386688f87c5-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-63f99ddf565914eea6e1dca86376e386688f87c5-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "755697decfe7f02a664ae710ddb30b0cd299af35931660655a0402b8d72773ff"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-66b7988c3808eca3a12ba6f3d81d554ffc6fd837-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "09bdcdfa0913066e46e4279626b5a1c653a5060e5f38f172c5b8ff631b0a465c"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-66b7988c3808eca3a12ba6f3d81d554ffc6fd837-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "d363fceb7e3658a0f2a6080e5e1a37cd3b51d14271ecb16e737d09d79101c470"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-66b7988c3808eca3a12ba6f3d81d554ffc6fd837-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-66b7988c3808eca3a12ba6f3d81d554ffc6fd837-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "def1d9bbbf7bb3305228b91acbc50953614c0b6963b51132c81cbee523185c3a"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-678e4fbb24cd1eaab8a67857063a65b73d3cf554-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "e886ef4a8ac8479ce535618ce65f1874553a63849e8071d8f1a5f85537d3572e"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-678e4fbb24cd1eaab8a67857063a65b73d3cf554-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "f80f4f9fff5ba9e7b39286d7e2ef589b1d92c7d54499af1f3646158ddfb4576d"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-678e4fbb24cd1eaab8a67857063a65b73d3cf554-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-678e4fbb24cd1eaab8a67857063a65b73d3cf554-stdout.gz": {
+    "bytes": 28,
+    "mode": 420,
+    "sha256": "c0b479866d3e744e4f9735bf6fb4de78edde2233431bfb2d3fbe20cbc5dc7789"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-6a6dceda8918b8ca8dccce0d01ef53866fba3729-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "e37284dd1115ca15247760847c20ad022cb44ddcf087e5efac048ddea947aaee"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-6a6dceda8918b8ca8dccce0d01ef53866fba3729-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "2f96aac0457d8474c8ae889f5783fd068b28f65f6ece2b85e94e4259457bdb27"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-6a6dceda8918b8ca8dccce0d01ef53866fba3729-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-6a6dceda8918b8ca8dccce0d01ef53866fba3729-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "bf9265197281de3814e4d594caea3038b7d310775f012d7db96a0b34833b85d5"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-6a7f92a4b852df600120b0b93b75b2b5ae4cf3fe-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "16531d57bb1d08efcb9ce4ffca7a3fbb38197e4ec0a25498cdd36c63abe17958"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-6a7f92a4b852df600120b0b93b75b2b5ae4cf3fe-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "3f07800a6e4e381ad21ba4bafe176d99391654fe82c0e79910badf213fd5865b"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-6a7f92a4b852df600120b0b93b75b2b5ae4cf3fe-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-6a7f92a4b852df600120b0b93b75b2b5ae4cf3fe-stdout.gz": {
+    "bytes": 28,
+    "mode": 420,
+    "sha256": "faec319cdbb91cda8705ed4d79739d89e8a1313eb3a370c97343800f9915f106"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-6ab6bc23691ada6cd223b650186a57b8de27c5fd-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "d2681c886620ed5340875f8b2cfe92978ed4d14aaa08a7b0fd3292b9aa0460ab"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-6ab6bc23691ada6cd223b650186a57b8de27c5fd-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "d79f52a28173c3529c832eabf3d46602ea9b044e3511be97bf1f5fbca27e95c0"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-6ab6bc23691ada6cd223b650186a57b8de27c5fd-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-6ab6bc23691ada6cd223b650186a57b8de27c5fd-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "15c11525e799bbf20a40c2d39c46a916b158ca6b51f4083f886afa2e5f8a4c5a"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-7663285d62b8b9a3aa509030241655c4ec266fda-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "2a99e29fc2c08f506621178f1b88ba001fe80736d654d9627711d72ca7a5b4e7"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-7663285d62b8b9a3aa509030241655c4ec266fda-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "80784b177e6d27f7d54b95dfd7c866321f94f743ca0383d3090301c1dd66fae7"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-7663285d62b8b9a3aa509030241655c4ec266fda-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-7663285d62b8b9a3aa509030241655c4ec266fda-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "93e465c70a1d9334f37e3dc660bbcff7ebc0548614a562418190b932cca7df20"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-769481eba944ff47ff067a20972c8da07a7dde98-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "c789a77085bec80ebf53976d62abda8374804a0a054d8a766bbe7b4f3481bb13"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-769481eba944ff47ff067a20972c8da07a7dde98-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "a699037c2562ad3747a60e85855bfbe9f3aae43a316c3558b0dd0418c479acf8"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-769481eba944ff47ff067a20972c8da07a7dde98-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-769481eba944ff47ff067a20972c8da07a7dde98-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "fefcaa9be2bc24148ab9a631f3655c7b5a58acab35130ee1a97118b6602811b0"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-82c4e5af734963150966cca116cb43b68ef335a9-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "f59fe0b6f0d98e348aa3feb758d91aa20a8179712b8576615f4e35bdf81fb5fb"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-82c4e5af734963150966cca116cb43b68ef335a9-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "4e26dd8aebea912b72e589ea14a445d288297e00f21f23cbd32aeb034cc0aeef"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-82c4e5af734963150966cca116cb43b68ef335a9-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-82c4e5af734963150966cca116cb43b68ef335a9-stdout.gz": {
+    "bytes": 28,
+    "mode": 420,
+    "sha256": "6d65451c1a0c93a2829875e4982965d23f30fef1db79def5e45f2478e2db20f1"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-841e20ae64eb608264df3a775da3925717da6f6e-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "c35d06473c56942a67889ac780090294a903cd9b7237dd38cee3303e2204f760"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-841e20ae64eb608264df3a775da3925717da6f6e-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "1e285af33aa3f55095c4f568bb039610d844309556d712c8b54dae0b614fc65d"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-841e20ae64eb608264df3a775da3925717da6f6e-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-841e20ae64eb608264df3a775da3925717da6f6e-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "03bba5666befbd7015f2f4f735e94dfee06ace0a833f94d6f17c6bb056b89c1e"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-87298de397e3c1489fc967b1118a654aeb0ac512-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "d0608e992e2bfdff9b49ea5f68a2465c5aa3f381bf8352547ce46140879f7507"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-87298de397e3c1489fc967b1118a654aeb0ac512-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "eeebca9831f5e905c30370b4dfb3e6599c6946e377115c264106193e3f7bb324"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-87298de397e3c1489fc967b1118a654aeb0ac512-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-87298de397e3c1489fc967b1118a654aeb0ac512-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "d0d42bab99b82888acd8f38c6bc14dcccd373bd11c8b0a31c22a59de963f1706"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-8a3c24a34a5605b81024bb3c62a087ae1cd62311-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "4479a124c0b1243931b02ca845503a8c42ca6ba215cc2a632ba2cc1d716d5ac0"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-8a3c24a34a5605b81024bb3c62a087ae1cd62311-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "3a298110005f6320e9d593687ba5e98a11b5d9a1695a7bbc388c9fd5c48dc386"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-8a3c24a34a5605b81024bb3c62a087ae1cd62311-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-8a3c24a34a5605b81024bb3c62a087ae1cd62311-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "88188e983f86f51a6463f8618be01d48756ce752151b5bbfc1c7433521485458"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-8e1dccbce035aee47a4f8a4d626464f822d24c2a-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "69175ee7d43de813ad6308abe0ad20b2845cd7bf7dd6bae0d27016f60b1456ff"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-8e1dccbce035aee47a4f8a4d626464f822d24c2a-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "be49797bb37eadddc79075d1e21c1e686b10a21aaef3cc48db27ec61a6199d08"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-8e1dccbce035aee47a4f8a4d626464f822d24c2a-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-8e1dccbce035aee47a4f8a4d626464f822d24c2a-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "4742d9cbd1f8b8f8a5facfb98874e397970bf531ee9d6fbc89205582bff6b3b3"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-93b31d136ade2f33891be1074930ccbbf68f6a37-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "c1b64509eab901ebefb4698aa0302818b1957c162cc71e1ee92cffa979e0e07a"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-93b31d136ade2f33891be1074930ccbbf68f6a37-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "ad4b15574e743d4db3f73b870d9f75033cb3172e45a4678b28f3985dac328df6"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-93b31d136ade2f33891be1074930ccbbf68f6a37-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-93b31d136ade2f33891be1074930ccbbf68f6a37-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "b86a470650fff6905b17c6bc13a94ba2a4e3037881dab6d4f6857423494adfb5"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-9edf8863aad5c9674c24c4b8efb2422647dc45bc-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "0ea200cb45fd8da7595968e635c5bf1d9167c87f61b7bc72caac62ddc7949795"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-9edf8863aad5c9674c24c4b8efb2422647dc45bc-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "9542e1afb1da62e8f980669054c4bf15373a38f143c288fef58d6e9953b90e20"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-9edf8863aad5c9674c24c4b8efb2422647dc45bc-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-9edf8863aad5c9674c24c4b8efb2422647dc45bc-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "12921d8a3363ea9fbb188e062678692362f64a83261d88508440108b88b347f4"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-9f41c3bca61d58f8afb6ee6e692673e4f02f1de9-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "bff7237e3170dae387a30d44c5d886d6acc94ed2419faa88805238fe3b9887da"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-9f41c3bca61d58f8afb6ee6e692673e4f02f1de9-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "9804b12b8047a32aba0155bae8d9c0202d99f288e4d53964cd7a04de46dc18f6"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-9f41c3bca61d58f8afb6ee6e692673e4f02f1de9-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-9f41c3bca61d58f8afb6ee6e692673e4f02f1de9-stdout.gz": {
+    "bytes": 28,
+    "mode": 420,
+    "sha256": "94ed494ad524205f660444cbe7cd92b251e8e85676259b34bcfe23e1ed7d04fe"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-9f88826feb267b794c8bdf5664595c3af32635e8-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "9f43f35261078a12d505b6fccfe20c83be74e772be97fa89a66e42a2f6835729"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-9f88826feb267b794c8bdf5664595c3af32635e8-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "bcb8ff3f03862e704ae597cd5b7d03fc4dd45cba2141f4102bd939df739fd0bd"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-9f88826feb267b794c8bdf5664595c3af32635e8-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-9f88826feb267b794c8bdf5664595c3af32635e8-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "ee6cd2a40a0ae0492282a97497318587b7d4d5d40b84f53ea51ad7cf5653e50c"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-aa63a56636993a308bc71f26ab387c5fd19f4e03-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "ad1bf820e29c11f806f4c27363f37d741e28400c118ed11093731a3e60ce009c"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-aa63a56636993a308bc71f26ab387c5fd19f4e03-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "071418f44de67f4d1e1cbce35f49b5187f24eef3245d24c81cc9572f8143c3f3"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-aa63a56636993a308bc71f26ab387c5fd19f4e03-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-aa63a56636993a308bc71f26ab387c5fd19f4e03-stdout.gz": {
+    "bytes": 29,
+    "mode": 420,
+    "sha256": "3307940198bfa9ac21c9afc9622be41122f9efa6896766b03a1716026238232a"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-ab1f9c5bf389dc8d0286c2f4dbd8ae3d205a1816-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "31183071f4ca38b4d68b67884f85755727e3166d120291dc33f99c71a9ebf3a1"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-ab1f9c5bf389dc8d0286c2f4dbd8ae3d205a1816-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "e7eb86aaa3a55883dc4d69765a35109cf258c524d02c8f55ed82d057e509a27d"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-ab1f9c5bf389dc8d0286c2f4dbd8ae3d205a1816-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-ab1f9c5bf389dc8d0286c2f4dbd8ae3d205a1816-stdout.gz": {
+    "bytes": 28,
+    "mode": 420,
+    "sha256": "0e1f96e581f54fa01444178650878f938a402c2ff255fdc0d956e427a9e6331d"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-ac684b5b10e78595277abb55df9051eee363f433-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "17e90eea29d52692bd72b5ad6388a99b478161f30d06a14978acc3852e860462"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-ac684b5b10e78595277abb55df9051eee363f433-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "d9d44b411798e55cf67073d1747f09bf37480727c3ac3d1d283a4e154117804b"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-ac684b5b10e78595277abb55df9051eee363f433-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-ac684b5b10e78595277abb55df9051eee363f433-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "53d48de24b5466d3a7962183bd3d241c7496f0eb54b7ee0311608dbe0dd46682"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-ade6c804d3a1e758ca8041cbbb9796da81e48488-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "a9236bca2c00fac488bbf4e8871d0c567014de4ed7e2b80787636a6ad16b387b"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-ade6c804d3a1e758ca8041cbbb9796da81e48488-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "80fab065ee820ca547d69d895cb97b438276629068f828f957f874eb8657a442"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-ade6c804d3a1e758ca8041cbbb9796da81e48488-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-ade6c804d3a1e758ca8041cbbb9796da81e48488-stdout.gz": {
+    "bytes": 28,
+    "mode": 420,
+    "sha256": "bd8d0f5464db83c9a0b3a143a1de5b180786a90926a47f021471c6676c8cf62b"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-af0697168537a0d87b7ea3039677cfd6b5e65873-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "097a1c0669df91422f02c6347dd1395e9db925e47a1ec69fe6357990c977e4c9"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-af0697168537a0d87b7ea3039677cfd6b5e65873-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "44e116af174a2f925c2b5b6ffbcbc3a3a82ab98a859b26f66e93a4a7ae7b2ad3"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-af0697168537a0d87b7ea3039677cfd6b5e65873-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-af0697168537a0d87b7ea3039677cfd6b5e65873-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "bfde5bceed4de7fd4ca9c18c581b0b7f6306c49c9e1702f4bbdf1a5272b66f4d"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-b5c50c7644b953ef4e61fe884731c209c3dc7f30-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "696069367cb8cf771c0d369bcbbbe55fef0af08822f2091716d4485af7309733"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-b5c50c7644b953ef4e61fe884731c209c3dc7f30-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "cf78fe925c061b4375f0e8e4f40cf6bdf9585c6f486ca26e1612d6f348d17972"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-b5c50c7644b953ef4e61fe884731c209c3dc7f30-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-b5c50c7644b953ef4e61fe884731c209c3dc7f30-stdout.gz": {
+    "bytes": 28,
+    "mode": 420,
+    "sha256": "3f82529465f60084600226f750a2e1bfbd01bbf23ec8b2631c7860a0d724c2f2"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-b6910e7029444c192f8a4127f4d98c7a99375dfd-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "e04f28d726bc85e34afa95e60c3dd658190b3e4ead0b42d391801888d02e137f"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-b6910e7029444c192f8a4127f4d98c7a99375dfd-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "3ffe0471c10ccf26d69f89c717206006078cbe3a9951a3299755ef9b671527e3"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-b6910e7029444c192f8a4127f4d98c7a99375dfd-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-b6910e7029444c192f8a4127f4d98c7a99375dfd-stdout.gz": {
+    "bytes": 28,
+    "mode": 420,
+    "sha256": "f575546a2b36a1fc5033e394418b8dde00e0380fe8246cff6f0cb7a6e99fd89f"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-baeeaa037a568c9a9927321e7178982dcf1d7795-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "5aa3e94256104cc25f66fdf3c3010c760b8dadcabc575116f206ffdba9fe71cd"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-baeeaa037a568c9a9927321e7178982dcf1d7795-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "cf9a3844cce9c6b66b7043b4ea3ac3abf3d085a825496432d72734721ebf746c"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-baeeaa037a568c9a9927321e7178982dcf1d7795-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-baeeaa037a568c9a9927321e7178982dcf1d7795-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "4d043ddd433bcd10b27950e5ca0b3dd04b6122f07761e6d16cec4128bfc76dfc"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-c14cc07d95ed599285769a556be17601e0e675bc-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "376158175542fd141acfc10d55eb1bab97f4702cd1d992d4d77675170f64c262"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-c14cc07d95ed599285769a556be17601e0e675bc-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "131c0305ca34155d855785f210e60cb47174ad8409dcda70e4ced9b9e4876f6a"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-c14cc07d95ed599285769a556be17601e0e675bc-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-c14cc07d95ed599285769a556be17601e0e675bc-stdout.gz": {
+    "bytes": 28,
+    "mode": 420,
+    "sha256": "580765cd37667b10f0926e1ac9ec6c98a0275f7f633327e016c8516d525193a3"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-c15977a1342755c65d0c93f20b4c620b7e27d63f-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "53bbcc34ac38486f0737771d38f5193acdab2978369f8c0ef7de818301218d6b"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-c15977a1342755c65d0c93f20b4c620b7e27d63f-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "09f1099bb2160c90d13d26b7b2879e9670381b51440b63386ec565ef26dd8079"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-c15977a1342755c65d0c93f20b4c620b7e27d63f-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-c15977a1342755c65d0c93f20b4c620b7e27d63f-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "48c6e2952d41dd2d0215c2fcd7d59c8e2b641e334c0b28f02ecc7fbbe0247d53"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-ce66fb9573d802971de3a5b1ee05797a496830d4-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "5d3aa3258843aced48be98016f08dc533990565f27d7161489ab7fd05d053d51"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-ce66fb9573d802971de3a5b1ee05797a496830d4-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "a99f94aea8932ffa06f1f34c717ae8333c3545bf9f3b5609ee47f75335acb901"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-ce66fb9573d802971de3a5b1ee05797a496830d4-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-ce66fb9573d802971de3a5b1ee05797a496830d4-stdout.gz": {
+    "bytes": 28,
+    "mode": 420,
+    "sha256": "d42a499550f3a1a79316cb19e57dc3ab6d2197c8b3306903eb764877f4f1225f"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-cf9c8e73ceb37314a13bde01b2f0ff0efe12c685-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "1e76b325c15004e7980c5a4cb5895ba4e584ff22063ee47755a45a0fb048c81b"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-cf9c8e73ceb37314a13bde01b2f0ff0efe12c685-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "95a1cfb7f658cf496fad38476f4630a99cdbb6649d57f88a61888be3c726d0ab"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-cf9c8e73ceb37314a13bde01b2f0ff0efe12c685-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-cf9c8e73ceb37314a13bde01b2f0ff0efe12c685-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "f5edf65b0550e7a0355f9b8bef35ae13b7ae7159f7f1601084dbb81adca7f4a4"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-cfdb16af8024aabb4f6b39552874445b5cf34aa0-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "ae736eeb680e581e8b40dcb12237a57f3a4f59830a593fd13bdfef5b684b78b5"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-cfdb16af8024aabb4f6b39552874445b5cf34aa0-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "c66cc8afc9b193c6672685a1803be1262c19d54c96266f4bbe3b8787762cc7d9"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-cfdb16af8024aabb4f6b39552874445b5cf34aa0-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-cfdb16af8024aabb4f6b39552874445b5cf34aa0-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "13fbab007dda18561a2ed23a95d7b173a430349d9c6e6fa9fb678fd41d03bc2c"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-d6e163200634e5e7966734455d900b310feac735-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "aa795a921198295af98f376170a3207c79ae99eab8e3bf91a4f3fbd29ba651a8"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-d6e163200634e5e7966734455d900b310feac735-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "e39aca8085d8c56d2315a40d07da17f54db70d971fbb308239587b3f65aa153f"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-d6e163200634e5e7966734455d900b310feac735-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-d6e163200634e5e7966734455d900b310feac735-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "4e1b90d7d29c8430b06e7260911f7a83b3fb0bc6c926b4fde13e46d6a82ba62f"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-d9f7b19f8d6fd72b2a426b1730f074ea69a3f441-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "f691aa653a6b72fb7254a34d08d55044fb28a959985ffa6ebe65640ad5a9fa50"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-d9f7b19f8d6fd72b2a426b1730f074ea69a3f441-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "e0ee6f2384478afdaa36269f06c2d83f4831b27e18b4757801c50ae32d14b57a"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-d9f7b19f8d6fd72b2a426b1730f074ea69a3f441-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-d9f7b19f8d6fd72b2a426b1730f074ea69a3f441-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "e35e8dfffe13544ea25009deb7ac60e8a10d65ee919b64c47235417275675b28"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-e09511597f857fe9d96c325a355b32b6ec1120df-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "8eece53a4b3f41eaf50e5f4bd105d1412500311f3c729317d447e7bf652ed047"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-e09511597f857fe9d96c325a355b32b6ec1120df-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "512b4142bdcab616e0bd1f23fa202aa724729cbe10fce8ffce82daad8e34b6fb"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-e09511597f857fe9d96c325a355b32b6ec1120df-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-e09511597f857fe9d96c325a355b32b6ec1120df-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "0baf1e393d0e119378a3d726884c58ada2aec2cd9e0579860710cd437b28d5c0"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-e8619eb127ef52477b17979b055d7027956635b9-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "121678766b27e26b15a3644d53315d152998f594eea99e5b8219f4181de40aab"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-e8619eb127ef52477b17979b055d7027956635b9-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "d674f2b7958090d5c8760eb6ddacf14af60ad823f99330f152d052e9618a395c"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-e8619eb127ef52477b17979b055d7027956635b9-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-e8619eb127ef52477b17979b055d7027956635b9-stdout.gz": {
+    "bytes": 28,
+    "mode": 420,
+    "sha256": "8172f13ae93d3cfa85866d325174f1f9af8d5192c15e2512823dd04eefc1cfc5"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-f2d737cf1f8fa5ad42604521cf920a8b7389c158-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "e82f1a93f1172ad0c0323b98328c4a6ffb563119b769fb1ce8aab962779e4a42"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-f2d737cf1f8fa5ad42604521cf920a8b7389c158-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "194566f06feab073cb70dcfd55ef03c33929c1eb25ea3db15533d8ed1cbee53e"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-f2d737cf1f8fa5ad42604521cf920a8b7389c158-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-f2d737cf1f8fa5ad42604521cf920a8b7389c158-stdout.gz": {
+    "bytes": 28,
+    "mode": 420,
+    "sha256": "95bd463919d0e5459e6d56072dafd8d827f5bf21671a834a803e19779498fafc"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-f383cdfd6809f3591223519e5e97f1a7ab46fc3a-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "45787a4d1aa093a029d084f7c8607b3db9a6f19ee61ba585f28b5f08fe7c583a"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-f383cdfd6809f3591223519e5e97f1a7ab46fc3a-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "66963d6b6526dae1f2e7f04a3d0c03236396e6ac5acdba02df7ee1562b1d7777"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-f383cdfd6809f3591223519e5e97f1a7ab46fc3a-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-f383cdfd6809f3591223519e5e97f1a7ab46fc3a-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "aa30ebd51f4d331447b03be5625dc471445b46e8a0ec6c4b01c2874815f0aaa3"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-fa2807162cb48d5efe0e4221dee802d4fae6c409-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "78274ec446d436b98004f017cbd7113555c8dcfa787b3bb3c76c2baa5b0527d2"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-fa2807162cb48d5efe0e4221dee802d4fae6c409-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "bd6d6311644e2f2a2bc76dabbcb7f78e4014f0af3c1fe736cbc9c6f042d7c01a"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-fa2807162cb48d5efe0e4221dee802d4fae6c409-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-fa2807162cb48d5efe0e4221dee802d4fae6c409-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "52cdcfeb2c4d2e809dcf86253eab57e0fcad228dcabd9dcb418e5627df535ee8"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-fac69d29da85cc75b6770758a2068e16b3b63274-command.json": {
+    "bytes": 171,
+    "mode": 420,
+    "sha256": "71d42f4640a2c7761ea8368f07d73213098d3b676a70222528cc5383a0932122"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-fac69d29da85cc75b6770758a2068e16b3b63274-result.json": {
+    "bytes": 235,
+    "mode": 420,
+    "sha256": "e5e72ee2f8d81b54e2d4ddcac0a7d7e96559c8c1b9b4801ba0341a3743b18a13"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-fac69d29da85cc75b6770758a2068e16b3b63274-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/size-fac69d29da85cc75b6770758a2068e16b3b63274-stdout.gz": {
+    "bytes": 27,
+    "mode": 420,
+    "sha256": "908e220f0e5a68d5cea000cc8a1759975c1c80f3582224d54ae52cc65fc3ca41"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/source-before.json": {
+    "bytes": 713,
+    "mode": 420,
+    "sha256": "0e4c3722d46ad41da9ce23ebe2931592dba72559b8529338479526e60abfea56"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/verify-0-command.json": {
+    "bytes": 199,
+    "mode": 420,
+    "sha256": "6097d191844fd4961d1a668102e99da800a31fb111803724c1c20cbef051802f"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/verify-0-result.json": {
+    "bytes": 263,
+    "mode": 420,
+    "sha256": "c9345d7cb5913c469f82b74d1b129c56f397db0a0130401f739a2b1f3c24ff6f"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/verify-0-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/verify-0-stdout.gz": {
+    "bytes": 62050,
+    "mode": 420,
+    "sha256": "1af5aee41934bb505134f4d409c4f5391cfadfee765c81a09d64d89cc0cda1bb"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/verify-1-command.json": {
+    "bytes": 199,
+    "mode": 420,
+    "sha256": "54609ba775b1b469fecf18a423e5d85b911a2c65dde43edfeb4a49c2d44c86cc"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/verify-1-result.json": {
+    "bytes": 263,
+    "mode": 420,
+    "sha256": "55edcf53c766c014ef80de9e81afe0a1dd6ce402ba22dcbebfe81d4442774604"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/verify-1-stderr.gz": {
+    "bytes": 20,
+    "mode": 420,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/verify-1-stdout.gz": {
+    "bytes": 82065,
+    "mode": 420,
+    "sha256": "fc6242690da2967a1e7493967abb9fc0857d194fc788a128de3c5b12aa4f2ae9"
+  }
+}

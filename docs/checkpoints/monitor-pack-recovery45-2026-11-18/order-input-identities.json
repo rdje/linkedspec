@@ -1,0 +1,22 @@
+{
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/order_control.py": {
+    "bytes": 2161,
+    "mode": 420,
+    "sha256": "bfd5bb19df9a4fe550519cd8ac7bfd73ace97f572f575012977cda0eab4841d5"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/qualified/manifest.json": {
+    "bytes": 1609612,
+    "mode": 420,
+    "sha256": "3d2743bf61a059c5272196d94d2158790b31777efa8bb518753f0e101a31be5c"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/recover_qualified.py": {
+    "bytes": 7371,
+    "mode": 420,
+    "sha256": "d1fe6c7f7122da81e469ec591de296be629916d03a475054d49fbbc8220b6b85"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/source-before.json": {
+    "bytes": 713,
+    "mode": 420,
+    "sha256": "0e4c3722d46ad41da9ce23ebe2931592dba72559b8529338479526e60abfea56"
+  }
+}

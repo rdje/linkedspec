@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.45.1.0",
+  "claims": [
+    {
+      "name": "two-pack-byte-recovery",
+      "statement": "Both dated packs independently restore175920419 bytes. Qualified2841 ranges/121 recipes/47583349 payload bytes; first epoch2779/3/111443113. Eight semantic corruptions and actual-original valid-range reorder reject; actual Git private8-byte cap exposes original fetch-before-check and qualified metadata refusal. Originals intact.",
+      "scope": "Exactly two dated opaque byte inputs. Payload excludes supporting evidence and existing Git dictionary bodies. Originals intact; no whole-cohort/future/net-space, native validity, source-origin/physical or disposal admission.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/monitor-pack-recovery45-2026-11-18/review.py --originals",
+        "granularity": "Each range, dictionary blob, complete named source bytes, before-use phase archive and actual semantic/resource/order control.",
+        "result": "{\"limits\": \"Exactly two dated byte inputs; payload figures exclude supporting packet and existing Git dictionary bodies. No whole-cohort/future/net-space, native validity, source-origin/physical or disposal admission. Preparation/outer/per-read/native closure remains4.2/SESSION5.\", \"native_resource_ordering\": \"Original RED / qualified GREEN at private8-byte cap\", \"original_comparison\": true, \"original_epoch\": {\"limits\": \"Two named opaque-byte cases only. No whole-cohort/future savings, native pack validity, physical/source-origin custody or disposal admission.\", \"original_comparison\": true, \"payload_bytes\": 111443113, \"recipe_ranges\": 3, \"result\": \"PASS\", \"sources\": [{\"bytes\": 64561756, \"path\": \".linkedspec-data/push-monitor/20261118T020843.865866Z/outgoing-estimate.pack\", \"sha256\": \"af49f06c5a89e9f7649499eeb828bdcbcecceda95f520d98f847d03aa3acbf4d\"}, {\"bytes\": 111358663, \"path\": \".linkedspec-data/push-monitor/20261118T065634.561792Z/outgoing-estimate.pack\", \"sha256\": \"c173117a2a785e74a247a2145e79f5d5133b590a1df54c23f9fa01128a576631\"}], \"unique_ranges\": 2779}, \"qualified_epoch\": {\"limits\": \"Two named opaque-byte cases only. No whole-cohort/future savings, native pack validity, physical/source-origin custody or disposal admission.\", \"original_comparison\": true, \"payload_bytes\": 47583349, \"recipe_ranges\": 121, \"result\": \"PASS\", \"sources\": [{\"bytes\": 64561756, \"path\": \".linkedspec-data/push-monitor/20261118T020843.865866Z/outgoing-estimate.pack\", \"sha256\": \"af49f06c5a89e9f7649499eeb828bdcbcecceda95f520d98f847d03aa3acbf4d\"}, {\"bytes\": 111358663, \"path\": \".linkedspec-data/push-monitor/20261118T065634.561792Z/outgoing-estimate.pack\", \"sha256\": \"c173117a2a785e74a247a2145e79f5d5133b590a1df54c23f9fa01128a576631\"}], \"unique_ranges\": 2841}, \"result\": \"PASS\", \"semantic_corruptions\": 8, \"whole_source_ordering\": \"Valid-range reorder RED against actual original bytes\"}"
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "A plausible manifest, wrong ordered bytes, malformed COPY or post-fetch size check could falsely qualify recovery.",
+        "oracle": "Direct live-original byte comparison; actual native Git blob/private-cap ordering; eight effective recipe/payload corruptions.",
+        "red_control": "Valid decoded ranges reordered: RED against original bytes. Eight semantic corruptions reject at intended checks. Original Git body fetched before private cap: RED; qualified metadata refusal before body: GREEN."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Before-use phase captures, actual native channels, logical Git dictionary identities/reachability and final reader/input seals retained. Preparation generators and outer capture are not all established before their own first use. Native/toolchain/physical/per-read/source-origin closure remains4.2/SESSION5; original native-pack admission30 is unchanged."
+      }
+    },
+    {
+      "name": "post-cleanup-outgoing-estimate",
+      "statement": "Committed08e40 estimates136089134 non-thin bytes/14 ahead versus cached3e04, excluding this prototype.",
+      "scope": "Committed HEAD against cached origin/main only; all uncommitted changes excluded. No network remote refresh or negotiated wire/server/future-size promise. Source/policy/config/ref/command and logical-object metadata retained before pack use; native/physical Git/cache/compressor/toolchain/OS closure remains4.2/SESSION5. Raw diagnostic pack remains ignored on this volume. Preparation100MB is advisory, not a bound on future work or CI receipt growth.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/publication-size-monitor-2026-11-12/measure.py",
+        "granularity": "Dated committed/cached-ref range and retained producer/ref/config/command/logical-object metadata.",
+        "result": "{\"ahead\": 14, \"cached_origin_main\": \"3e04f0830abb0338542027d7bf2d2634c34596e7\", \"decimal_gb\": 0.136089134, \"early_push_trigger_bytes\": 1500000000, \"estimated_non_thin_pack_bytes\": 136089134, \"evidence\": \".linkedspec-data/push-monitor/20261118T081252.341933Z\", \"gib\": 0.12674288265407085, \"head\": \"08e40f997d93e20128cf1ce22edfe531dbd3c344\", \"largest_outgoing_blob_bytes\": 21968703, \"largest_outgoing_blob_oid\": \"1a53b27dcad528b14e09c7dd26c92612cb088a3d\", \"limits\": \"Committed HEAD against cached origin/main only; all uncommitted changes excluded. No network remote refresh or negotiated wire/server/future-size promise. Source/policy/config/ref/command and logical-object metadata retained before pack use; native/physical Git/cache/compressor/toolchain/OS closure remains4.2/SESSION5. Raw diagnostic pack remains ignored on this volume. Preparation100MB is advisory, not a bound on future work or CI receipt growth.\", \"object_format\": \"sha1\", \"object_rows\": 2343, \"pack_footer\": \"2f02f04be8f14bf64248575ff34a3326caac7384\", \"pack_sha256\": \"0df5eb5608e658ab8977bf455632f11faa770000f8ebe36c5221331c137904bb\", \"packed_objects\": 2343, \"preparation_due\": false, \"preparation_threshold_bytes\": 1400000000, \"remaining_to_trigger_bytes\": 1363910866, \"trigger_reached\": false, \"unique_object_ids\": 2343}"
+      },
+      "falsify": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.30",
+        "reason": "Actual native-pack admission/falsification remains30. Recovery prototype preserves bytes only; raw current diagnostic pack remains on this volume."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Before-use phase captures, actual native channels, logical Git dictionary identities/reachability and final reader/input seals retained. Preparation generators and outer capture are not all established before their own first use. Native/toolchain/physical/per-read/source-origin closure remains4.2/SESSION5; original native-pack admission30 is unchanged."
+      }
+    }
+  ]
+}

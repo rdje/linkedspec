@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "bash",
+    "tools/run_python_project_data.sh",
+    "docs/checkpoints/monitor-pack-recovery45-2026-11-18/review.py",
+    "--originals"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-18T08:57:10.849853+00:00",
+  "exit": 0,
+  "ended_utc": "2026-11-18T08:57:14.822015+00:00"
+}

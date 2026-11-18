@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":7582,"lines":74,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-staged-ast-enrichment-marker-provenance.md","sha256":"734c7ff49c4151832b2068a574d42e26be7a2b016c3326a6b168c42760a868ec","type":"member"}
 {"bytes":6346,"lines":69,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-staged-ast-enrichment-recursive-authority.md","sha256":"4c2c8f7576879183f76992fe04866efd566be5d3eb6830dfb725677fdb0a1add","type":"member"}
 {"bytes":17995,"lines":165,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-staged-marker-retired-identity-risk.md","sha256":"75ff9ad2cf164bfc1e85b73118b589e7fb13cbd6826f3d44eb004369d0796279","type":"member"}
 {"bytes":3064,"lines":18,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-string-predicate-source-guards.md","sha256":"854a040955aac53e6136ccf4d6cfbc86dc5776a3731d850320b4cdf427e7d7c0","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":3120,"lines":47,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-build-requirements-documentation-gap.md","sha256":"6d90e2d30957f9651ca0c92342f1ab4de388f6eb188ac905e78bb10ae9499e11","type":"member"}
 {"bytes":5021,"lines":70,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.78.6.2","path":"docs/knowledge/rust-callable-array-transform-result-guards.md","sha256":"46ef4a466e06cc77156662f676ecac36fa99d45538ff91bfa4b70fee25dda185","type":"member"}
 {"bytes":6761,"lines":95,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-callable-codeblock-dynamic-invocation.md","sha256":"f0f6aaec5279a6ef519a96d9c651e2e3eb5e134f3cee8f901943272fdb9ef79d","type":"member"}
-{"bytes":6575,"lines":84,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-callable-codeblock-literal-state.md","sha256":"0f331db9cb0aa3579c8d1a0c37f53cdb93300be1b61b6e1be4c4558ecae53bbe","type":"member"}
