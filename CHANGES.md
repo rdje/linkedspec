@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-18 — dispose of inactive closed compiler-cache groups
+
+TYPE-REFERENCE-BOOK.1.2.23.4.45.0: Removed1410 closed/unbound compiler-cache inodes:6585719947 logical/6588628992 allocated metadata bytes;25720 other entries retained. Rust6 passes with both old caches unavailable. Eight outside-link losses independently qualified; selected inodes original-exact, retained post-Rust stat identities exact. Twelve private/ten transition/five recovery controls pass; roots restored/no quarantine. Recreated cache retained; no physical/APFS net-space or full native claim. Evidence: `docs/checkpoints/compiler-cache-cleanup45-2026-11-18/REVIEW.md`.
+
 ## 2026-11-18 — retain Perl root source anchors before path interpretation
 
 TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.1: All159 sources/322 I/O sites/52 unbound candidates retain655547 tokens/817218 nodes/51989 symbols/1002 opaque source gaps. Nine specimens/source RED/13 controls/current159 PASS. Distinct refused instruments remain retained. No binding/path/runtime/fixture admission. Safe cleanup45 is next under the director request. Evidence: `docs/checkpoints/perl-root-source-anchors-2026-11-18/REVIEW.md`.

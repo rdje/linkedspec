@@ -1,0 +1,42 @@
+{
+  ".linkedspec-data/verification/project-data-cleanup46-3/compiler-probe.json": {
+    "bytes": 5141,
+    "mode": 420,
+    "sha256": "7d516d18b1bf6728bb4e84226b347163fb6d66b941e293ac5370a9c57f94b078"
+  },
+  ".linkedspec-data/verification/project-data-cleanup46-3/compiler-probe/cleanup_fixture.o": {
+    "bytes": 3432,
+    "mode": 420,
+    "sha256": "8c354e0f2901d2a006fc2363a4626e18b5e4afc7edb817588457f146d01190b8"
+  },
+  ".linkedspec-data/verification/project-data-cleanup46-3/compiler-probe/executable": {
+    "bytes": 462072,
+    "mode": 493,
+    "sha256": "a9534b290231278d43ea2770e2ec5f00e992e130ec1b7d48b3dcd3d1fe00bee2"
+  },
+  ".linkedspec-data/verification/project-data-cleanup46-3/executable-probe.json": {
+    "bytes": 833,
+    "mode": 420,
+    "sha256": "d813e58008a0ce1387ab2003f04e320e77e906694e477321eea6aade0e6fba18"
+  },
+  "docs/checkpoints/compiler-cache-cleanup45-2026-11-18/accepted_support.py": {
+    "bytes": 6663,
+    "mode": 420,
+    "sha256": "059891c154799a1c716ad10a1b254839b65c0e33734468ee949ec3299cf213c8"
+  },
+  "docs/checkpoints/compiler-cache-cleanup45-2026-11-18/cleanup.py": {
+    "bytes": 17596,
+    "mode": 420,
+    "sha256": "3ba6f0319364460709c7a43ab136d68449958d8398d9f0ce982373e42f17f9e1"
+  },
+  "docs/checkpoints/compiler-cache-cleanup45-2026-11-18/guards_qualified.py": {
+    "bytes": 5818,
+    "mode": 420,
+    "sha256": "0c8e682a36c3d9f83ad1cf96cfadf6be1c1bbcd38b60a8ec1ec7b4eb0a763071"
+  },
+  "docs/checkpoints/compiler-cache-cleanup45-2026-11-18/support.py": {
+    "bytes": 6707,
+    "mode": 420,
+    "sha256": "d47e82a8493354b513652ee30509270706201582fca722a2b9c8f2a63503aeb8"
+  }
+}

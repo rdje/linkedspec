@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":4108,"lines":53,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-basic-family-mixed-source-provenance.md","sha256":"96625a87e8fdd0ba3f407ddf10c21822420c61ac7c847ffa5975c091552f4d07","type":"member"}
 {"bytes":3736,"lines":42,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-basic-regex-source-provenance.md","sha256":"a2b9294610841934ac8b3f75654bae929e794cd8e6eec03ab03c612ffb1c444d","type":"member"}
 {"bytes":6960,"lines":88,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-basic-statement-event-source-provenance.md","sha256":"f71fd04cba4b73cb1637e58975b1b9a74af2238a1feca17a06f519a3498edfad","type":"member"}
 {"bytes":5456,"lines":70,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-basic-statement-source-frames.md","sha256":"809b7a5c029e77c83e8b3ecce63f6ca66f01a213d26f54a3c545a818222a4f22","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":7435,"lines":94,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-main-method-required-capture.md","sha256":"6234833af14e9e3f3dcbb87bf6eeb561b0265321570c3a38b589941172121f30","type":"member"}
 {"bytes":3308,"lines":45,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-mapped-replacement-nested-continuation.md","sha256":"42f58aafaefc7e15947a49c1d5bbbba920ff3757c9983d1a26c8a2eb731741dd","type":"member"}
 {"bytes":12622,"lines":187,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-mark-name-argument-readiness-gap.md","sha256":"129bbc3a71c35128fdc2dd906bdb0d61cc02da41098c86003f077672664ffb9f","type":"member"}
-{"bytes":2991,"lines":43,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-match-alias-writability.md","sha256":"26c7e28e0703b2f94171c586bec100964d062f764db3534ffe5a4c119d9f89c8","type":"member"}

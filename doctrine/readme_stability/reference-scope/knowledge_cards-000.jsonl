@@ -103,6 +103,7 @@
 {"bytes":2525,"lines":36,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/claim-verification-index-snapshot.md","sha256":"9813ce0b27a615c2751dc0ae6fff27cd220f54269ea4843ff2654809017a8ab4","type":"member"}
 {"bytes":2757,"lines":38,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/codeblock-matches-checkpoint-input-closure.md","sha256":"2641dddfe8fdc26164bdb999da8e8ba3f52b762693aef4a3cfee74461cb68a3b","type":"member"}
 {"bytes":2563,"lines":32,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/codegen-inspector-thin-facade-break.md","sha256":"161882d9d2864c0b37bf5363ec9321a2227dfce90c746e2ba0aa7f60f12a0990","type":"member"}
+{"bytes":2198,"lines":34,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.45.0","path":"docs/knowledge/compiler-cache-retained-link-transition.md","sha256":"3cb9a2b7fa9488effcd96e5f777978d3d3ae2324d11bd5e5597beab3fd92640f","type":"member"}
 {"bytes":2202,"lines":39,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/compilerstate-internal-model.md","sha256":"50a4dcc14df7453f3e3736c767319bcdf90cc8897da06b5b5c63b96c5b1905a5","type":"member"}
 {"bytes":4387,"lines":54,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/complete-current-mark-inventory-gap.md","sha256":"e6767e456fd548bd34ea7a76eb1287e85f2d85fdf98ac6a7de6f49682c425cbf","type":"member"}
 {"bytes":4997,"lines":61,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/complete-named-mark-perl-rust-parity.md","sha256":"8e340a6d88479215e8b9b195691dee43e16dcce9c0b458e520b0d3f60a40a20a","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":3080,"lines":35,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/context-names-public-native-readiness.md","sha256":"ac4b059b69e9d0219122bd01bff864287361a3e0fd8cefb1b59597476c5cf3c5","type":"member"}
 {"bytes":3037,"lines":34,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/context-names-readiness-reconciliation.md","sha256":"0ad50f09b7347412e1a4ed860e15c81ff63f61a88a796e68e4d36f76383ee775","type":"member"}
 {"bytes":2764,"lines":33,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/context-names-rust-carrier-readiness.md","sha256":"0b46397cd574d81f16764d2bb7eb58c10044d6f9d6488128fa23a09325daf908","type":"member"}
-{"bytes":5227,"lines":28,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/copied-null-contains-composition.md","sha256":"1531e58ffb4d443d011ffb06fde9cad3827d84423560077569da5ae69bfcf500","type":"member"}

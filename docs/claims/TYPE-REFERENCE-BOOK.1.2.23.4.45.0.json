@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.45.0",
+  "claims": [
+    {
+      "name": "guarded-incremental-cache-disposal",
+      "statement": "Removed1410 closed/unbound compiler-cache inodes:6585719947 logical/6588628992 allocated metadata bytes;25720 other entries retained. Rust6 passes with both old caches unavailable. Eight outside-link losses independently qualified; selected inodes original-exact, retained post-Rust stat identities exact. Twelve private/ten transition/five recovery controls pass; roots restored/no quarantine. Recreated cache retained; no physical/APFS net-space or full native claim.",
+      "scope": "Exact named two-root population, original selected inode cohort and qualified retained metadata epochs. No physical/APFS free-space causality, exact disposed payload replay, other-user/future/concurrent-adversary liveness, cold bootstrap or whole Rust suite.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/compiler-cache-cleanup45-2026-11-18/review.py",
+        "granularity": "Each original entry/selected closed inode/header/hash observation, retained transition, actual removal journal/final namespace and native six-test/liveness input-output.",
+        "result": "{\"current_boundary\": true, \"limits\": \"Unique-inode logical/allocated metadata, not physical/APFS free-space causality. Original disposable payloads intentionally not archived. Warm Rust6 only; recreated cache retained. Full native/per-read/physical/source-origin custody remains4.2/SESSION5.\", \"private_guards\": 12, \"qualified_link_losses\": 8, \"recovery_controls\": [\"selected link count\", \"executable header\", \"retained payload\", \"missing keeper\", \"journal omission\"], \"result\": \"PASS\", \"rust_tests\": 6, \"totals\": {\"allocated_bytes\": 6588628992, \"inodes\": 1410, \"logical_bytes\": 6585719947, \"names\": 1410, \"retained_entries\": 25720}, \"transition_controls\": 10}"
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "Partial links, executable disguises, missed bindings/activity, metadata drift or an unperformed/incomplete disposal could be reported as safe.",
+        "oracle": "Actual public-compiler fixtures, a real open alias and outside-link removal, original/post-Rust/final namespaces, native Rust6 with old caches absent, and independent recorded-fate recovery.",
+        "red_control": "Actual open-alias refusal; executed metadata-only model RED; original retained-stat RED before qualification. Twelve private/ten transition controls and five independent artifact corruptions reject at their intended boundaries."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Owned instruments/logical metadata inputs are retained before each phase; actual native commands/results/full Rust channels and after-use executable copy survive. Original disposable payload bytes are intentionally not archived. Full native/toolchain/library/cache/OS, physical/per-read/outer-first-use and source-origin custody remains4.2/SESSION5. Unrelated lsof process metadata is not retained; boundary proof is same-user only. No exact obsolete-build reproduction or full native admission."
+      }
+    },
+    {
+      "name": "post-source-anchor-outgoing-estimate",
+      "statement": "Committed fc5966eaa estimates111358663 non-thin bytes/13 ahead versus cached3e04, excluding cleanup.",
+      "scope": "Committed HEAD against cached origin/main only; all uncommitted changes excluded. No network remote refresh or negotiated wire/server/future-size promise. Source/policy/config/ref/command and logical-object metadata retained before pack use; native/physical Git/cache/compressor/toolchain/OS closure remains4.2/SESSION5. Raw diagnostic pack remains ignored on this volume. Preparation100MB is advisory, not a bound on future work or CI receipt growth.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/publication-size-monitor-2026-11-12/measure.py",
+        "granularity": "Dated committed/cached-ref range and actual retained producer/ref/config/command/logical-object metadata.",
+        "result": "{\"ahead\": 13, \"cached_origin_main\": \"3e04f0830abb0338542027d7bf2d2634c34596e7\", \"decimal_gb\": 0.111358663, \"early_push_trigger_bytes\": 1500000000, \"estimated_non_thin_pack_bytes\": 111358663, \"evidence\": \".linkedspec-data/push-monitor/20261118T065634.561792Z\", \"gib\": 0.10371083673089743, \"head\": \"fc5966eaab3f88abaa5133ffd6d1612b3544c2d6\", \"largest_outgoing_blob_bytes\": 21968703, \"largest_outgoing_blob_oid\": \"1a53b27dcad528b14e09c7dd26c92612cb088a3d\", \"limits\": \"Committed HEAD against cached origin/main only; all uncommitted changes excluded. No network remote refresh or negotiated wire/server/future-size promise. Source/policy/config/ref/command and logical-object metadata retained before pack use; native/physical Git/cache/compressor/toolchain/OS closure remains4.2/SESSION5. Raw diagnostic pack remains ignored on this volume. Preparation100MB is advisory, not a bound on future work or CI receipt growth.\", \"object_format\": \"sha1\", \"object_rows\": 2219, \"pack_footer\": \"87bd065081d16266cff0bbd9a773a0a909bbb91a\", \"pack_sha256\": \"c173117a2a785e74a247a2145e79f5d5133b590a1df54c23f9fa01128a576631\", \"packed_objects\": 2219, \"preparation_due\": false, \"preparation_threshold_bytes\": 1400000000, \"remaining_to_trigger_bytes\": 1388641337, \"trigger_reached\": false, \"unique_object_ids\": 2219}"
+      },
+      "falsify": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.30",
+        "reason": "Independent actual-pack falsification remains30; raw diagnostic pack remains ignored on this volume. Recovery45.1 precedes older-pack disposal."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Owned instruments/logical metadata inputs are retained before each phase; actual native commands/results/full Rust channels and after-use executable copy survive. Original disposable payload bytes are intentionally not archived. Full native/toolchain/library/cache/OS, physical/per-read/outer-first-use and source-origin custody remains4.2/SESSION5. Unrelated lsof process metadata is not retained; boundary proof is same-user only. No exact obsolete-build reproduction or full native admission."
+      }
+    }
+  ]
+}

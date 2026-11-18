@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":4749,"lines":65,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-logical-helper-execution.md","sha256":"daeadf581d83c85d2aa00f499e7fdcdd7a02af15ab91686c69284963ce3d2202","type":"member"}
 {"bytes":2817,"lines":16,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-logical-result-source-guards.md","sha256":"bf3df5a0cc174fc250c7869e4a9f6f516345d8297baf0f45535fefc192ef5c37","type":"member"}
 {"bytes":3246,"lines":38,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-lossless-child-carrier-readiness.md","sha256":"0df90b3e0eedb33bd4af41a211e36434dcabd5a92b8c1c76c41b340c28306540","type":"member"}
 {"bytes":14146,"lines":171,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-mcp-consumer-reading.md","sha256":"602809e15cd121b991238d9e90dd3d5b727a450655317b9ef72d36850816a6fe","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":8121,"lines":119,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-sparse-and-independent-intake.md","sha256":"31f69b6aca1d4f448fff54307d3bc6f55c519c13847d1da26e905e8525350ff3","type":"member"}
 {"bytes":18342,"lines":183,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-spec-ast-loader-reading-and-validation-gaps.md","sha256":"0f5fe39647b41416c1234f0a8a1ad40299da3e123eb84cdb7d0a166a4e19f543","type":"member"}
 {"bytes":3521,"lines":48,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-spec-defined-function-parser.md","sha256":"ce698d12ea38537fd3b1e59c4f61b58684575db15047a7d0f3ff5c637b71023c","type":"member"}
-{"bytes":19597,"lines":192,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-spec-parser-validator-reading-and-lexical-gaps.md","sha256":"b9760704b6329cdde74e34d97679092f209cdbbbd48da87538f49d3483d54a83","type":"member"}

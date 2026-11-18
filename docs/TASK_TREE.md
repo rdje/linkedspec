@@ -1,6 +1,6 @@
 # Repo-Local Task Tree Workflow
 
-Current PNT frontier: Root source anchors focused-verified; director-requested safe artifact cleanup45 next, then conditional root constructions/reconciliation. Capacity44, legacy8, guards39/41 and broader semantic/native/registration remain open.
+Current PNT frontier: Compiler-cache cleanup45.0 verified; exact safe recovery of older monitor packs45.1 next, then45.2/conditional root constructions. Capacity44, legacy8, guards39/41 and broader semantic/native/registration remain open.
 
 November5 frontier: Count P1/compiler73.7/Dart formatting73.8 are committed with focused proof. Growth assessment23.4.8 and the outgoing-scope correction are focused-checked; the fixed pre-landing range has15 commits and the director reports about11.5MB outgoing. The whole local store includes published history and the warned blob already exists at the origin base. Director authorizes RAM-window retry; normal hooks govern landing before selection23.1.35. Prospective input reuse4.12 remains separate. Canonical4683555e is the last published checkpoint.
 

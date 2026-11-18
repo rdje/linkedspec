@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":6346,"lines":69,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-staged-ast-enrichment-recursive-authority.md","sha256":"4c2c8f7576879183f76992fe04866efd566be5d3eb6830dfb725677fdb0a1add","type":"member"}
 {"bytes":17995,"lines":165,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-staged-marker-retired-identity-risk.md","sha256":"75ff9ad2cf164bfc1e85b73118b589e7fb13cbd6826f3d44eb004369d0796279","type":"member"}
 {"bytes":3064,"lines":18,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-string-predicate-source-guards.md","sha256":"854a040955aac53e6136ccf4d6cfbc86dc5776a3731d850320b4cdf427e7d7c0","type":"member"}
 {"bytes":6086,"lines":84,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-trace-wrapper-source-observation-gap.md","sha256":"025b0939c814b4935a34c50d221aef5f9f8a4194d55b4e63334eb750d513873c","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":5021,"lines":70,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.78.6.2","path":"docs/knowledge/rust-callable-array-transform-result-guards.md","sha256":"46ef4a466e06cc77156662f676ecac36fa99d45538ff91bfa4b70fee25dda185","type":"member"}
 {"bytes":6761,"lines":95,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-callable-codeblock-dynamic-invocation.md","sha256":"f0f6aaec5279a6ef519a96d9c651e2e3eb5e134f3cee8f901943272fdb9ef79d","type":"member"}
 {"bytes":6575,"lines":84,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-callable-codeblock-literal-state.md","sha256":"0f331db9cb0aa3579c8d1a0c37f53cdb93300be1b61b6e1be4c4558ecae53bbe","type":"member"}
-{"bytes":4288,"lines":62,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.75.6.5","path":"docs/knowledge/rust-callable-key-count-preservation.md","sha256":"9aeec75b384aed8a7cc592ae8e19ed99d8697889a4bbba25011c7b8bc91815f5","type":"member"}

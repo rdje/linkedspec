@@ -3728,8 +3728,33 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Schedule: After root source anchors, before helper/caller expansion, or earlier if a bounded slice cannot fit safely. Current root work continues.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45`
-  Status: `pending`
+  Status: `active`
   Priority: Director-requested safe disk recovery; next after source anchors land cleanly.
   Goal: Remove provably regenerable project artifacts while retaining evidence and needed dependency inputs.
   Acceptance: Scope .linkedspec-data and Rust without entering submodules/other repositories; exact candidate/safety/size record before deletion, verify surviving required inputs and removal/residue, update cleanup date. No ambiguous cache/proof deletion.
   Intake: Director reports321.5GB total,231.6GB mixed .linkedspec-data and39.5GB regenerable Rust. Measure current state independently; preserve the conditional-path frontier for resumption.
+  Activation: Clean fc5966eaab3f88abaa5133ffd6d1612b3544c2d6. Restrict disposal to known compiler-output directories; preserve retained proof/source views, executables, shared/native libraries, package stores, external/proof-bound links and every other repository. Existing46.2/.3 safety records govern boundary recovery; no old writer is replayed.
+  Children: `.0` guarded compiler-cache disposal; `.1` qualify lossless recovery of older monitor packs before any removal; `.2` reconcile remaining storage and resume conditional paths. Supplied sizes are not physical reclamation measurements.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.0`
+  Status: `completed`
+  Goal: Dispose of inactive unbound compiler-cache groups in the two current incremental directories.
+  Acceptance: Complete scoped metadata and link closure, opaque compiler classification, all-mode claim bindings, successful alias-aware idle checks, quarantine/current Rust6, guarded disposal and exact retained/absence review. Preserve package/native/executable/source/proof inputs and unknown formats.
+  Activation: Clean fc5966eaab3f88abaa5133ffd6d1612b3544c2d6; only rust/target/debug/incremental and .linkedspec-data/cache/nested-tree-rust-emitted-target/debug/incremental are candidates. No blanket scratch purge.
+  Safety refusal: Quarantine/current offline Rust6 passes; the subsequent read-only all-entry guard refuses retained identity movement during rebuild. No deletion. Diagnose exact fields/alias transitions and qualify the guard before any disposal; both old roots remain quarantined and the recreated main cache remains live.
+  Verification tier: `focused`
+  Focused checks: Exact metadata/link/header/binding/liveness quarantine and current Rust6;12 private/10 transition/5 independent recovery controls, final namespace/current review, rendered book, Knowledge/scope/memory/history/whitespace and normal hooks.
+  Canonical trigger: Final clean push; no shared storage policy/tool/runtime/dependency change.
+  Claim verification: `docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.45.0.json`
+  Outcome:1410 names/inodes/6585719947 logical/6588628992 allocated metadata bytes;25720 retained entries. Rust6 PASS; eight retained outside-link losses qualified, selected original-exact, post-Rust retained identity exact, roots restored/no quarantine. Recreated cache retained. Evidence: docs/checkpoints/compiler-cache-cleanup45-2026-11-18/REVIEW.md.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.1`
+  Status: `pending`
+  Goal: Qualify safe recovery of the large older outgoing-pack estimates before disposal or lossless storage consolidation.
+  Acceptance: Preserve every original pack byte identity and metadata/repair owner, prove independent complete recovery before deleting any original, keep current monitoring usable and inspect live/proof bindings. Do not treat ignored status or published ancestry as sufficient authority.
+  Intake: Readonly preview finds about55 million allocated KiB of monitor data. Broader original actual-pack/native custody owners30/4.2 remain; a bounded recovery plan precedes mutation.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.2`
+  Status: `pending`
+  Goal: Reconcile safe cleanup, remaining retained storage and the conditional-path frontier.
+  Acceptance: Latest-only cleanup record, actual selected/removal/remaining evidence and honest limits; retain lifecycle24/native4.2 ownership for source/proof views and every repository boundary. Resume conditional root paths2 from a clean commit.

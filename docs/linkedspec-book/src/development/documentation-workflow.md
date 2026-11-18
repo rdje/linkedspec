@@ -1281,3 +1281,9 @@ actual isolated historical recovery under original-log/tracked-write denial.
 Neither reruns the historical runtime objectives or promotes feature coverage.
 Source/data integrity, current runtime proof and the exact canonical receipt
 remain separate. New CI stages must preserve the earlier inverses and controls.
+
+## Safe artifact cleanup
+
+An explicitly requested November18 cleanup removes only inactive, unbound, fully closed compiler-cache groups from the two current incremental directories. Opaque compiler headers, payload hashes, all-mode claim bindings and successful alias-aware process inspection qualify the selection. Both old caches are quarantined before one offline Rust target passes all six tests. The actual disposal removes 1,410 inodes totaling 6,588,628,992 allocated metadata bytes and retains 25,720 other entries; those totals do not establish physical/APFS free-space causality. Original disposable bytes are not archived. A cache recreated during verification remains retained separately.
+
+A passing rebuild can remove outside hardlinks of a retained cache inode. In this cleanup, eight files keep their mode, device, inode, size, modification time and allocated blocks while link count decreases and ctime changes. A same-volume hardlink control distinguishes that transition from payload or selected-inode movement. The post-Rust retained metadata epoch is sealed before disposal, independently reconciled afterward, and both original roots are restored with no quarantine residue. Older monitor packs and larger source/proof views stay retained until their own recovery obligations are resolved.

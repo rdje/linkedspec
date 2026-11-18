@@ -1,0 +1,17 @@
+{
+  "docs/checkpoints/compiler-cache-cleanup45-2026-11-18/finalize_docs.py": {
+    "bytes": 1794,
+    "mode": 420,
+    "sha256": "ead88e64497bdf9730f1d4f2b6147619bc4cc2cb275074e08d1ec1697f507c0f"
+  },
+  "docs/linkedspec-book/src/development/documentation-workflow.md": {
+    "bytes": 97113,
+    "mode": 420,
+    "sha256": "4928ad11ce231ae443c54ff73efcec9d91322573ec63118ed058f5522a951392"
+  },
+  "docs/linkedspec-book/src/development/local-ci-and-regression.md": {
+    "bytes": 164350,
+    "mode": 420,
+    "sha256": "0c8f2fcab3d8b1941c4cab4ab908d7536a05dcbc7271a75f47874fb62d487249"
+  }
+}

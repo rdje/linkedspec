@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-18 — qualify retained outside-link loss before compiler-cache disposal
+
+TYPE-REFERENCE-BOOK.1.2.23.4.45.0: Removed1410 closed/unbound compiler-cache inodes:6585719947 logical/6588628992 allocated metadata bytes;25720 other entries retained. Rust6 passes with both old caches unavailable. Eight outside-link losses independently qualified; selected inodes original-exact, retained post-Rust stat identities exact. Twelve private/ten transition/five recovery controls pass; roots restored/no quarantine. Recreated cache retained; no physical/APFS net-space or full native claim. Evidence: `docs/checkpoints/compiler-cache-cleanup45-2026-11-18/REVIEW.md`.
+
 ## 2026-11-18 — keep raw source gaps and actual oracle inputs explicit
 
 TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.1: PPI token/statement content omits heredoc bodies, as the existing source-token card records. The refused roundtrip instrument is preserved; distinct companions retain1002 opaque source gaps. The source-mutation oracle must inspect actual changed request text. The final authored shadow-lineage control rejects despite healthy source bytes/spans. Full native/physical custody remains4.2/SESSION5. Evidence: `docs/checkpoints/perl-root-source-anchors-2026-11-18/REVIEW.md`.

@@ -1,0 +1,1 @@
+{"argv":["bash","tools/run_cargo_local.sh","test","--manifest-path","rust/Cargo.toml","--locked","--offline","-p","linkedspec-runtime","--test","rule_call_result_selection"],"cwd":".","ended_utc":"2026-11-18T07:10:33.810459+00:00","exit":0,"started_utc":"2026-11-18T07:08:41.946162+00:00"}

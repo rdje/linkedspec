@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":19597,"lines":192,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-spec-parser-validator-reading-and-lexical-gaps.md","sha256":"b9760704b6329cdde74e34d97679092f209cdbbbd48da87538f49d3483d54a83","type":"member"}
 {"bytes":4606,"lines":49,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-staged-ast-enrichment-carriers-admission.md","sha256":"e9ed1b80d3c90f4b2f8b88cd8a2078880fb4350ff89415422f7df74f37ddac5e","type":"member"}
 {"bytes":7258,"lines":85,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-staged-ast-enrichment-current-depth-authority.md","sha256":"561399fcd7829ea438f39ca41f8d2621a1f50cb7e96fa10b18c183c9d4a5b9a7","type":"member"}
 {"bytes":7027,"lines":61,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-staged-ast-enrichment-dormant-red.md","sha256":"3d4745af27863d9d7e2908cd266ba17c14fc3b94ffce27ea5cd2635391314942","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":3642,"lines":52,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-array-tree-traversal-callback-frame.md","sha256":"ec5c2bd6210e5d41b4dfb65f17707a84c74586cdf243d1c6744cc1143d9f0563","type":"member"}
 {"bytes":2032,"lines":30,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.35","path":"docs/knowledge/perl-ast-closed-task-narrative-headroom.md","sha256":"ac22ebd43019d5680fef6f5c04199b7308240d923e47a6af010c5d7fba0d98fa","type":"member"}
 {"bytes":3680,"lines":61,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-bare-explicit-edge-order-drift.md","sha256":"de4af144ef87ddfcd1510e8561ee725436e265f17fdf8f74857895ff2ebf6f2d","type":"member"}
-{"bytes":4108,"lines":53,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-basic-family-mixed-source-provenance.md","sha256":"96625a87e8fdd0ba3f407ddf10c21822420c61ac7c847ffa5975c091552f4d07","type":"member"}
