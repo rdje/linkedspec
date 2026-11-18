@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":2032,"lines":30,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.35","path":"docs/knowledge/perl-ast-closed-task-narrative-headroom.md","sha256":"ac22ebd43019d5680fef6f5c04199b7308240d923e47a6af010c5d7fba0d98fa","type":"member"}
 {"bytes":3680,"lines":61,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-bare-explicit-edge-order-drift.md","sha256":"de4af144ef87ddfcd1510e8561ee725436e265f17fdf8f74857895ff2ebf6f2d","type":"member"}
 {"bytes":4108,"lines":53,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-basic-family-mixed-source-provenance.md","sha256":"96625a87e8fdd0ba3f407ddf10c21822420c61ac7c847ffa5975c091552f4d07","type":"member"}
 {"bytes":3736,"lines":42,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-basic-regex-source-provenance.md","sha256":"a2b9294610841934ac8b3f75654bae929e794cd8e6eec03ab03c612ffb1c444d","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":3339,"lines":40,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-lossless-child-composition-readiness.md","sha256":"fdc0563cbda6a7b0ac8969976d9d51cedc8f5b389efd2934a2a1d5883015c978","type":"member"}
 {"bytes":3468,"lines":45,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-lossless-segmentation-readiness.md","sha256":"d63a7eef4252ebfa0f0eb94dbcfeaa257562ee5478f99fd43562efd87f08bde3","type":"member"}
 {"bytes":7435,"lines":94,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-main-method-required-capture.md","sha256":"6234833af14e9e3f3dcbb87bf6eeb561b0265321570c3a38b589941172121f30","type":"member"}
-{"bytes":3308,"lines":45,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-mapped-replacement-nested-continuation.md","sha256":"42f58aafaefc7e15947a49c1d5bbbba920ff3757c9983d1a26c8a2eb731741dd","type":"member"}

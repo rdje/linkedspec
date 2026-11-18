@@ -1,0 +1,817 @@
+{
+  "activation": "3e680ddb6b60ccd8bdcff04d865269cf5c22418d",
+  "bytes": 55471996809,
+  "excluded_packs": [
+    {
+      "identity": {
+        "blocks": 802056,
+        "ctime_ns": 1794994139564396158,
+        "dev": 16777244,
+        "ino": 962983847,
+        "mode": 33188,
+        "mtime_ns": 1794994139564396158,
+        "nlink": 1,
+        "size": 410649674
+      },
+      "path": ".linkedspec-data/push-monitor/20261118T092858.330138Z/outgoing-estimate.pack",
+      "reason": "current operational estimate"
+    },
+    {
+      "identity": {
+        "blocks": 2408616,
+        "ctime_ns": 1794480670452302586,
+        "dev": 16777244,
+        "ino": 853707495,
+        "mode": 33188,
+        "mtime_ns": 1794480670452302586,
+        "nlink": 1,
+        "size": 1233210315
+      },
+      "path": ".linkedspec-data/push-monitor/20261112T103635Z/outgoing-no-sparse.pack",
+      "reason": "separate native no-sparse proof; owner30 retained"
+    }
+  ],
+  "selected": ".linkedspec-data/push-monitor/20261117T150115.671118Z/outgoing-estimate.pack",
+  "sources": [
+    {
+      "bytes": 1233210937,
+      "identity": {
+        "blocks": 2408616,
+        "ctime_ns": 1794479819733138047,
+        "dev": 16777244,
+        "ino": 853687334,
+        "mode": 33188,
+        "mtime_ns": 1794479819733138047,
+        "nlink": 1,
+        "size": 1233210937
+      },
+      "path": ".linkedspec-data/push-monitor/20261112T103635Z/outgoing-estimate.pack",
+      "sha256": "c15b0b2f860ae170bcc0538a0d2c0143a20490a8ae9f9a371bb5f82583275be9"
+    },
+    {
+      "bytes": 1257281519,
+      "identity": {
+        "blocks": 2455632,
+        "ctime_ns": 1794486945616190098,
+        "dev": 16777244,
+        "ino": 854165223,
+        "mode": 33188,
+        "mtime_ns": 1794486945616190098,
+        "nlink": 1,
+        "size": 1257281519
+      },
+      "path": ".linkedspec-data/push-monitor/20261112T123535.791408Z/outgoing-estimate.pack",
+      "sha256": "5de82132ee8a1ec264167aedeedbbd27ec26674829d23e855940ec1217f87ff4"
+    },
+    {
+      "bytes": 1269685903,
+      "identity": {
+        "blocks": 2479856,
+        "ctime_ns": 1794493510676272447,
+        "dev": 16777244,
+        "ino": 854515909,
+        "mode": 33188,
+        "mtime_ns": 1794493510676272447,
+        "nlink": 1,
+        "size": 1269685903
+      },
+      "path": ".linkedspec-data/push-monitor/20261112T142502.147800Z/outgoing-estimate.pack",
+      "sha256": "b84f219c77deb60a501ca6865b3374619adda0ff623029ae160b6b13b38e17db"
+    },
+    {
+      "bytes": 1287859376,
+      "identity": {
+        "blocks": 2515352,
+        "ctime_ns": 1794496709279745713,
+        "dev": 16777244,
+        "ino": 854831669,
+        "mode": 33188,
+        "mtime_ns": 1794496709279745713,
+        "nlink": 1,
+        "size": 1287859376
+      },
+      "path": ".linkedspec-data/push-monitor/20261112T151818.046462Z/outgoing-estimate.pack",
+      "sha256": "3bde10cb5b62c3404bc024dfd560bbe1101dc06bfcbeb885a9954b9628540dbe"
+    },
+    {
+      "bytes": 1325660163,
+      "identity": {
+        "blocks": 2589184,
+        "ctime_ns": 1794500791180844969,
+        "dev": 16777244,
+        "ino": 854880595,
+        "mode": 33188,
+        "mtime_ns": 1794500791180844969,
+        "nlink": 1,
+        "size": 1325660163
+      },
+      "path": ".linkedspec-data/push-monitor/20261112T162616.339595Z/outgoing-estimate.pack",
+      "sha256": "9ab7528f00852c212c70807f56f341e37b0b6ff42c6570dcc992ba1cd0edab71"
+    },
+    {
+      "bytes": 1352197517,
+      "identity": {
+        "blocks": 2641016,
+        "ctime_ns": 1794507430965032568,
+        "dev": 16777244,
+        "ino": 855274319,
+        "mode": 33188,
+        "mtime_ns": 1794507430965032568,
+        "nlink": 1,
+        "size": 1352197517
+      },
+      "path": ".linkedspec-data/push-monitor/20261112T181656.678283Z/outgoing-estimate.pack",
+      "sha256": "8d45ec645cb0fcbeafc9cb25784810fc37971a88bb660562286b386dbafdca22"
+    },
+    {
+      "bytes": 1376459879,
+      "identity": {
+        "blocks": 2688400,
+        "ctime_ns": 1794512557642671773,
+        "dev": 16777244,
+        "ino": 855477463,
+        "mode": 33188,
+        "mtime_ns": 1794512557642671773,
+        "nlink": 1,
+        "size": 1376459879
+      },
+      "path": ".linkedspec-data/push-monitor/20261112T194221.101324Z/outgoing-estimate.pack",
+      "sha256": "17b579af2ba9266a716a85a28708143fecba9a93b71c83dfb4d7831d68b549d2"
+    },
+    {
+      "bytes": 1415327104,
+      "identity": {
+        "blocks": 2764312,
+        "ctime_ns": 1794530970276301759,
+        "dev": 16777244,
+        "ino": 856912586,
+        "mode": 33188,
+        "mtime_ns": 1794530970276301759,
+        "nlink": 1,
+        "size": 1415327104
+      },
+      "path": ".linkedspec-data/push-monitor/20261113T004910.681476Z/outgoing-estimate.pack",
+      "sha256": "ad8d5a6454b6d6127b52e3f880e220e2c56d8f4616504daa846f5b59a5557ed5"
+    },
+    {
+      "bytes": 1430901703,
+      "identity": {
+        "blocks": 2794736,
+        "ctime_ns": 1794538819610882764,
+        "dev": 16777244,
+        "ino": 857063690,
+        "mode": 33188,
+        "mtime_ns": 1794538819610882764,
+        "nlink": 1,
+        "size": 1430901703
+      },
+      "path": ".linkedspec-data/push-monitor/20261113T030000.313147Z/outgoing-estimate.pack",
+      "sha256": "81d453728f12cdd566fbad97b0b5bc41415e7a8628813fffc16cb55d85f34c53"
+    },
+    {
+      "bytes": 1430901703,
+      "identity": {
+        "blocks": 2794736,
+        "ctime_ns": 1794826693596946116,
+        "dev": 16777244,
+        "ino": 941757288,
+        "mode": 33188,
+        "mtime_ns": 1794826693596946116,
+        "nlink": 1,
+        "size": 1430901703
+      },
+      "path": ".linkedspec-data/push-monitor/20261116T105751.125946Z/outgoing-estimate.pack",
+      "sha256": "81d453728f12cdd566fbad97b0b5bc41415e7a8628813fffc16cb55d85f34c53"
+    },
+    {
+      "bytes": 1439383691,
+      "identity": {
+        "blocks": 2811304,
+        "ctime_ns": 1794829404743436478,
+        "dev": 16777244,
+        "ino": 942209611,
+        "mode": 33188,
+        "mtime_ns": 1794829404743436478,
+        "nlink": 1,
+        "size": 1439383691
+      },
+      "path": ".linkedspec-data/push-monitor/20261116T114304.519595Z/outgoing-estimate.pack",
+      "sha256": "45c6c505ae32133bfcbfe7b1a67c7b7a6414c02b6fbcdd3c80fc6b1ec7ed93a5"
+    },
+    {
+      "bytes": 1442742358,
+      "identity": {
+        "blocks": 2817864,
+        "ctime_ns": 1794831840704039757,
+        "dev": 16777244,
+        "ino": 942577263,
+        "mode": 33188,
+        "mtime_ns": 1794831840704039757,
+        "nlink": 1,
+        "size": 1442742358
+      },
+      "path": ".linkedspec-data/push-monitor/20261116T122344.625889Z/outgoing-estimate.pack",
+      "sha256": "30b6af4e882942e6c29572b76259edefc52100a29641943cbf820b0133fd6ebb"
+    },
+    {
+      "bytes": 1458982362,
+      "identity": {
+        "blocks": 2849576,
+        "ctime_ns": 1794839796272239750,
+        "dev": 16777244,
+        "ino": 944076733,
+        "mode": 33188,
+        "mtime_ns": 1794839796272239750,
+        "nlink": 1,
+        "size": 1458982362
+      },
+      "path": ".linkedspec-data/push-monitor/20261116T143620.907842Z/outgoing-estimate.pack",
+      "sha256": "d88388185f60eeb07d64f11f12a56b352370793d30cef08728b28468f28b8287"
+    },
+    {
+      "bytes": 1459369485,
+      "identity": {
+        "blocks": 2850336,
+        "ctime_ns": 1794843781695548715,
+        "dev": 16777244,
+        "ino": 944375793,
+        "mode": 33188,
+        "mtime_ns": 1794843781695548715,
+        "nlink": 1,
+        "size": 1459369485
+      },
+      "path": ".linkedspec-data/push-monitor/20261116T154238.365140Z/outgoing-estimate.pack",
+      "sha256": "e5e6bdbe2ed2ce51add22c54178312df42735bd8967f1e0a3e70daf73592d34f"
+    },
+    {
+      "bytes": 1459369485,
+      "identity": {
+        "blocks": 2850336,
+        "ctime_ns": 1794845083681991516,
+        "dev": 16777244,
+        "ino": 944415099,
+        "mode": 33188,
+        "mtime_ns": 1794845083681991516,
+        "nlink": 1,
+        "size": 1459369485
+      },
+      "path": ".linkedspec-data/push-monitor/20261116T160427.428529Z/outgoing-estimate.pack",
+      "sha256": "e5e6bdbe2ed2ce51add22c54178312df42735bd8967f1e0a3e70daf73592d34f"
+    },
+    {
+      "bytes": 1463675787,
+      "identity": {
+        "blocks": 2858744,
+        "ctime_ns": 1794849553533009321,
+        "dev": 16777244,
+        "ino": 944910620,
+        "mode": 33188,
+        "mtime_ns": 1794849553533009321,
+        "nlink": 1,
+        "size": 1463675787
+      },
+      "path": ".linkedspec-data/push-monitor/20261116T171858.448209Z/outgoing-estimate.pack",
+      "sha256": "6642f917ecbbda55552c30d40bf59a0e9aad060d8c5f66caae4033895549efc1"
+    },
+    {
+      "bytes": 1474669798,
+      "identity": {
+        "blocks": 2880216,
+        "ctime_ns": 1794854066132757629,
+        "dev": 16777244,
+        "ino": 945330335,
+        "mode": 33188,
+        "mtime_ns": 1794854066132757629,
+        "nlink": 1,
+        "size": 1474669798
+      },
+      "path": ".linkedspec-data/push-monitor/20261116T183410.520205Z/outgoing-estimate.pack",
+      "sha256": "a6c5a9747121e9c3db3791a79ccec12e5405cdcd15f657329f9265a09a22a7ae"
+    },
+    {
+      "bytes": 1474669798,
+      "identity": {
+        "blocks": 2880216,
+        "ctime_ns": 1794856403517261630,
+        "dev": 16777244,
+        "ino": 945726684,
+        "mode": 33188,
+        "mtime_ns": 1794856403517261630,
+        "nlink": 1,
+        "size": 1474669798
+      },
+      "path": ".linkedspec-data/push-monitor/20261116T191307.663356Z/outgoing-estimate.pack",
+      "sha256": "a6c5a9747121e9c3db3791a79ccec12e5405cdcd15f657329f9265a09a22a7ae"
+    },
+    {
+      "bytes": 1477999832,
+      "identity": {
+        "blocks": 2886720,
+        "ctime_ns": 1794858023277590402,
+        "dev": 16777244,
+        "ino": 945749181,
+        "mode": 33188,
+        "mtime_ns": 1794858023277590402,
+        "nlink": 1,
+        "size": 1477999832
+      },
+      "path": ".linkedspec-data/push-monitor/20261116T194006.431077Z/outgoing-estimate.pack",
+      "sha256": "1fa444de11a609f9c0c468a71e9c2116e5b0df311f5a0e0410d1ef8732a8532d"
+    },
+    {
+      "bytes": 1478068720,
+      "identity": {
+        "blocks": 2886856,
+        "ctime_ns": 1794859773815112309,
+        "dev": 16777244,
+        "ino": 946007982,
+        "mode": 33188,
+        "mtime_ns": 1794859773815112309,
+        "nlink": 1,
+        "size": 1478068720
+      },
+      "path": ".linkedspec-data/push-monitor/20261116T200917.490374Z/outgoing-estimate.pack",
+      "sha256": "b04a8ff6c3261ce24b281bb088856cc0b535d2209390a11ecff412c3be486631"
+    },
+    {
+      "bytes": 1478295277,
+      "identity": {
+        "blocks": 2887296,
+        "ctime_ns": 1794861668140924679,
+        "dev": 16777244,
+        "ino": 946232646,
+        "mode": 33188,
+        "mtime_ns": 1794861668140924679,
+        "nlink": 1,
+        "size": 1478295277
+      },
+      "path": ".linkedspec-data/push-monitor/20261116T204051.758633Z/outgoing-estimate.pack",
+      "sha256": "bd189bdf824da8722d0e07e1cdc2ccbe61e4f450f45435780d5ebc8d65f9e3d7"
+    },
+    {
+      "bytes": 1478422172,
+      "identity": {
+        "blocks": 2887544,
+        "ctime_ns": 1794864986699220201,
+        "dev": 16777244,
+        "ino": 946405622,
+        "mode": 33188,
+        "mtime_ns": 1794864986699220201,
+        "nlink": 1,
+        "size": 1478422172
+      },
+      "path": ".linkedspec-data/push-monitor/20261116T213608.629171Z/outgoing-estimate.pack",
+      "sha256": "742fb76cca3b7f0ad2f1e005699f99ac84671d6c277248fd1f8b823705046bb9"
+    },
+    {
+      "bytes": 1478665088,
+      "identity": {
+        "blocks": 2888024,
+        "ctime_ns": 1794867833802275014,
+        "dev": 16777244,
+        "ino": 946791295,
+        "mode": 33188,
+        "mtime_ns": 1794867833802275014,
+        "nlink": 1,
+        "size": 1478665088
+      },
+      "path": ".linkedspec-data/push-monitor/20261116T222311.531391Z/outgoing-estimate.pack",
+      "sha256": "9d11e33fff236980f91c16fa79f884745f834fd324b8a8d5eaf907e5fc8708f7"
+    },
+    {
+      "bytes": 1478764914,
+      "identity": {
+        "blocks": 2888216,
+        "ctime_ns": 1794869580370051559,
+        "dev": 16777244,
+        "ino": 947007562,
+        "mode": 33188,
+        "mtime_ns": 1794869580370051559,
+        "nlink": 1,
+        "size": 1478764914
+      },
+      "path": ".linkedspec-data/push-monitor/20261116T225243.024321Z/outgoing-estimate.pack",
+      "sha256": "cdd7f50945606fa1914cc177c19ba9a8e3107ff6b678b3ca4c8583f636711118"
+    },
+    {
+      "bytes": 1479524364,
+      "identity": {
+        "blocks": 2889704,
+        "ctime_ns": 1794874176747631836,
+        "dev": 16777244,
+        "ino": 947266682,
+        "mode": 33188,
+        "mtime_ns": 1794874176747631836,
+        "nlink": 1,
+        "size": 1479524364
+      },
+      "path": ".linkedspec-data/push-monitor/20261117T000920.514071Z/outgoing-estimate.pack",
+      "sha256": "0d82370d7bc68f5d0e9ab4790ff5e982b4ad7ab08d6071f40b79ea221f8178be"
+    },
+    {
+      "bytes": 1483385895,
+      "identity": {
+        "blocks": 2897240,
+        "ctime_ns": 1794877509997714303,
+        "dev": 16777244,
+        "ino": 947474283,
+        "mode": 33188,
+        "mtime_ns": 1794877509997714303,
+        "nlink": 1,
+        "size": 1483385895
+      },
+      "path": ".linkedspec-data/push-monitor/20261117T010454.559400Z/outgoing-estimate.pack",
+      "sha256": "99686d125837cd64bf317b550c95c330c2f73b5ff8fb2b2926b82e84854bb262"
+    },
+    {
+      "bytes": 1484126518,
+      "identity": {
+        "blocks": 2898688,
+        "ctime_ns": 1794880197987210612,
+        "dev": 16777244,
+        "ino": 947751070,
+        "mode": 33188,
+        "mtime_ns": 1794880197987210612,
+        "nlink": 1,
+        "size": 1484126518
+      },
+      "path": ".linkedspec-data/push-monitor/20261117T014942.580797Z/outgoing-estimate.pack",
+      "sha256": "851b18de3ceaf483ceb5378b44d21d14d4f004ceba9d68c115768920e61ff5f5"
+    },
+    {
+      "bytes": 1485050242,
+      "identity": {
+        "blocks": 2900496,
+        "ctime_ns": 1794883236160088699,
+        "dev": 16777244,
+        "ino": 948161575,
+        "mode": 33188,
+        "mtime_ns": 1794883236160088699,
+        "nlink": 1,
+        "size": 1485050242
+      },
+      "path": ".linkedspec-data/push-monitor/20261117T024018.698040Z/outgoing-estimate.pack",
+      "sha256": "47c38ae13c5ab57bc88f0696c06093217383553324f7a0c5ae6dada47bcc37f3"
+    },
+    {
+      "bytes": 1488917566,
+      "identity": {
+        "blocks": 2908048,
+        "ctime_ns": 1794888035321875333,
+        "dev": 16777244,
+        "ino": 948703606,
+        "mode": 33188,
+        "mtime_ns": 1794888035321875333,
+        "nlink": 1,
+        "size": 1488917566
+      },
+      "path": ".linkedspec-data/push-monitor/20261117T040019.533023Z/outgoing-estimate.pack",
+      "sha256": "8354391db92da872d8277ae810b997437aa0ba085cdc38d13bc1a6a1d71a7bf9"
+    },
+    {
+      "bytes": 1490288908,
+      "identity": {
+        "blocks": 2910728,
+        "ctime_ns": 1794890772401066164,
+        "dev": 16777244,
+        "ino": 949018233,
+        "mode": 33188,
+        "mtime_ns": 1794890772401066164,
+        "nlink": 1,
+        "size": 1490288908
+      },
+      "path": ".linkedspec-data/push-monitor/20261117T044555.567744Z/outgoing-estimate.pack",
+      "sha256": "e6c7abe8654c7a5c506fb7a753f454b6335dae2b23f69ed858f89e726d00b1a4"
+    },
+    {
+      "bytes": 1491724655,
+      "identity": {
+        "blocks": 2913528,
+        "ctime_ns": 1794893870520139926,
+        "dev": 16777244,
+        "ino": 949377178,
+        "mode": 33188,
+        "mtime_ns": 1794893870520139926,
+        "nlink": 1,
+        "size": 1491724655
+      },
+      "path": ".linkedspec-data/push-monitor/20261117T053734.081477Z/outgoing-estimate.pack",
+      "sha256": "62ed49d943aa0b69e1e1c15873649078ed3ef8e3d44bf84905ee1c130343c044"
+    },
+    {
+      "bytes": 1496425185,
+      "identity": {
+        "blocks": 2922712,
+        "ctime_ns": 1794897311256068547,
+        "dev": 16777244,
+        "ino": 949911511,
+        "mode": 33188,
+        "mtime_ns": 1794897311256068547,
+        "nlink": 1,
+        "size": 1496425185
+      },
+      "path": ".linkedspec-data/push-monitor/20261117T063455.779176Z/outgoing-estimate.pack",
+      "sha256": "923c7367713f411b7a71697490101d332f4b23cae9312e88f1515468c9f76895"
+    },
+    {
+      "bytes": 1497568747,
+      "identity": {
+        "blocks": 2924944,
+        "ctime_ns": 1794900606371468260,
+        "dev": 16777244,
+        "ino": 950320770,
+        "mode": 33188,
+        "mtime_ns": 1794900606371468260,
+        "nlink": 1,
+        "size": 1497568747
+      },
+      "path": ".linkedspec-data/push-monitor/20261117T072951.296397Z/outgoing-estimate.pack",
+      "sha256": "88fe17840d06ffd1d7606404905decfab3c11e5c41f64309c7b9937fb275c0b6"
+    },
+    {
+      "bytes": 1497568747,
+      "identity": {
+        "blocks": 2924944,
+        "ctime_ns": 1794906318051509305,
+        "dev": 16777244,
+        "ino": 951628899,
+        "mode": 33188,
+        "mtime_ns": 1794906318051509305,
+        "nlink": 1,
+        "size": 1497568747
+      },
+      "path": ".linkedspec-data/push-monitor/20261117T090500.166985Z/outgoing-estimate.pack",
+      "sha256": "88fe17840d06ffd1d7606404905decfab3c11e5c41f64309c7b9937fb275c0b6"
+    },
+    {
+      "bytes": 1498460705,
+      "identity": {
+        "blocks": 2926688,
+        "ctime_ns": 1794909440484471903,
+        "dev": 16777244,
+        "ino": 952100706,
+        "mode": 33188,
+        "mtime_ns": 1794909440484471903,
+        "nlink": 1,
+        "size": 1498460705
+      },
+      "path": ".linkedspec-data/push-monitor/20261117T095703.973397Z/outgoing-estimate.pack",
+      "sha256": "7f4a19a3fc07a1bbb222fe6d0a0c2dafb0d94a36dfefc68cd94db0f0f417c05f"
+    },
+    {
+      "bytes": 1498646045,
+      "identity": {
+        "blocks": 2927048,
+        "ctime_ns": 1794910967311687166,
+        "dev": 16777244,
+        "ino": 952111682,
+        "mode": 33188,
+        "mtime_ns": 1794910967311687166,
+        "nlink": 1,
+        "size": 1498646045
+      },
+      "path": ".linkedspec-data/push-monitor/20261117T102230.796772Z/outgoing-estimate.pack",
+      "sha256": "5b2826fba5cc5f1e77db3e9c9ed5851168f0584983a794af98c32d7f8069c65d"
+    },
+    {
+      "bytes": 1499494008,
+      "identity": {
+        "blocks": 2928704,
+        "ctime_ns": 1794916058622819826,
+        "dev": 16777244,
+        "ino": 953030904,
+        "mode": 33188,
+        "mtime_ns": 1794916058622819826,
+        "nlink": 1,
+        "size": 1499494008
+      },
+      "path": ".linkedspec-data/push-monitor/20261117T114721.890101Z/outgoing-estimate.pack",
+      "sha256": "0c146e0439d13ddf4bdaabb9768cb94a04243f2f96d5755f53990dedb4c59868"
+    },
+    {
+      "bytes": 1499665864,
+      "identity": {
+        "blocks": 2929040,
+        "ctime_ns": 1794927691993862187,
+        "dev": 16777244,
+        "ino": 955159635,
+        "mode": 33188,
+        "mtime_ns": 1794927691993862187,
+        "nlink": 1,
+        "size": 1499665864
+      },
+      "path": ".linkedspec-data/push-monitor/20261117T150115.671118Z/outgoing-estimate.pack",
+      "sha256": "e02f8884315c897cc862e5e3555b36bd792cf8b33645962ef3a8a288dec61912"
+    },
+    {
+      "bytes": 7490489,
+      "identity": {
+        "blocks": 14632,
+        "ctime_ns": 1794931619932215719,
+        "dev": 16777244,
+        "ino": 955528731,
+        "mode": 33188,
+        "mtime_ns": 1794931619932215719,
+        "nlink": 1,
+        "size": 7490489
+      },
+      "path": ".linkedspec-data/push-monitor/20261117T160659.125953Z/outgoing-estimate.pack",
+      "sha256": "ac94d79e314ae1530311364bd9bb3db17aaf9ef92f10342f5612a41bbe9677b8"
+    },
+    {
+      "bytes": 11334895,
+      "identity": {
+        "blocks": 22144,
+        "ctime_ns": 1794937043981146618,
+        "dev": 16777244,
+        "ino": 956425936,
+        "mode": 33188,
+        "mtime_ns": 1794937043981146618,
+        "nlink": 1,
+        "size": 11334895
+      },
+      "path": ".linkedspec-data/push-monitor/20261117T173723.167674Z/outgoing-estimate.pack",
+      "sha256": "270466aa53c27204a6f34b346c5dae4676a2f63c4f6b67e296b2713cce5cb07a"
+    },
+    {
+      "bytes": 12755118,
+      "identity": {
+        "blocks": 24920,
+        "ctime_ns": 1794939221701465571,
+        "dev": 16777244,
+        "ino": 956844725,
+        "mode": 33188,
+        "mtime_ns": 1794939221701465571,
+        "nlink": 1,
+        "size": 12755118
+      },
+      "path": ".linkedspec-data/push-monitor/20261117T181340.641167Z/outgoing-estimate.pack",
+      "sha256": "eb56eea104ed1a18d4fbf51158f4eed6e5c7c7cb1437e0f49330c54eeb4a6f96"
+    },
+    {
+      "bytes": 13600490,
+      "identity": {
+        "blocks": 26568,
+        "ctime_ns": 1794941331321259792,
+        "dev": 16777244,
+        "ino": 957209062,
+        "mode": 33188,
+        "mtime_ns": 1794941331321259792,
+        "nlink": 1,
+        "size": 13600490
+      },
+      "path": ".linkedspec-data/push-monitor/20261117T184850.328196Z/outgoing-estimate.pack",
+      "sha256": "7eb0502d6869a4bbbcf31adbb9771876e2574af6419900d822fdb68b700e60ae"
+    },
+    {
+      "bytes": 15579787,
+      "identity": {
+        "blocks": 30432,
+        "ctime_ns": 1794947059607271736,
+        "dev": 16777244,
+        "ino": 957717563,
+        "mode": 33188,
+        "mtime_ns": 1794947059607271736,
+        "nlink": 1,
+        "size": 15579787
+      },
+      "path": ".linkedspec-data/push-monitor/20261117T202414.998608Z/outgoing-estimate.pack",
+      "sha256": "17ad55202409142f291c00705043af32f9191493d93107095028b1367ae5142f"
+    },
+    {
+      "bytes": 17582401,
+      "identity": {
+        "blocks": 34344,
+        "ctime_ns": 1794951767548171968,
+        "dev": 16777244,
+        "ino": 958232563,
+        "mode": 33188,
+        "mtime_ns": 1794951767548171968,
+        "nlink": 1,
+        "size": 17582401
+      },
+      "path": ".linkedspec-data/push-monitor/20261117T214246.085376Z/outgoing-estimate.pack",
+      "sha256": "3b99a1db4cac2be80f64dd9fc8b5513e21ab51ca3a06bc48acc38d0210b227e9"
+    },
+    {
+      "bytes": 18445356,
+      "identity": {
+        "blocks": 36032,
+        "ctime_ns": 1794954471651244282,
+        "dev": 16777244,
+        "ino": 958609369,
+        "mode": 33188,
+        "mtime_ns": 1794954471651244282,
+        "nlink": 1,
+        "size": 18445356
+      },
+      "path": ".linkedspec-data/push-monitor/20261117T222748.790241Z/outgoing-estimate.pack",
+      "sha256": "60fc15c2b07989f40bc4187b12d75b6899a05bca9a060201a255602251978017"
+    },
+    {
+      "bytes": 44405651,
+      "identity": {
+        "blocks": 86736,
+        "ctime_ns": 1794959358720168576,
+        "dev": 16777244,
+        "ino": 959378876,
+        "mode": 33188,
+        "mtime_ns": 1794959358720168576,
+        "nlink": 1,
+        "size": 44405651
+      },
+      "path": ".linkedspec-data/push-monitor/20261117T234916.217656Z/outgoing-estimate.pack",
+      "sha256": "76e06d6b22151a7da3293c8f85fb04b64853006eed41635a24d4b8f0ef555a71"
+    },
+    {
+      "bytes": 59065784,
+      "identity": {
+        "blocks": 115368,
+        "ctime_ns": 1794962974471881088,
+        "dev": 16777244,
+        "ino": 959701043,
+        "mode": 33188,
+        "mtime_ns": 1794962974471881088,
+        "nlink": 1,
+        "size": 59065784
+      },
+      "path": ".linkedspec-data/push-monitor/20261118T004933.978015Z/outgoing-estimate.pack",
+      "sha256": "bd563d7e83eeb4f81d6162eb75b0c613080ee1ada31d7797506f81dc38cc60d8"
+    },
+    {
+      "bytes": 63003605,
+      "identity": {
+        "blocks": 123056,
+        "ctime_ns": 1794965637093463134,
+        "dev": 16777244,
+        "ino": 960155388,
+        "mode": 33188,
+        "mtime_ns": 1794965637093463134,
+        "nlink": 1,
+        "size": 63003605
+      },
+      "path": ".linkedspec-data/push-monitor/20261118T013356.173765Z/outgoing-estimate.pack",
+      "sha256": "6addef374e9afb92ef916fb740aac69ce775e911c996972f91b8a9af8c85fd78"
+    },
+    {
+      "bytes": 64561756,
+      "identity": {
+        "blocks": 126104,
+        "ctime_ns": 1794967724919032438,
+        "dev": 16777244,
+        "ino": 960561052,
+        "mode": 33188,
+        "mtime_ns": 1794967724919032438,
+        "nlink": 1,
+        "size": 64561756
+      },
+      "path": ".linkedspec-data/push-monitor/20261118T020843.865866Z/outgoing-estimate.pack",
+      "sha256": "af49f06c5a89e9f7649499eeb828bdcbcecceda95f520d98f847d03aa3acbf4d"
+    },
+    {
+      "bytes": 83311660,
+      "identity": {
+        "blocks": 162720,
+        "ctime_ns": 1794971851422164080,
+        "dev": 16777244,
+        "ino": 961091780,
+        "mode": 33188,
+        "mtime_ns": 1794971851422164080,
+        "nlink": 1,
+        "size": 83311660
+      },
+      "path": ".linkedspec-data/push-monitor/20261118T031730.360608Z/outgoing-estimate.pack",
+      "sha256": "29bd743350bd6cbba9811638bf845fc0c581c430a0c9875d6417fe92860cb0b1"
+    },
+    {
+      "bytes": 111358663,
+      "identity": {
+        "blocks": 217504,
+        "ctime_ns": 1794984996515516051,
+        "dev": 16777244,
+        "ino": 962074717,
+        "mode": 33188,
+        "mtime_ns": 1794984996515516051,
+        "nlink": 1,
+        "size": 111358663
+      },
+      "path": ".linkedspec-data/push-monitor/20261118T065634.561792Z/outgoing-estimate.pack",
+      "sha256": "c173117a2a785e74a247a2145e79f5d5133b590a1df54c23f9fa01128a576631"
+    },
+    {
+      "bytes": 136089134,
+      "identity": {
+        "blocks": 265800,
+        "ctime_ns": 1794989573982748065,
+        "dev": 16777244,
+        "ino": 962595641,
+        "mode": 33188,
+        "mtime_ns": 1794989573982748065,
+        "nlink": 1,
+        "size": 136089134
+      },
+      "path": ".linkedspec-data/push-monitor/20261118T081252.341933Z/outgoing-estimate.pack",
+      "sha256": "0df5eb5608e658ab8977bf455632f11faa770000f8ebe36c5221331c137904bb"
+    }
+  ]
+}

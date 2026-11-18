@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "git",
+    "index-pack",
+    "--threads=1",
+    "--index-version=2",
+    "-o",
+    ".linkedspec-data/verification/monitor-cohort-seed45/selected.idx",
+    ".linkedspec-data/push-monitor/20261117T150115.671118Z/outgoing-estimate.pack"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-18T09:34:44.297219+00:00"
+}

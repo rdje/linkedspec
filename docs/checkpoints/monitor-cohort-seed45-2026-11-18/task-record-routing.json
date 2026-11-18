@@ -1,0 +1,28 @@
+{
+  "source": "docs/tasks/TYPE-REFERENCE-BOOK.overview.md",
+  "before_path": "docs/checkpoints/monitor-cohort-seed45-2026-11-18/task-record-before.md",
+  "before_sha256": "490d3be215fb325e58121f716245bc888f481a064ee7d29dfdd10c06fcdb1c03",
+  "before_bytes": 647586,
+  "changes": [
+    [
+      "- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.0`\n  Status: `completed`\n  Goal: Freeze all older main monitor estimates and construct an independently exact recovery copy of the largest one.\n  Acceptance: Capture inputs before use, stream-hash each frozen original against its receipt, preserve every source, bound one worker/dictionary/part buffers, and stop before768MiB new payload. Actual selected source must independently recover byte-for-byte with distinguishing controls. No whole-cohort recovery or disposal claim; split before unsafe growth.\n  Activation: Clean3e680ddb6b60ccd8bdcff04d865269cf5c22418d; latest20261118T092858.330138Z stays operational and outside the older cohort. Public parent Git APIs and opaque bytes only; native30/4.2/SESSION5 ownership unchanged.\n\n  Verification tier: `focused`\n  Focused checks: Frozen receipt census; complete selected inverse/actual original comparison, eight corruptions/order RED,662 logical native stdout identities, actual encoder-work unavailability/restoration; book, memory/history/Knowledge/scope/whitespace and normal commit hooks.\n  Canonical trigger: Final storage admission/disposal45.2 and final clean push; this non-destructive seed promotes no storage or native fixture.\n  Claim verification: `docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.0.json`\n  Refusal/repair: Initial work-control exact namespace omits native selected.rev and refuses before rename. Original candidate/transcribed failure retained; qualified control guards/restores both regular sidecars and alias. Final reader excludes its own pending audit receipts before first use; earlier unused candidate retained in phase archives.\n  Outcome: Frozen52 older main estimates total55471996809 bytes; selected largest1499665864-byte source independently restores through50923 ranges/1524 recipes/670490328 payload bytes. Eight corruptions/actual-original order RED pass;662 native dictionary stdout bodies recover by verified Git identities. Actual encoder-work denial passes and restores both sidecars/alias after an initial strict sidecar refusal. Originals intact; remaining51 cohort members and canonical45.2 admission/disposal stay open. Evidence: docs/checkpoints/monitor-cohort-seed45-2026-11-18/REVIEW.md.\n",
+      "- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.0`\n  Status: `completed`\n  Goal: Freeze older packs; recover the largest seed.\n  Acceptance: Bounded exact inverse; originals retained; no disposal.\n  Details: docs/checkpoints/monitor-cohort-seed45-2026-11-18/task-record-before.md\n  Verification tier: `focused`\n  Focused checks: Seed/original inverse, corruptions, work denial; docs/hooks.\n  Canonical trigger:45.2 admission/disposal and final push.\n  Claim verification: `docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.0.json`\n  Outcome: Seed verified; remaining cohort open.\n"
+    ],
+    [
+      "- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1`\n  Status: `pending`\n  Goal: Recover the remaining frozen main-monitor cohort in budget-bounded committed slices.\n  Acceptance: Independently recover every named input and retain all originals until45.2. Reuse only hash-verified activation-reachable dictionaries; report actual per-slice cost and defer any complete-cohort claim until all members pass.\n",
+      "- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1`\n  Status: `pending`\n  Goal: Recover remaining cohort.\n  Acceptance: Preserve originals to45.2; details: docs/checkpoints/monitor-cohort-seed45-2026-11-18/task-record-before.md.\n"
+    ],
+    [
+      "  Children: `.0` freeze the older cohort and qualify its largest pack under an actual768MiB payload cap; `.1` remaining frozen cohorts after a clean seed commit and fresh budget measurement. No original disposal before canonical45.2.",
+      "  Children: `.0` seed; `.1` remaining cohort; originals to45.2."
+    ]
+  ],
+  "scope": "Only this uncommitted slice's new node prose/new child summary is compacted. Every accepted prior node and open predecessor body is unchanged. Complete new records remain exact in before_path.",
+  "root_frontier": {
+    "path": "docs/tasks/TYPE-REFERENCE-BOOK.md",
+    "before_row": "| 1 | `TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1` | `pending` | Integrate remaining51 frozen sources in bounded slices; largest seed and earlier two cases verified, originals intact; canonical45.2 before disposal. |",
+    "after_row": "| 1 | `TYPE-REFERENCE-BOOK.1.2.23.4.44` | `pending` | Renew task capacity before remaining cleanup expansion. |"
+  },
+  "after_path": "docs/checkpoints/monitor-cohort-seed45-2026-11-18/task-record-after.md",
+  "after_sha256": "45b61b42de684437bba3747e9e2f677d1b1b68db595011fffed693bf5078156c"
+}

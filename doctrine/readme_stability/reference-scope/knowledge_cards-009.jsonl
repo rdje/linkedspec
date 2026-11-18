@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":3308,"lines":45,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-mapped-replacement-nested-continuation.md","sha256":"42f58aafaefc7e15947a49c1d5bbbba920ff3757c9983d1a26c8a2eb731741dd","type":"member"}
 {"bytes":12622,"lines":187,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-mark-name-argument-readiness-gap.md","sha256":"129bbc3a71c35128fdc2dd906bdb0d61cc02da41098c86003f077672664ffb9f","type":"member"}
 {"bytes":2991,"lines":43,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-match-alias-writability.md","sha256":"26c7e28e0703b2f94171c586bec100964d062f764db3534ffe5a4c119d9f89c8","type":"member"}
 {"bytes":9233,"lines":120,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-mcp-decoded-server.md","sha256":"34eb9ec7909362b322f35e62321587b47d88b7dc0d66055d2e7d408b8d6e8c64","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":4946,"lines":65,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-staged-annotation-statement-origins.md","sha256":"9a7c0171cf007704c2b66687946f61d614f5708fe966c757c17b9e83b6dd59d6","type":"member"}
 {"bytes":9686,"lines":76,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-staged-ast-enrichment-carriers-admission.md","sha256":"217d382d2d80ed53d4a348cf9d87e1c87fb1ff9fb6e222d156b07ca44e0bf7a9","type":"member"}
 {"bytes":6778,"lines":72,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-staged-ast-enrichment-current-depth-authority.md","sha256":"da1b0f60a680ac7245eb47ff338b8bc3232e91a101e1f0e615ffa16a13bf89d4","type":"member"}
-{"bytes":6312,"lines":59,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-staged-ast-enrichment-dormant-red.md","sha256":"de52d4c4418c92a67c3cffc85652035286799a8e3f497924d729beb61672f582","type":"member"}

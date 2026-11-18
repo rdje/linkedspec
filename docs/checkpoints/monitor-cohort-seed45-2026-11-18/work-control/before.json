@@ -1,0 +1,31 @@
+{
+  "pack_symlink": "../../push-monitor/20261117T150115.671118Z/outgoing-estimate.pack",
+  "regular": {
+    "selected.idx": {
+      "identity": {
+        "blocks": 2736,
+        "ctime_ns": 1794994498051567147,
+        "dev": 16777244,
+        "ino": 962984997,
+        "mode": 33060,
+        "mtime_ns": 1794994498044157127,
+        "nlink": 1,
+        "size": 1399896
+      },
+      "sha256": "b08996066c02691b7bc8723fd4db5c4e0e626b85099bb4182b1ad56c0ed435d8"
+    },
+    "selected.rev": {
+      "identity": {
+        "blocks": 392,
+        "ctime_ns": 1794994498051556147,
+        "dev": 16777244,
+        "ino": 962984998,
+        "mode": 33060,
+        "mtime_ns": 1794994498051419898,
+        "nlink": 1,
+        "size": 199884
+      },
+      "sha256": "2ff35746e97b46c23f308ad5453a1b8b69a0d97b9f2f3e37296a2713321af7ed"
+    }
+  }
+}

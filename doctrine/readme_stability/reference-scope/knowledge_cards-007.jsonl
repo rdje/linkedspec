@@ -59,6 +59,7 @@
 {"bytes":2111,"lines":28,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/memory-handoff-task-status-consistency.md","sha256":"f676ce242569c4d89dac7a614d579bc9e7268c721ec3f24c513ab5cb307e1018","type":"member"}
 {"bytes":1931,"lines":31,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/memory-post-commit-hook-verification-only.md","sha256":"056d664f26ee8241d82c7afd947f8891f4160eb7fe27a7e18b62896ec4de0ed0","type":"member"}
 {"bytes":2073,"lines":36,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/method-like-dsl-migration-status.md","sha256":"6c8e11172488eb12df2645d71b652ec77c7ed026ba7069a1af3014ebcf1f8bbe","type":"member"}
+{"bytes":3603,"lines":56,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.0","path":"docs/knowledge/monitor-cohort-seed-byte-custody.md","sha256":"eb6439409ad9c65db59786a27735bcbc3aed5dc9f69ef823eb1edff697f5714c","type":"member"}
 {"bytes":4504,"lines":37,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/mutation-capability-admission.md","sha256":"0d6d478070b70b328b3fe7c1aa51dacafefef2e3f051eeaf7cc3cd95b2cccdb9","type":"member"}
 {"bytes":7248,"lines":107,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/mutation-public-surface-no-drift.md","sha256":"27351880391689a009228dad866f0383ed2bf1fd234afd50042efede1df41c06","type":"member"}
 {"bytes":4049,"lines":41,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/mutation-recurring-six-runtime-gate.md","sha256":"58453da6ed18e5fa4dca615f34c3ca25789fca82a8eccd32db6b974d10f70664","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":2963,"lines":41,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.78.1.1","path":"docs/knowledge/perl-array-transform-result-guards.md","sha256":"3c3fc90df829e36dcc9995376f17ccf151ef957ca3ecd9eb208a5136e9db5f35","type":"member"}
 {"bytes":3511,"lines":49,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.78.1.1","path":"docs/knowledge/perl-array-transform-source-preflight.md","sha256":"8722fe880af713e539e390d0ee1d057f80fa053b023cec47b368069e947b4159","type":"member"}
 {"bytes":3642,"lines":52,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-array-tree-traversal-callback-frame.md","sha256":"ec5c2bd6210e5d41b4dfb65f17707a84c74586cdf243d1c6744cc1143d9f0563","type":"member"}
-{"bytes":2032,"lines":30,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.35","path":"docs/knowledge/perl-ast-closed-task-narrative-headroom.md","sha256":"ac22ebd43019d5680fef6f5c04199b7308240d923e47a6af010c5d7fba0d98fa","type":"member"}

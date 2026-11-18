@@ -1,0 +1,14 @@
+{
+  "kind": "transcribed actual tool outcome; not a captured subprocess channel",
+  "command": "bash tools/run_python_project_data.sh docs/checkpoints/monitor-cohort-seed45-2026-11-18/work_cache_control.py",
+  "exit": 1,
+  "stderr": "AssertionError at line11: exact work namespace expected selected.idx/selected.pack",
+  "observed_namespace": [
+    "selected.idx",
+    "selected.pack",
+    "selected.rev"
+  ],
+  "root_cause": "Native index step also leaves selected.rev. The controller refused before creating work-control or renaming WORK. Qualify preservation of this exact sidecar; no default configuration cause or implementation inference.",
+  "work_renamed": false,
+  "originals_modified": false
+}

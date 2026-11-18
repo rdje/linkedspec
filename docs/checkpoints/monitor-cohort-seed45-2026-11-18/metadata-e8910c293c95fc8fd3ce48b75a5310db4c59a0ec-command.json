@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "git",
+    "cat-file",
+    "--batch-check=%(objecttype) %(objectsize)"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-18T09:35:06.995354+00:00"
+}

@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "git",
+    "rev-list",
+    "--objects",
+    "3e680ddb6b60ccd8bdcff04d865269cf5c22418d"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-18T09:34:43.417361+00:00"
+}

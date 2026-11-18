@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-PNT: bounded monitor-byte recovery qualified; full named-cohort copy next.
+PNT: frozen monitor cohort and largest-pack seed verified; remaining cohort integration next.
 
 ## Latest Completed Slice
 
-TYPE-REFERENCE-BOOK.1.2.23.4.45.1.0 — Two dated monitor packs independently restore175920419 original bytes; qualified2841 ranges/121 recipes/47583349 payload bytes, excluding supporting evidence and existing Git dictionaries. Eight semantic controls, actual-original ordering RED and native private-cap ordering pass. Original conservative epoch/refusal retained; originals untouched. Full cohort45.1.1 and canonical disposal45.2 remain open.
+TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.0 — Frozen52 older main estimates total55471996809 bytes; selected largest1499665864-byte source independently restores through50923 ranges/1524 recipes/670490328 payload bytes. Eight corruptions/actual-original order RED pass;662 native dictionary stdout bodies recover by verified Git identities. Actual encoder-work denial passes and restores both sidecars/alias after an initial strict sidecar refusal. Originals intact; remaining51 cohort members and canonical45.2 admission/disposal stay open.
 
 ## Next Action
 
-Activate TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1: freeze the older-monitor cohort and construct an independently exact recoverable copy. Preserve originals until canonical45.2 admission. Then resume conditional root paths2; capacity44/lifecycle24/native4.2 remain open.
+Capacity44 precedes further task-tree expansion after the seed's new prose exceeded the fixed aggregate limit. Then45.1.1.1 qualifies new-monitor reuse/retention before extended frozen-cohort integration; see the seed FOLLOWUP.md. Originals remain until canonical45.2; conditional paths2/lifecycle24/native4.2 stay open.
 
 ## Recent Completions
 
+- TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.0 — frozen52/one exact largest seed; eight controls/order RED/actual work denial; originals intact.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.1.0 — two-pack byte-exact inverse; eight corruptions/order RED/native private-cap ordering; originals intact.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.0 —1410 selected/25720 retained; Rust6/12 private/10 transition/5 recovery controls, restored roots/no quarantine.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.1 — static source anchors; nine specimens/source RED/13 controls; no binding admission.
@@ -29,7 +30,6 @@ Activate TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1: freeze the older-monitor cohort an
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.1 — bounded188 literals/no new nonadjacent binding; adjacent1/IO322/unresolved122 retained; eight specimens/write RED/eight controls/current160.
 - TYPE-REFERENCE-BOOK.1.2.23.4.38 — exact MDBOOK epoch renews6521 text bytes; alias guard39 owned; original source next.
 - TYPE-REFERENCE-BOOK.1.2.23.4.30.2.1 — canonical checkpoint3e04f083 published; fresh refs match, admission open.
-- TYPE-REFERENCE-BOOK.1.2.23.4.30.2.0 — canonical preparation and scoped budget note; actual push/outcome remains separate.
 
 ## History
 

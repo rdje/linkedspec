@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.0",
+  "claims": [
+    {
+      "name": "largest-frozen-pack-exact-inverse",
+      "statement": "Frozen52 older main estimates total55471996809 bytes; selected largest1499665864-byte source independently restores through50923 ranges/1524 recipes/670490328 payload bytes. Eight corruptions/actual-original order RED pass;662 native dictionary stdout bodies recover by verified Git identities. Actual encoder-work denial passes and restores both sidecars/alias after an initial strict sidecar refusal. Originals intact; remaining51 cohort members and canonical45.2 admission/disposal stay open.",
+      "scope": "Exactly one selected source with actual original-byte equality,662 logical stdout bodies and bounded768MiB payload; payload excludes supporting metadata and existing Git dictionaries. Census does not establish remaining-cohort recovery. No future/joint/physical/net-space/native/source-origin or disposal admission.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/monitor-cohort-seed45-2026-11-18/review.py --originals",
+        "granularity": "Every selected source byte/range/dictionary identity; phase/sealed inputs, actual command outcomes, positive preservation observations and semantic/order controls. Work unavailability is separately retained in work-control/.",
+        "result": "{\"census\": {\"bytes\": 55471996809, \"selected\": \".linkedspec-data/push-monitor/20261117T150115.671118Z/outgoing-estimate.pack\", \"sources\": 52}, \"corruptions\": 8, \"limits\": \"One selected source recovered; census is not full-cohort recovery. Payload excludes supporting metadata and existing Git dictionaries. No native/physical/net-space/source-origin or disposal admission. Outer/per-read/native closure remains4.2/SESSION5; native-pack owner30 unchanged.\", \"logical_stdout_objects\": 662, \"originals_preserved\": {\"excluded_stat_identities\": 2, \"original_stat_identities\": 52, \"result\": \"PASS\"}, \"recovery\": {\"original_comparison\": true, \"payload_bytes\": 670490328, \"recipe_ranges\": 1524, \"result\": \"PASS\", \"sources\": [{\"bytes\": 1499665864, \"path\": \".linkedspec-data/push-monitor/20261117T150115.671118Z/outgoing-estimate.pack\", \"sha256\": \"e02f8884315c897cc862e5e3555b36bd792cf8b33645962ef3a8a288dec61912\"}], \"unique_ranges\": 50923}, \"result\": \"PASS\", \"valid_range_reorder\": \"RED against original bytes\"}"
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "A plausible range manifest, wrong decoded order, malformed copy or hidden encoder-work dependence could qualify the selected source.",
+        "oracle": "Direct selected-original byte equality; effective semantic corruptions; actual complete readonly recovery while the encoder work directory is unavailable.",
+        "red_control": "Eight semantic corruptions reject at intended checks. Reversed valid ranges are RED against actual original bytes. Positive recovery passes with the whole encoder work namespace absent; exact restoration is checked afterward."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Before-use phase inputs, final reader/data seals, actual native commands/results/full non-body channels and exact recoverable logical Git dictionary stdout identities retained. Earlier unused reader candidate survives in phase archives. The first work-guard refusal is a transcribed tool outcome, not captured subprocess channels; qualified actual control input/output survives. Full native/toolchain/physical/per-read/outer-first-use/source-origin closure remains4.2/SESSION5; native-pack admission30 unchanged."
+      }
+    },
+    {
+      "name": "dated-older-cohort-census",
+      "statement": "Freezer records52 older main estimates totaling55471996809 bytes, each stream-hashed against its captured receipt. Latest operational and separate no-sparse pack excluded/retained; final scoped stat observations unchanged.",
+      "scope": "Dated52-file freezer and final-stat observations. Readonly review checks retained census/receipts and current stat identities; it re-hashes only the selected original through complete byte comparison, not all55GB afresh. No complete-cohort recovery or physical-space claim.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/monitor-cohort-seed45-2026-11-18/review.py --originals",
+        "granularity": "Each captured dated row/operational receipt and present stat identity; exact selected source reconstruction.",
+        "result": "{\"bytes\": 55471996809, \"selected\": \".linkedspec-data/push-monitor/20261117T150115.671118Z/outgoing-estimate.pack\", \"sources\": 52}"
+      },
+      "falsify": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1",
+        "reason": "Selected-source semantic/order controls do not establish independent whole-cohort byte recovery or census falsification. Remaining51-member integration is explicitly scheduled here; originals remain intact."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Before-use phase inputs, final reader/data seals, actual native commands/results/full non-body channels and exact recoverable logical Git dictionary stdout identities retained. Earlier unused reader candidate survives in phase archives. The first work-guard refusal is a transcribed tool outcome, not captured subprocess channels; qualified actual control input/output survives. Full native/toolchain/physical/per-read/outer-first-use/source-origin closure remains4.2/SESSION5; native-pack admission30 unchanged."
+      }
+    },
+    {
+      "name": "post-prototype-outgoing-estimate",
+      "statement": "Committed3e680 estimates410649674 non-thin bytes/15 ahead versus cached3e04, excluding this seed.",
+      "scope": "Committed HEAD against cached origin/main only; all uncommitted changes excluded. No network remote refresh or negotiated wire/server/future-size promise. Source/policy/config/ref/command and logical-object metadata retained before pack use; native/physical Git/cache/compressor/toolchain/OS closure remains4.2/SESSION5. Raw diagnostic pack remains ignored on this volume. Preparation100MB is advisory, not a bound on future work or CI receipt growth.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/publication-size-monitor-2026-11-12/measure.py",
+        "granularity": "Dated committed/cached-ref range and retained source/ref/config/command/logical-object metadata.",
+        "result": "{\"ahead\": 15, \"cached_origin_main\": \"3e04f0830abb0338542027d7bf2d2634c34596e7\", \"decimal_gb\": 0.410649674, \"early_push_trigger_bytes\": 1500000000, \"estimated_non_thin_pack_bytes\": 410649674, \"evidence\": \".linkedspec-data/push-monitor/20261118T092858.330138Z\", \"gib\": 0.38244731165468693, \"head\": \"3e680ddb6b60ccd8bdcff04d865269cf5c22418d\", \"largest_outgoing_blob_bytes\": 32487919, \"largest_outgoing_blob_oid\": \"5faa44a9ab0f7af05dfc6ddf025d30da7a00b43d\", \"limits\": \"Committed HEAD against cached origin/main only; all uncommitted changes excluded. No network remote refresh or negotiated wire/server/future-size promise. Source/policy/config/ref/command and logical-object metadata retained before pack use; native/physical Git/cache/compressor/toolchain/OS closure remains4.2/SESSION5. Raw diagnostic pack remains ignored on this volume. Preparation100MB is advisory, not a bound on future work or CI receipt growth.\", \"object_format\": \"sha1\", \"object_rows\": 2890, \"pack_footer\": \"933e4ce2bad7debee1bed3c543a7904158931a93\", \"pack_sha256\": \"f53f187eb0a216a0738d74770750deae4f319271db6258eaa14bedeb1f924efd\", \"packed_objects\": 2890, \"preparation_due\": false, \"preparation_threshold_bytes\": 1400000000, \"remaining_to_trigger_bytes\": 1089350326, \"trigger_reached\": false, \"unique_object_ids\": 2890}"
+      },
+      "falsify": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.30",
+        "reason": "Independent native actual-pack admission remains30; exact opaque-byte recovery establishes preservation only. Raw latest operational pack remains on this volume."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Before-use phase inputs, final reader/data seals, actual native commands/results/full non-body channels and exact recoverable logical Git dictionary stdout identities retained. Earlier unused reader candidate survives in phase archives. The first work-guard refusal is a transcribed tool outcome, not captured subprocess channels; qualified actual control input/output survives. Full native/toolchain/physical/per-read/outer-first-use/source-origin closure remains4.2/SESSION5; native-pack admission30 unchanged."
+      }
+    },
+    {
+      "name": "new-task-prose-exact-routing",
+      "statement": "Only this uncommitted slice's new task prose/child summary is routed behind an exact source pointer; reconstruction preserves the complete failed-candidate source and all accepted/predecessor bytes. Four effective corruptions reject. Limits/tools unchanged; further route44 remains pending.",
+      "scope": "Exact retained failed-candidate overview plus declared new fragments; this is not a broader accepted-node migration, capacity44 completion or native admission. Default reader verifies retained before/after images; --current additionally checks the exact dated live overview. Later task evolution is not a historical failure.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/monitor-cohort-seed45-2026-11-18/route_check.py --current",
+        "granularity": "Complete original bytes, explicit new fragment boundaries and original hash; effective goal/pointer/protected-prefix/retained-source corruptions.",
+        "result": "{\"controls\": [{\"control\": \"changed new goal\", \"refusal\": \"exact new task fragment\"}, {\"control\": \"changed source pointer\", \"refusal\": \"exact new task fragment\"}, {\"control\": \"changed protected prefix\", \"refusal\": \"unchanged accepted records and predecessor bodies\"}, {\"control\": \"changed retained source\", \"refusal\": \"exact failed-candidate source\"}], \"current_boundary\": true, \"limits\": \"New uncommitted prose only; no accepted-node contract or open-predecessor rewrite, tool/cap change, broader route44 or native admission.\", \"result\": \"PASS\", \"scope\": \"Only this uncommitted slice's new node prose/new child summary is compacted. Every accepted prior node and open predecessor body is unchanged. Complete new records remain exact in before_path.\"}"
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "A routed new record could lose its exact source or silently alter accepted/protected task bytes.",
+        "oracle": "Full failed-candidate byte reconstruction through exact declared fragments and retained original source identity.",
+        "red_control": "Changed new goal, source pointer, protected prefix and retained source each reject at the intended boundary."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Complete failed staged candidate and actual hook log retained after use; exact routing metadata/readonly checker and controls tracked. Original outer invocation/native/physical/per-read closure remains4.2/SESSION5. No broader route44 completion or cap/tool change."
+      }
+    }
+  ]
+}

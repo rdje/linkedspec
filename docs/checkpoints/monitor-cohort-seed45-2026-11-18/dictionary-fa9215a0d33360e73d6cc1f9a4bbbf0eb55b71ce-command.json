@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "git",
+    "cat-file",
+    "blob",
+    "fa9215a0d33360e73d6cc1f9a4bbbf0eb55b71ce"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-18T09:35:09.643243+00:00"
+}

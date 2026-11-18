@@ -1314,3 +1314,41 @@ canonical storage admission precede any old-pack disposal. Readonly recovery is
 in docs/checkpoints/monitor-pack-recovery45-2026-11-18/REVIEW.md; replaying its
 one-shot writers is unnecessary. Broader native/per-read/physical custody remains
 with its existing repair owners.
+
+### Frozen cohorts and bounded recovery
+
+The next cleanup slice freezes52 older main monitor estimates, totaling
+55,471,996,809 bytes, by hashing each against its captured operational receipt.
+The latest operational estimate and separate no-sparse proof pack remain
+excluded and retained. This census establishes no full-cohort inverse.
+
+A bounded seed independently recovers the largest1,499,665,864-byte source with
+670,490,328 payload bytes across50,923 unique ranges, including1,524 recipes.
+Supporting metadata and existing Git dictionaries are excluded. All originals
+remain; the other51 sources need cohort integration, including the two earlier
+prototype cases. Actual output stays below its768MiB payload cap. Each later
+slice needs its own cost measurement and publication-budget check.
+
+Dictionary native stdout can be retained by an exact immutable Git blob address,
+size and SHA256 instead of another body file. Type/size metadata precedes the
+first fetch; the readonly reviewer re-fetches and verifies all662 logical stdout
+bodies in this seed. Full other native channels remain retained. This provides
+logical byte custody; native/toolchain/per-read/physical/source-origin closure
+stays with its existing repair owners.
+
+Eight corruptions and reversed valid ranges reject. An actual control also
+makes the encoder work directory unavailable during complete readonly recovery,
+then restores both regular index sidecars and the pack alias exactly. Its first
+strict guard refused an additional reverse-index sidecar before renaming; that
+candidate and refusal remain available. Recovery uses retained payload and Git
+history. Full-cohort integration and canonical storage admission still precede
+any old-pack disposal. The commands and scope are in
+docs/checkpoints/monitor-cohort-seed45-2026-11-18/REVIEW.md.
+
+The seed's first commit hook also detects aggregate task-record pressure. Only
+new uncommitted prose is routed to an exact checkpoint source, with full byte
+reconstruction and corruption controls; accepted predecessors and limits remain
+unchanged. Further capacity precedes task-tree expansion. New-monitor retention
+and reuse also precedes a long cohort cleanup sequence: the current monitor
+creates another raw pack for each run, so those outputs need their own verified
+custody and admission path. Raw outputs remain until that path is admitted.

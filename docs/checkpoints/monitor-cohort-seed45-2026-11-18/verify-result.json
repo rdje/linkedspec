@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "git",
+    "verify-pack",
+    "-v",
+    ".linkedspec-data/verification/monitor-cohort-seed45/selected.idx"
+  ],
+  "cwd": ".",
+  "ended_utc": "2026-11-18T09:35:06.323032+00:00",
+  "exit": 0,
+  "started_utc": "2026-11-18T09:34:58.061576+00:00"
+}

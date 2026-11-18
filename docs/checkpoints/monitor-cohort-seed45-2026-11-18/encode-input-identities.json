@@ -1,0 +1,72 @@
+{
+  "docs/checkpoints/monitor-cohort-seed45-2026-11-18/PLAN.md": {
+    "bytes": 1844,
+    "mode": 420,
+    "sha256": "85aa5199c1779356011eb16c036d260de7c8391248b98f5f7f0b926995d8f147"
+  },
+  "docs/checkpoints/monitor-cohort-seed45-2026-11-18/cohort.json": {
+    "bytes": 25734,
+    "mode": 420,
+    "sha256": "fecd20164b6bf7e62231534fed3f54a67205673df60a1120452347bd629cc014"
+  },
+  "docs/checkpoints/monitor-cohort-seed45-2026-11-18/controls.py": {
+    "bytes": 3658,
+    "mode": 420,
+    "sha256": "df168e965cac1fd9381b75a94364fb2d49f6c399d3b8b6f829c2c0c80740bfbb"
+  },
+  "docs/checkpoints/monitor-cohort-seed45-2026-11-18/evidence.py": {
+    "bytes": 3167,
+    "mode": 420,
+    "sha256": "29b2b8e8e87f5ec22218b14b99ee152ecd9865f49bd0b96dc1d9194090da1e5e"
+  },
+  "docs/checkpoints/monitor-cohort-seed45-2026-11-18/freeze.py": {
+    "bytes": 2351,
+    "mode": 420,
+    "sha256": "96fdfc30fcdd31f6bb7b259c507f93e1c8a47e683538c972ad8127cf3bd2954d"
+  },
+  "docs/checkpoints/monitor-cohort-seed45-2026-11-18/produce.py": {
+    "bytes": 7678,
+    "mode": 420,
+    "sha256": "15b11607c0175a218ce62c73f6cfc01c85d29ae80394616a79aa78fe7580d234"
+  },
+  "docs/checkpoints/monitor-cohort-seed45-2026-11-18/review.py": {
+    "bytes": 6029,
+    "mode": 420,
+    "sha256": "372e93127fa38d9230e808c8781c8c9ce9b852bed284aa22e0d27485dcf8c35c"
+  },
+  "docs/checkpoints/monitor-cohort-seed45-2026-11-18/seal_and_review.py": {
+    "bytes": 756,
+    "mode": 420,
+    "sha256": "2a4233c25cf2c89db1becbbc75af46d2c1b64cb4ff9279adac8e0d42cfb0b314"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/codec_qualified.py": {
+    "bytes": 2437,
+    "mode": 420,
+    "sha256": "a0f3edb74f02319e27d731ae5905c71ed975650a598dd8a02bc835ed1bbe0a13"
+  },
+  "docs/checkpoints/monitor-pack-recovery45-2026-11-18/recover_qualified.py": {
+    "bytes": 7371,
+    "mode": 420,
+    "sha256": "d1fe6c7f7122da81e469ec591de296be629916d03a475054d49fbbc8220b6b85"
+  },
+  "tools/host_ram_usage.sh": {
+    "bytes": 3101,
+    "mode": 420,
+    "sha256": "4cc355439d1c61cd6bf86cfa6aaafc86f79f08d697b3150e3a3c7cd0781e5131"
+  },
+  "tools/project_data_env.sh": {
+    "bytes": 9311,
+    "mode": 493,
+    "sha256": "a389533fd1e80737091a10eeea08ec807c429f9ce212a42f47a4f02c9b4cef73"
+  },
+  "tools/project_data_run.sh": {
+    "bytes": 11043,
+    "mode": 493,
+    "sha256": "65f2b526b3547e00fa57b11dc9ef3d11e719a4ad5dcc383cb5a87e3104e9b82f"
+  },
+  "tools/run_python_project_data.sh": {
+    "bytes": 1486,
+    "mode": 493,
+    "sha256": "0bc03bb8f4ce550397da9fda086215a1d9f6f452ec413605fbcb8976c06af604"
+  }
+}

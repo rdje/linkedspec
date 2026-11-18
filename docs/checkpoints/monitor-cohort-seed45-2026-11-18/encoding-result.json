@@ -1,0 +1,15 @@
+{
+  "limits": "One selected frozen source; census is not full-cohort recovery. Payload excludes metadata and existing Git dictionary bodies. No native/physical/source-origin or disposal admission.",
+  "original_comparison": true,
+  "payload_bytes": 670490328,
+  "recipe_ranges": 1524,
+  "result": "PASS",
+  "sources": [
+    {
+      "bytes": 1499665864,
+      "path": ".linkedspec-data/push-monitor/20261117T150115.671118Z/outgoing-estimate.pack",
+      "sha256": "e02f8884315c897cc862e5e3555b36bd792cf8b33645962ef3a8a288dec61912"
+    }
+  ],
+  "unique_ranges": 50923
+}

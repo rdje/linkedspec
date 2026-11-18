@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-18 — recover the bounded largest-pack seed
+
+TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.0: Frozen52 older main estimates total55471996809 bytes; selected largest1499665864-byte source independently restores through50923 ranges/1524 recipes/670490328 payload bytes. Eight corruptions/actual-original order RED pass;662 native dictionary stdout bodies recover by verified Git identities. Actual encoder-work denial passes and restores both sidecars/alias after an initial strict sidecar refusal. Originals intact; remaining51 cohort members and canonical45.2 admission/disposal stay open. Evidence: `docs/checkpoints/monitor-cohort-seed45-2026-11-18/REVIEW.md`. First hook aggregate refusal is retained; only new prose is routed with exact reconstruction/four controls, accepted predecessors unchanged. Capacity44 precedes further growth, then new-monitor retention/reuse under45.1.1.1.
+
 ## 2026-11-18 — qualify exact two-pack byte recovery
 
 TYPE-REFERENCE-BOOK.1.2.23.4.45.1.0: Two dated monitor packs independently restore175920419 original bytes; qualified2841 ranges/121 recipes/47583349 payload bytes, excluding supporting evidence and existing Git dictionaries. Eight semantic controls, actual-original ordering RED and native private-cap ordering pass. Original conservative epoch/refusal retained; originals untouched. Full cohort45.1.1 and canonical disposal45.2 remain open. Evidence: `docs/checkpoints/monitor-pack-recovery45-2026-11-18/REVIEW.md`.

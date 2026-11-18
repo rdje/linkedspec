@@ -1,0 +1,43 @@
+{
+  "controls": [
+    {
+      "control": "negative copy",
+      "refusal": "copy bounds"
+    },
+    {
+      "control": "outside copy",
+      "refusal": "copy bounds"
+    },
+    {
+      "control": "Boolean copy length",
+      "refusal": "copy types"
+    },
+    {
+      "control": "operation omission",
+      "refusal": "raw inverse identity"
+    },
+    {
+      "control": "in-bounds wrong copy",
+      "refusal": "raw inverse identity"
+    },
+    {
+      "control": "dictionary identity",
+      "refusal": "dictionary identity"
+    },
+    {
+      "control": "coherent trailing recipe bytes",
+      "refusal": "bounded recipe stream"
+    },
+    {
+      "control": "encoded payload corruption",
+      "refusal": "encoded identity"
+    }
+  ],
+  "ordering": {
+    "healthy": "GREEN",
+    "original_modified": false,
+    "original_sha256": "e02f8884315c897cc862e5e3555b36bd792cf8b33645962ef3a8a288dec61912",
+    "valid_range_reorder": "RED against original bytes"
+  },
+  "result": "PASS"
+}

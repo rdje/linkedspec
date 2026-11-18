@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "bash",
+    "tools/run_python_project_data.sh",
+    "docs/checkpoints/monitor-cohort-seed45-2026-11-18/review.py",
+    "--originals"
+  ],
+  "cwd": ".",
+  "started_utc": "2026-11-18T09:38:47.542229+00:00"
+}

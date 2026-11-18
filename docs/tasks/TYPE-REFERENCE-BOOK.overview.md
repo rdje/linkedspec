@@ -3769,9 +3769,27 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Outcome: Two dated monitor packs independently restore175920419 original bytes; qualified2841 ranges/121 recipes/47583349 payload bytes, excluding supporting evidence and existing Git dictionaries. Eight semantic controls, actual-original ordering RED and native private-cap ordering pass. Original conservative epoch/refusal retained; originals untouched. Full cohort45.1.1 and canonical disposal45.2 remain open. Evidence: docs/checkpoints/monitor-pack-recovery45-2026-11-18/REVIEW.md.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1`
-  Status: `pending`
+  Status: `active`
   Goal: Construct and independently verify an exact recoverable copy for the frozen older-monitor cohort.
   Acceptance: Retain all original bytes and metadata plus every owned input; complete inverse checks and effective corruptions precede admission. Keep originals and current monitoring available; scope native30/4.2/physical limits honestly. Split before unsafe growth or budget pressure.
+
+  Children: `.0` seed; `.1` remaining cohort; originals to45.2.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.0`
+  Status: `completed`
+  Goal: Freeze older packs; recover the largest seed.
+  Acceptance: Bounded exact inverse; originals retained; no disposal.
+  Details: docs/checkpoints/monitor-cohort-seed45-2026-11-18/task-record-before.md
+  Verification tier: `focused`
+  Focused checks: Seed/original inverse, corruptions, work denial; docs/hooks.
+  Canonical trigger:45.2 admission/disposal and final push.
+  Claim verification: `docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.0.json`
+  Outcome: Seed verified; remaining cohort open.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1`
+  Status: `pending`
+  Goal: Recover remaining cohort.
+  Acceptance: Preserve originals to45.2; details: docs/checkpoints/monitor-cohort-seed45-2026-11-18/task-record-before.md.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.2`
   Status: `pending`
