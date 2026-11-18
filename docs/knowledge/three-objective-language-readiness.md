@@ -22,7 +22,8 @@ answers:
   - "where is the frozen objective input epoch replayed"
   - "why can nested successor verification report an intermediate image"
   - "which exact RAM CI inverse preserves earlier objective controls"
-date: 2026-11-12
+  - "how does generated-artifact policy preserve the historical CI source stages"
+date: 2026-11-18
 status: bounded evidence reconciliation; exact canonical acceptance governs parent closure
 tags: [language-readiness, recursion, context, lossless, authoring, evidence]
 evidence: "Historical probes retain evidence, authoring costs and open defects; no completeness claim follows."
@@ -195,3 +196,17 @@ The primary source/guard evidence remains separate. This admits exact source
 identities and historical integrity; current runtime/objective/feature admission
 does not follow. Later CI edits require a reviewed exact stage before these
 earlier inverses, preserving all old tables and denials.
+
+## November18 source-backed policy stage
+
+The generated-artifact policy changes canonical CI and the two Python owner
+manifests. Their current identities are admitted by the authoritative plain JSON
+`doctrine/generated_artifact_ci.json`; it contains hashes and the retained Git
+preimage at809ce9e, with no captured source bodies or generated payloads.
+`SourceBackedCIStage` validates the exact current sources and guard support,
+then restores those committed preimages before the unchanged RAM inverse.
+The original RAM and older governance falsifiers keep their original stages;
+new policy-source/admission/support controls have a separate result field.
+Unit controls run with `bash tools/run_python_project_data.sh tools/test_historical_objective_images.py`.
+The isolated historical-recovery command above must pass before canonical CI;
+no fresh runtime objective or native provenance admission follows.

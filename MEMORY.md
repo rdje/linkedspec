@@ -1,13 +1,12 @@
 # MEMORY
 
-- activation_commit: `4378be2dd18c179dfae65c65f0a647a8f372a65f` — clean field-preserving capacity activation; derive HEAD from Git.
-- latest_completed_leaf: `TYPE-REFERENCE-BOOK.1.2.23.4.44.0` — operative-field-preserving v1 task-data route.
-- active_work_unit: `TYPE-REFERENCE-BOOK.1.2.23.4.44.0` (completed); task_owner: docs/tasks/TYPE-REFERENCE-BOOK.overview.md.
+- activation_commit: `809ce9e4b9131534879b4113cc0939ad8eeb6145` — repaired unpublished policy activation; derive current HEAD from Git.
+- latest_completed_leaf: `TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.0` — generated-artifact policy and verified tracking repair.
+- active_work_unit: `TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.0` (completed); task_owner: docs/tasks/TYPE-REFERENCE-BOOK.overview.md.
 - run_state: PNT; continue after each clean commit unless the director pauses.
-- next_action: Activate45.1.1.1 in bounded child slices after publication measurement. Qualify new-monitor retention/reuse before extended frozen-cohort integration, using activation-reachable seed payload/Git dictionary bytes and independent exact recovery. Keep originals/current monitoring until applicable canonical admission; see seed FOLLOWUP.md.
-- in_flight_uncommitted: none; intended clean post-landing state. No monitor pack removed/moved; no background job. Real conformance epoch is published and focused-verified.
-- evidence: docs/checkpoints/task-capacity44-fields-2026-11-18/REVIEW.md; readonly review.py, optional --current. All180 IDs/88 unselected bodies/every non-Verification byte/prefix/tail retained;92 fields renew37716 bytes. Nine controls/93 queries/29 seeded epochs/native587-to679/143 Scope inputs and Scope RED pass.
-- limits: Reading stays deferred89/143; tools/CORE/v1 format/caps unchanged. Parent canonical admission44.1/operative-field guard44.2 and39/41 remain pending. Wider namespace/native/per-read/physical/outer/source-origin custody4.2/SESSION5 and native-pack30 open.
-- cleanup: Compiler45.0 removed1410 inodes/6588628992 allocated metadata bytes, not physical net reclaim. Frozen52 main packs/55471996809 bytes remain; largest1499665864-byte seed exact/670490328 payload bytes, plus two earlier qualified cases. Full cohort/disposal unclaimed.
-- publication: Post121a estimate1095384877 non-thin bytes/16 ahead versus cached3e04 excludes capacity; raw operational estimate retained. Measure after commit/before growth. Preparation1.4GB/trigger1.5GB; future push requires exact canonical proof, no wire/future-size promise.
-- continuity: Root anchors complete/all bindings unqualified; conditional paths2/reconciliation3/helper paths, legacy8 and semantic/registration remain. Only LinkedSpec writable/submodules black boxes; same-volume/shared24GB/serial jobs. Latest cleanup2026-11-18.
+- next_action: Activate TYPE-REFERENCE-BOOK.1.2.23.4.45.3 in bounded producer/output slices. Verify generated files before untracking; preserve authored inputs. Adapt proof consumers to regenerate locally. No more Git payload archives; coordinate published-history repair separately.
+- in_flight_uncommitted: none.
+- evidence: GENERATED_ARTIFACT_POLICY.md; docs/knowledge/generated-artifacts-git-policy.md; index guard forced-add RED/authored-source GREEN. Full canonical receipt is mandatory before this infrastructure unit can land.
+- cleanup: Verified monitor payloads/archives and derived map excluded from17 unpublished commits; ten CPython caches untracked. Sources/recipes/records and all local files retained. Compiler45.0 earlier removed1410 inactive cache inodes; no physical net-space claim.
+- publication: Repaired HEAD809ce9e4 against cached3e04 estimates146541681 bytes/17 ahead, versus1100581449. Corrective commit excluded; remeasure before publication. Published base unchanged; no force push authorized.
+- continuity: Unclassified checkpoint candidates remain tracked pending verification45.3. Global Codex/Claude Code/Gemini CLI rules installed; other repositories read-only. Conditional root paths2 resume after cleanup;44.1/44.2/39/41/native30/4.2 remain open. Shared24GB/serial intensive jobs; latest cleanup2026-11-18.

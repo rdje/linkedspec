@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # .githooks/pre-commit — fast ordinary-commit enforcement boundary (E3 of
 # DOCTRINE_ENFORCEMENT.md §7 / MEMORY_ARCHITECTURE.md §9).
-# Regenerate + stage the derived Knowledge Map (so map drift is structurally impossible), then run
+# Regenerate the ignored local Knowledge Map, then run
 # the single general doctrine enforcer (scripts/check_doctrines.sh) — the registry/driver that runs
 # every registered check_*.sh (memory-architecture, Knowledge Map, ...) and blocks the commit on any
 # breach. It deliberately does not run tools/run_ci_local.sh; canonical proof belongs to designated
@@ -17,11 +17,9 @@ cd "$ROOT"
 # Hard phase check: the staged pointer must name the clean HEAD from which this commit starts.
 "$ROOT/scripts/check_memory_commit_pointer.sh" --phase pre-commit
 
-# Knowledge Map is DERIVED — regenerate + stage (so it is always in sync at zero agent cost) BEFORE
-# the driver's check_knowledge_map verifies sync. The regenerate-and-stage step makes drift
-# structurally impossible.
+# Knowledge Map is DERIVED — regenerate locally before validating it. Generated
+# outputs must never be staged, even when used by a documentation check.
 "$ROOT/knowledge-map/scripts/gen_knowledge_map.sh" >/dev/null
-git add "$("$ROOT/knowledge-map/scripts/gen_knowledge_map.sh" --print-map-path)" 2>/dev/null || true
 
 # The single general doctrine enforcer (registry + driver) — runs ALL registered check_*.sh and reports.
 "$ROOT/scripts/check_doctrines.sh"

@@ -1,0 +1,34 @@
+---
+id: generated-artifacts-git-policy
+title: Generated artifacts stay out of Git and unpublished payloads caused pack growth
+answers:
+  - "what is the rule for generated artifacts in Git"
+  - "why was the outgoing pack1GB after only17 commits"
+  - "how do other project agents adopt the no-generated-artifacts policy"
+  - "why is KNOWLEDGE_MAP.md ignored and regenerated locally"
+date: 2026-11-18
+status: policy adopted; remaining checkpoint classification owned by cleanup45.3
+evidence: "GENERATED_ARTIFACT_POLICY.md; TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.0"
+reverify: "bash scripts/check_generated_artifacts.sh; bash tools/run_python_project_data.sh tools/test_generated_artifacts.py"
+---
+
+Bulk generated recovery payloads and repeated derived-map versions caused
+unpublished Git growth. Committing more proof archives to reduce local output
+was the wrong storage design. Keep sources, recipes, authored inputs and
+concise canonical records; regenerate output into ignored same-volume storage.
+
+The verified repair removes monitor payloads/archives, the derived map and ten
+CPython cache files from the17 unpublished commits. Other entries retain exact
+bytes/modes except epoch source_commit and MEMORY activation pointers rebound to identical source
+blobs. The published cached base is unchanged. The same monitor recipe gives
+146541681 bytes after repair versus1100581449 before, excluding the final
+corrective commit. These are local non-thin estimates, not wire or disk claims.
+
+Global instruction files for Codex, Claude Code and Gemini CLI contain the same
+self-contained rule. New sessions inherit it; existing sessions need reload or
+restart. Other harnesses and project mechanical checks need adoption by their
+authorized owners. No other repository was changed.
+The portable policy has adoption steps; the guard checks declared index paths
+and rejects forced additions. Undeclared generators still require review.
+Remaining checkpoint candidates must be verified as output before untracking;
+task45.3 owns source preservation, regeneration and published-history planning.

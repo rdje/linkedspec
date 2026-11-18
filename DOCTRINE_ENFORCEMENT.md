@@ -237,6 +237,7 @@ Enforced by [`scripts/check_doctrines.sh`](scripts/check_doctrines.sh) via
 
 | Doctrine | Archetype | Check | Proves |
 |---|---|---|---|
+| `GENERATED-ARTIFACTS` | structural | `scripts/check_generated_artifacts.sh` | declared generated destinations are absent from the full Git index, including forced additions; source declarations are read from the candidate index |
 | `MEMORY-ARCH` | structural | `scripts/check_memory_architecture.sh` | the durable 4-layer memory architecture, activation-boundary, and task-status-consistent clean-handoff invariants (`MEMORY_ARCHITECTURE.md` §9) |
 | `KNOWLEDGE-MAP` | structural | `knowledge-map/scripts/check_knowledge_map.sh` | the derived Knowledge Map is in sync with its fact sources |
 | `TASK-TREE-METADATA` | structural | `scripts/check_task_tree_metadata.sh` | completed task trees do not advertise live `Current Frontier` rows; pending nodes do not claim false activation; every exact current task ID is unique across partitioned and unpartitioned task files, excluding only index-registered immutable history; partitioned trees preserve exact source coverage, immutable history, current digests, bounded lookup, and collection/member ceilings; checker-owned closed-capability markers remain in the stable task-index section with a complete consumer census and frontier-rewrite mutation proof |
@@ -304,9 +305,11 @@ Its three legs define what **checked** means before publishing a measurement:
    of equivalent cases. Observe the control rejecting a known bad input. Enumerate set
    claims in both directions and classify search hits before calling them defects.
    Derive classifiers and memberships from the actual producer, not its description.
-3. **Make durable.** Retain the actual producer and all artifact inputs, including the
-   instrument itself. Derive changing constants on demand or gate their full input
-   identity. An ignored script path/hash without recoverable source is a disclosed gap.
+3. **Make durable.** Track the actual authored producer, instrument, recipes and source
+   inputs. Regenerate artifacts into ignored local storage; never commit generated proof
+   payloads, snapshots or indexes (`GENERATED_ARTIFACT_POLICY.md`, director correction
+   2026-11-18). Retain concise observations and disclose unavailable historical replay.
+   Derive changing constants on demand or gate their full source input identity.
 
 A published claim states its scope and all three legs. A missing leg names its reason and
 an open, scheduled task owner; it is never hidden behind **verified** or **signoff**.

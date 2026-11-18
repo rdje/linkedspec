@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "paths": ["KNOWLEDGE_MAP.md"],
+  "globs": [
+    ".linkedspec-data/*", "*/__pycache__/*", "*.pyc",
+    "rust/target/*", "dart/.dart_tool/*", "dart/build/*",
+    "docs/checkpoints/monitor-pack-recovery45-2026-11-18/*.part",
+    "docs/checkpoints/monitor-pack-recovery45-2026-11-18/*.gz",
+    "docs/checkpoints/monitor-cohort-seed45-2026-11-18/*.part",
+    "docs/checkpoints/monitor-cohort-seed45-2026-11-18/*.gz",
+    "docs/checkpoints/current-monitor-recovery45-2026-11-18/*.part",
+    "docs/checkpoints/current-monitor-recovery45-2026-11-18/*.gz",
+    "docs/checkpoints/current-monitor-recovery45-2026-11-18/*.json",
+    "docs/checkpoints/current-monitor-recovery45-2026-11-18/*.txt",
+    "docs/checkpoints/current-monitor-recovery45-2026-11-18/*.log",
+    "docs/checkpoints/current-monitor-recovery45-2026-11-18/evidence.py",
+    "docs/checkpoints/current-monitor-recovery45-2026-11-18/produce.py",
+    "docs/checkpoints/current-monitor-recovery45-2026-11-18/review.py",
+    "docs/checkpoints/current-monitor-recovery45-2026-11-18/controls.py",
+    "docs/checkpoints/current-monitor-recovery45-2026-11-18/seal_and_review.py"
+  ],
+  "snapshot_globs": []
+}

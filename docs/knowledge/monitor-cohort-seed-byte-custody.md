@@ -54,3 +54,11 @@ pack per invocation; retained measure.py Git blob618de66eaab06c5c13a7060dd1a2fdd
 is the source.45.1.1.1 owns bounded new-monitor retention/reuse before extended
 cohort cleanup; see docs/checkpoints/monitor-cohort-seed45-2026-11-18/FOLLOWUP.md.
 No amount or future growth rate is inferred and custody owners remain unchanged.
+
+## November18 policy correction
+
+`GENERATED_ARTIFACT_POLICY.md` supersedes the tracked recovery-payload approach.
+Generated payloads/archives are now ignored local data; their historical replay
+is not promised by a fresh checkout. Authored recipes and concise observations
+remain. The extra current-case payload commit was canceled. Further cleanup
+must verify outputs before untracking; task45.3 owns remaining candidates.

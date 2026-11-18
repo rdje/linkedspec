@@ -274,3 +274,103 @@ class RamCIInverse:
     def report(self):
         return {key:self.data[key] for key in (
             'owner','activation_commit','path','current_stage','before_sha256','after_sha256')}
+
+
+class SourceBackedCIStage:
+    """Admit exact current source bytes while retaining their Git preimages.
+
+    The plain JSON is authoritative review metadata. It contains no captured
+    source bodies, command output, compressed payload, or generated snapshot.
+    """
+
+    SOURCES = (
+        'doctrine/project_data_storage/python_entrypoints.json',
+        'doctrine/project_data_storage/python_temporary_owners.json',
+        'tools/run_ci_local.sh',
+    )
+    SUPPORT = (
+        '.githooks/pre-commit',
+        'doctrine/generated_artifacts.json',
+        'scripts/check_doctrines.sh',
+        'scripts/check_generated_artifacts.sh',
+        'tools/check_generated_artifacts.py',
+        'tools/historical_objective_images.py',
+        'tools/test_generated_artifacts.py',
+    )
+
+    def __init__(self, raw, expected_sha256, owner, activation, git, read):
+        require(sha(raw) == expected_sha256, 'unreviewed artifact CI admission')
+        require(len(raw) <= 65536, 'artifact CI admission bound')
+        data = strict_json(raw)
+        require(isinstance(data, dict) and set(data) == {
+            'version', 'owner', 'activation_commit', 'sources', 'support'},
+            'artifact CI admission schema')
+        require(type(data['version']) is int and data['version'] == 1,
+                'artifact CI admission version')
+        require(data['owner'] == owner and isinstance(owner, str)
+                and re.fullmatch(r'[A-Z][A-Z0-9-]*(?:\.[0-9]+)+', owner),
+                'artifact CI admission owner')
+        require(data['activation_commit'] == activation and isinstance(activation, str)
+                and re.fullmatch(r'[0-9a-f]{40}', activation), 'artifact CI activation')
+        require(git('cat-file', '-t', activation).strip() == b'commit',
+                'artifact CI activation is not a commit')
+        self.read = read
+        self.data = data
+        self.before = {}
+        for key, paths, fields in (
+                ('sources', self.SOURCES, {'path', 'before_sha256', 'current_sha256'}),
+                ('support', self.SUPPORT, {'path', 'sha256'})):
+            rows = data[key]
+            require(isinstance(rows, list), 'artifact CI member list')
+            for row in rows:
+                require(isinstance(row, dict) and set(row) == fields,
+                        'artifact CI member schema')
+                safe_path(row['path'])
+                for name in fields - {'path'}:
+                    require(isinstance(row[name], str)
+                            and re.fullmatch(r'[0-9a-f]{64}', row[name]),
+                            'artifact CI member digest')
+            require([row['path'] for row in rows] == list(paths),
+                    'artifact CI member population')
+        for row in data['sources']:
+            path = row['path']
+            entries = git('ls-tree', '-z', activation, '--', path).split(b'\0')
+            require(len(entries) == 2 and entries[0], 'artifact CI preimage missing')
+            header, name = entries[0].split(b'\t', 1)
+            mode, kind, blob = header.decode().split()
+            require(name.decode() == path and mode in ('100644', '100755') and kind == 'blob',
+                    'artifact CI preimage is not regular')
+            before = git('cat-file', 'blob', blob)
+            require(sha(before) == row['before_sha256'], 'artifact CI preimage mismatch: ' + path)
+            require(sha(read(path)) == row['current_sha256'], 'unreviewed artifact CI source: ' + path)
+            self.before[path] = before
+        for row in data['support']:
+            require(sha(read(row['path'])) == row['sha256'],
+                    'unreviewed artifact CI support: ' + row['path'])
+
+    def restore(self, path, contents):
+        row = next((row for row in self.data['sources'] if row['path'] == path), None)
+        require(row is not None and isinstance(contents, bytes)
+                and sha(contents) == row['current_sha256'], 'unreviewed artifact CI source: ' + path)
+        return self.before[path]
+
+    def read_before(self, path):
+        return self.before[path] if path in self.before else self.read(path)
+
+    def report(self):
+        return {key: self.data[key] for key in ('owner', 'activation_commit', 'sources')}
+
+
+class ComposedCIInverse:
+    """Apply the policy stage before the unchanged historical RAM inverse."""
+
+    def __init__(self, policy, prior):
+        self.policy = policy
+        self.prior = prior
+        self.before = prior.before
+
+    def restore(self, contents):
+        return self.prior.restore(self.policy.restore('tools/run_ci_local.sh', contents))
+
+    def report(self):
+        return self.prior.report()

@@ -122,7 +122,7 @@ Review template for each published measurement:
 - **Claim / scope:** exact question, population, item/container granularity and live or historical boundary.
 - **Re-derive:** actual command and retained result; disclose an unavailable leg with a repair owner.
 - **Falsify:** competing hypothesis, distinguishing independent/historical oracle, and observed RED control.
-- **Durability:** tracked recoverable producer and every artifact input, including instrument; derive or hash-gate changing constants.
+- **Durability:** tracked authored producer, instrument, recipes and source inputs; regenerate outputs locally. Never track generated proof payloads, snapshots, reports or derived indexes (`GENERATED_ARTIFACT_POLICY.md`). Disclose unavailable historical replay; derive or hash-gate changing constants.
 - **Limits:** missing legs, stochastic interval/method, unassessed routes and prior adjudications; named instances and contract numbers are exact.
 
 Run `bash scripts/check_claim_verification.sh` with the selected proof. New records belong
@@ -178,7 +178,7 @@ existing task owner rather than inferring it from a newly passing record.
 
 4. **Stage intended files only**
    - Stage source/test/docs for the slice.
-   - Do not stage swap/temp files.
+   - Do not stage generated artifacts, including proof output. Review the staged diff and run `bash scripts/check_generated_artifacts.sh`; forced additions are checked too. A new generator must declare its ignored destinations in `doctrine/generated_artifacts.json`.
    - Ensure the staged `MEMORY.md` is the exact clean handoff state; staged and unstaged pointer variants are
      rejected, as are completed-leaf fields that still claim uncommitted work or schedule that leaf's landing.
    - For a canonical-tier leaf, stage the complete candidate with no unstaged tracked or untracked non-ignored

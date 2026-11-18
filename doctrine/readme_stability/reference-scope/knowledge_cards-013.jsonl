@@ -1,4 +1,6 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":21168,"lines":363,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/task-partition-capacity-registry-drift.md","sha256":"6dfc8e83cd9569dc27c0fa7adb4ab0b541d91d7a4dffc1cab42c359e08290001","type":"member"}
+{"bytes":3731,"lines":34,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/task-tree-capability-markers-not-frontier.md","sha256":"6e5dd80e47733c7fb17aea828641d19fd209c753630cdfbffd47af8e7b187c9c","type":"member"}
 {"bytes":4354,"lines":50,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/task-tree-metadata-gate-boundary.md","sha256":"66b9d115ce111edfd55997927353fdcba874af0d31ab35544208a66dfa012128","type":"member"}
 {"bytes":2042,"lines":24,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/task-verification-single-owner.md","sha256":"b46df5a6cf5e5d1b20a758a763ac713673cbde5ffbd06610785169a36f237e96","type":"member"}
 {"bytes":1958,"lines":17,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.43","path":"docs/knowledge/ten-commentary-task-epochs.md","sha256":"955873d244bbb1cc709d9fb9cee42b996733edf055e60232e3c00bef6338bb5c","type":"member"}
@@ -81,8 +83,8 @@
 {"bytes":3795,"lines":46,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/terse-user-function-value-call-execution.md","sha256":"cc8a88ed6b5767bf748a6d971e1ff7ffb921273708c0914c0f72c996492a7a34","type":"member"}
 {"bytes":3682,"lines":38,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/terse-when-otherwise-alias-seams.md","sha256":"07586f525c8d1df85adfe51e0f78271a7e09981f0b65d9f080ccfe50417f47a1","type":"member"}
 {"bytes":1803,"lines":29,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/text-to-ast-backend-doctrine.md","sha256":"d1d926ca9b4c5bfa2422d1562f27cef0e6c0b57f60c136f6e4ee40857685a6ad","type":"member"}
-{"bytes":14045,"lines":197,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.14","path":"docs/knowledge/three-objective-language-readiness.md","sha256":"f04dc98d6d42bc93ed617997109902d9aeda7aaa94bf2a89963e2187d7ed7653","type":"member"}
-{"bytes":10368,"lines":73,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/tool-project-data-ssd-storage.md","sha256":"8518f92aadefdb8ab0788021f242ea78d8fdbcc75ec6869f2dc4b7bd310cbf60","type":"member"}
+{"bytes":15034,"lines":212,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.0","path":"docs/knowledge/three-objective-language-readiness.md","sha256":"1efbed832b4f4c4b41a90b24fe10844e1e4c8587321337aef36e9f6ffb77676e","type":"member"}
+{"bytes":11069,"lines":85,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.0","path":"docs/knowledge/tool-project-data-ssd-storage.md","sha256":"6bb6c017cbf6d6df18cb017f13d1cda7ea6847fff80cdfc5b603ce90b1ce3fbb","type":"member"}
 {"bytes":15320,"lines":108,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/top-rule-is-ordinary-rule-entered-first.md","sha256":"cad47d04617a6b2f5ed747fa107369312b61ee4f644a33ba0a786c3010b84e43","type":"member"}
 {"bytes":6056,"lines":74,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/top-rule-reads-own-match-with-match-family.md","sha256":"9a9e654f58396a79a69f9950ac0063bd4fd0b8207c20a1ff9246ae765a190d5c","type":"member"}
 {"bytes":15167,"lines":161,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/top-rule-recursion-forward-progress-guard.md","sha256":"be10e1b9716f40ba3012728c6f76095e54ba72bfb5b81a448e56f127e762cd6c","type":"member"}
@@ -125,5 +127,3 @@
 {"bytes":2780,"lines":38,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/variant-specific-cli-requirement.md","sha256":"46a55a9963de9e60905c977945e34c064e324ebe86472c79b09fc8284cbd2730","type":"member"}
 {"bytes":5906,"lines":73,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.10.2","path":"docs/knowledge/verification-cadence-policy.md","sha256":"c5b7696fdd8941bf39df7a85383a892ebd043ef81719d87ab1bb30f9ae1d96f4","type":"member"}
 {"bytes":2569,"lines":40,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.44.0","path":"docs/knowledge/verification-field-task-epoch.md","sha256":"26b34ffd4ed07aca52b9b454733f4ab0bd956e411607e85059d4d63a188252d9","type":"member"}
-{"bytes":2476,"lines":29,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/verification-output-chunk-boundary.md","sha256":"06909441328e5b042a3abd5f911b622eed668e5d6f4d3d029e952ef4f00f33c7","type":"member"}
-{"bytes":11342,"lines":166,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/with-result-selection-source-gap.md","sha256":"4dc6beed40a22aa352a1aad1a450c46c73623bb2f95f50cce0cfc0a20bdf767f","type":"member"}

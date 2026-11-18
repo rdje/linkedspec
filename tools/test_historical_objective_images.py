@@ -3,7 +3,8 @@ import copy
 import gzip
 import hashlib
 import json
-from historical_objective_images import ImageAdmissions, SuccessorImageAdmissions, AdditionalImageAdmissions, RamCIInverse
+from historical_objective_images import (ImageAdmissions, SuccessorImageAdmissions,
+                                        AdditionalImageAdmissions, RamCIInverse, SourceBackedCIStage)
 
 CURRENT='a'*40
 PRIOR='b'*40
@@ -229,6 +230,59 @@ def ram_ci_controls():
     print('historical RAM CI controls: PASS exact precursor, candidate-only boundary, hunks, inputs, schema and source drift')
 
 
+def source_backed_ci_controls():
+    before = {path: ('before ' + path).encode() for path in SourceBackedCIStage.SOURCES}
+    current = {path: ('current ' + path).encode() for path in SourceBackedCIStage.SOURCES}
+    current.update({path: ('support ' + path).encode() for path in SourceBackedCIStage.SUPPORT})
+    data = dict(version=1, owner='REPAIR.5', activation_commit=CURRENT,
+                sources=[dict(path=path, before_sha256=sha(body), current_sha256=sha(current[path]))
+                         for path, body in before.items()],
+                support=[dict(path=path, sha256=sha(current[path])) for path in SourceBackedCIStage.SUPPORT])
+
+    class SourceGit:
+        mode = '100644'
+
+        def __call__(self, *args):
+            if args == ('cat-file', '-t', CURRENT):
+                return b'commit\n'
+            if args[:3] == ('ls-tree', '-z', CURRENT):
+                path = args[4]
+                return f'{self.mode} blob {hashlib.sha1(before[path]).hexdigest()}\t{path}'.encode() + b'\0'
+            if args[:2] == ('cat-file', 'blob'):
+                return next(body for body in before.values() if hashlib.sha1(body).hexdigest() == args[2])
+            raise AssertionError(args)
+
+    def build(candidate=None, read=None, git=None):
+        raw = json.dumps(data if candidate is None else candidate, sort_keys=True).encode()
+        return SourceBackedCIStage(raw, sha(raw), 'REPAIR.5', CURRENT,
+                                   git or SourceGit(), read or current.__getitem__)
+
+    stage = build()
+    for path, body in before.items():
+        assert stage.restore(path, current[path]) == body
+        assert stage.read_before(path) == body
+    for path in SourceBackedCIStage.SUPPORT:
+        assert stage.read_before(path) == current[path]
+    rejected(lambda: stage.restore('tools/run_ci_local.sh', b'changed'), 'unreviewed artifact CI source')
+    for path in current:
+        def changed(name):
+            return current[name] + (b'changed' if name == path else b'')
+        rejected(lambda: build(read=changed), 'unreviewed artifact CI')
+    for field, value, reason in (
+            ('version', True, 'version'), ('owner', 'REPAIR.6', 'owner'),
+            ('activation_commit', PRIOR, 'activation'), ('sources', data['sources'][:-1], 'population'),
+            ('support', data['support'][::-1], 'population')):
+        bad = copy.deepcopy(data); bad[field] = value
+        rejected(lambda: build(bad), reason)
+    bad = copy.deepcopy(data); bad['sources'][0]['before_sha256'] = '0' * 64
+    rejected(lambda: build(bad), 'preimage mismatch')
+    bad = copy.deepcopy(data); bad['sources'][0]['path'] = '../outside'
+    rejected(lambda: build(bad), 'unsafe image admission path')
+    invalid = SourceGit(); invalid.mode = '120000'
+    rejected(lambda: build(git=invalid), 'preimage is not regular')
+    print('source-backed CI controls: PASS exact Git preimages, current source/support, schema, lineage and mode denials')
+
+
 def run():
     data=table();raw=encoded(data);git=Git();images=ImageAdmissions(raw,sha(raw),git)
     sources={p:{'sha256':sha(OLD[p])} for p in OLD}
@@ -264,5 +318,6 @@ def run():
     additional_controls()
     nested_successor_controls()
     ram_ci_controls()
+    source_backed_ci_controls()
 
 if __name__=='__main__':run()

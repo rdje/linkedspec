@@ -62,8 +62,16 @@ sub slurp_disk {
     return <$fh>;
 }
 
+sub local_generated_projection {
+    my ($path) = @_;
+    # The registry already declares this surface generated and gives it a
+    # fixed freshness verifier. Its output is ignored, never a staged source.
+    return $path eq 'KNOWLEDGE_MAP.md';
+}
+
 sub snapshot_content {
     my ($path) = @_;
+    return slurp_disk($path) if local_generated_projection($path);
     if ($INDEX_MODE) {
         my ($status, $content) = git_capture('show', ":$path");
         return $status == 0 ? $content : undef;
@@ -93,6 +101,7 @@ sub snapshot_paths {
     my ($status, $tracked) = git_capture('ls-files', '-z', '--cached');
     die "readme-routing: git ls-files failed\n" if $status != 0;
     my @paths = nul_paths($tracked);
+    push @paths, 'KNOWLEDGE_MAP.md' if -f "$ROOT/KNOWLEDGE_MAP.md";
     if (!$INDEX_MODE) {
         my ($other_status, $other) = git_capture('ls-files', '-z', '--others', '--exclude-standard');
         die "readme-routing: git ls-files --others failed\n" if $other_status != 0;
@@ -560,6 +569,7 @@ sub endpoint_exists {
 
 sub endpoint_is_symlink {
     my ($marker) = @_;
+    return -l "$ROOT/$marker" if local_generated_projection($marker);
     return 0 if !local_endpoint($marker);
     (my $plain = $marker) =~ s{/$}{};
     if ($INDEX_MODE) {

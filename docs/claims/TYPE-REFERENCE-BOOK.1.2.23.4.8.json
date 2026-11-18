@@ -5,7 +5,7 @@
     {
       "name": "named-artifact-and-dated-local-pack-scope",
       "statement": "The named retained blob has 53325495 bytes and matches the historical 50.86 MB warning; the dated local Git size-pack field is 10630033 KiB. Five altered-record controls reject object, warning, unit and scope conflations.",
-      "scope": "One opaque blob at fixed eda3c81fe6ca9264f0ba96f3f90525d96d79626c, its full streamed body and exact retained accepted-warning packet; one dated local Git metadata observation. Not a whole-object census, full .git inventory, reconstructed physical pack layout, server disk usage, wire bytes, repository supportability, payload-reduction measurement, historical rewrite, native/transitive custody completion or new publication. Default replay checks historical local packets and current fixed-object bytes, not current pack-layout equality. Host interpretations use dated primary public excerpts; old acceptance is the existing4.7 claim.",
+      "scope": "One opaque blob at fixed eda3c81fe6ca9264f0ba96f3f90525d96d79626c, its full streamed body and exact retained accepted-warning packet; one dated local Git metadata observation. Not a whole-object census, full .git inventory, reconstructed physical pack layout, server disk usage, wire bytes, repository supportability, payload-reduction measurement, historical rewrite, native/transitive custody completion or new publication. Default replay checks historical local packets and current fixed-object bytes, not current pack-layout equality. Host interpretations use dated primary public excerpts; old acceptance is the existing4.7 claim. Durability uses the exact source-byte snapshot at 809ce9e4b9131534879b4113cc0939ad8eeb6145 before the generated-artifact policy/navigation change. The dated observations and original measurements remain unchanged; this is not a new observation or a claim about current limits.",
       "rederive": {
         "status": "checked",
         "command": "bash tools/run_python_project_data.sh docs/checkpoints/artifact-growth-2026-11-05/review.py; --capture is the completed one-shot observation writer.",
@@ -20,7 +20,7 @@
       },
       "durability": {
         "status": "checked",
-        "mode": "live",
+        "mode": "historical",
         "inputs": [
           {
             "path": "docs/checkpoints/artifact-growth-2026-11-05/review.py",
@@ -67,7 +67,8 @@
             "sha256": "65f2b526b3547e00fa57b11dc9ef3d11e719a4ad5dcc383cb5a87e3104e9b82f",
             "role": "producer"
           }
-        ]
+        ],
+        "revision": "809ce9e4b9131534879b4113cc0939ad8eeb6145"
       }
     },
     {

@@ -1384,3 +1384,72 @@ admission remains separate. The generic producer's operative-field guard remains
 owned work; future guard changes must preserve accepted v1 readonly replay,
 because source loading currently shares projector preconditions. Safe monitor
 retention/reuse and remaining cleanup now continue with restored task headroom.
+
+### Generated artifacts stay out of Git
+
+`GENERATED_ARTIFACT_POLICY.md` is the portable policy adopted on November18.
+Version control holds authored sources, generator/build/test recipes, dependency
+declarations, hand-authored inputs, canonical documentation and concise outcome
+records. Regenerate build products, caches, generated code, test reports, logs,
+traces, snapshots, proof archives, recovery payloads and derived indexes locally.
+Compression or splitting an output into smaller files does not make it source.
+This director rule supersedes older instructions to commit bulk proof evidence.
+
+For example, keep a test and its authored fixture; write its output beneath an
+ignored repository-derived destination on the repository volume. Record the
+command and a concise result in the owning task. Retain the source input and
+regeneration recipe; disclose when an old environment or observation cannot be
+reproduced. An ignored historical payload is not durable Git evidence.
+
+The Knowledge Map follows this rule. Its fact cards remain tracked source; its
+root index is ignored local output. On a fresh checkout, before retrieval, run:
+
+```bash
+bash knowledge-map/scripts/gen_knowledge_map.sh
+rg -n 'generated artifacts|outgoing pack' KNOWLEDGE_MAP.md
+bash knowledge-map/scripts/check_knowledge_map.sh
+```
+
+Pre-commit and canonical CI regenerate the local map without staging it. The
+registered `GENERATED-ARTIFACTS` guard reads both declarations and file names
+from the Git index, so an accidental forced addition is rejected:
+
+```bash
+bash scripts/check_generated_artifacts.sh
+bash tools/run_python_project_data.sh tools/test_generated_artifacts.py
+```
+
+Every new generator must declare its ignored output destinations in
+`doctrine/generated_artifacts.json`. The detector guards known destinations;
+review still needs to identify undeclared outputs. Current declarations cover
+verified monitor outputs, the derived map and cache destinations. Remaining
+historical checkpoint candidates are owned by cleanup task45.3 and require
+producer-based classification before removal. Authored inputs are preserved.
+
+A deletion commit does not remove blobs introduced by earlier commits. The
+November18 repair replayed17 unpublished commits without verified generated
+outputs and rebound task-history pointers to byte-identical sources. The same
+size monitor estimates146,541,681 bytes against cached origin/main, previously
+1,100,581,449, before the corrective commit. This is a local non-thin estimate,
+not a network transfer promise or reclaimed-disk measurement. Published history
+is unchanged; any published rewrite requires separate coordination.
+
+Other project owners can copy the portable policy and checker, adapt the
+source declarations to their generators, and wire them into their own hooks
+and CI. Host-level instructions carry the same rule into new Codex, Claude Code
+and Gemini CLI sessions. Their documented configuration mechanisms are described
+in the [Codex guide](https://learn.chatgpt.com/docs/agent-configuration/agents-md),
+[Claude Code memory guide](https://code.claude.com/docs/en/memory), and
+[Gemini CLI context guide](https://geminicli.com/docs/cli/gemini-md/). Other
+harnesses need their own global instructions or a project bootstrap pointer;
+already-running agents are not retroactively changed. Adoption never grants
+permission to modify another repository.
+
+The historical CI audit uses `doctrine/generated_artifact_ci.json` to admit this
+policy's exact CI and inventory changes. This is authoritative review metadata:
+hashes and a committed Git preimage replace generated source snapshots. The
+reader checks current source and guard-support identities, restores the earlier
+CI/support stage, then runs the unchanged RAM and older governance inverses.
+New corruption controls remain separate from every earlier falsifier population.
+This preserves historical integrity without treating old observations as fresh
+runtime execution or placing new proof payloads in Git.

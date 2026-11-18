@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.0",
+  "claims": [
+    {
+      "name": "verified-generated-output-repair",
+      "statement": "The index guard rejects forced output additions and accepts authored source. Seventeen unpublished commits are replayed without verified output destinations; sources are byte-identical except source-preserving epoch and activation pointer rebinding. Same monitor:1100581449 to146541681 bytes before the corrective commit.",
+      "scope": "Verified monitor payloads/archives, ten CPython caches and derived map only; cached origin/main unchanged. No all-checkpoint, wire-size, physical-reclamation or other-project enforcement claim.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh tools/test_generated_artifacts.py; bash tools/run_python_project_data.sh docs/checkpoints/publication-size-monitor-2026-11-12/measure.py",
+        "granularity": "Actual isolated Git index, each retained entry of17 replayed trees and exact monitor source/base range.",
+        "result": "Forced-add RED/authored-source GREEN; real index preserved. Replay checks every retained entry, with only source_commit metadata rebinding; source blobs identical. Repaired HEAD809ce9e4b9131534879b4113cc0939ad8eeb6145 estimate146541681 bytes; oldd9c88 estimate1100581449."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "Ignore rules prevent forced additions, and tip deletion alone removes output objects from the unpublished range.",
+        "oracle": "Actual isolated-index forced addition plus Git rev-list --objects origin/main..REV on the original and repaired ranges.",
+        "red_control": "Forced ignored output rejects; authored source passes. Originald9c88 range emits1541 paths matching the verified output declarations (RED); repaired809ce9e range emits0 (GREEN). Every historical activation pointer matches its new parent;1169 task predecessor reconstructions pass."
+      },
+      "durability": {
+        "status": "gap",
+        "reason": "Authored policy, guard, test and repair recipe are tracked. Actual native monitor and rewrite outputs remain ignored local data per director rule; exact historical replay is not promised. Native/toolchain/provenance closure and remaining output classification are unadmitted. The local pack estimate is a diagnostic observation; native pack/wire correctness and exact historical reproduction remain unadmitted.",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.45.3"
+      }
+    },
+    {
+      "name": "source-backed-ci-policy-admission",
+      "statement": "The policy source stage restores exact committed809 CI/support before the unchanged RAM inverse. Actual isolated recovery retains134 original inputs,22 recovery denials,714 governance controls,9 RAM controls and12 Phase0-value controls;14 new policy denials are separate.",
+      "scope": "Historical evidence integrity and exact declared source stages only. Every old recovery/control field matches the accepted November12 RAM capture. No fresh runtime/objective/feature or native provenance admission; whole canonical CI remains separately required.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh tools/test_historical_objective_images.py; bash tools/run_python_project_data.sh docs/checkpoints/SPEC-LANGUAGE-SELF-CONTAINMENT.1.3.3.0.4.2.1-proof.py",
+        "granularity": "Each admitted CI/inventory preimage and support identity, each original recovery/control field, and each separate policy source/admission/support corruption.",
+        "result": "Actual composed inverse equals Gitb370 CI after restoring809. Isolated exit0;134 original inputs/22 recovery controls; healthy original-log reads0/tracked writes0. All old recovery/control fields equal accepted RAM capture, with only the14-policy-control field added. Current run declares217/observes207 input bodies; raw report stays ignored."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "A new CI/support edit could refresh old hashes, bypass older controls, or accept corrupted current source/admission/support.",
+        "oracle": "Independent committed809 and b370 source bodies, the accepted November12 recovery report, unchanged older falsifier stages, and controlled wrong source/admission/support reads.",
+        "red_control": "Three actual current-CI source mutations and11 admission/source/support mutations reject; unit schema/preimage/mode denials reject. All old fields compare equal to the independent accepted capture."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored producer, validator, tests and authoritative plain identity/Git-reference metadata are tracked. New command output and proof data remain ignored under director policy. Complete native/toolchain/cache/OS/first-use closure is not admitted; historical packet cleanup and regeneration-consumer repair remain45.3-owned."
+      }
+    }
+  ]
+}

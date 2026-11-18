@@ -129,7 +129,7 @@
     {
       "name": "bounded-own-narrative-retention",
       "statement": "The rejected task collection exceeds its fixed byte cap; shortening this new leaf narrative and retaining its full source brings the same collection below the unchanged limit with projected node contracts intact.",
-      "scope": "Dated complete registry-selected task-file/index populations only. Per-file node Status/Goal/Acceptance/Dependencies line projections include historical members and are not a unique current-ID census or complete semantic obligation audit. The full original/new bytes remain retained. No cap change, immutable edit, transitive hook/toolchain closure, broad future headroom or completed canonical/feature admission is claimed. The first attempt was interrupted143 only after an actual recorded cap rejection; remaining checks from that candidate receive no passing credit. The earlier helper allowlist setup failure wrote no observation and is qualified separately.",
+      "scope": "Dated complete registry-selected task-file/index populations only. Per-file node Status/Goal/Acceptance/Dependencies line projections include historical members and are not a unique current-ID census or complete semantic obligation audit. The full original/new bytes remain retained. No cap change, immutable edit, transitive hook/toolchain closure, broad future headroom or completed canonical/feature admission is claimed. The first attempt was interrupted143 only after an actual recorded cap rejection; remaining checks from that candidate receive no passing credit. The earlier helper allowlist setup failure wrote no observation and is qualified separately. Durability uses the exact source-byte snapshot at 809ce9e4b9131534879b4113cc0939ad8eeb6145 before the generated-artifact policy/navigation change. The dated observations and original measurements remain unchanged; this is not a new observation or a claim about current limits.",
       "rederive": {
         "status": "checked",
         "command": "bash tools/run_python_project_data.sh docs/checkpoints/publication-custody-2026-11-04/narrative_boundary.py; --capture-before/--capture-after are completed one-shot captures.",
@@ -144,7 +144,7 @@
       },
       "durability": {
         "status": "checked",
-        "mode": "live",
+        "mode": "historical",
         "inputs": [
           {
             "path": "docs/checkpoints/publication-custody-2026-11-04/narrative_boundary.py",
@@ -221,7 +221,8 @@
             "sha256": "0bc03bb8f4ce550397da9fda086215a1d9f6f452ec413605fbcb8976c06af604",
             "role": "producer"
           }
-        ]
+        ],
+        "revision": "809ce9e4b9131534879b4113cc0939ad8eeb6145"
       }
     }
   ]

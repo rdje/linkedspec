@@ -137,8 +137,10 @@ lazily — when a durable fact is established or archaeology is caught.
 > `knowledge-map/` bundle (its standard is `knowledge-map/KNOWLEDGE_MAP_ARCHITECTURE.md`),
 > the derived `KNOWLEDGE_MAP.md` at the repo root, and the front-mattered fact cards under
 > `docs/knowledge/`. The KM gate (`knowledge-map/scripts/check_knowledge_map.sh` plus the
-> regenerate-and-stage pre-commit step) runs in `.githooks/pre-commit` and the local CI
+> local regeneration pre-commit step) runs in `.githooks/pre-commit` and the local CI
 > gate `tools/run_ci_local.sh`. Adopted under `docs/tasks/KNOWLEDGE-MAP-DOC.md`.
+> The map is ignored generated output under `GENERATED_ARTIFACT_POLICY.md`;
+> fresh checkouts regenerate it before retrieval. Fact cards are tracked source.
 
 ---
 

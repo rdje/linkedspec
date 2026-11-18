@@ -3815,9 +3815,62 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Outcome: Seed verified; remaining cohort open.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1`
-  Status: `pending`
+  Status: `active`
   Goal: Recover remaining cohort.
   Acceptance: Preserve originals to45.2; details: docs/checkpoints/monitor-cohort-seed45-2026-11-18/task-record-before.md.
+
+  Children: `.0` bounded current-monitor exact recovery; `.1` canonical prospective-retention admission; `.2` remaining frozen sources. The seed FOLLOWUP.md governs new-monitor retention before extended cohort execution.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.0`
+  Status: `completed`
+  Goal: Correct generated-output tracking and establish the director's portable no-generated-artifacts rule.
+  Acceptance: Install global agent instructions and a repository policy/check; remove only verified generated files; remove verified payloads from the unpublished range while preserving sources and task-history recovery; keep other repositories and published history unchanged. No broad checkpoint classification or source deletion.
+  Activation: Director correction supersedes the earlier current-monitor recovery candidate. The extra105MB candidate commit was canceled. Original activation d9c88 is replayed without generated outputs; derive repaired HEAD from Git.
+  Verification tier: `canonical`
+  Focused checks: Actual index guard forced-add RED/authored-source GREEN; source-backed CI stage and preserved historical falsifiers; verified payload identities and CPython headers/source counterparts; exact retained-source tree comparison in all17 replayed commits and epoch pointer/source-blob checks; Knowledge generation, task queries, book, memory, scope, histories and whitespace.
+  Canonical trigger: Hook/doctrine/CI/storage-policy changes require the exact staged candidate's full local CI before landing.
+  Claim verification: `docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.0.json`
+  Director decision: Only verified generated files may be untracked. Automatic review rejected a coarse79771-file classifier; the director selected verified-only repair. Unclassified checkpoint inputs remain owned45.3, without a historical exemption from policy.
+  Outcome: Identical global Codex/Claude Code/Gemini CLI rules installed and read back from independent regular files; policy and registered index guard implemented. Verified monitor archives/payloads, ten Python bytecode caches and the derived map removed from tracking; canceled current-case generated additions excluded. Authored recipes/records and every local file retained. Only17 unpublished commits replayed; published origin/main unchanged. Epoch source pointers rebound to identical source blobs and every historical MEMORY activation rebound to its exact new parent. Canonical receipt required by the normal commit gate; no completed suite is inferred from focused checks.
+
+  Consumer repair: The source-backed task checker caught noncanonical replayed epoch JSON; the repair now preserves compact canonical serialization and native reconstruction passes1169 predecessor IDs. The README's generated-map link fails git cat-file after untracking; ADR0140 routes it to tracked generation instructions. Superseded partial canonical run canceled; exact corrected candidate reruns in full.
+
+  Claim dependency repair: The old7 narrative claim watches the README registry/reader. Targeted actual validator is RED on the changed registry; every original input hash matches pre-change HEAD809ce9e. Freeze that dated observation to the exact historical byte snapshot with explicit scope qualification; targeted validator GREEN. No remeasurement or new proof archive is implied. Superseded partial CI canceled and retained locally; final candidate reruns completely.
+
+  Storage integration repair: Canonical CI passes all11 doctrines and the new guard, then rejects the new test in python_temporary_owners. Its managed allocation already passes; register the exact tempfile-import owner as well as the entrypoint. All four exact population checks and historical storage controls PASS after the membership repair. The failed canonical run receives no completed-CI credit; restart the complete exact candidate.
+
+  Evidence-card repair: The superseded current-monitor card appended prose after a shell semicolon in reverify. Remove that invalid command and label the observation historical; retain its evidence pointer and explicit ignored-input replay gap. No current/cold-clone recovery promise is published.
+
+  Blocking CI-governance repair: The complete candidate passes all11 doctrines and restoration/storage controls, then isolated objective recovery rejects the changed python_entrypoints support at historical_objective_images.py261. The old RAM inverse owns an exact earlier CI/support stage. Add a separate exact source-backed policy stage at committed809ce9e, restore that earlier stage before every existing RAM/CI falsifier, and bind current guard/inventory inputs. Retain old tables, hashes, source stages and control populations; add distinct corruption controls. New admission metadata contains source identities and Git references, never generated snapshots or proof archives. Focused inverse/isolated recovery must pass before another complete canonical run.
+
+  CI-governance focused outcome: Native source-backed composition restores current CI to exact809 and then originalb370; unit schema/source/support/preimage/mode controls pass. Actual isolated recovery exits0 with134 original inputs,22 recovery controls, zero healthy forbidden reads/writes; every old recovery/control field matches the accepted RAM capture. All714 governance,9 RAM and12 Phase0-value controls remain;14 new policy denials are separate. The observed report stays ignored locally; only authoritative source identities/Git references are tracked. No fresh runtime/native/whole-CI admission is inferred.
+
+  Acceptance Checklist
+  - [x] **REPRODUCE / ISSUE** — rg -n and the real index guard show generated recovery output and auto-staged derived-map versions in Git; the original monitor reports1100581449 bytes.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — .githooks/pre-commit stages the generated map; monitor produce.py/evidence.py write payload parts and archived channels into tracked checkpoints. Retention policy required bulk generated proof, causing cumulative Git growth.
+  - [x] **FIX** — portable policy/global rule; declared-index guard; ignored local map regeneration; verified-only untracking and unpublished replay with source-preserving epoch rebinding. No other repository is changed.
+  - [x] **ADDRESSED (verified)** — actual forced-add RED/authored-source GREEN and real-index preservation PASS; every replayed tree compared entry-for-entry with explicit generated removals and exact source-blob pointers. git diff --check is required before staging.
+  - [x] **NO REGRESSION** — authored-source index control PASS and project-data locality PASS; task-history reconstruction and exact-candidate bash tools/run_ci_local.sh govern landing. No product runtime is changed.
+  - [x] **LOCKSTEP** — policy, bootstrap, doctrine registry, hook/CI, Knowledge Map portable bundle, mdBook, claims, memory and45.3 repair ownership updated together.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3`
+  Status: `pending`
+  Priority: P1; next after policy correction lands.
+  Goal: Verify and remove remaining tracked generated artifacts, preserving authored inputs and source data.
+  Reproduction: The coarse checkpoint scan finds candidate output records/archives and source snapshots; filename classification alone cannot establish regeneration. Prior proof-retention workflows required tracked generated inputs, causing Git growth.
+  Acceptance: Trace each bounded producer/output family; distinguish hand-authored input and authoritative metadata from derived output; own regeneration/replay gaps; untrack verified outputs and extend ignore/declaration coverage per slice. Adapt affected proof consumers to regenerate locally from retained sources. Inspect unpublished blobs before publication. Published-history cleanup requires a separately reviewed rewrite and owner coordination; no force push by default.
+  Schedule: Before further feature/proof-payload work. Current verified removal is45.1.1.1.0; do not repeat rejected broad removal. Inventory/report stays ignored under .linkedspec-data/generated-artifact-repair; concise findings and recipes stay tracked.
+  Source-reference boundary: The policy commit introduces exact claim/CI capture references to809ce9e. A later unpublished rewrite must explicitly inventory/rebind these in addition to epoch/MEM pointers and preserve each preimage. The current one-time repair refuses unsupported claim/CI references; extend and verify that migration before reuse. Do not rely on dangling local objects that a fresh clone cannot recover.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.1`
+  Status: `pending`
+  Goal: Admit prospective compact monitor retention and its safe raw-disposition profile.
+  Acceptance: Complete supported producer/recovery, strict local path/link/binding/liveness controls, actual quarantine/use/disposition and interrupted recovery proof; exact canonical admission before promotion. Preserve historical producers and native30/4.2 ownership.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.2`
+  Status: `pending`
+  Goal: Integrate remaining frozen sources in measured budget-bounded data slices.
+  Acceptance: Exact complete coverage and effective independent inverse/controls before original disposition; reuse only activation-reachable inputs, including already qualified cases. Preserve raw sources until applicable canonical admission.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.2`
   Status: `pending`

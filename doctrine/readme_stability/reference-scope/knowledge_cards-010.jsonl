@@ -1,4 +1,6 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":9686,"lines":76,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-staged-ast-enrichment-carriers-admission.md","sha256":"217d382d2d80ed53d4a348cf9d87e1c87fb1ff9fb6e222d156b07ca44e0bf7a9","type":"member"}
+{"bytes":6778,"lines":72,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-staged-ast-enrichment-current-depth-authority.md","sha256":"da1b0f60a680ac7245eb47ff338b8bc3232e91a101e1f0e615ffa16a13bf89d4","type":"member"}
 {"bytes":6312,"lines":59,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-staged-ast-enrichment-dormant-red.md","sha256":"de52d4c4418c92a67c3cffc85652035286799a8e3f497924d729beb61672f582","type":"member"}
 {"bytes":7582,"lines":74,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-staged-ast-enrichment-marker-provenance.md","sha256":"734c7ff49c4151832b2068a574d42e26be7a2b016c3326a6b168c42760a868ec","type":"member"}
 {"bytes":6346,"lines":69,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-staged-ast-enrichment-recursive-authority.md","sha256":"4c2c8f7576879183f76992fe04866efd566be5d3eb6830dfb725677fdb0a1add","type":"member"}
@@ -125,5 +127,3 @@
 {"bytes":5034,"lines":73,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-blind-fluent-return-values.md","sha256":"d25b8a6d36da97af4bd90d142f9b18ee072fef29bdf1a89ae8725b487f0fc9e7","type":"member"}
 {"bytes":2478,"lines":35,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-blind-postcall-iteration-outcomes.md","sha256":"75756a3c53ecb2b411d9df34110f73fb7da2fc9443ed61b5337765d9e47a6d34","type":"member"}
 {"bytes":11256,"lines":170,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-body-parser-lexical-boundary-defects.md","sha256":"423e3cba7e499db5c68fb2794b2048bb1216d1ca788aed19e5f1b95873028926","type":"member"}
-{"bytes":3120,"lines":47,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-build-requirements-documentation-gap.md","sha256":"6d90e2d30957f9651ca0c92342f1ab4de388f6eb188ac905e78bb10ae9499e11","type":"member"}
-{"bytes":5021,"lines":70,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.78.6.2","path":"docs/knowledge/rust-callable-array-transform-result-guards.md","sha256":"46ef4a466e06cc77156662f676ecac36fa99d45538ff91bfa4b70fee25dda185","type":"member"}

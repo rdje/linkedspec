@@ -40,6 +40,11 @@ Startup uses the targeted-reading and 2–5 minute recovery guidance in `SESSION
 
 ## Non-negotiable working rules
 
+- **Generated artifacts stay out of Git** (`GENERATED_ARTIFACT_POLICY.md`, director instruction 2026-11-18).
+  Keep sources, recipes and authored inputs; regenerate outputs into ignored same-volume storage.
+  Never commit caches, proof archives, snapshots, reports, recovery payloads or derived indexes.
+  `scripts/check_generated_artifacts.sh` checks the index in pre-commit and CI, including forced additions.
+  This supersedes older generated-evidence retention and regenerate-and-stage instructions.
 - **Other Git repositories are strictly read-only (director instruction, 2026-09-27).** This agent owns LinkedSpec only. Do not edit, stage, commit, amend, revert, push, or create scratch data in another repository. A notification request or a recipient's feedback protocol does not authorize repository writes. Prepare notices and recovery material inside LinkedSpec; the other repository's owner applies its changes. The unauthorized ARCHOGEN documentation commit is recorded in `docs/incidents/2026-09-27-archogen-write.md`.
 - **RGX and PGEN are black boxes (director instruction, 2026-09-20).** LinkedSpec
   integrates with RGX only: use RGX's published integration document, public APIs
@@ -86,4 +91,6 @@ Actions is disabled (`docs/decisions/0004-hosted-ci-disabled-local-gate.md`), so
 local gate is the source of truth. The composed **Knowledge Map** retrieval layer **is
 adopted** here (`knowledge-map/` bundle, derived `KNOWLEDGE_MAP.md`, fact cards in
 `docs/knowledge/`); its gate (`knowledge-map/scripts/check_knowledge_map.sh` + the
-regenerate-and-stage pre-commit step) runs in `.githooks/pre-commit` and `tools/run_ci_local.sh`.
+local regeneration pre-commit step) runs in `.githooks/pre-commit` and `tools/run_ci_local.sh`.
+The map is ignored local output: run `bash knowledge-map/scripts/gen_knowledge_map.sh`
+before retrieval when starting from a fresh checkout. Fact cards remain tracked source.

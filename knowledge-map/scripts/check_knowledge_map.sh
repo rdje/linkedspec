@@ -7,7 +7,7 @@
 #      (id, title, date, and at least one of evidence/reverify), and block-list
 #      items follow a key with an empty value rather than a scalar/inline list;
 #   2. fact ids are unique;
-#   3. the committed map equals a fresh regeneration (derive-and-diff — no drift possible).
+#   3. the ignored local map equals a fresh regeneration (derive-and-diff).
 # Portable: POSIX shell + awk (BSD or GNU).
 set -euo pipefail
 
@@ -128,10 +128,10 @@ fi
 if KM_OUTPUT="$tmpmap" bash "$SCRIPT_DIR/gen_knowledge_map.sh" >/dev/null 2>&1; then
   if [ -f "$KM_OUTPUT" ]; then
     if ! diff -q "$KM_OUTPUT" "$tmpmap" >/dev/null 2>&1; then
-      note "$KM_OUTPUT is OUT OF SYNC with the fact files — run knowledge-map/scripts/gen_knowledge_map.sh and commit the result"
+      note "$KM_OUTPUT is OUT OF SYNC with the fact files — run knowledge-map/scripts/gen_knowledge_map.sh (local output; never commit it)"
     fi
   else
-    note "$KM_OUTPUT does not exist — run knowledge-map/scripts/gen_knowledge_map.sh and commit it"
+    note "$KM_OUTPUT does not exist — run knowledge-map/scripts/gen_knowledge_map.sh (local output; never commit it)"
   fi
 else
   note "gen_knowledge_map.sh failed to run"

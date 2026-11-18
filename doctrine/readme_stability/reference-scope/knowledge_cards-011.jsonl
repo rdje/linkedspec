@@ -1,4 +1,6 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":3120,"lines":47,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-build-requirements-documentation-gap.md","sha256":"6d90e2d30957f9651ca0c92342f1ab4de388f6eb188ac905e78bb10ae9499e11","type":"member"}
+{"bytes":5021,"lines":70,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.78.6.2","path":"docs/knowledge/rust-callable-array-transform-result-guards.md","sha256":"46ef4a466e06cc77156662f676ecac36fa99d45538ff91bfa4b70fee25dda185","type":"member"}
 {"bytes":6761,"lines":95,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-callable-codeblock-dynamic-invocation.md","sha256":"f0f6aaec5279a6ef519a96d9c651e2e3eb5e134f3cee8f901943272fdb9ef79d","type":"member"}
 {"bytes":6575,"lines":84,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-callable-codeblock-literal-state.md","sha256":"0f331db9cb0aa3579c8d1a0c37f53cdb93300be1b61b6e1be4c4558ecae53bbe","type":"member"}
 {"bytes":4288,"lines":62,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.75.6.5","path":"docs/knowledge/rust-callable-key-count-preservation.md","sha256":"9aeec75b384aed8a7cc592ae8e19ed99d8697889a4bbba25011c7b8bc91815f5","type":"member"}
@@ -125,5 +127,3 @@
 {"bytes":9272,"lines":145,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-scalar-helper-null-and-empty-drift.md","sha256":"ef01c668f4dbca2ade9ec7b4ee388083801c3cb58a40c5c9678e6c974b11fb05","type":"member"}
 {"bytes":3230,"lines":51,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-scalaref-legacy-path-parity.md","sha256":"a11180b1c03bf3f69de2a6ec85a8f1492e0da04b9db0aaabe488c179e5fd573d","type":"member"}
 {"bytes":6581,"lines":81,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-semantic-call-staged-projection.md","sha256":"8c084ae592a535de383337fab4aa10bf206d8d5142b78505baa9e3c060740dcf","type":"member"}
-{"bytes":5401,"lines":70,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-semantic-index-source-foundation.md","sha256":"e7086ed6843bc1f53f1f45275d20017b4db67214aeebf8ad6c0f3e8c526e31e1","type":"member"}
-{"bytes":4069,"lines":51,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-semantic-introspection-admission.md","sha256":"f79dde9e075aa40bc89dbb66d5731435a1842c22a65adaf4c298e43d3913dbe2","type":"member"}

@@ -633,7 +633,7 @@
     {
       "name": "dated-advisory-claim-mode-only-preservation",
       "statement": "Only the selected advisory4.8 durability mode/revision changes; all64 original input hashes and every measured/unselected field remain exact. Six corruption controls reject, and actual selected candidate validation changes from stale-book RED to GREEN.",
-      "scope": "One named claim in the record at clean2286c6606a9fb86290801e1c8a0053e59d342a1f. Two other claims remain byte-value identical. No new publication/blob/pack/server or current storage measurement, schema change or transitive toolchain/isolation admission. The first diagnostic recorder fails its postcondition after retaining the actual stale-input error; qualified bound epochs retain pre-use checker/validator/material and wrapper channels. The candidate checker overlays only book/record on a captured index; complete staged checks separately govern landing. Original helper recipes retain their historical boundaries; new replay uses captured edited prose and fixed-Git inputs.",
+      "scope": "One named claim in the record at clean2286c6606a9fb86290801e1c8a0053e59d342a1f. Two other claims remain byte-value identical. No new publication/blob/pack/server or current storage measurement, schema change or transitive toolchain/isolation admission. The first diagnostic recorder fails its postcondition after retaining the actual stale-input error; qualified bound epochs retain pre-use checker/validator/material and wrapper channels. The candidate checker overlays only book/record on a captured index; complete staged checks separately govern landing. Original helper recipes retain their historical boundaries; new replay uses captured edited prose and fixed-Git inputs. Durability uses the exact source-byte snapshot at 809ce9e4b9131534879b4113cc0939ad8eeb6145 before the generated-artifact policy/navigation change. The dated observations and original measurements remain unchanged; this is not a new observation or a claim about current limits.",
       "rederive": {
         "status": "checked",
         "command": "bash tools/run_python_project_data.sh docs/checkpoints/task-headroom-lua-2026-11-07/preserve_advisory_claim.py",
@@ -648,7 +648,7 @@
       },
       "durability": {
         "status": "checked",
-        "mode": "live",
+        "mode": "historical",
         "inputs": [
           {
             "path": "docs/checkpoints/task-headroom-lua-2026-11-07/advisory-bound-after/actual-index.txt.gz",
@@ -1255,7 +1255,8 @@
             "sha256": "8f1708d8f984281c401b38bb03942f7c7bd9dc43d2cb40627e25121465645522",
             "role": "input"
           }
-        ]
+        ],
+        "revision": "809ce9e4b9131534879b4113cc0939ad8eeb6145"
       }
     }
   ]

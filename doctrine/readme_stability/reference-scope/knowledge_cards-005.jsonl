@@ -1,4 +1,6 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":3877,"lines":55,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-uniform-binding-runtime.md","sha256":"c6d70114e3c18c4abd9d24c0c6a60add0f0fc21a65ff8c3898aeff7441860684","type":"member"}
+{"bytes":2718,"lines":39,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-unknown-runtime-helper-diagnostic-gap.md","sha256":"ec1c62f88970cc1b653eba43081555052bd2ed9eca4332e01c8224ece251af08","type":"member"}
 {"bytes":4627,"lines":72,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-user-function-definition-projection.md","sha256":"ab6f85aff5ae1e9cbee58cfee15c94e8786e38a2f660889d42ea287c56c5586a","type":"member"}
 {"bytes":4448,"lines":65,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-user-function-registry.md","sha256":"a183dc4a2b519aa5a94a4be6bc75d837470dfb0ac8d09f0ad1645a6556126f7c","type":"member"}
 {"bytes":3843,"lines":58,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-user-function-runtime-execution.md","sha256":"effa3c61986406f90b2c2aed0059f8193063dc3ec3a2a395353b53c29b7be51e","type":"member"}
@@ -125,5 +127,3 @@
 {"bytes":3736,"lines":54,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.75.6.5","path":"docs/knowledge/lua-key-count-result-guards.md","sha256":"ff177bfc4c9794189063d730608a5d4af8aa5f4ea0eae48c62ab247aaaa73752","type":"member"}
 {"bytes":3357,"lines":49,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.75.5","path":"docs/knowledge/lua-length-result-guards.md","sha256":"1327c984b36506e8295f865ba865910808863b4a906d6bfe873f42f25430b4e0","type":"member"}
 {"bytes":2743,"lines":16,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-lexical-result-source-guards.md","sha256":"67bdb1177d8113c01e6f27c933774a21b840792efe1da373310ce5e06a6dbe86","type":"member"}
-{"bytes":3314,"lines":47,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-live-recognition-progress.md","sha256":"d6ce26412d1d44da161b8a6cf918d420ecb9e3f8707c646a09b46ecfffc10c70","type":"member"}
-{"bytes":2416,"lines":35,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-local-match-writer-presence-compatibility.md","sha256":"1a76904e7b4aaf6f20007f9f906dd89ca603918ee8491dcdbc98974ed580d590","type":"member"}

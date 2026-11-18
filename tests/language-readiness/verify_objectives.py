@@ -106,8 +106,19 @@ RAM_CI_SUPPORT = (
     'doctrine/project_data_storage/python_temporary_owners.json',
     'tools/host_ram_usage.sh', 'tools/ram_guard.sh', 'tools/test_ram_guard.py',
 )
+ARTIFACT_CI_OWNER = 'TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.0'
+ARTIFACT_CI_ACTIVATION = '809ce9e4b9131534879b4113cc0939ad8eeb6145'
+ARTIFACT_CI_TABLE = 'doctrine/generated_artifact_ci.json'
+ARTIFACT_CI_TABLE_SHA256 = 'ee7d891fbf857f5794854302f83f478fae7ebe615547036706d7d7096661f338'
+ARTIFACT_CI_SUPPORT = (
+    '.githooks/pre-commit', 'doctrine/generated_artifacts.json',
+    'scripts/check_doctrines.sh', 'scripts/check_generated_artifacts.sh',
+    'tools/check_generated_artifacts.py', 'tools/historical_objective_images.py',
+    'tools/test_generated_artifacts.py',
+)
 IMAGE_EVOLUTION_INPUTS = (CURRENT_IMAGE_TABLE, CURRENT_IMAGE_HELPER, CURRENT_SUCCESSOR_TABLE,
-                          ADDITIONAL_IMAGE_TABLE, LATER_IMAGE_TABLE, RAM_CI_TABLE) + RAM_CI_SUPPORT
+                          ADDITIONAL_IMAGE_TABLE, LATER_IMAGE_TABLE, RAM_CI_TABLE,
+                          ARTIFACT_CI_TABLE) + RAM_CI_SUPPORT + ARTIFACT_CI_SUPPORT
 STORAGE_INVENTORY_OWNER = 'TYPE-REFERENCE-BOOK.1.2.20.1.19'
 STORAGE_INVENTORY_TABLE = 'tests/language-readiness/perl-storage-inventory-evolution.json.gz'
 STORAGE_INVENTORY_TABLE_SHA256 = '99e0726f0a51a06d4e2d86e030ee9385ba83bac85f03c0656396f266f4dbe164'
@@ -663,11 +674,24 @@ def producing_commit(path):
     return commit
 
 
-def ram_ci_inverse(read=None):
+def artifact_ci_stage(read=None):
     read = read_relative if read is None else read
     current_image_admissions(read)
-    return _IMAGE_MODULE.RamCIInverse(read(RAM_CI_TABLE), RAM_CI_TABLE_SHA256,
-                                    RAM_CI_OWNER, RAM_CI_ACTIVATION, git, read)
+    return _IMAGE_MODULE.SourceBackedCIStage(
+        read(ARTIFACT_CI_TABLE), ARTIFACT_CI_TABLE_SHA256, ARTIFACT_CI_OWNER,
+        ARTIFACT_CI_ACTIVATION, git, read)
+
+
+def ram_ci_inverse(read=None, *, legacy=False):
+    read = read_relative if read is None else read
+    current_image_admissions(read)
+    if legacy:
+        return _IMAGE_MODULE.RamCIInverse(read(RAM_CI_TABLE), RAM_CI_TABLE_SHA256,
+                                        RAM_CI_OWNER, RAM_CI_ACTIVATION, git, read)
+    policy = artifact_ci_stage(read)
+    prior = _IMAGE_MODULE.RamCIInverse(read(RAM_CI_TABLE), RAM_CI_TABLE_SHA256,
+                                    RAM_CI_OWNER, RAM_CI_ACTIVATION, git, policy.read_before)
+    return _IMAGE_MODULE.ComposedCIInverse(policy, prior)
 
 
 def verify_governance_evolution(source, contents, historical_hash):
@@ -675,7 +699,8 @@ def verify_governance_evolution(source, contents, historical_hash):
     inverse = ram_ci_inverse()
     result = verify_governance_precursor(source, inverse.restore(contents), historical_hash)
     result.update(current=digest(contents), ram_preflight_owner=RAM_CI_OWNER,
-                  ram_preflight_evolution=inverse.report())
+                  ram_preflight_evolution=inverse.report(),
+                  generated_artifact_policy_evolution=inverse.policy.report())
     return result
 
 
@@ -1530,8 +1555,9 @@ def falsify(report):
     def evolution_source(path):
         return images.read_predecessor(path, fixture_read)
     ram_controls = []
-    ram_source = evolution_source('tools/run_ci_local.sh')
-    inverse = ram_ci_inverse()
+    policy = artifact_ci_stage()
+    ram_source = policy.restore('tools/run_ci_local.sh', evolution_source('tools/run_ci_local.sh'))
+    inverse = ram_ci_inverse(policy.read_before, legacy=True)
     for name, candidate in (('source-appended', ram_source + b'# unreviewed\n'),
                             ('source-missing', b''), ('source-prior-stage', inverse.before)):
         try:
@@ -1543,16 +1569,42 @@ def falsify(report):
             raise ValueError('RAM CI source control did not reject')
     for name in (RAM_CI_TABLE,) + RAM_CI_SUPPORT:
         def corrupt_ram(path):
-            raw = read_relative(path)
+            raw = policy.read_before(path)
             return raw + b' ' if path == name else raw
         try:
-            ram_ci_inverse(corrupt_ram)
+            ram_ci_inverse(corrupt_ram, legacy=True)
         except ValueError as error:
             expected = 'unreviewed RAM CI table' if name == RAM_CI_TABLE else 'unreviewed RAM CI support: ' + name
             require(str(error) == expected, 'unrelated RAM CI input rejection')
             ram_controls.append(name)
         else:
             raise ValueError('RAM CI input control did not reject')
+    policy_controls = []
+    for name, candidate in (('source-appended', evolution_source('tools/run_ci_local.sh') + b'# unreviewed\n'),
+                            ('source-missing', b''),
+                            ('source-prior-stage', policy.before['tools/run_ci_local.sh'])):
+        try:
+            policy.restore('tools/run_ci_local.sh', candidate)
+        except ValueError as error:
+            require(str(error) == 'unreviewed artifact CI source: tools/run_ci_local.sh',
+                    'unrelated artifact CI source rejection')
+            policy_controls.append(name)
+        else:
+            raise ValueError('artifact CI source control did not reject')
+    for name in (ARTIFACT_CI_TABLE,) + policy.SOURCES + policy.SUPPORT:
+        def corrupt_policy(path):
+            raw = read_relative(path)
+            return raw + b' ' if path == name else raw
+        try:
+            artifact_ci_stage(corrupt_policy)
+        except ValueError as error:
+            expected = ('unreviewed artifact CI admission' if name == ARTIFACT_CI_TABLE else
+                        ('unreviewed artifact CI source: ' if name in policy.SOURCES else
+                         'unreviewed artifact CI support: ') + name)
+            require(str(error) == expected, 'unrelated artifact CI input rejection')
+            policy_controls.append(name)
+        else:
+            raise ValueError('artifact CI input control did not reject')
     governance_controls = 0
     controls_by_source = {}
     storage_controls = []
@@ -1926,7 +1978,8 @@ def falsify(report):
             "current_image_mutations_rejected": images.falsify(report["latest_source_inputs"], fixture_read),
             "phase0_fixture_mutations_rejected": falsify_phase0_fixture(images),
             "phase0_value_fixture_mutations_rejected": falsify_phase0_value_fixture(images),
-            "ram_preflight_ci_mutations_rejected": ram_controls}
+            "ram_preflight_ci_mutations_rejected": ram_controls,
+            "generated_artifact_ci_mutations_rejected": policy_controls}
 
 
 def verify_summary(report, text):

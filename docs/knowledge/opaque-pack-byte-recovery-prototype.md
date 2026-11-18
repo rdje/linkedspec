@@ -33,3 +33,11 @@ remain pending. Exact byte recovery establishes neither native validity nor
 original producer source-origin. Before-use phase captures and final identities
 survive; preparation/outer/native/per-read/physical closure remains4.2/SESSION5,
 with native-pack owner30 unchanged. See the review's commands and limitations.
+
+## November18 policy correction
+
+`GENERATED_ARTIFACT_POLICY.md` supersedes the tracked recovery-payload approach.
+Generated payloads/archives are now ignored local data; their historical replay
+is not promised by a fresh checkout. Authored recipes and concise observations
+remain. The extra current-case payload commit was canceled. Further cleanup
+must verify outputs before untracking; task45.3 owns remaining candidates.

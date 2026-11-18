@@ -12,6 +12,7 @@
     "tools/check_diagnostic_output_contract.py",
     "tools/check_duplicate_regex_slot_identity_contract.py",
     "tools/check_executable_aggregate_selector_sources.py",
+    "tools/check_generated_artifacts.py",
     "tools/check_inter_match_gap_capture_contract.py",
     "tools/check_language_closure_contract.py",
     "tools/check_logical_helper_contract.py",
@@ -48,8 +49,10 @@
     "tools/materialize_mcp_semantic_transport_contract.py",
     "tools/migrate_task_narrative.py",
     "tools/read_task_narrative.py",
+    "tools/remove_unpublished_generated_history.py",
     "tools/test_claim_verification_staged.py",
     "tools/test_diagnosis_evidence.py",
+    "tools/test_generated_artifacts.py",
     "tools/test_ram_guard.py",
     "tools/test_task_narrative.py"
   ]

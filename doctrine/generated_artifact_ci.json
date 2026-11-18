@@ -1,0 +1,52 @@
+{
+  "activation_commit": "809ce9e4b9131534879b4113cc0939ad8eeb6145",
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.0",
+  "sources": [
+    {
+      "before_sha256": "ed0849fc2f2684414e8db2ea62caa5c9de9c665612aee7a63b3ac625f00d3dbb",
+      "current_sha256": "6947039bf3c1bf55532ea5b201f1ff9649bc71f3e07100def3a326ec968e4837",
+      "path": "doctrine/project_data_storage/python_entrypoints.json"
+    },
+    {
+      "before_sha256": "d5c21245129f9c677979662d651e03a1c3f14d9e5c4756c730f9f6cd46c49366",
+      "current_sha256": "6c4d077d6e0d9dc500a6ee42e431d512a3ca06252f416c0ff47dc13e23a5149d",
+      "path": "doctrine/project_data_storage/python_temporary_owners.json"
+    },
+    {
+      "before_sha256": "8dfa284f749f22171167fa3138b2f97763d386c9f96f5f01af7f8f38852b8651",
+      "current_sha256": "0227fcb80b58b6bed9414e05055d447ebe590faf35074866a42b541ba620406e",
+      "path": "tools/run_ci_local.sh"
+    }
+  ],
+  "support": [
+    {
+      "path": ".githooks/pre-commit",
+      "sha256": "e7ffd58c087d8f8052f77d10c09567ad1093fa79915e1486d4d0ca9dcaa124ee"
+    },
+    {
+      "path": "doctrine/generated_artifacts.json",
+      "sha256": "7ca850ffd25149fb57807949652a04b0a93a1a375b355be5857579df6db5db6d"
+    },
+    {
+      "path": "scripts/check_doctrines.sh",
+      "sha256": "19d74421986e49df14abf09cd21275a749950baf8bcb9b163be01676e20bae65"
+    },
+    {
+      "path": "scripts/check_generated_artifacts.sh",
+      "sha256": "3e03113ec0e3aa9cee4b3b89ffa25773fe07841fd7ed15c0d009a6dfd0bd6a0f"
+    },
+    {
+      "path": "tools/check_generated_artifacts.py",
+      "sha256": "85035cff978288f45383be93d474b313c57d33181d39c7cb4e08032aa744ca15"
+    },
+    {
+      "path": "tools/historical_objective_images.py",
+      "sha256": "171b9ea37e9e99e28f88ef2ce56302ce5d879b1c1afe22085e040e7f8d2470eb"
+    },
+    {
+      "path": "tools/test_generated_artifacts.py",
+      "sha256": "2006ff31f37df646048b409fb3c66930a6f58c156754203257f3e9e90586eba8"
+    }
+  ],
+  "version": 1
+}

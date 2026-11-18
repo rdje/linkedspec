@@ -200,7 +200,7 @@ Two portable scripts (POSIX shell + awk; work on BSD/macOS and GNU/Linux):
   front-matter, emits the deterministic `KM_OUTPUT` map (a `Questions → fact` lookup plus a
   `Facts (by id)` catalog). `--print-map-path` prints the resolved output path.
 - **`scripts/check_knowledge_map.sh`** — fails nonzero if any fact is missing a required
-  field, if two facts share an `id`, or if the committed map differs from a fresh
+  field, if two facts share an `id`, or if the ignored local map differs from a fresh
   regeneration (derive-and-diff). This is what the hook and CI run.
 
 Config precedence (`scripts/knowledge_map.conf`, all `:=` assignments): **environment >
@@ -216,21 +216,22 @@ the generator validates it again after writing. The portable default remains emp
 Mirror the four-layer defense from `MEMORY_ARCHITECTURE.md` §9 (a rule nothing checks is a
 rule nothing follows):
 
-- **Pre-commit hook** regenerates the map, `git add`s it, then runs the check — so the
-  agent spends **zero** time indexing and the map is always in sync. See
+- **Pre-commit hook** regenerates the ignored local map, then runs the check.
+  Generated indexes must never be staged (`GENERATED_ARTIFACT_POLICY.md`). See
   `hooks/pre-commit.snippet`.
-- **CI** runs `check_knowledge_map.sh` (same script) — catches a bypassed hook; a stale map
+- **CI** regenerates locally and runs `check_knowledge_map.sh` — a stale map
   or invalid fact **fails the build**. See `ci/knowledge-map-gate.yml`.
 
-Because generation is deterministic, the hook's "regenerate + stage" makes drift
-structurally impossible: the committed map always equals what the facts produce.
+Generation is deterministic, so derive-and-diff validates the local map against
+tracked fact sources. Fresh checkouts regenerate before retrieval; only sources
+and recipes belong in Git.
 
 ---
 
 ## 7. Read path — how a future agent uses it (no archaeology)
 
-1. From the bootstrap entrypoint → open `KNOWLEDGE_MAP.md` (your window + the agent's
-   index).
+1. From the bootstrap entrypoint → generate the ignored `KNOWLEDGE_MAP.md` locally
+   if absent, then open it (your window + the agent's index).
 2. Scan `Questions → fact` for the question at hand → follow the one pointer to the
    canonical home.
 3. Trust the fact (it is dated + evidenced), or run its one `reverify` command.

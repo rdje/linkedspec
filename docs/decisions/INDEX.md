@@ -180,3 +180,5 @@ changed* lives in git (layer D), not here.
    not rewrite history.
 
 - [0139 — Approved archive/reference contracts](0139-approved-archive-reference-contracts.md) — accepted; exact archive retrieval, maintained scope and bounded current tasks.
+
+- [0140 — Generated artifacts stay out of Git](0140-generated-artifacts-out-of-git.md) — accepted; director policy, verified-only repair and local Knowledge Map projection.

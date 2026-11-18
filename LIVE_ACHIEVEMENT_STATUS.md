@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-PNT: field-preserving capacity data route focused-verified; safe monitor retention/reuse next.
+PNT: generated-artifact policy correction; verified-only tracking repair. Remaining producer/output audit45.3 precedes further proof archival.
 
 ## Latest Completed Slice
 
-TYPE-REFERENCE-BOOK.1.2.23.4.44.0 — Field-preserving v1 data epoch retains180 IDs/all88 unselected bodies/every non-Verification byte and complete prefix/frontier/125283-byte tail. Exactly92 closed fields renew37716 bytes. Nine controls/93 exact public queries/seeded29-epoch native587-to679 validation pass; canonical parser retains143 Scope inputs and detects a changed Scope. Reading stays deferred89/143; tools/CORE/format/caps unchanged. Parent admission44.1/shared operative-field guard44.2 and39/41 remain open.
+TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.0 — portable/global no-generated-artifacts rule, registered index guard and local-only derived map. Verified payloads/caches excluded from17 unpublished commits; source bytes retained and epoch pointers rebound. Canceled current-case output excluded; all local files preserved. Exact canonical receipt required for infrastructure landing.
 
 ## Next Action
 
-Activate TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1 in bounded child slices: qualify new-monitor retention/reuse before extended frozen-cohort integration. Use immutable seed payload/Git dictionaries and actual independent byte recovery; originals remain until canonical storage admission. Capacity parent admission44.1/operative-field guard44.2 and39/41 remain deferred; conditional root paths resume after cleanup.
+Activate TYPE-REFERENCE-BOOK.1.2.23.4.45.3: bounded producer-based verification of remaining candidates, authored-input preservation and regeneration-consumer repair. No broad extension-based removal or published-history rewrite. Conditional paths and44.1/44.2/39/41/native30/4.2 remain owned.
 
 ## Recent Completions
 
+- TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.0 — portable/global rule and index guard; verified-only tracking/unpublished repair; all local files retained.
 - TYPE-REFERENCE-BOOK.1.2.23.4.44.0 —180 IDs/92 fields/37716 bytes; nine controls/93 queries/143 Scope inputs retained; no reading/tool/cap change.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.0 — frozen52/one exact largest seed; eight controls/order RED/actual work denial; originals intact.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.1.0 — two-pack byte-exact inverse; eight corruptions/order RED/native private-cap ordering; originals intact.
@@ -29,7 +30,6 @@ Activate TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1 in bounded child slices: qualify 
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.1 — full159/IO322/defs83/formal82/callForms243;12 specimens+phase/source RED/nine controls/current159; finite paths next.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.0 — preserved helper parent/all159; formal1/path2/reconciliation3 ordered; no source classification.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.1 — bounded188 literals/no new nonadjacent binding; adjacent1/IO322/unresolved122 retained; eight specimens/write RED/eight controls/current160.
-- TYPE-REFERENCE-BOOK.1.2.23.4.38 — exact MDBOOK epoch renews6521 text bytes; alias guard39 owned; original source next.
 
 ## History
 

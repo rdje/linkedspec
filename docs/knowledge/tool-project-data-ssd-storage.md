@@ -16,9 +16,11 @@ answers:
   - how many Python temporary allocation owners exist
   - how many shell temporary allocation owners exist
   - how many Python checker entrypoints exist
+  - why does CI reject an unregistered Python temporary owner
+  - which inventories must a new Python temporary test join
   - where do TAP and oracle capture artifacts go
   - what old tool data was deleted from private tmp
-date: 2026-11-02
+date: 2026-11-18
 status: current
 tags: [storage, ssd, python, bytecode, knowledge-map, mdbook, tap, oracle, temporary-data, portability]
 evidence: "PROJECT-DATA-SSD-ROOTING.2.6 adds tools/run_python_project_data.sh and tools/test_tool_project_data_storage.sh; exports retained PYTHONPYCACHEPREFIX from tools/project_data_env.sh; gives both Unicode generators explicit validated scratch; configures generic KM_OUTPUT_VALIDATOR in .knowledge_map.conf; validates Knowledge Map output before/after generation and mdBook output before/after build; routes canonical/current checker commands; and deletes the exact unreferenced 88-line /private/tmp/linkedspec-julia-reverify-cards.txt after classification. MDBOOK-DESTINATION-ROOT-ALIGNMENT.1 runs mdBook from BOOK_ROOT as build ., and its argument-aware fake proves split, equals, compact, environment, and absolute destinations plus pre-launch hostile/symlink rejection. Real default and relative builds each produce 79 files / 14,120 KiB on the repository volume."
@@ -46,7 +48,7 @@ select an explicit same-device temporary root, including when invoked directly.
 
 LinkedSpec configures the portable Knowledge Map bundle's optional `KM_OUTPUT_VALIDATOR` through the repo-relative
 environment initializer. Generation validates before creating output and after writing it; checking validates the
-configured committed map before use. The mdBook wrapper validates default, environment, and CLI destinations from
+configured ignored local map before use. The mdBook wrapper validates default, environment, and CLI destinations from
 the book root, rejects another-filesystem or symlink output before launch, then executes `mdbook build .` from that
 same root and verifies created output. Relative split, equals, and compact CLI forms therefore execute the exact
 path that validation approved, independently of the caller's current working directory.
@@ -71,3 +73,13 @@ temporary roots then contained zero exact LinkedSpec tool residue.
 
 Checkpoint `__pycache__` is ignored; drop6 retains its removed cache bytes under
 `docs/checkpoints/type-drop-generated/admission/`.
+
+## Generated-artifact guard integration
+
+The director's November18 policy makes generated indexes ignored local output.
+The new `tools/test_generated_artifacts.py` uses managed run storage for an
+isolated index and forced-add fixture. Register a maintained Python allocator
+in both its applicable entrypoint and temporary-owner manifests under
+`doctrine/project_data_storage/`. The canonical storage restoration test checks
+exact source membership; entrypoint registration alone does not cover temporary
+allocation. The current reviewed populations live in those manifests.

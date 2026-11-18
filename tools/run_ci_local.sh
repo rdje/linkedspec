@@ -238,8 +238,13 @@ if [[ "$(uname -s)" == Darwin ]]; then
   fail "macOS sandbox initialization denied; rerun this complete staged candidate in approved host execution (docs/knowledge/project-data-process-locality-proof.md)"
 fi
 
+bash "$REPO_ROOT/knowledge-map/scripts/gen_knowledge_map.sh" >/dev/null
 log "running the general doctrine enforcer (DOCTRINE_ENFORCEMENT.md §5/§7 — E4 backstop): the registry driver runs every registered check (memory-architecture, Knowledge Map, ...)"
 bash "$REPO_ROOT/scripts/check_doctrines.sh"
+
+log "checking generated-artifact rejection through an actual forced addition"
+require_tracked_file tools/test_generated_artifacts.py
+bash "$REPO_ROOT/tools/run_python_project_data.sh" tools/test_generated_artifacts.py
 
 log "checking task-evidence path coverage through isolated indexes"
 require_tracked_file tools/test_diagnosis_evidence.py
@@ -639,7 +644,11 @@ require_tracked_file README_POLICY.md
 require_tracked_file DOCTRINE_ENFORCEMENT.md
 require_tracked_file TOOLBOX.md
 require_tracked_file MEMORY_ARCHITECTURE.md
-require_tracked_file KNOWLEDGE_MAP.md
+require_tracked_file GENERATED_ARTIFACT_POLICY.md
+require_tracked_file doctrine/generated_artifacts.json
+require_tracked_file doctrine/generated_artifact_ci.json
+require_tracked_file tools/check_generated_artifacts.py
+require_tracked_file scripts/check_generated_artifacts.sh
 require_tracked_file knowledge-map/scripts/gen_knowledge_map.sh
 require_tracked_file knowledge-map/scripts/check_knowledge_map.sh
 # NOTE: 'plugin' is intentionally NOT required here — NONCORE-QUARANTINE.3 git mv'd the 13 .plg to

@@ -22,6 +22,10 @@ records to recover established facts; reverify changed facts or contrary evidenc
 Expand reading when a dependency or uncertainty requires it. Confirm task ownership,
 Git state and this scope-specific understanding, and state any gaps honestly.
 
+Follow `GENERATED_ARTIFACT_POLICY.md`: generated outputs are ignored local data,
+never Git inputs. On a fresh checkout run `bash knowledge-map/scripts/gen_knowledge_map.sh`
+before searching the derived `KNOWLEDGE_MAP.md`; edit and commit its source fact cards.
+
 Whole-repository reading and historical audits remain separately tracked activities.
 They are not prerequisites for ordinary fixes unless explicitly required for that task.
 This replaces the original paragraph0 blanket full-reading prerequisite; prior reading

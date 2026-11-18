@@ -52,7 +52,7 @@ admitted capability by capability through shared fixtures and conformance gates.
 The checkout is relocatable: project paths are stored relative to the repository root and resolved at runtime.
 Project-owned outputs, caches, logs, fixtures, and temporary workspaces stay on the repository's filesystem volume.
 The governing decisions and verification commands are indexed in the [decision records](docs/decisions/INDEX.md) and
-[Knowledge Map](KNOWLEDGE_MAP.md).
+[Knowledge Map instructions](knowledge-map/KNOWLEDGE_MAP_ARCHITECTURE.md), including local index regeneration.
 
 ## Documentation
 
