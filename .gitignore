@@ -39,3 +39,6 @@ docs/checkpoints/**/__pycache__/
 /docs/checkpoints/type-aggregate-codeblocks/admission/doc-inputs.json.gz
 /docs/checkpoints/signed-array-contract-admission/storage-before.json.gz
 /docs/checkpoints/signed-array-contract-admission/storage-documentation-before.json.gz
+
+# Verified copied monitor outputs; authored recipes and records stay tracked.
+/docs/checkpoints/compiler-cache-cleanup45-2026-11-18/telemetry/

@@ -219,3 +219,15 @@ the existing generated-artifact and RAM inverses. Fourteen new source/table/supp
 refusals pass separately from the unchanged714 governance denials. Unit source
 controls and the actual historical objective proof pass. No generated snapshot or
 captured source body is added; old runtime/objective results are not refreshed.
+
+## November19 indexed-declaration source stage
+
+The guard/test evolve to load indexed owned source shards. Authoritative
+doctrine/generated_artifact_declaration_ci.json binds three exact source/preimage
+pairs and five support identities to Git457. Its closed SourceBackedCIStage
+subclass restores old detector/test bodies before the monitor, policy and RAM
+stages, without changing their tables/helper. Actual old support rejection is RED;
+qualified recovery passes12 new refusals,714 original governance denials and
+both prior14-control populations. The unchanged CI body is an identity source
+row; the prior-stage falsifier targets the actually changed detector. No old
+runtime result or generated source snapshot is refreshed.

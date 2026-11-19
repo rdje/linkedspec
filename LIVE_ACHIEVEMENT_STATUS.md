@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-PNT: safe cleanup. Verified monitor/Rust/fixture disposal is committed; bounded monitor retention45.2.2 is implemented with focused proof and exact staged canonical admission governing landing. P1 verified tracked-output audit45.3 follows, then P2 checker24.3/residual24.4 before features.
+PNT: verified generated-output migration. First copied-monitor family45.3.0 is implemented and focused checked; exact staged canonical CI governs landing. Remaining bounded families/history repair stay45.3-owned before features; P2 hygiene24.3/.4 follows.
 
 ## Latest Completed Slice
 
-TYPE-REFERENCE-BOOK.1.2.23.4.45.2.2 — metadata-only default, bounded atomic latest receipt, explicit raw capture. Final native146696756-byte/hash match/latest3/run absent; recurring three measurements/six controls/exit71 and28 private refusals PASS. Historical source stages preserved. Consumed case packs/index293602904 logical bytes removed; native post-reader gap disclosed. Exact staged canonical CI governs landing.
+TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0 —62 copied sidecars/191259 bytes untracked, all local bytes/modes and five authored Git inputs preserved. Current native62/5 regeneration and real-family force-add0/1/0 PASS. Final guard18 fixes Windows-drive validation; exact source stage12 preserves714/14/14. No physical deletion or published rewrite; canonical admission governs landing.
 
 ## Next Action
 
-Activate TYPE-REFERENCE-BOOK.1.2.23.4.45.3 after clean landing: classify only verified tracked outputs, preserve authored/unique inputs and repair regeneration/consumers. Inspect unpublished history before publication; do not rewrite published history. P2 .24.3/.24.4 precede features.
+Activate TYPE-REFERENCE-BOOK.1.2.23.4.45.3.1 after clean landing: verify the next producer family, preserve authored/unique inputs and repair regeneration/consumers before untracking. Parent45.3 must inspect/rebind all exact source references before final unpublished repair. Do not reuse the old rewriter blindly.
 
 ## Recent Completions
 
+- TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0 —62 tracking removals/local bytes exact; guard18, native62/5, forced-add0/1/0 and source-stage12/714/14/14 PASS.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.2.2 — streaming default/latest3, explicit capture, crash71 fixed, source-stage controls and case-only disposal.
 - REPO-HYGIENE.24.2 —716184 canonical copies removed; retained bytes exact,12 controls/10 refusals/regeneration41 PASS; root211.27GB.
 - REPO-HYGIENE.24.1 — managed fixture lifetime/report safety;41 matching rows,13 guards and isolated failure-retention proofs.
@@ -29,7 +30,6 @@ Activate TYPE-REFERENCE-BOOK.1.2.23.4.45.3 after clean landing: classify only ve
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.0 — root plan/contracts preserved; capacity43 first; existing TYPE index cap GREEN/oversize RED.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.1 — closed34/candidates52/conditional targets33;12 specimens/source RED/11 controls; all binding/root admission open.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.0 — full322 statements/192 operands/10128 Variable-family nodes; source controls pass, finite paths remain.
-- TYPE-REFERENCE-BOOK.1.2.23.4.42 — six source epochs/33 IDs/25 pointers/39 queries/48 controls; wider4.2/legacy8 remain open.
 
 ## History
 

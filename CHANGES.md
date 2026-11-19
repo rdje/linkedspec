@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-19 — untrack verified monitor copies and extend indexed declarations
+
+TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0: Only62 copied monitor sidecars/191259 bytes lose tracking; all local hashes/modes and five Git-exact source inputs remain. Native current62/5 regeneration passes and its run disappears. Final detector18 and real-family force-add0/1/0 preserve the real index. A Windows-drive omission is reproduced and fixed; earlier17-case observations remain dated. Reviewed source shards extend the unchanged base. Exact Git457 preimages preserve old714/14/14 controls with12 new denials; old cleanup reader0 is historical integrity, not fresh Rust. Unpublished blobs remain for parent45.3 repair before publication. No generated report/snapshot is committed. Exact staged canonical CI governs landing. Recipes/limits: docs/checkpoints/generated-monitor-telemetry45-2026-11-19/REVIEW.md.
+
 ## 2026-11-19 — bound outgoing monitor retention
 
 TYPE-REFERENCE-BOOK.1.2.23.4.45.2.2: Stream the actual Git pack without default raw retention; keep one bounded atomic latest receipt and leased diagnostics. Explicit --retain-pack preserves required consumer bytes locally. Final public146696756-byte/hash match at22 ahead, latest3/run absent; recurring three native measurements/six controls/exit71 and28 private refusals PASS. Real crash debris is fixed with managed publication temporaries. Completed native7440 checks are recovered after a disclosed post-reader TypeError; only consumed case packs/index293602904 logical bytes removed. Exact Git source preimages preserve historical monitor counts;14 separate CI stage denials retain prior714 governance controls. Authored metadata only, no generated payloads. Exact staged canonical CI governs landing. Recipes/limits: docs/checkpoints/monitor-retention45-2026-11-19/REVIEW.md.

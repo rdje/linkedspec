@@ -178,7 +178,7 @@ existing task owner rather than inferring it from a newly passing record.
 
 4. **Stage intended files only**
    - Stage source/test/docs for the slice.
-   - Do not stage generated artifacts, including proof output. Review the staged diff and run `bash scripts/check_generated_artifacts.sh`; forced additions are checked too. A new generator must declare its ignored destinations in `doctrine/generated_artifacts.json`.
+   - Do not stage generated artifacts, including proof output. Review the staged diff and run `bash scripts/check_generated_artifacts.sh`; forced additions are checked too. A new generator must declare its ignored destinations in `doctrine/generated_artifacts.json` or an owned source declaration under `doctrine/generated_artifacts/`.
    - Ensure the staged `MEMORY.md` is the exact clean handoff state; staged and unstaged pointer variants are
      rejected, as are completed-leaf fields that still claim uncommitted work or schedule that leaf's landing.
    - For a canonical-tier leaf, stage the complete candidate with no unstaged tracked or untracked non-ignored

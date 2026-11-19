@@ -1,0 +1,38 @@
+---
+id: generated-artifact-indexed-declarations
+title: Artifact declarations are indexed source shards and copied monitor sidecars are untracked
+answers:
+  - "how can I extend generated artifact declarations without editing the historical base"
+  - "does the artifact guard trust weaker working-tree declarations"
+  - "which first copied monitor telemetry family was untracked"
+  - "why does changing the artifact guard break historical CI source verification"
+date: 2026-11-19
+status: implemented and focused checked; exact staged canonical admission governs landing
+tags: [git, artifacts, doctrine, source-integrity]
+evidence: "docs/checkpoints/generated-monitor-telemetry45-2026-11-19/REVIEW.md; TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0"
+reverify: "bash tools/run_python_project_data.sh tools/test_generated_artifacts.py; bash tools/run_python_project_data.sh docs/checkpoints/generated-monitor-telemetry45-2026-11-19/index_control.py"
+---
+
+Keep the immutable base declaration. Add reviewed, owned source JSON under
+doctrine/generated_artifacts/*.json. The guard reads regular immutable objects
+named by one index snapshot, with strict bounded schemas. A weaker filesystem
+view cannot weaken the staged policy. This is a destination detector; it cannot
+classify an undeclared generator or replace authored-input review.
+
+The first family is62 monitor sidecars/191259 bytes copied by the compiler-cache
+cleanup publisher. All payloads match original measurements/index bytes, and
+five captured source inputs match authored Git bodies. Tracking alone is removed;
+all local files remain. Current native regeneration62 and real-family forced-add
+rejection pass. The former guard accepts an indexed shard specimen; the repaired
+guard passes18 cases, with actual real-index preservation and leased objects.
+
+Old CI stages bind the detector/base source hashes. The exact new declaration
+stage restores Git457 detector/test preimages before all previous inverses;
+its12 refusals preserve714 old governance denials and both prior14 populations.
+No generated snapshot or old result is refreshed. Unpublished blobs remain for
+parent45.3's coordinated source-reference repair; no published rewrite or broad
+native/physical/historical replay claim follows.
+
+The first candidate accepts a Windows drive-rooted pattern; an actual indexed
+RED identifies the missing drive check. Final18-case validation rejects it.
+Earlier17-case observations are retained as earlier candidates, not relabeled.

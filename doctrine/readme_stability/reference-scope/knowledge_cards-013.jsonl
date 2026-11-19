@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":2028,"lines":30,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.38","path":"docs/knowledge/task-epoch-legacy-dependency-field-boundary.md","sha256":"0abe18f6e64e48293b0ad3b2bdd8c09b0192ecce85f371f8706eb8a3877249fc","type":"member"}
 {"bytes":1869,"lines":17,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.0","path":"docs/knowledge/task-evidence-capacity-and-type-index-guard.md","sha256":"633b3ca2e641c891a577f04be14880a12679c45d73aba7830ae4e2d9a4fb378d","type":"member"}
 {"bytes":6342,"lines":68,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/task-index-marker-anchor-hazard.md","sha256":"e6e135adc3c9d6d35b0308a7904794ae5b33521e2ed77193dc895779b9df39d8","type":"member"}
 {"bytes":2359,"lines":35,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.16","path":"docs/knowledge/task-narrative-legacy-frontier-boundary.md","sha256":"122ef9f1639b6b1ebd6cf3e4ece2ad4aeddd98cecc9d39d4e6722a9d322383e0","type":"member"}
@@ -86,7 +87,7 @@
 {"bytes":3795,"lines":46,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/terse-user-function-value-call-execution.md","sha256":"cc8a88ed6b5767bf748a6d971e1ff7ffb921273708c0914c0f72c996492a7a34","type":"member"}
 {"bytes":3682,"lines":38,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/terse-when-otherwise-alias-seams.md","sha256":"07586f525c8d1df85adfe51e0f78271a7e09981f0b65d9f080ccfe50417f47a1","type":"member"}
 {"bytes":1803,"lines":29,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/text-to-ast-backend-doctrine.md","sha256":"d1d926ca9b4c5bfa2422d1562f27cef0e6c0b57f60c136f6e4ee40857685a6ad","type":"member"}
-{"bytes":15558,"lines":221,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.45.2.2","path":"docs/knowledge/three-objective-language-readiness.md","sha256":"b6a62e917cbea13e1cb0cc40f51ea35099e21ebbf89455d9050795e7258050e5","type":"member"}
+{"bytes":16289,"lines":233,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0","path":"docs/knowledge/three-objective-language-readiness.md","sha256":"9da56968a5e45010d821733da4158f72db9bcd3b5f749e495dcffa087218dff0","type":"member"}
 {"bytes":11069,"lines":85,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.0","path":"docs/knowledge/tool-project-data-ssd-storage.md","sha256":"6bb6c017cbf6d6df18cb017f13d1cda7ea6847fff80cdfc5b603ce90b1ce3fbb","type":"member"}
 {"bytes":15320,"lines":108,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/top-rule-is-ordinary-rule-entered-first.md","sha256":"cad47d04617a6b2f5ed747fa107369312b61ee4f644a33ba0a786c3010b84e43","type":"member"}
 {"bytes":6056,"lines":74,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/top-rule-reads-own-match-with-match-family.md","sha256":"9a9e654f58396a79a69f9950ac0063bd4fd0b8207c20a1ff9246ae765a190d5c","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":9575,"lines":135,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/user-function-parser-state-boundary.md","sha256":"fc083f0efd3b137746e5afa232026a50fe9a86dea24ef12ba6cf7a02b09dfbb9","type":"member"}
 {"bytes":6183,"lines":75,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/user-observable-backend-cli-parity-contract.md","sha256":"19f35f59a08ed4383c4c81900a50b7bf760a6b4f3f9a9aaa55990ce128e40b5e","type":"member"}
 {"bytes":4029,"lines":50,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/variadic-callable-signature-seams.md","sha256":"75bac9c4a1300e3b155b7b7fee66c058d88b91067a53e94bfb7a00cfa3716e8c","type":"member"}
-{"bytes":3577,"lines":54,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/variadic-user-function-contract.md","sha256":"fc697ec25ad13f4a87bf4646cbf2e9a2c2982cf7db39aad61c6aaf7573902f05","type":"member"}

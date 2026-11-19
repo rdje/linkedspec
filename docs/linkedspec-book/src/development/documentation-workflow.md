@@ -1495,12 +1495,50 @@ bash scripts/check_generated_artifacts.sh
 bash tools/run_python_project_data.sh tools/test_generated_artifacts.py
 ```
 
-Every new generator must declare its ignored output destinations in
-`doctrine/generated_artifacts.json`. The detector guards known destinations;
+Every new generator must declare its ignored output destinations in the base
+`doctrine/generated_artifacts.json` or a reviewed source shard under
+`doctrine/generated_artifacts/`. Keep an owner and explicit source declarations;
+never derive a blanket ban from a filename extension. The detector guards known destinations;
 review still needs to identify undeclared outputs. Current declarations cover
 verified monitor outputs, the derived map and cache destinations. Remaining
 historical checkpoint candidates are owned by cleanup task45.3 and require
 producer-based classification before removal. Authored inputs are preserved.
+
+For example, the first verified copied-monitor family uses
+`doctrine/generated_artifacts/compiler-cleanup-monitor-telemetry.json`:
+
+```json
+{
+  "version": 1,
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0",
+  "paths": [],
+  "globs": ["docs/checkpoints/compiler-cache-cleanup45-2026-11-18/telemetry/*"],
+  "snapshot_globs": []
+}
+```
+
+Its matching ignore rule keeps the same local outputs available. The guard reads
+regular immutable objects named by one Git index snapshot, rather than filesystem
+declarations. It rejects duplicate keys/patterns, unsafe relative paths, bad types,
+symlink declarations, drive-qualified paths and metadata over64KiB. A weaker private worktree cannot
+weaken the staged rule. The18-case unit includes actual force additions and
+preserves the real index; generated fixture objects use managed ignored storage.
+
+This family contains62 sidecars/191259 bytes copied by the earlier cleanup
+publisher. Every file matches the original measurement and indexed bytes; all
+five captured source inputs match authored Git bodies. Only tracking is removed,
+and every local byte/mode remains. A real family-specific ignored force addition
+is rejected, and the existing cleanup reader still passes. Fresh current native
+generation produces all62 sidecars in leased storage, whose raw pack disappears
+after drain. This does not promise exact old telemetry or full native replay.
+
+Historical CI hashes the old detector and base. One exact reviewed declaration
+stage restores Git457 source preimages before the existing monitor, policy and
+RAM stages. Twelve new refusals preserve714 older governance denials and both
+preceding14-control populations. Later family declarations can extend source
+shards while retaining the historical base. Do not refresh old results or commit
+generated snapshots to satisfy those readers. Recipes, old/new RED controls and
+limits: `docs/checkpoints/generated-monitor-telemetry45-2026-11-19/REVIEW.md`.
 
 A deletion commit does not remove blobs introduced by earlier commits. The
 November18 repair replayed17 unpublished commits without verified generated

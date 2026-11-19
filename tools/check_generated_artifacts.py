@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """Reject generated destinations in Git's index, including forced additions.
 
-Portable: Python standard library and Git. Adapt only the source-controlled
-declarations in doctrine/generated_artifacts.json for another project.
+Portable: Python standard library and Git. Adapt the source-controlled base in
+doctrine/generated_artifacts.json and reviewed doctrine/generated_artifacts/*.json
+declarations for another project.
 This is a destination guard; review must also identify undeclared generators.
 """
 import fnmatch
 import json
+import os
 import subprocess
 import sys
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 
 def generated_reason(path, config):
@@ -23,22 +25,95 @@ def generated_reason(path, config):
 
 
 def git(root, *args):
-    return subprocess.check_output(['git', '-C', str(root), *args])
+    return subprocess.check_output(['git', '-C', str(root), *args],
+           env=dict(os.environ, GIT_OPTIONAL_LOCKS='0', GIT_NO_LAZY_FETCH='1'))
+
+
+def unique_pairs(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError('duplicate declaration key: ' + key)
+        result[key] = value
+    return result
+
+
+def indexed_entries(root):
+    entries = {}
+    for raw in git(root, 'ls-files', '--stage', '-z').split(b'\0'):
+        if not raw:
+            continue
+        header, name = raw.split(b'\t', 1)
+        mode, blob, stage = header.decode('ascii').split()
+        path = name.decode('utf-8', 'surrogateescape')
+        if stage != '0' or path in entries:
+            raise ValueError('unmerged or duplicate index entry: ' + path)
+        entries[path] = mode, blob
+    return entries
+
+
+def declaration(root, path, entry, *, owned):
+    mode, blob = entry
+    if mode not in ('100644', '100755'):
+        raise ValueError('declaration must be regular: ' + path)
+    try:
+        # Bound before reading the object: a misplaced report must not allocate
+        # its entire payload merely to discover that it is not a declaration.
+        size = int(git(root, 'cat-file', '-s', blob))
+        if not 0 <= size <= 65536:
+            raise ValueError('declaration byte bound exceeds 65536')
+        raw = git(root, 'cat-file', 'blob', blob)
+        if len(raw) != size:
+            raise ValueError('declaration object size differs')
+        config = json.loads(raw, object_pairs_hook=unique_pairs)
+        fields = {'version', 'paths', 'globs', 'snapshot_globs'} | ({'owner'} if owned else set())
+        if not isinstance(config, dict) or set(config) != fields:
+            raise ValueError('declaration schema')
+        if type(config['version']) is not int or config['version'] != 1:
+            raise ValueError('unsupported declaration version')
+        if owned and (not isinstance(config['owner'], str) or not config['owner'].strip()
+                      or len(config['owner']) > 256 or any(c in config['owner'] for c in '\r\n\0')):
+            raise ValueError('declaration owner')
+        for key in ('paths', 'globs', 'snapshot_globs'):
+            values = config[key]
+            if not isinstance(values, list) or len(values) > 512:
+                raise ValueError('declaration pattern list: ' + key)
+            seen = set()
+            for value in values:
+                if (not isinstance(value, str) or not value or len(value) > 1024
+                        or value.startswith('/') or PureWindowsPath(value).drive or '\\' in value
+                        or any(c in value for c in '\r\n\0')
+                        or any(part in ('', '.', '..') for part in value.split('/'))):
+                    raise ValueError('declaration requires repository-relative patterns: ' + key)
+                if value in seen:
+                    raise ValueError('duplicate declaration pattern: ' + key)
+                seen.add(value)
+        return config
+    except ValueError as error:
+        raise ValueError('declaration ' + path + ': ' + str(error)) from error
 
 
 def check(root):
-    # Read declarations from the same index as the files being checked. A
-    # working-tree-only change cannot weaken the candidate's policy.
-    config = json.loads(git(root, 'show', ':doctrine/generated_artifacts.json'))
-    if config['version'] != 1:
-        raise ValueError('unsupported generated-artifact declarations')
+    # Read immutable objects named by one index snapshot. Neither filesystem
+    # discovery nor a working-tree-only change may weaken the staged policy.
+    entries = indexed_entries(root)
+    base = 'doctrine/generated_artifacts.json'
+    if base not in entries:
+        raise ValueError('base artifact declarations missing from index')
+    configs = [(base, declaration(root, base, entries[base], owned=False))]
+    prefix = 'doctrine/generated_artifacts/'
+    for path in sorted(entries):
+        if path.startswith(prefix) and path.endswith('.json'):
+            if Path(path).parent.as_posix() != prefix.rstrip('/'):
+                raise ValueError('declaration must be a direct source member: ' + path)
+            configs.append((path, declaration(root, path, entries[path], owned=True)))
     violations = []
-    for raw in git(root, 'ls-files', '-z').split(b'\0'):
-        if raw:
-            path = raw.decode('utf-8', 'surrogateescape')
+    for path in entries:
+        for source, config in configs:
             reason = generated_reason(path, config)
             if reason:
-                violations.append((path, reason))
+                violations.append((path, reason + ' (' + source + ')'))
+                break
     for path, reason in violations[:30]:
         print(f'generated-artifacts: FAIL {path}: {reason}', file=sys.stderr)
     if violations:

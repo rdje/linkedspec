@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":2611,"lines":38,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-local-match-writer-presence-repair.md","sha256":"c15dff748a16208d979c86cc0f40d7658ec016b9553bdac07f3a7ae86263b5c8","type":"member"}
 {"bytes":4355,"lines":65,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-local-start-named-take-reversed-span-gap.md","sha256":"c6547dc42a9ba8332890afcb62998aa599d37b57e010d3c608ba334fff939b1f","type":"member"}
 {"bytes":3526,"lines":37,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-logical-truthiness-host-scalars.md","sha256":"0f73dce0ccb675a7bd6e8610c8b47a20ff0ebdca5603441640c8e3e8d8644a1c","type":"member"}
 {"bytes":3339,"lines":40,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-lossless-child-composition-readiness.md","sha256":"fdc0563cbda6a7b0ac8969976d9d51cedc8f5b389efd2934a2a1d5883015c978","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":3439,"lines":55,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.76.1","path":"docs/knowledge/perl-sorted-values-scalar-host-isolation.md","sha256":"e740c253650a1ca1edc9007571f30770e7eb678134d5ade8cc1a691b9548b43e","type":"member"}
 {"bytes":1521,"lines":15,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.1","path":"docs/knowledge/perl-source-location-helper-pos-collision.md","sha256":"134c54956e991df42a8be46144fba6f9ac3adb58f0e9fd68d19c3c9365117eee","type":"member"}
 {"bytes":3818,"lines":51,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-source-location-slice-compatibility.md","sha256":"0e3c35d118acea5112191ff54528ecfd694bad170c449f8172ac9c6f38c5a177","type":"member"}
-{"bytes":6350,"lines":59,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-source-membership-callable-signature-precedence.md","sha256":"17dd611057ca668313a4c0efd102e36a216fae6bb02823b38b73a0e7f4840ab7","type":"member"}

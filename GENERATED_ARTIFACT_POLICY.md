@@ -55,7 +55,8 @@ agent to modify other repositories.
 ## Portable adoption checklist
 
 1. Copy this policy, `tools/check_generated_artifacts.py`, and the source declarations
-   in `doctrine/generated_artifacts.json` into the project you own. Adapt declarations
+   in `doctrine/generated_artifacts.json` plus reviewed `doctrine/generated_artifacts/*.json`
+   shards into the project you own. Adapt declarations
    to its actual generators; verify that apparent output is not authored source data.
 2. Add its generated destinations to `.gitignore`. Wire the checker into the project's
    existing pre-commit hook and CI using `python3 tools/check_generated_artifacts.py`.
@@ -69,6 +70,15 @@ agent to modify other repositories.
 The LinkedSpec hook and canonical CI run the registered guard. The source declarations
 currently cover verified monitor payloads, the derived Knowledge Map, and compiler/tool
 cache destinations. They are not a complete classifier of all historical checkpoints.
+The unchanged base can be extended with direct JSON source members under
+`doctrine/generated_artifacts/`. Each shard declares integer version1, a nonempty
+owner and the `paths`, `globs` and `snapshot_globs` lists. These are reviewed policy
+inputs, not generated manifests. The detector reads bounded regular blobs from one
+Git index snapshot, rejects malformed/duplicate/unsafe declarations, and ignores
+weaker working-tree metadata. Add the corresponding ignore rule and test an actual
+forced addition in a private index. Test objects/worktree fixtures stay in ignored
+managed storage on the repository volume.
+
 Remaining candidates are owned by task `TYPE-REFERENCE-BOOK.1.2.23.4.45.3`; do not remove
 an unclassified input merely because its extension resembles output. New generators
 must extend the declarations. Manual review remains necessary for undeclared outputs.

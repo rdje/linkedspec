@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":6350,"lines":59,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-source-membership-callable-signature-precedence.md","sha256":"17dd611057ca668313a4c0efd102e36a216fae6bb02823b38b73a0e7f4840ab7","type":"member"}
 {"bytes":3184,"lines":49,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.0","path":"docs/knowledge/perl-source-token-census.md","sha256":"d87c51ff725a45c0cd47f6e0e49c0ebafb0bfc42449488e05e6d1be8c8d99860","type":"member"}
 {"bytes":3494,"lines":50,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-sparse-and-structural-slots.md","sha256":"a8ec1e7af23de9245e2af160da06593b3965129d8a303090fd61a2737a80c450","type":"member"}
 {"bytes":4946,"lines":65,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-staged-annotation-statement-origins.md","sha256":"9a7c0171cf007704c2b66687946f61d614f5708fe966c757c17b9e83b6dd59d6","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":3766,"lines":54,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.78.2","path":"docs/knowledge/rust-array-transform-result-guards.md","sha256":"ecdc63bac037b582f7772db7efda649b001e173f49f3325805ebcbba438821e3","type":"member"}
 {"bytes":4018,"lines":50,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-array-tree-traversal-receiver-blocks.md","sha256":"d41a1ad187dcc25e90bf46dfd9cf3db45b6243aaa05dab0c214472edc7d9c9bf","type":"member"}
 {"bytes":2766,"lines":34,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-bare-variable-newline-consumption.md","sha256":"8da50da82b131e5f7e8e400d1db5ef9e58538b57f2d1501c1bbe9d32500fa38c","type":"member"}
-{"bytes":3658,"lines":55,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-blind-fluent-parent-push.md","sha256":"16f20cc09aa660ca21fb4f6b216599f3a774ab47cd67e11f0d9e3660638067ee","type":"member"}

@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":15807,"lines":258,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-json-matching-reading-and-integer-encoding-gap.md","sha256":"5c53696003496300395ad7b04d404bed3ae5123bd247ac7eb0fbb2792e3dacbd","type":"member"}
 {"bytes":3736,"lines":54,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.75.6.5","path":"docs/knowledge/lua-key-count-result-guards.md","sha256":"ff177bfc4c9794189063d730608a5d4af8aa5f4ea0eae48c62ab247aaaa73752","type":"member"}
 {"bytes":3357,"lines":49,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.75.5","path":"docs/knowledge/lua-length-result-guards.md","sha256":"1327c984b36506e8295f865ba865910808863b4a906d6bfe873f42f25430b4e0","type":"member"}
 {"bytes":2743,"lines":16,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-lexical-result-source-guards.md","sha256":"67bdb1177d8113c01e6f27c933774a21b840792efe1da373310ce5e06a6dbe86","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":5692,"lines":74,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-semantic-runtime-observation-direct-capture.md","sha256":"9482f097faa0750edfb3704b3dbafecae1cd30088666a5145d73e14872c5b85c","type":"member"}
 {"bytes":5846,"lines":72,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-semantic-runtime-observation-generated-routes.md","sha256":"45cd82c48161a7746bcfce04d8275492be81a20affb125c08e7372c4abf04c8e","type":"member"}
 {"bytes":5853,"lines":73,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-semantic-source-foundation.md","sha256":"7a2002006994fd5265833d18e09b9a5fbf246cd5555a900555018ead4de5a7bd","type":"member"}
-{"bytes":6976,"lines":82,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-semantic-source-outcome-plan.md","sha256":"6832e3fa1881f86872401cae18215693d3ff65e2504a8272e326c6d3443f75b0","type":"member"}

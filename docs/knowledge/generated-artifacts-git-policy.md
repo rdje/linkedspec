@@ -6,7 +6,7 @@ answers:
   - "why was the outgoing pack1GB after only17 commits"
   - "how do other project agents adopt the no-generated-artifacts policy"
   - "why is KNOWLEDGE_MAP.md ignored and regenerated locally"
-date: 2026-11-18
+date: 2026-11-19
 status: policy adopted; remaining checkpoint classification owned by cleanup45.3
 evidence: "GENERATED_ARTIFACT_POLICY.md; TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.0"
 reverify: "bash scripts/check_generated_artifacts.sh; bash tools/run_python_project_data.sh tools/test_generated_artifacts.py"
@@ -32,3 +32,10 @@ The portable policy has adoption steps; the guard checks declared index paths
 and rejects forced additions. Undeclared generators still require review.
 Remaining checkpoint candidates must be verified as output before untracking;
 task45.3 owns source preservation, regeneration and published-history planning.
+
+The first bounded follow-up45.3.0 untracks62 copied compiler-cleanup monitor
+sidecars while preserving all local files and five Git-exact authored inputs.
+Owned source declaration shards extend the unchanged base. Real force-add and
+weaker-worktree controls pass; see [[generated-artifact-indexed-declarations]].
+Old unpublished blobs remain until the separately scheduled source-reference
+repair; this is not a claim that every checkpoint or Git history is clean.

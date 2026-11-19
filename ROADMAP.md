@@ -1,4 +1,4 @@
-November19 cleanup frontier: Bounded outgoing-monitor retention45.2.2 uses metadata-only defaults and explicit needed raw capture; focused checks pass and exact staged canonical admission governs landing. Verified-only tracked-output audit45.3 is next, then P2 fixture checker24.3/unmatched24.4 before features. Generated payloads never belong in Git; preserve authored and unique inputs.
+November19 cleanup frontier: First bounded output migration45.3.0 untracks62 copied monitor sidecars with all local files/authored inputs preserved. Indexed source shards and final guard18 pass focused checks; exact staged canonical admission governs landing. Next45.3.1 migrates another verified producer family; parent45.3 owns complete unpublished/source-reference repair before publication. P2 hygiene24.3/.4 remains before features.
 
 November17 current PNT frontier: Published checkpoint3e04f083/outcome14faadc4 retained. Capacity38 is focused-verified through the existing MDBOOK narrative epoch; original nonadjacent source work resumes. Legacy dependency guard39 is scheduled before affected epochs; discovery/registration/native admission stays open.
 

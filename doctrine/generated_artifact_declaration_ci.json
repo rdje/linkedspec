@@ -1,0 +1,44 @@
+{
+  "activation_commit": "457a1a6fa09461fc7c472b91c47710d47e8e2fad",
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0",
+  "sources": [
+    {
+      "before_sha256": "85035cff978288f45383be93d474b313c57d33181d39c7cb4e08032aa744ca15",
+      "current_sha256": "e2e39998bf62c865986d46fc8162682845e736e400da2b79ca32b265a1971123",
+      "path": "tools/check_generated_artifacts.py"
+    },
+    {
+      "before_sha256": "71881bc3a48eaa4a7b6d12cd747b1e47d0b88d538292edfa9b0a358236019df4",
+      "current_sha256": "71881bc3a48eaa4a7b6d12cd747b1e47d0b88d538292edfa9b0a358236019df4",
+      "path": "tools/run_ci_local.sh"
+    },
+    {
+      "before_sha256": "2006ff31f37df646048b409fb3c66930a6f58c156754203257f3e9e90586eba8",
+      "current_sha256": "8efb83862f525a475db067e710c1ecf99c4f1c83a01df84a0448df3f77b229cc",
+      "path": "tools/test_generated_artifacts.py"
+    }
+  ],
+  "support": [
+    {
+      "path": ".githooks/pre-commit",
+      "sha256": "e7ffd58c087d8f8052f77d10c09567ad1093fa79915e1486d4d0ca9dcaa124ee"
+    },
+    {
+      "path": "doctrine/generated_artifacts.json",
+      "sha256": "7ca850ffd25149fb57807949652a04b0a93a1a375b355be5857579df6db5db6d"
+    },
+    {
+      "path": "scripts/check_doctrines.sh",
+      "sha256": "19d74421986e49df14abf09cd21275a749950baf8bcb9b163be01676e20bae65"
+    },
+    {
+      "path": "scripts/check_generated_artifacts.sh",
+      "sha256": "3e03113ec0e3aa9cee4b3b89ffa25773fe07841fd7ed15c0d009a6dfd0bd6a0f"
+    },
+    {
+      "path": "tools/historical_objective_images.py",
+      "sha256": "171b9ea37e9e99e28f88ef2ce56302ce5d879b1c1afe22085e040e7f8d2470eb"
+    }
+  ],
+  "version": 1
+}

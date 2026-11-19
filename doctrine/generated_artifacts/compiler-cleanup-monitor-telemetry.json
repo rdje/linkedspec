@@ -1,0 +1,9 @@
+{
+  "globs": [
+    "docs/checkpoints/compiler-cache-cleanup45-2026-11-18/telemetry/*"
+  ],
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0",
+  "paths": [],
+  "snapshot_globs": [],
+  "version": 1
+}

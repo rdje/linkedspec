@@ -114,15 +114,26 @@ MONITOR_CI_OWNER = 'TYPE-REFERENCE-BOOK.1.2.23.4.45.2.2'
 MONITOR_CI_ACTIVATION = '1c8a64295f27dd8a04abb434159bb40c2b0afe41'
 MONITOR_CI_TABLE = 'doctrine/monitor_retention_ci.json'
 MONITOR_CI_TABLE_SHA256 = '50de354eb243017383ad76f8b9011298b7913cf2e16707d150df6d7cdfd2e725'
+DECLARATION_CI_OWNER = 'TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0'
+DECLARATION_CI_ACTIVATION = '457a1a6fa09461fc7c472b91c47710d47e8e2fad'
+DECLARATION_CI_TABLE = 'doctrine/generated_artifact_declaration_ci.json'
+DECLARATION_CI_TABLE_SHA256 = '7adb5612c980f8446c3a2c2fcd5b47a73ace3ad01f7aef43c653622536634495'
+DECLARATION_CI_SOURCES = (
+    'tools/check_generated_artifacts.py', 'tools/run_ci_local.sh',
+    'tools/test_generated_artifacts.py',
+)
 ARTIFACT_CI_SUPPORT = (
     '.githooks/pre-commit', 'doctrine/generated_artifacts.json',
     'scripts/check_doctrines.sh', 'scripts/check_generated_artifacts.sh',
     'tools/check_generated_artifacts.py', 'tools/historical_objective_images.py',
     'tools/test_generated_artifacts.py',
 )
+DECLARATION_CI_SUPPORT = tuple(path for path in ARTIFACT_CI_SUPPORT
+                               if path not in DECLARATION_CI_SOURCES)
 IMAGE_EVOLUTION_INPUTS = (CURRENT_IMAGE_TABLE, CURRENT_IMAGE_HELPER, CURRENT_SUCCESSOR_TABLE,
                           ADDITIONAL_IMAGE_TABLE, LATER_IMAGE_TABLE, RAM_CI_TABLE,
-                          ARTIFACT_CI_TABLE, MONITOR_CI_TABLE) + RAM_CI_SUPPORT + ARTIFACT_CI_SUPPORT
+                          ARTIFACT_CI_TABLE, MONITOR_CI_TABLE,
+                          DECLARATION_CI_TABLE) + RAM_CI_SUPPORT + ARTIFACT_CI_SUPPORT
 STORAGE_INVENTORY_OWNER = 'TYPE-REFERENCE-BOOK.1.2.20.1.19'
 STORAGE_INVENTORY_TABLE = 'tests/language-readiness/perl-storage-inventory-evolution.json.gz'
 STORAGE_INVENTORY_TABLE_SHA256 = '99e0726f0a51a06d4e2d86e030ee9385ba83bac85f03c0656396f266f4dbe164'
@@ -694,17 +705,32 @@ def monitor_ci_stage(read=None):
         MONITOR_CI_ACTIVATION, git, read)
 
 
+def declaration_ci_stage(read=None):
+    read = read_relative if read is None else read
+    current_image_admissions(read)
+
+    class DeclarationStage(_IMAGE_MODULE.SourceBackedCIStage):
+        SOURCES = DECLARATION_CI_SOURCES
+        SUPPORT = DECLARATION_CI_SUPPORT
+
+    return DeclarationStage(
+        read(DECLARATION_CI_TABLE), DECLARATION_CI_TABLE_SHA256, DECLARATION_CI_OWNER,
+        DECLARATION_CI_ACTIVATION, git, read)
+
+
 def ram_ci_inverse(read=None, *, legacy=False):
     read = read_relative if read is None else read
     current_image_admissions(read)
     if legacy:
         return _IMAGE_MODULE.RamCIInverse(read(RAM_CI_TABLE), RAM_CI_TABLE_SHA256,
                                         RAM_CI_OWNER, RAM_CI_ACTIVATION, git, read)
-    monitor = monitor_ci_stage(read)
+    declarations = declaration_ci_stage(read)
+    monitor = monitor_ci_stage(declarations.read_before)
     policy = artifact_ci_stage(monitor.read_before)
     prior = _IMAGE_MODULE.RamCIInverse(read(RAM_CI_TABLE), RAM_CI_TABLE_SHA256,
                                     RAM_CI_OWNER, RAM_CI_ACTIVATION, git, policy.read_before)
-    return _IMAGE_MODULE.ComposedCIInverse(monitor, _IMAGE_MODULE.ComposedCIInverse(policy, prior))
+    earlier = _IMAGE_MODULE.ComposedCIInverse(monitor, _IMAGE_MODULE.ComposedCIInverse(policy, prior))
+    return _IMAGE_MODULE.ComposedCIInverse(declarations, earlier)
 
 
 def verify_governance_evolution(source, contents, historical_hash):
@@ -713,8 +739,9 @@ def verify_governance_evolution(source, contents, historical_hash):
     result = verify_governance_precursor(source, inverse.restore(contents), historical_hash)
     result.update(current=digest(contents), ram_preflight_owner=RAM_CI_OWNER,
                   ram_preflight_evolution=inverse.report(),
-                  generated_artifact_policy_evolution=inverse.prior.policy.report(),
-                  monitor_retention_ci_evolution=inverse.policy.report())
+                  generated_artifact_policy_evolution=inverse.prior.prior.policy.report(),
+                  monitor_retention_ci_evolution=inverse.prior.policy.report(),
+                  generated_artifact_declaration_evolution=inverse.policy.report())
     return result
 
 
@@ -1569,7 +1596,8 @@ def falsify(report):
     def evolution_source(path):
         return images.read_predecessor(path, fixture_read)
     ram_controls = []
-    monitor = monitor_ci_stage()
+    declarations = declaration_ci_stage()
+    monitor = monitor_ci_stage(declarations.read_before)
     policy = artifact_ci_stage(monitor.read_before)
     monitor_source = monitor.restore('tools/run_ci_local.sh', evolution_source('tools/run_ci_local.sh'))
     ram_source = policy.restore('tools/run_ci_local.sh', monitor_source)
@@ -1635,7 +1663,7 @@ def falsify(report):
             raise ValueError('monitor CI source control did not reject')
     for name in (MONITOR_CI_TABLE,) + monitor.SOURCES + monitor.SUPPORT:
         def corrupt_monitor(path):
-            raw = read_relative(path)
+            raw = declarations.read_before(path)
             return raw + b' ' if path == name else raw
         try:
             monitor_ci_stage(corrupt_monitor)
@@ -1647,6 +1675,35 @@ def falsify(report):
             monitor_controls.append(name)
         else:
             raise ValueError('monitor CI input control did not reject')
+    declaration_controls = []
+    changed = 'tools/check_generated_artifacts.py'
+    current = read_relative(changed)
+    require(current != declarations.before[changed], 'declaration source-stage control is ineffective')
+    for name, candidate in (('source-appended', current + b'# unreviewed\n'),
+                            ('source-missing', b''),
+                            ('source-prior-stage', declarations.before[changed])):
+        try:
+            declarations.restore(changed, candidate)
+        except ValueError as error:
+            require(str(error) == 'unreviewed artifact CI source: ' + changed,
+                    'unrelated declaration source rejection')
+            declaration_controls.append(name)
+        else:
+            raise ValueError('declaration source control did not reject')
+    for name in (DECLARATION_CI_TABLE,) + declarations.SOURCES + declarations.SUPPORT:
+        def corrupt_declaration(path):
+            raw = read_relative(path)
+            return raw + b' ' if path == name else raw
+        try:
+            declaration_ci_stage(corrupt_declaration)
+        except ValueError as error:
+            expected = ('unreviewed artifact CI admission' if name == DECLARATION_CI_TABLE else
+                        ('unreviewed artifact CI source: ' if name in declarations.SOURCES else
+                         'unreviewed artifact CI support: ') + name)
+            require(str(error) == expected, 'unrelated declaration input rejection')
+            declaration_controls.append(name)
+        else:
+            raise ValueError('declaration input control did not reject')
     governance_controls = 0
     controls_by_source = {}
     storage_controls = []
@@ -2022,7 +2079,8 @@ def falsify(report):
             "phase0_value_fixture_mutations_rejected": falsify_phase0_value_fixture(images),
             "ram_preflight_ci_mutations_rejected": ram_controls,
             "generated_artifact_ci_mutations_rejected": policy_controls,
-            "monitor_retention_ci_mutations_rejected": monitor_controls}
+            "monitor_retention_ci_mutations_rejected": monitor_controls,
+            "generated_artifact_declaration_mutations_rejected": declaration_controls}
 
 
 def verify_summary(report, text):

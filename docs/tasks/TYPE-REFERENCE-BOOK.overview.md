@@ -3860,13 +3860,27 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   - [x] **LOCKSTEP** — policy, bootstrap, doctrine registry, hook/CI, Knowledge Map portable bundle, mdBook, claims, memory and45.3 repair ownership updated together.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3`
-  Status: `pending`
-  Priority: P1; next after policy correction lands.
+  Status: `active`
   Goal: Verify and remove remaining tracked generated artifacts, preserving authored inputs and source data.
-  Reproduction: The coarse checkpoint scan finds candidate output records/archives and source snapshots; filename classification alone cannot establish regeneration. Prior proof-retention workflows required tracked generated inputs, causing Git growth.
-  Acceptance: Trace each bounded producer/output family; distinguish hand-authored input and authoritative metadata from derived output; own regeneration/replay gaps; untrack verified outputs and extend ignore/declaration coverage per slice. Adapt affected proof consumers to regenerate locally from retained sources. Inspect unpublished blobs before publication. Published-history cleanup requires a separately reviewed rewrite and owner coordination; no force push by default.
-  Schedule: Before further feature/proof-payload work. Current verified removal is45.1.1.1.0; do not repeat rejected broad removal. Inventory/report stays ignored under .linkedspec-data/generated-artifact-repair; concise findings and recipes stay tracked.
-  Source-reference boundary: The policy commit introduces exact claim/CI capture references to809ce9e. A later unpublished rewrite must explicitly inventory/rebind these in addition to epoch/MEM pointers and preserve each preimage. The current one-time repair refuses unsupported claim/CI references; extend and verify that migration before reuse. Do not rely on dangling local objects that a fresh clone cannot recover.
+  Acceptance: Migrate bounded producer families with regeneration/gaps, consumer repairs and ignore/index guards. Preserve authored/unique inputs. Audit unpublished blobs before publishing; published rewrites need separate coordination, no force push. Scope/queue: docs/checkpoints/generated-monitor-telemetry45-2026-11-19/PLAN.md.
+  Source-reference boundary: Any rewrite must inventory/rebind every claim/CI/epoch/MEM preimage, including809ce9e; never rely on dangling local objects.
+  Schedule: P1 before feature/proof-payload work; `.0` first telemetry family, then remaining classified families. Never repeat rejected broad untracking.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0`
+  Status: `done`
+  Activation: Clean457a1a6fa09461fc7c472b91c47710d47e8e2fad.
+  Goal: Untrack only verified compiler-cleanup monitor sidecars and prevent their reintroduction.
+  Scope: docs/checkpoints/generated-monitor-telemetry45-2026-11-19/REVIEW.md; local files and authored inputs preserved.
+  Acceptance: Verified62 local copies; native regeneration and forced-add RED/GREEN; prior CI stages intact. REVIEW.md gives limits.
+  Verification tier: `canonical`
+  Focused checks: audit.py, index_control.py, guard18 and historical12/714/14/14; book/memory/history/index checks.
+  Canonical trigger: Artifact-detector/source-support movement; exact staged gate before landing.
+  Claim verification: `docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0.json`
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.1`
+  Status: `pending`
+  Priority: P1 next, before features.
+  Goal: Migrate the next producer-verified output family; protect authored inputs and own replay/history gaps.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.1`
   Status: `superseded`

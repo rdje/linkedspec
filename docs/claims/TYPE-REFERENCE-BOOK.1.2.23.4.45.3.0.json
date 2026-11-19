@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0",
+  "claims": [
+    {
+      "name": "verified-copied-sidecars",
+      "statement": "Only62 generated monitor sidecars/191259 bytes lose Git tracking. Every local name, payload SHA256, byte count and mode remains exact, including five captured inputs matching authored Git bodies at1c8.",
+      "scope": "Exact compiler-cache-cleanup45 telemetry destination. No physical deletion, unclassified removal or published rewrite.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/generated-monitor-telemetry45-2026-11-19/audit.py paths; git rm --cached --pathspec-from-file=.linkedspec-data/generated-artifact-repair/telemetry45-paths.z --pathspec-file-nul; bash tools/run_python_project_data.sh docs/checkpoints/generated-monitor-telemetry45-2026-11-19/audit.py inspect --after-untrack",
+        "granularity": "Exact compiler-cache-cleanup45 telemetry destination. No physical deletion, unclassified removal or published rewrite.",
+        "result": "Native0; before/after62 complete payload records and five source identities agree; index62 ->0. Source archive has exactly five regular Git-exact bodies/modes. Cached origin/main has0 family entries; introduction05a17b159fa3bd7a506c53d83bdf7e2523310e2e remains in unpublished history."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "Filename/ignore status alone establishes generated ownership, or edited local input may be hidden by untracking.",
+        "oracle": "Exact original producer population, actual copy bytes and index blobs, independent authored Git source bodies, and actual changed-copy specimen.",
+        "red_control": "Healthy private copy passes; modified private copy is refused by the production comparator. All62 selected names pass original/index agreement before untracking."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored producers, indexed declarations, recipes and exact Git source preimages remain. Generated channels, path lists and observations are ignored local data. Exact historical telemetry/native/toolchain/OS/first-use/per-read/outer replay is unavailable; no physical-space or whole-input closure is claimed."
+      }
+    },
+    {
+      "name": "indexed-declaration-enforcement",
+      "statement": "The detector loads owned source shards from immutable objects named by one index snapshot. Its18 controls and real-family force-add rejection pass, with the actual real index byte-identical and private fixtures removed.",
+      "scope": "Base declarations unchanged; new telemetry shard only. Source-only repeatable tests use private index/object storage/worktree views, no second Git repository.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh tools/test_generated_artifacts.py; bash tools/run_python_project_data.sh docs/checkpoints/generated-monitor-telemetry45-2026-11-19/index_control.py",
+        "granularity": "Base declarations unchanged; new telemetry shard only. Source-only repeatable tests use private index/object storage/worktree views, no second Git repository.",
+        "result": "Final unit native0/18 checks. Initial17-case probe exits1 against predecessor guard0 acceptance. A later Windows-drive specimen also reproduces native0 acceptance in the first validator; the repaired final18 passes. Family control actual ordinary-add refusal, actual forced-add success, guard0/1/0, real index unchanged; managed run absent."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "An indexed shard is ignored, a weaker filesystem view can weaken policy, or malformed/symlink/oversized declarations may be accepted.",
+        "oracle": "Actual Git alternate indexes and force additions, weaker private worktree metadata, eleven malformed/type/boundary specimens, and real-index byte comparison.",
+        "red_control": "Observed predecessor acceptance is RED; repaired guard rejects that output and a real-family force addition. Weaker worktree and malformed/schema/link/size controls refuse; authored source remains GREEN. The additional Windows-drive RED is repaired; earlier17-case observations are not relabeled."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored producers, indexed declarations, recipes and exact Git source preimages remain. Generated channels, path lists and observations are ignored local data. Exact historical telemetry/native/toolchain/OS/first-use/per-read/outer replay is unavailable; no physical-space or whole-input closure is claimed."
+      }
+    },
+    {
+      "name": "preserved-historical-source-stages",
+      "statement": "The reviewed declaration stage adds12 effective refusals while preserving714 original governance denials and both previous14-control populations. The old compiler-cleanup reviewer still passes.",
+      "scope": "Current source identity/historical integrity only; old Rust6/private12/transition10 are checked historical records, not fresh Rust executions.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh tools/test_historical_objective_images.py; bash tools/run_python_project_data.sh docs/checkpoints/SPEC-LANGUAGE-SELF-CONTAINMENT.1.3.3.0.4.2.1-proof.py; bash tools/run_python_project_data.sh docs/checkpoints/compiler-cache-cleanup45-2026-11-18/review.py",
+        "granularity": "Current source identity/historical integrity only; old Rust6/private12/transition10 are checked historical records, not fresh Rust executions.",
+        "result": "Generic source-image controls0; actual objective proof0 with new12/old714/14/14. Existing reviewer0/empty stderr; current_boundary=false. Three source/preimage pairs and five unchanged support rows are authored metadata, without captured bodies."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "Changing the detector can silently refresh old proof or disable previous source/support falsifiers.",
+        "oracle": "Actual old consumer source-support rejection, exact Git457 preimages, unchanged older tables/helper and each old falsifier exercised at its original source stage.",
+        "red_control": "Old consumer native1 rejects tools/check_generated_artifacts.py support drift. Qualified consumer0; all12 new source/table/support mutations reject and previous populations remain exact."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored producers, indexed declarations, recipes and exact Git source preimages remain. Generated channels, path lists and observations are ignored local data. Exact historical telemetry/native/toolchain/OS/first-use/per-read/outer replay is unavailable; no physical-space or whole-input closure is claimed."
+      }
+    },
+    {
+      "name": "current-sidecar-regeneration",
+      "statement": "One current native run at457a1a6 produces62 sidecars, five Git-exact authored source inputs and146756098 pack bytes; complete pack reread matches SHA256. The actual managed run/raw output is absent after drain.",
+      "scope": "Fresh committed/cached-ref range, with private output namespaces only. No exact old111358663-byte report or whole-source-input closure.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/generated-monitor-telemetry45-2026-11-19/audit.py regenerate",
+        "granularity": "Every sidecar name, captured source body/mode, current raw byte count/full reread hash and observed actual run absence.",
+        "result": "Native0/empty stderr;62 sidecars/5 authored inputs;146756098 bytes; run absent."
+      },
+      "falsify": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "This individual fresh stream is not independently faulted or run under whole-input denial. Maintained native framing controls and this reread do not close all toolchain/OS/per-read/source-origin routes. Those broader proofs stay deferred."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored producers, indexed declarations, recipes and exact Git source preimages remain. Generated channels, path lists and observations are ignored local data. Exact historical telemetry/native/toolchain/OS/first-use/per-read/outer replay is unavailable; no physical-space or whole-input closure is claimed."
+      }
+    }
+  ]
+}

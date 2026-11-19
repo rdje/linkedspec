@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":3393,"lines":18,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-string-predicate-source-guards.md","sha256":"49f22439ef78afbfcfd5eae1e7d2f226e24789a3f6ae94358f3cfd82aeca6274","type":"member"}
 {"bytes":4201,"lines":74,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-trace-controls-sinks.md","sha256":"43f85155cc3fbff7f8e9fcd8113acf5ee92f762dd321d53f9114db510b66f5a4","type":"member"}
 {"bytes":8856,"lines":87,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-typed-source-compatibility-alias-gap.md","sha256":"84c15e4cfe684de809f61b679a410a6f3318571731fad2c7fed573735145803c","type":"member"}
 {"bytes":14447,"lines":175,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-unicode-rule-label-preflight.md","sha256":"310077a1b13d77617da64e8e0fa3694d9873ae4d9145ad0758df9462a417c3dc","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":3088,"lines":35,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-interpreter-local-variable-ceiling.md","sha256":"dfb429f9476866d2e24de47e10ab378ac9f24aa55701eef80fafa337ad40b53c","type":"member"}
 {"bytes":12765,"lines":204,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-interpreter-prefix-reading-and-iteration-option-gap.md","sha256":"11d508dac997e5653c4f05cbff0d025756371770a6ee32889ed0e814a79d679b","type":"member"}
 {"bytes":23260,"lines":205,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-invocation-and-callable-consumer-reading.md","sha256":"71c3ec4aa9c7902e811a4bb1b72a269956f841d128168b407886df232e089eae","type":"member"}
-{"bytes":15807,"lines":258,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-json-matching-reading-and-integer-encoding-gap.md","sha256":"5c53696003496300395ad7b04d404bed3ae5123bd247ac7eb0fbb2792e3dacbd","type":"member"}

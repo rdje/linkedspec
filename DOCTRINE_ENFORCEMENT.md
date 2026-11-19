@@ -237,7 +237,7 @@ Enforced by [`scripts/check_doctrines.sh`](scripts/check_doctrines.sh) via
 
 | Doctrine | Archetype | Check | Proves |
 |---|---|---|---|
-| `GENERATED-ARTIFACTS` | structural | `scripts/check_generated_artifacts.sh` | declared generated destinations are absent from the full Git index, including forced additions; source declarations are read from the candidate index |
+| `GENERATED-ARTIFACTS` | structural | `scripts/check_generated_artifacts.sh` | declared generated destinations are absent from the full Git index, including forced additions; base/owned-shard declarations are read from immutable blobs in one candidate-index snapshot |
 | `MEMORY-ARCH` | structural | `scripts/check_memory_architecture.sh` | the durable 4-layer memory architecture, activation-boundary, and task-status-consistent clean-handoff invariants (`MEMORY_ARCHITECTURE.md` §9) |
 | `KNOWLEDGE-MAP` | structural | `knowledge-map/scripts/check_knowledge_map.sh` | the derived Knowledge Map is in sync with its fact sources |
 | `TASK-TREE-METADATA` | structural | `scripts/check_task_tree_metadata.sh` | completed task trees do not advertise live `Current Frontier` rows; pending nodes do not claim false activation; every exact current task ID is unique across partitioned and unpartitioned task files, excluding only index-registered immutable history; partitioned trees preserve exact source coverage, immutable history, current digests, bounded lookup, and collection/member ceilings; checker-owned closed-capability markers remain in the stable task-index section with a complete consumer census and frontier-rewrite mutation proof |
