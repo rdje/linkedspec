@@ -56,3 +56,15 @@ docs/checkpoints/**/__pycache__/
 /docs/tasks/TYPE-REFERENCE-BOOK.index.jsonl.task-tree-update.*
 /docs/tasks/FUTURE-PARITY-BACKLOG.index.jsonl.task-tree-update.*
 /docs/tasks/SESSION-STARTUP-READING.index.jsonl.task-tree-update.*
+
+# Verified loader-monitor output profiles (TYPE45.3.5).
+/docs/checkpoints/dart-array-loader-qualification-2026-11-16/telemetry/
+/docs/checkpoints/dart-array-loader-qualification-2026-11-16/telemetry-copies.json
+/docs/checkpoints/dart-ordinary-loader-qualification-2026-11-16/telemetry/
+/docs/checkpoints/dart-ordinary-loader-qualification-2026-11-16/telemetry-copies.json
+/docs/checkpoints/julia-loader-qualification-2026-11-16/telemetry/
+/docs/checkpoints/julia-loader-qualification-2026-11-16/telemetry-copies.json
+/docs/checkpoints/lua-loader-qualification-2026-11-16/telemetry/
+/docs/checkpoints/lua-loader-qualification-2026-11-16/telemetry-copies.json
+/docs/checkpoints/lua-ordinary-loader-qualification-2026-11-16/telemetry/
+/docs/checkpoints/lua-ordinary-loader-qualification-2026-11-16/telemetry-copies.json

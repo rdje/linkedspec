@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.45.3.5",
+  "claims": [
+    {
+      "name": "five-verified-generated-profiles",
+      "statement": "Only265 generated entries/167971 bytes lose tracking; all local payloads/modes, five historical source inputs per cohort and27 current authored witnesses remain exact.",
+      "scope": "Five November16 Dart/Julia/Lua loader telemetry directories and five derived root manifests only; all other source/archive/log data preserved.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/generated-loader-monitors265-2026-11-19/audit.py inspect --after-untrack",
+        "granularity": "Every local/original/index body/mode, independent source Git input, exact publisher manifest and complete before/after report.",
+        "result": "Native0/empty stderr; fresh265 NUL paths govern cached-only removal, indexed52+1 per cohort to0 only. All other fields remain exact. Exact265 NUL SHA2560f439809672e7c171aca67fad7669087e88cf6971c082f3b21009ee27a1cdb4e."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "Self-consistent metadata might conceal changed copied payloads, authored inputs or manifests.",
+        "oracle": "Independent original/index bodies/modes, five historical Git capsules and publisher serialization per cohort.",
+        "red_control": "Five healthy specimens pass; changed copies, coherent capsule changes and changed manifest hashes each refuse for their intended reason."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored auditors, source-pinned primitives, publishers/readers, generator/configuration and historical Git source inputs remain recoverable. Generated channels/capsules/copies/manifests/fixtures stay ignored. Original raw/native/toolchain/OS/first-use/per-read/source-origin replay is unavailable; no full fresh-clone, physical or whole-input admission. Published blobs remain parent45.3/45.3.4-owned."
+      }
+    },
+    {
+      "name": "ten-forced-add-sequences",
+      "statement": "Each selected directory and manifest rejects actual forced addition through the unchanged staged guard, with ten0/1/0 sequences and real index/HEAD preserved.",
+      "scope": "Private index/object/worktree views of this repository; no shared detector/base/CI changes.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/generated-loader-monitors265-2026-11-19/audit.py index",
+        "granularity": "Each actual ordinary/forced addition/removal and candidate configuration identity; actual managed run absence.",
+        "result": "Native0/empty stderr; ten ordinary ignored additions1/forced additions0/guard0,1,0. Configuration hashes31a82e44/003a6b0d match final staging; real index/HEAD exact; run absent."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "An ignored directory or root manifest might evade protection through forced addition.",
+        "oracle": "Actual private Git operations; guard stderr must name the exact tested output.",
+        "red_control": "All ten actual forced paths reject1, and removal restores0; ordinary additions refuse1."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored auditors, source-pinned primitives, publishers/readers, generator/configuration and historical Git source inputs remain recoverable. Generated channels/capsules/copies/manifests/fixtures stay ignored. Original raw/native/toolchain/OS/first-use/per-read/source-origin replay is unavailable; no full fresh-clone, physical or whole-input admission. Published blobs remain parent45.3/45.3.4-owned."
+      }
+    },
+    {
+      "name": "current-profile-regeneration",
+      "statement": "Current native monitor at9eab0f7f7 generates62 source sidecars, five52-copy profiles and five derived manifests;147256016 bytes pass a complete raw reread.",
+      "scope": "Current Git/cached-ref range only; not original historical observations or raw replay.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/generated-loader-monitors265-2026-11-19/audit.py regenerate",
+        "granularity": "Actual native namespace, every copied payload/mode, five current source members per profile, complete stream size/hash and actual leased run absence.",
+        "result": "Native0/empty stderr; selected265,62 source sidecars, five current source inputs per profile; complete147256016-byte reread matches and run/raw output is absent after drain."
+      },
+      "falsify": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "This individual current stream is not independently faulted under complete input denial; profile checks/full reread do not establish native/OS/custody closure."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored auditors, source-pinned primitives, publishers/readers, generator/configuration and historical Git source inputs remain recoverable. Generated channels/capsules/copies/manifests/fixtures stay ignored. Original raw/native/toolchain/OS/first-use/per-read/source-origin replay is unavailable; no full fresh-clone, physical or whole-input admission. Published blobs remain parent45.3/45.3.4-owned."
+      }
+    },
+    {
+      "name": "unchanged-six-historical-readers",
+      "statement": "Five documented loader readers and the Lua ordinary probe --review retain exactly the same native0/stdout/empty stderr after tracking removal.",
+      "scope": "Existing retained historical source/observation inputs only; no SDK/native execution or full fresh-clone recovery.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/generated-loader-monitors265-2026-11-19/readers.py",
+        "granularity": "Each of six actual native exits and complete stdout/stderr before and after.",
+        "result": "Native wrapper0/empty stderr; all six readers returnPASS0 and each complete channel is byte-identical."
+      },
+      "falsify": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Reader source contracts show no selected telemetry dependency; unchanged-input before/after comparison is compatibility proof, not a new independently faulted original native or complete-input experiment."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored auditors, source-pinned primitives, publishers/readers, generator/configuration and historical Git source inputs remain recoverable. Generated channels/capsules/copies/manifests/fixtures stay ignored. Original raw/native/toolchain/OS/first-use/per-read/source-origin replay is unavailable; no full fresh-clone, physical or whole-input admission. Published blobs remain parent45.3/45.3.4-owned."
+      }
+    }
+  ]
+}

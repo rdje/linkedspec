@@ -1680,6 +1680,20 @@ it cannot recreate an old observation. Native original/repaired fixture controls
 expose the former false successes and preserve healthy output. Recipes, source
 preimages and limits: docs/checkpoints/generated-lua-monitor53-2026-11-19/REVIEW.md.
 
+Five November16 Dart/Julia/Lua loader checkpoints also use the52-copy profile
+and a derived root manifest:265 verified outputs in total. Removing their Git
+tracking preserves local payloads and authored source inputs. Their six existing
+historical readers retain the same results; current regeneration is separate
+from original observation replay. To regenerate or inspect the bounded family:
+
+```bash
+bash tools/run_python_project_data.sh docs/checkpoints/generated-loader-monitors265-2026-11-19/audit.py regenerate
+bash tools/run_python_project_data.sh docs/checkpoints/generated-loader-monitors265-2026-11-19/readers.py
+```
+
+Full scope, source revisions and historical availability limits:
+docs/checkpoints/generated-loader-monitors265-2026-11-19/REVIEW.md.
+
 Historical CI hashes the old detector and base. One exact reviewed declaration
 stage restores Git457 source preimages before the existing monitor, policy and
 RAM stages. Twelve new refusals preserve714 older governance denials and both

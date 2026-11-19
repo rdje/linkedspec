@@ -3932,10 +3932,33 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   - [x] **LOCKSTEP** — PLAN/REVIEW, claim, Knowledge, public book, source declaration/ignores and task/live/roadmap pointers align. Original Git preimages and4.2/SESSION5/published-history45.3.4 owners remain explicit.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.5`
-  Status: `pending`
-  Goal: Verify the next bounded generated-output family; five other loader-monitor profiles are intake candidates only.
+  Status: `done`
+  Activation: Clean9eab0f7f7ccbb238e02cf9e920460e3e1ea868fa; all11 hooks/post-pointer/brief0, no jobs.
+  Goal: Untrack only the five verified52-file loader monitor profiles and their generated root manifests; preserve all local and authored inputs.
   Schedule: P1 after45.3.3, before coordinated history planning/features; preserve all authored/unique inputs.
-  Scope: docs/checkpoints/generated-lua-monitor53-2026-11-19/PLAN.md remaining intake; split further before changes when required.
+  Scope: docs/checkpoints/generated-loader-monitors265-2026-11-19/PLAN.md
+  Acceptance: Full Scope contract, exact copy/index/source/manifest preservation and unchanged affected readers; no historical replay credit.
+  Verification tier: `focused`
+  Focused checks: Five complete copy/source/manifest audits, changed-input refusals, private forced additions, current native regeneration, affected historical readers, history rollover and document gates.
+  Canonical trigger: Final clean push; any shared enforcement or product contract change requires a separate canonical leaf.
+  Claim verification: `docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.45.3.5.json`
+
+  Outcome:265 generated entries/167971 bytes untracked; local bodies/modes, five historical source inputs per cohort and27 current authored witnesses exact. Copy/capsule/manifest refusals, ten force0/1/0, current265 generation and six exact reader results PASS; REVIEW gives limits.
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Full native audit verifies five tracked52-file monitor-copy profiles and five derived root manifests; publishers define the projection and readers do not consume selected telemetry.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — WHY: publishers copied diagnostic outputs into versioned checkpoint paths. WHERE: five November16 publish.py telemetry copy loops and generated telemetry-copies.json writes; independent original/index/Git/projection checks verify classification.
+  - [x] **FIX** — Existing owned declaration/ignore mechanisms cover only265 verified outputs; exact fresh NUL paths remove tracking only and preserve all local/unique/authored inputs.
+  - [x] **ADDRESSED (verified)** — Complete before/after report differs only in index membership. All265 local files/167971 bytes, historical source5 per cohort/current27 witnesses, and six native reader channels remain exact.
+  - [x] **NO REGRESSION** — Five copy/capsule/manifest refusals, ten actual private force0/1/0 controls and current native62-sidecar/five-profile generation pass; leased runs absent. Detector/base/shared CI/product runtime unchanged; no old native replay.
+  - [x] **LOCKSTEP** — PLAN/REVIEW, claim, source declarations/ignores, Knowledge/book and task/live pointers align; exact authored chronology rollover preserves older records. Published-history45.3.4 and broader4.2/SESSION5 remain owned.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6`
+  Status: `pending`
+  Priority: P1 after45.3.5, before history repair/publication/features.
+  Goal: Inventory remaining tracked generated candidates and their authored source/reference dependencies, then select the next safely bounded verified family.
+  Acceptance: Preserve authored/unique inputs; separate source contracts from derived output without assuming all checkpoint files are generated. Record each disposition and regeneration recipe; assign bounded implementation leaves before removal. Complete source-reference inventory precedes any new unpublished repair;45.3.4 owns coordinated published planning.
+  Scope: Parent45.3; verified-family records under docs/checkpoints/generated-*-2026-11-19/ and maintained claim/epoch/CI/source-reference contracts.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.4`
   Status: `pending`

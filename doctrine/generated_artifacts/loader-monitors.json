@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.45.3.5",
+  "paths": [
+    "docs/checkpoints/dart-array-loader-qualification-2026-11-16/telemetry-copies.json",
+    "docs/checkpoints/dart-ordinary-loader-qualification-2026-11-16/telemetry-copies.json",
+    "docs/checkpoints/julia-loader-qualification-2026-11-16/telemetry-copies.json",
+    "docs/checkpoints/lua-loader-qualification-2026-11-16/telemetry-copies.json",
+    "docs/checkpoints/lua-ordinary-loader-qualification-2026-11-16/telemetry-copies.json"
+  ],
+  "globs": [
+    "docs/checkpoints/dart-array-loader-qualification-2026-11-16/telemetry/*",
+    "docs/checkpoints/dart-ordinary-loader-qualification-2026-11-16/telemetry/*",
+    "docs/checkpoints/julia-loader-qualification-2026-11-16/telemetry/*",
+    "docs/checkpoints/lua-loader-qualification-2026-11-16/telemetry/*",
+    "docs/checkpoints/lua-ordinary-loader-qualification-2026-11-16/telemetry/*"
+  ],
+  "snapshot_globs": []
+}

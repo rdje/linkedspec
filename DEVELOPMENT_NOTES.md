@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-19 — verify each copied profile against its authored publisher
+
+TYPE-REFERENCE-BOOK.1.2.23.4.45.3.5: Five loader publishers select52 monitor channels then derive root manifests. Independently verify copy/index bodies/modes, five captured authored Git inputs and exact manifest serialization per cohort. Six static/probe readers use other retained inputs; unchanged results are not full fresh-clone or original native replay. Current generation is separate. Preserve all local files; published-history planning stays45.3.4-owned. Recipe: `docs/checkpoints/generated-loader-monitors265-2026-11-19/REVIEW.md`.
+
 ## 2026-11-19 — separate missing historical output from invalid available evidence
 
 TYPE-REFERENCE-BOOK.1.2.23.4.45.3.3: A generated manifest is not an independent population oracle. Native original88d58986 accepts empty and duplicate-target manifests; repaired3acce81 requires52 expected targets before reading available copies. Strict absent telemetry refuses2; an explicit option reports PARTIAL0 for a wholly absent cohort, retaining refusal of incomplete/corrupt present data. Fourteen native fixture observations and exact real healthy output pass. Original authored source stays in Git; synthetic fixtures and generated proof stay ignored. Current generation is separate from original observation replay. Recipe/limits: `docs/checkpoints/generated-lua-monitor53-2026-11-19/REVIEW.md`; original4.2/SESSION5 gaps and published-history45.3.4 remain open.

@@ -11,16 +11,18 @@ answers:
   - "which older artifact-review monitor profiles have63 and52 files"
   - "why could an empty historical telemetry manifest report PASS"
   - "how does unavailable Lua publication telemetry differ from corrupt evidence"
+  - "which five loader monitor profiles and root manifests were untracked"
 date: 2026-11-19
 status: first declaration stage canonical verified at f70a8742e; subsequent data-family checks focused
 tags: [git, artifacts, doctrine, source-integrity]
-evidence: "docs/checkpoints/generated-monitor-telemetry45-2026-11-19/REVIEW.md; docs/checkpoints/generated-monitor-copies45-2026-11-19/REVIEW.md; docs/checkpoints/generated-review-monitors45-2026-11-19/REVIEW.md; docs/checkpoints/generated-lua-monitor53-2026-11-19/REVIEW.md; TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0/.1/.2/.3"
+evidence: "docs/checkpoints/generated-monitor-telemetry45-2026-11-19/REVIEW.md; docs/checkpoints/generated-monitor-copies45-2026-11-19/REVIEW.md; docs/checkpoints/generated-review-monitors45-2026-11-19/REVIEW.md; docs/checkpoints/generated-lua-monitor53-2026-11-19/REVIEW.md; docs/checkpoints/generated-loader-monitors265-2026-11-19/REVIEW.md; TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0/.1/.2/.3/.5"
 reverify:
   - "bash tools/run_python_project_data.sh tools/test_generated_artifacts.py"
   - "bash tools/run_python_project_data.sh docs/checkpoints/generated-monitor-telemetry45-2026-11-19/index_control.py"
   - "bash tools/run_python_project_data.sh docs/checkpoints/generated-review-monitors45-2026-11-19/audit.py inspect --after-untrack"
   - "bash tools/run_python_project_data.sh docs/checkpoints/generated-review-monitors45-2026-11-19/audit.py index"
   - "bash tools/run_python_project_data.sh docs/checkpoints/generated-lua-monitor53-2026-11-19/test_availability.py"
+  - "bash tools/run_python_project_data.sh docs/checkpoints/generated-loader-monitors265-2026-11-19/audit.py inspect --after-untrack"
 ---
 
 Keep the immutable base declaration. Add reviewed, owned source JSON under
@@ -93,3 +95,13 @@ source5/13 unchanged witnesses and consumer identity are separately checked.
 Current generation, actual private force-add0/1/0 for both destinations and
 copy/capsule/manifest controls pass. Final tracking removal/after-comparison stays
 with45.3.3; published blobs and broader4.2/SESSION5 gaps retain their owners.
+
+Five November16 loader publishers use that same52-file profile plus a generated
+root manifest. The closed265-file/167971-byte cohort spans Dart array/ordinary,
+Julia direct and Lua direct/ordinary checkpoints. Every copy/index/source and
+manifest matches independently;27 current authored witnesses and five captured
+inputs per cohort remain exact. The six affected static/probe readers do not
+consume selected telemetry. Current native generation, five copy/capsule/manifest
+refusals and ten actual private force0/1/0 controls pass. Historical native/custody
+gaps and published blobs remain. Reverify commands and source revisions:
+docs/checkpoints/generated-loader-monitors265-2026-11-19/REVIEW.md (owner45.3.5).
