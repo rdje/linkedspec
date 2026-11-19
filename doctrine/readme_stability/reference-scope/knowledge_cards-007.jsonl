@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":8121,"lines":119,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-sparse-and-independent-intake.md","sha256":"31f69b6aca1d4f448fff54307d3bc6f55c519c13847d1da26e905e8525350ff3","type":"member"}
 {"bytes":18342,"lines":183,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-spec-ast-loader-reading-and-validation-gaps.md","sha256":"0f5fe39647b41416c1234f0a8a1ad40299da3e123eb84cdb7d0a166a4e19f543","type":"member"}
 {"bytes":3521,"lines":48,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-spec-defined-function-parser.md","sha256":"ce698d12ea38537fd3b1e59c4f61b58684575db15047a7d0f3ff5c637b71023c","type":"member"}
 {"bytes":19597,"lines":192,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-spec-parser-validator-reading-and-lexical-gaps.md","sha256":"b9760704b6329cdde74e34d97679092f209cdbbbd48da87538f49d3483d54a83","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":3974,"lines":56,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.79.1.1","path":"docs/knowledge/perl-array-pipeline-result-guards.md","sha256":"d3d35228ba58c034b6cf7caa5917e2a335c13ad7c0c08eed318fba037cc8f57c","type":"member"}
 {"bytes":6058,"lines":82,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.79.1.1","path":"docs/knowledge/perl-array-pipeline-source-preflight.md","sha256":"43270f1e69e9f8c3496962892c2766d4713a40b5cf1730aaab179ee53af2e594","type":"member"}
 {"bytes":13508,"lines":191,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-array-receiver-required-capture.md","sha256":"516bd46d0d8cd978bbea6008b6f7541a4f327c1aeaabc5b1297e80e1d46dba2b","type":"member"}
-{"bytes":2963,"lines":41,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.78.1.1","path":"docs/knowledge/perl-array-transform-result-guards.md","sha256":"3c3fc90df829e36dcc9995376f17ccf151ef957ca3ecd9eb208a5136e9db5f35","type":"member"}

@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":5862,"lines":87,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-governed-capture-mark-parity.md","sha256":"aebee7aa9897d1fdac112645be8e34effa6bb8e3e796a32c7eb13e5d2806b694","type":"member"}
 {"bytes":4583,"lines":61,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.77.4","path":"docs/knowledge/julia-hash-value-result-guards.md","sha256":"56ffde868aa2d875f1fd65b3a9b65e18ad067f8c8f13dde9a884d0fd8d8b7fa5","type":"member"}
 {"bytes":3648,"lines":49,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.76.4","path":"docs/knowledge/julia-hash-view-result-guards.md","sha256":"e8e2e95a7939ba25d1612cee502c8a60cd3b17682623b342b8ee47a84f251e9c","type":"member"}
 {"bytes":2563,"lines":37,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-helper-regex-flag-normalization.md","sha256":"4ba709483edd4336fe864451cdac365b35d5e86770ed4baf6295a902ee9fc4ce","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":3393,"lines":18,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-string-predicate-source-guards.md","sha256":"49f22439ef78afbfcfd5eae1e7d2f226e24789a3f6ae94358f3cfd82aeca6274","type":"member"}
 {"bytes":4201,"lines":74,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-trace-controls-sinks.md","sha256":"43f85155cc3fbff7f8e9fcd8113acf5ee92f762dd321d53f9114db510b66f5a4","type":"member"}
 {"bytes":8856,"lines":87,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-typed-source-compatibility-alias-gap.md","sha256":"84c15e4cfe684de809f61b679a410a6f3318571731fad2c7fed573735145803c","type":"member"}
-{"bytes":14447,"lines":175,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-unicode-rule-label-preflight.md","sha256":"310077a1b13d77617da64e8e0fa3694d9873ae4d9145ad0758df9462a417c3dc","type":"member"}

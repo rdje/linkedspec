@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-18 — bound history-fixture lifetime and protect report destinations
+
+REPO-HYGIENE.24.1: The committed helper passes41 checks but leaves a104124416-byte fixture outside managed cleanup; its pure report validator also accepts README.md. Allocate fixtures only inside the validated live managed run. Require fresh ignored reports outside scratch and create exclusively through checked directory handles. Final41 semantic rows match the baseline; success/default failure clean up, requested failure retention survives then purges only its isolated run, and all reports survive. Thirteen path/ownership/overwrite controls pass. Existing legacy copies remain for verified-only .24.2 classification. Exact staged canonical CI governs landing; no generated reports or snapshots are committed. Recipes and limits: docs/checkpoints/REPO-HYGIENE.24/REVIEW.md.
+
 ## 2026-11-18 — regenerate and clean the Rust target
 
 TYPE-REFERENCE-BOOK.1.2.23.4.45.2.1: Removed original822736 target names/42762395648 allocated unique file bytes after fresh six PASS; stores/dependency preparation preserved. One focused reproduction passes six again, with all3708 payloads/full metadata exact across cleanup. Later six allocation-only transitions preserve every payload/logical stat field; actual payload/inode corruptions reject. Per-path byte proof replaces the invalid allocation-as-identity assumption; original aggregate refusal remains disclosed under4.2. Current target1.98GB; dated root du265335283712 bytes, about95.78GB lower than before monitor cleanup by that method. No physical/APFS net-space or full Rust/native admission. P1 fixture leak REPO-HYGIENE.24 follows. Evidence: docs/checkpoints/rust-target-cleanup45-2026-11-18/REVIEW.md.

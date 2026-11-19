@@ -76,6 +76,14 @@ The second exact candidate passes all10 doctrines, then exposes unrecognized Con
 
 Fresh public boundary proof initially used only the historical input set, which omitted its new decoder and two literal fixtures. Final guards include the complete regular committed parent perl/t/specs population, both actual fixture files and wrappers, excluding Gitlinks and nonregular metadata without payload reads. This conservative supplied boundary is not minimal observed I/O. Three complete actual commands retain original RED, repaired isolated GREEN and46 boundary groups;20 effective evidence denials distinguish missing source/fixture inputs and false acceptance. All original/count/subset instruments and results remain retained.
 
-## Successful fixture retention
+## Historical fixture retention and current lifetime
 
-The current tools/test_document_history_rollover.py creates original-/repaired- trees with mkdtemp under .linkedspec-data/scratch/history-rollover-eof and returns without removing successful views. They use the parent read-only Git metadata, not new repositories. Hygiene23 archives all original bytes/metadata before disposal; P2 REPO-HYGIENE.24 owns lifecycle reproduction/repair after signed admission17.7; the director prioritizes Julia/Lua features first. Retired historical writers stay unchanged.
+At288a450e1 the current helper creates original-/repaired- views under the fixed
+history-rollover-eof root and returns without removing successful copies. These
+are ordinary views of parent read-only Git metadata, not new repositories. The
+November18 director priority supersedes the older signed-admission deferral:
+REPO-HYGIENE.24.1 moves current views under verified managed lifetime and confines
+reports to ignored fresh storage. See [[history-fixture-managed-lifetime]] for
+actual success/failure/retention/path proof. Old-view classification/disposal
+belongs to .24.2; no blanket deletion or new bulk output archive is authorized.
+Earlier EOF/recovery results and retired producer identities above stay historical.

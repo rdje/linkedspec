@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":2743,"lines":16,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-lexical-result-source-guards.md","sha256":"67bdb1177d8113c01e6f27c933774a21b840792efe1da373310ce5e06a6dbe86","type":"member"}
 {"bytes":3314,"lines":47,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-live-recognition-progress.md","sha256":"d6ce26412d1d44da161b8a6cf918d420ecb9e3f8707c646a09b46ecfffc10c70","type":"member"}
 {"bytes":2416,"lines":35,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-local-match-writer-presence-compatibility.md","sha256":"1a76904e7b4aaf6f20007f9f906dd89ca603918ee8491dcdbc98974ed580d590","type":"member"}
 {"bytes":4749,"lines":65,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-logical-helper-execution.md","sha256":"daeadf581d83c85d2aa00f499e7fdcdd7a02af15ab91686c69284963ce3d2202","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":6976,"lines":82,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-semantic-source-outcome-plan.md","sha256":"6832e3fa1881f86872401cae18215693d3ff65e2504a8272e326c6d3443f75b0","type":"member"}
 {"bytes":4803,"lines":57,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-semantic-staged-generated-projection.md","sha256":"ed7568cbe6cf802769053822d20e01d31097f419c53fed7cf6b390c72785f9fc","type":"member"}
 {"bytes":14047,"lines":171,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-semantic-static-projection-plan.md","sha256":"d7497835c4ef40826435a1602496a465dfca48c69cf196b3c14f07a34c8aa6d3","type":"member"}
-{"bytes":8121,"lines":119,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-sparse-and-independent-intake.md","sha256":"31f69b6aca1d4f448fff54307d3bc6f55c519c13847d1da26e905e8525350ff3","type":"member"}

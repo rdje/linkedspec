@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":2359,"lines":35,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.16","path":"docs/knowledge/task-narrative-legacy-frontier-boundary.md","sha256":"122ef9f1639b6b1ebd6cf3e4ece2ad4aeddd98cecc9d39d4e6722a9d322383e0","type":"member"}
 {"bytes":21168,"lines":363,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/task-partition-capacity-registry-drift.md","sha256":"6dfc8e83cd9569dc27c0fa7adb4ab0b541d91d7a4dffc1cab42c359e08290001","type":"member"}
 {"bytes":3731,"lines":34,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/task-tree-capability-markers-not-frontier.md","sha256":"6e5dd80e47733c7fb17aea828641d19fd209c753630cdfbffd47af8e7b187c9c","type":"member"}
 {"bytes":4354,"lines":50,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/task-tree-metadata-gate-boundary.md","sha256":"66b9d115ce111edfd55997927353fdcba874af0d31ab35544208a66dfa012128","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":3577,"lines":54,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/variadic-user-function-contract.md","sha256":"fc697ec25ad13f4a87bf4646cbf2e9a2c2982cf7db39aad61c6aaf7573902f05","type":"member"}
 {"bytes":2780,"lines":38,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/variant-specific-cli-requirement.md","sha256":"46a55a9963de9e60905c977945e34c064e324ebe86472c79b09fc8284cbd2730","type":"member"}
 {"bytes":5906,"lines":73,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.10.2","path":"docs/knowledge/verification-cadence-policy.md","sha256":"c5b7696fdd8941bf39df7a85383a892ebd043ef81719d87ab1bb30f9ae1d96f4","type":"member"}
-{"bytes":2569,"lines":40,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.44.0","path":"docs/knowledge/verification-field-task-epoch.md","sha256":"26b34ffd4ed07aca52b9b454733f4ab0bd956e411607e85059d4d63a188252d9","type":"member"}

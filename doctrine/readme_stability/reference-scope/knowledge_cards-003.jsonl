@@ -40,6 +40,7 @@
 {"bytes":2605,"lines":37,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.34","path":"docs/knowledge/helper-purge-task-narrative-headroom.md","sha256":"6b0b855b1655e8d99923def7b6d4d80cb4c3d287c381292a998b3933c29051bb","type":"member"}
 {"bytes":8469,"lines":115,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/historical-objective-audit-input-recovery.md","sha256":"0056baa6fcce07fdbd38cd70d0f1832001636aa51ac307efdc030f54cf5dc830","type":"member"}
 {"bytes":3521,"lines":48,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/historical-selector-diagnostic-classification.md","sha256":"42c21dc68a4622ee8c5a40ede14e3e487d2cbf935541f4a17188ac38bda79efc","type":"member"}
+{"bytes":2407,"lines":39,"owner":"REPO-HYGIENE.24.1","path":"docs/knowledge/history-fixture-managed-lifetime.md","sha256":"15de14759927218aa8cae200ca363bd4a81c9b5d94e82caf07c72db91ee2747d","type":"member"}
 {"bytes":3808,"lines":49,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/hlink-scalarref-oracle-gap.md","sha256":"707ab66f1f39951b8cca2dd1b60508585c22172f7062bab3ed10482b899f79d5","type":"member"}
 {"bytes":1544,"lines":25,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/hosted-ci-disabled-run-local-gate.md","sha256":"beb23bbc37e7b1cd2a8fe8ea6359252b213ab0c93dd62d79cc133a221fdd50f9","type":"member"}
 {"bytes":2463,"lines":36,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.29","path":"docs/knowledge/hygiene-closed-task-narrative-headroom.md","sha256":"1656e7a3ad63d988772912ce50459226daf8fe6090255d07a1fdb42775f52faf","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":6138,"lines":89,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-generic-final-codeblock-gap.md","sha256":"045c997487abd334913d0fe4d951753363202de93b35fb1251e143e1e4b900aa","type":"member"}
 {"bytes":2981,"lines":43,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-global-cli-61-audit.md","sha256":"f7be5e9d4877a49f534b2c6e035697bd8989ff89236351f859730101a5e98583","type":"member"}
 {"bytes":5097,"lines":72,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-global-cursor-option-removal.md","sha256":"e3979981ce2c9b74eda2730c205a726ab46f716543c2b3b01023bf592e54ab5f","type":"member"}
-{"bytes":5862,"lines":87,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-governed-capture-mark-parity.md","sha256":"aebee7aa9897d1fdac112645be8e34effa6bb8e3e796a32c7eb13e5d2806b694","type":"member"}

@@ -13,6 +13,7 @@ import json
 import os
 import re
 import shutil
+import stat
 import subprocess
 import tempfile
 
@@ -45,20 +46,97 @@ def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":")).encode() + b"\n"
 
 
+def project_directory(path):
+    """Validate an existing directory below this checkout without crossing links/repos."""
+    try:
+        relative = path.relative_to(ROOT)
+    except ValueError as error:
+        raise ValueError("fixture/report directory leaves this checkout") from error
+    if ".." in relative.parts:
+        raise ValueError("fixture/report directory leaves this checkout")
+    cursor = ROOT
+    for part in relative.parts:
+        cursor /= part
+        row = cursor.lstat()
+        if (not stat.S_ISDIR(row.st_mode) or row.st_dev != ROOT.stat().st_dev
+                or row.st_uid != os.getuid() or os.path.lexists(cursor / ".git")):
+            raise ValueError("unsafe fixture/report directory boundary")
+    return path
+
+
+def managed_fixture_root():
+    """Use the wrapper's live marker-v2 run, never an unowned fallback directory."""
+    raw = os.environ.get("LINKEDSPEC_RUN_DIR")
+    runs = os.environ.get("LINKEDSPEC_RUNS_ROOT")
+    if os.environ.get("LINKEDSPEC_RUN_ACTIVE") != "1" or not raw or not runs:
+        raise ValueError("run this regression through tools/run_python_project_data.sh")
+    run = project_directory(Path(raw))
+    if not run.is_relative_to(Path(runs)) or run == Path(runs):
+        raise ValueError("fixture root is outside the managed run namespace")
+    marker = run / ".linkedspec-run"
+    row = marker.lstat()
+    if (not stat.S_ISREG(row.st_mode) or row.st_dev != ROOT.stat().st_dev
+            or row.st_uid != os.getuid() or row.st_nlink != 1 or row.st_size > 32768):
+        raise ValueError("invalid managed run marker file")
+    values = {}
+    for line in marker.read_text().splitlines():
+        key, separator, value = line.partition("=")
+        if not separator or key in values:
+            raise ValueError("invalid managed run marker fields")
+        values[key] = value
+    if (values.get("version") != "2" or values.get("state") not in ("starting", "active")
+            or not os.environ.get("LINKEDSPEC_RUN_TOKEN")
+            or values.get("run_token") != os.environ["LINKEDSPEC_RUN_TOKEN"]
+            or values.get("checkout_id") != os.environ.get("LINKEDSPEC_CHECKOUT_ID")
+            or not values.get("wrapper_pid", "").isdigit() or int(values["wrapper_pid"]) <= 0):
+        raise ValueError("fixture root lacks the active wrapper's ownership")
+    os.kill(int(values["wrapper_pid"]), 0)
+    return run
+
+
 def project_report_path(relative):
-    """Validate a project artifact destination without creating or writing it."""
+    """Validate a fresh ignored report outside managed scratch, without writing it."""
     path = Path(relative)
-    if path.is_absolute() or not path.parts or ".." in path.parts:
-        raise ValueError("report requires a repository-relative artifact path")
+    if (path.is_absolute() or not path.parts or ".." in path.parts
+            or path.parts[0] != ".linkedspec-data"):
+        raise ValueError("report requires a repository-relative .linkedspec-data destination")
     destination = ROOT / path
-    resolved = destination.resolve()
-    if (not resolved.is_relative_to(ROOT) or destination.is_symlink() or destination.is_dir()
-            or resolved.relative_to(ROOT).parts[0] == ".git"):
-        raise ValueError("report destination leaves project artifact storage")
-    if (not resolved.parent.is_dir()
-            or resolved.parent.stat().st_dev != ROOT.stat().st_dev):
-        raise ValueError("report requires an existing parent on the repository volume")
+    project_directory(destination.parent)
+    if os.path.lexists(destination):
+        raise ValueError("report destination already exists; choose a fresh output path")
+    if destination.is_relative_to(managed_fixture_root()):
+        raise ValueError("report must survive outside the managed run")
     return destination
+
+
+def write_report(destination, report):
+    """Recheck directory handles and create exclusively; never overwrite source/data."""
+    project_report_path(destination.relative_to(ROOT))
+    descriptor = os.open(ROOT, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        for part in destination.parent.relative_to(ROOT).parts:
+            child = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=descriptor)
+            os.close(descriptor)
+            descriptor = child
+            row = os.fstat(descriptor)
+            if row.st_dev != ROOT.stat().st_dev or row.st_uid != os.getuid():
+                raise ValueError("report directory identity changed")
+            try:
+                os.stat(".git", dir_fd=descriptor, follow_symlinks=False)
+            except FileNotFoundError:
+                pass
+            else:
+                raise ValueError("report directory became a Git repository")
+        output = os.open(destination.name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+                         0o600, dir_fd=descriptor)
+        with os.fdopen(output, "w") as stream:
+            json.dump(report, stream, indent=2)
+            stream.write("\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.fsync(descriptor)
+    finally:
+        os.close(descriptor)
 
 
 def main():
@@ -67,6 +145,7 @@ def main():
     parser.add_argument("--original", action="store_true")
     parser.add_argument("--report")
     args = parser.parse_args()
+    scratch = managed_fixture_root()
     output = project_report_path(args.report) if args.report else None
     revision = subprocess.check_output(
         ["git", "rev-parse", args.source_revision], cwd=ROOT
@@ -94,8 +173,6 @@ def main():
               else (ROOT / "tools/read_document_history.pl").read_bytes())
     catalog_helper = (None if args.original else
                       (ROOT / "tools/lib/LinkedSpec/DocumentHistoryCatalog.pm").read_bytes())
-    scratch = ROOT / ".linkedspec-data/scratch/history-rollover-eof"
-    scratch.mkdir(parents=True, exist_ok=True)
     run_tree = Path(tempfile.mkdtemp(prefix="original-" if args.original else "repaired-", dir=scratch))
     assert run_tree.stat().st_dev == ROOT.stat().st_dev, "same-volume fixture views"
     commands, results, observations = [], [], []
@@ -335,7 +412,7 @@ os.execv(os.environ['LINKEDSPEC_HISTORY_FIXTURE_GIT'], ['git', *args])
     escape.symlink_to(os.path.relpath(ROOT.parent, escape.parent), target_is_directory=True)
     path_probes = []
     for name, value, rejected in [
-        ("relative destination", "docs/checkpoints/rollover-path-probe.json", False),
+        ("relative destination", ".linkedspec-data/rollover-path-probe-" + run_tree.name + ".json", False),
         ("traversal rejection", "../rollover-path-probe.json", True),
         ("absolute rejection", "/dev/null", True),
         ("symbolic parent rejection", escape.relative_to(ROOT).as_posix() + "/report.json", True),
@@ -365,7 +442,7 @@ os.execv(os.environ['LINKEDSPEC_HISTORY_FIXTURE_GIT'], ['git', *args])
         "report_path_probes": path_probes, "prior_report_guard": prior_guard,
     }
     if output is not None:
-        output.write_text(json.dumps(report, indent=2) + "\n")
+        write_report(output, report)
     for index, result in enumerate(results, 1):
         print(("ok" if result["ok"] else "not ok") + f" {index} - " + result["name"])
         if not result["ok"]:

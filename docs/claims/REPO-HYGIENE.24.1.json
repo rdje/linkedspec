@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "owner": "REPO-HYGIENE.24.1",
+  "claims": [
+    {
+      "name": "successful-fixture-lifetime-repair",
+      "statement": "Committed6ba569e0 helper passes41 semantic checks but leaves one104124416-byte legacy view after its managed child exits. Final52c8969b helper preserves the same41 ordered results, creates zero legacy views and leaves no managed fixture after group drain; explicit6270744-byte report survives.",
+      "scope": "Actual named before/after cases and current producer only; no rate projection, whole-old-population disposal or language/backend admission.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/REPO-HYGIENE.24/capture.py --kind before --case before; bash tools/run_python_project_data.sh docs/checkpoints/REPO-HYGIENE.24/capture.py --kind after --case after-final",
+        "granularity": "Exact Git288 producer preimage versus source-sealed working candidate; actual native exits, every semantic row, fixed-namespace membership, owned child run absence and explicit report identity. Commands are dated one-shot observations and refuse existing case output.",
+        "result": "Before0/41PASS/one retained legacy view; after0/41PASS/zero legacy growth/run absent/report preserved. Existing legacy views never removed by this slice."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "A successful regression already releases its fixtures, or changing fixture allocation changes semantic results.",
+        "oracle": "Actual before/after native wrapper group drain and named directory sets; exact41-row ordered result comparison.",
+        "red_control": "Original lifetime assumption RED: child run gone but newly generated104MB view remains. Repaired lifetime GREEN with unchanged41 semantic results and preserved ignored report."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored producer, wrapper, diagnostics and Git source activation are retained. Dynamic marker/process/native toolchain and complete first-use/per-read/outer closure are not a fully tracked historical replay. Actual reports/channels remain ignored local outputs; no generated proof archive is committed. Frozen regression inputs remain reachable through the source recipe; exact historical native replay is not promised."
+      }
+    },
+    {
+      "name": "failure-retention-contract",
+      "statement": "Final native failure/default and explicit-retention cases exit1 with only two injected ordinary-EOF checks false; other39 results healthy. Both ignored reports survive. Default run disappears; retained run survives then only its fresh isolated namespace is purged through the public lifecycle interface.",
+      "scope": "Two named read-only Git-command failure controls after fixture creation. Does not claim every possible failure mode or change the shared wrapper.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/REPO-HYGIENE.24/capture.py --kind failure --case failure-final; bash tools/run_python_project_data.sh docs/checkpoints/REPO-HYGIENE.24/capture.py --kind retained --case retained-final",
+        "granularity": "Actual complete native results/report hashes, run presence after drain and exact single-run isolated purge membership.",
+        "result": "Native1/default absent; native1/explicit retained before isolated purge then absent. Zero legacy creation/removal; report identities unchanged through cleanup."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "Cleanup hides a failing command, deletes requested diagnosis or removes a required report.",
+        "oracle": "Actual faulty Git diff executable, native exit1, exact two failed rows, marker-backed retained run and explicit report hashes outside scratch.",
+        "red_control": "Injected commands are RED exactly at both ordinary-EOF checks. Default and retention dispositions differ as requested; public purge touches only one observed run in its isolated namespace, preserving both reports."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored producer, wrapper, diagnostics and Git source activation are retained. Dynamic marker/process/native toolchain and complete first-use/per-read/outer closure are not a fully tracked historical replay. Actual reports/channels remain ignored local outputs; no generated proof archive is committed. Frozen regression inputs remain reachable through the source recipe; exact historical native replay is not promised."
+      }
+    },
+    {
+      "name": "report-and-directory-safety",
+      "statement": "Pure old validator accepts README.md without modifying it. Final ignored-only/exclusive report writes preserve existing bytes and source; thirteen reason-sensitive path/ownership/write controls pass, with positive report mode0600.",
+      "scope": "Pure outside/source probes never invoke a writer; generated fixture writes stay under declared .linkedspec-data. No claim of an exhaustive host security model.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/REPO-HYGIENE.24/test_paths.py --final",
+        "granularity": "Actual existing report bytes/mode, unchanged README hash; parent-component/symlink/Git-boundary, ephemeral-path and managed marker/token validation.",
+        "result": "13 intended refusals PASS, positive ignored report0600, existing report/source hashes unchanged. New directory guard initially accepts lexical ROOT/..; explicit literal-parent check repairs it and the distinguishing control passes."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "Root-relative syntax alone guarantees a safe report directory, or an explicit output can silently overwrite source/existing diagnostics.",
+        "oracle": "Pure README/ROOT-parent acceptance witnesses; actual final path validators and exclusive writer on owned generated fixtures.",
+        "red_control": "Authored/traversal/absolute/Git/ephemeral destinations, symbolic parent/nested marker, unwrapped/outside/wrong-token roots and lexical parent reject for intended reasons. Existing-report validator/writer refuse while exact original bytes remain."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored producer, wrapper, diagnostics and Git source activation are retained. Dynamic marker/process/native toolchain and complete first-use/per-read/outer closure are not a fully tracked historical replay. Actual reports/channels remain ignored local outputs; no generated proof archive is committed. Frozen regression inputs remain reachable through the source recipe; exact historical native replay is not promised."
+      }
+    }
+  ]
+}

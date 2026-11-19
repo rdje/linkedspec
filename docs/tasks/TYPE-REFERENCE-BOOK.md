@@ -20,7 +20,7 @@ Bounded selected/copy/count/length/aggregate/joined/default/index/has_key/emptin
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `REPO-HYGIENE.24` | `pending` | Monitor and Rust cleanup45.2.0/.1 complete with focused proof; repair the known fixture leak before bounded retention45.2.2 and output audit45.3. |
+| 1 | `REPO-HYGIENE.24.2` | `pending` | Monitor/Rust cleanup and fixture producer24.1 complete; classify old views before verified-only disposal, bounded retention45.2.2 and output audit45.3. |
 | 2 | `TYPE-REFERENCE-BOOK.1.2.23.1.42` | `completed` | Own84/66 contract passes/18 terminal-supported concat composition failures;84 module-dump pairs/first readonly14/current126; frozen bounded80, no production change. |
 | 3 | `TYPE-REFERENCE-BOOK.1.2.23.4.28` | `completed` | Selected route-specific raw fields/normal128 per host/legacyRED1/rawGREEN0; historical scope qualified, full admission separate. |
 | 4 | `TYPE-REFERENCE-BOOK.1.2.23.4.18` | `active` | Bounded18.1 canonical/lookup18.3 are committed; broader routing/pressure18.2 follows feature coverage. |

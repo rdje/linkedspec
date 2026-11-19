@@ -706,15 +706,17 @@ The latest artifact-maintenance date and disposition live in `docs/ARTIFACT_CLEA
 process/open-file checks. Ignored status, age and size alone never authorize removal. Preserve reusable dependency caches and every unresolved experiment. Never follow
 symlinks or traverse another Git repository; an inaccessible liveness check means retain. For rebuildable Rust output, quarantine only the parent target on the same filesystem,
 build a fresh locked/offline primary executable, and run public examples before using native Cargo clean on the old quarantine. Preserve the new usable target and package store.
-For repeated fixture trees, copy all unique file bytes and per-path metadata first;
-verify every payload, restore a sample and run its actual public readers before deletion.
+For repeated fixture trees, verify retained authored inputs and regeneration recipes,
+classify generated copies and preserve unmatched unique source data. The current
+generated-artifact policy replaces bulk output archival with concise outcomes and
+explicit historical replay limits.
 The October25 cleanup removed 112,969,338,880 allocated bytes of old Rust output and
 119,213,043,712 allocated bytes of history fixtures, retaining a 55,259,061-byte archive.
 Those are dated per-target measurements. Cargo's larger logical deletion summary and
 the volume's free-space movement are different quantities; other projects may use that volume.
 The remaining large scratch area containing a nested repository stays protected.
-The successful history regression's recurring fixture accumulation has a separately
-owned repair, `REPO-HYGIENE.24`; the cleanup itself does not prevent future growth.
+The recurring history-fixture producer is repaired by `REPO-HYGIENE.24.1` below;
+existing-view classification/disposal remains separately owned by `.24.2`.
 Review the retained cleanup without rerunning any capture or removal command:
 
 ```bash
@@ -723,8 +725,9 @@ bash tools/run_python_project_data.sh docs/checkpoints/REPO-HYGIENE.23/review.py
 
 All other Git repositories and submodules are excluded before traversal. A project task or
 notification does not authorize modifying them; their owners apply any upstream repair.
-Retained verification logs and canonical receipts are evidence, so their size or age
-alone does not authorize deletion. A handoff finishes the current slice, clears
+Keep needed verification logs and receipts in ignored local storage until their
+consumers finish; retain recipes and concise outcomes in Git. Size or age alone
+does not establish that an output or unique input is safe to remove. A handoff finishes the current slice, clears
 `git_message_brief.txt`, and verifies clean Git state and no required background job
 before leaving the next task in `MEMORY.md`.
 An explicit pause also records that work must wait for a resume instruction.
@@ -1528,3 +1531,41 @@ byte/inode expectations reject. This does not identify a filesystem
 implementation cause or prove physical free-space recovery. Recipes and concise
 outcomes are in `docs/checkpoints/rust-target-cleanup45-2026-11-18/REVIEW.md`;
 generated ledgers/logs remain ignored local data.
+
+### Bound the lifetime of history-regression fixtures
+
+The history regression used a fixed scratch directory outside its managed run.
+An actual successful invocation passed41 checks and left a104MB view behind.
+The current helper allocates under a validated live run instead. The wrapper
+removes success/default-failure fixtures after the process group drains; explicit
+failure retention keeps diagnosis. Old views still require separate producer,
+input, repository-boundary and liveness classification before removal.
+
+Run the current regression from the repository root:
+
+```bash
+bash tools/run_python_project_data.sh tools/test_document_history_rollover.py
+```
+
+An optional report survives outside scratch in declared ignored storage:
+
+```bash
+mkdir -p .linkedspec-data/history-reports
+bash tools/run_python_project_data.sh tools/test_document_history_rollover.py \
+  --report .linkedspec-data/history-reports/check-2026-11-18.json
+```
+
+Choose a fresh filename for a new run. Source paths, existing reports, symlinked
+or other-repository parents and reports inside the active run are rejected;
+creation is exclusive. This replaces the older ability to write reports into
+source/checkpoint directories. For needed failure diagnosis, set
+`LINKEDSPEC_FAILED_RUN_POLICY=retain` before the same wrapped command and inspect
+owned runs with `bash tools/project_data_run.sh --list`. Recovery/purge requires
+ownership and liveness review.
+
+Focused before/after proof preserves all41 healthy results. Controlled failures
+fail only the two injected command checks while keeping explicit reports;
+default cleanup and requested retention behave as documented. Thirteen path,
+ownership and overwrite controls pass. The full canonical gate separately
+admits this producer change. Recipes and limits are in
+`docs/checkpoints/REPO-HYGIENE.24/REVIEW.md`; generated reports remain local.

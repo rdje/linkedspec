@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-PNT: renewed safe cleanup. Monitor9cb and Rust45.2.1 complete with focused checks; P1 fixture lifecycle REPO-HYGIENE.24, bounded retention45.2.2 and verified-output audit45.3 precede features.
+PNT: renewed safe cleanup. Monitor9cb/Rust288 are committed. History-fixture producer .24.1 is repaired; verified old-view disposition .24.2 precedes bounded retention45.2.2 and tracked-output audit45.3.
 
 ## Latest Completed Slice
 
-TYPE-REFERENCE-BOOK.1.2.23.4.45.2.1 — old822736 Rust names/42.76GB unique allocated file bytes removed after fresh six PASS. Focused reproduction six PASS/3708 payloads and full metadata exact across cleanup; final2737 unique payloads remain exact during six allocation-only transitions. Actual payload/inode corruptions reject. First aggregate-only refusal remains disclosed; current target1.98GB, no full Rust/native or physical net-space claim.
+REPO-HYGIENE.24.1 — final41 semantic checks match before; successful/default-failure views follow managed cleanup, requested retention survives until isolated public purge, and reports remain. Thirteen path/ownership/overwrite controls pass. Before helper leaves104124416 bytes; old copies remain for separate classification. Exact staged canonical receipt governs landing.
 
 ## Next Action
 
-Activate P1 REPO-HYGIENE.24: put disposable history-rollover fixtures under managed lifetime, verify it, then qualify safe existing-view disposal. Return to bounded monitor retention45.2.2 and verified tracked-output audit45.3 after clean commits. Conditional roots/44.1/44.2/39/41/native30/4.2 remain separate.
+Activate REPO-HYGIENE.24.2: classify old fixture copies using producer/source identity, boundary and liveness checks, then dispose only verified generated inactive data. Preserve unmatched authored inputs and every Git repository. Retention45.2.2/output45.3 and remaining feature work follow clean commits.
 
 ## Recent Completions
 
+- REPO-HYGIENE.24.1 — managed fixture lifetime/report safety;41 matching rows,13 guards and isolated failure-retention proofs.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.2.1 — Rust fresh six/42.76GB old target removed; current3708 payloads/logical metadata verified; allocation-only transition qualified.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.2.0 —52 verified packs/55.47GB logical removed; eight excluded unchanged; regeneration and refusal controls pass.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.0 — portable/global rule and index guard; verified-only tracking/unpublished repair; all local files retained.
@@ -29,7 +30,6 @@ Activate P1 REPO-HYGIENE.24: put disposable history-rollover fixtures under mana
 - TYPE-REFERENCE-BOOK.1.2.23.4.42 — six source epochs/33 IDs/25 pointers/39 queries/48 controls; wider4.2/legacy8 remain open.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.0 — finite path contracts preserved; direct1/helper2/reconciliation3 ordered.
 - TYPE-REFERENCE-BOOK.1.2.23.4.40 — PHASE6 9/8 pointers/ten queries/seven controls/2955 bytes; unsafe nested MEDIUM excluded,41 owns repair/audit.
-- TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.1 — full159/IO322/defs83/formal82/callForms243;12 specimens+phase/source RED/nine controls/current159; finite paths next.
 
 ## History
 

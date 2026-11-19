@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":6581,"lines":81,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-semantic-call-staged-projection.md","sha256":"8c084ae592a535de383337fab4aa10bf206d8d5142b78505baa9e3c060740dcf","type":"member"}
 {"bytes":5401,"lines":70,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-semantic-index-source-foundation.md","sha256":"e7086ed6843bc1f53f1f45275d20017b4db67214aeebf8ad6c0f3e8c526e31e1","type":"member"}
 {"bytes":4069,"lines":51,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-semantic-introspection-admission.md","sha256":"f79dde9e075aa40bc89dbb66d5731435a1842c22a65adaf4c298e43d3913dbe2","type":"member"}
 {"bytes":9043,"lines":102,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-semantic-introspection-authority-map.md","sha256":"bc2f319dd0cf4e2eca78866a553adee25264104e1db6a0550eb2f56e4894ade0","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":2028,"lines":30,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.38","path":"docs/knowledge/task-epoch-legacy-dependency-field-boundary.md","sha256":"0abe18f6e64e48293b0ad3b2bdd8c09b0192ecce85f371f8706eb8a3877249fc","type":"member"}
 {"bytes":1869,"lines":17,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.0","path":"docs/knowledge/task-evidence-capacity-and-type-index-guard.md","sha256":"633b3ca2e641c891a577f04be14880a12679c45d73aba7830ae4e2d9a4fb378d","type":"member"}
 {"bytes":6342,"lines":68,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/task-index-marker-anchor-hazard.md","sha256":"e6e135adc3c9d6d35b0308a7904794ae5b33521e2ed77193dc895779b9df39d8","type":"member"}
-{"bytes":2359,"lines":35,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.16","path":"docs/knowledge/task-narrative-legacy-frontier-boundary.md","sha256":"122ef9f1639b6b1ebd6cf3e4ece2ad4aeddd98cecc9d39d4e6722a9d322383e0","type":"member"}

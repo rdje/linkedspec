@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":2963,"lines":41,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.78.1.1","path":"docs/knowledge/perl-array-transform-result-guards.md","sha256":"3c3fc90df829e36dcc9995376f17ccf151ef957ca3ecd9eb208a5136e9db5f35","type":"member"}
 {"bytes":3511,"lines":49,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.78.1.1","path":"docs/knowledge/perl-array-transform-source-preflight.md","sha256":"8722fe880af713e539e390d0ee1d057f80fa053b023cec47b368069e947b4159","type":"member"}
 {"bytes":3642,"lines":52,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-array-tree-traversal-callback-frame.md","sha256":"ec5c2bd6210e5d41b4dfb65f17707a84c74586cdf243d1c6744cc1143d9f0563","type":"member"}
 {"bytes":2032,"lines":30,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.35","path":"docs/knowledge/perl-ast-closed-task-narrative-headroom.md","sha256":"ac22ebd43019d5680fef6f5c04199b7308240d923e47a6af010c5d7fba0d98fa","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":2611,"lines":38,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-local-match-writer-presence-repair.md","sha256":"c15dff748a16208d979c86cc0f40d7658ec016b9553bdac07f3a7ae86263b5c8","type":"member"}
 {"bytes":4355,"lines":65,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-local-start-named-take-reversed-span-gap.md","sha256":"c6547dc42a9ba8332890afcb62998aa599d37b57e010d3c608ba334fff939b1f","type":"member"}
 {"bytes":3526,"lines":37,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-logical-truthiness-host-scalars.md","sha256":"0f73dce0ccb675a7bd6e8610c8b47a20ff0ebdca5603441640c8e3e8d8644a1c","type":"member"}
-{"bytes":3339,"lines":40,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-lossless-child-composition-readiness.md","sha256":"fdc0563cbda6a7b0ac8969976d9d51cedc8f5b389efd2934a2a1d5883015c978","type":"member"}
