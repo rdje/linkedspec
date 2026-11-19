@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":6058,"lines":82,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.79.1.1","path":"docs/knowledge/perl-array-pipeline-source-preflight.md","sha256":"43270f1e69e9f8c3496962892c2766d4713a40b5cf1730aaab179ee53af2e594","type":"member"}
 {"bytes":13508,"lines":191,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-array-receiver-required-capture.md","sha256":"516bd46d0d8cd978bbea6008b6f7541a4f327c1aeaabc5b1297e80e1d46dba2b","type":"member"}
 {"bytes":2963,"lines":41,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.78.1.1","path":"docs/knowledge/perl-array-transform-result-guards.md","sha256":"3c3fc90df829e36dcc9995376f17ccf151ef957ca3ecd9eb208a5136e9db5f35","type":"member"}
 {"bytes":3511,"lines":49,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.78.1.1","path":"docs/knowledge/perl-array-transform-source-preflight.md","sha256":"8722fe880af713e539e390d0ee1d057f80fa053b023cec47b368069e947b4159","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":2594,"lines":41,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.1.0","path":"docs/knowledge/perl-literal-open-source-roles.md","sha256":"4966780332d941aba65b96495a0475feaf3ac6d30604e251adbd01b074e3aa22","type":"member"}
 {"bytes":4256,"lines":61,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-local-match-writer-absence-gap.md","sha256":"926d99938c8fa4e8170d9a2efe6feec0bfb3ecb97c7b41422f8e43d71a801e53","type":"member"}
 {"bytes":2611,"lines":38,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-local-match-writer-presence-repair.md","sha256":"c15dff748a16208d979c86cc0f40d7658ec016b9553bdac07f3a7ae86263b5c8","type":"member"}
-{"bytes":4355,"lines":65,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-local-start-named-take-reversed-span-gap.md","sha256":"c6547dc42a9ba8332890afcb62998aa599d37b57e010d3c608ba334fff939b1f","type":"member"}

@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":2764,"lines":33,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/context-names-rust-carrier-readiness.md","sha256":"0b46397cd574d81f16764d2bb7eb58c10044d6f9d6488128fa23a09325daf908","type":"member"}
 {"bytes":5227,"lines":28,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/copied-null-contains-composition.md","sha256":"1531e58ffb4d443d011ffb06fde9cad3827d84423560077569da5ae69bfcf500","type":"member"}
 {"bytes":5223,"lines":28,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/copied-null-index-composition.md","sha256":"53a385b003e46017fec974c36d784453f9009cc048584defdcab0c6faa442cb3","type":"member"}
 {"bytes":5331,"lines":40,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/copied-null-presence-composition.md","sha256":"84e8bd4f6019a57f7f463796768ac38bf786858d77d1b80a75a594c7d460fff1","type":"member"}
@@ -12,7 +13,7 @@
 {"bytes":5938,"lines":67,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/cross-backend-scalar-numeric-drift.md","sha256":"2517f3e1ee6fd441a8406467be9fb5ee8044110189f0734a28ee7faff8bf2651","type":"member"}
 {"bytes":2470,"lines":39,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/cross-backend-switch-scalar-comparison-drift.md","sha256":"6027353d70f8e3775b741cc3ceaa901a6a824866254b469da814cb8e61abb055","type":"member"}
 {"bytes":4211,"lines":38,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/current-call-name-inventory-does-not-prove-runtime-semantics.md","sha256":"498824476e6e67bf0446f0ec2efc63f020c0eefbf753137bb81ff653a7757828","type":"member"}
-{"bytes":2191,"lines":38,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.0","path":"docs/knowledge/current-monitor-byte-custody.md","sha256":"69bf420dd7bce2d6281ed4bab80776a8a3792cc8c1261931be910e0aea2c4bea","type":"member"}
+{"bytes":2669,"lines":46,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.45.2.2","path":"docs/knowledge/current-monitor-byte-custody.md","sha256":"4c0d251db1cbeb583ce38e114956ca4c450c368ab5fc6c22c6eb86ba2702fd6b","type":"member"}
 {"bytes":13120,"lines":202,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/current-supporting-grammar-dependencies.md","sha256":"68e6722ff6b12554ca482ef2ac014591e33778e24d1d7ec4d1e98aeebc284468","type":"member"}
 {"bytes":2249,"lines":34,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/current-task-id-uniqueness.md","sha256":"d2cda9342bfc14877ad40dd319ce1c1e991d7f746fccbdc31045b6f860b60d08","type":"member"}
 {"bytes":3826,"lines":60,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/cursor-boundary-lookahead-helper.md","sha256":"4488cedc2f8c5ee12835a0945d507c431e78bdaa31496bc5c54957b67759878b","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":3445,"lines":50,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-null-return-and-pure-observation-gaps.md","sha256":"355dd49945bc4e4c2ead768717fb9311ef1cfa72bf34f9376dc98dd51ca29ed3","type":"member"}
 {"bytes":1963,"lines":25,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-nullable-match-state-preserves-absence.md","sha256":"95138ebeeb2b97e8ea01172dc52df4f7247dc6b7ccdb0e408965144d367e22d6","type":"member"}
 {"bytes":2665,"lines":16,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-numeric-comparison-source-guards.md","sha256":"2d9605f11057a2fce8c322063dfb77c1511f79b2eba9e96f3c4f9cd6e284bd40","type":"member"}
-{"bytes":3777,"lines":55,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-offline-generated-callers-require-dependency-free-package.md","sha256":"a7ee540f49939326050ad8f14eef4f2429c2a0ffcbfef97be4ef7ed633aae468","type":"member"}

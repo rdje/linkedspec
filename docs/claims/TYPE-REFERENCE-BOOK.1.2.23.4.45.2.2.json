@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.45.2.2",
+  "claims": [
+    {
+      "name": "bounded-default-and-explicit-capture",
+      "statement": "At activation1c8/22 ahead, the old producer writes146696756 bytes/SHA354a8007b4cf26454d5cc50cc7a47cdfe8df6e7a8dc440874a4472a9d9f53b64. Final default streams identical bytes, adds no raw capture, retains3 latest files and drains its managed run; explicit capture works when requested.",
+      "scope": "Actual baseline and source-identified final public default, earlier explicit capture, and recurring three-measurement private namespaces; no future byte-identity promise.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/monitor-retention45-2026-11-19/baseline.py; bash tools/run_python_project_data.sh docs/checkpoints/monitor-retention45-2026-11-19/capture.py --case default-qualified; bash tools/run_python_project_data.sh tools/test_outgoing_monitor.py",
+        "granularity": "Actual baseline and source-identified final public default, earlier explicit capture, and recurring three-measurement private namespaces; no future byte-identity promise.",
+        "result": "Native0/PASS; default raw=false; latest3; run absent. Recurring two default/one retained measurements, six negative controls, native chunk1/7/32 and abrupt71 PASS."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "A default measurement must retain its full raw pack, or atomic publication leaves persistent temporary debris after abrupt death.",
+        "oracle": "Exact old native stream versus final current public measurement; real child exit71 before rename and existing complete receipt.",
+        "red_control": "First publisher actual71 leaves one UUID temporary. Repaired actual71 leaves zero persistent temporaries and preserves the old receipt. Twenty-eight case refusals include corruption and path/ownership/source-binding changes."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored producers, controls, recipes and Git source preimages remain tracked. Generated packs, channels, reports and captured inputs are ignored and may be disposed after verified use. Exact historical inode/native/toolchain/OS/first-use/per-read/outer replay is unavailable; no physical/APFS or wire-size promise follows."
+      }
+    },
+    {
+      "name": "completed-native-consumer-and-local-disposition",
+      "statement": "Completed native index-pack and verify-pack exit0/empty stderr;7440 packed=7440 logical,extras0. After consumers finish, only two case packs and one index are removed:293602904 logical/293609472 allocated file bytes.",
+      "scope": "Exact selected case streams and current index; original post-stat preimage unavailable after checker TypeError and not credited. Other captures/metadata remain.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/monitor-retention45-2026-11-19/validate_retained.py; bash tools/run_python_project_data.sh docs/checkpoints/monitor-retention45-2026-11-19/validate_retained.py --recover; bash tools/run_python_project_data.sh docs/checkpoints/monitor-retention45-2026-11-19/retire_case_raw.py",
+        "granularity": "Exact selected case streams and current index; original post-stat preimage unavailable after checker TypeError and not credited. Other captures/metadata remain.",
+        "result": "Both native commands complete0 before the new post-reader TypeError. Read-only recovery reuses completed channels, verifies current report-exact raw/index bytes and object identities. Actual host-lsof/held-root/hash guarded three-file disposal PASS."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "A completed native consumer requires indefinite raw retention, or an open inode/changed payload may be deleted based on its filename.",
+        "oracle": "Actual native index/verify channels, independently checked logical IDs/raw hashes and host lsof plus private open-inode specimen.",
+        "red_control": "Held-inode deletion control refuses; final public default succeeds after both raw case captures and the index are absent."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored producers, controls, recipes and Git source preimages remain tracked. Generated packs, channels, reports and captured inputs are ignored and may be disposed after verified use. Exact historical inode/native/toolchain/OS/first-use/per-read/outer replay is unavailable; no physical/APFS or wire-size promise follows."
+      }
+    },
+    {
+      "name": "historical-source-stage-preservation",
+      "statement": "The original monitor reviewer rejects evolved source; exact Git-preimage binding preserves its original138 seal identities and historical counts. Fourteen new CI source-stage refusals pass separately from unchanged714 governance denials.",
+      "scope": "Two explicitly evolved historical monitor source paths and one exact canonical CI registration stage. No old runtime result refresh or fresh objective admission.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/monitor-retention45-2026-11-19/original_review.py; bash tools/run_python_project_data.sh docs/checkpoints/publication-size-monitor-2026-11-12/review.py; bash tools/run_python_project_data.sh tools/test_historical_objective_images.py; bash tools/run_python_project_data.sh docs/checkpoints/SPEC-LANGUAGE-SELF-CONTAINMENT.1.3.3.0.4.2.1-proof.py",
+        "granularity": "Two explicitly evolved historical monitor source paths and one exact canonical CI registration stage. No old runtime result refresh or fresh objective admission.",
+        "result": "Old reviewer native1/sealed artifact bytes; current historical reader0. Unit source stages and actual historical objective proof0;14 separate monitor stage controls,714 prior governance denials preserved."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "Changing current source permits re-blessing old measurements or accepting unrelated CI drift.",
+        "oracle": "Exact Git1c8 source modes/paths/blob/hash identities; composed source-backed CI inverse runs prior falsifiers at their original images.",
+        "red_control": "Observed original-reader rejection and fourteen effective source/admission/support denials; no captured source bodies or generated snapshots are added."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored producers, controls, recipes and Git source preimages remain tracked. Generated packs, channels, reports and captured inputs are ignored and may be disposed after verified use. Exact historical inode/native/toolchain/OS/first-use/per-read/outer replay is unavailable; no physical/APFS or wire-size promise follows."
+      }
+    }
+  ]
+}

@@ -51,6 +51,16 @@ evidence_update_2026_11_06: "TYPE-REFERENCE-BOOK.1.2.23.4.13 retains the dated e
 evidence_update_2026_11_07: "TYPE-REFERENCE-BOOK.1.2.23.4.15 retains the dated eight-scope review with all1157 path/suffix/byte rows independently matched, configured Cargo target covered and five altered-evidence controls. Separate readonly replay returns0/empty stderr; no files removed. Actual direct producers/index and full channels survive under docs/checkpoints/artifact-review-2026-11-07/. Metadata grants no disposal/liveness/reclamation authority; independent Dart77.3 resumes after clean maintenance landing."
 ---
 
+# Current generated-artifact policy
+
+GENERATED_ARTIFACT_POLICY.md (director November18, ADR0140) supersedes historical
+chunked/tracked checkpoint retention below. Compression, chunking and prior tracking
+do not exempt generated output. Keep authored sources/inputs/recipes and concise
+outcomes; generated payloads remain ignored local data. Verify every disposal or
+untracking candidate and preserve unique source data. Default outgoing monitor
+retention is bounded; see [[bounded-outgoing-monitor-retention]]. Old dated custody
+observations below are historical facts, not permission to commit generated output.
+
 # Shared publication inputs and historical provenance
 
 Before changing a shared book chapter, enumerate intersections across every live claim; the immediate predecessor is insufficient. ADR0133 changed the documentation-workflow chapter before noticing REPO-HYGIENE.15 also bound it. All19 original hashes and claim fields were subsequently verified against clean d8418423e and preserved with only mode/revision changes. The late timing is disclosed; original dated observations are unchanged.

@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-19 — bound outgoing monitor retention
+
+TYPE-REFERENCE-BOOK.1.2.23.4.45.2.2: Stream the actual Git pack without default raw retention; keep one bounded atomic latest receipt and leased diagnostics. Explicit --retain-pack preserves required consumer bytes locally. Final public146696756-byte/hash match at22 ahead, latest3/run absent; recurring three native measurements/six controls/exit71 and28 private refusals PASS. Real crash debris is fixed with managed publication temporaries. Completed native7440 checks are recovered after a disclosed post-reader TypeError; only consumed case packs/index293602904 logical bytes removed. Exact Git source preimages preserve historical monitor counts;14 separate CI stage denials retain prior714 governance controls. Authored metadata only, no generated payloads. Exact staged canonical CI governs landing. Recipes/limits: docs/checkpoints/monitor-retention45-2026-11-19/REVIEW.md.
+
 ## 2026-11-19 — remove verified history-fixture source copies
 
 REPO-HYGIENE.24.2: Removed716184 distinct single-link copies of88 canonical Git history inputs after full byte/identity and host-liveness checks. Exact final226789 entries preserve102884 regular payloads/logical identities,120965 directories and2940 symlinks. Twelve controls/ten refusals and public post-disposal41 checks PASS; managed run absent/legacy588 unchanged. Legacy gdu61.20 ->2.33GB; root269986222080 ->211270926336 bytes, with local output overhead and physical-space limits explicit. First private liveness scope/count labels and active-root guard are qualified before disposal; original local observations remain. No generated payload/archive is tracked. Unmatched classification24.4 and checker24.3 remain scheduled; P1 bounded retention45.2.2/output45.3 follow. Recipes: docs/checkpoints/REPO-HYGIENE.24.2/REVIEW.md.

@@ -1345,6 +1345,10 @@ if [[ "${GUARD_PCT}" -ge "${DANGER_PCT}" ]]; then
 fi
 log "RAM ${GUARD_PCT}% used — within threshold (${DANGER_PCT}%)"
 
+log "checking bounded outgoing-monitor retention and native pack framing"
+require_tracked_file tools/test_outgoing_monitor.py
+bash "$REPO_ROOT/tools/run_python_project_data.sh" tools/test_outgoing_monitor.py
+
 log "running phase0 regression suite"
 prove -v -Iperl t/phase0_regression.t
 

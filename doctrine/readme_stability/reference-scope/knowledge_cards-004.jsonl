@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":2981,"lines":43,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-global-cli-61-audit.md","sha256":"f7be5e9d4877a49f534b2c6e035697bd8989ff89236351f859730101a5e98583","type":"member"}
 {"bytes":5097,"lines":72,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-global-cursor-option-removal.md","sha256":"e3979981ce2c9b74eda2730c205a726ab46f716543c2b3b01023bf592e54ab5f","type":"member"}
 {"bytes":5862,"lines":87,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-governed-capture-mark-parity.md","sha256":"aebee7aa9897d1fdac112645be8e34effa6bb8e3e796a32c7eb13e5d2806b694","type":"member"}
 {"bytes":4583,"lines":61,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.77.4","path":"docs/knowledge/julia-hash-value-result-guards.md","sha256":"56ffde868aa2d875f1fd65b3a9b65e18ad067f8c8f13dde9a884d0fd8d8b7fa5","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":8884,"lines":141,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-startup-reading-coverage.md","sha256":"980f74c9b93a890f129298a1d4098433d45ff7983ad85a98d33c2d58b5fc562b","type":"member"}
 {"bytes":2732,"lines":34,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-statement-regex-mutation.md","sha256":"94ddcd6a2b5015b06616b628384a7cdc18c44561a40cb15584bbca3a33c7f9e5","type":"member"}
 {"bytes":3393,"lines":18,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-string-predicate-source-guards.md","sha256":"49f22439ef78afbfcfd5eae1e7d2f226e24789a3f6ae94358f3cfd82aeca6274","type":"member"}
-{"bytes":4201,"lines":74,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-trace-controls-sinks.md","sha256":"43f85155cc3fbff7f8e9fcd8113acf5ee92f762dd321d53f9114db510b66f5a4","type":"member"}

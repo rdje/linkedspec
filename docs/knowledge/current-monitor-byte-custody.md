@@ -20,7 +20,7 @@ Both readonly modes pass, including actual original-byte comparison and187
 logical native stdout objects recovered from activation-reachable Git bodies.
 Eight semantic corruptions reject; reversed valid ranges are RED against the
 original. Actual work-unavailability recovery restores its sidecars and alias.
-All original raw packs remain. The code/data scope uses the accepted v1 format,
+All original raw packs remained at that historical checkpoint. The code/data scope uses the accepted v1 format,
 qualified codec/inverse and one bounded worker; no shared producer is promoted.
 
 Canonical prospective-retention admission45.1.1.1.1 precedes any new workflow or
@@ -36,3 +36,11 @@ Generated payloads/archives are now ignored local data; their historical replay
 is not promised by a fresh checkout. Authored recipes and concise observations
 remain. The extra current-case payload commit was canceled. Further cleanup
 must verify outputs before untracking; task45.3 owns remaining candidates.
+
+## November19 bounded replacement
+
+The prospective archive plan above is superseded by policy0140 and retention45.2.2.
+Current default measurements stream raw bytes, retain one latest receipt and drain
+full diagnostics with the managed run. Explicit --retain-pack is reserved for an
+active local consumer. See [[bounded-outgoing-monitor-retention]]. Historical
+counts/source identities remain dated; current retention is not archival admission.

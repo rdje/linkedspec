@@ -50,6 +50,7 @@
 {"bytes":16990,"lines":212,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/bounded-change-notes-history-contract.md","sha256":"3a035497bc834d92664eecf081d81ffac15848b54ea55de976f79d4ce14bde51","type":"member"}
 {"bytes":3592,"lines":49,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/bounded-composed-objective-selection.md","sha256":"bedd9dbee2e2bef42947913370f6d8e31ba7247fd9ee31d5166156fe3b16afa0","type":"member"}
 {"bytes":9843,"lines":87,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/bounded-live-document-store-contract.md","sha256":"7f610eed1ade6d2fa8bd243da592ca7b7dbf4f1eba5d32eb8579a8ebb51f983c","type":"member"}
+{"bytes":1858,"lines":31,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.45.2.2","path":"docs/knowledge/bounded-outgoing-monitor-retention.md","sha256":"e9d3957e2e6009c7a72b1e1d162a674272aab515073ac9a51bbd244a83da69b8","type":"member"}
 {"bytes":3983,"lines":47,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/callable-codeblock-five-backend-admission.md","sha256":"8e79ca956cb98b1923d2cc37d4ed866a8e9966fd92742adc8193e8b765989bc5","type":"member"}
 {"bytes":4253,"lines":47,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/callable-codeblock-four-backend-public-closeout.md","sha256":"a7a0c8693a7a2ca0218f185b8d7f0001bc45d6d6b97165f7a0b26303d1a4fd38","type":"member"}
 {"bytes":5093,"lines":51,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/callable-codeblock-four-backend-recurring-gate.md","sha256":"d0bf23809f936c7cd4cc283ba5c7a3af070908d9eca6cb254ef3cc698e370ee8","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":3619,"lines":42,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/context-names-perl-readiness.md","sha256":"7af2c240125e369ef102da96db957cd3c525219ea5c07ad1f6be0b75b2a43616","type":"member"}
 {"bytes":3080,"lines":35,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/context-names-public-native-readiness.md","sha256":"ac4b059b69e9d0219122bd01bff864287361a3e0fd8cefb1b59597476c5cf3c5","type":"member"}
 {"bytes":3037,"lines":34,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/context-names-readiness-reconciliation.md","sha256":"0ad50f09b7347412e1a4ed860e15c81ff63f61a88a796e68e4d36f76383ee775","type":"member"}
-{"bytes":2764,"lines":33,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/context-names-rust-carrier-readiness.md","sha256":"0b46397cd574d81f16764d2bb7eb58c10044d6f9d6488128fa23a09325daf908","type":"member"}

@@ -29,8 +29,8 @@ that as207GiB of unique physical recovery. Rust45.2.1 subsequently qualified fre
 and disposition; that earlier dry-run deleted nothing.
 
 The canonical recipe/review records commands and limits. Plans/journals/logs stay
-ignored on this volume. P1 REPO-HYGIENE.24 owns the known history-rollover fixture
-leak after physical cleanup,45.2.2 bounds future monitor retention, and45.3 audits
+ignored on this volume. P1 REPO-HYGIENE.24.1/.24.2 repair the history-rollover fixture lifetime and remove
+verified copies;45.2.2 bounds future monitor retention, and45.3 audits
 remaining tracked output families without removing authored inputs.
 
 ## Rust disposition and allocation observer

@@ -23,7 +23,7 @@ answers:
   - "why can nested successor verification report an intermediate image"
   - "which exact RAM CI inverse preserves earlier objective controls"
   - "how does generated-artifact policy preserve the historical CI source stages"
-date: 2026-11-18
+date: 2026-11-19
 status: bounded evidence reconciliation; exact canonical acceptance governs parent closure
 tags: [language-readiness, recursion, context, lossless, authoring, evidence]
 evidence: "Historical probes retain evidence, authoring costs and open defects; no completeness claim follows."
@@ -210,3 +210,12 @@ new policy-source/admission/support controls have a separate result field.
 Unit controls run with `bash tools/run_python_project_data.sh tools/test_historical_objective_images.py`.
 The isolated historical-recovery command above must pass before canonical CI;
 no fresh runtime objective or native provenance admission follows.
+
+## November19 bounded monitor CI stage
+
+Authoritative doctrine/monitor_retention_ci.json admits the exact recurring
+monitor regression call. Its source-backed stage restores Git1c8 preimages before
+the existing generated-artifact and RAM inverses. Fourteen new source/table/support
+refusals pass separately from the unchanged714 governance denials. Unit source
+controls and the actual historical objective proof pass. No generated snapshot or
+captured source body is added; old runtime/objective results are not refreshed.

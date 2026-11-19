@@ -3929,9 +3929,16 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Outcome: Original822736 file names/115915 unique inodes/42762395648 allocated file bytes removed through public Cargo;967 outside-link inodes classified before deletion, no source/package/submodule cleanup. Fresh six PASS, then one focused reproduction fresh six PASS plus all3708 payloads/full metadata exact across cleanup of its prior2GB replacement. Final byte reader verifies2737 unique payloads/3708 names; six later entries differ only in st_blocks while payloads and every logical stat field stay exact. The rigid allocation-as-identity assumption is invalid; per-path byte/logical-stat proof repairs the observer. Actual payload/inode input corruptions reject; corrected field-key counter passes. Original refused source/state and failed hypotheses remain historical, not relabeled PASS; its missing per-path preimage/native cause remains disclosed under4.2. Current target allocated1980317696 bytes. Root du dated265335283712 versus305641373696 after monitor cleanup; no physical/APFS net-space/native admission. Next P1 REPO-HYGIENE.24 before retention45.2.2/audit45.3.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.2.2`
-  Status: `pending`
-  Priority: P1; after physical cleanup and REPO-HYGIENE.24.
-  Goal: Bound new monitor diagnostic retention so repeated measurements do not accumulate another raw-pack cohort.
-  Acceptance: Preserve the current measurement and necessary active consumers, clean only verified inactive generated outputs, retain concise outcomes/recipes, and use ignored same-volume storage. Supersede obsolete tracked-payload retention assumptions without changing native-pack admission30 or provenance4.2.
-  Planned tier: `canonical`; shared producer/storage lifecycle movement.
-  Claim verification: none: Pending scope only; declare actual producer/liveness/control measurements before implementation.
+  Status: `done`
+  Priority: P1 after45.2.0/.1 and REPO-HYGIENE.24.1/.2; P2 .24.3/.4 follow45.3.
+  Activation: Clean1c8a64295f27dd8a04abb434159bb40c2b0afe41.
+  Goal: Bound routine monitor retention without losing necessary active consumers.
+  Scope: Monitor producer/source bindings, recurring CI regression and authored review metadata; ignored outputs and synchronized docs. Other repos/published history untouched.
+  Acceptance: Streaming default/latest receipt, optional needed capture, safe roots, exact historical sources and verified-only disposal. Risks, repaired defects, observations/commands/limits: docs/checkpoints/monitor-retention45-2026-11-19/REVIEW.md.
+  Verification tier: `canonical`
+  Focused checks: Public baseline/final,28 refusals, recurring three measurements/six controls/exit71, native index/verify, historical reader RED/GREEN/14 CI controls and document gates; results in REVIEW.md/claim.
+  Canonical trigger: Shared producer/storage/CI movement; exact staged canonical CI and normal hooks required before landing.
+  Claim verification: `docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.45.2.2.json`
+  Outcome: Final default matches146696756 bytes/22 ahead, latest3/run absent. Explicit/raw and focused controls PASS; only consumed two packs/index293602904 logical bytes removed. Historical714 denials unchanged. Original post-stat/native30/outer4.2/physical gaps remain explicit in review.
+  Landing repair: First canonical pressure12585863/12582912; owned group143. Route new duplicated narrative to REVIEW.md; preserve operative fields, caps and accepted bytes. Fresh staged gate required.
+  Next: Verified tracked-output audit45.3, then P2 hygiene24.3/.4 before features.

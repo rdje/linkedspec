@@ -2,6 +2,7 @@
 import copy
 import gzip
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import re
@@ -13,6 +14,10 @@ BASE = Path(__file__).resolve().parent
 ROOT = BASE.parents[2]
 REL = BASE.relative_to(ROOT).as_posix()
 ACTIVATION = '102ec3446407543c5ef64f3222bd0fffb5eb3064'
+binding_path = ROOT / 'docs/checkpoints/monitor-retention45-2026-11-19/historical_sources.py'
+binding_spec = importlib.util.spec_from_file_location('historical_monitor_sources', binding_path)
+binding = importlib.util.module_from_spec(binding_spec)
+binding_spec.loader.exec_module(binding)
 
 
 def recover(path, identities):
@@ -56,7 +61,8 @@ def check(report, facts, validation, original_verify_exit):
 for name, row in json.loads((BASE / 'sealed-identities.json').read_bytes()).items():
     path = Path(name)
     assert not path.is_absolute() and '..' not in path.parts
-    body = (ROOT / path).read_bytes()
+    body = (binding.preimage(ROOT, name, row) if name in binding.EVOLVED
+            else (ROOT / path).read_bytes())
     assert len(body) == row['bytes'] and hashlib.sha256(body).hexdigest() == row['sha256'], 'sealed artifact bytes'
 launches = {}
 for tag, code in (('measure', 0), ('validate', 1), ('validate-qualified', 0), ('publication-query', 0), ('review-publication-query', 0)):

@@ -884,8 +884,11 @@ bash tools/project_data_run.sh env PYTHONPATH= python3 -P docs/checkpoints/publi
 ```
 
 The command prints the actual committed HEAD/cached origin refs, non-thin pack
-estimate, byte margin and preparation state. It keeps raw diagnostics on the
-repository volume outside Git, with one pack worker and a `64m` window-memory limit. All
+estimate, byte margin and preparation state. By default it streams the pack without
+saving raw bytes. Diagnostics live in managed scratch and disappear after drain;
+only one bounded receipt persists at `.linkedspec-data/push-monitor-v2/latest.json`,
+alongside its schema marker and publication lock. It uses one pack worker and a
+`64m` window-memory limit. All
 uncommitted changes are excluded. Start canonical discovery/publication preparation
 around 1,400,000,000 bytes or earlier if the next slice or CI receipts need more
 margin; this 100 MB reserve is advisory. Publish around 1.5 GB even before the batch
@@ -1353,10 +1356,9 @@ docs/checkpoints/monitor-cohort-seed45-2026-11-18/REVIEW.md.
 The seed's first commit hook also detects aggregate task-record pressure. Only
 new uncommitted prose is routed to an exact checkpoint source, with full byte
 reconstruction and corruption controls; accepted predecessors and limits remain
-unchanged. Further capacity precedes task-tree expansion. New-monitor retention
-and reuse also precedes a long cohort cleanup sequence: the current monitor
-creates another raw pack for each run, so those outputs need their own verified
-custody and admission path. Raw outputs remain until that path is admitted.
+unchanged. This historical plan preceded the November18 generated-artifact
+policy. Bulk proof archives and tracked recovery payloads are superseded; the
+verified diagnostic retirement below and bounded default retention now apply.
 
 ### Verified diagnostic retirement
 
@@ -1386,9 +1388,46 @@ Allocated metadata totals do not establish physical/APFS net-space recovery.
 Cargo clean --dry-run also counts hardlinked filenames repeatedly: a207.2GiB
 summary corresponded to42.76GB of allocated unique Rust target data, confirmed
 by independent du modes. Do not present the former as unique space reclaimable.
-Rust fresh-build/disposition and the known document-history fixture leak are
-separate next cleanup tasks. Bounded prospective monitor retention prevents a
-new diagnostic cohort; the current measurement command still creates a new pack.
+Rust fresh-build/disposition and the document-history fixture lifetime repair
+subsequently passed their focused checks. Verified old fixture copies were
+removed while unmatched inputs remain protected for separate classification.
+
+### Bounded current monitor retention
+
+Repeated default measurements replace one latest metadata receipt; they do not
+accumulate raw packs. For example:
+
+```bash
+bash tools/run_python_project_data.sh docs/checkpoints/publication-size-monitor-2026-11-12/measure.py
+# Only when a native validator or another active local consumer needs raw bytes:
+bash tools/run_python_project_data.sh docs/checkpoints/publication-size-monitor-2026-11-12/measure.py --retain-pack
+```
+
+The explicit option keeps a timestamped pack and diagnostics in ignored
+`.linkedspec-data/push-monitor/`. Check the printed `raw_pack_path` and
+`result_path`; do not assume that an ordinary latest receipt names an available
+raw pack. Retire verified inactive captures when their consumers finish. The
+producer never sweeps existing captures and never writes generated data to Git.
+
+Output roots require owned same-volume directories without symbolic links or
+nested repositories. Receipt publication validates the old metadata and uses
+an atomic replacement from managed scratch. A forced pre-rename exit71 preserves
+the old complete receipt without persistent temporary debris. The recurring
+`tools/test_outgoing_monitor.py` exercises two real defaults, explicit retention,
+corruption/path refusals, native empty framing and that abrupt exit, all inside
+leased test namespaces. Canonical CI includes it after RAM admission.
+
+At the dated1c8 checkpoint/22 commits ahead, the old and final streaming producers
+agree on146696756 bytes and full SHA256. Final default leaves exactly three
+latest-store files and no managed run. Native index/verify both complete0 with
+7440 objects; a later observer TypeError is repaired by read-only recovery with
+its original post-stat gap disclosed. Only the two consumed case packs and
+index are then removed (293602904 logical bytes), preserving other captures.
+Exact historical monitor source bindings use retained Git preimages, and the
+new CI registration has a separate authored source-stage table. These preserve
+old observations; they do not establish full native30, physical, wire-size or
+outer4.2 admission. Recipes, failures and limits are in
+`docs/checkpoints/monitor-retention45-2026-11-19/REVIEW.md`.
 
 ### Preserve operative task fields when extracting narrative
 

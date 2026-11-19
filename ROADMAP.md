@@ -1,3 +1,5 @@
+November19 cleanup frontier: Bounded outgoing-monitor retention45.2.2 uses metadata-only defaults and explicit needed raw capture; focused checks pass and exact staged canonical admission governs landing. Verified-only tracked-output audit45.3 is next, then P2 fixture checker24.3/unmatched24.4 before features. Generated payloads never belong in Git; preserve authored and unique inputs.
+
 November17 current PNT frontier: Published checkpoint3e04f083/outcome14faadc4 retained. Capacity38 is focused-verified through the existing MDBOOK narrative epoch; original nonadjacent source work resumes. Legacy dependency guard39 is scheduled before affected epochs; discovery/registration/native admission stays open.
 
 October5 BasicRules family closeout: SPEC-LANGUAGE-SELF-CONTAINMENT.1.3.3.0.7.2.2.0.1.1.2.1 accepts3921-input immutable20-contract recurrence with exact original source/argument/occurrence identities,144 unchanged groups and28 proof/render controls. Exact staged canonical CI receipt gates parent closeout; remaining pipeline provenance .1.2 follows.

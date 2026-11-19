@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":7170,"lines":120,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/finite-engineering-notes-member-0131.md","sha256":"e7244b1e151ac857044deafa3881d540f7a8ad3f845891cc53dc10110770e987","type":"member"}
 {"bytes":3378,"lines":37,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/finite-language-readiness-gap-selection.md","sha256":"fc7b99ef2b15cc0c8ec82533d2cb04fc29bf2ab8b044b78d81c2bddc5ce4571c","type":"member"}
 {"bytes":3128,"lines":41,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/free-default-result-source-guards.md","sha256":"37a221e72901a8a7503e4b37d81197b2a8346117b38db0689029b7b776e0f66a","type":"member"}
 {"bytes":4923,"lines":45,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/free-numeric-result-source-guards.md","sha256":"8e149c7bffc4b205df40565ead6203c30bb6fc7760677b0ec99ba25455983118","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":7599,"lines":79,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-generated-source-scaffold.md","sha256":"c7932210cbb5c872b8b2665bdff2f98288d15c8856c1d1c16cf82d2950e893c8","type":"member"}
 {"bytes":7821,"lines":89,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-generated-source-v2-rule-local-cursor.md","sha256":"c1182d0f30fa27d15975c194d344b671af0617e0325b0d1fd47511956712e76f","type":"member"}
 {"bytes":6138,"lines":89,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-generic-final-codeblock-gap.md","sha256":"045c997487abd334913d0fe4d951753363202de93b35fb1251e143e1e4b900aa","type":"member"}
-{"bytes":2981,"lines":43,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-global-cli-61-audit.md","sha256":"f7be5e9d4877a49f534b2c6e035697bd8989ff89236351f859730101a5e98583","type":"member"}

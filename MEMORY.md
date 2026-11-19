@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `07b219cbf0eb16262d5aa688e8bbdbf7c7bd9e2c` — clean canonical fixture repair; derive current HEAD from Git.
-- latest_completed_leaf: `REPO-HYGIENE.24.2` — remove verified history-fixture source copies.
-- active_work_unit: `REPO-HYGIENE.24.2` (completed); task_owner: docs/tasks/REPO-HYGIENE.md.
+- activation_commit: `1c8a64295f27dd8a04abb434159bb40c2b0afe41` — clean verified-copy cleanup; derive current HEAD from Git.
+- latest_completed_leaf: `TYPE-REFERENCE-BOOK.1.2.23.4.45.2.2` — bound outgoing monitor retention.
+- active_work_unit: `TYPE-REFERENCE-BOOK.1.2.23.4.45.2.2` (completed); task_owner: docs/tasks/TYPE-REFERENCE-BOOK.overview.md.
 - run_state: PNT; continue after each clean commit unless the director pauses.
-- next_action: Activate TYPE-REFERENCE-BOOK.1.2.23.4.45.2.2 to bound new monitor retention, then verified tracked-output audit45.3; P2 REPO-HYGIENE.24.3/.24.4 follow before feature work. Its P1 fixture prerequisites .24.1/.24.2 are complete.
-- in_flight_uncommitted: none.
-- evidence: Removed716184 distinct single-link canonical Git copies/58872102912 allocated file bytes. Exact retained102884 regular payloads/logical stat,120965 directories/2940 symlinks; twelve controls/ten refusals PASS. Public regeneration41 PASS, managed run absent and588 legacy runs unchanged. Normal hooks govern this focused slice; producer07b is canonical with1035 phase0/32260 factory/66x2 CLI PASS.
-- qualification: Unmatched copies remain protected for24.4; checker historical-scope repair24.3 stays owned. No full native/outer4.2, exact inode replay or physical/APFS net-space admission. Authored recipes/concise outcomes tracked; generated plans/journals/reports ignored.
-- footprint: Dated gdu root269986222080 ->211270926336 bytes; legacy61203636224 ->2331533312. Current separate .linkedspec-data148667740160/rust6096519168 bytes. File accounting only; runtime builds and local-output overhead remain explicit. Latest cleanup2026-11-19.
-- publication: Committed4c6 versus cached3e04 estimated146735949 bytes/18 ahead, versus original1100581449; later commits excluded. Published base unchanged; no force push authorized. Global artifact rule installed for new sessions; unclassified Git candidates remain45.3.
-- continuity: Monitor9cb/Rust288/fixture07b committed. Conditional roots2/44.1/44.2/39/41/native30/4.2 remain open. Shared24GB/one own intensive job; all disposed files are verified generated copies, other repositories untouched.
+- next_action: Activate TYPE-REFERENCE-BOOK.1.2.23.4.45.3: verify remaining tracked outputs individually, preserve authored/unique source inputs and repair consumers before untracking. Inspect unpublished blobs before publication; published history remains untouched. Then P2 REPO-HYGIENE.24.3/.24.4 before features.
+- in_flight_uncommitted: none; intended clean post-landing state, with exact staged canonical CI and normal hooks required for this leaf.
+- evidence: Default final146696756 bytes/22 ahead matches old stream hash, raw=false/latest3/run absent. Recurring three real measurements/six controls/exit71 and28 private refusals PASS. Crash temp cohort fixed. Native7440 index/verify0 reused after disclosed post-reader TypeError; original post-stat preimage not credited. Two consumed packs/index293602904 logical bytes safely removed. Historical monitor Git preimages and14 new CI stage denials preserve prior714 governance controls.
+- qualification: Exact staged canonical gate governs infrastructure landing. No full native30/outer4.2, physical/APFS or future byte/wire-size admission. Generated reports/plans/payloads ignored; authored recipes and concise records tracked. Unmatched fixtures remain protected for24.4; historical checkbox checker24.3 remains owned.
+- footprint: Last whole-root gdu211270926336 bytes after prior fixture cleanup, versus361113448448 before monitor/Rust/fixture disposal; dated file accounting only. Later case293602904 logical bytes removed; no fresh whole-root/physical claim. Latest cleanup2026-11-19.
+- publication: Committed4c6 versus cached3e04 estimated146735949 bytes/18 ahead, versus original1100581449. Current1c8 baseline146696756/22 ahead; this uncommitted leaf excluded. Published base unchanged; no force push authorized. Global artifact rule installed for new sessions; verified-only remaining Git repair45.3.
+- continuity: Monitor9cb/Rust288/fixture07b/old-copy1c8 committed. Conditional roots2/44.1/44.2/39/41/native30/4.2 remain open. Shared24GB/one own intensive job; other repositories untouched. Current commit identity is Git, never an embedded self hash.

@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":9272,"lines":145,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-scalar-helper-null-and-empty-drift.md","sha256":"ef01c668f4dbca2ade9ec7b4ee388083801c3cb58a40c5c9678e6c974b11fb05","type":"member"}
 {"bytes":3230,"lines":51,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-scalaref-legacy-path-parity.md","sha256":"a11180b1c03bf3f69de2a6ec85a8f1492e0da04b9db0aaabe488c179e5fd573d","type":"member"}
 {"bytes":6581,"lines":81,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-semantic-call-staged-projection.md","sha256":"8c084ae592a535de383337fab4aa10bf206d8d5142b78505baa9e3c060740dcf","type":"member"}
 {"bytes":5401,"lines":70,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-semantic-index-source-foundation.md","sha256":"e7086ed6843bc1f53f1f45275d20017b4db67214aeebf8ad6c0f3e8c526e31e1","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":6203,"lines":87,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.3","path":"docs/knowledge/task-acceptance-evidence-gate-boundary.md","sha256":"ca8601711769ac7fc7dd6ec9e339c13d8971bc7aa22ffc698442a9a05d0b98cc","type":"member"}
 {"bytes":1316,"lines":15,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.40","path":"docs/knowledge/task-epoch-indented-node-boundary.md","sha256":"6fa221522b56c05b41e37a35657a693d8f4d5371c58c40e447130b595722a883","type":"member"}
 {"bytes":2028,"lines":30,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.38","path":"docs/knowledge/task-epoch-legacy-dependency-field-boundary.md","sha256":"0abe18f6e64e48293b0ad3b2bdd8c09b0192ecce85f371f8706eb8a3877249fc","type":"member"}
-{"bytes":1869,"lines":17,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.0","path":"docs/knowledge/task-evidence-capacity-and-type-index-guard.md","sha256":"633b3ca2e641c891a577f04be14880a12679c45d73aba7830ae4e2d9a4fb378d","type":"member"}

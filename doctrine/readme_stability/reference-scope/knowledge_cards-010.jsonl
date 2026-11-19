@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":3184,"lines":49,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.0","path":"docs/knowledge/perl-source-token-census.md","sha256":"d87c51ff725a45c0cd47f6e0e49c0ebafb0bfc42449488e05e6d1be8c8d99860","type":"member"}
 {"bytes":3494,"lines":50,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-sparse-and-structural-slots.md","sha256":"a8ec1e7af23de9245e2af160da06593b3965129d8a303090fd61a2737a80c450","type":"member"}
 {"bytes":4946,"lines":65,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-staged-annotation-statement-origins.md","sha256":"9a7c0171cf007704c2b66687946f61d614f5708fe966c757c17b9e83b6dd59d6","type":"member"}
 {"bytes":9686,"lines":76,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-staged-ast-enrichment-carriers-admission.md","sha256":"217d382d2d80ed53d4a348cf9d87e1c87fb1ff9fb6e222d156b07ca44e0bf7a9","type":"member"}
@@ -90,7 +91,7 @@
 {"bytes":8075,"lines":127,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/regex-substitution-callback-and-flag-discrepancies.md","sha256":"b120e475c964351dc166598a5a9f0f6129e26b7bc7d938044c30e0d74adf26c6","type":"member"}
 {"bytes":3837,"lines":56,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/repeated-and-falsey-group-acceptance.md","sha256":"bc965e157960453b887b2bc533b4baa0053156b9e2c2552fb8aca8d6b15738dd","type":"member"}
 {"bytes":4821,"lines":69,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/replacement-repair-engineering-history-capacity.md","sha256":"150150147f888200b5434b758e675aca17936831df77c930882436128cbd081b","type":"member"}
-{"bytes":50785,"lines":422,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.19","path":"docs/knowledge/repo-generated-artifact-cleanup-boundary.md","sha256":"3e37e128d02771392319d93b6d9d76e0def023a13913e6b5a208aff139efac7c","type":"member"}
+{"bytes":51399,"lines":432,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.45.2.2","path":"docs/knowledge/repo-generated-artifact-cleanup-boundary.md","sha256":"ef745bfb4df0907ed698e39e9c663c187eae9788287fd15539981d6ce1008315","type":"member"}
 {"bytes":11487,"lines":126,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.78.2","path":"docs/knowledge/repository-root-path-portability.md","sha256":"5314485beb8a2d0d285ac5f1f162c6f5c21d4c449bf85d9f1d989eab8f8c37ff","type":"member"}
 {"bytes":5029,"lines":47,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/repository-root-relocation-process-proof.md","sha256":"01a50226185352ff47d312072c38914ed46b4c0dcf85f8fe50772138d84f0954","type":"member"}
 {"bytes":3075,"lines":48,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.14","path":"docs/knowledge/restricted-macos-ram-host-size-fallback.md","sha256":"469aec551a2e4bb4ce1338b416e30dc9f93add0c2361f10a99fb9eda501b98ad","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":4018,"lines":50,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-array-tree-traversal-receiver-blocks.md","sha256":"d41a1ad187dcc25e90bf46dfd9cf3db45b6243aaa05dab0c214472edc7d9c9bf","type":"member"}
 {"bytes":2766,"lines":34,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-bare-variable-newline-consumption.md","sha256":"8da50da82b131e5f7e8e400d1db5ef9e58538b57f2d1501c1bbe9d32500fa38c","type":"member"}
 {"bytes":3658,"lines":55,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-blind-fluent-parent-push.md","sha256":"16f20cc09aa660ca21fb4f6b216599f3a774ab47cd67e11f0d9e3660638067ee","type":"member"}
-{"bytes":5034,"lines":73,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-blind-fluent-return-values.md","sha256":"d25b8a6d36da97af4bd90d142f9b18ee072fef29bdf1a89ae8725b487f0fc9e7","type":"member"}
