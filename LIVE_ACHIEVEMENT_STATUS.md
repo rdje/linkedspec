@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-PNT: verified generated-output migration. Two further monitor-copy cohorts45.3.1 remove122 tracking entries while preserving all local payloads/authored inputs. Focused checks pass; remaining families/history repair stay45.3-owned before features. P2 hygiene24.3/.4 follows.
+PNT: verified generated-output migration. GENERATED-TASK-INDEX is the P1 prerequisite to further TYPE-part edits/cohort45.3.2. Capacity.0 uses existing authored Git-source admission data; bootstrap/consumer repair and verified index untracking remain.1. Parent TYPE45.3 retains other families/history repair; P2 hygiene24.3/.4 precedes features.
 
 ## Latest Completed Slice
 
-TYPE-REFERENCE-BOOK.1.2.23.4.45.3.1 —122 files/251573 bytes untracked; local names/hashes/sizes/modes and source5 per cohort exact. Copy/coherent-source refusals, private force-add0/1/0 each, current generation and historical readers PASS. No selected payload disposal or new native/application admission.
+GENERATED-TASK-INDEX.0 —142 IDs/59 fields/34168 bytes renewed;83 whole unselected bodies/70479 tail bytes/every non-Verification byte preserved. Eight independent faults/two native mutations reject; namespace738/public59+whole/native1169 PASS. TYPE parts/index and shared tools unchanged. No generated snapshot or new Julia/runtime admission.
 
 ## Next Action
 
-Activate TYPE-REFERENCE-BOOK.1.2.23.4.45.3.2: select the next producer-verified output cohort. Parent45.3 owns all remaining families and complete source-reference/unpublished repair before publishing. Preserve unique inputs and other repositories; never reuse the old rewriter blindly.
+Activate GENERATED-TASK-INDEX.1. Qualify each index family and preserve unique authored inputs; repair absent-output bootstrap/staged consumers before verified untracking. TYPE index independently reproduces1294 bytes, but complete private updater fixture0 becomes2 when only that output is absent. Canonical CI after the complete index feature; publication/source-reference repair remains TYPE45.3-owned.
 
 ## Recent Completions
 
+- GENERATED-TASK-INDEX.0 —59 source-bound fields/34168 bytes; all other bytes/TYPE index preserved, eight oracle/two native refusals/public59+whole/native1169 PASS.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.1 —122 verified tracking removals/local bytes/source5 exact; copy/source/force-add/current-generation controls and historical readers PASS.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0 —62 tracking removals/local bytes exact; guard18, native62/5, forced-add0/1/0 and source-stage12/714/14/14 PASS.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.2.2 — streaming default/latest3, explicit capture, crash71 fixed, source-stage controls and case-only disposal.
@@ -29,7 +30,6 @@ Activate TYPE-REFERENCE-BOOK.1.2.23.4.45.3.2: select the next producer-verified 
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.1 — static source anchors; nine specimens/source RED/13 controls; no binding admission.
 - TYPE-REFERENCE-BOOK.1.2.23.4.43 — ten sources/52 IDs/37 pointers/9383 bytes/62 queries/80 controls; Conformance unchanged, further capacity44 owned.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.0 — root plan/contracts preserved; capacity43 first; existing TYPE index cap GREEN/oversize RED.
-- TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.1 — closed34/candidates52/conditional targets33;12 specimens/source RED/11 controls; all binding/root admission open.
 
 ## History
 

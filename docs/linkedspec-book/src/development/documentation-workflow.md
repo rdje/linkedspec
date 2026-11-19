@@ -582,6 +582,24 @@ before creating a candidate. Existing data extractions use their declared focuse
 normal hooks. Reader, migrator or doctrine infrastructure changes require canonical
 acceptance under the commit workflow.
 
+The admission manifest is authored input: its reviewed selection and expected
+source identity constrain the reader. Producers consume it without rewriting it.
+It stores no copied source body or generated proof report. For example, the Julia
+startup epoch selects 59 closed Verification fields while preserving all 142 IDs,
+83 complete unselected bodies, every non-Verification byte and the 70,479-byte
+frontier/tail. Current text falls from 342,866 to 308,698 bytes. Scope, reading
+evidence and dependencies remain visible. Recover the original authored text with:
+
+```bash
+bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --all
+bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.1
+```
+
+Eight independent preservation faults and two native admission mutations reject;
+all 59 selected original-node queries and the whole source match Git. This is
+task-data preservation, with no renewed Julia reading, SDK or runtime admission.
+The TYPE parts/index and shared tooling remain unchanged in this capacity slice.
+
 The later Dart milestone epoch preserves all 68 IDs, 58 closed contracts and ten
 unchanged short bodies. Its entire current frontier and trailing sections remain
 unchanged at 54,718 bytes. The source shrinks from 171,451 to 106,515 bytes under
@@ -1503,6 +1521,15 @@ review still needs to identify undeclared outputs. Current declarations cover
 verified monitor outputs, the derived map and cache destinations. Remaining
 historical checkpoint candidates are owned by cleanup task45.3 and require
 producer-based classification before removal. Authored inputs are preserved.
+
+Task indexes also require this source/output separation. The TYPE index at
+161e580792 reproduces exactly from authored constants and its four task parts,
+but its current updater reads the index before reading those sources. A complete
+private fixture succeeds with the output present and fails when only that output
+is absent. GENERATED-TASK-INDEX.1 owns the bootstrap and consumer repair before
+untracking; this workflow is still pending. Other index families may contain
+unique authored metadata that must be preserved as input. Do not infer that every
+remaining generated artifact has already been removed from Git.
 
 For example, the first verified copied-monitor family uses
 `doctrine/generated_artifacts/compiler-cleanup-monitor-telemetry.json`:

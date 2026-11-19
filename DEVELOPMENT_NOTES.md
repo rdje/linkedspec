@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-19 — distinguish authored admission inputs from generated task indexes
+
+GENERATED-TASK-INDEX.0: A reviewed epoch selection and expected Git source identity constrain readers; producers consume that authored input without rewriting it. Original narrative bodies come from authored Git, with no new snapshots or copied reports. Verification-only projection preserves every other byte, unlike the faulted generic projector. The TYPE index is independently derived, yet its updater reads that output first: private healthy0/missing-output2 with sources exact. Bootstrap/consumer repair belongs to.1 before verified untracking; other families require unique-input classification. Existing unsupported inline legacy roots remain under TYPE23.4.8; no parser change or renewed historical native credit.
+
 ## 2026-11-19 — verify copied profiles through private candidate indexes
 
 The two publishers omit the plain progress log, giving61 files each. Coherent capsule metadata cannot hide a body differing from authored Git. Private candidate configuration hashes match final staging; actual force additions reject without changing the real index. The first root .gitignore read hits the older nested-only contract; an explicit bounded no-follow FD adapter fixes this local auditor. Generated reports stay ignored; exact old/prototype/native replay remains qualified. Owner TYPE-REFERENCE-BOOK.1.2.23.4.45.3.1.

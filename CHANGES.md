@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-19 — preserve task capacity directly from authored Git sources
+
+GENERATED-TASK-INDEX.0: Existing v1 admission selects59 closed Julia Verification fields and renews34168 bytes. All142 IDs,83 whole unselected bodies,70479 tail bytes and every non-Verification byte remain exact; eight oracle faults/two native mutations reject, public59+whole/native1169 PASS. TYPE parts/index/shared tools stay unchanged. Only authored selection/source-pin inputs and recipes are retained; generated reports stay ignored. Verified TYPE index1294-byte derivation and native missing-output2 are owned immediately by.1 before untracking. No new Julia reading/runtime admission. Focused data/doc gates and normal hooks govern landing.
+
 ## 2026-11-19 — untrack two verified monitor-copy cohorts
 
 Remove tracking only from122 publisher-generated sidecars/251573 bytes. Original/index/local payloads and both five-source capsules remain exact; source/index controls, current generation, two historical readers and book checks pass. Existing guard/base/CI/source stages are unchanged; full CI stays at publication. No selected local file is deleted. Owner TYPE-REFERENCE-BOOK.1.2.23.4.45.3.1.

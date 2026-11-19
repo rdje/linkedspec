@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "owner": "GENERATED-TASK-INDEX.0",
+  "claims": [
+    {
+      "name": "derived-index-bootstrap-intake",
+      "statement": "All1294 bytes of the dated TYPE task index reproduce from authored constants/four parts; the existing updater cannot bootstrap when only that output is absent.",
+      "scope": "Git161e580792 source contract and complete private fixture only; other index families are unclassified.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/task-index-capacity45-2026-11-19/index_probe.py",
+        "granularity": "Complete index bytes/SHA256, four part identities, actual updater exits and real index bytes.",
+        "result": "Native0/empty stderr;1294 bytes/SHA25696860cf0a743580f786f678795d918500845ce5a2562cec33acd23114efd7197; healthy fixture0/missing output2; authored inputs/real index unchanged."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "The generated output might contain required unique authored metadata or the updater might already regenerate it from absent output.",
+        "oracle": "Independent canonical reconstruction from fixed source constants/parts and a complete private native fixture differing only by output presence.",
+        "red_control": "Removing only the output gives actual native2 at read_index; healthy source-identical fixture0."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored producers, declaration and independent oracle retained; source bodies recovered from pinned authored Git. Generated reports/private copies stay ignored. No new historical native, toolchain/OS, outer/per-read/source-origin or Julia SDK/reading/runtime admission; SESSION5 retains startup closure."
+      }
+    },
+    {
+      "name": "field-preserving-capacity-data",
+      "statement": "The existing Git-source admission preserves142 IDs,83 whole unselected bodies,70479 tail bytes and every non-Verification byte while59 closed fields renew34168 bytes.",
+      "scope": "JULIA-STARTUP-READING at161e580792,342866 to308698 bytes. Shared tools/limits and TYPE parts/index unchanged; no generated snapshot.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/task-index-capacity45-2026-11-19/run.py review",
+        "granularity": "Ordered IDs; complete prefix/tail/unselected bodies; all non-Verification fields; declaration/source identities and source modes.",
+        "result": "Native apply0/empty stderr with independent oracle; all preservation/source/index witnesses pass; actual private view absent after drain."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "Generic narrative projection or a pointer could erase operative fields, IDs or unrelated current text.",
+        "oracle": "Independent line-state oracle retained under task-capacity44-fields, comparing original authored Git bytes to the projection.",
+        "red_control": "Eight actual faults reject: generic-projector operative loss, Scope, Goal, unselected body, missing pointer, missing selected ID, prefix and tail."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored producers, declaration and independent oracle retained; source bodies recovered from pinned authored Git. Generated reports/private copies stay ignored. No new historical native, toolchain/OS, outer/per-read/source-origin or Julia SDK/reading/runtime admission; SESSION5 retains startup closure."
+      }
+    },
+    {
+      "name": "native-admission-and-public-recovery",
+      "statement": "The existing native namespace admits738 selections versus679 before;59 original-node queries and the whole342866-byte source match authored Git, and predecessor validation passes1169 IDs.",
+      "scope": "Existing v1 declaration/reader contract, no schema/CORE/parser change or new Julia/runtime completion.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/task-index-capacity45-2026-11-19/run.py review",
+        "granularity": "Complete existing private epoch namespace, selected native faults/restoration and each actual public source/node query.",
+        "result": "Baseline679/151 Git reads, proposal738/155; native source-pin and Goal controls fail1, healthy restored report exact; public59+whole exact/native1169 PASS."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "A self-consistent declaration could conceal an incorrect source identity or changed current contract.",
+        "oracle": "Unchanged native epoch validator executed on a complete isolated namespace with real Git reads; actual public reader versus pinned Git bodies.",
+        "red_control": "Actual source-SHA256-pin and selected current-Goal mutations each reject1; restoring the healthy proposal restores its exact native report."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored producers, declaration and independent oracle retained; source bodies recovered from pinned authored Git. Generated reports/private copies stay ignored. No new historical native, toolchain/OS, outer/per-read/source-origin or Julia SDK/reading/runtime admission; SESSION5 retains startup closure."
+      }
+    }
+  ]
+}
