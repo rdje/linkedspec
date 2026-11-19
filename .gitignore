@@ -46,6 +46,8 @@ docs/checkpoints/**/__pycache__/
 /docs/checkpoints/perl-root-qualification-plan-2026-11-18/telemetry/
 /docs/checkpoints/artifact-review-2026-11-16/push-monitor-current/
 /docs/checkpoints/artifact-review-2026-11-17/telemetry/
+/docs/checkpoints/lua-transitive-selection-2026-11-17/telemetry/
+/docs/checkpoints/lua-transitive-selection-2026-11-17/telemetry-copies.json
 
 # Source-driven local task indexes and their atomic publication temporaries.
 /docs/tasks/TYPE-REFERENCE-BOOK.index.jsonl

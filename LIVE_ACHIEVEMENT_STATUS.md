@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-PNT: verified generated-output migration. Artifact-review monitor copies45.3.2 are focused-checked; parent45.3 retains other families and complete source-reference repair. Published-history planning45.3.4 is owned. P2 hygiene24.3/.4 precedes features.
+PNT: verified generated-output migration. Lua monitor53 and private historical availability are focused-checked; parent45.3 retains all other classification/source-reference repair. Published plan45.3.4 remains owned; P2 hygiene24.3/.4 precedes features.
 
 ## Latest Completed Slice
 
-TYPE-REFERENCE-BOOK.1.2.23.4.45.3.2 —115 verified tracking removals/3586199 local bytes preserved, source5 each/11 current witnesses exact. Copy/source/manifest controls, two force0/1/0 sequences, fresh current profiles63/52 and unchanged historical readers PASS. Existing detector/CI/historical stages unchanged; normal hooks govern landing.
+TYPE-REFERENCE-BOOK.1.2.23.4.45.3.3 —53 generated entries/33261 local bytes/modes/source5/current13 preserved. Old empty/duplicate false PASS fixed; native14 observations, strict missing2/explicit PARTIAL0 and unchanged real healthy output pass. Copies/manifest/force/current generation PASS; normal hooks govern landing.
 
 ## Next Action
 
-Activate TYPE-REFERENCE-BOOK.1.2.23.4.45.3.3 from clean Git; select the next producer-verified output cohort. Preserve authored/unique inputs. Parent45.3 owns complete source-reference/unpublished repair;45.3.4 prepares coordinated published-history planning before any rewrite approval. No other-repository amendment.
+Activate TYPE-REFERENCE-BOOK.1.2.23.4.45.3.5 from clean Git; five other loader profiles are intake only. Preserve authored/unique inputs and verify each producer/consumer/manifest. Parent45.3/45.3.4 owns complete source-reference and coordinated history repair. No published rewrite or other-repository amendment.
 
 ## Recent Completions
 
+- TYPE-REFERENCE-BOOK.1.2.23.4.45.3.3 —53 verified outputs untracked/local/source bytes exact; historical empty/duplicate false PASS fixed, native14/force/current generation/healthy-reader compatibility PASS.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.2 —115 generated monitor entries untracked/local bytes/modes/source sets exact; copies/manifest/force/current generation/readers PASS.
 - GENERATED-TASK-INDEX.1.1 —source-driven v1/staged consumers;15 lookups/three regenerate/six force controls; three index entries/10094 bytes removed with inputs/local bytes preserved.
 - GENERATED-TASK-INDEX.1.0 —three source declarations/20 exact records,15 existing lookups/13 refusals/23 unchanged witnesses; integration pending.
@@ -29,7 +30,6 @@ Activate TYPE-REFERENCE-BOOK.1.2.23.4.45.3.3 from clean Git; select the next pro
 - TYPE-REFERENCE-BOOK.1.2.23.4.44.0 —180 IDs/92 fields/37716 bytes; nine controls/93 queries/143 Scope inputs retained; no reading/tool/cap change.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.0 — frozen52/one exact largest seed; eight controls/order RED/actual work denial; originals intact.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.1.0 — two-pack byte-exact inverse; eight corruptions/order RED/native private-cap ordering; originals intact.
-- TYPE-REFERENCE-BOOK.1.2.23.4.45.0 —1410 selected/25720 retained; Rust6/12 private/10 transition/5 recovery controls, restored roots/no quarantine.
 
 
 ## History

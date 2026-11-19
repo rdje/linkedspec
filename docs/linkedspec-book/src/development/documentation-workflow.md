@@ -1658,6 +1658,28 @@ leaves those published blobs in history. A coordinated plan under45.3.4 precedes
 any published rewrite; exact old raw/native replay remains unavailable. Full
 recipes and limits: docs/checkpoints/generated-review-monitors45-2026-11-19/REVIEW.md.
 
+Historical publication recovery can require local generated diagnostics. The
+Lua transitive publication checker now requires all52 expected telemetry targets;
+empty or duplicated manifests fail. Its verified53-file group includes the
+copied metadata and generated manifest, with all local bytes and authored inputs
+preserved when tracking is removed. Recovery states are explicit:
+
+| Local telemetry | Default | Explicit unavailable option |
+| --- | --- | --- |
+| Complete and valid | Original PASS | Original PASS |
+| Entire cohort absent | Error | PARTIAL |
+| Incomplete or corrupt | Error | Error |
+
+```bash
+bash tools/run_python_project_data.sh docs/checkpoints/generated-lua-monitor53-2026-11-19/test_availability.py
+bash tools/run_python_project_data.sh docs/checkpoints/lua-transitive-selection-2026-11-17/review_publication.py --allow-unavailable-telemetry
+```
+
+The option checks remaining publication/log inputs and reports missing telemetry;
+it cannot recreate an old observation. Native original/repaired fixture controls
+expose the former false successes and preserve healthy output. Recipes, source
+preimages and limits: docs/checkpoints/generated-lua-monitor53-2026-11-19/REVIEW.md.
+
 Historical CI hashes the old detector and base. One exact reviewed declaration
 stage restores Git457 source preimages before the existing monitor, policy and
 RAM stages. Twelve new refusals preserve714 older governance denials and both

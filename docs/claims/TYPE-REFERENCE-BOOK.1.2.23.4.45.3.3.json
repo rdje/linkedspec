@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.45.3.3",
+  "claims": [
+    {
+      "name": "verified53-file-tracking-disposition",
+      "statement": "Only53 verified generated entries/33261 bytes lose tracking; every local payload/mode, five historical source inputs,13 unchanged current source witnesses and repaired consumer identity remain exact.",
+      "scope": "Only lua-transitive-selection-2026-11-17/telemetry and telemetry-copies.json. Preserve all unclassified archive/log/source data and original observations. Published copies remain in cached origin3e04.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/generated-lua-monitor53-2026-11-19/audit.py inspect --after-untrack",
+        "granularity": "Every original/copy/index body/mode, generated manifest, authored source member and complete before/after report; indexed52+1 to0 only.",
+        "result": "Native fresh path/untracking/after0 with empty stderr; exact53 NUL list SHA256ed03c0d29f6a8c272e925851fb14148eccc96f3b20fd342336a1b97ccaf8d7fe. All non-index fields exact; real healthy publication stdout remains byte-identical."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "Self-consistent metadata could hide changed copies, changed authored inputs or an altered generated manifest.",
+        "oracle": "Original/index bodies and modes, exact publisher manifest projection, source capsules versus independent authored Git7553dbde, with actual private alterations.",
+        "red_control": "Changed copy, coherently changed source capsule and changed manifest hash refuse for their intended reasons; healthy specimens pass."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored auditor/test, source-pinned reused primitives, generator/configuration, publisher and repaired consumer remain tracked. Original reader88d58986 is retained at Git3e04/9d991d4; five captured authored inputs are recoverable from Git7553dbde. Generated copies/manifests/channels/fixtures remain ignored. Exact old raw/native/toolchain/OS/first-use/per-read/source-origin replay is unavailable; no whole-input or physical closure."
+      }
+    },
+    {
+      "name": "historical-availability-and-population",
+      "statement": "The original publication reader accepts empty and duplicate-target manifests as PASS. The repaired reader requires52 expected targets; healthy default/available-option output remains exact, strict absent telemetry refuses2, and explicit wholly absent telemetry returnsPARTIAL0.",
+      "scope": "Actual original/current Python entrypoints in an authored small fixture plus the unchanged real healthy publication result. No Lua SDK, original observation replay or full native/input-custody admission.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/generated-lua-monitor53-2026-11-19/test_availability.py",
+        "granularity": "Every native exit/result/channel across14 observations; real old/new healthy stdout; exact retained original reader and actual current source identities.",
+        "result": "Native fixture0/empty stderr;14 observations pass. Old empty/duplicate0 falsely PASS; new population controls1. Present copies without manifest2; old absent1/new strict2; explicit wholly absent0 PARTIAL; available option0 PASS exact; corrupted/missing present copies1. Real healthy defaults both0/empty stderr and stdout exact14 inputs/215 bindings/three original controls."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "A missing/empty/duplicate manifest could pass as full recovery, or the explicit option could conceal corrupt available evidence.",
+        "oracle": "Independently authored52-name fixture from the retained publisher profile, actual Git3e04 reader88d58986 and repaired native consumer3acce81; exact original healthy output comparison.",
+        "red_control": "Observed original empty and same-count duplicate-target false successes0. Repaired controls refuse1, strict absent/incomplete refuse2, and option does not mask corrupt/missing available copies1. Explicit unavailable status isPARTIAL, never PASS."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored auditor/test, source-pinned reused primitives, generator/configuration, publisher and repaired consumer remain tracked. Original reader88d58986 is retained at Git3e04/9d991d4; five captured authored inputs are recoverable from Git7553dbde. Generated copies/manifests/channels/fixtures remain ignored. Exact old raw/native/toolchain/OS/first-use/per-read/source-origin replay is unavailable; no whole-input or physical closure."
+      }
+    },
+    {
+      "name": "directory-and-manifest-index-enforcement",
+      "statement": "Actual private forced additions for both the copied directory and root manifest reject through the unchanged staged guard; each guard sequence is0/1/0, with real index/HEAD exact.",
+      "scope": "Private index/object/worktree views of this repository. Existing detector/base/CI/historical stages unchanged.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/generated-lua-monitor53-2026-11-19/audit.py index",
+        "granularity": "Each actual ordinary/forced addition/removal, immutable candidate configuration, real index/HEAD and observed run absence.",
+        "result": "Native0/empty stderr; ordinary ignored additions1, actual forced additions0, both guard0/1/0; real index/HEAD preserved, run absent. Final staging must match ignore2544 bytes/SHA6bae00c3 and declaration281 bytes/SHA524e89d5."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "The root generated manifest or directory could evade protection through forced addition.",
+        "oracle": "Actual private Git operations and guard stderr naming the exact path, real-index byte comparison and configuration identities.",
+        "red_control": "Both actual forced paths reject1; removal restores0. Ordinary ignored addition refuses1."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored auditor/test, source-pinned reused primitives, generator/configuration, publisher and repaired consumer remain tracked. Original reader88d58986 is retained at Git3e04/9d991d4; five captured authored inputs are recoverable from Git7553dbde. Generated copies/manifests/channels/fixtures remain ignored. Exact old raw/native/toolchain/OS/first-use/per-read/source-origin replay is unavailable; no whole-input or physical closure."
+      }
+    },
+    {
+      "name": "current53-profile-regeneration",
+      "statement": "Current native generation at9d991d4 produces62 sidecars, the selected52-copy profile and a generated manifest, with five authored inputs. Its147231292-byte stream matches a complete reread and the leased output is absent afterward.",
+      "scope": "Current committed/cached-ref range only. Historical document publisher is not replayed; generated manifest paths describe the current leased fixture. No exact old telemetry/raw replay.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/generated-lua-monitor53-2026-11-19/audit.py regenerate",
+        "granularity": "Actual current native namespace,52 copied payloads/modes, generated manifest, five source members, complete raw size/hash reread and actual run absence.",
+        "result": "Native0/empty stderr;62 source sidecars/selected53 files/five inputs;147231292 bytes; actual run/raw output absent after drain."
+      },
+      "falsify": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "This individual current stream is not independently faulted under complete input denial. The full reread/profile checks do not establish native/toolchain/OS/first-use/per-read/source-origin closure."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored auditor/test, source-pinned reused primitives, generator/configuration, publisher and repaired consumer remain tracked. Original reader88d58986 is retained at Git3e04/9d991d4; five captured authored inputs are recoverable from Git7553dbde. Generated copies/manifests/channels/fixtures remain ignored. Exact old raw/native/toolchain/OS/first-use/per-read/source-origin replay is unavailable; no whole-input or physical closure."
+      }
+    }
+  ]
+}

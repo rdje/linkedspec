@@ -3911,9 +3911,31 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   - [x] **LOCKSTEP** — PLAN/REVIEW, claim, Knowledge, public book, task/live/roadmap pointers and ignored destinations align. Full publication/source-reference and4.2/SESSION5 gaps keep their existing owners.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.3`
+  Status: `done`
+  Activation: Clean9d991d45a2f6096497dbf3e96864d3a230b84d7b; focused/all11/post-pointer/brief0 PASS, no jobs.
+  Goal: Untrack the verified Lua transitive monitor profile and expose unavailable historical telemetry without false publication success.
+  Scope: docs/checkpoints/generated-lua-monitor53-2026-11-19/PLAN.md
+  Acceptance: Full Scope contract; preserve every local file, authored input and original observation.
+  Verification tier: `focused`
+  Focused checks: Exact copy/source/manifest audit; native old/new availability and corruption controls, private forced additions, current generation and affected historical readers; document gates.
+  Canonical trigger: Final clean push; any shared CI/enforcement or product contract change requires its own canonical leaf.
+  Claim verification: `docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.45.3.3.json`
+
+  Outcome:53 entries/33261 bytes untracked; all local payloads/modes, source5/current13 and consumer identity exact. Native14 availability/population observations, healthy real output, copies/manifest/index/current generation PASS; REVIEW gives limits.
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Original Git reader88d58986 returns PASS0 for empty and duplicate-target manifests in the retained native fixture; it also reads generated telemetry unconditionally. audit.py verifies exact53 outputs still tracked before removal.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — WHY: no independent population oracle, and generated local output treated as mandatory historical input. WHERE: original review_publication.py54–58 unchecked telemetry loop; publish.py59–70 creates52 copies and the derived manifest. Native old/new entrypoints distinguish both defects.
+  - [x] **FIX** — Closed52-target validation; strict unavailable refusal and explicit PARTIAL option without masking present corruption. Owned ignore/declaration and exact53 cached-only removals preserve local files and authored inputs.
+  - [x] **ADDRESSED (verified)** — Native14 observations and exact real healthy stdout PASS; local53/33261, source5/current13 and consumer3acce81 remain exact before/after. Changed copies/coherent capsule/manifest and actual forced additions refuse; fresh generation and actual run absence pass.
+  - [x] **NO REGRESSION** — Original real14-input/215-binding/three-control output stays byte-identical. Existing detector/base/CI/source stages and product runtime unchanged; current53 profile/five inputs/full raw reread pass. No original first-use/native closure.
+  - [x] **LOCKSTEP** — PLAN/REVIEW, claim, Knowledge, public book, source declaration/ignores and task/live/roadmap pointers align. Original Git preimages and4.2/SESSION5/published-history45.3.4 owners remain explicit.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.5`
   Status: `pending`
-  Goal: Verify the next bounded producer output cohort, preserving every authored/unique input.
-  Schedule: P1 continuation of45.3 before features; activate only from clean Git.
+  Goal: Verify the next bounded generated-output family; five other loader-monitor profiles are intake candidates only.
+  Schedule: P1 after45.3.3, before coordinated history planning/features; preserve all authored/unique inputs.
+  Scope: docs/checkpoints/generated-lua-monitor53-2026-11-19/PLAN.md remaining intake; split further before changes when required.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.4`
   Status: `pending`

@@ -9,15 +9,18 @@ answers:
   - "which additional copied monitor profiles use61 sidecars"
   - "why does the copied monitor reader reject root gitignore"
   - "which older artifact-review monitor profiles have63 and52 files"
+  - "why could an empty historical telemetry manifest report PASS"
+  - "how does unavailable Lua publication telemetry differ from corrupt evidence"
 date: 2026-11-19
 status: first declaration stage canonical verified at f70a8742e; subsequent data-family checks focused
 tags: [git, artifacts, doctrine, source-integrity]
-evidence: "docs/checkpoints/generated-monitor-telemetry45-2026-11-19/REVIEW.md; docs/checkpoints/generated-monitor-copies45-2026-11-19/REVIEW.md; docs/checkpoints/generated-review-monitors45-2026-11-19/REVIEW.md; TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0/.1/.2"
+evidence: "docs/checkpoints/generated-monitor-telemetry45-2026-11-19/REVIEW.md; docs/checkpoints/generated-monitor-copies45-2026-11-19/REVIEW.md; docs/checkpoints/generated-review-monitors45-2026-11-19/REVIEW.md; docs/checkpoints/generated-lua-monitor53-2026-11-19/REVIEW.md; TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0/.1/.2/.3"
 reverify:
   - "bash tools/run_python_project_data.sh tools/test_generated_artifacts.py"
   - "bash tools/run_python_project_data.sh docs/checkpoints/generated-monitor-telemetry45-2026-11-19/index_control.py"
   - "bash tools/run_python_project_data.sh docs/checkpoints/generated-review-monitors45-2026-11-19/audit.py inspect --after-untrack"
   - "bash tools/run_python_project_data.sh docs/checkpoints/generated-review-monitors45-2026-11-19/audit.py index"
+  - "bash tools/run_python_project_data.sh docs/checkpoints/generated-lua-monitor53-2026-11-19/test_availability.py"
 ---
 
 Keep the immutable base declaration. Add reviewed, owned source JSON under
@@ -74,3 +77,19 @@ erase published blobs. Published-history plan45.3.4 follows classification/sourc
 inventory before any approval request or rewrite. Exact old raw/native replay
 stays unavailable under4.2/SESSION5. Recipes and source-only/current versus dated
 commands: docs/checkpoints/generated-review-monitors45-2026-11-19/REVIEW.md.
+
+The Lua transitive publication reader originally loops over telemetry-copies.json
+without an expected population. Actual retained-reader fixtures accept empty and
+duplicate-target manifests as PASS0. The repair requires the publisher's52 targets;
+those corrupt populations refuse1. Healthy default output remains byte-identical,
+including the real14-input/215-binding recovery. Strict missing telemetry refuses2;
+explicit --allow-unavailable-telemetry returns PARTIAL0 only for a wholly absent
+cohort. Incomplete/corrupt present evidence still refuses with that option.
+
+The source-pinned original88d58986 and repaired3acce81 entrypoints pass14 native
+observations in an authored fixture; this does not replay original native/OS
+inputs. The52 copied outputs plus generated manifest are53 files/33261 bytes;
+source5/13 unchanged witnesses and consumer identity are separately checked.
+Current generation, actual private force-add0/1/0 for both destinations and
+copy/capsule/manifest controls pass. Final tracking removal/after-comparison stays
+with45.3.3; published blobs and broader4.2/SESSION5 gaps retain their owners.

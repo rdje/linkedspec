@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-19 — separate missing historical output from invalid available evidence
+
+TYPE-REFERENCE-BOOK.1.2.23.4.45.3.3: A generated manifest is not an independent population oracle. Native original88d58986 accepts empty and duplicate-target manifests; repaired3acce81 requires52 expected targets before reading available copies. Strict absent telemetry refuses2; an explicit option reports PARTIAL0 for a wholly absent cohort, retaining refusal of incomplete/corrupt present data. Fourteen native fixture observations and exact real healthy output pass. Original authored source stays in Git; synthetic fixtures and generated proof stay ignored. Current generation is separate from original observation replay. Recipe/limits: `docs/checkpoints/generated-lua-monitor53-2026-11-19/REVIEW.md`; original4.2/SESSION5 gaps and published-history45.3.4 remain open.
+
 ## 2026-11-19 — distinguish copied monitor profiles and generated manifests
 
 TYPE-REFERENCE-BOOK.1.2.23.4.45.3.2: Do not infer a61-file profile from a neighboring publisher. November16 qualify.py copies62 sidecars then writes identities.json; November17 filters object-table channels and the plain pack log, leaving52. Recompute the manifest from copied payload hashes/modes and compare both source capsules against independent authored Git revisions before untracking. All115 local files and11 current source witnesses remain exact. Native controls/current generation/readers pass; generated channels stay ignored. Both directories already exist in cached origin3e04, so current tracking repair cannot erase their published blobs. Parent45.3/plan45.3.4 owns coordinated history repair; no rewrite or full native/historical replay credit. Recipe/limits: `docs/checkpoints/generated-review-monitors45-2026-11-19/REVIEW.md`.

@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-19 — qualify historical telemetry and untrack53 outputs
+
+TYPE-REFERENCE-BOOK.1.2.23.4.45.3.3:53 verified entries/33261 bytes lose tracking; local files, source5/13 witnesses and repaired consumer identity remain exact. Original empty/duplicate-manifest false PASS is fixed. Healthy output stays exact; strict missing refuses2, explicit unavailable reports PARTIAL0, corruption refuses. Native14 observations, private force0/1/0, copies/manifest/current regeneration pass. Source/limits: `docs/checkpoints/generated-lua-monitor53-2026-11-19/REVIEW.md`. Focused proof; normal hooks govern landing, canonical CI remains before push. Published blobs remain.
+
 ## 2026-11-19 — untrack verified artifact-review monitor copies
 
 TYPE-REFERENCE-BOOK.1.2.23.4.45.3.2: Untrack only115 generated monitor files/3586199 bytes: November16 profile63 includes a derived checksum manifest; November17 profile52 excludes object-table channels. Original/index/source and before/after comparisons preserve all local bytes/modes, five sources each and11 current witnesses. Copy/source/manifest refusals, two actual force0/1/0 controls, native current regeneration and unchanged dated readers PASS. Existing guard/CI stay unchanged. Scope: `docs/checkpoints/generated-review-monitors45-2026-11-19/REVIEW.md`. Published blobs remain in cached3e04; plan45.3.4 precedes any coordinated rewrite. Focused proof; normal hooks govern landing, canonical CI remains required before push.

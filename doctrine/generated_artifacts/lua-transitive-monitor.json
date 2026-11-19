@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.45.3.3",
+  "paths": [
+    "docs/checkpoints/lua-transitive-selection-2026-11-17/telemetry-copies.json"
+  ],
+  "globs": [
+    "docs/checkpoints/lua-transitive-selection-2026-11-17/telemetry/*"
+  ],
+  "snapshot_globs": []
+}
