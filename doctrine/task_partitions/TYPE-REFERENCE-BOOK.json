@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "limits": {
+    "max_member_bytes": 786432,
+    "max_member_lines": 5000
+  },
+  "tree": "TYPE-REFERENCE-BOOK",
+  "authority": "docs/decisions/0139-approved-archive-reference-contracts.md",
+  "members": [
+    {
+      "id": "overview",
+      "path": "docs/tasks/TYPE-REFERENCE-BOOK.overview.md",
+      "mutable": true
+    },
+    {
+      "id": "helpers-01-39",
+      "path": "docs/tasks/TYPE-REFERENCE-BOOK.helpers-01-39.md",
+      "mutable": true
+    },
+    {
+      "id": "helpers-40-59",
+      "path": "docs/tasks/TYPE-REFERENCE-BOOK.helpers-40-59.md",
+      "mutable": true
+    },
+    {
+      "id": "helpers-60plus",
+      "path": "docs/tasks/TYPE-REFERENCE-BOOK.helpers-60plus.md",
+      "mutable": true
+    }
+  ]
+}

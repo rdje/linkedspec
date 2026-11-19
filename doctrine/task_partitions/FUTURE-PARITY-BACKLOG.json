@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "limits": {
+    "max_member_bytes": 786432,
+    "max_member_lines": 5000
+  },
+  "tree": "FUTURE-PARITY-BACKLOG",
+  "authority": "docs/decisions/0084-future-parity-task-partition-capacity.md",
+  "source": {
+    "commit": "99fe03f3adf28ba52b6ac4fa7af60b38c7ba7eb9",
+    "path": "docs/tasks/FUTURE-PARITY-BACKLOG.md",
+    "blob": "f3b59f72b3cf1b66da842350caec552408e28d7e",
+    "sha256": "48de44a56bcde1ae6d5e274e2786d939b596d2063756f994d4cfb407be4b3f95",
+    "bytes": 2720175,
+    "lines": 26979
+  },
+  "root_ranges": [
+    "1-75",
+    "22879-22954",
+    "24108-24307"
+  ],
+  "members": [
+    {
+      "id": "00-08",
+      "path": "docs/tasks/FUTURE-PARITY-BACKLOG.00-08.md",
+      "mutable": true,
+      "first": "0",
+      "last": "8",
+      "lookup_id": "FUTURE-PARITY-BACKLOG.0",
+      "source_ranges": [
+        "76-3183",
+        "23623-24107"
+      ]
+    },
+    {
+      "id": "09",
+      "path": "docs/tasks/FUTURE-PARITY-BACKLOG.09.md",
+      "mutable": true,
+      "first": "9",
+      "last": "9",
+      "lookup_id": "FUTURE-PARITY-BACKLOG.9",
+      "source_ranges": [
+        "3184-6779"
+      ]
+    },
+    {
+      "id": "10.0-6",
+      "path": "docs/tasks/FUTURE-PARITY-BACKLOG.10.0-6.md",
+      "mutable": true,
+      "first": "10",
+      "last": "10.6",
+      "lookup_id": "FUTURE-PARITY-BACKLOG.10.2",
+      "source_ranges": [
+        "6780-10967"
+      ]
+    },
+    {
+      "id": "10.7-10",
+      "path": "docs/tasks/FUTURE-PARITY-BACKLOG.10.7-10.md",
+      "mutable": true,
+      "first": "10.7",
+      "last": "10.10",
+      "lookup_id": "FUTURE-PARITY-BACKLOG.10.10",
+      "source_ranges": [
+        "10968-15106"
+      ]
+    },
+    {
+      "id": "11-13",
+      "path": "docs/tasks/FUTURE-PARITY-BACKLOG.11-13.md",
+      "mutable": true,
+      "first": "11",
+      "last": "13",
+      "lookup_id": "FUTURE-PARITY-BACKLOG.11",
+      "source_ranges": [
+        "15107-17122"
+      ]
+    },
+    {
+      "id": "14.0-6.4",
+      "path": "docs/tasks/FUTURE-PARITY-BACKLOG.14.md",
+      "mutable": true,
+      "first": "14",
+      "last": "14.6.4",
+      "lookup_id": "FUTURE-PARITY-BACKLOG.14",
+      "source_ranges": [
+        "17123-21064"
+      ]
+    },
+    {
+      "id": "14.6.5-8",
+      "path": "docs/tasks/FUTURE-PARITY-BACKLOG.14.6.5-8.md",
+      "mutable": true,
+      "first": "14.6.5",
+      "last": "14.8",
+      "lookup_id": "FUTURE-PARITY-BACKLOG.14.6.5",
+      "source_ranges": [
+        "21065-21074"
+      ]
+    },
+    {
+      "id": "15-24",
+      "path": "docs/tasks/FUTURE-PARITY-BACKLOG.15-24.md",
+      "mutable": true,
+      "first": "15",
+      "last": "24",
+      "lookup_id": "FUTURE-PARITY-BACKLOG.24",
+      "source_ranges": [
+        "21075-22878"
+      ]
+    },
+    {
+      "id": "history",
+      "path": "docs/tasks/FUTURE-PARITY-BACKLOG.history.md",
+      "mutable": false,
+      "first": null,
+      "last": null,
+      "lookup_id": null,
+      "source_ranges": [
+        "22955-23622",
+        "24308-26979"
+      ]
+    }
+  ]
+}

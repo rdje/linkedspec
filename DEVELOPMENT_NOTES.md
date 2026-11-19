@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-19 — preserve historical partition constraints before output untracking
+
+GENERATED-TASK-INDEX.1.0: FUTURE/SESSION records mix derived current snapshots with authored partition and original-source constraints. Retain only those required choices and expected Git identity under doctrine/task_partitions/; compute source-slice/root/current hashes from authored inputs. Independent complete-output comparison against Gitd637 and13 changed-input refusals qualify all three profiles. Existing lookups remain15/15, with23 source/output witnesses unchanged. These are prepared source declarations; live consumers still read old indexes until.1.1 integration. No generated source-body or index snapshot is added.
+
 ## 2026-11-19 — distinguish authored admission inputs from generated task indexes
 
 GENERATED-TASK-INDEX.0: A reviewed epoch selection and expected Git source identity constrain readers; producers consume that authored input without rewriting it. Original narrative bodies come from authored Git, with no new snapshots or copied reports. Verification-only projection preserves every other byte, unlike the faulted generic projector. The TYPE index is independently derived, yet its updater reads that output first: private healthy0/missing-output2 with sources exact. Bootstrap/consumer repair belongs to.1 before verified untracking; other families require unique-input classification. Existing unsupported inline legacy roots remain under TYPE23.4.8; no parser change or renewed historical native credit.

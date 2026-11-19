@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-PNT: verified generated-output migration. GENERATED-TASK-INDEX is the P1 prerequisite to further TYPE-part edits/cohort45.3.2. Capacity.0 uses existing authored Git-source admission data; bootstrap/consumer repair and verified index untracking remain.1. Parent TYPE45.3 retains other families/history repair; P2 hygiene24.3/.4 precedes features.
+PNT: verified generated-output migration. GENERATED-TASK-INDEX.1.0 qualifies authored source configuration without changing live tools/indexes/parts. Integration.1.1 is the P1 prerequisite to further TYPE-part edits/cohort45.3.2. Parent TYPE45.3 retains other families/history repair; P2 hygiene24.3/.4 precedes features.
 
 ## Latest Completed Slice
 
-GENERATED-TASK-INDEX.0 —142 IDs/59 fields/34168 bytes renewed;83 whole unselected bodies/70479 tail bytes/every non-Verification byte preserved. Eight independent faults/two native mutations reject; namespace738/public59+whole/native1169 PASS. TYPE parts/index and shared tools unchanged. No generated snapshot or new Julia/runtime admission.
+GENERATED-TASK-INDEX.1.0 —three authored declarations reconstruct20 dated index records/10094 bytes exactly;15 existing native lookups pass/empty stderr and13 source/body faults reject. All23 root/part/index witnesses and real index remain exact. Source constraints only; no new generated index, snapshot, live consumer or application feature.
 
 ## Next Action
 
-Activate GENERATED-TASK-INDEX.1. Qualify each index family and preserve unique authored inputs; repair absent-output bootstrap/staged consumers before verified untracking. TYPE index independently reproduces1294 bytes, but complete private updater fixture0 becomes2 when only that output is absent. Canonical CI after the complete index feature; publication/source-reference repair remains TYPE45.3-owned.
+Activate GENERATED-TASK-INDEX.1.1: source-driven generation, absent-output bootstrap, staged-source consumers, bounds/lookup/immutable history and verified untracking with actual forced-add rejection. Complete-feature canonical CI follows integration; remaining source-reference/unpublished repair belongs to parent TYPE45.3 before publication.
 
 ## Recent Completions
 
+- GENERATED-TASK-INDEX.1.0 —three source declarations/20 exact records,15 existing lookups/13 refusals/23 unchanged witnesses; integration pending.
 - GENERATED-TASK-INDEX.0 —59 source-bound fields/34168 bytes; all other bytes/TYPE index preserved, eight oracle/two native refusals/public59+whole/native1169 PASS.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.1 —122 verified tracking removals/local bytes/source5 exact; copy/source/force-add/current-generation controls and historical readers PASS.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0 —62 tracking removals/local bytes exact; guard18, native62/5, forced-add0/1/0 and source-stage12/714/14/14 PASS.
@@ -29,7 +30,6 @@ Activate GENERATED-TASK-INDEX.1. Qualify each index family and preserve unique a
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.0 —1410 selected/25720 retained; Rust6/12 private/10 transition/5 recovery controls, restored roots/no quarantine.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.1 — static source anchors; nine specimens/source RED/13 controls; no binding admission.
 - TYPE-REFERENCE-BOOK.1.2.23.4.43 — ten sources/52 IDs/37 pointers/9383 bytes/62 queries/80 controls; Conformance unchanged, further capacity44 owned.
-- TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.0 — root plan/contracts preserved; capacity43 first; existing TYPE index cap GREEN/oversize RED.
 
 ## History
 

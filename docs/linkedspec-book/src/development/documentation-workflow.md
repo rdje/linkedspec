@@ -1531,6 +1531,21 @@ untracking; this workflow is still pending. Other index families may contain
 unique authored metadata that must be preserved as input. Do not infer that every
 remaining generated artifact has already been removed from Git.
 
+The prepared source declarations under `doctrine/task_partitions/` retain authored
+partition choices, mutability, authority, bounds, representative lookup IDs and
+historical source identity/range constraints. Current member hashes, sizes and
+line counts remain derived output. A source-preparation reviewer reconstructs
+all three dated indexes exactly from those inputs and authored parts; its 15
+existing public lookups pass and 13 altered-input cases reject:
+
+```bash
+bash tools/run_python_project_data.sh docs/checkpoints/task-index-sources45-2026-11-19/review.py
+```
+
+This reviewer writes no index or source declaration. Live tools still use the
+existing indexes; integration, fresh-checkout bootstrap, staged-source validation
+and verified untracking remain pending under GENERATED-TASK-INDEX.1.1.
+
 For example, the first verified copied-monitor family uses
 `doctrine/generated_artifacts/compiler-cleanup-monitor-telemetry.json`:
 

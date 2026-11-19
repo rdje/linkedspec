@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "owner": "GENERATED-TASK-INDEX.1.0",
+  "claims": [
+    {
+      "name": "authored-input-output-separation",
+      "statement": "Three reviewed source declarations plus authored task parts and original Git source reconstruct all20 dated records/10094 bytes exactly, without an index as builder input.",
+      "scope": "TYPE/FUTURE/SESSION index contracts at d63748aa652c45cec286e2e7346920207344df4c only. No live consumer, output format or tracking changes.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/task-index-sources45-2026-11-19/review.py",
+        "granularity": "Every complete canonical output byte, expected historical Git source identity, original interval coverage and each declaration identity.",
+        "result": "Native0/empty stderr;5/1294,10/5715,5/3085 exact. Author choices/pins retained; current member hashes/counts and source-slice/root hashes derived only."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "Discarded snapshot fields could contain unique required source choices, or the reconstruction could conceal changed source inputs.",
+        "oracle": "Independent source-driven reconstruction versus complete pinned pre-existing index bytes, plus actual declaration/body faults.",
+        "red_control": "Thirteen actual refusals: omitted member/mutability/current-body per family; historical source-identity and overlapping-interval faults for each of two historical families."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored declarations, reviewer, recipes and pinned original Git sources are retained; no generated index/report/snapshot is added. Live consumer integration and canonical feature admission belong to GENERATED-TASK-INDEX.1.1. Exact whole OS/toolchain/per-read/outer/source-origin replay and SESSION5 closure remain unavailable; no new application/SDK/runtime/reading credit."
+      }
+    },
+    {
+      "name": "existing-source-and-public-lookup-preservation",
+      "statement": "All15 existing public lookups return their exact expected task part;23 activation root/part/index witnesses and the real Git index remain unchanged.",
+      "scope": "Existing native tools only; no admission of a newly integrated reader, untracking or new application/runtime feature.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/task-index-sources45-2026-11-19/review.py",
+        "granularity": "Complete actual native stdout/exit/stderr per mutable part; complete authored/output Git bodies/modes; before/after hashes and real index bytes.",
+        "result": "TYPE4/FUTURE8/SESSION3 lookups0/empty stderr;23 witnesses Git exact and stable; real index exact."
+      },
+      "falsify": {
+        "status": "gap",
+        "repair_owner": "GENERATED-TASK-INDEX.1.1",
+        "reason": "Thirteen source/configuration faults distinguish input/output reconstruction. No independent new native-reader mutation, absent-output or staged-source denial is claimed until consumer integration."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored declarations, reviewer, recipes and pinned original Git sources are retained; no generated index/report/snapshot is added. Live consumer integration and canonical feature admission belong to GENERATED-TASK-INDEX.1.1. Exact whole OS/toolchain/per-read/outer/source-origin replay and SESSION5 closure remain unavailable; no new application/SDK/runtime/reading credit."
+      }
+    }
+  ]
+}

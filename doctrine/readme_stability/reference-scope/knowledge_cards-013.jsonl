@@ -1,7 +1,7 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
 {"bytes":2028,"lines":30,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.38","path":"docs/knowledge/task-epoch-legacy-dependency-field-boundary.md","sha256":"0abe18f6e64e48293b0ad3b2bdd8c09b0192ecce85f371f8706eb8a3877249fc","type":"member"}
 {"bytes":1869,"lines":17,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.0","path":"docs/knowledge/task-evidence-capacity-and-type-index-guard.md","sha256":"633b3ca2e641c891a577f04be14880a12679c45d73aba7830ae4e2d9a4fb378d","type":"member"}
-{"bytes":2072,"lines":33,"owner":"GENERATED-TASK-INDEX.0","path":"docs/knowledge/task-index-generated-bootstrap.md","sha256":"5ab742cdd13a3113427f6b2849be4b141a62871bb3189cd9be7a799982800783","type":"member"}
+{"bytes":2909,"lines":44,"owner":"GENERATED-TASK-INDEX.1.0","path":"docs/knowledge/task-index-generated-bootstrap.md","sha256":"362b176f40ac39a44ed33a86a35851bfa198dc936e7548682b58197165e1aa1a","type":"member"}
 {"bytes":6342,"lines":68,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/task-index-marker-anchor-hazard.md","sha256":"e6e135adc3c9d6d35b0308a7904794ae5b33521e2ed77193dc895779b9df39d8","type":"member"}
 {"bytes":2359,"lines":35,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.16","path":"docs/knowledge/task-narrative-legacy-frontier-boundary.md","sha256":"122ef9f1639b6b1ebd6cf3e4ece2ad4aeddd98cecc9d39d4e6722a9d322383e0","type":"member"}
 {"bytes":21168,"lines":363,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/task-partition-capacity-registry-drift.md","sha256":"6dfc8e83cd9569dc27c0fa7adb4ab0b541d91d7a4dffc1cab42c359e08290001","type":"member"}
