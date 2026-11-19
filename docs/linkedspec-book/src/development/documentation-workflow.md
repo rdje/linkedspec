@@ -1694,6 +1694,12 @@ bash tools/run_python_project_data.sh docs/checkpoints/generated-loader-monitors
 Full scope, source revisions and historical availability limits:
 docs/checkpoints/generated-loader-monitors265-2026-11-19/REVIEW.md.
 
+Inventory precedes classification: Git metadata and literal reference matches
+identify candidates, while producer and consumer review establishes disposition.
+Keep the generated enumeration ignored; preserve unique authored inputs. The
+dated intake recipe and its exclusions are documented in
+docs/checkpoints/generated-candidate-inventory-2026-11-19/REVIEW.md.
+
 Historical CI hashes the old detector and base. One exact reviewed declaration
 stage restores Git457 source preimages before the existing monitor, policy and
 RAM stages. Twelve new refusals preserve714 older governance denials and both

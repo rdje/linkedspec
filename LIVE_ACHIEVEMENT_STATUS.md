@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-PNT: verified generated-output migration. Five loader profiles265 are focused-checked; parent45.3 retains remaining classification/source-reference repair. Published plan45.3.4 remains owned; P2 hygiene24.3/.4 precedes features.
+PNT: remaining generated-candidate/source inventory. Dated intake is focused-checked; parent3.6/45.3 remains active for actual producer/input classification and semantic preimage migration. Published plan45.3.4 and P2 hygiene24.3/.4 remain before features.
 
 ## Latest Completed Slice
 
-TYPE-REFERENCE-BOOK.1.2.23.4.45.3.5 —265 generated entries/167971 local bytes/modes/source5 per cohort/current27 preserved. Five copy/capsule/manifest refusals, ten force0/1/0, current265 generation and six exact historical readers PASS. Authored chronology rolls without limit changes; normal hooks govern landing.
+TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.0 —85136 paths/13.36GB logical Git content, native private/index/object agreement and three corruption refusals. Bounded source scan30163/7078 matching files agrees with native grep; omitted match refuses. Reports ignored, no removals or product change; normal hooks govern landing.
 
 ## Next Action
 
-Activate TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6 from clean Git; inventory remaining generated candidates and authored source references before selecting the next bounded family. Preserve unique inputs. Parent45.3/45.3.4 owns complete source-reference/history planning; no published rewrite or other-repository amendment.
+Activate TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.1: classify seed manifest and mixed source metadata before bounded migration. Large output candidates3.6.2–.4 and semantic source inventory3.6.5 are P1; preserve all unique inputs. Published coordination45.3.4 remains owned, without rewrite authority.
 
 ## Recent Completions
 
+- TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.0 —complete dated Git intake/three refusals, bounded literal7078/native grep and omitted-match control; no removal; classification3.6.1–.5 owned.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.5 —265 verified generated entries untracked/local/source exact; five copy/capsule/manifest, ten force sequences, current generation and six readers PASS.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.3 —53 verified outputs untracked/local/source bytes exact; historical empty/duplicate false PASS fixed, native14/force/current generation/healthy-reader compatibility PASS.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.2 —115 generated monitor entries untracked/local bytes/modes/source sets exact; copies/manifest/force/current generation/readers PASS.
@@ -29,8 +30,6 @@ Activate TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6 from clean Git; inventory remaining
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.2.0 —52 verified packs/55.47GB logical removed; eight excluded unchanged; regeneration and refusal controls pass.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.0 — portable/global rule and index guard; verified-only tracking/unpublished repair; all local files retained.
 - TYPE-REFERENCE-BOOK.1.2.23.4.44.0 —180 IDs/92 fields/37716 bytes; nine controls/93 queries/143 Scope inputs retained; no reading/tool/cap change.
-- TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.0 — frozen52/one exact largest seed; eight controls/order RED/actual work denial; originals intact.
-
 ## History
 
 Exact prior chronology is immutable, repository-local, byte-reconstructable from clean Git source

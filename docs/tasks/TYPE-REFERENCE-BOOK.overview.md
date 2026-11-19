@@ -3954,11 +3954,67 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   - [x] **LOCKSTEP** — PLAN/REVIEW, claim, source declarations/ignores, Knowledge/book and task/live pointers align; exact authored chronology rollover preserves older records. Published-history45.3.4 and broader4.2/SESSION5 remain owned.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6`
-  Status: `pending`
+  Status: `active`
   Priority: P1 after45.3.5, before history repair/publication/features.
   Goal: Inventory remaining tracked generated candidates and their authored source/reference dependencies, then select the next safely bounded verified family.
   Acceptance: Preserve authored/unique inputs; separate source contracts from derived output without assuming all checkpoint files are generated. Record each disposition and regeneration recipe; assign bounded implementation leaves before removal. Complete source-reference inventory precedes any new unpublished repair;45.3.4 owns coordinated published planning.
-  Scope: Parent45.3; verified-family records under docs/checkpoints/generated-*-2026-11-19/ and maintained claim/epoch/CI/source-reference contracts.
+  Scope: docs/checkpoints/generated-candidate-inventory-2026-11-19/PLAN.md; parent45.3 and maintained claim/epoch/CI/source-reference contracts. Children separate bounded intake from semantic classification; neither authorizes blanket removal.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.0`
+  Status: `done`
+  Activation: Clean253adfb296f5a7005fb1046da01359ea3745a7c1; all11/post-pointer/brief0, no jobs. Postmonitor147291493 bytes/31 ahead versus cached3e04, native0/no raw/latest3.
+  Goal: Produce a complete source-reproducible tracked-path and outgoing-object intake, independently check its coverage/size identities, and identify the next producer/reference classification frontier.
+  Scope: docs/checkpoints/generated-candidate-inventory-2026-11-19/PLAN.md intake contract. Metadata/citation discovery only; no output classification from extensions and no tracking or history removal.
+  Acceptance: Complete non-submodule HEAD/index metadata agreement, outgoing unique-object inventory and bounded literal-reference discovery with explicit exclusions; concise findings/explicit limitations and bounded follow-up owners. Reports remain ignored.
+  Verification tier: `focused`
+  Focused checks: Native Git tree/index/object metadata cross-checks, distinguishing missing/duplicate/size controls, source-reference discovery at the frozen activation, source/doc/normal integrity checks.
+  Canonical trigger: Final clean push; any shared enforcement or consumer repair belongs to a separate admitted leaf.
+  Claim verification: `docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.0.json`
+
+  Outcome: Complete253adfb85136-path/13.36GB logical metadata agrees with native private/real index and object sizes. Three tree corruptions and omitted-reference refusal pass;30163 scanned/7078 native-matched files, explicit49 oversize exclusions. No classification/removal; P1 next families and semantic inventory3.6.1–.5 owned.
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Frozen parent Git tree/index/object intake exposes13.36GB tracked logical content and four large current outgoing candidates. Candidate extensions alone are not removal authority; original31-ahead monitor147291493 is separately measured.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — WHY: old checkpoint capture/recovery producers place outputs and mixed input metadata in versioned paths. WHERE: seed produce.py153/review.py39; root-anchor capture_qualified.py45–51; channel normalize_channel.py51; compiler cleanup.py282/review.py142. Each has its own P1 classification owner, not blanket untracking.
+  - [x] **FIX** — Authored bounded read-only recipe enumerates complete Git metadata and selected literal references. Separate candidate discovery from semantic source/producer decisions; preserve all local/authored/unique inputs and never retain an artifact-bearing tree merely for old census replay.
+  - [x] **ADDRESSED (verified)** — Native private/activation real index and independent object metadata agree. Missing/duplicate/size specimens refuse; native grep7078 matches and omitted-file refusal pass. Default/current reports otherwise exact; stderr empty, runs absent, real index/HEAD preserved.
+  - [x] **NO REGRESSION** — No tracking, payload, history, remote, submodule implementation, shared gate/CI or product-runtime change. Explicit49 oversize and format/semantic limitations remain; no all-artifact/fresh-clone/native/physical admission.
+  - [x] **LOCKSTEP** — PLAN/REVIEW/claims, Knowledge/book and task/live pointers align;3.6.1–.5 and45.3.4 own classification/source migration/published coordination. Historical replay gaps remain disclosed rather than storing generated snapshots.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.1`
+  Status: `pending`
+  Priority: P1 after3.6.0, before removal/history repair/features.
+  Goal: Classify monitor-cohort-seed45-2026-11-18 generated manifest and its mixed cohort/dictionary metadata, preserving reviewed choices, unique inputs and source-reference consumers before tracking changes.
+  Acceptance: Read actual produce.py/review.py and public inverse contracts; separate derived rows from required authored selection/source constraints, verify regeneration or honest historical unavailability, then assign bounded migration leaves. No blanket family removal.
+  Scope: docs/checkpoints/generated-candidate-inventory-2026-11-19/PLAN.md frontier; manifest26598657 bytes at253adfb, producer153/consumer39. Remaining families/source inventory stay parent3.6/45.3-owned.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.2`
+  Status: `pending`
+  Priority: P1 after3.6.1; before history repair/features.
+  Goal: Classify perl-root-source-anchors-2026-11-18 command-channel outputs, beginning with qualified-corpus-stdout.gz21968703 bytes; preserve all authored/unique inputs and historical consumer contracts.
+  Acceptance: Review capture_qualified.py45–51 and review_qualified.py48; prove source input preservation and regeneration/availability before a bounded tracking repair. No extension-based removal.
+  Scope: docs/checkpoints/generated-candidate-inventory-2026-11-19/REVIEW.md; parent3.6 remains open.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.3`
+  Status: `pending`
+  Priority: P1 after3.6.2; before history repair/features.
+  Goal: Classify task-capacity-six-2026-11-17/channel-staged-before.patch.gz17197892 bytes, preserving any unique authored preimage represented by the captured patch.
+  Acceptance: Review normalize_channel.py51 and actual readers/source references; retain required authored inputs before considering any generated patch removal. Verify reconstruction or disclose unavailable replay.
+  Scope: docs/checkpoints/generated-candidate-inventory-2026-11-19/REVIEW.md; captured patch is unclassified input until this review.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.4`
+  Status: `pending`
+  Priority: P1 after3.6.3; before history repair/features.
+  Goal: Classify compiler-cache-cleanup45-2026-11-18/actual-test-executable.gz14219814 bytes and affected historical consumers.
+  Acceptance: Review cleanup.py282/review.py142 and published build/test contracts; retain source/dependencies/recipes, verify regeneration/availability, and assign a bounded output tracking repair. No submodule implementation inspection.
+  Scope: docs/checkpoints/generated-candidate-inventory-2026-11-19/REVIEW.md; prior telemetry migration does not classify this binary capture.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.5`
+  Status: `pending`
+  Priority: P1 after selected producer classifications; mandatory before unpublished repair/publication.
+  Goal: Resolve actual executable claim/CI/epoch/MEM source preimage contracts from the refreshed literal intake; preserve every required authored input through history repair.
+  Acceptance: Review consumers rather than treating40-hex matches as dependencies. Distinguish required source objects, dated observations, derived metadata and unavailable output replay. Verify retained authored identities/fresh-clone recovery without keeping generated artifact-bearing trees; extend safe source migration before any rewrite.
+  Scope: Parent3.6/45.3 source-reference boundary; source/CI stages include809ce9e,1c8a642,457a1a6,fa808b5,ba54913 and later focused heads. Refresh new references introduced after frozen253adfb.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.4`
   Status: `pending`
