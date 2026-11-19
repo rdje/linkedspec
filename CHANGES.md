@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-19 — untrack verified artifact-review monitor copies
+
+TYPE-REFERENCE-BOOK.1.2.23.4.45.3.2: Untrack only115 generated monitor files/3586199 bytes: November16 profile63 includes a derived checksum manifest; November17 profile52 excludes object-table channels. Original/index/source and before/after comparisons preserve all local bytes/modes, five sources each and11 current witnesses. Copy/source/manifest refusals, two actual force0/1/0 controls, native current regeneration and unchanged dated readers PASS. Existing guard/CI stay unchanged. Scope: `docs/checkpoints/generated-review-monitors45-2026-11-19/REVIEW.md`. Published blobs remain in cached3e04; plan45.3.4 precedes any coordinated rewrite. Focused proof; normal hooks govern landing, canonical CI remains required before push.
+
 ## 2026-11-19 — derive task indexes from authored and staged sources
 
 GENERATED-TASK-INDEX.1.1: Source-driven v1 generation/lookup no longer needs a local index. Staged blobs govern partition/current-ID/narrative/owner validation; old working-source false-green for indexed loss of FUTURE.0 is reproduced0 and fixed1/restored0. Three verified index outputs/10094 bytes lose tracking; local bodies/modes and20 authored inputs remain. Native15 lookups/three regenerations/six force-add sequences, unsafe publication, dependent checks and old714/14/14/12 plus31 source denials pass. ADR0141 removes outputs from the task collection without raising limits. Exact staged canonical CI and normal hooks govern landing; remaining classification/history repair stays TYPE45.3-owned.

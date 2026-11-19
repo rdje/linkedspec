@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-PNT: verified generated-output migration. GENERATED-TASK-INDEX closes source/consumer repair and hands back to TYPE45.3.2. Authored inputs replace tracked generated indexes; parent45.3 retains other families and complete source-reference/unpublished repair before publication. P2 hygiene24.3/.4 precedes features.
+PNT: verified generated-output migration. Artifact-review monitor copies45.3.2 are focused-checked; parent45.3 retains other families and complete source-reference repair. Published-history planning45.3.4 is owned. P2 hygiene24.3/.4 precedes features.
 
 ## Latest Completed Slice
 
-GENERATED-TASK-INDEX.1.1 —native15 absent-output lookups/three regenerations/six force-add0/1/0 controls pass; old staged missing-ID false-green0 becomes rejection1/restored0. Independent metadata/history/owner checks and preserved714/14/14/12 plus31 source denials pass. Three verified index entries/10094 bytes lose tracking; local bodies/modes and20 authored inputs remain. Exact staged canonical CI and normal hooks govern landing.
+TYPE-REFERENCE-BOOK.1.2.23.4.45.3.2 —115 verified tracking removals/3586199 local bytes preserved, source5 each/11 current witnesses exact. Copy/source/manifest controls, two force0/1/0 sequences, fresh current profiles63/52 and unchanged historical readers PASS. Existing detector/CI/historical stages unchanged; normal hooks govern landing.
 
 ## Next Action
 
-Activate TYPE-REFERENCE-BOOK.1.2.23.4.45.3.2: select the next bounded producer-verified output family. Preserve all authored/unique inputs. Parent45.3 owns complete source-reference inventory and unpublished repair before any publication; no published rewrite or other-repository amendment is authorized.
+Activate TYPE-REFERENCE-BOOK.1.2.23.4.45.3.3 from clean Git; select the next producer-verified output cohort. Preserve authored/unique inputs. Parent45.3 owns complete source-reference/unpublished repair;45.3.4 prepares coordinated published-history planning before any rewrite approval. No other-repository amendment.
 
 ## Recent Completions
 
+- TYPE-REFERENCE-BOOK.1.2.23.4.45.3.2 —115 generated monitor entries untracked/local bytes/modes/source sets exact; copies/manifest/force/current generation/readers PASS.
 - GENERATED-TASK-INDEX.1.1 —source-driven v1/staged consumers;15 lookups/three regenerate/six force controls; three index entries/10094 bytes removed with inputs/local bytes preserved.
 - GENERATED-TASK-INDEX.1.0 —three source declarations/20 exact records,15 existing lookups/13 refusals/23 unchanged witnesses; integration pending.
 - GENERATED-TASK-INDEX.0 —59 source-bound fields/34168 bytes; all other bytes/TYPE index preserved, eight oracle/two native refusals/public59+whole/native1169 PASS.
@@ -29,7 +30,7 @@ Activate TYPE-REFERENCE-BOOK.1.2.23.4.45.3.2: select the next bounded producer-v
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.0 — frozen52/one exact largest seed; eight controls/order RED/actual work denial; originals intact.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.1.0 — two-pack byte-exact inverse; eight corruptions/order RED/native private-cap ordering; originals intact.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.0 —1410 selected/25720 retained; Rust6/12 private/10 transition/5 recovery controls, restored roots/no quarantine.
-- TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.1 — static source anchors; nine specimens/source RED/13 controls; no binding admission.
+
 
 ## History
 

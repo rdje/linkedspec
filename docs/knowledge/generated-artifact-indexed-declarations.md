@@ -8,11 +8,16 @@ answers:
   - "why does changing the artifact guard break historical CI source verification"
   - "which additional copied monitor profiles use61 sidecars"
   - "why does the copied monitor reader reject root gitignore"
+  - "which older artifact-review monitor profiles have63 and52 files"
 date: 2026-11-19
 status: first declaration stage canonical verified at f70a8742e; subsequent data-family checks focused
 tags: [git, artifacts, doctrine, source-integrity]
-evidence: "docs/checkpoints/generated-monitor-telemetry45-2026-11-19/REVIEW.md; docs/checkpoints/generated-monitor-copies45-2026-11-19/REVIEW.md; TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0/.1"
-reverify: "bash tools/run_python_project_data.sh tools/test_generated_artifacts.py; bash tools/run_python_project_data.sh docs/checkpoints/generated-monitor-telemetry45-2026-11-19/index_control.py"
+evidence: "docs/checkpoints/generated-monitor-telemetry45-2026-11-19/REVIEW.md; docs/checkpoints/generated-monitor-copies45-2026-11-19/REVIEW.md; docs/checkpoints/generated-review-monitors45-2026-11-19/REVIEW.md; TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0/.1/.2"
+reverify:
+  - "bash tools/run_python_project_data.sh tools/test_generated_artifacts.py"
+  - "bash tools/run_python_project_data.sh docs/checkpoints/generated-monitor-telemetry45-2026-11-19/index_control.py"
+  - "bash tools/run_python_project_data.sh docs/checkpoints/generated-review-monitors45-2026-11-19/audit.py inspect --after-untrack"
+  - "bash tools/run_python_project_data.sh docs/checkpoints/generated-review-monitors45-2026-11-19/audit.py index"
 ---
 
 Keep the immutable base declaration. Add reviewed, owned source JSON under
@@ -53,3 +58,19 @@ regular/owner/device/size checks. The first adapter misuse exits1 before any rea
 index mutation; corrected private candidate controls preserve the actual index.
 Its configuration hashes must agree with final staging. Generated results remain
 ignored, with broader native/first-use/per-read/physical replay gaps owned by4.2.
+
+The older artifact-review publishers have distinct63/52 profiles. November16
+qualify.py copies all62 sidecars and generates identities.json; November17
+publish.py excludes object-table channels and the plain progress log. All115
+files/3586199 bytes match their original/index bodies and modes, the manifest
+recomputes exactly, and both five-source capsules match authored Gitb3ab04a2 and
+36428fa1. Eleven current source witnesses and every local payload/mode remain
+exact after untracking. Changed copies/coherent capsules/manifest refuse; actual
+private force-add0/1/0 and current profile regeneration pass.
+
+Their unchanged retention readers preserve dated1316/five and1322/six results.
+Both directories already exist in cached origin3e04: current untracking does not
+erase published blobs. Published-history plan45.3.4 follows classification/source
+inventory before any approval request or rewrite. Exact old raw/native replay
+stays unavailable under4.2/SESSION5. Recipes and source-only/current versus dated
+commands: docs/checkpoints/generated-review-monitors45-2026-11-19/REVIEW.md.

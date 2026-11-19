@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.45.3.2",
+  "paths": [],
+  "globs": [
+    "docs/checkpoints/artifact-review-2026-11-16/push-monitor-current/*",
+    "docs/checkpoints/artifact-review-2026-11-17/telemetry/*"
+  ],
+  "snapshot_globs": []
+}

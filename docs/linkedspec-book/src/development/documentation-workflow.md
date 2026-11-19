@@ -1636,6 +1636,28 @@ only authored sources/configuration. Fresh generation uses leased storage and
 does not reproduce an old historical observation. Full recipes and limits live
 in docs/checkpoints/generated-monitor-copies45-2026-11-19/REVIEW.md.
 
+Two older artifact-review publishers have different closed profiles. November16
+copies62 sidecars and generates a checksum manifest, yielding63 files; November17
+excludes the object-table channels and plain pack log, leaving52. Their115 files
+(3,586,199 bytes) now lose tracking while all local payloads/modes and authored
+inputs remain exact. Recomputing the manifest and comparing source capsules with
+pinned authored Git inputs distinguish generated metadata from unique input.
+Private actual force additions reject, fresh current generation exercises both
+profiles, and the existing dated retention readers return unchanged summaries.
+
+```bash
+bash tools/run_python_project_data.sh docs/checkpoints/generated-review-monitors45-2026-11-19/audit.py inspect --after-untrack
+bash tools/run_python_project_data.sh docs/checkpoints/generated-review-monitors45-2026-11-19/audit.py index
+bash tools/run_python_project_data.sh docs/checkpoints/generated-review-monitors45-2026-11-19/audit.py regenerate
+```
+
+The inspection command requires preserved dated local copies; the others use
+source/configuration and current Git in leased ignored storage. These older
+directories already exist in cached origin/main3e04. Removing current tracking
+leaves those published blobs in history. A coordinated plan under45.3.4 precedes
+any published rewrite; exact old raw/native replay remains unavailable. Full
+recipes and limits: docs/checkpoints/generated-review-monitors45-2026-11-19/REVIEW.md.
+
 Historical CI hashes the old detector and base. One exact reviewed declaration
 stage restores Git457 source preimages before the existing monitor, policy and
 RAM stages. Twelve new refusals preserve714 older governance denials and both

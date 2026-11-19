@@ -6,7 +6,7 @@
 - Status: `active` / remaining fluent-family and inter-type feature selection; full reference/admission open
 - Roadmap lane: `.spec language documentation / complete type and method reference`
 - Created: `2026-10-10`
-- Last updated: `2026-11-18`
+- Last updated: `2026-11-19`
 - Owner: LinkedSpec repo-local PNT
 - Priority: P1 discovered runtime repairs; P2 documentation completeness; P3 legacy status repair
 - Intake owner: `PERL-PRIVATE-FACTORY-CAPTURE.3.1.3.2`
@@ -3890,8 +3890,38 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Claim verification: `docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.45.3.1.json`
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.2`
+  Status: `done`
+  Activation: Clean ba5491366eb8bd5cb45ac4372ecb125c7c83b69c; canonical/all11/post-pointer/brief0 PASS, no jobs.
+  Goal: Untrack two producer-verified artifact-review monitor profiles; preserve local files and authored inputs.
+  Scope: docs/checkpoints/generated-review-monitors45-2026-11-19/PLAN.md
+  Acceptance: Full Scope contract; no other output or historical blob removal.
+  Verification tier: `focused`
+  Focused checks: Exact copy/source/manifest and index controls, current generation, historical readers and document gates.
+  Canonical trigger: Final clean push; shared enforcement/CI movement requires a separate canonical leaf.
+  Claim verification: `docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.45.3.2.json`
+
+  Outcome:115 entries/3586199 bytes untracked; local payloads/modes, five sources each and11 current witnesses exact. Copy/source/manifest controls, two force0/1/0 sequences, fresh profiles63/52 and both unchanged historical readers PASS. REVIEW gives limits; normal hooks govern landing.
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Strict audit.py inspect finds the complete63/52 generated profiles still tracked; qualify.py and publish.py establish their exact producers. No extension-based classification.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — WHY: historical monitor copies and the derived checksum manifest were committed as proof payloads. WHERE: artifact-review-2026-11-16/qualify.py11–22 and artifact-review-2026-11-17/publish.py40–45. Actual copy/Git/source comparisons identify the generated boundary.
+  - [x] **FIX** — Owned artifact-review-monitors declaration and matching ignores protect the two destinations; exact verified NUL paths remove only their tracking. Every local file and authored source remains.
+  - [x] **ADDRESSED (verified)** — Native audit/control/generation/index results0/empty stderr;115 local bodies/modes and both source sets/11 current witnesses unchanged. Two actual forced-add REDs restore GREEN; altered copies/capsules/manifest refuse.
+  - [x] **NO REGRESSION** — Both unchanged historical reviewers0/empty stderr before/after with byte-identical dated summaries; current native regeneration and actual leased-run absence PASS. No detector, runtime, CI or historical-source-stage change.
+  - [x] **LOCKSTEP** — PLAN/REVIEW, claim, Knowledge, public book, task/live/roadmap pointers and ignored destinations align. Full publication/source-reference and4.2/SESSION5 gaps keep their existing owners.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.3`
   Status: `pending`
-  Goal: Verify next output cohort.
+  Goal: Verify the next bounded producer output cohort, preserving every authored/unique input.
+  Schedule: P1 continuation of45.3 before features; activate only from clean Git.
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.4`
+  Status: `pending`
+  Priority: P1 before publication or any published rewrite.
+  Goal: Prepare a concrete coordinated published-history repair plan for verified generated blobs, including the115 monitor entries in cached origin3e04.
+  Schedule: After producer classification/source-reference inventory; before requesting rewrite approval or executing a published rewrite.
+  Acceptance: Inventory affected refs/consumers, preserve recoverable authored preimages, specify verification/migration/rollback and coordination, then obtain explicit authority for the concrete published rewrite. No force push or other-repository writes under this planning leaf.
+  Scope: docs/checkpoints/generated-review-monitors45-2026-11-19/PLAN.md; parent45.3 owns all remaining classification and unpublished repair.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.1`
   Status: `superseded`

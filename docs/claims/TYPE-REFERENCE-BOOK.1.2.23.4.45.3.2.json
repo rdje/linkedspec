@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.45.3.2",
+  "claims": [
+    {
+      "name": "verified-artifact-review-monitor-disposition",
+      "statement": "Only115 verified generated monitor files/3586199 bytes lose tracking. Every local payload/mode, both five-source sets and11 current authored witnesses remain exact.",
+      "scope": "The closed63-file November16 and52-file November17 profiles only. Preserve all local files, authored inputs and unclassified data. Both directories exist in cached origin3e04; no historical blob or physical file is deleted.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/generated-review-monitors45-2026-11-19/audit.py inspect --after-untrack",
+        "granularity": "Each original/copy/index body and mode before removal; generated manifest bytes; every historical source member versus authored Git; exact before/after local and authored witness records.",
+        "result": "Native before/path-list/untracking/after0 with empty stderr.63/3569313 and52/16886 index entries become0; all other audited fields match. Exact115-path NUL list SHA2568a47062bc6e706419ca61cd7fd49bb7d576a30bb86cf9155f66e615ce0b031d9."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "A copied output or self-consistent archive/manifest could hide changed bytes or unique authored input.",
+        "oracle": "Original and indexed bodies, independently recomputed manifest, five-member capsules versus pinned authored Git bodies, with actual private altered specimens.",
+        "red_control": "Two changed copies and two coherently edited policy capsules refuse for the intended byte/Git reason. A changed checksum-manifest hash refuses. Healthy copies, manifests and capsules pass."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored auditor, reused primitives, publishers, current generator/configuration and recipes remain tracked. Required authored inputs are recoverable from retained Git b3ab04a22019bd8e95fcba47d278b95bb401d709 and36428fa1288d9da3fe00628ca0ab734b940bc023. Generated copies/capsules/channels stay ignored locally; exact old telemetry/raw/native/toolchain/OS/first-use/per-read/source-origin replay is unavailable. No physical-space or complete input-custody admission."
+      }
+    },
+    {
+      "name": "private-profile-index-enforcement",
+      "statement": "Both destinations refuse ordinary ignored addition and reject actual private forced additions; each guard sequence is0/1/0, while the real index and HEAD remain exact.",
+      "scope": "Private index/object/worktree views of this repository. Unchanged detector/base/CI/historical stages; the extra generated manifest is exercised directly.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/generated-review-monitors45-2026-11-19/audit.py index",
+        "granularity": "Actual Git additions/removals for each directory, exact configuration bytes/modes/hashes, real-index and HEAD checks, and observed run absence.",
+        "result": "Native0/empty stderr; two0/1/0 sequences, actual ordinary additions1, forced additions0 and guard refusals1. Real index preserved; run absent after drain. Final staging must match the recorded ignore/declaration identities."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "An ignored output could evade enforcement through force addition, or a probe could change the real index.",
+        "oracle": "Actual private Git operations and guard stderr naming the precise forced path; byte comparison of the real index and unchanged HEAD.",
+        "red_control": "Forced November16 identities.json and November17 revisions.txt both reject1; private removal restores0. Ordinary ignored additions refuse1."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored auditor, reused primitives, publishers, current generator/configuration and recipes remain tracked. Required authored inputs are recoverable from retained Git b3ab04a22019bd8e95fcba47d278b95bb401d709 and36428fa1288d9da3fe00628ca0ab734b940bc023. Generated copies/capsules/channels stay ignored locally; exact old telemetry/raw/native/toolchain/OS/first-use/per-read/source-origin replay is unavailable. No physical-space or complete input-custody admission."
+      }
+    },
+    {
+      "name": "current-two-profile-regeneration",
+      "statement": "Fresh generation at ba5491366 produces62 sidecars and both selected63/52 profiles, with five authored inputs each. Its147208021-byte raw stream matches a complete reread; the leased run is absent afterward.",
+      "scope": "Current committed/cached-ref scope only. The historical document publishers are not replayed. No exact old report, wire-size, physical-space or whole-environment admission.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/generated-review-monitors45-2026-11-19/audit.py regenerate",
+        "granularity": "Actual current native namespace, copied profiles and generated manifest, source members, complete stream size/hash reread and actual run absence.",
+        "result": "Native0/empty stderr;62 current sidecars, profiles63/52, five Git-exact sources each,147208021 bytes, generated raw output/run absent after drain."
+      },
+      "falsify": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "This individual current stream is not independently faulted under whole-input denial. The complete reread and profile/source controls do not establish full native/toolchain/OS/first-use/per-read/source-origin custody."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored auditor, reused primitives, publishers, current generator/configuration and recipes remain tracked. Required authored inputs are recoverable from retained Git b3ab04a22019bd8e95fcba47d278b95bb401d709 and36428fa1288d9da3fe00628ca0ab734b940bc023. Generated copies/capsules/channels stay ignored locally; exact old telemetry/raw/native/toolchain/OS/first-use/per-read/source-origin replay is unavailable. No physical-space or complete input-custody admission."
+      }
+    },
+    {
+      "name": "dated-retention-reader-compatibility",
+      "statement": "Both unchanged historical retention reviewers return native0 with empty stderr before and after untracking, with byte-identical dated summaries.",
+      "scope": "Historical metadata integrity only: original1316/five-control and1322/six-control results remain dated. No new live census, product feature or native admission.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/artifact-review-2026-11-16/review.py; bash tools/run_python_project_data.sh docs/checkpoints/artifact-review-2026-11-17/review.py",
+        "granularity": "Each actual before/after native result/channel and the reviewers' selected observation/index-reference routes.",
+        "result": "Both native0/empty stderr before and after; stdout exact. Their default readers do not load the selected monitor-copy directories."
+      },
+      "falsify": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Existing original historical controls are replayed, without a new independent whole-environment/read-denial experiment. No fresh original execution or complete loader-custody credit."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored auditor, reused primitives, publishers, current generator/configuration and recipes remain tracked. Required authored inputs are recoverable from retained Git b3ab04a22019bd8e95fcba47d278b95bb401d709 and36428fa1288d9da3fe00628ca0ab734b940bc023. Generated copies/capsules/channels stay ignored locally; exact old telemetry/raw/native/toolchain/OS/first-use/per-read/source-origin replay is unavailable. No physical-space or complete input-custody admission."
+      }
+    }
+  ]
+}
