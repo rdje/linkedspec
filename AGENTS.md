@@ -24,8 +24,9 @@ point back here. The system of record is **`README.md`** (the project) +
 7. **Before searching old live-status chronology, use the indexed history query** — run
    `perl tools/read_document_history.pl --surface live_status --grep '<literal>'`, or `--all` for exact
    reconstruction. `LIVE_ACHIEVEMENT_STATUS.md` is the bounded current view, not the historical store.
-8. **After editing a mutable partitioned task part, refresh its index snapshot** — run
-   `perl tools/update_task_tree_index.pl --tree <tree>` in the same slice; never edit an immutable history part.
+8. **After editing a mutable partitioned task part, refresh its local generated index** — run
+   `perl tools/update_task_tree_index.pl --tree <tree>` in the same slice; never stage that ignored output
+   or edit an immutable history part. Readers/gates derive indexes from authored declarations/parts even when output is absent.
 9. **When debugging, reach for LinkedSpec's own tools FIRST** — read `TOOLBOX.md` (the
    `LinkedSpec::Get`/`return_descriptor`/`call_spec_handler_subst`/`dump_parser_source` probes, the
    `LINKEDSPEC_TRACE_LEVEL` trace framework, the `tools/` scripts, the gates). Never eyeball a `.spec`

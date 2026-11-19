@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-PNT: verified generated-output migration. GENERATED-TASK-INDEX.1.0 qualifies authored source configuration without changing live tools/indexes/parts. Integration.1.1 is the P1 prerequisite to further TYPE-part edits/cohort45.3.2. Parent TYPE45.3 retains other families/history repair; P2 hygiene24.3/.4 precedes features.
+PNT: verified generated-output migration. GENERATED-TASK-INDEX closes source/consumer repair and hands back to TYPE45.3.2. Authored inputs replace tracked generated indexes; parent45.3 retains other families and complete source-reference/unpublished repair before publication. P2 hygiene24.3/.4 precedes features.
 
 ## Latest Completed Slice
 
-GENERATED-TASK-INDEX.1.0 —three authored declarations reconstruct20 dated index records/10094 bytes exactly;15 existing native lookups pass/empty stderr and13 source/body faults reject. All23 root/part/index witnesses and real index remain exact. Source constraints only; no new generated index, snapshot, live consumer or application feature.
+GENERATED-TASK-INDEX.1.1 —native15 absent-output lookups/three regenerations/six force-add0/1/0 controls pass; old staged missing-ID false-green0 becomes rejection1/restored0. Independent metadata/history/owner checks and preserved714/14/14/12 plus31 source denials pass. Three verified index entries/10094 bytes lose tracking; local bodies/modes and20 authored inputs remain. Exact staged canonical CI and normal hooks govern landing.
 
 ## Next Action
 
-Activate GENERATED-TASK-INDEX.1.1: source-driven generation, absent-output bootstrap, staged-source consumers, bounds/lookup/immutable history and verified untracking with actual forced-add rejection. Complete-feature canonical CI follows integration; remaining source-reference/unpublished repair belongs to parent TYPE45.3 before publication.
+Activate TYPE-REFERENCE-BOOK.1.2.23.4.45.3.2: select the next bounded producer-verified output family. Preserve all authored/unique inputs. Parent45.3 owns complete source-reference inventory and unpublished repair before any publication; no published rewrite or other-repository amendment is authorized.
 
 ## Recent Completions
 
+- GENERATED-TASK-INDEX.1.1 —source-driven v1/staged consumers;15 lookups/three regenerate/six force controls; three index entries/10094 bytes removed with inputs/local bytes preserved.
 - GENERATED-TASK-INDEX.1.0 —three source declarations/20 exact records,15 existing lookups/13 refusals/23 unchanged witnesses; integration pending.
 - GENERATED-TASK-INDEX.0 —59 source-bound fields/34168 bytes; all other bytes/TYPE index preserved, eight oracle/two native refusals/public59+whole/native1169 PASS.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.1 —122 verified tracking removals/local bytes/source5 exact; copy/source/force-add/current-generation controls and historical readers PASS.
@@ -29,7 +30,6 @@ Activate GENERATED-TASK-INDEX.1.1: source-driven generation, absent-output boots
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.1.0 — two-pack byte-exact inverse; eight corruptions/order RED/native private-cap ordering; originals intact.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.0 —1410 selected/25720 retained; Rust6/12 private/10 transition/5 recovery controls, restored roots/no quarantine.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.1 — static source anchors; nine specimens/source RED/13 controls; no binding admission.
-- TYPE-REFERENCE-BOOK.1.2.23.4.43 — ten sources/52 IDs/37 pointers/9383 bytes/62 queries/80 controls; Conformance unchanged, further capacity44 owned.
 
 ## History
 

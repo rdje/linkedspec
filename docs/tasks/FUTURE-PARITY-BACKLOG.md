@@ -77,7 +77,9 @@ before implementation.
 
 The stable root is a bounded current index. Every task ID remains unchanged and lives in exactly one semantic
 part; superseded frontier narrative plus legacy global verification, commit, and changelog logs live in the
-immutable history part. The strict machine index is `docs/tasks/FUTURE-PARITY-BACKLOG.index.jsonl`.
+immutable history part. The optional local machine index is `docs/tasks/FUTURE-PARITY-BACKLOG.index.jsonl`.
+Authored choices/source constraints live in `doctrine/task_partitions/FUTURE-PARITY-BACKLOG.json`.
+Lookup/gates derive without the output; never stage generated indexes or temporaries (ADR0141).
 
 | Stable task prefix | Owning part |
 | --- | --- |

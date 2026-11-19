@@ -77,6 +77,9 @@ def controls():
             destination = fixture/'docs/tasks'/source.name
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, destination)
+        profile = fixture / 'doctrine/task_partitions/TYPE-REFERENCE-BOOK.json'
+        profile.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / 'doctrine/task_partitions/TYPE-REFERENCE-BOOK.json', profile)
         subject.ROOT = fixture
         try:
             baseline = subject.archive(tree)
@@ -109,17 +112,25 @@ def controls():
             manifest.write_bytes(raw)
             assert subject.archive(tree) == baseline
             index = fixture/'docs/tasks/TYPE-REFERENCE-BOOK.index.jsonl'
-            raw = index.read_bytes()
+            healthy = subject.current(tree)
+            raw = subject.build_task_index(tree, subject.read, subject.git)
+            index.write_bytes(raw)
             rows = [json.loads(line) for line in raw.splitlines()]
             rows[1]['sha256'] = '0'*64
             index.write_bytes(b''.join(subject.canonical(row) for row in rows))
-            rejects(lambda: subject.current(tree))
+            assert subject.current(tree) == healthy, 'optional generated index became source authority'
             index.write_bytes(raw)
+            original_profile = profile.read_bytes()
+            changed_profile = json.loads(original_profile)
+            changed_profile['members'][0]['mutable'] = False
+            profile.write_bytes(json.dumps(changed_profile).encode())
+            rejects(lambda: subject.current(tree))
+            profile.write_bytes(original_profile)
             current = subject.current(tree)
             assert all(subject.partition(key) in subject.PARTS for key in current)
         finally:
             subject.ROOT = ROOT
-    print('task-narrative: corruption/missing/symlink/rogue/range/duplicate/stale-index controls PASS')
+    print('task-narrative: corruption/missing/symlink/rogue/range/duplicate/source-profile controls PASS; stale cache ignored')
 
 
 def copy_epoch_current_sources(fixture):

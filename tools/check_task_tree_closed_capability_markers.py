@@ -4,8 +4,8 @@
 from __future__ import annotations
 
 import re
-import subprocess
 from pathlib import Path
+from task_tree_index import Snapshot
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -139,23 +139,16 @@ def validate_task_tree(source: str) -> None:
             )
 
 
-def tracked_consumer_candidates() -> set[str]:
-    result = subprocess.run(
-        ["git", "ls-files", "-z", "tools", "scripts", "capability_conformance"],
-        cwd=ROOT,
-        check=True,
-        capture_output=True,
-    )
+def tracked_consumer_candidates(inputs: Snapshot) -> set[str]:
     candidates = {
-        item.decode("utf-8")
-        for item in result.stdout.split(b"\0")
-        if item
+        name for name in inputs.paths
+        if name.split('/', 1)[0] in ('tools', 'scripts', 'capability_conformance')
     }
     candidates.discard("tools/check_task_tree_closed_capability_markers.py")
     return candidates
 
 
-def validate_consumer_inventory() -> None:
+def validate_consumer_inventory(inputs: Snapshot) -> None:
     expected_consumers = {
         consumer
         for family in MARKER_FAMILIES
@@ -164,11 +157,11 @@ def validate_consumer_inventory() -> None:
     markers = all_markers()
     discovered_consumers: set[str] = set()
 
-    for relative in tracked_consumer_candidates():
+    for relative in tracked_consumer_candidates(inputs):
         path = ROOT / relative
-        if not path.is_file():
+        if not inputs.staged and not path.is_file():
             continue
-        source = path.read_text(encoding="utf-8")
+        source = inputs.read(relative).decode('utf-8')
         if "docs/TASK_TREE.md" in source and any(marker in source for marker in markers):
             discovered_consumers.add(relative)
 
@@ -181,7 +174,7 @@ def validate_consumer_inventory() -> None:
 
     for family in MARKER_FAMILIES:
         for relative in family["consumers"]:
-            source = (ROOT / relative).read_text(encoding="utf-8")
+            source = inputs.read(relative).decode('utf-8')
             require(
                 "docs/TASK_TREE.md" in source,
                 f"{family['id']} consumer no longer targets docs/TASK_TREE.md: {relative}",
@@ -243,10 +236,12 @@ def run_mutation_proof(source: str) -> int:
 
 
 def main() -> int:
-    source = TASK_TREE.read_text(encoding="utf-8")
-    validate_task_tree(source)
-    validate_consumer_inventory()
-    mutation_count = run_mutation_proof(source)
+    with Snapshot(ROOT) as inputs:
+        source = inputs.read('docs/TASK_TREE.md').decode('utf-8')
+        validate_task_tree(source)
+        validate_consumer_inventory(inputs)
+        mutation_count = run_mutation_proof(source)
+        inputs.finish()
     print(
         "task-tree-closed-capability-markers: OK "
         f"({len(MARKER_FAMILIES)} families; {len(all_markers())} markers; "

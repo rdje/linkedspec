@@ -1,4 +1,4 @@
-{"member_count":13,"schema_version":1,"surface":"decisions","type":"reference_scope_page"}
+{"member_count":14,"schema_version":1,"surface":"decisions","type":"reference_scope_page"}
 {"bytes":4339,"lines":33,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/decisions/0129-producer-residual-change-history-capacity.md","sha256":"10b565e36721fccc4498dca27b338217549bf0763c860096a4a9d0f56651e5cf","type":"member"}
 {"bytes":3063,"lines":31,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/decisions/0130-finite-engineering-notes-aggregate.md","sha256":"e09b66b9a278977b67bf0edc1bc80368ae1603ae8c191285a57cf206644552b2","type":"member"}
 {"bytes":4425,"lines":34,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/decisions/0131-finite-engineering-notes-member.md","sha256":"91a1dd4978d406dc8df9b64daa7514becda0e9209f138da12f7727a440775829","type":"member"}
@@ -11,4 +11,5 @@
 {"bytes":3048,"lines":52,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/decisions/0138-scalar-null-value-copy.md","sha256":"91f0303b2a51a2d97dbe68e6bab1c4c8f824509b400cddc3e2a86876ef93364d","type":"member"}
 {"bytes":13619,"lines":78,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/decisions/0139-approved-archive-reference-contracts.md","sha256":"de203c5e9ebe39d823b73d0a35b261a56d12a6e6f80293e282998684a13c4798","type":"member"}
 {"bytes":2730,"lines":46,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.0","path":"docs/decisions/0140-generated-artifacts-out-of-git.md","sha256":"7a2040344590e9a6621aabfa9b344b8528b53c7b80cbb1d9a037b6ba4c7da424","type":"member"}
-{"bytes":39421,"lines":184,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.0","path":"docs/decisions/INDEX.md","sha256":"d8fbbb0d052954e57eecb068fc57db523d567c42aed7068e85f0b7f85913e170","type":"member"}
+{"bytes":7719,"lines":63,"owner":"GENERATED-TASK-INDEX.1.1","path":"docs/decisions/0141-source-driven-task-indexes.md","sha256":"9bf1ce4779f6b907282328c2ae08b7cc318e6ad6768aa03fda294694a03c19fb","type":"member"}
+{"bytes":39594,"lines":186,"owner":"GENERATED-TASK-INDEX.1.1","path":"docs/decisions/INDEX.md","sha256":"bf8c94756ed6d5e04530c25bf62d57a7fd006a7f9b08f92183ea1ca083e00f08","type":"member"}

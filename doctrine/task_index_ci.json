@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "owner": "GENERATED-TASK-INDEX.1.1",
+  "activation_commit": "fa808b5042afabca693f710f5feee1e66ad22c8b",
+  "sources": [
+    {
+      "path": "doctrine/project_data_storage/python_entrypoints.json",
+      "before_sha256": "6947039bf3c1bf55532ea5b201f1ff9649bc71f3e07100def3a326ec968e4837",
+      "current_sha256": "6947039bf3c1bf55532ea5b201f1ff9649bc71f3e07100def3a326ec968e4837"
+    },
+    {
+      "path": "doctrine/project_data_storage/python_temporary_owners.json",
+      "before_sha256": "6c4d077d6e0d9dc500a6ee42e431d512a3ca06252f416c0ff47dc13e23a5149d",
+      "current_sha256": "6c4d077d6e0d9dc500a6ee42e431d512a3ca06252f416c0ff47dc13e23a5149d"
+    },
+    {
+      "path": "tools/run_ci_local.sh",
+      "before_sha256": "71881bc3a48eaa4a7b6d12cd747b1e47d0b88d538292edfa9b0a358236019df4",
+      "current_sha256": "df4c425710586cdafaa561301adf19992f14880722b79990841f4f2598399c10"
+    }
+  ],
+  "support": [
+    {
+      "path": "doctrine/generated_artifacts/task-indexes.json",
+      "sha256": "88607915006c41c2f56cef3ff4b994c30c0e0e21c94a61191c5ef48b90f8cfe4"
+    },
+    {
+      "path": "doctrine/task_partitions/FUTURE-PARITY-BACKLOG.json",
+      "sha256": "88da5ee215b1809098768e4ff1f3f8feb8ea917b9f0312419079cd332252a221"
+    },
+    {
+      "path": "doctrine/task_partitions/SESSION-STARTUP-READING.json",
+      "sha256": "2c300e1b5b55eb00b5847d7fdcaacc96705c7faaf85cd2a6c016c7ac56d42a7e"
+    },
+    {
+      "path": "doctrine/task_partitions/TYPE-REFERENCE-BOOK.json",
+      "sha256": "b8d92c85a078b06a26c22c1616de659cc62e459ce939dd013a49613ac8ef6a87"
+    },
+    {
+      "path": "doctrine/readme_stability/routes.jsonl",
+      "sha256": "d1decfe5fa87b60b068daedad7484d863fad3835053c7bae693109df90488d9c"
+    },
+    {
+      "path": "scripts/check_task_tree_partitions.pl",
+      "sha256": "41802df07ab96313bac183bb288f643ae0dc50344c3fe9af2a9212eaeff25fa8"
+    },
+    {
+      "path": "scripts/check_startup_task_partitions.pl",
+      "sha256": "f80068b18497d057e43d9a9df83b021adf62508eba40e7a3ff77bbb8161411ec"
+    },
+    {
+      "path": "scripts/check_task_tree_current_ids.pl",
+      "sha256": "103b8c8537f713a7b5d550c1c4c11fa466187faea8868c56ec1f9c0506a51702"
+    },
+    {
+      "path": "scripts/check_task_tree_metadata.sh",
+      "sha256": "c7c7f9c8868c7f1ec2d969669ddbc56ff39af822dae327c0a68af6e88a056423"
+    },
+    {
+      "path": "tools/task_tree_index.py",
+      "sha256": "57282057befa4b1801430b6cda8622a7e38b2787c408514a3bc8d00a3ddf2d7d"
+    },
+    {
+      "path": "tools/TaskTreeInputs.pm",
+      "sha256": "8da8ae040f022a3b2b2128580432306b6e899894083f1895049d1df28417073f"
+    },
+    {
+      "path": "tools/read_task_tree.pl",
+      "sha256": "77d457227467321419e7b963385644cd6e53f95b1194d6a6a5625efeac932816"
+    },
+    {
+      "path": "tools/update_task_tree_index.pl",
+      "sha256": "35d13480e8d86857114a45c441c568cd6fdc9532bc5f92c23e4436a57f65282e"
+    },
+    {
+      "path": "tools/test_task_tree_index.py",
+      "sha256": "a6eb456292488c4bd7c25aa2c043b13bcd1d6b15e8f094d2e5edc36fdb09728e"
+    },
+    {
+      "path": "tools/task_narrative.py",
+      "sha256": "5d73bd82e07db50a6f93d68a5fae8a6f515937387628b44055bbf0133e3e23f8"
+    },
+    {
+      "path": "tools/check_task_narrative.py",
+      "sha256": "7e20a65c057d3994aff5d1743aa7280433350ad88eea6045873724b3b4e6c18a"
+    },
+    {
+      "path": "tools/read_task_narrative.py",
+      "sha256": "3220376db30428070b992e3ba1588dff08bcc7a21e370c683ad90ae48686b38c"
+    },
+    {
+      "path": "tools/migrate_task_narrative.py",
+      "sha256": "07085149828e8f1d396a51fb87bce1f793a80b0b9128d166ecf577d8e5489db4"
+    },
+    {
+      "path": "tools/check_claim_verification.py",
+      "sha256": "700b513a302c6a1f2983e903925287da6a748e480bee5097f7d9cc4d10639be1"
+    },
+    {
+      "path": "tools/reference_scope.py",
+      "sha256": "c75fa3076ed91594288c6f0c1ad6a4655e7abab5ce91591242f30d9be597a3cd"
+    },
+    {
+      "path": "tools/test_claim_verification_cache.py",
+      "sha256": "0b8cf0690c30f1c53e106037b638d630815ecaf5f41f1a5469df741c7aedef5f"
+    },
+    {
+      "path": "tools/test_task_narrative.py",
+      "sha256": "4104b965f2c155ec637b89e492988c8b327e04f81956b9afffcb2e3e31128cb3"
+    },
+    {
+      "path": "tools/check_task_tree_closed_capability_markers.py",
+      "sha256": "a8f6fa4ea973bc8739d4d6379e673603ab916eab93ea33e8e86effc12a50572a"
+    },
+    {
+      "path": "tools/historical_objective_images.py",
+      "sha256": "171b9ea37e9e99e28f88ef2ce56302ce5d879b1c1afe22085e040e7f8d2470eb"
+    }
+  ]
+}

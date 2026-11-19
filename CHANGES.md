@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-19 — derive task indexes from authored and staged sources
+
+GENERATED-TASK-INDEX.1.1: Source-driven v1 generation/lookup no longer needs a local index. Staged blobs govern partition/current-ID/narrative/owner validation; old working-source false-green for indexed loss of FUTURE.0 is reproduced0 and fixed1/restored0. Three verified index outputs/10094 bytes lose tracking; local bodies/modes and20 authored inputs remain. Native15 lookups/three regenerations/six force-add sequences, unsafe publication, dependent checks and old714/14/14/12 plus31 source denials pass. ADR0141 removes outputs from the task collection without raising limits. Exact staged canonical CI and normal hooks govern landing; remaining classification/history repair stays TYPE45.3-owned.
+
 ## 2026-11-19 — qualify authored task-index source declarations
 
 GENERATED-TASK-INDEX.1.0: Preserve partition choices, authority/bounds and historical source identity/range/lookup constraints as reviewed source inputs. Derive current counts/hashes and source-slice/root hashes without copying index bodies. All20 dated records/10094 bytes reconstruct exactly;15 existing native lookups and13 source/body refusals pass,23 existing witnesses/real index remain exact. No live tools, indexes, task parts or tracking change. Integration.1.1 owns bootstrap/staged consumers/untracking and complete-feature canonical CI; this preparatory source leaf uses focused/doc/normal checks.

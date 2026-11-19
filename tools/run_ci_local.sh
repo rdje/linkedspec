@@ -246,6 +246,10 @@ log "checking generated-artifact rejection through an actual forced addition"
 require_tracked_file tools/test_generated_artifacts.py
 bash "$REPO_ROOT/tools/run_python_project_data.sh" tools/test_generated_artifacts.py
 
+log "checking source-driven task indexes, staged inputs and ignored outputs"
+require_tracked_file tools/test_task_tree_index.py
+bash "$REPO_ROOT/tools/run_python_project_data.sh" tools/test_task_tree_index.py
+
 log "checking task-evidence path coverage through isolated indexes"
 require_tracked_file tools/test_diagnosis_evidence.py
 bash "$REPO_ROOT/tools/run_python_project_data.sh" tools/test_diagnosis_evidence.py

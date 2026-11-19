@@ -1522,29 +1522,67 @@ verified monitor outputs, the derived map and cache destinations. Remaining
 historical checkpoint candidates are owned by cleanup task45.3 and require
 producer-based classification before removal. Authored inputs are preserved.
 
-Task indexes also require this source/output separation. The TYPE index at
-161e580792 reproduces exactly from authored constants and its four task parts,
-but its current updater reads the index before reading those sources. A complete
-private fixture succeeds with the output present and fails when only that output
-is absent. GENERATED-TASK-INDEX.1 owns the bootstrap and consumer repair before
-untracking; this workflow is still pending. Other index families may contain
-unique authored metadata that must be preserved as input. Do not infer that every
-remaining generated artifact has already been removed from Git.
+#### Task indexes derive from authored sources
 
-The prepared source declarations under `doctrine/task_partitions/` retain authored
-partition choices, mutability, authority, bounds, representative lookup IDs and
-historical source identity/range constraints. Current member hashes, sizes and
-line counts remain derived output. A source-preparation reviewer reconstructs
-all three dated indexes exactly from those inputs and authored parts; its 15
-existing public lookups pass and 13 altered-input cases reject:
+The three task families use reviewed declarations under `doctrine/task_partitions/`.
+Keep partition names, paths, mutability, authority, bounds, representative lookup
+IDs and original Git source identity/ranges in those authored inputs. Current
+part hashes, sizes, line counts and serialized indexes are derived output.
+ADR0141 preserves the existing schema-v1 format and independent source/ID/history
+checks while removing the requirement to track generated snapshots.
+
+Lookup does not read or create an index file. These work on a fresh checkout:
 
 ```bash
-bash tools/run_python_project_data.sh docs/checkpoints/task-index-sources45-2026-11-19/review.py
+perl tools/read_task_tree.pl --tree TYPE-REFERENCE-BOOK --id TYPE-REFERENCE-BOOK.1.2.23.4.45.3.2
+perl tools/read_task_tree.pl --tree FUTURE-PARITY-BACKLOG --id FUTURE-PARITY-BACKLOG.14.6.5
+perl tools/read_task_tree.pl --tree SESSION-STARTUP-READING --id SESSION-STARTUP-READING.1
 ```
 
-This reviewer writes no index or source declaration. Live tools still use the
-existing indexes; integration, fresh-checkout bootstrap, staged-source validation
-and verified untracking remain pending under GENERATED-TASK-INDEX.1.1.
+Each returns the complete owning semantic part and rejects a missing stable ID.
+When anything is staged, lookup and validation use immutable staged source blobs.
+Unstaged local changes do not alter that candidate. With no staged candidate,
+they use a checked working view. For example, after staging a task-part edit,
+`git diff --cached -- docs/tasks/` shows the source that validation will use;
+`git diff -- docs/tasks/` shows later local changes outside that snapshot.
+
+The local indexes are optional, ignored caches. The explicit updater can replace
+absent or stale output without reading it first:
+
+```bash
+perl tools/update_task_tree_index.pl --tree TYPE-REFERENCE-BOOK
+perl tools/update_task_tree_index.pl --tree FUTURE-PARITY-BACKLOG
+perl tools/update_task_tree_index.pl --tree SESSION-STARTUP-READING
+```
+
+This writes `docs/tasks/<tree>.index.jsonl` atomically on the repository volume.
+Never stage these files or their publication temporaries. Lookup and CI continue
+to work if the files are absent or malformed. The updater refuses symbolic or
+multiply linked destinations and nested Git repository parents. Authored parts,
+source declarations and immutable history remain tracked.
+
+The original TYPE updater failed when only its generated output was absent.
+The old partition gate also accepted a staged task-ID deletion behind healthy
+working text. Native controls distinguish both failures: source-driven lookup
+succeeds without outputs, and staged validation rejects the lost ID. Current
+checks cover 15 public lookups, regeneration of all three families, and actual
+forced additions for the three indexes and their temporary namespaces:
+
+```bash
+bash tools/run_python_project_data.sh tools/test_task_tree_index.py
+bash scripts/check_task_tree_metadata.sh
+bash scripts/check_generated_artifacts.sh
+```
+
+The native integration test uses private indexes, objects and worktree views of
+this same Git repository, entirely in ignored leased storage. It leaves authored
+inputs and the real index unchanged. Historical source-stage admission preserves
+older CI controls without storing generated source snapshots. Full feature
+admission follows the exact staged canonical gate in `COMMIT.md`.
+
+Only the three producer-verified index tracking entries are removed by this
+repair. Remaining historical checkpoint candidates still belong to task45.3;
+this does not establish that every generated artifact is already outside Git.
 
 For example, the first verified copied-monitor family uses
 `doctrine/generated_artifacts/compiler-cleanup-monitor-telemetry.json`:

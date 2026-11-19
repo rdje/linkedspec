@@ -183,7 +183,7 @@ the active row without copying any closed marker.
 
 Treat every exact task-definition line beginning with `- ID:` outside registered immutable history as current. IDs must
 be repository-wide unique even when one tree is partitioned and another is stored in a single file. A history
-filename is not sufficient for exclusion: derive the exception from a tracked partition index whose matching part
+filename is not sufficient for exclusion: derive the exception from an authored partition declaration whose matching part
 is explicitly immutable, then run one global current-definition census through the task metadata doctrine.
 
 Remove project-specific sections that do not apply to the new project.
@@ -191,13 +191,17 @@ Remove project-specific sections that do not apply to the new project.
 ## Registered Partitioned Trees
 
 `FUTURE-PARITY-BACKLOG`, `SESSION-STARTUP-READING` and `TYPE-REFERENCE-BOOK` use bounded current roots and
-mutable semantic parts. FUTURE and STARTUP retain index-registered immutable history parts; TYPE retains exact
+mutable semantic parts. FUTURE and STARTUP retain source-declared immutable history parts; TYPE retains exact
 closed predecessor narrative separately under `docs/history/task-narrative/`, with current contracts in four
 semantic parts. The current-ID census excludes only explicitly registered immutable task parts. Resolve an exact existing
 child with `perl tools/read_task_tree.pl --tree <tree> --id <stable-id>`; a numeric
 range does not create missing tasks. After editing its owning part, run
 `perl tools/update_task_tree_index.pl --tree <tree>` in the same slice. Keep current
-frontiers in the root and historical source identities unchanged in their registered index or source-archive manifest.
+frontiers in the root and historical source identities unchanged in their authored declaration or source-archive manifest.
+The declarations under `doctrine/task_partitions/` retain partition choices and expected original Git identities.
+Index JSONL files and atomic temporaries are ignored local outputs: never stage them. Lookup and validation work
+without them. When a candidate is staged, readers/gates use immutable staged blobs; unstaged local edits do not
+change that candidate. The updater can regenerate absent or stale outputs from those authored inputs.
 
 Later closed narratives in an unpartitioned tree can use an explicit source epoch:
 `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree PERL-PRIVATE-FACTORY-CAPTURE --epoch TYPE-REFERENCE-BOOK.1.2.20.2 --id PERL-PRIVATE-FACTORY-CAPTURE.1`.

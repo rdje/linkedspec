@@ -4,6 +4,7 @@ import gzip
 from pathlib import Path
 import re
 import subprocess
+from task_tree_index import TREES as PARTITIONED_TREES
 from task_narrative import (ROOT, TREES, PARTS, BASE, CORE, archive, canonical, compact, current,
                             compact_epoch, digest, epoch_local_file, epoch_path, fields, git, nodes, partition, require,
                             verify_epochs)
@@ -106,7 +107,8 @@ def migrate_epoch(epoch, tree, revision):
     epoch_local_file(str(target.relative_to(ROOT)))
     manifest = ROOT / epoch_path(epoch)
     epoch_local_file(str(manifest.relative_to(ROOT)), allow_missing=True)
-    require(not (ROOT / f'docs/tasks/{tree}.index.jsonl').exists(), 'epoch migration requires an unpartitioned tree')
+    require(tree not in PARTITIONED_TREES and not (ROOT / f'docs/tasks/{tree}.index.jsonl').exists(),
+            'epoch migration requires an unpartitioned tree')
     source_commit = git('rev-parse', '--verify', revision + '^{commit}').decode().strip()
     try:
         git('merge-base', '--is-ancestor', source_commit, 'HEAD')

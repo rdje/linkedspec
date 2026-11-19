@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 import re
 import subprocess
+from contextlib import contextmanager
+from task_tree_index import Snapshot, build as build_task_index
 
 ROOT = Path(__file__).resolve().parent.parent
 TREES = ('TYPE-REFERENCE-BOOK', 'SPEC-LANGUAGE-SELF-CONTAINMENT', 'SPEC-FORMAT-TERSE')
@@ -14,6 +16,21 @@ CORE = ('Status', 'Goal', 'Acceptance', 'Dependencies', 'Children', 'Parent', 'V
 PARTS = ('overview', 'helpers-01-39', 'helpers-40-59', 'helpers-60plus')
 BASE = '0db5e9e87b7c1cfaf09936b9629974787038f5e3'
 EPOCH_DIRECTORY = 'docs/history/task-narrative-epochs'
+INPUTS = None
+
+
+@contextmanager
+def selected_inputs():
+    """Bind command validation to one staged or stable working source view."""
+    global INPUTS
+    require(INPUTS is None, 'nested task input snapshot')
+    with Snapshot(ROOT) as snapshot:
+        INPUTS = snapshot
+        try:
+            yield
+        finally:
+            INPUTS = None
+        snapshot.finish()
 
 
 def require(ok, message):
@@ -30,6 +47,8 @@ def digest(raw):
 
 
 def read(path):
+    if INPUTS is not None:
+        return INPUTS.read(path)
     require(isinstance(path, str) and re.fullmatch(r'[A-Za-z0-9_.\-/]+', path)
             and all(x not in ('.', '..') for x in path.split('/')) and not path.startswith('/'), 'unsafe narrative path')
     cursor = ROOT
@@ -112,7 +131,9 @@ def archive(tree):
         raw += content
         offset += len(content)
         expected.add(name)
-    require(set(str(p.relative_to(ROOT)) for p in (ROOT / directory).rglob('*') if p.is_file()) == expected,
+    present = ({name for name in INPUTS.paths if name.startswith(directory + '/')} if INPUTS is not None else
+               {str(p.relative_to(ROOT)) for p in (ROOT / directory).rglob('*') if p.is_file()})
+    require(present == expected,
             'undeclared narrative archive input')
     require(type(meta['bytes']) is int and type(meta['lines']) is int and len(raw) == meta['bytes']
             and raw.count(b'\n') == meta['lines'] and digest(raw) == meta['sha256'], 'archive reconstruction mismatch')
@@ -136,8 +157,7 @@ def strict_pairs(items):
 def current(tree):
     if tree != TREES[0]:
         return nodes(read(f'docs/tasks/{tree}.md'))[1]
-    path = f'docs/tasks/{tree}.index.jsonl'
-    raw = read(path)
+    raw = build_task_index(tree, read, git)
     rows = [json.loads(line, object_pairs_hook=strict_pairs) for line in raw.splitlines()]
     require(raw == b''.join(canonical(row) for row in rows), 'noncanonical TYPE index')
     require(len(rows) == 5 and len(raw) <= 16384, 'TYPE index bound')
@@ -159,7 +179,9 @@ def current(tree):
             require(partition(key) == kind and key not in result, 'TYPE partition routing/duplicate')
             result[key] = value
     declared = {f'{tree}.md'} | {f'{tree}.{kind}.md' for kind in PARTS}
-    present = {p.name for p in (ROOT/'docs/tasks').glob(tree+'*.md')}
+    present = ({Path(name).name for name in INPUTS.paths if Path(name).parent == Path('docs/tasks')
+                and Path(name).name.startswith(tree) and name.endswith('.md')} if INPUTS is not None else
+               {p.name for p in (ROOT/'docs/tasks').glob(tree+'*.md')})
     require(declared == present, 'unknown or missing TYPE current partition')
     root = read(f'docs/tasks/{tree}.md')
     require(not nodes(root)[1] and root.count(b'\n') <= 512 and len(root) <= 65536, 'TYPE root bound/duplicate')
@@ -177,6 +199,10 @@ def epoch_local_file(name, allow_missing=False):
     require(isinstance(name, str) and re.fullmatch(r'[A-Za-z0-9_.\-/]+', name)
             and not name.startswith('/') and all(part not in ('', '.', '..') for part in name.split('/')),
             'unsafe epoch local path')
+    if INPUTS is not None and INPUTS.staged:
+        require(name in INPUTS.entries and INPUTS.entries[name][0] in ('100644', '100755'),
+                'epoch input is missing or nonregular in staged sources')
+        return ROOT / name
     cursor = ROOT
     volume = ROOT.stat().st_dev
     parts = Path(name).parts
@@ -268,7 +294,9 @@ def epoch_source(epoch):
 
 def verify_epochs():
     directory = ROOT / EPOCH_DIRECTORY
-    if not directory.exists():
+    if INPUTS is not None:
+        paths = [ROOT / name for name in sorted(INPUTS.paths) if name.startswith(EPOCH_DIRECTORY + '/')]
+    elif not directory.exists():
         require(not directory.is_symlink(), 'unsafe epoch directory')
         require(not git('ls-tree', '-r', '--name-only', 'HEAD', '--', EPOCH_DIRECTORY).strip(),
                 'retained epoch directory missing')
@@ -278,7 +306,9 @@ def verify_epochs():
         paths = sorted(directory.iterdir())
     expected, selections, sources = set(), set(), set()
     for path in paths:
-        require(path.is_file() and not path.is_symlink() and path.suffix == '.json', 'unknown epoch member')
+        require(path.parent == directory and path.suffix == '.json' and
+                (INPUTS is not None and INPUTS.staged or path.is_file() and not path.is_symlink()),
+                'unknown epoch member')
         epoch = path.stem
         name = epoch_path(epoch)
         expected.add(name)
@@ -304,7 +334,9 @@ def verify_epochs():
     retained = git('ls-tree', '-r', '--name-only', 'HEAD', '--', EPOCH_DIRECTORY).decode().splitlines()
     require(set(retained) <= expected, 'retained epoch member missing')
     # A new pointer cannot silently lose its manifest or name an unregistered ID.
-    for path in (ROOT / 'docs/tasks').glob('*.md'):
+    task_paths = ([ROOT / name for name in sorted(INPUTS.paths) if Path(name).parent == Path('docs/tasks')
+                   and name.endswith('.md')] if INPUTS is not None else (ROOT / 'docs/tasks').glob('*.md'))
+    for path in task_paths:
         raw = read(str(path.relative_to(ROOT)))
         if b'  Narrative epoch:' not in raw:
             continue

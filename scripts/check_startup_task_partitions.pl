@@ -4,6 +4,8 @@ use warnings;
 
 use Digest::SHA qw(sha256_hex);
 use FindBin qw($RealBin);
+use lib "$RealBin/../tools";
+use TaskTreeInputs qw(input_bytes input_exists input_unsafe task_paths);
 use JSON::PP ();
 
 # ADR 0125: this second registered tree has a deliberately closed topology.
@@ -26,10 +28,10 @@ my @PARTS = (
 chdir $ROOT or die "cannot enter repository root: $!\n";
 die "usage: perl scripts/check_startup_task_partitions.pl\n" if @ARGV;
 my %state = (files => {}, unsafe => {});
-$state{members} = [sort glob("$BASE*.md")];
+$state{members} = [grep { index($_, $BASE) == 0 } task_paths()];
 for my $path ("$BASE.md", "$BASE.index.jsonl", map { "$BASE.$_->[0].md" } @PARTS) {
     $state{unsafe}{$path} = 1 if path_has_symlink($path);
-    $state{files}{$path} = read_bytes($path) if -f $path && !$state{unsafe}{$path};
+    $state{files}{$path} = read_bytes($path) if input_exists($path) && !$state{unsafe}{$path};
 }
 $state{source} = git_bytes('show', "$SOURCE_COMMIT:$BASE.md");
 $state{source_blob} = git_bytes('rev-parse', "$SOURCE_COMMIT:$BASE.md");
@@ -179,8 +181,8 @@ sub registry_errors {
     push @errors, 'startup route ownership differs'
         if ($r->{authority} // '') ne $AUTHORITY || ($r->{owner} // '') ne 'LIVE-DOCUMENT-PRESSURE-CONTAINMENT.16.2'
         || ($r->{verifier} // '') ne 'task_tree_metadata' || ($r->{state} // '') ne 'current';
-    push @errors, 'startup index is not a routed member'
-        if ref($r->{members}) ne 'ARRAY' || grep($_ eq "$BASE.index.jsonl", @{$r->{members}}) != 1;
+    push @errors, 'task source collection must exclude generated indexes'
+        if ref($r->{members}) ne 'ARRAY' || @{$r->{members}} != 1 || $r->{members}[0] ne 'docs/tasks/*.md';
     my %expected = (
         "$BASE.md" => {max_lines => 256, max_bytes => 32_768},
         "$BASE.index.jsonl" => {max_lines => 5, max_bytes => 16_384},
@@ -229,21 +231,12 @@ sub line_count { my $n = () = $_[0] =~ /\n/g; return $n + ($_[0] ne '' && $_[0] 
 
 sub path_has_symlink {
     my ($path) = @_;
-    my $cursor = '';
-    for my $part (split m{/}, $path) {
-        $cursor = $cursor eq '' ? $part : "$cursor/$part";
-        return 1 if -l $cursor;
-    }
-    return 0;
+    return input_unsafe($path);
 }
 
 sub read_bytes {
     my ($path) = @_;
-    die "unsafe or missing input: $path\n" if path_has_symlink($path) || !-f $path;
-    open my $fh, '<:raw', $path or die "cannot read $path: $!\n";
-    local $/; my $bytes = <$fh>;
-    close $fh or die "cannot close $path: $!\n";
-    return $bytes // '';
+    return input_bytes($path);
 }
 
 sub git_bytes { return command_bytes('git', '-C', $ROOT, @_) }
@@ -303,7 +296,7 @@ sub run_mutations {
         ['root_frontier_status', sub { $_[0]{files}{"$BASE.md"} =~ s/(`\Q$TREE\E(?:\.[0-9]+)+`\s*\|\s*)`[^`]+`/${1}`invalid-status`/ }],
         ['root_missing_heading', sub { $_[0]{files}{"$BASE.md"} =~ s/^## Retrieval\n//m }],
         ['root_pressure', sub { $_[0]{files}{"$BASE.md"} .= "x\n" x 257 }],
-        ['registry_index', sub { edit_registry($_[0], sub { @{$_[0]{members}} = grep { $_ ne "$BASE.index.jsonl" } @{$_[0]{members}} }) }],
+        ['registry_index', sub { edit_registry($_[0], sub { delete $_[0]{member_limits}{"$BASE.index.jsonl"} }) }],
         ['registry_member_limit', sub { edit_registry($_[0], sub { $_[0]{member_limits}{"$BASE.md"}{max_lines}++ }) }];
     for my $test (@cases) {
         my $copy = $JSON->decode($JSON->encode($valid));

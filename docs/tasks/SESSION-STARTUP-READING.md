@@ -54,7 +54,9 @@ ADR0123 makes that audit separate from ordinary targeted startup and repair work
 | `.50` through `.99` | [SESSION-STARTUP-READING.50-99.md](SESSION-STARTUP-READING.50-99.md) |
 | Immutable original prelude/frontier/global history | [SESSION-STARTUP-READING.history.md](SESSION-STARTUP-READING.history.md) |
 
-The strict schema-v1 index is `docs/tasks/SESSION-STARTUP-READING.index.jsonl`.
+The optional local schema-v1 index is `docs/tasks/SESSION-STARTUP-READING.index.jsonl`.
+Authored choices/source constraints live in `doctrine/task_partitions/SESSION-STARTUP-READING.json`.
+Lookup/gates derive without it; never stage generated indexes or temporaries (ADR0141).
 Ranges allocate ownership, not tasks: a missing ID is rejected even within a range.
 All 395 original child definitions and all original source bytes are preserved.
 The three semantic parts are mutable; the historical part is never an append target.

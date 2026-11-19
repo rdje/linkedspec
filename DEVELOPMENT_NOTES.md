@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-19 — make task source authority independent of generated caches
+
+GENERATED-TASK-INDEX.1.1: Keep authored partition choices and expected historical Git identities in declarations; derive existing v1 counts/hashes in memory. A captured index supplies immutable blobs to native consumers, including history-owner exclusions. The actual old gate reads healthy working text and misses a staged original-ID loss; source-snapshot validation distinguishes it. FD-anchored atomic output refuses symlinks, hardlinks, temporary collisions and nested repositories. Maintained tests use actual staged input identities rather than frozen mutable counts. Source-backed admission preserves prior control populations without new source snapshots; historical native gaps retain TYPE4.2 ownership.
+
 ## 2026-11-19 — preserve historical partition constraints before output untracking
 
 GENERATED-TASK-INDEX.1.0: FUTURE/SESSION records mix derived current snapshots with authored partition and original-source constraints. Retain only those required choices and expected Git identity under doctrine/task_partitions/; compute source-slice/root/current hashes from authored inputs. Independent complete-output comparison against Gitd637 and13 changed-input refusals qualify all three profiles. Existing lookups remain15/15, with23 source/output witnesses unchanged. These are prepared source declarations; live consumers still read old indexes until.1.1 integration. No generated source-body or index snapshot is added.

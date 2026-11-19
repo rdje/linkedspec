@@ -4,6 +4,8 @@ use warnings;
 
 use Digest::SHA qw(sha256_hex);
 use FindBin qw($RealBin);
+use lib "$RealBin/../tools";
+use TaskTreeInputs qw(input_bytes input_exists input_unsafe task_paths);
 use JSON::PP ();
 
 my $ROOT = "$RealBin/..";
@@ -33,8 +35,8 @@ run_self_tests();
 my @errors;
 my ($capacity_records) = decode_index('doctrine/readme_stability/routes.jsonl', \@errors);
 push @errors, collection_registry_errors($capacity_records);
-push @errors, 'task-tree partition index is missing or symbolic'
-    if !-f $INDEX_PATH || path_has_symlink($INDEX_PATH);
+push @errors, 'derived task-tree partition index is unavailable'
+    if !input_exists($INDEX_PATH) || path_has_symlink($INDEX_PATH);
 my ($records, $canonical_lines) = decode_index($INDEX_PATH, \@errors);
 if (@$records != 10) {
     push @errors, 'task-tree index must contain one metadata record and exactly nine part records';
@@ -102,7 +104,7 @@ for my $index (0 .. $#EXPECTED) {
         || ($record->{mutable} ? 1 : 0) != $mutable
         || !same_strings($record->{source_ranges}, $ranges);
     push @errors, "$id part path is unsafe or symbolic" if !safe_path($path) || path_has_symlink($path);
-    push @errors, "$id part is missing" if !-f $path;
+    push @errors, "$id part is missing" if !input_exists($path);
     cover_ranges(\%covered, $ranges, scalar(@source_lines), $id, \@errors);
     my $source_bytes = ranges_bytes(\@source_lines, $ranges, \@errors);
     push @errors, "$id source-range digest mismatch"
@@ -143,7 +145,7 @@ for my $id (sort keys %source_ids) {
 }
 
 push @errors, 'bounded task-tree root is missing or symbolic'
-    if !-f $ROOT_PATH || path_has_symlink($ROOT_PATH);
+    if !input_exists($ROOT_PATH) || path_has_symlink($ROOT_PATH);
 my $root = read_bytes($ROOT_PATH, \@errors);
 push @errors, 'bounded task-tree root exceeds 5,000 lines' if line_count($root) > 5_000;
 push @errors, 'bounded task-tree root exceeds 786,432 bytes' if length($root) > 786_432;
@@ -196,7 +198,7 @@ for my $expected (grep { $_->[4] } @EXPECTED) {
         if index($capability_consumer, $basename) < 0;
 }
 
-my @task_files = grep { -f $_ && !-l $_ } glob('docs/tasks/*.md');
+my @task_files = task_paths();
 my ($total_lines, $total_bytes) = (0, 0);
 for my $path (@task_files) {
     my $bytes = read_bytes($path, \@errors);
@@ -300,12 +302,7 @@ sub safe_path {
 sub path_has_symlink {
     my ($path) = @_;
     return 1 if !safe_path($path);
-    my $cursor = '';
-    for my $part (split m{/}, $path) {
-        $cursor = $cursor eq '' ? $part : "$cursor/$part";
-        return 1 if -l $cursor;
-    }
-    return 0;
+    return input_unsafe($path);
 }
 
 sub line_count {
@@ -318,11 +315,9 @@ sub line_count {
 
 sub read_bytes {
     my ($path, $errors) = @_;
-    return '' if !safe_path($path) || !-f $path || -l $path;
-    open my $fh, '<:raw', $path or do { push @$errors, "cannot read $path: $!"; return '' };
-    local $/;
-    my $bytes = <$fh>;
-    close $fh or push @$errors, "cannot close $path: $!";
+    return '' if !safe_path($path) || !input_exists($path) || input_unsafe($path);
+    my $bytes = eval { input_bytes($path) };
+    if ($@) { push @$errors, "cannot read $path: $@"; return '' }
     return defined($bytes) ? $bytes : '';
 }
 

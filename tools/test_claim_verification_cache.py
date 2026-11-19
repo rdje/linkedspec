@@ -107,11 +107,11 @@ def main():
     tick = chr(96)
     current = store.blob(f"- ID: {tick}REPAIR.1{tick}\n  Status: {tick}active{tick}\n".encode())
     historical = store.blob(f"- ID: {tick}REPAIR.1{tick}\n  Status: {tick}done{tick}\n".encode())
-    index = store.blob(json.dumps({"type": "task_tree_part", "mutable": False,
-                                  "path": "docs/tasks/T.history.md"}).encode() + b"\n")
     tasks = {"docs/tasks/T.md": ("100644", current),
-             "docs/tasks/T.history.md": ("100644", historical),
-             "docs/tasks/T.index.jsonl": ("100644", index)}
+             "docs/tasks/FUTURE-PARITY-BACKLOG.history.md": ("100644", historical)}
+    for tree in ('TYPE-REFERENCE-BOOK', 'FUTURE-PARITY-BACKLOG', 'SESSION-STARTUP-READING'):
+        source = 'doctrine/task_partitions/' + tree + '.json'
+        tasks[source] = ('100644', store.blob((ROOT / source).read_bytes()))
     owners = InputSnapshot(tasks, store.git)
     owners.check_owner("REPAIR.1")
     count = store.calls["cat-file"]

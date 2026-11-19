@@ -5,6 +5,7 @@ import json
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
+from task_tree_index import immutable_histories
 
 ROOT = Path(__file__).resolve().parent.parent
 INDEX = "doctrine/readme_stability/reference-scope/index.jsonl"
@@ -172,13 +173,7 @@ class Snapshot:
 
     def owner_exists(self, owner):
         if self.owner_counts is None:
-            immutable = set()
-            for name in sorted(self.paths):
-                if name.startswith("docs/tasks/") and name.endswith(".index.jsonl"):
-                    for raw in self.read(name).splitlines():
-                        row = strict_json(raw)
-                        if row.get("type") == "task_tree_part" and row.get("mutable") is False:
-                            immutable.add(row["path"])
+            immutable = immutable_histories(self.read, self.paths)
             self.owner_counts = Counter()
             for name in sorted(self.paths):
                 if name.startswith("docs/tasks/") and name.endswith(".md") and name not in immutable:

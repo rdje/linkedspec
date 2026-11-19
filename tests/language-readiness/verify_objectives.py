@@ -130,10 +130,45 @@ ARTIFACT_CI_SUPPORT = (
 )
 DECLARATION_CI_SUPPORT = tuple(path for path in ARTIFACT_CI_SUPPORT
                                if path not in DECLARATION_CI_SOURCES)
+TASK_INDEX_CI_OWNER = 'GENERATED-TASK-INDEX.1.1'
+TASK_INDEX_CI_ACTIVATION = 'fa808b5042afabca693f710f5feee1e66ad22c8b'
+TASK_INDEX_CI_TABLE = 'doctrine/task_index_ci.json'
+TASK_INDEX_CI_TABLE_SHA256 = '296c9885ed90532399496412b134616b9516db37465f0c0ae7e666f470aef5f5'
+TASK_INDEX_CI_SOURCES = (
+    'doctrine/project_data_storage/python_entrypoints.json',
+    'doctrine/project_data_storage/python_temporary_owners.json',
+    'tools/run_ci_local.sh',
+)
+TASK_INDEX_CI_SUPPORT = (
+    'doctrine/generated_artifacts/task-indexes.json',
+    'doctrine/task_partitions/FUTURE-PARITY-BACKLOG.json',
+    'doctrine/task_partitions/SESSION-STARTUP-READING.json',
+    'doctrine/task_partitions/TYPE-REFERENCE-BOOK.json',
+    'doctrine/readme_stability/routes.jsonl',
+    'scripts/check_task_tree_partitions.pl',
+    'scripts/check_startup_task_partitions.pl',
+    'scripts/check_task_tree_current_ids.pl',
+    'scripts/check_task_tree_metadata.sh',
+    'tools/task_tree_index.py',
+    'tools/TaskTreeInputs.pm',
+    'tools/read_task_tree.pl',
+    'tools/update_task_tree_index.pl',
+    'tools/test_task_tree_index.py',
+    'tools/task_narrative.py',
+    'tools/check_task_narrative.py',
+    'tools/read_task_narrative.py',
+    'tools/migrate_task_narrative.py',
+    'tools/check_claim_verification.py',
+    'tools/reference_scope.py',
+    'tools/test_claim_verification_cache.py',
+    'tools/test_task_narrative.py',
+    'tools/check_task_tree_closed_capability_markers.py',
+    'tools/historical_objective_images.py',
+)
 IMAGE_EVOLUTION_INPUTS = (CURRENT_IMAGE_TABLE, CURRENT_IMAGE_HELPER, CURRENT_SUCCESSOR_TABLE,
                           ADDITIONAL_IMAGE_TABLE, LATER_IMAGE_TABLE, RAM_CI_TABLE,
                           ARTIFACT_CI_TABLE, MONITOR_CI_TABLE,
-                          DECLARATION_CI_TABLE) + RAM_CI_SUPPORT + ARTIFACT_CI_SUPPORT
+                          DECLARATION_CI_TABLE, TASK_INDEX_CI_TABLE) + RAM_CI_SUPPORT + ARTIFACT_CI_SUPPORT + TASK_INDEX_CI_SUPPORT
 STORAGE_INVENTORY_OWNER = 'TYPE-REFERENCE-BOOK.1.2.20.1.19'
 STORAGE_INVENTORY_TABLE = 'tests/language-readiness/perl-storage-inventory-evolution.json.gz'
 STORAGE_INVENTORY_TABLE_SHA256 = '99e0726f0a51a06d4e2d86e030ee9385ba83bac85f03c0656396f266f4dbe164'
@@ -718,19 +753,33 @@ def declaration_ci_stage(read=None):
         DECLARATION_CI_ACTIVATION, git, read)
 
 
+def task_index_ci_stage(read=None):
+    read = read_relative if read is None else read
+    current_image_admissions(read)
+
+    class TaskIndexStage(_IMAGE_MODULE.SourceBackedCIStage):
+        SOURCES = TASK_INDEX_CI_SOURCES
+        SUPPORT = TASK_INDEX_CI_SUPPORT
+
+    return TaskIndexStage(read(TASK_INDEX_CI_TABLE), TASK_INDEX_CI_TABLE_SHA256, TASK_INDEX_CI_OWNER,
+                          TASK_INDEX_CI_ACTIVATION, git, read)
+
+
 def ram_ci_inverse(read=None, *, legacy=False):
     read = read_relative if read is None else read
     current_image_admissions(read)
     if legacy:
         return _IMAGE_MODULE.RamCIInverse(read(RAM_CI_TABLE), RAM_CI_TABLE_SHA256,
                                         RAM_CI_OWNER, RAM_CI_ACTIVATION, git, read)
-    declarations = declaration_ci_stage(read)
+    task_indexes = task_index_ci_stage(read)
+    declarations = declaration_ci_stage(task_indexes.read_before)
     monitor = monitor_ci_stage(declarations.read_before)
     policy = artifact_ci_stage(monitor.read_before)
     prior = _IMAGE_MODULE.RamCIInverse(read(RAM_CI_TABLE), RAM_CI_TABLE_SHA256,
                                     RAM_CI_OWNER, RAM_CI_ACTIVATION, git, policy.read_before)
     earlier = _IMAGE_MODULE.ComposedCIInverse(monitor, _IMAGE_MODULE.ComposedCIInverse(policy, prior))
-    return _IMAGE_MODULE.ComposedCIInverse(declarations, earlier)
+    previous = _IMAGE_MODULE.ComposedCIInverse(declarations, earlier)
+    return _IMAGE_MODULE.ComposedCIInverse(task_indexes, previous)
 
 
 def verify_governance_evolution(source, contents, historical_hash):
@@ -739,9 +788,10 @@ def verify_governance_evolution(source, contents, historical_hash):
     result = verify_governance_precursor(source, inverse.restore(contents), historical_hash)
     result.update(current=digest(contents), ram_preflight_owner=RAM_CI_OWNER,
                   ram_preflight_evolution=inverse.report(),
-                  generated_artifact_policy_evolution=inverse.prior.prior.policy.report(),
-                  monitor_retention_ci_evolution=inverse.prior.policy.report(),
-                  generated_artifact_declaration_evolution=inverse.policy.report())
+                  generated_artifact_policy_evolution=inverse.prior.prior.prior.policy.report(),
+                  monitor_retention_ci_evolution=inverse.prior.prior.policy.report(),
+                  generated_artifact_declaration_evolution=inverse.prior.policy.report(),
+                  task_index_source_evolution=inverse.policy.report())
     return result
 
 
@@ -1596,10 +1646,12 @@ def falsify(report):
     def evolution_source(path):
         return images.read_predecessor(path, fixture_read)
     ram_controls = []
-    declarations = declaration_ci_stage()
+    task_indexes = task_index_ci_stage()
+    declarations = declaration_ci_stage(task_indexes.read_before)
     monitor = monitor_ci_stage(declarations.read_before)
     policy = artifact_ci_stage(monitor.read_before)
-    monitor_source = monitor.restore('tools/run_ci_local.sh', evolution_source('tools/run_ci_local.sh'))
+    task_predecessor = task_indexes.restore('tools/run_ci_local.sh', evolution_source('tools/run_ci_local.sh'))
+    monitor_source = monitor.restore('tools/run_ci_local.sh', task_predecessor)
     ram_source = policy.restore('tools/run_ci_local.sh', monitor_source)
     inverse = ram_ci_inverse(policy.read_before, legacy=True)
     for name, candidate in (('source-appended', ram_source + b'# unreviewed\n'),
@@ -1650,7 +1702,7 @@ def falsify(report):
         else:
             raise ValueError('artifact CI input control did not reject')
     monitor_controls = []
-    for name, candidate in (('source-appended', evolution_source('tools/run_ci_local.sh') + b'# unreviewed\n'),
+    for name, candidate in (('source-appended', task_predecessor + b'# unreviewed\n'),
                             ('source-missing', b''),
                             ('source-prior-stage', monitor.before['tools/run_ci_local.sh'])):
         try:
@@ -1692,7 +1744,7 @@ def falsify(report):
             raise ValueError('declaration source control did not reject')
     for name in (DECLARATION_CI_TABLE,) + declarations.SOURCES + declarations.SUPPORT:
         def corrupt_declaration(path):
-            raw = read_relative(path)
+            raw = task_indexes.read_before(path)
             return raw + b' ' if path == name else raw
         try:
             declaration_ci_stage(corrupt_declaration)
@@ -1704,6 +1756,33 @@ def falsify(report):
             declaration_controls.append(name)
         else:
             raise ValueError('declaration input control did not reject')
+    task_index_controls = []
+    changed = 'tools/run_ci_local.sh'
+    current = read_relative(changed)
+    require(current != task_indexes.before[changed], 'task-index source-stage control is ineffective')
+    for name, candidate in (('source-appended', current + b'# unreviewed\n'), ('source-missing', b''),
+                            ('source-prior-stage', task_indexes.before[changed])):
+        try:
+            task_indexes.restore(changed, candidate)
+        except ValueError as error:
+            require(str(error) == 'unreviewed artifact CI source: ' + changed, 'unrelated task-index source rejection')
+            task_index_controls.append(name)
+        else:
+            raise ValueError('task-index source control did not reject')
+    for name in (TASK_INDEX_CI_TABLE,) + task_indexes.SOURCES + task_indexes.SUPPORT:
+        def corrupt_task_index(path):
+            raw = read_relative(path)
+            return raw + b' ' if path == name else raw
+        try:
+            task_index_ci_stage(corrupt_task_index)
+        except ValueError as error:
+            expected = ('unreviewed artifact CI admission' if name == TASK_INDEX_CI_TABLE else
+                        ('unreviewed artifact CI source: ' if name in task_indexes.SOURCES else
+                         'unreviewed artifact CI support: ') + name)
+            require(str(error) == expected, 'unrelated task-index input rejection')
+            task_index_controls.append(name)
+        else:
+            raise ValueError('task-index input control did not reject')
     governance_controls = 0
     controls_by_source = {}
     storage_controls = []
@@ -2080,7 +2159,8 @@ def falsify(report):
             "ram_preflight_ci_mutations_rejected": ram_controls,
             "generated_artifact_ci_mutations_rejected": policy_controls,
             "monitor_retention_ci_mutations_rejected": monitor_controls,
-            "generated_artifact_declaration_mutations_rejected": declaration_controls}
+            "generated_artifact_declaration_mutations_rejected": declaration_controls,
+            "task_index_source_mutations_rejected": task_index_controls}
 
 
 def verify_summary(report, text):

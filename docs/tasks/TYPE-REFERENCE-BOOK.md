@@ -6,6 +6,8 @@
 
 Recover a node with `perl tools/read_task_tree.pl --tree TYPE-REFERENCE-BOOK --id <stable-id>`.
 After editing a mutable part run `perl tools/update_task_tree_index.pl --tree TYPE-REFERENCE-BOOK`.
+This refreshes ignored local output; never stage it. Lookup/gates derive from authored declarations/parts
+under ADR0141 and work without an index file. A staged candidate uses staged source blobs.
 
 | Current semantic part | Stable-ID responsibility |
 | --- | --- |

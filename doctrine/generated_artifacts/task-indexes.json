@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "owner": "GENERATED-TASK-INDEX.1.1",
+  "paths": [
+    "docs/tasks/TYPE-REFERENCE-BOOK.index.jsonl",
+    "docs/tasks/FUTURE-PARITY-BACKLOG.index.jsonl",
+    "docs/tasks/SESSION-STARTUP-READING.index.jsonl"
+  ],
+  "globs": [
+    "docs/tasks/TYPE-REFERENCE-BOOK.index.jsonl.task-tree-update.*",
+    "docs/tasks/FUTURE-PARITY-BACKLOG.index.jsonl.task-tree-update.*",
+    "docs/tasks/SESSION-STARTUP-READING.index.jsonl.task-tree-update.*"
+  ],
+  "snapshot_globs": []
+}

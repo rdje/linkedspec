@@ -3,6 +3,8 @@ use strict;
 use warnings;
 
 use FindBin qw($RealBin);
+use lib "$RealBin/../tools";
+use TaskTreeInputs qw(input_bytes input_exists input_unsafe task_paths source_paths);
 use JSON::PP ();
 
 my $ROOT = "$RealBin/..";
@@ -20,9 +22,9 @@ run_self_tests();
 
 my @errors;
 my %immutable_history = registered_immutable_histories(\@errors);
-my @task_paths = sort glob("$TASK_DIR/*.md");
-push @errors, "task collection member is symbolic: $_" for grep { -l $_ } @task_paths;
-my @task_files = grep { -f $_ && !-l $_ } @task_paths;
+my @task_paths = task_paths();
+push @errors, "task collection member is unsafe: $_" for grep { input_unsafe($_) } @task_paths;
+my @task_files = grep { input_exists($_) && !input_unsafe($_) } @task_paths;
 my %task_file = map { $_ => 1 } @task_files;
 
 for my $path (sort keys %immutable_history) {
@@ -54,22 +56,18 @@ sub registered_immutable_histories {
     my %histories;
     my @tracked_indexes = tracked_index_paths($errors);
     if (join("\0", @tracked_indexes) ne join("\0", @INDEX_REGISTRY)) {
-        push @$errors, 'tracked task-tree index registry drift: expected [' . join(', ', @INDEX_REGISTRY)
+        push @$errors, 'authored task-tree source registry drift: expected outputs [' . join(', ', @INDEX_REGISTRY)
             . '] but found [' . join(', ', @tracked_indexes) . ']';
     }
 
     for my $index_path (@INDEX_REGISTRY) {
-        if (!-f $index_path || -l $index_path) {
-            push @$errors, "tracked task-tree index is not a regular file: $index_path";
+        if (!input_exists($index_path) || input_unsafe($index_path)) {
+            push @$errors, "derived task-tree index is unavailable: $index_path";
             next;
         }
-        open my $fh, '<:raw', $index_path or do {
-            push @$errors, "cannot read task-tree index $index_path: $!";
-            next;
-        };
         my @records;
         my $line_number = 0;
-        while (my $line = <$fh>) {
+        for my $line (split /(?<=\n)/, input_bytes($index_path)) {
             ++$line_number;
             $line =~ s/\r?\n\z//;
             if ($line eq '') {
@@ -83,7 +81,6 @@ sub registered_immutable_histories {
             }
             push @records, $record;
         }
-        close $fh or push @$errors, "cannot close task-tree index $index_path: $!";
 
         my @metadata = grep { ($_->{type} // '') eq 'task_tree_index' } @records;
         if (@metadata != 1) {
@@ -122,16 +119,9 @@ sub registered_immutable_histories {
 
 sub tracked_index_paths {
     my ($errors) = @_;
-    open my $fh, '-|', 'git', 'ls-files', '--', "$TASK_DIR/*.index.jsonl" or do {
-        push @$errors, 'cannot enumerate tracked task-tree indexes';
-        return;
-    };
-    my @paths = map { chomp; $_ } <$fh>;
-    if (!close $fh) {
-        push @$errors, 'git ls-files failed while enumerating task-tree indexes';
-        return;
-    }
-    return sort grep { $_ ne '' } @paths;
+    my @paths = source_paths();
+    return sort map { my $path = $_; $path =~ s{\Adoctrine/task_partitions/}{docs/tasks/};
+                     $path =~ s{\.json\z}{.index.jsonl}; $path } @paths;
 }
 
 sub safe_task_path {
@@ -153,14 +143,8 @@ sub census_current_ids {
             }
             $bytes = $fixture_bytes->{$path};
         } else {
-            open my $fh, '<:raw', $path or do {
-                push @$errors, "cannot read current task file $path: $!";
-                next;
-            };
-            local $/;
-            $bytes = <$fh>;
-            close $fh or push @$errors, "cannot close current task file $path: $!";
-            $bytes = '' if !defined $bytes;
+            $bytes = eval { input_bytes($path) };
+            if ($@) { push @$errors, "cannot read current task file $path: $@"; next }
         }
 
         my $line_number = 0;

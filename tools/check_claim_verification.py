@@ -9,6 +9,7 @@ import json
 import re
 import subprocess
 from pathlib import Path, PurePosixPath
+from task_tree_index import immutable_histories
 
 ROOT = Path(__file__).resolve().parent.parent
 ID = re.compile(r"[A-Z][A-Z0-9-]*(?:\.[0-9]+)+\Z")
@@ -181,14 +182,8 @@ class InputSnapshot:
         require(len(matches) == 1 and matches[0], f'gap repair owner is not open: {owner}')
 
     def _current_owners(self):
-        # Current task identity excludes only index-registered immutable parts.
-        immutable = set()
-        for source in self.files:
-            if source.startswith('docs/tasks/') and source.endswith('.index.jsonl'):
-                for line in self.read(source).splitlines():
-                    part = json.loads(line)
-                    if part.get('type') == 'task_tree_part' and part.get('mutable') is False:
-                        immutable.add(part['path'])
+        # Authored declarations own history identity; generated indexes are optional.
+        immutable = immutable_histories(self.read, self.files)
         owners = {}
         for source in self.files:
             if source.startswith('docs/tasks/') and source.endswith('.md') and source not in immutable:

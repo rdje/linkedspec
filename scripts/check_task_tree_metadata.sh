@@ -21,9 +21,10 @@ perl scripts/check_startup_task_partitions.pl
 bash tools/run_python_project_data.sh tools/check_task_narrative.py
 perl scripts/check_task_tree_current_ids.pl
 
-perl - <<'PERL' docs/tasks/*.md
+perl -Itools - <<'PERL'
 use strict;
 use warnings;
+use TaskTreeInputs qw(input_bytes task_paths);
 
 my @bad;
 
@@ -98,10 +99,8 @@ assert_pending_fixture('superseded-replacement', <<'FIXTURE', 0);
   Commit: `none - superseded without implementation`
 FIXTURE
 
-for my $file (@ARGV) {
-    open my $fh, '<', $file or die "cannot read $file: $!\n";
-    local $/;
-    my $text = <$fh>;
+for my $file (task_paths()) {
+    my $text = input_bytes($file);
 
     push @bad, pending_node_errors($file, $text);
 
