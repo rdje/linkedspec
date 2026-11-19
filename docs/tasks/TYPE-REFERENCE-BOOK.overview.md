@@ -3862,9 +3862,10 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3`
   Status: `active`
   Goal: Verify and remove remaining tracked generated artifacts, preserving authored inputs and source data.
-  Acceptance: Migrate bounded producer families with regeneration/gaps, consumer repairs and ignore/index guards. Preserve authored/unique inputs. Audit unpublished blobs before publishing; published rewrites need separate coordination, no force push. Scope/queue: docs/checkpoints/generated-monitor-telemetry45-2026-11-19/PLAN.md.
-  Source-reference boundary: Any rewrite must inventory/rebind every claim/CI/epoch/MEM preimage, including809ce9e; never rely on dangling local objects.
-  Schedule: P1 before feature/proof-payload work; `.0` first telemetry family, then remaining classified families. Never repeat rejected broad untracking.
+  Acceptance: Full Scope contract; preserve authored/unique inputs and never untrack unclassified files.
+  Source-reference boundary: Rebind all claim/CI/epoch/MEM preimages, incl809ce9e; retain every source.
+  Schedule: P1 before features/proof payloads; Scope orders verified families. No broad untracking.
+  Scope: docs/checkpoints/generated-monitor-telemetry45-2026-11-19/PLAN.md
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0`
   Status: `done`
@@ -3878,9 +3879,19 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Claim verification: `docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0.json`
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.1`
+  Status: `done`
+  Priority: P1; next.
+  Goal: Untrack two verified monitor cohorts; preserve local/source inputs.
+  Scope: docs/checkpoints/generated-monitor-copies45-2026-11-19/REVIEW.md
+  Acceptance: Full Scope contract.
+  Verification tier: `focused`
+  Focused checks: Copy/source/index controls, current generation, old readers and doc gates.
+  Canonical trigger: Final clean push; no enforcement code change.
+  Claim verification: `docs/claims/TYPE-REFERENCE-BOOK.1.2.23.4.45.3.1.json`
+
+- ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.2`
   Status: `pending`
-  Priority: P1 next, before features.
-  Goal: Migrate the next producer-verified output family; protect authored inputs and own replay/history gaps.
+  Goal: Verify next output cohort.
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.1`
   Status: `superseded`

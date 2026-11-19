@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.45.3.1",
+  "paths": [],
+  "globs": [
+    "docs/checkpoints/perl-direct-paths-2026-11-18/telemetry/*",
+    "docs/checkpoints/perl-root-qualification-plan-2026-11-18/telemetry/*"
+  ],
+  "snapshot_globs": []
+}

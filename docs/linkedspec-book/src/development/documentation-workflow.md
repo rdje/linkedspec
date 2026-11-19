@@ -1532,6 +1532,30 @@ is rejected, and the existing cleanup reader still passes. Fresh current native
 generation produces all62 sidecars in leased storage, whose raw pack disappears
 after drain. This does not promise exact old telemetry or full native replay.
 
+Two further publishers use a 61-sidecar profile that excludes the plain pack
+progress log: the telemetry directories in perl-direct-paths-2026-11-18 and
+perl-root-qualification-plan-2026-11-18. Their 122 files (251,573 bytes) match both
+original measurements and indexed bodies; their five captured inputs each match
+authored Git sources. The owned perl-plan-monitor-copies declaration protects
+these destinations while preserving all local files. A coherently edited source
+archive is refused even when its accompanying hashes are updated.
+
+The private candidate probe stages the reviewed configuration in isolated object
+storage and tests actual ignored/forced additions for both destinations. Its
+configuration hashes must match final staging; the real index remains unchanged.
+The standalone commands distinguish dated local-copy checks from source-only
+enforcement checks:
+
+```bash
+bash tools/run_python_project_data.sh docs/checkpoints/generated-monitor-copies45-2026-11-19/audit.py inspect --after-untrack
+bash tools/run_python_project_data.sh docs/checkpoints/generated-monitor-copies45-2026-11-19/audit.py index
+```
+
+The first command needs the preserved original local sidecars. The second needs
+only authored sources/configuration. Fresh generation uses leased storage and
+does not reproduce an old historical observation. Full recipes and limits live
+in docs/checkpoints/generated-monitor-copies45-2026-11-19/REVIEW.md.
+
 Historical CI hashes the old detector and base. One exact reviewed declaration
 stage restores Git457 source preimages before the existing monitor, policy and
 RAM stages. Twelve new refusals preserve714 older governance denials and both

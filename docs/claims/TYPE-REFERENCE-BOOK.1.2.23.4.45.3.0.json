@@ -8,7 +8,7 @@
       "scope": "Exact compiler-cache-cleanup45 telemetry destination. No physical deletion, unclassified removal or published rewrite.",
       "rederive": {
         "status": "checked",
-        "command": "bash tools/run_python_project_data.sh docs/checkpoints/generated-monitor-telemetry45-2026-11-19/audit.py paths; git rm --cached --pathspec-from-file=.linkedspec-data/generated-artifact-repair/telemetry45-paths.z --pathspec-file-nul; bash tools/run_python_project_data.sh docs/checkpoints/generated-monitor-telemetry45-2026-11-19/audit.py inspect --after-untrack",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/generated-monitor-telemetry45-2026-11-19/audit.py paths > .linkedspec-data/generated-artifact-repair/telemetry45-paths.z; git rm --cached --pathspec-from-file=.linkedspec-data/generated-artifact-repair/telemetry45-paths.z --pathspec-file-nul; bash tools/run_python_project_data.sh docs/checkpoints/generated-monitor-telemetry45-2026-11-19/audit.py inspect --after-untrack",
         "granularity": "Exact compiler-cache-cleanup45 telemetry destination. No physical deletion, unclassified removal or published rewrite.",
         "result": "Native0; before/after62 complete payload records and five source identities agree; index62 ->0. Source archive has exactly five regular Git-exact bodies/modes. Cached origin/main has0 family entries; introduction05a17b159fa3bd7a506c53d83bdf7e2523310e2e remains in unpublished history."
       },

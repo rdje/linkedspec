@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "owner": "TYPE-REFERENCE-BOOK.1.2.23.4.45.3.1",
+  "claims": [
+    {
+      "name": "verified-copy-disposition",
+      "statement": "Only122 copied monitor files/251573 bytes lose tracking; every local name, complete payload hash, size and mode, and both five-source sets remain exact.",
+      "scope": "Two explicit publisher destinations,61 files each. Preserve all local files and authored/unique inputs; no other artifact classification or physical disposal.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/generated-monitor-copies45-2026-11-19/audit.py paths > .linkedspec-data/generated-artifact-repair/copies45-final-paths.z; git rm --cached --pathspec-from-file=.linkedspec-data/generated-artifact-repair/copies45-final-paths.z --pathspec-file-nul; bash tools/run_python_project_data.sh docs/checkpoints/generated-monitor-copies45-2026-11-19/audit.py inspect --after-untrack",
+        "granularity": "Each selected original/copy/index body and mode, every captured source member versus retained authored Git1c8, and complete before/after local records.",
+        "result": "Native audits0/empty stderr;61/113526 and61/138047; index61 to0 each. All payload/source rows exact. Cached origin has0 selected paths; introductions7c01182a68/9af8736da7 remain unpublished history."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "Filename or self-consistent metadata could hide changed copies or unique authored source input.",
+        "oracle": "Original and indexed bytes, exact five regular source members and independent authored Git bodies, with actual changed-copy and coherently altered-capsule specimens.",
+        "red_control": "Both healthy copies/capsules pass. Both changed copies reject; both policy bodies with matching updated sizes/hashes reject at source Git bytes/mode differ."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored auditor, reused primitives, generator/configuration and recipes are retained. Generated channels/path lists/packs/source capsules stay ignored. Exact old telemetry/native/toolchain/OS/outer/per-read/source-origin replay is unavailable; first failed prototype body is not retained. No physical-space or whole-input closure."
+      }
+    },
+    {
+      "name": "private-candidate-index-enforcement",
+      "statement": "Both reviewed destinations refuse ordinary ignored addition, accept actual private force addition and then reject it through the unchanged guard; each guard sequence is0/1/0.",
+      "scope": "Private candidate index/object storage/worktree views only. Existing detector/base/CI/source stages unchanged; no extra Git repository.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/generated-monitor-copies45-2026-11-19/audit.py index",
+        "granularity": "Each actual private addition/removal, real-index bytes, reviewed configuration bytes/modes/hashes versus final staging and actual run absence.",
+        "result": "Final native0/empty stderr; two0/1/0 sequences, real index unchanged, configuration staging exact and actual run absent. First probe1 on nested-only root reader is corrected by an explicit root adapter."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "The new configuration could fail to guard either destination, or tests could alter the real index.",
+        "oracle": "Actual Git ignored/forced additions, immutable private index blobs, guard output naming the precise destination, real-index byte comparison and staged configuration identities.",
+        "red_control": "Both forced outputs produce actual guard1; removal restores0 and ordinary addition refuses1. Real index remains exact."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored auditor, reused primitives, generator/configuration and recipes are retained. Generated channels/path lists/packs/source capsules stay ignored. Exact old telemetry/native/toolchain/OS/outer/per-read/source-origin replay is unavailable; first failed prototype body is not retained. No physical-space or whole-input closure."
+      }
+    },
+    {
+      "name": "current-profile-regeneration",
+      "statement": "Fresh native generation at f70a8742e produces62 sidecars including the selected61-name profile and five authored Git-exact source inputs; raw bytes146955826 reread to the producer SHA256.",
+      "scope": "Current committed/cached-ref scope only. Raw output and fixtures are leased; no exact old report replay or whole-environment admission.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/generated-monitor-copies45-2026-11-19/audit.py regenerate",
+        "granularity": "Actual generated namespace, selected profile, five captured source bodies/modes, full raw reread/size and actual run absence.",
+        "result": "Final corrected-source native0/empty stderr;62/selected61/five authored inputs,146955826 bytes; raw/run absent after drain."
+      },
+      "falsify": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "This individual stream is not independently faulted or run under whole-input denial. Prior framing controls and a complete reread do not close native/toolchain/OS/per-read/first-use/source-origin routes."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored auditor, reused primitives, generator/configuration and recipes are retained. Generated channels/path lists/packs/source capsules stay ignored. Exact old telemetry/native/toolchain/OS/outer/per-read/source-origin replay is unavailable; first failed prototype body is not retained. No physical-space or whole-input closure."
+      }
+    },
+    {
+      "name": "historical-reader-compatibility",
+      "statement": "Both existing default historical reviewers pass after selected tracking removal, with empty stderr and current_boundary=false.",
+      "scope": "Historical integrity only: original direct-source10/root-plan8 controls are not fresh application, PPI or native executions.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/perl-direct-paths-2026-11-18/review.py; bash tools/run_python_project_data.sh docs/checkpoints/perl-root-qualification-plan-2026-11-18/review.py",
+        "granularity": "Actual native exit/channels and fixed loader boundary of each existing reviewer after untracking.",
+        "result": "Both native0/empty stderr; both current_boundary=false. Selected live telemetry has no loader in either reviewer."
+      },
+      "falsify": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "No fresh independent read-denial experiment or whole-environment custody audit is performed. Existing original historical mutation observations remain dated; broader proof stays4.2-owned."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored auditor, reused primitives, generator/configuration and recipes are retained. Generated channels/path lists/packs/source capsules stay ignored. Exact old telemetry/native/toolchain/OS/outer/per-read/source-origin replay is unavailable; first failed prototype body is not retained. No physical-space or whole-input closure."
+      }
+    }
+  ]
+}

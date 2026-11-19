@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-PNT: verified generated-output migration. First copied-monitor family45.3.0 is implemented and focused checked; exact staged canonical CI governs landing. Remaining bounded families/history repair stay45.3-owned before features; P2 hygiene24.3/.4 follows.
+PNT: verified generated-output migration. Two further monitor-copy cohorts45.3.1 remove122 tracking entries while preserving all local payloads/authored inputs. Focused checks pass; remaining families/history repair stay45.3-owned before features. P2 hygiene24.3/.4 follows.
 
 ## Latest Completed Slice
 
-TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0 —62 copied sidecars/191259 bytes untracked, all local bytes/modes and five authored Git inputs preserved. Current native62/5 regeneration and real-family force-add0/1/0 PASS. Final guard18 fixes Windows-drive validation; exact source stage12 preserves714/14/14. No physical deletion or published rewrite; canonical admission governs landing.
+TYPE-REFERENCE-BOOK.1.2.23.4.45.3.1 —122 files/251573 bytes untracked; local names/hashes/sizes/modes and source5 per cohort exact. Copy/coherent-source refusals, private force-add0/1/0 each, current generation and historical readers PASS. No selected payload disposal or new native/application admission.
 
 ## Next Action
 
-Activate TYPE-REFERENCE-BOOK.1.2.23.4.45.3.1 after clean landing: verify the next producer family, preserve authored/unique inputs and repair regeneration/consumers before untracking. Parent45.3 must inspect/rebind all exact source references before final unpublished repair. Do not reuse the old rewriter blindly.
+Activate TYPE-REFERENCE-BOOK.1.2.23.4.45.3.2: select the next producer-verified output cohort. Parent45.3 owns all remaining families and complete source-reference/unpublished repair before publishing. Preserve unique inputs and other repositories; never reuse the old rewriter blindly.
 
 ## Recent Completions
 
+- TYPE-REFERENCE-BOOK.1.2.23.4.45.3.1 —122 verified tracking removals/local bytes/source5 exact; copy/source/force-add/current-generation controls and historical readers PASS.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0 —62 tracking removals/local bytes exact; guard18, native62/5, forced-add0/1/0 and source-stage12/714/14/14 PASS.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.2.2 — streaming default/latest3, explicit capture, crash71 fixed, source-stage controls and case-only disposal.
 - REPO-HYGIENE.24.2 —716184 canonical copies removed; retained bytes exact,12 controls/10 refusals/regeneration41 PASS; root211.27GB.
@@ -29,7 +30,6 @@ Activate TYPE-REFERENCE-BOOK.1.2.23.4.45.3.1 after clean landing: verify the nex
 - TYPE-REFERENCE-BOOK.1.2.23.4.43 — ten sources/52 IDs/37 pointers/9383 bytes/62 queries/80 controls; Conformance unchanged, further capacity44 owned.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.0 — root plan/contracts preserved; capacity43 first; existing TYPE index cap GREEN/oversize RED.
 - TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.1 — closed34/candidates52/conditional targets33;12 specimens/source RED/11 controls; all binding/root admission open.
-- TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.0 — full322 statements/192 operands/10128 Variable-family nodes; source controls pass, finite paths remain.
 
 ## History
 

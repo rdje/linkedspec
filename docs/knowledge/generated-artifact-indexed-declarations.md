@@ -6,10 +6,12 @@ answers:
   - "does the artifact guard trust weaker working-tree declarations"
   - "which first copied monitor telemetry family was untracked"
   - "why does changing the artifact guard break historical CI source verification"
+  - "which additional copied monitor profiles use61 sidecars"
+  - "why does the copied monitor reader reject root gitignore"
 date: 2026-11-19
-status: implemented and focused checked; exact staged canonical admission governs landing
+status: first declaration stage canonical verified at f70a8742e; subsequent data-family checks focused
 tags: [git, artifacts, doctrine, source-integrity]
-evidence: "docs/checkpoints/generated-monitor-telemetry45-2026-11-19/REVIEW.md; TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0"
+evidence: "docs/checkpoints/generated-monitor-telemetry45-2026-11-19/REVIEW.md; docs/checkpoints/generated-monitor-copies45-2026-11-19/REVIEW.md; TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0/.1"
 reverify: "bash tools/run_python_project_data.sh tools/test_generated_artifacts.py; bash tools/run_python_project_data.sh docs/checkpoints/generated-monitor-telemetry45-2026-11-19/index_control.py"
 ---
 
@@ -36,3 +38,18 @@ native/physical/historical replay claim follows.
 The first candidate accepts a Windows drive-rooted pattern; an actual indexed
 RED identifies the missing drive check. Final18-case validation rejects it.
 Earlier17-case observations are retained as earlier candidates, not relabeled.
+
+The direct-path/root-plan publishers copy 61 sidecars each, excluding the plain
+pack progress log. Their 122 files (251,573 bytes) and both five-source capsules match
+originals/index bodies/authored Git1c8. Only these verified destinations extend
+the existing declaration contract; the detector, base and historical stages stay
+unchanged. Coherent private capsule edits distinguish metadata consistency from
+authored Git identity. Native current generation remains separate from old replay.
+
+The reused copy reader intentionally accepts nested relative directories only.
+It rejects the empty parent of root .gitignore. The new auditor's explicit root
+configuration adapter uses directory/file descriptors, no-follow and stable
+regular/owner/device/size checks. The first adapter misuse exits1 before any real
+index mutation; corrected private candidate controls preserve the actual index.
+Its configuration hashes must agree with final staging. Generated results remain
+ignored, with broader native/first-use/per-read/physical replay gaps owned by4.2.

@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-19 — verify copied profiles through private candidate indexes
+
+The two publishers omit the plain progress log, giving61 files each. Coherent capsule metadata cannot hide a body differing from authored Git. Private candidate configuration hashes match final staging; actual force additions reject without changing the real index. The first root .gitignore read hits the older nested-only contract; an explicit bounded no-follow FD adapter fixes this local auditor. Generated reports stay ignored; exact old/prototype/native replay remains qualified. Owner TYPE-REFERENCE-BOOK.1.2.23.4.45.3.1.
+
 ## 2026-11-19 — extend indexed declarations while preserving historical source stages
 
 TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0: Keep the historical base declaration unchanged; reviewed owned source shards extend it. Read regular immutable objects from one index snapshot, with bounded strict schemas and portable relative patterns. Actual predecessor acceptance and Windows-drive omission are RED; final18 controls and family force-add0/1/0 pass with private objects/worktree views and an unchanged real index. A source-backed Git457 stage restores old detector/test images before the prior monitor/policy/RAM stages, retaining714/14/14 controls with12 new denials. Only62 verified copied sidecars lose tracking; all local bytes and five authored Git inputs survive. Existing reader0 and fresh native62/5 are distinguished from historical replay/native closure. Exact staged canonical CI governs landing. Recipes/limits: docs/checkpoints/generated-monitor-telemetry45-2026-11-19/REVIEW.md.

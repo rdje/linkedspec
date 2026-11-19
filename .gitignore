@@ -42,3 +42,5 @@ docs/checkpoints/**/__pycache__/
 
 # Verified copied monitor outputs; authored recipes and records stay tracked.
 /docs/checkpoints/compiler-cache-cleanup45-2026-11-18/telemetry/
+/docs/checkpoints/perl-direct-paths-2026-11-18/telemetry/
+/docs/checkpoints/perl-root-qualification-plan-2026-11-18/telemetry/

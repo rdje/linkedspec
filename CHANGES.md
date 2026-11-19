@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-19 — untrack two verified monitor-copy cohorts
+
+Remove tracking only from122 publisher-generated sidecars/251573 bytes. Original/index/local payloads and both five-source capsules remain exact; source/index controls, current generation, two historical readers and book checks pass. Existing guard/base/CI/source stages are unchanged; full CI stays at publication. No selected local file is deleted. Owner TYPE-REFERENCE-BOOK.1.2.23.4.45.3.1.
+
 ## 2026-11-19 — untrack verified monitor copies and extend indexed declarations
 
 TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0: Only62 copied monitor sidecars/191259 bytes lose tracking; all local hashes/modes and five Git-exact source inputs remain. Native current62/5 regeneration passes and its run disappears. Final detector18 and real-family force-add0/1/0 preserve the real index. A Windows-drive omission is reproduced and fixed; earlier17-case observations remain dated. Reviewed source shards extend the unchanged base. Exact Git457 preimages preserve old714/14/14 controls with12 new denials; old cleanup reader0 is historical integrity, not fresh Rust. Unpublished blobs remain for parent45.3 repair before publication. No generated report/snapshot is committed. Exact staged canonical CI governs landing. Recipes/limits: docs/checkpoints/generated-monitor-telemetry45-2026-11-19/REVIEW.md.
