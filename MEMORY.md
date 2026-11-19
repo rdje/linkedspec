@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `288a450e13dc27457a56e2d901aca2aace7722e4` — clean Rust cleanup boundary; derive current HEAD from Git.
-- latest_completed_leaf: `REPO-HYGIENE.24.1` — bound history-fixture lifetime and protect report destinations.
-- active_work_unit: `REPO-HYGIENE.24.1` (completed); task_owner: docs/tasks/REPO-HYGIENE.md.
+- activation_commit: `07b219cbf0eb16262d5aa688e8bbdbf7c7bd9e2c` — clean canonical fixture repair; derive current HEAD from Git.
+- latest_completed_leaf: `REPO-HYGIENE.24.2` — remove verified history-fixture source copies.
+- active_work_unit: `REPO-HYGIENE.24.2` (completed); task_owner: docs/tasks/REPO-HYGIENE.md.
 - run_state: PNT; continue after each clean commit unless the director pauses.
-- next_action: Activate REPO-HYGIENE.24.2 and classify the old history-rollover-eof views by actual producer/source identity, repository boundaries and liveness; remove only verified generated inactive data, preserving unmatched authored inputs.
+- next_action: Activate TYPE-REFERENCE-BOOK.1.2.23.4.45.2.2 to bound new monitor retention, then verified tracked-output audit45.3; P2 REPO-HYGIENE.24.3/.24.4 follow before feature work. Its P1 fixture prerequisites .24.1/.24.2 are complete.
 - in_flight_uncommitted: none.
-- evidence: Before41 passes but leaves104124416 bytes. Final41 semantic rows identical; success/default failure remove owned runs; explicit retention survives then purges only its isolated namespace. Reports survive;13 reason-sensitive path/ownership/overwrite controls pass. Exact staged canonical receipt governs landing.
-- qualification: Old fixed-root copies remain unclassified. No exhaustive host-security, historical native replay or broader language admission follows. Full native/outer provenance remains4.2; source/report recipes are tracked and generated evidence ignored.
-- footprint: Last dated root du265335283712 bytes after monitor/Rust cleanup, about95.78GB below pre-monitor by that method; not a physical/APFS net-space claim. Current Rust target1.98GB; source/package stores and other repositories preserved.
-- publication: Committed4c6 versus cached3e04 estimated146735949 bytes/18 ahead, versus original1100581449; later commits excluded. Published base unchanged; no force push authorized.
-- continuity: Policy4c6 canonical; monitor9cb/Rust288 focused. Fixture24.2 then bounded retention45.2.2 and verified tracked-output45.3 precede features. Global rules installed for new sessions. Conditional roots2/44.1/44.2/39/41/native30/4.2 stay open. Shared24GB/serial intensive jobs; latest cleanup2026-11-18.
+- evidence: Removed716184 distinct single-link canonical Git copies/58872102912 allocated file bytes. Exact retained102884 regular payloads/logical stat,120965 directories/2940 symlinks; twelve controls/ten refusals PASS. Public regeneration41 PASS, managed run absent and588 legacy runs unchanged. Normal hooks govern this focused slice; producer07b is canonical with1035 phase0/32260 factory/66x2 CLI PASS.
+- qualification: Unmatched copies remain protected for24.4; checker historical-scope repair24.3 stays owned. No full native/outer4.2, exact inode replay or physical/APFS net-space admission. Authored recipes/concise outcomes tracked; generated plans/journals/reports ignored.
+- footprint: Dated gdu root269986222080 ->211270926336 bytes; legacy61203636224 ->2331533312. Current separate .linkedspec-data148667740160/rust6096519168 bytes. File accounting only; runtime builds and local-output overhead remain explicit. Latest cleanup2026-11-19.
+- publication: Committed4c6 versus cached3e04 estimated146735949 bytes/18 ahead, versus original1100581449; later commits excluded. Published base unchanged; no force push authorized. Global artifact rule installed for new sessions; unclassified Git candidates remain45.3.
+- continuity: Monitor9cb/Rust288/fixture07b committed. Conditional roots2/44.1/44.2/39/41/native30/4.2 remain open. Shared24GB/one own intensive job; all disposed files are verified generated copies, other repositories untouched.

@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "owner": "REPO-HYGIENE.24.2",
+  "claims": [
+    {
+      "name": "canonical-copy-disposition",
+      "statement": "Across588 legacy runs,716184 distinct single-link canonical Git copies are removed:57546479256 logical/58872102912 allocated file bytes. Source census942973 entries; final residue226789. Canonical Git88 inputs, authored sources, other repositories, unmatched files and links are preserved.",
+      "scope": "Exact final plan and native local disposal at activation07b; namespace and byte checks before each unlink. No published-history rewrite or unclassified output disposal.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/REPO-HYGIENE.24.2/cleanup.py plan; bash tools/run_python_project_data.sh docs/checkpoints/REPO-HYGIENE.24.2/cleanup.py dispose",
+        "granularity": "Every selected canonical path/mode/size/SHA256, single-link inode and current identity; complete retained namespace and payloads. Dated one-shot commands refuse existing output or changed activation.",
+        "result": "Native0; all716184 selected names absent;226789 exact retained entries. Current-UID lsof native0/empty stderr/zero hits. Twelve controls, including ten refusals, PASS."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "Filename or ignore status alone proves disposal safety; a held root still authorizes deletion after its name is replaced, or an open outside alias is invisible.",
+        "oracle": "Actual private payload/inode/root replacement, symlink/repository marker/hardlink and held-alias specimens; independent public Git source identities and final complete namespace.",
+        "red_control": "Old active-root conditions accept actual replacement without unlink; repaired guard refuses. Ten intended refusals include actual payload corruption/current metadata, replaced inode/root, outside link and open alias. Positive canonical copy and idle observation PASS."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored classifier, guards, controls, public generator and canonical Git88 source inputs remain. Generated plans/journals/native channels stay ignored. Removed inode metadata and full native/toolchain/first-use/outer custody are not exact historical replay; no bulk output archive or physical-space claim is made."
+      }
+    },
+    {
+      "name": "retained-data-and-regeneration",
+      "statement": "Retained102884 regular payloads/logical identities,120965 directory identities and2940 symlink targets are exact. After disposal the public generator passes41 checks, its managed run disappears and the same588 legacy directories remain.",
+      "scope": "Actual before/after retained census and one post-disposal public41-check regression. No broad backend or immutable native replay admission.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/project_data_run.sh bash docs/checkpoints/REPO-HYGIENE.24/launch.sh .linkedspec-data/repo-hygiene24-disposal-2026-11-19/regeneration.json .linkedspec-data/repo-hygiene24-disposal-2026-11-19/regeneration-run.txt",
+        "granularity": "All retained regular bytes/logical stat, directory identifiers and link targets; every native semantic row, actual managed-run absence after drain and report source hash.",
+        "result": "Native0/41PASS; ignored report6268535 bytes, actual run absent and588 legacy runs unchanged. Every observed retained payload is exact."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "Old generated source copies are required for regeneration, or cleanup can silently consume unmatched input.",
+        "oracle": "Maintained public generator after actual old-copy removal; complete retained before/after hashes and explicit rejected mutation specimens.",
+        "red_control": "Changed payload/current metadata rejects at the hash boundary; replaced inode rejects at identity. Regeneration succeeds with old copies absent and all41 semantic checks pass."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored classifier, guards, controls, public generator and canonical Git88 source inputs remain. Generated plans/journals/native channels stay ignored. Removed inode metadata and full native/toolchain/first-use/outer custody are not exact historical replay; no bulk output archive or physical-space claim is made."
+      }
+    },
+    {
+      "name": "dated-footprint",
+      "statement": "gdu -sx -B1 measures legacy61203636224 ->2331533312 and repository269986222080 ->211270926336 bytes. Separate current subtrees measure .linkedspec-data148667740160 and rust6096519168 bytes. Root change58715295744 bytes is dated file-allocation accounting.",
+      "scope": "Dated tool observations after disposal and managed regeneration drain. Separate subtree invocations can count shared inodes across operands; no physical/APFS free-space causation is claimed.",
+      "rederive": {
+        "status": "checked",
+        "command": "gdu -sx -B1 .; gdu -sx -B1 .linkedspec-data/scratch/history-rollover-eof; gdu -sx -B1 .linkedspec-data; gdu -sx -B1 rust",
+        "granularity": "Actual complete command outputs before/after; same whole-repository method as earlier cleanup, with local ledger/report overhead retained.",
+        "result": "Legacy drops exactly58872102912 by this method. Root drops58715295744; current root211270926336. These are observations, not a physical recovered-space guarantee."
+      },
+      "falsify": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "No quiet-volume independent physical-free-space experiment is performed. Selection/link controls establish disposal safety, not filesystem physical causation; do not turn file-allocation observations into that claim."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "TYPE-REFERENCE-BOOK.1.2.23.4.2",
+        "reason": "Authored classifier, guards, controls, public generator and canonical Git88 source inputs remain. Generated plans/journals/native channels stay ignored. Removed inode metadata and full native/toolchain/first-use/outer custody are not exact historical replay; no bulk output archive or physical-space claim is made."
+      }
+    }
+  ]
+}

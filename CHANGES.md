@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-19 — remove verified history-fixture source copies
+
+REPO-HYGIENE.24.2: Removed716184 distinct single-link copies of88 canonical Git history inputs after full byte/identity and host-liveness checks. Exact final226789 entries preserve102884 regular payloads/logical identities,120965 directories and2940 symlinks. Twelve controls/ten refusals and public post-disposal41 checks PASS; managed run absent/legacy588 unchanged. Legacy gdu61.20 ->2.33GB; root269986222080 ->211270926336 bytes, with local output overhead and physical-space limits explicit. First private liveness scope/count labels and active-root guard are qualified before disposal; original local observations remain. No generated payload/archive is tracked. Unmatched classification24.4 and checker24.3 remain scheduled; P1 bounded retention45.2.2/output45.3 follow. Recipes: docs/checkpoints/REPO-HYGIENE.24.2/REVIEW.md.
+
 ## 2026-11-18 — bound history-fixture lifetime and protect report destinations
 
 REPO-HYGIENE.24.1: The committed helper passes41 checks but leaves a104124416-byte fixture outside managed cleanup; its pure report validator also accepts README.md. Allocate fixtures only inside the validated live managed run. Require fresh ignored reports outside scratch and create exclusively through checked directory handles. Final41 semantic rows match the baseline; success/default failure clean up, requested failure retention survives then purges only its isolated run, and all reports survive. Thirteen path/ownership/overwrite controls pass. Existing legacy copies remain for verified-only .24.2 classification. Exact staged canonical CI governs landing; no generated reports or snapshots are committed. Recipes and limits: docs/checkpoints/REPO-HYGIENE.24/REVIEW.md.

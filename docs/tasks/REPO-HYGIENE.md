@@ -3,7 +3,7 @@
 ## Metadata
 
 - Tree ID: `REPO-HYGIENE`
-- Status: `active` / .24.1 implemented; .24.2 verified old-view cleanup next
+- Status: `active` / .24.1/.24.2 complete; remaining checker/residue work scheduled
 - Roadmap lane: `Overall roadmap — repository maintenance`
 - Created: `2026-06-16`
 - Last updated: `2026-11-18` (monitor/Rust cleanup committed; .24.1 repairs recurring fixture growth)
@@ -68,7 +68,7 @@ the durable handoff state current.
   Claim verification: none: Source-established growth intake and scheduled ownership only; declare actual measurements before activation.
   Acceptance: A normal successful invocation preserves required durable reports and leaves no disposable fixture root, historical results remain unchanged, failure/retention semantics are explicit and verified, and the independent current cleanup23 disposition stays immutable.
 
-  Children: `.1` producer/report safety and lifetime; `.2` verified old-view disposition; `.3` bounded task-acceptance checklist selection. The director's generated-artifact policy supersedes bulk proof archival: retain authored inputs/recipes and concise outcomes, with local outputs ignored and historical replay gaps disclosed.
+  Children: `.1` producer/report safety and lifetime; `.2` verified old-view disposition; `.3` bounded task-acceptance checklist selection; `.4` unmatched-copy classification. The P1 lifetime/disposal prerequisites are .1/.2; later P2 .3/.4 follow monitor retention45.2.2 and tracked-output45.3, before feature work. The director's generated-artifact policy supersedes bulk proof archival: retain authored inputs/recipes and concise outcomes, with local outputs ignored and historical replay gaps disclosed.
   Related owned defect: project_report_path currently accepts a tracked source destination such as README.md and later write_text can overwrite it. Reproduce through the pure path helper only, without writing any source; .24.1 restricts reports to declared ignored storage, refuses overwrite/managed-run destinations and protects directory/repository boundaries.
 
 - ID: `REPO-HYGIENE.24.1`
@@ -87,12 +87,19 @@ the durable handoff state current.
   Outcome: Exact before success leaves104124416-byte legacy view despite owned run deletion. Final52c8969b preserves all41 healthy rows with zero legacy growth and preserved ignored report. Default/injected-retained failures preserve reports and fail only the two injected command checks; isolated public purge removes only its known retained run. Thirteen path/ownership/overwrite controls pass, including the added literal-parent refusal; source bytes remain untouched. Source/recipes/results: docs/checkpoints/REPO-HYGIENE.24/REVIEW.md. Exact staged canonical receipt governs landing; .24.2 classifies existing views after the clean commit. No generated evidence is tracked.
 
 - ID: `REPO-HYGIENE.24.2`
-  Status: `pending`
+  Status: `done`
   Goal: Qualify and remove only verified inactive generated copies in the old history-rollover-eof namespace.
   Dependencies: `REPO-HYGIENE.24.1` clean acceptance.
   Acceptance: Inventory by actual producer/source identity and boundary/liveness; preserve unmatched authored inputs, unique source data and every real Git repository. Keep original recipes/canonical documentation and concise counts, never a bulk Git proof archive. Separate exact disposed/retained populations and physical-space limits; update latest-only cleanup record.
-  Planned tier: `focused`; canonical only if a shared workflow changes.
-  Claim verification: none: Pending classification and measured disposition, not a claim that every old view is disposable.
+  Activation: Clean07b219cbf0eb16262d5aa688e8bbdbf7c7bd9e2c; .24.1 canonical/all11 hooks/post-pointer PASS, promoted receipt, brief0 and clean Git.
+  Scope: Private authored cleanup recipes under docs/checkpoints/REPO-HYGIENE.24.2/, ignored plans/ledgers under .linkedspec-data/repo-hygiene24-disposal-2026-11-19, legacy fixture copies and normal book/Knowledge/task/live/cleanup records. No shared workflow, submodule or other repository changes.
+  Verification tier: `focused`
+  Focused checks: Classify exact ordinary fixture archive copies by published producer source/Git content identity; inventory all other data separately, retain unmatched authored inputs and every Git/device/symlink boundary. Real corruption/replacement/repository/link/liveness controls, pre-unlink byte/inode and final residue/retained-byte checks; history/book/Knowledge/memory/diff and normal hooks. Reuse existing bounded descriptor/lsof mechanisms where suitable; no new bulk proof archive.
+  Canonical trigger: None for bounded local disposal/private recipes after canonical producer .24.1 acceptance; escalate only if shared storage/build/gate policy must change.
+  Claim verification: `docs/claims/REPO-HYGIENE.24.2.json`
+  Safety review: First read-only census completes before a requested stop; no deletion journal exists. Private closed-alias test accidentally observes the declared legacy namespace while its real census is active, so lsof correctly refuses it; pass the private namespace explicitly rather than weaken the observer. Review also adds per-file named-root versus held-root identity checks, with actual replacement/old-condition acceptance and repaired refusal controls. Preserve the first local plan/channels and regenerate the complete final plan after the source change; no legacy files have been removed.
+
+  Outcome: Final942973-entry census qualifies716184 distinct single-link copies of88 canonical Git inputs across588 runs. All removed after successful alias-aware lsof and per-file root/ancestor/inode/byte checks. Exact final226789 entries retain102884 regular payloads/logical identities,120965 directories and2940 symlinks. Twelve private controls/ten refusals and actual post-disposal41 PASS, run absent/legacy588 unchanged. Legacy gdu61.20 ->2.33GB; root269986222080 ->211270926336 bytes, with file-accounting/physical-space limits explicit. Latest-only cleanup record, public book and source cards align. Recipes: docs/checkpoints/REPO-HYGIENE.24.2/REVIEW.md. Normal hooks govern focused landing; further unmatched classification is24.4.
 
 - ID: `REPO-HYGIENE.24.3`
   Status: `pending`
@@ -102,6 +109,14 @@ the durable handoff state current.
   Acceptance: Isolated-index historical-word control rejects under the old checker and accepts only a complete selected checklist under the repair; genuinely incomplete selected checklists still refuse. Preserve other task and source-evidence requirements.
   Planned tier: `canonical` because the shared gate changes.
   Claim verification: none: Scheduled checker defect and actual current refusal intake; declare controls on activation.
+
+- ID: `REPO-HYGIENE.24.4`
+  Status: `pending`
+  Priority / scheduling: P2 after P1 bounded retention45.2.2 and tracked-output45.3, before feature work.
+  Goal: Classify the remaining102884 regular fixture files without treating unmatched authored source variants as disposable.
+  Acceptance: Establish exact producer/Git source or regeneration identities for any further removal; preserve unmatched unique sources, links and every repository boundary. Retain concise inventory/recipes and disclose historical replay limits. The2.33GB residual includes directory metadata and protected files; it is not a declared disposable population.
+  Planned tier: `focused`; canonical only if shared infrastructure changes.
+  Claim verification: none: Scheduled classification, no further disposal/coverage claim.
 
 - ID: `REPO-HYGIENE.1`
   Status: `done`
@@ -509,3 +524,12 @@ the durable handoff state current.
 - [x] **ADDRESSED (verified)** — Final native41 matches before; success/default failure clean runs, explicit retention survives then purges only its isolated case. Reports survive and13 intended path/ownership/overwrite refusals pass.
 - [x] **NO REGRESSION** — Only the two injected command rows fail in failure controls;39 others remain healthy. Direct document-history/registered doctrines and exact staged canonical gate govern landing; no broader language admission is inferred.
 - [x] **LOCKSTEP** — Book, Knowledge, source/report contract, claims, task/frontier/live/memory and histories describe the same bounded repair; legacy-view disposal remains separate .24.2.
+
+## Acceptance Checklist — REPO-HYGIENE.24.2
+
+- [x] **REPRODUCE / ISSUE** — Exact942973-entry legacy census/588 runs, with88 retained canonical Git history inputs; large completed fixture copies survive their original runs.
+- [x] **ROOT CAUSE (WHY + WHERE)** — The formerly fixed scratch lifetime accumulates copies; source provenance distinguishes716184 exact copies from102884 unmatched regular files. First private liveness scope and missing active-root name check are resolved before disposal.
+- [x] **FIX** — Only hash-qualified current-owner/device single-link copies unlink through checked directory handles. Preserve all unmatched bytes, link targets, directories and repository boundaries; no bulk Git proof archive.
+- [x] **ADDRESSED (verified)** — Native0/716184 removed, exact226789 retained entries. Twelve controls/ten refusals PASS, including actual active-root replacement and open-alias detection.
+- [x] **NO REGRESSION** — Public post-disposal41 checks PASS; managed run absent and588 legacy directories unchanged. No broader language/backend admission; git diff --check and normal doctrines govern focused landing.
+- [x] **LOCKSTEP** — Book/Knowledge/claim/task/frontier/live/memory and latest-only cleanup record describe exact disposed and retained sets; broader provenance4.2 remains open.

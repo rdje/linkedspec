@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":3494,"lines":50,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-sparse-and-structural-slots.md","sha256":"a8ec1e7af23de9245e2af160da06593b3965129d8a303090fd61a2737a80c450","type":"member"}
 {"bytes":4946,"lines":65,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-staged-annotation-statement-origins.md","sha256":"9a7c0171cf007704c2b66687946f61d614f5708fe966c757c17b9e83b6dd59d6","type":"member"}
 {"bytes":9686,"lines":76,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-staged-ast-enrichment-carriers-admission.md","sha256":"217d382d2d80ed53d4a348cf9d87e1c87fb1ff9fb6e222d156b07ca44e0bf7a9","type":"member"}
 {"bytes":6778,"lines":72,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-staged-ast-enrichment-current-depth-authority.md","sha256":"da1b0f60a680ac7245eb47ff338b8bc3232e91a101e1f0e615ffa16a13bf89d4","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":2766,"lines":34,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-bare-variable-newline-consumption.md","sha256":"8da50da82b131e5f7e8e400d1db5ef9e58538b57f2d1501c1bbe9d32500fa38c","type":"member"}
 {"bytes":3658,"lines":55,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-blind-fluent-parent-push.md","sha256":"16f20cc09aa660ca21fb4f6b216599f3a774ab47cd67e11f0d9e3660638067ee","type":"member"}
 {"bytes":5034,"lines":73,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-blind-fluent-return-values.md","sha256":"d25b8a6d36da97af4bd90d142f9b18ee072fef29bdf1a89ae8725b487f0fc9e7","type":"member"}
-{"bytes":2478,"lines":35,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-blind-postcall-iteration-outcomes.md","sha256":"75756a3c53ecb2b411d9df34110f73fb7da2fc9443ed61b5337765d9e47a6d34","type":"member"}

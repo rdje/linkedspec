@@ -7,7 +7,7 @@ answers:
   - "where may the history regression write its optional report"
   - "how can a history regression failure retain diagnosis safely"
 date: 2026-11-18
-status: implemented with focused checks; exact canonical acceptance required
+status: canonical producer repair07b219cbf; focused old-copy disposal24.2 verified
 tags: [history, cleanup, storage, reports, lifecycle]
 evidence: "REPO-HYGIENE.24.1; docs/checkpoints/REPO-HYGIENE.24/REVIEW.md; docs/claims/REPO-HYGIENE.24.1.json"
 reverify: "bash tools/run_python_project_data.sh tools/test_document_history_rollover.py"
@@ -35,5 +35,4 @@ this shared producer repair; focused results do not imply wider language admissi
 
 Use the maintained Python wrapper. Optional reports are ignored local outputs;
 choose a new filename for a new run. Exact historical native replay and full
-outer provenance remain4.2. REPO-HYGIENE.24.2 owns safe old-view classification
-and disposal; authored inputs and every other repository remain protected.
+outer provenance remain4.2. REPO-HYGIENE.24.2 removes716184 verified source copies with41 regeneration checks passing; unmatched files remain owned24.4. See [[history-fixture-verified-copy-disposal]]. Authored inputs and every other repository remain protected.

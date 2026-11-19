@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":8856,"lines":87,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-typed-source-compatibility-alias-gap.md","sha256":"84c15e4cfe684de809f61b679a410a6f3318571731fad2c7fed573735145803c","type":"member"}
 {"bytes":14447,"lines":175,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-unicode-rule-label-preflight.md","sha256":"310077a1b13d77617da64e8e0fa3694d9873ae4d9145ad0758df9462a417c3dc","type":"member"}
 {"bytes":3877,"lines":55,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-uniform-binding-runtime.md","sha256":"c6d70114e3c18c4abd9d24c0c6a60add0f0fc21a65ff8c3898aeff7441860684","type":"member"}
 {"bytes":2718,"lines":39,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-unknown-runtime-helper-diagnostic-gap.md","sha256":"ec1c62f88970cc1b653eba43081555052bd2ed9eca4332e01c8224ece251af08","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":23260,"lines":205,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-invocation-and-callable-consumer-reading.md","sha256":"71c3ec4aa9c7902e811a4bb1b72a269956f841d128168b407886df232e089eae","type":"member"}
 {"bytes":15807,"lines":258,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-json-matching-reading-and-integer-encoding-gap.md","sha256":"5c53696003496300395ad7b04d404bed3ae5123bd247ac7eb0fbb2792e3dacbd","type":"member"}
 {"bytes":3736,"lines":54,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.75.6.5","path":"docs/knowledge/lua-key-count-result-guards.md","sha256":"ff177bfc4c9794189063d730608a5d4af8aa5f4ea0eae48c62ab247aaaa73752","type":"member"}
-{"bytes":3357,"lines":49,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.75.5","path":"docs/knowledge/lua-length-result-guards.md","sha256":"1327c984b36506e8295f865ba865910808863b4a906d6bfe873f42f25430b4e0","type":"member"}

@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":3526,"lines":37,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-logical-truthiness-host-scalars.md","sha256":"0f73dce0ccb675a7bd6e8610c8b47a20ff0ebdca5603441640c8e3e8d8644a1c","type":"member"}
 {"bytes":3339,"lines":40,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-lossless-child-composition-readiness.md","sha256":"fdc0563cbda6a7b0ac8969976d9d51cedc8f5b389efd2934a2a1d5883015c978","type":"member"}
 {"bytes":3468,"lines":45,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-lossless-segmentation-readiness.md","sha256":"d63a7eef4252ebfa0f0eb94dbcfeaa257562ee5478f99fd43562efd87f08bde3","type":"member"}
 {"bytes":7435,"lines":94,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-main-method-required-capture.md","sha256":"6234833af14e9e3f3dcbb87bf6eeb561b0265321570c3a38b589941172121f30","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":3818,"lines":51,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-source-location-slice-compatibility.md","sha256":"0e3c35d118acea5112191ff54528ecfd694bad170c449f8172ac9c6f38c5a177","type":"member"}
 {"bytes":6350,"lines":59,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-source-membership-callable-signature-precedence.md","sha256":"17dd611057ca668313a4c0efd102e36a216fae6bb02823b38b73a0e7f4840ab7","type":"member"}
 {"bytes":3184,"lines":49,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.0","path":"docs/knowledge/perl-source-token-census.md","sha256":"d87c51ff725a45c0cd47f6e0e49c0ebafb0bfc42449488e05e6d1be8c8d99860","type":"member"}
-{"bytes":3494,"lines":50,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-sparse-and-structural-slots.md","sha256":"a8ec1e7af23de9245e2af160da06593b3965129d8a303090fd61a2737a80c450","type":"member"}

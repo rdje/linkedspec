@@ -1516,8 +1516,9 @@ until a fresh existing test target succeeds.
 The November18 Rust cleanup quarantines the old target and passes the existing
 six rule-call selection tests from an empty replacement with one worker. Cargo
 then removes822,736 generated file names, whose unique allocated file total was
-42.76GB. Package stores and RGX preparation remain available. The current target
-uses about1.98GB. This is a focused regression with prepared dependencies, not
+42.76GB. Package stores and RGX preparation remain available. The replacement target
+used about1.98GB at that cleanup checkpoint; later canonical builds regenerate
+additional outputs. This is a focused regression with prepared dependencies, not
 a cold bootstrap or the complete Rust suite.
 
 A preservation check must distinguish output bytes from allocated disk blocks.
@@ -1538,8 +1539,8 @@ The history regression used a fixed scratch directory outside its managed run.
 An actual successful invocation passed41 checks and left a104MB view behind.
 The current helper allocates under a validated live run instead. The wrapper
 removes success/default-failure fixtures after the process group drains; explicit
-failure retention keeps diagnosis. Old views still require separate producer,
-input, repository-boundary and liveness classification before removal.
+failure retention keeps diagnosis. Old views require separate producer, input, repository-boundary and liveness
+classification before removal, as the verified-copy cleanup below illustrates.
 
 Run the current regression from the repository root:
 
@@ -1569,3 +1570,29 @@ default cleanup and requested retention behave as documented. Thirteen path,
 ownership and overwrite controls pass. The full canonical gate separately
 admits this producer change. Recipes and limits are in
 `docs/checkpoints/REPO-HYGIENE.24/REVIEW.md`; generated reports remain local.
+
+### Remove verified copies while preserving unmatched inputs
+
+The November19 cleanup compares old fixture copies with the producer's88 retained
+Git history inputs. It removes716,184 exact ordinary copies across588 runs after
+full path/mode/length/hash, owner/device, single-link, liveness and current-root
+checks. The same namespace retains102,884 unmatched regular files,120,965
+directories and2,940 symlinks. Their observed bytes, link targets and directory
+identities remain exact. A familiar filename or ignored location alone never
+qualifies a file for removal.
+
+Twelve private controls include ten refusals for changed/replaced payloads and
+roots, links, repository markers and live aliases. The public history regression
+then regenerates its fixtures from Git and passes all41 checks; its managed run
+is gone afterward. Keep the canonical sources and generator recipe, and remove
+only copies that can be tied to them. Unmatched source variants stay protected.
+
+Dated GNU du file-allocation measurements put the old namespace at61.20GB before
+and2.33GB after, and the repository at269.99GB before and211.27GB after this slice.
+The selected files account for58.87GB; local ledger/report overhead makes the
+whole-root difference58.72GB. These numbers do not establish physical APFS free
+space. The later Rust directory measurement is6.10GB, including current sources
+and rebuilt outputs. Recipes and limits are in
+`docs/checkpoints/REPO-HYGIENE.24.2/REVIEW.md`. Generated plans, journals and reports
+remain ignored local data; further unmatched-copy classification is separately
+owned.
