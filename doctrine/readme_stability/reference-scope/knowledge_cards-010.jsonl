@@ -10,6 +10,7 @@
 {"bytes":6346,"lines":69,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-staged-ast-enrichment-recursive-authority.md","sha256":"4c2c8f7576879183f76992fe04866efd566be5d3eb6830dfb725677fdb0a1add","type":"member"}
 {"bytes":17995,"lines":165,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-staged-marker-retired-identity-risk.md","sha256":"75ff9ad2cf164bfc1e85b73118b589e7fb13cbd6826f3d44eb004369d0796279","type":"member"}
 {"bytes":3064,"lines":18,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-string-predicate-source-guards.md","sha256":"854a040955aac53e6136ccf4d6cfbc86dc5776a3731d850320b4cdf427e7d7c0","type":"member"}
+{"bytes":5121,"lines":94,"owner":"DART-STARTUP-READING.2.1.3","path":"docs/knowledge/perl-switch-callable-literal-gap.md","sha256":"148f21593d0ab8305d1e72ddb926fb0b38509a0ebd9a4dbb0563ff749ed04e61","type":"member"}
 {"bytes":6086,"lines":84,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-trace-wrapper-source-observation-gap.md","sha256":"025b0939c814b4935a34c50d221aef5f9f8a4194d55b4e63334eb750d513873c","type":"member"}
 {"bytes":4135,"lines":58,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-typed-error-json-observation-boundary.md","sha256":"3fc5eda9e3752596b5dcde88e3c2a3da0b3610804c47676c7901cb73572780bf","type":"member"}
 {"bytes":1633,"lines":24,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-unicode-artifact-filename-aliases.md","sha256":"48fd9e73cf77d15669d22bca8b72239f8c23f6f9b0f9bc03f7a2e93918a61b48","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":4637,"lines":86,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-array-slice-boundary-panics.md","sha256":"70b8fabb8813bc998107ee42927ae75f33b6e0f5684fea12b2e9d321e758c59e","type":"member"}
 {"bytes":3766,"lines":54,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.78.2","path":"docs/knowledge/rust-array-transform-result-guards.md","sha256":"ecdc63bac037b582f7772db7efda649b001e173f49f3325805ebcbba438821e3","type":"member"}
 {"bytes":4018,"lines":50,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-array-tree-traversal-receiver-blocks.md","sha256":"d41a1ad187dcc25e90bf46dfd9cf3db45b6243aaa05dab0c214472edc7d9c9bf","type":"member"}
-{"bytes":2766,"lines":34,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-bare-variable-newline-consumption.md","sha256":"8da50da82b131e5f7e8e400d1db5ef9e58538b57f2d1501c1bbe9d32500fa38c","type":"member"}

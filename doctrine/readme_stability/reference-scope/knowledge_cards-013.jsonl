@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":1316,"lines":15,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.40","path":"docs/knowledge/task-epoch-indented-node-boundary.md","sha256":"6fa221522b56c05b41e37a35657a693d8f4d5371c58c40e447130b595722a883","type":"member"}
 {"bytes":2028,"lines":30,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.38","path":"docs/knowledge/task-epoch-legacy-dependency-field-boundary.md","sha256":"0abe18f6e64e48293b0ad3b2bdd8c09b0192ecce85f371f8706eb8a3877249fc","type":"member"}
 {"bytes":1869,"lines":17,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.0","path":"docs/knowledge/task-evidence-capacity-and-type-index-guard.md","sha256":"633b3ca2e641c891a577f04be14880a12679c45d73aba7830ae4e2d9a4fb378d","type":"member"}
 {"bytes":3281,"lines":52,"owner":"GENERATED-TASK-INDEX.1.1","path":"docs/knowledge/task-index-generated-bootstrap.md","sha256":"852063a155c91a6522814b521794b4626f8458deb5382103189b8421a3b3ca26","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":3763,"lines":33,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/uniform-binding-array-end-result-supersession.md","sha256":"d0723bf4eef9984506ec141a6ce7e3f25260b7f37a86640f12613447e41bc92c","type":"member"}
 {"bytes":3629,"lines":52,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/uniform-binding-neutral-contract.md","sha256":"7f917b986a488b58f7a27efe12018761f5eca7a2244b891097f7689c288f6cf5","type":"member"}
 {"bytes":2857,"lines":36,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/uniform-expression-compatibility-retirement-doctrine.md","sha256":"daeeecc6f12102331c492fc7d2e8a4463242426e1b02cb72ff3a2ae338ed72b8","type":"member"}
-{"bytes":9575,"lines":135,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/user-function-parser-state-boundary.md","sha256":"fc083f0efd3b137746e5afa232026a50fe9a86dea24ef12ba6cf7a02b09dfbb9","type":"member"}

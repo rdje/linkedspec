@@ -33,7 +33,7 @@ for my $row (@{$fixture->{cases}}) {
    : $diagnostic->{code} eq 'duplicate_switch_default' ? qr/^default.*\}$/s
    : qr/^(?:case\(\)|default\(1\))$/, "$id exact diagnostic fragment");
  }
- next if exists $row->{reject}; # Peer rejection repair is .2.1.3, not an oracle.
+ next if exists $row->{reject}; # Rejection is covered by t/attached_switch_validation.t.
  my $lowered = LinkedSpec::call_spec_handler_subst('Top', $source);
  for my $diagnostic (@{$row->{diagnostics}}) {
   like($lowered, qr/LINKEDSPEC_UNSUPPORTED_ACTIONIR_HELPER:mystery_probe/,

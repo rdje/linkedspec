@@ -35,7 +35,7 @@
 {"bytes":1991,"lines":29,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.0","path":"docs/knowledge/dart-array-loader-roles.md","sha256":"71d1a1007dffdbeead4b9a24b7b113640bf8a5ad36292028ba7486015be9d707","type":"member"}
 {"bytes":5223,"lines":71,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.79.6.3","path":"docs/knowledge/dart-array-pipeline-result-guards.md","sha256":"e4eea101cdae197edcdc0c5afc7f0727babca639e29a26209406a19d5aae204a","type":"member"}
 {"bytes":5610,"lines":75,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.20","path":"docs/knowledge/dart-array-transform-result-guards.md","sha256":"604ad9b9da573168dc017fe9f399e7b921dace79d858f4cd1eece222b4b25f68","type":"member"}
-{"bytes":13313,"lines":191,"owner":"DART-STARTUP-READING.2.1.2","path":"docs/knowledge/dart-attached-switch-body-omission.md","sha256":"fb69510b5c54474ea045b7f84cc1f4f8a65bae34aae40e99b60504a6a3b9b334","type":"member"}
+{"bytes":13488,"lines":193,"owner":"DART-STARTUP-READING.2.1.3","path":"docs/knowledge/dart-attached-switch-body-omission.md","sha256":"b425de7e2ba19fe102ec584544af5b41d7dce96506fa575b00b9333db5759d22","type":"member"}
 {"bytes":2075,"lines":29,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-backend-interpreter-first-plan.md","sha256":"22d152c75a9c8ad7151dc4f838bec6308155edef5d831582a9b6e27f60d4174c","type":"member"}
 {"bytes":5120,"lines":57,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-backend-scaffold-package.md","sha256":"82cf8c480260395f3ed2ec7e53f72a6caed2db81ff4f43afd84ac423614f3f03","type":"member"}
 {"bytes":2883,"lines":44,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-blind-fluent-parent-push-gap.md","sha256":"a885f073a73994ef82b2becc1f40f1af9131fa309415a79aa5d313403b0d2d06","type":"member"}

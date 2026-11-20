@@ -700,6 +700,7 @@ sub _parse_control_flow_head {
    source_expr => $args[0],
   );
   if (ref($attached_fields) eq 'HASH') {
+   _validate_switch_attached_body($attached_fields->{body});
    my $branches = _parse_switch_attached_branches(
     $attached_fields->{body_source},
     $attached_fields->{body_source_span}{start},
@@ -780,6 +781,88 @@ sub _split_attached_block_expr {
   open_idx => $open_idx,
   close_idx => $close_idx,
  }
+}
+
+sub _validate_switch_attached_body {
+ my ($body, $marker_only, $seen) = @_;
+ return unless ref($body) eq 'HASH' && ref($body->{statements}) eq 'ARRAY';
+ $seen ||= {};
+ return if $seen->{Scalar::Util::refaddr($body)}++;
+ # Each nested marker switch has its own default. Attached nested switches
+ # validate their own bodies when parsed; their branches are not siblings here.
+ my @switches = $marker_only ? () : ({});
+ my $base_depth = @switches;
+ for my $statement (@{$body->{statements}}) {
+  my $expr = $statement->{expr};
+  next unless ref($expr) eq 'HASH';
+  my $kind = $expr->{kind} // '';
+  _validate_nested_switch_blocks($expr, $seen);
+  if ($kind eq 'control_switch' && ref($expr->{body}) ne 'HASH') {
+   push @switches, {marker => $expr};
+   next;
+  }
+  if ($kind eq 'control_endswitch' && @switches > $base_depth) {
+   pop @switches;
+   next;
+  }
+  next unless @switches;
+  if ($kind eq 'control_default') {
+   if ($switches[-1]{default_seen}) {
+    _throw_action_parse_diagnostic(
+     'duplicate_switch_default',
+     'duplicate_switch_default: '.$expr->{source},
+     $expr->{source_span}{start},
+     $expr->{source_span}{end},
+    );
+   }
+   $switches[-1]{default_seen} = 1;
+  }
+  next unless $kind eq 'call' && ($expr->{name} // '') =~ /\A(?:case|default)\z/o;
+  my $header = $expr->{source};
+  if ($expr->{trailing_block_arg} && ref($expr->{trailing_block_source_span}) eq 'HASH') {
+   my $length = $expr->{trailing_block_source_span}{start} - $expr->{source_span}{start};
+   $header = substr($header, 0, $length);
+   $header =~ s/\s+\z//;
+  }
+  _throw_action_parse_diagnostic(
+   'invalid_switch_branch',
+   'invalid_switch_branch: '.$header,
+   $expr->{source_span}{start},
+   $expr->{source_span}{start} + length($header),
+  );
+ }
+ if (@switches > $base_depth) {
+  my $marker = $switches[-1]{marker};
+  _throw_action_parse_diagnostic(
+   'invalid_switch_branch',
+   'invalid_switch_branch: unfinished '.$marker->{source},
+   $marker->{source_span}{start},
+   $marker->{source_span}{end},
+  );
+ }
+ return;
+}
+
+sub _validate_nested_switch_blocks {
+ my ($value, $seen) = @_;
+ return unless ref($value) eq 'HASH' || ref($value) eq 'ARRAY';
+ if (ref($value) eq 'HASH' && ($value->{kind} // '') eq 'action_block') {
+  _validate_switch_attached_body($value, 1, $seen);
+  return;
+ }
+ return if $seen->{Scalar::Util::refaddr($value)}++;
+ if (ref($value) eq 'ARRAY') {
+  _validate_nested_switch_blocks($_, $seen) for @$value;
+  return;
+ }
+ for my $key (sort keys %$value) {
+  # Nested attached switches validated their complete body while being parsed.
+  # Avoid revisiting that body or its descriptive branch projection.
+  next if ($value->{kind} // '') eq 'control_switch'
+   && ref($value->{body}) eq 'HASH' && $key =~ /\A(?:body|cases|default)\z/o;
+  _validate_nested_switch_blocks($value->{$key}, $seen);
+ }
+ return;
 }
 
 sub _parse_switch_attached_branches {

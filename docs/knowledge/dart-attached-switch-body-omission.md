@@ -123,9 +123,11 @@ Normal Perl returns7 for case/leading/interleaved/marker/mixed/nested controls,
 for the empty body. Unknown helper lowering retains an unsupported sentinel;
 this does not establish successful helper execution. Duplicate-default probes
 produce `runtime_handler` errors with host-shaped residual default text, while
-malformed `case()` / `default(1)` can silently return0. Those are peer defects,
-not normative acceptance. `DART-STARTUP-READING.2.1.3` owns their product repair
-after2.1.2; reproduction is the fixture plus public facade/normal recipe above.
+malformed `case()` / `default(1)` can silently return0. Those were peer defects,
+not normative acceptance. `DART-STARTUP-READING.2.1.3` now rejects those headers and
+duplicate defaults before lowering/emission; current proof is in
+`docs/knowledge/perl-actionir-ast-switch-control-lowering.md`. The separate callable
+literal branch gap is owned by2.1.4 next; see `docs/knowledge/perl-switch-callable-literal-gap.md`.
 Existing Julia counterparts remain with `JULIA-STARTUP-READING.2.2.1/.2`.
 
 The following September observations remain historical, with their original

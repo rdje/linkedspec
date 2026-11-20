@@ -1,0 +1,223 @@
+use strict;
+use warnings;
+use utf8;
+use Test::More;
+use JSON::PP;
+use FindBin;
+use File::Spec;
+use File::Path qw(make_path);
+use File::Temp qw(tempdir);
+use IPC::Open3 qw(open3);
+use IO::Select;
+use Symbol qw(gensym);
+use lib "$FindBin::Bin/../perl";
+use LinkedSpec ();
+use LinkedSpec::ActionIR::AST ();
+
+open my $fixture_file, '<:raw', "$FindBin::Bin/../dart/test/fixtures/attached_switch_contract.json" or die $!;
+my $fixture;
+{ local $/; $fixture = JSON::PP->new->utf8->decode(<$fixture_file>); }
+
+sub source_for {
+ my ($action) = @_;
+ return "Top::\n /x/ -> Top { result = 0; $action; return(result) }\n";
+}
+
+sub run_command {
+ my (@command) = @_;
+ my $error = gensym;
+ my $pid = open3(my $input, my $output, $error, @command);
+ close $input;
+ my ($out_number, $err_number) = (fileno($output), fileno($error));
+ my %bytes = ($out_number => '', $err_number => '');
+ my $select = IO::Select->new($output, $error);
+ while ($select->count) {
+  for my $handle ($select->can_read) {
+   my $length = sysread($handle, my $buffer, 65536);
+   die "read child output: $!" unless defined $length;
+   if ($length) { $bytes{fileno($handle)} .= $buffer }
+   else { $select->remove($handle); close $handle }
+  }
+ }
+ waitpid($pid, 0);
+ return {status => $?, stdout => $bytes{$out_number}, stderr => $bytes{$err_number}};
+}
+
+for my $row (@{$fixture->{cases}}) {
+ next unless $row->{reject};
+ subtest "reject $row->{id} before execution" => sub {
+  my $action = $row->{action};
+  my $expected = $row->{reject};
+  for my $surface (
+   ['AST' => sub { LinkedSpec::ActionIR::AST::parse_action_expr($action) }],
+   ['public lowering' => sub { LinkedSpec::call_spec_handler_subst('Top', $action) }],
+  ) {
+   my $ok = eval { $surface->[1]->(); 1 };
+   my $error = $@;
+   ok(!$ok, "$surface->[0] rejects malformed body");
+   is(ref($error), 'LinkedSpec::ActionIR::AST::Parser::Diagnostic', "$surface->[0] typed parser error");
+   my $data = ref($error) eq 'LinkedSpec::ActionIR::AST::Parser::Diagnostic' ? $error : {};
+   is($data->{code}, $expected->{code}, "$surface->[0] exact code");
+   is($data->{stage}, 'action_parse', "$surface->[0] exact stage");
+   is_deeply($data->{source_span}, {start => $expected->{span}[0], end => $expected->{span}[1],
+    unit => 'unicode_scalar', provenance => 'authored'}, "$surface->[0] exact authored span");
+  }
+  my $source = source_for($action);
+  my $original = $source;
+  my (%context, $parser);
+  my $ok = eval { $parser = LinkedSpec::Get(\$source, runtime_ctx_ref => \%context); 1 };
+  my $error = $@;
+  ok(!$ok || !defined($parser), 'normal Get rejects at build boundary');
+  ok($error || $context{last_error}, 'normal Get preserves a failure');
+  is($source, $original, 'normal Get preserves authored input');
+  my $emitted;
+  $ok = eval { $emitted = LinkedSpec::emit_generated_source(\$source,
+   source_identity => 'invalid-switch.spec'); 1 };
+  $error = $@;
+  ok(!$ok || !defined($emitted), 'emitter cannot publish malformed body');
+ };
+}
+
+subtest 'nested branch, value and callable blocks validate their own marker scopes' => sub {
+ for my $body (
+  'case(1) { switch(2); default; result = 7; default; result = 9; endswitch() }',
+  'case(1) { result = { switch(2); default; return(7); default; return(9); endswitch() } }',
+  'case(1) { cb = {|| switch(2); default; return(7); default; return(9); endswitch() }; result = 7 }',
+ ) {
+  my $action = "switch(\"😀\") { $body }";
+  my $ok = eval { LinkedSpec::ActionIR::AST::parse_action_expr($action); 1 };
+  my $error = $@;
+  ok(!$ok, 'nested duplicate default is rejected');
+  is(ref($error) ? $error->{code} : undef, 'duplicate_switch_default', 'nested diagnostic is specific');
+  is(ref($error) ? $error->{source_span}{start} : undef,
+   rindex($action, 'default'), 'nested scalar offset remains in containing source');
+  my $source = source_for($action);
+  my $parser;
+  $ok = eval { $parser = LinkedSpec::Get(\$source); 1 };
+  ok(!$ok || !defined($parser), 'normal build rejects nested malformed scope');
+ }
+};
+
+subtest 'marker carriers and explicit origins retain precise validation' => sub {
+ for my $case (
+  ['switch(1) { default {}; default; result = 9 }', 'duplicate_switch_default', 'default'],
+  ['switch(1) { default; result = 4; endcase(); default {} }', 'duplicate_switch_default', 'default {}'],
+  ['switch(1) { case(1, 2) { result = 7 } }', 'invalid_switch_branch', 'case(1, 2)'],
+  ['switch(1) { case(1); switch(2); case(2); result = 7 }', 'invalid_switch_branch', 'switch(2)'],
+ ) {
+  my ($source, $code, $fragment) = @$case;
+  my $ok = eval { LinkedSpec::ActionIR::AST::parse_action_expr($source, {base_start => 100}); 1 };
+  my $error = $@;
+  ok(!$ok, "$code rejects");
+  is(ref($error) ? $error->{code} : undef, $code, 'specific code');
+  my $start = 100 + rindex($source, $fragment);
+  is_deeply(ref($error) ? $error->{source_span} : undef,
+   {start => $start, end => $start + length($fragment), unit => 'unicode_scalar', provenance => 'authored'},
+   'explicit source origin and exact fragment preserved');
+ }
+ for my $action (
+  'switch(1) { switch(2); case(2); result = 6; default; result = 9; endswitch(); case(1) { result = 7 } default { result = 8 } }',
+ ) {
+  my $source = source_for($action);
+  my %context;
+  my $parser = LinkedSpec::Get(\$source, runtime_ctx_ref => \%context);
+  ok(ref($parser) eq 'CODE', 'nested marker frame builds') or next;
+  my $input = 'x';
+  is($parser->(\$input), 7, 'nested marker frame remains independent');
+  is($context{last_error}, undef, 'no handler failure');
+ }
+ my $literal = 'switch(1) { case(1) { cb = {|| return(missing()) }; result = 7 } }';
+ ok(eval { LinkedSpec::ActionIR::AST::parse_action_expr($literal); 1 },
+  'syntax validation retains deferred unknown-body syntax; emission gap owned by2.1.4');
+};
+
+subtest 'complete valid body controls use normal and generated entry points' => sub {
+ my %wanted = map { $_ => 1 } qw(case trailing_assignment leading_assignment interleaved_assignment
+  default_before_case empty marker mixed nested first_match early_return implicit_mixed default_only);
+ my $serial = 0;
+ for my $row (@{$fixture->{cases}}) {
+  next unless $wanted{$row->{id}};
+  my $source = source_for($row->{action});
+  my %context;
+  my $parser = LinkedSpec::Get(\$source, runtime_ctx_ref => \%context);
+  ok(ref($parser) eq 'CODE', "$row->{id} builds") or next;
+  my $input = 'x';
+  is($parser->(\$input), $row->{value}, "$row->{id} normal value");
+  is($context{last_error}, undef, "$row->{id} no handler error");
+  next unless $row->{id} =~ /\A(?:trailing_assignment|mixed|nested|default_before_case)\z/;
+  my $package = 'AttachedSwitchValidation::Generated' . ++$serial;
+  my $emitted = LinkedSpec::emit_generated_source(\$source, source_identity => "$row->{id}.spec");
+  ok(eval("package $package; $emitted; 1"), "$row->{id} emitted source loads") or diag($@);
+  no strict 'refs';
+  for (1 .. 2) {
+   $input = 'x';
+   is(&{"${package}::Execute"}(\$input), $row->{value}, "$row->{id} emitted reuse $_");
+  }
+ }
+};
+
+subtest 'fresh emitted modules and the normal file CLI preserve the boundary' => sub {
+ my $root = File::Spec->rel2abs(File::Spec->catdir($FindBin::Bin, '..'));
+ my $parent = File::Spec->catdir($root, '.linkedspec-data', 'scratch');
+ make_path($parent);
+ my $scratch = tempdir('perl-attached-switch-XXXXXX', DIR => $parent, CLEANUP => 1);
+ my @modules;
+ for my $case (
+  ['First', 'switch(1) { case(1) { result = 7 }; result = 8 }'],
+  ['Second', 'switch(0) { case(1) { result = 7 } default { result = 42 } }'],
+ ) {
+  my ($name, $action) = @$case;
+  my $source = source_for($action);
+  my $emitted = LinkedSpec::emit_generated_source(\$source, source_identity => "$name.spec");
+  my $file = File::Spec->catfile($scratch, "$name.pl");
+  open my $out, '>:encoding(UTF-8)', $file or die $!;
+  print {$out} "package SwitchValidation::$name;\n", $emitted;
+  close $out or die $!;
+  push @modules, $file;
+ }
+ my $runner = File::Spec->catfile($scratch, 'main.pl');
+ open my $out, '>:raw', $runner or die $!;
+ print {$out} <<'CHILD';
+use strict;
+use warnings;
+use JSON::PP;
+my ($first, $second) = @ARGV;
+do $first;
+die "first load: $@ $!" unless defined &SwitchValidation::First::Execute;
+do $second;
+die "second load: $@ $!" unless defined &SwitchValidation::Second::Execute;
+my @values;
+for (1 .. 2) {
+ my $input = 'x'; push @values, SwitchValidation::First::Execute(\$input);
+ $input = 'x'; push @values, SwitchValidation::Second::Execute(\$input);
+}
+print JSON::PP->new->encode(\@values);
+CHILD
+ close $out or die $!;
+ my $process = run_command($^X, '-I', File::Spec->catdir($root, 'perl'), $runner, @modules);
+ is($process->{status}, 0, 'fresh child loads actual emitted files') or diag($process->{stderr});
+ is($process->{stderr}, '', 'emitted execution has quiet stderr');
+ is_deeply(eval {JSON::PP->new->decode($process->{stdout})}, [8, 42, 8, 42], 'distinct modules retain values on reuse');
+ for my $case (
+  ['valid', 'switch(1) { case(1) { result = 7 }; result = 8 }', 0],
+  ['invalid', 'print("SHOULD_NOT_RUN"); switch(1) { default {} default {} }', 1],
+ ) {
+  my ($name, $action, $status) = @$case;
+  my $file = File::Spec->catfile($scratch, "$name.spec");
+  open my $spec, '>:encoding(UTF-8)', $file or die $!;
+  print {$spec} source_for($action);
+  close $spec or die $!;
+  my $result = run_command($^X, File::Spec->catfile($root, 'bin', 'linkedspec'),
+   '--spec-file', $file, '--input', 'x');
+  is($result->{status} >> 8, $status, "$name ordinary CLI status");
+  if ($status) {
+   is($result->{stdout}, '', 'invalid CLI produces neither action effect nor result');
+   like($result->{stderr}, qr/parser compilation failed/, 'invalid CLI reports compile phase');
+  } else {
+   is_deeply(eval {JSON::PP->new->decode($result->{stdout})}, 8, 'valid CLI result');
+   is($result->{stderr}, '', 'valid CLI quiet stderr');
+  }
+ }
+};
+
+done_testing;

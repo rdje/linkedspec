@@ -2767,8 +2767,35 @@ analysis of changed Dart files, normal file CLI rejection/acceptance and indepen
 emitted-module reuse pass. SpecFile reconstruction and generated plans are covered;
 broad verification remains deferred. The repair adds no AST/generated-format fields.
 Exact recipes and limits: `docs/knowledge/dart-attached-switch-body-omission.md`.
-Related Perl malformed-branch validation remains owned by2.1.3, next after this repair.
+Related Perl malformed-branch validation is now repaired under2.1.3; details follow.
 The separate marker-outer limitations described below remain owned by2.9.
+
+**Perl attached-switch validation — repaired, focused checks passing:** duplicate
+defaults and malformed case/default arity now reject before lowering can leave
+host syntax or an unsupported-helper no-op. The existing AST/public lowering
+parser diagnostic reports `duplicate_switch_default` or `invalid_switch_branch`,
+`action_parse`, and authored scalar offsets. Normal Get and source emission refuse
+the invalid source; the ordinary CLI fails at compilation before action effects.
+
+```text
+switch(1) { case() { return("invalid") } }
+switch(1) { default { return("first") } default { return("second") } }
+```
+
+The complete-body syntax check follows nested marker scopes through branch,
+value and callable blocks without evaluating helpers. Valid ordinary statements,
+marker/mixed branches and first-match/default behavior remain supported. Ten new
+regression groups and24 AST compatibility groups pass, as do107 reference assertions,
+normal file CLI checks and independent emitted-module reuse. Broad recurrence is
+separately deferred. Recipes: `docs/knowledge/perl-actionir-ast-switch-control-lowering.md`.
+
+**Known Perl limitation — callable literals in attached cases:** a valid assignment
+such as `case(1) { cb = {|| return(missing()) }; result = 7 }` can remain host text
+and fail handler compilation near `{||`; constructing this literal should be inert.
+The same assignment lowers correctly outside the case. A bounded HEAD74a module
+comparison confirms this is separate from the validation repair. P1 task2.1.4 owns
+its repair next, including scope/dependency and fresh emitted proof. Exact input,
+root cause and replay limits: `docs/knowledge/perl-switch-callable-literal-gap.md`.
 
 **Dart regex-brace repair — focused checks passing:** DART2.2.2 now preserves `/}/`
 and `/(})/` through source collection and independent lifecycle validation. Nested
@@ -2855,7 +2882,7 @@ Existing emitted consumer passes do not establish this new failure boundary.
 outer form `switch(1); case(1) { result = 7 }; default; result = 9; endswitch()`
 currently chooses the default and leaves9 instead of7. Its selector only recognizes
 plain marker branches. Repair2.9 owns attached-branch selection after the currently
-selected Perl repair2.1.3; this is separate from the repaired attached-outer form
+selected Perl literal repair2.1.4; this is separate from the repaired attached-outer form
 `switch(1) { ... }`. The normal-route probe and root cause are recorded in
 `docs/knowledge/dart-mixed-control-value-block-gap.md`.
 

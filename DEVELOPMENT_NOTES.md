@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-20 — reject malformed Perl attached-switch branches
+
+DART-STARTUP-READING.2.1.3 validates complete attached bodies before branch projection/fallback. Duplicate defaults and malformed headers reject with existing typed action-parse diagnostics and exact authored scalar spans; nested marker scopes remain independent. Regression10, AST24 and reference107 pass, with normal Get/emission rejection, CLI no-effect failure and independent emitted reuse. Broad verification remains deferred. P1 callable-literal branch repair2.1.4 is next.
+
+Six malformed groups were RED. The first validator closed those but three nested branch/value/callable marker cases remained RED; a read-only block walker now checks their own switch frames without evaluating body dependencies or revisiting descriptive projections. No AST/generated fields or registration signatures change. An extra positive callback control exposed a pre-existing lowering gap: branch rules retain cb={||...} as host code, unlike ordinary literal assignment. The exact old-parser-module comparison and current normal/public recipes are retained in its card; no full historical worktree replay is claimed. The failing constructor is excluded from healthy proof and owned as the next P1 product slice. Current finite task capacity required only concise duplicate-narrative routing; existing declarations/requirements remain.
+
 ## 2026-11-20 — execute complete Dart attached-switch bodies
 
 DART-STARTUP-READING.2.1.2 fixes lost ordinary/marker/mixed statements and dependency diagnostics, rejects duplicate defaults/malformed headers with exact authored spans, and preserves lazy first-match/default, nested/empty and local/rule return behavior. The26-case oracle is GREEN after16 RED gaps. Focused52 groups, changed-file analysis, normal CLI and independent emitted reuse pass; broad51.1/54.3 remain deferred. Peer Perl malformed-branch repair2.1.3 is next.
