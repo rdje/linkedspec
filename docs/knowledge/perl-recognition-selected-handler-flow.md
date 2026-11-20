@@ -10,7 +10,7 @@ answers:
   - why does an AND per-regex-only I body disappear
   - which spelling selects a single Perl OR handler in the focused consumer
 date: 2026-11-20
-status: non-REP focused repair; REP2.2.2 and broader verification pending
+status: selected-handler focused repairs; carrier4.3 and broader verification pending
 tags: [perl, recognition, HandlerIR, lifecycle, effects, compiler]
 evidence: "DART-STARTUP-READING.2.4.4.2.2.1: final handler22/planning5/direct-dependent106 PASS; raw-metadata69, syntax and two fresh emitted controls PASS. Original49cc85 module replay has15 failing groups/22. Final bridge-classification hardening proof is recorded below."
 reverify:
@@ -54,8 +54,8 @@ be unallocated or terminal; effects are guarded before and after operands.
 Basic authored single-token/static-target/raw-use checks remain. Actual flow
 replaces flat terminal ordering for these shapes. Existing invalid-program
 codes retain precedence when both old and new checks reject; valid alternative
-terminals can now pass the old false reused-terminal error. Four REP families
-retain their previous validator until DART-STARTUP-READING.2.4.4.2.2.2. This is
+terminals can now pass the old false reused-terminal error. DART-STARTUP-READING.2.4.4.2.2.2 subsequently adds all four REP families and
+repairs dedicated binding scope; see [[perl-recognition-repetition-owner-flow]]. This is
 compiler admission, not a new runtime authority or a journal for user writes.
 Token21/runtime38/39/unwind40 and broad3.2/51.1 remain separately owned.
 

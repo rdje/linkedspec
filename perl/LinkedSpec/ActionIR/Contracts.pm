@@ -133,6 +133,17 @@ sub _build_inter_match_gap_contracts {
 # Purpose : Own the four exact authored transaction statements and preserve
 #           their token/result/static-callee fields in dedicated ActionIR.
 #------------------------------------------------------------------------------
+our $__ls_recognition_rule_bindings;
+
+sub _recognition_binding_prefix {
+ my ($name) = @_;
+ if (ref($__ls_recognition_rule_bindings) eq 'HASH') {
+  $__ls_recognition_rule_bindings->{$name} = 1;
+  return '$'.$name.' = ';
+ }
+ return 'my $'.$name.' = ';
+}
+
 sub _build_recognition_transaction_contracts {
  my ($label) = @_;
  return _register_native_contracts([
@@ -148,7 +159,7 @@ sub _build_recognition_transaction_contracts {
      : undef;
     my $token = ref($args) eq 'HASH' ? $args->{token} : undef;
     return $code unless defined($token) && $token =~ /\A[A-Za-z_][A-Za-z0-9_]*\z/o;
-    return 'my $'.$token.' = LinkedSpec::RecognitionTransactionRuntime::begin('
+    return _recognition_binding_prefix($token).'LinkedSpec::RecognitionTransactionRuntime::begin('
      .'$descr, $STRING, $info, \\$IPOS, '. _quote_recognition_transaction_string($label)
      .', '. _quote_recognition_transaction_string($token) .')'
    },
@@ -170,7 +181,7 @@ sub _build_recognition_transaction_contracts {
     my $callee_expr = defined($callee)
      ? _quote_recognition_transaction_string($callee)
      : 'undef';
-    return 'my $'.$matched.' = LinkedSpec::RecognitionTransactionRuntime::attempt_static('
+    return _recognition_binding_prefix($matched).'LinkedSpec::RecognitionTransactionRuntime::attempt_static('
      .'$descr, $STRING, $info, \\$IPOS, $'.$token.', '.$callee_expr.', '
      ._quote_recognition_transaction_string($label).')'
    },
@@ -189,7 +200,7 @@ sub _build_recognition_transaction_contracts {
     my ($payload, $token) = @{$args}{qw/payload token/};
     return $code unless defined($payload) && $payload =~ /\A[A-Za-z_][A-Za-z0-9_]*\z/o
      && defined($token) && $token =~ /\A[A-Za-z_][A-Za-z0-9_]*\z/o;
-    return 'my $'.$payload.' = LinkedSpec::RecognitionTransactionRuntime::finish_commit('
+    return _recognition_binding_prefix($payload).'LinkedSpec::RecognitionTransactionRuntime::finish_commit('
      .'$descr, $STRING, $info, \\$IPOS, $'.$token.', '
      ._quote_recognition_transaction_string($label).')'
    },

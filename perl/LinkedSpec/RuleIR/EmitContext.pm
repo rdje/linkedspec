@@ -2639,6 +2639,10 @@ sub _harmonize_scalar_binding_child_pushes {
 sub build_rule_ir_emit_context {
  my ($rule_ir) = @_;
  my $label = $rule_ir->{label};
+ # Dedicated transaction bindings belong to the whole rule invocation, even
+ # when their producer is emitted in an action arm or an iteration coderef.
+ my %recognition_bindings;
+ local $LinkedSpec::ActionIR::Contracts::__ls_recognition_rule_bindings = \%recognition_bindings;
  # Start a fresh list for this rule-emission frame. This sidecar is not emitted
  # and must never borrow units collected by an earlier frame for the same label.
  $__ls_recognition_effect_sources->{$label} = [] if ref($__ls_recognition_effect_sources) eq 'HASH';
@@ -2779,6 +2783,9 @@ sub build_rule_ir_emit_context {
   )
  );
  my $auto_var_decls = _collect_auto_working_var_decls($rule_ir, $lowered_text);
+ my %declared = map { $_ => 1 } @$auto_var_decls;
+ push @$auto_var_decls, grep { !$declared{$_}++ }
+  map { 'my $'.$_.';' } sort keys %recognition_bindings;
  push @$auto_var_decls, 'my %__ls_binding_presence;'
   if ref($__ls_current_nested_write_targets) eq 'HASH'
   && keys %$__ls_current_nested_write_targets;

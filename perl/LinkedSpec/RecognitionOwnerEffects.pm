@@ -41,26 +41,7 @@ sub validate_handler {
  my $ok = eval {
   my $plan = LinkedSpec::RecognitionHandlerFlow::build($handler, $blocks);
   $self->_reject('recognition_unknown_effect', effect => 'unknown_or_raw') unless ref($plan) eq 'HASH';
-  my @pending = ([$plan->{start}, UNALLOCATED]);
-  my %seen;
-  my $exits = 0;
-  while (my $item = shift @pending) {
-   my ($index, $states) = @$item;
-   $states &= ~($seen{$index} // 0);
-   next unless $states;
-   $seen{$index} |= $states;
-   my $node = $plan->{nodes}[$index];
-   if ($node->{exit}) { $exits |= $states; next }
-   if (defined($node->{implicit_call}) && ($states & (CHECKPOINT | ATTEMPTED)) && ref($check) eq 'CODE') {
-    my $diagnostic = $check->({base => {}, calls => {$node->{implicit_call} => 1}});
-    die bless {diagnostic => $diagnostic}, __PACKAGE__.'::Rejected' if ref($diagnostic) eq 'HASH';
-   }
-   if (ref($node->{statements}) eq 'ARRAY') {
-    local $self->{rewrite_returns} = $node->{rewrite_returns};
-    $states = $self->_statements($node->{statements}, $states, 0, 0, 0, \$exits);
-   }
-   push @pending, map { [$_, $states] } @{$node->{next}} if $states;
-  }
+  my ($exits) = $self->_handler_paths($plan, $plan->{start}, UNALLOCATED);
   $self->_reject('recognition_terminal_required') if $exits & (CHECKPOINT | ATTEMPTED);
   1;
  };
@@ -68,6 +49,75 @@ sub validate_handler {
  my $error = $@;
  return $error->{diagnostic} if ref($error) eq __PACKAGE__.'::Rejected';
  die $error;
+}
+
+sub _handler_paths {
+ my ($self, $plan, $start, $incoming, $count) = @_;
+ my @pending = ([$start, $incoming]);
+ my %seen;
+ my $exits = 0;
+ my $iteration = 0;
+ while (my $item = shift @pending) {
+  my ($index, $states) = @$item;
+  $states &= ~($seen{$index} // 0);
+  next unless $states;
+  $seen{$index} |= $states;
+  my $node = $plan->{nodes}[$index];
+  if ($node->{exit}) { $exits |= $states; next }
+  if ($node->{iteration}) { $iteration |= $states; next }
+  if (ref($node->{repeat}) eq 'HASH') {
+   $exits |= $self->_repeat_paths($plan, $node->{repeat}, $states);
+   next;
+  }
+  if (exists($node->{minimum})) {
+   push @pending, [$node->{next}[$count >= $node->{minimum} ? 1 : 0], $states];
+   next;
+  }
+  if (defined($node->{implicit_call}) && ($states & (CHECKPOINT | ATTEMPTED)) && ref($self->{check}) eq 'CODE') {
+   my $diagnostic = $self->{check}->({base => {}, calls => {$node->{implicit_call} => 1}});
+   die bless {diagnostic => $diagnostic}, __PACKAGE__.'::Rejected' if ref($diagnostic) eq 'HASH';
+  }
+  if (ref($node->{statements}) eq 'ARRAY') {
+   local $self->{rewrite_returns} = $node->{rewrite_returns};
+   my $returned = 0;
+   $states = $self->_statements($node->{statements}, $states, 0, 0, 0, \$returned);
+   if (defined($node->{return_to})) { push @pending, [$node->{return_to}, $returned] }
+   else { $exits |= $returned }
+  }
+  push @pending, map { [$_, $states] } @{$node->{next}} if $states;
+ }
+ return ($exits, $iteration);
+}
+
+sub _repeat_paths {
+ my ($self, $plan, $repeat, $states) = @_;
+ # The templates enter once before testing maximum, even when max is zero.
+ my $limit = $repeat->{max} || 1;
+ my ($count, $exits) = (0, 0);
+ my %seen;
+ while ($states) {
+  my $key = ($count >= $repeat->{min} ? 1 : 0).':'.$states;
+  if (exists($seen{$key})) {
+   # All matcher outcomes remain possible. Repeated incoming state sets give
+   # the same transition until a minimum/maximum boundary changes the branch.
+   # Skip only whole cycles within that region, retaining its earlier exits.
+   my $period = $count - $seen{$key};
+   my $boundary = $limit - 1;
+   $boundary = $repeat->{min} if $count < $repeat->{min} && $repeat->{min} < $boundary;
+   $count += int(($boundary - $count) / $period) * $period if $boundary > $count;
+  } else { $seen{$key} = $count }
+  my ($finished, $next) = $self->_handler_paths($plan, $repeat->{start}, $states, $count);
+  $exits |= $finished;
+  $states = $next;
+  last unless $states;
+  ++$count;
+  if ($count >= $limit) {
+   my ($finished) = $self->_handler_paths($plan, $repeat->{final}, $states, $count);
+   $exits |= $finished;
+   last;
+  }
+ }
+ return $exits;
 }
 
 sub _guard {

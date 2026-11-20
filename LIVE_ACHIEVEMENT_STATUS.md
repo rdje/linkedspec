@@ -6,14 +6,15 @@ Full PNT, product first under director rule24. Rust/Perl compact literal boundar
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.4.4.2.2.1 enforces actual selected non-REP owner paths. A private exact-tag HandlerIR snapshot feeds typed payload flow, ordered/sparse dispatch, exits and default scan cycles; implicit blind calls use the closed recursive effect graph. Unused hooks cannot supply terminals, alternative exits no longer falsely reuse them, and ordinary/post-terminal work remains valid. Final handler22/planning5 and direct-dependent106 checks pass133 groups; raw-metadata69, syntax, fresh emitted2 and book-example2 pass. The original six-module49cc85 replay has15 failing groups/22. REP2.2.2 and broad3.2/51.1 remain open.
+DART-STARTUP-READING.2.4.4.2.2.2 enforces all four selected Perl REP owner paths: iteration-local versus rewritten returns, ordered/sparse and blind dispatch, minimum/miss/maximum and alternative EX/E exits. Finite-state cycle skipping preserves large-bound behavior. Dedicated transaction bindings now declare once per rule invocation, repairing action-to-hook and iteration-to-IT scope loss. Focused33 plus direct133, syntax and eight fresh emitted positives PASS; original five-module279d25b1b replay fails24/33 groups. Focused carrier4.3 and broad3.2/51.1 remain open.
 
 ## Next Action
 
-Activate DART-STARTUP-READING.2.4.4.2.2.2 from clean Git. Read the selected-handler card and actual REP templates; enforce bounded/group/choice iteration, minimum/miss/max and alternative EX/E exits without borrowing unused phases. Preserve full2.2 scope, dedicated binds and ordinary/post-terminal work; keep broad3.2/51.1 and deferred maintenance separate.
+Activate DART-STARTUP-READING.2.4.4.3 from clean Git; complete focused Perl effect carrier/public integration after operand and complete owner-flow repairs. Keep adjacent admission4.4-4.6 and broad3.2/51.1 separate; maintenance remains deferred under24.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.4.4.2.2.2 —Four REP shapes/bounds and rule-local binds;33/133/syntax/emitted8 PASS; original24/33 RED.
 - DART-STARTUP-READING.2.4.4.2.2.1 —Actual non-REP flow; final22/5/106, syntax/emitted2/book2 PASS; original15/22 RED.
 - DART-STARTUP-READING.2.4.4.2.1 —Initial owner/control states, typed terminals;106 focused/syntax/emitted2 PASS.
 - DART-STARTUP-READING.2.4.4.1 —Perl typed operand effects; new21/selected79, syntax and independent emitted2 PASS.
@@ -29,7 +30,6 @@ Activate DART-STARTUP-READING.2.4.4.2.2.2 from clean Git. Read the selected-hand
 - DART-STARTUP-READING.2.7 —Compact literal/argument scopes, multiline origins and literal whitespace; focused78/CLI/analysis and emitted reuse PASS.
 - DART-STARTUP-READING.2.2.2 —Dart source/programmatic regex-brace repair; focused54, CLI/analysis and independent emitted reuse PASS.
 - SESSION-STARTUP-READING.54.2.2 —Rust compound/nested slash capture, contextual provenance and prefix balance; core14/runtime10/direct27/unit5/emitted1 PASS.
-- SESSION-STARTUP-READING.54.2.1 —Rust ordinary regex-brace/multiline capture and validation; core7/runtime5/emitted1 plus compatibility27 pass; compound54.2.2 next.
 
 ## History
 

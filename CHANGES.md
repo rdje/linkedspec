@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-21 — enforce Perl REP owner paths and rule-local binds
+
+DART-STARTUP-READING.2.4.4.2.2.2 enforces all four selected Perl REP owner paths: iteration-local versus rewritten returns, ordered/sparse and blind dispatch, minimum/miss/maximum and alternative EX/E exits. Finite-state cycle skipping preserves large-bound behavior. Dedicated transaction bindings now declare once per rule invocation, repairing action-to-hook and iteration-to-IT scope loss. Focused33 plus direct133, syntax and eight fresh emitted positives PASS; original five-module279d25b1b replay fails24/33 groups. Focused carrier4.3 and broad3.2/51.1 remain open.
+
 ## 2026-11-20 — enforce selected Perl handler owner paths
 
 DART-STARTUP-READING.2.4.4.2.2.1 enforces actual selected non-REP owner paths. A private exact-tag HandlerIR snapshot feeds typed payload flow, ordered/sparse dispatch, exits and default scan cycles; implicit blind calls use the closed recursive effect graph. Unused hooks cannot supply terminals, alternative exits no longer falsely reuse them, and ordinary/post-terminal work remains valid. Final handler22/planning5 and direct-dependent106 checks pass133 groups; raw-metadata69, syntax, fresh emitted2 and book-example2 pass. The original six-module49cc85 replay has15 failing groups/22. REP2.2.2 and broad3.2/51.1 remain open.

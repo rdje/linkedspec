@@ -217,7 +217,7 @@ checkpoint and rollback, must reject before that write. Rollback does not undo
 arbitrary binding or object mutations. Dart2.4.2 now enforces these paths with
 focused checks passing; focused carriers2.4.3.1 also pass, while full closeout remains2.4.3.2. Perl
 callable operands and initial owner intervals now have focused repairs2.4.4.1/4.2.1;
-actual later handler/lifecycle sequencing remains4.2.2. See the
+actual later handler/lifecycle sequencing now has focused repair4.2.2. See the
 [current backend status](../overview/project-status.md).
 
 #### Accepted authored form (current on Perl, Rust, Dart, Julia, PUC Lua, and LuaJIT)
@@ -310,9 +310,9 @@ before ordinary effects. Rollback provides no variable journal.
 
 The focused owner consumer also covers switch common statements, pending operand
 effects, lazy stops and local returns. Two fresh emitted positive modules preserve
-the result. Selected non-REP handler paths now have focused repair4.2.2.1;
-the four explicit REP families remain4.2.2.2-owned. The
-the focused carrier/public closeout4.3 and broad3.2/51.1 remain open.
+the result. Selected handler paths, including all four explicit REP families, now have
+focused repairs4.2.2.1-.2. The focused carrier/public closeout4.3 and
+broad3.2/51.1 remain open.
 
 Current Perl literal lowering has a separate limitation: a bare
 `is_defined({|| ... })` statement or an inline literal in an attached condition
@@ -324,7 +324,7 @@ above is also covered; the literal body remains inert.
 
 #### Perl lifecycle paths and terminal authority
 
-Perl now checks the selected non-REP handler's actual paths. An unused hook
+Perl now checks the selected handler's actual paths. An unused hook
 cannot complete a transaction. For example, a default action handler does not
 execute `E`, so putting its only rollback there leaves an active transaction.
 Alternative success/failure terminals are checked as separate paths rather than
@@ -360,9 +360,51 @@ miss. A custom hook without a return may fall through; it cannot borrow the
 terminal from another exit. The focused checks also cover ordered/sparse action
 slots, default scan cycles, early handler returns, and per-regex return assignment.
 
-This repair is focused-verified on non-REP paths, with independent emitted
-controls. Explicit REP sequencing and broader admission remain pending. A
-separate current limitation is owned by4.6: an AND rule whose sole body is a
+Explicit REP handlers also check their real iteration and exit paths. A
+below-minimum miss exits without `EX`; a satisfied miss uses `EX`, and reaching
+the maximum uses `E`. These exits cannot borrow each other's rollback. For
+example, this Perl program returns7 for `px` and0 for `p`:
+
+```text
+Top::OR{0,1}
+ I {
+    tx = recognition_checkpoint();
+    matched = recognize_once(tx, call(Probe))
+ }
+ /x/
+ -> Top[0] { return(7) }
+ EX { recognition_rollback(tx); return(0) }
+ E  { recognition_rollback(tx); set(seen,7); return(seen) }
+
+Probe:AND
+ I { return(7) }
+ /p/
+```
+
+Changing the minimum to1 makes the first miss lack a terminal and rejects this
+program. A maximum of1 permits only one accepted iteration; increasing it can
+expose token reuse on a later iteration. Large bounds retain these distinctions
+without making compilation iterate once per possible match.
+
+In repeated choice actions, `return` becomes an assignment and execution
+continues through the action's following statements, `LE`, and `IT`. In grouped
+AND actions and blind repetition, an action return ends the iteration coderef;
+outer `IT` and finalization still run. Dedicated token, match-result and
+commit-result bindings now remain rule-local across these boundaries. Ordinary
+writes still require the transaction to have finished. Current grouped REP
+handlers do not carry authored `LS`, `LE`, or `LX` phases; putting a terminal
+in one does not make it execute. Runtime progress/unwind guards retain their
+existing contracts and separately owned limitations.
+
+A separate existing Perl return-rewrite limitation remains tracked by startup14:
+quoted `"return foo"` inside a repeated choice action can become `" = foo"`.
+Initialize `text="return foo"` in the rule's header `I` and return `text` from the
+action to preserve that value. The owner-flow repair does not repair quoted
+return rewriting or the emitter's internal result-slot scope.
+
+These selected paths have focused checks and independent emitted controls;
+broader admission remains pending. A separate current limitation is owned by4.6:
+an AND rule whose sole body is a
 post-regex `I` block can select no body and drop that code. The action-present
 per-regex path is covered here; per-regex-only dispatch still needs repair.
 

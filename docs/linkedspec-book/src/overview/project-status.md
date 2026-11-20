@@ -2844,8 +2844,12 @@ now passes22 handler groups, focused133 checks, syntax and two fresh
 emitted controls. Final27 handler/planning groups cover sparse placement, two actual default
 iterations and producer omission/type controls; the106 direct dependents pass.
 The original-module replay has15 failing groups/22. Exact raw-metadata
-compatibility also passes69 groups after keeping private capture outside public diagnostics. Four explicit REP
-families remain4.2.2.2-owned; focused carrier/public4.3 and broad admission stay open.
+compatibility also passes69 groups after keeping private capture outside public diagnostics.
+REP repair4.2.2.2 now adds33 focused groups, with133 direct dependents, five-module
+syntax and eight fresh emitted positive modules passing. The original279d module
+comparison fails24/33 groups. Bound-dependent minimum/miss/maximum exits, alternative
+EX/E paths, iteration returns and rule-local dedicated bindings are repaired.
+Focused carrier/public4.3 and broad admission stay open.
 Adjacent admission repairs4.4/4.5 own statement/control inline-literal failures
 and the documented direct conditional attempt discrepancy. P1 task4.6 owns an
 AND per-regex-only body that selects `<none>` and drops its code.

@@ -10,11 +10,13 @@ sub build {
  my ($ir, $blocks) = @_;
  return undef unless ref($ir) eq 'HASH' && ref($blocks) eq 'ARRAY';
  my $kind = $ir->{kind} // '';
- return undef unless $kind =~ /\A(?:none|default|or_acode|or_bcode|and_single_acode|and_acode_seq|and_bcode)\z/;
+ return undef unless $kind =~ /\A(?:none|default|or_acode|or_bcode|and_single_acode|and_acode_seq|and_bcode|rep_acode|rep_and_acode|rep_bcode|rep_and_bcode)\z/;
  my $self = bless {ir => $ir, units => {}, nodes => [{exit => 1}], invalid => 0}, __PACKAGE__;
  for my $unit (@$blocks) { push @{$self->{units}{$unit->{kind}}}, $unit }
  my $body = 0;
- if ($kind eq 'default' || $kind eq 'or_acode') {
+ if ($kind =~ /\Arep_/) {
+  $body = $self->_repeat;
+ } elsif ($kind eq 'default' || $kind eq 'or_acode') {
   my $match = $self->_node(next => []);
   my $tail = $kind eq 'default' ? $self->_phase('lecode', $match) : 0;
   my $choices = $self->_actions($tail);
@@ -92,7 +94,8 @@ sub _payload {
  my ($self, $units, $next, %options) = @_;
  $self->{invalid} = 1 unless ref($units) eq 'ARRAY';
  my @statements = map { @{$_->{block}{statements}} } @{$units || []};
- return $self->_node(statements => \@statements, next => [$next], %options);
+ return $self->_node(statements => \@statements, next => [$next],
+  (defined($self->{return_to}) ? (return_to => $self->{return_to}) : ()), %options);
 }
 
 sub _phase {
@@ -108,9 +111,103 @@ sub _unit {
 }
 
 sub _actions {
- my ($self, $next) = @_;
- my @choices = map { $self->_unit('acode', $_, $next) } 0 .. $#{$self->{ir}{acodes_ref} || []};
+ my ($self, $next, %options) = @_;
+ my @choices = map { $self->_unit('acode', $_, $next, %options) } 0 .. $#{$self->{ir}{acodes_ref} || []};
  return @choices ? $self->_node(next => \@choices) : $next;
+}
+
+sub _repeat {
+ my ($self) = @_;
+ my $ir = $self->{ir};
+ for my $bound (qw(rep_min rep_max)) {
+  unless (defined($ir->{$bound}) && !ref($ir->{$bound}) && $ir->{$bound} =~ /\A\d+\z/) {
+   $self->{invalid} = 1;
+   return 0;
+  }
+ }
+ my $iteration = $self->_node(iteration => 1);
+ my $it = $self->_phase('itcode', $iteration);
+ my $final = $self->_phase('ecode', 0, default_exit => 1);
+ my $body;
+ if ($ir->{kind} eq 'rep_acode') {
+  my $tail = $self->_phase('lecode', $it);
+  my $matched = $self->_phase('lscode', $self->_actions($tail, rewrite_returns => 1));
+  my $miss_body = @{$ir->{acodes_ref} || []}
+   ? $self->_unit('acode', 0, $tail, rewrite_returns => 1) : $tail;
+  $miss_body = $self->_phase('lscode', $miss_body);
+  my $miss = $self->_minimum($self->_phase('excode', $miss_body, default_exit => 1));
+  $body = $self->_node(next => [$matched, $miss]);
+ } else {
+  # Blind REP templates have a second EX/minimum branch for zero progress.
+  # REP-AND actions only assert progress; they do not execute that branch.
+  my $progress = $it;
+  if ($ir->{kind} ne 'rep_and_acode') {
+   my $zero = $self->_minimum($self->_phase('excode', $it, default_exit => 1));
+   $progress = $self->_node(next => [$it, $zero]);
+  }
+  my $miss = $self->_minimum($self->_phase('excode', $progress, default_exit => 1));
+  # These returns leave the iteration coderef with its match flag still set.
+  # Outer EX/E/IT returns, in contrast, leave the whole handler.
+  local $self->{return_to} = $progress;
+  $body = $ir->{kind} eq 'rep_and_acode'
+   ? $self->_repeat_ordered($progress, $miss)
+   : $self->_repeat_blind($progress, $miss);
+ }
+ return $self->_node(repeat => {start => $body, final => $final,
+  min => 0 + $ir->{rep_min}, max => 0 + $ir->{rep_max}});
+}
+
+sub _minimum {
+ my ($self, $satisfied) = @_;
+ return $self->_node(minimum => 0 + $self->{ir}{rep_min}, next => [0, $satisfied]);
+}
+
+sub _repeat_ordered {
+ my ($self, $success, $miss) = @_;
+ my $ir = $self->{ir};
+ my $count = ($ir->{required_slot_mode} // '') eq 'local_structural'
+  ? $ir->{required_slot_count} : $ir->{acode_count};
+ unless (defined($count) && !ref($count) && $count =~ /\A\d+\z/) {
+  $self->{invalid} = 1;
+  return 0;
+ }
+ my %actions;
+ for my $index (0 .. $#{$ir->{acodes_ref} || []}) {
+  my $slot = ref($ir->{acode_dispatch_indices}) eq 'ARRAY' && defined($ir->{acode_dispatch_indices}[$index])
+   ? $ir->{acode_dispatch_indices}[$index] : $index;
+  if (ref($slot) || $slot !~ /\A\d+\z/) { $self->{invalid} = 1; return 0 }
+  $actions{$slot} = $index unless exists $actions{$slot};
+ }
+ my $body = $success;
+ for my $slot (reverse 0 .. $count - 1) {
+  my $tail = $self->_phase('lecode', $body);
+  $tail = $self->_unit('acode', $actions{$slot}, $tail) if exists $actions{$slot};
+  $tail = $self->_phase('lscode', $tail);
+  $body = $self->_node(next => [$tail, $miss]);
+ }
+ return $body;
+}
+
+sub _repeat_blind {
+ my ($self, $success, $miss) = @_;
+ my $ir = $self->{ir};
+ unless (ref($ir->{bcalls_ref}) eq 'ARRAY' && ref($ir->{bcodes_ref}) eq 'HASH') {
+  $self->{invalid} = 1;
+  return 0;
+ }
+ my $is_and = $ir->{kind} eq 'rep_and_bcode';
+ my $body = $is_and ? $success : $miss;
+ for my $target (reverse @{$ir->{bcalls_ref}}) {
+  $self->{invalid} = 1 unless exists $ir->{bcodes_ref}{$target};
+  my $branch = $self->_node(next => $is_and ? [$body, $miss] : [$success, $body]);
+  my @units = grep { ($_->{target} // '') eq $target } @{$self->{units}{bcode} || []};
+  my $unit = $units[-1];
+  $self->{invalid} = 1 unless $unit && defined($unit->{implicit_call})
+   && !ref($unit->{implicit_call}) && $unit->{implicit_call} =~ /\A[01]\z/;
+  $body = $self->_payload($unit ? [$unit] : undef, $branch,
+   implicit_call => $unit && $unit->{implicit_call} ? $target : undef);
+ }
+ return $body;
 }
 
 1;

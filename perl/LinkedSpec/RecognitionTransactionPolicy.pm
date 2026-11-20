@@ -71,7 +71,7 @@ sub validate_rule_rows {
   my $handler = ref($options->{handlers}) eq 'HASH' ? $options->{handlers}{$label} : undef;
   return _diagnostic('recognition_unknown_effect', $label, $label.':recognition_transaction', effect => 'unknown_or_raw')
    if ref($options->{handlers}) eq 'HASH' && ref($handler) ne 'HASH';
-  my $handler_paths = ref($handler) eq 'HASH' && ($handler->{kind} // '') !~ /\Arep_/;
+  my $handler_paths = ref($handler) eq 'HASH';
   my %base;
   my %calls;
   for my $event (@events) {

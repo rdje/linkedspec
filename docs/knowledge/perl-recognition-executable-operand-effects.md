@@ -11,9 +11,9 @@ answers:
   - why did attached Perl branches lose recognition terminals
   - why does conditional recognize_once report no attempt on Perl
 date: 2026-11-20
-status: operands/initial/non-REP owners focused-checked; REP2.2.2 and carrier4.3 pending
+status: operands and selected owners focused-checked; carrier4.3 and broad verification pending
 tags: [perl, recognition, effects, compiler, callable, ActionIR]
-evidence: "4.1: new21/selected79 and all250 helper assignments PASS. 4.2.1: focused owner27/dependents79, syntax and fresh emitted2 PASS; initial owner REDs and attached-terminal false rejection repaired. Later4.2.2, carrier4.3 and broad verification pending."
+evidence: "4.1: new21/selected79 and all250 helper assignments PASS. 4.2.1: focused owner27/dependents79, syntax and fresh emitted2 PASS; initial owner REDs and attached-terminal false rejection repaired. Later sequencing was pending at4.2.1; current completion is linked below. Carrier4.3 and broad verification remain pending."
 reverify:
   - "bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/recognition_owner_effects.t t/recognition_nested_effects.t t/recognition_transaction_perl_contract.t t/recursive_observation_perl_contract.t"
   - "bash tools/project_data_run.sh perl -Iperl -c perl/LinkedSpec/RecognitionEffects.pm"
@@ -22,7 +22,9 @@ reverify:
 ## Selected-handler update — November20
 
 Non-REP lifecycle paths now have focused repair2.4.4.2.2.1; final22/5/106, syntax,
-fresh emitted2 and book2 pass. Full REP sequencing remains2.2.2-owned. Earlier
+fresh emitted2 and book2 pass. REP2.2.2 now adds focused33/direct133, syntax and
+eight emitted controls; [[perl-recognition-repetition-owner-flow]] owns its
+counted paths and dedicated binding repair. Earlier
 sections retain their original boundaries. Actual selected-IR flow, reference
 replay limits and P1 per-regex-only dispatch4.6 are canonical in
 [[perl-recognition-selected-handler-flow]].
@@ -136,7 +138,7 @@ matcher input to prune paths. Switch common statements execute in lexical order;
 case tests after a selected branch are skipped. Immediate blocks retain local
 return states, lazy coalescing retains earlier stop states, and inert literal or
 metadata-approved callback bodies remain data. This is initial-unit analysis,
-not the actual later selected-handler phase model owned by4.2.2.
+not the later selected-handler model, subsequently implemented by4.2.2.
 
 A private typed token-event view exposes attached-body terminals omitted by the
 old scanner projection. Basic single-token/static-target/raw-use checks remain;
@@ -147,7 +149,7 @@ Quoted-token/cached-regex21 and runtime38/39/unwind40 remain separately owned.
 
 The baseline intake observed14 forbidden owner placements (13 initial, one later
 E hook) admitted, and a healthy attached-terminal form falsely rejected. The
-later E witness remains4.2.2-owned. Focused checks pass106 outer groups: the final owner27 consumer plus79
+later E witness was retained for4.2.2, now implemented separately. Focused checks pass106 outer groups: the final owner27 consumer plus79
 direct-dependent groups, with two independently executed fresh
 emitted positive controls. Invalid emission returns no source and retains the
 existing generated_source_emit_failed wrapper with the effect cause in detail.
