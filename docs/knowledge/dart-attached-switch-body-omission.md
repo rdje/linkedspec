@@ -6,14 +6,84 @@ answers:
   - "why does Dart switch lose unknown helper diagnostics after a case"
   - "does Dart reject duplicate default blocks"
   - "which task owns Dart attached switch body validation"
-date: 2026-09-09
-status: confirmed defect; repair pending under DART-STARTUP-READING.2.1
+date: 2026-11-20
+status: contract intake complete; implementation pending under DART-STARTUP-READING.2.1.2
 tags: [dart, actionir, switch, validation, diagnostics, startup, defect]
 evidence: "DART-STARTUP-READING.1.3 reads the parser and resolver, then probes their public APIs and native/SpecFile-reconstructed execution. The full body retains two statements, but extracted cases/default omit trailing non-branches or replace the earlier default. Resolution and execution prefer the extracted branches. Five controlled cases reproduce the behavior; no other backend or emitted-carrier result is claimed."
-reverify: "Replay the DART_SWITCH_PROBE recipe in this card from the repository root; compare its five JSON rows with the expected current results below."
+reverify: "perl tools/check_attached_switch_reference.pl && bash tools/run_dart_project_data.sh run dart/tool/check_attached_switch_contract.dart (Dart exits1 with16 known gaps until2.1.2)."
 ---
 
 # Attached-switch body omission
+
+## Complete-body contract intake, November20
+
+`DART-STARTUP-READING.2.1.1` freezes authored input and independent expected
+results in `dart/test/fixtures/attached_switch_contract.json`. The Dart producer
+`dart/tool/check_attached_switch_contract.dart` compares the complete expectation,
+including diagnostics, offsets and ordinary compilation/execution. It is an
+explicitly RED intake tool, not a passing conformance test or generated snapshot.
+The next implementation leaf must turn it GREEN and add carrier/side-effect proof.
+
+The existing normative contract is `USER_GUIDE.md`'s outer attached-switch and
+mixed per-branch carrier discussion, plus formal grammar section7.6/9. The public
+Perl lowering facade and normal `Get` probes settle ordinary statement placement:
+
+- Preserve leading, interleaved and trailing ordinary statements in source order.
+  They execute outside an attached branch's braces; inside a plain marker branch,
+  they belong to that branch until its closing marker or next branch.
+- Preserve plain marker, attached and mixed branches, explicit/implicit endcase,
+  nested switches, empty switches, early returns and first matching case. A single
+  default is fallback even when authored before an attached case. Evaluate the
+  selector once; unselected branch bodies stay lazy.
+- Resolve all authored statement dependencies, including unknown helpers after
+  attached branches and inside unselected branches. Dependency diagnostics do not
+  by themselves imply eager execution or a new global compile-rejection policy.
+  Preserve deferred callable-body handling separately.
+- Reject duplicate defaults with `duplicate_switch_default` on the complete second
+  default expression. Reject malformed `case()` / `default(1)` headers with
+  `invalid_switch_branch` on that header. These are `ActionParseException` errors
+  at `action_parse`, with authored Unicode-scalar half-open offsets. Existing
+  `ActionContractDiagnostic` offsets retain their AST UTF-16 convention; the
+  fixture names both units explicitly and includes supplementary Unicode controls.
+  Reached unknown helpers must still raise Dart's existing typed runtime error;
+  Perl's unsupported-helper sentinel is not an oracle for that error policy.
+
+`perl tools/check_attached_switch_reference.pl` passes107 assertions over the
+authored26-case fixture: independent offset slicing, public Perl lowering,
+execution of valid lowered actions and retained unsupported-helper sentinels.
+The Dart tool currently reports16 gaps: lost statements/dependencies, marker/mixed
+execution, and missing structural rejection. Ten controls already pass. This
+is baseline diagnosis, not implemented repair or whole-backend verification.
+No fresh reconstructed/generated/emitted Dart proof is claimed by this intake.
+
+The corrected normal Perl probe used the following recipe over the16 original
+body inputs represented by fixture rows `case` through `nested`:
+
+```perl
+my $spec = "Top::\n /x/ -> Top { result = 0; $action; return(result) }\n";
+my %ctx;
+my $parser = LinkedSpec::Get(\$spec, runtime_ctx_ref => \%ctx);
+my $input = 'x';
+my $value = $parser->(\$input);
+```
+
+The first diagnostic attempt incorrectly kept `local $/` in scope while calling
+`Get`; its uniform zero results are discarded. Scope slurping only around input
+loading, as the retained reference producer does. `dump_parser_source` is a
+terminal diagnostic surface, not a normal execution comparison.
+
+Normal Perl returns7 for case/leading/interleaved/marker/mixed/nested controls,
+8 for trailing assignment and0
+for the empty body. Unknown helper lowering retains an unsupported sentinel;
+this does not establish successful helper execution. Duplicate-default probes
+produce `runtime_handler` errors with host-shaped residual default text, while
+malformed `case()` / `default(1)` can silently return0. Those are peer defects,
+not normative acceptance. `DART-STARTUP-READING.2.1.3` owns their product repair
+after2.1.2; reproduction is the fixture plus public facade/normal recipe above.
+Existing Julia counterparts remain with `JULIA-STARTUP-READING.2.2.1/.2`.
+
+The following September observations remain historical, with their original
+reconstructed-route evidence and recipe; line numbers are dated coordinates.
 
 The parser keeps two representations: the complete typed body and an extracted
 case list plus one default. In `dart/lib/src/action/action_parser.dart:564`,

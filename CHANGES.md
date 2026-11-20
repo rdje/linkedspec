@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-20 — lock complete Dart attached-switch expectations
+
+DART-STARTUP-READING.2.1.1 freezes26 authored semantic/diagnostic/span cases before repair. Perl107 reference assertions pass; Dart reports16 known target gaps. Preserve ordinary statement ordering and supported marker/mixed branches; reject duplicate defaults and malformed branch headers. The book labels implementation2.1.2 pending. Perl malformed-branch follow-up2.1.3 is scheduled after it; broad verification and maintenance stay deferred.
+
 ## 2026-11-20 — retain unsupported Dart source suffixes
 
 DART-STARTUP-READING.2.6: Both source-body loops retain unsupported remainders as Raw, and the standalone fluent adapter forwards its remainder. Default validation now rejects the seven previously accepted malformed regex/E/fluent suffixes while preserving exact source lines. Recognized successors, comments/literals, programmatic Raw/plain compatibility and the existing lifecycle-I typed-header exception remain. Source63 plus staged6 tests, analysis, normal CLI rejection and independent emitted valid-source reuse pass. Full Dart/CI/source-tail admission is explicitly deferred51.1. Next product task: attached-switch contract2.1.1.

@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-20 — lock complete Dart attached-switch expectations
+
+DART-STARTUP-READING.2.1.1 freezes26 authored semantic/diagnostic/span cases before repair. Perl107 reference assertions pass; Dart reports16 known target gaps. Preserve ordinary statement ordering and supported marker/mixed branches; reject duplicate defaults and malformed branch headers. The book labels implementation2.1.2 pending. Perl malformed-branch follow-up2.1.3 is scheduled after it; broad verification and maintenance stay deferred.
+
+The first Perl probe leaked a slurp-scoped record separator into Get; discard its uniform zero output. Corrected normal16-source and public lowering probes distinguish the intended complete-body behavior from residual host-shaped duplicate defaults and malformed no-op branches. The retained producer scopes input loading, executes valid lowered actions and independently slices diagnostic spans. Parse errors use scalar offsets; existing contract diagnostics retain UTF-16 offsets. This intake changes no runtime; the explicit Dart oracle stays RED until2.1.2. Narrow duplicate completed task narratives were shortened solely to fit the existing collection cap; declarations and acceptance requirements remain.
+
 ## 2026-11-20 — preserve rejected source before validation
 
 Dart2.6 replaces two selective failure branches with Raw retention except for the established lifecycle-I header-shaped diagnostic compatibility case. The body-fluent adapter forwards the parsed remainder; no ASCII method or AST/generated-format expansion occurs. Parsing remains inspectable, while default validation/compilation rejects malformed text. Seven of21 intake controls were RED; source63 and staged6 tests now pass. Exact LF/CRLF/Unicode closing-line origins, restored Raw, normal CLI failures and distinct fresh emitted reuse are frozen. The header exception is checked against the actual FormatException message/source/offset from direct ActionIR, alongside the existing recursive-observation contract. Deferred51.1 now explicitly owns full Dart/source-tail verification after the agreed product set; it is not activated here.

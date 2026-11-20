@@ -949,25 +949,47 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.1`
-  Status: `pending`
+  Status: `active`
   Goal: Prevent attached-switch parsing and resolution from silently discarding authored body content.
   Dependencies: Startup `.3`, `.4` and `.5`; source finding from `.1.3`.
-  Children: `.2.1.1`, `.2.1.2`
-  Evidence: `docs/knowledge/dart-attached-switch-body-omission.md` owns exact API probes and source locations. A trailing unknown helper survives in body.statements but is absent from extracted cases and contract diagnostics; native and SpecFile-reconstructed execution return the selected case value. A second default replaces the first in the extracted default field.
+  Children: `.2.1.1`, `.2.1.2`, `.2.1.3`
+  Evidence: `docs/knowledge/dart-attached-switch-body-omission.md` owns exact API probes and source locations. Retained trailing calls disappear from diagnostics/execution; duplicate defaults overwrite. Historical native/restored proof and current complete-body intake remain in that card.
 
 - ID: `DART-STARTUP-READING.2.1.1`
-  Status: `pending`
+  Status: `done`
+  Activation: `fd3ab7b55dae58f74f88f39ac65efaaf79928a6d`.
+  Verification tier: `focused`
+  Focused checks: Authored switch oracle/AST/span controls; book/commit integrity.
+  Canonical trigger: Deferred admission/push; no shared format movement.
+  Claim verification: none: Authored semantic/diagnostic expectations.
   Goal: Define and lock complete attached-switch body validation against the normative control contract.
   Dependencies: Startup `.3`, `.4` and `.5`.
   Acceptance: Compare authored trailing/interleaved non-branch statements, duplicate defaults, malformed branches and valid nested/empty/default forms against the normative grammar and Perl reference. Establish independent expected diagnostics and precise source spans; preserve lazy branch execution. Own any affected cross-backend follow-ups before changing them; ask the director only if the intended syntax remains genuinely unresolved.
-  Verification: `pending`; five controlled Dart native/reconstructed probes are durable in the finding card; no fresh proof for other backends or emitted carriers.
-  Commit: `pending`
+  Verification: Authored26-case fixture; Perl107 checks PASS; Dart16 target gaps retained for2.1.2. Normal Perl16-source probe and exact spans corroborate intake; canonical card owns recipes/limits. Book/commit checks PASS; no runtime repair or broad admission.
+  Commit: `DART-STARTUP-READING.2.1.1: lock complete attached-switch expectations`.
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — PASS; fixture/card.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — PASS; fixture/card.
+  - [x] **FIX** — Intake locked; implementation2.1.2.
+  - [x] **ADDRESSED (verified)** — Intake only; target RED retained.
+  - [x] **NO REGRESSION** — Reference controls; runtime unchanged.
+  - [x] **LOCKSTEP** — Book/live docs; peer2.1.3 owned.
 
 - ID: `DART-STARTUP-READING.2.1.2`
   Status: `pending`
   Goal: Implement the resolved attached-switch validation without partial AST acceptance or lost diagnostics.
   Dependencies: `.2.1.1` and startup gates.
   Acceptance: Reject or explicitly account for every authored body statement and duplicate default according to the resolved contract; preserve valid branch order, first-match selection, nested switches, returns and deferred callable bodies. Cover parser/resolver, normal compilation, supported reconstructed/generated/emitted carriers and public examples with focused negative/positive proof; use canonical verification if the shared/public contract moves.
+  Verification: `pending`
+  Commit: `pending`
+
+- ID: `DART-STARTUP-READING.2.1.3`
+  Status: `pending`
+  Goal: Reject malformed Perl attached-switch branches without residual host code or silent no-ops.
+  Priority: Product follow-up after Dart2.1.2; no current Dart blocker.
+  Evidence: Fixture duplicate defaults leave host-shaped default text; case()/default(1) become unsupported-helper sentinels and normal Get returns0. Card owns exact reproduction/impact.
+  Acceptance: Validate complete body/arity and duplicate defaults before effects; preserve ordinary statements, marker/mixed and first-match/default controls; normal/generated proof.
   Verification: `pending`
   Commit: `pending`
 
@@ -988,14 +1010,14 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.2.2.2`
   Status: `done`
-  Activation: Clean e2ed329990962fd1b9deebaef17f4181a56d3520; director24 product priority.
+  Activation: `e2ed329990962fd1b9deebaef17f4181a56d3520`.
   Verification tier: `focused`
   Focused checks: Authored source and independent programmatic lifecycle regex-brace RED/GREEN; native/restored/generated/emitted execution, direct lexical/provenance compatibility and book/commit integrity.
   Canonical trigger: Startup54.3/full51.1/final clean push; existing private parser/validator repair, no public or serialized format change.
   Claim verification: none: Authored behavior expectations, no measurement.
   Goal: Repair lifecycle balance validation so accepted regex braces are not counted as block syntax.
   Dependencies: Startup `.3`, `.4` and `.5`; coordinate `.2.2.1`.
-  Acceptance: Preserve quote/regex lexical boundaries in _braceDepthDelta and audit relevant Dart outer collectors before claiming authored-source coverage. Cover normal programmatic and source compilation, native/reconstructed/generated/emitted routes, valid regex-brace controls and truly malformed blocks; retain original diagnostic/source ownership. Freeze validator-specific controls independently of .2.2.1; combined grouped-regex execution follows that action-scanner repair. Route broad public/cross-backend recurrence through startup `.54.3` rather than duplicating that closeout.
+  Acceptance: Preserve quote/regex boundaries in _braceDepthDelta and outer collectors, exact diagnostic/source ownership, and malformed rejection. Independently lock programmatic/source validation, native/restored/plan/emitted controls and grouped-regex scanner coordination with .2.2.1. Broader public/cross-backend recurrence remains startup54.3-owned.
   Verification: Initial source/programmatic2 and intermediate cross-rule1 RED; final56, analysis/CLI/emitted PASS. Details/limits in canonical cards; full51.1/54.3 deferred.
   Commit: `DART-STARTUP-READING.2.2.2: preserve Dart rule-block regex braces`.
   TOOLBOX Acceptance Checklist:
@@ -1079,16 +1101,16 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Claim verification: none: Authored correctness expectations, no measurement.
   Goal: Preserve unsupported Dart body suffixes so validation cannot accept partially consumed source.
   Dependencies: Startup `.3`, `.4` and `.5`; source finding from `.1.11`. Coordinate Rust startup `.53` and the standalone lifecycle diagnostic-precedence contract.
-  Acceptance: Lock all fourteen intake controls, including header/body regex and lifecycle-E suffixes, own-line rejection, valid comments, explicit/bare lifecycle-I rejection and malformed action-edge rejection. Preserve unconsumed source and its exact origin through both body loops without breaking recognized successor/header handling or existing typed-diagnostic precedence. Reconcile intentional permissive AST/legacy Raw handling against the normative grammar, then require ordinary validation/compilation to reject the confirmed invalid tails. Cover supported source/reconstructed/generated routes, multiline positions and valid neighboring constructs; update public evidence and use canonical proof if the shared/public contract moves. Other backends retain their own owners and evidence.
-  Verification: Initial7 RED over21 intake controls. Source63 plus staged6 PASS; analysis/CLI/emitted reuse and exact FormatException header fields PASS. Full Dart/CI/source-tail admission deferred51.1; next2.1.1. Canonical cards retain commands/limits.
+  Acceptance: Lock fourteen intake controls: header/body regex/E and own-line tails, comments, explicit/bare-I and malformed action edges. Retain source/origins through both loops; preserve recognized successors/header precedence and permissive AST/legacy Raw contracts while ordinary validation/compilation rejects invalid tails. Cover multiline, neighboring valid and restored/generated routes; public movement requires canonical proof; peers retain ownership.
+  Verification: Initial7 RED; source63/staged6, analysis/CLI/emitted PASS. Canonical cards retain exact scope; deferred51.1.
   Commit: `DART-STARTUP-READING.2.6: retain unsupported Dart source suffixes`.
   TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — parseSpec/compileSpec:7 missing-Raw RED.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — spec_parser.dart adapter/body loss; canonical cards.
-  - [x] **FIX** — Retain Raw except the established I-header diagnostic case.
-  - [x] **ADDRESSED (verified)** — Suffix28/CLI/restore/plan/emitted PASS.
-  - [x] **NO REGRESSION** — Direct35/staged6/analysis/book PASS; full51.1 deferred.
-  - [x] **LOCKSTEP** — Book/guide/cards/live frontier; switch2.1.1 next.
+  - [x] **REPRODUCE / ISSUE** — PASS; Verification/card.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — PASS; Verification/card.
+  - [x] **FIX** — PASS; Verification/card.
+  - [x] **ADDRESSED (verified)** — PASS; Verification/card.
+  - [x] **NO REGRESSION** — PASS; Verification/card.
+  - [x] **LOCKSTEP** — PASS; Verification/card.
 
 - ID: `DART-STARTUP-READING.2.7`
   Status: `done`
@@ -1100,7 +1122,7 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Scope: Compact/braced literal boundaries; broad admission/suffix repair deferred.
   Goal: Preserve quoted and regex argument boundaries in Dart compact fluent extraction.
   Dependencies: Startup `.3`, `.4` and `.5`; source finding from `.1.12`; coordinate Rust startup `.52.2` and Dart suffix retention `.2.6`.
-  Acceptance: Lock I.return("(") against its braced twin and require the authored argument to survive parsing and normal execution; lock I.return(")") against its successful braced twin. Reconcile completeness and extraction scanners across all callers, covering quoted/escaped delimiters, regexes, nesting, multiline calls, attached when conditions and truly malformed input. Never turn failed argument extraction into a valid empty call or silently consume its suffix. Preserve accepted horizontal whitespace, exact source origins, diagnostics and existing bare-call semantics. Cover parsed/reconstructed/generated/emitted carriers and public examples; use canonical verification if shared/public semantics move.
+  Acceptance: Lock quoted parentheses against braced twins; audit completeness/extraction across escaped/regex/nested/multiline arguments, attached when and malformed input. Never synthesize empty arguments or consume suffixes. Preserve horizontal whitespace, origins, diagnostics and bare calls. Cover native/restored/generated/emitted routes and public examples; shared/public movement requires canonical proof.
   Verification: Initial3/origin2/slash2 RED plus braced-space loss; final78/analysis/CLI/emitted PASS. Canonical card retains scope; full51.1/54.3 deferred.
   Commit: `DART-STARTUP-READING.2.7: preserve Dart compact literal arguments`.
   TOOLBOX Acceptance Checklist:
@@ -1609,13 +1631,13 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 ## Current Frontier
 
-Product-first PNT under director24. Dart2.6 is implemented with focused checks;
+Product-first PNT under director24. Dart2.1.1 contract intake is complete;
 broader verification remains deferred under startup51.1. Current integration and
 black-box boundaries are governed by AGENTS.md; older dated reading evidence is historical.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.1.1` | `pending` | Freeze complete attached-switch validation against normative/reference controls, then implement2.1.2. |
+| 1 | `DART-STARTUP-READING.2.1.2` | `pending` | Implement complete-body semantics and diagnostics from the authored fixture; peer2.1.3 follows. |
 
 ## Decisions
 

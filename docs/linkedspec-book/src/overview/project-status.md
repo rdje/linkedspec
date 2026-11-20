@@ -2738,14 +2738,31 @@ roots in order. An earlier directory does not hide a later regular file. Loading
 UTF-8 text, including a BOM; the composed parser reports a leading BOM at the parse stage.
 These checks establish the covered behavior, while the separately owned limitations below remain open.
 
-**Known Dart limitation — attached switches:** a trailing non-branch statement can remain in the
-parsed body while being omitted from helper diagnostics and execution. A later `default` can also
-replace an earlier one. Five controlled AST/resolver and native/reconstructed probes confirm this;
-passing existing tests does not close the defect. Exact examples and reproduction live in
-`docs/knowledge/dart-attached-switch-body-omission.md`. `DART-STARTUP-READING.2.1.1` owns contract
-validation and `.2.1.2` owns repair/carrier proof after startup reading and policy gates. The finding
-does not establish behavior on other backends or emitted Dart. Reading completion and repair
-completion remain separate; this checkpoint changes no runtime behavior.
+**Known Dart limitation — attached switches, contract intake complete:** Dart can
+retain statements in the AST while omitting them from diagnostics/execution, and
+replace an earlier default. The authored26-case intake now records16 target gaps;
+this is diagnosis, not implemented repair. For example:
+
+```text
+switch(1) { case(1) { result = 7 }; result = 8 }
+switch(1) { case(1); result = 7; default; result = 9 }
+```
+
+With `result` initially0, the complete-body expectations are8 and7; current Dart
+returns7 and0. Ordinary statements outside an attached branch execute in source
+order; statements following a plain marker belong to that branch. Attached,
+marker and mixed carriers must remain supported. Duplicate defaults and malformed
+branch headers require precise structural errors; a missing helper must remain
+visible to dependency diagnostics even in an unselected branch, without executing
+that branch eagerly. Existing deferred callable rules remain applicable.
+
+The public Perl lowering/reference controls pass107 focused assertions, with a
+corrected normal16-source probe supporting this intake. Perl malformed branches
+also need repair and have a separate owner; their accidental no-op/host fallback
+is not accepted grammar. `DART-STARTUP-READING.2.1.2` owns Dart implementation and
+carrier proof, followed by peer2.1.3. The exact fixture, recipes and offset units
+are documented in `docs/knowledge/dart-attached-switch-body-omission.md`. Broader
+verification remains deferred; this checkpoint changes no runtime behavior.
 
 **Dart regex-brace repair — focused checks passing:** DART2.2.2 now preserves `/}/`
 and `/(})/` through source collection and independent lifecycle validation. Nested

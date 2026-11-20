@@ -1,0 +1,243 @@
+{
+  "contract": "dart-attached-switch-intake-v1",
+  "owner": "DART-STARTUP-READING.2.1.1",
+  "cases": [
+    {
+      "id": "case",
+      "action": "switch(1) { case(1) { result = 7 } }",
+      "value": 7,
+      "diagnostics": []
+    },
+    {
+      "id": "statement_only",
+      "action": "switch(1) { mystery_probe(1) }",
+      "diagnostics": [
+        {
+          "code": "unknown_helper",
+          "span": [
+            12,
+            28
+          ],
+          "span_unit": "utf16"
+        }
+      ],
+      "runtime_error": {
+        "code": "unknown_helper",
+        "name": "mystery_probe"
+      }
+    },
+    {
+      "id": "trailing_unknown",
+      "action": "switch(1) { case(1) { result = 7 }; mystery_probe(1) }",
+      "diagnostics": [
+        {
+          "code": "unknown_helper",
+          "span": [
+            36,
+            52
+          ],
+          "span_unit": "utf16"
+        }
+      ],
+      "runtime_error": {
+        "code": "unknown_helper",
+        "name": "mystery_probe"
+      }
+    },
+    {
+      "id": "trailing_assignment",
+      "action": "switch(1) { case(1) { result = 7 }; result = 8 }",
+      "value": 8,
+      "diagnostics": []
+    },
+    {
+      "id": "leading_assignment",
+      "action": "switch(1) { result = 3; case(1) { result = 7 } }",
+      "value": 7,
+      "diagnostics": []
+    },
+    {
+      "id": "interleaved_assignment",
+      "action": "switch(1) { case(2) { result = 2 }; result = 8; case(1) { result = 7 } }",
+      "value": 7,
+      "diagnostics": []
+    },
+    {
+      "id": "default_first_unknown",
+      "action": "switch(1) { default() { mystery_probe(1) }; default() { result = 9 } }",
+      "reject": {
+        "code": "duplicate_switch_default",
+        "span": [
+          44,
+          68
+        ],
+        "span_unit": "unicode_scalar"
+      }
+    },
+    {
+      "id": "default_second_unknown",
+      "action": "switch(1) { default() { result = 9 }; default() { mystery_probe(1) } }",
+      "reject": {
+        "code": "duplicate_switch_default",
+        "span": [
+          38,
+          68
+        ],
+        "span_unit": "unicode_scalar"
+      }
+    },
+    {
+      "id": "default_values",
+      "action": "switch(1) { default() { result = 4 }; default() { result = 9 } }",
+      "reject": {
+        "code": "duplicate_switch_default",
+        "span": [
+          38,
+          62
+        ],
+        "span_unit": "unicode_scalar"
+      }
+    },
+    {
+      "id": "default_before_case",
+      "action": "switch(1) { default { result = 9 }; case(1) { result = 7 } }",
+      "value": 7,
+      "diagnostics": []
+    },
+    {
+      "id": "empty",
+      "action": "switch(1) {  }",
+      "value": 0,
+      "diagnostics": []
+    },
+    {
+      "id": "marker",
+      "action": "switch(1) { case(1); result = 7; endcase(); default(); result = 9; endcase() }",
+      "value": 7,
+      "diagnostics": []
+    },
+    {
+      "id": "mixed",
+      "action": "switch(1) { case(2) { result = 2 }; case(1); result = 7; endcase(); default { result = 9 } }",
+      "value": 7,
+      "diagnostics": []
+    },
+    {
+      "id": "invalid_case",
+      "action": "switch(1) { case() { result = 7 } }",
+      "reject": {
+        "code": "invalid_switch_branch",
+        "span": [
+          12,
+          18
+        ],
+        "span_unit": "unicode_scalar"
+      }
+    },
+    {
+      "id": "invalid_default",
+      "action": "switch(1) { default(1) { result = 9 } }",
+      "reject": {
+        "code": "invalid_switch_branch",
+        "span": [
+          12,
+          22
+        ],
+        "span_unit": "unicode_scalar"
+      }
+    },
+    {
+      "id": "nested",
+      "action": "switch(1) { case(1) { switch(2) { case(2) { result = 7 } default { result = 9 } } } }",
+      "value": 7,
+      "diagnostics": []
+    },
+    {
+      "id": "first_match",
+      "action": "switch(1) { case(1) { result = 7 } case(1) { result = 8 } default { result = 9 } }",
+      "value": 7,
+      "diagnostics": []
+    },
+    {
+      "id": "default_only",
+      "action": "switch(2) { default { result = 9 } }",
+      "value": 9,
+      "diagnostics": []
+    },
+    {
+      "id": "no_match",
+      "action": "switch(3) { case(1) { result = 7 } }",
+      "value": 0,
+      "diagnostics": []
+    },
+    {
+      "id": "implicit_marker",
+      "action": "switch(1) { case(1); result = 7; default; result = 9 }",
+      "value": 7,
+      "diagnostics": []
+    },
+    {
+      "id": "implicit_mixed",
+      "action": "switch(1) { case(2) { result = 2 } case(1); result = 7; default { result = 9 } }",
+      "value": 7,
+      "diagnostics": []
+    },
+    {
+      "id": "early_return",
+      "action": "switch(1) { case(1) { return(7) } default { return(9) } }; result = 8",
+      "value": 7,
+      "diagnostics": []
+    },
+    {
+      "id": "unselected_unknown",
+      "action": "switch(1) { case(1) { result = 7 } case(2) { mystery_probe(1) } }",
+      "value": 7,
+      "diagnostics": [
+        {
+          "code": "unknown_helper",
+          "span": [
+            45,
+            61
+          ],
+          "span_unit": "utf16"
+        }
+      ]
+    },
+    {
+      "id": "unicode_unknown",
+      "action": "switch(\"😀\") { case(1) { result = 7 }; mystery_probe(1) }",
+      "diagnostics": [
+        {
+          "code": "unknown_helper",
+          "span": [
+            39,
+            55
+          ],
+          "span_unit": "utf16"
+        }
+      ],
+      "runtime_error": {
+        "code": "unknown_helper",
+        "name": "mystery_probe"
+      }
+    },
+    {
+      "id": "nested_marker",
+      "action": "switch(1) { case(1) { switch(2); case(2); result = 7; default; result = 9; endswitch() } }",
+      "value": 7,
+      "diagnostics": []
+    },
+    {
+      "id": "unicode_duplicate",
+      "action": "switch(\"😀\") { default { result = 4 }; default { result = 9 } }",
+      "reject": {
+        "code": "duplicate_switch_default",
+        "span": [
+          38,
+          60
+        ],
+        "span_unit": "unicode_scalar"
+      }
+    }
+  ]
+}

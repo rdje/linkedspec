@@ -6,14 +6,15 @@ Full PNT, product first under director rule24. Rust/Perl compact literal boundar
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.6 — Unsupported source suffixes survive adapters/body loops and reject at default validation. Initial7 RED; source63 plus staged6, analysis/normal CLI and independently executed emitted valid-source reuse PASS. Existing lifecycle-header FormatException fields remain exact. Full Dart/CI/source-tail verification is deferred51.1.
+DART-STARTUP-READING.2.1.1 — Complete attached-switch contract intake:26 authored cases, Perl107 reference assertions PASS, Dart16 explicit target gaps. Runtime repair2.1.2 remains pending; normal reference probes confirm ordinary statement ordering and marker/mixed behavior. Peer malformed-branch repair2.1.3 is owned.
 
 ## Next Action
 
-Activate DART-STARTUP-READING.2.1.1 from clean Git: freeze complete attached-switch validation against normative grammar and reference behavior before implementation2.1.2. Read its leaf and canonical switch-body card. Keep nonblocking maintenance and broad verification deferred under22/24.
+Activate DART-STARTUP-READING.2.1.2 from clean Git. Read the canonical switch-body card and authored fixture; implement complete-body semantics and exact diagnostics without dropping marker/mixed branches or eager/deferred dependencies. Make the explicit target oracle GREEN, then focused carrier/side-effect proof. Broad verification and nonblocking maintenance stay deferred under22/24.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.1.1 —26 authored complete-switch cases; Perl107 PASS, Dart16 known target gaps; implementation2.1.2 next.
 - DART-STARTUP-READING.2.6 —Unsupported source suffixes retained/rejected; source63/staged6, CLI/analysis/emitted reuse and typed-header compatibility PASS.
 - DART-STARTUP-READING.2.7 —Compact literal/argument scopes, multiline origins and literal whitespace; focused78/CLI/analysis and emitted reuse PASS.
 - DART-STARTUP-READING.2.2.2 —Dart source/programmatic regex-brace repair; focused54, CLI/analysis and independent emitted reuse PASS.
@@ -29,7 +30,6 @@ Activate DART-STARTUP-READING.2.1.1 from clean Git: freeze complete attached-swi
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.5 —265 verified generated entries untracked/local/source exact; five copy/capsule/manifest, ten force sequences, current generation and six readers PASS.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.3 —53 verified outputs untracked/local/source bytes exact; historical empty/duplicate false PASS fixed, native14/force/current generation/healthy-reader compatibility PASS.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.2 —115 generated monitor entries untracked/local bytes/modes/source sets exact; copies/manifest/force/current generation/readers PASS.
-- GENERATED-TASK-INDEX.1.1 —source-driven v1/staged consumers;15 lookups/three regenerate/six force controls; three index entries/10094 bytes removed with inputs/local bytes preserved.
 
 ## History
 
