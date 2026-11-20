@@ -99,6 +99,10 @@ are in [[dart-recognition-effect-enforcement]]. Broad closeout2.4.3.2/full51.1 s
 
 ## Reference reconciliation and distinct repair ownership
 
+November20 repair update: [[perl-recognition-executable-operand-effects]] closes
+the nested function/callback and inert-body policy paths with focused4.1 proof.
+The comparisons below describe intake behavior; owner writes remain4.2 pending.
+
 Public Perl Get rejects ordinary/action/blind observation and the recognized
 child's binding write, and accepts the pure control and inert literal bodies.
 It also accepts `function_call`, `contextual_callback`, `active_owner_write` and

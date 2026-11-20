@@ -6,14 +6,15 @@ Full PNT, product first under director rule24. Rust/Perl compact literal boundar
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.4.3.1 adds focused reconstruction/generated/emitted recognition-effect coverage. Eight reconstructed negatives reject; native/reconstructed/generated values preserve false payloads, detached transforms, inert bodies, retv isolation and post-terminal writes. Actual structural graphs distinguish connected rejection from an omitted-edge control. Saved plans and live changed ASTs reject before forbidden work. Ten fresh emitted modules pass independent offline analysis/execution, including load-time source rejection and safe source detachment. New18/combined94, strict60 and changed-file analysis PASS; broad3.2/51.1 remains deferred. Perl peer2.4.4 is next.
+DART-STARTUP-READING.2.4.4.1 classifies actual evaluated Perl action operands through the closed recognition vocabulary. A private compilation-local sidecar captures existing authored rewriter units; typed traversal closes nested static calls and rejects registered/callback invocation while preserving inert bodies and dedicated bindings. Ten callable misses and an inert-body false rejection have focused GREEN. New21/selected79, changed-module syntax and two independent fresh emitted positive controls PASS. Owner intervals4.2 are next; focused carrier4.3 and broad3.2/51.1 stay pending.
 
 ## Next Action
 
-Activate DART-STARTUP-READING.2.4.4 from clean Git. Read the executable-effect contract/card and Perl fixture comparisons, then decompose the callable/owner-effect repair into safe implementation leaves using LinkedSpec tools. Preserve inert values, dedicated bindings, ordinary/post-terminal work and diagnostics; keep broad3.2/51.1 and nonblocking maintenance deferred.
+Activate DART-STARTUP-READING.2.4.4.2 from clean Git. Read the Perl executable-operand card, private source-unit capture and transaction-shape policy. Implement owner checkpoint-to-terminal effect enforcement through control/lifecycle paths, preserving dedicated bindings and ordinary/post-terminal work. Keep token21/38/39/unwind40, broad3.2/51.1 and nonblocking maintenance separate.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.4.4.1 —Perl typed operand effects; new21/selected79, syntax and independent emitted2 PASS.
 - DART-STARTUP-READING.2.4.3.1 —Focused carrier18/combined94, strict60; fresh emitted10 and analysis PASS.
 - DART-STARTUP-READING.2.4.2 —Typed effect enforcement/preflight/staging; strict60/focused102/analysis/neutral/CLI/book PASS.
 - DART-STARTUP-READING.2.4.1 —Executable effect expectations; fixture7/analysis/neutral PASS, strict RED; implementation2.4.2 next.
@@ -29,7 +30,6 @@ Activate DART-STARTUP-READING.2.4.4 from clean Git. Read the executable-effect c
 - SESSION-STARTUP-READING.54.2.1 —Rust ordinary regex-brace/multiline capture and validation; core7/runtime5/emitted1 plus compatibility27 pass; compound54.2.2 next.
 - SESSION-STARTUP-READING.54.1 —Perl regex-brace capture fixed; regex32/validation14, standalone7/compact34, fresh emitted child and public CLI pass.
 - SESSION-STARTUP-READING.53 —Rust header/multiline lifecycle suffix validation fixed; core5/runtime4, source-fidelity8 and standalone8 pass.
-- SESSION-STARTUP-READING.52.5 —Perl compact literals and attached conditions fixed; normal/emitted34, AST24 and contract759 pass.
 
 ## History
 

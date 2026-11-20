@@ -8,6 +8,7 @@ package LinkedSpec::RecognitionTransactionPolicy;
 use 5.010;
 use strict;
 use warnings;
+use LinkedSpec::RecognitionEffects ();
 
 my %NODES_BY_EFFECT = (
  pure_value => [qw(FILTER_MATCH FILTER_NONEMPTY LINE_COUNT MAP_LOWERCASE MAP_UPPERCASE SPLIT_EACH TRIM_EACH UNIQ VALUE_DROP)],
@@ -48,7 +49,8 @@ my %EFFECT_BY_NODE = map {
 } keys %NODES_BY_EFFECT;
 
 sub validate_rule_rows {
- my ($rows) = @_;
+ my ($rows, $options) = @_;
+ $options = {} unless ref($options) eq 'HASH';
  return _diagnostic('recognition_unknown_effect', '<compiler>', '<rule-table>', effect => 'unknown_or_raw')
   unless ref($rows) eq 'ARRAY';
 
@@ -83,6 +85,19 @@ sub validate_rule_rows {
   $base{unknown_or_raw} = 1
    if ($rewriter->{canonical_action_ir_fallback_count} // 0)
    || ($rewriter->{unresolved_helper_count} // 0);
+  if (ref($options->{sources}) eq 'HASH') {
+   my $typed = LinkedSpec::RecognitionEffects::source_effects(
+    $options->{sources}{$label}, $options->{functions},
+   );
+   %base = %{$typed->{base}};
+   %calls = %{$typed->{calls}};
+   # Structural transitions are executable independently of action operands.
+   for my $dependency (@{ref($dependency_refs) eq 'ARRAY' ? $dependency_refs : []}) {
+    my $callee = ref($dependency) eq 'HASH' ? $dependency->{label} : undef;
+    $calls{$callee} = 1 if defined($callee) && !ref($callee) && length($callee);
+   }
+   $base{unknown_or_raw} = 1 if defined($dependency_refs) && ref($dependency_refs) ne 'ARRAY';
+  }
   $rule{$label} = {
    info => $info,
    events => \@events,

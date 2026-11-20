@@ -90,11 +90,11 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.1`
   Status: `done`
-  Goal: Read/reconcile Dart group 1.
+  Goal: Read/reconcile 1.
   Dependencies: `DART-STARTUP-READING.0` committed; clean Git/brief0.
   Scope: `dart/README.md` lines 1-528; `dart/analysis_options.yaml` lines 1-8; `dart/bin/corpus_runner.dart` lines 1-7; `dart/bin/linkedspec_dart.dart` lines 1-7; `dart/lib/linkedspec_dart.dart` lines 1-291; `dart/lib/src/action/action_ast.dart` lines 1-659
   Baseline evidence: 1500 fragments / 60321 bytes; ordered range SHA-256 `5b8b991130efbf43a7436c1be04c1e7714e523090e8444a6c3b99e95dcfa6c24`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Existing Dart ActionIR/parser and spec-AST tests; exact owned-range/current-delta audit; prior evidence, all doctrines, both histories, Knowledge synchronization, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded source reading and documentation; no executable or contract changes and no new systemic uncertainty.
@@ -105,11 +105,11 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.2`
   Status: `done`
-  Goal: Read/reconcile Dart group 2.
+  Goal: Read/reconcile 2.
   Dependencies: `DART-STARTUP-READING.1.1` committed; clean Git/brief0.
   Scope: `dart/lib/src/action/action_ast.dart` lines 660-1470; `dart/lib/src/action/action_contracts.dart` lines 1-689
   Baseline evidence: 1500 fragments / 36093 bytes; ordered range SHA-256 `58e542868b01b0f47b075b76542d1d93b74e55fde28c0764719afb2404c5cb86`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Existing Dart AST/parser, action-contract, uniform-binding and callable-codeblock tests; exact owned-range/current-delta audit; prior evidence, all doctrines, both histories, Knowledge synchronization, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded source reading and documentation; no executable or contract changes and no new systemic uncertainty.
@@ -120,11 +120,11 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.3`
   Status: `done`
-  Goal: Read/reconcile Dart group 3.
+  Goal: Read/reconcile 3.
   Dependencies: `DART-STARTUP-READING.1.2` committed; clean Git/brief0.
   Scope: `dart/lib/src/action/action_contracts.dart` lines 690-1191; `dart/lib/src/action/action_parser.dart` lines 1-998
   Baseline evidence: 1500 fragments / 43988 bytes; ordered range SHA-256 `86d0b11709fb23b89543bc7702a52e4de20e7a662abd45991fdbf49c039a25b2`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Existing Dart AST/parser, action-contract, punctuation-light, variadic-function, nested-write and recognition-transaction tests; controlled switch AST/resolver/native/reconstructed probes; exact range/current-delta and prior-evidence audits; all doctrines, both histories, Knowledge synchronization, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded source reading, reproducible defect intake and documentation; no executable or contract changes. The defect has gated repair children rather than a behavior change in this leaf.
@@ -135,11 +135,11 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.4`
   Status: `done`
-  Goal: Read/reconcile Dart group 4.
+  Goal: Read/reconcile 4.
   Dependencies: `DART-STARTUP-READING.1.3` committed; clean Git/brief0.
   Scope: `dart/lib/src/action/action_parser.dart` lines 999-2498
   Baseline evidence: 1500 fragments / 42924 bytes; ordered range SHA-256 `e1ee70f3b01280be2cc974032e13c752c5596dcb86203d0b981297bab62961c1`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Existing Dart AST/parser, callable-codeblock, map-leaves mutation, punctuation-light, nested-write, progressive-dispatch and staged-enrichment tests; exact range/current-delta and prior-evidence audits; all doctrines, both histories, Knowledge synchronization, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded source reading and documentation; no executable, contract or infrastructure changes.
@@ -150,11 +150,11 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.5`
   Status: `done`
-  Goal: Read/reconcile Dart group 5.
+  Goal: Read/reconcile 5.
   Dependencies: `DART-STARTUP-READING.1.4` committed; clean Git/brief0.
   Scope: `dart/lib/src/action/action_parser.dart` lines 2499-2536; `dart/lib/src/action/callable_contract.dart` lines 1-331; `dart/lib/src/action/function_registry.dart` lines 1-251; `dart/lib/src/ast/spec_ast.dart` lines 1-880
   Baseline evidence: 1500 fragments / 42210 bytes; ordered range SHA-256 `83113bdbe3a1f8bd8dcd844726c74d2571cc7c40582ff8a4b070f00b8808ec72`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Existing Dart spec-AST, registry, action-contract, callable, validator, staged-registry and function-definition tests; five controlled regex AST/programmatic-spec probes; exact range/current-delta and evidence retention; all doctrines, both histories, Knowledge synchronization, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded required reading and defect intake; no executable, contract or infrastructure change. Concrete scanner repairs remain separately gated.
@@ -165,11 +165,11 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.6`
   Status: `done`
-  Goal: Read/reconcile Dart group 6.
+  Goal: Read/reconcile 6.
   Dependencies: `DART-STARTUP-READING.1.5` committed; clean Git/brief0.
   Scope: `dart/lib/src/ast/spec_ast.dart` lines 881-949; `dart/lib/src/cli/linkedspec_dart_cli.dart` lines 1-222; `dart/lib/src/cli/primary_cli.dart` lines 1-752; `dart/lib/src/compiler/compiled_spec.dart` lines 1-457
   Baseline evidence: 1500 fragments / 43571 bytes; ordered range SHA-256 `f6457805cd2c3fae84295255bf78d288bfee4a5d51589deb0093326aa03ad9b3`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Existing spec-AST, compiled-state, primary-CLI and root-selection-core tests plus four selected corpus/primary process tests; seven controlled trace-level/reset adapter probes; exact range/current-delta and evidence retention; all doctrines, both histories, Knowledge synchronization, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded required reading and defect intake; no executable, contract or infrastructure change. Trace repair remains separately gated.
@@ -180,11 +180,11 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.7`
   Status: `done`
-  Goal: Read/reconcile Dart group 7.
+  Goal: Read/reconcile 7.
   Dependencies: `DART-STARTUP-READING.1.6` committed; clean Git/brief0.
   Scope: `dart/lib/src/compiler/compiled_spec.dart` lines 458-1921; `dart/lib/src/corpus/manifest_runner.dart` lines 1-36
   Baseline evidence: 1500 fragments / 47088 bytes; ordered range SHA-256 `8b79b09c5579c7f537d325f711d546a719e5ee5051b8a7b3ff1154212faa02c3`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Existing compiler, nested-write, receiver-mutation, progressive/staged, recursive-observation, recognition and cursor-descriptor tests; eight controlled native/authority recognition probes with lifecycle evidence; exact range/current-delta and preservation; all doctrines, both histories, Knowledge synchronization, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded required reading and defect intake; no executable, contract or infrastructure change. Recognition repair remains separately gated.
@@ -195,11 +195,11 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.8`
   Status: `done`
-  Goal: Read/reconcile Dart group 8.
+  Goal: Read/reconcile 8.
   Dependencies: `DART-STARTUP-READING.1.7` committed; clean Git/brief0.
   Scope: `dart/lib/src/corpus/manifest_runner.dart` lines 37-563; `dart/lib/src/io/spec_loader.dart` lines 1-491; `dart/lib/src/mcp/mcp_contract.dart` lines 1-9
   Baseline evidence: 1027 fragments / 29012 bytes; ordered range SHA-256 `2a53e931922db03a565eb608c63819a85c69b122c2b2e416b864b50a807845e3`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Existing Dart corpus-manifest, spec-loader, primary-CLI and MCP-binding tests; exact declared source ranges/current deltas and prior evidence retention; all doctrines, both histories, Knowledge freshness, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded required source reading and documentation; no executable, contract or infrastructure change.
@@ -210,11 +210,11 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.9`
   Status: `done`
-  Goal: Read/reconcile Dart group 9.
+  Goal: Read/reconcile 9.
   Dependencies: `DART-STARTUP-READING.1.8` committed; clean Git/brief0.
   Scope: `dart/lib/src/mcp/mcp_contract.dart` bytes 320-65855
   Baseline evidence: 1 fragments / 65536 bytes; ordered range SHA-256 `0f1840a572eb4dae75c8b885cb994bf9844681670769813b98485144628d1342`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Existing Dart MCP contract binding tests and neutral contract checker; generator freshness and independent embedded contract/schema/corpus equality; exact owned byte window/current deltas and prior evidence retention; all doctrines, both histories, Knowledge freshness, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded generated-source reading and documentation; no executable, contract or infrastructure change.
@@ -225,11 +225,11 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.10`
   Status: `done`
-  Goal: Read/reconcile Dart group 10.
+  Goal: Read/reconcile 10.
   Dependencies: `DART-STARTUP-READING.1.9` committed; clean Git/brief0.
   Scope: `dart/lib/src/mcp/mcp_contract.dart` bytes 65856-83214; `dart/lib/src/mcp/mcp_contract_runtime.dart` lines 1-480; `dart/lib/src/mcp/mcp_server.dart` lines 1-1019
   Baseline evidence: 1500 fragments / 61935 bytes; ordered range SHA-256 `25354cec292d3b79780830dd1954708b52f5622be1848300a7fdb035e2cc596c`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Existing Dart MCP binding and decoded dispatch tests; four direct canonical serializer controls against the neutral checker and one controlled public-dispatch query-result injection; exact source ranges/current deltas, canonical Knowledge reconciliation and prior evidence retention; all doctrines, both histories, Knowledge freshness, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded source reading and defect intake; no executable, contract or infrastructure change. Canonical JSON repair remains separately gated.
@@ -240,11 +240,11 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.11`
   Status: `done`
-  Goal: Read/reconcile Dart group 11.
+  Goal: Read/reconcile 11.
   Dependencies: `DART-STARTUP-READING.1.10` committed; clean Git/brief0.
   Scope: `dart/lib/src/mcp/mcp_server.dart` lines 1020-1092; `dart/lib/src/mcp/mcp_wire.dart` lines 1-683; `dart/lib/src/parser/spec_parser.dart` lines 1-744
   Baseline evidence: 1500 fragments / 39800 bytes; ordered range SHA-256 `cbec781fdd0ee92e762837ad3b13c4c958e458a052e5cb44ecab17b1166bb36c`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Existing Dart MCP strict-stdio and spec-parser tests, and fourteen parsed-AST/validation/normal-compilation body-suffix controls; exact source ranges/current deltas and prior evidence retention; all doctrines, both histories, Knowledge freshness, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded required reading and defect intake; no executable, contract or infrastructure change.
@@ -255,11 +255,11 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.12`
   Status: `done`
-  Goal: Read/reconcile Dart group 12.
+  Goal: Read/reconcile 12.
   Dependencies: `DART-STARTUP-READING.1.11` committed; clean Git/brief0.
   Scope: `dart/lib/src/parser/spec_parser.dart` lines 745-1567; `dart/lib/src/parser/staged_parser_registry.dart` lines 1-677
   Baseline evidence: 1500 fragments / 41630 bytes; ordered range SHA-256 `279ad70c6021662ca7bc2c67131b1b6e57ddc8770d7213cb55ecebb560c57410`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Existing Dart spec-parser and staged-registry tests, and ten authored-source AST/compiler/native lexical controls; exact source ranges/current deltas and prior evidence retention; all doctrines, both histories, Knowledge freshness, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded required reading and defect intake; no executable, contract or infrastructure change.
@@ -270,11 +270,11 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.13`
   Status: `done`
-  Goal: Read/reconcile Dart group 13.
+  Goal: Read/reconcile 13.
   Dependencies: `DART-STARTUP-READING.1.12` committed; clean Git/brief0.
   Scope: `dart/lib/src/parser/staged_parser_registry.dart` lines 678-761; `dart/lib/src/parser/unicode_rule_label.dart` lines 1-882; `dart/lib/src/parser/user_function_definition_parser.dart` lines 1-282; `dart/lib/src/parser/user_function_definition_shell.dart` lines 1-252
   Baseline evidence: 1500 fragments / 48522 bytes; ordered range SHA-256 `3aac67289b62a4b64af576c4fc7be021e226241b1a3b5d5a57ed0a0bf30e9a2e`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Existing Dart staged registry, Unicode label identity/isolation and user-function parser/shell tests; seven body-fluent AST/validation/compiler controls; exact source ranges/current deltas, canonical Unicode table identity and prior evidence retention; all doctrines, both histories, Knowledge freshness, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded required reading and evidence reconciliation; no executable, contract or infrastructure change.
@@ -285,11 +285,11 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.14`
   Status: `done`
-  Goal: Read/reconcile Dart group 14.
+  Goal: Read/reconcile 14.
   Dependencies: `DART-STARTUP-READING.1.13` committed; clean Git/brief0.
   Scope: `dart/lib/src/parser/user_function_definition_shell.dart` lines 253-1006; `dart/lib/src/runtime/bounded_child_parse_authority.dart` lines 1-746
   Baseline evidence: 1500 fragments / 44607 bytes; ordered range SHA-256 `0b7f74ece3a18212c310d4d07fcbd1c737cc20f0e1ba63fa7c49c45705b4e4b1`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Existing Dart function-shell/parser/staged-registry, dormant progressive authority and admitted progressive carrier consumers; exact source ranges/current deltas and prior evidence retention; all doctrines, both histories, Knowledge freshness, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded required reading and defect intake; no executable, contract or infrastructure change.
@@ -300,11 +300,11 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.15`
   Status: `done`
-  Goal: Read/reconcile Dart group 15.
+  Goal: Read/reconcile 15.
   Dependencies: `DART-STARTUP-READING.1.14` committed; clean Git/brief0.
   Scope: `dart/lib/src/runtime/bounded_child_parse_authority.dart` lines 747-1504; `dart/lib/src/runtime/generated_plan.dart` lines 1-68; `dart/lib/src/runtime/interpreter.dart` lines 1-674
   Baseline evidence: 1500 fragments / 45477 bytes; ordered range SHA-256 `0a7059216664bb263dfa5684aebe8ad64a2769a48daf82180f825023cee8e587`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Existing progressive authority/carrier, runtime interpreter, rule-local cursor and source-emitter consumers; neutral progressive checker and ten private-authority controls; exact ranges/current deltas and prior evidence retention; all doctrines, both histories, Knowledge freshness, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded required reading and defect intake; no executable, contract or infrastructure change.
@@ -315,11 +315,11 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.16`
   Status: `done`
-  Goal: Read/reconcile Dart group 16.
+  Goal: Read/reconcile 16.
   Dependencies: `DART-STARTUP-READING.1.15` committed; clean Git/brief0.
   Scope: `dart/lib/src/runtime/interpreter.dart` lines 675-2174
   Baseline evidence: 1500 fragments / 43183 bytes; ordered range SHA-256 `8f0321e727ef887a325ffc9316ba3d84943f99e8876f52a10940a4f4adcd676a`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Existing Dart interpreter/cursor, recognition/recursive observation, gap/repeated-result/slot and semantic observer consumers; six public native observer failure controls; exact ranges/current deltas and prior evidence retention; all doctrines, both histories, Knowledge freshness, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded required reading and defect intake; no executable, contract or infrastructure change.
@@ -330,11 +330,11 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.17`
   Status: `done`
-  Goal: Read/reconcile Dart group 17.
+  Goal: Read/reconcile 17.
   Dependencies: `DART-STARTUP-READING.1.16` committed; clean Git/brief0.
   Scope: `dart/lib/src/runtime/interpreter.dart` lines 2175-3674
   Baseline evidence: 1500 fragments / 40984 bytes; ordered range SHA-256 `481c979fa65c5cbb5e3b55b57950c4821a34d76ba4f9807361e0e3900b1337f9`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Existing Dart interpreter/ActionIR/callable/binding/write/mutation consumers; ten typed-AST/contract/native/SpecFile-JSON mixed-control probes; exact ranges/current deltas and prior evidence retention; all doctrines, both histories, Knowledge freshness, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded required reading and defect intake; no executable, contract or infrastructure change.
@@ -345,11 +345,11 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.18`
   Status: `done`
-  Goal: Read/reconcile Dart group 18.
+  Goal: Read/reconcile 18.
   Dependencies: `DART-STARTUP-READING.1.17` committed; clean Git/brief0.
   Scope: `dart/lib/src/runtime/interpreter.dart` lines 3675-5174
   Baseline evidence: 1500 fragments / 45330 bytes; ordered range SHA-256 `f406ef9dc15561cb17edf029f5c24ecefffe483fa9508ac0046337ce4d28726f`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Existing Dart interpreter/callable/variadic/mutation/observation/source/logical/diagnostic consumers; nine native/SpecFile-JSON callback identity controls; exact ranges/current deltas and prior evidence retention; all doctrines, both histories, Knowledge freshness, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded required reading and defect intake; no executable, contract or infrastructure change.
@@ -360,11 +360,11 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.19`
   Status: `done`
-  Goal: Read/reconcile Dart group 19.
+  Goal: Read/reconcile 19.
   Dependencies: `DART-STARTUP-READING.1.18` committed; clean Git/brief0.
   Scope: `dart/lib/src/runtime/interpreter.dart` lines 5175-6674
   Baseline evidence: 1500 fragments / 43446 bytes; ordered range SHA-256 `6773e512221317f9ae4d6328c1b6e5ac2637b40deb6df0354011c5848b64b768`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Existing Dart interpreter/binding/source/logical/diagnostic/mutation consumers; nine native/SpecFile-JSON hash controls and nine Perl facade/generated-source comparisons; exact ranges/current deltas and prior evidence retention; all doctrines, both histories, Knowledge freshness, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded required reading and defect intake; no executable, contract or infrastructure change.
@@ -375,11 +375,11 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.20`
   Status: `done`
-  Goal: Read/reconcile Dart group 20.
+  Goal: Read/reconcile 20.
   Dependencies: `DART-STARTUP-READING.1.19` committed; clean Git/brief0.
   Scope: `dart/lib/src/runtime/interpreter.dart` lines 6675-8174
   Baseline evidence: 1500 fragments / 41244 bytes; ordered range SHA-256 `d782685b64732f0f5b9e4c2ad7602a6dd5a5bb86c4d04d113ede296f2c8695a5`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Existing Dart interpreter/contracts/binding/source/recognition/observation/gap/scalar-text consumers; neutral numeric 55-case authority; eleven number, eight Unicode-order and six slice controls through native/SpecFile-JSON and Perl facade/generated source; exact ranges/current deltas and prior retention; all doctrines, both histories, Knowledge freshness, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded required reading and defect intake; no executable, contract or infrastructure change.
@@ -390,11 +390,11 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.21`
   Status: `done`
-  Goal: Read/reconcile Dart group 21.
+  Goal: Read/reconcile 21.
   Dependencies: `DART-STARTUP-READING.1.20` committed; clean Git/brief0.
   Scope: `dart/lib/src/runtime/interpreter.dart` lines 8175-9674
   Baseline evidence: 1500 fragments / 39933 bytes; ordered range SHA-256 `39c0601fbb75a0036aca7ac6561644e83545c0b6a25617a053ddd6a49e4b2cf7`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: 124 interpreter/binding/source/recognition/observation/gap/write/mutation tests plus six ActionIR contract tests; nine native/SpecFile-JSON and Perl Get/generated-source controls; exact ranges/current deltas, prior retention, all doctrines, both histories, Knowledge freshness, rendered mdBook and staged scope.
   Canonical trigger: `none` — bounded required reading and defect intake; no executable, contract or infrastructure change.
@@ -405,11 +405,11 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.22`
   Status: `done`
-  Goal: Read/reconcile Dart group 22.
+  Goal: Read/reconcile 22.
   Dependencies: `DART-STARTUP-READING.1.21` committed; clean Git/brief0.
   Scope: `dart/lib/src/runtime/interpreter.dart` lines 9675-10274; `dart/lib/src/runtime/matching.dart` lines 1-900
   Baseline evidence: 1500 fragments / 42836 bytes; ordered range SHA-256 `2bb30b2905fecc8005a1de903fa1c7d3f1f15f876f4eb7d4590cb943c25056b9`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: 132 interpreter/matcher/write/mutation/callable/staged/slot/self-hosted Unicode tests and the 31-case structural corpus window; exact ranges/current deltas, prior retention, all doctrines, both histories, Knowledge freshness, rendered mdBook and staged scope.
   Canonical trigger: `none` — bounded required reading/reconciliation; no executable, contract or infrastructure change.
@@ -420,11 +420,11 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.23`
   Status: `done`
-  Goal: Read/reconcile Dart group 23.
+  Goal: Read/reconcile 23.
   Dependencies: `DART-STARTUP-READING.1.22` committed; clean Git/brief0.
   Scope: `dart/lib/src/runtime/matching.dart` lines 901-1917; `dart/lib/src/runtime/recognition_transaction.dart` lines 1-483
   Baseline evidence: 1500 fragments / 41162 bytes; ordered range SHA-256 `b8c607a80450ab598246cff0a98def4fa05b730b63509fbfabb57587ee3d090d`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: 99 matcher/interpreter/recognition/observation/gap/self-hosted/source tests; six public-alternation/native/SpecFile-JSON and Perl regex/Get/source controls; exact ranges/current deltas, prior retention, all doctrines, both histories, Knowledge freshness, rendered mdBook and staged scope.
   Canonical trigger: `none` — bounded required reading and defect intake; no executable, contract or infrastructure change.
@@ -435,11 +435,11 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.24`
   Status: `done`
-  Goal: Read/reconcile Dart group 24.
+  Goal: Read/reconcile 24.
   Dependencies: `DART-STARTUP-READING.1.23` committed; clean Git/brief0.
   Scope: `dart/lib/src/runtime/recognition_transaction.dart` lines 484-965; `dart/lib/src/runtime/semantic_observation.dart` lines 1-113; `dart/lib/src/runtime/source_location.dart` lines 1-599; `dart/lib/src/runtime/staged_ast_enrichment.dart` lines 1-306
   Baseline evidence: 1500 fragments / 48312 bytes; ordered range SHA-256 `a09f9b09d23941bc183e07f9407082cdcd58bf093f1687190fff3e4c691d2725`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: 58 recognition/recursive-observation/gap/typed-source/semantic-index/staged tests; exact draft engineering-history rollover/source/manifest proof and restoration; exact ranges/current deltas, prior retention, all doctrines, both histories, Knowledge freshness, rendered mdBook and staged scope.
   Canonical trigger: `none` — bounded required reading/reconciliation and a Knowledge link correction; no executable, contract or infrastructure change; .5 is a capacity proposal only.
@@ -450,12 +450,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.25`
   Status: `done`
-  Goal: Read/reconcile Dart group 25.
+  Goal: Read/reconcile 25.
   Dependencies: `DART-STARTUP-READING.1.24` committed; clean Git/brief0.
   Activation: Clean `9c644ecb6de2dd2009f886f3fd0342dfc1c82947` after canonical containment .9; root status empty and brief zero bytes.
   Scope: `dart/lib/src/runtime/staged_ast_enrichment.dart` lines 307-1806
   Baseline evidence: 1500 fragments / 47254 bytes; ordered range SHA-256 `bf43c5c6f0b58628cc87531c45964101688d5d41528c3d4f7c0234980573a40f`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: 44 staged-AST, registry, progressive, typed-source and matching direct-dependent tests; exact owned range/current deltas, prior evidence retention, all doctrines, both histories, Knowledge freshness, rendered mdBook and staged scope.
   Canonical trigger: `none` — bounded required reading and documentation; no source, public contract or infrastructure changes.
@@ -466,12 +466,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.26`
   Status: `done`
-  Goal: Read/reconcile Dart group 26.
+  Goal: Read/reconcile 26.
   Dependencies: `DART-STARTUP-READING.1.25` committed; clean Git/brief0.
   Activation: Clean `692c5363e2dbdde7def2e8b3697aa65fac737858`; root status empty, brief zero bytes, and prior commit jobs consumed.
   Scope: `dart/lib/src/runtime/staged_ast_enrichment.dart` lines 1807-3306
   Baseline evidence: 1500 fragments / 43782 bytes; ordered range SHA-256 `66adc3328ccd2542542f637e13a637bf485b6c47c53e16fcbf39d39f430aaf3c`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: 44 staged-AST, registry, progressive, typed-source and matching direct-dependent tests; exact owned range/current deltas, prior evidence retention, all doctrines, both histories, Knowledge freshness, rendered mdBook and staged scope.
   Canonical trigger: `none` — bounded required reading and documentation; no source, public contract or infrastructure changes.
@@ -482,12 +482,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.27`
   Status: `done`
-  Goal: Read/reconcile Dart group 27.
+  Goal: Read/reconcile 27.
   Dependencies: `DART-STARTUP-READING.1.26` committed; clean Git/brief0.
   Activation: Clean `2b8b4bd7dc29f0915e804b9aaf99c70603daf305`; root status empty, brief zero bytes, and prior commit jobs consumed.
   Scope: `dart/lib/src/runtime/staged_ast_enrichment.dart` lines 3307-3321; `dart/lib/src/runtime/staged_parse_job.dart` lines 1-296; `dart/lib/src/runtime/unicode_case_mapping.dart` lines 1-1189
   Baseline evidence: 1500 fragments / 39481 bytes; ordered range SHA-256 `2836d0a3697feb9ee846814088e1568659dff5ca55cf22e0e63a4bcb4ddc3943`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: 33 staged-AST, typed-source, matching, scalar-text and Unicode casing tests; seventeen private/neutral provenance controls and generated Unicode byte/12-fixture proof; exact owned range/current deltas, prior evidence retention, all doctrines, both histories, Knowledge freshness, rendered mdBook and staged scope.
   Canonical trigger: `none` — bounded required reading and documentation; no source, public contract or infrastructure changes.
@@ -498,12 +498,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.28`
   Status: `done`
-  Goal: Read/reconcile Dart group 28.
+  Goal: Read/reconcile 28.
   Dependencies: `DART-STARTUP-READING.1.27` committed; clean Git/brief0.
   Activation: Clean `dfc57ce191d4191b1d7e4fb957756bf35d63971b`; root status empty, brief zero bytes, and prior commit jobs consumed.
   Scope: `dart/lib/src/runtime/unicode_case_mapping.dart` lines 1190-2689
   Baseline evidence: 1500 fragments / 38936 bytes; ordered range SHA-256 `d3624127d86fe475310802502f59b8ef5c8d3cd1ef6f3d187603038f4d994e1c`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Managed Unicode contract regeneration and twelve independent neutral fixtures; retain .1.27 Dart execution proof by exact source identity; exact owned range/current deltas, prior evidence retention, all doctrines, both histories, Knowledge freshness, rendered mdBook and staged scope.
   Canonical trigger: `none` — bounded generated-table reading and documentation; no source, public contract or infrastructure changes.
@@ -514,12 +514,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.29`
   Status: `done`
-  Goal: Read/reconcile Dart group 29.
+  Goal: Read/reconcile 29.
   Dependencies: `DART-STARTUP-READING.1.28` committed; clean Git/brief0.
   Activation: Clean `17341bbe0b8822b1130bd346e3b966089786b68a`; root status empty, brief zero bytes, and prior commit jobs consumed.
   Scope: `dart/lib/src/runtime/unicode_case_mapping.dart` lines 2690-3835; `dart/lib/src/scaffold.dart` lines 1-7; `dart/lib/src/semantic/semantic_call_projection.dart` lines 1-347
   Baseline evidence: 1500 fragments / 37172 bytes; ordered range SHA-256 `83fc2f7982759ace4650de163a5476dec075705d2189a6b7dfaa62dbecd37b44`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Eleven Dart call/static/casing tests, including all twelve Unicode fixtures through direct/helper/receiver/array paths; neutral semantic contract; exact range/current deltas, retained .1.28 Unicode generation proof, prior evidence retention, all doctrines, both histories, Knowledge freshness, rendered mdBook and staged scope.
   Canonical trigger: `none` — bounded required reading and documentation; no source, public contract or infrastructure change.
@@ -530,12 +530,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.30`
   Status: `done`
-  Goal: Read/reconcile Dart group 30.
+  Goal: Read/reconcile 30.
   Dependencies: `DART-STARTUP-READING.1.29` committed; clean Git/brief0.
   Activation: Clean `b80acc01545fa62662e3494f040b7b29f8ca4c00`; root status empty, brief zero bytes, and prior commit jobs consumed.
   Scope: `dart/lib/src/semantic/semantic_call_projection.dart` lines 348-1448; `dart/lib/src/semantic/semantic_index.dart` lines 1-399
   Baseline evidence: 1500 fragments / 43400 bytes; ordered range SHA-256 `dfb617b92de600f17db8c40cd395a7ae44ab3585fb9855bdee87194026c7b184`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Twenty-eight Dart semantic call/static/source/compilation/query tests; neutral semantic contract; nine public-query/typed-action/runtime controls and durable recipe; exact range/current deltas, prior evidence retention, all doctrines, both histories, Knowledge freshness, rendered mdBook and staged scope.
   Canonical trigger: `none` — bounded required reading, diagnostic intake and documentation; no source, public contract or infrastructure changes.
@@ -546,12 +546,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.31`
   Status: `done`
-  Goal: Read/reconcile Dart group 31.
+  Goal: Read/reconcile 31.
   Dependencies: `DART-STARTUP-READING.1.30` committed; clean Git/brief0.
   Activation: Clean `3f21f3b084fbbd8c51ce2387ed8cc1c5bb6ffa3b`; root status empty, brief zero bytes, and prior commit jobs consumed.
   Scope: `dart/lib/src/semantic/semantic_index.dart` lines 400-1231; `dart/lib/src/semantic/semantic_query.dart` lines 1-668
   Baseline evidence: 1500 fragments / 43744 bytes; ordered range SHA-256 `97e9ea5dea6e3df014713a0e97e4da4901cea4492bc8a3882432076359c1459a`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Eighteen Dart source/compilation/query tests; neutral semantic contract; eight native raw-query rejection controls and durable recipe; exact range/current deltas, prior evidence retention, all doctrines, both histories, Knowledge freshness, rendered mdBook and staged scope.
   Canonical trigger: `none` — bounded required reading, diagnostic intake and documentation; no source, public contract or infrastructure changes.
@@ -562,12 +562,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.32`
   Status: `done`
-  Goal: Read/reconcile Dart group 32.
+  Goal: Read/reconcile 32.
   Dependencies: `DART-STARTUP-READING.1.31` committed; clean Git/brief0.
   Activation: Clean `26ea4d8e4f9dab177c4eb6665bc86dc379cdf88e`; root status empty, brief zero bytes, and prior commit jobs consumed.
   Scope: `dart/lib/src/semantic/semantic_query.dart` lines 669-1494; `dart/lib/src/semantic/semantic_runtime_projection.dart` lines 1-293; `dart/lib/src/semantic/semantic_static_projection.dart` lines 1-381
   Baseline evidence: 1500 fragments / 45289 bytes; ordered range SHA-256 `a9840cda06264c510391dbfee2973149c0b49d4bc166deae4ee728e56b2d8b43`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Twenty-one Dart query/runtime-projection/static-graph/runtime-observation tests and neutral semantic contract; retain earlier counterexamples by exact source identity; exact range/current deltas, prior evidence retention, all doctrines, both histories, Knowledge freshness, rendered mdBook and staged scope.
   Canonical trigger: `none` — bounded required reading and documentation; no source, public contract or infrastructure changes.
@@ -578,12 +578,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.33`
   Status: `done`
-  Goal: Read/reconcile Dart group 33.
+  Goal: Read/reconcile 33.
   Dependencies: `DART-STARTUP-READING.1.32` committed; clean Git/brief0.
   Activation: Clean `802582d27453e1e27c729c50c18bd5d19b3127cf`; root status empty, brief zero bytes, and prior commit jobs consumed.
   Scope: `dart/lib/src/semantic/semantic_static_projection.dart` lines 382-1664; `dart/lib/src/semantic/sha256.dart` lines 1-162; `dart/lib/src/source_emitter.dart` lines 1-55
   Baseline evidence: 1500 fragments / 42984 bytes; ordered range SHA-256 `cdfa9bab2bdb9a54c5384b022a6ad338b6cbc2270e520f2724562c92858f9faa`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Twenty-eight Dart static/source/compilation/call/query tests and neutral semantic contract; eight public native compiled/index/runtime controls and durable recipe; exact range/current deltas, prior evidence retention, all doctrines, both histories, Knowledge freshness, rendered mdBook and staged scope.
   Canonical trigger: `none` — bounded required reading, diagnostic intake and documentation; no source, public contract or infrastructure changes.
@@ -594,12 +594,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.34`
   Status: `done`
-  Goal: Read/reconcile Dart group 34.
+  Goal: Read/reconcile 34.
   Dependencies: `DART-STARTUP-READING.1.33` committed; clean Git/brief0.
   Activation: Clean `df88085f2b4e794582bfcf65fcad8fc5cb9fb2d3`; root status empty, brief zero bytes, and prior commit jobs consumed.
   Scope: `dart/lib/src/source_emitter.dart` lines 56-796; `dart/lib/src/trace/trace.dart` lines 1-404; `dart/lib/src/validation/spec_validator.dart` lines 1-355
   Baseline evidence: 1500 fragments / 45347 bytes; ordered range SHA-256 `eeb90e20a592b2b167b08f10280b0b86b5778fbb3912bf0d74e37b2cb4049cea`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Twenty-seven Dart emitter/trace/frontend-validation/spec-validation tests, including isolated offline emitted callers, ten families and the accepted manifest subset; neutral generated-source contract; exact range/current deltas, prior evidence retention, all doctrines, both histories, Knowledge freshness, rendered mdBook and staged scope.
   Canonical trigger: `none` — bounded required reading and documentation; no source, public contract or infrastructure changes.
@@ -610,12 +610,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.35`
   Status: `done`
-  Goal: Read/reconcile Dart group 35.
+  Goal: Read/reconcile 35.
   Dependencies: `DART-STARTUP-READING.1.34` committed; clean Git/brief0.
   Activation: Clean `7f32f90b406581233272301855a7b0c505d89bd9`; root status empty, brief zero bytes, and prior commit jobs consumed.
   Scope: `dart/lib/src/validation/spec_validator.dart` lines 356-1072; `dart/pubspec.lock` lines 1-381; `dart/pubspec.yaml` lines 1-10; `dart/test/action_ast_parser_test.dart` lines 1-189; `dart/test/action_contracts_test.dart` lines 1-203
   Baseline evidence: 1500 fragments / 44700 bytes; ordered range SHA-256 `2d5776c4afc82f1631de7ea0df2208c2fe899ec5059b2cf1227e7db0d969181d`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Thirty-five Dart validator/action-parser/action-contract/root/gap/duplicate-slot tests, including existing emitted and primary roles; neutral gap and duplicate-slot contracts; ten public reconstructed selector controls and exact durable replay; exact range/current deltas, prior evidence retention, all doctrines, both histories, Knowledge freshness, rendered mdBook and staged scope.
   Canonical trigger: `none` — bounded required reading and defect intake; no source, public contract or infrastructure changes.
@@ -626,12 +626,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.36`
   Status: `done`
-  Goal: Read/reconcile Dart group 36.
+  Goal: Read/reconcile 36.
   Dependencies: `DART-STARTUP-READING.1.35` committed; clean Git/brief0.
   Activation: Clean `6cb42d876d605830bdb429236e08d553a541fd9d`; root status empty, brief zero bytes, and prior commit jobs consumed.
   Scope: `dart/test/action_contracts_test.dart` lines 204-205; `dart/test/callable_codeblock_literal_contract_test.dart` lines 1-1080; `dart/test/compiled_spec_test.dart` lines 1-418
   Baseline evidence: 1500 fragments / 48187 bytes; ordered range SHA-256 `2e49dc784db23bc6db5df83e9df7a2f327a4e28701f862cbb723b876fb0f1c32`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Actual governed history rollover/rejection, exact restoration and read-only capacity proposal; thirty-eight Dart callable-codeblock/compiled-spec/action-contract/variadic tests, including standalone offline emitted execution; neutral callable contract; exact range/current deltas, prior evidence retention, all doctrines, both histories, Knowledge freshness, rendered mdBook and staged scope.
   Canonical trigger: `none` — bounded required reading and documentation; no source, public contract or infrastructure changes.
@@ -642,12 +642,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.37`
   Status: `done`
-  Goal: Read/reconcile Dart group 37.
+  Goal: Read/reconcile 37.
   Dependencies: `DART-STARTUP-READING.1.36` committed; clean Git/brief0.
   Activation: Clean `eaf4331e71bbc8e0c3f04162fb915bddc8cfea96`; intake .80.0 committed, root clean, brief zero bytes and commit jobs consumed.
   Scope: `dart/test/compiled_spec_test.dart` lines 419-478; `dart/test/complete_named_mark_contract_test.dart` lines 1-92; `dart/test/corpus_manifest_test.dart` lines 1-883; `dart/test/diagnostic_output_contract_test.dart` lines 1-342; `dart/test/duplicate_regex_slot_identity_contract_test.dart` lines 1-123
   Baseline evidence: 1500 fragments / 44134 bytes; ordered range SHA-256 `d8061f34d57331a6b1eb22b71e9db4b23ef20776e6fd224a393d33560af4e63e`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Exact scoped bytes/current deltas; compiled, named-mark, corpus, diagnostic and duplicate-slot Dart contracts; neutral named-mark/diagnostic/duplicate-slot checks; prior evidence preservation, Knowledge, doctrines, histories, mdBook, memory and staged whitespace/scope.
   Canonical trigger: `none` — bounded required reading and documentation; no source, contract or infrastructure changes.
@@ -658,12 +658,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.38`
   Status: `done`
-  Goal: Read/reconcile Dart group 38.
+  Goal: Read/reconcile 38.
   Dependencies: `DART-STARTUP-READING.1.37` committed; clean Git/brief0.
   Activation: Clean `7b9df4e722e056b6c264f1e6e7a4176bfe40bddc`; previous reading committed, root clean, brief zero bytes and all jobs consumed.
   Scope: `dart/test/duplicate_regex_slot_identity_contract_test.dart` lines 124-477; `dart/test/frontend_compiler_trace_test.dart` lines 1-112; `dart/test/function_registry_test.dart` lines 1-111; `dart/test/function_staged_trace_test.dart` lines 1-205; `dart/test/inter_match_gap_capture_contract_test.dart` lines 1-718
   Baseline evidence: 1500 fragments / 45409 bytes; ordered range SHA-256 `9e400f77481ca5ab9761503708762a188b01158025859d6ea88c923ca566962b`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Exact scoped bytes/current deltas; duplicate-slot/frontend/function-registry/function-staged/gap Dart tests; neutral gap and duplicate-slot checks; prior evidence preservation, Knowledge, doctrines, histories, mdBook, memory and staged scope/whitespace.
   Canonical trigger: `none` — bounded required reading and documentation; no source, contract or infrastructure changes.
@@ -674,12 +674,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.39`
   Status: `done`
-  Goal: Read/reconcile Dart group 39.
+  Goal: Read/reconcile 39.
   Dependencies: `DART-STARTUP-READING.1.38` committed; clean Git/brief0.
   Activation: Clean `91d59b3c434c49387f1f9a424cacdbb38f50318c`; prior reading committed, root clean, zero-byte brief and all jobs consumed.
   Scope: `dart/test/inter_match_gap_capture_contract_test.dart` lines 719-1588; `dart/test/logical_helper_contract_test.dart` lines 1-454; `dart/test/map_leaves_mutation_contract_test.dart` lines 1-176
   Baseline evidence: 1500 fragments / 46756 bytes; ordered range SHA-256 `7532ddaf24a3a8d860edd53734f8510f02aab378c648049d8004df11b9240bbe`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Exact scoped bytes/current deltas; gap/logical-helper/map-leaves Dart contract tests and their neutral checks; prior evidence preservation, Knowledge, doctrines, histories, mdBook, memory and staged scope/whitespace.
   Canonical trigger: `none` — bounded required reading and documentation; no source, contract or infrastructure changes.
@@ -690,12 +690,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.40`
   Status: `done`
-  Goal: Read/reconcile Dart group 40.
+  Goal: Read/reconcile 40.
   Dependencies: `DART-STARTUP-READING.1.39` committed; clean Git/brief0.
   Activation: Clean `5886ec15b777fe059495430e29e31d67269bd9e6`; prior reading committed, root clean, zero-byte brief and all jobs consumed.
   Scope: `dart/test/map_leaves_mutation_contract_test.dart` lines 177-829; `dart/test/mcp_contract_dart_binding_test.dart` lines 1-142; `dart/test/mcp_server_dart_admission_test.dart` lines 1-705
   Baseline evidence: 1500 fragments / 49088 bytes; ordered range SHA-256 `3e97998d6e2a3be4b40a67e64370b30d81f61d499448b1545199bd5c146aad18`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Exact scoped bytes/current deltas; receiver-mutation and MCP binding/admission Dart tests; neutral mutation/MCP transport/admission checks and generated-binding freshness; prior evidence preservation, Knowledge, doctrines, histories, mdBook, memory and staged scope/whitespace.
   Canonical trigger: `none` — bounded required reading and documentation; no source, contract or infrastructure changes.
@@ -706,12 +706,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.41`
   Status: `done`
-  Goal: Read/reconcile Dart group 41.
+  Goal: Read/reconcile 41.
   Dependencies: `DART-STARTUP-READING.1.40` committed; clean Git/brief0.
   Activation: Clean `d2fa7b4d97c3ceeedef172ef2934d5ad595682ab`; prior reading committed, root clean, zero-byte brief and all jobs consumed.
   Scope: `dart/test/mcp_server_dart_admission_test.dart` lines 706-962; `dart/test/mcp_server_dart_dispatch_test.dart` lines 1-665; `dart/test/mcp_server_dart_stdio_test.dart` lines 1-575; `dart/test/native_pipeline_trace_test.dart` lines 1-3
   Baseline evidence: 1500 fragments / 48287 bytes; ordered range SHA-256 `9d0046da1a830ed022b091666b7529eee81e6f5f9bf7f19ec0522674d09662f5`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Exact scoped bytes/current deltas; MCP binding/admission/dispatch/stdio tests; neutral MCP transport/admission checks and binding freshness; prior evidence preservation, Knowledge, doctrines, histories, mdBook, memory and staged scope/whitespace.
   Canonical trigger: `none` — bounded required reading and documentation; no source, contract or infrastructure changes.
@@ -722,12 +722,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.42`
   Status: `done`
-  Goal: Read/reconcile Dart group 42.
+  Goal: Read/reconcile 42.
   Dependencies: `DART-STARTUP-READING.1.41` committed; clean Git/brief0.
   Activation: Clean `0e832ae4e1f37091768d5335e87600522ae5c78d`; prior reading committed, root clean, zero-byte brief and all jobs consumed.
   Scope: `dart/test/native_pipeline_trace_test.dart` lines 4-182; `dart/test/primary_cli_test.dart` lines 1-303; `dart/test/progressive_span_dispatch_contract_test.dart` lines 1-614; `dart/test/punctuation_light_zero_arg_contract_test.dart` lines 1-188; `dart/test/recognition_transaction_contract_test.dart` lines 1-216
   Baseline evidence: 1500 fragments / 48485 bytes; ordered range SHA-256 `9c7110f9999de79d39fcbef6563d11e3074fa8cc0f1225ea72acde4a08d9b964`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Exact scoped bytes/current deltas; native trace, primary CLI, progressive, zero-argument and recognition Dart tests; neutral progressive/zero-argument/recognition contracts; prior evidence preservation, Knowledge, doctrines, histories, mdBook, memory and staged scope/whitespace.
   Canonical trigger: `none` — bounded required reading and documentation; no source, contract or infrastructure changes.
@@ -738,12 +738,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.43`
   Status: `done`
-  Goal: Read/reconcile Dart group 43.
+  Goal: Read/reconcile 43.
   Dependencies: `DART-STARTUP-READING.1.42` committed; clean Git/brief0.
   Activation: Clean `c162a5d7e576f3afe355decfa97189c2cf318a5d`; prior reading committed, root clean, zero-byte brief and all jobs consumed.
   Scope: `dart/test/recognition_transaction_contract_test.dart` lines 217-919; `dart/test/recursive_observation_contract_test.dart` lines 1-464; `dart/test/repeated_action_result_contract_test.dart` lines 1-333
   Baseline evidence: 1500 fragments / 45121 bytes; ordered range SHA-256 `f3d235974eaaeeea66058678ef238f7dc59b2f2ae3cbbebfdf45d2bd0f0c7ba9`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Exact scoped bytes/current deltas; recognition, recursive observation and repeated-action result Dart tests; neutral recognition/typed-source/repeated-action contracts; prior evidence preservation, Knowledge, doctrines, histories, mdBook, memory and staged scope/whitespace.
   Canonical trigger: `none` — bounded required reading and documentation; no source, contract or infrastructure changes.
@@ -754,12 +754,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.44`
   Status: `done`
-  Goal: Read/reconcile Dart group 44.
+  Goal: Read/reconcile 44.
   Dependencies: `DART-STARTUP-READING.1.43` committed; clean Git/brief0.
   Activation: Clean `f6e3382101b3fad031b5274c49f48ae16c2e3579`; prior reading committed, root clean, zero-byte brief and all jobs consumed.
   Scope: `dart/test/repeated_action_result_contract_test.dart` lines 334-498; `dart/test/root_rule_selection_admission_test.dart` lines 1-536; `dart/test/root_rule_selection_core_test.dart` lines 1-229; `dart/test/root_rule_selection_routes_test.dart` lines 1-272; `dart/test/rule_local_cursor_contract_test.dart` lines 1-298
   Baseline evidence: 1500 fragments / 45785 bytes; ordered range SHA-256 `9ef35e9b346de215c0aa27b98d902398b99af0c89cb80fb081025ad1300a0080`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Exact scoped bytes/current deltas; repeated-action, root-rule admission/core/routes and rule-local cursor Dart tests; neutral repeated-action/root-rule/cursor contracts; prior evidence preservation, Knowledge, doctrines, histories, mdBook, memory and staged scope/whitespace.
   Canonical trigger: `none` — bounded required reading and documentation; no source, contract or infrastructure changes.
@@ -770,12 +770,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.45`
   Status: `done`
-  Goal: Read/reconcile Dart group 45.
+  Goal: Read/reconcile 45.
   Dependencies: `DART-STARTUP-READING.1.44` committed; clean Git/brief0.
   Activation: Clean `4d2b242799b74db387eb5c010bb2e83bd923360b`; prior reading committed, root clean, zero-byte brief and all jobs consumed.
   Scope: `dart/test/rule_local_cursor_contract_test.dart` lines 299-456; `dart/test/rule_local_cursor_descriptor_test.dart` lines 1-257; `dart/test/rule_local_cursor_execution_test.dart` lines 1-411; `dart/test/rule_local_cursor_normalization_test.dart` lines 1-267; `dart/test/runtime_interpreter_test.dart` lines 1-407
   Baseline evidence: 1500 fragments / 41762 bytes; ordered range SHA-256 `acfee426913e8f0602f3c8d0e24984ed8845938126fad2a4903ee06830224de6`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Exact scoped bytes/current deltas; cursor admission/descriptor/execution/normalization and interpreter Dart tests; neutral rule-local cursor contract; prior evidence preservation, Knowledge, doctrines, histories, mdBook, memory and staged scope/whitespace.
   Canonical trigger: `none` — bounded required reading and documentation; no source, contract or infrastructure changes.
@@ -786,12 +786,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.46`
   Status: `done`
-  Goal: Read/reconcile Dart group 46.
+  Goal: Read/reconcile 46.
   Dependencies: `DART-STARTUP-READING.1.45` committed; clean Git/brief0.
   Activation: Clean `db762cd7b35b83243467dd117e7e965072e1ddf6`; prior reading committed, root clean, zero-byte brief and all jobs consumed.
   Scope: `dart/test/runtime_interpreter_test.dart` lines 408-1821; `dart/test/runtime_matching_test.dart` lines 1-86
   Baseline evidence: 1500 fragments / 39292 bytes; ordered range SHA-256 `3f375018241ada715ebede846b8f23a8eff225c44ab7717ee258974271afcc3f`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Exact scoped bytes/current deltas; runtime interpreter and matching Dart tests, plus direct-dependent contract proof when warranted by the read source; prior evidence preservation, Knowledge, doctrines, histories, mdBook, memory and staged scope/whitespace.
   Canonical trigger: `none` — bounded required reading and documentation; no source, contract or infrastructure changes.
@@ -804,12 +804,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.47`
   Status: `done`
-  Goal: Read/reconcile Dart group 47.
+  Goal: Read/reconcile 47.
   Dependencies: `DART-STARTUP-READING.1.46` committed; clean Git/brief0.
   Activation: Clean `ad64f76fb0c9b79dac18d5b9723eaf108d68954b` after approved containment .11; brief empty, root clean and all jobs consumed.
   Scope: `dart/test/runtime_matching_test.dart` lines 87-256; `dart/test/scalar_text_contract_test.dart` lines 1-26; `dart/test/self_hosted_unicode_rule_label_test.dart` lines 1-60; `dart/test/semantic_index_call_projection_test.dart` lines 1-229; `dart/test/semantic_index_compilation_foundation_test.dart` lines 1-305; `dart/test/semantic_index_query_kernel_test.dart` lines 1-470; `dart/test/semantic_index_runtime_observation_routes_test.dart` lines 1-240
   Baseline evidence: 1500 fragments / 50626 bytes; ordered range SHA-256 `5a4ed53c1cb14de136ea8fbf17e38bdb4d8d0c6b2d7e7564a10f16c0b260ef8a`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Exact range/digest and complete baseline identity; selected matching/scalar/Unicode/semantic consumers and direct neutral contracts; Knowledge, history pressure, book, all doctrines and preservation.
   Canonical trigger: `None for this bounded required-reading leaf; no runtime, public contract or infrastructure change. Escalate if focused evidence exposes cross-cutting uncertainty.`
@@ -819,12 +819,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.48`
   Status: `done`
-  Goal: Read/reconcile Dart group 48.
+  Goal: Read/reconcile 48.
   Dependencies: `DART-STARTUP-READING.1.47` committed; clean Git/brief0.
-  Activation: Clean `af15ee1c818ea50bd63eab84bfb9938e2ef59869`; prior leaf committed, brief empty, root clean and all jobs consumed.
+  Activation: Clean `af15ee1c818ea50bd63eab84bfb9938e2ef59869`; clean Git/brief0; no jobs.
   Scope: `dart/test/semantic_index_runtime_observation_routes_test.dart` lines 241-462; `dart/test/semantic_index_runtime_observation_test.dart` lines 1-284; `dart/test/semantic_index_runtime_projection_test.dart` lines 1-281; `dart/test/semantic_index_source_foundation_test.dart` lines 1-299; `dart/test/semantic_index_static_graph_test.dart` lines 1-248; `dart/test/semantic_introspection_dart_admission_test.dart` lines 1-166
   Baseline evidence: 1500 fragments / 48937 bytes; ordered range SHA-256 `8ad7fb9cc1bf8824d136e740381789ad3cb097cc6ba3bb6f0856a909e44deb07`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Exact range/digest and complete baseline identity; selected observation/source/static consumers and direct neutral semantic contract; Knowledge, histories, book, all doctrines and preservation.
   Canonical trigger: `None for this bounded required-reading leaf; no runtime, public contract or infrastructure change. Escalate if focused evidence exposes cross-cutting uncertainty.`
@@ -834,12 +834,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.49`
   Status: `done`
-  Goal: Read/reconcile Dart group 49.
+  Goal: Read/reconcile 49.
   Dependencies: `DART-STARTUP-READING.1.48` committed; clean Git/brief0.
-  Activation: Clean `df34dc4cc0a88e7ece0e056581bc88a6196f1269`; prior leaf committed, brief empty, root clean and all jobs consumed.
+  Activation: Clean `df34dc4cc0a88e7ece0e056581bc88a6196f1269`; clean Git/brief0; no jobs.
   Scope: `dart/test/semantic_introspection_dart_admission_test.dart` lines 167-779; `dart/test/smoke_test.dart` lines 1-16; `dart/test/source_boundary_compatibility_aliases_test.dart` lines 1-342; `dart/test/source_emitter_test.dart` lines 1-529
   Baseline evidence: 1500 fragments / 48927 bytes; ordered range SHA-256 `e2a11d82a1f815d300cef855cb47bc8ecae541e94b10a673fd7aa343f8123b98`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Exact range/digest and full baseline identity; admission, smoke, alias and emitter consumers plus semantic/typed-source/generated-source neutral authorities; Knowledge, histories, book, all doctrines and preservation.
   Canonical trigger: `None for this bounded required-reading leaf; no runtime, public contract or infrastructure change. Escalate if focused evidence exposes cross-cutting uncertainty.`
@@ -849,12 +849,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.50`
   Status: `done`
-  Goal: Read/reconcile Dart group 50.
+  Goal: Read/reconcile 50.
   Dependencies: `DART-STARTUP-READING.1.49` committed; clean Git/brief0.
-  Activation: Clean `fd812044d894e95664258e6b2cac6bf8e02f5f8a`; prior leaf committed, brief empty, root clean and all jobs consumed.
+  Activation: Clean `fd812044d894e95664258e6b2cac6bf8e02f5f8a`; clean Git/brief0; no jobs.
   Scope: `dart/test/source_emitter_test.dart` lines 530-866; `dart/test/spec_ast_test.dart` lines 1-104; `dart/test/spec_loader_test.dart` lines 1-268; `dart/test/spec_parser_test.dart` lines 1-256; `dart/test/spec_validator_test.dart` lines 1-244; `dart/test/staged_ast_enrichment_contract_test.dart` lines 1-291
   Baseline evidence: 1500 fragments / 45895 bytes; ordered range SHA-256 `28ad1b8331d1a781e44aa8f0e1a1a83d54ff2a6431665ccca31ecf1caa7133d5`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Exact range/digest and full baseline identity; emitter/AST/loader/parser/validator/staged consumers and direct neutral authorities; Knowledge, histories, book, all doctrines and preservation.
   Canonical trigger: `None for this bounded required-reading leaf; no runtime, public contract or infrastructure change. Escalate if focused evidence exposes cross-cutting uncertainty.`
@@ -864,12 +864,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.51`
   Status: `done`
-  Goal: Read/reconcile Dart group 51.
+  Goal: Read/reconcile 51.
   Dependencies: `DART-STARTUP-READING.1.50` committed; clean Git/brief0.
-  Activation: Clean `623844b2c7c4936efe216efbf264d8df1dcb0ec6`; prior leaf committed, brief empty, root clean and all jobs consumed.
+  Activation: Clean `623844b2c7c4936efe216efbf264d8df1dcb0ec6`; clean Git/brief0; no jobs.
   Scope: `dart/test/staged_ast_enrichment_contract_test.dart` lines 292-1791
   Baseline evidence: 1500 fragments / 50285 bytes; ordered range SHA-256 `fb9147ec31a50756ce20735ab8b49a432ec1b7dacc13e8a20ee11803f68abbae`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Exact range/digest and full baseline identity; staged consumer and direct staged/typed-source neutral authorities; Knowledge, histories, book, all doctrines and preservation.
   Canonical trigger: `None for this bounded required-reading leaf; no runtime, public contract or infrastructure change. Escalate if focused evidence exposes cross-cutting uncertainty.`
@@ -879,12 +879,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.52`
   Status: `done`
-  Goal: Read/reconcile Dart group 52.
+  Goal: Read/reconcile 52.
   Dependencies: `DART-STARTUP-READING.1.51` committed; clean Git/brief0.
-  Activation: Clean `9092add37febb1c57293d8dc2356ca36ade12379`; prior leaf committed, brief empty, root clean and all jobs consumed.
+  Activation: Clean `9092add37febb1c57293d8dc2356ca36ade12379`; clean Git/brief0; no jobs.
   Scope: `dart/test/staged_ast_enrichment_contract_test.dart` lines 1792-2399; `dart/test/staged_parser_registry_test.dart` lines 1-425; `dart/test/standalone_lifecycle_block_contract_test.dart` lines 1-207; `dart/test/trace_test.dart` lines 1-260
   Baseline evidence: 1500 fragments / 44374 bytes; ordered range SHA-256 `af4afe6ffa013327537799d74b93095449f46cf6d6238a6bbf316a8345f702e9`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Exact declared ranges and full baseline identity; staged enrichment/registry/lifecycle/trace tests and direct staged/lifecycle neutral authorities and trace API contract reconciliation; Knowledge, histories, rendered book, preservation and all doctrines.
   Canonical trigger: `none` — ordinary bounded reading and documentation; no executable, contract, infrastructure or dependency changes.
@@ -894,12 +894,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.53`
   Status: `done`
-  Goal: Read/reconcile Dart group 53.
+  Goal: Read/reconcile 53.
   Dependencies: `DART-STARTUP-READING.1.52` committed; clean Git/brief0.
-  Activation: Clean `9bd2f680500ad85f76e45656805840b282538d73`; prior leaf committed, brief empty, root clean and all jobs consumed.
+  Activation: Clean `9bd2f680500ad85f76e45656805840b282538d73`; clean Git/brief0; no jobs.
   Scope: `dart/test/trace_test.dart` lines 261-269; `dart/test/typed_source_location_contract_test.dart` lines 1-420; `dart/test/unicode_case_mapping_test.dart` lines 1-58; `dart/test/unicode_rule_label_classifier_test.dart` lines 1-84; `dart/test/unicode_rule_label_identity_routes_test.dart` lines 1-416; `dart/test/unicode_rule_label_negative_isolation_test.dart` lines 1-443; `dart/test/unicode_rule_label_routes_test.dart` lines 1-70
   Baseline evidence: 1500 fragments / 44020 bytes; ordered range SHA-256 `e2e59b430e816290b10dd28f0d6aa8faed7bf523c673a86ee5532430e836a82a`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Exact declared ranges and full baseline identity; trace/typed-source/Unicode tests and direct typed-source/Unicode neutral authorities; Knowledge, histories, rendered book, preservation and all doctrines.
   Canonical trigger: `none` — ordinary bounded reading and documentation; no executable, contract, infrastructure or dependency changes.
@@ -909,12 +909,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.54`
   Status: `done`
-  Goal: Read/reconcile Dart group 54.
+  Goal: Read/reconcile 54.
   Dependencies: `DART-STARTUP-READING.1.53` committed; clean Git/brief0.
-  Activation: Clean `0b06ccdc0951947be9a74936de7d108185c597af`; prior leaf committed, brief empty, root clean and all jobs consumed.
+  Activation: Clean `0b06ccdc0951947be9a74936de7d108185c597af`; clean Git/brief0; no jobs.
   Scope: `dart/test/unicode_rule_label_routes_test.dart` lines 71-259; `dart/test/uniform_binding_contract_test.dart` lines 1-487; `dart/test/user_function_definition_parser_test.dart` lines 1-93; `dart/test/user_function_definition_shell_test.dart` lines 1-210; `dart/test/variadic_user_function_contract_test.dart` lines 1-229; `dart/test/write_vivification_contract_test.dart` lines 1-292
   Baseline evidence: 1500 fragments / 44403 bytes; ordered range SHA-256 `fceaac51ed040029358f4fdc5c94bab56751241105a9b18d1270ee36a0932a87`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Exact declared ranges and full baseline identity; Unicode route/binding/function/write-vivification tests and direct Unicode/binding/variadic/write-vivification neutral authorities; Knowledge, histories, rendered book, preservation and all doctrines.
   Canonical trigger: `none` — ordinary bounded reading and documentation; no executable, contract, infrastructure or dependency changes.
@@ -924,12 +924,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.55`
   Status: `done`
-  Goal: Read/reconcile Dart group 55.
+  Goal: Read/reconcile 55.
   Dependencies: `DART-STARTUP-READING.1.54` committed; clean Git/brief0.
-  Activation: Clean `d62f2463dfa21cbd2fe8d0142ebb67ffcc5e6fa6`; prior leaf committed, brief empty, root clean and all jobs consumed.
+  Activation: Clean `d62f2463dfa21cbd2fe8d0142ebb67ffcc5e6fa6`; clean Git/brief0; no jobs.
   Scope: `dart/test/write_vivification_contract_test.dart` lines 293-767; `dart/test_dormant/progressive_span_dispatch_authority_test.dart` lines 1-794
   Baseline evidence: 1269 fragments / 40299 bytes; ordered range SHA-256 `9b6f6e3fb70c306559fde67a2815ffad9a004e2c586bbd6e5f1663b2b3a25d0b`.
-  Acceptance: Read all owned bytes/current deltas; reconcile canonical Knowledge/owned repairs; record comprehension/focused proof before commit.
+  Acceptance: Read owned bytes/current deltas; reconcile canonical facts/repairs; record comprehension/focused proof before commit.
   Verification tier: `focused`
   Focused checks: Exact declared ranges and full baseline identity; write-vivification and private progressive-authority consumers, current admitted progressive consumer, direct write/progressive neutral authorities; Knowledge, histories, rendered book, preservation and all doctrines.
   Canonical trigger: `none` — ordinary bounded reading and documentation; no executable, contract, infrastructure or dependency changes.
@@ -1183,12 +1183,46 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.4.4`
-  Status: `pending`
+  Status: `active`
   Priority: P1 product peer after focused2.4.3.1; broad3.2 stays deferred.
   Goal: Reject Perl callable payload effects and owner writes during active recognition.
   Evidence:2.4.1 card/fixture: Get accepts function_call/contextual_callback and both owner-write placements. Descriptors show opaque RETURN payload calls; policy checks callee effects only.
   Acceptance: Classify actual executable value/control operands and owner checkpoint-to-terminal intervals before effects; preserve inert literals, intrinsic result bindings, ordinary/post-terminal work and diagnostics. Add normal/fresh emitted RED/GREEN and direct-dependent proof; keep token21/38/39/unwind40 separate. Decompose before repair if necessary; full51.1 remains deferred.
-  Verification: `pending`; compile acceptance only, no unsafe peer execution.
+  Children: `.2.4.4.1`, `.2.4.4.2`, `.2.4.4.3`.
+  Verification:4.1 focused complete; owner4.2/carrier4.3 pending. Four-gap intake is historical; no unsafe execution.
+  Commit: `pending`
+
+- ID: `DART-STARTUP-READING.2.4.4.1`
+  Status: `done`
+  Activation: `0e5c632ec42b8ea2713441dedb8888491a5b1cab`.
+  Verification tier: `focused`
+  Focused checks: Nested-effect RED/GREEN, recognition/observation dependents, Perl syntax, book/hooks.
+  Canonical trigger: Deferred3.2/51.1; no public format change.
+  Claim verification: none: Authored correctness expectations.
+  Goal: Classify actual evaluated Perl action operands, including nested callable/function effects.
+  Acceptance: Typed operand traversal and static rule closure use the closed vocabulary, fail closed for unknowns and retain inert literal bodies as data. Preserve helper precedence, dedicated intrinsic bindings, pure source/mark/value work and existing diagnostics. Cover return/control/aggregate/access/fluent operands with Get/descriptor RED/GREEN and normal/fresh emitted controls. Owner intervals remain4.2-owned.
+  Evidence: Perl operand card; new21/selected79/syntax/emitted2 PASS. Ten callable REDs closed; owner4.2 pending.
+  Commit: `DART-STARTUP-READING.2.4.4.1: classify executable Perl recognition operands`.
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Get/descriptor RETURN payloads.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Opaque values/inert CALL; card.
+  - [x] **FIX** — Private units/typed effects.
+  - [x] **ADDRESSED (verified)** —21/79/syntax/emitted2.
+  - [x] **NO REGRESSION** — Recognition/observation; broad deferred.
+  - [x] **LOCKSTEP** — Book/cards/live; hooks.
+
+- ID: `DART-STARTUP-READING.2.4.4.2`
+  Status: `pending`
+  Goal: Reject ordinary owner effects between checkpoint and terminal.
+  Dependencies: `.4.1`.
+  Acceptance: Classify executable owner intervals through control and lifecycle paths; preserve dedicated bindings and ordinary/post-terminal work. Check operands that open a transaction before pending operations. Add Get/descriptor RED/GREEN and normal/fresh emitted controls; token21/38/39/unwind40 stay separate.
+  Commit: `pending`
+
+- ID: `DART-STARTUP-READING.2.4.4.3`
+  Status: `pending`
+  Goal: Close focused Perl effect carrier/public integration after both repairs.
+  Dependencies: `.4.1`, `.4.2`.
+  Acceptance: Cover normal/fresh emitted negative/pure and ordinary/post-terminal behavior, update public qualifications and close4 only from actual focused evidence. Full dependent/canonical proof stays3.2/51.1.
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.5`
@@ -1754,13 +1788,13 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 ## Current Frontier
 
-Product-first PNT under director24. Dart2.4.2 enforcement/carriers3.1 are focused-verified;
+Product-first PNT under director24. Dart enforcement/carriers and Perl operands4.1 are focused-verified;
 broader verification remains deferred under startup51.1. Current integration and
 black-box boundaries are governed by AGENTS.md; older dated reading evidence is historical.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.4.4` | `pending` | Perl callable/owner-effect product repair; broad3.2 deferred. |
+| 1 | `DART-STARTUP-READING.2.4.4.2` | `pending` | Perl owner intervals after typed operand repair; broad3.2 deferred. |
 
 ## Decisions
 

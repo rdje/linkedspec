@@ -2832,9 +2832,14 @@ groups (combined effect-policy selection94) and ten independently analyzed/execu
 fresh emitted modules. Reconstructed negatives, actual structural graphs,
 saved/live generated state, statement/value and retv behavior are covered. Broad
 dependent/public/canonical2.4.3.2 and full51.1 stay deferred.
-Perl callable/owner-effect omissions remain separately scheduled2.4.4. Recipes and
+Perl nested operand repair2.4.4.1 also passes focused checks:21 new groups and79
+with direct recognition/observation dependents, syntax and two independent fresh
+emitted positive controls. Authored-source typed traversal rejects function and
+callback operands while keeping literal bodies inert. Perl owner intervals4.2
+and focused carrier/public closeout4.3 remain pending. Recipes and
 limits: `docs/knowledge/dart-recognition-effect-enforcement.md`; original diagnosis:
 `docs/knowledge/dart-recognition-effect-integration-gap.md`.
+Perl mechanism and limits: `docs/knowledge/perl-recognition-executable-operand-effects.md`.
 
 **Known Dart limitation — canonical Unicode key order:** the MCP serializer puts U+10000 before
 U+E000, whereas the neutral canonical-JSON implementation puts U+E000 first. ASCII and BMP-only

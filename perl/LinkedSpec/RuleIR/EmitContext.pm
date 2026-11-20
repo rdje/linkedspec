@@ -23,6 +23,7 @@ use constant {
 };
 
 our $__ls_current_function_registry;
+our $__ls_recognition_effect_sources;
 our $__ls_current_bare_type_memory;
 our $__ls_current_nested_write_targets;
 our $__ls_current_receiver_mutation_targets;
@@ -1417,6 +1418,9 @@ sub _attach_raw_expression_diagnostics {
 
 sub _rewrite_action_code_with_diagnostics {
  my ($label, $code, $rewrite_rules, $source_unit) = @_;
+ if (ref($__ls_recognition_effect_sources) eq 'HASH' && ref($source_unit) eq 'HASH') {
+  push @{$__ls_recognition_effect_sources->{$label}}, {%$source_unit};
+ }
  local $__ls_current_rule_label = defined($label) && !ref($label) ? $label : '';
  my $scope = _trace_emit_context_enter(
   'rewrite_action_code_with_diagnostics',
@@ -2632,6 +2636,9 @@ sub _harmonize_scalar_binding_child_pushes {
 sub build_rule_ir_emit_context {
  my ($rule_ir) = @_;
  my $label = $rule_ir->{label};
+ # Start a fresh list for this rule-emission frame. This sidecar is not emitted
+ # and must never borrow units collected by an earlier frame for the same label.
+ $__ls_recognition_effect_sources->{$label} = [] if ref($__ls_recognition_effect_sources) eq 'HASH';
  my $scope = _trace_emit_context_enter(
   'build_rule_ir_emit_context',
   $label,

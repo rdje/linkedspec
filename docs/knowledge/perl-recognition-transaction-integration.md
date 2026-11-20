@@ -95,3 +95,13 @@ exit. Tasks `.39` and `.40` own those repairs; the earlier private post-terminal
 The source shares recognition/observation scopes over one authority, synchronizes real state during explicit
 operations, isolates recursive marks, and enforces cursor progress only in active recognition/observation.
 The measured unwind exception qualifies the unconditional restoration language above.
+
+## November 20 nested operand repair
+
+[[perl-recognition-executable-operand-effects]] records the later Get/descriptor
+finding and DART-STARTUP-READING.2.4.4.1 repair. Actual authored action units now
+feed typed executable-operand effects; canonical RETURN payloads no longer hide
+function/callback calls, and unmatched scanner calls inside inert literals do not
+become executable rule edges. New21/selected79, syntax and two independent emitted
+positive controls pass. This is focused proof only. Owner active intervals remain
+4.2-owned, carrier/public closeout remains4.3 and broad3.2/51.1 stays deferred.

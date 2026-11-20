@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-20 — classify Perl executable recognition operands
+
+DART-STARTUP-READING.2.4.4.1 classifies actual evaluated Perl action operands through the closed recognition vocabulary. A private compilation-local sidecar captures existing authored rewriter units; typed traversal closes nested static calls and rejects registered/callback invocation while preserving inert bodies and dedicated bindings. Ten callable misses and an inert-body false rejection have focused GREEN. New21/selected79, changed-module syntax and two independent fresh emitted positive controls PASS. Owner intervals4.2 are next; focused carrier4.3 and broad3.2/51.1 stay pending.
+
 ## 2026-11-20 — verify Dart recognition effects through supported carriers
 
 DART-STARTUP-READING.2.4.3.1 adds focused reconstruction/generated/emitted recognition-effect coverage. Eight reconstructed negatives reject; native/reconstructed/generated values preserve false payloads, detached transforms, inert bodies, retv isolation and post-terminal writes. Actual structural graphs distinguish connected rejection from an omitted-edge control. Saved plans and live changed ASTs reject before forbidden work. Ten fresh emitted modules pass independent offline analysis/execution, including load-time source rejection and safe source detachment. New18/combined94, strict60 and changed-file analysis PASS; broad3.2/51.1 remains deferred. Perl peer2.4.4 is next.

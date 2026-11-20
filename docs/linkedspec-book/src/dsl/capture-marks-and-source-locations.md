@@ -216,7 +216,7 @@ A `Child` returning `false` can still match successfully: `matched` is true and
 checkpoint and rollback, must reject before that write. Rollback does not undo
 arbitrary binding or object mutations. Dart2.4.2 now enforces these paths with
 focused checks passing; focused carriers2.4.3.1 also pass, while full closeout remains2.4.3.2. Perl
-callable/owner-effect gaps have separate repair2.4.4. See the
+callable operands now have focused repair2.4.4.1; Perl owner intervals remain4.2. See the
 [current backend status](../overview/project-status.md).
 
 #### Accepted authored form (current on Perl, Rust, Dart, Julia, PUC Lua, and LuaJIT)
@@ -255,6 +255,23 @@ current-invocation mark writes, and staged return. Binding or aggregate/AST muta
 output, authored diagnostics, exit/unbounded control, user or callable functions/codeblocks, registry/staged work,
 external/host work, raw code, and unknown nodes fail closed. Rule calls are classified transitively, and the
 runtime checks the same boundary before performing an effect.
+
+Perl also classifies evaluated operands inside returns, control conditions,
+containers, access selectors and receiver chains. Given a registered `ident`
+function, these recognized-child expressions reject as `dynamic_callable`:
+
+```text
+return(ident(7))
+return(with(1) { return(value) })
+return("x".with() { return(value) })
+```
+
+Ordinary function calls outside an active recognition path remain valid. Constructing
+an inert literal remains valid too: `return(is_defined({|| return(missing_helper()) }))`
+does not invoke its body. A bare-target void transform such as `trim_each(items)`
+adds its aggregate mutation effect; a detached value transform remains pure.
+These Perl paths have focused checks passing. Owner checkpoint-to-terminal
+enforcement remains separately pending4.2; rollback provides no variable journal.
 
 #### Dart statement effects and staged values
 
