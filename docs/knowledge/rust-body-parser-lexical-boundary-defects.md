@@ -2,6 +2,10 @@
 id: rust-body-parser-lexical-boundary-defects
 title: Compact/header repairs and shared rule-block regex-brace capture
 answers:
+  - why did Rust contextual codeblock provenance truncate after a successful parse
+  - how does Rust resolve newline division beside brace patterns
+  - why do nested brace boundaries need combined statement parser choices
+  - does Rust reject net-zero malformed brace prefixes
   - how does Rust preserve regex braces in outer rule blocks
   - why does Rust newline division before a brace pattern still fail
   - how does Perl preserve regex braces in outer rule blocks
@@ -16,7 +20,7 @@ answers:
   - why does Rust reject a regex closing brace inside a lifecycle block
   - which tasks own compact fluent header suffix and outer regex brace repairs
 date: 2026-11-20
-status: Prior compact/header and Perl54.1 repairs focused; Rust ordinary outer54.2.1 implemented; compound54.2.2 and parity54.3 remain
+status: Prior compact/header and Perl54.1 repairs focused; Rust ordinary54.2.1 and compound54.2.2 implemented; full51.1/parity54.3 remain
 tags: [rust, perl, parser, lifecycle, fluent, regex, diagnostics, SESSION-STARTUP-READING]
 evidence: "Historical .3.3.9 establishes the September baseline. Current52.1/52.2 authored core/runtime literal, spacing and source-fidelity tests plus the public emitted example pass with actual CLI RED controls. Perl52.5 public capture/normal/emitted recurrence repairs literal boundaries including attached conditions. Full admission remains51.1-owned."
 reverify:
@@ -261,7 +265,7 @@ This repair does not admit Rust54.2 or the distinct optional attached-tail scann
 those owners retain their own acceptance. The following outer-collection observations
 are the dated pre-repair baseline, not current Perl acceptance criteria.
 
-## Current Rust ordinary outer repair and remaining compound boundary
+## Rust ordinary repair and compound intake (54.2.1)
 
 SESSION-STARTUP-READING.54.2.1 shares a private rule_block lexical scanner between
 capture and brace-depth validation. Quoted escapes and complete regex operands
@@ -284,8 +288,8 @@ restrictions. They are test assumptions, not new language admissions. The indepe
 compiled emitted example/reuse passes1 group; source-fidelity8, compact10 and header9
 direct compatibility pass27. Book rendering and package-scoped formatting pass.
 
-The parent54.2 stays open for immediate next product54.2.2. This complete action is
-accepted by public `CodeBlock::parse`, but outer capture still truncates it:
+At54.2.1 the parent54.2 stayed open for next54.2.2. This complete flat action was
+accepted by public `CodeBlock::parse`, but outer capture truncated it:
 
 ```text
 Top::
@@ -304,7 +308,44 @@ single slash lookahead cannot reproduce that retry. Reuse the established regex-
 continuation contract in54.2.2, keep malformed balance rejection, and lock native,
 restored/generated/CLI recurrence before parent completion. A semicolon after the
 division call is the tested current workaround. This is product work, not deferred
-artifact or historical maintenance.
+artifact or historical maintenance. These are dated intake observations; the repair follows.
+
+## Current compound repair (54.2.2)
+
+`BlockBoundarySearch` retains regex-first lexical capture and enumerates only alternative
+parenthesized-slash boundaries. It shares visited scanner states and end positions on the heap.
+The rule parser accepts an alternative only when the complete body parses and the existing
+rule-item grammar recognizes its closing-line continuation. Total failure keeps the original
+boundary and diagnostics. SourceLines still borrows exact source and physical line offsets.
+
+Nested `CodeBlock::parse` had a second literal-blind boundary in `matching_closing_brace`:
+the first compound test is RED there even though its flat body is accepted. Expression parsing
+now retains alternative brace ends alongside the existing newline slash-call choices. Complete
+statement retries keep dependent choices together; two ambiguous bodies in one when/otherwise
+statement require both choices. Defaults remain regex-first, single existing alternatives keep
+their discovery order, and exhausted suffixes remain memoized. Normal statements allocate no
+alternative queue/set storage. Public AST fields, emitted formats and helper syntax stay unchanged.
+
+Contextual argument reconstruction must copy the selected choices into its temporary Parser.
+Its targeted RED otherwise replaces a correct eager block with truncated default provenance.
+The regression checks complete body/source metadata and Unicode character spans, with normal
+eager-argument execution covered separately.
+
+Independent balance validation uses complete body parsing only when lexical balance is uncertain.
+It preserves authored outer-brace checking and legacy interior-code carriers. A separate authored
+negative is RED for legacy `code = "}{"`, `source = "I"`: validation returned success from a zero
+net count although expression parsing rejected it. The scanner now retains negative prefix depth,
+so a later opening cannot cancel an earlier unmatched close. Genuine missing outer closes and
+malformed compound bodies retain rejection through normal compilation and CLI execution.
+
+Authored core intake records four failures (capture, provenance, independent validation and nested
+parsing); Cargo stops before the runtime file. The prefix-balance control adds its own observed RED.
+Final core14/runtime10, direct27 and expression controls5 PASS, including exact LF/CRLF/Unicode
+payloads/origins, contextual projection, all actual block callers, both dependent nested choices,
+32 preceding calls, genuine grouped-pattern values and the shared file example. Independent emitted1
+compiles flat/eager modules with distinct[4,true]/[3,true] values and reuse. No broader
+backend/full51.1/54.3 admission is inferred. The next product dependency is Dart2.2.2 outer/balance
+repair; its grouped action parser is already partially repaired by the recorded44-test leaf.
 
 ## Historical outer regex-brace collection
 

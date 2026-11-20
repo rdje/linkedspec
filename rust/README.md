@@ -22,8 +22,8 @@ retain their boundaries. See `examples/compact-fluent-literals.spec` in the mdBo
 
 Slash-delimited regex operands retain literal braces inside rule blocks, including multiline patterns and
 quoted text. Run `examples/regex-brace-blocks.spec` with the CLI; it returns
-`[true,true,true,true,false,4,"é🦀}"]`. A numeric division call followed by a brace-pattern binding currently
-needs a semicolon between the statements; its newline-only compound spelling remains under repair.
+`[true,true,true,true,false,4,"é🦀}"]`. Numeric division and a following brace-pattern binding accept either
+a semicolon or an authored newline; `examples/compound-slash-braces.spec` returns `[4,true]` on the CLI.
 
 Free `cat(...)` requires two or more scalar fragments. Zero/one-argument calls return null without
 evaluating their operands. Valid calls evaluate left to right and return null if any fragment is non-text.

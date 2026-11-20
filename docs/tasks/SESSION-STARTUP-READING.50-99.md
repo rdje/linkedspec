@@ -151,31 +151,31 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
 - ID: `SESSION-STARTUP-READING.52.5`
   Status: `done`
   Goal: Preserve regex parentheses in Perl compact fluent argument capture.
-  Activation: Cleanb81c7cc882701c18e72115b7e8cbe37a42dea0c9; all11/post-pointer/brief0, no jobs. Product priority24.
-  Scope: Bootstrap chain capture plus blocking ActionIR condition boundaries; public/parsed/emitted checks and book.
+  Activation: Cleanb81c7cc882701c18e72115b7e8cbe37a42dea0c9; all11/post-pointer/brief0. Product24.
+  Scope: Bootstrap/ActionIR literal boundaries, public/emitted checks and book.
   Verification tier: `focused`
   Focused checks: Get/context, captured arguments, emitted execution, strings/regex/division/conditions/effects and malformed calls.
   Canonical trigger: Deferred51.1/final clean push; existing syntax repair, no public format or gate change.
   Claim verification: none: Authored correctness expectations, no measurement.
-  Reproduction/impact: Compact regex loses a closing parenthesis before lowering; braced1 works. Canonical diagnosis: docs/knowledge/rust-body-parser-lexical-boundary-defects.md.
+  Reproduction/impact: Compact regex truncation; braced1 succeeds. Canonical boundary card retains diagnosis.
   Acceptance: Preserve complete source, strings/regex/nested calls/effects and malformed diagnostics through normal/emitted routes; teach the supported result. Do not infer outer-brace54 closure.
   Verification: RED14/27; compact34/AST24/contract759 PASS; b36b1e9ae all11/post-pointer/brief0/clean. Full51.1 deferred.
-  Outcome: Original arguments/regex conditions preserved. Canonical card/tests retain controls; outer-brace54 separate.
+  Outcome: Arguments/conditions preserved; canonical tests/card retain detail. Outer54 separate.
   Landing: Compact recent notes only for capacity; no cap/gate change.
   Commit: `SESSION-STARTUP-READING.52.5: preserve Perl compact fluent literals`.
   TOOLBOX Acceptance Checklist:
   - [x] **REPRODUCE / ISSUE** — Get/context truncation and authored RED.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Bootstrap/ActionIR regex boundaries; corrected canonical diagnosis.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Bootstrap/ActionIR; canonical card.
   - [x] **FIX** — Helper-pattern view and original slices; malformed lists reject.
-  - [x] **ADDRESSED (verified)** — Compact34 normal/emitted, branches/effects/source lines.
+  - [x] **ADDRESSED (verified)** — Compact34 normal/emitted/provenance PASS.
   - [x] **NO REGRESSION** — AST24/contract759; full51.1 deferred.
-  - [x] **LOCKSTEP** — Shared book example, Knowledge, live/resume pointers.
+  - [x] **LOCKSTEP** — Book/Knowledge/live pointers.
 
 
 - ID: `SESSION-STARTUP-READING.53`
   Status: `done`
   Goal: Preserve unsupported Rust header-rest suffixes for the same validation as body-line twins.
-  Activation: Cleanb36b1e9ae65b94a71736ba798c9e281c1f4e6077; prior52.5 all11/post-pointer/brief0/clean. Product24; recent-note compaction unblocks capacity.
+  Activation: Cleanb36b1e9ae65b94a71736ba798c9e281c1f4e6077; all11/post-pointer/brief0. Product24.
   Verification tier: `focused`
   Focused checks: Normal CLI RED/GREEN, core exact source/line validation, serde carriers, valid native/generated execution and direct source-fidelity/lifecycle compatibility.
   Canonical trigger: Deferred51.1/final clean push; existing invalid-suffix repair, no public/serialized format or gate change.
@@ -188,16 +188,16 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     parsed/reconstructed/generated routes. Review the neighboring body loop's unreachable advanced &&
     !consumed_line branch, whose consumed_line is assigned true immediately beforehand; retain correct line
     advancement and split mechanical cleanup if needed. Add recurrence and accurate book coverage.
-  Verification: Authored core RED; final core5/runtime4, source-fidelity8 and standalone8 PASS. CLI/source/line, restored AST/compiled and generated-plan routes covered; full51.1 deferred.
-  Outcome: Shared retention/closing-line validation; compact multiline tails reject at Parse before marker-only provenance loses them. Formats unchanged; canonical diagnosis retained.
+  Verification: Core RED; core5/runtime4/source8/standalone8 and CLI/carriers PASS; full51.1 deferred.
+  Outcome: Header/body suffix and closing-line validation fixed; canonical boundary card retains detail.
   Commit: `SESSION-STARTUP-READING.53: retain invalid header lifecycle suffixes`.
   TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Normal CLI mismatch and authored core RED.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Inline None drops tail; multiline validator compares opening line.
+  - [x] **REPRODUCE / ISSUE** — CLI/core RED.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Inline tail loss/opening-line comparison; canonical card.
   - [x] **FIX** — Shared retainer and bounded closing-line calculation.
-  - [x] **ADDRESSED (verified)** — Core5/runtime4, exact source/lines and CLI/carriers pass.
+  - [x] **ADDRESSED (verified)** — Core5/runtime4, provenance and CLI/carriers PASS.
   - [x] **NO REGRESSION** — Source-fidelity8/standalone8; full51.1 deferred.
-  - [x] **LOCKSTEP** — Book example, Knowledge/live/resume sync; consumed diagnostic scratch removed.
+  - [x] **LOCKSTEP** — Book/Knowledge/live pointers aligned.
 
 - ID: `SESSION-STARTUP-READING.54`
   Status: `active`
@@ -241,20 +241,20 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     quoted-pattern and /x/ controls; cover explicit/bare lifecycle and attached edge bodies, nested literals,
     escapes/classes/quantifiers, multiline quote state and supported serialized/generated carriers.
     Preserve source expression semantics and avoid accepting genuinely unbalanced blocks.
-  Verification: Ordinary capture54.2.1 focused; compound54.2.2 remains. Canonical boundary card retains the historical CLI rejection and separate inner parser oracle.
+  Verification: Both child implementations focused; full51.1/54.3 closure deferred. Canonical card retains the RED controls.
   Commit: `pending`
-  Frontier:54.2.1 focused; next54.2.2 repairs compound newline slash capture. Parent acceptance remains open.
+  Frontier: Rust implementation focused; nextDart2.2.2 before broader54.3 admission.
 - ID: `SESSION-STARTUP-READING.54.2.1`
   Status: `done`
-  Activation: Clean35b28be6e919db49ce75dabfbc6faf92f8708077; prior54.1 all11/post-pointer/brief0/clean. Product24; compact recent narrative only, prior proof declarations exact.
+  Activation: Clean35b28be6e919db49ce75dabfbc6faf92f8708077; all11/post-pointer/brief0. Product24.
   Verification tier: `focused`
   Focused checks: Authored core capture/validation and runtime CLI/native/restored/generated-plan regex-brace regressions; direct source-fidelity/lifecycle/compact compatibility; formatting/book/document/commit integrity.
   Canonical trigger: Regex54.3/full51.1/final clean push; private scanner repair with existing public and serialized contracts.
   Claim verification: none: Authored correctness expectations, no measurement.
   Goal: Preserve ordinary regex-brace operands, multiline literal state and independent Rust balance validation.
   Acceptance: Complete source/line across lifecycle, standalone, action/blind/bare/nested callers; actual CLI/native/restored/generated carriers, division controls and malformed closes. Retain parent54.2's compound ambiguity for next54.2.2.
-  Verification: Core7 RED; core7/runtime5/emitted1 and compatibility27 PASS. Initial unsupported syntax assumptions disclosed in canonical card; full51.1/54.3 deferred.
-  Outcome: Shared lexical scanner and borrowed-source offsets preserve ordinary literals/provenance; parent54.2 remains open.
+  Verification: Core7 RED;7/5/emitted1/compat27 PASS; card retains limits. Full51.1/54.3 deferred.
+  Outcome: Ordinary capture fixed;54.2.2 next.
   Commit: `SESSION-STARTUP-READING.54.2.1: preserve Rust rule-block regex operands`.
   TOOLBOX Acceptance Checklist:
   - [x] **REPRODUCE / ISSUE** — CLI brace1/controls0; core7 RED.
@@ -264,13 +264,26 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **NO REGRESSION** — Source8/compact10/header9 PASS; full51.1 deferred.
   - [x] **LOCKSTEP** — Book/Knowledge/pointers; compound54.2.2 next.
 - ID: `SESSION-STARTUP-READING.54.2.2`
-  Status: `pending`
-  Priority: Immediate next product repair; blocks parent54.2 completion.
+  Status: `done`
+  Activation: Clean9c46b5a3cee83c78cf10f5868a5401f9ca94334c; prior all11/post-pointer/brief0/clean.
+  Verification tier: `focused`
+  Focused checks: Authored core capture/independent validation and normal CLI/native/restored/generated/emitted compound-slash regressions; genuine grouped-regex/malformed controls and direct lexical/provenance compatibility; book/commit integrity.
+  Canonical trigger: Full51.1/54.3/final clean push; private boundary repair, no public/serialized format or gate movement.
+  Claim verification: none: Authored correctness expectations, no measurement.
+  Priority: Product.
   Goal: Preserve regex-first full-source slash retries at outer block boundaries.
-  Reproduction/impact: I { a = /(8, 2) newline pattern = /}/; return([a, matches("}", pattern)]) } rejects, while the /x/ twin returns[4,true]. The first slash pairs with the next pattern opener, and its brace prematurely closes the outer block. Complete expression parsing is an independent oracle; canonical boundary card retains exact source/probe.
+  Scope: Shared capture/Expr/validation; canonical card retains RED controls.
+  Reproduction/impact: Newline division before /}/ truncates; /x/ twin returns[4,true]. Complete expression parsing accepts it. Exact source/cause: canonical boundary card.
   Acceptance: Repair shared collection/validation without changing genuine multiline grouped-regex precedence or numeric-call semantics; authored RED/GREEN and CLI/native/restored/generated recurrence before parent completion.
-  Verification: `pending`; normal CLI brace1/control0 and genuine multiline grouped-regex0 distinguish the boundary.
-  Commit: `pending`
+  Verification: Core4/prefix1/projection1 RED; core14/runtime10/direct27/unit5/emitted1 PASS. Full51.1/54.3 deferred.
+  Commit: `SESSION-STARTUP-READING.54.2.2: resolve compound slash block boundaries`.
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — CLI/core4/prefix1/projection1 RED.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Expr/rule_block boundaries, provenance reset, net counts; card.
+  - [x] **FIX** — Complete choices, retained provenance and prefix guard.
+  - [x] **ADDRESSED (verified)** — Core14/runtime10/emitted1 PASS.
+  - [x] **NO REGRESSION** — Direct27/unit5 PASS; full51.1/54.3 deferred.
+  - [x] **LOCKSTEP** — Book/example/Knowledge/live pointers.
 - ID: `SESSION-STARTUP-READING.54.3`
   Status: `pending`
   Goal: Close regex-brace public teaching and recurring parity after the concrete scanner repairs.

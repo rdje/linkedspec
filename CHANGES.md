@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-20 — resolve compound Rust slash block boundaries
+
+SESSION-STARTUP-READING.54.2.2: Newline division followed by a brace-pattern binding now retains complete code and source origins through normal compilation. Shared boundary alternatives use complete code and continuation syntax; nested statement retries retain dependent choices, and contextual argument reconstruction preserves the selected provenance. Independent validation rejects unmatched close prefixes instead of accepting zero-net malformed braces. Core14/runtime10/direct27/unit5/emitted1 PASS, including CLI/restored/generated carriers and independently compiled flat4/eager3 modules. Book/guide include the authored compound example. Full51.1/54.3 remain deferred; next product repair is Dart2.2.2.
+
 ## 2026-11-20 — preserve ordinary Rust rule-block regex braces
 
 SESSION-STARTUP-READING.54.2.1: Shared private lexical capture/validation skips complete regex operands and multiline quoted text. Borrowed complete source plus line offsets preserves block payloads and closing-line origins. Core7/runtime5/emitted1 and direct compatibility27 PASS; normal file CLI, restored/generated plans and independently compiled emitted reuse agree. Book/guide show the tested example and semicolon workaround. Parent54.2 remains open for immediate product54.2.2: compound newline division before a brace-pattern binding still truncates. Full51.1/54.3 and nonblocking maintenance remain deferred.

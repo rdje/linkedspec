@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-20 — resolve boundaries with complete continuations
+
+Rust54.2.2 replaces the ordinary scanner terminator heuristic with lazy regex-first boundary alternatives, sharing visited lexical states/end positions. Rule capture checks complete expression syntax plus recognized rule-item continuation. Expr statement frames retain combined slash/brace choices on the heap and memoize exhausted suffixes; projection Parsers must inherit selected choices or reconstruct truncated metadata. Grammar-backed balance fallback applies only to uncertain lexical counts; negative prefix depth closes the observed legacy }{ false PASS. Core4, prefix1 and projection1 RED controls precede the fixes; final57 focused groups pass. The emitted oracle uses distinct flat4/eager3 values and reuse. Public/serialized formats and dependency boundaries stay unchanged; broader admission remains51.1/54.3-owned.
+
 ## 2026-11-20 — share lexical brace rules across source and AST validation
 
 Rust54.2.1 replaces per-line quote reset with a private full-source scanner shared by collection and balance validation; compact argument scanning reuses its delimiter readers. SourceLines borrows text and indexes physical line starts without repeated suffix joins. Core7 RED isolates capture and independent validation; final7/5/emitted1 plus compatibility27 pass. Initial infix-division and bare-edge follower assumptions were outside the grammar, confirmed by public controls. Newline division followed by /}/ remains a compound boundary: complete CodeBlock::parse accepts it, outer capture truncates before its pattern close. Own next54.2.2 before parent completion; do not weaken regex-first continuation or claim broader admission.

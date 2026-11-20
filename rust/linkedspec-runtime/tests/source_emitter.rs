@@ -323,6 +323,42 @@ fn rust_module_name_for_case(case_name: &str) -> String {
 }
 
 #[test]
+fn emitted_compound_slash_example_preserves_full_continuations() {
+    let source = include_str!("../../../examples/compound-slash-braces.spec");
+    let parsed = parse_spec_with_user_functions(source).expect("parse compound-slash example");
+    validate(&parsed).expect("validate compound-slash example");
+    let compiled = compile(&parsed).expect("compile compound-slash example");
+    let generated = emit_rust_source_v2(&compiled, "examples/compound-slash-braces.spec")
+        .expect("emit compound-slash example");
+    let eager_source = "Top::\n I { return({ a = /(9, 3)\n pattern = /}/; return([a, matches(\"}\", pattern)]) }) }\n /x/\n";
+    let eager_parsed = parse_spec_with_user_functions(eager_source).expect("parse eager argument");
+    validate(&eager_parsed).expect("validate eager argument");
+    let eager = emit_rust_source_v2(
+        &compile(&eager_parsed).unwrap(),
+        "compound-slash-eager-argument",
+    )
+    .expect("emit eager argument");
+    let checks = r#"
+#[cfg(test)]
+mod compound_slash_example {
+    #[test]
+    fn complete_continuations_survive_emission() {
+        let expected = serde_json::json!([4, true]);
+        assert_eq!(crate::execute("x").unwrap(), expected);
+        assert_eq!(crate::execute("x").unwrap(), expected);
+        let eager_expected = serde_json::json!([3, true]);
+        assert_eq!(crate::eager::execute("x").unwrap(), eager_expected);
+        assert_eq!(crate::eager::execute("x").unwrap(), eager_expected);
+    }
+}
+"#;
+    run_generated_crate(
+        "linkedspec_compound_slash",
+        format!("{generated}\nmod eager {{\n{eager}\n}}\n{checks}"),
+    );
+}
+
+#[test]
 fn emitted_regex_brace_example_preserves_complete_source() {
     let source = include_str!("../../../examples/regex-brace-blocks.spec");
     let parsed = parse_spec_with_user_functions(source).expect("parse regex-brace example");

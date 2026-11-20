@@ -30,70 +30,169 @@ pub(crate) fn skip_regex_literal_bytes(bytes: &[u8], start: usize) -> Option<usi
     Some(pos)
 }
 
-/// Scan complete source so quotes and patterns retain state across physical lines.
-/// The collector stops at its outer close; independent validation scans the full
-/// supplied carrier, including any unmatched outer braces.
-fn scan_braces(source: &str, stop_at_outer_close: bool) -> (i32, usize) {
-    let bytes = source.as_bytes();
-    let mut depth = 0_i32;
-    let mut operand = true;
-    let mut pos = 0;
-    while pos < bytes.len() {
-        match bytes[pos] {
-            b'\'' | b'"' => {
-                pos = skip_delimited_literal_bytes(bytes, pos, bytes[pos]).unwrap_or(bytes.len());
-                operand = false;
-                continue;
-            }
-            b'#' => {
-                while pos < bytes.len() && !matches!(bytes[pos], b'\r' | b'\n') {
-                    pos += 1;
-                }
-                continue;
-            }
-            b'/' if operand && !crate::expr::slash_starts_symbol_call(source, pos) => {
-                if let Some(end) = skip_regex_literal_bytes(bytes, pos) {
-                    let after_slash = source[pos + 1..].trim_start();
-                    // A later rule regex must not terminate a numeric call.
-                    // Preserve regex-first grouping when a pattern ends at an
-                    // actual operand boundary, including a physical newline.
-                    let terminator = bytes.get(end).copied();
-                    if !after_slash.starts_with('(')
-                        || terminator.is_none_or(|byte| {
-                            byte.is_ascii_whitespace() || b",;)]}.#:=+-*%<>!&|?".contains(&byte)
-                        })
-                    {
-                        pos = end;
-                        operand = false;
-                        continue;
-                    }
-                }
-                operand = true;
-            }
-            b'{' => {
-                depth += 1;
-                operand = true;
-            }
-            b'}' => {
-                depth -= 1;
-                if stop_at_outer_close && depth == 0 {
-                    return (depth, pos + 1);
-                }
-                operand = false;
-            }
-            b' ' | b'\t' => {}
-            byte => operand = b"\r\n([{,;:=~!+-*/%<>?&|".contains(&byte),
-        }
-        pos += 1;
-    }
-    (depth, pos)
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
+struct BraceState {
+    pos: usize,
+    depth: i32,
+    operand: bool,
 }
 
-pub(crate) fn outer_block_end(source: &str) -> Option<usize> {
-    let (depth, end) = scan_braces(source, true);
-    (depth == 0).then_some(end)
+struct BraceScanner<'a> {
+    source: &'a str,
+    state: BraceState,
+    minimum_depth: i32,
+    alternatives: Vec<BraceState>,
+    visited_choices: std::collections::HashSet<BraceState>,
+}
+
+impl<'a> BraceScanner<'a> {
+    fn new(source: &'a str) -> Self {
+        Self {
+            source,
+            state: BraceState {
+                pos: 0,
+                depth: 0,
+                operand: true,
+            },
+            minimum_depth: 0,
+            alternatives: Vec::new(),
+            visited_choices: std::collections::HashSet::new(),
+        }
+    }
+
+    fn scan(&mut self, stop_at_outer_close: bool, retain_alternatives: bool) -> Option<usize> {
+        let bytes = self.source.as_bytes();
+        while self.state.pos < bytes.len() {
+            let pos = self.state.pos;
+            match bytes[pos] {
+                b'\'' | b'"' => {
+                    self.state.pos =
+                        skip_delimited_literal_bytes(bytes, pos, bytes[pos]).unwrap_or(bytes.len());
+                    self.state.operand = false;
+                    continue;
+                }
+                b'#' => {
+                    while self.state.pos < bytes.len()
+                        && !matches!(bytes[self.state.pos], b'\r' | b'\n')
+                    {
+                        self.state.pos += 1;
+                    }
+                    continue;
+                }
+                b'/' if self.state.operand
+                    && !crate::expr::slash_starts_symbol_call(self.source, pos) =>
+                {
+                    if let Some(end) = skip_regex_literal_bytes(bytes, pos) {
+                        if retain_alternatives
+                            && self.source[pos + 1..].trim_start().starts_with('(')
+                        {
+                            // Shape alone does not admit a call. The complete
+                            // expression and its continuation decide acceptance.
+                            if !self.visited_choices.insert(self.state) {
+                                return None;
+                            }
+                            self.alternatives.push(BraceState {
+                                pos: pos + 1,
+                                operand: true,
+                                ..self.state
+                            });
+                        }
+                        self.state.pos = end;
+                        self.state.operand = false;
+                        continue;
+                    }
+                    self.state.operand = true;
+                }
+                b'{' => {
+                    self.state.depth += 1;
+                    self.state.operand = true;
+                }
+                b'}' => {
+                    self.state.depth -= 1;
+                    self.minimum_depth = self.minimum_depth.min(self.state.depth);
+                    if stop_at_outer_close && self.state.depth == 0 {
+                        self.state.pos += 1;
+                        return Some(self.state.pos);
+                    }
+                    self.state.operand = false;
+                }
+                b' ' | b'\t' => {}
+                byte => self.state.operand = b"\r\n([{,;:=~!+-*/%<>?&|".contains(&byte),
+            }
+            self.state.pos += 1;
+        }
+        None
+    }
+}
+
+/// Enumerate lexical boundaries in regex-first order. Repeated scanner states
+/// and end positions are shared; alternatives stay on the heap. Callers use their
+/// own complete grammar to accept a boundary, retaining `default` on total failure.
+pub(crate) struct BlockBoundarySearch<'a> {
+    scanner: BraceScanner<'a>,
+    pub(crate) default: Option<usize>,
+    first_pending: bool,
+    visited_ends: std::collections::HashSet<usize>,
+}
+
+impl<'a> BlockBoundarySearch<'a> {
+    pub(crate) fn new(source: &'a str) -> Self {
+        let mut scanner = BraceScanner::new(source);
+        let default = scanner.scan(true, true);
+        Self {
+            scanner,
+            default,
+            first_pending: true,
+            visited_ends: std::collections::HashSet::new(),
+        }
+    }
+
+    pub(crate) fn has_alternatives(&self) -> bool {
+        !self.scanner.visited_choices.is_empty()
+    }
+
+    pub(crate) fn next_candidate(&mut self) -> Option<usize> {
+        if self.first_pending {
+            self.first_pending = false;
+            if let Some(end) = self.default {
+                self.visited_ends.insert(end);
+                return Some(end);
+            }
+        }
+        while let Some(state) = self.scanner.alternatives.pop() {
+            self.scanner.state = state;
+            if let Some(end) = self.scanner.scan(true, true)
+                && self.visited_ends.insert(end)
+            {
+                return Some(end);
+            }
+        }
+        None
+    }
+}
+
+pub(crate) fn outer_block_end(
+    source: &str,
+    mut accepts: impl FnMut(usize) -> bool,
+) -> Option<usize> {
+    let mut search = BlockBoundarySearch::new(source);
+    if !search.has_alternatives() {
+        return search.default;
+    }
+    while let Some(end) = search.next_candidate() {
+        if accepts(end) {
+            return Some(end);
+        }
+    }
+    search.default
 }
 
 pub(crate) fn brace_depth_delta(source: &str) -> i32 {
-    scan_braces(source, false).0
+    let mut scanner = BraceScanner::new(source);
+    scanner.scan(false, false);
+    if scanner.minimum_depth < 0 {
+        scanner.minimum_depth
+    } else {
+        scanner.state.depth
+    }
 }

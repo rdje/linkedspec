@@ -28,7 +28,7 @@
 use crate::ast::{BodyElementKind, RegexSelector, RuleMode, SpecFile};
 use crate::entry_rule::no_rules_defined_diagnostic;
 use crate::error::{LinkedSpecError, PortableDiagnostic, Result};
-use crate::rule_block::brace_depth_delta;
+use crate::rule_block::brace_depth_delta as lexical_brace_depth_delta;
 use crate::trace::{TraceConfig, TraceEmitter, TraceLevel};
 use crate::unicode_rule_label::is_rule_label;
 use rgx_core::Regex;
@@ -1084,6 +1084,17 @@ fn check_raw_body_elements(spec: &SpecFile) -> Result<()> {
     Ok(())
 }
 
+fn brace_depth_delta(code: &str) -> i32 {
+    let depth = lexical_brace_depth_delta(code);
+    if depth != 0 && crate::expr::CodeBlock::parse(code).is_ok() {
+        // Complete expression parsing resolves speculative newline slash calls.
+        // It cannot admit an unmatched structural brace in the supplied code.
+        0
+    } else {
+        depth
+    }
+}
+
 fn lifecycle_brace_depth_delta(source: &str, lifecycle: &str, code: &str) -> i32 {
     let source = source.trim_start();
     let has_authored_outer_block = source.starts_with('{')
@@ -1092,7 +1103,19 @@ fn lifecycle_brace_depth_delta(source: &str, lifecycle: &str, code: &str) -> i32
             .is_some_and(|remainder| remainder.trim_start().starts_with('{'));
 
     if has_authored_outer_block {
-        brace_depth_delta(source)
+        let depth = lexical_brace_depth_delta(source);
+        if depth == 0 {
+            return 0;
+        }
+        let block = source.strip_prefix(lifecycle).unwrap_or(source).trim();
+        if let Some(interior) = block
+            .strip_prefix('{')
+            .and_then(|text| text.strip_suffix('}'))
+            && crate::expr::CodeBlock::parse(interior).is_ok()
+        {
+            return 0;
+        }
+        depth
     } else {
         // Programmatic and older serialized ASTs may carry a descriptive or
         // empty source field. Preserve their prior interior-code validation.

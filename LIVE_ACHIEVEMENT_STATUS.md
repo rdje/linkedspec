@@ -6,14 +6,15 @@ Full PNT, product first under director rule24. Rust/Perl compact literal boundar
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.54.2.1 — Rust ordinary regex-brace capture/independent balance validation and multiline literal state repaired. Core7/runtime5/emitted1 and direct compatibility27 PASS through CLI/native/restored/generated/emitted execution. Public file example and known semicolon workaround are in the book. Parent54.2 remains open for compound54.2.2; full51.1/54.3 deferred.
+SESSION-STARTUP-READING.54.2.2 — Rust compound newline division/brace-pattern boundaries repaired across capture, nested parsing and independent validation. Core14/runtime10/direct27/unit5/emitted1 PASS, including exact provenance, normal CLI/carriers, distinct independently compiled emitted values and malformed prefix rejection. Rust54.2 implementation is focused; full51.1/54.3 deferred.
 
 ## Next Action
 
-Activate SESSION-STARTUP-READING.54.2.2 from clean Git: compound newline division followed by brace-pattern binding. Complete expression parsing already accepts it; outer capture truncates. Preserve regex-first continuation and genuine malformed rejection. Maintenance/full admission stay deferred under22/24.
+Activate DART-STARTUP-READING.2.2.2 from clean Git: outer collector and independent lifecycle balance repair. This unblocks combined grouped-regex execution after the existing partial action-scanner repair. Read its canonical controls first; broader admission and nonblocking maintenance stay deferred under22/24.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.54.2.2 —Rust compound/nested slash capture, contextual provenance and prefix balance; core14/runtime10/direct27/unit5/emitted1 PASS.
 - SESSION-STARTUP-READING.54.2.1 —Rust ordinary regex-brace/multiline capture and validation; core7/runtime5/emitted1 plus compatibility27 pass; compound54.2.2 next.
 - SESSION-STARTUP-READING.54.1 —Perl regex-brace capture fixed; regex32/validation14, standalone7/compact34, fresh emitted child and public CLI pass.
 - SESSION-STARTUP-READING.53 —Rust header/multiline lifecycle suffix validation fixed; core5/runtime4, source-fidelity8 and standalone8 pass.
@@ -29,7 +30,6 @@ Activate SESSION-STARTUP-READING.54.2.2 from clean Git: compound newline divisio
 - GENERATED-TASK-INDEX.1.0 —three source declarations/20 exact records,15 existing lookups/13 refusals/23 unchanged witnesses; integration pending.
 - GENERATED-TASK-INDEX.0 —59 source-bound fields/34168 bytes; all other bytes/TYPE index preserved, eight oracle/two native refusals/public59+whole/native1169 PASS.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.1 —122 verified tracking removals/local bytes/source5 exact; copy/source/force-add/current-generation controls and historical readers PASS.
-- TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0 —62 tracking removals/local bytes exact; guard18, native62/5, forced-add0/1/0 and source-stage12/714/14/14 PASS.
 
 ## History
 

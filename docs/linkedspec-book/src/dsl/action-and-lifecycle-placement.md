@@ -412,15 +412,26 @@ Quoted text may contain braces without changing block depth; Perl comments may a
 Missing block closes reject with diagnostic context. Generated Perl source preserves the
 same result when loaded independently, including in a fresh process and on repeated invocation.
 
-For Rust, keep a semicolon after a numeric division call when the following statement binds a brace pattern:
+Rust accepts a semicolon between a numeric division call and a following brace-pattern binding:
 
 ```text
 I { a = /(8, 2); pattern = /}/; return([a, /(8, 2), matches("}", pattern)]) }
 ```
 
-This returns `[4,4,true]`. Replacing the first semicolon with only a newline still rejects in Rust; that
-compound slash ambiguity has a separate pending repair. Ordinary patterns, the file example above, and
-newline division calls followed by `return(7)` are supported. Broader backend admission remains separate.
+This returns `[4,4,true]`. An authored newline can also separate the statements:
+
+```text
+{{#include ../../../../examples/compound-slash-braces.spec}}
+```
+
+```sh
+rust/target/debug/linkedspec-rust --spec-file examples/compound-slash-braces.spec --input x
+```
+
+This example returns `[4,true]`: the first slash starts numeric division, and the next starts the pattern.
+The same body works in lifecycle, standalone, action, blind, bare and nested blocks. Grouped multiline
+patterns keep their regex meaning. Reconstructed and independently emitted Rust parsers preserve these
+results; genuinely missing block closes still reject. Broader backend admission remains separate.
 
 ## Empty action edges
 

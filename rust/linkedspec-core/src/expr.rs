@@ -1206,8 +1206,8 @@ struct Parser<'a> {
     pos: usize,
     character_base: usize,
     mode: BlockParseMode,
-    slash_newline_candidates: Vec<usize>,
-    forced_slash_call: Option<usize>,
+    parse_alternatives: Vec<ParseChoice>,
+    forced_choices: Vec<ParseChoice>,
 }
 
 /// Let outer argument scanners reuse the expression parser's established
@@ -1221,13 +1221,31 @@ pub(crate) fn slash_starts_symbol_call(source: &str, position: usize) -> bool {
     parser.symbol_call_token_at_current() == Some("/")
 }
 
-/// A continuation depends only on its source position, not on earlier AST nodes.
-/// Keep retries on the heap so long sequences do not grow the native call stack.
+#[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
+enum ParseChoice {
+    SlashCall(usize),
+    BraceEnd { open: usize, end: usize },
+}
+
+impl ParseChoice {
+    fn same_site(&self, other: &Self) -> bool {
+        match (self, other) {
+            (Self::SlashCall(a), Self::SlashCall(b)) => a == b,
+            (Self::BraceEnd { open: a, .. }, Self::BraceEnd { open: b, .. }) => a == b,
+            _ => false,
+        }
+    }
+}
+
+/// Retry complete statement continuations on the heap. Combined choices are
+/// necessary when more than one nested block in a statement has an ambiguous
+/// slash boundary; each attempt retains the earlier choices it depends on.
 struct StatementParseFrame {
     start: usize,
     statement_count: usize,
-    candidates: Vec<usize>,
-    next_choice: usize,
+    default_pending: bool,
+    attempts: std::collections::VecDeque<Vec<ParseChoice>>,
+    visited: HashSet<Vec<ParseChoice>>,
 }
 
 impl StatementParseFrame {
@@ -1235,8 +1253,31 @@ impl StatementParseFrame {
         Self {
             start,
             statement_count,
-            candidates: Vec::new(),
-            next_choice: 0,
+            default_pending: true,
+            attempts: std::collections::VecDeque::new(),
+            visited: HashSet::new(),
+        }
+    }
+
+    fn next_attempt(&mut self) -> Option<Vec<ParseChoice>> {
+        if self.default_pending {
+            self.default_pending = false;
+            Some(Vec::new())
+        } else {
+            self.attempts.pop_front()
+        }
+    }
+
+    fn queue_alternative(&mut self, choices: &[ParseChoice], alternative: ParseChoice) {
+        let mut next = choices
+            .iter()
+            .filter(|choice| !choice.same_site(&alternative))
+            .cloned()
+            .collect::<Vec<_>>();
+        next.push(alternative);
+        next.sort();
+        if self.visited.insert(next.clone()) {
+            self.attempts.push_back(next);
         }
     }
 }
@@ -1252,8 +1293,8 @@ impl<'a> Parser<'a> {
             pos: 0,
             character_base,
             mode,
-            slash_newline_candidates: Vec::new(),
-            forced_slash_call: None,
+            parse_alternatives: Vec::new(),
+            forced_choices: Vec::new(),
         }
     }
 
@@ -1319,28 +1360,22 @@ impl<'a> Parser<'a> {
 
         while let Some(frame) = frames.last_mut() {
             statements.truncate(frame.statement_count);
-            if frame.next_choice > frame.candidates.len() {
+            let Some(choices) = frame.next_attempt() else {
                 failed_continuations.insert(frame.start);
                 frames.pop();
                 continue;
-            }
+            };
 
-            // Always try the established regex interpretation first. A slash
-            // newline becomes division only if that complete continuation fails.
-            self.forced_slash_call = frame
-                .next_choice
-                .checked_sub(1)
-                .map(|index| frame.candidates[index]);
-            frame.next_choice += 1;
+            // The empty/default attempt retains established regex-first behavior.
+            // A changed boundary succeeds only with its complete continuation.
+            self.forced_choices = choices.clone();
             self.pos = frame.start;
-            self.slash_newline_candidates.clear();
+            self.parse_alternatives.clear();
             let result = self.parse_statement_step();
-            for candidate in self.slash_newline_candidates.drain(..) {
-                if !frame.candidates.contains(&candidate) {
-                    frame.candidates.push(candidate);
-                }
+            for alternative in self.parse_alternatives.drain(..) {
+                frame.queue_alternative(&choices, alternative);
             }
-            self.forced_slash_call = None;
+            self.forced_choices.clear();
 
             match result {
                 Ok(mut parsed) => {
@@ -1798,8 +1833,8 @@ impl<'a> Parser<'a> {
             pos: start,
             character_base: self.character_base,
             mode: self.mode,
-            slash_newline_candidates: Vec::new(),
-            forced_slash_call: None,
+            parse_alternatives: Vec::new(),
+            forced_choices: self.forced_choices.clone(),
         })
         .scan_brace_payload_bounds() else {
             return Expr::BlockValue { block };
@@ -2242,15 +2277,14 @@ impl<'a> Parser<'a> {
             ));
         }
         let callback_open = self.pos;
-        let callback_close =
-            Self::matching_closing_brace(self.src, callback_open).map_err(|_| {
-                self.receiver_mutation_syntax_error(
-                    "map_leaves_mutation_callback_missing",
-                    method_start,
-                    self.src.len(),
-                    "map_leaves! requires one immediate trailing callback block",
-                )
-            })?;
+        let callback_close = self.matching_closing_brace(callback_open).map_err(|_| {
+            self.receiver_mutation_syntax_error(
+                "map_leaves_mutation_callback_missing",
+                method_start,
+                self.src.len(),
+                "map_leaves! requires one immediate trailing callback block",
+            )
+        })?;
         let callback_body_start = callback_open + 1;
         let callback_body_source = self.src[callback_body_start..callback_close].to_string();
         let callback_block = self.parse_nested_block(
@@ -2828,10 +2862,11 @@ impl<'a> Parser<'a> {
             // A newline-only slash boundary is speculative until the remainder
             // of this block has parsed successfully.
             if next != Some(&b'}') {
-                if !self.slash_newline_candidates.contains(&self.pos) {
-                    self.slash_newline_candidates.push(self.pos);
+                let choice = ParseChoice::SlashCall(self.pos);
+                if !self.parse_alternatives.contains(&choice) {
+                    self.parse_alternatives.push(choice.clone());
                 }
-                return (self.forced_slash_call == Some(self.pos)).then_some(token);
+                return self.forced_choices.contains(&choice).then_some(token);
             }
         }
         None
@@ -3117,45 +3152,37 @@ impl<'a> Parser<'a> {
         self.character_base + self.src[..byte_offset].chars().count()
     }
 
-    fn scan_brace_payload_bounds(&self) -> Result<(usize, usize, usize), String> {
+    fn scan_brace_payload_bounds(&mut self) -> Result<(usize, usize, usize), String> {
         if self.peek() != Some('{') {
             return Err(format!("expected '{{' at position {}", self.pos));
         }
-        let close = Self::matching_closing_brace(self.src, self.pos)?;
+        let close = self.matching_closing_brace(self.pos)?;
         Ok((self.pos + 1, close, close + 1))
     }
 
-    fn matching_closing_brace(src: &str, open: usize) -> Result<usize, String> {
-        let bytes = src.as_bytes();
-        let mut pos = open;
-        let mut depth = 0usize;
-        while pos < bytes.len() {
-            match bytes[pos] {
-                b'"' | b'\'' => {
-                    pos = Self::skip_delimited_literal(src, pos, bytes[pos])
-                        .map_err(|e| format!("{e} while scanning brace literal"))?;
-                    continue;
+    fn matching_closing_brace(&mut self, open: usize) -> Result<usize, String> {
+        let mut search = crate::rule_block::BlockBoundarySearch::new(&self.src[open..]);
+        let default = search.default.map(|end| open + end - 1);
+        while let Some(end) = search.next_candidate() {
+            let end = open + end - 1;
+            if Some(end) != default {
+                let choice = ParseChoice::BraceEnd { open, end };
+                if !self.parse_alternatives.contains(&choice) {
+                    self.parse_alternatives.push(choice);
                 }
-                b'/' => {
-                    if let Some(next) = Self::skip_regex_literal(src, pos) {
-                        pos = next;
-                        continue;
-                    }
-                }
-                b'{' => depth += 1,
-                b'}' => {
-                    depth = depth.saturating_sub(1);
-                    if depth == 0 {
-                        return Ok(pos);
-                    }
-                }
-                _ => {}
             }
-            pos += 1;
         }
-        Err(format!(
-            "unterminated brace literal starting at position {open}"
-        ))
+        self.forced_choices
+            .iter()
+            .find_map(|choice| match choice {
+                ParseChoice::BraceEnd {
+                    open: candidate,
+                    end,
+                } if *candidate == open => Some(*end),
+                _ => None,
+            })
+            .or(default)
+            .ok_or_else(|| format!("unterminated brace literal starting at position {open}"))
     }
 
     fn hash_pair_separator_at(src: &str) -> Option<usize> {

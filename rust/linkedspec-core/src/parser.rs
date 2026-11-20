@@ -1055,7 +1055,10 @@ fn consume_block_from_rest(
 ) -> Option<ConsumedBlock> {
     let start = lines.block_start(*i, rest)?;
     let suffix = &lines.source[start..];
-    let closed_end = outer_block_end(suffix);
+    let closed_end = outer_block_end(suffix, |end| {
+        crate::expr::CodeBlock::parse(&suffix[1..end - 1]).is_ok()
+            && block_continuation_is_recognized(lines, start + end)
+    });
     let end = closed_end.unwrap_or(suffix.len());
     let code_end = if closed_end.is_some() { end - 1 } else { end };
     let code = suffix[1..code_end].trim().to_string();
@@ -1080,6 +1083,33 @@ fn consume_block_from_rest(
         remainder,
         source,
     })
+}
+
+/// A candidate inside a pattern can have a valid code prefix but leave an
+/// impossible rule-item suffix. Use the existing item grammar to distinguish it.
+fn block_continuation_is_recognized(lines: &SourceLines<'_>, after_close: usize) -> bool {
+    let mut origin = lines
+        .offsets
+        .partition_point(|offset| *offset < after_close)
+        - 1;
+    let mut remaining = lines[origin][after_close - lines.offsets[origin]..].to_string();
+    loop {
+        let trimmed = remaining.trim_start();
+        if trimmed.is_empty() || trimmed.starts_with('#') {
+            return true;
+        }
+        let mut cursor = origin;
+        let Ok(Some((_, rest, _))) =
+            parse_single_element(trimmed, lines, &mut cursor, origin + 1, false)
+        else {
+            return false;
+        };
+        if rest == remaining {
+            return false;
+        }
+        origin = block_remainder_origin(origin, cursor, &rest);
+        remaining = rest;
+    }
 }
 
 /// Parse attached fluent branch syntax after a receiver-like body element:
