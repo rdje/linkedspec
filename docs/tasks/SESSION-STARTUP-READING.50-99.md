@@ -33,22 +33,47 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **NO REGRESSION** — Full core258, selected runtime226, keyword policy and neutral cursor/binding checks pass. No Perl production change; reference book26 passes and activation retains canonical Phase0 1033.
   - [x] **LOCKSTEP** — One included book source is consumed by Perl/Rust tests; current Knowledge/roadmap/live pointers reflect .50 completion, immediate .88 and subsequent containment .16 before .51.
 - ID: `SESSION-STARTUP-READING.51`
-  Status: `pending`
+  Status: `done`
   Goal: Reconcile and repair Rust cat minimum-arity divergence against the supported helper contract.
+  Activation: Cleand326b87ad6314e672fdf7722079b58ba5270fed1; prior52.1 native commit0/all11/post-pointer/brief0/clean. Product-first rule24; no artifact/history reactivation.
+  Scope: Rust ordinary cat evaluation/dispatch; minimum Perl cat helper-precedence repair required by the shadowing acceptance; authored normal-entrypoint/carrier/effect/shadowing regressions and public teaching. Preserve existing receiver, valid scalar conversion and source provenance contracts.
+  Verification tier: `focused`
+  Focused checks: Current primary Rust CLI and Perl Get normal-edge controls; changed cat arity/effects/native/reconstructed/generated/emitted tests; direct scalar-text compatibility and required book/document/commit checks.
+  Canonical trigger: Feature/cross-backend admission and final clean push; existing documented helper repair changes no public signature, generated format or shared gate.
+  Claim verification: none: Authored correctness regressions against the current helper contract; no population, performance or completeness measurement.
+  Blocking reference defect: Shared normal example returns null with value_not_callable when a variable named cat exists, even before its assignment. Actual call_spec_handler_subst shows unary cat lowered to CodeblockRuntime::invoke while two-argument cat retains helper lowering. MethodLowering's value-only arity recognition falls through to codeblock-variable lowering before unsupported-helper handling. This violates existing governed-helper precedence and blocks the stated shadowing acceptance. Own the cat-only fallback guard here; do not broaden to other helpers or a maintenance audit.
   Dependencies: `.3`/`.4`/`.5`; coordinate public cat teaching with `.28.5`.
   Acceptance: Establish the portable minimum-arity and invalid-call result/diagnostic boundary from current
     authority, then align Rust without silently widening the public helper. Cover zero, one, two and
     variadic scalar arguments, null/aggregate failures, evaluated-argument effects and helper-name shadowing;
-    verify native and supported reconstructed/generated/emitted routes plus public recurrence. Preserve
+    verify native and supported reconstructed/generated/emitted routes plus public recurrence.
+    Full canonical/cross-backend admission is separately owned by51.1 under rule22. Preserve
     accepted two-or-more concatenation behavior and existing source provenance. Split implementation and
     cross-backend admission if needed; ask only if normative authority remains ambiguous after reconciliation.
-  Verification: `pending` repair — a constant control and two-argument cat both return their expected
+  Historical intake: September7 pre-repair controls — a constant control and two-argument cat both return their expected
     text through Rust primary CLI and Perl public Get on an explicit action-edge spec. cat("a") returns
     "a" on Rust and null on Perl, with no exceptions, recorded last_error, or stderr. Perl lowering requires
     at least two arguments (MethodLowering.pm 5330–5332); Rust engine.rs 8213–8222 concatenates converted
     arguments without an arity guard. The public helper table spells cat(value, value, ...). Earlier no-edge
     E probes returned zero for both Perl cases and are excluded as arity evidence under known .27 debt.
-  Commit: `pending`
+  Verification: Current primary CLI/Perl Get confirm zero/unary divergence, skipped Perl invalid operands, eager valid operands and reserved cat function-name rejection. Original authored CLI test RED; repaired Rust cat/native/reconstructed/generated/CLI and direct String tests PASS; independently compiled emitted source PASS. Integrated Perl scalar-text recurrence13 PASS, including the existing neutral contract and reserved-name diagnostic. Formatting and public book/document/commit integrity govern landing.
+  Verification limits: Initial shared Perl example is genuinely RED from invalid cat falling through to a same-named bound callable; public lowering identifies the exact mechanism before the cat-only fix. An initial Rust negative control used xz, whose parent regex still matches; corrected to fully unmatched zz. The legacy broad Phase0 run was stopped through its owned wrapper with native143 under director rule22 and earns no PASS;51.1 owns full verification. No artifact replay or full backend admission.
+  Outcome: Rust invalid free cat arities return null before effects; shared dispatch retains the minimum arity. Perl invalid cat stays with the helper rather than a bound variable. Valid concatenation/coercion, source carriers and receiver domains are unchanged. The example is included in the book; existing Perl scalar-text CI selection now includes this recurrence without a gate change.
+  Commit: `SESSION-STARTUP-READING.51: align cat arity and helper precedence`.
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Current primary Rust CLI returns empty/unary text and evaluates invalid operands, while Perl Get returns null without effects. The authored shared CLI test is actual RED. The first shared Perl normal is independently RED from same-name callable fallback.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Rust engine.rs evaluates arguments before cat's unguarded concatenation. Public call_spec_handler_subst exposes Perl unary cat as CodeblockRuntime::invoke: MethodLowering's arity no-match reaches codeblock-variable lowering before unsupported-helper handling.
+  - [x] **FIX** — Guard free Rust cat before eager operands and shared cat dispatch before concatenation; keep Perl cat outside bound-variable fallback. Existing helper-name registry collisions remain rejected. No new public signature, format or dependency change.
+  - [x] **ADDRESSED (verified)** — Shared authored example passes primary CLI, native/reconstructed/generated-plan and independently compiled emitted Rust execution; integrated Perl scalar-text13 PASS. Wrong arity, null/aggregate/codeblock fragments, ordered effects, shadowing and collision diagnostics have concrete expectations.
+  - [x] **NO REGRESSION** — Direct Rust scalar String4 PASS plus cat3; old neutral Perl scalar-text contract stays green. Accepted two/variadic Unicode/scalar values and serialized source carriers persist. Broad Phase0 was deliberately stopped143, without PASS credit;51.1 owns wider/full admission.
+  - [x] **LOCKSTEP** — Public book includes the tested example; Rust guide, Knowledge, current roadmap/task/live/resume pointers align. Rule24 leaves nonblocking maintenance deferred; rule22 keeps broader admission51.1 separate from next product52.2.
+
+- ID: `SESSION-STARTUP-READING.51.1`
+  Status: `pending`
+  Priority: Deferred verification under director rule22; activate after the agreed product repair set or at the required pre-push boundary. Do not reopen during ordinary implementation slices.
+  Goal: Run canonical and cross-backend cat admission after focused product repairs.
+  Acceptance: Full local CI including Phase0; verify the common free-helper arity, effects, type/null and shadowing contract through each supported normal/reconstructed/emitted route, including deferred bodies as a separately assessed carrier. Retain generated outputs locally ignored, fix exposed product defects with owning slices, and do not infer this admission from51's bounded proof.
 - ID: `SESSION-STARTUP-READING.52`
   Status: `active`
   Goal: Preserve compact Rust fluent argument whitespace and literal delimiters.

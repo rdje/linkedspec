@@ -7,7 +7,7 @@ answers:
   - how does cat stringify 1.0 across backends
   - what task closed scalar string coercion parity
   - is concat still an alias for cat
-date: 2026-09-07
+date: 2026-11-20
 status: current
 tags: [scalar, string, coercion, cat, perl, rust, dart, julia, lua, parity]
 evidence: "Historical July 12 LUA-BACKEND-PARITY.4.3.2.1.3 fixture proof covers Perl, Rust, Dart, Julia, PUC Lua, and LuaJIT. SESSION-STARTUP-READING.3.3.10 reads the complete authority and proves cat(1e20-as-full-decimal-literal, empty-string) returns different native Rust/Perl text; .55.2 owns resolution. .3.3.7 separately proves unary cat arity divergence under .51. Existing numeric fixture samples -0.0, 1.0 and 1.25 do not establish arbitrary magnitude parity."
@@ -31,13 +31,15 @@ construction-only rollout note is historical. Rust bound-variable invocation and
 generic final blocks subsequently landed under `.11.4.2` and `.11.4.3`, as recorded
 in [[rust-callable-codeblock-literal-state]].
 
-September native controls expose two open boundaries: unary `cat("a")` succeeds
-on Rust but returns null on Perl (`SESSION-STARTUP-READING.51`), and two-argument
-`cat(100000000000000000000,"")` returns full decimal text on Rust but `"1e+20"`
-on Perl (`.55.2`). The latter requires reference-policy reconciliation before
-changing the frozen authority. Neither the earlier six-runtime fixture pass nor
-the separate scalar-numeric helper fixture closes these cases. Exact commands and
-limits: [[rust-hash-separator-and-cat-arity-defects]],
-[[rust-large-number-conversion-defect]].
+September native controls exposed unary cat and large-number spelling boundaries.
+SESSION-STARTUP-READING.51 now repairs the former with focused ordinary-entrypoint
+checks: zero/unary cat returns null without operand effects, and Perl preserves
+helper precedence over a same-named variable. Normal CLI/native/reconstructed/
+generated/emitted tests share examples/cat-arity.spec; full admission is separate.
+Two-argument `cat(100000000000000000000, "")` still has the separately owned
+Rust/full-decimal versus Perl/exponent spelling gap (`.55.2`). That requires
+reference-policy reconciliation before changing the frozen authority. Neither
+bounded fixture parity nor the cat arity repair closes it. Commands and limits:
+[[rust-hash-separator-and-cat-arity-defects]], [[rust-large-number-conversion-defect]].
 
 `cat` is the current helper name. The old `concat` spelling remains retired and is not an alias.

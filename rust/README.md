@@ -18,6 +18,10 @@ Compact fluent calls accept horizontal spaces and tabs before their argument lis
 `I.set (message, "ok").return (message)` behaves like the unspaced form. The same scanner preserves
 arguments on action, blind, bare and continued calls. Unterminated argument lists report a parse error.
 
+Free `cat(...)` requires two or more scalar fragments. Zero/one-argument calls return null without
+evaluating their operands. Valid calls evaluate left to right and return null if any fragment is non-text.
+See `examples/cat-arity.spec` and the mdBook helper reference for effects and helper-name precedence.
+
 ## What This Is
 
 The `rust/` directory contains a Cargo workspace with two crates:

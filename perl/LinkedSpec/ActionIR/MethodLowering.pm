@@ -4590,6 +4590,8 @@ my $lower_numeric_array_reducer_source_expr = sub {
   my ($node) = @_;
   return undef unless ref($node) eq 'HASH' && ($node->{kind} // '') eq 'call';
   my $name = $node->{name};
+  # Invalid cat arities still name the governed helper, never a bound callable.
+  return undef if defined($name) && $name eq 'cat';
   return undef unless _codeblock_variable_call_candidate($deps, $name);
 
   my $keyword_count = grep {

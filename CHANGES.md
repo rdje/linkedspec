@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-20 — align cat arity and helper precedence
+
+SESSION-STARTUP-READING.51: Rust free cat now returns null before operand evaluation for fewer than two fragments. A shared example also exposes/fixes Perl invalid-arity fallback into a same-named codeblock variable; valid concatenation stays unchanged. Authored normal CLI/native/reconstructed/generated/emitted and Perl regressions cover effects, typed nulls and reserved helper names. Public teaching uses the same source. Focused repair; full admission remains separate.
+
 ## 2026-11-20 — repair Rust compact fluent argument spacing
 
 SESSION-STARTUP-READING.52.1: Spaces/tabs before argument lists now retain arguments across lifecycle, action, blind, bare and continued calls. An existing unterminated-call false success is corrected by propagating typed parse errors through private parser helpers. Native CLI, core/runtime/reconstructed/generated-plan regressions and direct source-fidelity checks pass. Keep separate quoted/regex extraction work and nonblocking maintenance deferred. Director rule24 is durable in AGENTS and current priority pointers. Focused proof; no full admission or new artifact archive.

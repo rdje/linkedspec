@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-20 — preserve helper identity before operand evaluation
+
+Cat51 has two boundaries: reject invalid Rust free arities before evaluating operands, and retain helper identity when Perl arity recognition fails. MethodLowering previously tried a same-named codeblock variable before unsupported-helper handling; a cat-only guard preserves existing helper precedence. Public lowering probes and the shared normal example distinguish both failures. Keep valid calls eager even when a fragment is null. No source snapshots or proof archive.
+
 ## 2026-11-20 — keep fluent termination separate from optional recognition
 
 Rust52.1 preserves horizontal arguments and propagates genuine unclosed-call errors through Result; Option still means unrecognized syntax. Balanced quoted/regex extraction stays52.2-owned. Existing marker/line provenance is preserved, without claiming full compact-call bytes. Regression fixtures exercise normal CLI/native/reconstructed/generated-plan routes; no proof archives.

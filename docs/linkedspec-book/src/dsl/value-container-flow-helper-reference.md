@@ -859,11 +859,32 @@ result null rather than silently contributing an empty fragment. The codeblock r
 portable explicit final-codeblock call syntax remains separately tracked and is not implied here. The current
 helper is `cat`; retired `concat` remains unsupported.
 
+Free `cat(...)` requires at least two fragments. `cat()` and `cat("a")` return null without evaluating
+operands or adding a runtime diagnostic. A valid call evaluates every operand once, from left to right,
+before checking fragment types, so later effects still run when an earlier fragment is null. Rust and Perl
+enforce these boundaries through the normal parser entrypoints. Receiver syntax supplies the first fragment:
+`"a".cat("b")` is a two-fragment call. A working variable named `cat` does not replace the helper, and
+`fn cat(...)` is rejected because helper names are reserved.
+
 ```text
 cat("value=", true, "/", 1.0, "/", 1.25)  # "value=1/1/1.25"
 cat("prefix", undef, "suffix")             # undef / JSON null
 cat("prefix", [1], "suffix")               # undef / JSON null
+cat("only one")                            # undef / JSON null
+changed = 0;
+cat(changed = 1);                           # invalid arity; changed stays 0
 ```
+
+This complete example is shared by the reference, Rust CLI, native and reconstructed execution,
+generated-plan execution, and an independently compiled emitted parser:
+
+```text
+{{#include ../../../../examples/cat-arity.spec}}
+```
+
+The first two results are null, followed by `"ab"`, `"é🦀12"`, and the empty string. Non-text fragments
+produce null. The effect results are `[null, 0]`, `["ab", "LR"]`, and `[null, "LR"]`; the final
+same-named-variable call remains null. These are focused product checks, not full cross-backend admission.
 
 Examples:
 

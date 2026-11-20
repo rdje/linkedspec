@@ -6309,6 +6309,11 @@ impl Engine {
                     }
                     return self.execute_user_function(function, &evaluated, ctx);
                 }
+                // The reference lowers an invalid free cat arity to undef
+                // without evaluating its operands.
+                if name == "cat" && args.len() < 2 {
+                    return Ok(RuntimeValue::Undef);
+                }
                 // Normal eager evaluation for all other helpers
                 let evaluated: Vec<RuntimeValue> = args
                     .iter()
@@ -10868,6 +10873,9 @@ impl Engine {
             }
             // ── Scalar/string ──
             "cat" => {
+                if args.len() < 2 {
+                    return Ok(RuntimeValue::Undef);
+                }
                 let Some(parts) = args
                     .iter()
                     .map(RuntimeValue::to_scalar_text)

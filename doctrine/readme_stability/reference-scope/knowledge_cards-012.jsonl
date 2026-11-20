@@ -43,7 +43,7 @@
 {"bytes":8170,"lines":108,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-working-vars-auto-vivify.md","sha256":"14ae7eb0001a50f4cbff4473572426f51c6dd02c57b7122e00605b1d9ec1c27a","type":"member"}
 {"bytes":2061,"lines":27,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/scalar-numeric-unicode-digit-oracle-drift.md","sha256":"ff21d319a9a3d3b51a56a5795f14a0c5b40b0f86443103cffdc050e4cb316ac4","type":"member"}
 {"bytes":1772,"lines":29,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/scalar-text-contract-home.md","sha256":"a922b674db3ffa61848cdb00f7968f378c46e12e6b320f7940664958983a7944","type":"member"}
-{"bytes":2856,"lines":43,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/scalar-to-text-coercion-cross-backend-gap.md","sha256":"bdb7e5fba0d469977543435241e08c7dd18a5479c15a85fa1ac0527cfd07cf58","type":"member"}
+{"bytes":3085,"lines":45,"owner":"SESSION-STARTUP-READING.51","path":"docs/knowledge/scalar-to-text-coercion-cross-backend-gap.md","sha256":"9f8393fa41fc3d6ca17a1e60736c7bee157e8924e98f100c08fbde86560155cc","type":"member"}
 {"bytes":2029,"lines":31,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/scalaref-implementation-removed.md","sha256":"679a238cc99a524c06fc1da9d240e5029781a292d78785b2e18841d82abb6b15","type":"member"}
 {"bytes":2243,"lines":33,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/scalaref-live-surface-migrated.md","sha256":"30665c23d8e25c674893a834a9bb192cf1601501dbc515211a100fb9c5691fea","type":"member"}
 {"bytes":2048,"lines":34,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/scalaref-retirement-directive.md","sha256":"08a5b053b77a04773c83de297a54a3b1618cf8ec56d386ffeb590989800efbb1","type":"member"}

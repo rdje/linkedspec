@@ -6,12 +6,16 @@ answers:
   - why does adding a space before a Rust hash colon change execution
   - does Rust cat accept one argument while Perl requires two
   - which tasks own the Rust hash separator and cat arity repairs
+  - why do invalid cat calls skip operand effects
+  - why could a Perl variable named cat turn an invalid helper call into a callable error
   - why were no-edge Perl E probes excluded from cat arity evidence
-date: 2026-09-24
-status: compact hash separator verified under SESSION-STARTUP-READING.50; cat arity remains .51-owned
+date: 2026-11-20
+status: hash separator50 and cat arity/helper precedence51 repaired with focused checks; full admission separate
 tags: [rust, perl, parser, hash, cat, arity, diagnostics, SESSION-STARTUP-READING]
 evidence: "September7 .3.3.7 established the hash separator and cat arity mechanisms. September24 .50 reverifies thirteen public hash controls: Perl accepts all, baseline Rust accepts eight and rejects five at compile time; rebuilt Rust now returns all thirteen exact expected values. The parser repair, exact AST/source tests, native/reconstructed/generated recurrence and shared emitted book example are owned by .50. Cat observations retain their September7 date and .51 repair owner; single-index reads are independently owned by .88."
-reverify: "Run the hash-key tests below for current acceptance. The separately dated cat diagnostic remains an observation, not a repair acceptance criterion."
+reverify:
+  - "bash tools/run_cargo_local.sh test --manifest-path rust/Cargo.toml --locked --offline -j 1 -p linkedspec-runtime --test cat_arity --test scalar_string_results -- --test-threads=1"
+  - "bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/scalar_text_contract.t"
 ---
 
 ## Dynamic hash-key separator
@@ -58,6 +62,47 @@ An initial September7 computed-key control used one-argument `cat(key)`. Perl
 lowered that to an unsupported-helper marker, so it was excluded and replaced
 with valid `cat(key, "")`. That observation led to the separate arity probe.
 
+## Current cat minimum arity and helper precedence
+
+SESSION-STARTUP-READING.51 checks the current normal CLI and Perl Get through
+an explicit action edge. The documented free helper requires at least two
+fragments. Zero/unary calls return null without operand effects or runtime
+errors. Valid calls evaluate every operand left to right before scalar conversion;
+a null or aggregate fragment makes the result null without skipping later effects.
+Builtin helper names remain reserved for user-function definitions.
+
+Rust's evaluator now rejects invalid free arities before evaluating operands;
+the shared helper also checks its minimum arity before concatenation. Valid
+conversion and receiver policies are unchanged. The actual new CLI regression
+is RED on the original current Rust, including zero/unary results and effects.
+
+The shared example exposes a reference blocker: a variable named cat causes an
+invalid helper arity to reach bound-codeblock fallback. With the binding declared
+later, the earlier helper call fails as value_not_callable. The public
+call_spec_handler_subst probe shows CodeblockRuntime::invoke for unary cat, while
+valid cat retains helper lowering. MethodLowering's arity recognizer returns no
+match before callable-variable fallback; the unsupported-helper branch follows
+that fallback. A cat-only guard now keeps invalid calls with the governed helper,
+without evaluating operands. This is an existing helper-precedence repair, not
+permission to replace builtin helpers with variables or functions.
+
+The authored public input is examples/cat-arity.spec. Perl t/scalar_text_contract.t and
+Rust tests/cat_arity.rs use it for values, effects, typed nulls and variable
+shadowing. Rust covers native, serialized reconstruction, generated-plan and
+primary CLI entrypoints; source_emitter.rs independently compiles and executes
+the emitted source. Direct scalar String and Perl scalar-text checks protect affected behavior.
+Full Phase0/canonical verification remains deferred under rule22. No generated snapshots or proof
+archives are tracked, and full cross-backend/native admission remains separate.
+
+```bash
+bash tools/run_cargo_local.sh test --manifest-path rust/Cargo.toml --locked --offline -j 1 -p linkedspec-runtime --test cat_arity --test scalar_string_results -- --test-threads=1
+CARGO_BUILD_JOBS=1 bash tools/run_cargo_local.sh test --manifest-path rust/Cargo.toml --locked --offline -j 1 -p linkedspec-runtime --test source_emitter emitted_cat_arity_example_preserves_values_and_effects -- --exact --test-threads=1
+bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/scalar_text_contract.t
+```
+
+The following dated observations explain the original repair request; their
+pre-repair values are not current acceptance criteria.
+
 ## Cat minimum arity — September7 evidence
 
 A constant and two-argument control prove that the explicit action-edge body runs
@@ -99,7 +144,7 @@ CAT_ARITY_BOUNDARY
 
 The bounded Rust engine and Perl lowering source reads are diagnostic coverage,
 not completion credit for their broader queued source-reading leaves. The independent
-`.49` regex-newline repair and scanner parent `.86` are now verified; `.51` remains open.
+`.49` regex-newline repair and scanner parent `.86` are now verified; `.51` supplies the current focused cat repair above.
 
 Related: [[hash-literal-dynamic-key-contract]], [[hash-literal-colon-rust-parity]],
 [[rust-action-parser-boundary-defects]], [[startup-public-teaching-checker-blind-spots]].

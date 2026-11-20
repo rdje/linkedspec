@@ -323,6 +323,32 @@ fn rust_module_name_for_case(case_name: &str) -> String {
 }
 
 #[test]
+fn emitted_cat_arity_example_preserves_values_and_effects() {
+    let source = include_str!("../../../examples/cat-arity.spec");
+    let parsed = parse_spec_with_user_functions(source).expect("parse cat arity example");
+    validate(&parsed).expect("validate cat arity example");
+    let compiled = compile(&parsed).expect("compile cat arity example");
+    let generated =
+        emit_rust_source_v2(&compiled, "examples/cat-arity.spec").expect("emit cat arity example");
+    let checks = r#"
+#[cfg(test)]
+mod cat_example {
+    #[test]
+    fn cat_arity_values_and_effects_survive_emission() {
+        let expected = serde_json::json!([
+            null, null, "ab", "é🦀12", "", null, null, null, null,
+            [null, 0], ["ab", "LR"], [null, "LR"], null
+        ]);
+        assert_eq!(crate::execute("xy").unwrap(), expected);
+        assert_eq!(crate::execute("zz").unwrap(), serde_json::Value::Null);
+        assert_eq!(crate::execute("xy").unwrap(), expected);
+    }
+}
+"#;
+    run_generated_crate("linkedspec_cat_arity", format!("{generated}\n{checks}"));
+}
+
+#[test]
 fn emitted_compact_hash_key_book_example_preserves_evaluated_keys() {
     let source = include_str!("../../../examples/compact-hash-keys.spec");
     let parsed = parse_spec_with_user_functions(source).expect("parse compact-key book example");
