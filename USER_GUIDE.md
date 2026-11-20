@@ -692,8 +692,11 @@ next branch. A single default remains fallback; duplicate defaults and malformed
 branch headers are invalid. Dart preserves these complete-body semantics on its focused native/reconstructed/
 generated routes; Perl now rejects malformed headers and duplicate defaults before
 normal construction or source emission. Callable bodies retain their deferred rules;
-the separately tracked Perl literal-construction gap inside an attached case remains
-open under2.1.4.
+Perl callable assignments inside attached branches now use their typed writer,
+so `case(1) { cb = {|| return(missing()) }; result = 7 }` constructs an inert
+record and leaves7. Invocation uses live caller bindings and restores parameters;
+see the book's flow examples. All79 selected groups pass under2.1.4; full verification
+remains deferred.
 
 That same outer attached-block switch surface is now available as the final call on fluent action-edge and lifecycle chains too. In practice that means surfaces like `-> rule .switch(expr) { ... }` and `I.switch(expr) { ... }` now lower through the same canonical switch path as the structured outer-block baseline instead of dropping the branch body.
 

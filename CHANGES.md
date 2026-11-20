@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-20 — preserve callable assignments in attached Perl branches
+
+DART-STARTUP-READING.2.1.4 gives typed assignments their existing writer contract before broad helper substitutions can enter an inert callable body. Rule-frame binding discovery now descends attached controls, so callbacks assigned there invoke with live caller bindings and restored parameters. Selected/unselected/nested/default/if/while, set/append/indexed/nested writes, exact record identity and normal/CLI/fresh emitted reuse are covered by the focused regression. All79 selected groups/4 files pass; broader verification stays deferred.
+
 ## 2026-11-20 — reject malformed Perl attached-switch branches
 
 DART-STARTUP-READING.2.1.3 validates complete attached bodies before branch projection/fallback. Duplicate defaults and malformed headers reject with existing typed action-parse diagnostics and exact authored scalar spans; nested marker scopes remain independent. Regression10, AST24 and reference107 pass, with normal Get/emission rejection, CLI no-effect failure and independent emitted reuse. Broad verification remains deferred. P1 callable-literal branch repair2.1.4 is next.

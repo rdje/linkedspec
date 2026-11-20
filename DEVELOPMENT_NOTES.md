@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-20 — preserve callable assignments in attached Perl branches
+
+DART-STARTUP-READING.2.1.4 gives typed assignments their existing writer contract before broad helper substitutions can enter an inert callable body. Rule-frame binding discovery now descends attached controls, so callbacks assigned there invoke with live caller bindings and restored parameters. Selected/unselected/nested/default/if/while, set/append/indexed/nested writes, exact record identity and normal/CLI/fresh emitted reuse are covered by the focused regression. All79 selected groups/4 files pass; broader verification stays deferred.
+
+The public debug trace selected return_general for cb={|| return(missing()) }, before its scalar writer. Eight authored branch controls were RED; writer selection repaired construction, but normal Get still returned undef for an in-branch invocation versus8 outside. The typed rule-frame collector had no control-body descent, so it did not discover the new callable binding. Both repairs preserve actual assignment/value lowerers, candidate-context isolation and the eight-field inert record. Existing malformed-switch rejection remains covered. The original parser-only HEAD74a comparison is now explicitly bound to pre-repair8a50b63f3; it cannot reconstruct old behavior after other owners change. No full historical replay is claimed. Finite task capacity condenses only the duplicated intake synopsis; every child requirement and prior four verification declarations remain. The compact trace target's first plain invocation used its default transient File::Temp directory and removed it via CLEANUP; the corrected project-data launcher rerun keeps scratch on the repository volume.
+
 ## 2026-11-20 — reject malformed Perl attached-switch branches
 
 DART-STARTUP-READING.2.1.3 validates complete attached bodies before branch projection/fallback. Duplicate defaults and malformed headers reject with existing typed action-parse diagnostics and exact authored scalar spans; nested marker scopes remain independent. Regression10, AST24 and reference107 pass, with normal Get/emission rejection, CLI no-effect failure and independent emitted reuse. Broad verification remains deferred. P1 callable-literal branch repair2.1.4 is next.

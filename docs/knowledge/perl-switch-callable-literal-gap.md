@@ -1,19 +1,19 @@
 ---
 id: perl-switch-callable-literal-gap
-title: Perl attached branches can leave callable-literal assignments as host text
+title: Perl attached branches lower callable assignments through typed statement contracts
 answers:
   - "does a Perl attached case compile callable literal assignments"
   - "why does Perl switch fail near a codeblock literal constructor"
   - "which task owns Perl callable literal construction inside a switch branch"
 date: 2026-11-20
-status: confirmed defect; P1 next under DART-STARTUP-READING.2.1.4
+status: repair2.1.4 implemented with focused checks passing
 tags: [perl, switch, callable, lowering, defect]
-evidence: "2.1.3 public lowering/Get and a read-only HEAD74a parser-module replay leave cb = {|| ... } in emitted handler text. Handler compilation fails near{||; the same assignment outside a branch lowers to an inert JSON record. No healthy generated literal-branch execution is claimed."
-reverify: "Run the public API recipe below from the repository root; compare outside and inside lowering, then normal Get and its last_error."
+evidence: "2.1.4 reproduces eight branch cases RED, then repairs typed writer ownership and attached-control binding discovery. Initial construction GREEN exposed invocation undef; typed rule-frame traversal repairs that second cause. Final79 focused groups pass, including CLI and fresh emitted reuse. Historical2.1.3 parser-module comparison remains bounded to its original compiler epoch."
+reverify: "bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/attached_switch_validation.t t/actionir_ast_parser.t t/trace_actionir_compact_lowerers.t t/callable_codeblock_literal_contract.t"
 ---
 
-The malformed-branch repair2.1.3 exposed a separate valid-body failure. The expected
-result is7, with `missing()` retained as an inert callable body dependency:
+The malformed-branch repair2.1.3 exposed a separate valid-body failure. Current
+repair2.1.4 makes this result7, with `missing()` retained as an inert dependency:
 
 ```perl
 use LinkedSpec;
@@ -24,10 +24,11 @@ my %context;
 my $parser = LinkedSpec::Get(\$source, runtime_ctx_ref => \%context);
 my $input = 'x';
 my $value = $parser->(\$input);
-# Inspect $value and $context{last_error}; value is undef, not7.
+# Current repair: $value is7 and $context{last_error} is absent.
+# Before2.1.4: undef and a runtime handler compilation failure.
 ```
 
-The public substitution retains `cb = {|| return ... }` without a scalar target
+Before2.1.4, the public substitution retained `cb = {|| return ... }` without a scalar target
 or inert record producer. It also rewrites the retained body's missing helper.
 `SpecEntry` reports `runtime_handler` / `rule_handler_compile` with a syntax error
 near `{||`. By comparison, substituting just
@@ -35,11 +36,22 @@ near `{||`. By comparison, substituting just
 record. This isolates the failure to the attached-branch lowering route, rather
 than the literal syntax or dependency itself.
 
-`ActionIR::ControlFlow::_lower_flow_branch_single_statement` uses direct control
-dispatch and the branch rewrite-rule list; this route does not produce the
-ordinary literal-aware result in the observed case. `MethodLowering` has the literal value
-handler. Repair2.1.4 must join actual typed statement/value authority here, preserve
-source/provenance contracts, and avoid reparsing or evaluating the deferred body.
+The debug trace identifies `return_general` as the winning branch rewrite for
+`cb = {|| return(missing()) }`. Branches tried the broad helper list in order,
+whereas ordinary canonical actions selected their assignment contract. The return
+substitution entered the inert body and stopped the branch before its writer.
+`ControlFlow::_lower_flow_branch_single_statement` now selects the existing typed
+scalar/append/indexed/nested writer or `set` contract before broad substitutions.
+The existing candidate-context clone/commit behavior remains in place.
+
+A second normal Get control returned8 outside the branch but undef inside it,
+with the same intact record and no handler compilation error. The rule-frame
+collector in `RuleIR::EmitContext::_collect_bare_identifier_type_memory` omitted
+control bodies. It now walks typed action blocks, control conditions/selectors
+and attached bodies (legacy projections only when no body exists). This discovers
+the callback writer and its dynamic caller names without executing the body or
+reading fake AST source. Invocation sees post-construction caller changes and
+restores copied parameters. No public AST/generated-record fields change.
 
 Before declaring this pre-existing,2.1.3 extracted
 `74a963db33edae47fa2e94fe89c453036ecd8071:perl/LinkedSpec/ActionIR/AST/Parser.pm`
@@ -51,12 +63,16 @@ the owned temporary tree was removed afterward. This is a bounded parser-module
 comparison, not a complete historical working-tree replay. No generated payload
 or source snapshot is tracked.
 
-The bounded comparison producer is retained here; its outputs and module copy
-stay local. Run from the repository root:
+The original bounded comparison producer is retained below. It applies only at
+pre-repair8a50b63f3: replacing the parser alone cannot reconstruct the old compiler
+after ControlFlow/EmitContext change. No complete historical replay is claimed.
+Outputs/module copies stay local. Run only from that original repository epoch:
 
 ```python
 from pathlib import Path
 import os, subprocess, tempfile, shutil, json
+assert subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip() == \
+    '8a50b63f32c6f6a98d26a36e149e5fa482b04220', 'original compiler epoch required'
 parent = Path('.linkedspec-data/scratch')
 parent.mkdir(parents=True, exist_ok=True)
 snapshot = Path(tempfile.mkdtemp(prefix='perl-switch-head-', dir=parent)).resolve().relative_to(Path.cwd())
@@ -87,8 +103,10 @@ finally:
     shutil.rmtree(snapshot)
 ```
 
-P1 owner2.1.4 follows2.1.3 before unrelated work. Its acceptance includes selected,
-unselected and nested carriers, inert construction, invocation/scope/dependency
-behavior, normal execution and fresh independently loaded emitted reuse. Keep
-the strict malformed-branch checks and do not classify this source as healthy
-until those assertions pass.
+Final focused proof passes79 top-level groups across four files. The branch group
+contains eleven authored forms; its initial eight were RED, then writer-only
+invocation still failed three assertions before the second fix. It retains selected,
+unselected, nested/default/if/while, set/append/indexed/nested writes, exact inert
+record identity, invocation scope and normal/CLI/fresh independently emitted reuse.
+The malformed-branch rejection remains in the same target. Broad recurrence and
+full CI stay deferred under startup51.1; this repair grants no cross-backend claim.

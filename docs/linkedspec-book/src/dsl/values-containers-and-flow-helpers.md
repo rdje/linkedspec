@@ -958,6 +958,43 @@ switch(kind) {
   default { return(hash("kind", "other", "text", entry_text())) }
 }
 ```
+Callable values can be assigned inside an attached Perl branch with the same
+semantics as an ordinary assignment. Construction keeps the body inert:
+
+```text
+result = 0;
+switch(1) {
+  case(1) { cb = {|| return(missing()) }; result = 7 }
+  default { result = 9 }
+}
+```
+
+This leaves `result` equal to7; `missing()` is not called. An unselected branch
+neither constructs the value nor changes its target. Scalar assignment, `set`,
+array append and indexed/nested writes retain the callable's typed source record.
+Attached `if` and `while` bodies use the same statement route.
+
+Calling the value uses the invocation-time caller frame. For example:
+
+```text
+value = 2;
+outer = 1;
+switch(1) {
+  case(1) {
+    cb = {|value| value = num_add(value, 1); return(num_add(value, outer)) };
+    outer = 4;
+    result = cb(3)
+  }
+}
+return([result, value, outer]);
+```
+
+The result is `[8, 2, 4]`: the callback sees the later `outer`, and its parameter
+write is restored before control returns. The record captures no environment.
+Normal parser construction, the file CLI and independently loaded emitted Perl
+retain these rules. This focused repair does not broaden supported callback body
+syntax or close the separately deferred full verification.
+
 ## Practical pattern: token node
 
 Here is a compact token-node pattern:

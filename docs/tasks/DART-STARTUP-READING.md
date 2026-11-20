@@ -945,7 +945,7 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Acceptance: Cross-reference existing owners for known defects; create disjoint bounded repair children here
     immediately for new confirmed defects, with mechanism, source, reproduction, acceptance and unblock conditions.
     If no new repair is needed, close this intake with an explicit complete reconciliation rather than inventing work.
-  Verification: `pending`; `.1.3` owns attached-switch omission/default replacement under `.2.1`; `.1.5` confirms regex-brace action scanning and lifecycle validation defects under `.2.2`. Reading .1.6 confirms numeric trace overflow and reset-before-failure under .2.3. Reading .1.7 confirms disconnected recognition effect validation, leaked writes after rollback and observation edge-closure bypass under .2.4. Reading .1.10 confirms MCP Unicode key-order divergence under .2.5. Reading .1.11 confirms regex/lifecycle-E body suffix loss under .2.6. Reading .1.12 confirms compact fluent argument corruption under .2.7 and outer regex-brace truncation under existing .2.2.2. Reading .1.13 confirms standalone body-fluent suffix loss under existing .2.6. Reading .1.16 confirms semantic observer error/stack loss through action child calls under .2.8; startup .37 retains nested progressive authority findings from .1.15. Reading .1.17 confirms mixed-control return escape and skipped attached else under .2.9. Reading .1.18 confirms helper-name callback recursion collision and lost bound identity under .2.10. Reading .1.19 confirms hash splice pairing/order loss under .2.11, coordinated with FUTURE-PARITY-BACKLOG.5. Reading .1.20 confirms finite-number corruption (.2.12), lexical Unicode ordering (.2.13) and slice-end overflow (.2.14), with separate existing startup .55/.60 and MCP .2.5 coordination. Reading .1.21 extends .2.14 with typed-source overflow and owns input_slice zero-argument acceptance/late-reference failure under .2.15. Reading .1.23 confirms lower-unbounded quantifier rewriting of escaped literals/classes under .2.16. Reading .1.26 confirms staged diagnostic-byte overruns under .2.17 and wrapped staged call admission under .2.18 through eleven private scheduler controls. Reading .1.27 confirms malformed staged source/provenance types accepted after placeholder coercion under .2.19 through seventeen private/neutral controls. Reading .1.30 extends startup .67 with Dart container-call omission and owns regex call/source miscorrelation under .2.20 through nine public-query/typed-runtime controls. Reading .1.31 owns native non-JSON rejection response mutability/encoding under .2.21 through eight public raw-query controls, with four defective cases and four valid JSON controls. Reading .1.33 extends startup .70 with Dart grouped-selector constructor failures and owns regex-arrow selector correlation under .2.22 through eight public compiled/index/runtime controls. Reading .1.35 confirms null named-selector provenance selecting an anonymous regex through SpecFile reconstruction under .2.23; ten controls include two wrong-slot acceptances, six valid/rejecting controls and two additional provenance census inputs. Closeout audit .3.1 additionally owns current formatter drift/non-writing gate under .2.24 and deprecated structural-regex adapters under .2.25. No repair implementation is admitted before startup gates.
+  Verification: `pending`; reading .1.3-.1.35 and closeout .3.1 own the confirmed findings, detailed with source, reproduction and repair acceptance in children .2.1-.2.25 below. Existing startup/peer ownership remains explicit in those children; no repair is admitted before startup gates.
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.1`
@@ -953,7 +953,7 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Goal: Prevent attached-switch parsing and resolution from silently discarding authored body content.
   Dependencies: Startup `.3`, `.4` and `.5`; source finding from `.1.3`.
   Children: `.2.1.1`, `.2.1.2`, `.2.1.3`, `.2.1.4`
-  Evidence: `docs/knowledge/dart-attached-switch-body-omission.md`: lost calls/defaults; intake/native/restored proof.
+  Evidence: `docs/knowledge/dart-attached-switch-body-omission.md`: lost calls/defaults; intake/native/restored proof. Children1-4 implemented with focused proof; integrated admission remains startup51.1-owned.
 
 - ID: `DART-STARTUP-READING.2.1.1`
   Status: `done`
@@ -1020,13 +1020,26 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   - [x] **LOCKSTEP** — Book/guide/cards/live.
 
 - ID: `DART-STARTUP-READING.2.1.4`
-  Status: `pending`
+  Status: `done`
+  Activation: `8a50b63f32c6f6a98d26a36e149e5fa482b04220`.
+  Verification tier: `focused`
+  Focused checks: Public branch-literal RED/GREEN; inert/scope/source, nested/unselected, CLI/fresh emitted and direct control/AST compatibility; book/hooks.
+  Canonical trigger: Deferred51.1/push; no schema/format movement.
+  Claim verification: none: Authored correctness expectations.
   Goal: Compile callable literals in Perl attached branches through typed statement authority.
-  Priority: P1 next after2.1.3.
+  Priority: P1 product repair after2.1.3.
   Evidence: `docs/knowledge/perl-switch-callable-literal-gap.md`: source, host syntax error, HEAD74a comparison.
   Acceptance: Preserve inert dependency/scope/source authority; selected/unselected/nested normal/CLI/fresh emitted reuse; retain2.1.3 rejection.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: Eight branch forms RED; writer-only invocation3 RED; final79 groups/4 files PASS, exact records, scope/CLI/fresh emitted reuse. Broad51.1 deferred.
+  Commit: `DART-STARTUP-READING.2.1.4: lower callable assignments in Perl branches`.
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Get/substitution;8 RED; card.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Debug return_general; typed binding traversal; card.
+  - [x] **FIX** — Existing typed writers and control-frame discovery.
+  - [x] **ADDRESSED (verified)** — Normal/emitted11 forms; CLI/fresh reuse.
+  - [x] **NO REGRESSION** —79 focused; syntax; full51.1 deferred.
+  - [x] **LOCKSTEP** — Book/guide/card/live; commit integrity.
 
 - ID: `DART-STARTUP-READING.2.2`
   Status: `active`
@@ -1667,13 +1680,13 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 ## Current Frontier
 
-Product-first PNT under director24. Perl2.1.3 validation is focused-verified;
+Product-first PNT under director24. Perl2.1.4 branch callables are focused-verified;
 broader verification remains deferred under startup51.1. Current integration and
 black-box boundaries are governed by AGENTS.md; older dated reading evidence is historical.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.1.4` | `pending` | Repair Perl branch callable-literal lowering; preserve validation. |
+| 1 | `DART-STARTUP-READING.2.3` | `pending` | Resolve trace numeric overflow before file mutation. |
 
 ## Decisions
 

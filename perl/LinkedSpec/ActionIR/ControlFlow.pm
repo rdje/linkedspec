@@ -1015,7 +1015,26 @@ sub _lower_flow_branch_single_statement {
   return $finish->(length($prefix) ? "$prefix $trimmed" : $trimmed, 'passthrough_without_rules', {});
  }
 
- foreach my $rule (@$rules) {
+ # A typed assignment owns its entire RHS. Legacy helper substitutions can
+ # otherwise claim a return/capture inside an inert callable before the writer
+ # gets a chance to serialize that value. Use the same statement contract as
+ # ordinary action lowering, retaining candidate-context commit/rollback below.
+ my $node = _parse_control_flow_ast_expr($trimmed, $deps);
+ my %assignment_contract = (
+  assign_scalar        => 'scalar_assignment_operator',
+  assign_array_append  => 'array_append_operator',
+  assign_hash_index    => 'hash_index_assignment_operator',
+  assign_nested_access => 'hash_index_assignment_operator',
+ );
+ my $contract_id = ref($node) eq 'HASH' ? $assignment_contract{$node->{kind} // ''} : undef;
+ $contract_id = 'set_value'
+  if ref($node) eq 'HASH' && ($node->{kind} // '') eq 'call' && ($node->{name} // '') eq 'set';
+ my @statement_rules = defined($contract_id)
+  ? grep { ($_->{id} // '') eq $contract_id } @$rules
+  : ();
+ @statement_rules = @$rules unless @statement_rules;
+
+ foreach my $rule (@statement_rules) {
   my $candidate_ctx = _clone_flow_branch_rewrite_ctx($branch_ctx);
   my $apply_callback = $rule->{apply}; my $lowered = _bind_optional_emission_dependency($apply_callback, sub { $apply_callback->(@_) })->($trimmed, $candidate_ctx);
   next unless defined($lowered) && length($lowered);

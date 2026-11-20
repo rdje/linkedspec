@@ -2789,13 +2789,15 @@ regression groups and24 AST compatibility groups pass, as do107 reference assert
 normal file CLI checks and independent emitted-module reuse. Broad recurrence is
 separately deferred. Recipes: `docs/knowledge/perl-actionir-ast-switch-control-lowering.md`.
 
-**Known Perl limitation — callable literals in attached cases:** a valid assignment
-such as `case(1) { cb = {|| return(missing()) }; result = 7 }` can remain host text
-and fail handler compilation near `{||`; constructing this literal should be inert.
-The same assignment lowers correctly outside the case. A bounded HEAD74a module
-comparison confirms this is separate from the validation repair. P1 task2.1.4 owns
-its repair next, including scope/dependency and fresh emitted proof. Exact input,
-root cause and replay limits: `docs/knowledge/perl-switch-callable-literal-gap.md`.
+**Perl callable assignments in attached branches — repaired, focused checks passing:**
+typed assignment contracts now own their complete values, keeping literal bodies
+inert instead of allowing a broad return substitution to rewrite them. Rule-frame
+binding discovery follows attached control bodies, so a callback assigned there
+can be invoked with live caller bindings and restored parameters. The same typed
+record works in selected/nested/default branches, `if`/`while`, set/append and
+indexed/nested writes. All79 selected groups pass, including normal file CLI and
+fresh emitted reuse; full verification remains deferred. See the [flow examples](../dsl/values-containers-and-flow-helpers.md#flow-helpers)
+and `docs/knowledge/perl-switch-callable-literal-gap.md` for scope and replay limits.
 
 **Dart regex-brace repair — focused checks passing:** DART2.2.2 now preserves `/}/`
 and `/(})/` through source collection and independent lifecycle validation. Nested

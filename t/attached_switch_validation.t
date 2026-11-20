@@ -128,7 +128,43 @@ subtest 'marker carriers and explicit origins retain precise validation' => sub 
  }
  my $literal = 'switch(1) { case(1) { cb = {|| return(missing()) }; result = 7 } }';
  ok(eval { LinkedSpec::ActionIR::AST::parse_action_expr($literal); 1 },
-  'syntax validation retains deferred unknown-body syntax; emission gap owned by2.1.4');
+  'syntax validation retains deferred unknown-body syntax');
+};
+
+subtest 'attached branch assignments preserve deferred callable values' => sub {
+ my $inert = '{|| return(missing()) }';
+ my @cases = (
+  ['selected', 'switch(1) { case(1) { cb = '.$inert.'; result = 7 } default { result = 9 } }', 7],
+  ['unselected', 'cb = "kept"; switch(0) { case(1) { cb = '.$inert.'; result = 7 } default { result = 9 } }; result = [result, cb]', [9, 'kept']],
+  ['nested', 'switch(1) { case(1) { switch(2) { case(2) { cb = '.$inert.'; result = 17 } } } }', 17],
+  ['default', 'switch(0) { case(1) { result = 7 } default { cb = '.$inert.'; result = 19 } }', 19],
+  ['set', 'switch(1) { case(1) { set(cb, '.$inert.'); result = 23 } }', 23],
+  ['if', 'if(true) { cb = '.$inert.'; result = 29 }', 29],
+  ['while', 'result = 0; while(num_lt(result, 1)) { cb = '.$inert.'; result = 1 }', 1],
+  ['append', 'switch(1) { case(1) { items = []; items += '.$inert.'; result = count(items) } }', 1],
+  ['hash', 'switch(1) { case(1) { slots = {}; slots["cb"] = '.$inert.'; result = slots["cb"] } }', LinkedSpec::ActionIR::AST::parse_action_expr($inert)],
+  ['nested_write', 'switch(1) { case(1) { slots = {}; slots["items"][0] = '.$inert.'; result = slots["items"][0] } }', LinkedSpec::ActionIR::AST::parse_action_expr($inert)],
+  ['invoke', 'value = 2; outer = 1; switch(1) { case(1) { cb = {|value| value = num_add(value, 1); return(num_add(value, outer)) }; outer = 4; result = cb(3) } }; result = [result, value, outer]', [8, 2, 4]],
+ );
+ my $serial = 0;
+ for my $case (@cases) {
+  my ($name, $action, $expected) = @$case;
+  my $source = source_for($action);
+  my %context;
+  my $parser = LinkedSpec::Get(\$source, runtime_ctx_ref => \%context);
+  ok(ref($parser) eq 'CODE', "$name builds") or next;
+  my $input = 'x';
+  is_deeply($parser->(\$input), $expected, "$name executes through normal Get");
+  is($context{last_error}, undef, "$name no runtime compilation/dependency error");
+  my $package = 'AttachedSwitchCallable::Generated'.++$serial;
+  my $emitted = LinkedSpec::emit_generated_source(\$source, source_identity => "$name.spec");
+  ok(eval("package $package; $emitted; 1"), "$name emitted source loads") or do { diag($@); next };
+  no strict 'refs';
+  for (1 .. 2) {
+   $input = 'x';
+   is_deeply(&{"${package}::Execute"}(\$input), $expected, "$name emitted reuse $_");
+  }
+ }
 };
 
 subtest 'complete valid body controls use normal and generated entry points' => sub {
@@ -163,8 +199,8 @@ subtest 'fresh emitted modules and the normal file CLI preserve the boundary' =>
  my $scratch = tempdir('perl-attached-switch-XXXXXX', DIR => $parent, CLEANUP => 1);
  my @modules;
  for my $case (
-  ['First', 'switch(1) { case(1) { result = 7 }; result = 8 }'],
-  ['Second', 'switch(0) { case(1) { result = 7 } default { result = 42 } }'],
+  ['First', 'switch(1) { case(1) { cb = {|| return(missing()) }; result = 7 }; result = 8 }'],
+  ['Second', 'switch(0) { case(1) { result = 7 } default { cb = {|n| return(num_add(n, outer)) }; outer = 40; result = cb(2) } }'],
  ) {
   my ($name, $action) = @$case;
   my $source = source_for($action);
@@ -199,7 +235,7 @@ CHILD
  is($process->{stderr}, '', 'emitted execution has quiet stderr');
  is_deeply(eval {JSON::PP->new->decode($process->{stdout})}, [8, 42, 8, 42], 'distinct modules retain values on reuse');
  for my $case (
-  ['valid', 'switch(1) { case(1) { result = 7 }; result = 8 }', 0],
+  ['valid', 'switch(1) { case(1) { cb = {|| return(missing()) }; result = 7 }; result = 8 }', 0],
   ['invalid', 'print("SHOULD_NOT_RUN"); switch(1) { default {} default {} }', 1],
  ) {
   my ($name, $action, $status) = @$case;

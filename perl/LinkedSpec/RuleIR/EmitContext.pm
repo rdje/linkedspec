@@ -971,6 +971,23 @@ sub _collect_bare_identifier_type_memory {
    }
    return;
   }
+  if ($kind eq 'action_block') {
+   $collect_ast_type_node->($_) for @{$node->{statements} || []};
+   return;
+  }
+  if ($kind =~ /\Acontrol_(?:if|else|while|switch|case|default)\z/o) {
+   # Working bindings inside attached controls share the enclosing rule frame.
+   # Walk typed fields so callable writers and their dynamic caller names are
+   # discovered without scanning source text or executing the deferred body.
+   $collect_ast_type_node->($node->{$_}) for qw(condition source_expr match);
+   if (ref($node->{body}) eq 'HASH') {
+    $collect_ast_type_node->($node->{body});
+   } else {
+    $collect_ast_type_node->($_) for @{$node->{cases} || []};
+    $collect_ast_type_node->($node->{default});
+   }
+   return;
+  }
   if ($kind eq 'action_stmt') {
    $collect_ast_type_node->($node->{expr});
    return;
