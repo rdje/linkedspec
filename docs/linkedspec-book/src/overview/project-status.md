@@ -2835,8 +2835,15 @@ dependent/public/canonical2.4.3.2 and full51.1 stay deferred.
 Perl nested operand repair2.4.4.1 also passes focused checks:21 new groups and79
 with direct recognition/observation dependents, syntax and two independent fresh
 emitted positive controls. Authored-source typed traversal rejects function and
-callback operands while keeping literal bodies inert. Perl owner intervals4.2
-and focused carrier/public closeout4.3 remain pending. Recipes and
+callback operands while keeping literal bodies inert. Initial Perl owner repair
+4.2.1 now passes106 focused groups, syntax and two independent fresh emitted
+positive controls; the final27-group owner consumer also covers private inline
+control paths and malformed intrinsic signatures. Writes/effects while active reject, attached terminals are visible,
+and ordinary/post-terminal work remains valid. Actual later handler sequencing
+4.2.2 and focused carrier/public closeout4.3 remain pending. Adjacent admission
+repairs4.4/4.5 own statement/control inline-literal handler failures and the
+documented direct conditional attempt missing from Perl's assignment-only scanner.
+The capture chapter identifies the current healthy bound forms. Recipes and
 limits: `docs/knowledge/dart-recognition-effect-enforcement.md`; original diagnosis:
 `docs/knowledge/dart-recognition-effect-integration-gap.md`.
 Perl mechanism and limits: `docs/knowledge/perl-recognition-executable-operand-effects.md`.

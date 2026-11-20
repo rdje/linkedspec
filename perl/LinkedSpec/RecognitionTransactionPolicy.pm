@@ -9,6 +9,7 @@ use 5.010;
 use strict;
 use warnings;
 use LinkedSpec::RecognitionEffects ();
+use LinkedSpec::RecognitionOwnerEffects ();
 
 my %NODES_BY_EFFECT = (
  pure_value => [qw(FILTER_MATCH FILTER_NONEMPTY LINE_COUNT MAP_LOWERCASE MAP_UPPERCASE SPLIT_EACH TRIM_EACH UNIQ VALUE_DROP)],
@@ -63,6 +64,8 @@ sub validate_rule_rows {
    ? $info->{meta}{action_rewriter}
    : {};
   my @events = grep { ref($_) eq 'HASH' } @{$rewriter->{canonical_action_ir_events} // []};
+  my @canonical_events = @events;
+  my $typed;
   my %base;
   my %calls;
   for my $event (@events) {
@@ -86,7 +89,7 @@ sub validate_rule_rows {
    if ($rewriter->{canonical_action_ir_fallback_count} // 0)
    || ($rewriter->{unresolved_helper_count} // 0);
   if (ref($options->{sources}) eq 'HASH') {
-   my $typed = LinkedSpec::RecognitionEffects::source_effects(
+   $typed = LinkedSpec::RecognitionEffects::source_effects(
     $options->{sources}{$label}, $options->{functions},
    );
    %base = %{$typed->{base}};
@@ -97,10 +100,14 @@ sub validate_rule_rows {
     $calls{$callee} = 1 if defined($callee) && !ref($callee) && length($callee);
    }
    $base{unknown_or_raw} = 1 if defined($dependency_refs) && ref($dependency_refs) ne 'ARRAY';
+   @events = @{$typed->{events}} if $typed->{initial_transactions_only};
   }
   $rule{$label} = {
    info => $info,
    events => \@events,
+   canonical_events => \@canonical_events,
+   blocks => ref($typed) eq 'HASH' ? $typed->{blocks} : undef,
+   initial_transactions_only => ref($typed) eq 'HASH' ? $typed->{initial_transactions_only} : 0,
    base => \%base,
    calls => \%calls,
    effects => {%base},
@@ -108,8 +115,20 @@ sub validate_rule_rows {
  }
 
  for my $label (sort keys %rule) {
-  my $diag = _validate_transaction_shape($label, $rule{$label}{events}, \%rule);
-  return $diag if ref($diag) eq 'HASH';
+  my $entry = $rule{$label};
+  my $legacy = _validate_transaction_shape($label, $entry->{canonical_events}, \%rule);
+  if ($entry->{initial_transactions_only}) {
+   my $basic = _validate_transaction_shape($label, $entry->{events}, \%rule, {skip_terminal_paths => 1});
+   return ref($legacy) eq 'HASH' ? $legacy : $basic if ref($basic) eq 'HASH';
+   my $shape = LinkedSpec::RecognitionOwnerEffects::validate_initial(
+    $entry->{blocks}, $options->{functions}, $label, undef, require_terminal => 1,
+   );
+   # Preserve an existing invalid-program diagnostic. A valid typed path may
+   # instead expose terminals omitted by the old attached-body event stream.
+   return ref($legacy) eq 'HASH' ? $legacy : $shape if ref($shape) eq 'HASH';
+  } else {
+   return $legacy if ref($legacy) eq 'HASH';
+  }
  }
 
  my $changed = 1;
@@ -138,24 +157,50 @@ sub validate_rule_rows {
    next unless ($event->{kind} // '') eq 'RECOGNIZE_ONCE';
    my $args = ref($event->{args}) eq 'HASH' ? $event->{args} : {};
    my $callee = $args->{callee};
-   my $origin = $owner.':recognize_once';
    next unless defined($callee) && exists $rule{$callee};
-   for my $effect (@REJECTED_EFFECTS) {
-    next unless $rule{$callee}{effects}{$effect};
-    return _diagnostic(
-     $effect eq 'unknown_or_raw' ? 'recognition_unknown_effect' : 'recognition_effect_forbidden',
-     $callee,
-     $origin,
-     effect => $effect,
-    );
-   }
+   my $diagnostic = _effect_diagnostic($rule{$callee}{effects}, $callee, $owner);
+   return $diagnostic if ref($diagnostic) eq 'HASH';
+  }
+ }
+ if (ref($options->{sources}) eq 'HASH') {
+  for my $owner (sort keys %rule) {
+   my $check = sub {
+    my ($summary) = @_;
+    my $diagnostic = _effect_diagnostic($summary->{base}, $owner, $owner);
+    return $diagnostic if ref($diagnostic) eq 'HASH';
+    for my $callee (sort keys %{$summary->{calls}}) {
+     $diagnostic = _effect_diagnostic(
+      exists($rule{$callee}) ? $rule{$callee}{effects} : {unknown_or_raw => 1}, $callee, $owner,
+     );
+     return $diagnostic if ref($diagnostic) eq 'HASH';
+    }
+    return undef;
+   };
+   my $diagnostic = LinkedSpec::RecognitionOwnerEffects::validate_initial(
+    $rule{$owner}{blocks}, $options->{functions}, $owner, $check,
+    require_terminal => $rule{$owner}{initial_transactions_only},
+   );
+   return $diagnostic if ref($diagnostic) eq 'HASH';
   }
  }
  return undef
 }
 
+sub _effect_diagnostic {
+ my ($effects, $rule, $owner) = @_;
+ for my $effect (@REJECTED_EFFECTS) {
+  next unless $effects->{$effect};
+  return _diagnostic($effect eq 'unknown_or_raw' ? 'recognition_unknown_effect' : 'recognition_effect_forbidden',
+   $rule, $owner.':recognize_once', effect => $effect);
+ }
+ return undef;
+}
+
 sub _validate_transaction_shape {
- my ($label, $events, $rules) = @_;
+ my ($label, $events, $rules, $options) = @_;
+ $options = {} unless ref($options) eq 'HASH';
+ return _diagnostic('recognition_unknown_effect', $label, $label.':recognition_transaction', effect => 'unknown_or_raw')
+  if grep { ($_->{kind} // '') eq 'RECOGNITION_INVALID' } @$events;
  my @checkpoint = grep { ($_->{kind} // '') eq 'RECOGNITION_CHECKPOINT' } @$events;
  my @attempt = grep { ($_->{kind} // '') eq 'RECOGNIZE_ONCE' } @$events;
  my @commit = grep { ($_->{kind} // '') eq 'RECOGNITION_COMMIT' } @$events;
@@ -182,7 +227,8 @@ sub _validate_transaction_shape {
   unless defined($checkpoint_index) && defined($attempt_index) && $checkpoint_index < $attempt_index;
  my $terminal_count = @commit + @rollback;
  return _diagnostic('recognition_terminal_required', $label, $origin) unless $terminal_count;
- my $path_counts = _terminal_path_counts($events, $attempt_index + 1, scalar(@$events), [0]);
+ my $path_counts = $options->{skip_terminal_paths} ? [1]
+  : _terminal_path_counts($events, $attempt_index + 1, scalar(@$events), [0]);
  return _diagnostic('recognition_terminal_required', $label, $origin)
   unless ref($path_counts) eq 'ARRAY' && @$path_counts;
  return _diagnostic('recognition_terminal_required', $label, $origin)

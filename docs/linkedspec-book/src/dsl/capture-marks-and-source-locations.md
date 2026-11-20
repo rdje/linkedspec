@@ -216,7 +216,8 @@ A `Child` returning `false` can still match successfully: `matched` is true and
 checkpoint and rollback, must reject before that write. Rollback does not undo
 arbitrary binding or object mutations. Dart2.4.2 now enforces these paths with
 focused checks passing; focused carriers2.4.3.1 also pass, while full closeout remains2.4.3.2. Perl
-callable operands now have focused repair2.4.4.1; Perl owner intervals remain4.2. See the
+callable operands and initial owner intervals now have focused repairs2.4.4.1/4.2.1;
+actual later handler/lifecycle sequencing remains4.2.2. See the
 [current backend status](../overview/project-status.md).
 
 #### Accepted authored form (current on Perl, Rust, Dart, Julia, PUC Lua, and LuaJIT)
@@ -231,6 +232,13 @@ if (recognize_once(tx, call(Child))) {
     recognition_rollback(tx);
 }
 ```
+
+This is the ratified target form. Current Perl lowering requires a separately
+bound attempt result: `matched = recognize_once(tx, call(Child));`, followed by
+`if(matched)`. The direct conditional above currently rejects with
+`recognition_attempt_count` and count0 because its attempt is missing from the
+statement scanner. DART2.4.4.5 owns that contract/implementation discrepancy;
+use the bound-result form on Perl until it is resolved.
 
 `recognition_checkpoint()` creates one opaque, rule-invocation-local linear token. `recognize_once` is a special
 form whose second operand is exactly a statically named `call(Rule)`. The call is not evaluated before the
@@ -270,8 +278,48 @@ Ordinary function calls outside an active recognition path remain valid. Constru
 an inert literal remains valid too: `return(is_defined({|| return(missing_helper()) }))`
 does not invoke its body. A bare-target void transform such as `trim_each(items)`
 adds its aggregate mutation effect; a detached value transform remains pure.
-These Perl paths have focused checks passing. Owner checkpoint-to-terminal
-enforcement remains separately pending4.2; rollback provides no variable journal.
+These Perl paths have focused checks passing. Initial owner intervals now reject
+the same forbidden effects before work, including attached/marker branches,
+consecutive initial chunks and ordinary transitive rule calls. Ordinary writes
+before checkpoint or after a terminal remain valid. For example, this current
+Perl program returns7 for input `x`:
+
+```text
+Top:: I {
+    seen = 0;
+    tx = recognition_checkpoint();
+    matched = recognize_once(tx, call(Child));
+    if(matched) {
+        recognition_rollback(tx);
+        set(seen, 7);
+    } else {
+        recognition_rollback(tx);
+        set(seen, 8);
+    };
+    return(seen)
+}
+Child:AND
+ I { return(7) }
+ /x/
+```
+
+Moving either `set` before its rollback rejects with
+`recognition_effect_forbidden`/`binding_write`. Merely putting the write in an
+unselected branch does not authorize it. Both branches must finish their token
+before ordinary effects. Rollback provides no variable journal.
+
+The focused owner consumer also covers switch common statements, pending operand
+effects, lazy stops and local returns. Two fresh emitted positive modules preserve
+the result. Actual later selected-handler/lifecycle sequences remain4.2.2-owned;
+the focused carrier/public closeout4.3 and broad3.2/51.1 remain open.
+
+Current Perl literal lowering has a separate limitation: a bare
+`is_defined({|| ... })` statement or an inline literal in an attached condition
+can leave a handler compilation error despite `Get` returning CODE. DART2.4.4.4
+owns that admission repair. Construct a bound literal before the checkpoint and
+read that binding in the condition, as in `cb={|| return(7) };` followed later by
+`if(is_defined(cb)) { length(input_text()) }`. The returned predicate example
+above is also covered; the literal body remains inert.
 
 #### Dart statement effects and staged values
 

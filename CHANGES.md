@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-20 — enforce initial Perl recognition owner intervals
+
+DART-STARTUP-READING.2.4.4.2.1 enforces initial Perl owner intervals with typed token states and shallow effect checks before/after operands. Ordinary writes, aggregate mutation, output, registered/transitive calls and unbounded control reject while active; dedicated binds, inert data and post-terminal work remain valid. Attached terminals now use a private typed view. Focused checks pass106 groups across the final27-group owner consumer and79 direct-dependent groups and two independent fresh emitted positive controls; syntax passes. Later handler sequencing4.2.2 is next. Focused carrier4.3, adjacent admission4.4/4.5 and broad3.2/51.1 remain open.
+
 ## 2026-11-20 — classify Perl executable recognition operands
 
 DART-STARTUP-READING.2.4.4.1 classifies actual evaluated Perl action operands through the closed recognition vocabulary. A private compilation-local sidecar captures existing authored rewriter units; typed traversal closes nested static calls and rejects registered/callback invocation while preserving inert bodies and dedicated bindings. Ten callable misses and an inert-body false rejection have focused GREEN. New21/selected79, changed-module syntax and two independent fresh emitted positive controls PASS. Owner intervals4.2 are next; focused carrier4.3 and broad3.2/51.1 stay pending.

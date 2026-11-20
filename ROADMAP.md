@@ -1,4 +1,4 @@
-November20 product frontier: Dart recognition enforcement2.4.2/focused carriers3.1 and Perl nested operands4.1 are implemented with focused checks passing. Private authored-source capture closes Perl function/callback operands and preserves inert bodies; new21/selected79, syntax and independent emitted2 PASS. Next is Perl owner-interval repair2.4.4.2; focused public/carrier4.3 and broad3.2/51.1 remain pending. Nonblocking maintenance stays deferred under22/24.
+November20 product frontier: Dart recognition enforcement/carriers and Perl operands4.1/initial owner4.2.1 are implemented with focused checks passing. Perl106 focused groups, syntax and independent emitted2 PASS. Next is actual later handler sequencing4.2.2; focused carrier4.3, adjacent admission4.4/4.5 and broad3.2/51.1 remain open. Nonblocking maintenance stays deferred under22/24.
 
 November17 current PNT frontier: Published checkpoint3e04f083/outcome14faadc4 retained. Capacity38 is focused-verified through the existing MDBOOK narrative epoch; original nonadjacent source work resumes. Legacy dependency guard39 is scheduled before affected epochs; discovery/registration/native admission stays open.
 
