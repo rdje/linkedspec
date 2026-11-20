@@ -27,7 +27,8 @@
 {"bytes":20499,"lines":313,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-reading-next-engineering-history-capacity.md","sha256":"802349c8350496c962556fe83e282308c76335a40708a83f0a8130949c4576ee","type":"member"}
 {"bytes":14648,"lines":237,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-reading-second-history-capacity-blocker.md","sha256":"764e4c01f60556957ead97d2f32655bd2f133ec0a7099a707d0faf653925f327","type":"member"}
 {"bytes":2603,"lines":16,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-receiver-string-bridge-guards.md","sha256":"6f08847af48c871ed82f525d210922c472d61ab4e726cda82b119945716e9291","type":"member"}
-{"bytes":8526,"lines":79,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-recognition-effect-integration-gap.md","sha256":"6c550d60366c2e9abcd71396f62daa7e27fb345a03bdc318b95ea94bb8242196","type":"member"}
+{"bytes":8681,"lines":132,"owner":"DART-STARTUP-READING.2.4.1","path":"docs/knowledge/dart-recognition-effect-executable-contract.md","sha256":"eefc9d30a38dfcf0b23af6212868c9e1ee9e79c0e2238374edbce26d7e747a2f","type":"member"}
+{"bytes":8991,"lines":86,"owner":"DART-STARTUP-READING.2.4.1","path":"docs/knowledge/dart-recognition-effect-integration-gap.md","sha256":"07c20e6ccea6c649ccb94f718d80c7a2e4678f8334fd18348a04e86b5379a03d","type":"member"}
 {"bytes":8247,"lines":112,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-recognition-transaction-dormant-red.md","sha256":"217dff2ad4ac4301d77cc9e6c783ea0dccc6ee24f6099a65f806a8f2af540c0a","type":"member"}
 {"bytes":3263,"lines":50,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-recursive-dispatch-rule-local-scope.md","sha256":"80be721fa2902cdcc4252869e6994f1225cf5719ea6c7cc254254459819ee73d","type":"member"}
 {"bytes":7624,"lines":82,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-recursive-observation-admission.md","sha256":"0cff0553e4a2a234f90c8496df4c2e90d40426faaf644b7313871d78d0160c50","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":3146,"lines":40,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/explicit-set-result-source-gap.md","sha256":"d4978c2ab9a1203bb82c399e0404be11c717a5a9f0ca706fd8ca996b454f3e01","type":"member"}
 {"bytes":1819,"lines":26,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/external-repositories-read-only.md","sha256":"60dccb5bb04ba33b673d9e1c829d65c333279c009969310980e023a3f396068f","type":"member"}
 {"bytes":2146,"lines":36,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/final-codeblock-parameter-declaration.md","sha256":"db416a3e258971cef270307b721a5e948cc2af5c61e8919c86c7ca159524d31e","type":"member"}
-{"bytes":3740,"lines":45,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/finite-engineering-notes-aggregate.md","sha256":"e059e82b466644515366a8bb8a10384e19254cafc02d6cae8feda3a58fc2157f","type":"member"}

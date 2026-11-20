@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":7821,"lines":89,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-generated-source-v2-rule-local-cursor.md","sha256":"c1182d0f30fa27d15975c194d344b671af0617e0325b0d1fd47511956712e76f","type":"member"}
 {"bytes":6138,"lines":89,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-generic-final-codeblock-gap.md","sha256":"045c997487abd334913d0fe4d951753363202de93b35fb1251e143e1e4b900aa","type":"member"}
 {"bytes":2981,"lines":43,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-global-cli-61-audit.md","sha256":"f7be5e9d4877a49f534b2c6e035697bd8989ff89236351f859730101a5e98583","type":"member"}
 {"bytes":5097,"lines":72,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-global-cursor-option-removal.md","sha256":"e3979981ce2c9b74eda2730c205a726ab46f716543c2b3b01023bf592e54ab5f","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":4445,"lines":75,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-staged-result-isolation-test-gap.md","sha256":"8a8bc7a2daaba4cb74788aa9e16cf369ba3a49812ff8bcc462190be100c8527f","type":"member"}
 {"bytes":2553,"lines":36,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-starter-corpus-batch.md","sha256":"aa1eae579f47ecab03292cb15ce5f71fcb70ec6f328c0a03399425efa3b3be34","type":"member"}
 {"bytes":8884,"lines":141,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-startup-reading-coverage.md","sha256":"980f74c9b93a890f129298a1d4098433d45ff7983ad85a98d33c2d58b5fc562b","type":"member"}
-{"bytes":2732,"lines":34,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-statement-regex-mutation.md","sha256":"94ddcd6a2b5015b06616b628384a7cdc18c44561a40cb15584bbca3a33c7f9e5","type":"member"}

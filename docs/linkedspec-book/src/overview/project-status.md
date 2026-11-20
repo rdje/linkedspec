@@ -2825,9 +2825,14 @@ can write a binding, and `recognition_rollback` leaves that write visible. The e
 effect classifier rejects that effect when called directly, but executable rule paths do not
 call it. Separate observation checks also miss action/blind transitions. Eight native/authority
 controls, including lifecycle evidence and pure controls, are preserved in
-`docs/knowledge/dart-recognition-effect-integration-gap.md`. Gated `DART-STARTUP-READING.2.4.1-.2.4.3`
-own complete graph validation, implementation and carrier/public closeout. Passing prior finite
-fixtures do not establish this missing enforcement; other carriers/backends are not inferred.
+`docs/knowledge/dart-recognition-effect-integration-gap.md`. Intake2.4.1 now freezes typed
+executable operands, structural recursion, lifecycle/edge/fluent payloads and compiled-state
+admission. Its fixture checks pass; the strict product oracle remains RED. Implementation2.4.2
+and carrier/public closeout2.4.3 are pending. The repair also preserves inert codeblock data,
+which the current observation scan can falsely reject. Public Perl compile comparisons expose
+separate callable/owner-effect omissions scheduled2.4.4. The authored expectations and recipes
+are in `docs/knowledge/dart-recognition-effect-executable-contract.md`. Passing prior finite
+fixtures establish only their covered behavior.
 
 **Known Dart limitation — canonical Unicode key order:** the MCP serializer puts U+10000 before
 U+E000, whereas the neutral canonical-JSON implementation puts U+E000 first. ASCII and BMP-only

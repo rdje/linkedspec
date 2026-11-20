@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-20 — freeze executable recognition-effect repair expectations
+
+DART-STARTUP-READING.2.4.1 adds an authored typed traversal declaration and strict source/compiled-state oracle. Fixture7, changed-file analysis and the unchanged neutral checker pass; the product oracle remains RED (15/60 conform), explicitly awaiting implementation2.4.2. It covers structural recursion, lifecycle/edge/fluent payloads, evaluated operands, inert bodies, intrinsic result bindings and owner active intervals. The original eight controls are rerun; public Perl11 compile comparisons expose separate callable/owner-effect gaps scheduled2.4.4. No production or admission change; carrier closeout2.4.3/full51.1 remain deferred.
+
 ## 2026-11-20 — resolve Dart numeric trace levels before file reset
 
 DART-STARTUP-READING.2.3 repairs uncaught numeric-overflow configuration errors after trace-file truncation. Argument parsing resolves arbitrary signed decimal levels to existing canonical thresholds once; trace construction consumes that value. Invalid values/help preserve the selected file, and valid silent reset/routing remains intact. Six new RED cases become36 focused tests passing; four selected shared CLI cases pass in each default/POSIX environment. Changed-file analysis and four exact Perl endpoint/overflow controls pass. Full CI remains deferred.

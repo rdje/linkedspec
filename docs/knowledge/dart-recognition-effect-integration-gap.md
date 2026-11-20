@@ -67,6 +67,13 @@ Related: [[dart-recognition-transaction-dormant-red]],
 [[dart-recursive-observation-admission]], [[dart-compiled-spec-state]],
 [[recognition-transaction-neutral-contract]].
 
+November20 intake2.4.1 reruns the original eight controls unchanged. The current
+typed executable graph, inert-body false rejection, caller-supplied state and
+reference reconciliation are owned by [[dart-recognition-effect-executable-contract]].
+Use its symbol-based commands for current locations; line numbers above describe
+the original September source. Implementation2.4.2 and carrier2.4.3 remain pending;
+new Perl peer effects are separately scheduled2.4.4.
+
 The script uses the native parser/compiler/result lifecycle evidence plus the
 private authority's own classifier. All generated files stay under managed scratch.
 

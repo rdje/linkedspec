@@ -194,6 +194,30 @@ only possible v1 effects. User or aggregate mutation, compatibility cursor-stack
 diagnostics, exit, unknown/raw code, callable/user functions, parser registry work, external calls, and host effects
 fail closed. Runtime checks remain a backstop for dynamic paths.
 
+The effect check follows executable operands and structural rule transitions,
+including recursive dependencies and unselected branches. Constructing an inert
+codeblock literal does not execute its body; invoking a callable inside an active
+transaction is forbidden even when that body appears pure. Eager block values
+remain executable. Ordinary binding/object mutations are forbidden both in the
+recognized child and in the owner between checkpoint and terminal.
+
+The intrinsic's result bindings are part of the accepted form:
+
+```text
+seen = 0;                         # ordinary work before the checkpoint
+tx = recognition_checkpoint();
+matched = recognize_once(tx, call(Child));
+recognition_rollback(tx);
+return(array(matched, seen));      # ordinary work after the terminal
+```
+
+A `Child` returning `false` can still match successfully: `matched` is true and
+`seen` remains zero. Adding `set(seen, 1)` inside `Child`, or between the owner's
+checkpoint and rollback, must reject before that write. Rollback does not undo
+arbitrary binding or object mutations. Dart enforcement and its inert-body false
+rejection remain pending implementation2.4.2; Perl callable/owner-effect gaps have
+separate repair2.4.4. See the [current backend limitations](../overview/project-status.md).
+
 #### Accepted authored form (current on Perl, Rust, Dart, Julia, PUC Lua, and LuaJIT)
 
 Behavior-free `FUTURE-PARITY-BACKLOG.14.3.1.0` ratifies this exact shape:

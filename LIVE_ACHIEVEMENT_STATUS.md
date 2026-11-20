@@ -6,14 +6,15 @@ Full PNT, product first under director rule24. Rust/Perl compact literal boundar
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.3 — resolve numeric trace thresholds once before file mutation. Six RED become36 focused tests passing, including default/POSIX fresh CLI and phase controls; changed-file analysis passes. Four exact Perl endpoint/overflow controls and four selected shared trace cases in each option environment pass. Invalid/help preserve files and valid silent reset/routing remain intact. Full CI remains deferred.
+DART-STARTUP-READING.2.4.1 — authored recognition-effect executable graph and negative/pure controls. Fixture7/analysis/neutral PASS; strict product oracle remains RED45 gaps. Original8 rerun and public Perl11 compile comparisons reconcile existing behavior. Implementation2.4.2 is pending; no effect admission or production repair is claimed. Separate Perl callable/owner repair2.4.4 is scheduled after Dart carrier2.4.3.
 
 ## Next Action
 
-Activate DART-STARTUP-READING.2.4.1 from clean Git. Read docs/knowledge/dart-recognition-effect-integration-gap.md and normative recognition-effect authorities. Freeze complete executable-graph expectations and negative controls needed for2.4.2 implementation. Keep broad verification and nonblocking maintenance deferred.
+Activate DART-STARTUP-READING.2.4.2 from clean Git. Read docs/knowledge/dart-recognition-effect-executable-contract.md and its authored fixture/oracle; implement complete typed graph/effect validation, active owner intervals and executable-state admission while preserving inert bodies and intrinsic result bindings. Keep broad verification and nonblocking maintenance deferred.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.4.1 —Executable effect expectations; fixture7/analysis/neutral PASS, strict RED; implementation2.4.2 next.
 - DART-STARTUP-READING.2.3 —Numeric trace resolution before reset;36/analysis/Perl4/shared4 twice PASS; full CI deferred.
 - DART-STARTUP-READING.2.1.4 —Typed branch callable writers/frame discovery; focused79, exact records/scope/CLI/fresh emitted reuse PASS.
 - DART-STARTUP-READING.2.1.3 —Perl strict switch validation before effects; regression10/AST24/reference107/CLI/fresh emitted PASS; literal gap1.4 next.
@@ -29,7 +30,6 @@ Activate DART-STARTUP-READING.2.4.1 from clean Git. Read docs/knowledge/dart-rec
 - SESSION-STARTUP-READING.52.5 —Perl compact literals and attached conditions fixed; normal/emitted34, AST24 and contract759 pass.
 - SESSION-STARTUP-READING.52.2 —Rust compact literal/division boundaries fixed; native25/emitted1 and direct compatibility pass; separate Perl product repair52.5 next.
 - SESSION-STARTUP-READING.51 —cat minimum arity/effects and Perl helper fallback fixed; native/reconstructed/generated/CLI/emitted and integrated reference checks pass.
-- SESSION-STARTUP-READING.52.1 —Rust horizontal fluent arguments and genuine unfinished-call parse errors; normal CLI/native/reconstructed/generated-plan, source-fidelity and formatting checks pass.
 
 ## History
 
