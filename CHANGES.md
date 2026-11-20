@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-20 — repair Rust compact fluent argument spacing
+
+SESSION-STARTUP-READING.52.1: Spaces/tabs before argument lists now retain arguments across lifecycle, action, blind, bare and continued calls. An existing unterminated-call false success is corrected by propagating typed parse errors through private parser helpers. Native CLI, core/runtime/reconstructed/generated-plan regressions and direct source-fidelity checks pass. Keep separate quoted/regex extraction work and nonblocking maintenance deferred. Director rule24 is durable in AGENTS and current priority pointers. Focused proof; no full admission or new artifact archive.
+
 ## 2026-11-19 — inventory remaining tracked candidates without removal
 
 TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.0: Frozen253adfb metadata covers85136 blob paths/13.36GB logical content, with private index/object agreement and three corruption refusals. Widened literal discovery7078 matching files agrees with native Git grep; omitted match refuses. No generatedness, semantic dependency, physical-space or removal claim. Four large outgoing producer families have P1 owners3.6.1–.4; published coordination remains45.3.4. Reports stay ignored. Recipe/limits: `docs/checkpoints/generated-candidate-inventory-2026-11-19/REVIEW.md`. Focused proof; normal hooks govern landing.

@@ -22,7 +22,7 @@ Bounded selected/copy/count/length/aggregate/joined/default/index/has_key/emptin
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.1` | `pending` | Classify seed manifest/mixed source metadata from complete dated intake; other families/source migration3.6.2–.5 and published plan45.3.4 remain owned. |
+| 1 | `SESSION-STARTUP-READING.51` | `pending` | Next product repair: reconcile/fix Rust cat minimum arity through normal entrypoints. Rule24 keeps nonblocking artifact/history and other maintenance deferred. |
 | 2 | `TYPE-REFERENCE-BOOK.1.2.23.1.42` | `completed` | Own84/66 contract passes/18 terminal-supported concat composition failures;84 module-dump pairs/first readonly14/current126; frozen bounded80, no production change. |
 | 3 | `TYPE-REFERENCE-BOOK.1.2.23.4.28` | `completed` | Selected route-specific raw fields/normal128 per host/legacyRED1/rawGREEN0; historical scope qualified, full admission separate. |
 | 4 | `TYPE-REFERENCE-BOOK.1.2.23.4.18` | `active` | Bounded18.1 canonical/lookup18.3 are committed; broader routing/pressure18.2 follows feature coverage. |

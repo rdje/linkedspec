@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-PNT: remaining generated-candidate/source inventory. Dated intake is focused-checked; parent3.6/45.3 remains active for actual producer/input classification and semantic preimage migration. Published plan45.3.4 and P2 hygiene24.3/.4 remain before features.
+Full PNT, product first under director rule24. Rust compact fluent spacing/error handling is focused-checked; continue implementing product behavior through normal entrypoints. Governance, artifact classification/history repair and other deferred maintenance stay deferred unless concrete product blockers or explicitly reprioritized.
 
 ## Latest Completed Slice
 
-TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.0 —85136 paths/13.36GB logical Git content, native private/index/object agreement and three corruption refusals. Bounded source scan30163/7078 matching files agrees with native grep; omitted match refuses. Reports ignored, no removals or product change; normal hooks govern landing.
+SESSION-STARTUP-READING.52.1 — Rust preserves space/tab argument lists on lifecycle, action, blind, bare and continued calls. Genuine unfinished lists now propagate typed Parse errors instead of empty-call/null success. Core/runtime/CLI/native/reconstructed/generated-plan, source lines, direct source-fidelity and formatting pass; normal hooks govern landing.
 
 ## Next Action
 
-Activate TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.1: classify seed manifest and mixed source metadata before bounded migration. Large output candidates3.6.2–.4 and semantic source inventory3.6.5 are P1; preserve all unique inputs. Published coordination45.3.4 remains owned, without rewrite authority.
+Activate SESSION-STARTUP-READING.51 from clean Git: reconcile and repair Rust cat minimum arity against current documented/reference behavior. Keep focused verification per product slice; full admission/canonical publication remains separate. Artifact45.3/3.6/45.3.4, hygiene24.3/.4 and nonblocking TOOLBOX52.3 remain owned/deferred.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.52.1 —Rust horizontal fluent arguments and genuine unfinished-call parse errors; normal CLI/native/reconstructed/generated-plan, source-fidelity and formatting checks pass.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.0 —complete dated Git intake/three refusals, bounded literal7078/native grep and omitted-match control; no removal; classification3.6.1–.5 owned.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.5 —265 verified generated entries untracked/local/source exact; five copy/capsule/manifest, ten force sequences, current generation and six readers PASS.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.3 —53 verified outputs untracked/local/source bytes exact; historical empty/duplicate false PASS fixed, native14/force/current generation/healthy-reader compatibility PASS.
@@ -29,7 +30,6 @@ Activate TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.1: classify seed manifest and mixed
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.2.1 — Rust fresh six/42.76GB old target removed; current3708 payloads/logical metadata verified; allocation-only transition qualified.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.2.0 —52 verified packs/55.47GB logical removed; eight excluded unchanged; regeneration and refusal controls pass.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.0 — portable/global rule and index guard; verified-only tracking/unpublished repair; all local files retained.
-- TYPE-REFERENCE-BOOK.1.2.23.4.44.0 —180 IDs/92 fields/37716 bytes; nine controls/93 queries/143 Scope inputs retained; no reading/tool/cap change.
 ## History
 
 Exact prior chronology is immutable, repository-local, byte-reconstructable from clean Git source

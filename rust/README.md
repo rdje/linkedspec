@@ -14,6 +14,10 @@ preserves the authored block source and line, and appends duplicate explicit/sho
 Legacy serialized `PlainBlock` data remains readable and inert. Run the complete five-backend/six-runtime contract
 with `bash tools/check_standalone_lifecycle_block_five_backend.sh` from the repository root.
 
+Compact fluent calls accept horizontal spaces and tabs before their argument lists:
+`I.set (message, "ok").return (message)` behaves like the unspaced form. The same scanner preserves
+arguments on action, blind, bare and continued calls. Unterminated argument lists report a parse error.
+
 ## What This Is
 
 The `rust/` directory contains a Cargo workspace with two crates:

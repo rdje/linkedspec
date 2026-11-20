@@ -274,11 +274,19 @@ token : /[A-Za-z_]\w*/
   .return(hash("kind", "token", "text", text))
 ```
 
-Whitespace may appear between a fluent method name and its argument list. For example, `I.return ([])` and
-`I.return([])` both mean `return([])`. This is useful when aligning compact lifecycle calls in tabular grammar
-sources; the dot before the method remains required.
+Spaces and tabs may appear between a fluent method name and its argument list. For example, `I.return ([])`
+and `I.return([])` both mean `return([])`. Rust also preserves this spelling on action, blind and bare edges and
+continued chains. It is useful when aligning compact calls in tabular grammar sources; the dot before the
+method remains required. Rust reports an unterminated compact argument list as a parse error, rather than
+silently treating the unfinished call as parameterless.
 
-That form is equivalent to `I { text = lowercase(entry_text()); return(...) }`: each method in the
+```text
+Top::
+ I.set (message, "ok").return (message)
+ /x/
+```
+
+The `Top` example is equivalent to `I { message = "ok"; return(message) }`: each method in the
 chain executes as a lifecycle statement for the receiver marker.
 
 ## Empty action edges

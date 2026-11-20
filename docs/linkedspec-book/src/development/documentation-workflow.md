@@ -1694,6 +1694,10 @@ bash tools/run_python_project_data.sh docs/checkpoints/generated-loader-monitors
 Full scope, source revisions and historical availability limits:
 docs/checkpoints/generated-loader-monitors265-2026-11-19/REVIEW.md.
 
+Product behavior takes priority. Keep deferred governance, artifact classification
+and history repair deferred unless they block the current product work or the user
+explicitly reprioritizes them; address only the blocking portion.
+
 Inventory precedes classification: Git metadata and literal reference matches
 identify candidates, while producer and consumer review establishes disposition.
 Keep the generated enumeration ignored; preserve unique authored inputs. The

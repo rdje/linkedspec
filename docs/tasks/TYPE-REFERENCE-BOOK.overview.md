@@ -3864,7 +3864,7 @@ Runtime defects discovered by the audit receive their own scheduled repair owner
   Goal: Verify and remove remaining tracked generated artifacts, preserving authored inputs and source data.
   Acceptance: Full Scope contract; preserve authored/unique inputs and never untrack unclassified files.
   Source-reference boundary: Rebind all claim/CI/epoch/MEM preimages, incl809ce9e; retain every source.
-  Schedule: P1 before features/proof payloads; Scope orders verified families. No broad untracking.
+  Schedule: Deferred under director rule24 (2026-11-20) unless a concrete current-product blocker or explicit reprioritization. This overrides older P1/before-features schedules in open descendants and their plans. No broad untracking; preserve all authored/unique inputs.
   Scope: docs/checkpoints/generated-monitor-telemetry45-2026-11-19/PLAN.md
 
 - ID: `TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0`

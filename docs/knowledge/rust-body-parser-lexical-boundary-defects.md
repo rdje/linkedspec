@@ -3,17 +3,53 @@ id: rust-body-parser-lexical-boundary-defects
 title: Rust compact fluent parsing and header suffixes lose lexical boundaries; Perl and Rust truncate regex braces
 answers:
   - why does Rust reject I.return with a space before parentheses
+  - how are Rust unfinished fluent call parse errors propagated
+  - what source provenance do compact Rust lifecycle calls retain
   - why does a quoted closing parenthesis fail in a Rust lifecycle fluent call
   - why does Rust accept an invalid suffix only on a rule header line
   - why does a regex closing brace truncate Perl lifecycle code
   - why does Rust reject a regex closing brace inside a lifecycle block
   - which tasks own compact fluent header suffix and outer regex brace repairs
-date: 2026-09-07
-status: confirmed bounded defects; repairs pending SESSION-STARTUP-READING.52-.54
+date: 2026-11-20
+status: horizontal spacing/error propagation52.1 focused-checked; separate delimiter52.2/header53/regex54 work remains
 tags: [rust, perl, parser, lifecycle, fluent, regex, diagnostics, SESSION-STARTUP-READING]
 evidence: "SESSION-STARTUP-READING.3.3.9 reads parser.rs 79–1574 and runs ten paired native body controls, three paired native matches controls, four Perl lowering controls and three direct bootstrap controls. Public values and exact truncated bootstrap payloads distinguish the mechanisms. No implementation or complete-backend signoff is claimed."
-reverify: "Run the four repository-managed diagnostic commands below. Their pre-repair results are observations, not green repair acceptance criteria."
+reverify:
+  - "bash tools/run_cargo_local.sh test --manifest-path rust/Cargo.toml --locked --offline -j 1 -p linkedspec-core -p linkedspec-runtime --test fluent_argument_whitespace -- --test-threads=1"
+  - "bash tools/run_cargo_local.sh test --manifest-path rust/Cargo.toml --locked --offline -j 1 -p linkedspec-core --test action_source_fidelity -- --test-threads=1"
 ---
+
+## Current horizontal-spacing repair
+
+SESSION-STARTUP-READING.52.1 reuses the existing horizontal-space scanner before
+an opening argument parenthesis. The parameterless suffix remains untouched.
+Normal CLI, native, reconstructed CompiledSpec and generated-plan v2 entrypoints
+now retain spaced/tabbed lifecycle, action, blind, bare and continuation calls.
+The first primary-CLI regression is observed RED before the change; the Perl
+Get, compact and braced controls already return the expected value.
+
+Focused checks also expose a baseline error-propagation gap: unterminated calls
+silently compile to null. The lifecycle collector used None for incomplete EOF,
+and the shared scanner substituted an empty call. Private parser helpers now
+propagate the existing typed Parse error through inline/body/continuation paths.
+The existing quote/regex-aware completeness check distinguishes an unfinished
+list from the separate balanced-literal extractor limitation. This does not
+close52.2 or generic Raw/suffix53 behavior. Existing compact marker/line provenance,
+named argument text and the directly affected source-fidelity controls remain.
+Compact lifecycle BodyElement.source retains the existing marker, with its line;
+normalized argument-bearing statements are in CodeBlock.code. This does not
+claim full authored compact-call bytes in that existing provenance carrier.
+
+Regressions live in both crates' tests/fluent_argument_whitespace.rs; run:
+
+```bash
+bash tools/run_cargo_local.sh test --manifest-path rust/Cargo.toml --locked --offline -j 1 -p linkedspec-core -p linkedspec-runtime --test fluent_argument_whitespace -- --test-threads=1
+bash tools/run_cargo_local.sh test --manifest-path rust/Cargo.toml --locked --offline -j 1 -p linkedspec-core --test action_source_fidelity -- --test-threads=1
+```
+
+All pass with focused proof. No full backend/portable admission is inferred, and
+no generated source snapshots or proof archives are committed. The observations
+below are the dated September baseline, not current spacing behavior.
 
 ## Compact calls and header suffixes
 

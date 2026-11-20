@@ -36,13 +36,13 @@ pub fn parse_spec(source: &str) -> Result<SpecFile> {
             // header rest can consume its continuation lines as one element.
             if !rest.is_empty() {
                 let mut inline_i = header.line.saturating_sub(1);
-                if let Some(parsed_inline) = parse_inline_body(&rest, &lines, &mut inline_i) {
+                if let Some(parsed_inline) = parse_inline_body(&rest, &lines, &mut inline_i)? {
                     inline_elements = parsed_inline;
                     body_start_i = body_start_i.max(inline_i);
                 }
             }
 
-            let (mut body, next_i) = collect_body(&lines, body_start_i);
+            let (mut body, next_i) = collect_body(&lines, body_start_i)?;
             if !inline_elements.is_empty() {
                 inline_elements.extend(body);
                 body = inline_elements;
@@ -268,7 +268,11 @@ fn parse_bounded(raw: &str) -> Option<(&str, usize, Option<usize>)> {
 ///
 /// Header-rest elements use the same parser as ordinary body lines so compact
 /// and multiline authoring stay structurally equivalent.
-fn parse_inline_body(rest: &str, lines: &[&str], i: &mut usize) -> Option<Vec<BodyElement>> {
+fn parse_inline_body(
+    rest: &str,
+    lines: &[&str],
+    i: &mut usize,
+) -> Result<Option<Vec<BodyElement>>> {
     let mut elements = Vec::new();
     let mut remaining = rest.trim_start().to_string();
     let mut remaining_origin_i = *i;
@@ -287,7 +291,8 @@ fn parse_inline_body(rest: &str, lines: &[&str], i: &mut usize) -> Option<Vec<Bo
             &mut element_i,
             remaining_origin_i + 1,
             elements.is_empty(),
-        ) else {
+        )?
+        else {
             break;
         };
         // The remainder can start on a consumed block's closing line, while
@@ -301,14 +306,14 @@ fn parse_inline_body(rest: &str, lines: &[&str], i: &mut usize) -> Option<Vec<Bo
         }
     }
 
-    if elements.is_empty() {
+    Ok(if elements.is_empty() {
         None
     } else {
         Some(elements)
-    }
+    })
 }
 
-fn collect_body(lines: &[&str], start: usize) -> (Vec<BodyElement>, usize) {
+fn collect_body(lines: &[&str], start: usize) -> Result<(Vec<BodyElement>, usize)> {
     let mut body = Vec::new();
     let mut i = start;
     let len = lines.len();
@@ -332,8 +337,8 @@ fn collect_body(lines: &[&str], start: usize) -> (Vec<BodyElement>, usize) {
 
         // Try to parse body elements from this line. A single line may
         // contain multiple elements (e.g., `/x/ I { code }`).
-        let mut elements = parse_body_elements(lines, &mut i);
-        collect_action_edge_fluent_continuation_lines(lines, &mut i, &mut elements);
+        let mut elements = parse_body_elements(lines, &mut i)?;
+        collect_action_edge_fluent_continuation_lines(lines, &mut i, &mut elements)?;
         if elements.is_empty() {
             // Unrecognized — capture as raw (validator will catch issues)
             body.push(BodyElement::new(
@@ -348,20 +353,20 @@ fn collect_body(lines: &[&str], start: usize) -> (Vec<BodyElement>, usize) {
             body.append(&mut elements);
         }
     }
-    (body, i)
+    Ok((body, i))
 }
 
 fn collect_action_edge_fluent_continuation_lines(
     lines: &[&str],
     i: &mut usize,
     elements: &mut [BodyElement],
-) {
+) -> Result<()> {
     let Some(BodyElement {
         kind: BodyElementKind::ActionEdge { fluent_chain, .. },
         ..
     }) = elements.last_mut()
     else {
-        return;
+        return Ok(());
     };
 
     while *i < lines.len() {
@@ -370,7 +375,7 @@ fn collect_action_edge_fluent_continuation_lines(
             break;
         }
 
-        let (calls, remainder) = parse_fluent_chain_with_remainder(trimmed);
+        let (calls, remainder) = parse_fluent_chain_with_remainder(trimmed, *i + 1)?;
         let remainder = remainder.trim();
         if calls.is_empty() || (!remainder.is_empty() && !remainder.starts_with('#')) {
             break;
@@ -379,11 +384,12 @@ fn collect_action_edge_fluent_continuation_lines(
         fluent_chain.extend(calls);
         *i += 1;
     }
+    Ok(())
 }
 
 /// Parse body elements starting at line `i`. A single line may contain multiple
 /// elements (e.g., `/x/ I { code }`). Advances `i` past consumed lines.
-fn parse_body_elements(lines: &[&str], i: &mut usize) -> Vec<BodyElement> {
+fn parse_body_elements(lines: &[&str], i: &mut usize) -> Result<Vec<BodyElement>> {
     let mut elements = Vec::new();
     let line = lines[*i];
 
@@ -406,7 +412,7 @@ fn parse_body_elements(lines: &[&str], i: &mut usize) -> Vec<BodyElement> {
             &mut element_i,
             remaining_origin_i + 1,
             elements.is_empty(),
-        ) {
+        )? {
             *i = (*i).max(element_i);
             remaining_origin_i = block_remainder_origin(remaining_origin_i, element_i, &rest);
             elements.push(element);
@@ -444,7 +450,7 @@ fn parse_body_elements(lines: &[&str], i: &mut usize) -> Vec<BodyElement> {
         // No elements parsed at all — don't advance (caller handles raw fallback)
     }
 
-    elements
+    Ok(elements)
 }
 
 /// Try to parse a single body element from the start of `trimmed`.
@@ -455,7 +461,7 @@ fn parse_single_element(
     i: &mut usize,
     line_num: usize,
     allow_bare_edge: bool,
-) -> Option<(BodyElement, String, bool)> {
+) -> Result<Option<(BodyElement, String, bool)>> {
     // Regex patterns for classification (order matters!)
     let re_regex = Regex::compile(r"^/([^/\\]*(?:\\.[^/\\]*)*)/").unwrap();
     let re_lifecycle = Regex::compile(r"^(I|LS|LE|LX|E|EX|IT)\b").unwrap();
@@ -479,7 +485,7 @@ fn parse_single_element(
             &trimmed[..match_end],
             line_num,
         );
-        return Some((elem, remainder, false));
+        return Ok(Some((elem, remainder, false)));
     }
 
     // 2. Anonymous regex literal: `/pattern/`
@@ -495,7 +501,7 @@ fn parse_single_element(
             full_match.as_str(),
             line_num,
         );
-        return Some((elem, remainder, false));
+        return Ok(Some((elem, remainder, false)));
     }
 
     // 3. Action edge: `-> Target` or `-> Target1 | Target2` optionally with block
@@ -515,11 +521,13 @@ fn parse_single_element(
                 line_num,
             );
             let advanced = *i > saved_i;
-            return Some((elem, remainder, advanced));
+            return Ok(Some((elem, remainder, advanced)));
         } else if rest.starts_with('{') {
             // Block may span multiple lines — consume_block_from_rest advances `i`.
             let saved_i = *i;
-            let block = consume_block_from_rest(lines, i, &rest)?;
+            let Some(block) = consume_block_from_rest(lines, i, &rest) else {
+                return Ok(None);
+            };
             let elem = BodyElement::new(
                 BodyElementKind::ActionEdge {
                     targets,
@@ -530,9 +538,9 @@ fn parse_single_element(
                 line_num,
             );
             let advanced = *i > saved_i;
-            return Some((elem, block.remainder, advanced));
+            return Ok(Some((elem, block.remainder, advanced)));
         } else {
-            let (fluent_chain, remainder) = parse_fluent_chain_with_remainder(&rest);
+            let (fluent_chain, remainder) = parse_fluent_chain_with_remainder(&rest, line_num)?;
             let elem = BodyElement::new(
                 BodyElementKind::ActionEdge {
                     targets,
@@ -542,7 +550,7 @@ fn parse_single_element(
                 full_match,
                 line_num,
             );
-            return Some((elem, remainder, false));
+            return Ok(Some((elem, remainder, false)));
         }
     }
 
@@ -553,10 +561,12 @@ fn parse_single_element(
 
         let (code, fluent_chain, advanced, remainder) = if rest.starts_with('{') {
             let saved_i = *i;
-            let block = consume_block_from_rest(lines, i, &rest)?;
+            let Some(block) = consume_block_from_rest(lines, i, &rest) else {
+                return Ok(None);
+            };
             (Some(block.code), Vec::new(), *i > saved_i, block.remainder)
         } else {
-            let (chain, rem) = parse_fluent_chain_with_remainder(&rest);
+            let (chain, rem) = parse_fluent_chain_with_remainder(&rest, line_num)?;
             (None, chain, false, rem)
         };
 
@@ -570,7 +580,7 @@ fn parse_single_element(
             full_match,
             line_num,
         );
-        return Some((elem, remainder, advanced));
+        return Ok(Some((elem, remainder, advanced)));
     }
 
     // 5. Lifecycle code block: `I { ... }`, `I.return(...)`, or bare marker
@@ -590,12 +600,16 @@ fn parse_single_element(
                 line_num,
             );
             let advanced = *i > saved_i;
-            return Some((elem, remainder, advanced));
+            return Ok(Some((elem, remainder, advanced)));
         } else if rest.starts_with('{') {
             let saved_i = *i;
-            let block = consume_block_from_rest(lines, i, &rest)?;
+            let Some(block) = consume_block_from_rest(lines, i, &rest) else {
+                return Ok(None);
+            };
             let suffix = &trimmed[full_match.end()..];
-            let brace_offset = suffix.find('{')?;
+            let Some(brace_offset) = suffix.find('{') else {
+                return Ok(None);
+            };
             let source = format!(
                 "{}{}{}",
                 full_match.as_str(),
@@ -611,9 +625,9 @@ fn parse_single_element(
                 line_num,
             );
             let advanced = *i > saved_i;
-            return Some((elem, block.remainder, advanced));
+            return Ok(Some((elem, block.remainder, advanced)));
         } else if let Some((code, remainder, advanced)) =
-            parse_lifecycle_fluent_chain_statement_code(lines, i, &rest)
+            parse_lifecycle_fluent_chain_statement_code(lines, i, &rest)?
         {
             let elem = BodyElement::new(
                 BodyElementKind::CodeBlock {
@@ -623,7 +637,7 @@ fn parse_single_element(
                 full_match.as_str(),
                 line_num,
             );
-            return Some((elem, remainder, advanced));
+            return Ok(Some((elem, remainder, advanced)));
         } else {
             // Bare lifecycle marker (no block)
             let elem = BodyElement::new(
@@ -631,7 +645,7 @@ fn parse_single_element(
                 full_match.as_str(),
                 line_num,
             );
-            return Some((elem, rest, false));
+            return Ok(Some((elem, rest, false)));
         }
     }
 
@@ -650,7 +664,7 @@ fn parse_single_element(
             "@capture_gaps",
             line_num,
         );
-        return Some((elem, remainder.to_string(), false));
+        return Ok(Some((elem, remainder.to_string(), false)));
     }
 
     // 7. Legacy split marker
@@ -663,7 +677,7 @@ fn parse_single_element(
             full_match.as_str(),
             line_num,
         );
-        return Some((elem, remainder, false));
+        return Ok(Some((elem, remainder, false)));
     }
 
     // 8. Conditional: `-? word`
@@ -676,20 +690,20 @@ fn parse_single_element(
             full_match.as_str(),
             line_num,
         );
-        return Some((elem, remainder, false));
+        return Ok(Some((elem, remainder, false)));
     }
 
     // 9. Fluent chain
     if let Some(caps) = re_fluent.captures(trimmed) {
         let full_match = caps.get(0).unwrap();
-        let calls = parse_fluent_chain(trimmed);
+        let calls = parse_fluent_chain(trimmed, line_num)?;
         let remainder = String::new(); // fluent chain consumes rest of line
         let elem = BodyElement::new(
             BodyElementKind::FluentChain { calls },
             full_match.as_str(),
             line_num,
         );
-        return Some((elem, remainder, false));
+        return Ok(Some((elem, remainder, false)));
     }
 
     // 10. Standalone rule-item block: direct syntax sugar for lifecycle `I`.
@@ -697,7 +711,9 @@ fn parse_single_element(
     // source parsing no longer emits it.
     if trimmed.starts_with('{') {
         let saved_i = *i;
-        let block = consume_block_from_rest(lines, i, trimmed)?;
+        let Some(block) = consume_block_from_rest(lines, i, trimmed) else {
+            return Ok(None);
+        };
         let elem = BodyElement::new(
             BodyElementKind::CodeBlock {
                 lifecycle: "I".to_string(),
@@ -707,18 +723,18 @@ fn parse_single_element(
             line_num,
         );
         let advanced = *i > saved_i;
-        return Some((elem, block.remainder, advanced));
+        return Ok(Some((elem, block.remainder, advanced)));
     }
 
     // 11. Bare rule edge. It is deliberately admitted only for the first
     // physical-line element; `/regex/ Child` and `I Child` must not turn their
     // suffix into a line-level edge.
-    if allow_bare_edge && let Some(parsed) = parse_bare_edge(trimmed, lines, i, line_num) {
-        return Some(parsed);
+    if allow_bare_edge && let Some(parsed) = parse_bare_edge(trimmed, lines, i, line_num)? {
+        return Ok(Some(parsed));
     }
 
     // 12. Fallback: not a recognized element
-    None
+    Ok(None)
 }
 
 fn parse_named_regex_declaration(input: &str) -> Option<(String, String, usize)> {
@@ -748,8 +764,10 @@ fn parse_bare_edge(
     lines: &[&str],
     i: &mut usize,
     line_num: usize,
-) -> Option<(BodyElement, String, bool)> {
-    let (targets, targets_end) = parse_bare_target_list_prefix(trimmed)?;
+) -> Result<Option<(BodyElement, String, bool)>> {
+    let Some((targets, targets_end)) = parse_bare_target_list_prefix(trimmed) else {
+        return Ok(None);
+    };
 
     let start_i = *i;
     let mut rest = trimmed[targets_end..].trim_start().to_string();
@@ -757,23 +775,25 @@ fn parse_bare_edge(
     let mut fluent_chain = Vec::new();
 
     if rest.starts_with('.') {
-        let (calls, remainder) = parse_fluent_chain_with_remainder(&rest);
+        let (calls, remainder) = parse_fluent_chain_with_remainder(&rest, line_num)?;
         if calls.is_empty() {
-            return None;
+            return Ok(None);
         }
         fluent_chain = calls;
         rest = remainder.trim_start().to_string();
     }
 
     if rest.starts_with('{') {
-        let block = consume_block_from_rest(lines, i, &rest)?;
+        let Some(block) = consume_block_from_rest(lines, i, &rest) else {
+            return Ok(None);
+        };
         code = Some(block.code);
         rest = block.remainder.trim_start().to_string();
     }
 
     if !rest.is_empty() && !rest.starts_with('#') {
         *i = start_i;
-        return None;
+        return Ok(None);
     }
 
     let advanced = *i > start_i;
@@ -786,7 +806,7 @@ fn parse_bare_edge(
         trimmed,
         line_num,
     );
-    Some((element, String::new(), advanced))
+    Ok(Some((element, String::new(), advanced)))
 }
 
 /// Parse the label group and shared optional index at the start of an action edge.
@@ -1129,30 +1149,35 @@ fn parse_lifecycle_fluent_chain_statement_code(
     lines: &[&str],
     i: &mut usize,
     rest: &str,
-) -> Option<(String, String, bool)> {
+) -> Result<Option<(String, String, bool)>> {
     let start_i = *i;
     let mut text = rest.trim_start().to_string();
     if !text.starts_with('.') {
-        return None;
+        return Ok(None);
     }
 
     while !compact_fluent_chain_parentheses_are_complete(&text) {
         if *i + 1 >= lines.len() {
-            return None;
+            return Err(LinkedSpecError::Parse {
+                line: start_i + 1,
+                message: "unterminated fluent argument list".to_string(),
+            });
         }
         *i += 1;
         text.push('\n');
         text.push_str(lines[*i].trim());
     }
 
-    let (calls, remainder) = parse_fluent_chain_with_remainder(&text);
-    let code = fluent_calls_to_statement_code(&calls)?;
+    let (calls, remainder) = parse_fluent_chain_with_remainder(&text, start_i + 1)?;
+    let Some(code) = fluent_calls_to_statement_code(&calls) else {
+        return Ok(None);
+    };
     let advanced = *i > start_i;
     if advanced {
         // Match the braced-block cursor contract: point past consumed lines.
         *i += 1;
     }
-    Some((code, remainder, advanced))
+    Ok(Some((code, remainder, advanced)))
 }
 
 fn fluent_calls_to_statement_code(calls: &[FluentCall]) -> Option<String> {
@@ -1319,12 +1344,12 @@ fn scan_line_for_braces_chars<'a>(text: &'a str, depth: &mut i32) -> &'a str {
 }
 
 /// Parse a fluent chain like `.method(args).method2(more_args)` into FluentCall list.
-fn parse_fluent_chain(text: &str) -> Vec<FluentCall> {
-    parse_fluent_chain_with_remainder(text).0
+fn parse_fluent_chain(text: &str, line: usize) -> Result<Vec<FluentCall>> {
+    parse_fluent_chain_with_remainder(text, line).map(|(calls, _)| calls)
 }
 
 /// Parse a fluent chain and return the unconsumed suffix after the chain.
-fn parse_fluent_chain_with_remainder(text: &str) -> (Vec<FluentCall>, String) {
+fn parse_fluent_chain_with_remainder(text: &str, line: usize) -> Result<(Vec<FluentCall>, String)> {
     let mut calls = Vec::new();
     let mut remaining = text.trim();
 
@@ -1337,12 +1362,22 @@ fn parse_fluent_chain_with_remainder(text: &str) -> (Vec<FluentCall>, String) {
         let method = remaining[..name_end].to_string();
         remaining = &remaining[name_end..];
 
-        // Check for parenthesized args
-        if remaining.starts_with('(') {
-            if let Some((args, close_idx)) = extract_paren_content_with_end(remaining) {
-                remaining = remaining[close_idx + 1..].trim_start();
+        // Horizontal spacing belongs to a following argument list, not to a
+        // parameterless call's unconsumed suffix.
+        let argument_input = &remaining[skip_horizontal_space(remaining, 0)..];
+        if argument_input.starts_with('(') {
+            if let Some((args, close_idx)) = extract_paren_content_with_end(argument_input) {
+                remaining = argument_input[close_idx + 1..].trim_start();
                 calls.push(FluentCall { method, args });
             } else {
+                if !compact_fluent_chain_parentheses_are_complete(text) {
+                    return Err(LinkedSpecError::Parse {
+                        line,
+                        message: "unterminated fluent argument list".to_string(),
+                    });
+                }
+                // Balanced quoted/regex delimiters retain their existing
+                // extraction behavior until the separate52.2 repair.
                 calls.push(FluentCall {
                     method,
                     args: String::new(),
@@ -1356,7 +1391,7 @@ fn parse_fluent_chain_with_remainder(text: &str) -> (Vec<FluentCall>, String) {
             });
         }
     }
-    (calls, remaining.to_string())
+    Ok((calls, remaining.to_string()))
 }
 
 /// Extract content between `(` and matching `)`, returning the close index too.

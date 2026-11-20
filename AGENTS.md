@@ -41,6 +41,8 @@ Startup uses the targeted-reading and 2–5 minute recovery guidance in `SESSION
 
 ## Non-negotiable working rules
 
+- **Product work comes first (director rule24, 2026-11-20).** Implement features, fix product defects and verify normal entrypoints. Governance, standalone artifact generation/classification, history repair and similar maintenance are secondary unless explicitly requested as current deliverables or required to complete the current product work. Keep deferred work deferred: nearby edits or rediscovery do not reprioritize it. Reopen only for a concrete product blocker or explicit user reprioritization; fix only the blocking portion and return to the product task.
+
 - **Generated artifacts stay out of Git** (`GENERATED_ARTIFACT_POLICY.md`, director instruction 2026-11-18).
   Keep sources, recipes and authored inputs; regenerate outputs into ignored same-volume storage.
   Never commit caches, proof archives, snapshots, reports, recovery payloads or derived indexes.

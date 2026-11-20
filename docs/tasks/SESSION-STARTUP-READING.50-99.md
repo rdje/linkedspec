@@ -50,23 +50,44 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     E probes returned zero for both Perl cases and are excluded as arity evidence under known .27 debt.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.52`
-  Status: `pending`
+  Status: `active`
   Goal: Preserve compact Rust fluent argument whitespace and literal delimiters.
   Dependencies: `.3`/`.4`/`.5`; coordinate standalone teaching with `.41.6`.
-  Children: `.52.1`, `.52.2`
+  Children: `.52.1`, `.52.2`, `.52.3`
   Acceptance: Repair both independently confirmed lexical boundaries without changing helper semantics or
     widening accepted calls. Reconcile supported lifecycle/edge/continuation carriers and public examples.
 - ID: `SESSION-STARTUP-READING.52.1`
-  Status: `pending`
+  Status: `done`
   Goal: Accept horizontal whitespace before compact Rust fluent argument parentheses.
+  Activation: Cleanabb36c1da79fc5299d4d96a7a12919599ab8f681; all11/post-pointer/brief0, no jobs. Selected as a user-facing product repair under director2026-11-20 rule24; broader reading/maintenance is not a prerequisite under ADR0123.
+  Scope: rust/linkedspec-core/src/parser.rs shared fluent scanner; focused core/runtime regression tests and normal CLI/native/reconstructed/generated entrypoints; relevant fluent/lifecycle teaching and durable product-first resume/priority pointers.
+  Verification tier: `focused`
+  Focused checks: Current CLI and Perl Get baseline; parser argument/source/diagnostic controls across scanner callers; native/reconstructed/generated-plan runtime and primary CLI regressions; directly affected source-fidelity tests and required document/commit integrity.
+  Canonical trigger: Final clean push/feature admission; any new public signature/domain or shared gate movement requires separate canonical ownership. Existing documented spelling repair only.
+  Claim verification: none: Correctness repair with authored expected-behavior regressions; no population, performance or completeness measurement.
+  Blocking diagnostic gap: Current normal Rust CLI accepts unterminated I.return("ok" as null and the core collector loses the unfinished call. This prevents the stated missing-parenthesis acceptance. Own minimal typed parse-error propagation for incomplete compact calls here; keep balanced quoted/regex delimiter52.2 and generic suffix53 work deferred. The first new tests also incorrectly assumed compact lifecycle source stores the full call; its existing provenance carrier is the marker plus line, which this repair preserves.
   Acceptance: Preserve arguments for I.return ("ok") and the tab twin, retaining no-space and braced controls.
     Reconcile scanner/completeness behavior for lifecycle, action, blind, bare and continuation routes;
     preserve named arguments, missing-parenthesis errors, source provenance and typed diagnostics.
     Run native and supported reconstructed/generated controls, update teaching and recurrence.
-  Verification: `pending` repair — paired primary Rust CLI/Perl Get controls return "ok" for compact no-space
-    and braced-space calls; Rust rejects compact space/tab while Perl returns "ok". The fluent scanner checks
-    starts_with('(') before skipping whitespace; I raw-suffix validation then rejects its leftover arguments.
-  Commit: `pending`
+  Verification: Current CLI/Perl Get reproduce accepted compact/braced versus Rust space/tab failure; the authored CLI regression is observed RED before production changes. Final core/runtime normal CLI/native/reconstructed/generated-plan regressions, exact malformed-call line checks, direct action_source_fidelity and formatting pass. No full CI or portable/remaining-lexer admission.
+  Outcome: Rust preserves horizontally separated compact-call arguments on lifecycle, action, blind, bare and continuation paths. Genuine unfinished argument lists now propagate typed Parse errors through private collection helpers; no empty-call substitution or silent null. Existing compact marker/line provenance and balanced-literal52.2 behavior remain.
+  Commit: `SESSION-STARTUP-READING.52.1: accept Rust fluent argument whitespace`.
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Current Rust primary CLI rejects I.return space/tab while compact/braced return ok; Perl Get accepts all. The new CLI regression fails for the intended spaced lifecycle call. Separate normal CLI/Core probes expose unfinished-call false success as null.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — WHY: method scanning tests for parenthesis before horizontal spacing; Option conflates incomplete lifecycle EOF with no match, while extraction failure substitutes empty arguments. WHERE: parser.rs parse_fluent_chain_with_remainder and parse_lifecycle_fluent_chain_statement_code, observed through actual CLI/public parse paths.
+  - [x] **FIX** — Reuse skip_horizontal_space only for a following argument list. Propagate existing typed Parse errors via private Result helpers on genuinely unclosed lists. Preserve parameterless suffixes, existing marker/line carriers and deferred balanced quoted/regex extraction behavior; no public AST or generated-format change.
+  - [x] **ADDRESSED (verified)** — Focused core/runtime regressions pass across supported outer callers, native/reconstructed/generated-plan execution and current CLI; malformed calls reject with the correct source line. The direct source-fidelity checks and formatting pass.
+  - [x] **NO REGRESSION** — Compact/braced controls and accepted method arguments retain results; named argument text and existing provenance stay intact. Existing multiline/action-source controls pass. Full backend/portable admission and separate52.2/53/54 boundaries are not claimed.
+  - [x] **LOCKSTEP** — Teaching, Rust guide, Knowledge, current roadmap/live/resume/task pointers and rule24 align. Nonblocking artifact/history work stays deferred; TOOLBOX stale prose is owned52.3. Normal per-slice hooks govern landing; next product owner51.
+
+- ID: `SESSION-STARTUP-READING.52.3`
+  Status: `pending`
+  Priority: Deferred maintenance under director rule24; reopen only for a concrete current-product blocker or explicit reprioritization.
+  Goal: Reconcile TOOLBOX.md's stale standalone-block rejection paragraph with the implemented lifecycle-I contract.
+  Reproduction/impact: TOOLBOX.md before section1 says Perl must reject rule-leading braces, while docs/knowledge/standalone-lifecycle-block-audit.md and rust/README.md document the implemented five-backend shorthand. This does not block52.1; current authoritative contract is already located.
+  Acceptance: Review current public contract and correct only stale instructions when reactivated; no runtime or broader documentation campaign.
 - ID: `SESSION-STARTUP-READING.52.2`
   Status: `pending`
   Goal: Keep quoted and regex parentheses out of compact fluent argument depth.
