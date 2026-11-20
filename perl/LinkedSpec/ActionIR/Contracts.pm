@@ -2779,6 +2779,23 @@ sub _build_dropped_value_contracts {
 # Function: _build_flow_control_contracts
 # Purpose : Contracts that lower structured flow-control helper forms.
 #------------------------------------------------------------------------------
+# Match the existing control grammar against a length-preserving lexical view.
+# Dependencies still receive the exact authored match, once, with no masked text.
+sub _lower_pattern_aware_control_matches {
+ my ($code, $pattern, $lower, $ctx) = @_;
+ LinkedSpec::OwnerDispatch::require_pkg(__PACKAGE__, 'LinkedSpec::ActionIR::MethodExpr');
+ my $view = LinkedSpec::ActionIR::MethodExpr::_helper_pattern_view($code);
+ my ($result, $cursor) = ('', 0);
+ while ($view =~ /$pattern/g) {
+  my ($start, $end) = ($-[0], $+[0]);
+  my $raw = substr($code, $start, $end - $start);
+  $result .= substr($code, $cursor, $start - $cursor);
+  $result .= $lower->($raw, $ctx) || $raw;
+  $cursor = $end;
+ }
+ return $result . substr($code, $cursor)
+}
+
 sub _build_flow_control_contracts {
  my ($d) = @_;
  return _register_native_contracts([
@@ -2790,8 +2807,8 @@ sub _build_flow_control_contracts {
    lower              => sub {
     my ($code, $ctx) = @_;
     my $lower = $d->{lower_if_flow_statement};
-    $code =~ s/\b(?<expr>(?:if|i|when)\s*(?<PAREN>\((?:[^\(\)\"\']++|\"(?:\\.|[^\"])*\"|\'(?:\\.|[^\'])*\'|(?&PAREN))*\))(?:\s*(?<BRACE>\{(?:[^{}\"\']++|\"(?:\\.|[^\"])*\"|\'(?:\\.|[^\'])*\'|(?&BRACE))*\}))?)/$lower->($+{expr}, $ctx) || $&/ge;
-    return $code
+    return _lower_pattern_aware_control_matches($code,
+     qr/\b(?<expr>(?:if|i|when)\s*(?<PAREN>\((?:[^\(\)\"\']++|\"(?:\\.|[^\"])*\"|\'(?:\\.|[^\'])*\'|(?&PAREN))*\))(?:\s*(?<BRACE>\{(?:[^{}\"\']++|\"(?:\\.|[^\"])*\"|\'(?:\\.|[^\'])*\'|(?&BRACE))*\}))?)/, $lower, $ctx)
    },
   },
   {
@@ -2802,8 +2819,8 @@ sub _build_flow_control_contracts {
    lower              => sub {
     my ($code, $ctx) = @_;
     my $lower = $d->{lower_elseif_flow_statement};
-    $code =~ s/\b(?<expr>(?:elif|elseif)\s*(?<PAREN>\((?:[^\(\)\"\']++|\"(?:\\.|[^\"])*\"|\'(?:\\.|[^\'])*\'|(?&PAREN))*\))(?:\s*(?<BRACE>\{(?:[^{}\"\']++|\"(?:\\.|[^\"])*\"|\'(?:\\.|[^\'])*\'|(?&BRACE))*\}))?)/$lower->($+{expr}, $ctx) || $&/ge;
-    return $code
+    return _lower_pattern_aware_control_matches($code,
+     qr/\b(?<expr>(?:elif|elseif)\s*(?<PAREN>\((?:[^\(\)\"\']++|\"(?:\\.|[^\"])*\"|\'(?:\\.|[^\'])*\'|(?&PAREN))*\))(?:\s*(?<BRACE>\{(?:[^{}\"\']++|\"(?:\\.|[^\"])*\"|\'(?:\\.|[^\'])*\'|(?&BRACE))*\}))?)/, $lower, $ctx)
    },
   },
   {

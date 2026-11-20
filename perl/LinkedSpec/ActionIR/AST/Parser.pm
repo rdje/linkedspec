@@ -1790,6 +1790,9 @@ sub _split_top_level_fluent_segments {
 sub _find_top_level_open_brace {
  my ($text, $start_pos) = @_;
  return undef unless defined $text;
+ # Helper regex delimiters are data, not nesting in the control head.
+ _require_method_expr_pkg();
+ $text = LinkedSpec::ActionIR::MethodExpr::_helper_pattern_view($text);
  $start_pos = 0 unless defined $start_pos;
  my $len = length($text);
  my $state = _new_scan_state();

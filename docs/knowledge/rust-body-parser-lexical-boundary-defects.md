@@ -13,10 +13,11 @@ answers:
   - why does Rust reject a regex closing brace inside a lifecycle block
   - which tasks own compact fluent header suffix and outer regex brace repairs
 date: 2026-11-20
-status: Rust compact spacing52.1/literal52.2 repaired with focused checks; Perl compact regex52.5/header53/outer regex54 remain
+status: Rust compact spacing52.1/literal52.2 and Perl compact regex52.5 repaired with focused checks; header53/outer regex54 remain
 tags: [rust, perl, parser, lifecycle, fluent, regex, diagnostics, SESSION-STARTUP-READING]
-evidence: "Historical .3.3.9 establishes the September baseline. Current52.1/52.2 authored core/runtime literal, spacing and source-fidelity tests plus the public emitted example pass with actual CLI RED controls. Public Perl Get/lowering/source-dump controls separately isolate52.5. Full admission remains51.1-owned."
+evidence: "Historical .3.3.9 establishes the September baseline. Current52.1/52.2 authored core/runtime literal, spacing and source-fidelity tests plus the public emitted example pass with actual CLI RED controls. Perl52.5 public capture/normal/emitted recurrence repairs literal boundaries including attached conditions. Full admission remains51.1-owned."
 reverify:
+  - "bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/compact_fluent_literals.t t/actionir_ast_parser.t"
   - "bash tools/run_cargo_local.sh test --manifest-path rust/Cargo.toml --locked --offline -j 1 -p linkedspec-core -p linkedspec-runtime --test fluent_argument_literals --test fluent_argument_whitespace --test action_source_fidelity -- --test-threads=1"
   - "CARGO_BUILD_JOBS=1 bash tools/run_cargo_local.sh test --manifest-path rust/Cargo.toml --locked --offline -j 1 -p linkedspec-runtime --test source_emitter emitted_compact_fluent_literal_example_preserves_boundaries -- --exact --test-threads=1"
 ---
@@ -47,17 +48,44 @@ Escaped-string values remain unchanged: both current compact and braced CLI reta
 the backslash in the escaped-quote control. Existing SUPPORTING-SOURCE-READING.2.4
 owns decoding semantics; a nearby test does not reactivate it under rule24.
 
-## Separate Perl compact-regex capture
+## Perl compact-regex capture repair
 
-Current Get/runtime_ctx_ref accepts compact quoted strings but reports a handler
-compilation error for I.return(matches(")", /\)/)). The braced twin returns1 and
-call_spec_handler_subst lowers the full expression correctly. Public source dump
-shows truncated return(matches(")", /\)/);. BootstrapSpec::Core's parse_balanced
-allows slash quoting only with an empty prefix from the opening delimiter, so
-this nested regex close affects depth.52.5 owns the repair immediately after52.2.
-The initial combined dump/descriptor probe exits255 after printing source and gets
-no producer-exit credit; the normal Get control independently reproduces the
-handler failure with native0. Header53 and outer-regex-brace54 remain distinct.
+SESSION-STARTUP-READING.52.5 repairs compact Perl capture and rendering. Before the
+repair, public Get accepts a parser coderef but invocation records handler EOF for
+`I.return(matches(")", /\)/))`; the braced twin returns1. Direct lowering of the
+complete return succeeds, while the public source dump shows a truncated expression.
+The authored recurrence is RED before the repair (14 of27 top-level checks fail).
+
+BootstrapSpec::Core's four CHAIN patterns and `_parse_method_call_chain` used
+literal-blind recursive parentheses. The grammar now recognizes the fluent head;
+a shared prefix reader retains complete arguments using MethodExpr's existing
+length-preserving helper-pattern view. It slices the original source, retains line
+metadata and rejects unfinished lists rather than substituting a parameterless call.
+Optional attached-if parentheses use that same view; brace collection remains separate.
+
+The earlier empty-prefix attribution was wrong: that closure only reads optional
+attached-if tails, and cannot explain plain return capture. The initial combined
+dump/descriptor probe exits255 after printing source and gets no producer-exit
+credit. An independent normal Get control reproduces native0/context failure.
+
+An attached regex-condition recurrence exposed another concrete blocker. FlowRules
+truncated the condition before lowering; the contract extractor and control/AST
+brace locators also counted regex parentheses as nesting. Those if/elseif boundaries
+now scan the existing helper-pattern view and retain exact source slices. Contract
+callbacks still receive one authored match; no masked text becomes argument authority.
+`inspect_spec_codegen.pl` now shows IF/ELSE with zero raw fallback/unresolved helpers
+for the previously raw `when(matches(...))` control. Braced conditions with that regex
+also failed before this repair; simple numeric conditions already worked.
+
+`t/compact_fluent_literals.t` covers public bootstrap arguments, normal Get/context
+and independently loaded emitted-source reuse. It includes lifecycle/action/blind/bare
+callers, escaped strings, parenthesized/class regexes, division, multiline Unicode,
+operand effects, true/false/elseif conditions and source-line malformed diagnostics.
+The same authored example is consumed by Rust and Perl; predicate representations
+remain true/false versus1/0. `t/generated_source_contract.t` includes this recurrence
+for canonical selection. Full admission remains51.1-owned; no fresh-process/full-CI
+claim follows from emitted packages loaded independently in one process.
+Header53, outer-regex-brace54 and existing Rust escape decoding remain separate.
 
 The following tables are dated September pre-repair observations, not current
 Rust compact-call acceptance criteria.

@@ -813,7 +813,9 @@ sub _parse_method_expr_with_optional_attached_block {
  my $call = $parse_method_function_expr->($trimmed);
  return { call => $call, attached_block => undef } if $call;
 
- my @chars = split //, $trimmed;
+ # Scan a length-preserving view; slice arguments and bodies from the source.
+ LinkedSpec::OwnerDispatch::require_pkg(__PACKAGE__, 'LinkedSpec::ActionIR::MethodExpr');
+ my @chars = split //, LinkedSpec::ActionIR::MethodExpr::_helper_pattern_view($trimmed);
  my $paren_depth = 0;
  my $brace_depth = 0;
  my $bracket_depth = 0;

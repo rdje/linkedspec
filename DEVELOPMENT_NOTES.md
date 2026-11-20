@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-20 — preserve source through each compact boundary
+
+Perl52.5 has two product boundaries: Bootstrap CHAIN/renderer capture and ActionIR condition scan/extraction/brace location. Reuse MethodExpr's helper-pattern view only for nesting, then slice original text; callbacks retain exact authored matches. The earlier optional-if-only diagnosis could not explain plain return capture and is corrected in the canonical card. Public lowering distinguishes complete expressions from already truncated spans. Focused proof includes independently loaded emitted packages, not a fresh-process claim; full51.1 stays deferred.
+
 ## 2026-11-20 — share boundaries without losing slash-call identity
 
 Rust52.2 reuses existing quote/regex skipping for argument completeness and extraction, with the expression parser's narrow slash-call lookahead before regex skipping. Blind slash skipping can swallow a subsequent fluent method; compact null versus braced3 exposes it. Escaped-string values retain existing semantics under SUPPORTING-SOURCE-READING.2.4. Public Perl controls separately isolate compact regex capture before lowering;52.5 owns that product repair. No generated proof payloads.

@@ -1531,4 +1531,10 @@ ENTRY_BOUNDARY_RUNNER
  } else { fail('fresh entry-boundary child wrote observations') }
 };
 
+subtest 'compact fluent literal boundaries survive normal and emitted execution' => sub {
+ my $path = File::Spec->catfile($repo_root, 't', 'compact_fluent_literals.t');
+ my $loaded = do $path;
+ die($@ || $! || "cannot load $path") unless defined($loaded) && $loaded;
+};
+
 done_testing;

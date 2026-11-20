@@ -84,26 +84,87 @@ sub _looks_like_slash_symbol_call_at {
 # Args    : ($chain)
 # Returns : arrayref of { method => ..., args => ... } or undef on parse error
 #------------------------------------------------------------------------------
+my $METHOD_ARGUMENTS_RE = qr/(?<PAREN>\((?:[^\(\)\"']++|\"(?:\\.|[^\"])*\"|'(?:\\.|[^'])*'|(?&PAREN))*\))/;
+my $METHOD_CALL_RE = qr/\G\s*\.\s*(?<method>\w+)(?<args>\s*$METHOD_ARGUMENTS_RE)?/;
+my $METHOD_BLOCK_RE = qr/(?<BRACE>\{(?:[^{}\"']++|\"(?:\\.|[^\"])*\"|'(?:\\.|[^'])*'|(?&BRACE))*\})/;
+
+# Mask only the regex operands already recognized by ActionIR. The view keeps
+# character offsets and newlines; all retained arguments come from the source.
+sub _method_chain_argument_view {
+ my ($source) = @_;
+ return LinkedSpec::OwnerDispatch::call_preserving_err(sub {
+  LinkedSpec::OwnerDispatch::require_pkg(__PACKAGE__, 'LinkedSpec::ActionIR::MethodExpr');
+  return LinkedSpec::ActionIR::MethodExpr::_helper_pattern_view($source)
+ })
+}
+
+sub _parse_method_call_chain_prefix {
+ my ($chain) = @_;
+ my $view = _method_chain_argument_view($chain);
+ my @calls;
+ my $end = 0;
+ pos($view) = 0;
+ while ($view =~ /$METHOD_CALL_RE/gc) {
+  my $method = $+{method};
+  my $args;
+  if (defined $+{args}) {
+   $args = substr($chain, $-[2], $+[2] - $-[2]);
+   $args =~ s/^\s*\(//o;
+   $args =~ s/\)\s*$//o;
+  } elsif (substr($view, pos($view)) =~ /\A\s*\(/o) {
+   return; # An unfinished list must not become a parameterless method.
+  }
+  push @calls, {method => $method, args => $args};
+  $end = pos($view);
+ }
+ return (\@calls, $end)
+}
+
 sub _parse_method_call_chain {
  my ($chain) = @_;
  return [] unless defined($chain) && length($chain);
+ my ($calls, $end) = _parse_method_call_chain_prefix($chain);
+ return undef unless defined($calls) && substr($chain, $end) =~ /\A\s*\z/o;
+ return $calls
+}
 
- my @calls;
- pos($chain) = 0;
- while ($chain =~ /\G\s*\.\s*(?<method>\w+)(?<args>\s*(?<PAREN>\((?:[^\(\)\"']++|\"(?:\\.|[^\"])*\"|'(?:\\.|[^'])*'|(?&PAREN))*\)))?/gc) {
-  my $args = $+{args};
-  if (defined $args) {
-   $args =~ s/^\s*\(//o;
-   $args =~ s/\)\s*$//o;
-  }
-  push @calls, {
-   method => $+{method},
-   args   => $args,
-  };
+# The grammar identifies a fluent head. Capture its complete argument lists
+# before rendering, rather than trusting a literal-blind recursive regex span.
+sub _capture_method_call_chain {
+ my ($info, $string, $line_only) = @_;
+ return 0 unless ref($info) eq 'HASH' && ref($string) eq 'SCALAR';
+ my $head = $info->{match_hash}{CHAIN};
+ my $matched = $info->{match};
+ return 0 unless defined($head) && defined($matched) && defined(pos($$string));
+ my $offset = index($matched, $head);
+ return 0 if $offset < 0;
+ my $start = pos($$string) - length($matched);
+ my $chain_start = $start + $offset;
+ my $source = $$string;
+ my ($calls, $length) = _parse_method_call_chain_prefix(substr($source, $chain_start));
+ my $line = _line_number_for_match($string, $info) // 1;
+ die "Unterminated compact fluent argument list at line $line\n"
+  unless defined($calls) && @$calls;
+ my $chain_end = $chain_start + $length;
+ die "Unexpected closing parenthesis after compact fluent call at line $line\n"
+  if substr($source, $chain_end) =~ /\A\s*\)/o;
+ my ($block, $end) = (undef, $chain_end);
+ pos($source) = $chain_end;
+ if ($source =~ /\G(?<BLOCK>\s*$METHOD_BLOCK_RE)/gc) {
+  $block = $+{BLOCK};
+  $end = pos($source);
  }
-
- return \@calls if $chain =~ /\G\s*$/gc;
- return undef
+ if ($line_only) {
+  my $tail = substr($source, $end);
+  die "Unsupported bare fluent edge suffix at line $line\n"
+   unless $tail =~ /\A([ \t]*)(?=\r?(?:\n|\z))/o;
+  $end += length($1);
+ }
+ $info->{match_hash}{CHAIN} = substr($source, $chain_start, $chain_end - $chain_start);
+ $info->{match_hash}{BLOCK} = $block;
+ $info->{match} = substr($source, $start, $end - $start);
+ pos($$string) = $end;
+ return 1
 }
 
 #------------------------------------------------------------------------------
@@ -237,6 +298,14 @@ sub _parse_optional_attached_if_clause_tail {
  my $parse_balanced = sub {
   my ($scan_pos, $open, $close) = @_;
   return (undef, $scan_pos) unless $scan_pos < $source_len && substr($source, $scan_pos, 1) eq $open;
+
+  if ($open eq '(') {
+   my $view = _method_chain_argument_view($source);
+   pos($view) = $scan_pos;
+   return (undef, $scan_pos) unless $view =~ /\G$METHOD_ARGUMENTS_RE/gc;
+   my $end = pos($view);
+   return (substr($source, $scan_pos, $end - $scan_pos), $end);
+  }
 
   my $depth = 0;
   my $in_single_quote = 0;
@@ -658,9 +727,10 @@ sub _build_method_empty_action_code_block_rule {
  return {
   id => 'METHOD_EMPTY_ACTION_CODE_BLOCK',
   tags => { start_token => 1 },
-  re=> [qr/->\s*(?<ENTRY_LABEL>\w+)\s*(?:\[\s*(?<SELECTOR>[^\]\s]+)\s*\]\s*)?(?<CHAIN>(?:\s*\.\s*\w+(?<PAREN>\s*\((?:[^\(\)\"']++|\"(?:\\.|[^\"])*\"|'(?:\\.|[^'])*'|(?&PAREN))*\))?)+)(?<BLOCK>\s*(?<BRACE>\{(?:[^{}\"']++|\"(?:\\.|[^\"])*\"|'(?:\\.|[^'])*'|(?&BRACE))*\}))?/o],
+  re=> [qr/->\s*(?<ENTRY_LABEL>\w+)\s*(?:\[\s*(?<SELECTOR>[^\]\s]+)\s*\]\s*)?(?<CHAIN>\s*\.\s*\w+)/o],
   handler=> sub {
    my ($info, undef, $string) = @_;
+   return undef unless _capture_method_call_chain($info, $string, 0);
    my $line = _line_number_for_match($string, $info);
    my ($entry_label, $authored_selector, $chain, $block) = @{$$info{match_hash}}{qw/ENTRY_LABEL SELECTOR CHAIN BLOCK/};
    my $selector = _selector_fields($authored_selector);
@@ -861,9 +931,10 @@ sub _build_method_empty_blind_code_block_rule {
  return {
   id => 'METHOD_EMPTY_BLIND_CODE_BLOCK',
   tags => { start_token => 1 },
-  re=> [qr/=>\s*(?<CALL>\w+)(?<CHAIN>(?:\s*\.\s*\w+(?<PAREN>\s*\((?:[^\(\)\"']++|\"(?:\\.|[^\"])*\"|'(?:\\.|[^'])*'|(?&PAREN))*\))?)+)(?<BLOCK>\s*(?<BRACE>\{(?:[^{}\"']++|\"(?:\\.|[^\"])*\"|'(?:\\.|[^'])*'|(?&BRACE))*\}))?/o],
+  re=> [qr/=>\s*(?<CALL>\w+)(?<CHAIN>\s*\.\s*\w+)/o],
   handler=> sub {
    my ($info, undef, $string, $dispatch_state) = @_;
+   return undef unless _capture_method_call_chain($info, $string, 0);
    my ($call, $chain, $block) = @{$$info{match_hash}}{qw/CALL CHAIN BLOCK/};
    my $code = _render_method_call_chain($dispatch_state->{current_rule_label}, $chain, $block);
    return undef unless defined $code;
@@ -938,9 +1009,10 @@ sub _build_method_empty_non_action_code_block_rule {
  return {
   id => 'METHOD_EMPTY_NON_ACTION_CODE_BLOCK',
   tags => { start_token => 1 },
-  re=> [qr/(?m:(?:^[ \t]*)?)(?<TYPE>I|LS|LE|LX|E|EX|IT)(?<CHAIN>(?:\s*\.\s*\w+(?<PAREN>\s*\((?:[^\(\)\"']++|\"(?:\\.|[^\"])*\"|'(?:\\.|[^'])*'|(?&PAREN))*\))?)+)(?<BLOCK>\s*(?<BRACE>\{(?:[^{}\"']++|\"(?:\\.|[^\"])*\"|'(?:\\.|[^'])*'|(?&BRACE))*\}))?/o],
+  re=> [qr/(?m:(?:^[ \t]*)?)(?<TYPE>I|LS|LE|LX|E|EX|IT)(?<CHAIN>\s*\.\s*\w+)/o],
   handler=> sub {
    my ($info, undef, $string, $dispatch_state) = @_;
+   return undef unless _capture_method_call_chain($info, $string, 0);
    my ($type, $chain, $block) = @{$$info{match_hash}}{qw/TYPE CHAIN BLOCK/};
    my $code = _render_method_call_chain($dispatch_state->{current_rule_label}, $chain, $block);
    return undef unless defined $code;
@@ -1023,9 +1095,10 @@ sub _build_bare_edge_fluent_rule {
  return {
   id => 'BARE_EDGE_FLUENT',
   tags => { start_token => 1 },
-  re => [qr/(?m:^[ \t]*(?<TARGET>\w+)[ \t]*(?:\[[ \t]*(?<SELECTOR>[^\]\s]+)[ \t]*\][ \t]*)?(?<CHAIN>(?:\s*\.\s*\w+(?<PAREN>\s*\((?:[^\(\)\"']++|\"(?:\\.|[^\"])*\"|'(?:\\.|[^'])*'|(?&PAREN))*\))?)+)(?<BLOCK>\s*(?<BRACE>\{(?:[^{}\"']++|\"(?:\\.|[^\"])*\"|'(?:\\.|[^'])*'|(?&BRACE))*\}))?[ \t]*(?=\r?$))/o],
+  re => [qr/(?m:^[ \t]*(?<TARGET>\w+)[ \t]*(?:\[[ \t]*(?<SELECTOR>[^\]\s]+)[ \t]*\][ \t]*)?(?<CHAIN>\s*\.\s*\w+))/o],
   handler => sub {
    my ($info, undef, $string, $dispatch_state) = @_;
+   return undef unless _capture_method_call_chain($info, $string, 1);
    my ($target, $authored_selector, $chain, $block) = @{$$info{match_hash}}{qw/TARGET SELECTOR CHAIN BLOCK/};
    my $selector = _selector_fields($authored_selector);
    my $action_code = _render_method_call_chain($target, $chain, $block);

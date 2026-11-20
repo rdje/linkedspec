@@ -291,8 +291,8 @@ chain executes as a lifecycle statement for the receiver marker.
 
 ### Literal parentheses in compact calls
 
-Rust finds argument boundaries without counting parentheses inside single-quoted, double-quoted or regex
-literals. Escaped quotes stay inside their literal; existing string-value interpretation is unchanged.
+Rust and Perl find argument boundaries without counting parentheses inside single-quoted, double-quoted
+or supported regex-helper literals. Escaped quotes stay inside their literal; existing string-value interpretation is unchanged.
 Nested calls, multiline lifecycle arguments and attached `.when(...)` conditions use the same boundary rule.
 Division calls such as `/(9, 3)` retain their existing call syntax.
 
@@ -310,8 +310,25 @@ The initializer returns `[")", "(", ")(", "é🦀)(", ")(", true, true]`. A clos
 inside a literal cannot end the argument list, and an opening one cannot turn the call into a parameterless
 call. An unfinished list still reports its source line as a parse error.
 
-The Perl reference currently needs the braced lifecycle form for regex arguments containing parentheses,
-for example `I { return(matches(")", /\)/)) }`; compact regex capture has a separately owned repair.
+Run the same authored example with the Perl CLI:
+
+```sh
+perl bin/linkedspec --spec-file examples/compact-fluent-literals.spec --input x
+```
+
+Perl returns the same strings with predicate values `1, 1` in place of Rust's `true, true`.
+This preserves the existing predicate representation on each backend. Compact regex arguments also work
+on action, blind and bare edges, and inside attached conditions:
+
+```text
+Top::
+ I.when(matches(")", /\)/)) { return("yes") }.otherwise { return("no") }
+ /x/
+```
+
+On input `x`, this initializer returns `"yes"`. An unfinished compact argument list is rejected with its
+source line; it cannot silently become a parameterless call. Generated Perl source retains the same
+behavior when independently loaded and reused.
 
 ## Empty action edges
 

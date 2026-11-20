@@ -183,14 +183,16 @@ sub _scan_contract_default_marker_events {
 sub _scan_contract_if_flow {
  my ($code) = @_;
  my @events;
-while ($code =~ /\b(?<head>(?:if|i|when)\s*(?<PAREN>\((?:[^\(\)\"\']++|\"(?:\\.|[^\"])*\"|\'(?:\\.|[^\'])*\'|(?&PAREN))*\)))(?<block>\s*(?<BRACE>\{(?:[^{}\"\']++|\"(?:\\.|[^\"])*\"|\'(?:\\.|[^\'])*\'|(?&BRACE))*\}))?/g) {
+ LinkedSpec::OwnerDispatch::require_pkg(__PACKAGE__, 'LinkedSpec::ActionIR::MethodExpr');
+ my $view = LinkedSpec::ActionIR::MethodExpr::_helper_pattern_view($code);
+while ($view =~ /\b(?<head>(?:if|i|when)\s*(?<PAREN>\((?:[^\(\)\"\']++|\"(?:\\.|[^\"])*\"|\'(?:\\.|[^\'])*\'|(?&PAREN))*\)))(?<block>\s*(?<BRACE>\{(?:[^{}\"\']++|\"(?:\\.|[^\"])*\"|\'(?:\\.|[^\'])*\'|(?&BRACE))*\}))?/g) {
  my ($start, $end) = ($-[0], $+[0]);
- my ($head, $block) = @+{qw(head block)};
+ my $head = substr($code, $-[1], $+[1] - $-[1]);
  my $call = _parse_method_function_expr($head);
  next unless $call;
  my $effective_args = $call->{args} || [];
  next unless ref($effective_args) eq 'ARRAY' && @$effective_args >= 1;
- my $raw = $head.($block // '');
+ my $raw = substr($code, $start, $end - $start);
  push @events, LinkedSpec::ActionIR::ScannerCore::_record_scanned_source_event(
   {raw => $raw, args => {condition => _trim_action_ir_value($effective_args->[0])}},
   $code, $start, $end,
@@ -202,13 +204,16 @@ while ($code =~ /\b(?<head>(?:if|i|when)\s*(?<PAREN>\((?:[^\(\)\"\']++|\"(?:\\.|
 sub _scan_contract_elseif_flow {
  my ($code) = @_;
  my @events;
-while ($code =~ /\b(?<head>(?:elif|elseif)\s*(?<PAREN>\((?:[^\(\)\"\']++|\"(?:\\.|[^\"])*\"|\'(?:\\.|[^\'])*\'|(?&PAREN))*\)))(?<block>\s*(?<BRACE>\{(?:[^{}\"\']++|\"(?:\\.|[^\"])*\"|\'(?:\\.|[^\'])*\'|(?&BRACE))*\}))?/g) {
+ LinkedSpec::OwnerDispatch::require_pkg(__PACKAGE__, 'LinkedSpec::ActionIR::MethodExpr');
+ my $view = LinkedSpec::ActionIR::MethodExpr::_helper_pattern_view($code);
+while ($view =~ /\b(?<head>(?:elif|elseif)\s*(?<PAREN>\((?:[^\(\)\"\']++|\"(?:\\.|[^\"])*\"|\'(?:\\.|[^\'])*\'|(?&PAREN))*\)))(?<block>\s*(?<BRACE>\{(?:[^{}\"\']++|\"(?:\\.|[^\"])*\"|\'(?:\\.|[^\'])*\'|(?&BRACE))*\}))?/g) {
  my ($start, $end) = ($-[0], $+[0]);
- my $call = _parse_method_function_expr($+{head});
+ my $head = substr($code, $-[1], $+[1] - $-[1]);
+ my $call = _parse_method_function_expr($head);
  next unless $call;
  my $effective_args = $call->{args} || [];
  next unless ref($effective_args) eq 'ARRAY' && @$effective_args >= 1;
- my $raw = $+{head}.($+{block} // '');
+ my $raw = substr($code, $start, $end - $start);
  push @events, LinkedSpec::ActionIR::ScannerCore::_record_scanned_source_event(
   {raw => $raw, args => {condition => _trim_action_ir_value($effective_args->[0])}},
   $code, $start, $end,
