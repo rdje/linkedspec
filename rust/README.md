@@ -17,6 +17,8 @@ with `bash tools/check_standalone_lifecycle_block_five_backend.sh` from the repo
 Compact fluent calls accept horizontal spaces and tabs before their argument lists:
 `I.set (message, "ok").return (message)` behaves like the unspaced form. The same scanner preserves
 arguments on action, blind, bare and continued calls. Unterminated argument lists report a parse error.
+Parentheses inside quoted or regex literals stay within the argument; nested and multiline lifecycle calls
+retain their boundaries. See `examples/compact-fluent-literals.spec` in the mdBook for a complete example.
 
 Free `cat(...)` requires two or more scalar fragments. Zero/one-argument calls return null without
 evaluating their operands. Valid calls evaluate left to right and return null if any fragment is non-text.

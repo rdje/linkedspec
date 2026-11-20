@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Full PNT, product first under director rule24. Cat arity/helper precedence and Rust fluent spacing are focused-checked. Continue product repairs through normal entrypoints; artifact/history/governance and other deferred maintenance reactivate only for concrete product blockers or explicit reprioritization.
+Full PNT, product first under director rule24. Rust compact argument spacing/literal boundaries and cat arity/helper precedence are focused-checked. Continue concrete product defects through normal entrypoints; artifact/history/governance and other deferred maintenance stay deferred unless blockers or explicitly reprioritized.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.51 — Rust invalid free cat arities return null before effects; a cat-only Perl guard retains helper precedence over same-named variables. Rust cat3/String4/independently compiled emitted1 and Perl scalar-text13 PASS. Full verification51.1 remains deferred; normal hooks govern landing.
+SESSION-STARTUP-READING.52.2 — Literal-aware completeness/extraction/attached conditions preserve quoted/regex parentheses and division-call boundaries. Native25 and independently compiled emitted1 PASS; inline/file CLI, source/line metadata, reconstructed/generated plans and direct spacing/source-fidelity checks pass. Full admission51.1 remains deferred; normal hooks govern landing.
 
 ## Next Action
 
-Activate SESSION-STARTUP-READING.52.2 from clean Git: quoted/regex compact fluent argument boundaries. Keep full verification51.1 separate under rule22. Artifact45.3/3.6/45.3.4, hygiene24.3/.4 and TOOLBOX52.3 remain owned/deferred under rule24.
+Activate SESSION-STARTUP-READING.52.5 from clean Git: Perl compact-regex capture truncates a valid expression before lowering, unlike the working braced twin. Own the exact product repair and normal/emitted recurrence. Full51.1, string-decoder SUPPORTING2.4 and nonblocking maintenance remain deferred under rules22/24.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.52.2 —Rust compact literal/division boundaries fixed; native25/emitted1 and direct compatibility pass; separate Perl product repair52.5 next.
 - SESSION-STARTUP-READING.51 —cat minimum arity/effects and Perl helper fallback fixed; native/reconstructed/generated/CLI/emitted and integrated reference checks pass.
 - SESSION-STARTUP-READING.52.1 —Rust horizontal fluent arguments and genuine unfinished-call parse errors; normal CLI/native/reconstructed/generated-plan, source-fidelity and formatting checks pass.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.0 —complete dated Git intake/three refusals, bounded literal7078/native grep and omitted-match control; no removal; classification3.6.1–.5 owned.
@@ -29,7 +30,6 @@ Activate SESSION-STARTUP-READING.52.2 from clean Git: quoted/regex compact fluen
 - REPO-HYGIENE.24.2 —716184 canonical copies removed; retained bytes exact,12 controls/10 refusals/regeneration41 PASS; root211.27GB.
 - REPO-HYGIENE.24.1 — managed fixture lifetime/report safety;41 matching rows,13 guards and isolated failure-retention proofs.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.2.1 — Rust fresh six/42.76GB old target removed; current3708 payloads/logical metadata verified; allocation-only transition qualified.
-- TYPE-REFERENCE-BOOK.1.2.23.4.45.2.0 —52 verified packs/55.47GB logical removed; eight excluded unchanged; regeneration and refusal controls pass.
 
 ## History
 

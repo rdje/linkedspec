@@ -323,6 +323,31 @@ fn rust_module_name_for_case(case_name: &str) -> String {
 }
 
 #[test]
+fn emitted_compact_fluent_literal_example_preserves_boundaries() {
+    let source = include_str!("../../../examples/compact-fluent-literals.spec");
+    let parsed = parse_spec_with_user_functions(source).expect("parse compact literal example");
+    validate(&parsed).expect("validate compact literal example");
+    let compiled = compile(&parsed).expect("compile compact literal example");
+    let generated = emit_rust_source_v2(&compiled, "examples/compact-fluent-literals.spec")
+        .expect("emit compact literal example");
+    let checks = r#"
+#[cfg(test)]
+mod literal_example {
+    #[test]
+    fn compact_literal_boundaries_survive_emission() {
+        let expected = serde_json::json!([")", "(", ")(", "é🦀)(", ")(", true, true]);
+        assert_eq!(crate::execute("x").unwrap(), expected);
+        assert_eq!(crate::execute("x").unwrap(), expected);
+    }
+}
+"#;
+    run_generated_crate(
+        "linkedspec_fluent_literals",
+        format!("{generated}\n{checks}"),
+    );
+}
+
+#[test]
 fn emitted_cat_arity_example_preserves_values_and_effects() {
     let source = include_str!("../../../examples/cat-arity.spec");
     let parsed = parse_spec_with_user_functions(source).expect("parse cat arity example");

@@ -1222,40 +1222,10 @@ fn compact_fluent_chain_parentheses_are_complete(text: &str) -> bool {
         if bytes.get(pos) != Some(&b'(') {
             return true;
         }
-        pos += 1;
-        let mut depth = 1usize;
-        while pos < bytes.len() {
-            match bytes[pos] {
-                b'"' | b'\'' => {
-                    let Some(next) = skip_delimited_literal_bytes(bytes, pos, bytes[pos]) else {
-                        return false;
-                    };
-                    pos = next;
-                }
-                b'/' => {
-                    if let Some(next) = skip_regex_literal_bytes(bytes, pos) {
-                        pos = next;
-                    } else {
-                        pos += 1;
-                    }
-                }
-                b'(' => {
-                    depth += 1;
-                    pos += 1;
-                }
-                b')' => {
-                    depth -= 1;
-                    pos += 1;
-                    if depth == 0 {
-                        break;
-                    }
-                }
-                _ => pos += 1,
-            }
-        }
-        if depth != 0 {
+        let Some(next) = skip_parenthesized_arguments_bytes(text, pos) else {
             return false;
-        }
+        };
+        pos = next;
 
         pos = skip_ascii_ws(bytes, pos);
         if bytes.get(pos) != Some(&b'.') {
@@ -1264,6 +1234,37 @@ fn compact_fluent_chain_parentheses_are_complete(text: &str) -> bool {
     }
 
     true
+}
+
+/// Return the byte after a balanced argument list using the same literal rules
+/// for multiline completeness, fluent extraction and attached conditions.
+fn skip_parenthesized_arguments_bytes(source: &str, start: usize) -> Option<usize> {
+    let bytes = source.as_bytes();
+    if bytes.get(start) != Some(&b'(') {
+        return None;
+    }
+    let mut pos = start + 1;
+    let mut depth = 1usize;
+    while pos < bytes.len() {
+        match bytes[pos] {
+            b'"' | b'\'' => pos = skip_delimited_literal_bytes(bytes, pos, bytes[pos])?,
+            b'/' if crate::expr::slash_starts_symbol_call(source, pos) => pos += 1,
+            b'/' => pos = skip_regex_literal_bytes(bytes, pos).unwrap_or(pos + 1),
+            b'(' => {
+                depth += 1;
+                pos += 1;
+            }
+            b')' => {
+                depth -= 1;
+                pos += 1;
+                if depth == 0 {
+                    return Some(pos);
+                }
+            }
+            _ => pos += 1,
+        }
+    }
+    None
 }
 
 fn skip_ascii_ws(bytes: &[u8], mut pos: usize) -> usize {
@@ -1366,24 +1367,14 @@ fn parse_fluent_chain_with_remainder(text: &str, line: usize) -> Result<(Vec<Flu
         // parameterless call's unconsumed suffix.
         let argument_input = &remaining[skip_horizontal_space(remaining, 0)..];
         if argument_input.starts_with('(') {
-            if let Some((args, close_idx)) = extract_paren_content_with_end(argument_input) {
-                remaining = argument_input[close_idx + 1..].trim_start();
-                calls.push(FluentCall { method, args });
-            } else {
-                if !compact_fluent_chain_parentheses_are_complete(text) {
-                    return Err(LinkedSpecError::Parse {
-                        line,
-                        message: "unterminated fluent argument list".to_string(),
-                    });
-                }
-                // Balanced quoted/regex delimiters retain their existing
-                // extraction behavior until the separate52.2 repair.
-                calls.push(FluentCall {
-                    method,
-                    args: String::new(),
+            let Some((args, close_idx)) = extract_paren_content_with_end(argument_input) else {
+                return Err(LinkedSpecError::Parse {
+                    line,
+                    message: "unterminated fluent argument list".to_string(),
                 });
-                remaining = "";
-            }
+            };
+            remaining = argument_input[close_idx + 1..].trim_start();
+            calls.push(FluentCall { method, args });
         } else {
             calls.push(FluentCall {
                 method,
@@ -1396,23 +1387,8 @@ fn parse_fluent_chain_with_remainder(text: &str, line: usize) -> Result<(Vec<Flu
 
 /// Extract content between `(` and matching `)`, returning the close index too.
 fn extract_paren_content_with_end(s: &str) -> Option<(String, usize)> {
-    if !s.starts_with('(') {
-        return None;
-    }
-    let mut depth: i32 = 0;
-    for (idx, ch) in s.char_indices() {
-        match ch {
-            '(' => depth += 1,
-            ')' => {
-                depth -= 1;
-                if depth == 0 {
-                    return Some((s[1..idx].to_string(), idx));
-                }
-            }
-            _ => {}
-        }
-    }
-    None
+    let close = skip_parenthesized_arguments_bytes(s, 0)? - 1;
+    Some((s[1..close].to_string(), close))
 }
 
 #[cfg(test)]

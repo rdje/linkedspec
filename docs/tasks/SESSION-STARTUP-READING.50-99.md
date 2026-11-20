@@ -72,15 +72,15 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
 - ID: `SESSION-STARTUP-READING.51.1`
   Status: `pending`
   Priority: Deferred verification under director rule22; activate after the agreed product repair set or at the required pre-push boundary. Do not reopen during ordinary implementation slices.
-  Goal: Run canonical and cross-backend cat admission after focused product repairs.
-  Acceptance: Full local CI including Phase0; verify the common free-helper arity, effects, type/null and shadowing contract through each supported normal/reconstructed/emitted route, including deferred bodies as a separately assessed carrier. Retain generated outputs locally ignored, fix exposed product defects with owning slices, and do not infer this admission from51's bounded proof.
+  Goal: Run canonical and cross-backend admission after the focused cat/fluent product repair set.
+  Acceptance: Full local CI including Phase0; verify cat arity/effects/type/null/shadowing and the fluent literal-boundary contracts through each supported normal/reconstructed/emitted route, including deferred bodies as a separately assessed carrier. Retain generated outputs locally ignored, fix exposed product defects with owning slices, and do not infer this admission from bounded51/52 proof.
 - ID: `SESSION-STARTUP-READING.52`
   Status: `active`
-  Goal: Preserve compact Rust fluent argument whitespace and literal delimiters.
+  Goal: Preserve compact fluent argument whitespace and literal delimiters in Rust and Perl.
   Dependencies: `.3`/`.4`/`.5`; coordinate standalone teaching with `.41.6`.
-  Children: `.52.1`, `.52.2`, `.52.3`
-  Acceptance: Repair both independently confirmed lexical boundaries without changing helper semantics or
-    widening accepted calls. Reconcile supported lifecycle/edge/continuation carriers and public examples.
+  Children: `.52.1`, `.52.2`, `.52.3`, `.52.5`
+  Acceptance: Repair the original Rust boundaries and the separately isolated Perl capture defect without
+    changing helper semantics or widening accepted calls. Reconcile supported lifecycle/edge/continuation carriers and public examples.
 - ID: `SESSION-STARTUP-READING.52.1`
   Status: `done`
   Goal: Accept horizontal whitespace before compact Rust fluent argument parentheses.
@@ -114,17 +114,44 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Reproduction/impact: TOOLBOX.md before section1 says Perl must reject rule-leading braces, while docs/knowledge/standalone-lifecycle-block-audit.md and rust/README.md document the implemented five-backend shorthand. This does not block52.1; current authoritative contract is already located.
   Acceptance: Review current public contract and correct only stale instructions when reactivated; no runtime or broader documentation campaign.
 - ID: `SESSION-STARTUP-READING.52.2`
-  Status: `pending`
+  Status: `done`
   Goal: Keep quoted and regex parentheses out of compact fluent argument depth.
+  Activation: Cleanf34ae15614f249e126fefd9261f44d33d5f9655c; prior51 all11/post-pointer/brief0/clean, no proof job. Product-first rule24; no deferred maintenance activation.
+  Scope: Shared Rust parenthesis extraction/completeness, existing expression slash-call lookahead and actual fluent/attached-condition callers; authored core/runtime/CLI/carrier regressions, shared public example and synchronized teaching. Preserve existing AST/source, helper and malformed-call contracts.
+  Verification tier: `focused`
+  Focused checks: Current CLI/Perl public controls; core exact argument/remainder/line cases; native/reconstructed/generated/CLI and affected source-fidelity/spacing tests; independently compiled emitted example, formatting/book/document/commit integrity.
+  Canonical trigger: Feature admission/final clean push; no public signature, generated format or shared gate change. Wider verification remains separately owned51.1.
+  Claim verification: none: Correctness repair with authored literal-boundary regression expectations; no population, performance or completeness measurement.
   Acceptance: Replace delimiter-only extraction with the established lexical argument boundary rules.
     Lock I.return(")") against the braced twin, then quotes, escaped quotes, regex delimiters, nested calls,
     multiline calls, attached conditions and malformed endings across every actual caller. Preserve exact
     source/diagnostics and valid helper behavior; verify native/generated carriers and public recurrence.
-  Verification: `pending` repair — compact I.return(")") fails Rust compilation while its braced twin returns
+  Historical intake: September pre-repair evidence — compact I.return(")") fails Rust compilation while its braced twin returns
     ")" on both Rust and Perl; Perl accepts the compact form. extract_paren_content_with_end counts every
     parenthesis without quote/regex state, unlike the separate completeness scanner.
   Additional evidence: Julia .1.31 confirms quoted closing-parenthesis truncation and opening-parenthesis empty-call substitution. JULIA-STARTUP-READING.2.20.1/.2 owns its distinct implementation and supported-route proof; exact controls are in docs/knowledge/julia-spec-lexical-boundary-defects.md.
-  Commit: `pending`
+  Nonblocking reference finding: Perl Get compact regex fails handler compilation; braced1/direct lowering work, dumped handler is truncated. Core slash-prefix recognition is causal. Canonical controls/limits: docs/knowledge/rust-body-parser-lexical-boundary-defects.md.52.5 owns the immediate next repair; initial dump255 gets no producer-exit credit.
+  Existing escape boundary: Compact/braced controls retain the same backslash. Preserve that value; decoder SUPPORTING-SOURCE-READING.2.4 stays deferred.
+  Compatibility blocker: Compact division-chain null versus braced3 exposes slash skipping across fluent calls. Reuse expr.rs lookahead before regex skipping; keep parenthesized regex precedence.
+  Verification: Actual authored primary CLI regression RED on the original parser. Final native25 PASS: core literal5/spacing4/source-fidelity6 and runtime literal5/spacing3/source-fidelity2. All outer caller arguments, inline/file CLI, native/reconstructed/generated plans, multiline/attached conditions, exact bytes/lines and malformed-call errors are covered. Independently compiled emitted example1 PASS. Formatting/book/document checks govern landing; no full CI/admission claim.
+  Outcome: One literal-aware boundary scanner serves completeness/extraction/attached conditions. Existing expr.rs slash lookahead preserves division calls and parenthesized regex precedence. No silent empty-call substitution, helper-domain/escape-value change, public signature, serialized format or dependency movement. New Perl compact-regex product defect52.5 is next; broader51.1 remains deferred.
+  Commit: `SESSION-STARTUP-READING.52.2: preserve compact fluent literal boundaries`.
+
+  Landing blocker: First normal hook rejects task-collection size. Compact only these new notes, retaining details in the Knowledge card/tests; no cap or gate change. Product proof is unchanged.
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Normal CLI quoted-close failure/open null; braced controls work; authored CLI RED. Separate Perl52.5 is isolated.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — parser.rs literal-blind extraction disagrees with completeness; slash skipping also crosses methods. Public controls and expr.rs lookahead distinguish both.
+  - [x] **FIX** — Shared literal-aware boundaries plus existing slash-call decision; typed Parse failure replaces empty-call substitution. No escape-value/domain change.
+  - [x] **ADDRESSED (verified)** — Native25/emitted1 PASS: actual callers, inline/file CLI, reconstructed/generated plans, conditions, multiline and division/regex controls.
+  - [x] **NO REGRESSION** — Spacing7/source-fidelity8 and typed line/message checks pass; decoder work/full51.1 remain deferred.
+  - [x] **LOCKSTEP** — Tested book example, Rust guide, Knowledge and live/task/resume pointers align; product52.5 next. Normal commit integrity governs landing.
+
+- ID: `SESSION-STARTUP-READING.52.5`
+  Status: `pending`
+  Priority: Product defect; activate immediately after52.2's clean commit, before unrelated work. Deferred maintenance remains deferred.
+  Goal: Preserve regex parentheses in Perl compact fluent argument capture.
+  Reproduction/impact: I.return(matches(")", /\)/)) fails handler compilation while its braced twin returns1; public lowering accepts the complete expression, but emitted handler source loses its final closing parenthesis. Compact valid DSL cannot safely carry this regex argument.
+  Acceptance: Reproduce through Get/runtime_ctx_ref, parsed/captured payload and generated source; fix the exact balanced-capture mechanism, preserve valid strings/regex/nested calls/effects and malformed-call diagnostics, add normal/emitted recurrence and public teaching. Do not infer other backends or outer-brace54 closure.
 - ID: `SESSION-STARTUP-READING.53`
   Status: `pending`
   Goal: Preserve unsupported Rust header-rest suffixes for the same validation as body-line twins.

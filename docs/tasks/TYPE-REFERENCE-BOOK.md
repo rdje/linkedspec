@@ -22,7 +22,7 @@ Bounded selected/copy/count/length/aggregate/joined/default/index/has_key/emptin
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `SESSION-STARTUP-READING.52.2` | `pending` | Next product repair: compact quoted/regex argument boundaries after focused cat51. Full verification51.1 and nonblocking maintenance remain deferred under rules22/24. |
+| 1 | `SESSION-STARTUP-READING.52.5` | `pending` | Next concrete product repair: Perl compact-regex capture after Rust52.2. Full51.1, decoder SUPPORTING2.4 and nonblocking maintenance remain deferred under rules22/24. |
 | 2 | `TYPE-REFERENCE-BOOK.1.2.23.1.42` | `completed` | Own84/66 contract passes/18 terminal-supported concat composition failures;84 module-dump pairs/first readonly14/current126; frozen bounded80, no production change. |
 | 3 | `TYPE-REFERENCE-BOOK.1.2.23.4.28` | `completed` | Selected route-specific raw fields/normal128 per host/legacyRED1/rawGREEN0; historical scope qualified, full admission separate. |
 | 4 | `TYPE-REFERENCE-BOOK.1.2.23.4.18` | `active` | Bounded18.1 canonical/lookup18.3 are committed; broader routing/pressure18.2 follows feature coverage. |

@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-20 — preserve literals in compact Rust arguments
+
+SESSION-STARTUP-READING.52.2: Completeness, extraction and attached conditions share literal-aware parentheses. Quoted/regex parentheses retain arguments and source positions; unfinished lists remain typed errors. Existing expression lookahead preserves division-call boundaries. Normal CLI/carrier, authored public/emitted and direct spacing/source-fidelity regressions cover the repair. Existing escape decoding stays deferred; separate Perl compact-regex defect52.5 is owned next. Focused proof, full admission51.1 separate.
+
 ## 2026-11-20 — align cat arity and helper precedence
 
 SESSION-STARTUP-READING.51: Rust free cat now returns null before operand evaluation for fewer than two fragments. A shared example also exposes/fixes Perl invalid-arity fallback into a same-named codeblock variable; valid concatenation stays unchanged. Authored normal CLI/native/reconstructed/generated/emitted and Perl regressions cover effects, typed nulls and reserved helper names. Public teaching uses the same source. Focused repair; full admission remains separate.

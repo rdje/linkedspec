@@ -1210,6 +1210,17 @@ struct Parser<'a> {
     forced_slash_call: Option<usize>,
 }
 
+/// Let outer argument scanners reuse the expression parser's established
+/// slash-call/regex distinction without parsing or evaluating an expression.
+pub(crate) fn slash_starts_symbol_call(source: &str, position: usize) -> bool {
+    if source.as_bytes().get(position) != Some(&b'/') {
+        return false;
+    }
+    let mut parser = Parser::with_character_base_and_mode(source, 0, BlockParseMode::Established);
+    parser.pos = position;
+    parser.symbol_call_token_at_current() == Some("/")
+}
+
 /// A continuation depends only on its source position, not on earlier AST nodes.
 /// Keep retries on the heap so long sequences do not grow the native call stack.
 struct StatementParseFrame {

@@ -289,6 +289,30 @@ Top::
 The `Top` example is equivalent to `I { message = "ok"; return(message) }`: each method in the
 chain executes as a lifecycle statement for the receiver marker.
 
+### Literal parentheses in compact calls
+
+Rust finds argument boundaries without counting parentheses inside single-quoted, double-quoted or regex
+literals. Escaped quotes stay inside their literal; existing string-value interpretation is unchanged.
+Nested calls, multiline lifecycle arguments and attached `.when(...)` conditions use the same boundary rule.
+Division calls such as `/(9, 3)` retain their existing call syntax.
+
+```text
+{{#include ../../../../examples/compact-fluent-literals.spec}}
+```
+
+After building the Rust CLI as described in the Rust guide, run:
+
+```sh
+rust/target/debug/linkedspec-rust --spec-file examples/compact-fluent-literals.spec --input x
+```
+
+The initializer returns `[")", "(", ")(", "é🦀)(", ")(", true, true]`. A closing parenthesis
+inside a literal cannot end the argument list, and an opening one cannot turn the call into a parameterless
+call. An unfinished list still reports its source line as a parse error.
+
+The Perl reference currently needs the braced lifecycle form for regex arguments containing parentheses,
+for example `I { return(matches(")", /\)/)) }`; compact regex capture has a separately owned repair.
+
 ## Empty action edges
 
 An empty action edge is a compact call shape:
