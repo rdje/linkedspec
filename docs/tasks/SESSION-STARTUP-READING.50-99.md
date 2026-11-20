@@ -75,6 +75,8 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Priority: Deferred verification under director rule22; activate after the agreed product repair set or at the required pre-push boundary. Do not reopen during ordinary implementation slices.
   Goal: Run canonical and cross-backend admission after the focused cat/fluent product repair set.
   Acceptance: Full local CI including Phase0; verify cat arity/effects/type/null/shadowing and the fluent literal-boundary contracts through each supported normal/reconstructed/emitted route, including deferred bodies as a separately assessed carrier. Retain generated outputs locally ignored, fix exposed product defects with owning slices, and do not infer this admission from bounded51/52 proof.
+  Dart2.6 deferred scope: Full Dart gate and source-tail/whole-token CLI, restore, plan/emitted recurrence with lifecycle-header diagnostic precedence. Remains pending until the product set is complete; no activation here.
+
 - ID: `SESSION-STARTUP-READING.52`
   Status: `active`
   Goal: Preserve compact fluent argument whitespace and literal delimiters in Rust and Perl.

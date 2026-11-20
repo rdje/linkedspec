@@ -559,7 +559,7 @@ conditions keep both branches. Frontend errors retain the unfinished call's open
 Closing-line successors keep their own lines, and meaningful whitespace inside
 multiline quoted/pattern literals survives compact and braced forms. Existing bare
 and empty-call meanings remain. Native/restored/plan and independent emitted reuse
-controls pass; broad admission and invalid-suffix repair remain separate.
+controls pass; broad admission remains separate; source-tail validation is covered below.
 
 From the repository root:
 
@@ -568,4 +568,20 @@ bash tools/run_dart_project_data.sh run dart/bin/linkedspec_dart.dart --spec-fil
 ```
 
 Result: `[")","(",")(","é🦀)(",")(",true,true]`. Full worked examples live in
+`docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md`.
+
+### Source tails and validation
+
+Unsupported source after a recognized item is retained for validation:
+`Top:: /x/ @unexpected` and `Top:: E { return("ok") } @unexpected` reject.
+Standalone fluent tails such as `.Top() @unexpected`, `.Töp()` and `.Top-Rule()`
+also reject. The method grammar remains ASCII. Comments, literal contents and
+recognized successor items keep their existing meaning.
+
+`parseSpec` preserves Raw for inspection; `validateSpec` and default `compileSpec`
+reject it with its actual source line. JSON restoration retains that diagnostic,
+including multiline/CRLF origins. The existing lifecycle-I typed-header exception
+and legacy plain data remain unchanged. Normal CLI rejection and valid native,
+generated-plan and independent emitted reuse controls pass. Broader admission is
+separately deferred; detailed examples live in
 `docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md`.

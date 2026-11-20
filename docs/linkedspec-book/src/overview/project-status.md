@@ -2782,14 +2782,15 @@ produces those keys. `DART-STARTUP-READING.2.5.1-.2.5.2` own affected-route proo
 `docs/knowledge/dart-mcp-unicode-key-order-gap.md` retains all five probes. The 11 passing existing
 tests do not close this defect; wire, other serializers and other backends remain unproven by it.
 
-**Known Dart limitation — discarded body suffixes:** `Top:: /x/ @unexpected` currently produces
-the same body AST as `Top:: /x/` and passes validation and normal compilation. The same loss
-occurs after an `E { return("ok") }` block, on both header and body lines. Moving the invalid
-suffix to its own line rejects it; explicit/bare I and malformed action-edge controls also reject.
-Fourteen exact source/AST/validation/compiler controls live in `docs/knowledge/dart-body-suffix-omission.md`.
-Gated repair `DART-STARTUP-READING.2.6` owns complete suffix retention and diagnostic compatibility.
-Passing existing tests does not close this defect; runtime, generated carriers and other backends
-were not exercised by this probe.
+**Dart source-tail repair — focused checks passing:** DART2.6 retains unsupported
+suffixes after regex, lifecycle and body-fluent elements for default validation.
+Malformed header/body, Unicode/hyphen method suffixes and multiline closing-line
+tails now reject with their source ownership preserved. Comments, literals and
+recognized successors remain valid; the established lifecycle-I typed diagnostic
+exception stays intact. All69 selected tests pass, including normal CLI rejection,
+restored-source checks and independent emitted valid-source reuse. Exact controls
+and historical observations live in `docs/knowledge/dart-body-suffix-omission.md`.
+Broader Dart/CI/source-tail admission is deferred under startup51.1.
 
 **Dart compact literal repair — focused checks passing:** DART2.7 preserves quoted
 and regex parentheses through compact calls, including multiline arguments and
@@ -2799,15 +2800,14 @@ later rule operand's slash, and literal whitespace survives compact/braced forms
 Native/restored/generated-plan and independent emitted reuse controls pass, along
 with the ordinary file CLI example. All78 selected tests pass. Exact controls and
 historical failures live in `docs/knowledge/dart-spec-lexical-boundary-defects.md`.
-Broad2.2.1/54.3/full51.1 admission stays deferred; suffix repair2.6 is next.
+Broad2.2.1/54.3/full51.1 admission stays deferred; source-tail repair2.6 is now focused-checked.
 
-**Additional Dart suffix limitation — standalone body fluents:** `.Töp()` is parsed as method
-`T`, while `.Top-Rule()` and `.Top() @unexpected` produce the same body AST as `.Top()`.
-All three malformed forms pass validation and normal compilation. Own-line and invalid-prefix
-controls reject. These seven controls concern body syntax, not the Unicode rule-label table,
-and do not claim helper execution. Existing repair `DART-STARTUP-READING.2.6` now includes
-the fluent adapter's discarded remainder; `docs/knowledge/dart-body-fluent-suffix-loss.md`
-preserves exact reproduction. The passing Unicode tests do not close this uncovered boundary.
+**Dart body-fluent suffix acceptance is repaired:** `.Töp()`, `.Top-Rule()` and
+`.Top() @unexpected` retain their unsupported text and fail ordinary validation.
+The original ASCII/comment controls remain accepted. Method grammar and Unicode
+rule-label identity stay unchanged; this does not admit detached body fluents as
+lifecycle helpers. See `docs/knowledge/dart-body-fluent-suffix-loss.md` for the
+bounded repair and historical seven-case intake.
 
 **Known Dart limitation — nested progressive authority:** direct dispatch enforces its step,
 result-node and diagnostic byte limits, but a nested request can supply wider grants.

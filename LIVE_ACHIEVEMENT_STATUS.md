@@ -6,14 +6,15 @@ Full PNT, product first under director rule24. Rust/Perl compact literal boundar
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.7 — Compact literal arguments, multiline grouped patterns, division boundaries, attached conditions and closing-line origins repaired. Literal whitespace survives compact and braced controls; malformed calls reject. Final78 focused tests, analysis/file CLI and independent emitted reuse PASS. Broad2.2.1/54.3/full51.1 deferred.
+DART-STARTUP-READING.2.6 — Unsupported source suffixes survive adapters/body loops and reject at default validation. Initial7 RED; source63 plus staged6, analysis/normal CLI and independently executed emitted valid-source reuse PASS. Existing lifecycle-header FormatException fields remain exact. Full Dart/CI/source-tail verification is deferred51.1.
 
 ## Next Action
 
-Activate DART-STARTUP-READING.2.6 from clean Git: retain unsupported source suffixes through adapters and both body loops. Read its leaf and canonical body-suffix/body-fluent cards, freeze reference behavior and malformed/valid controls, then repair normal source/compile/carriers. Keep nonblocking maintenance and broad admission deferred under22/24.
+Activate DART-STARTUP-READING.2.1.1 from clean Git: freeze complete attached-switch validation against normative grammar and reference behavior before implementation2.1.2. Read its leaf and canonical switch-body card. Keep nonblocking maintenance and broad verification deferred under22/24.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.6 —Unsupported source suffixes retained/rejected; source63/staged6, CLI/analysis/emitted reuse and typed-header compatibility PASS.
 - DART-STARTUP-READING.2.7 —Compact literal/argument scopes, multiline origins and literal whitespace; focused78/CLI/analysis and emitted reuse PASS.
 - DART-STARTUP-READING.2.2.2 —Dart source/programmatic regex-brace repair; focused54, CLI/analysis and independent emitted reuse PASS.
 - SESSION-STARTUP-READING.54.2.2 —Rust compound/nested slash capture, contextual provenance and prefix balance; core14/runtime10/direct27/unit5/emitted1 PASS.
@@ -29,7 +30,6 @@ Activate DART-STARTUP-READING.2.6 from clean Git: retain unsupported source suff
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.3 —53 verified outputs untracked/local/source bytes exact; historical empty/duplicate false PASS fixed, native14/force/current generation/healthy-reader compatibility PASS.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.2 —115 generated monitor entries untracked/local bytes/modes/source sets exact; copies/manifest/force/current generation/readers PASS.
 - GENERATED-TASK-INDEX.1.1 —source-driven v1/staged consumers;15 lookups/three regenerate/six force controls; three index entries/10094 bytes removed with inputs/local bytes preserved.
-- GENERATED-TASK-INDEX.1.0 —three source declarations/20 exact records,15 existing lookups/13 refusals/23 unchanged witnesses; integration pending.
 
 ## History
 

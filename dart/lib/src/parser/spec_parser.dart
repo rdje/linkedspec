@@ -374,9 +374,7 @@ List<BodyElement>? _parseInlineBody(
       allowBareEdge: elements.isEmpty,
     );
     if (parsed == null) {
-      if (elements.isEmpty ||
-          _startsWithEdgeToken(trimmed) ||
-          _isUnsupportedLifecycleRemainder(elements, trimmed)) {
+      if (!_isLifecycleDiagnosticHeader(elements, trimmed)) {
         elements.add(
           BodyElement(
             kind: RawBodyElementKind(text: trimmed),
@@ -503,9 +501,7 @@ List<BodyElement> _parseBodyElements(List<String> lines, _LineCursor cursor) {
       allowBareEdge: elements.isEmpty,
     );
     if (parsed == null) {
-      if (elements.isEmpty ||
-          _startsWithEdgeToken(trimmed) ||
-          _isUnsupportedLifecycleRemainder(elements, trimmed)) {
+      if (!_isLifecycleDiagnosticHeader(elements, trimmed)) {
         elements.add(
           BodyElement(
             kind: RawBodyElementKind(text: trimmed),
@@ -540,7 +536,9 @@ List<BodyElement> _parseBodyElements(List<String> lines, _LineCursor cursor) {
   return elements;
 }
 
-bool _isUnsupportedLifecycleRemainder(
+// Compact recursive-observation negatives carry a header-shaped suffix after I.
+// Keep the established typed action diagnostic instead of masking it with Raw.
+bool _isLifecycleDiagnosticHeader(
   List<BodyElement> elements,
   String remainder,
 ) {
@@ -550,7 +548,7 @@ bool _isUnsupportedLifecycleRemainder(
   final kind = elements.last.kind;
   return kind is CodeBlockBodyElementKind &&
       kind.lifecycle == 'I' &&
-      _parseRuleHeaderFields(remainder) == null;
+      _parseRuleHeaderFields(remainder) != null;
 }
 
 _ParsedElement? _parseSingleElement(
@@ -819,7 +817,7 @@ _ParsedElement? _parseSingleElement(
         source: fullMatch,
         line: lineNumber,
       ),
-      remainder: '',
+      remainder: fluent.remainder,
       advanced: fluent.advanced,
     );
   }
@@ -1135,9 +1133,6 @@ bool _isAsciiDigits(String value) {
   }
   return true;
 }
-
-bool _startsWithEdgeToken(String input) =>
-    input.startsWith('->') || input.startsWith('=>');
 
 _ConsumedBlock? _consumeBlockFromRest(
   List<String> lines,

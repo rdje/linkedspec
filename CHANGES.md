@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-20 — retain unsupported Dart source suffixes
+
+DART-STARTUP-READING.2.6: Both source-body loops retain unsupported remainders as Raw, and the standalone fluent adapter forwards its remainder. Default validation now rejects the seven previously accepted malformed regex/E/fluent suffixes while preserving exact source lines. Recognized successors, comments/literals, programmatic Raw/plain compatibility and the existing lifecycle-I typed-header exception remain. Source63 plus staged6 tests, analysis, normal CLI rejection and independent emitted valid-source reuse pass. Full Dart/CI/source-tail admission is explicitly deferred51.1. Next product task: attached-switch contract2.1.1.
+
 ## 2026-11-20 — preserve Dart compact literal arguments
 
 DART-STARTUP-READING.2.7: Compact quoted/regex arguments retain parentheses, nesting, spacing and multiline literals. One extractor uses complete lookahead with bounded argument grammar to preserve grouped patterns and numeric division. Source origins survive closing-line successors, attached conditions keep their full branches, and malformed calls reject at their opening line. Shared literal-aware block normalization also preserves meaningful whitespace in the braced control. Final78 focused tests, analysis, file CLI and independent emitted reuse pass. Broad2.2.1/54.3/full51.1 and unrelated suffix2.6 remain deferred;2.6 is the next product repair.

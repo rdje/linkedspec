@@ -872,3 +872,40 @@ The explicit assignments make the value flow visible. That is usually better tha
 ## Deeper reference
 
 For the full lifecycle-block contract catalog with emitted-Perl examples, see `USER_GUIDE_ActionIR_Contracts.md` and `USER_GUIDE_ActionIR_EmittedPerlReference.md` in the repo root. These are the exhaustive working references while the book continues growing.
+
+### Unsupported source tails in Dart
+
+Several recognized rule items can share a line:
+
+```text
+Top:: I { set(out, "ok") } /x/ E { return(out) } # comment
+Other: /y/
+```
+
+On input `x`, `Top` returns `"ok"`. New rule definitions belong on separate lines.
+A `#` comment ends the current line; text inside quoted or regex literals remains
+data. Other unrecognized suffixes reach validation. For example, each of these
+Dart sources is rejected:
+
+```text
+Top:: /x/ @unexpected
+Top:: E { return("ok") } @unexpected
+Top:: .Top() @unexpected
+Top:: .Töp()
+Top:: .Top-Rule()
+```
+
+Fluent method spelling stays ASCII; Unicode rule labels are a separate feature.
+For embedded Dart users, `parseSpec` preserves unsupported text as Raw for inspection,
+while `validateSpec` and default `compileSpec` report its source line. Multiline
+closing-line tails retain their actual line, including with CRLF source. The CLI
+rejects malformed source with compilation failure. Existing lifecycle-I typed
+error precedence remains intact.
+
+```sh
+bash tools/run_dart_project_data.sh run dart/bin/linkedspec_dart.dart --inline-spec 'Top:: /x/ @unexpected' --input x
+```
+
+This exits with status1. Valid source still works through JSON restoration,
+generated plans and independently loaded emitted libraries; the tested emitted
+modules preserve distinct values on repeated use. Broader admission remains separate.

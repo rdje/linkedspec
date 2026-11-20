@@ -6,14 +6,63 @@ answers:
   - why does Dart accept an invalid suffix after a lifecycle E block
   - does Dart preserve every unconsumed body suffix for validation
   - which task owns Dart body suffix omission
-date: 2026-09-09
-status: confirmed bounded defect; repair pending DART-STARTUP-READING.2.6
+date: 2026-11-20
+status: repaired with focused checks under DART-STARTUP-READING.2.6; broad verification deferred
 tags: [dart, parser, validation, source, diagnostics, DART-STARTUP-READING]
-evidence: "DART-STARTUP-READING.1.11 reads spec_parser.dart 1-744 and runs fourteen parseSpec/validateSpec/normal compileSpec controls. Four invalid regex/E tails disappear and compile; four valid controls compile; six invalid own-line/I/edge controls retain Raw and reject. No source repair or runtime/carrier/other-backend proof."
-reverify: "Run DART_BODY_SUFFIX, the managed Dart invocation and DART_BODY_SUFFIX_VERIFY below. Assertions describe the pre-repair defect, not repair acceptance."
+evidence: "DART2.6: initial21 intake tests reproduce7 missing-Raw failures; selected69 focused tests PASS (suffix28/direct41), including source/restored rejection, valid native/plan controls, normal CLI rejection and independently executed emitted reuse. Existing lifecycle-header typed diagnostics remain exact."
+reverify: "cd dart && bash ../tools/run_dart_project_data.sh test --concurrency=1 test/body_suffix_retention_test.dart test/spec_parser_test.dart test/spec_validator_test.dart test/standalone_lifecycle_block_contract_test.dart test/recursive_observation_contract_test.dart test/staged_parser_registry_test.dart"
 ---
 
-## Measured boundary
+## Current repair
+
+DART2.6 makes both `_parseInlineBody` and `_parseBodyElements` retain every
+unrecognized remainder as `RawBodyElementKind`, preserving the actual remainder's
+source and one-based line. The standalone fluent adapter forwards its remainder
+instead of discarding it. Existing default validation already rejects Raw, so
+ordinary compilation cannot accept the recognized prefix of malformed source.
+For example, `Top:: /x/ @unexpected` now fails at line1; the Perl primary-command
+control also rejects that exact source with compilation failure.
+
+The frontend stays permissive for inspection: `parseSpec` returns recognized
+nodes plus retained Raw; `validateSpec` and default `compileSpec` reject it.
+JSON-restored Raw retains the same source diagnostic. Programmatic/serialized
+Raw remains readable and default validation still rejects it; legacy plain-block
+compatibility and the AST/generated formats are unchanged.
+
+One existing compatibility exception remains explicit. `_isLifecycleDiagnosticHeader`
+recognizes a header-shaped suffix after lifecycle I, preserving the established
+recursive-observation diagnostic rather than replacing it with a generic Raw error.
+The new explicit/shorthand, header/body and restored controls compare the existing
+`FormatException` message/source/offset against the direct ActionIR oracle. Actual
+next-line headers and recognized same-line successor items remain parsed normally.
+This repair does not add inline rule-definition semantics or change that exception.
+
+`dart/test/body_suffix_retention_test.dart` retains all14 original and7 body-fluent
+intake sources, then adds multiline LF/CRLF/Unicode origins, compact/edge/continuation
+tails, recognized successors, literal/comment controls and programmatic Raw. CLI
+malformed-source controls exit1 without output; the valid CLI route still returns
+`"ok"`. Two independently emitted valid modules return distinct `"ok"`/`"tail-safe"`
+values on reuse in a fresh process. Rejected source fails during preparation; no
+invalid compiled/generated payload admission is claimed.
+
+Initial7 missing-Raw tests fail before the repair; selected69 focused tests pass
+(63 source/diagnostic tests plus6 staged-registry compatibility tests).
+Changed-file analysis and book/commit checks accompany landing. Broader Dart/CI
+and source-tail admission are separately deferred in startup51.1 until the agreed
+product repair set is complete. No complete historical working-tree replay is
+claimed. The old observations and replay below are historical; their broken-state
+assertions are superseded.
+
+Reference control, from the repository root:
+
+```sh
+perl bin/linkedspec --inline-spec 'Top:: /x/ @unexpected' --input x
+```
+
+It exits1 with `linkedspec: parser compilation failed`; this single control does
+not establish a fresh cross-backend matrix.
+
+## Historical September9 boundary (superseded)
 
 Four malformed sources lose `@unexpected`: regex and lifecycle-E blocks, each on the rule
 header or on a body line. Their ASTs retain the valid element but contain no Raw node for

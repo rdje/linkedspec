@@ -1,19 +1,36 @@
 ---
 id: dart-body-fluent-suffix-loss
-title: Dart standalone body fluents discard unsupported suffixes before validation
+title: Dart standalone body fluent suffixes reach default validation
 answers:
   - why does Dart accept .Töp as fluent method T
   - does Dart body fluent parsing discard invalid suffixes
   - where is the Dart standalone fluent remainder lost
   - which repair owns Dart body fluent whole-token parsing
-date: 2026-09-09
-status: confirmed bounded defect; repair owned by DART-STARTUP-READING.2.6
+date: 2026-11-20
+status: normal source acceptance repaired with focused checks under DART-STARTUP-READING.2.6
 tags: [dart, parser, fluent, unicode, diagnostics, DART-STARTUP-READING]
-evidence: "DART-STARTUP-READING.1.13 reconciles Unicode identifier isolation with seven body-fluent parseSpec/validateSpec/default compileSpec controls. Three malformed suffixes disappear and compile, two accepted controls compile, and two Raw controls reject. No runtime/emitted or fresh other-backend result."
-reverify: "Run DART_BODY_FLUENT, the managed Dart invocation and DART_BODY_FLUENT_VERIFY below; assertions describe the pre-repair state."
+evidence: "DART2.6 forwards standalone fluent remainders and preserves failed suffixes in both body loops. The three previously accepted malformed fluent forms now retain Raw and reject; all7 original fluent controls are frozen in body_suffix_retention_test.dart. Selected69 focused tests pass."
+reverify: "cd dart && bash ../tools/run_dart_project_data.sh test --concurrency=1 test/body_suffix_retention_test.dart; full selection and limits: docs/knowledge/dart-body-suffix-omission.md"
 ---
 
-## Source and measured boundary
+## Current repair
+
+DART2.6 forwards the fluent parser's remainder to the body loops. Those loops
+retain unsupported text for ordinary validation. `.Töp()`, `.Top-Rule()` and
+`.Top() @unexpected` now reject instead of compiling a recognized prefix. Raw
+keeps the unsupported fragment, its source and actual line, including after
+multiline arguments. The ASCII method grammar and Unicode rule-label tables stay
+unchanged. `parseSpec` can still expose a recognized prefix plus Raw for inspection;
+whole-token acceptance is enforced by validation/default compilation.
+
+ASCII/comment controls remain accepted. This does not activate detached body
+fluents as lifecycle helpers. Exact normal/restored/CLI controls, RED/GREEN and
+valid native/plan/emitted proof are retained in
+`docs/knowledge/dart-body-suffix-omission.md` and
+`dart/test/body_suffix_retention_test.dart`. Broad verification stays deferred
+under startup51.1; the historical replay below describes the superseded failure.
+
+## Historical September9 source boundary (superseded)
 
 The generated Unicode rule-label table is not the cause. Standalone body fluents use their
 separate ASCII method grammar. In `dart/lib/src/parser/spec_parser.dart:766`, the adapter

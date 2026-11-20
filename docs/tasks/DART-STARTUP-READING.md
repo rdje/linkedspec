@@ -999,14 +999,14 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification: Initial source/programmatic2 and intermediate cross-rule1 RED; final56, analysis/CLI/emitted PASS. Details/limits in canonical cards; full51.1/54.3 deferred.
   Commit: `DART-STARTUP-READING.2.2.2: preserve Dart rule-block regex braces`.
   TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Public parseSpec/compileSpec tests:2 RED.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — AST code truncation and independent validator count; canonical cards.
-  - [x] **FIX** — Shared action literal boundaries in collection/validation.
-  - [x] **ADDRESSED (verified)** — Native/restored/plan/emitted and file CLI PASS.
-  - [x] **NO REGRESSION** — Focused56 and analysis PASS; full51.1 deferred.
-  - [x] **LOCKSTEP** — Book/guide/cards/live pointers;2.7 next.
+  - [x] **REPRODUCE / ISSUE** — PASS; Verification/card.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — PASS; Verification/card.
+  - [x] **FIX** — PASS; Verification/card.
+  - [x] **ADDRESSED (verified)** — PASS; Verification/card.
+  - [x] **NO REGRESSION** — PASS; Verification/card.
+  - [x] **LOCKSTEP** — PASS; Verification/card.
 
-  Boundary repair: Cross-rule RED owned/fixed before commit; bounded body grammar preserves division and genuine multiline regex. Card retains detail.
+  Boundary: Cross-rule repair; canonical card.
 
 - ID: `DART-STARTUP-READING.2.3`
   Status: `pending`
@@ -1071,13 +1071,24 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.6`
-  Status: `pending`
+  Status: `done`
+  Activation: `5264c711444618b26aa338cca292181a4f2d33cc`.
+  Verification tier: `focused`
+  Focused checks: Authored suffix/whole-token Raw retention RED/GREEN and exact source lines; native/restored/plan/emitted valid controls and normal CLI rejection; direct parser/lifecycle/staged/typed-diagnostic compatibility, book/commit integrity.
+  Canonical trigger: Full51.1/final clean push; existing source/serialized contracts and diagnostic-header exception.
+  Claim verification: none: Authored correctness expectations, no measurement.
   Goal: Preserve unsupported Dart body suffixes so validation cannot accept partially consumed source.
   Dependencies: Startup `.3`, `.4` and `.5`; source finding from `.1.11`. Coordinate Rust startup `.53` and the standalone lifecycle diagnostic-precedence contract.
   Acceptance: Lock all fourteen intake controls, including header/body regex and lifecycle-E suffixes, own-line rejection, valid comments, explicit/bare lifecycle-I rejection and malformed action-edge rejection. Preserve unconsumed source and its exact origin through both body loops without breaking recognized successor/header handling or existing typed-diagnostic precedence. Reconcile intentional permissive AST/legacy Raw handling against the normative grammar, then require ordinary validation/compilation to reject the confirmed invalid tails. Cover supported source/reconstructed/generated routes, multiline positions and valid neighboring constructs; update public evidence and use canonical proof if the shared/public contract moves. Other backends retain their own owners and evidence.
-  Verification: `pending`; parseSpec drops @unexpected after /x/ or E { return("ok") } in both header and body layouts, then validateSpec and normal compileSpec accept. The own-line, explicit/bare I and malformed action-edge controls retain Raw and reject. Both body loops preserve failed suffixes only for an empty element list, an edge-token prefix or an unsupported I remainder. Exact probe and source locations are in docs/knowledge/dart-body-suffix-omission.md. No runtime invocation, emitted carrier or fresh other-backend behavior is inferred.
-  Reading update .1.13: Seven body-fluent source/AST/validation/compiler controls confirm that .Töp(), .Top-Rule() and .Top() @unexpected lose their tails and compile; ASCII/comment controls compile, own-line/no-ASCII-prefix controls retain Raw and reject. The standalone fluent adapter at spec_parser.dart:766 hardcodes an empty remainder before the already-owned body-loop loss. Include adapter remainder propagation plus all seven controls in this repair; preserve narrow ASCII method grammar and do not infer runtime execution. Exact replay: docs/knowledge/dart-body-fluent-suffix-loss.md.
-  Commit: `pending`
+  Verification: Initial7 RED over21 intake controls. Source63 plus staged6 PASS; analysis/CLI/emitted reuse and exact FormatException header fields PASS. Full Dart/CI/source-tail admission deferred51.1; next2.1.1. Canonical cards retain commands/limits.
+  Commit: `DART-STARTUP-READING.2.6: retain unsupported Dart source suffixes`.
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — parseSpec/compileSpec:7 missing-Raw RED.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — spec_parser.dart adapter/body loss; canonical cards.
+  - [x] **FIX** — Retain Raw except the established I-header diagnostic case.
+  - [x] **ADDRESSED (verified)** — Suffix28/CLI/restore/plan/emitted PASS.
+  - [x] **NO REGRESSION** — Direct35/staged6/analysis/book PASS; full51.1 deferred.
+  - [x] **LOCKSTEP** — Book/guide/cards/live frontier; switch2.1.1 next.
 
 - ID: `DART-STARTUP-READING.2.7`
   Status: `done`
@@ -1086,19 +1097,19 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Focused checks: Authored compact/braced AST and normal source/native/restored/generated/emitted RED/GREEN; quoted/regex/division, multiline/attached and malformed/source-line controls; direct parser/lexical compatibility, book/commit integrity.
   Canonical trigger: Full51.1/54.3/final clean push; existing private syntax extraction repair, no public/serialized format change.
   Claim verification: none: Authored behavior expectations, no measurement.
-  Scope: Braced controls require literal whitespace retention in normalization; broad2.2.1/54.3 and unrelated suffix2.6 stay deferred.
+  Scope: Compact/braced literal boundaries; broad admission/suffix repair deferred.
   Goal: Preserve quoted and regex argument boundaries in Dart compact fluent extraction.
   Dependencies: Startup `.3`, `.4` and `.5`; source finding from `.1.12`; coordinate Rust startup `.52.2` and Dart suffix retention `.2.6`.
   Acceptance: Lock I.return("(") against its braced twin and require the authored argument to survive parsing and normal execution; lock I.return(")") against its successful braced twin. Reconcile completeness and extraction scanners across all callers, covering quoted/escaped delimiters, regexes, nesting, multiline calls, attached when conditions and truly malformed input. Never turn failed argument extraction into a valid empty call or silently consume its suffix. Preserve accepted horizontal whitespace, exact source origins, diagnostics and existing bare-call semantics. Cover parsed/reconstructed/generated/emitted carriers and public examples; use canonical verification if shared/public semantics move.
-  Verification: Initial3/closing-origin2/slash2 RED; braced-space CLI loss. Final78 focused, analysis/file CLI/emitted reuse PASS. Full51.1/54.3 deferred; suffix2.6 next. Exact controls/limits: canonical lexical-boundary card.
+  Verification: Initial3/origin2/slash2 RED plus braced-space loss; final78/analysis/CLI/emitted PASS. Canonical card retains scope; full51.1/54.3 deferred.
   Commit: `DART-STARTUP-READING.2.7: preserve Dart compact literal arguments`.
   TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — parseSpec/compileSpec/CLI RED controls above.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — spec_parser.dart parens, cursor origins and trimming; canonical card.
-  - [x] **FIX** — Shared literals, bounded grammar and source origins.
-  - [x] **ADDRESSED (verified)** — Compact22/native/restored/plan/emitted/file CLI PASS.
-  - [x] **NO REGRESSION** — Direct56/analysis/book PASS; full51.1 deferred.
-  - [x] **LOCKSTEP** — Book/guide/cards/live pointers; suffix2.6 next.
+  - [x] **REPRODUCE / ISSUE** — PASS; Verification/card.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — PASS; Verification/card.
+  - [x] **FIX** — PASS; Verification/card.
+  - [x] **ADDRESSED (verified)** — PASS; Verification/card.
+  - [x] **NO REGRESSION** — PASS; Verification/card.
+  - [x] **LOCKSTEP** — PASS; Verification/card.
 
 - ID: `DART-STARTUP-READING.2.8`
   Status: `pending`
@@ -1598,14 +1609,13 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 ## Current Frontier
 
-Current director update, September13: the former RGX/PGEN no-rebuild restriction
-is cancelled. Normal Cargo builds are authorized; startup .80 retains optional
-freshness/performance repair ownership. Earlier dated reading-closeout evidence
-and its separate verification exceptions remain historical.
+Product-first PNT under director24. Dart2.6 is implemented with focused checks;
+broader verification remains deferred under startup51.1. Current integration and
+black-box boundaries are governed by AGENTS.md; older dated reading evidence is historical.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `BACKEND-INTEGRATION-GUIDES.2.2` | `pending` | Director-authorized integration activity: Rust setup/native consumer passes; add Lispish/deployment, then other guides and final .7. Normal RGX/PGEN builds are authorized. Resume conformance .1.35 afterward. |
+| 1 | `DART-STARTUP-READING.2.1.1` | `pending` | Freeze complete attached-switch validation against normative/reference controls, then implement2.1.2. |
 
 ## Decisions
 
