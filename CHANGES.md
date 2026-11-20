@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-20 — preserve ordinary Rust rule-block regex braces
+
+SESSION-STARTUP-READING.54.2.1: Shared private lexical capture/validation skips complete regex operands and multiline quoted text. Borrowed complete source plus line offsets preserves block payloads and closing-line origins. Core7/runtime5/emitted1 and direct compatibility27 PASS; normal file CLI, restored/generated plans and independently compiled emitted reuse agree. Book/guide show the tested example and semicolon workaround. Parent54.2 remains open for immediate product54.2.2: compound newline division before a brace-pattern binding still truncates. Full51.1/54.3 and nonblocking maintenance remain deferred.
+
 ## 2026-11-20 — preserve Perl rule-block regex braces
 
 SESSION-STARTUP-READING.54.1: Shared bootstrap brace tokens now skip complete regex operands while preserving division calls, quoted escapes and comments. Bare-edge blocks use the same balanced tokens. Original payload/source/line metadata stays intact across lifecycle, standalone, action, blind, bare and nested callers. Focused regex32/validation14, standalone7 and compact34 pass; emitted reuse, a fresh emitted process and the public CLI example agree. Full51.1/54.3 and distinct attached-tail9 remain separate.

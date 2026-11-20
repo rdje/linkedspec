@@ -1,7 +1,9 @@
 ---
 id: rust-body-parser-lexical-boundary-defects
-title: Compact/header repairs and Perl rule-block regex-brace capture
+title: Compact/header repairs and shared rule-block regex-brace capture
 answers:
+  - how does Rust preserve regex braces in outer rule blocks
+  - why does Rust newline division before a brace pattern still fail
   - how does Perl preserve regex braces in outer rule blocks
   - why does Rust reject I.return with a space before parentheses
   - how are Rust unfinished fluent call parse errors propagated
@@ -14,10 +16,11 @@ answers:
   - why does Rust reject a regex closing brace inside a lifecycle block
   - which tasks own compact fluent header suffix and outer regex brace repairs
 date: 2026-11-20
-status: Rust compact spacing52.1/literal52.2 and Perl compact regex52.5 plus header suffix53 repaired with focused checks; Perl outer regex54.1 repaired; Rust54.2/parity54.3 remain
+status: Prior compact/header and Perl54.1 repairs focused; Rust ordinary outer54.2.1 implemented; compound54.2.2 and parity54.3 remain
 tags: [rust, perl, parser, lifecycle, fluent, regex, diagnostics, SESSION-STARTUP-READING]
 evidence: "Historical .3.3.9 establishes the September baseline. Current52.1/52.2 authored core/runtime literal, spacing and source-fidelity tests plus the public emitted example pass with actual CLI RED controls. Perl52.5 public capture/normal/emitted recurrence repairs literal boundaries including attached conditions. Full admission remains51.1-owned."
 reverify:
+  - "CARGO_BUILD_JOBS=1 bash tools/run_cargo_local.sh test --manifest-path rust/Cargo.toml --locked --offline -j 1 -p linkedspec-core -p linkedspec-runtime --test regex_brace_rule_blocks -- --test-threads=1"
   - "bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/regex_brace_rule_blocks.t t/standalone_lifecycle_block_perl_contract.t t/compact_fluent_literals.t"
   - "CARGO_BUILD_JOBS=1 bash tools/run_cargo_local.sh test --manifest-path rust/Cargo.toml --locked --offline -j 1 -p linkedspec-core -p linkedspec-runtime --test header_lifecycle_remainder -- --test-threads=1"
   - "bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/compact_fluent_literals.t t/actionir_ast_parser.t"
@@ -258,7 +261,52 @@ This repair does not admit Rust54.2 or the distinct optional attached-tail scann
 those owners retain their own acceptance. The following outer-collection observations
 are the dated pre-repair baseline, not current Perl acceptance criteria.
 
-## Outer regex-brace collection
+## Current Rust ordinary outer repair and remaining compound boundary
+
+SESSION-STARTUP-READING.54.2.1 shares a private rule_block lexical scanner between
+capture and brace-depth validation. Quoted escapes and complete regex operands
+are skipped before structural braces; existing expression slash-call lookahead
+preserves numeric calls. The compact-argument path reuses the same delimited readers.
+SourceLines retains borrowed complete source plus line offsets, so multiline state
+and lookahead do not require joining the remaining file at every block. Capture
+slices original text and derives its closing-line cursor without changing public
+AST fields or serialized formats. Independent legacy/programmatic code validation
+uses the same literal rules, not an inference from successful source parsing.
+
+Core7 authored groups are RED before repair: truncated lifecycle/edge/nested payload,
+lost multiline quote state, incorrect independent brace counts and missing-close
+diagnostics. That failed Cargo invocation stops before running runtime tests. After
+repair, core7/runtime5 pass for actual callers, LF/CRLF/Unicode source origins,
+numeric calls, exact normal/restored/generated-plan values, the shared public file
+example and genuine missing closes. Initial tests assumed unsupported infix `8 / 2`
+and same-line bare-edge regex followers; public controls preserve those existing
+restrictions. They are test assumptions, not new language admissions. The independently
+compiled emitted example/reuse passes1 group; source-fidelity8, compact10 and header9
+direct compatibility pass27. Book rendering and package-scoped formatting pass.
+
+The parent54.2 stays open for immediate next product54.2.2. This complete action is
+accepted by public `CodeBlock::parse`, but outer capture still truncates it:
+
+```text
+Top::
+ I { a = /(8, 2)
+ pattern = /}/; return([a, matches("}", pattern)]) }
+ /x/
+```
+
+Normal CLI exits1; the /x/ pattern/subject twin exits0 with `[4,true]`, and the genuine
+multiline grouped pattern `rx = /(8, 2) }` newline `text/; return(7)` exits0 with7.
+An independent complete-expression probe returns `inner_ok=true`; public parse
+capture retains only `a = /(8, 2)` newline `pattern = /`, and validation identifies
+the remaining `/; return(...)` at line3. A newline-only call is speculative in the
+expression parser until its complete continuation succeeds; the outer scanner's
+single slash lookahead cannot reproduce that retry. Reuse the established regex-first
+continuation contract in54.2.2, keep malformed balance rejection, and lock native,
+restored/generated/CLI recurrence before parent completion. A semicolon after the
+division call is the tested current workaround. This is product work, not deferred
+artifact or historical maintenance.
+
+## Historical outer regex-brace collection
 
 To isolate the accepted regex helper surface from the initial raw regex assignment,
 three explicit lifecycle-I `return(matches(...))` cases use the same grammar/input:

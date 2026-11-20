@@ -375,11 +375,11 @@ On input `x`, this initializer returns `"yes"`. An unfinished compact argument l
 source line; it cannot silently become a parameterless call. Generated Perl source retains the same
 behavior when independently loaded and reused.
 
-### Regex braces in Perl rule blocks
+### Regex braces in rule blocks
 
-The Perl reference keeps braces inside slash-delimited patterns as part of the pattern syntax. A `}` in
-`/}/` cannot close the surrounding rule block. Escaped slashes, character classes and quantifiers retain
-their original text. This works in explicit lifecycle blocks, standalone `{ ... }` entry blocks, action
+Perl and Rust support slash-delimited pattern operands containing braces. The example below keeps each
+`}` in `/}/` inside its surrounding rule block. Escaped slashes, character classes and quantifiers retain
+their original text. These operands work in explicit lifecycle blocks, standalone `{ ... }` entry blocks, action
 blocks, blind-call blocks, bare-edge blocks and nested blocks.
 
 ```text
@@ -394,18 +394,33 @@ perl bin/linkedspec --spec-file examples/regex-brace-blocks.spec --input x
 
 It returns `[1,1,1,1,0,4,"é🦀}"]`. The first four patterns match, the fifth does not, and `/(8, 2)` is
 numeric division rather than a regex literal. Perl predicates retain their existing `1`/`0` representation.
+Run the same file with Rust:
+
+```sh
+rust/target/debug/linkedspec-rust --spec-file examples/regex-brace-blocks.spec --input x
+```
+
+Rust returns `[true,true,true,true,false,4,"é🦀}"]`. Both backends preserve multiline quoted text and
+patterns, including physical CRLF line endings. Rust's reconstructed and generated parsers retain the result.
 A pattern can also be bound and reused:
 
 ```text
 I { pattern = /}/; return(matches("}", pattern)) }
 ```
 
-Quotes and comments may contain braces without changing block depth. Missing block closes, unclosed
-literals and invalid patterns still reject with diagnostic context. Generated Perl source preserves the
+Quoted text may contain braces without changing block depth; Perl comments may also contain braces.
+Missing block closes reject with diagnostic context. Generated Perl source preserves the
 same result when loaded independently, including in a fresh process and on repeated invocation.
 
-Use the Perl CLI for these examples: Rust's outer regex-brace scanner still has a separately owned repair.
-Broader backend admission remains separate from this Perl behavior.
+For Rust, keep a semicolon after a numeric division call when the following statement binds a brace pattern:
+
+```text
+I { a = /(8, 2); pattern = /}/; return([a, /(8, 2), matches("}", pattern)]) }
+```
+
+This returns `[4,4,true]`. Replacing the first semicolon with only a newline still rejects in Rust; that
+compound slash ambiguity has a separate pending repair. Ordinary patterns, the file example above, and
+newline division calls followed by `return(7)` are supported. Broader backend admission remains separate.
 
 ## Empty action edges
 

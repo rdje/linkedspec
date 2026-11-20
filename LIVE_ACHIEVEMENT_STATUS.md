@@ -6,14 +6,15 @@ Full PNT, product first under director rule24. Rust/Perl compact literal boundar
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.54.1 — Perl rule-block regex braces preserved across shared and bare-edge callers. Regex32/validation14, standalone7 and compact34 PASS, including normal capture/Get, emitted reuse/fresh child, exact source/line, division, quotes/comments and malformed rejection. Shared CLI/book example agrees. Rust54.2, parity54.3 and full51.1 remain separate; normal hooks govern landing.
+SESSION-STARTUP-READING.54.2.1 — Rust ordinary regex-brace capture/independent balance validation and multiline literal state repaired. Core7/runtime5/emitted1 and direct compatibility27 PASS through CLI/native/restored/generated/emitted execution. Public file example and known semicolon workaround are in the book. Parent54.2 remains open for compound54.2.2; full51.1/54.3 deferred.
 
 ## Next Action
 
-Activate SESSION-STARTUP-READING.54.2 from clean Git: Rust outer regex-brace collection/validation. Parity54.3/full51.1, decoder SUPPORTING2.4 and nonblocking maintenance stay deferred under rules22/24.
+Activate SESSION-STARTUP-READING.54.2.2 from clean Git: compound newline division followed by brace-pattern binding. Complete expression parsing already accepts it; outer capture truncates. Preserve regex-first continuation and genuine malformed rejection. Maintenance/full admission stay deferred under22/24.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.54.2.1 —Rust ordinary regex-brace/multiline capture and validation; core7/runtime5/emitted1 plus compatibility27 pass; compound54.2.2 next.
 - SESSION-STARTUP-READING.54.1 —Perl regex-brace capture fixed; regex32/validation14, standalone7/compact34, fresh emitted child and public CLI pass.
 - SESSION-STARTUP-READING.53 —Rust header/multiline lifecycle suffix validation fixed; core5/runtime4, source-fidelity8 and standalone8 pass.
 - SESSION-STARTUP-READING.52.5 —Perl compact literals and attached conditions fixed; normal/emitted34, AST24 and contract759 pass.
@@ -29,7 +30,6 @@ Activate SESSION-STARTUP-READING.54.2 from clean Git: Rust outer regex-brace col
 - GENERATED-TASK-INDEX.0 —59 source-bound fields/34168 bytes; all other bytes/TYPE index preserved, eight oracle/two native refusals/public59+whole/native1169 PASS.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.1 —122 verified tracking removals/local bytes/source5 exact; copy/source/force-add/current-generation controls and historical readers PASS.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0 —62 tracking removals/local bytes exact; guard18, native62/5, forced-add0/1/0 and source-stage12/714/14/14 PASS.
-- TYPE-REFERENCE-BOOK.1.2.23.4.45.2.2 — streaming default/latest3, explicit capture, crash71 fixed, source-stage controls and case-only disposal.
 
 ## History
 

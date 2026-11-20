@@ -18,7 +18,7 @@
 {"bytes":163064,"lines":2048,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.30.1","path":"docs/linkedspec-book/src/development/local-ci-and-regression.md","sha256":"1bee58e8d9c13171be840a3127d692c72df8ff434507ac79a0fb05eb383d790d","type":"member"}
 {"bytes":1686,"lines":26,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/linkedspec-book/src/development/macos-rust-launch-latency.md","sha256":"fa7d0935c2f9ee4a3b9f2a0ab30ff1ac9efdbac5b899e362eec7c5e637e162d0","type":"member"}
 {"bytes":4818,"lines":102,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/linkedspec-book/src/development/regression-fixtures.md","sha256":"4c4b2a97676cdaff4475bec5f13d0f11296b25dcf74d8f11cb700bbcfa29749a","type":"member"}
-{"bytes":32465,"lines":791,"owner":"SESSION-STARTUP-READING.54.1","path":"docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md","sha256":"88c39274511b83526e6da2e36e7bbe0b963852580193fc4e30421b7131e8c48d","type":"member"}
+{"bytes":33139,"lines":806,"owner":"SESSION-STARTUP-READING.54.2.1","path":"docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md","sha256":"1ae307279e30b47f1bc7e9201e435b154aa21e8553a5ca671d05a495dcddd9f8","type":"member"}
 {"bytes":13604,"lines":263,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/linkedspec-book/src/dsl/action-model-and-helper-surface.md","sha256":"f72bd0aafa79c016a81ef37c8bbc24973cd55ae1ac8fa5bb39484af04a1ebfe3","type":"member"}
 {"bytes":187827,"lines":3309,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/linkedspec-book/src/dsl/actionir-lowering-mental-model.md","sha256":"79c2adae928f5734f7d020047f43d5b8b35ccebc0d39a35d13e67143f26b5e95","type":"member"}
 {"bytes":100850,"lines":1488,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/linkedspec-book/src/dsl/capture-marks-and-source-locations.md","sha256":"3b427e823d8d13b613949748ef105e9b22ad884d4a8d15bfb7603c19a8a21125","type":"member"}
@@ -59,4 +59,4 @@
 {"bytes":12718,"lines":342,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/linkedspec-book/src/user-model/worked-spec-walkthrough.md","sha256":"564008087999530f5087c497f7ea035b29368dd7ea337589335a9bd3cf8e6eea","type":"member"}
 {"bytes":63490,"lines":973,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"julia/README.md","sha256":"2430320a4ef885f8788092f1afe8412aac6842862614620aa78c4982ddd42829","type":"member"}
 {"bytes":87244,"lines":1381,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"lua/README.md","sha256":"f5806f666786ac3eedf026b63362ed3ea370bf1fd8d28e1b36576ca2f87d6a90","type":"member"}
-{"bytes":29864,"lines":507,"owner":"SESSION-STARTUP-READING.52.2","path":"rust/README.md","sha256":"4707252e2c7c2f109795f1781cdb54e32e417e896779c44946f38ba904822c07","type":"member"}
+{"bytes":30260,"lines":512,"owner":"SESSION-STARTUP-READING.54.2.1","path":"rust/README.md","sha256":"7db31b61764cede4063c0651f0ac2be7b01644374797e754e90f30474c232dc6","type":"member"}

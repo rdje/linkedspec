@@ -28,6 +28,7 @@
 use crate::ast::{BodyElementKind, RegexSelector, RuleMode, SpecFile};
 use crate::entry_rule::no_rules_defined_diagnostic;
 use crate::error::{LinkedSpecError, PortableDiagnostic, Result};
+use crate::rule_block::brace_depth_delta;
 use crate::trace::{TraceConfig, TraceEmitter, TraceLevel};
 use crate::unicode_rule_label::is_rule_label;
 use rgx_core::Regex;
@@ -1081,33 +1082,6 @@ fn check_raw_body_elements(spec: &SpecFile) -> Result<()> {
         }
     }
     Ok(())
-}
-
-fn brace_depth_delta(text: &str) -> i32 {
-    let mut depth = 0_i32;
-    let mut quote = None;
-    let mut escaped = false;
-
-    for ch in text.chars() {
-        if let Some(delimiter) = quote {
-            if escaped {
-                escaped = false;
-            } else if ch == '\\' {
-                escaped = true;
-            } else if ch == delimiter {
-                quote = None;
-            }
-            continue;
-        }
-
-        match ch {
-            '\'' | '"' => quote = Some(ch),
-            '{' => depth += 1,
-            '}' => depth -= 1,
-            _ => {}
-        }
-    }
-    depth
 }
 
 fn lifecycle_brace_depth_delta(source: &str, lifecycle: &str, code: &str) -> i32 {

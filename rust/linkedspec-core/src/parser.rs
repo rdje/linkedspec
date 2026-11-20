@@ -12,14 +12,58 @@ use crate::ast::{
     RuleHeader, RuleMode, SpecFile,
 };
 use crate::error::{LinkedSpecError, Result};
+use crate::rule_block::{outer_block_end, skip_delimited_literal_bytes, skip_regex_literal_bytes};
 use crate::trace::{TraceConfig, TraceEmitter, TraceLevel};
 use crate::unicode_rule_label::take_rule_label_prefix;
 use rgx_core::Regex;
 
+/// Keep borrowed complete source available for lexical lookahead without joining
+/// the rest of the file for every block. Offsets also preserve closing-line origins.
+struct SourceLines<'a> {
+    source: &'a str,
+    lines: Vec<&'a str>,
+    offsets: Vec<usize>,
+}
+
+impl<'a> SourceLines<'a> {
+    fn new(source: &'a str) -> Self {
+        let lines: Vec<_> = source.split_terminator('\n').collect();
+        let mut offset = 0;
+        let offsets = lines
+            .iter()
+            .map(|line| {
+                let start = offset;
+                offset += line.len() + 1;
+                start
+            })
+            .collect();
+        Self {
+            source,
+            lines,
+            offsets,
+        }
+    }
+
+    fn block_start(&self, line: usize, rest: &str) -> Option<usize> {
+        let text = *self.lines.get(line)?;
+        let prefix = text
+            .strip_suffix(rest)
+            .or_else(|| text.trim_end().strip_suffix(rest.trim_end()))?;
+        Some(self.offsets[line] + prefix.len() + rest.find('{')?)
+    }
+}
+
+impl<'a> std::ops::Deref for SourceLines<'a> {
+    type Target = [&'a str];
+    fn deref(&self) -> &Self::Target {
+        &self.lines
+    }
+}
+
 /// Parse a `.spec` source string into a `SpecFile` AST.
 pub fn parse_spec(source: &str) -> Result<SpecFile> {
     // Retain CR in CRLF lines so block capture can reconstruct authored text.
-    let lines: Vec<&str> = source.split_terminator('\n').collect();
+    let lines = SourceLines::new(source);
     let len = lines.len();
     let mut rules: Vec<Rule> = Vec::new();
     let mut i = skip_blanks_and_comments(&lines, 0);
@@ -112,7 +156,7 @@ pub fn parse_spec_with_trace_emitter(source: &str, trace: &mut TraceEmitter) -> 
 }
 
 /// Skip blank lines and comment lines, return first non-skipped index.
-fn skip_blanks_and_comments(lines: &[&str], mut i: usize) -> usize {
+fn skip_blanks_and_comments(lines: &SourceLines<'_>, mut i: usize) -> usize {
     while i < lines.len() {
         let trimmed = lines[i].trim();
         if trimmed.is_empty() || trimmed.starts_with('#') {
@@ -128,7 +172,7 @@ fn skip_blanks_and_comments(lines: &[&str], mut i: usize) -> usize {
 
 /// Try to parse a rule header from the line at index `i`.
 /// Returns `(RuleHeader, next_line_index)` on success, `None` if not a header line.
-fn parse_rule_header(lines: &[&str], i: usize) -> Result<Option<(RuleHeader, usize)>> {
+fn parse_rule_header(lines: &SourceLines<'_>, i: usize) -> Result<Option<(RuleHeader, usize)>> {
     if i >= lines.len() {
         return Ok(None);
     }
@@ -270,7 +314,7 @@ fn parse_bounded(raw: &str) -> Option<(&str, usize, Option<usize>)> {
 /// and multiline authoring stay structurally equivalent.
 fn parse_inline_body(
     rest: &str,
-    lines: &[&str],
+    lines: &SourceLines<'_>,
     i: &mut usize,
 ) -> Result<Option<Vec<BodyElement>>> {
     let mut elements = Vec::new();
@@ -314,7 +358,7 @@ fn parse_inline_body(
     })
 }
 
-fn collect_body(lines: &[&str], start: usize) -> Result<(Vec<BodyElement>, usize)> {
+fn collect_body(lines: &SourceLines<'_>, start: usize) -> Result<(Vec<BodyElement>, usize)> {
     let mut body = Vec::new();
     let mut i = start;
     let len = lines.len();
@@ -358,7 +402,7 @@ fn collect_body(lines: &[&str], start: usize) -> Result<(Vec<BodyElement>, usize
 }
 
 fn collect_action_edge_fluent_continuation_lines(
-    lines: &[&str],
+    lines: &SourceLines<'_>,
     i: &mut usize,
     elements: &mut [BodyElement],
 ) -> Result<()> {
@@ -390,7 +434,7 @@ fn collect_action_edge_fluent_continuation_lines(
 
 /// Parse body elements starting at line `i`. A single line may contain multiple
 /// elements (e.g., `/x/ I { code }`). Advances `i` past consumed lines.
-fn parse_body_elements(lines: &[&str], i: &mut usize) -> Result<Vec<BodyElement>> {
+fn parse_body_elements(lines: &SourceLines<'_>, i: &mut usize) -> Result<Vec<BodyElement>> {
     let mut elements = Vec::new();
     let line = lines[*i];
 
@@ -478,7 +522,7 @@ fn retain_lifecycle_remainder(
 /// Returns `(element, remaining_text, advanced_past_line)` on success.
 fn parse_single_element(
     trimmed: &str,
-    lines: &[&str],
+    lines: &SourceLines<'_>,
     i: &mut usize,
     line_num: usize,
     allow_bare_edge: bool,
@@ -782,7 +826,7 @@ fn parse_named_regex_declaration(input: &str) -> Option<(String, String, usize)>
 /// and suffix facts for whole-spec validation.
 fn parse_bare_edge(
     trimmed: &str,
-    lines: &[&str],
+    lines: &SourceLines<'_>,
     i: &mut usize,
     line_num: usize,
 ) -> Result<Option<(BodyElement, String, bool)>> {
@@ -1004,68 +1048,36 @@ struct ConsumedBlock {
 /// Returns the interior with only its outer whitespace trimmed, the same-line
 /// remainder, and exact block source. Interior line endings and spacing survive.
 /// Advances `i` past any lines consumed.
-fn consume_block_from_rest(lines: &[&str], i: &mut usize, rest: &str) -> Option<ConsumedBlock> {
-    let start_brace = rest.find('{')?;
-    let remainder = &rest[start_brace + 1..]; // everything after opening `{`
-    let mut depth: i32 = 1;
-    let mut source = rest[start_brace..].to_string();
-
-    // Scan the remainder of the current line
-    let remainder_scan = scan_line_for_braces_chars(remainder, &mut depth);
-    if depth == 0 {
-        // Block closes on the same line
-        let block_content = if remainder_scan.ends_with('}') {
-            remainder_scan[..remainder_scan.len() - 1]
-                .trim()
-                .to_string()
-        } else {
-            remainder_scan.trim().to_string()
-        };
-        // Everything after the closing `}` on the same line
-        let after_block = remainder[remainder_scan.len()..].trim_start().to_string();
-        source.truncate(1 + remainder_scan.len());
-        return Some(ConsumedBlock {
-            code: block_content,
-            remainder: after_block,
-            source,
-        });
-    }
-    // Block continues past this line — include the remainder
-    let mut content = remainder_scan.to_string();
-
-    // Consume subsequent lines
-    *i += 1; // advance to next line
-    while *i < lines.len() && depth > 0 {
-        let line = lines[*i];
-        let line_scan = scan_line_for_braces_chars(line, &mut depth);
-        source.push('\n');
-        source.push_str(line_scan);
-        if depth == 0 {
-            // Closing brace found on this line
-            let strip_close = if line_scan.ends_with('}') {
-                &line_scan[..line_scan.len() - 1]
-            } else {
-                line_scan
-            };
-            content.push('\n');
-            content.push_str(strip_close);
-            *i += 1;
-            let after_block = line[line_scan.len()..].trim_start().to_string();
-            return Some(ConsumedBlock {
-                code: content.trim().to_string(),
-                remainder: after_block,
-                source,
-            });
+fn consume_block_from_rest(
+    lines: &SourceLines<'_>,
+    i: &mut usize,
+    rest: &str,
+) -> Option<ConsumedBlock> {
+    let start = lines.block_start(*i, rest)?;
+    let suffix = &lines.source[start..];
+    let closed_end = outer_block_end(suffix);
+    let end = closed_end.unwrap_or(suffix.len());
+    let code_end = if closed_end.is_some() { end - 1 } else { end };
+    let code = suffix[1..code_end].trim().to_string();
+    let source = suffix[..end].to_string();
+    let remainder = if closed_end.is_some() {
+        let last_line = lines
+            .offsets
+            .partition_point(|offset| *offset < start + end)
+            - 1;
+        let after_close = start + end - lines.offsets[last_line];
+        if last_line > *i {
+            *i = last_line + 1;
         }
-        // Include the whole line
-        content.push('\n');
-        content.push_str(line);
-        *i += 1;
-    }
-    // Unclosed block (validator catches this)
+        lines[last_line][after_close..].trim_start().to_string()
+    } else {
+        // Preserve the unclosed source so validation diagnoses its real balance.
+        *i = lines.len();
+        String::new()
+    };
     Some(ConsumedBlock {
-        code: content.trim().to_string(),
-        remainder: String::new(),
+        code,
+        remainder,
         source,
     })
 }
@@ -1078,7 +1090,7 @@ fn consume_block_from_rest(lines: &[&str], i: &mut usize, rest: &str) -> Option<
 /// branch payloads into the equivalent attached code string and attaches that
 /// string to the action edge or lifecycle marker that preceded the chain.
 fn parse_attached_fluent_when_chain(
-    lines: &[&str],
+    lines: &SourceLines<'_>,
     i: &mut usize,
     rest: &str,
 ) -> Option<(String, String)> {
@@ -1167,7 +1179,7 @@ fn strip_keyword<'a>(text: &'a str, keyword: &str) -> Option<&'a str> {
 }
 
 fn parse_lifecycle_fluent_chain_statement_code(
-    lines: &[&str],
+    lines: &SourceLines<'_>,
     i: &mut usize,
     rest: &str,
 ) -> Result<Option<(String, String, bool)>> {
@@ -1293,76 +1305,6 @@ fn skip_ascii_ws(bytes: &[u8], mut pos: usize) -> usize {
         pos += 1;
     }
     pos
-}
-
-fn skip_delimited_literal_bytes(bytes: &[u8], start: usize, delimiter: u8) -> Option<usize> {
-    let mut pos = start + 1;
-    while pos < bytes.len() {
-        if bytes[pos] == b'\\' {
-            pos += 2;
-            continue;
-        }
-        if bytes[pos] == delimiter {
-            return Some(pos + 1);
-        }
-        pos += 1;
-    }
-    None
-}
-
-fn skip_regex_literal_bytes(bytes: &[u8], start: usize) -> Option<usize> {
-    let mut pos = start + 1;
-    while pos < bytes.len() {
-        if bytes[pos] == b'\\' {
-            pos += 2;
-            continue;
-        }
-        if bytes[pos] == b'/' {
-            pos += 1;
-            while bytes.get(pos).is_some_and(|ch| ch.is_ascii_alphabetic()) {
-                pos += 1;
-            }
-            return Some(pos);
-        }
-        pos += 1;
-    }
-    None
-}
-
-/// Like scan_line_for_braces but works on &str slices (not just full lines).
-fn scan_line_for_braces_chars<'a>(text: &'a str, depth: &mut i32) -> &'a str {
-    let mut quote: Option<char> = None;
-    let mut escaped = false;
-
-    for (idx, ch) in text.char_indices() {
-        if let Some(quote_ch) = quote {
-            if escaped {
-                escaped = false;
-                continue;
-            }
-            if ch == '\\' {
-                escaped = true;
-                continue;
-            }
-            if ch == quote_ch {
-                quote = None;
-            }
-            continue;
-        }
-
-        match ch {
-            '"' | '\'' => quote = Some(ch),
-            '{' => *depth += 1,
-            '}' => {
-                *depth -= 1;
-                if *depth == 0 {
-                    return &text[..=idx];
-                }
-            }
-            _ => {}
-        }
-    }
-    text
 }
 
 /// Parse a fluent chain like `.method(args).method2(more_args)` into FluentCall list.

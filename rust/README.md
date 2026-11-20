@@ -20,6 +20,11 @@ arguments on action, blind, bare and continued calls. Unterminated argument list
 Parentheses inside quoted or regex literals stay within the argument; nested and multiline lifecycle calls
 retain their boundaries. See `examples/compact-fluent-literals.spec` in the mdBook for a complete example.
 
+Slash-delimited regex operands retain literal braces inside rule blocks, including multiline patterns and
+quoted text. Run `examples/regex-brace-blocks.spec` with the CLI; it returns
+`[true,true,true,true,false,4,"é🦀}"]`. A numeric division call followed by a brace-pattern binding currently
+needs a semicolon between the statements; its newline-only compound spelling remains under repair.
+
 Free `cat(...)` requires two or more scalar fragments. Zero/one-argument calls return null without
 evaluating their operands. Valid calls evaluate left to right and return null if any fragment is non-text.
 See `examples/cat-arity.spec` and the mdBook helper reference for effects and helper-name precedence.

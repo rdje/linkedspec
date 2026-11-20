@@ -85,28 +85,28 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
 - ID: `SESSION-STARTUP-READING.52.1`
   Status: `done`
   Goal: Accept horizontal whitespace before compact Rust fluent argument parentheses.
-  Activation: Cleanabb36c1da79fc5299d4d96a7a12919599ab8f681; all11/post-pointer/brief0, no jobs. Selected as a user-facing product repair under director2026-11-20 rule24; broader reading/maintenance is not a prerequisite under ADR0123.
-  Scope: rust/linkedspec-core/src/parser.rs shared fluent scanner; focused core/runtime regression tests and normal CLI/native/reconstructed/generated entrypoints; relevant fluent/lifecycle teaching and durable product-first resume/priority pointers.
+  Activation: Cleanabb36c1da79fc5299d4d96a7a12919599ab8f681; all11/post-pointer/brief0. Product24/ADR0123.
+  Scope: Rust fluent scanner, public callers/carriers and teaching.
   Verification tier: `focused`
   Focused checks: Current CLI and Perl Get baseline; parser argument/source/diagnostic controls across scanner callers; native/reconstructed/generated-plan runtime and primary CLI regressions; directly affected source-fidelity tests and required document/commit integrity.
   Canonical trigger: Final clean push/feature admission; any new public signature/domain or shared gate movement requires separate canonical ownership. Existing documented spelling repair only.
   Claim verification: none: Correctness repair with authored expected-behavior regressions; no population, performance or completeness measurement.
-  Blocking diagnostic gap: Current normal Rust CLI accepts unterminated I.return("ok" as null and the core collector loses the unfinished call. This prevents the stated missing-parenthesis acceptance. Own minimal typed parse-error propagation for incomplete compact calls here; keep balanced quoted/regex delimiter52.2 and generic suffix53 work deferred. The first new tests also incorrectly assumed compact lifecycle source stores the full call; its existing provenance carrier is the marker plus line, which this repair preserves.
+  Blocking diagnostic gap: Unfinished compact calls silently became null; typed Parse propagation is included. Existing compact provenance is marker plus line, not full source. Canonical boundary card retains detail.
   Acceptance: Preserve arguments for I.return ("ok") and the tab twin, retaining no-space and braced controls.
     Reconcile scanner/completeness behavior for lifecycle, action, blind, bare and continuation routes;
     preserve named arguments, missing-parenthesis errors, source provenance and typed diagnostics.
     Run native and supported reconstructed/generated controls, update teaching and recurrence.
-  Verification: Current CLI/Perl Get reproduce accepted compact/braced versus Rust space/tab failure; the authored CLI regression is observed RED before production changes. Final core/runtime normal CLI/native/reconstructed/generated-plan regressions, exact malformed-call line checks, direct action_source_fidelity and formatting pass. No full CI or portable/remaining-lexer admission.
-  Outcome: Rust preserves horizontally separated compact-call arguments on lifecycle, action, blind, bare and continuation paths. Genuine unfinished argument lists now propagate typed Parse errors through private collection helpers; no empty-call substitution or silent null. Existing compact marker/line provenance and balanced-literal52.2 behavior remain.
+  Verification: CLI RED; core/runtime CLI/native/restored/generated-plan, malformed lines, source-fidelity and formatting PASS. Full admission deferred.
+  Outcome: Spaced arguments and typed unfinished-call errors survive every caller; marker/line provenance remains. Literal52.2 was separate.
   Commit: `SESSION-STARTUP-READING.52.1: accept Rust fluent argument whitespace`.
 
   TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Current Rust primary CLI rejects I.return space/tab while compact/braced return ok; Perl Get accepts all. The new CLI regression fails for the intended spaced lifecycle call. Separate normal CLI/Core probes expose unfinished-call false success as null.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — WHY: method scanning tests for parenthesis before horizontal spacing; Option conflates incomplete lifecycle EOF with no match, while extraction failure substitutes empty arguments. WHERE: parser.rs parse_fluent_chain_with_remainder and parse_lifecycle_fluent_chain_statement_code, observed through actual CLI/public parse paths.
-  - [x] **FIX** — Reuse skip_horizontal_space only for a following argument list. Propagate existing typed Parse errors via private Result helpers on genuinely unclosed lists. Preserve parameterless suffixes, existing marker/line carriers and deferred balanced quoted/regex extraction behavior; no public AST or generated-format change.
-  - [x] **ADDRESSED (verified)** — Focused core/runtime regressions pass across supported outer callers, native/reconstructed/generated-plan execution and current CLI; malformed calls reject with the correct source line. The direct source-fidelity checks and formatting pass.
-  - [x] **NO REGRESSION** — Compact/braced controls and accepted method arguments retain results; named argument text and existing provenance stay intact. Existing multiline/action-source controls pass. Full backend/portable admission and separate52.2/53/54 boundaries are not claimed.
-  - [x] **LOCKSTEP** — Teaching, Rust guide, Knowledge, current roadmap/live/resume/task pointers and rule24 align. Nonblocking artifact/history work stays deferred; TOOLBOX stale prose is owned52.3. Normal per-slice hooks govern landing; next product owner51.
+  - [x] **REPRODUCE / ISSUE** — CLI spaced/tab RED and unfinished null; compact/braced/Perl controls pass.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — parser.rs checks parentheses before spacing and conflates incomplete/no-match; canonical card.
+  - [x] **FIX** — Horizontal-space helper and private typed Result propagation; formats unchanged.
+  - [x] **ADDRESSED (verified)** — Actual callers, native/restored/generated-plan/CLI and malformed lines PASS.
+  - [x] **NO REGRESSION** — Compact/braced/named arguments and source-fidelity pass; full admission deferred.
+  - [x] **LOCKSTEP** — Book/Knowledge/live pointers align; maintenance52.3 deferred.
 
 - ID: `SESSION-STARTUP-READING.52.3`
   Status: `pending`
@@ -209,7 +209,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     outcomes from the two measured routes.
 - ID: `SESSION-STARTUP-READING.54.1`
   Status: `done`
-  Activation: Clean15dd4b4e82e3e4bc0905d477e100ebe18cf509e8; prior53 all11/post-pointer/brief0/clean. Product24; recent narrative containment only, prior proof declarations exact.
+  Activation: Clean15dd4b4e82e3e4bc0905d477e100ebe18cf509e8; prior53 all11/post-pointer/brief0/clean. Product24.
   Verification tier: `focused`
   Focused checks: Public bootstrap/Get and emitted-source reuse; exact code/source/line, actual rule-block callers, regex/division/quote/nesting and malformed controls; direct dependent compatibility/book/commit checks.
   Canonical trigger: Full51.1/regex54.3/final clean push; existing syntax repair, no public/serialized format or gate change.
@@ -220,29 +220,56 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     action, blind and nested callers; keep attached-tail .9 distinct until shared behavior is proven.
     Preserve complete payload/source and opening line, slash escapes/classes/quantifiers, and malformed
     diagnostics. Verify emitted source independently and add recurrence/book coverage.
-  Verification: Public capture/Get RED; initial test abort after two failing cases is disclosed, not full baseline proof. Final regex32/validation14 PASS, including fresh emitted child/reuse; standalone7/compact34 PASS. CLI/book/syntax and normal integrity govern landing; full51.1/54.3 deferred.
-  Blocking compatibility: Validation::_consume_slash_construct treats spaced sigiled scalar division as a regex, even with a quoted pattern. Own only the operand exclusion needed by these division controls.
-  Outcome: Shared lexical brace tokens and bare-edge balanced capture preserve original payload/metadata; regex/division, quotes/comments and malformed rejection recur. Canonical detail: docs/knowledge/rust-body-parser-lexical-boundary-defects.md. Attached-tail9 remains separate.
+  Verification: Capture/Get RED; baseline abort disclosed in canonical card. Regex32/validation14, standalone7/compact34 and fresh emitted child/CLI PASS; full51.1/54.3 deferred.
+  Blocking compatibility: Validation's spaced-variable regex error required a narrow operand exclusion.
+  Outcome: Shared/bare-edge lexical capture retains payload/metadata. Canonical boundary card/tests retain details; attached-tail9 separate.
   Commit: `SESSION-STARTUP-READING.54.1: preserve Perl rule-block regex braces`.
   TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Public ICODE truncation/Get handler failure; authored RED.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Core CURLY_BRACE and separate bare-edge block regex are literal-blind.
-  - [x] **FIX** — Operand-aware slash tokens, existing slash-call/literal reader, quoted/comment tokens; original source slices.
-  - [x] **ADDRESSED (verified)** — Regex32 normal/emitted/fresh, actual callers, source/line and malformed controls.
+  - [x] **REPRODUCE / ISSUE** — ICODE/Get RED.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Core shared/bare-edge literal-blind braces; canonical card.
+  - [x] **FIX** — Operand-aware tokens and original slices.
+  - [x] **ADDRESSED (verified)** — Regex32 normal/emitted/fresh and provenance/malformed controls.
   - [x] **NO REGRESSION** — Standalone7/compact34 PASS; full51.1/54.3 deferred.
-  - [x] **LOCKSTEP** — Tested book source, Knowledge/live/resume sync; source-only records, no generated payload.
+  - [x] **LOCKSTEP** — Tested book and Knowledge/live pointers.
 
 - ID: `SESSION-STARTUP-READING.54.2`
-  Status: `pending`
+  Status: `active`
+  Children: `.54.2.1`, `.54.2.2`
   Goal: Repair Rust rule-block collection and validation for regex-literal braces.
   Acceptance: Align scan_line_for_braces_chars and brace_depth_delta with the accepted literal boundary,
     retaining complete source, line origins and malformed balance diagnostics. Lock matches("}", /}/) against
     quoted-pattern and /x/ controls; cover explicit/bare lifecycle and attached edge bodies, nested literals,
     escapes/classes/quantifiers, multiline quote state and supported serialized/generated carriers.
     Preserve source expression semantics and avoid accepting genuinely unbalanced blocks.
-  Verification: `pending` repair — Rust primary CLI rejects the regex-brace lifecycle source at compilation
-    while quoted-pattern and ordinary-regex controls execute true. The outer collector and balance validator
-    track quotes/braces but no regex state. Complete expression parsing is a separate inner boundary.
+  Verification: Ordinary capture54.2.1 focused; compound54.2.2 remains. Canonical boundary card retains the historical CLI rejection and separate inner parser oracle.
+  Commit: `pending`
+  Frontier:54.2.1 focused; next54.2.2 repairs compound newline slash capture. Parent acceptance remains open.
+- ID: `SESSION-STARTUP-READING.54.2.1`
+  Status: `done`
+  Activation: Clean35b28be6e919db49ce75dabfbc6faf92f8708077; prior54.1 all11/post-pointer/brief0/clean. Product24; compact recent narrative only, prior proof declarations exact.
+  Verification tier: `focused`
+  Focused checks: Authored core capture/validation and runtime CLI/native/restored/generated-plan regex-brace regressions; direct source-fidelity/lifecycle/compact compatibility; formatting/book/document/commit integrity.
+  Canonical trigger: Regex54.3/full51.1/final clean push; private scanner repair with existing public and serialized contracts.
+  Claim verification: none: Authored correctness expectations, no measurement.
+  Goal: Preserve ordinary regex-brace operands, multiline literal state and independent Rust balance validation.
+  Acceptance: Complete source/line across lifecycle, standalone, action/blind/bare/nested callers; actual CLI/native/restored/generated carriers, division controls and malformed closes. Retain parent54.2's compound ambiguity for next54.2.2.
+  Verification: Core7 RED; core7/runtime5/emitted1 and compatibility27 PASS. Initial unsupported syntax assumptions disclosed in canonical card; full51.1/54.3 deferred.
+  Outcome: Shared lexical scanner and borrowed-source offsets preserve ordinary literals/provenance; parent54.2 remains open.
+  Commit: `SESSION-STARTUP-READING.54.2.1: preserve Rust rule-block regex operands`.
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — CLI brace1/controls0; core7 RED.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — parser.rs line reset and validation quote-only braces; canonical card.
+  - [x] **FIX** — Shared rule_block scanner and exact borrowed slices.
+  - [x] **ADDRESSED (verified)** — Core7/runtime5/emitted1 and file CLI PASS.
+  - [x] **NO REGRESSION** — Source8/compact10/header9 PASS; full51.1 deferred.
+  - [x] **LOCKSTEP** — Book/Knowledge/pointers; compound54.2.2 next.
+- ID: `SESSION-STARTUP-READING.54.2.2`
+  Status: `pending`
+  Priority: Immediate next product repair; blocks parent54.2 completion.
+  Goal: Preserve regex-first full-source slash retries at outer block boundaries.
+  Reproduction/impact: I { a = /(8, 2) newline pattern = /}/; return([a, matches("}", pattern)]) } rejects, while the /x/ twin returns[4,true]. The first slash pairs with the next pattern opener, and its brace prematurely closes the outer block. Complete expression parsing is an independent oracle; canonical boundary card retains exact source/probe.
+  Acceptance: Repair shared collection/validation without changing genuine multiline grouped-regex precedence or numeric-call semantics; authored RED/GREEN and CLI/native/restored/generated recurrence before parent completion.
+  Verification: `pending`; normal CLI brace1/control0 and genuine multiline grouped-regex0 distinguish the boundary.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.54.3`
   Status: `pending`

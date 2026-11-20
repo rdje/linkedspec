@@ -19,6 +19,7 @@ pub mod error;
 pub mod expr;
 pub mod numeric;
 pub mod parser;
+mod rule_block;
 pub mod trace;
 pub mod types;
 pub mod unicode_rule_label;

@@ -323,6 +323,28 @@ fn rust_module_name_for_case(case_name: &str) -> String {
 }
 
 #[test]
+fn emitted_regex_brace_example_preserves_complete_source() {
+    let source = include_str!("../../../examples/regex-brace-blocks.spec");
+    let parsed = parse_spec_with_user_functions(source).expect("parse regex-brace example");
+    validate(&parsed).expect("validate regex-brace example");
+    let compiled = compile(&parsed).expect("compile regex-brace example");
+    let generated = emit_rust_source_v2(&compiled, "examples/regex-brace-blocks.spec")
+        .expect("emit regex-brace example");
+    let checks = r#"
+#[cfg(test)]
+mod regex_brace_example {
+    #[test]
+    fn complete_patterns_survive_emission() {
+        let expected = serde_json::json!([true, true, true, true, false, 4, "é🦀}"]);
+        assert_eq!(crate::execute("x").unwrap(), expected);
+        assert_eq!(crate::execute("x").unwrap(), expected);
+    }
+}
+"#;
+    run_generated_crate("linkedspec_regex_braces", format!("{generated}\n{checks}"));
+}
+
+#[test]
 fn emitted_compact_fluent_literal_example_preserves_boundaries() {
     let source = include_str!("../../../examples/compact-fluent-literals.spec");
     let parsed = parse_spec_with_user_functions(source).expect("parse compact literal example");
