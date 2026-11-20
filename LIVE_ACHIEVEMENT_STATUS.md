@@ -6,14 +6,15 @@ Full PNT, product first under director rule24. Rust/Perl compact literal boundar
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.1.1 — Complete attached-switch contract intake:26 authored cases, Perl107 reference assertions PASS, Dart16 explicit target gaps. Runtime repair2.1.2 remains pending; normal reference probes confirm ordinary statement ordering and marker/mixed behavior. Peer malformed-branch repair2.1.3 is owned.
+DART-STARTUP-READING.2.1.2 — Complete attached-switch body repair. Oracle26 GREEN after16 RED; focused52 groups, changed-file analysis, CLI and independently loaded emitted reuse PASS. Statements/dependencies are retained, marker/mixed/nested/empty and lazy/default/return semantics preserved, duplicate/malformed branches reject with exact spans. Broad verification remains deferred.
 
 ## Next Action
 
-Activate DART-STARTUP-READING.2.1.2 from clean Git. Read the canonical switch-body card and authored fixture; implement complete-body semantics and exact diagnostics without dropping marker/mixed branches or eager/deferred dependencies. Make the explicit target oracle GREEN, then focused carrier/side-effect proof. Broad verification and nonblocking maintenance stay deferred under22/24.
+Activate DART-STARTUP-READING.2.1.3 from clean Git. Read the canonical switch card and authored fixture; repair malformed Perl attached-switch branches so duplicate defaults leave no host-shaped residue and case()/default(1) cannot silently no-op. Preserve complete-body ordering and valid branch carriers; focused normal/generated proof. Broad51.1/54.3 and nonblocking maintenance stay deferred under22/24.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.1.2 —Complete attached-switch body/diagnostics/structural rejection; oracle26, focused52/CLI/emitted PASS.
 - DART-STARTUP-READING.2.1.1 —26 authored complete-switch cases; Perl107 PASS, Dart16 known target gaps; implementation2.1.2 next.
 - DART-STARTUP-READING.2.6 —Unsupported source suffixes retained/rejected; source63/staged6, CLI/analysis/emitted reuse and typed-header compatibility PASS.
 - DART-STARTUP-READING.2.7 —Compact literal/argument scopes, multiline origins and literal whitespace; focused78/CLI/analysis and emitted reuse PASS.
@@ -29,7 +30,6 @@ Activate DART-STARTUP-READING.2.1.2 from clean Git. Read the canonical switch-bo
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.0 —complete dated Git intake/three refusals, bounded literal7078/native grep and omitted-match control; no removal; classification3.6.1–.5 owned.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.5 —265 verified generated entries untracked/local/source exact; five copy/capsule/manifest, ten force sequences, current generation and six readers PASS.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.3 —53 verified outputs untracked/local/source bytes exact; historical empty/duplicate false PASS fixed, native14/force/current generation/healthy-reader compatibility PASS.
-- TYPE-REFERENCE-BOOK.1.2.23.4.45.3.2 —115 generated monitor entries untracked/local bytes/modes/source sets exact; copies/manifest/force/current generation/readers PASS.
 
 ## History
 

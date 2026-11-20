@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import '../action/action_ast.dart';
+import '../action/attached_switch_body.dart';
 import '../action/callable_contract.dart';
 import '../action/action_contracts.dart';
 import '../action/action_parser.dart';
@@ -1972,9 +1973,25 @@ final class LinkedSpecRuntimeEngine {
     required _CurrentActionEdge? currentEdge,
     int? blindParentRegexIndex,
   }) {
+    return _executeActionStatements(
+      block.statements,
+      context,
+      ruleLabel,
+      currentEdge: currentEdge,
+      blindParentRegexIndex: blindParentRegexIndex,
+    );
+  }
+
+  _ActionReturn? _executeActionStatements(
+    List<ActionStatement> statements,
+    _RuntimeExecutionContext context,
+    String ruleLabel, {
+    required _CurrentActionEdge? currentEdge,
+    int? blindParentRegexIndex,
+  }) {
     try {
-      for (var index = 0; index < block.statements.length; index += 1) {
-        final statement = block.statements[index];
+      for (var index = 0; index < statements.length; index += 1) {
+        final statement = statements[index];
         final expr = statement.expr;
         // Fluent blind push calls the parent rule. Resolve the authored call
         // normally first, including user-function precedence and arity.
@@ -1992,7 +2009,7 @@ final class LinkedSpecRuntimeEngine {
           continue;
         }
         final step = _executeActionStatementAt(
-          block.statements,
+          statements,
           index,
           context,
           ruleLabel,
@@ -2063,7 +2080,9 @@ final class LinkedSpecRuntimeEngine {
       );
     }
     if (expr is ActionControlSwitchExpr &&
-        (expr.cases.isNotEmpty || expr.defaultCase != null)) {
+        (expr.body != null ||
+            expr.cases.isNotEmpty ||
+            expr.defaultCase != null)) {
       _executeAttachedSwitchStatement(expr, context, ruleLabel, currentEdge);
       return _StatementStep(index);
     }
@@ -2258,6 +2277,22 @@ final class LinkedSpecRuntimeEngine {
     String ruleLabel,
     _CurrentActionEdge? currentEdge,
   ) {
+    if (expr.body != null) {
+      final result = _executeCompleteSwitch<_ActionReturn>(
+        expr,
+        context,
+        ruleLabel,
+        currentEdge,
+        (statements) => _executeActionStatements(
+          statements,
+          context,
+          ruleLabel,
+          currentEdge: currentEdge,
+        ),
+      );
+      if (result != null) throw result;
+      return;
+    }
     final body = _selectSwitchBody(expr, context, ruleLabel, currentEdge);
     if (body == null) {
       return;
@@ -2296,7 +2331,22 @@ final class LinkedSpecRuntimeEngine {
     _CurrentActionEdge? currentEdge, {
     required bool finalExpressionYields,
   }) {
-    final statements = block.statements;
+    return _executeValueStatements(
+      block.statements,
+      context,
+      ruleLabel,
+      currentEdge,
+      finalExpressionYields: finalExpressionYields,
+    );
+  }
+
+  _ValueBlockFlow _executeValueStatements(
+    List<ActionStatement> statements,
+    _RuntimeExecutionContext context,
+    String ruleLabel,
+    _CurrentActionEdge? currentEdge, {
+    required bool finalExpressionYields,
+  }) {
     for (var index = 0; index < statements.length; index += 1) {
       final statement = statements[index];
       final expr = statement.expr;
@@ -2377,7 +2427,9 @@ final class LinkedSpecRuntimeEngine {
       }
 
       if (expr is ActionControlSwitchExpr &&
-          (expr.cases.isNotEmpty || expr.defaultCase != null)) {
+          (expr.body != null ||
+              expr.cases.isNotEmpty ||
+              expr.defaultCase != null)) {
         final flow = _executeValueSwitchStatement(
           expr,
           context,
@@ -2886,6 +2938,25 @@ final class LinkedSpecRuntimeEngine {
     String ruleLabel,
     _CurrentActionEdge? currentEdge,
   ) {
+    if (expr.body != null) {
+      return _executeCompleteSwitch<_ValueBlockFlow>(
+            expr,
+            context,
+            ruleLabel,
+            currentEdge,
+            (statements) {
+              final flow = _executeValueStatements(
+                statements,
+                context,
+                ruleLabel,
+                currentEdge,
+                finalExpressionYields: false,
+              );
+              return flow.returned ? flow : null;
+            },
+          ) ??
+          const _ValueBlockFlow.continued();
+    }
     final body = _selectSwitchBody(expr, context, ruleLabel, currentEdge);
     if (body == null) {
       return const _ValueBlockFlow.continued();
@@ -2897,6 +2968,71 @@ final class LinkedSpecRuntimeEngine {
       currentEdge,
       finalExpressionYields: false,
     );
+  }
+
+  T? _executeCompleteSwitch<T>(
+    ActionControlSwitchExpr expr,
+    _RuntimeExecutionContext context,
+    String ruleLabel,
+    _CurrentActionEdge? currentEdge,
+    T? Function(List<ActionStatement>) execute,
+  ) {
+    final layout = analyzeAttachedSwitchBody(expr.body!);
+    if (layout.issues.isNotEmpty) {
+      final issue = layout.issues.first;
+      throw RuntimeInterpreterException('${issue.code}: ${issue.source}');
+    }
+    final selector = _evaluateExpression(
+      expr.sourceExpr,
+      context,
+      ruleLabel,
+      currentEdge: currentEdge,
+    );
+    var lastCase = -1;
+    for (var index = 0; index < layout.segments.length; index++) {
+      if (layout.segments[index].branch is ActionControlCaseExpr)
+        lastCase = index;
+    }
+    var matched = false;
+    AttachedSwitchSegment? pendingDefault;
+    for (var index = 0; index < layout.segments.length; index++) {
+      final segment = layout.segments[index];
+      final branch = segment.branch;
+      if (branch is ActionControlCaseExpr) {
+        if (!matched) {
+          final candidate = _evaluateSwitchCaseMatch(
+            branch.match,
+            context,
+            ruleLabel,
+            currentEdge,
+          );
+          if (_stringValue(candidate) == _stringValue(selector)) {
+            matched = true;
+            final result = execute(segment.statements);
+            if (result != null) return result;
+          }
+        }
+      } else if (branch is ActionControlDefaultExpr) {
+        // A default before cases remains fallback. Delay it only until the last
+        // case, so ordinary statements after dispatch still keep their order.
+        if (index < lastCase) {
+          pendingDefault = segment;
+        } else if (!matched) {
+          matched = true;
+          final result = execute(segment.statements);
+          if (result != null) return result;
+        }
+      } else {
+        final result = execute(segment.statements);
+        if (result != null) return result;
+      }
+      if (index == lastCase && !matched && pendingDefault != null) {
+        matched = true;
+        final result = execute(pendingDefault.statements);
+        if (result != null) return result;
+      }
+    }
+    return null;
   }
 
   ActionBlock? _selectSwitchBody(

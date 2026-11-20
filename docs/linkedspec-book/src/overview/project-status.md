@@ -2738,31 +2738,37 @@ roots in order. An earlier directory does not hide a later regular file. Loading
 UTF-8 text, including a BOM; the composed parser reports a leading BOM at the parse stage.
 These checks establish the covered behavior, while the separately owned limitations below remain open.
 
-**Known Dart limitation — attached switches, contract intake complete:** Dart can
-retain statements in the AST while omitting them from diagnostics/execution, and
-replace an earlier default. The authored26-case intake now records16 target gaps;
-this is diagnosis, not implemented repair. For example:
+**Dart attached switches — repaired, focused checks passing:** Dart now executes
+and inspects the complete body. Ordinary statements beside attached branches are
+preserved; plain marker and mixed branches work through the same dispatcher.
+With `result` initially0, these examples produce8 and7 respectively:
 
 ```text
 switch(1) { case(1) { result = 7 }; result = 8 }
 switch(1) { case(1); result = 7; default; result = 9 }
 ```
 
-With `result` initially0, the complete-body expectations are8 and7; current Dart
-returns7 and0. Ordinary statements outside an attached branch execute in source
-order; statements following a plain marker belong to that branch. Attached,
-marker and mixed carriers must remain supported. Duplicate defaults and malformed
-branch headers require precise structural errors; a missing helper must remain
-visible to dependency diagnostics even in an unselected branch, without executing
-that branch eagerly. Existing deferred callable rules remain applicable.
+Statements outside attached branch braces execute in source order. A plain marker
+owns its following statements until `endcase` or the next branch. The selector is
+evaluated once; the first matching case runs, and a single default is fallback.
+A default written before later cases waits for their dispatch decision. Empty and
+nested branches, local returns inside value/callable blocks, and rule-level returns
+remain supported. Callable literal bodies stay deferred; an ordinary unknown helper
+remains visible to dependency inspection and raises its typed error if reached.
 
-The public Perl lowering/reference controls pass107 focused assertions, with a
-corrected normal16-source probe supporting this intake. Perl malformed branches
-also need repair and have a separate owner; their accidental no-op/host fallback
-is not accepted grammar. `DART-STARTUP-READING.2.1.2` owns Dart implementation and
-carrier proof, followed by peer2.1.3. The exact fixture, recipes and offset units
-are documented in `docs/knowledge/dart-attached-switch-body-omission.md`. Broader
-verification remains deferred; this checkpoint changes no runtime behavior.
+Duplicate defaults and malformed branch headers now fail during action parsing,
+with `duplicate_switch_default` or `invalid_switch_branch` and half-open authored
+Unicode-scalar offsets in the containing action source. Existing helper dependency
+diagnostic offsets retain their AST UTF-16 convention. Caller-constructed bodies
+also receive structural checks; descriptive branch projections cannot hide the body.
+
+The26-case oracle is GREEN after16 initial gaps. Focused52 regression/control groups,
+analysis of changed Dart files, normal file CLI rejection/acceptance and independently loaded
+emitted-module reuse pass. SpecFile reconstruction and generated plans are covered;
+broad verification remains deferred. The repair adds no AST/generated-format fields.
+Exact recipes and limits: `docs/knowledge/dart-attached-switch-body-omission.md`.
+Related Perl malformed-branch validation remains owned by2.1.3, next after this repair.
+The separate marker-outer limitations described below remain owned by2.9.
 
 **Dart regex-brace repair — focused checks passing:** DART2.2.2 now preserves `/}/`
 and `/(})/` through source collection and independent lifecycle validation. Nested
@@ -2844,6 +2850,14 @@ succeeds with a nonthrowing observer. Six public native controls are preserved i
 `docs/knowledge/dart-semantic-observer-action-failure-wrapping.md`. Pending repair
 `DART-STARTUP-READING.2.8` owns passthrough, nested-route coverage and trace/cleanup proof.
 Existing emitted consumer passes do not establish this new failure boundary.
+
+**Known Dart limitation — marker switches with attached branches:** the marker
+outer form `switch(1); case(1) { result = 7 }; default; result = 9; endswitch()`
+currently chooses the default and leaves9 instead of7. Its selector only recognizes
+plain marker branches. Repair2.9 owns attached-branch selection after the currently
+selected Perl repair2.1.3; this is separate from the repaired attached-outer form
+`switch(1) { ... }`. The normal-route probe and root cause are recorded in
+`docs/knowledge/dart-mixed-control-value-block-gap.md`.
 
 **Known Dart limitation — mixed controls in value blocks:** an attached if, while or switch
 inside a marker-selected value branch can turn a block-local return into a surrounding-rule

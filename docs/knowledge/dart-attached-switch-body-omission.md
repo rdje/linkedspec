@@ -1,28 +1,74 @@
 ---
 id: dart-attached-switch-body-omission
-title: Dart attached switches can omit body statements and overwrite an earlier default
+title: Dart attached switches retain complete bodies and reject malformed branches
 answers:
   - "can Dart attached switch silently discard a trailing statement"
   - "why does Dart switch lose unknown helper diagnostics after a case"
   - "does Dart reject duplicate default blocks"
   - "which task owns Dart attached switch body validation"
 date: 2026-11-20
-status: contract intake complete; implementation pending under DART-STARTUP-READING.2.1.2
+status: repaired under DART-STARTUP-READING.2.1.2; focused checks passing
 tags: [dart, actionir, switch, validation, diagnostics, startup, defect]
-evidence: "DART-STARTUP-READING.1.3 reads the parser and resolver, then probes their public APIs and native/SpecFile-reconstructed execution. The full body retains two statements, but extracted cases/default omit trailing non-branches or replace the earlier default. Resolution and execution prefer the extracted branches. Five controlled cases reproduce the behavior; no other backend or emitted-carrier result is claimed."
-reverify: "perl tools/check_attached_switch_reference.pl && bash tools/run_dart_project_data.sh run dart/tool/check_attached_switch_contract.dart (Dart exits1 with16 known gaps until2.1.2)."
+evidence: "DART-STARTUP-READING.2.1.2 replaces partial branch authority with complete-body parsing/resolution/execution. The authored26-case oracle is GREEN after16 RED gaps; focused52 regression/control groups pass with source spans, normal/reconstructed/generated/CLI/emitted and effect/deferred/return controls. Broad admission remains deferred; historical intake evidence follows below."
+reverify: "bash tools/run_dart_project_data.sh run dart/tool/check_attached_switch_contract.dart && (cd dart && bash ../tools/run_dart_project_data.sh test test/attached_switch_body_test.dart test/action_ast_parser_test.dart test/action_contracts_test.dart)"
 ---
 
 # Attached-switch body omission
+
+## Implemented repair, November20
+
+DART-STARTUP-READING.2.1.2 makes the complete retained body authoritative. The
+internal `attached_switch_body.dart` view groups attached and plain marker bodies,
+keeps ordinary statement nodes and their authored metadata, and ignores nested
+marker-switch branch labels when grouping the enclosing switch. Parser extraction
+now derives descriptive cases/default from that same typed body. Duplicate defaults,
+malformed branch arity and unfinished nested marker switches produce structural
+errors before execution; caller-constructed bodies are also checked by dependency
+resolution and by runtime before evaluating the selector.
+
+The initial switch26 replay is RED with16 gaps. The first repair exposed five
+additional failures hidden by the old projection: adjacent `case/default` blocks
+were retained as Raw text in the full body, while the separate brace scanner had
+reparsed their branches successfully. `_splitTopLevelStatements` now recognizes
+case/default after a completed brace beside its existing if-family continuations.
+The frozen oracle then passes all26 cases. This was an implementation dependency,
+fixed in this leaf, not a separate cleanup diversion. The intermediate working
+tree was not retained; its five-gap observation is not a replayable historical
+snapshot.
+
+The resolver visits the original body exactly once instead of the projection;
+callable literals remain deferred. Statement and value-block execution share the
+same complete-body dispatcher and existing statement evaluators. It evaluates the
+selector once, evaluates case matches lazily in order with preceding ordinary
+effects intact, runs only the first matching branch, and uses the single default
+as fallback. A default before later cases waits until the last case has been
+considered; subsequent ordinary statements retain their order. Legacy caller IR
+with only cases/default and no complete body keeps its existing execution path.
+No AST or generated format fields are added. The distinct marker-outer attached-case
+selection and existing value-return composition limitations remain with2.9; see
+`docs/knowledge/dart-mixed-control-value-block-gap.md`.
+
+Focused proof:48 tests (35 new regression groups plus13 parser/contracts), four
+selected existing runtime control tests, and the final35-group rerun after two
+sharper assertions pass. Controls cover native and SpecFile-JSON reconstruction,
+generated plans, exact diagnostic offsets, typed reached-unknown-helper errors,
+selector/ordinary/match effects, empty/default/first-match and nested controls,
+local versus rule returns, inert callable dependencies and contextual final blocks.
+Misleading caller projections cannot replace the body; duplicate caller bodies
+fail before a missing selector helper can execute. The normal file CLI returns8,
+its duplicate-default input rejects, and two independently loaded emitted modules
+return `[8,42,8,42]` on reuse. Generated-plan errors retain their existing generated
+wrapper around the runtime detail. Analysis passes. Broad verification remains
+owned by deferred startup51.1/54.3; this is focused implementation proof only.
 
 ## Complete-body contract intake, November20
 
 `DART-STARTUP-READING.2.1.1` freezes authored input and independent expected
 results in `dart/test/fixtures/attached_switch_contract.json`. The Dart producer
 `dart/tool/check_attached_switch_contract.dart` compares the complete expectation,
-including diagnostics, offsets and ordinary compilation/execution. It is an
-explicitly RED intake tool, not a passing conformance test or generated snapshot.
-The next implementation leaf must turn it GREEN and add carrier/side-effect proof.
+including diagnostics, offsets and ordinary compilation/execution. It began as an
+explicitly RED intake tool;2.1.2 makes it GREEN and adds the carrier/side-effect
+regressions described above. It is an authored oracle, not a generated snapshot.
 
 The existing normative contract is `USER_GUIDE.md`'s outer attached-switch and
 mixed per-branch carrier discussion, plus formal grammar section7.6/9. The public
@@ -51,10 +97,10 @@ Perl lowering facade and normal `Get` probes settle ordinary statement placement
 `perl tools/check_attached_switch_reference.pl` passes107 assertions over the
 authored26-case fixture: independent offset slicing, public Perl lowering,
 execution of valid lowered actions and retained unsupported-helper sentinels.
-The Dart tool currently reports16 gaps: lost statements/dependencies, marker/mixed
-execution, and missing structural rejection. Ten controls already pass. This
-is baseline diagnosis, not implemented repair or whole-backend verification.
-No fresh reconstructed/generated/emitted Dart proof is claimed by this intake.
+At c36e795ab the Dart tool reported16 gaps: lost statements/dependencies, marker/mixed
+execution, and missing structural rejection. Ten controls passed. That
+intake was baseline diagnosis; it claimed no reconstructed/generated/emitted
+repair proof. The implemented repair and its limits are recorded separately above.
 
 The corrected normal Perl probe used the following recipe over the16 original
 body inputs represented by fixture rows `case` through `nested`:

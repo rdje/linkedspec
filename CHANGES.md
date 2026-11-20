@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-20 — execute complete Dart attached-switch bodies
+
+DART-STARTUP-READING.2.1.2 fixes lost ordinary/marker/mixed statements and dependency diagnostics, rejects duplicate defaults/malformed headers with exact authored spans, and preserves lazy first-match/default, nested/empty and local/rule return behavior. The26-case oracle is GREEN after16 RED gaps. Focused52 groups, changed-file analysis, normal CLI and independent emitted reuse pass; broad51.1/54.3 remain deferred. Peer Perl malformed-branch repair2.1.3 is next.
+
 ## 2026-11-20 — lock complete Dart attached-switch expectations
 
 DART-STARTUP-READING.2.1.1 freezes26 authored semantic/diagnostic/span cases before repair. Perl107 reference assertions pass; Dart reports16 known target gaps. Preserve ordinary statement ordering and supported marker/mixed branches; reject duplicate defaults and malformed branch headers. The book labels implementation2.1.2 pending. Perl malformed-branch follow-up2.1.3 is scheduled after it; broad verification and maintenance stay deferred.

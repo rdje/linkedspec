@@ -1,4 +1,5 @@
 import 'action_ast.dart';
+import 'attached_switch_body.dart';
 import 'function_registry.dart';
 
 final class ActionContractResolution {
@@ -966,15 +967,27 @@ final class _ActionContractResolver {
           keywordArgCount: _keywordArgCount(args),
         );
         _visitArgs(args);
-        if (cases.isNotEmpty || defaultCase != null) {
+        if (body != null) {
+          for (final issue in analyzeAttachedSwitchBody(body).issues) {
+            final start = issue.expression.sourceSpan.start;
+            _diagnostics.add(
+              ActionContractDiagnostic(
+                code: issue.code,
+                message: '${issue.code}: ${issue.source}',
+                source: issue.source,
+                sourceSpan: ActionSourceSpan(
+                  start: start,
+                  end: start + issue.source.length,
+                ),
+              ),
+            );
+          }
+          visitBlock(body);
+        } else {
           for (final item in cases) {
             visitExpr(item);
           }
-          if (defaultCase != null) {
-            visitExpr(defaultCase);
-          }
-        } else if (body != null) {
-          visitBlock(body);
+          if (defaultCase != null) visitExpr(defaultCase);
         }
       case ActionControlCaseExpr(
         :final canonicalKeyword,

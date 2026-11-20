@@ -6,6 +6,7 @@ answers:
   - why does a Dart attached else inside a marker value branch get skipped
   - which task owns Dart mixed control value block execution
   - do reconstructed Dart specs preserve the mixed control return defect
+  - "does Dart marker switch execute attached case bodies"
 date: 2026-09-09
 status: confirmed-open
 tags: [dart, runtime, controls, value-block, return, startup, defect]
@@ -136,3 +137,28 @@ DART_MIXED_CONTROLS_VERIFY
 Related: [[dart-runtime-value-control-tree-helpers]],
 [[dart-marker-switch-chain-selection]], [[terse-expression-valued-block-early-return]],
 [[dart-attached-switch-body-omission]].
+
+## November20 marker-outer attached-case follow-up
+
+DART-STARTUP-READING.2.1.2 confirms a separate existing marker-family selection
+defect while reviewing nested-carrier boundaries. This source should return7;
+normal parse/compile/runtime instead returns9:
+
+```dart
+const source = 'Top:: /x/ E { result = 0; switch(1); '
+    'case(1) { result = 7 }; default; result = 9; endswitch(); return(result) }';
+final compiled = compileSpec(parseSpec(source));
+print(LinkedSpecRuntimeEngine(compiled).execute('x').value);
+```
+
+Replay from a Dart script in ignored repository-local scratch, importing
+`../../dart/lib/linkedspec_dart.dart`, with `bash tools/run_dart_project_data.sh run`.
+`_selectMarkerSwitchChain` in `runtime/interpreter.dart` only recognizes case/default
+nodes whose body is null. Attached branches are skipped, so the later marker default
+wins. Both marker execution adapters use that selector. This observation establishes
+the normal route only; no new restored/generated/emitted outcome is claimed.
+
+DART2.9 owns this repair alongside its existing marker-range composition defects,
+after the currently selected2.1.3. Preserve attached and plain branch bodies and
+first-match/default selection, with exact positive/negative carrier tests. This is
+not an attached-outer2.1.2 regression or a reason to reopen deferred maintenance.

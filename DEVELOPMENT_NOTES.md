@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-20 — execute complete Dart attached-switch bodies
+
+DART-STARTUP-READING.2.1.2 fixes lost ordinary/marker/mixed statements and dependency diagnostics, rejects duplicate defaults/malformed headers with exact authored spans, and preserves lazy first-match/default, nested/empty and local/rule return behavior. The26-case oracle is GREEN after16 RED gaps. Focused52 groups, changed-file analysis, normal CLI and independent emitted reuse pass; broad51.1/54.3 remain deferred. Peer Perl malformed-branch repair2.1.3 is next.
+
+The internal body view preserves authored statement nodes and groups only enclosing switch branches, with nested marker switches kept intact. Resolver/runtime use the full body; cases/default remain descriptive and legacy cases-only caller IR retains its path. Adjacent case/default brace continuations had been Raw in the body and reparsed only by the old projection; the first implementation exposed five such gaps, then the shared splitter repair closed them. No intermediate working-tree replay is claimed. A narrow normal-route review also confirms marker-outer attached cases are ignored by the body-null filter, yielding9 instead of7; existing2.9 owns this separate selection repair after2.1.3, with book/card disclosure. Statement/value execution reuse the existing evaluators; no AST/generated fields change. The final35-group rerun sharpens misleading caller projection, pre-selector malformed-body, contextual-final-block and deferred-dependency controls. Generated-plan runtime errors keep their existing generated wrapper. Necessary task-capacity edits only condense duplicated completed prose; prior declarations and requirements remain.
+
 ## 2026-11-20 — lock complete Dart attached-switch expectations
 
 DART-STARTUP-READING.2.1.1 freezes26 authored semantic/diagnostic/span cases before repair. Perl107 reference assertions pass; Dart reports16 known target gaps. Preserve ordinary statement ordering and supported marker/mixed branches; reject duplicate defaults and malformed branch headers. The book labels implementation2.1.2 pending. Perl malformed-branch follow-up2.1.3 is scheduled after it; broad verification and maintenance stay deferred.

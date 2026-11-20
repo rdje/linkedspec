@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:linkedspec_dart/linkedspec_dart.dart';
 
-// An intake oracle, deliberately RED until DART-STARTUP-READING.2.1.2.
+// Authored intake oracle from DART-STARTUP-READING.2.1.1, repaired by2.1.2.
 // Expectations are authored independently of Dart's extracted branch list.
 void main() {
   final fixture =

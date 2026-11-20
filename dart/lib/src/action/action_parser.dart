@@ -1,5 +1,6 @@
 import 'action_literal_scanner.dart';
 import 'action_ast.dart';
+import 'attached_switch_body.dart';
 import '../ast/spec_ast.dart' show CallableSignature;
 
 ActionBlock parseActionBlock(String source) {
@@ -502,15 +503,9 @@ final class _ActionParser {
         if (sourceExpr == null) {
           return null;
         }
-        final branches = attached == null
+        final branches = body == null
             ? const _SwitchBranches()
-            : _parseSwitchBranches(
-                fullSource.substring(
-                  attached.openIndex,
-                  attached.closeIndex + 1,
-                ),
-                fullStart + attached.openIndex,
-              );
+            : _parseSwitchBranches(body);
         return ActionControlSwitchExpr(
           source: fullSource,
           sourceSpan: _span(fullStart, fullEnd),
@@ -570,41 +565,32 @@ final class _ActionParser {
     return null;
   }
 
-  _SwitchBranches _parseSwitchBranches(String source, int start) {
-    if (!_outerDelimiterIsBalanced(source, '{', '}')) {
-      return const _SwitchBranches();
+  _SwitchBranches _parseSwitchBranches(ActionBlock body) {
+    final layout = analyzeAttachedSwitchBody(body);
+    if (layout.issues.isNotEmpty) {
+      final issue = layout.issues.first;
+      final start = issue.expression.sourceSpan.start;
+      throw ActionParseException(
+        code: issue.code,
+        sourceSpan: characterSpans
+            ? ActionSourceSpan(
+                start: start,
+                end: start + issue.source.runes.length,
+              )
+            : _characterSpan(start, start + issue.source.length),
+        message: '${issue.code}: ${issue.source}',
+      );
     }
-    final payload = source.substring(1, source.length - 1);
-    final payloadStart = start + 1;
-    final cases = <ActionControlCaseExpr>[];
-    ActionControlDefaultExpr? defaultCase;
-    var index = 0;
-    while (index < payload.length) {
-      while (index < payload.length &&
-          (payload[index].trim().isEmpty || payload[index] == ';')) {
-        index += 1;
-      }
-      if (index >= payload.length) {
-        break;
-      }
-      final open = _findTopLevelOpenBrace(payload, index);
-      if (open == null) {
-        break;
-      }
-      final close = _findMatchingDelimiter(payload, open, '{', '}');
-      if (close == null) {
-        break;
-      }
-      final exprText = payload.substring(index, close + 1);
-      final expr = _child(exprText, payloadStart + index).parseExpression();
-      if (expr is ActionControlCaseExpr) {
-        cases.add(expr);
-      } else if (expr is ActionControlDefaultExpr) {
-        defaultCase = expr;
-      }
-      index = close + 1;
-    }
-    return _SwitchBranches(cases: cases, defaultCase: defaultCase);
+    return _SwitchBranches(
+      cases: [
+        for (final segment in layout.segments)
+          if (segment.branch case final ActionControlCaseExpr branch) branch,
+      ],
+      defaultCase: [
+        for (final segment in layout.segments)
+          if (segment.branch case final ActionControlDefaultExpr branch) branch,
+      ].firstOrNull,
+    );
   }
 
   ActionExpr? _parseCall(String text, int start) {
@@ -2131,7 +2117,14 @@ int? _nextNonWhitespaceIndex(String text, int start) {
 }
 
 bool _startsAttachedBranchContinuation(String text, int index) {
-  for (final keyword in const ['elseif', 'elif', 'else', 'otherwise']) {
+  for (final keyword in const [
+    'elseif',
+    'elif',
+    'else',
+    'otherwise',
+    'case',
+    'default',
+  ]) {
     if (!text.startsWith(keyword, index)) {
       continue;
     }
