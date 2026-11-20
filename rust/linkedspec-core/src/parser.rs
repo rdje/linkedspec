@@ -293,6 +293,7 @@ fn parse_inline_body(
             elements.is_empty(),
         )?
         else {
+            retain_lifecycle_remainder(&mut elements, &trimmed, remaining_origin_i + 1)?;
             break;
         };
         // The remainder can start on a consumed block's closing line, while
@@ -424,21 +425,7 @@ fn parse_body_elements(lines: &[&str], i: &mut usize) -> Result<Vec<BodyElement>
                 break;
             }
         } else {
-            // Preserve an unsupported suffix after lifecycle I so validation
-            // can reject explicit and shorthand twins equivalently. Other Raw
-            // compatibility carriers retain their established behavior.
-            if matches!(
-                elements.last().map(|element| &element.kind),
-                Some(BodyElementKind::CodeBlock { lifecycle, .. }) if lifecycle == "I"
-            ) {
-                elements.push(BodyElement::new(
-                    BodyElementKind::Raw {
-                        text: trimmed.clone(),
-                    },
-                    &trimmed,
-                    remaining_origin_i + 1,
-                ));
-            }
+            retain_lifecycle_remainder(&mut elements, &trimmed, remaining_origin_i + 1)?;
             break;
         }
     }
@@ -451,6 +438,40 @@ fn parse_body_elements(lines: &[&str], i: &mut usize) -> Result<Vec<BodyElement>
     }
 
     Ok(elements)
+}
+
+// Retain only the same-line lifecycle-I suffix already governed by validation.
+// Unrelated Raw compatibility keeps its existing owners and behavior.
+fn retain_lifecycle_remainder(
+    elements: &mut Vec<BodyElement>,
+    remainder: &str,
+    line: usize,
+) -> Result<()> {
+    let Some(previous) = elements.last() else {
+        return Ok(());
+    };
+    if matches!(&previous.kind, BodyElementKind::CodeBlock { lifecycle, .. } if lifecycle == "I") {
+        let retained_end_line = previous
+            .line
+            .saturating_add(previous.source.matches('\n').count());
+        // Compact multiline calls retain marker-only source. Reject their
+        // unsupported tail here, where its actual closing-line origin is known,
+        // rather than manufacturing source provenance for later validation.
+        if line > retained_end_line {
+            return Err(LinkedSpecError::Parse {
+                line,
+                message: format!("unsupported lifecycle block remainder: {remainder}"),
+            });
+        }
+        elements.push(BodyElement::new(
+            BodyElementKind::Raw {
+                text: remainder.to_string(),
+            },
+            remainder,
+            line,
+        ));
+    }
+    Ok(())
 }
 
 /// Try to parse a single body element from the start of `trimmed`.

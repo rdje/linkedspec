@@ -129,6 +129,51 @@ The shorthand rollout is closed on Perl, Rust, Dart, Julia, Lua, and the self-ho
 contract executes the five backends through six runtime routes; `I` remains useful when explicit lifecycle intent
 is clearer to a reader.
 
+### Header-line blocks and following items
+
+Rust accepts lifecycle blocks on the rule header, including blocks whose closing brace is on a later line.
+Recognized items after the closing brace remain part of the rule, and comments can end that line:
+
+```text
+{{#include ../../../../examples/header-lifecycle-items.spec}}
+```
+
+Run the example after building the Rust CLI:
+
+```sh
+rust/target/debug/linkedspec-rust --spec-file examples/header-lifecycle-items.spec --input xy
+```
+
+It returns `"header-tail"`. The initializer sets `message`, `/x/` selects the action, and `Done` matches `y`
+before the action returns the concatenated text. Writing the block as `{ ... }` without `I` has the same
+entry-lifecycle meaning.
+
+Unsupported text after that block must not disappear just because the block began on the header. Both of
+these Rust specifications fail validation before execution:
+
+```text
+Top:: I { return("ok") } @unexpected
+ /x/
+```
+
+```text
+Top::
+ I { return("ok") } @unexpected
+ /x/
+```
+
+The validation error identifies `Top`, the unsupported text and its source line. For a multiline block,
+the suffix belongs to the closing-brace line. The same rule applies to the standalone `{ ... }` spelling.
+A compact multiline call also rejects unsupported text at its closing line, during parsing:
+
+```text
+Top:: I.return(
+ "ok"
+) @unexpected
+ /x/
+```
+
+
 Use `I { ... }` for state that belongs to one invocation of the rule.
 
 Typical uses:

@@ -6,14 +6,15 @@ Full PNT, product first under director rule24. Rust/Perl compact literal boundar
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.52.5 — Perl compact literal capture/rendering and blocking if/elseif boundaries preserve original arguments. Authored RED14/27; final compact34/AST24/contract759 PASS, including normal/bootstrap/emitted execution, reuse, branches, effects, malformed source lines and shared Unicode example. Full admission51.1 remains deferred; normal hooks govern landing.
+SESSION-STARTUP-READING.53 — Rust header/body lifecycle suffix retention and multiline closing-line validation repaired. Authored core RED; final core5/runtime4, source-fidelity8 and standalone8 PASS. Normal CLI rejects invalid twins, exact source/line and AST JSON validation remain intact, and the public file example runs on native/restored/generated-plan routes. Full51.1 deferred; normal hooks govern landing.
 
 ## Next Action
 
-Activate SESSION-STARTUP-READING.53 from clean Git: repair Rust header-rest invalid-suffix loss through normal CLI and typed carriers with body-line controls. Full51.1, string-decoder SUPPORTING2.4 and nonblocking maintenance remain deferred under rules22/24.
+Activate SESSION-STARTUP-READING.54.1 from clean Git: repair Perl outer regex-brace capture through bootstrap/Get and independently loaded emitted source. Rust54.2 follows. Full51.1, decoder SUPPORTING2.4 and nonblocking maintenance stay deferred under rules22/24.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.53 —Rust header/multiline lifecycle suffix validation fixed; core5/runtime4, source-fidelity8 and standalone8 pass.
 - SESSION-STARTUP-READING.52.5 —Perl compact literals and attached conditions fixed; normal/emitted34, AST24 and contract759 pass.
 - SESSION-STARTUP-READING.52.2 —Rust compact literal/division boundaries fixed; native25/emitted1 and direct compatibility pass; separate Perl product repair52.5 next.
 - SESSION-STARTUP-READING.51 —cat minimum arity/effects and Perl helper fallback fixed; native/reconstructed/generated/CLI/emitted and integrated reference checks pass.
@@ -29,7 +30,6 @@ Activate SESSION-STARTUP-READING.53 from clean Git: repair Rust header-rest inva
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0 —62 tracking removals/local bytes exact; guard18, native62/5, forced-add0/1/0 and source-stage12/714/14/14 PASS.
 - TYPE-REFERENCE-BOOK.1.2.23.4.45.2.2 — streaming default/latest3, explicit capture, crash71 fixed, source-stage controls and case-only disposal.
 - REPO-HYGIENE.24.2 —716184 canonical copies removed; retained bytes exact,12 controls/10 refusals/regeneration41 PASS; root211.27GB.
-- REPO-HYGIENE.24.1 — managed fixture lifetime/report safety;41 matching rows,13 guards and isolated failure-retention proofs.
 
 ## History
 

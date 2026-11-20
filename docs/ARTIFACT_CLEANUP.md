@@ -1,4 +1,4 @@
 # Latest artifact cleanup
 
-- Date: 2026-11-19T02:44:24Z
-- Summary: TYPE-REFERENCE-BOOK.1.2.23.4.45.2.2 removed only two consumed case packs and their completed native index after exact single-link identities/hashes, actual host lsof and per-file held-root checks:293602904 logical/293609472 allocated file bytes. Held-inode refusal and final metadata-only public regeneration PASS; other captures and metadata preserved. No physical/APFS claim. Recipe: docs/checkpoints/monitor-retention45-2026-11-19/REVIEW.md.
+- Date: 2026-11-20T04:18:13Z
+- Summary: SESSION-STARTUP-READING.53 removed its consumed compiler diagnostic logs after terminal focused checks, verifying regular single-link ignored files and their absence afterward. Authored sources, recipes, current build products and unrelated retained data were preserved; no physical-space claim. Broader cleanup/classification remains deferred under director rule24.

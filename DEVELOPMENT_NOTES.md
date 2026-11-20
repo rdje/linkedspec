@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-20 — retain the tail before validating its actual line
+
+Header53 had two boundaries: parse_inline_body dropped an unrecognized remainder, and validation compared multiline suffixes only with the opening line. Share the existing body retainer, then derive the block's closing line from retained source without changing AST fields or unrelated Raw policy. A final normal CLI plus authored RED exposed marker-only compact multiline tails; reject them with Parse at the known closing line without inventing AST provenance. The existing body loop already advances correctly; no mechanical cleanup is needed. Package-scoped formatting avoids read-only dependencies. Initial harness compile/output-filter failures earn no behavior proof; authored core RED and final focused routes establish the repair. First commit routing rejects compaction of prior verification declarations; restore those exact declarations and shorten narrative duplicates only.
+
 ## 2026-11-20 — preserve source through each compact boundary
 
 Perl52.5 has two product boundaries: Bootstrap CHAIN/renderer capture and ActionIR condition scan/extraction/brace location. Reuse MethodExpr's helper-pattern view only for nesting, then slice original text; callbacks retain exact authored matches. The earlier optional-if-only diagnosis could not explain plain return capture and is corrected in the canonical card. Public lowering distinguishes complete expressions from already truncated spans. Focused proof includes independently loaded emitted packages, not a fresh-process claim; full51.1 stays deferred.

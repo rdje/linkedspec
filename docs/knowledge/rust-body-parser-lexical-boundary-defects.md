@@ -13,10 +13,11 @@ answers:
   - why does Rust reject a regex closing brace inside a lifecycle block
   - which tasks own compact fluent header suffix and outer regex brace repairs
 date: 2026-11-20
-status: Rust compact spacing52.1/literal52.2 and Perl compact regex52.5 repaired with focused checks; header53/outer regex54 remain
+status: Rust compact spacing52.1/literal52.2 and Perl compact regex52.5 plus header suffix53 repaired with focused checks; outer regex54 remains
 tags: [rust, perl, parser, lifecycle, fluent, regex, diagnostics, SESSION-STARTUP-READING]
 evidence: "Historical .3.3.9 establishes the September baseline. Current52.1/52.2 authored core/runtime literal, spacing and source-fidelity tests plus the public emitted example pass with actual CLI RED controls. Perl52.5 public capture/normal/emitted recurrence repairs literal boundaries including attached conditions. Full admission remains51.1-owned."
 reverify:
+  - "CARGO_BUILD_JOBS=1 bash tools/run_cargo_local.sh test --manifest-path rust/Cargo.toml --locked --offline -j 1 -p linkedspec-core -p linkedspec-runtime --test header_lifecycle_remainder -- --test-threads=1"
   - "bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/compact_fluent_literals.t t/actionir_ast_parser.t"
   - "bash tools/run_cargo_local.sh test --manifest-path rust/Cargo.toml --locked --offline -j 1 -p linkedspec-core -p linkedspec-runtime --test fluent_argument_literals --test fluent_argument_whitespace --test action_source_fidelity -- --test-threads=1"
   - "CARGO_BUILD_JOBS=1 bash tools/run_cargo_local.sh test --manifest-path rust/Cargo.toml --locked --offline -j 1 -p linkedspec-runtime --test source_emitter emitted_compact_fluent_literal_example_preserves_boundaries -- --exact --test-threads=1"
@@ -89,6 +90,42 @@ Header53, outer-regex-brace54 and existing Rust escape decoding remain separate.
 
 The following tables are dated September pre-repair observations, not current
 Rust compact-call acceptance criteria.
+
+## Current Rust header-suffix repair
+
+SESSION-STARTUP-READING.53 makes inline header parsing retain the unsupported suffix
+already retained by body-line lifecycle parsing. Both paths call one narrow
+`retain_lifecycle_remainder` helper after lifecycle I; other legacy Raw compatibility
+keeps its previous behavior. Before repair, normal CLI accepts header `@unexpected`
+and returns"ok", while its body-line twin fails compilation. The authored core test
+is RED because the element after the header block is already the following regex,
+not the required Raw suffix. Initial test compile failure is a harness correction,
+not behavior RED; the initial runtime-output filter failure earns no complete proof.
+
+A final normal CLI and authored core RED also reproduce multiline compact I.return
+followed by `@unexpected` returning"ok". Compact CodeBlock source remains the marker
+at its opening line while the Raw suffix is on its closing line. The shared retainer
+now returns a typed Parse error with that actual line and complete unsupported text
+when retained source cannot represent the closing-line span. Valid marker-only
+provenance and serialized AST fields stay unchanged. Invalid compact multiline source
+cannot reach AST reconstruction, compilation or emission; braced tails retain exact
+Raw source for validation after AST JSON reconstruction.
+
+Multiline braced I also exposed a direct validation blocker: the Raw suffix retains
+its actual closing-line origin, but `check_raw_body_elements` compared it only with
+the preceding block's opening line. Validation now derives that closing line from
+the retained complete block source. Header/body and explicit/standalone twins reject
+with the exact authored suffix and closing line after AST JSON reconstruction too.
+No AST field, serialized format or unrelated Raw policy changes.
+
+The current body loop already uses `consumed_line` to advance once; the old task's
+unreachable-branch observation does not warrant a new mechanical cleanup.
+`header_lifecycle_remainder.rs` in core/runtime covers retained bytes/lines, valid
+same-line successors/comments, following rule origins, normal CLI rejection, restored
+AST/compiled carriers and generated-plan execution. The included public multiline
+example returns"header-tail" through the file CLI and runtime carriers. Full51.1
+remains deferred; emitted source format is unchanged and no new independent emitted
+crate/full-CI proof is claimed for this slice. Outer regex-brace54 stays separate.
 
 ## Compact calls and header suffixes
 

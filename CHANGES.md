@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-20 — reject unsupported Rust header lifecycle tails
+
+SESSION-STARTUP-READING.53: Header and body parsing share narrow lifecycle-I suffix retention. Braced multiline validation derives its closing line from complete source; compact multiline tails reject during parsing before marker-only provenance can hide them. Invalid explicit/standalone header twins now reject before execution; valid successors/comments and unrelated Raw compatibility remain stable. Focused core5/runtime4, source-fidelity8 and standalone8 checks cover normal CLI, source/line diagnostics and restored/generated carriers. The public multiline example is included in the book. Full admission51.1 remains deferred.
+
 ## 2026-11-20 — preserve Perl compact fluent literals
 
 SESSION-STARTUP-READING.52.5: Bootstrap capture/rendering now preserves regex parentheses and original argument slices across lifecycle/action/blind/bare calls. Attached if/elseif scanning/extraction and brace location use the same established helper-pattern view. Unfinished calls retain source-line errors. Authored normal and independently loaded emitted regressions cover branches, effects, division and the shared Unicode book example. Focused compact34/AST24/contract759 pass; full admission51.1 remains deferred.

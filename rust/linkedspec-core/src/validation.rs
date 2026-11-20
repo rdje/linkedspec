@@ -1061,7 +1061,12 @@ fn check_raw_body_elements(spec: &SpecFile) -> Result<()> {
             let [previous, element] = pair else {
                 continue;
             };
-            if previous.line == element.line
+            // Braced lifecycle source retains its complete authored text. A
+            // suffix belongs to the closing line, including for multiline I.
+            let closing_line = previous
+                .line
+                .saturating_add(previous.source.matches('\n').count());
+            if closing_line == element.line
                 && matches!(
                     &previous.kind,
                     BodyElementKind::CodeBlock { lifecycle, .. } if lifecycle == "I"
