@@ -1,3 +1,4 @@
+import 'action_literal_scanner.dart';
 import 'action_ast.dart';
 import '../ast/spec_ast.dart' show CallableSignature;
 
@@ -2056,7 +2057,7 @@ int? _findMatchingDelimiter(
       state.quote = ch;
       continue;
     }
-    if (ch == '/' && _looksLikeRegexStart(text, index)) {
+    if (ch == '/' && looksLikeActionRegexStart(text, index)) {
       state.inRegex = true;
       continue;
     }
@@ -2479,7 +2480,7 @@ bool _consumeScanChar(_ScanState state, String text, int index, String ch) {
     state.quote = ch;
     return true;
   }
-  if (ch == '/' && _looksLikeRegexStart(text, index)) {
+  if (ch == '/' && looksLikeActionRegexStart(text, index)) {
     state.inRegex = true;
     return true;
   }
@@ -2541,26 +2542,4 @@ bool _consumeQuotedOrRegex(
     return true;
   }
   return false;
-}
-
-final _completeActionRegexLiteralPrefix = RegExp(
-  r'/(?:\\.|[^/])*/[A-Za-z]*(?=\s*(?:$|[)\]},;.]))',
-  dotAll: true,
-);
-
-bool _looksLikeRegexStart(String text, int index) {
-  var prevIndex = index - 1;
-  while (prevIndex >= 0 && text[prevIndex].trim().isEmpty) {
-    prevIndex -= 1;
-  }
-  if (prevIndex >= 0 && !'([{,=:'.contains(text[prevIndex])) {
-    return false;
-  }
-  final next = index + 1 < text.length ? text[index + 1] : '';
-  if (next == '(' || next.trim().isEmpty) {
-    // A complete literal owns its punctuation, including invalid regex groups.
-    // Division calls /(8,2) and / (8,2) have no closing slash and stay calls.
-    return _completeActionRegexLiteralPrefix.matchAsPrefix(text, index) != null;
-  }
-  return true;
 }

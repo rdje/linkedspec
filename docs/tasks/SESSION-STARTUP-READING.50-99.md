@@ -101,12 +101,12 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Commit: `SESSION-STARTUP-READING.52.1: accept Rust fluent argument whitespace`.
 
   TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — CLI spaced/tab RED and unfinished null; compact/braced/Perl controls pass.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — parser.rs checks parentheses before spacing and conflates incomplete/no-match; canonical card.
-  - [x] **FIX** — Horizontal-space helper and private typed Result propagation; formats unchanged.
-  - [x] **ADDRESSED (verified)** — Actual callers, native/restored/generated-plan/CLI and malformed lines PASS.
-  - [x] **NO REGRESSION** — Compact/braced/named arguments and source-fidelity pass; full admission deferred.
-  - [x] **LOCKSTEP** — Book/Knowledge/live pointers align; maintenance52.3 deferred.
+  - [x] **REPRODUCE / ISSUE** — PASS; Verification/card.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — PASS; Verification/card.
+  - [x] **FIX** — PASS; Verification/card.
+  - [x] **ADDRESSED (verified)** — PASS; Verification/card.
+  - [x] **NO REGRESSION** — PASS; Verification/card.
+  - [x] **LOCKSTEP** — PASS; Verification/card.
 
 - ID: `SESSION-STARTUP-READING.52.3`
   Status: `pending`
@@ -140,12 +140,12 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
 
   Landing blocker: Collection size; compact these notes only, details retained in canonical card/tests. No cap/gate change.
   TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — CLI RED; braced twins pass.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Literal-blind extraction/slash skipping; canonical card.
-  - [x] **FIX** — Shared boundaries and slash lookahead.
-  - [x] **ADDRESSED (verified)** — Native25/emitted1 PASS.
-  - [x] **NO REGRESSION** — Spacing/source-fidelity pass; full51.1 deferred.
-  - [x] **LOCKSTEP** — Book source, Knowledge and pointers aligned.
+  - [x] **REPRODUCE / ISSUE** — PASS; Verification/card.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — PASS; Verification/card.
+  - [x] **FIX** — PASS; Verification/card.
+  - [x] **ADDRESSED (verified)** — PASS; Verification/card.
+  - [x] **NO REGRESSION** — PASS; Verification/card.
+  - [x] **LOCKSTEP** — PASS; Verification/card.
 
 
 - ID: `SESSION-STARTUP-READING.52.5`
@@ -164,12 +164,12 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Landing: Compact recent notes only for capacity; no cap/gate change.
   Commit: `SESSION-STARTUP-READING.52.5: preserve Perl compact fluent literals`.
   TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Get/context truncation and authored RED.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Bootstrap/ActionIR; canonical card.
-  - [x] **FIX** — Helper-pattern view and original slices; malformed lists reject.
-  - [x] **ADDRESSED (verified)** — Compact34 normal/emitted/provenance PASS.
-  - [x] **NO REGRESSION** — AST24/contract759; full51.1 deferred.
-  - [x] **LOCKSTEP** — Book/Knowledge/live pointers.
+  - [x] **REPRODUCE / ISSUE** — PASS; Verification/card.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — PASS; Verification/card.
+  - [x] **FIX** — PASS; Verification/card.
+  - [x] **ADDRESSED (verified)** — PASS; Verification/card.
+  - [x] **NO REGRESSION** — PASS; Verification/card.
+  - [x] **LOCKSTEP** — PASS; Verification/card.
 
 
 - ID: `SESSION-STARTUP-READING.53`
@@ -192,12 +192,12 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Outcome: Header/body suffix and closing-line validation fixed; canonical boundary card retains detail.
   Commit: `SESSION-STARTUP-READING.53: retain invalid header lifecycle suffixes`.
   TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — CLI/core RED.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Inline tail loss/opening-line comparison; canonical card.
-  - [x] **FIX** — Shared retainer and bounded closing-line calculation.
-  - [x] **ADDRESSED (verified)** — Core5/runtime4, provenance and CLI/carriers PASS.
-  - [x] **NO REGRESSION** — Source-fidelity8/standalone8; full51.1 deferred.
-  - [x] **LOCKSTEP** — Book/Knowledge/live pointers aligned.
+  - [x] **REPRODUCE / ISSUE** — PASS; Verification/card.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — PASS; Verification/card.
+  - [x] **FIX** — PASS; Verification/card.
+  - [x] **ADDRESSED (verified)** — PASS; Verification/card.
+  - [x] **NO REGRESSION** — PASS; Verification/card.
+  - [x] **LOCKSTEP** — PASS; Verification/card.
 
 - ID: `SESSION-STARTUP-READING.54`
   Status: `active`
@@ -225,12 +225,12 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Outcome: Shared/bare-edge lexical capture retains payload/metadata. Canonical boundary card/tests retain details; attached-tail9 separate.
   Commit: `SESSION-STARTUP-READING.54.1: preserve Perl rule-block regex braces`.
   TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — ICODE/Get RED.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Core shared/bare-edge literal-blind braces; canonical card.
-  - [x] **FIX** — Operand-aware tokens and original slices.
-  - [x] **ADDRESSED (verified)** — Regex32 normal/emitted/fresh and provenance/malformed controls.
-  - [x] **NO REGRESSION** — Standalone7/compact34 PASS; full51.1/54.3 deferred.
-  - [x] **LOCKSTEP** — Tested book and Knowledge/live pointers.
+  - [x] **REPRODUCE / ISSUE** — PASS; Verification/card.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — PASS; Verification/card.
+  - [x] **FIX** — PASS; Verification/card.
+  - [x] **ADDRESSED (verified)** — PASS; Verification/card.
+  - [x] **NO REGRESSION** — PASS; Verification/card.
+  - [x] **LOCKSTEP** — PASS; Verification/card.
 
 - ID: `SESSION-STARTUP-READING.54.2`
   Status: `active`
@@ -257,12 +257,12 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Outcome: Ordinary capture fixed;54.2.2 next.
   Commit: `SESSION-STARTUP-READING.54.2.1: preserve Rust rule-block regex operands`.
   TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — CLI brace1/controls0; core7 RED.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — parser.rs line reset and validation quote-only braces; canonical card.
-  - [x] **FIX** — Shared rule_block scanner and exact borrowed slices.
-  - [x] **ADDRESSED (verified)** — Core7/runtime5/emitted1 and file CLI PASS.
-  - [x] **NO REGRESSION** — Source8/compact10/header9 PASS; full51.1 deferred.
-  - [x] **LOCKSTEP** — Book/Knowledge/pointers; compound54.2.2 next.
+  - [x] **REPRODUCE / ISSUE** — PASS; Verification/card.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — PASS; Verification/card.
+  - [x] **FIX** — PASS; Verification/card.
+  - [x] **ADDRESSED (verified)** — PASS; Verification/card.
+  - [x] **NO REGRESSION** — PASS; Verification/card.
+  - [x] **LOCKSTEP** — PASS; Verification/card.
 - ID: `SESSION-STARTUP-READING.54.2.2`
   Status: `done`
   Activation: Clean9c46b5a3cee83c78cf10f5868a5401f9ca94334c; prior all11/post-pointer/brief0/clean.
@@ -278,12 +278,12 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: Core4/prefix1/projection1 RED; core14/runtime10/direct27/unit5/emitted1 PASS. Full51.1/54.3 deferred.
   Commit: `SESSION-STARTUP-READING.54.2.2: resolve compound slash block boundaries`.
   TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — CLI/core4/prefix1/projection1 RED.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Expr/rule_block boundaries, provenance reset, net counts; card.
-  - [x] **FIX** — Complete choices, retained provenance and prefix guard.
-  - [x] **ADDRESSED (verified)** — Core14/runtime10/emitted1 PASS.
-  - [x] **NO REGRESSION** — Direct27/unit5 PASS; full51.1/54.3 deferred.
-  - [x] **LOCKSTEP** — Book/example/Knowledge/live pointers.
+  - [x] **REPRODUCE / ISSUE** — PASS; Verification/card.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — PASS; Verification/card.
+  - [x] **FIX** — PASS; Verification/card.
+  - [x] **ADDRESSED (verified)** — PASS; Verification/card.
+  - [x] **NO REGRESSION** — PASS; Verification/card.
+  - [x] **LOCKSTEP** — PASS; Verification/card.
 - ID: `SESSION-STARTUP-READING.54.3`
   Status: `pending`
   Goal: Close regex-brace public teaching and recurring parity after the concrete scanner repairs.

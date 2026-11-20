@@ -1,5 +1,6 @@
 import '../ast/spec_ast.dart';
 import '../action/action_contracts.dart';
+import '../action/action_literal_scanner.dart';
 import '../parser/unicode_rule_label.dart';
 import '../trace/trace.dart';
 
@@ -341,7 +342,14 @@ void _checkBalancedLifecycleBlocks(SpecFile spec) {
             : '';
         final authoredOuterBlock =
             source.startsWith('{') || markerRemainder.startsWith('{');
-        depth += _braceDepthDelta(authoredOuterBlock ? source : block.code);
+        final delta = _braceDepthDelta(
+          authoredOuterBlock ? source : block.code,
+        );
+        if (delta < 0) {
+          depth = delta;
+          break;
+        }
+        depth += delta;
       }
     }
     if (depth != 0) {
@@ -355,28 +363,14 @@ void _checkBalancedLifecycleBlocks(SpecFile spec) {
 
 int _braceDepthDelta(String text) {
   var depth = 0;
-  int? quote;
-  var escaped = false;
-  for (final codeUnit in text.codeUnits) {
-    if (quote != null) {
-      if (escaped) {
-        escaped = false;
-      } else if (codeUnit == 0x5c) {
-        escaped = true;
-      } else if (codeUnit == quote) {
-        quote = null;
-      }
-      continue;
-    }
-    if (codeUnit == 0x27 || codeUnit == 0x22) {
-      quote = codeUnit;
-    } else if (codeUnit == 0x7b) {
-      depth += 1;
-    } else if (codeUnit == 0x7d) {
-      depth -= 1;
-    }
+  var unmatchedClose = false;
+  for (final offset in actionBraceOffsets(text)) {
+    depth += text[offset] == '{' ? 1 : -1;
+    unmatchedClose |= depth < 0;
   }
-  return depth;
+  // Preserve unmatched counts; a close-before-open prefix cannot become valid
+  // merely because a later opener brings the net depth back to zero.
+  return depth == 0 && unmatchedClose ? -1 : depth;
 }
 
 bool _stringListsEqual(List<String> left, List<String> right) {

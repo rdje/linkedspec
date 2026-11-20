@@ -1,0 +1,261 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:linkedspec_dart/linkedspec_dart.dart';
+import 'package:test/test.dart';
+
+SpecFile programmatic(String code, {String? source}) {
+  final header = parseSpec('Top::').rules.single.header;
+  return SpecFile(
+    sourceId: 'programmatic-regex-braces.spec',
+    rules: [
+      Rule(
+        header: header,
+        body: [
+          BodyElement(
+            kind: CodeBlockBodyElementKind(lifecycle: 'I', code: code),
+            source: source ?? code,
+            line: 7,
+          ),
+        ],
+      ),
+    ],
+  );
+}
+
+void assertConsumers(SpecFile spec, Object? expected) {
+  final compiled = compileSpec(spec);
+  expect(LinkedSpecRuntimeEngine(compiled).execute('x').value, expected);
+  final restored = SpecFile.fromJson(
+    (jsonDecode(jsonEncode(spec.toJson())) as Map).cast<String, Object?>(),
+  );
+  expect(
+    LinkedSpecRuntimeEngine(compileSpec(restored)).execute('x').value,
+    expected,
+  );
+  expect(
+    executeGeneratedParserV2(
+      compiled,
+      buildGeneratedRulePlan(compiled),
+      'x',
+      spec.sourceId,
+    ),
+    expected,
+  );
+}
+
+void main() {
+  test('source block retains regex braces and exact source ownership', () {
+    const code = r'return(matches("}", /(})/))';
+    const block = 'I { $code }';
+    final spec = parseSpec('Top::\n $block\n /x/', sourceId: 'brace.spec');
+    final element = spec.rules.single.body.first;
+    expect((element.kind as CodeBlockBodyElementKind).code, code);
+    expect(element.source, block);
+    expect(element.line, 2);
+    assertConsumers(spec, true);
+  });
+
+  test('programmatic validation independently preserves regex braces', () {
+    for (final pattern in ['/}/', '/(})/', '/[}]/', '/a{1}/']) {
+      final subject = pattern == '/a{1}/' ? 'a' : '}';
+      assertConsumers(
+        programmatic('return(matches("$subject", $pattern))'),
+        true,
+      );
+    }
+  });
+
+  final expressions = <(String, Object?)>[
+    (
+      r'[matches("}", /}/), matches("{", /[{]/), matches("}", /(?:}){1}/), matches("/", /[\/{ }]/), matches("x", /}/), /(8,2), / (8,2), "é🦀}"]',
+      [true, true, true, true, false, 4, 4, 'é🦀}'],
+    ),
+    (r'if(true) { return(matches("}", /(})/)) }', true),
+    (r'if(true) { return(matches("}", / (}) /x)) }', true),
+    (
+      r'return([matches("a}b", /a}b/), matches("}", "}"), matches("x", /x/), /(8,/(4,2)).add(1)])',
+      [true, true, true, 5],
+    ),
+    ('return(matches("a}b", /a}\nb/x))', true),
+    ('return("é🦀}\n{")', 'é🦀}\n{'),
+  ];
+  for (var index = 0; index < expressions.length; index += 1) {
+    final (expression, expected) = expressions[index];
+    final code = expression.startsWith('return') || expression.startsWith('if')
+        ? expression
+        : 'return($expression)';
+    test('explicit and shorthand lexical controls $index', () {
+      for (final marker in ['I ', '']) {
+        final block = '$marker{\n $code\n }';
+        for (final newline in ['\n', '\r\n']) {
+          final source = 'Top::\n $block\n /x/'.replaceAll('\n', newline);
+          final spec = parseSpec(source, sourceId: 'unicode-$index.spec');
+          final element = spec.rules.single.body.first;
+          expect((element.kind as CodeBlockBodyElementKind).code, code);
+          expect(element.source, block);
+          expect(element.line, 2);
+          assertConsumers(spec, expected);
+        }
+      }
+      assertConsumers(programmatic(code), expected);
+    });
+  }
+
+  test('all braced edge collectors preserve complete nested code', () {
+    const code = r'if(true) { return(matches("}", /(})/)) }';
+    for (final edge in ['-> Child', '=> Child', 'Child']) {
+      final source = 'Top::\n /x/\n $edge { $code }\n\nChild:\n /x/';
+      final spec = parseSpec(source);
+      final kind = spec.rules.first.body[1].kind;
+      final captured = switch (kind) {
+        ActionEdgeBodyElementKind(:final code) => code,
+        BlindEdgeBodyElementKind(:final code) => code,
+        BareEdgeBodyElementKind(:final code) => code,
+        _ => null,
+      };
+      expect(captured, code, reason: edge);
+      assertConsumers(spec, edge == '=> Child' ? [true] : true);
+    }
+  });
+
+  test('header inline and closing-line suffix ownership survives', () {
+    const code = r'return(matches("}", /}/))';
+    for (final source in [
+      'Top:: I { $code } /x/',
+      'Top::\n I {\n $code\n } /x/',
+    ]) {
+      final spec = parseSpec(source);
+      expect(spec.rules.single.body.length, 2);
+      assertConsumers(spec, true);
+    }
+  });
+
+  test('division lookahead cannot consume a later rule regex', () {
+    for (final division in ['/(8,2)', '/ (8,2)', '/(8,/(4,2))']) {
+      final code = 'return($division)';
+      final spec = parseSpec('Top:: I { $code }\n\nOther:\n /}/');
+      expect(spec.rules.length, 2);
+      expect(
+        (spec.rules.first.body.single.kind as CodeBlockBodyElementKind).code,
+        code,
+      );
+      assertConsumers(spec, 4);
+    }
+  });
+
+  test('genuine multiline grouped regex keeps regex-first precedence', () {
+    const code = 'return(matches("}", /(})\n/x))';
+    final spec = parseSpec('Top:: I { $code } /x/\n\nOther:\n /}/');
+    expect(spec.rules.length, 2);
+    expect(
+      (spec.rules.first.body.first.kind as CodeBlockBodyElementKind).code,
+      code,
+    );
+    assertConsumers(spec, true);
+  });
+
+  test('malformed blocks reject in source and independent validation', () {
+    for (final source in [
+      r'Top:: I { return(matches("}", /}/))',
+      r'Top:: I { return(matches("}", /}/)) } }',
+      r'Top:: I { if(true) { return(matches("}", /}/)) }',
+    ]) {
+      expect(
+        () => compileSpec(parseSpec(source)),
+        throwsA(isA<SpecValidationException>()),
+      );
+    }
+    for (final code in ['{', '}', '}{', r'{ return(matches("}", /}/))']) {
+      expect(
+        () => compileSpec(programmatic(code)),
+        throwsA(isA<SpecValidationException>()),
+      );
+    }
+    for (final (code, message) in [
+      ('}}', "rule 'Top' has unbalanced braces: 2 unmatched close"),
+      ('{{', "rule 'Top' has unbalanced braces: 2 unmatched open"),
+      ('}{', "rule 'Top' has unbalanced braces: 1 unmatched close"),
+    ]) {
+      expect(
+        () => compileSpec(programmatic(code)),
+        throwsA(
+          isA<SpecValidationException>().having(
+            (error) => error.message,
+            'message',
+            message,
+          ),
+        ),
+      );
+    }
+    final first = programmatic('}');
+    final second = programmatic('{');
+    final oppositeBlocks = SpecFile(
+      sourceId: first.sourceId,
+      rules: [
+        Rule(
+          header: first.rules.single.header,
+          body: [...first.rules.single.body, ...second.rules.single.body],
+        ),
+      ],
+    );
+    expect(
+      () => compileSpec(oppositeBlocks),
+      throwsA(isA<SpecValidationException>()),
+    );
+    const code = r'return(matches("}", /}/))';
+    expect(
+      () => compileSpec(programmatic(code, source: 'I { $code')),
+      throwsA(isA<SpecValidationException>()),
+    );
+    assertConsumers(programmatic(code, source: 'I { $code }'), true);
+  });
+
+  test(
+    'emitted libraries execute independently and retain repeated results',
+    () async {
+      final scratch = Directory.systemTemp.createTempSync('dart-regex-braces-');
+      try {
+        const source =
+            r'Top:: I { if(true) { return([matches("}", /(})/), /(8,2), "é🦀}"]) } } /x/';
+        final compiled = compileSpec(
+          parseSpec(source, sourceId: 'emitted-brace.spec'),
+        );
+        File(
+          '${scratch.path}/generated.dart',
+        ).writeAsStringSync(emitDartSourceV2(compiled, 'emitted-brace.spec'));
+        final division = compileSpec(
+          parseSpec('Top:: I { return(/(8,2)) }\nOther:\n /}/'),
+        );
+        File('${scratch.path}/division.dart').writeAsStringSync(
+          emitDartSourceV2(division, 'division-boundary.spec'),
+        );
+        File('${scratch.path}/main.dart').writeAsStringSync(r"""
+import 'dart:convert';
+import 'generated.dart' as generated;
+import 'division.dart' as division;
+void main() {
+  print(jsonEncode([generated.execute('x'), generated.execute('x'), division.execute('x'), division.execute('x')]));
+}
+""");
+        final result = await Process.run(Platform.resolvedExecutable, [
+          '--packages=${Directory.current.path}/.dart_tool/package_config.json',
+          '${scratch.path}/main.dart',
+        ]);
+        expect(
+          result.exitCode,
+          0,
+          reason: '${result.stdout}\n${result.stderr}',
+        );
+        expect(jsonDecode((result.stdout as String).trim()), [
+          [true, 4, 'é🦀}'],
+          [true, 4, 'é🦀}'],
+          4,
+          4,
+        ]);
+      } finally {
+        scratch.deleteSync(recursive: true);
+      }
+    },
+  );
+}

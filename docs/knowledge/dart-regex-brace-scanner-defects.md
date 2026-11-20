@@ -1,21 +1,58 @@
 ---
 id: dart-regex-brace-scanner-defects
-title: Dart grouped regex braces break action scanning and lifecycle balance validation
+title: Dart regex-brace boundaries across action parsing, rule collection and validation
 answers:
   - "why does Dart accept a grouped regex alone but reject it in an attached if"
   - "why does Dart count a regex closing brace as an unmatched lifecycle brace"
   - "which tasks own Dart regex brace scanner repairs"
   - "does a programmatic Dart spec bypass regex brace validation failure"
-date: 2026-10-26
-status: complete ordinary operands repaired; broader DART2.2.1/.2.2.2 admission open
+date: 2026-11-20
+status: outer collection and lifecycle validation repaired with focused checks; broader admission deferred
 tags: [dart, actionir, regex, scanner, validation, startup, defect]
-evidence: "DART-STARTUP-READING.1.5 completes the action scanner tail and probes five public AST cases, four through programmatically constructed SpecFile compilation/execution. Standalone /(})/ is a regex; attached-if use becomes raw_perl. Lifecycle balance rejects both /}/ and /(})/ without involving the outer source collector. Ordinary grouped-regex and quoted-pattern controls execute true. All 55 selected existing tests pass despite the gaps."
-reverify: "cd dart && bash ../tools/run_dart_project_data.sh test test/grouped_regex_operand_scanning_test.dart; September replay at Gitdc7b9950764bdf717b07de3429c7de9dd9336098 is historical baseline."
+evidence: "DART-STARTUP-READING.2.2.2: source truncation/programmatic validation RED plus intermediate cross-rule RED; final56 focused tests PASS, including native/restored/generated-plan and an independently executed emitted library. File CLI examples/regex-brace-blocks.spec succeeds. Full51.1/54.3 remain deferred."
+reverify: "cd dart && bash ../tools/run_dart_project_data.sh test --concurrency=1 test/regex_brace_blocks_test.dart test/grouped_regex_operand_scanning_test.dart"
 ---
 
-# Current bounded repair and September baseline
+# Current bounded repair and historical baseline
 
-TYPE23.3.10.7 repairs complete grouped/whitespace slash operand classification, with exact spans and native/restored/plan invalid-group false/empty plus division controls. Validator/outer-collector and full DART2.2.1/.2.2.2 admission stay open. The September observations below and exact replay in Git retain historical results; old raw-classifier assertions are superseded.
+DART2.2.2 repairs two independent failures. The source collector previously closed at
+regex braces, while programmatic lifecycle code bypassing that collector still failed
+balance validation. Both now use `actionBraceOffsets` in
+`dart/lib/src/action/action_literal_scanner.dart`. The helper shares the existing
+ActionIR regex-start decision with `action_parser.dart`; quotes, escapes and slash
+state span physical lines. Numeric division calls remain calls. Source collection
+retains the full block and its existing line/normalized-source contract, and leaves
+recognized closing-line successors available. Validation rejects a close-before-open
+prefix even if its net count would be zero.
+
+An intermediate complete-text scan exposed a cross-rule regression: `Top:: I {
+return(/(8,2)) }` followed by `Other: /}/` paired the division slash with the next
+rule's opener, swallowed that rule, and failed the ordinary CLI. The first commit
+attempt was stopped before landing. Its authored regression test observed one rule
+instead of two. Collection now keeps the regex-first boundary when its complete
+body parses; only an ambiguous, incomplete boundary searches earlier closes with
+bounded `parseActionBlock`/raw-syntax diagnostics. Contract errors stay owned by
+compilation. The CLI now returns4, and genuine multiline grouped-regex precedence
+remains explicit. Both ordinary and cross-rule emitted modules execute independently
+and retain distinct values on reuse. No complete historical working-tree replay is
+claimed for this intermediate regression.
+
+The authored `dart/test/regex_brace_blocks_test.dart` freezes the two independent RED
+controls and covers explicit/shorthand and header/body forms, action/blind/bare edges,
+nested grouped and whitespace-prefixed patterns, escaped delimiters/classes/quantifiers,
+Unicode, LF/CRLF, multiline patterns/quotes, division and malformed blocks. Native,
+SpecFile JSON restoration, generated-plan execution and a fresh emitted-library process
+retain results on reuse. Blind-edge results remain arrays, while the tested action/bare
+results remain scalar, matching independent quoted-pattern controls. The file CLI returns
+`[true,true,true,true,false,4,"é🦀}"]` for `examples/regex-brace-blocks.spec`.
+
+The focused selection adds standalone, typed source-location, spec parser and validator
+compatibility:56 tests PASS. This is existing-syntax repair, with no public AST or emitted
+format movement. Broad grouped-action inventory/admission remains DART2.2.1/54.3-owned;
+full51.1 is deferred. Compound slash ambiguity outside this selection and other backends
+are not admitted here. TYPE23.3.10.7 previously repaired complete grouped/whitespace
+ActionIR classification. The September observations below are historical; their old
+failure assertions do not describe current acceptance.
 
 ## Historical September9 observations
 

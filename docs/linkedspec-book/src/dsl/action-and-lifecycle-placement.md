@@ -377,7 +377,7 @@ behavior when independently loaded and reused.
 
 ### Regex braces in rule blocks
 
-Perl and Rust support slash-delimited pattern operands containing braces. The example below keeps each
+Perl, Rust and Dart support slash-delimited pattern operands containing braces. The example below keeps each
 `}` in `/}/` inside its surrounding rule block. Escaped slashes, character classes and quantifiers retain
 their original text. These operands work in explicit lifecycle blocks, standalone `{ ... }` entry blocks, action
 blocks, blind-call blocks, bare-edge blocks and nested blocks.
@@ -402,6 +402,32 @@ rust/target/debug/linkedspec-rust --spec-file examples/regex-brace-blocks.spec -
 
 Rust returns `[true,true,true,true,false,4,"é🦀}"]`. Both backends preserve multiline quoted text and
 patterns, including physical CRLF line endings. Rust's reconstructed and generated parsers retain the result.
+Dart runs the same file through its ordinary command:
+
+```sh
+bash tools/run_dart_project_data.sh run dart/bin/linkedspec_dart.dart --spec-file examples/regex-brace-blocks.spec --input x
+```
+
+Dart returns `[true,true,true,true,false,4,"é🦀}"]`. Its explicit and shorthand entry
+blocks, action/blind/bare-edge blocks and nested conditions retain regex braces:
+
+```text
+Top::
+ I { if(true) { return(matches("}", /(})/)) } }
+ /x/
+```
+
+This returns `true`. Whitespace-prefixed grouped operands such as `/ (}) /x` also
+retain their braces. Multiline pattern and quoted-text state survives collection;
+LF and CRLF source keep the existing normalized block-source and opening-line
+contract. Programmatically constructed specs, JSON-restored specs, generated plans
+and emitted Dart libraries retain the tested values, including repeated emitted
+invocations. A missing block close or a close before its opener is rejected.
+A division call in one block cannot borrow its slash delimiter from a later rule's
+pattern. Genuine multiline grouped patterns keep their regex precedence.
+Dart's compact fluent argument handling has separate known limitations; this block
+support does not establish broader backend admission.
+
 A pattern can also be bound and reused:
 
 ```text

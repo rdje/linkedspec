@@ -1,0 +1,58 @@
+// Shared lexical boundaries for action operands and their enclosing rule blocks.
+// Offsets are UTF-16 code units, matching String.substring and the source collector.
+
+final _completeActionRegexLiteralPrefix = RegExp(
+  r'/(?:\\.|[^/])*/[A-Za-z]*(?=\s*(?:$|[)\]},;.]))',
+  dotAll: true,
+);
+
+bool looksLikeActionRegexStart(String text, int index) {
+  var prevIndex = index - 1;
+  while (prevIndex >= 0 && text[prevIndex].trim().isEmpty) {
+    prevIndex -= 1;
+  }
+  if (prevIndex >= 0 && !'([{,=:'.contains(text[prevIndex])) {
+    return false;
+  }
+  final next = index + 1 < text.length ? text[index + 1] : '';
+  if (next == '(' || next.trim().isEmpty) {
+    // A complete literal owns its punctuation, including invalid regex groups.
+    // Division calls /(8,2) and / (8,2) have no closing slash and stay calls.
+    return _completeActionRegexLiteralPrefix.matchAsPrefix(text, index) != null;
+  }
+  return true;
+}
+
+/// Yields block brace offsets, excluding quoted and slash-delimited operands.
+/// Scan the complete source so literal state and slash context survive newlines.
+Iterable<int> actionBraceOffsets(
+  String text, {
+  void Function(int)? onAmbiguousRegex,
+}) sync* {
+  for (var index = 0; index < text.length; index += 1) {
+    final ch = text[index];
+    if (ch == '"' ||
+        ch == "'" ||
+        (ch == '/' && looksLikeActionRegexStart(text, index))) {
+      if (ch == '/' &&
+          index + 1 < text.length &&
+          (text[index + 1] == '(' || text[index + 1].trim().isEmpty)) {
+        onAmbiguousRegex?.call(index);
+      }
+      final delimiter = ch;
+      index += 1;
+      while (index < text.length) {
+        if (text[index] == r'\') {
+          index += 2;
+          continue;
+        }
+        if (text[index] == delimiter) {
+          break;
+        }
+        index += 1;
+      }
+    } else if (ch == '{' || ch == '}') {
+      yield index;
+    }
+  }
+}

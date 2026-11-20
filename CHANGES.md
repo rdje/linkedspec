@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-20 — preserve Dart rule-block regex braces
+
+DART-STARTUP-READING.2.2.2: Source collection and independent lifecycle validation now share action literal boundaries. Regex braces survive explicit/shorthand/header and edge blocks, nested conditions and multiline literals. Authored source and programmatic tests fail before the repair; final56 focused tests, changed-file analysis, ordinary file CLI and independently executed emitted-library reuse pass. Source/line and existing edge-result shapes are retained; malformed closes reject. Broad2.2.1/54.3/full51.1 admission stays deferred. Next product task: Dart2.7 compact argument extraction.
+
 ## 2026-11-20 — resolve compound Rust slash block boundaries
 
 SESSION-STARTUP-READING.54.2.2: Newline division followed by a brace-pattern binding now retains complete code and source origins through normal compilation. Shared boundary alternatives use complete code and continuation syntax; nested statement retries retain dependent choices, and contextual argument reconstruction preserves the selected provenance. Independent validation rejects unmatched close prefixes instead of accepting zero-net malformed braces. Core14/runtime10/direct27/unit5/emitted1 PASS, including CLI/restored/generated carriers and independently compiled flat4/eager3 modules. Book/guide include the authored compound example. Full51.1/54.3 remain deferred; next product repair is Dart2.2.2.

@@ -6,12 +6,22 @@ answers:
   - why does Dart reject a quoted closing parenthesis in a compact lifecycle call
   - does Dart outer spec parsing truncate regex closing braces
   - which task owns Dart compact fluent argument corruption
-date: 2026-09-09
-status: confirmed bounded defects; DART-STARTUP-READING.2.7 and .2.2.2 repair pending
+date: 2026-11-20
+status: compact extraction .2.7 pending; outer regex-brace .2.2.2 repaired with focused checks
 tags: [dart, parser, fluent, regex, lexical, source, DART-STARTUP-READING]
 evidence: "DART-STARTUP-READING.1.12 completes spec_parser.dart and reads staged registry 1-677. Ten authored-source AST/compiler/native controls establish one silent empty-call rewrite, three truncated/rejected payloads and six successful value controls; 17 existing parser/registry tests pass."
-reverify: "Run DART_SPEC_LEXICAL, the managed Dart invocation and DART_SPEC_LEXICAL_VERIFY below. These assertions reproduce pre-repair behavior, not repair acceptance."
+reverify: "Current outer repair: cd dart && bash ../tools/run_dart_project_data.sh test --concurrency=1 test/regex_brace_blocks_test.dart. DART_SPEC_LEXICAL below retains pre-repair observations; its regex-brace failure assertions are superseded."
 ---
+
+## Current outer-block repair
+
+DART2.2.2 now retains complete `/}/` and `/(})/` operands in source blocks and
+independent lifecycle balance validation. The shared action-literal scanner preserves
+multiline state and existing division distinctions. Current implementation, normal
+CLI/carrier acceptance and exact focused test commands live in
+`docs/knowledge/dart-regex-brace-scanner-defects.md`. The historical outer-truncation
+observations and replay below remain dated evidence; compact extraction is still
+separately pending under DART2.7.
 
 ## Compact fluent argument corruption
 

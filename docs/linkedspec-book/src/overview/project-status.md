@@ -2747,13 +2747,15 @@ validation and `.2.1.2` owns repair/carrier proof after startup reading and poli
 does not establish behavior on other backends or emitted Dart. Reading completion and repair
 completion remain separate; this checkpoint changes no runtime behavior.
 
-**Known Dart limitation — regex braces:** `/(})/` is accepted alone but becomes unsupported action
-syntax inside an attached `if`. Independently, lifecycle balance validation counts regex braces
-as block syntax: even a programmatically constructed spec with `/}/` fails validation. Ordinary
-grouped-regex and quoted-pattern controls execute successfully. The exact five-case probe and
-source mechanisms live in `docs/knowledge/dart-regex-brace-scanner-defects.md`. Dart `.2.2.1/.2.2.2`
-own the gated repairs; startup `.54.3` remains the broad public/cross-backend closeout. These probes
-do not establish outer-source collector or emitted-Dart behavior.
+**Dart regex-brace repair — focused checks passing:** DART2.2.2 now preserves `/}/`
+and `/(})/` through source collection and independent lifecycle validation. Nested
+conditions, explicit/shorthand and edge blocks, multiline literals, division and
+malformed controls pass through native/restored/generated-plan execution; an emitted
+library also runs independently and retains results on reuse. The ordinary file CLI
+runs `examples/regex-brace-blocks.spec`. All56 selected tests pass. Exact boundaries,
+historical failures and commands live in `docs/knowledge/dart-regex-brace-scanner-defects.md`.
+Broad grouped-action admission remains DART2.2.1/startup54.3-owned; full51.1 and the
+separate compact extraction repair DART2.7 remain open.
 
 **Known Dart limitation — oversized numeric trace levels:** decimal `--trace` values just outside
 the signed 64-bit range pass argument validation but throw a host exception. With `--trace-reset`,

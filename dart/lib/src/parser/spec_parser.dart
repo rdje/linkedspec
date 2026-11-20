@@ -1,6 +1,9 @@
 import 'dart:convert';
 
 import '../ast/spec_ast.dart';
+import '../action/action_literal_scanner.dart';
+import '../action/action_parser.dart';
+import '../action/action_contracts.dart';
 import '../trace/trace.dart';
 import 'unicode_rule_label.dart';
 
@@ -1099,61 +1102,73 @@ _ConsumedBlock? _consumeBlockFromRest(
     return null;
   }
 
-  final remainder = rest.substring(startBrace + 1);
-  var depth = 1;
-  var content = '';
-  var source = rest.substring(startBrace);
-  final firstScan = _scanLineForBraces(remainder, depth);
-  depth = firstScan.depth;
-
-  if (depth == 0) {
-    final blockContent = firstScan.text.endsWith('}')
-        ? firstScan.text.substring(0, firstScan.text.length - 1).trim()
-        : firstScan.text.trim();
-    return _ConsumedBlock(
-      code: blockContent,
-      remainder: remainder.substring(firstScan.text.length).trim(),
-      source: source.substring(0, firstScan.text.length + 1),
-    );
-  }
-
-  if (firstScan.text.trim().isNotEmpty) {
-    content = firstScan.text.trim();
-  }
-
-  cursor.index += 1;
-  while (cursor.index < lines.length && depth > 0) {
-    final line = lines[cursor.index];
-    final scanned = _scanLineForBraces(line, depth);
-    depth = scanned.depth;
-    source += '\n${scanned.text}';
-
+  // Use complete text for slash lookahead and multiline quote/regex state.
+  final text = [
+    rest.substring(startBrace),
+    ...lines.skip(cursor.index + 1),
+  ].join('\n');
+  var depth = 0;
+  int? end;
+  var ambiguousRegex = false;
+  for (final offset in actionBraceOffsets(
+    text,
+    onAmbiguousRegex: (_) => ambiguousRegex = true,
+  )) {
+    depth += text[offset] == '{' ? 1 : -1;
     if (depth == 0) {
-      final withoutClose = scanned.text.endsWith('}')
-          ? scanned.text.substring(0, scanned.text.length - 1)
-          : scanned.text;
-      if (withoutClose.trim().isNotEmpty) {
-        if (content.isNotEmpty) {
-          content += '\n';
-        }
-        content += withoutClose.trim();
-      }
-      cursor.index += 1;
-      return _ConsumedBlock(
-        code: content.trim(),
-        remainder: line.substring(scanned.text.length).trim(),
-        source: source,
-      );
+      end = offset + 1;
+      break;
     }
-
-    if (content.isNotEmpty) {
-      content += '\n';
-    }
-    content += line.trim();
-    cursor.index += 1;
   }
+  // A slash call must not borrow its closing delimiter from another rule.
+  // Prefer the regex-first boundary when its complete body parses; otherwise
+  // test earlier closes against the action grammar in their own bounded scope.
+  if (ambiguousRegex &&
+      !_isCompleteActionBody(text.substring(1, end == null ? null : end - 1))) {
+    final limit = end ?? text.length;
+    var candidate = text.indexOf('}', 1);
+    while (candidate >= 0 && candidate + 1 < limit) {
+      if (_isCompleteActionBody(text.substring(1, candidate))) {
+        end = candidate + 1;
+        break;
+      }
+      candidate = text.indexOf('}', candidate + 1);
+    }
+  }
+  final source = text.substring(0, end);
+  final content = source.substring(1, end == null ? source.length : end - 1);
+  final lineCount = '\n'.allMatches(source).length;
+  final lineEnd = end == null ? -1 : text.indexOf('\n', end);
+  if (end == null) {
+    cursor.index = lines.length;
+  } else if (lineCount > 0) {
+    cursor.index += lineCount + 1;
+  }
+  return _ConsumedBlock(
+    code: _normalizeBlockCode(content),
+    remainder: end == null
+        ? ''
+        : text.substring(end, lineEnd < 0 ? null : lineEnd).trim(),
+    source: source,
+  );
+}
 
-  return _ConsumedBlock(code: content.trim(), remainder: '', source: source);
+String _normalizeBlockCode(String content) =>
+    content.split('\n').map((line) => line.trim()).join('\n').trim();
+
+bool _isCompleteActionBody(String content) {
+  try {
+    final block = parseActionBlock(_normalizeBlockCode(content));
+    // Contract errors (unknown helpers, arity, etc.) belong to compilation.
+    // Only incomplete/unsupported syntax distinguishes lexical boundaries here.
+    return !resolveActionBlockContracts(
+      block,
+    ).diagnostics.any((diagnostic) => diagnostic.code == 'raw_perl');
+  } on ActionParseException {
+    return false;
+  } on FormatException {
+    return false;
+  }
 }
 
 _AttachedCode? _parseAttachedFluentWhenChain(
@@ -1378,50 +1393,6 @@ bool _compactFluentChainParenthesesAreComplete(String text) {
   return true;
 }
 
-_ScanResult _scanLineForBraces(String text, int initialDepth) {
-  var depth = initialDepth;
-  int? quote;
-  var escaped = false;
-
-  for (var index = 0; index < text.length; index += 1) {
-    final code = text.codeUnitAt(index);
-    if (quote != null) {
-      if (escaped) {
-        escaped = false;
-        continue;
-      }
-      if (code == _backslash) {
-        escaped = true;
-        continue;
-      }
-      if (code == quote) {
-        quote = null;
-      }
-      continue;
-    }
-
-    if (code == _doubleQuote || code == _singleQuote) {
-      quote = code;
-    } else if (code == _openBrace) {
-      depth += 1;
-    } else if (code == _closeBrace) {
-      depth -= 1;
-      if (depth == 0) {
-        return _ScanResult(text: text.substring(0, index + 1), depth: depth);
-      }
-    }
-  }
-
-  return _ScanResult(text: text, depth: depth);
-}
-
-final class _ScanResult {
-  const _ScanResult({required this.text, required this.depth});
-
-  final String text;
-  final int depth;
-}
-
 _FluentParse _parseFluentChainWithRemainder(String text) {
   final calls = <FluentCall>[];
   var remaining = text.trim();
@@ -1557,7 +1528,6 @@ const _doubleQuote = 0x22;
 const _openParen = 0x28;
 const _closeParen = 0x29;
 const _openBrace = 0x7b;
-const _closeBrace = 0x7d;
 const _zero = 0x30;
 const _nine = 0x39;
 const _uppercaseA = 0x41;

@@ -530,3 +530,22 @@ passes. Dart now also mirrors Perl's public-parser leading blank/comment-line sk
 action-edge `push(child, index)`, so `ebnf_logging_annotation` preserves indexed quoted-string payloads. The
 diagnostic window is now 31/31 green, `.6.2.4` is closed, `.6.2.5` closes the routed top-level function
 corpus fixtures, and `.6.3` closes the full Dart corpus gate at 99/99.
+
+### Regex braces in rule blocks
+
+Braces inside slash operands are preserved through rule collection and lifecycle
+validation. For example, `Top:: I { return(matches("}", /(})/)) } /x/` returns
+`true`. Explicit/shorthand entry blocks, action/blind/bare-edge blocks and nested
+conditions retain their existing result shapes. Escapes, classes, quantifiers and
+multiline quoted/pattern state stay lexical; `/(8,2)` remains numeric division.
+Native, JSON-restored, generated-plan and independently executed emitted-library
+controls pass. Malformed block closes reject. This focused repair does not close
+broad backend admission or the separate compact fluent extraction limitation.
+
+```sh
+bash tools/run_dart_project_data.sh run dart/bin/linkedspec_dart.dart --spec-file examples/regex-brace-blocks.spec --input x
+```
+
+Run this command from the repository root. It returns
+`[true,true,true,true,false,4,"é🦀}"]`. The detailed block examples are in
+`docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md`.

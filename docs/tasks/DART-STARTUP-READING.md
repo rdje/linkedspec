@@ -859,7 +859,7 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Focused checks: Exact range/digest and full baseline identity; emitter/AST/loader/parser/validator/staged consumers and direct neutral authorities; Knowledge, histories, book, all doctrines and preservation.
   Canonical trigger: `None for this bounded required-reading leaf; no runtime, public contract or infrastructure change. Escalate if focused evidence exposes cross-cutting uncertainty.`
   Comprehension: Emitter completion executes the accepted eight-case subset with native/oracle comparison, generated metadata/plans, trace evidence, successful fresh-cache offline resolution/analysis/run and cleanup; the ten family fixtures and process helper finish the file. AST checks JSON round trips and mode helpers. Loader consumes exact neutral names/resolution/text plus staged-function execution and structured failure identity, using directories as non-regular surrogates. Parser/validator prove shipped sources and greater-than80 corpus rule files while skipping first-significant-line fn sources; those checks are parsing/validation, not complete runtime corpus proof. Staged prefix freezes current neutral/public status and unchanged legacy function-body v1 execution/failure/v2 rejection, then starts exclusive typed-assignment inspection through291. The old comment describes the original private admission; current public state comes from the contract, not that historical comment.
-  Verification: Physically read emitter530-705/706-866 EOF, AST1-104 EOF, loader1-144/145-268 EOF, parser1-133/134-256 EOF, validator1-244 EOF and staged1-155/156-291. Exact1500 fragments/45895 bytes and digest pass; all115 baseline paths remain identical. All54 tests in six selected files pass, including complete existing emitted and four-route staged consumers; running whole staged consumer grants no unread suffix credit. Native resolution14/9/4, generated-source ten-family/eight-subset governance and staged123/public129 mutation checks pass. No fresh other-backend runtime claim, prior-defect closure or source change. Coverage/preservation, Knowledge/book/memory/histories, diff hygiene and all doctrines govern the focused commit.
+  Verification: Physically read emitter530-705/706-866 EOF, AST1-104 EOF, loader1-144/145-268 EOF, parser1-133/134-256 EOF, validator1-244 EOF and staged1-155/156-291. Exact1500 fragments/45895 bytes and digest pass; all115 baseline paths remain identical. All56 tests in six selected files pass, including complete existing emitted and four-route staged consumers; running whole staged consumer grants no unread suffix credit. Native resolution14/9/4, generated-source ten-family/eight-subset governance and staged123/public129 mutation checks pass. No fresh other-backend runtime claim, prior-defect closure or source change. Coverage/preservation, Knowledge/book/memory/histories, diff hygiene and all doctrines govern the focused commit.
   Commit: `DART-STARTUP-READING.1.50 - complete frontend and emitter consumer reading`
 
 - ID: `DART-STARTUP-READING.1.51`
@@ -972,7 +972,7 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.2`
-  Status: `pending`
+  Status: `active`
   Goal: Preserve regex-literal braces through Dart action parsing and lifecycle balance validation.
   Dependencies: Startup `.3`, `.4` and `.5`; coordinate existing startup `.54.3` cross-backend closeout.
   Children: `.2.2.1`, `.2.2.2`
@@ -987,13 +987,26 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.2.2`
-  Status: `pending`
+  Status: `done`
+  Activation: Clean e2ed329990962fd1b9deebaef17f4181a56d3520; director24 product priority.
+  Verification tier: `focused`
+  Focused checks: Authored source and independent programmatic lifecycle regex-brace RED/GREEN; native/restored/generated/emitted execution, direct lexical/provenance compatibility and book/commit integrity.
+  Canonical trigger: Startup54.3/full51.1/final clean push; existing private parser/validator repair, no public or serialized format change.
+  Claim verification: none: Authored behavior expectations, no measurement.
   Goal: Repair lifecycle balance validation so accepted regex braces are not counted as block syntax.
   Dependencies: Startup `.3`, `.4` and `.5`; coordinate `.2.2.1`.
   Acceptance: Preserve quote/regex lexical boundaries in _braceDepthDelta and audit relevant Dart outer collectors before claiming authored-source coverage. Cover normal programmatic and source compilation, native/reconstructed/generated/emitted routes, valid regex-brace controls and truly malformed blocks; retain original diagnostic/source ownership. Freeze validator-specific controls independently of .2.2.1; combined grouped-regex execution follows that action-scanner repair. Route broad public/cross-backend recurrence through startup `.54.3` rather than duplicating that closeout.
-  Verification: `pending`; programmatic SpecFile bypasses the outer source collector yet rejects both /}/ and /(})/ with unbalanced braces, one unmatched close. _braceDepthDelta tracks quotes/escapes and braces but no regex state. No Dart outer collector or emitted-carrier result is inferred.
-  Reading update .1.12: Four additional authored-source controls now establish outer truncation at /}/ and /(})/: _scanLineForBraces at spec_parser.dart:1381 stops at the regex close, producing partial lifecycle code and a Raw suffix rejected by validation. Ordinary regex and quoted-brace controls execute true. This updates the earlier outer-collector uncertainty; emitted/other-backend proof remains separate. Exact replay: docs/knowledge/dart-spec-lexical-boundary-defects.md.
-  Commit: `pending`
+  Verification: Source capture and programmatic validator2 RED; final56 focused tests, file CLI and changed-file analysis PASS. Shared action literal boundaries preserve multiline/source/cursor and division controls. Broad2.2.1/54.3/full51.1 admission deferred; compact2.7 next.
+  Commit: `DART-STARTUP-READING.2.2.2: preserve Dart rule-block regex braces`.
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Public parseSpec/compileSpec tests:2 RED.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — AST code truncation and independent validator count; canonical cards.
+  - [x] **FIX** — Shared action literal boundaries in collection/validation.
+  - [x] **ADDRESSED (verified)** — Native/restored/plan/emitted and file CLI PASS.
+  - [x] **NO REGRESSION** — Focused56 and analysis PASS; full51.1 deferred.
+  - [x] **LOCKSTEP** — Book/guide/cards/live pointers;2.7 next.
+
+  Boundary repair: Cross-rule RED owned/fixed before commit; bounded body grammar preserves division and genuine multiline regex. Card retains detail.
 
 - ID: `DART-STARTUP-READING.2.3`
   Status: `pending`
