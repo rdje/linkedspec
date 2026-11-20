@@ -44,7 +44,7 @@
   },
   "container_boundaries": {
     "ActionBlock": {"children": ["statements.expr"]},
-    "ActionStatement": {"children": ["expr"]},
+    "ActionStatement": {"children": ["expr"], "policy": "Normal actions honor dropsValue; value scopes use actual final-expression roles, with void nested bodies. Bare-target statement transforms/substitution add their mutation effect"},
     "ActionArgument": {"children": []},
     "ActionPositionalArgument": {"children": ["value"]},
     "ActionKeywordArgument": {"children": ["value"], "policy": "preserve existing unsupported-keyword rejection; never silently ignore an evaluated operand"},

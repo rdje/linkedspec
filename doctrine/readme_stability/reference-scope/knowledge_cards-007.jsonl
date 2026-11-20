@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":5846,"lines":72,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-semantic-runtime-observation-generated-routes.md","sha256":"45cd82c48161a7746bcfce04d8275492be81a20affb125c08e7372c4abf04c8e","type":"member"}
 {"bytes":5853,"lines":73,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-semantic-source-foundation.md","sha256":"7a2002006994fd5265833d18e09b9a5fbf246cd5555a900555018ead4de5a7bd","type":"member"}
 {"bytes":6976,"lines":82,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-semantic-source-outcome-plan.md","sha256":"6832e3fa1881f86872401cae18215693d3ff65e2504a8272e326c6d3443f75b0","type":"member"}
 {"bytes":4803,"lines":57,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-semantic-staged-generated-projection.md","sha256":"ed7568cbe6cf802769053822d20e01d31097f419c53fed7cf6b390c72785f9fc","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":2944,"lines":38,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-aggregate-selector-compile-rejection.md","sha256":"82c5afb450faeddf052b29bbf356767ffacb5b29c332622f58cf1e9bf010879d","type":"member"}
 {"bytes":4757,"lines":60,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-all-producer-source-acceptance.md","sha256":"729dacfff9fcad6a61b8d2ec9b0ff95b7f053d965e82f117dca55be84dd6dfef","type":"member"}
 {"bytes":6090,"lines":76,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-all-producer-source-composition.md","sha256":"2f17ffd2bc1ad9e0092b0344abbec284b3ebdeca5765340bf2426c0c2505471e","type":"member"}
-{"bytes":5796,"lines":102,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-and-icode-literal-and-state-corruption.md","sha256":"33d7af99226692382f37aa21824fb2c97759512cf0fb347a58894646fdac0b8a","type":"member"}

@@ -664,6 +664,28 @@ final class RecognitionTransactionAuthority {
     required RecognitionFrameState state,
   }) {
     final frameState = _frameForAuthority(frame);
+    final tokenState = _unattemptedToken(frameState, token);
+
+    frameState.frameState = state._copy();
+    tokenState
+      ..attemptCount = 1
+      ..matched = matched
+      ..payload = matched ? payload : null
+      ..status = matched
+          ? _TransactionStatus.activeStagedMatch
+          : _TransactionStatus.activeStagedMiss;
+    return matched;
+  }
+
+  /// Checks ownership and the one-attempt limit before executing the child.
+  void validateAttempt(Object frame, Object token) {
+    _unattemptedToken(_frameForAuthority(frame), token);
+  }
+
+  _TransactionState _unattemptedToken(
+    _InvocationState frameState,
+    Object token,
+  ) {
     final tokenState = _tokenForOperation(frameState, token, 'attempt');
     if (tokenState.status != _TransactionStatus.activeUnattempted) {
       final count = tokenState.attemptCount + 1;
@@ -677,15 +699,7 @@ final class RecognitionTransactionAuthority {
       });
     }
 
-    frameState.frameState = state._copy();
-    tokenState
-      ..attemptCount = 1
-      ..matched = matched
-      ..payload = matched ? payload : null
-      ..status = matched
-          ? _TransactionStatus.activeStagedMatch
-          : _TransactionStatus.activeStagedMiss;
-    return matched;
+    return tokenState;
   }
 
   /// Invalidates one attempted token and retains its staged frame state.
@@ -727,78 +741,9 @@ final class RecognitionTransactionAuthority {
     _restoreAndInvalidate(tokenState);
   }
 
-  /// Classifies one neutral recognition-effect graph by recursive fixed point.
-  void classifyEffects(Map<String, Object?> graph) {
-    final entry = graph['entry'] is String
-        ? graph['entry']! as String
-        : '<entry>';
-    final rawRules = graph['rules'];
-    if (rawRules is! Map) {
-      throw _effectError(_unknownEffectCode, entry, 'unknown_or_raw');
-    }
-
-    final effects = <String, Set<String>>{};
-    final calls = <String, List<String>>{};
-    for (final ruleEntry in rawRules.entries) {
-      final rule = '${ruleEntry.key}';
-      final rawRow = ruleEntry.value;
-      if (rawRow is! Map) {
-        throw _effectError(_unknownEffectCode, rule, 'unknown_or_raw');
-      }
-      final row = Map<String, Object?>.from(rawRow);
-      final rawBase = row['base'];
-      final rawCalls = row['calls'];
-      if (rawBase is! List || rawCalls is! List) {
-        throw _effectError(_unknownEffectCode, rule, 'unknown_or_raw');
-      }
-
-      final ruleEffects = <String>{};
-      for (final rawEffect in rawBase) {
-        final effect = rawEffect is String ? rawEffect : 'unknown_or_raw';
-        if (!_allowedEffects.contains(effect) &&
-            !_rejectedEffects.contains(effect)) {
-          throw _effectError(_unknownEffectCode, rule, effect);
-        }
-        ruleEffects.add(effect);
-      }
-      effects[rule] = ruleEffects;
-      calls[rule] = [
-        for (final rawCallee in rawCalls)
-          rawCallee is String ? rawCallee : '<dynamic>',
-      ];
-    }
-
-    var changed = true;
-    while (changed) {
-      changed = false;
-      for (final callEntry in calls.entries) {
-        final inherited = <String>{};
-        for (final callee in callEntry.value) {
-          inherited.addAll(effects[callee] ?? const {'unknown_or_raw'});
-        }
-        final target = effects[callEntry.key]!;
-        final before = target.length;
-        target.addAll(inherited);
-        changed = changed || target.length != before;
-      }
-    }
-
-    final entryEffects = effects[entry];
-    if (entryEffects == null) {
-      throw _effectError(_unknownEffectCode, entry, 'unknown_or_raw');
-    }
-    final forbidden =
-        entryEffects.where(_rejectedEffects.contains).toList(growable: false)
-          ..sort();
-    if (forbidden.isNotEmpty) {
-      final effect = forbidden.first;
-      throw _effectError(
-        effect == 'unknown_or_raw' ? _unknownEffectCode : _effectForbiddenCode,
-        entry,
-        effect,
-      );
-    }
-  }
+  /// Classifies one neutral graph through the same stateless production policy.
+  void classifyEffects(Map<String, Object?> graph) =>
+      validateRecognitionEffectGraph(graph);
 
   /// Checks one completed live repetition through this non-exported authority.
   void validateRepetitionProgress({
@@ -933,6 +878,100 @@ final class RecognitionTransactionAuthority {
       'count': count,
     });
   }
+}
+
+/// Validates a neutral graph without creating a source or invocation authority.
+void validateRecognitionEffectGraph(Map<String, Object?> graph) {
+  final entry = graph['entry'] is String
+      ? graph['entry']! as String
+      : '<entry>';
+  final rawRules = graph['rules'];
+  if (rawRules is! Map) {
+    throw _effectError(_unknownEffectCode, entry, 'unknown_or_raw');
+  }
+
+  final effects = <String, Set<String>>{};
+  final calls = <String, List<String>>{};
+  for (final ruleEntry in rawRules.entries) {
+    final rule = '${ruleEntry.key}';
+    final rawRow = ruleEntry.value;
+    if (rawRow is! Map) {
+      throw _effectError(_unknownEffectCode, rule, 'unknown_or_raw');
+    }
+    final row = Map<String, Object?>.from(rawRow);
+    final rawBase = row['base'];
+    final rawCalls = row['calls'];
+    if (rawBase is! List || rawCalls is! List) {
+      throw _effectError(_unknownEffectCode, rule, 'unknown_or_raw');
+    }
+
+    final ruleEffects = <String>{};
+    for (final rawEffect in rawBase) {
+      final effect = rawEffect is String ? rawEffect : 'unknown_or_raw';
+      if (!_allowedEffects.contains(effect) &&
+          !_rejectedEffects.contains(effect)) {
+        throw _effectError(_unknownEffectCode, rule, effect);
+      }
+      ruleEffects.add(effect);
+    }
+    effects[rule] = ruleEffects;
+    calls[rule] = [
+      for (final rawCallee in rawCalls)
+        rawCallee is String ? rawCallee : '<dynamic>',
+    ];
+  }
+
+  var changed = true;
+  while (changed) {
+    changed = false;
+    for (final callEntry in calls.entries) {
+      final inherited = <String>{};
+      for (final callee in callEntry.value) {
+        inherited.addAll(effects[callee] ?? const {'unknown_or_raw'});
+      }
+      final target = effects[callEntry.key]!;
+      final before = target.length;
+      target.addAll(inherited);
+      changed = changed || target.length != before;
+    }
+  }
+
+  final entryEffects = effects[entry];
+  if (entryEffects == null) {
+    throw _effectError(_unknownEffectCode, entry, 'unknown_or_raw');
+  }
+  validateRecognitionEffects(
+    entryEffects,
+    rule: entry,
+    origin: '$entry:recognize_once',
+  );
+}
+
+/// Runtime backstop for one effect boundary before it performs any work.
+void validateRecognitionEffects(
+  Iterable<String> effects, {
+  required String rule,
+  required String origin,
+}) {
+  final rejected = <String>[];
+  for (final effect in effects) {
+    if (!_allowedEffects.contains(effect) &&
+        !_rejectedEffects.contains(effect)) {
+      throw _error(_unknownEffectCode, {
+        'rule': rule,
+        'origin': origin,
+        'effect': effect,
+      });
+    }
+    if (_rejectedEffects.contains(effect)) rejected.add(effect);
+  }
+  if (rejected.isEmpty) return;
+  rejected.sort();
+  final effect = rejected.first;
+  throw _error(
+    effect == 'unknown_or_raw' ? _unknownEffectCode : _effectForbiddenCode,
+    {'rule': rule, 'origin': origin, 'effect': effect},
+  );
 }
 
 RecognitionTransactionException _effectError(

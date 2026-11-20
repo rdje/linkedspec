@@ -2820,19 +2820,18 @@ is not inferred. Examples: [primary trace options](../public-api/trace-api.md).
 Exact reference producer and historical diagnosis:
 `docs/knowledge/dart-primary-cli-trace-overflow.md`.
 
-**Known Dart limitation — recognition effect enforcement:** a child invoked by `recognize_once`
-can write a binding, and `recognition_rollback` leaves that write visible. The existing generic
-effect classifier rejects that effect when called directly, but executable rule paths do not
-call it. Separate observation checks also miss action/blind transitions. Eight native/authority
-controls, including lifecycle evidence and pure controls, are preserved in
-`docs/knowledge/dart-recognition-effect-integration-gap.md`. Intake2.4.1 now freezes typed
-executable operands, structural recursion, lifecycle/edge/fluent payloads and compiled-state
-admission. Its fixture checks pass; the strict product oracle remains RED. Implementation2.4.2
-and carrier/public closeout2.4.3 are pending. The repair also preserves inert codeblock data,
-which the current observation scan can falsely reject. Public Perl compile comparisons expose
-separate callable/owner-effect omissions scheduled2.4.4. The authored expectations and recipes
-are in `docs/knowledge/dart-recognition-effect-executable-contract.md`. Passing prior finite
-fixtures establish only their covered behavior.
+**Dart recognition effect enforcement — focused checks passing:** DART2.4.2 now
+validates typed executable graphs and owner intervals during compilation and
+runtime admission. Structural action/blind transitions, function bodies, nested
+operands and statement/value mutation profiles participate in the closed policy.
+Inert codeblock construction remains valid. Invalid/repeated attempts reject
+before child entry, and the caller's `retv` stays isolated from staged payloads.
+The strict oracle passes60/60 and four focused files pass102 tests; changed-file
+analysis and three normal file-CLI controls pass. Existing emitted controls run,
+but new carrier/public/canonical closeout remains2.4.3 and full51.1 stays deferred.
+Perl callable/owner-effect omissions remain separately scheduled2.4.4. Recipes and
+limits: `docs/knowledge/dart-recognition-effect-enforcement.md`; original diagnosis:
+`docs/knowledge/dart-recognition-effect-integration-gap.md`.
 
 **Known Dart limitation — canonical Unicode key order:** the MCP serializer puts U+10000 before
 U+E000, whereas the neutral canonical-JSON implementation puts U+E000 first. ASCII and BMP-only

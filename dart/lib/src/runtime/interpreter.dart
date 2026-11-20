@@ -6,8 +6,10 @@ import '../action/callable_contract.dart';
 import '../action/action_contracts.dart';
 import '../action/action_parser.dart';
 import '../action/function_registry.dart';
+import '../action/recognition_effects.dart';
 import '../ast/spec_ast.dart';
 import '../compiler/compiled_spec.dart';
+import '../compiler/recognition_effect_policy.dart';
 import '../trace/trace.dart';
 import '../validation/spec_validator.dart';
 import 'bounded_child_parse_authority.dart';
@@ -352,6 +354,7 @@ final class LinkedSpecRuntimeEngine {
       validateCompiledRegexSlotIdentities(compiledSpec);
       validateNestedWriteSerializedState(compiledSpec);
       validateReceiverMutationSerializedState(compiledSpec);
+      validateCompiledRecognitionEffects(compiledSpec);
     } on SpecValidationException catch (error) {
       final diagnostic = error.diagnostic;
       throw RuntimeInterpreterException(
@@ -597,6 +600,13 @@ final class LinkedSpecRuntimeEngine {
     _RuntimeExecutionContext context, {
     RecognitionGapEntrySlot? entrySlot,
   }) {
+    if (context.hasActiveRecognitionTransaction) {
+      validateRecognitionRuleEffects(
+        compiledSpec,
+        label,
+        owner: context.currentRuleLabel ?? label,
+      );
+    }
     final rule = compiledSpec.rule(label);
     if (rule == null) {
       throw RuntimeInterpreterException(
@@ -2026,6 +2036,8 @@ final class LinkedSpecRuntimeEngine {
       rethrow;
     } on _RuntimeDiagnosticOutputSinkFailure {
       rethrow;
+    } on RecognitionTransactionException {
+      rethrow;
     } on RuntimeInterpreterException {
       rethrow;
     } catch (error) {
@@ -2044,6 +2056,12 @@ final class LinkedSpecRuntimeEngine {
   ) {
     final statement = statements[index];
     final expr = statement.expr;
+    _assertRecognitionExpression(
+      expr,
+      context,
+      ruleLabel,
+      statementContext: statement.dropsValue,
+    );
     if (expr is ActionControlIfExpr &&
         expr.branchRole == 'if' &&
         expr.body != null) {
@@ -2351,6 +2369,12 @@ final class LinkedSpecRuntimeEngine {
       final statement = statements[index];
       final expr = statement.expr;
       final isLast = index == statements.length - 1;
+      _assertRecognitionExpression(
+        expr,
+        context,
+        ruleLabel,
+        statementContext: !(isLast && finalExpressionYields),
+      );
 
       if (expr is ActionControlIfExpr &&
           expr.branchRole == 'if' &&
@@ -3298,6 +3322,7 @@ final class LinkedSpecRuntimeEngine {
       context,
       ruleLabel,
     );
+    context.assertRecognitionEffects(['dynamic_callable'], rule: ruleLabel);
     final binding = context.enterScopedScalar('value', scopedValue);
     try {
       return _executeCodeblockValue(
@@ -3346,6 +3371,7 @@ final class LinkedSpecRuntimeEngine {
       context,
       ruleLabel,
     );
+    context.assertRecognitionEffects(['dynamic_callable'], rule: ruleLabel);
     final binding = context.enterScopedScalar('value', _copyValue(receiver));
     try {
       return _executeCodeblockValue(
@@ -3773,6 +3799,33 @@ final class LinkedSpecRuntimeEngine {
     }
   }
 
+  void _assertRecognitionExpression(
+    ActionExpr expr,
+    _RuntimeExecutionContext context,
+    String ruleLabel, {
+    bool statementContext = false,
+  }) {
+    context.assertRecognitionEffects([
+      recognitionExpressionBaseEffect(
+        expr,
+        functions: compiledSpec.functionRegistry,
+      ),
+      if (statementContext && recognitionStatementMutationEffect(expr) != null)
+        recognitionStatementMutationEffect(expr)!,
+    ], rule: ruleLabel);
+  }
+
+  void _assertRecognitionHelper(
+    String helper,
+    _RuntimeExecutionContext context,
+    String ruleLabel,
+  ) {
+    final effect = recognitionHelperEffect(helper);
+    context.assertRecognitionEffects([
+      effect == 'rule_recognition' ? 'unknown_or_raw' : effect,
+    ], rule: ruleLabel);
+  }
+
   Object? _evaluateExpression(
     ActionExpr expr,
     _RuntimeExecutionContext context,
@@ -3780,6 +3833,12 @@ final class LinkedSpecRuntimeEngine {
     required _CurrentActionEdge? currentEdge,
     bool statementContext = false,
   }) {
+    _assertRecognitionExpression(
+      expr,
+      context,
+      ruleLabel,
+      statementContext: statementContext,
+    );
     switch (expr) {
       case ActionStringLiteralExpr(:final value):
         return value;
@@ -3840,6 +3899,9 @@ final class LinkedSpecRuntimeEngine {
           'invalid callable-codeblock literal in rule $ruleLabel: $code',
         );
       case ActionAssignScalarExpr(:final name, :final value):
+        if (isRecognitionResultBinding(expr)) {
+          context.recordRuleLocalBinding(name);
+        }
         _assertReceiverMutationWritable(
           context,
           name,
@@ -3862,6 +3924,9 @@ final class LinkedSpecRuntimeEngine {
             currentEdge: currentEdge,
           ),
         );
+        if (!isRecognitionResultBinding(expr)) {
+          context.assertRecognitionEffects(['binding_write'], rule: ruleLabel);
+        }
         context.ensureBindingIdentity(name);
         context.variables[name] = stored;
         context.arrays.remove(name);
@@ -4027,13 +4092,22 @@ final class LinkedSpecRuntimeEngine {
         context.hashes.remove(target);
         return _copyValue(stored);
       case ActionRecognizeOnceExpr(:final token, :final rule):
-        final child = context.withRecognitionProgressScope(
-          ruleLabel,
-          () => currentEdge != null && currentEdge.target.label == rule
-              ? _executeActionEdgeChild(currentEdge, context)
-              : _executeRule(rule, 0, context),
-        );
-        context.retv = child.value;
+        context.recognitionPreflight(ruleLabel, token);
+        validateRecognitionRuleEffects(compiledSpec, rule, owner: ruleLabel);
+        final callerRetv = context.retv;
+        late final _RuleResult child;
+        try {
+          child = context.withRecognitionProgressScope(
+            ruleLabel,
+            () => currentEdge != null && currentEdge.target.label == rule
+                ? _executeActionEdgeChild(currentEdge, context)
+                : _executeRule(rule, 0, context),
+          );
+        } finally {
+          // Nested ordinary child calls may update retv too. The recognized
+          // payload belongs to the token until explicit commit publication.
+          context.retv = callerRetv;
+        }
         return context.recognitionAttempt(
           ruleLabel,
           token,
@@ -4153,6 +4227,9 @@ final class LinkedSpecRuntimeEngine {
               call.args.isNotEmpty;
         })) {
           return null;
+        }
+        if (calls.isNotEmpty) {
+          _assertRecognitionHelper(calls.first.method, context, ruleLabel);
         }
         if (statementContext &&
             _executeArrayEndMutationStatement(
@@ -4407,6 +4484,9 @@ final class LinkedSpecRuntimeEngine {
               ruleLabel,
               currentEdge,
             );
+      context.assertRecognitionEffects([
+        'ast_or_object_write',
+      ], rule: ruleLabel);
       rootStorage.store(context, rebuilt);
     } finally {
       context.deactivateReceiverMutation(identity);
@@ -4568,6 +4648,12 @@ final class LinkedSpecRuntimeEngine {
     bool statementContext = false,
     int? blindParentRegexIndex,
   }) {
+    _assertRecognitionExpression(
+      call,
+      context,
+      ruleLabel,
+      statementContext: statementContext,
+    );
     final positionalArgs = call.args.map((arg) => arg.value).toList();
     final helperName = canonicalActionHelperName(call.name);
     if (context.activeUserFunctions.isNotEmpty &&
@@ -5219,6 +5305,7 @@ final class LinkedSpecRuntimeEngine {
           ruleLabel,
           currentEdge,
         );
+        context.assertRecognitionEffects(['output'], rule: ruleLabel);
         final message = values.map(_diagnosticOutputFragment).join();
         _emitDiagnosticOutput(
           context,
@@ -5236,6 +5323,7 @@ final class LinkedSpecRuntimeEngine {
           ruleLabel,
           currentEdge,
         );
+        context.assertRecognitionEffects(['output'], rule: ruleLabel);
         final target = values.first;
         if (target is! List) {
           return null;
@@ -5267,6 +5355,9 @@ final class LinkedSpecRuntimeEngine {
                     ),
                   ) ??
                   1;
+        context.assertRecognitionEffects([
+          'exit_or_unbounded_control',
+        ], rule: ruleLabel);
         throw RuntimeExitNow(status);
       default:
         if (_runtimeArrayHelperNames.contains(helperName)) {
@@ -5423,6 +5514,7 @@ final class LinkedSpecRuntimeEngine {
               ),
             ),
         ];
+    context.assertRecognitionEffects(['dynamic_callable'], rule: ruleLabel);
     final arityMatches =
         values.length >= codeblock.minArity &&
         (codeblock.maxArity == null || values.length <= codeblock.maxArity!);
@@ -5548,6 +5640,7 @@ final class LinkedSpecRuntimeEngine {
           ),
         ),
     ];
+    context.assertRecognitionEffects(['dynamic_callable'], rule: ruleLabel);
     if (!entry.acceptsArity(values.length)) {
       throw RuntimeInterpreterException(
         "user function '${entry.name}' expects ${entry.arityExpectation} "
@@ -7221,6 +7314,7 @@ final class LinkedSpecRuntimeEngine {
     var arrayTransformSourcePending = preserveInitialArrayTransformSource;
     var arrayPipelineSourcePending = preserveInitialArrayPipelineSource;
     for (final call in calls) {
+      _assertRecognitionHelper(call.method, context, ruleLabel);
       final initialCountSource = countSourcePending;
       countSourcePending = false;
       final initialKeyCountSource = keyCountSourcePending;
@@ -7347,6 +7441,7 @@ final class LinkedSpecRuntimeEngine {
     String ruleLabel, {
     required _CurrentActionEdge? currentEdge,
   }) {
+    _assertRecognitionHelper(call.method, context, ruleLabel);
     final helperName = canonicalActionHelperName(call.method);
     if (helperName == 'with') {
       return _callReceiverWithCodeblock(
@@ -7518,6 +7613,7 @@ final class LinkedSpecRuntimeEngine {
         currentEdge: currentEdge,
       ),
     );
+    context.assertRecognitionEffects(['binding_write'], rule: ruleLabel);
     context.ensureBindingIdentity(variableTarget);
     context.variables[variableTarget] = value;
     context.arrays.remove(variableTarget);
@@ -7907,6 +8003,7 @@ final class LinkedSpecRuntimeEngine {
     _RuntimeExecutionContext context,
     RuntimeDiagnosticOutputEvent event,
   ) {
+    context.assertRecognitionEffects(['output'], rule: event.ruleLabel);
     final sink = context.diagnosticOutputSink;
     if (sink == null) {
       return;
@@ -8199,6 +8296,7 @@ final class LinkedSpecRuntimeEngine {
       replacement,
       global: flags.contains('g'),
     );
+    context.assertRecognitionEffects(['binding_write'], rule: ruleLabel);
     context.ensureBindingIdentity(target);
     context.variables[target] = updated;
     context.arrays.remove(target);
@@ -8282,16 +8380,15 @@ final class LinkedSpecRuntimeEngine {
     String ruleLabel,
     _CurrentActionEdge? currentEdge,
   ) {
-    return _callArrayHelper(
+    final values = _evaluateArrayHelperValues(
       helperName,
-      _evaluateArrayHelperValues(
-        helperName,
-        args,
-        context,
-        ruleLabel,
-        currentEdge,
-      ),
+      args,
+      context,
+      ruleLabel,
+      currentEdge,
     );
+    _assertRecognitionHelper(helperName, context, ruleLabel);
+    return _callArrayHelper(helperName, values);
   }
 
   List<Object?> _evaluateArrayHelperValues(
@@ -8367,16 +8464,15 @@ final class LinkedSpecRuntimeEngine {
     String ruleLabel,
     _CurrentActionEdge? currentEdge,
   ) {
-    return _callHashHelper(
+    final values = _evaluateHashHelperValues(
       helperName,
-      _evaluateHashHelperValues(
-        helperName,
-        args,
-        context,
-        ruleLabel,
-        currentEdge,
-      ),
+      args,
+      context,
+      ruleLabel,
+      currentEdge,
     );
+    _assertRecognitionHelper(helperName, context, ruleLabel);
+    return _callHashHelper(helperName, values);
   }
 
   List<Object?> _evaluateHashHelperValues(
@@ -10483,6 +10579,16 @@ final class _RuntimeExecutionContext {
   bool get hasActiveRecognitionTransaction =>
       _recognitionFrames.any((frame) => frame.tokens.isNotEmpty);
 
+  void assertRecognitionEffects(Iterable<String> effects, {String? rule}) {
+    if (!hasActiveRecognitionTransaction) return;
+    final owner = rule ?? currentRuleLabel ?? topRule;
+    validateRecognitionEffects(
+      effects,
+      rule: owner,
+      origin: '$owner:recognize_once',
+    );
+  }
+
   int get cursorCharOffset {
     return codeUnitOffsetToCharOffset(input, cursorCodeUnit);
   }
@@ -10901,6 +11007,15 @@ final class _RuntimeExecutionContext {
     frame.tokens[slot] = _RecognitionRuntimeToken(
       authorityToken: token,
       snapshot: actual,
+    );
+  }
+
+  void recognitionPreflight(String ruleLabel, String slot) {
+    final frame = _recognitionFrame(ruleLabel);
+    final token = _recognitionToken(frame, slot, '$ruleLabel:recognize_once');
+    recognitionAuthority.validateAttempt(
+      frame.authorityFrame,
+      token.authorityToken,
     );
   }
 
@@ -12098,6 +12213,7 @@ List<Object?> _storeBareArray(
   String name,
   List<Object?> values,
 ) {
+  context.assertRecognitionEffects(['aggregate_write']);
   final updated = [for (final item in values) _copyValue(item)];
   context.ensureBindingIdentity(name);
   if (context.arrays.containsKey(name) &&
@@ -12119,6 +12235,7 @@ List<Object?> _appendArrayValue(
   String name,
   Object? value,
 ) {
+  context.assertRecognitionEffects(['aggregate_write']);
   final stored = _copyValue(value);
   final updated = _bareArrayForMutation(context, name)..add(stored);
   return _storeBareArray(context, name, updated);
@@ -12175,6 +12292,7 @@ Map<String, Object?> _storeBareHash(
   String name,
   Map<String, Object?> values,
 ) {
+  context.assertRecognitionEffects(['aggregate_write']);
   final updated = _asHash(values);
   context.ensureBindingIdentity(name);
   if (context.hashes.containsKey(name) &&
@@ -12270,6 +12388,7 @@ Object? _assignHashIndex(
           currentEdge: currentEdge,
         ),
       );
+      context.assertRecognitionEffects(['binding_write'], rule: ruleLabel);
       return _setBareHashEntry(context, name, storedKey, storedValue);
     }
     if (root is List) {
@@ -12295,6 +12414,7 @@ Object? _assignHashIndex(
           currentEdge: currentEdge,
         ),
       );
+      context.assertRecognitionEffects(['binding_write'], rule: ruleLabel);
       if (index == list.length) {
         list.add(storedValue);
       } else {
@@ -12323,6 +12443,7 @@ Object? _assignHashIndex(
       currentEdge: currentEdge,
     ),
   );
+  context.assertRecognitionEffects(['binding_write'], rule: ruleLabel);
   return _setBareHashEntry(context, name, storedKey, storedValue);
 }
 
@@ -12429,6 +12550,7 @@ Object? _writeNested(
       currentEdge: currentEdge,
     ),
   );
+  context.assertRecognitionEffects(['binding_write'], rule: ruleLabel);
   final rootStorage = _rootStorageForWrite(context, base);
   final selectors = _classifyWriteSelectors(context, base, evaluatedSegments);
   final root = rootStorage.present

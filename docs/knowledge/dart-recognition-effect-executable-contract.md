@@ -9,9 +9,9 @@ answers:
   - does Perl reject callable effects and owner writes during recognition
   - how do I rerun the Dart recognition effect intake
 date: 2026-11-20
-status: authored repair expectations; implementation pending DART-STARTUP-READING.2.4.2
+status: authored expectations; native focused implementation2.4.2 complete, carrier2.4.3 pending
 tags: [dart, recognition, effects, compiler, runtime, perl, contract]
-evidence: "DART-STARTUP-READING.2.4.1 adds an authored typed traversal declaration and source/public compiled-state witnesses. Fixture/neutral tests pass; the strict product oracle remains RED. No effect admission or carrier completion is claimed."
+evidence: "DART-STARTUP-READING.2.4.1 adds an authored typed traversal declaration and source/public compiled-state witnesses. At intake, fixture/neutral tests passed and the strict product oracle remained RED. Native implementation2.4.2 is now focused-checked; no complete carrier admission is claimed."
 reverify:
   - "cd dart && bash ../tools/run_dart_project_data.sh test test/recognition_effect_expectations_test.dart"
   - "cd dart && bash ../tools/run_dart_project_data.sh run tool/recognition_effect_oracle.dart"
@@ -19,6 +19,11 @@ reverify:
 ---
 
 ## Authority and executable ownership
+
+November20 implementation update: [[dart-recognition-effect-enforcement]] records
+the shared stateless classifier, typed graph/owner analysis, runtime preflight and
+staged register isolation. The strict oracle is now GREEN; original intake
+observations below remain historical, with new carrier/public proof still pending.
 
 The closed vocabulary and helper assignments come from
 `capability_conformance/recognition_transaction_contract.json`, ADR0056's

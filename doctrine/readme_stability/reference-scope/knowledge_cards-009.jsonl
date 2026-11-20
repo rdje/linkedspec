@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":2594,"lines":41,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.1.0","path":"docs/knowledge/perl-literal-open-source-roles.md","sha256":"4966780332d941aba65b96495a0475feaf3ac6d30604e251adbd01b074e3aa22","type":"member"}
 {"bytes":4256,"lines":61,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-local-match-writer-absence-gap.md","sha256":"926d99938c8fa4e8170d9a2efe6feec0bfb3ecb97c7b41422f8e43d71a801e53","type":"member"}
 {"bytes":2611,"lines":38,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-local-match-writer-presence-repair.md","sha256":"c15dff748a16208d979c86cc0f40d7658ec016b9553bdac07f3a7ae86263b5c8","type":"member"}
 {"bytes":4355,"lines":65,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-local-start-named-take-reversed-span-gap.md","sha256":"c6547dc42a9ba8332890afcb62998aa599d37b57e010d3c608ba334fff939b1f","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":10222,"lines":156,"owner":"SESSION-STARTUP-READING.54.1","path":"docs/knowledge/perl-slash-call-outer-block-validation.md","sha256":"b707897a86d356e0aca387e4c177c4cb1b33ca6b7519e4da89a43befad3a50ee","type":"member"}
 {"bytes":2447,"lines":37,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-sort-comparator-working-variable-capture.md","sha256":"b3faba1bb3168d8eb9eb194067cdb7ca225f93e2e2d7e7d578072ad258f353b5","type":"member"}
 {"bytes":3439,"lines":55,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.76.1","path":"docs/knowledge/perl-sorted-values-scalar-host-isolation.md","sha256":"e740c253650a1ca1edc9007571f30770e7eb678134d5ade8cc1a691b9548b43e","type":"member"}
-{"bytes":1521,"lines":15,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.1","path":"docs/knowledge/perl-source-location-helper-pos-collision.md","sha256":"134c54956e991df42a8be46144fba6f9ac3adb58f0e9fd68d19c3c9365117eee","type":"member"}

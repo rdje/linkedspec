@@ -214,9 +214,10 @@ return(array(matched, seen));      # ordinary work after the terminal
 A `Child` returning `false` can still match successfully: `matched` is true and
 `seen` remains zero. Adding `set(seen, 1)` inside `Child`, or between the owner's
 checkpoint and rollback, must reject before that write. Rollback does not undo
-arbitrary binding or object mutations. Dart enforcement and its inert-body false
-rejection remain pending implementation2.4.2; Perl callable/owner-effect gaps have
-separate repair2.4.4. See the [current backend limitations](../overview/project-status.md).
+arbitrary binding or object mutations. Dart2.4.2 now enforces these paths with
+focused checks passing; new carrier/canonical closeout remains2.4.3. Perl
+callable/owner-effect gaps have separate repair2.4.4. See the
+[current backend status](../overview/project-status.md).
 
 #### Accepted authored form (current on Perl, Rust, Dart, Julia, PUC Lua, and LuaJIT)
 
@@ -254,6 +255,52 @@ current-invocation mark writes, and staged return. Binding or aggregate/AST muta
 output, authored diagnostics, exit/unbounded control, user or callable functions/codeblocks, registry/staged work,
 external/host work, raw code, and unknown nodes fail closed. Rule calls are classified transitively, and the
 runtime checks the same boundary before performing an effect.
+
+#### Dart statement effects and staged values
+
+Dart checks the actual executable AST and structural rule graph before attempted
+child work. Runtime admission also checks caller-constructed compiled state;
+descriptive source or contract metadata cannot authorize a different AST. A token
+is checked before its child runs. Dedicated token, match-result and commit-result
+bindings use the current rule's local scope and restore caller bindings on rule
+exit. Inert codeblock literals stay data, while
+invoking a callable inside an active transaction remains forbidden.
+
+A value transform can safely construct detached data:
+
+```text
+Top::
+ I {
+  items = [" A "]
+  text = "aba"
+  tx = recognition_checkpoint()
+  matched = recognize_once(tx, call(Child))
+  payload = recognition_commit(tx)
+  return([payload, items, text])
+ }
+Child:AND
+ /x/
+ E { return([trim_each(items), substr(text,1,1)]) }
+```
+
+On input `x`, the result is `[[["A"],"b"],[" A "],"aba"]`: the original
+bindings retain their values. Replacing the child's return with the void statement
+`trim_each(items); return(false)` rejects as `aggregate_write`, because that
+statement updates the array binding. Void scalar-target substitution such as
+`substr(text,/a/,"x","g")` similarly rejects as `binding_write`. The value forms
+retain their pure behavior. An immediate value block follows the same rule:
+`return({ trim_each(items) })` returns detached data, while the non-final transform
+in `return({ trim_each(items); 0 })` is a forbidden mutation during recognition.
+A value operand must complete its own transaction
+before an enclosing ordinary write; a later or skipped terminal cannot authorize
+that pending write.
+
+The attempt also preserves the caller's prior `retv`, including when the child
+uses nested ordinary calls. Rollback leaves that prior register visible; commit
+returns the staged child payload explicitly. This isolation does not add binding
+or object snapshots to rollback. Focused compiler/native/runtime checks pass;
+new reconstruction/generated/emitted admission remains under2.4.3. Exact evidence
+and limits: `docs/knowledge/dart-recognition-effect-enforcement.md`.
 
 The shared contract now has an executable backend-neutral authority. Its independent checker covers 134 current
 ActionIR node kinds plus four dedicated transaction kinds, all 250 current call contracts, falsey token results,

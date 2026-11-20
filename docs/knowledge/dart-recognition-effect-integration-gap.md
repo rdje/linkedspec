@@ -1,6 +1,6 @@
 ---
 id: dart-recognition-effect-integration-gap
-title: Dart recognition effects are disconnected and forbidden writes survive rollback
+title: Historical Dart recognition effect gap now has a focused executable repair
 answers:
   - why can a Dart recognized child write a binding before rollback
   - is the Dart recognition effect classifier connected to runtime execution
@@ -8,7 +8,7 @@ answers:
   - which task owns Dart recognition effect integration
   - how can I reproduce Dart recognition binding write persistence
 date: 2026-09-09
-status: confirmed; gated repair owned by DART-STARTUP-READING.2.4
+status: historical diagnosis; focused repair2.4.2 implemented, carrier closeout2.4.3 pending
 tags: [dart, recognition, observation, effects, rollback, defects, startup]
 evidence: "DART-STARTUP-READING.1.7 completes compiler reading and runs eight controlled native/authority probes. Direct classifyEffects rejects binding_write. Ordinary recognition nevertheless accepts a child's set(seen, 1), and rollback leaves the value 1; pure rollback retains 0. The special compiler closure rejects call(Observer) but permits action/blind transitions that enter Observer's lifecycle. Existing 74 selected tests pass. No other-backend or reconstructed/generated/emitted result is claimed by these new probes."
 reverify:
@@ -17,7 +17,13 @@ reverify:
   - "cd dart && bash ../tools/run_dart_project_data.sh test test/recognition_transaction_contract_test.dart test/recursive_observation_contract_test.dart"
 ---
 
-# Disconnected effect enforcement
+# Original disconnected effect diagnosis
+
+Current November20 implementation is owned by [[dart-recognition-effect-enforcement]].
+The typed compiler/runtime policy passes its focused checks, including all60
+strict intake cases. The source locations, results and sequencing language below
+describe the original September diagnosis; they are not current implementation
+claims. Carrier/public closeout remains2.4.3, with Perl peers separate2.4.4.
 
 The private authority has the closed allowed/rejected effect vocabulary and a
 working fixed-point classifier. At `dart/lib/src/runtime/recognition_transaction.dart:731`,
@@ -41,7 +47,7 @@ Bindings are intentionally outside the permitted transaction snapshot.
 The repair must enforce the rejected-effect contract before effects happen,
 rather than silently broadening rollback into arbitrary binding snapshots.
 
-| Probe | Current result |
+| Probe | Original result |
 | --- | --- |
 | Ordinary `call(Observer)` inside Bridge | Compile rejects `binding_write` |
 | Bridge action edge to Observer | Compiles, enters Observer I, returns `true` |
