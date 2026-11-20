@@ -336,7 +336,7 @@ chain executes as a lifecycle statement for the receiver marker.
 
 ### Literal parentheses in compact calls
 
-Rust and Perl find argument boundaries without counting parentheses inside single-quoted, double-quoted
+Rust, Perl and Dart find argument boundaries without counting parentheses inside single-quoted, double-quoted
 or supported regex-helper literals. Escaped quotes stay inside their literal; existing string-value interpretation is unchanged.
 Nested calls, multiline lifecycle arguments and attached `.when(...)` conditions use the same boundary rule.
 Division calls such as `/(9, 3)` retain their existing call syntax.
@@ -374,6 +374,37 @@ Top::
 On input `x`, this initializer returns `"yes"`. An unfinished compact argument list is rejected with its
 source line; it cannot silently become a parameterless call. Generated Perl source retains the same
 behavior when independently loaded and reused.
+
+Dart runs the same authored compact example:
+
+```sh
+bash tools/run_dart_project_data.sh run dart/bin/linkedspec_dart.dart --spec-file examples/compact-fluent-literals.spec --input x
+```
+
+It returns `[")","(",")(","é🦀)(",")(",true,true]`. Dart preserves spaces and tabs
+between the method name and `(`, nested arguments, and multiline arguments on
+lifecycle, action, blind and bare-edge calls. Lifecycle and action `.when(...)`
+conditions may span lines and retain their body and otherwise branch. A call that
+opens `(` must close it. Programmatic parsing raises `SpecParseException` with the
+opening call's source line; the CLI rejects the malformed source.
+Bare method calls and explicit empty argument lists keep their existing meanings.
+
+Literal whitespace is meaningful. This Dart initializer returns `"a\n  ("`,
+including the two spaces before the parenthesis:
+
+```text
+Top::
+ I.return("a
+  (")
+ /x/
+```
+
+The braced form preserves those spaces too. Grouped/class regex operands may span
+lines, and division calls retain their own argument boundary even when a rule
+regex follows the compact call. Closing-line successor elements retain their source
+lines. JSON-restored specs, generated plans and independently loaded emitted Dart
+libraries retain the tested values on repeated execution. This focused repair leaves
+broader backend admission and the separate invalid-suffix limitation open.
 
 ### Regex braces in rule blocks
 

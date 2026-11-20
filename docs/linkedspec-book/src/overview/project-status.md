@@ -2754,8 +2754,8 @@ malformed controls pass through native/restored/generated-plan execution; an emi
 library also runs independently and retains results on reuse. The ordinary file CLI
 runs `examples/regex-brace-blocks.spec`. All56 selected tests pass. Exact boundaries,
 historical failures and commands live in `docs/knowledge/dart-regex-brace-scanner-defects.md`.
-Broad grouped-action admission remains DART2.2.1/startup54.3-owned; full51.1 and the
-separate compact extraction repair DART2.7 remain open.
+Broad grouped-action admission remains DART2.2.1/startup54.3-owned; full51.1 is deferred.
+Compact extraction repair DART2.7 is now focused-checked.
 
 **Known Dart limitation — oversized numeric trace levels:** decimal `--trace` values just outside
 the signed 64-bit range pass argument validation but throw a host exception. With `--trace-reset`,
@@ -2791,15 +2791,15 @@ Gated repair `DART-STARTUP-READING.2.6` owns complete suffix retention and diagn
 Passing existing tests does not close this defect; runtime, generated carriers and other backends
 were not exercised by this probe.
 
-**Known Dart limitation — compact fluent literals:** `I.return("(")` is rewritten to `return()`
-and executes with null and `matched=false`; `I { return("(") }` correctly returns `"("`.
-A quoted `")"` instead truncates the compact argument and fails validation, while its braced
-twin succeeds. Plain and spaced calls remain valid. Gated repair `DART-STARTUP-READING.2.7`
-owns lexical argument preservation. This checkpoint also confirms authored-source truncation
-inside `/}/` and `/(})/` under existing regex repair `.2.2.2`; ordinary regex and quoted-brace
-controls execute true. All ten source/AST/compiler/native controls are reproduced in
-`docs/knowledge/dart-spec-lexical-boundary-defects.md`; generated carriers and other backends
-were not exercised by these probes.
+**Dart compact literal repair — focused checks passing:** DART2.7 preserves quoted
+and regex parentheses through compact calls, including multiline arguments and
+attached lifecycle/action conditions. Unfinished calls reject at their opening
+source line. Closing-line successors retain their origin, division cannot borrow a
+later rule operand's slash, and literal whitespace survives compact/braced forms.
+Native/restored/generated-plan and independent emitted reuse controls pass, along
+with the ordinary file CLI example. All78 selected tests pass. Exact controls and
+historical failures live in `docs/knowledge/dart-spec-lexical-boundary-defects.md`.
+Broad2.2.1/54.3/full51.1 admission stays deferred; suffix repair2.6 is next.
 
 **Additional Dart suffix limitation — standalone body fluents:** `.Töp()` is parsed as method
 `T`, while `.Top-Rule()` and `.Top() @unexpected` produce the same body AST as `.Top()`.

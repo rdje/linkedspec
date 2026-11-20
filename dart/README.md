@@ -540,7 +540,7 @@ conditions retain their existing result shapes. Escapes, classes, quantifiers an
 multiline quoted/pattern state stay lexical; `/(8,2)` remains numeric division.
 Native, JSON-restored, generated-plan and independently executed emitted-library
 controls pass. Malformed block closes reject. This focused repair does not close
-broad backend admission or the separate compact fluent extraction limitation.
+broad backend admission. Compact extraction is separately covered below.
 
 ```sh
 bash tools/run_dart_project_data.sh run dart/bin/linkedspec_dart.dart --spec-file examples/regex-brace-blocks.spec --input x
@@ -548,4 +548,24 @@ bash tools/run_dart_project_data.sh run dart/bin/linkedspec_dart.dart --spec-fil
 
 Run this command from the repository root. It returns
 `[true,true,true,true,false,4,"é🦀}"]`. The detailed block examples are in
+`docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md`.
+
+### Compact literal arguments
+
+`I.return("(")` and `I.return(")")` preserve their arguments. Quotes, escaped
+quotes, regex parentheses, nesting and horizontal spacing keep literal boundaries;
+multiline calls work on lifecycle/action/blind/bare edges. Attached lifecycle/action
+conditions keep both branches. Frontend errors retain the unfinished call's opening source line.
+Closing-line successors keep their own lines, and meaningful whitespace inside
+multiline quoted/pattern literals survives compact and braced forms. Existing bare
+and empty-call meanings remain. Native/restored/plan and independent emitted reuse
+controls pass; broad admission and invalid-suffix repair remain separate.
+
+From the repository root:
+
+```sh
+bash tools/run_dart_project_data.sh run dart/bin/linkedspec_dart.dart --spec-file examples/compact-fluent-literals.spec --input x
+```
+
+Result: `[")","(",")(","é🦀)(",")(",true,true]`. Full worked examples live in
 `docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md`.

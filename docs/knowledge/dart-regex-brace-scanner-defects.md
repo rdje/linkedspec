@@ -37,6 +37,12 @@ remains explicit. Both ordinary and cross-rule emitted modules execute independe
 and retain distinct values on reuse. No complete historical working-tree replay is
 claimed for this intermediate regression.
 
+DART2.7 subsequently repairs literal whitespace in block-code normalization: only
+outside-literal indentation is trimmed. Its compact/braced multiline String and
+regex controls preserve meaningful spaces. The shared `actionLiteralEnd` reader
+also serves parenthesis extraction; current coverage and commands are in
+`docs/knowledge/dart-spec-lexical-boundary-defects.md`.
+
 The authored `dart/test/regex_brace_blocks_test.dart` freezes the two independent RED
 controls and covers explicit/shorthand and header/body forms, action/blind/bare edges,
 nested grouped and whitespace-prefixed patterns, escaped delimiters/classes/quantifiers,

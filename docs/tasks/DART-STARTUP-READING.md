@@ -996,7 +996,7 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Goal: Repair lifecycle balance validation so accepted regex braces are not counted as block syntax.
   Dependencies: Startup `.3`, `.4` and `.5`; coordinate `.2.2.1`.
   Acceptance: Preserve quote/regex lexical boundaries in _braceDepthDelta and audit relevant Dart outer collectors before claiming authored-source coverage. Cover normal programmatic and source compilation, native/reconstructed/generated/emitted routes, valid regex-brace controls and truly malformed blocks; retain original diagnostic/source ownership. Freeze validator-specific controls independently of .2.2.1; combined grouped-regex execution follows that action-scanner repair. Route broad public/cross-backend recurrence through startup `.54.3` rather than duplicating that closeout.
-  Verification: Source capture and programmatic validator2 RED; final56 focused tests, file CLI and changed-file analysis PASS. Shared action literal boundaries preserve multiline/source/cursor and division controls. Broad2.2.1/54.3/full51.1 admission deferred; compact2.7 next.
+  Verification: Initial source/programmatic2 and intermediate cross-rule1 RED; final56, analysis/CLI/emitted PASS. Details/limits in canonical cards; full51.1/54.3 deferred.
   Commit: `DART-STARTUP-READING.2.2.2: preserve Dart rule-block regex braces`.
   TOOLBOX Acceptance Checklist:
   - [x] **REPRODUCE / ISSUE** — Public parseSpec/compileSpec tests:2 RED.
@@ -1080,12 +1080,25 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.7`
-  Status: `pending`
+  Status: `done`
+  Activation: Clean ec6b47916c3d2dd1c86eba9b5498aed8dbf88b1a; product24.
+  Verification tier: `focused`
+  Focused checks: Authored compact/braced AST and normal source/native/restored/generated/emitted RED/GREEN; quoted/regex/division, multiline/attached and malformed/source-line controls; direct parser/lexical compatibility, book/commit integrity.
+  Canonical trigger: Full51.1/54.3/final clean push; existing private syntax extraction repair, no public/serialized format change.
+  Claim verification: none: Authored behavior expectations, no measurement.
+  Scope: Braced controls require literal whitespace retention in normalization; broad2.2.1/54.3 and unrelated suffix2.6 stay deferred.
   Goal: Preserve quoted and regex argument boundaries in Dart compact fluent extraction.
   Dependencies: Startup `.3`, `.4` and `.5`; source finding from `.1.12`; coordinate Rust startup `.52.2` and Dart suffix retention `.2.6`.
   Acceptance: Lock I.return("(") against its braced twin and require the authored argument to survive parsing and normal execution; lock I.return(")") against its successful braced twin. Reconcile completeness and extraction scanners across all callers, covering quoted/escaped delimiters, regexes, nesting, multiline calls, attached when conditions and truly malformed input. Never turn failed argument extraction into a valid empty call or silently consume its suffix. Preserve accepted horizontal whitespace, exact source origins, diagnostics and existing bare-call semantics. Cover parsed/reconstructed/generated/emitted carriers and public examples; use canonical verification if shared/public semantics move.
-  Verification: `pending`; six quoted/plain/spacing controls establish that compact quoted-open lowers to return(), compiles and returns null with matched=false, while its braced twin returns "(" with matched=true. Compact quoted-close truncates the argument and leaves a Raw suffix rejected by validation; its braced twin returns ")". Plain and spaced forms return "ok". _extractParenContentWithEnd counts every parenthesis without lexical state; _parseFluentChainWithRemainder replaces failed extraction with empty arguments and clears the remainder. Exact replay is in docs/knowledge/dart-spec-lexical-boundary-defects.md; no generated/emitted or fresh other-backend outcome.
-  Commit: `pending`
+  Verification: Initial3/closing-origin2/slash2 RED; braced-space CLI loss. Final78 focused, analysis/file CLI/emitted reuse PASS. Full51.1/54.3 deferred; suffix2.6 next. Exact controls/limits: canonical lexical-boundary card.
+  Commit: `DART-STARTUP-READING.2.7: preserve Dart compact literal arguments`.
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — parseSpec/compileSpec/CLI RED controls above.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — spec_parser.dart parens, cursor origins and trimming; canonical card.
+  - [x] **FIX** — Shared literals, bounded grammar and source origins.
+  - [x] **ADDRESSED (verified)** — Compact22/native/restored/plan/emitted/file CLI PASS.
+  - [x] **NO REGRESSION** — Direct56/analysis/book PASS; full51.1 deferred.
+  - [x] **LOCKSTEP** — Book/guide/cards/live pointers; suffix2.6 next.
 
 - ID: `DART-STARTUP-READING.2.8`
   Status: `pending`

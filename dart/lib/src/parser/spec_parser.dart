@@ -158,10 +158,15 @@ final class _LifecycleFluentCode {
 }
 
 final class _FluentParse {
-  const _FluentParse({required this.calls, required this.remainder});
+  const _FluentParse({
+    required this.calls,
+    required this.remainder,
+    required this.advanced,
+  });
 
   final List<FluentCall> calls;
   final String remainder;
+  final bool advanced;
 }
 
 final class _ParenContent {
@@ -350,6 +355,7 @@ List<BodyElement>? _parseInlineBody(
   _LineCursor cursor,
 ) {
   final elements = <BodyElement>[];
+  var originIndex = lineNumber - 1;
   var remaining = rest.trim();
 
   while (remaining.isNotEmpty) {
@@ -359,11 +365,12 @@ List<BodyElement>? _parseInlineBody(
     }
 
     final before = trimmed;
+    final elementCursor = _LineCursor(originIndex);
     final parsed = _parseSingleElement(
       trimmed,
       lines,
-      cursor,
-      lineNumber,
+      elementCursor,
+      originIndex + 1,
       allowBareEdge: elements.isEmpty,
     );
     if (parsed == null) {
@@ -374,11 +381,17 @@ List<BodyElement>? _parseInlineBody(
           BodyElement(
             kind: RawBodyElementKind(text: trimmed),
             source: trimmed,
-            line: lineNumber,
+            line: originIndex + 1,
           ),
         );
       }
       break;
+    }
+    if (elementCursor.index > cursor.index) {
+      cursor.index = elementCursor.index;
+    }
+    if (parsed.advanced) {
+      originIndex = elementCursor.index - 1;
     }
     elements.add(parsed.element);
     remaining = parsed.remainder;
@@ -448,7 +461,13 @@ void _collectActionEdgeFluentContinuationLines(
       break;
     }
 
-    final parsed = _parseFluentChainWithRemainder(trimmed);
+    final continuationCursor = _LineCursor(cursor.index);
+    final parsed = _parseFluentChainWithRemainder(
+      trimmed,
+      lines,
+      continuationCursor,
+      cursor.index + 1,
+    );
     final remainder = parsed.remainder.trim();
     if (parsed.calls.isEmpty ||
         (remainder.isNotEmpty && !remainder.startsWith('#'))) {
@@ -456,14 +475,16 @@ void _collectActionEdgeFluentContinuationLines(
     }
 
     lastKind.fluentChain.addAll(parsed.calls);
-    cursor.index += 1;
+    cursor.index = parsed.advanced
+        ? continuationCursor.index
+        : cursor.index + 1;
   }
 }
 
 List<BodyElement> _parseBodyElements(List<String> lines, _LineCursor cursor) {
   final elements = <BodyElement>[];
+  var originIndex = cursor.index;
   final line = lines[cursor.index];
-  final lineNumber = cursor.index + 1;
   var remaining = line.trim();
   var advancedPastCurrentLine = false;
 
@@ -473,11 +494,12 @@ List<BodyElement> _parseBodyElements(List<String> lines, _LineCursor cursor) {
       break;
     }
 
+    final elementCursor = _LineCursor(originIndex);
     final parsed = _parseSingleElement(
       trimmed,
       lines,
-      cursor,
-      lineNumber,
+      elementCursor,
+      originIndex + 1,
       allowBareEdge: elements.isEmpty,
     );
     if (parsed == null) {
@@ -488,13 +510,19 @@ List<BodyElement> _parseBodyElements(List<String> lines, _LineCursor cursor) {
           BodyElement(
             kind: RawBodyElementKind(text: trimmed),
             source: trimmed,
-            line: lineNumber,
+            line: originIndex + 1,
           ),
         );
       }
       break;
     }
 
+    if (elementCursor.index > cursor.index) {
+      cursor.index = elementCursor.index;
+    }
+    if (parsed.advanced) {
+      originIndex = elementCursor.index - 1;
+    }
     elements.add(parsed.element);
     remaining = parsed.remainder;
     if (parsed.advanced) {
@@ -602,7 +630,12 @@ _ParsedElement? _parseSingleElement(
       );
     }
 
-    final fluent = _parseFluentChainWithRemainder(rest);
+    final fluent = _parseFluentChainWithRemainder(
+      rest,
+      lines,
+      cursor,
+      lineNumber,
+    );
     return _ParsedElement(
       element: BodyElement(
         kind: ActionEdgeBodyElementKind(
@@ -613,7 +646,7 @@ _ParsedElement? _parseSingleElement(
         line: lineNumber,
       ),
       remainder: fluent.remainder,
-      advanced: false,
+      advanced: fluent.advanced,
     );
   }
 
@@ -636,7 +669,12 @@ _ParsedElement? _parseSingleElement(
       fluentChain = <FluentCall>[];
       remainder = block.remainder;
     } else {
-      final fluent = _parseFluentChainWithRemainder(rest);
+      final fluent = _parseFluentChainWithRemainder(
+        rest,
+        lines,
+        cursor,
+        lineNumber,
+      );
       code = null;
       fluentChain = fluent.calls;
       remainder = fluent.remainder;
@@ -769,16 +807,20 @@ _ParsedElement? _parseSingleElement(
   final fluentMatch = _fluentPattern.firstMatch(trimmed);
   if (fluentMatch != null) {
     final fullMatch = fluentMatch[0]!;
+    final fluent = _parseFluentChainWithRemainder(
+      trimmed,
+      lines,
+      cursor,
+      lineNumber,
+    );
     return _ParsedElement(
       element: BodyElement(
-        kind: FluentChainBodyElementKind(
-          calls: _parseFluentChainWithRemainder(trimmed).calls,
-        ),
+        kind: FluentChainBodyElementKind(calls: fluent.calls),
         source: fullMatch,
         line: lineNumber,
       ),
       remainder: '',
-      advanced: false,
+      advanced: fluent.advanced,
     );
   }
 
@@ -854,7 +896,12 @@ _ParsedElement? _parseBareEdge(
   }
 
   if (rest.startsWith('.')) {
-    final fluent = _parseFluentChainWithRemainder(rest);
+    final fluent = _parseFluentChainWithRemainder(
+      rest,
+      lines,
+      cursor,
+      lineNumber,
+    );
     final remainder = fluent.remainder.trim();
     if (fluent.calls.isEmpty ||
         (remainder.isNotEmpty && !remainder.startsWith('#'))) {
@@ -870,7 +917,7 @@ _ParsedElement? _parseBareEdge(
         line: lineNumber,
       ),
       remainder: fluent.remainder,
-      advanced: false,
+      advanced: fluent.advanced,
     );
   }
 
@@ -1153,8 +1200,44 @@ _ConsumedBlock? _consumeBlockFromRest(
   );
 }
 
-String _normalizeBlockCode(String content) =>
-    content.split('\n').map((line) => line.trim()).join('\n').trim();
+String _normalizeBlockCode(String content) {
+  final output = StringBuffer();
+  final pendingSpace = StringBuffer();
+  var atLineStart = true;
+  var index = 0;
+  while (index < content.length) {
+    final ch = content[index];
+    if (ch == '"' ||
+        ch == "'" ||
+        (ch == '/' && looksLikeActionRegexStart(content, index))) {
+      if (!atLineStart) {
+        output.write(pendingSpace);
+      }
+      pendingSpace.clear();
+      final end = actionLiteralEnd(content, index);
+      output.write(content.substring(index, end));
+      atLineStart = false;
+      index = end;
+    } else {
+      if (ch == '\n') {
+        pendingSpace.clear();
+        output.write(ch);
+        atLineStart = true;
+      } else if (ch.trim().isEmpty) {
+        if (!atLineStart) {
+          pendingSpace.write(ch);
+        }
+      } else {
+        output.write(pendingSpace);
+        pendingSpace.clear();
+        output.write(ch);
+        atLineStart = false;
+      }
+      index += 1;
+    }
+  }
+  return output.toString().trim();
+}
 
 bool _isCompleteActionBody(String content) {
   try {
@@ -1173,9 +1256,11 @@ bool _isCompleteActionBody(String content) {
 
 _AttachedCode? _parseAttachedFluentWhenChain(
   List<String> lines,
-  _LineCursor cursor,
+  _LineCursor parentCursor,
   String rest,
 ) {
+  final startIndex = parentCursor.index;
+  final cursor = _LineCursor(startIndex);
   final afterWhen = _stripRequiredDotKeyword(rest, 'when');
   if (afterWhen == null) {
     return null;
@@ -1186,11 +1271,19 @@ _AttachedCode? _parseAttachedFluentWhenChain(
     return null;
   }
 
+  remaining = [remaining, ...lines.skip(startIndex + 1)].join('\n');
   final condition = _extractParenContentWithEnd(remaining);
   if (condition == null) {
     return null;
   }
-  remaining = remaining.substring(condition.closeIndex + 1).trimLeft();
+  final conditionEnd = condition.closeIndex + 1;
+  final conditionEndIndex =
+      startIndex + '\n'.allMatches(remaining.substring(0, conditionEnd)).length;
+  cursor.index = conditionEndIndex;
+  final conditionLineEnd = remaining.indexOf('\n', conditionEnd);
+  remaining = remaining
+      .substring(conditionEnd, conditionLineEnd < 0 ? null : conditionLineEnd)
+      .trimLeft();
   if (!remaining.startsWith('{')) {
     return null;
   }
@@ -1240,6 +1333,10 @@ _AttachedCode? _parseAttachedFluentWhenChain(
         : _blockRemainderOrigin(blockOriginIndex, blockCursor.index, remaining);
   }
 
+  if (conditionEndIndex > startIndex && cursor.index == conditionEndIndex) {
+    cursor.index += 1;
+  }
+  parentCursor.index = cursor.index;
   return _AttachedCode(code: code, remainder: remaining.trimLeft());
 }
 
@@ -1286,33 +1383,23 @@ _LifecycleFluentCode? _parseLifecycleFluentChainStatementCode(
   _LineCursor cursor,
   String rest,
 ) {
-  final startIndex = cursor.index;
-  var text = rest.trimLeft();
-  if (!text.startsWith('.')) {
+  if (!rest.trimLeft().startsWith('.')) {
     return null;
   }
-
-  while (!_compactFluentChainParenthesesAreComplete(text)) {
-    if (cursor.index + 1 >= lines.length) {
-      return null;
-    }
-    cursor.index += 1;
-    text = '$text\n${lines[cursor.index].trim()}';
-  }
-
-  final parsed = _parseFluentChainWithRemainder(text);
+  final parsed = _parseFluentChainWithRemainder(
+    rest,
+    lines,
+    cursor,
+    cursor.index + 1,
+  );
   final code = _fluentCallsToStatementCode(parsed.calls);
   if (code == null) {
     return null;
   }
-  final advanced = cursor.index > startIndex;
-  if (advanced) {
-    cursor.index += 1;
-  }
   return _LifecycleFluentCode(
     code: code,
     remainder: parsed.remainder,
-    advanced: advanced,
+    advanced: parsed.advanced,
   );
 }
 
@@ -1325,130 +1412,126 @@ String? _fluentCallsToStatementCode(List<FluentCall> calls) {
       .join('; ');
 }
 
-bool _compactFluentChainParenthesesAreComplete(String text) {
-  var position = _skipAsciiWhitespace(text, 0);
-  if (!_hasCodeUnitAt(text, position, _dot)) {
-    return true;
+_FluentParse _parseFluentChainWithRemainder(
+  String text,
+  List<String> lines,
+  _LineCursor cursor,
+  int lineNumber,
+) {
+  if (!text.trimLeft().startsWith('.')) {
+    return _FluentParse(calls: [], remainder: text.trim(), advanced: false);
   }
-
-  while (position < text.length) {
-    position = _skipAsciiWhitespace(text, position);
-    if (!_hasCodeUnitAt(text, position, _dot)) {
-      return true;
-    }
+  final startIndex = cursor.index;
+  // Full lookahead preserves genuine multiline slash literals. The extractor
+  // resolves ambiguous earlier closes within the candidate argument scope.
+  final source = [text, ...lines.skip(startIndex + 1)].join('\n');
+  final calls = <FluentCall>[];
+  var position = _skipAsciiWhitespace(source, 0);
+  var end = position;
+  while (_hasCodeUnitAt(source, position, _dot)) {
+    final callStart = position;
     position += 1;
-    position = _skipAsciiWhitespace(text, position);
-    final methodStart = position;
-    while (position < text.length) {
-      final code = text.codeUnitAt(position);
+    final nameStart = position;
+    while (position < source.length) {
+      final code = source.codeUnitAt(position);
       if (!_isAsciiAlphaNumeric(code) && code != _underscore) {
         break;
       }
       position += 1;
     }
-    if (position == methodStart) {
-      return true;
-    }
-
-    position = _skipAsciiWhitespace(text, position);
-    if (!_hasCodeUnitAt(text, position, _openParen)) {
-      return true;
-    }
-    position += 1;
-    var depth = 1;
-    while (position < text.length) {
-      final code = text.codeUnitAt(position);
-      if (code == _doubleQuote || code == _singleQuote) {
-        final next = _skipDelimitedLiteral(text, position, code);
-        if (next == null) {
-          return false;
-        }
-        position = next;
-      } else if (code == _slash) {
-        final next = _skipRegexLiteral(text, position);
-        position = next ?? position + 1;
-      } else if (code == _openParen) {
-        depth += 1;
-        position += 1;
-      } else if (code == _closeParen) {
-        depth -= 1;
-        position += 1;
-        if (depth == 0) {
-          break;
-        }
-      } else {
-        position += 1;
+    final method = source.substring(nameStart, position);
+    end = position;
+    position = _skipInlineWhitespace(source, position);
+    if (_hasCodeUnitAt(source, position, _openParen)) {
+      final paren = _extractParenContentWithEnd(source, position);
+      if (paren == null) {
+        throw SpecParseException(
+          line:
+              lineNumber +
+              '\n'.allMatches(source.substring(0, callStart)).length,
+          message: 'unterminated argument list for .$method',
+        );
       }
-    }
-    if (depth != 0) {
-      return false;
-    }
-
-    position = _skipAsciiWhitespace(text, position);
-    if (!_hasCodeUnitAt(text, position, _dot)) {
-      return true;
-    }
-  }
-
-  return true;
-}
-
-_FluentParse _parseFluentChainWithRemainder(String text) {
-  final calls = <FluentCall>[];
-  var remaining = text.trim();
-
-  while (remaining.startsWith('.')) {
-    remaining = remaining.substring(1);
-    var nameEnd = 0;
-    while (nameEnd < remaining.length) {
-      final code = remaining.codeUnitAt(nameEnd);
-      if (!_isAsciiAlphaNumeric(code) && code != _underscore) {
-        break;
-      }
-      nameEnd += 1;
-    }
-    final method = remaining.substring(0, nameEnd);
-    remaining = remaining.substring(nameEnd).trimLeft();
-
-    if (remaining.startsWith('(')) {
-      final paren = _extractParenContentWithEnd(remaining);
-      if (paren != null) {
-        remaining = remaining.substring(paren.closeIndex + 1).trimLeft();
-        calls.add(FluentCall(method: method, args: paren.content));
-      } else {
-        calls.add(FluentCall(method: method, args: ''));
-        remaining = '';
-      }
+      calls.add(FluentCall(method: method, args: paren.content));
+      end = paren.closeIndex + 1;
     } else {
       calls.add(FluentCall(method: method, args: ''));
     }
+    position = _skipInlineWhitespace(source, end);
   }
-
-  return _FluentParse(calls: calls, remainder: remaining);
+  final consumedLines = '\n'.allMatches(source.substring(0, end)).length;
+  final advanced = consumedLines > 0;
+  if (advanced) {
+    cursor.index = startIndex + consumedLines + 1;
+  }
+  final lineEnd = source.indexOf('\n', end);
+  return _FluentParse(
+    calls: calls,
+    remainder: source.substring(end, lineEnd < 0 ? null : lineEnd).trimLeft(),
+    advanced: advanced,
+  );
 }
 
-_ParenContent? _extractParenContentWithEnd(String text) {
-  if (!text.startsWith('(')) {
+_ParenContent? _extractParenContentWithEnd(String text, [int start = 0]) {
+  if (!_hasCodeUnitAt(text, start, _openParen)) {
     return null;
   }
-
-  var depth = 0;
-  for (var index = 0; index < text.length; index += 1) {
+  var depth = 1;
+  int? close;
+  var ambiguousRegex = false;
+  for (var index = start + 1; index < text.length; index += 1) {
     final code = text.codeUnitAt(index);
-    if (code == _openParen) {
+    if (code == _doubleQuote ||
+        code == _singleQuote ||
+        (code == _slash && looksLikeActionRegexStart(text, index))) {
+      if (code == _slash &&
+          index + 1 < text.length &&
+          (text[index + 1] == '(' || text[index + 1].trim().isEmpty)) {
+        ambiguousRegex = true;
+      }
+      index = actionLiteralEnd(text, index) - 1;
+    } else if (code == _openParen) {
       depth += 1;
     } else if (code == _closeParen) {
       depth -= 1;
       if (depth == 0) {
-        return _ParenContent(
-          content: text.substring(1, index),
-          closeIndex: index,
-        );
+        close = index;
+        break;
       }
     }
   }
+  // Keep regex-first precedence when the complete argument list parses. A
+  // division call cannot borrow a delimiter from a later body/rule operand.
+  bool completeArguments(int end) => _isCompleteActionBody(
+    '__fluent_arguments__(${text.substring(start + 1, end)})',
+  );
+  if (ambiguousRegex && (close == null || !completeArguments(close))) {
+    final limit = close ?? text.length;
+    var candidate = text.indexOf(')', start + 1);
+    while (candidate >= 0 && candidate < limit) {
+      if (completeArguments(candidate)) {
+        close = candidate;
+        break;
+      }
+      candidate = text.indexOf(')', candidate + 1);
+    }
+  }
+  return close == null
+      ? null
+      : _ParenContent(
+          content: text.substring(start + 1, close),
+          closeIndex: close,
+        );
+}
 
-  return null;
+int _skipInlineWhitespace(String text, int start) {
+  var position = start;
+  while (position < text.length &&
+      text[position] != '\n' &&
+      text[position].trim().isEmpty) {
+    position += 1;
+  }
+  return position;
 }
 
 int _skipAsciiWhitespace(String text, int start) {
@@ -1464,43 +1547,6 @@ int _skipAsciiWhitespace(String text, int start) {
     position += 1;
   }
   return position;
-}
-
-int? _skipDelimitedLiteral(String text, int start, int delimiter) {
-  var position = start + 1;
-  while (position < text.length) {
-    final code = text.codeUnitAt(position);
-    if (code == _backslash) {
-      position += 2;
-      continue;
-    }
-    if (code == delimiter) {
-      return position + 1;
-    }
-    position += 1;
-  }
-  return null;
-}
-
-int? _skipRegexLiteral(String text, int start) {
-  var position = start + 1;
-  while (position < text.length) {
-    final code = text.codeUnitAt(position);
-    if (code == _backslash) {
-      position += 2;
-      continue;
-    }
-    if (code == _slash) {
-      position += 1;
-      while (position < text.length &&
-          _isAsciiAlphabetic(text.codeUnitAt(position))) {
-        position += 1;
-      }
-      return position;
-    }
-    position += 1;
-  }
-  return null;
 }
 
 bool _hasCodeUnitAt(String text, int position, int expected) {
@@ -1522,7 +1568,6 @@ const _lineFeed = 0x0a;
 const _carriageReturn = 0x0d;
 const _dot = 0x2e;
 const _slash = 0x2f;
-const _backslash = 0x5c;
 const _singleQuote = 0x27;
 const _doubleQuote = 0x22;
 const _openParen = 0x28;

@@ -1,29 +1,81 @@
 ---
 id: dart-spec-lexical-boundary-defects
-title: Dart compact fluent arguments count quoted parentheses and outer blocks count regex braces
+title: Dart compact argument and outer-block literal boundaries
 answers:
   - why does Dart I.return with a quoted opening parenthesis return null
   - why does Dart reject a quoted closing parenthesis in a compact lifecycle call
   - does Dart outer spec parsing truncate regex closing braces
   - which task owns Dart compact fluent argument corruption
+  - why is a detached Dart .return not an initializer
 date: 2026-11-20
-status: compact extraction .2.7 pending; outer regex-brace .2.2.2 repaired with focused checks
+status: compact2.7 and outer2.2.2 repaired with focused checks; broader admission deferred
 tags: [dart, parser, fluent, regex, lexical, source, DART-STARTUP-READING]
-evidence: "DART-STARTUP-READING.1.12 completes spec_parser.dart and reads staged registry 1-677. Ten authored-source AST/compiler/native controls establish one silent empty-call rewrite, three truncated/rejected payloads and six successful value controls; 17 existing parser/registry tests pass."
-reverify: "Current outer repair: cd dart && bash ../tools/run_dart_project_data.sh test --concurrency=1 test/regex_brace_blocks_test.dart. DART_SPEC_LEXICAL below retains pre-repair observations; its regex-brace failure assertions are superseded."
+evidence: "DART2.7: initial3 RED, closing-origin2 and bounded-slash2 RED, plus braced literal-space CLI loss; final78 focused tests PASS. Native/restored/generated plans, independently executed emitted modules/reuse and the ordinary file CLI retain authored values. Full51.1/54.3 and unrelated suffix2.6 stay deferred."
+reverify: "cd dart && bash ../tools/run_dart_project_data.sh test --concurrency=1 test/compact_fluent_literals_test.dart test/regex_brace_blocks_test.dart. DART_SPEC_LEXICAL below retains superseded pre-repair assertions."
 ---
 
-## Current outer-block repair
+## Current compact and block repair
 
-DART2.2.2 now retains complete `/}/` and `/(})/` operands in source blocks and
-independent lifecycle balance validation. The shared action-literal scanner preserves
-multiline state and existing division distinctions. Current implementation, normal
-CLI/carrier acceptance and exact focused test commands live in
-`docs/knowledge/dart-regex-brace-scanner-defects.md`. The historical outer-truncation
-observations and replay below remain dated evidence; compact extraction is still
-separately pending under DART2.7.
+DART2.7 replaces literal-blind parenthesis counting and the separate completeness
+scanner with one extractor using the shared action literal boundaries. Complete
+source lookahead preserves genuine multiline grouped/class operands. A regex-first
+candidate with incomplete argument syntax retries earlier closes against bounded
+argument grammar, so numeric division cannot borrow a later rule operand's slash.
+Bare/empty calls and detached statement boundaries remain distinct; existing action
+continuation collection still owns continuation lines. Unknown helper/arity errors
+stay at compilation; lexical disambiguation evaluates no argument effects.
 
-## Compact fluent argument corruption
+The two body loops separate each remainder's closing-line origin from the next
+unread-line floor. This preserves successive multiline compact elements and the
+source lines of their closing-line successors. Attached lifecycle/action conditions
+collect their complete argument before reading the body and otherwise branch.
+Tests assert the full attached AST and both branch outcomes, preventing an ignored
+condition with an independently executed body from appearing to pass.
+
+Malformed argument lists throw `SpecParseException` at the opening call's line,
+including an unfinished second call or action continuation. They cannot lower into
+empty calls. `dart/test/compact_fluent_literals_test.dart` covers quote/escape/regex
+parentheses, nesting, division, Unicode, horizontal spacing, LF/CRLF, multiline
+arguments/conditions, exact arguments and source lines, and normal carriers. A fresh
+process executes independently emitted example/division modules with distinct results
+and repeated use. The file CLI runs `examples/compact-fluent-literals.spec` and returns
+`[")","(",")(","é🦀)(",")(",true,true]`.
+
+The braced control exposed meaningful whitespace loss from per-line code trimming:
+`I { return("a` followed by a physical newline and `  (") }` returned `"a\n("`.
+The shared literal end reader now lets block normalization trim indentation outside
+literals while preserving literal bytes. The compact and braced forms both return
+`"a\n  ("`; multiline regex whitespace has independent mode controls. String escape
+interpretation is unchanged: these newline controls use physical newlines. Detached
+body fluents have AST-only coverage here: the compiler
+`FluentChainBodyElementKind` switch arm is inert. The ordinary detached `.return("ok")`
+reference/Dart controls produce no `"ok"` result. This does not admit them as lifecycle
+helpers or change their execution. The separate invalid-suffix repair stays2.6-owned.
+
+Final78 focused tests (compact22/direct56), changed-file analysis, normal file CLI
+and emitted reuse pass. Initial3, closing-origin2 and bounded-slash2 RED controls
+retain their own scopes; the braced-space CLI loss is separate. No complete historical
+working-tree replay is claimed. Broad2.2.1/54.3/full51.1 admission remains deferred.
+Outer regex-brace repair2.2.2 and its historical controls remain in
+`docs/knowledge/dart-regex-brace-scanner-defects.md`. The observations and replay below
+are historical and their old failure assertions no longer describe current acceptance.
+
+The detached control uses the same exact source layout on both primary commands:
+
+```sh
+perl bin/linkedspec --inline-spec 'Top::
+ .return("ok")
+ /x/' --input x
+bash tools/run_dart_project_data.sh run dart/bin/linkedspec_dart.dart --inline-spec 'Top::
+ .return("ok")
+ /x/' --input x
+```
+
+The reference returns `0` and Dart returns `null`; neither returns `"ok"`.
+The compact repair preserves the detached AST boundary rather than treating this
+surface as an initializer. This bounded control does not classify all body fluents.
+
+## Historical compact fluent argument corruption (superseded)
 
 `I.return("(")` becomes lifecycle code `return()` with no Raw suffix, compiles, and returns
 null with `matched=false`. The braced twin `I { return("(") }` returns `"("` with
@@ -40,7 +92,7 @@ closing-parenthesis case retains a suffix and reaches Raw validation. `.2.7` own
 lexical extraction and malformed-input preservation, coordinated with Rust startup `.52.2`.
 The six compact/braced controls establish Dart behavior without a fresh other-backend run.
 
-## Outer regex-brace truncation
+## Historical outer regex-brace truncation (superseded)
 
 Two additional sources, `I { return(matches("}", /}/)) }` and
 `I { return(matches("}", /(})/)) }`, become partial lifecycle code ending respectively

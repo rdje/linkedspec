@@ -35,7 +35,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
 - ID: `SESSION-STARTUP-READING.51`
   Status: `done`
   Goal: Reconcile and repair Rust cat minimum-arity divergence against the supported helper contract.
-  Activation: Cleand326b87ad6314e672fdf7722079b58ba5270fed1; prior52.1 native commit0/all11/post-pointer/brief0/clean. Product-first rule24; no artifact/history reactivation.
+  Activation: `d326b87ad6314e672fdf7722079b58ba5270fed1`.
   Scope: Rust ordinary cat evaluation/dispatch; minimum Perl cat helper-precedence repair required by the shadowing acceptance; authored normal-entrypoint/carrier/effect/shadowing regressions and public teaching. Preserve existing receiver, valid scalar conversion and source provenance contracts.
   Verification tier: `focused`
   Focused checks: Current primary Rust CLI and Perl Get normal-edge controls; changed cat arity/effects/native/reconstructed/generated/emitted tests; direct scalar-text compatibility and required book/document/commit checks.
@@ -85,7 +85,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
 - ID: `SESSION-STARTUP-READING.52.1`
   Status: `done`
   Goal: Accept horizontal whitespace before compact Rust fluent argument parentheses.
-  Activation: Cleanabb36c1da79fc5299d4d96a7a12919599ab8f681; all11/post-pointer/brief0. Product24/ADR0123.
+  Activation: `abb36c1da79fc5299d4d96a7a12919599ab8f681`.
   Scope: Rust fluent scanner, public callers/carriers and teaching.
   Verification tier: `focused`
   Focused checks: Current CLI and Perl Get baseline; parser argument/source/diagnostic controls across scanner callers; native/reconstructed/generated-plan runtime and primary CLI regressions; directly affected source-fidelity tests and required document/commit integrity.
@@ -117,7 +117,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
 - ID: `SESSION-STARTUP-READING.52.2`
   Status: `done`
   Goal: Keep quoted and regex parentheses out of compact fluent argument depth.
-  Activation: Cleanf34ae15614f249e126fefd9261f44d33d5f9655c; prior51 all11/post-pointer/brief0/clean. Product24.
+  Activation: `f34ae15614f249e126fefd9261f44d33d5f9655c`.
   Scope: Rust compact boundaries/slash lookahead, callers/carriers and book.
   Verification tier: `focused`
   Focused checks: Current CLI/Perl public controls; core exact argument/remainder/line cases; native/reconstructed/generated/CLI and affected source-fidelity/spacing tests; independently compiled emitted example, formatting/book/document/commit integrity.
@@ -151,7 +151,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
 - ID: `SESSION-STARTUP-READING.52.5`
   Status: `done`
   Goal: Preserve regex parentheses in Perl compact fluent argument capture.
-  Activation: Cleanb81c7cc882701c18e72115b7e8cbe37a42dea0c9; all11/post-pointer/brief0. Product24.
+  Activation: `b81c7cc882701c18e72115b7e8cbe37a42dea0c9`.
   Scope: Bootstrap/ActionIR literal boundaries, public/emitted checks and book.
   Verification tier: `focused`
   Focused checks: Get/context, captured arguments, emitted execution, strings/regex/division/conditions/effects and malformed calls.
@@ -175,7 +175,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
 - ID: `SESSION-STARTUP-READING.53`
   Status: `done`
   Goal: Preserve unsupported Rust header-rest suffixes for the same validation as body-line twins.
-  Activation: Cleanb36b1e9ae65b94a71736ba798c9e281c1f4e6077; all11/post-pointer/brief0. Product24.
+  Activation: `b36b1e9ae65b94a71736ba798c9e281c1f4e6077`.
   Verification tier: `focused`
   Focused checks: Normal CLI RED/GREEN, core exact source/line validation, serde carriers, valid native/generated execution and direct source-fidelity/lifecycle compatibility.
   Canonical trigger: Deferred51.1/final clean push; existing invalid-suffix repair, no public/serialized format or gate change.
@@ -209,7 +209,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     outcomes from the two measured routes.
 - ID: `SESSION-STARTUP-READING.54.1`
   Status: `done`
-  Activation: Clean15dd4b4e82e3e4bc0905d477e100ebe18cf509e8; prior53 all11/post-pointer/brief0/clean. Product24.
+  Activation: `15dd4b4e82e3e4bc0905d477e100ebe18cf509e8`.
   Verification tier: `focused`
   Focused checks: Public bootstrap/Get and emitted-source reuse; exact code/source/line, actual rule-block callers, regex/division/quote/nesting and malformed controls; direct dependent compatibility/book/commit checks.
   Canonical trigger: Full51.1/regex54.3/final clean push; existing syntax repair, no public/serialized format or gate change.
@@ -246,7 +246,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Frontier: Rust implementation focused; nextDart2.2.2 before broader54.3 admission.
 - ID: `SESSION-STARTUP-READING.54.2.1`
   Status: `done`
-  Activation: Clean35b28be6e919db49ce75dabfbc6faf92f8708077; all11/post-pointer/brief0. Product24.
+  Activation: `35b28be6e919db49ce75dabfbc6faf92f8708077`.
   Verification tier: `focused`
   Focused checks: Authored core capture/validation and runtime CLI/native/restored/generated-plan regex-brace regressions; direct source-fidelity/lifecycle/compact compatibility; formatting/book/document/commit integrity.
   Canonical trigger: Regex54.3/full51.1/final clean push; private scanner repair with existing public and serialized contracts.
@@ -265,7 +265,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **LOCKSTEP** — PASS; Verification/card.
 - ID: `SESSION-STARTUP-READING.54.2.2`
   Status: `done`
-  Activation: Clean9c46b5a3cee83c78cf10f5868a5401f9ca94334c; prior all11/post-pointer/brief0/clean.
+  Activation: `9c46b5a3cee83c78cf10f5868a5401f9ca94334c`.
   Verification tier: `focused`
   Focused checks: Authored core capture/independent validation and normal CLI/native/restored/generated/emitted compound-slash regressions; genuine grouped-regex/malformed controls and direct lexical/provenance compatibility; book/commit integrity.
   Canonical trigger: Full51.1/54.3/final clean push; private boundary repair, no public/serialized format or gate movement.

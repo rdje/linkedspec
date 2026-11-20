@@ -39,20 +39,25 @@ Iterable<int> actionBraceOffsets(
           (text[index + 1] == '(' || text[index + 1].trim().isEmpty)) {
         onAmbiguousRegex?.call(index);
       }
-      final delimiter = ch;
-      index += 1;
-      while (index < text.length) {
-        if (text[index] == r'\') {
-          index += 2;
-          continue;
-        }
-        if (text[index] == delimiter) {
-          break;
-        }
-        index += 1;
-      }
+      index = actionLiteralEnd(text, index) - 1;
     } else if (ch == '{' || ch == '}') {
       yield index;
     }
   }
+}
+
+/// Exclusive end of a classified quote or slash literal, or EOF if unfinished.
+int actionLiteralEnd(String text, int start) {
+  final delimiter = text[start];
+  var index = start + 1;
+  while (index < text.length) {
+    if (text[index] == r'\') {
+      index += 2;
+    } else if (text[index] == delimiter) {
+      return index + 1;
+    } else {
+      index += 1;
+    }
+  }
+  return text.length;
 }

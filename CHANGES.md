@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-20 — preserve Dart compact literal arguments
+
+DART-STARTUP-READING.2.7: Compact quoted/regex arguments retain parentheses, nesting, spacing and multiline literals. One extractor uses complete lookahead with bounded argument grammar to preserve grouped patterns and numeric division. Source origins survive closing-line successors, attached conditions keep their full branches, and malformed calls reject at their opening line. Shared literal-aware block normalization also preserves meaningful whitespace in the braced control. Final78 focused tests, analysis, file CLI and independent emitted reuse pass. Broad2.2.1/54.3/full51.1 and unrelated suffix2.6 remain deferred;2.6 is the next product repair.
+
 ## 2026-11-20 — preserve Dart rule-block regex braces
 
 DART-STARTUP-READING.2.2.2: Source collection and independent lifecycle validation now share action literal boundaries. Regex braces survive explicit/shorthand/header and edge blocks, nested conditions and multiline literals. Authored source and programmatic tests fail before the repair; final56 focused tests, changed-file analysis, ordinary file CLI and independently executed emitted-library reuse pass. Source/line and existing edge-result shapes are retained; malformed closes reject. Broad2.2.1/54.3/full51.1 admission stays deferred. Next product task: Dart2.7 compact argument extraction.
