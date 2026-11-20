@@ -22,6 +22,7 @@ use LinkedSpec::InterMatchGapRuntime ();
 use LinkedSpec::ProgressiveSpanDispatchRuntime ();
 
 our $BACKEND;
+our $__ls_recognition_handler_shapes;
 
 use constant {
  DUMP_NONE   => 0,
@@ -171,8 +172,10 @@ sub _build_handler_variants {
  my %handlers;
 	 my $backend = $args{backend} // $BACKEND;
 	 my $emit_handler = sub {
-	  my ($ir) = @_;
+	  my ($ir, $variant) = @_;
 	  return undef unless defined $ir;
+	  $args{recognition_shapes}{$variant} = $ir
+	   if ref($args{recognition_shapes}) eq 'HASH';
 	  my %emit_options = defined($backend) ? (backend => $backend) : ();
 	  $emit_options{source_preamble} = $args{source_preamble}
 	   if defined($args{source_preamble});
@@ -181,7 +184,7 @@ sub _build_handler_variants {
  my $ir = LinkedSpec::HandlerVariantEmitter::_build_default_handler_variant(
   %ir_args, acodes_ref => $acodes_ref,
  );
- $handlers{_default} = $emit_handler->($ir) if defined $ir;
+ $handlers{_default} = $emit_handler->($ir, '_default') if defined $ir;
 
  if ($isAND && $has_bcodes) {
   my $ir_v = LinkedSpec::HandlerVariantEmitter::_build_and_bcode_variant(
@@ -189,7 +192,7 @@ sub _build_handler_variants {
    REs => \@REs,
    defined($and_icode) ? (and_icode => $and_icode) : (),
   );
-  $handlers{AND_BCODE} = $emit_handler->($ir_v) if defined $ir_v;
+  $handlers{AND_BCODE} = $emit_handler->($ir_v, 'AND_BCODE') if defined $ir_v;
  }
 	# AND single-regex handler: build when ICODE, edges, or both present.
 	# The and_icode (per-regex I-block, extracted from ACODEs by the caller)
@@ -201,7 +204,7 @@ sub _build_handler_variants {
 	  %ir_args, acodes_ref => $acodes_ref,
 	  defined($and_icode_arg) ? (and_icode => $and_icode_arg) : (),
 	 );
-	 $handlers{AND_SINGLE_ACODE} = $emit_handler->($ir_v) if defined $ir_v;
+	 $handlers{AND_SINGLE_ACODE} = $emit_handler->($ir_v, 'AND_SINGLE_ACODE') if defined $ir_v;
 	}
  # AND action sequences are driven by compiled dependency slots.  Same-rule
  # edges contribute local regexes; cross-target indexed edges do not, but they
@@ -245,43 +248,43 @@ sub _build_handler_variants {
    %ir_args, %ordered_slot_args,
    acodes_ref => $acodes_ref, acode_count => scalar(@$acodes_ref),
   );
-  $handlers{AND_ACODE} = $emit_handler->($ir_v) if defined $ir_v;
+  $handlers{AND_ACODE} = $emit_handler->($ir_v, 'AND_ACODE') if defined $ir_v;
  }
  if ($isOR && $has_acodes) {
   my $ir_v = LinkedSpec::HandlerVariantEmitter::_build_or_acode_variant(
    %ir_args, acodes_ref => $acodes_ref,
   );
-  $handlers{OR_ACODE} = $emit_handler->($ir_v) if defined $ir_v;
+  $handlers{OR_ACODE} = $emit_handler->($ir_v, 'OR_ACODE') if defined $ir_v;
  }
  if ($isOR && $has_bcodes) {
   my $ir_v = LinkedSpec::HandlerVariantEmitter::_build_or_bcode_variant(
    %ir_args, bcodes_ref => $bcodes_ref, bcalls_ref => $bcalls_ref,
   );
-  $handlers{OR_BCODE} = $emit_handler->($ir_v) if defined $ir_v;
+  $handlers{OR_BCODE} = $emit_handler->($ir_v, 'OR_BCODE') if defined $ir_v;
  }
  if (($isREP || $isDEFAULT_BCODE_REP) && $has_bcodes) {
   my $ir_v = LinkedSpec::HandlerVariantEmitter::_build_rep_bcode_variant(
    %ir_args, bcodes_ref => $bcodes_ref, bcalls_ref => $bcalls_ref,
   );
-  $handlers{REP_BCODE} = $emit_handler->($ir_v) if defined $ir_v;
+  $handlers{REP_BCODE} = $emit_handler->($ir_v, 'REP_BCODE') if defined $ir_v;
  }
  if ($isREP_AND && $has_bcodes) {
   my $ir_v = LinkedSpec::HandlerVariantEmitter::_build_rep_and_bcode_variant(
    %ir_args, bcodes_ref => $bcodes_ref, bcalls_ref => $bcalls_ref,
   );
-  $handlers{REP_AND_BCODE} = $emit_handler->($ir_v) if defined $ir_v;
+  $handlers{REP_AND_BCODE} = $emit_handler->($ir_v, 'REP_AND_BCODE') if defined $ir_v;
  }
  if ($isREP && $has_acodes) {
   my $ir_v = LinkedSpec::HandlerVariantEmitter::_build_rep_acode_variant(
    %ir_args, acodes_ref => $acodes_ref,
   );
-  $handlers{REP_ACODE} = $emit_handler->($ir_v) if defined $ir_v;
+  $handlers{REP_ACODE} = $emit_handler->($ir_v, 'REP_ACODE') if defined $ir_v;
  }
  if ($isREP_AND && $has_acodes) {
   my $ir_v = LinkedSpec::HandlerVariantEmitter::_build_rep_and_acode_variant(
    %ir_args, %ordered_slot_args, acodes_ref => $acodes_ref,
   );
-  $handlers{REP_AND_ACODE} = $emit_handler->($ir_v) if defined $ir_v;
+  $handlers{REP_AND_ACODE} = $emit_handler->($ir_v, 'REP_AND_ACODE') if defined $ir_v;
  }
  return \%handlers
 }
@@ -438,6 +441,7 @@ sub compile_spec_entry {
 
  my %info;
  my %handlers;
+ my %recognition_shapes;
 
  if (_trace_should_dump(DUMP_HIGH)) {
   _trace_log_dump("=== SPEC ENTRY DUMP ===\n");
@@ -532,6 +536,7 @@ sub compile_spec_entry {
    actual_excode  => $actual_excode,
    actual_itcode  => $actual_itcode,
    capture_gaps   => $capture_gaps,
+   recognition_shapes => \%recognition_shapes,
   );
   my $variants = _build_handler_variants(
    %variant_args,
@@ -547,6 +552,11 @@ sub compile_spec_entry {
  my $selected_handler_variant = _select_handler_variant($rule_meta, \%handlers);
  $handler .= defined $selected_handler_variant ? ($handlers{$selected_handler_variant} || "") : "";
  $rule_meta->{selected_handler_variant} = $selected_handler_variant // '<none>';
+ if (ref($__ls_recognition_handler_shapes) eq 'HASH') {
+  my $shape = {kind => 'none'};
+  $shape = $recognition_shapes{$selected_handler_variant} if defined $selected_handler_variant;
+  $__ls_recognition_handler_shapes->{$label} = $shape;
+ }
 
  if ($BACKEND && $BACKEND eq 'json') {
   $info{handler_json} = $handler;

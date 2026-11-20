@@ -1404,8 +1404,10 @@ my $active_build_compiled_rule_table_rule_label = undef;
 $LAST_BUILD_COMPILED_RULE_TABLE_FAILURE_DETAIL = '';
 $LAST_BUILD_COMPILED_RULE_TABLE_DIAGNOSTIC = undef;
 my %recognition_effect_sources;
+my %recognition_handler_shapes;
 no warnings 'once';
 local $LinkedSpec::RuleIR::EmitContext::__ls_recognition_effect_sources = \%recognition_effect_sources;
+local $LinkedSpec::SpecEntry::__ls_recognition_handler_shapes = \%recognition_handler_shapes;
 my $compiled_spec_state = eval {
  build_compiled_rule_table($retv, sub {
    my ($entry, $entry_deps) = @_;
@@ -1671,7 +1673,7 @@ $recognition_transaction_diagnostic = eval {
  LinkedSpec::OwnerDispatch::require_pkg(__PACKAGE__, 'LinkedSpec::RecognitionTransactionPolicy');
  LinkedSpec::RecognitionTransactionPolicy::validate_rule_rows(
   _call_compiler_state('compiled_spec_state_rule_rows', $compiled_spec_state),
-  {sources => \%recognition_effect_sources, functions => $function_registry},
+  {sources => \%recognition_effect_sources, handlers => \%recognition_handler_shapes, functions => $function_registry},
  )
 };
 my $recognition_transaction_policy_error = $@;

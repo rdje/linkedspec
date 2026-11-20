@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-20 — enforce selected Perl handler owner paths
+
+DART-STARTUP-READING.2.4.4.2.2.1 enforces actual selected non-REP owner paths. A private exact-tag HandlerIR snapshot feeds typed payload flow, ordered/sparse dispatch, exits and default scan cycles; implicit blind calls use the closed recursive effect graph. Unused hooks cannot supply terminals, alternative exits no longer falsely reuse them, and ordinary/post-terminal work remains valid. Final handler22/planning5 and direct-dependent106 checks pass133 groups; raw-metadata69, syntax, fresh emitted2 and book-example2 pass. The original six-module49cc85 replay has15 failing groups/22. REP2.2.2 and broad3.2/51.1 remain open.
+
 ## 2026-11-20 — enforce initial Perl recognition owner intervals
 
 DART-STARTUP-READING.2.4.4.2.1 enforces initial Perl owner intervals with typed token states and shallow effect checks before/after operands. Ordinary writes, aggregate mutation, output, registered/transitive calls and unbounded control reject while active; dedicated binds, inert data and post-terminal work remain valid. Attached terminals now use a private typed view. Focused checks pass106 groups across the final27-group owner consumer and79 direct-dependent groups and two independent fresh emitted positive controls; syntax passes. Later handler sequencing4.2.2 is next. Focused carrier4.3, adjacent admission4.4/4.5 and broad3.2/51.1 remain open.

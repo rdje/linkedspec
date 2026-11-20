@@ -310,7 +310,8 @@ before ordinary effects. Rollback provides no variable journal.
 
 The focused owner consumer also covers switch common statements, pending operand
 effects, lazy stops and local returns. Two fresh emitted positive modules preserve
-the result. Actual later selected-handler/lifecycle sequences remain4.2.2-owned;
+the result. Selected non-REP handler paths now have focused repair4.2.2.1;
+the four explicit REP families remain4.2.2.2-owned. The
 the focused carrier/public closeout4.3 and broad3.2/51.1 remain open.
 
 Current Perl literal lowering has a separate limitation: a bare
@@ -320,6 +321,50 @@ owns that admission repair. Construct a bound literal before the checkpoint and
 read that binding in the condition, as in `cb={|| return(7) };` followed later by
 `if(is_defined(cb)) { length(input_text()) }`. The returned predicate example
 above is also covered; the literal body remains inert.
+
+#### Perl lifecycle paths and terminal authority
+
+Perl now checks the selected non-REP handler's actual paths. An unused hook
+cannot complete a transaction. For example, a default action handler does not
+execute `E`, so putting its only rollback there leaves an active transaction.
+Alternative success/failure terminals are checked as separate paths rather than
+counted as two uses of one token.
+
+This AND blind-call program returns7 for input `p`:
+
+```text
+Top::AND
+ I {
+    tx = recognition_checkpoint();
+    matched = recognize_once(tx, call(Probe))
+ }
+ => Worker
+ LX { recognition_rollback(tx); return(0) }
+ E  { recognition_rollback(tx); return(7) }
+
+Probe:AND
+ I { return(7) }
+ /p/
+
+Worker: I { return(7) }
+```
+
+Here `LX` handles the failed blind step and `E` handles completion. A write or
+output before either rollback rejects during compilation; ordinary work after
+rollback remains valid. The implicit blind call also has to be recognition-safe
+while the owner's token is active.
+
+Hook placement is specific to the handler. In the single blind OR form,
+spelled `Top::|`, `LX` runs for an accepted choice and `E` runs after all choices
+miss. A custom hook without a return may fall through; it cannot borrow the
+terminal from another exit. The focused checks also cover ordered/sparse action
+slots, default scan cycles, early handler returns, and per-regex return assignment.
+
+This repair is focused-verified on non-REP paths, with independent emitted
+controls. Explicit REP sequencing and broader admission remain pending. A
+separate current limitation is owned by4.6: an AND rule whose sole body is a
+post-regex `I` block can select no body and drop that code. The action-present
+per-regex path is covered here; per-regex-only dispatch still needs repair.
 
 #### Dart statement effects and staged values
 

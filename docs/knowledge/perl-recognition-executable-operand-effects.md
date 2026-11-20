@@ -11,13 +11,21 @@ answers:
   - why did attached Perl branches lose recognition terminals
   - why does conditional recognize_once report no attempt on Perl
 date: 2026-11-20
-status: operands and initial owner intervals focused-checked; later lifecycle4.2.2 and carrier4.3 pending
+status: operands/initial/non-REP owners focused-checked; REP2.2.2 and carrier4.3 pending
 tags: [perl, recognition, effects, compiler, callable, ActionIR]
 evidence: "4.1: new21/selected79 and all250 helper assignments PASS. 4.2.1: focused owner27/dependents79, syntax and fresh emitted2 PASS; initial owner REDs and attached-terminal false rejection repaired. Later4.2.2, carrier4.3 and broad verification pending."
 reverify:
   - "bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/recognition_owner_effects.t t/recognition_nested_effects.t t/recognition_transaction_perl_contract.t t/recursive_observation_perl_contract.t"
   - "bash tools/project_data_run.sh perl -Iperl -c perl/LinkedSpec/RecognitionEffects.pm"
 ---
+
+## Selected-handler update — November20
+
+Non-REP lifecycle paths now have focused repair2.4.4.2.2.1; final22/5/106, syntax,
+fresh emitted2 and book2 pass. Full REP sequencing remains2.2.2-owned. Earlier
+sections retain their original boundaries. Actual selected-IR flow, reference
+replay limits and P1 per-regex-only dispatch4.6 are canonical in
+[[perl-recognition-selected-handler-flow]].
 
 ## Mechanism and repair
 

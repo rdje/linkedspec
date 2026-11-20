@@ -4,6 +4,7 @@ use 5.010;
 use strict;
 use warnings;
 use LinkedSpec::RecognitionEffects ();
+use LinkedSpec::RecognitionHandlerFlow ();
 
 # A set of possible invocation-local token states. Effects are permitted only
 # before allocation or after a terminal; matcher input never prunes a branch.
@@ -16,7 +17,7 @@ sub validate_initial {
   $self->_reject('recognition_unknown_effect', effect => 'unknown_or_raw') unless ref($blocks) eq 'ARRAY';
   my @initial = map { @{$_->{block}{statements}} }
    grep { ($_->{kind} // '') eq 'icode' } @$blocks;
-  my $states = $self->_statements(\@initial, UNALLOCATED, 0, 0, 0);
+  my $states = $self->_statements(\@initial, UNALLOCATED, 0, 0, 1);
   $self->_reject('recognition_terminal_required')
    if $options{require_terminal} && ($states & (CHECKPOINT | ATTEMPTED));
   1;
@@ -34,6 +35,41 @@ sub _reject {
   origin => $self->{owner}.':'.$origin, %fields}}, __PACKAGE__.'::Rejected';
 }
 
+sub validate_handler {
+ my ($blocks, $registry, $owner, $handler, $check) = @_;
+ my $self = bless {registry => $registry, owner => $owner, check => $check, returns => []}, __PACKAGE__;
+ my $ok = eval {
+  my $plan = LinkedSpec::RecognitionHandlerFlow::build($handler, $blocks);
+  $self->_reject('recognition_unknown_effect', effect => 'unknown_or_raw') unless ref($plan) eq 'HASH';
+  my @pending = ([$plan->{start}, UNALLOCATED]);
+  my %seen;
+  my $exits = 0;
+  while (my $item = shift @pending) {
+   my ($index, $states) = @$item;
+   $states &= ~($seen{$index} // 0);
+   next unless $states;
+   $seen{$index} |= $states;
+   my $node = $plan->{nodes}[$index];
+   if ($node->{exit}) { $exits |= $states; next }
+   if (defined($node->{implicit_call}) && ($states & (CHECKPOINT | ATTEMPTED)) && ref($check) eq 'CODE') {
+    my $diagnostic = $check->({base => {}, calls => {$node->{implicit_call} => 1}});
+    die bless {diagnostic => $diagnostic}, __PACKAGE__.'::Rejected' if ref($diagnostic) eq 'HASH';
+   }
+   if (ref($node->{statements}) eq 'ARRAY') {
+    local $self->{rewrite_returns} = $node->{rewrite_returns};
+    $states = $self->_statements($node->{statements}, $states, 0, 0, 0, \$exits);
+   }
+   push @pending, map { [$_, $states] } @{$node->{next}} if $states;
+  }
+  $self->_reject('recognition_terminal_required') if $exits & (CHECKPOINT | ATTEMPTED);
+  1;
+ };
+ return undef if $ok;
+ my $error = $@;
+ return $error->{diagnostic} if ref($error) eq __PACKAGE__.'::Rejected';
+ die $error;
+}
+
 sub _guard {
  my ($self, $expr, $states, $void, $receiver) = @_;
  return unless ($states & (CHECKPOINT | ATTEMPTED)) && ref($self->{check}) eq 'CODE';
@@ -43,7 +79,7 @@ sub _guard {
 }
 
 sub _statements {
- my ($self, $values, $states, $value_scope, $final_yields, $consume_returns) = @_;
+ my ($self, $values, $states, $value_scope, $final_yields, $consume_returns, $exits) = @_;
  my $returned = 0;
  push @{$self->{returns}}, \$returned;
  for (my $index = 0; $index < @$values; ++$index) {
@@ -76,8 +112,9 @@ sub _statements {
   }
  }
  pop @{$self->{returns}};
+ $$exits |= $returned if ref($exits) eq 'SCALAR';
  ${$self->{returns}[-1]} |= $returned if !$consume_returns && @{$self->{returns}};
- return $states | $returned;
+ return $states | ($consume_returns ? $returned : 0);
 }
 
 sub _block {
@@ -310,8 +347,11 @@ sub _expression {
  }
  # An evaluated operand can open a scope before its pending enclosing effect.
  $self->_guard($expr, $states, $void, 0);
- ${$self->{returns}[-1]} |= $states if $kind eq 'call'
-  && ($expr->{name} // '') =~ /\A(?:return|return_undef)\z/ && @{$self->{returns}};
+ if (!$self->{rewrite_returns} && $kind eq 'call'
+     && ($expr->{name} // '') =~ /\A(?:return|return_undef)\z/ && @{$self->{returns}}) {
+  ${$self->{returns}[-1]} |= $states;
+  return 0;
+ }
  return $states;
 }
 

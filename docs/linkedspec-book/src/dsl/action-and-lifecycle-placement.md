@@ -18,7 +18,7 @@ The short version:
 - All five backends also accept a rule-item-leading `{ ... }` as exact shorthand for `I` at that position.
 - `-> Rule[selector] { ... }` is the normal action attached to a matched local slot.
 - `LS { ... }` and `LE { ... }` are advanced local-slot hooks around local-match/action processing in regex-driven handler shapes.
-- `LX { ... }` is the local no-match/failure path hook.
+- `LX { ... }` is a handler-specific local exit hook, commonly the no-match/failure path.
 - `IT { ... }`, `EX { ... }`, and `E { ... }` are advanced iteration/finalization hooks for collection-shaped handlers.
 
 Use the simple forms first. Reach for the advanced lifecycle hooks only when the rule really needs placement-specific behavior.
@@ -675,14 +675,17 @@ while the expression-valued block form yields only that local block's value.
 
 Portability note: current Perl reference handler shapes can expose a host-language final statement value when a lifecycle block omits an explicit return, and direct `E { ... }` finalization is handler-shape sensitive. Public examples should make lifecycle returns explicit and should not depend on final-statement leakage.
 
-## `LX { ... }`: local no-match/failure path
+## `LX { ... }`: local exit and failure paths
 
 `LX { ... }` is the local no-match or local failure hook for handler paths that otherwise default to `return undef`.
+On Perl's single blind OR handler (`|` with `=>` choices), it instead runs for an
+accepted choice; `E` is the all-miss exit. Make the intended return explicit.
+Word `OR` selects repetition, so use `|` for the single-choice example below.
 
 Example:
 
 ```text
-MaybeName:OR
+MaybeName:|
  I { set(meta, { "kind" : "maybe_name" }); }
  LX {
    return(hash("kind", "missing_name"));
@@ -693,9 +696,14 @@ MaybeName:OR
  }
 ```
 
-Use `LX { ... }` only when a rule should deliberately shape its local failure value. If the rule should simply fail to match, omit `LX { ... }` and let the default failure path return `undef`.
+In regex-driven single-choice handlers, use `LX { ... }` to deliberately shape the local failure value. Omit it to retain the default `undef` failure. The blind-OR placement above has its own success/default behavior.
 
 This is an advanced hook. A surprising `LX { ... }` can make a parser look successful when the intended behavior was failure. Document the intent when you use it.
+
+Current Perl limitation: `Child:AND /x/ I { return(7) }` with no action/blind body
+can select `<none>` and discard its per-regex block. DART2.4.4.6 owns the
+single/multi-regex lifecycle-only repair. An action-present per-regex handler is
+covered by the selected-path recognition checks; the sole-body case remains open.
 
 ## `IT { ... }`, `EX { ... }`, and `E { ... }`: iteration and finalization hooks
 

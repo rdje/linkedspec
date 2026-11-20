@@ -1417,9 +1417,11 @@ sub _attach_raw_expression_diagnostics {
 }
 
 sub _rewrite_action_code_with_diagnostics {
- my ($label, $code, $rewrite_rules, $source_unit) = @_;
+ my ($label, $code, $rewrite_rules, $source_unit, $recognition_implicit_call) = @_;
  if (ref($__ls_recognition_effect_sources) eq 'HASH' && ref($source_unit) eq 'HASH') {
-  push @{$__ls_recognition_effect_sources->{$label}}, {%$source_unit};
+  my %captured = %$source_unit;
+  $captured{implicit_call} = $recognition_implicit_call if defined $recognition_implicit_call;
+  push @{$__ls_recognition_effect_sources->{$label}}, \%captured;
  }
  local $__ls_current_rule_label = defined($label) && !ref($label) ? $label : '';
  my $scope = _trace_emit_context_enter(
@@ -1714,7 +1716,8 @@ sub _rewrite_bcode_entries {
    $has_compiler_bridge = 1;
   }
   my ($rewritten_bcode, $diag) = _rewrite_action_code_with_diagnostics($label, $bcode_entry->{code}, $rewrite_rules,
-   {kind => 'bcode', index => $source_index++, target => $bcode_entry->{call}, source => $action_source});
+   {kind => 'bcode', index => $source_index++, target => $bcode_entry->{call}, source => $action_source},
+   $has_compiler_bridge ? 1 : 0);
   _accumulate_action_rewrite_diagnostics($rewrite_diag_acc, $diag);
   if ($has_compiler_bridge) {
    # Keep authored lowering/diagnostics unchanged. Compile the exact Core-owned

@@ -2839,14 +2839,22 @@ callback operands while keeping literal bodies inert. Initial Perl owner repair
 4.2.1 now passes106 focused groups, syntax and two independent fresh emitted
 positive controls; the final27-group owner consumer also covers private inline
 control paths and malformed intrinsic signatures. Writes/effects while active reject, attached terminals are visible,
-and ordinary/post-terminal work remains valid. Actual later handler sequencing
-4.2.2 and focused carrier/public closeout4.3 remain pending. Adjacent admission
-repairs4.4/4.5 own statement/control inline-literal handler failures and the
-documented direct conditional attempt missing from Perl's assignment-only scanner.
+and ordinary/post-terminal work remains valid. Selected non-REP sequencing4.2.2.1
+now passes22 handler groups, focused133 checks, syntax and two fresh
+emitted controls. Final27 handler/planning groups cover sparse placement, two actual default
+iterations and producer omission/type controls; the106 direct dependents pass.
+The original-module replay has15 failing groups/22. Exact raw-metadata
+compatibility also passes69 groups after keeping private capture outside public diagnostics. Four explicit REP
+families remain4.2.2.2-owned; focused carrier/public4.3 and broad admission stay open.
+Adjacent admission repairs4.4/4.5 own statement/control inline-literal failures
+and the documented direct conditional attempt discrepancy. P1 task4.6 owns an
+AND per-regex-only body that selects `<none>` and drops its code.
 The capture chapter identifies the current healthy bound forms. Recipes and
 limits: `docs/knowledge/dart-recognition-effect-enforcement.md`; original diagnosis:
 `docs/knowledge/dart-recognition-effect-integration-gap.md`.
 Perl mechanism and limits: `docs/knowledge/perl-recognition-executable-operand-effects.md`.
+Selected phases and exact reference-replay limits:
+`docs/knowledge/perl-recognition-selected-handler-flow.md`.
 
 **Known Dart limitation — canonical Unicode key order:** the MCP serializer puts U+10000 before
 U+E000, whereas the neutral canonical-JSON implementation puts U+E000 first. ASCII and BMP-only
