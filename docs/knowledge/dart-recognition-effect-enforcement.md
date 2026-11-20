@@ -10,11 +10,14 @@ answers:
   - how does Dart validate caller constructed compiled recognition state
   - why are seven legacy names absent from the recognition helper assignments
   - are recognition token match and payload bindings rule local outside lifecycle I
+  - do repaired Dart recognition effects survive reconstructed generated and freshly emitted carriers
+  - does the Dart emitter serialize execution actionAst or normalized source bodyElements
 date: 2026-11-20
-status: implemented with focused checks; carrier/canonical closeout DART-STARTUP-READING.2.4.3 pending
+status: implementation and focused carriers complete; full DART-STARTUP-READING.2.4.3.2 deferred
 tags: [dart, recognition, effects, compiler, runtime, staging, contract]
 evidence: "DART-STARTUP-READING.2.4.2 replaces the observation-only JSON scan with typed graph and interval validation. The strict authored oracle passes all60 cases. Four focused files pass102 tests, including live mutable-state controls, missing/repeated/post-terminal preflight, contextual statement mutations and retv isolation. Changed-file analysis passes. Broader carrier/public/canonical proof is not inferred."
 reverify:
+  - "cd dart && bash ../tools/run_dart_project_data.sh test test/recognition_effect_carriers_test.dart test/recognition_effect_policy_test.dart"
   - "cd dart && bash ../tools/run_dart_project_data.sh test test/recognition_effect_policy_test.dart test/recognition_effect_expectations_test.dart test/recognition_transaction_contract_test.dart test/recursive_observation_contract_test.dart"
   - "cd dart && bash ../tools/run_dart_project_data.sh run tool/recognition_effect_oracle.dart"
   - "bash tools/run_python_project_data.sh tools/check_recognition_transaction_contract.py"
@@ -131,3 +134,35 @@ producer. Perl callable/owner omissions remain pending2.4.4; other backends keep
 their separate owners. Full integrated verification stays startup51.1 after the
 agreed product repair set. No public API, descriptor, generated format or submodule
 pin changed in this leaf.
+
+## Focused supported-carrier integration — 2026-11-20
+
+DART-STARTUP-READING.2.4.3.1 adds
+`dart/test/recognition_effect_carriers_test.dart`:18 groups pass, and its combined
+selection with the effect policy passes94 tests. The strict oracle remains60/60;
+changed-file analysis passes. This advances focused carrier evidence only. The
+earlier implementation counts above remain their own bounded selection, and full
+direct-dependent/public/canonical closeout stays2.4.3.2/51.1.
+
+Eight source negatives are reconstructed through normalized SpecFile JSON before
+compilation. Positive native/reconstructed/generated routes preserve false payloads,
+detached final-block transforms, inert forbidden bodies, rollback/commit retv
+isolation and ordinary writes after a terminal. Non-final statement mutation still
+rejects. A graph derived from actual typed payloads and action/blind targets rejects
+the transitive Leaf binding write; deleting that real edge admits the disconnected
+control. Native and saved-plan execution reject the complete changed graph before
+matcher/output observations. A generated output callback also changes the child
+after admission, and the live guard rejects before forbidden output.
+
+Ten fresh emitted modules are independently analyzed and run in one offline probe
+package: six positive cases, three forbidden-source loads and one detachment case.
+The emitter serializes source bodyElements, reconstructing them through
+SpecFile.fromJson/compileSpec when the module is first used. Replacing those source
+elements with forbidden binding, statement or output work therefore fails at load
+with the existing generated compile wrapper. Replacing only execution actionAst
+can safely emit the original pure source instead. This is explicit source
+detachment, not permission for the replaced AST to run. Generated runtime rejection
+retains its existing execution wrapper and source identity. No public format or
+production change was needed. Scratch modules/package/cache are repository-derived,
+ignored and deleted after each test; logs are local output. No historical replay
+of the new consumer against the pre-repair implementation is claimed.

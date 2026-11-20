@@ -6,14 +6,15 @@ Full PNT, product first under director rule24. Rust/Perl compact literal boundar
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.4.2 — executable recognition effect validation now runs in compilation and runtime admission, with live backstops and pre-child token checks. Pure/inert values and intrinsic bindings stay valid; contextual statement mutation and caller retv staging are repaired. Strict60/60, focused102, analysis/neutral, file-CLI3 and the exact book example pass. Full carrier/public/canonical admission is not claimed.
+DART-STARTUP-READING.2.4.3.1 adds focused reconstruction/generated/emitted recognition-effect coverage. Eight reconstructed negatives reject; native/reconstructed/generated values preserve false payloads, detached transforms, inert bodies, retv isolation and post-terminal writes. Actual structural graphs distinguish connected rejection from an omitted-edge control. Saved plans and live changed ASTs reject before forbidden work. Ten fresh emitted modules pass independent offline analysis/execution, including load-time source rejection and safe source detachment. New18/combined94, strict60 and changed-file analysis PASS; broad3.2/51.1 remains deferred. Perl peer2.4.4 is next.
 
 ## Next Action
 
-Activate DART-STARTUP-READING.2.4.3.1 from clean Git. Read docs/knowledge/dart-recognition-effect-enforcement.md and the authored effect fixture/tests. Prove focused negative/pure, statement/value, retv and stale-state behavior through reconstruction, generated plans and fresh emitted Dart. Keep broad3.2/51.1 and nonblocking maintenance deferred; Perl peer4 follows3.1. DBIQNP closure discussion changes no active work.
+Activate DART-STARTUP-READING.2.4.4 from clean Git. Read the executable-effect contract/card and Perl fixture comparisons, then decompose the callable/owner-effect repair into safe implementation leaves using LinkedSpec tools. Preserve inert values, dedicated bindings, ordinary/post-terminal work and diagnostics; keep broad3.2/51.1 and nonblocking maintenance deferred.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.4.3.1 —Focused carrier18/combined94, strict60; fresh emitted10 and analysis PASS.
 - DART-STARTUP-READING.2.4.2 —Typed effect enforcement/preflight/staging; strict60/focused102/analysis/neutral/CLI/book PASS.
 - DART-STARTUP-READING.2.4.1 —Executable effect expectations; fixture7/analysis/neutral PASS, strict RED; implementation2.4.2 next.
 - DART-STARTUP-READING.2.3 —Numeric trace resolution before reset;36/analysis/Perl4/shared4 twice PASS; full CI deferred.
@@ -29,7 +30,6 @@ Activate DART-STARTUP-READING.2.4.3.1 from clean Git. Read docs/knowledge/dart-r
 - SESSION-STARTUP-READING.54.1 —Perl regex-brace capture fixed; regex32/validation14, standalone7/compact34, fresh emitted child and public CLI pass.
 - SESSION-STARTUP-READING.53 —Rust header/multiline lifecycle suffix validation fixed; core5/runtime4, source-fidelity8 and standalone8 pass.
 - SESSION-STARTUP-READING.52.5 —Perl compact literals and attached conditions fixed; normal/emitted34, AST24 and contract759 pass.
-- SESSION-STARTUP-READING.52.2 —Rust compact literal/division boundaries fixed; native25/emitted1 and direct compatibility pass; separate Perl product repair52.5 next.
 
 ## History
 

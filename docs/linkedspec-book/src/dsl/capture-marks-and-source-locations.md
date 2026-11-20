@@ -215,7 +215,7 @@ A `Child` returning `false` can still match successfully: `matched` is true and
 `seen` remains zero. Adding `set(seen, 1)` inside `Child`, or between the owner's
 checkpoint and rollback, must reject before that write. Rollback does not undo
 arbitrary binding or object mutations. Dart2.4.2 now enforces these paths with
-focused checks passing; new carrier/canonical closeout remains2.4.3. Perl
+focused checks passing; focused carriers2.4.3.1 also pass, while full closeout remains2.4.3.2. Perl
 callable/owner-effect gaps have separate repair2.4.4. See the
 [current backend status](../overview/project-status.md).
 
@@ -298,9 +298,12 @@ that pending write.
 The attempt also preserves the caller's prior `retv`, including when the child
 uses nested ordinary calls. Rollback leaves that prior register visible; commit
 returns the staged child payload explicitly. This isolation does not add binding
-or object snapshots to rollback. Focused compiler/native/runtime checks pass;
-new reconstruction/generated/emitted admission remains under2.4.3. Exact evidence
-and limits: `docs/knowledge/dart-recognition-effect-enforcement.md`.
+or object snapshots to rollback. Focused native, normalized reconstruction,
+generated-plan and freshly emitted controls pass. Emitted modules reload normalized
+source elements; forbidden source rejects at load. An execution-AST-only change
+can instead leave the emitted module using its original pure source. Full
+dependent/public/canonical closeout remains2.4.3.2. Exact evidence and limits:
+`docs/knowledge/dart-recognition-effect-enforcement.md`.
 
 The shared contract now has an executable backend-neutral authority. Its independent checker covers 134 current
 ActionIR node kinds plus four dedicated transaction kinds, all 250 current call contracts, falsey token results,

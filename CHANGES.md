@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-20 — verify Dart recognition effects through supported carriers
+
+DART-STARTUP-READING.2.4.3.1 adds focused reconstruction/generated/emitted recognition-effect coverage. Eight reconstructed negatives reject; native/reconstructed/generated values preserve false payloads, detached transforms, inert bodies, retv isolation and post-terminal writes. Actual structural graphs distinguish connected rejection from an omitted-edge control. Saved plans and live changed ASTs reject before forbidden work. Ten fresh emitted modules pass independent offline analysis/execution, including load-time source rejection and safe source detachment. New18/combined94, strict60 and changed-file analysis PASS; broad3.2/51.1 remains deferred. Perl peer2.4.4 is next.
+
 ## 2026-11-20 — enforce Dart executable recognition effects
 
 DART-STARTUP-READING.2.4.2 connects the shared closed effect classifier to typed rule/function graphs, structural edges and owner intervals at compilation and runtime admission. Runtime backstops and pre-child token checks preserve exact rejection before work; inert codeblocks and intrinsic result bindings remain valid. Void transform/substitution writes are classified separately from pure value forms. Recognized payloads stay staged without replacing caller retv. Strict60/60, focused102, analysis, neutral and normal file-CLI3 plus the exact book example pass. New carrier integration3.1 is next; broad admission3.2/51.1 and maintenance remain deferred.

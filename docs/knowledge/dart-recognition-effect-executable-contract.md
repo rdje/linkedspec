@@ -9,7 +9,7 @@ answers:
   - does Perl reject callable effects and owner writes during recognition
   - how do I rerun the Dart recognition effect intake
 date: 2026-11-20
-status: authored expectations; native focused implementation2.4.2 complete, carrier2.4.3 pending
+status: authored expectations; native2.4.2/focused carriers2.4.3.1 complete; broad3.2 deferred
 tags: [dart, recognition, effects, compiler, runtime, perl, contract]
 evidence: "DART-STARTUP-READING.2.4.1 adds an authored typed traversal declaration and source/public compiled-state witnesses. At intake, fixture/neutral tests passed and the strict product oracle remained RED. Native implementation2.4.2 is now focused-checked; no complete carrier admission is claimed."
 reverify:
@@ -23,7 +23,7 @@ reverify:
 November20 implementation update: [[dart-recognition-effect-enforcement]] records
 the shared stateless classifier, typed graph/owner analysis, runtime preflight and
 staged register isolation. The strict oracle is now GREEN; original intake
-observations below remain historical, with new carrier/public proof still pending.
+observations below remain historical; focused carriers3.1 are now covered, with broad3.2 still deferred.
 
 The closed vocabulary and helper assignments come from
 `capability_conformance/recognition_transaction_contract.json`, ADR0056's
@@ -94,7 +94,8 @@ only output capture/raw rejection; no host/exit/unbounded operation is executed.
 `--intake` reports gaps explicitly and is not feature admission. The original
 eight producer controls in [[dart-recognition-effect-integration-gap]] were also
 rerun unchanged; new fixture names mirror their semantics, not their exact bytes.
-Native reconstruction/generated/emitted closeout remains2.4.3; full CI stays51.1.
+Focused reconstruction/generated/emitted proof is now2.4.3.1; its recipes and limits
+are in [[dart-recognition-effect-enforcement]]. Broad closeout2.4.3.2/full51.1 stay deferred.
 
 ## Reference reconciliation and distinct repair ownership
 
@@ -110,7 +111,7 @@ those top-level canonical events, and its final check validates only recognized
 callee effects. `_validate_transaction_shape` checks token order/terminals/escape,
 without checking ordinary effects in the owner's active interval. Those are the
 two identified mechanisms, not evidence of general Perl effect completeness.
-P1 peer repair2.4.4 is scheduled after Dart carrier closeout2.4.3. Existing token
+P1 peer repair2.4.4 follows focused Dart carriers2.4.3.1. Existing token
 escape21, invalidation38, boolean-kind39 and unwind40 retain their own scope.
 
 Reproduce the selected compile comparison using authored source inputs only:

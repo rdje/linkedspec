@@ -2827,8 +2827,11 @@ operands and statement/value mutation profiles participate in the closed policy.
 Inert codeblock construction remains valid. Invalid/repeated attempts reject
 before child entry, and the caller's `retv` stays isolated from staged payloads.
 The strict oracle passes60/60 and four focused files pass102 tests; changed-file
-analysis and three normal file-CLI controls pass. Existing emitted controls run,
-but new carrier/public/canonical closeout remains2.4.3 and full51.1 stays deferred.
+analysis and three normal file-CLI controls pass. Focused carrier2.4.3.1 now adds18
+groups (combined effect-policy selection94) and ten independently analyzed/executed
+fresh emitted modules. Reconstructed negatives, actual structural graphs,
+saved/live generated state, statement/value and retv behavior are covered. Broad
+dependent/public/canonical2.4.3.2 and full51.1 stay deferred.
 Perl callable/owner-effect omissions remain separately scheduled2.4.4. Recipes and
 limits: `docs/knowledge/dart-recognition-effect-enforcement.md`; original diagnosis:
 `docs/knowledge/dart-recognition-effect-integration-gap.md`.
