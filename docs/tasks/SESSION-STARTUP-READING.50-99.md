@@ -77,6 +77,8 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Full local CI including Phase0; verify cat arity/effects/type/null/shadowing and the fluent literal-boundary contracts through each supported normal/reconstructed/emitted route, including deferred bodies as a separately assessed carrier. Retain generated outputs locally ignored, fix exposed product defects with owning slices, and do not infer this admission from bounded51/52 proof.
   Dart2.6 deferred scope: Full Dart gate and source-tail/whole-token CLI, restore, plan/emitted recurrence with lifecycle-header diagnostic precedence. Remains pending until the product set is complete; no activation here.
   Switch deferred scope: Full Dart/Perl control, malformed/nested/callable and carrier recurrence after2.1.4; no activation here.
+  Trace deferred scope: Full primary CLI/trace and Dart gate after2.3, including signed decimal overflow/reset preservation; no activation here.
+
 
 - ID: `SESSION-STARTUP-READING.52`
   Status: `active`

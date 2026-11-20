@@ -1079,12 +1079,25 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Boundary: Cross-rule repair; canonical card.
 
 - ID: `DART-STARTUP-READING.2.3`
-  Status: `pending`
+  Status: `done`
+  Activation: `b48863d5c442ea69a7116da04b398514306a88af`.
+  Verification tier: `focused`
+  Focused checks: Trace overflow/threshold/invalid/reset RED/GREEN; adapter/process/source/input/phase and default/POSIX controls; existing trace/help bytes, analysis/book/hooks.
+  Canonical trigger: Deferred51.1/push; private adapter repair under ADR0024, no shared protocol movement.
+  Claim verification: none: Authored correctness expectations.
   Goal: Make primary trace-level validation total and complete before trace-file reset.
   Dependencies: Startup `.3`, `.4` and `.5`; source finding from `.1.6`.
   Acceptance: Reconcile numeric range semantics with ADR 0024, the neutral CLI manifest and reference adapter; freeze signed boundary/overflow, ordinary numeric/named, invalid and help controls. Parse/validate trace configuration once before file mutation, preserving valid silent reset and routing. Oversized values must follow resolved portable behavior without uncaught host exceptions; rejected arguments must preserve an existing trace file. Cover the adapter API and process boundary, both option environments and source/input/error controls; own any affected other-backend contract work before changing it and use canonical proof if shared/public semantics move.
-  Verification: `pending`; seven controlled adapter calls show signed 64-bit endpoints and 0/100 succeed; values immediately outside the endpoints throw StateError after truncation, while invalid text returns usage 2 and preserves the sentinel. Exact current source chain and executable replay live in docs/knowledge/dart-primary-cli-trace-overflow.md. No process-exit or other-backend result is inferred.
-  Commit: `pending`
+  Verification: Six RED; final36/analysis PASS; Perl4 threshold controls and shared4 cases in each option environment PASS. Exact producer/limits: trace-overflow card. Broad51.1 deferred.
+  Commit: `DART-STARTUP-READING.2.3: resolve trace levels before file mutation`.
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — CLI/adapter6 RED; card.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — _CanonicalTrace reset precedes int conversion; card.
+  - [x] **FIX** — Resolve validated canonical thresholds once.
+  - [x] **ADDRESSED (verified)** —36 tests; process/default/POSIX.
+  - [x] **NO REGRESSION** — Existing11, shared4 twice, analysis; broad51.1 deferred.
+  - [x] **LOCKSTEP** — Trace book/status/cards/live; hooks.
 
 - ID: `DART-STARTUP-READING.2.4`
   Status: `pending`
@@ -1680,13 +1693,13 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 ## Current Frontier
 
-Product-first PNT under director24. Perl2.1.4 branch callables are focused-verified;
+Product-first PNT under director24. Dart2.3 trace overflow is focused-verified;
 broader verification remains deferred under startup51.1. Current integration and
 black-box boundaries are governed by AGENTS.md; older dated reading evidence is historical.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.3` | `pending` | Resolve trace numeric overflow before file mutation. |
+| 1 | `DART-STARTUP-READING.2.4.1` | `pending` | Freeze executable recognition-effect expectations before repair. |
 
 ## Decisions
 

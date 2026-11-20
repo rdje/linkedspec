@@ -1,21 +1,78 @@
 ---
 id: dart-primary-cli-trace-overflow
-title: Dart numeric trace overflow throws after trace-file reset
+title: Dart resolves numeric trace thresholds before trace-file mutation
 answers:
   - why can a large Dart CLI trace level throw StateError
   - does Dart validate trace integer range before resetting the file
   - which task owns Dart numeric trace overflow
   - how can I reproduce Dart trace reset before a configuration failure
-date: 2026-09-09
-status: confirmed; repair pending under DART-STARTUP-READING.2.3
+date: 2026-11-20
+status: repaired under DART-STARTUP-READING.2.3; focused checks passing
 tags: [dart, cli, trace, validation, defects, startup]
-evidence: "DART-STARTUP-READING.1.6 reads primary_cli.dart completely and runs seven controlled adapter calls. Signed 64-bit endpoints, 0 and 100 succeed. The adjacent positive and negative overflows pass syntax validation but throw StateError after a selected trace file is reset. Invalid text returns usage 2 and preserves the sentinel. Existing selected AST/compiler/CLI/root tests pass 27/27; no whole process matrix or other-backend overflow proof is claimed."
+evidence: "Pre-repair b48863d5c reproduces six failures: adjacent signed overflow, long signed values and default/POSIX process exits255. ADR0024 and four exact Perl reference controls resolve threshold semantics. Repair passes36 focused Dart tests, changed-file analysis and four selected shared CLI cases in each option environment; full CI remains deferred."
 reverify:
-  - "Run the repository-managed DART_TRACE_LEVEL_PROBE recipe below."
-  - "cd dart && bash ../tools/run_dart_project_data.sh test test/primary_cli_test.dart"
+  - "cd dart && bash ../tools/run_dart_project_data.sh test --concurrency=1 test/primary_cli_trace_levels_test.dart test/primary_cli_test.dart"
+  - "Run the bounded Perl reference recipe below; the original diagnostic probe remains historical."
+
 ---
 
 # Trace validation and reset ordering
+
+## Current repair — November20
+
+ADR0024 defines decimal levels by thresholds, without a signed-64-bit range
+restriction. Four reference controls below agree: the positive endpoint and its
+successor emit exactly debug bytes, and the negative endpoint and predecessor
+emit exactly none bytes, with result `"trace"`, exit0 and empty stderr.
+
+`_parseTraceLevel` validates once in argument parsing, uses arbitrary-precision
+decimal conversion and retains only the observable0..500 threshold. Invalid text
+returns usage2 before a selected file is touched. `_CanonicalTrace.create` uses
+that resolved value; it no longer converts text after resetting the file. Named
+aliases, silent valid reset, routing and help/error ordering remain unchanged.
+There is no new shared protocol, CLI option or native trace-emitter change.
+
+The authored `dart/test/primary_cli_trace_levels_test.dart` reproduces six RED
+cases on b48863d5c, including uncaught process exit255. Its25 tests plus the existing
+primary11 now pass36. They cover signed endpoints/overflow,1000-character signed
+and leading-zero levels, every threshold boundary, aliases, malformed values,
+help/file preservation, and file-source/input/phase failures in fresh default and
+POSIX processes. Four unchanged shared cases also pass in both environments:
+`trace_stdout_numeric_250`, `trace_mirror_low_reset`, `trace_route_low_append`, and
+`trace_stdout_file_without_reset`. Changed-file analysis passes. Full CI and
+other-backend range behavior are not inferred; startup51.1 retains full verification.
+
+Run the actual bounded Perl reference producer from the repository root:
+
+```bash
+bash tools/project_data_run.sh python3 - <<'TRACE_REFERENCE'
+import subprocess, tempfile, pathlib
+source='Top::\n /x/ -> Done { return("trace") }\n\nDone::\n /x/\n'
+with tempfile.TemporaryDirectory(prefix='dart-trace-reference-') as scratch:
+    path=pathlib.Path(scratch)/'trace.log'
+    for level,alias in [('9223372036854775807','debug'),('9223372036854775808','debug'),
+                        ('-9223372036854775808','none'),('-9223372036854775809','none')]:
+        rows=[]
+        for value in (level,alias):
+            path.write_text('sentinel\n')
+            p=subprocess.run(['perl','bin/linkedspec','--inline-spec',source,'--input','x',
+                              '--trace',value,'--trace-file',str(path),'--trace-reset'],capture_output=True)
+            rows.append((p.returncode,p.stdout,p.stderr,path.read_bytes()))
+        assert rows[0]==rows[1], (level,rows)
+        assert rows[0][0:3]==(0,b'"trace"\n',b'')
+        print(level,'equals',alias,'with exit0, clean channels and exact routed bytes')
+TRACE_REFERENCE
+```
+
+The selected byte-compatibility producer (run from the repository root) is:
+
+```bash
+bash tools/project_data_run.sh perl tools/run_cli_conformance.pl --case trace_stdout_numeric_250 --case trace_mirror_low_reset --case trace_route_low_append --case trace_stdout_file_without_reset --display-command 'dart run bin/linkedspec_dart.dart' -- bash '{{REPO_ROOT}}/tools/run_dart_project_data.sh' '--packages={{REPO_ROOT}}/dart/.dart_tool/package_config.json' '{{REPO_ROOT}}/dart/bin/linkedspec_dart.dart'
+# Repeat with `env POSIXLY_CORRECT=1` between project_data_run.sh and perl.
+```
+
+## Historical September9 diagnosis (before repair)
+
 
 The callable adapter `runLinkedSpecDartPrimaryCli` lives in
 `dart/lib/src/cli/primary_cli.dart`; it is not exported by the package facade.
@@ -49,8 +106,8 @@ other-backend overflow behavior is inferred from these adapter calls.
 
 `DART-STARTUP-READING.2.3` owns validation before file mutation, signed boundary
 and invalid controls, API/process proof and any necessary shared follow-up.
-Implementation remains gated by startup `.3/.4/.5`. Valid silent reset behavior
-must remain intact. Historical shared-suite success is narrower than total
+At intake implementation remained gated by startup `.3/.4/.5`. Those prerequisites
+are satisfied for the current repair above; valid silent reset remains intact. Historical shared-suite success is narrower than total
 argument coverage; see [[dart-canonical-primary-cli-trace]].
 
 The script resets only its own sentinel under the project-managed scratch

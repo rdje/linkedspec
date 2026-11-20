@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-20 — resolve Dart numeric trace levels before file reset
+
+DART-STARTUP-READING.2.3 repairs uncaught numeric-overflow configuration errors after trace-file truncation. Argument parsing resolves arbitrary signed decimal levels to existing canonical thresholds once; trace construction consumes that value. Invalid values/help preserve the selected file, and valid silent reset/routing remains intact. Six new RED cases become36 focused tests passing; four selected shared CLI cases pass in each default/POSIX environment. Changed-file analysis and four exact Perl endpoint/overflow controls pass. Full CI remains deferred.
+
 ## 2026-11-20 — preserve callable assignments in attached Perl branches
 
 DART-STARTUP-READING.2.1.4 gives typed assignments their existing writer contract before broad helper substitutions can enter an inert callable body. Rule-frame binding discovery now descends attached controls, so callbacks assigned there invoke with live caller bindings and restored parameters. Selected/unselected/nested/default/if/while, set/append/indexed/nested writes, exact record identity and normal/CLI/fresh emitted reuse are covered by the focused regression. All79 selected groups/4 files pass; broader verification stays deferred.

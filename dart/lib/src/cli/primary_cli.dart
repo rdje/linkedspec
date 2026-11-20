@@ -278,6 +278,7 @@ final class _PrimaryCliOptions {
   String? inputFile;
   String? topRule;
   String? traceLevel;
+  var resolvedTraceLevel = 0;
   String? traceFile;
   String? traceMode;
   var traceReset = false;
@@ -366,11 +367,13 @@ _ArgumentParseResult _parseArguments(List<String> arguments) {
       'choose exactly one input option: --input or --input-file',
     );
   }
-  if (options.traceLevel != null && !_validTraceLevel(options.traceLevel!)) {
+  final traceLevel = _parseTraceLevel(options.traceLevel);
+  if (traceLevel == null) {
     return _ArgumentParseResult.failure(
       "--trace has an unsupported level '${options.traceLevel}'",
     );
   }
+  options.resolvedTraceLevel = traceLevel;
   if (options.traceMode != null &&
       options.traceMode != 'stdout' &&
       options.traceMode != 'route' &&
@@ -433,30 +436,19 @@ void _setValueOption(_PrimaryCliOptions options, String option, String value) {
 int _definedCount(Iterable<String?> values) =>
     values.where((value) => value != null).length;
 
-bool _validTraceLevel(String level) {
-  if (RegExp(r'^-?\d+$').hasMatch(level)) {
-    return true;
-  }
-  return const {
-    'none',
-    'quiet',
-    'low',
-    'medium',
-    'med',
-    'high',
-    'full',
-    'debug',
-    'verbose',
-  }.contains(level.toLowerCase());
-}
-
-int _traceLevelNumber(String? level) {
+// Canonical trace observes thresholds only. Resolve arbitrary decimal levels
+// into the observable 0..500 range before any trace file can be changed.
+int? _parseTraceLevel(String? level) {
   if (level == null) {
     return 0;
   }
-  final numeric = int.tryParse(level);
-  if (numeric != null) {
-    return numeric;
+  final numeric = RegExp(r'^-?[0-9]+$').firstMatch(level);
+  if (numeric != null && numeric.end == level.length) {
+    final value = BigInt.parse(level);
+    if (value.isNegative) {
+      return 0;
+    }
+    return value > BigInt.from(500) ? 500 : value.toInt();
   }
   return switch (level.toLowerCase()) {
     'none' || 'quiet' => 0,
@@ -465,7 +457,7 @@ int _traceLevelNumber(String? level) {
     'high' => 300,
     'full' => 400,
     'debug' || 'verbose' => 500,
-    _ => throw StateError('trace level was validated by the argument parser'),
+    _ => null,
   };
 }
 
@@ -499,7 +491,7 @@ final class _CanonicalTrace {
       return null;
     }
     return _CanonicalTrace(
-      level: _traceLevelNumber(options.traceLevel),
+      level: options.resolvedTraceLevel,
       file: file,
       mode: mode,
       emoji: options.traceEmoji,

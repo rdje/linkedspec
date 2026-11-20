@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-20 — resolve Dart numeric trace levels before file reset
+
+DART-STARTUP-READING.2.3 repairs uncaught numeric-overflow configuration errors after trace-file truncation. Argument parsing resolves arbitrary signed decimal levels to existing canonical thresholds once; trace construction consumes that value. Invalid values/help preserve the selected file, and valid silent reset/routing remains intact. Six new RED cases become36 focused tests passing; four selected shared CLI cases pass in each default/POSIX environment. Changed-file analysis and four exact Perl endpoint/overflow controls pass. Full CI remains deferred.
+
+ADR0024 and the existing numeric fixture define threshold behavior without a machine-int range. Perl adjacent endpoints/overflow match exact debug/none routed bytes with exit0 and empty stderr. Dart's old syntax validator accepted the value, but a later int.tryParse fell through to StateError after reset, producing process255. One nullable parser now validates signed decimal syntax, converts with BigInt and bounds the private value to0..500 during argument parsing. No shared protocol, native trace API, generated format or other backend changes. New authored tests cover1000-character values, leading zeroes, boundaries, invalid/help preservation and fresh file CLI phases; four shared cases retain numeric250, mirror, append and selected-file behavior. Existing formatter drift stays deferred under2.24; no unrelated formatting sweep or broader matrix ran.
+
 ## 2026-11-20 — preserve callable assignments in attached Perl branches
 
 DART-STARTUP-READING.2.1.4 gives typed assignments their existing writer contract before broad helper substitutions can enter an inert callable body. Rule-frame binding discovery now descends attached controls, so callbacks assigned there invoke with live caller bindings and restored parameters. Selected/unselected/nested/default/if/while, set/append/indexed/nested writes, exact record identity and normal/CLI/fresh emitted reuse are covered by the focused regression. All79 selected groups/4 files pass; broader verification stays deferred.

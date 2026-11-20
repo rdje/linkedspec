@@ -2809,12 +2809,16 @@ historical failures and commands live in `docs/knowledge/dart-regex-brace-scanne
 Broad grouped-action admission remains DART2.2.1/startup54.3-owned; full51.1 is deferred.
 Compact extraction repair DART2.7 is now focused-checked.
 
-**Known Dart limitation — oversized numeric trace levels:** decimal `--trace` values just outside
-the signed 64-bit range pass argument validation but throw a host exception. With `--trace-reset`,
-the selected file is already truncated before that failure. Seven adapter probes preserve exact
-boundary and invalid-text controls in `docs/knowledge/dart-primary-cli-trace-overflow.md`; gated
-repair `DART-STARTUP-READING.2.3` owns validation before file mutation and portable numeric behavior.
-No process-overflow or other-backend result is claimed by this probe.
+**Dart numeric trace overflow — repaired, focused checks passing:** primary CLI
+argument validation resolves signed decimal levels by the existing canonical
+thresholds before any trace-file reset. Positive overflow reaches debug; negative
+overflow is silent. Invalid values and help preserve an existing file. All36 focused
+adapter/process tests pass, including default/POSIX file input and failure phases;
+four selected shared trace cases pass in each environment. Changed-file analysis
+passes. Full CI remains deferred under startup51.1; other-backend range behavior
+is not inferred. Examples: [primary trace options](../public-api/trace-api.md).
+Exact reference producer and historical diagnosis:
+`docs/knowledge/dart-primary-cli-trace-overflow.md`.
 
 **Known Dart limitation — recognition effect enforcement:** a child invoked by `recognize_once`
 can write a binding, and `recognition_rollback` leaves that write visible. The existing generic

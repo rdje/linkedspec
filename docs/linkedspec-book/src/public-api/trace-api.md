@@ -465,6 +465,16 @@ machine-readable. A file implies `route` when no mode is explicit; `mirror` copi
 file; `stdout` does not append the selected file. `--trace-reset` still truncates that file before execution, and
 `--trace-emoji` adds the shared level-specific emoji prefix without enabling a quiet trace.
 
+Dart's primary CLI resolves signed decimal levels before changing a trace file.
+For example, `--trace 250` enables low and medium records;
+`--trace 9223372036854775808` enables records through debug, just like `--trace debug`;
+and `--trace=-9223372036854775809` is silent, just like `--trace none`.
+Leading zeroes preserve the numeric value. These levels have no signed-64-bit
+limit in this adapter. A valid silent level still honors `--trace-reset`.
+An invalid value such as `--trace 1.5` returns usage exit2 and preserves the
+selected file, even when reset was requested. Help also leaves that file intact.
+The native in-memory trace API retains its existing controls.
+
 ## Trace entry points
 
 ### `configure_trace(%opts)`
