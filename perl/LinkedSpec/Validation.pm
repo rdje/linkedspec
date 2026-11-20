@@ -1783,6 +1783,10 @@ sub _consume_slash_construct {
   $mode = 'regex';
  } elsif ($prev_nonspace eq 'm' && ($prev_nonspace_idx == 0 || substr($fragment, $prev_nonspace_idx - 1, 1) !~ /[\w\$]/o)) {
   $mode = 'regex';
+ } elsif ($depth && substr($fragment, 0, $i) =~ /[\$\@%]\w+(?:::\w+)*\s*\z/o) {
+  # A completed variable operand followed by slash is division. Whitespace
+  # does not turn it into an operand-position pattern or quote operator.
+  return undef;
  } elsif ($i == 0 || $prev_immediate =~ /\s/o || $prev_nonspace =~ /[=~!,;:\(\[\{]/o) {
   $mode = 'regex';
   $bare = 1;

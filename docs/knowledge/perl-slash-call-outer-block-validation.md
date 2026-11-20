@@ -139,3 +139,18 @@ executable book fences. A fresh56-case Rust public replay passes; all runtime
 sources remain unchanged from their verified child commits. The exact staged
 canonical receipt is required before parent landing. Independent repair owners
 and the known optional Dart component-gate failures remain open.
+
+## Current outer capture repair (2026-11-20,54.1)
+
+Core's brace-token scanner now retains complete regex literals while rejecting
+candidate ends that belong to a later rule regex or quoted slash. Existing final
+numeric-call and same-line-member assertions recur in
+`t/multiline_helper_pattern_validation.t`; MethodExpr's closing-brace exclusion and
+Validation's regex-first trial stay intact. The old54.1 expected-null rows now use
+their authored complete-pattern values. The helper row deliberately has an escaped
+LF subject while its pattern uses the physical line ending, so its independent
+complete-expression lowering oracle is1 for LF and0 for CRLF. Inputs stay exact;
+no decoder or line-ending normalization change is claimed. Sigiled-variable infix
+division also needs Validation to ignore whitespace as a regex-start signal after
+the completed variable;32 outer-brace groups cover that narrow compatibility fix.
+Original frozen proof records above keep their dates and were not replayed here.

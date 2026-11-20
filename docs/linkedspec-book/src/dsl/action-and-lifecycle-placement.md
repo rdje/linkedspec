@@ -375,6 +375,38 @@ On input `x`, this initializer returns `"yes"`. An unfinished compact argument l
 source line; it cannot silently become a parameterless call. Generated Perl source retains the same
 behavior when independently loaded and reused.
 
+### Regex braces in Perl rule blocks
+
+The Perl reference keeps braces inside slash-delimited patterns as part of the pattern syntax. A `}` in
+`/}/` cannot close the surrounding rule block. Escaped slashes, character classes and quantifiers retain
+their original text. This works in explicit lifecycle blocks, standalone `{ ... }` entry blocks, action
+blocks, blind-call blocks, bare-edge blocks and nested blocks.
+
+```text
+{{#include ../../../../examples/regex-brace-blocks.spec}}
+```
+
+Run this example with Perl:
+
+```sh
+perl bin/linkedspec --spec-file examples/regex-brace-blocks.spec --input x
+```
+
+It returns `[1,1,1,1,0,4,"é🦀}"]`. The first four patterns match, the fifth does not, and `/(8, 2)` is
+numeric division rather than a regex literal. Perl predicates retain their existing `1`/`0` representation.
+A pattern can also be bound and reused:
+
+```text
+I { pattern = /}/; return(matches("}", pattern)) }
+```
+
+Quotes and comments may contain braces without changing block depth. Missing block closes, unclosed
+literals and invalid patterns still reject with diagnostic context. Generated Perl source preserves the
+same result when loaded independently, including in a fresh process and on repeated invocation.
+
+Use the Perl CLI for these examples: Rust's outer regex-brace scanner still has a separately owned repair.
+Broader backend admission remains separate from this Perl behavior.
+
 ## Empty action edges
 
 An empty action edge is a compact call shape:

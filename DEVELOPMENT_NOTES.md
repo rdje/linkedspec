@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-20 — retain regex operands before interpreting brace tokens
+
+Perl54.1 preserves CURLY_BRACE's open/close token indices and adds slash/comment candidates. Operand context plus existing MethodExpr slash-call and literal-end rules advances over a regex without swallowing numeric division. Every shared brace caller slices original text. Bare-edge blocks had a separate recursive regex and now consume the same tokens after their unchanged target head. Quoted escapes/newlines and source origins recur. Later rule-regex/quoted slashes cannot close an earlier numeric operand. A narrow Validation variable-operand guard preserves spaced scalar division; prior regex-first and final-call controls remain selected. Initial probe/test harness failures earn no complete baseline proof. Fresh emitted execution uses stdin, leaving no generated source file; distinct attached-tail9 and wider parity remain owned.
+
 ## 2026-11-20 — retain the tail before validating its actual line
 
 Header53 had two boundaries: parse_inline_body dropped an unrecognized remainder, and validation compared multiline suffixes only with the opening line. Share the existing body retainer, then derive the block's closing line from retained source without changing AST fields or unrelated Raw policy. A final normal CLI plus authored RED exposed marker-only compact multiline tails; reject them with Parse at the known closing line without inventing AST provenance. The existing body loop already advances correctly; no mechanical cleanup is needed. Package-scoped formatting avoids read-only dependencies. Initial harness compile/output-filter failures earn no behavior proof; authored core RED and final focused routes establish the repair. First commit routing rejects compaction of prior verification declarations; restore those exact declarations and shorten narrative duplicates only.

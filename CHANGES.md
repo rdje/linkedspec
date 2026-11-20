@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-20 — preserve Perl rule-block regex braces
+
+SESSION-STARTUP-READING.54.1: Shared bootstrap brace tokens now skip complete regex operands while preserving division calls, quoted escapes and comments. Bare-edge blocks use the same balanced tokens. Original payload/source/line metadata stays intact across lifecycle, standalone, action, blind, bare and nested callers. Focused regex32/validation14, standalone7 and compact34 pass; emitted reuse, a fresh emitted process and the public CLI example agree. Full51.1/54.3 and distinct attached-tail9 remain separate.
+
 ## 2026-11-20 — reject unsupported Rust header lifecycle tails
 
 SESSION-STARTUP-READING.53: Header and body parsing share narrow lifecycle-I suffix retention. Braced multiline validation derives its closing line from complete source; compact multiline tails reject during parsing before marker-only provenance can hide them. Invalid explicit/standalone header twins now reject before execution; valid successors/comments and unrelated Raw compatibility remain stable. Focused core5/runtime4, source-fidelity8 and standalone8 checks cover normal CLI, source/line diagnostics and restored/generated carriers. The public multiline example is included in the book. Full admission51.1 remains deferred.

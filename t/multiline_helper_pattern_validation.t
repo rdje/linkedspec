@@ -428,11 +428,11 @@ subtest 'full-source slash retry preserves regexes and publishes only selected d
  my $emitted_index = 0;
  for my $separator ("\n", "\r\n") {
   for my $case (
-   ['assigned brace', "rx = /(14,2) }\ntext/; return(7)", undef, undef],
-   ['assigned brace and spaces', "rx = /(14,2) }  \ntext/; return(7)", undef, undef],
+   ['assigned brace', "rx = /(14,2) }\ntext/; return(7)", 7, undef],
+   ['assigned brace and spaces', "rx = /(14,2) }  \ntext/; return(7)", 7, undef],
    ['escaped brace', "rx = /(14,2) \\}\ntext/; return(7)", 7, undef],
-   ['helper brace', "return(matches(\"14,2 }\\ntext\", /(14,2) }\ntext/))", undef, 'rule_handler_compile'],
-   ['explicit host brace', "rx = qr/(14,2) }\ntext/; return(7)", undef, 'rule_handler_compile'],
+   ['helper brace', "return(matches(\"14,2 }\\ntext\", /(14,2) }\ntext/))", $separator eq "\n" ? 1 : 0, undef],
+   ['explicit host brace', "rx = qr/(14,2) }\ntext/; return(7)", 7, undef],
   ) {
    my ($name, $action, $expected, $stage) = @$case;
    my $source = source_for($action, $separator);
@@ -446,9 +446,12 @@ subtest 'full-source slash retry preserves regexes and publishes only selected d
    my $parser = LinkedSpec::Get(\$source, runtime_ctx_ref => \%context);
    ok($parser, "$name retains its public build boundary");
    my $input = 'x';
-   # The unescaped brace forms still have the independently owned .54.1
-   # bootstrap defect. This repair must not move it to structural validation.
-   is($parser ? $parser->(\$input) : undef, $expected, "$name retains its measured value");
+   # Outer capture54.1 now retains these complete patterns. Their authored
+   # values replace the dated bootstrap-defect outcomes; regex-first structure
+   # and diagnostic selection remain part of this validation contract.
+   # The helper subject has escaped LF; the pattern uses the physical
+   # separator, so CRLF intentionally does not match that LF-only subject.
+   is($parser ? $parser->(\$input) : undef, $expected, "$name matches its authored value after complete capture");
    is(($context{last_error} || {})->{stage}, $stage, "$name retains its error owner");
    is($source, $original, "$name retains authored bytes");
    if ($name eq 'escaped brace') {

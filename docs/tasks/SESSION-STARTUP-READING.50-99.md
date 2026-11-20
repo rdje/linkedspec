@@ -56,18 +56,19 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     at least two arguments (MethodLowering.pm 5330–5332); Rust engine.rs 8213–8222 concatenates converted
     arguments without an arity guard. The public helper table spells cat(value, value, ...). Earlier no-edge
     E probes returned zero for both Perl cases and are excluded as arity evidence under known .27 debt.
-  Verification: Current primary CLI/Perl Get confirm zero/unary divergence, skipped Perl invalid operands, eager valid operands and reserved cat function-name rejection. Original authored CLI test RED; repaired Rust cat/native/reconstructed/generated/CLI and direct String tests PASS; independently compiled emitted source PASS. Integrated Perl scalar-text recurrence13 PASS, including the existing neutral contract and reserved-name diagnostic. Formatting and public book/document/commit integrity govern landing.
-  Verification limits: Initial shared Perl example is genuinely RED from invalid cat falling through to a same-named bound callable; public lowering identifies the exact mechanism before the cat-only fix. An initial Rust negative control used xz, whose parent regex still matches; corrected to fully unmatched zz. The legacy broad Phase0 run was stopped through its owned wrapper with native143 under director rule22 and earns no PASS;51.1 owns full verification. No artifact replay or full backend admission.
-  Outcome: Rust invalid free cat arities return null before effects; shared dispatch retains the minimum arity. Perl invalid cat stays with the helper rather than a bound variable. Valid concatenation/coercion, source carriers and receiver domains are unchanged. The example is included in the book; existing Perl scalar-text CI selection now includes this recurrence without a gate change.
+  Verification: Authored CLI RED; cat3/String4, emitted Rust1 and integrated Perl scalar-text13 PASS. Native/restored/generated/CLI cover arity/effects/shadowing. Canonical detail: docs/knowledge/rust-hash-separator-and-cat-arity-defects.md.
+  Verification limits: Initial Perl same-name callable fallback is genuinely RED; initial Rust xz miss control was corrected to zz. Broad Phase0 was stopped143 under rule22, with no PASS; full51.1 deferred.
+  Outcome: Rust invalid free cat skips operands; Perl cat cannot fall into bound-variable invocation. Valid coercion/receiver/source contracts unchanged; shared book example recurs in existing CI selection.
   Commit: `SESSION-STARTUP-READING.51: align cat arity and helper precedence`.
 
   TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Current primary Rust CLI returns empty/unary text and evaluates invalid operands, while Perl Get returns null without effects. The authored shared CLI test is actual RED. The first shared Perl normal is independently RED from same-name callable fallback.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Rust engine.rs evaluates arguments before cat's unguarded concatenation. Public call_spec_handler_subst exposes Perl unary cat as CodeblockRuntime::invoke: MethodLowering's arity no-match reaches codeblock-variable lowering before unsupported-helper handling.
-  - [x] **FIX** — Guard free Rust cat before eager operands and shared cat dispatch before concatenation; keep Perl cat outside bound-variable fallback. Existing helper-name registry collisions remain rejected. No new public signature, format or dependency change.
-  - [x] **ADDRESSED (verified)** — Shared authored example passes primary CLI, native/reconstructed/generated-plan and independently compiled emitted Rust execution; integrated Perl scalar-text13 PASS. Wrong arity, null/aggregate/codeblock fragments, ordered effects, shadowing and collision diagnostics have concrete expectations.
-  - [x] **NO REGRESSION** — Direct Rust scalar String4 PASS plus cat3; old neutral Perl scalar-text contract stays green. Accepted two/variadic Unicode/scalar values and serialized source carriers persist. Broad Phase0 was deliberately stopped143, without PASS credit;51.1 owns wider/full admission.
-  - [x] **LOCKSTEP** — Public book includes the tested example; Rust guide, Knowledge, current roadmap/task/live/resume pointers align. Rule24 leaves nonblocking maintenance deferred; rule22 keeps broader admission51.1 separate from next product52.2.
+  - [x] **REPRODUCE / ISSUE** — Normal CLI/Get arity divergence and same-name fallback; authored RED.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Unguarded Rust cat; Perl MethodLowering bound-variable fallback. Canonical card retains probes.
+  - [x] **FIX** — Minimum arity before operands/dispatch; cat-only Perl precedence guard.
+  - [x] **ADDRESSED (verified)** — Shared CLI/native/restored/generated/emitted example; Perl13 PASS.
+  - [x] **NO REGRESSION** — Cat3/String4 and neutral Perl contract pass; stopped143 is not full51.1 proof.
+  - [x] **LOCKSTEP** — Tested book source and Knowledge/live pointers; maintenance/full admission deferred.
+
 
 - ID: `SESSION-STARTUP-READING.51.1`
   Status: `pending`
@@ -199,7 +200,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **LOCKSTEP** — Book example, Knowledge/live/resume sync; consumed diagnostic scratch removed.
 
 - ID: `SESSION-STARTUP-READING.54`
-  Status: `pending`
+  Status: `active`
   Goal: Preserve regex-literal braces through Perl and Rust rule-block scanners.
   Dependencies: `.3`/`.4`/`.5`; coordinate existing attached-tail `.9`, rule-block `.45`, and `.41.6` teaching.
   Children: `.54.1`, `.54.2`, `.54.3`
@@ -207,19 +208,30 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     quoted text, nesting, source provenance and malformed-source diagnostics. Do not infer other backend
     outcomes from the two measured routes.
 - ID: `SESSION-STARTUP-READING.54.1`
-  Status: `pending`
+  Status: `done`
+  Activation: Clean15dd4b4e82e3e4bc0905d477e100ebe18cf509e8; prior53 all11/post-pointer/brief0/clean. Product24; recent narrative containment only, prior proof declarations exact.
+  Verification tier: `focused`
+  Focused checks: Public bootstrap/Get and emitted-source reuse; exact code/source/line, actual rule-block callers, regex/division/quote/nesting and malformed controls; direct dependent compatibility/book/commit checks.
+  Canonical trigger: Full51.1/regex54.3/final clean push; existing syntax repair, no public/serialized format or gate change.
+  Claim verification: none: Authored correctness regressions, no measurement.
   Goal: Repair Perl bootstrap rule-block regex-brace truncation.
   Acceptance: Lock I { return(matches("}", /}/)) } against quoted-pattern and /x/ controls through the
     bootstrap owner and public Get. Reconcile CURLY_BRACE lexical alternatives and all explicit, bare,
     action, blind and nested callers; keep attached-tail .9 distinct until shared behavior is proven.
     Preserve complete payload/source and opening line, slash escapes/classes/quantifiers, and malformed
     diagnostics. Verify emitted source independently and add recurrence/book coverage.
-  Verification: `pending` repair — direct run_bootstrap_parse returns ICODE ending at return(matches("}", /
-    with source ending inside /}; both controls retain full payloads. Public Get produces a coderef but
-    execution returns null with rule_handler_compile for Top/_default. CURLY_BRACE has brace and quoted-string
-    alternatives only; NON_ACTION_CODE_BLOCK stops at its first closing-brace match. Control matches values are
-    Perl 1 and Rust true, not a newly investigated boolean representation issue.
-  Commit: `pending`
+  Verification: Public capture/Get RED; initial test abort after two failing cases is disclosed, not full baseline proof. Final regex32/validation14 PASS, including fresh emitted child/reuse; standalone7/compact34 PASS. CLI/book/syntax and normal integrity govern landing; full51.1/54.3 deferred.
+  Blocking compatibility: Validation::_consume_slash_construct treats spaced sigiled scalar division as a regex, even with a quoted pattern. Own only the operand exclusion needed by these division controls.
+  Outcome: Shared lexical brace tokens and bare-edge balanced capture preserve original payload/metadata; regex/division, quotes/comments and malformed rejection recur. Canonical detail: docs/knowledge/rust-body-parser-lexical-boundary-defects.md. Attached-tail9 remains separate.
+  Commit: `SESSION-STARTUP-READING.54.1: preserve Perl rule-block regex braces`.
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Public ICODE truncation/Get handler failure; authored RED.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Core CURLY_BRACE and separate bare-edge block regex are literal-blind.
+  - [x] **FIX** — Operand-aware slash tokens, existing slash-call/literal reader, quoted/comment tokens; original source slices.
+  - [x] **ADDRESSED (verified)** — Regex32 normal/emitted/fresh, actual callers, source/line and malformed controls.
+  - [x] **NO REGRESSION** — Standalone7/compact34 PASS; full51.1/54.3 deferred.
+  - [x] **LOCKSTEP** — Tested book source, Knowledge/live/resume sync; source-only records, no generated payload.
+
 - ID: `SESSION-STARTUP-READING.54.2`
   Status: `pending`
   Goal: Repair Rust rule-block collection and validation for regex-literal braces.

@@ -1,7 +1,8 @@
 ---
 id: rust-body-parser-lexical-boundary-defects
-title: Rust compact-argument repairs and separate header/regex capture boundaries
+title: Compact/header repairs and Perl rule-block regex-brace capture
 answers:
+  - how does Perl preserve regex braces in outer rule blocks
   - why does Rust reject I.return with a space before parentheses
   - how are Rust unfinished fluent call parse errors propagated
   - how do Rust compact calls preserve quoted regex parentheses and division calls
@@ -13,10 +14,11 @@ answers:
   - why does Rust reject a regex closing brace inside a lifecycle block
   - which tasks own compact fluent header suffix and outer regex brace repairs
 date: 2026-11-20
-status: Rust compact spacing52.1/literal52.2 and Perl compact regex52.5 plus header suffix53 repaired with focused checks; outer regex54 remains
+status: Rust compact spacing52.1/literal52.2 and Perl compact regex52.5 plus header suffix53 repaired with focused checks; Perl outer regex54.1 repaired; Rust54.2/parity54.3 remain
 tags: [rust, perl, parser, lifecycle, fluent, regex, diagnostics, SESSION-STARTUP-READING]
 evidence: "Historical .3.3.9 establishes the September baseline. Current52.1/52.2 authored core/runtime literal, spacing and source-fidelity tests plus the public emitted example pass with actual CLI RED controls. Perl52.5 public capture/normal/emitted recurrence repairs literal boundaries including attached conditions. Full admission remains51.1-owned."
 reverify:
+  - "bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/regex_brace_rule_blocks.t t/standalone_lifecycle_block_perl_contract.t t/compact_fluent_literals.t"
   - "CARGO_BUILD_JOBS=1 bash tools/run_cargo_local.sh test --manifest-path rust/Cargo.toml --locked --offline -j 1 -p linkedspec-core -p linkedspec-runtime --test header_lifecycle_remainder -- --test-threads=1"
   - "bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/compact_fluent_literals.t t/actionir_ast_parser.t"
   - "bash tools/run_cargo_local.sh test --manifest-path rust/Cargo.toml --locked --offline -j 1 -p linkedspec-core -p linkedspec-runtime --test fluent_argument_literals --test fluent_argument_whitespace --test action_source_fidelity -- --test-threads=1"
@@ -212,6 +214,49 @@ for name,prefix in cases:
  print(json.dumps(row),flush=True)
 RUST_BODY_BOUNDARIES
 ```
+
+## Current Perl outer regex-brace repair
+
+SESSION-STARTUP-READING.54.1 repairs the shared bootstrap brace-token path. The
+public bootstrap/Get control first reproduces a truncated ICODE payload and a
+`rule_handler_compile` failure for `matches("}", /}/)`; quoted-pattern and /x/
+controls return1. Authored native/emitted assertions are RED before repair. The
+initial probe's q-brace delimiter and the first test's uncaught emitter exception
+are harness failures, not complete baseline proof; the first two cases still
+show exact capture and runtime failure, with the baseline file abort disclosed.
+
+Core's CURLY_BRACE scanner now recognizes slash candidates and comments while
+keeping existing open/close indices. `_next_rule_brace_token` uses operand context,
+the established MethodExpr slash-call decision and literal-end reader to skip a
+complete regex. Division calls stay structural, not swallowed into a later pattern. Quote-like
+word boundaries exclude variable sigils and namespace suffixes: single divisions
+through `$m` and `$qr` before a later regex are actual RED before that guard.
+Paired divisions can mask the wrong slash pairing, so each variable is tested alone. A separate
+existing Validation whitespace branch also misclassifies sigiled variable division,
+even with quoted-pattern controls; a narrow completed-variable exclusion fixes that
+blocking compatibility case. Numeric calls before closing braces or new statements
+need a real operand terminator: a later rule regex or quoted slash cannot end their
+candidate pattern. Existing final-call/full-source regex-first controls distinguish
+both choices without weakening the shared MethodExpr closing-brace safeguard.
+Quoted token alternatives retain escapes and multiline text. Payloads and metadata
+always slice original source. Action, lifecycle, standalone, blind and recursive
+curly handlers share this token path. The separate bare-edge block regex previously
+captured a whole literal-blind block; it now recognizes its head and reads the same
+balanced tokens, preserving targets, opening lines and its closing-line remainder
+restriction. No public/serialized format or dependency changes.
+
+`t/regex_brace_rule_blocks.t` exercises normal Get and independently loaded emitted
+reuse across the actual block callers, nested bodies, pattern bindings, quantifiers,
+classes/escaped slashes, false predicates and division. It locks all explicit marker
+source/line metadata, Unicode/CRLF, quotes/comments and malformed structured rejection.
+The shared authored example also runs in a fresh Perl process using emitted source
+passed over stdin, without a generated file. `t/generated_source_contract.t` includes
+this recurrence in its existing canonical selection. Direct standalone and compact
+fluent compatibility remain selected; full51.1/parity54.3 stay deferred.
+
+This repair does not admit Rust54.2 or the distinct optional attached-tail scanner9;
+those owners retain their own acceptance. The following outer-collection observations
+are the dated pre-repair baseline, not current Perl acceptance criteria.
 
 ## Outer regex-brace collection
 

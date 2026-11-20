@@ -23,6 +23,49 @@ sub _linkedre_or {
  })
 }
 
+# Keep the original open/close token indices. Skip a complete pattern only
+# when a slash starts a literal operand; preserve numeric division calls.
+sub _rule_regex_literal_end_at {
+ my ($source, $start) = @_;
+ my $prefix = substr($source, 0, $start);
+ return undef unless $prefix =~ /(?:\A\s*|[\(\[\{,:=~!;?]\s*|\n[ \t]*|(?<![\w\$\@%&:])(?:return|qr|m)\s*)\z/s;
+ return undef if _looks_like_slash_symbol_call_at($source, $start);
+ return LinkedSpec::OwnerDispatch::call_preserving_err(sub {
+  LinkedSpec::OwnerDispatch::require_pkg(__PACKAGE__, 'LinkedSpec::ActionIR::MethodExpr');
+  my $end = LinkedSpec::ActionIR::MethodExpr::_slash_literal_end($source, $start);
+  return undef unless defined $end;
+  my $call_end = LinkedSpec::ActionIR::MethodExpr::_slash_symbol_call_end_at($source, $start);
+  # A later rule regex or quoted slash cannot terminate this operand. Keep
+  # regex-first interpretation when a complete pattern really ends here.
+  if (defined($call_end) && substr($source, $call_end, 1) ne '/') {
+   return undef unless substr($source, $end) =~ /\A[ \t]*(?:[,;\)\]\}.#:=+*%<>!&|?\-]|\r?(?:\n|\z))/o;
+  }
+  return $end
+ })
+}
+
+sub _next_rule_brace_token {
+ my ($string, $dispatch_state) = @_;
+ my $info = _linkedre_or($string, $dispatch_state->{brace_scanner_re});
+ return undef unless $info;
+ if ($info->{index} == 4) {
+  my $end = _rule_regex_literal_end_at($$string, pos($$string) - 1);
+  pos($$string) = $end if defined $end;
+ }
+ return $info
+}
+
+sub _read_rule_block_end {
+ my ($string, $dispatch_state) = @_;
+ my $depth = 1;
+ while (my $info = _next_rule_brace_token($string, $dispatch_state)) {
+  ++$depth if $info->{index} == 0;
+  --$depth if $info->{index} == 1;
+  return pos($$string) unless $depth;
+ }
+ return undef
+}
+
 sub _linkedre_ored_re {
  my (@args) = @_;
  return LinkedSpec::OwnerDispatch::call_preserving_err(sub {
@@ -699,7 +742,7 @@ sub _build_action_code_block_rule {
    return undef unless ref($targets) eq 'ARRAY' && @$targets;
 
    while (1) {
-    my $minfo = _linkedre_or($string, $dispatch_state->{brace_scanner_re});
+    my $minfo = _next_rule_brace_token($string, $dispatch_state);
     return undef unless $minfo;
 
     if ($$minfo{index} == 1) {
@@ -817,7 +860,7 @@ sub _build_non_action_code_block_rule {
    my $match_start = $match_end - length($$info{match}) + index($$info{match}, $type);
 
    while (1) {
-    my $minfo = _linkedre_or($string, $dispatch_state->{brace_scanner_re});
+    my $minfo = _next_rule_brace_token($string, $dispatch_state);
     return undef unless $minfo;
 
     if ($$minfo{index} == 1) {
@@ -856,7 +899,7 @@ sub _build_standalone_i_code_block_rule {
    my $ipos = $match_end;
 
    while (1) {
-    my $minfo = _linkedre_or($string, $dispatch_state->{brace_scanner_re});
+    my $minfo = _next_rule_brace_token($string, $dispatch_state);
     return undef unless $minfo;
 
     if ($$minfo{index} == 1) {
@@ -902,7 +945,7 @@ sub _build_blind_call_code_block_rule {
    my ($call) = $$info{match} =~ /(\w+)/o;
 
    while (1) {
-    my $minfo = _linkedre_or($string, $dispatch_state->{brace_scanner_re});
+    my $minfo = _next_rule_brace_token($string, $dispatch_state);
     return undef unless $minfo;
 
     if ($$minfo{index} == 1) {
@@ -1068,12 +1111,23 @@ sub _build_bare_edge_block_rule {
  return {
   id => 'BARE_EDGE_BLOCK',
   tags => { start_token => 1 },
-  re => [qr/(?m:^[ \t]*(?<TARGETS>\w+[ \t]*(?:\[[ \t]*[^\]\s]+[ \t]*\][ \t]*)?(?:[ \t]*\|[ \t]*\w+[ \t]*(?:\[[ \t]*[^\]\s]+[ \t]*\][ \t]*)?)*)[ \t]*(?<BLOCK>(?<BRACE>\{(?:[^{}\"']++|\"(?:\\.|[^\"])*\"|'(?:\\.|[^'])*'|(?&BRACE))*\}))[ \t]*(?=\r?$))/o],
+  re => [qr/(?m:^[ \t]*(?<TARGETS>\w+[ \t]*(?:\[[ \t]*[^\]\s]+[ \t]*\][ \t]*)?(?:[ \t]*\|[ \t]*\w+[ \t]*(?:\[[ \t]*[^\]\s]+[ \t]*\][ \t]*)?)*)[ \t]*\{)/o],
   handler => sub {
    my ($info, undef, $string, $dispatch_state) = @_;
+   my $start = pos($$string) - length($info->{match});
+   my $open_end = pos($$string);
+   my $line = _line_number_for_match($string, $info);
+   my $end = _read_rule_block_end($string, $dispatch_state);
+   return undef unless defined $end;
+   my $tail = substr($$string, $end);
+   die "Unsupported bare rule block remainder at line $line\n"
+    unless $tail =~ /\A([ \t]*)(?=\r?(?:\n|\z))/o;
+   my $spaces = length($1);
+   $info->{match_hash}{BLOCK} = substr($$string, $open_end - 1, $end - $open_end + 1);
+   $info->{match} = substr($$string, $start, $end + $spaces - $start);
+   pos($$string) = $end + $spaces;
    my $targets = _bare_edge_targets_from_text($$info{match_hash}{TARGETS});
    return undef unless ref($targets) eq 'ARRAY' && @$targets;
-   my $line = _line_number_for_match($string, $info);
    $_->{line} = $line for @$targets;
    my $block = $$info{match_hash}{BLOCK};
    $block =~ s/^\{//o;
@@ -1154,14 +1208,16 @@ sub _build_curly_brace_rule {
  return {
   id => 'CURLY_BRACE',
   tags => { start_token => 1, brace_scanner => 1 },
-  re=> [qr/(?<!\\)\{/o, qr/(?<!\\)\}/o, qr/(?<!\\)\".*?(?<!\\)\"/o, qr/(?<!\\)'.*?(?<!\\)'/o],
+  re=> [qr/(?<!\\)\{/o, qr/(?<!\\)\}/o,
+   qr/(?<!\\)"(?:\\.|[^"\\])*"/o, qr/(?<!\\)'(?:\\.|[^'\\])*'/o,
+   qr/\//o, qr/\#[^\r\n]*/o],
   handler=> sub {
    my ($info, $rule_descriptors, $string, $dispatch_state) = @_;
 
    my $ipos = pos($$string);
 
    while (1) {
-    my $minfo = _linkedre_or($string, $dispatch_state->{brace_scanner_re});
+    my $minfo = _next_rule_brace_token($string, $dispatch_state);
     return undef unless $minfo;
 
     if ($$minfo{index} == 1) {

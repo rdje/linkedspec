@@ -1537,4 +1537,10 @@ subtest 'compact fluent literal boundaries survive normal and emitted execution'
  die($@ || $! || "cannot load $path") unless defined($loaded) && $loaded;
 };
 
+subtest 'regex braces survive outer rule-block capture and emitted execution' => sub {
+ my $path = File::Spec->catfile($repo_root, 't', 'regex_brace_rule_blocks.t');
+ my $loaded = do $path;
+ die($@ || $! || "cannot load $path") unless defined($loaded) && $loaded;
+};
+
 done_testing;
