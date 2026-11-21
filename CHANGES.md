@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-21 — honor Dart structural regex case options
+
+DART-STARTUP-READING.2.25.4 fixes valid ignore-case misses in fixed/variadic function and shared lifecycle prefixes. Requested case sensitivity now reaches per-instance prefix regexes; patterns, bounded scanners and other option handling remain unchanged. Initial14 regressions give5 default controls PASS/9 RED; repaired14 plus matching/Unicode/same-line dependents PASS28. Source/restored/generated substitutions and two fresh emitted modules reused twice pass. New test strict analysis, repeat format0, public producer, exact book example and rendering PASS. Matching analysis retains only the two SDK warnings owned25.2; full25.3/24.2 and3.2/51.1 remain. Exact .1.10 narrative is preserved in its existing card under unchanged caps. Next implement ADR0142 in25.2; entry decision remains separate.
+
 ## 2026-11-21 — qualify Dart regex adapter compatibility
 
 DART-STARTUP-READING.2.25.1.0 retains public SDK-typed caller and type-view producers, complete internal matching/helper/provenance/carrier inventory, and a Pattern-only static counterexample. Type views preserve ordinary SDK identity and construction in the isolated prototype; explicit SDK annotations still need migration. Original25.1 requires an engineering contract, not a new user-approval gate;ADR0142 records it in this slice before implementation. P1 case-option defect25.4 is owned and scheduled. New tools/format, matching11 and book PASS; full analysis remains RED2. Production/current tests are unchanged. Exact .1.8/.1.9 narrative is preserved under unchanged caps; full25.3/24.2 and3.2/51.1 remain open.

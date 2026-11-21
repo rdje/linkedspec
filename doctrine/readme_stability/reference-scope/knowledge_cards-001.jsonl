@@ -112,7 +112,7 @@
 {"bytes":3495,"lines":41,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-lossless-child-carrier-readiness.md","sha256":"248d5efcf59d0d3da512065252e44b255779d125c72863eccc7bc8895d17ba36","type":"member"}
 {"bytes":3232,"lines":48,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-lua-fixed-lookbehind-support.md","sha256":"5fbc7bc73e17e26fc3fff020140b5ff5cafd6890f8e570e4cf2cc45422ffadef","type":"member"}
 {"bytes":2468,"lines":34,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-marker-switch-chain-selection.md","sha256":"3dafbb5c8f8cde4feebf5c3f635249dd5319e40f2ce4bc3a23457bf0a46d9d2e","type":"member"}
-{"bytes":12971,"lines":163,"owner":"DART-STARTUP-READING.2.25.1.0","path":"docs/knowledge/dart-mcp-decoded-server.md","sha256":"75b09cb41723740a25a52c3b1482fe47a65a240b2c25fd4c4024c7f21261a7e5","type":"member"}
+{"bytes":14880,"lines":174,"owner":"DART-STARTUP-READING.2.25.4","path":"docs/knowledge/dart-mcp-decoded-server.md","sha256":"5d769edaaf167071bfba6761d3ab3f0e51e3f6f0e0dec69f4ccbffb0fcd6eed4","type":"member"}
 {"bytes":6027,"lines":81,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-mcp-strict-stdio.md","sha256":"cefcf4a101743aff84395984ea70aa27e9d14bc0208087c3ea8217a92bd1b7f3","type":"member"}
 {"bytes":7626,"lines":98,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-mcp-unicode-key-order-gap.md","sha256":"8a0a314785594ab64f4c5b804342fd24f5f444fe7442a1eba8c582a2e1dffad7","type":"member"}
 {"bytes":3019,"lines":42,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-mdbook-usage-status.md","sha256":"30ebdc450fd464a6e64f9277957071ed7f725bd4e4ecdfcef83a1f619bf995b6","type":"member"}

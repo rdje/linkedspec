@@ -10,13 +10,14 @@ answers:
   - who owns the Dart structural function case option defect
   - does SDK regex migration change LinkedSpec DSL values or generated formats
 date: 2026-11-21
-status: ADR0142 migration plan accepted under25.1.0; production repairs25.4/25.2 and admission remain
+status: case-mode25.4 repaired with focused proof; ADR0142 migration25.2 and full admission remain
 tags: [dart, sdk, regex, public-api, matching, compatibility]
-evidence: "DART-STARTUP-READING.2.25.1.0 at2e185c7bceb2411a14bb7769a5944382f4e60bb2: public adapter and isolated type-view producers, exact source callers, Pattern-only static counterexample, strict SDK analysis and existing matching consumers. Production runtime remains activation-identical."
+evidence: "Historical25.1.0 intake at2e185c7bceb2411a14bb7769a5944382f4e60bb2 characterizes SDK callers/type views without runtime changes. Current25.4 from429a34d289df9839a78151b8bc02f354beb9226e repairs actual case flow; authored structural_regex_case_options_test.dart and three direct consumers pass28, with source/restored/generated/fresh-emitted helper proof. SDK migration/full admission remain."
 reverify:
   - "bash tools/run_dart_project_data.sh --packages=dart/.dart_tool/package_config.json dart/tool/probe_regex_adapter_contract.dart"
   - "bash tools/run_dart_project_data.sh --packages=dart/.dart_tool/package_config.json dart/tool/probe_regex_adapter_type_views.dart"
   - "cd dart && bash ../tools/run_dart_project_data.sh test --concurrency=1 test/runtime_matching_test.dart test/self_hosted_unicode_rule_label_test.dart"
+  - "cd dart && bash ../tools/run_dart_project_data.sh test --concurrency=1 test/structural_regex_case_options_test.dart test/runtime_matching_test.dart test/self_hosted_unicode_rule_label_test.dart test/same_line_regex_slot_grammar_test.dart"
 ---
 
 ## Current API and actual callers
@@ -125,9 +126,9 @@ choice. ADR0142 records it in this same slice before implementation. The draft
 Production signatures remain unchanged until25.2. The earlier inferred director-choice requirement
 is corrected rather than silently treated as binding authority.
 
-## Confirmed case-option defect — P1 repair25.4
+## Case-option defect — focused repair25.4
 
-The fixed-function producer case uses the same admitted structural family as
+At the25.1 intake, the fixed-function producer uses the same admitted structural family as
 `runtime_matching_test.dart`. With `caseSensitive: false`, metadata reports
 false and lowercase `fn value() { return(7) }` matches with named body
 `{ return(7) }`, but uppercase `FN value() { return(7) }` misses. The true-mode
@@ -137,9 +138,39 @@ miss and independent SDK literal-prefix case control distinguish the flag effect
 `_specVariadicFunctionPrefix` (activation lines1913/1916). Those RegExp constants
 use default case sensitivity; the requested option is stored on the structural
 object but does not reach them. Valid ignore-case callers therefore get false
-misses. `DART-STARTUP-READING.2.25.4` owns a focused fix after this completed plan, before migration closeout. Preserve default mode, actual captures/spans and
-bounded support. Other25.1/25.2 option obligations remain; this probe does not
+misses. This describes the pre-repair source at the intake activation, not the
+current result. Other25.1/25.2 option obligations remain; this probe does not
 classify every structural flag combination.
+
+`DART-STARTUP-READING.2.25.4` starts from clean429a34d289df9839a78151b8bc02f354beb9226e.
+The authored regression adds fixed/variadic functions and the shared lifecycle
+line, block and fluent prefixes. Before repair, five default-case controls pass
+and nine tests fail, including actual source and fresh emitted substitution
+helpers. Lifecycle prefixes have the same missing option flow in
+`_compileSpecStructuralPrefix`; this is a valid-input defect, not new syntax.
+
+The prefix compiler now receives the requested case sensitivity for every
+prefix it compiles. Function prefixes use unchanged pattern strings compiled
+per matcher; `_matchSpecFunction` uses that instance prefix. Other option
+handling, intrinsic line anchors, bounded scanners and pattern recognition
+remain unchanged. Default mode still distinguishes `fn` from `FN` and lifecycle
+`LS` from `ls`; ignore-case matches preserve the subject's actual spelling.
+
+Focused proof passes28 tests across the four files in the recipe above. It
+checks raw named reads/pattern identity, repeated matches, duplicate required
+alternatives, empty fixed/rest parameter slots, UTF-16/scalar positions after an
+emoji, unbalanced rejection and complete-line suffix exclusion. Normal
+`regex_subst(..., "i")` calls use the exact admitted function patterns through
+source, JSON-reconstructed and generated-plan execution. Two fresh emitted
+modules run independently in a Dart child and each executes twice; default-mode
+subjects remain unchanged and ignore-case subjects become `replaced`.
+The retained public producer now reports uppercase matches in false mode and
+misses in true mode. Its other characterization is not portable admission.
+
+Repeat language3.9 formatting changes0; the new consumer analyzes cleanly.
+Focused strict analysis of matching.dart still reports only the two owned SDK
+implementation warnings at753/1223 on installed3.13.3. This slice does not rerun
+the whole package analyzer or grant complete Dart/canonical admission.
 
 The producer also records unknown-name and out-of-range-start differences
 between SDK and structural raw objects. These calls violate SDK preconditions;
@@ -149,15 +180,16 @@ confirmed valid-input defect. See the
 
 ## Verification limits and next work
 
-Strict full-Dart analysis still reports exactly the two existing
+At the25.1 intake, strict full-Dart analysis reports exactly the two existing
 `deprecated_implement` warnings at matching.dart732/1203. No production code is
-modified here. Existing matching/Unicode consumers pass11 tests; new producers
-are checked separately. Full native/reconstructed/generated/emitted, all option,
+modified by that intake. Existing matching/Unicode consumers pass11 tests there;
+25.4's current focused proof is described above. Full native/reconstructed/generated/emitted, all option,
 staged capture and component/canonical proof stays25.2/25.3 and24.2, with the
 complete3.2/51.1 scope intact. The separate entry decision is still pending.
 
 Generated logs and the static negative snippet are ignored local data. Retain
 the authored producers, this recipe and actual project sources; do not commit
 payload snapshots. Exact historical reading narratives.1.8/.1.9 are routed to
-their existing canonical cards under unchanged task caps, with all other fields
-and original historical proof preserved.
+their existing canonical cards under unchanged task caps;25.4 also routes exact
+.1.10 narrative to the existing MCP card. All other fields and original
+historical proof remain preserved.

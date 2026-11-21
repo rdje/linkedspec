@@ -652,6 +652,7 @@ enum _StructuralRegexKind {
 RegExp? _compileSpecStructuralPrefix(
   String pattern,
   _StructuralRegexKind kind, {
+  required bool caseSensitive,
   required bool unicode,
 }) {
   switch (kind) {
@@ -660,23 +661,30 @@ RegExp? _compileSpecStructuralPrefix(
       return RegExp(
         '->[ \\t]*((?:$label[ \\t]*(?:\\[[ \\t]*\\d+[ \\t]*\\][ \\t]*)?)'
         '(?:[ \\t]*\\|[ \\t]*$label[ \\t]*(?:\\[[ \\t]*\\d+[ \\t]*\\][ \\t]*)?)*)[ \\t]*',
+        caseSensitive: caseSensitive,
         unicode: unicode,
       );
     case _StructuralRegexKind.specActionFluent:
       final label = _specRuleLabelAtom(pattern, r'->[ \t]*(');
       return RegExp(
         '->[ \\t]*($label)[ \\t]*(?:\\[[ \\t]*\\d+[ \\t]*\\][ \\t]*)?',
+        caseSensitive: caseSensitive,
         unicode: unicode,
       );
     case _StructuralRegexKind.specBlindBlock:
     case _StructuralRegexKind.specBlindFluent:
       final label = _specRuleLabelAtom(pattern, r'=>[ \t]*(');
-      return RegExp('=>[ \\t]*($label)[ \\t]*', unicode: unicode);
+      return RegExp(
+        '=>[ \\t]*($label)[ \\t]*',
+        caseSensitive: caseSensitive,
+        unicode: unicode,
+      );
     case _StructuralRegexKind.specBareBlock:
       final label = _specRuleLabelAtom(pattern, r'(?m:^[ \t]*(');
       return RegExp(
         '^[ \\t]*($label(?:[ \\t]*\\[[ \\t]*\\d+[ \\t]*\\])?'
         '(?:[ \\t]*\\|[ \\t]*$label(?:[ \\t]*\\[[ \\t]*\\d+[ \\t]*\\])?)*)[ \\t]*',
+        caseSensitive: caseSensitive,
         multiLine: true,
         unicode: unicode,
       );
@@ -684,29 +692,42 @@ RegExp? _compileSpecStructuralPrefix(
       final label = _specRuleLabelAtom(pattern, r'(?m:^[ \t]*(');
       return RegExp(
         '^[ \\t]*($label)[ \\t]*(?:\\[[ \\t]*(\\d+)[ \\t]*\\][ \\t]*)?',
+        caseSensitive: caseSensitive,
         multiLine: true,
         unicode: unicode,
       );
     case _StructuralRegexKind.specLifecycleLineBlock:
-      return RegExp(r'^[ \t]*(I|LS|LE|LX|E|EX|IT)[ \t]*', multiLine: true);
+      return RegExp(
+        r'^[ \t]*(I|LS|LE|LX|E|EX|IT)[ \t]*',
+        caseSensitive: caseSensitive,
+        multiLine: true,
+      );
     case _StructuralRegexKind.specStandaloneLifecycleBlock:
     case _StructuralRegexKind.specStandaloneLifecycleMember:
-      return RegExp(r'^[ \t]*', multiLine: true);
+      return RegExp(r'^[ \t]*', caseSensitive: caseSensitive, multiLine: true);
     case _StructuralRegexKind.specLifecycleBlock:
       return RegExp(
         pattern.startsWith('(I|')
             ? r'(I|LS|LE|LX|E|EX|IT)[ \t]*'
             : r'(\w+)[ \t]*',
+        caseSensitive: caseSensitive,
       );
     case _StructuralRegexKind.specLifecycleFluent:
       return RegExp(
         pattern.startsWith('(I|') ? r'(I|LS|LE|LX|E|EX|IT)' : r'(\w+)',
+        caseSensitive: caseSensitive,
+      );
+    case _StructuralRegexKind.specFunctionDefinition:
+      return RegExp(
+        pattern.contains('(?<blkVFN>')
+            ? _specVariadicFunctionPrefixPattern
+            : _specFunctionPrefixPattern,
+        caseSensitive: caseSensitive,
       );
     case _StructuralRegexKind.squareBrackets:
     case _StructuralRegexKind.ebnfReturnScalar:
     case _StructuralRegexKind.ebnfReturnArray:
     case _StructuralRegexKind.ebnfReturnObject:
-    case _StructuralRegexKind.specFunctionDefinition:
       return null;
   }
 }
@@ -744,6 +765,7 @@ final class _StructuralRegExp implements RegExp {
     _specPrefix = _compileSpecStructuralPrefix(
       pattern,
       kind,
+      caseSensitive: isCaseSensitive,
       unicode: isUnicode,
     );
   }
@@ -1147,9 +1169,7 @@ final class _StructuralRegExp implements RegExp {
 
   _StructuralRegExpMatch? _matchSpecFunction(String input, int start) {
     final variadic = pattern.contains('(?<blkVFN>');
-    final prefix =
-        (variadic ? _specVariadicFunctionPrefix : _specFunctionPrefix)
-            .matchAsPrefix(input, start);
+    final prefix = _specPrefix!.matchAsPrefix(input, start);
     if (prefix == null) {
       return null;
     }
@@ -1910,12 +1930,10 @@ int _clampCodeUnitOffset(String input, int offset) {
   return offset.clamp(0, input.length);
 }
 
-final _specFunctionPrefix = RegExp(
-  r'fn[ \t]+([A-Za-z_]\w*)\s*\(([A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)?\)\s*',
-);
-final _specVariadicFunctionPrefix = RegExp(
-  r'fn[ \t]+([A-Za-z_]\w*)\s*\((?:([A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s*,\s*)?\.\.\.([A-Za-z_]\w*)\)\s*',
-);
+const _specFunctionPrefixPattern =
+    r'fn[ \t]+([A-Za-z_]\w*)\s*\(([A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)?\)\s*';
+const _specVariadicFunctionPrefixPattern =
+    r'fn[ \t]+([A-Za-z_]\w*)\s*\((?:([A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s*,\s*)?\.\.\.([A-Za-z_]\w*)\)\s*';
 
 const _lineFeed = 0x0a;
 const _carriageReturn = 0x0d;

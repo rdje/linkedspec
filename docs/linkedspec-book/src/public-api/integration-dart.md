@@ -482,11 +482,31 @@ all carriers and full verification are still required. ADR `0142` accepts the mi
 production implementation remains pending. The separate draft decision step is
 folded into the completed intake.
 
-The same intake found a separate valid-input defect. The current structural
-function matcher advertises `caseSensitive: false` but misses
-`FN value() { return(7) }`; lowercase `fn` matches. Static case-sensitive prefix
-regexes ignore the requested option. P1 `DART-STARTUP-READING.2.25.4` owns the
-focused repair before migration closeout. It retains the bounded structural
-families and their capture/span semantics. No SDK downgrade or warning
-suppression is planned. Current source, recipes and limits are in
+The separate case-option repair now passes the requested case sensitivity to
+the bounded structural prefix matchers. Fixed and variadic functions accept
+uppercase `FN` in ignore-case mode; lifecycle line, block and fluent prefixes
+likewise accept lowercase lifecycle keywords. Default mode remains case
+sensitive, and captures retain the subject's actual spelling.
+
+```dart
+const functionPattern =
+    r'''fn[ \t]+([A-Za-z_]\w*)\s*\(([A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)?\)\s*(?<blkFN>\{(?:[^{}"']++|"(?:\\.|[^"])*+"|'(?:\\.|[^'])*+'|(?&blkFN))*+\})''';
+final folded = RuntimeRegexAlternation.compile([
+  functionPattern,
+], caseSensitive: false);
+final match = folded.consumeMatch('FN value() { return(7) }', 0)!;
+assert(match.captures[0] == 'value');
+assert(match.namedCapture('blkFN') == '{ return(7) }');
+assert(RuntimeRegexAlternation.compile([
+  functionPattern,
+]).consumeMatch('FN value() { return(7) }', 0) == null);
+```
+
+Normal substitution helpers using the exact admitted pattern and explicit `i`
+flags receive the same fix through source, reconstructed and generated-plan
+execution, and independently emitted modules. Focused checks preserve captures,
+empty parameter slots, Unicode offsets, alternative identity and line bounds.
+This repairs the option flow within the shipped bounded families; it adds no
+pattern syntax. SDK type migration, remaining option obligations and full
+component/canonical admission remain open. Recipes and limits are in
 `docs/knowledge/dart-regex-adapter-compatibility.md`.

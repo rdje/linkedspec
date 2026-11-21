@@ -2904,8 +2904,10 @@ and SDK-adapter25 remain open. SDK25.1.0 inventories the actual public RegExp/
 RegExpMatch boundary and internal callers. An isolated type-view prototype
 preserves ordinary SDK identity/construction and metadata, while explicit SDK
 annotations still require migration. ADR0142 accepts that migration plan;
-production implementation remains pending. P1 structural function case-mode repair25.4 is also owned:
-ignore-case metadata currently disagrees with actual uppercase FN matching.
+production type migration remains pending. Case-mode repair25.4 now applies the
+requested option to function and shared lifecycle prefixes. Focused28 tests
+pass, including normal/restored/generated helpers and fresh emitted modules
+reused twice; captures, offsets, defaults and line bounds remain covered.
 No production adapter migration or full Dart/canonical PASS is claimed. The counterexample, producer and exact
 limits are in `docs/knowledge/recognition-entry-source-consistency.md`.
 The capture chapter shows repaired inline predicates and remaining healthy forms. Recipes and
