@@ -189,7 +189,8 @@ sub _dependency_slot_map_source_expression {
  my $regexes = $owner_info->{re};
  my $use_local_structural_slots = ref($regexes) eq 'ARRAY'
   && @$regexes > @dependency_refs
-  && @dependency_refs > 0;
+  && (@dependency_refs > 0
+      || ($owner_info->{meta}{selected_handler_variant} // '') =~ /\AAND_(?:SINGLE_ACODE|ACODE)\z/);
  if ($use_local_structural_slots) {
   my $prior_index = -1;
   foreach my $dependency_ref (@dependency_refs) {
@@ -1732,7 +1733,9 @@ if ($recognition_transaction_policy_error || ref($recognition_transaction_diagno
   my $entry_rules = _generated_source_entry_rule_rows($compiled_spec_state);
   _call_runtime_ctx('emit_runtime_ctx_parser_source_line', $runtime_ctx, "\n },\n dependency_slot_map => {\n");
   my $slot_once = 0;
-  foreach my $label (@glabels) {
+  # Lifecycle-only AND handlers have local structural slots but no authored
+  # dependency regex entry. Include them without synthesizing action edges.
+  foreach my $label (sort keys %{$final_descriptor->{spec}}) {
    my $slot_rows = _dependency_slot_map_source_expression($compiled_spec_state, $label);
    next unless defined $slot_rows;
    my $prefix = $slot_once++ ? ",\n" : '';

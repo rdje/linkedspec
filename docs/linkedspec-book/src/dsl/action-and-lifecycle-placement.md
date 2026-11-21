@@ -700,10 +700,46 @@ In regex-driven single-choice handlers, use `LX { ... }` to deliberately shape t
 
 This is an advanced hook. A surprising `LX { ... }` can make a parser look successful when the intended behavior was failure. Document the intent when you use it.
 
-Current Perl limitation: `Child:AND /x/ I { return(7) }` with no action/blind body
-can select `<none>` and discard its per-regex block. DART2.4.4.6 owns the
-single/multi-regex lifecycle-only repair. An action-present per-regex handler is
-covered by the selected-path recognition checks; the sole-body case remains open.
+## Per-regex `I` blocks in Perl AND rules
+
+An `I` block immediately after a regex runs after that slot matches. It can be
+the rule's only payload; an action edge is not required. For example, input `x`
+returns `[7]`, while `y` returns null:
+
+```text
+Top:: I { return(call(Child)) }
+Child:AND
+ /x/ I { return(7) }
+```
+
+The per-regex `return` places its value in the rule's collection and execution
+continues. This differs from an explicit action-edge return, which can exit the
+rule. Each block sees its own slot's captures. Multiple blocks preserve their
+authored slot order:
+
+```text
+Top::AND
+ /(a)/ I { return(array(1,entry_group(0))) }
+ /(b)/ I { return(array(2,entry_group(0))) }
+```
+
+Input `ab` returns `[[1,"a"],[2,"b"]]`; input `ac` returns null because the second
+required slot fails. AND consumes in order, so a later miss does not automatically
+undo an earlier match. Regex slots without an I-block are still required and add
+no lifecycle item. An empty I-block still matches its regex and currently collects
+null. Reusing a parser or loading an emitted module preserves these distinctions.
+
+Per-regex payloads run before LS, the selected action and LE for their slot.
+They keep lifecycle ownership: descriptor action/blind counts and authored edges
+are not inflated to activate the handler. Recognition admission checks the actual
+slot payloads and rejects unsafe work before execution.
+
+This is focused Perl evidence. Wider backend and canonical verification remain
+separate. Existing Perl return-rewriting limitations can still alter quoted text
+containing `return`, and existing single/repeated handler result-scope defects
+remain tracked under SESSION-STARTUP-READING.14. The separate blind-call handoff
+repair is also open. Recipes and exact proof limits:
+`docs/knowledge/perl-and-per-regex-lifecycle-dispatch.md`.
 
 ## `IT { ... }`, `EX { ... }`, and `E { ... }`: iteration and finalization hooks
 

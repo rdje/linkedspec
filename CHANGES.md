@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-21 — restore AND per-regex lifecycle dispatch
+
+DART-STARTUP-READING.2.4.4.6 activates sole-body Perl AND lifecycle handlers and preserves each multi-regex block's structural slot. No action/dependency edge is invented. Generated modules receive local structural regex rows, and recognition admission rejects missing/malformed private slot authority. Final15 plus56 dependents PASS71 across six files, including normal reuse, CLI and three fresh emitted modules. Corrected baseline controls observe4 RED/5 with the action-present twin passing; syntax/book source agreement/render pass. Feature-completion3.2/51.1 is next; SESSION14 literal/result scope, blind handoff and recognition runtime peers remain separately owned.
+
 ## 2026-11-21 — lower conditional recognition and nested terminals
 
 DART-STARTUP-READING.2.4.4.5 repairs the ratified direct conditional recognize_once form and nested checkpoint/commit/rollback lowering. A shared dedicated emitter preserves match, staged payload and cursor channels through marker/attached/composed/switch forms. Nested scanners retain the actual selected split and native source frames; static Unicode callees use the pinned rule-name class without losing typed variable identity. Initial corrected20-group consumer has12 RED groups; final22 and147 direct-dependent groups PASS169 across seven files. Two fresh modules repeat match/miss, file CLI and both exact book examples pass; neutral58, syntax, book rendering and seven-module/ten-control825588e source proof pass. Next4.6; broad3.2/51.1 and runtime39 remain deferred.

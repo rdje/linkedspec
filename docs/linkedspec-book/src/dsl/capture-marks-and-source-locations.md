@@ -368,7 +368,9 @@ The focused owner consumer also covers switch common statements, pending operand
 effects, lazy stops and local returns. Two fresh emitted positive modules preserve
 the result. Selected handler paths, including all four explicit REP families, now have
 focused repairs4.2.2.1-.2. Focused Get/file-CLI/fresh emitted integration4.3
-also passes; literal/admission4.4 and conditional4.5 also pass focused checks;4.6 and broad3.2/51.1 remain open.
+also passes; literal/admission4.4, conditional4.5 and per-regex4.6 pass focused checks.
+Feature-completion verification3.2/51.1 remains open. The lifecycle chapter explains
+the repaired sole-body and multi-regex AND collection behavior.
 
 Perl now lowers inline callable values in predicate statements and control
 conditions through the existing value constructor. The four standalone

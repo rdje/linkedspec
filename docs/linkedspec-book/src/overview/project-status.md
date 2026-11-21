@@ -2870,7 +2870,13 @@ The initial corrected20-group consumer had12 failing groups. Seven focused files
 source controls pass. Full
 Phase0/canonical and other-backend source-form proof remain3.2/51.1.
 Existing runtime39 boolean payload-kind drift remains separate.
-P1 task4.6 owns an AND per-regex-only body that selects `<none>` and drops its code.
+Per-regex repair4.6 restores lifecycle-only AND handler selection and each block's
+structural slot placement. The15-group consumer and56 direct-dependent groups
+pass71 across six files, including three fresh modules reused on match/miss and
+normal file CLI. Sparse/duplicate slots, captures, empty/null results and actual
+recognition admission are covered. Missing/malformed private authority rejects.
+Implementation4.1-4.6 is focused-checked; feature-completion3.2/51.1 is next.
+Known literal/result-scope SESSION14 and blind handoff defects remain separate.
 The capture chapter shows repaired inline predicates and remaining healthy forms. Recipes and
 limits: `docs/knowledge/dart-recognition-effect-enforcement.md`; original diagnosis:
 `docs/knowledge/dart-recognition-effect-integration-gap.md`.
@@ -2880,6 +2886,7 @@ Selected phases and exact reference-replay limits:
 Carrier recipes/limits: `docs/knowledge/perl-recognition-effect-carriers.md`.
 Literal/admission recipes/limits: `docs/knowledge/perl-literal-predicate-admission.md`.
 Conditional recipes/limits: `docs/knowledge/perl-conditional-recognition-attempt.md`.
+Per-regex recipes/limits: `docs/knowledge/perl-and-per-regex-lifecycle-dispatch.md`.
 
 **Known Dart limitation — canonical Unicode key order:** the MCP serializer puts U+10000 before
 U+E000, whereas the neutral canonical-JSON implementation puts U+E000 first. ASCII and BMP-only

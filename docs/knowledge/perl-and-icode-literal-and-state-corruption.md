@@ -56,8 +56,11 @@ Controls and limits:
 
 - The same selected I-block with `value = "plain"` returns `plain`.
 - An ordinary explicit action edge returning the literal `return` preserves it.
-- An I-only rule without an outgoing selector does not activate this match path; its
-  zero result is not evidence for literal preservation or a new entry/self-match defect.
+- At the September6 baseline an I-only rule without an outgoing selector did not
+  activate this match path; its zero result was not literal-preservation evidence.
+  DART4.6 repairs that separate sole-body dispatch and multi-regex placement; see
+  [[perl-and-per-regex-lifecycle-dispatch]]. Literal-safe rewriting and existing
+  single/repeated result-scope repairs remain with .14.1/.14.2.
 - The AND_BCODE emitter contains the same textual return rewrite but declares its scalar
   result. Its optional regex/I-block handoff is separately owned by `.10`; this slice
   establishes the public failure through AND_SINGLE_ACODE, not every handler family.

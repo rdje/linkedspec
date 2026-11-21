@@ -6,14 +6,15 @@ Full PNT, product first under director rule24. Rust/Perl compact literal boundar
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.4.4.5 repairs the ratified direct conditional recognize_once form and nested checkpoint/commit/rollback lowering. A shared dedicated emitter preserves match, staged payload and cursor channels through marker/attached/composed/switch forms. Nested scanners retain the actual selected split and native source frames; static Unicode callees use the pinned rule-name class without losing typed variable identity. Initial corrected20-group consumer has12 RED groups; final22 and147 direct-dependent groups PASS169 across seven files. Two fresh modules repeat match/miss, file CLI and both exact book examples pass; neutral58, syntax, book rendering and seven-module/ten-control825588e source proof pass. Next4.6; broad3.2/51.1 and runtime39 remain deferred.
+DART-STARTUP-READING.2.4.4.6 restores sole-body AND lifecycle selection and per-regex slot placement without synthetic action/dependency edges. Recognition admission rejects missing/malformed private authority; generated modules include local structural rows. Final15 plus56 dependents PASS71 across six files, syntax, exact book2 source agreement/render, CLI and three fresh modules reused on match/miss. Six-module baseline controls observe4 RED/5 with a healthy action twin. Fixture/preload mistakes are excluded from repair credit. Implementation4.1-4.6 is focused-checked; feature-completion3.2/51.1 is next. SESSION14/blind/runtime peers remain owned.
 
 ## Next Action
 
-Activate DART-STARTUP-READING.2.4.4.6 from clean Git. Repair AND per-regex-only lifecycle dispatch through its public normal/CLI/fresh emitted paths; keep recognition peers, broad3.2/51.1 and maintenance separately owned. Closure design PARSER-AUTHORING-APIS.6 stays deferred.
+Activate DART-STARTUP-READING.2.4.3.2 from clean Git. Reconcile feature-completion verification with startup51.1, including ordinary/canonical consumer discovery, dependent/public/backend source forms and canonical scope. Maintenance, closure design and separately owned runtime/literal/blind repairs stay deferred.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.4.4.6 —AND lifecycle slots/authority;15/71, syntax/book2/render/CLI/fresh3 PASS; corrected baseline4/5 RED.
 - DART-STARTUP-READING.2.4.4.5 —Conditional/nested intrinsic lowering;169/neutral58/syntax/book2/render/source10 PASS; initial12/20 RED.
 - PARSER-AUTHORING-APIS.5 —Closure agenda captured; future design .6 deferred, product4.5 remains next.
 - DART-STARTUP-READING.2.4.4.4 —Literal predicates/early failed-handler rejection;84 focused, selected Phase0 four plus bootstrap, emitted4/CLI/syntax/book PASS; initial16/20 RED.
@@ -29,7 +30,6 @@ Activate DART-STARTUP-READING.2.4.4.6 from clean Git. Repair AND per-regex-only 
 - DART-STARTUP-READING.2.1.4 —Typed branch callable writers/frame discovery; focused79, exact records/scope/CLI/fresh emitted reuse PASS.
 - DART-STARTUP-READING.2.1.3 —Perl strict switch validation before effects; regression10/AST24/reference107/CLI/fresh emitted PASS; literal gap1.4 next.
 - DART-STARTUP-READING.2.1.2 —Complete attached-switch body/diagnostics/structural rejection; oracle26, focused52/CLI/emitted PASS.
-- DART-STARTUP-READING.2.1.1 —26 authored complete-switch cases; Perl107 PASS, Dart16 known target gaps; implementation2.1.2 next.
 
 ## History
 

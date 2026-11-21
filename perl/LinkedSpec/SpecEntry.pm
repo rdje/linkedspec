@@ -199,10 +199,13 @@ sub _build_handler_variants {
 	# runs after the regex match with return->assignment applied.
 	my $and_icode_arg = $args{and_icode};
 	my $regex_count = $args{regex_count} // 0;
+	my $sole_and_lifecycle = $isAND && !$isREP && !$has_acodes && !$has_bcodes
+	 && defined($and_icode_arg);
 	if ($isAND && $regex_count == 1 && ($has_acodes || defined($and_icode_arg))) {
 	 my $ir_v = LinkedSpec::HandlerVariantEmitter::_build_and_single_acode_variant(
 	  %ir_args, acodes_ref => $acodes_ref,
 	  defined($and_icode_arg) ? (and_icode => $and_icode_arg) : (),
+	  $sole_and_lifecycle ? (required_slot_mode => 'local_structural') : (),
 	 );
 	 $handlers{AND_SINGLE_ACODE} = $emit_handler->($ir_v, 'AND_SINGLE_ACODE') if defined $ir_v;
 	}
@@ -242,11 +245,12 @@ sub _build_handler_variants {
   : ();
  # A single sparse action still needs the complete local structural walk.
  # Non-local/dependency-only sequences retain their existing eligibility.
- if ($isAND && $has_acodes
+ if ($isAND && ($has_acodes || ($sole_and_lifecycle && $regex_count > 1))
   && ((@$acodes_ref > 1 && $dependency_count > 1) || $local_structural_sequence)) {
   my $ir_v = LinkedSpec::HandlerVariantEmitter::_build_and_acode_variant(
    %ir_args, %ordered_slot_args,
    acodes_ref => $acodes_ref, acode_count => scalar(@$acodes_ref),
+   and_icode_slots => $args{and_icode_slots},
   );
   $handlers{AND_ACODE} = $emit_handler->($ir_v, 'AND_ACODE') if defined $ir_v;
  }
@@ -468,8 +472,7 @@ sub compile_spec_entry {
 
  # For AND rules: per-regex I-blocks are routed to and_icode_entries by RuleIR
  # (not acode_entries, to avoid MIXED_ACTIONS with bcode edges).  The emit context
- # rewrites them into a single and_icode string.  The handler places it after regex
- # match with return->assignment + IMATCH bridge.
+ # preserves their structural slots alongside the legacy single-block handoff.
  my $and_icode = $emit_ctx->{and_icode};
 
  my $icode = $emit_ctx->{icode};
@@ -502,7 +505,8 @@ sub compile_spec_entry {
  my $handler = $handler_preamble;
 
  my $notvalid_lcodes = qr/^\s*$/o;
- if ($ab_count{ACODE} || $ab_count{BCODE} || $lxcode !~ $notvalid_lcodes || $lscode !~ $notvalid_lcodes || $lecode !~ $notvalid_lcodes) {
+ if ($ab_count{ACODE} || $ab_count{BCODE} || defined($and_icode)
+     || $lxcode !~ $notvalid_lcodes || $lscode !~ $notvalid_lcodes || $lecode !~ $notvalid_lcodes) {
   my $actual_lxcode = $lxcode && "$lxcode;" || "";
   my $actual_lscode = $lscode && "$lscode;" || "";
   my $actual_lecode = $lecode && "$lecode;" || "";
@@ -518,6 +522,7 @@ sub compile_spec_entry {
    dependency_refs => \@dependency_refs,
    regex_count    => $rule_meta->{regex_count},
    and_icode      => $and_icode,
+   and_icode_slots => $emit_ctx->{and_icode_slots},
    source_preamble => $actual_icode,
    actual_lxcode  => $actual_lxcode,
    actual_lscode  => $actual_lscode,

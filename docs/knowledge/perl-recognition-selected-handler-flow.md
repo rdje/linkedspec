@@ -148,9 +148,14 @@ One early control instead put I in the header and correctly hit the initial
 return-before-terminal rejection. These fixture failures are not product repairs.
 The corrected public LX example also passes exact match/miss value checks.
 
-## Separate per-regex-only dispatch defect — P1 task4.6
+## Per-regex-only dispatch — repaired by task4.6
 
-This normal source returns0 for input x and reports no handler error:
+The original diagnosis below is historical. Repair4.6 now selects and emits sole
+AND lifecycle payloads, retains multi-regex slot/source identities and validates
+their actual recognition paths. See [[perl-and-per-regex-lifecycle-dispatch]] for
+focused normal/CLI/fresh emitted proof and the remaining literal/state limits.
+
+Before4.6, this normal source returned0 for input x without a handler error:
 
 ```text
 Top:: I { return(call(Child)) }
@@ -158,13 +163,12 @@ Child:AND
  /x/ I { return(7) }
 ```
 
-Get's Child descriptor plans _default and selects <none>; its and_icode is never
-emitted. SpecEntry's outer build condition tests action/blind counts and
+Get's Child descriptor planned _default and selected <none>; its and_icode was never
+emitted. SpecEntry's outer build condition tested action/blind counts and
 LX/LS/LE, omitting and_icode, while the planner also omits this sole-body case.
-An action-present twin selects AND_SINGLE_ACODE and executes the per-regex
-payload. DART-STARTUP-READING.2.4.4.6 owns P1 single/multi-regex/lifecycle-only
-reconciliation after4.5. This slice models the real selected none body and does
-not invent a handler to hide that separate defect.
+An action-present twin selected AND_SINGLE_ACODE and executed the per-regex
+payload. The earlier selected-flow slice correctly modeled that real none body;
+it did not invent a handler to hide this separately owned defect.
 
 Related: [[perl-recognition-executable-operand-effects]], [[handler-ir-design]],
 [[specentry-and-bcode-unbound-inputs]].

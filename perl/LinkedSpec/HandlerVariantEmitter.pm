@@ -168,6 +168,8 @@ sub _build_and_single_acode_variant {
         acodes_ref => $acodes_ref,
     };
     $ir->{and_icode} = $and_icode if defined($and_icode);
+    $ir->{required_slot_mode} = $args{required_slot_mode}
+        if defined($args{required_slot_mode});
     return $ir;
 }
 
@@ -178,8 +180,10 @@ sub _build_and_acode_sequence_body {
     my (%args) = @_;
     my $acodes_ref  = $args{acodes_ref};
     my $acode_count = $args{acode_count};
-    return undef unless ref($acodes_ref) eq 'ARRAY' && @$acodes_ref;
-    return undef unless defined($acode_count) && $acode_count > 0;
+    return undef unless ref($acodes_ref) eq 'ARRAY';
+    return undef unless @$acodes_ref
+        || (ref($args{and_icode_slots}) eq 'ARRAY' && @{$args{and_icode_slots}});
+    return undef unless defined($acode_count) && $acode_count >= 0;
     my $ir = {
         kind        => 'and_acode_seq',
         label       => $args{label},
@@ -197,6 +201,8 @@ sub _build_and_acode_sequence_body {
         if defined($args{required_slot_count});
     $ir->{acode_dispatch_indices} = [@{$args{acode_dispatch_indices}}]
         if ref($args{acode_dispatch_indices}) eq 'ARRAY';
+    $ir->{and_icode_slots} = [map { { %$_ } } @{$args{and_icode_slots}}]
+        if ref($args{and_icode_slots}) eq 'ARRAY' && @{$args{and_icode_slots}};
     return $ir;
 }
 
@@ -933,7 +939,10 @@ sub _emit_and_single_acode_handler {
     my $label      = $ir->{label};
     my $handler_kind = $ir->{kind};
     my $trace_enabled = _trace_branches_enabled($ir);
-    my $match_expr = _linkedre_required_slot_expr(%$ir, label => $label, index_expr => '0');
+    my $local_structural = ($ir->{required_slot_mode} // '') eq 'local_structural';
+    my $match_expr = $local_structural
+        ? _linkedre_local_structural_slot_expr(%$ir, label => $label, index_expr => '0')
+        : _linkedre_required_slot_expr(%$ir, label => $label, index_expr => '0');
     my $lxcode     = _recognition_miss_statement($label) . ($ir->{lxcode} || 'return undef');
     my $lscode     = $ir->{lscode} || '';
     my $lecode     = $ir->{lecode} || '';
@@ -985,7 +994,9 @@ sub _emit_and_single_acode_handler {
         label => $label,
         handler_kind => $handler_kind,
         branch => 'required_index_0',
-        taken_expr => _slot_identity_condition(label => $label, index_expr => '0'),
+        taken_expr => $local_structural
+            ? _local_structural_slot_identity_condition(label => $label, index_expr => '0')
+            : _slot_identity_condition(label => $label, index_expr => '0'),
         meta => [
             [ match_index => '$$minfo{index}' ],
             [ pos => 'pos($$STRING)' ],
@@ -1052,6 +1063,37 @@ sub _emit_and_single_acode_handler {
 }
 
 #------------------------------------------------------------------------------
+# _build_and_icode_slot_dispatch — per-regex payloads before LS/action dispatch.
+#------------------------------------------------------------------------------
+sub _build_and_icode_slot_dispatch {
+    my ($ir) = @_;
+    my $label = $ir->{label};
+    my $code = '';
+    for my $slot (@{$ir->{and_icode_slots} || []}) {
+        next unless defined($slot->{code}) && length($slot->{code});
+        my $transformed = $slot->{code};
+        # Retain the single-regex return-to-assignment convention. The separate
+        # SESSION-STARTUP-READING.14 repair owns literal-safe return lowering.
+        $transformed =~ s/\breturn\s*/\$__ls_and_icode_result = /g;
+        $code .= '
+  if ($idx == ' . $slot->{regex_index} . ') {
+   my $__ls_and_icode_result;
+   $IMATCH      = $LMATCH;
+   @IMATCH_LIST = @LMATCH_LIST;
+   %IMATCH_HASH = %LMATCH_HASH;
+   $IINDEX      = $LINDEX;
+   $IPOS        = LinkedSpec::SourceLocation::Runtime::capture_boundary_write_position(
+    $info, $STRING, $LSPOS, "and_imatch_bridge"
+   );
+   ' . $transformed . ';
+   push @' . $label . '_collect, $__ls_and_icode_result;
+  }
+';
+    }
+    return $code;
+}
+
+#------------------------------------------------------------------------------
 # _emit_and_acode_seq_handler — sequential index matching loop, acode dispatch.
 #------------------------------------------------------------------------------
 sub _emit_and_acode_seq_handler {
@@ -1088,6 +1130,7 @@ sub _emit_and_acode_seq_handler {
         trace_enabled => $trace_enabled,
         dispatch_indices => $ir->{acode_dispatch_indices},
     );
+    my $and_icodes = _build_and_icode_slot_dispatch($ir);
     my $lmatch      = _build_lmatch_extraction(label => $label, handler_kind => $handler_kind);
     my $match_trace = _trace_branch_statement(
         enabled => $trace_enabled,
@@ -1141,6 +1184,7 @@ sub _emit_and_acode_seq_handler {
   }
 ' . $slot_trace . '
 ' . $lmatch . '
+' . $and_icodes . '
 
   ' . $lscode . '
 

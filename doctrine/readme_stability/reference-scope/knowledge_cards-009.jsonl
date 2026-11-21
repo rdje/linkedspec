@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":2311,"lines":35,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.76.1","path":"docs/knowledge/perl-length-sorted-values-oracle-reconciliation.md","sha256":"2dc749d3cb4878f898bd6050daabcdda8a0a5cf3a4f8e878f2d09b72777cb4cd","type":"member"}
 {"bytes":6932,"lines":81,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-lifecycle-final-value-e-drift.md","sha256":"3b9097211f985ea44670c74e845b489ea41b4fc154327cae474cf231f0b47a39","type":"member"}
 {"bytes":2594,"lines":41,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.1.0","path":"docs/knowledge/perl-literal-open-source-roles.md","sha256":"4966780332d941aba65b96495a0475feaf3ac6d30604e251adbd01b074e3aa22","type":"member"}
 {"bytes":6707,"lines":107,"owner":"DART-STARTUP-READING.2.4.4.4","path":"docs/knowledge/perl-literal-predicate-admission.md","sha256":"e114b7e3ff14cbbd3870ae03505dcf53b93a64d849024120cb23a49ac989b2d6","type":"member"}
@@ -94,7 +95,7 @@
 {"bytes":5880,"lines":88,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-recognition-invalidated-token-restoration.md","sha256":"9ce8631df3a1e1febeb6fbe804aad2fcbb838064b54442b5621350f05be1015c","type":"member"}
 {"bytes":8649,"lines":136,"owner":"DART-STARTUP-READING.2.4.4.3","path":"docs/knowledge/perl-recognition-repetition-owner-flow.md","sha256":"65e95c47a5b57bbd07a986c0c934669e5275a363d8a1ab152eb541a4b300876d","type":"member"}
 {"bytes":2910,"lines":43,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-recognition-runtime-ascii-rule-guard.md","sha256":"a8a882e66d222deedfbc1ea7a11c0ffaf28cc04e43f789b352c09cb53a549451","type":"member"}
-{"bytes":9676,"lines":170,"owner":"DART-STARTUP-READING.2.4.4.3","path":"docs/knowledge/perl-recognition-selected-handler-flow.md","sha256":"eec42a0ef3d4719f22999555d9485984661b39063272dc9b6d957bfca91dc0cd","type":"member"}
+{"bytes":9941,"lines":174,"owner":"DART-STARTUP-READING.2.4.4.6","path":"docs/knowledge/perl-recognition-selected-handler-flow.md","sha256":"5a6bbacf1f09966505beb6b21e45cec1ba0b15b2c244d00c13fd855ecbf8ea4a","type":"member"}
 {"bytes":1817,"lines":26,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-recognition-token-lexical-order-drift.md","sha256":"792b07faf5cdd4d3df1cbec6ad45ea915170bbd0fd733912f8911d3561cb1a3e","type":"member"}
 {"bytes":5663,"lines":63,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-recognition-transaction-dormant-red.md","sha256":"366c0e730beb39f24e52a9998385d9d8f7cec1e369ff09de6d42dcd093c14565","type":"member"}
 {"bytes":10724,"lines":107,"owner":"DART-STARTUP-READING.2.4.4.1","path":"docs/knowledge/perl-recognition-transaction-integration.md","sha256":"ca716cce6741c2eb62711206d02833b8e7d17b1ee8e6c32853858372fece699b","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":4771,"lines":80,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-semantic-inline-header-lifecycle-loss.md","sha256":"46cdb870a09399b904b3ee30a068fae1556d33b4911bf4b936535aa4b72a505e","type":"member"}
 {"bytes":3723,"lines":49,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-semantic-introspection-admission.md","sha256":"0164bedac024e3112816c8d8290e529373f66cccbde41a0e70330ba552910c93","type":"member"}
 {"bytes":3563,"lines":44,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-semantic-introspection-authority-map.md","sha256":"725b9417c9efaa3224b160acf6355c25bf0ddbf731f2fd226942a5f1a461115f","type":"member"}
-{"bytes":4619,"lines":63,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-semantic-query-evaluator.md","sha256":"cfda07af5a3825a4cd82409f45c0cb11f940237ff4f65e7f38ab67dd5b8d7868","type":"member"}

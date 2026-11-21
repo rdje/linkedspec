@@ -1,0 +1,190 @@
+#!/usr/bin/env perl
+use strict;
+use warnings;
+use FindBin qw($Bin);
+use lib "$Bin/../perl";
+use Test::More;
+use LinkedSpec ();
+use JSON::PP ();
+use File::Path qw(make_path);
+use File::Temp qw(tempdir);
+use IPC::Open3 ();
+use IO::Select ();
+use Symbol qw(gensym);
+
+my @cases = (
+ ['single child', "Top:: I { return(call(Child)) }\nChild:AND\n /x/ I { return(7) }\n",
+  'Child', 'AND_SINGLE_ACODE', 'x', [7], 'y', 0],
+ ['single entry', "Top::AND\n /x/ I { return(7) }\n",
+  'Top', 'AND_SINGLE_ACODE', 'x', [7], 'y', 0],
+ ['sparse lifecycle', "Top::AND\n /a/\n /(b)/ I { return(entry_group(0)) }\n /c/\n",
+  'Top', 'AND_ACODE', 'abc', ['b'], 'ac', 0],
+ ['distinct lifecycle slots', "Top::AND\n /(a)/ I { return(array(1,entry_group(0))) }\n /(b)/ I { return(array(2,entry_group(0))) }\n",
+  'Top', 'AND_ACODE', 'ab', [[1,'a'],[2,'b']], 'ac', 0],
+ ['duplicate regex identity', "Top::AND\n /a/ I { return(1) }\n /a/ I { return(2) }\n",
+  'Top', 'AND_ACODE', 'aa', [1,2], 'a', 0],
+ ['matched null payload', "Top::AND\n /x/ I { return(undef) }\n",
+  'Top', 'AND_SINGLE_ACODE', 'x', [undef], 'y', 0],
+ ['empty lifecycle still matches', "Top::AND\n /x/ I { }\n",
+  'Top', 'AND_SINGLE_ACODE', 'x', [undef], 'y', 0],
+ ['sparse authored action', "Top::AND\n /a/ I { return(11) }\n /b/ I { return(22) }\n -> Top[1] { set(seen,1) }\n",
+  'Top', 'AND_ACODE', 'ab', [11,22], 'ac', 1],
+);
+
+for my $case (@cases) {
+ subtest $case->[0] => sub {
+  my ($name,$source,$rule,$variant,$input,$expected,$miss,$actions)=@$case;
+  my %ctx;
+  my $descriptor=LinkedSpec::Get(\$source,return_descriptor=>1,runtime_ctx_ref=>\%ctx,trace_level=>-1);
+  is(ref($descriptor),'HASH','descriptor admits the authored form') or diag explain $ctx{last_error};
+  return unless ref($descriptor) eq 'HASH';
+  my $meta=$descriptor->{spec}{$rule}{meta};
+  is($meta->{handler_variant},$variant,'planner selects the structural handler');
+  is($meta->{selected_handler_variant},$variant,'emitter selects the planned handler');
+  is($meta->{acode_count},$actions,'only authored action edges are counted');
+  is($meta->{bcode_count},0,'no blind edge is invented');
+  is($meta->{action_mode},$actions?'action':'none','lifecycle payload is not an action edge');
+  is(scalar(@{$descriptor->{spec}{$rule}{dependency_refs}}),$actions,'authored dependency list stays exact');
+  is(scalar(@{$meta->{resolved_edges}}),$actions,'public edge records stay exact');
+  my $parser=LinkedSpec::Get(\$source,runtime_ctx_ref=>\%ctx,trace_level=>-1);
+  is(ref($parser),'CODE','normal parser compiles') or diag explain $ctx{last_error};
+  return unless ref($parser) eq 'CODE';
+  for(1..2) {
+   for my $trial ([$input,$expected],[$miss,undef]) {
+    my $text=$trial->[0];
+    my $value=eval{$parser->(\$text)};
+    is($@,'','normal invocation does not throw');
+    is_deeply($ctx{last_error}//{},{},'no hidden handler error');
+    is_deeply($value,$trial->[1],'matched collections and misses survive parser reuse');
+    is(pos($text),length($input),'successful path consumes every structural slot') if defined($trial->[1]);
+   }
+  }
+ };
+}
+
+subtest 'planning uses lifecycle presence without synthetic action counts' => sub {
+ require LinkedSpec::RuleIR;
+ for my $count(1,2) {
+  my $meta=LinkedSpec::RuleIR::_build_rule_execution_meta(
+   label=>'Top',node_type=>'AND_EXPLICIT',regex_count=>$count,
+   acode_count=>0,bcode_count=>0,and_icode_count=>1,
+  );
+  is($meta->{handler_variant},$count==1?'AND_SINGLE_ACODE':'AND_ACODE','presence selects the existing AND family');
+  is($meta->{acode_count},0,'planning retains zero authored actions');
+  is($meta->{action_mode},'none','planning retains no action ownership');
+ }
+};
+
+my $transaction='tx=recognition_checkpoint(); matched=recognize_once(tx,call(Probe));';
+my $probe="\nProbe:AND I { return(7) }\n /p/\n";
+my @invalid=(
+ ['missing terminal',"Top::AND\n /x/ I { $transaction return(7) }\n",'recognition_terminal_required'],
+ ['later slot unsafe effect',"Top::AND\n /x/ I { return(1) }\n /y/ I { $transaction set(seen,1); recognition_rollback(tx); return(2) }\n",'recognition_effect_forbidden'],
+);
+subtest 'lifecycle-only recognition keeps terminal and cursor state' => sub {
+ my $source="Top::AND\n /x/ I { $transaction recognition_rollback(tx); return(matched) }\n".$probe;
+ my %ctx;
+ my $parser=LinkedSpec::Get(\$source,runtime_ctx_ref=>\%ctx,trace_level=>-1);
+ is(ref($parser),'CODE','safe lifecycle-only transaction admits') or diag explain $ctx{last_error};
+ return unless ref($parser) eq 'CODE';
+ for(1..2) {
+  for my $trial(['xp',1],['xy',0]) {
+   my $text=$trial->[0];my $value=eval{$parser->(\$text)};
+   is($@,'','transaction does not throw');
+   is_deeply($ctx{last_error}//{},{},'transaction leaves no hidden diagnostic');
+   is_deeply($value,[$trial->[1]],'recognition match result is retained');
+   is(pos($text),1,'rollback restores the boundary after the structural slot');
+  }
+ }
+};
+for my $case(@invalid) {
+ subtest $case->[0] => sub {
+  my $source=$case->[1].$probe;
+  for my $descriptor(0,1) {
+   my %ctx;
+   my $result=eval{LinkedSpec::Get(\$source,return_descriptor=>$descriptor,runtime_ctx_ref=>\%ctx,trace_level=>-1)};
+   is($@,'','invalid source rejects without throwing');
+   ok(!defined($result),'invalid selected lifecycle cannot admit');
+   is($ctx{last_error}{code},$case->[2],'actual selected lifecycle owns the diagnostic');
+  }
+ };
+}
+
+subtest 'missing or malformed lifecycle slot authority fails closed' => sub {
+ my $original=\&LinkedSpec::SpecEntry::_build_handler_variants;
+ for my $mutation('missing','invalid_slot') {
+  no warnings 'redefine';
+  local *LinkedSpec::SpecEntry::_build_handler_variants=sub {
+   my %args=@_;
+   my $result=$original->(%args);
+   my $shape=$args{recognition_shapes}{AND_ACODE};
+   if(ref($shape) eq 'HASH') {
+    if($mutation eq 'missing'){delete $shape->{and_icode_slots}}
+    elsif(ref($shape->{and_icode_slots}) eq 'ARRAY'){$shape->{and_icode_slots}[0]{regex_index}=99}
+   }
+   return $result;
+  };
+  my $source=$invalid[1][1].$probe;
+  my %ctx;
+  my $parser=LinkedSpec::Get(\$source,runtime_ctx_ref=>\%ctx,trace_level=>-1);
+  ok(!defined($parser),"$mutation producer snapshot cannot admit");
+  is($ctx{last_error}{code},'recognition_unknown_effect',"$mutation authority has an explicit diagnostic");
+ }
+};
+
+sub run_child {
+ my ($program,@command)=@_;
+ my ($stdin,$stdout);my $stderr=gensym;
+ my $pid=IPC::Open3::open3($stdin,$stdout,$stderr,@command);
+ print {$stdin} $program if defined $program;
+ close $stdin or die $!;
+ my ($out_fd,$err_fd)=(fileno($stdout),fileno($stderr));
+ my %output=($out_fd=>'', $err_fd=>'');
+ my $select=IO::Select->new($stdout,$stderr);
+ while($select->count) {
+  for my $stream($select->can_read) {
+   my $read=sysread($stream,my $chunk,65536);die $! unless defined $read;
+   if($read){$output{fileno($stream)}.=$chunk}
+   else{$select->remove($stream);close $stream}
+  }
+ }
+ waitpid($pid,0);
+ return ($?,$output{$out_fd},$output{$err_fd});
+}
+
+subtest 'fresh emitted lifecycle-only and sparse-action handlers' => sub {
+ for my $index(0,3,7) {
+  my $case=$cases[$index];my $source=$case->[1];
+  my $emitted=eval{LinkedSpec::emit_generated_source(\$source,trace_level=>-1,source_identity=>'and-per-regex.spec')};
+  is($@,'','valid lifecycle emits') or diag explain $@;
+  ok(defined($emitted)&&length($emitted),'standalone source is available');
+  next unless defined($emitted)&&length($emitted);
+  my $inputs=JSON::PP->new->encode([$case->[4],$case->[6]]);
+  my $program="package FreshAndLifecycle;\n".$emitted."\npackage main;\nuse JSON::PP ();\n".
+   'FreshAndLifecycle::ValidateGeneratedPlan(); my $inputs=JSON::PP->new->decode(q{'.$inputs.'});'.
+   'my @values; my $ok=eval {for(1..2){for my $input(@$inputs){push @values,FreshAndLifecycle::Execute(\$input)}}; 1};'.
+   'die JSON::PP->new->canonical->allow_nonref->encode($@) unless $ok;'.
+   'print JSON::PP->new->canonical->encode(\@values);';
+  my($status,$out,$err)=run_child($program,$^X,'-I'.$Bin.'/../perl','-');
+  is($status,0,'independent emitted module executes') or diag $err;
+  is($err,'','fresh execution has no diagnostics');
+  my $values=eval{JSON::PP->new->decode($out)};
+  is($@,'','fresh results are JSON');
+  is_deeply($values,[$case->[5],undef,$case->[5],undef],'fresh result/miss state resets between calls');
+ }
+};
+
+subtest 'normal file CLI preserves collections and policy rejection' => sub {
+ my $scratch="$Bin/../.linkedspec-data/scratch";make_path($scratch);
+ my $fixtures=tempdir('and-per-regex-XXXXXX',DIR=>$scratch,CLEANUP=>1);
+ my @sources=($cases[0][1],$cases[3][1],$invalid[1][1].$probe);
+ for my $index(0..2) {
+  my $path="$fixtures/$index.spec";
+  open my $fh,'>:raw',$path or die $!;print {$fh}$sources[$index];close $fh or die $!;
+  my($status,$out,$err)=run_child(undef,$^X,"$Bin/../bin/linkedspec",'--spec-file',$path,'--input',$index==1?'ab':'x');
+  is($status,$index==2?256:0,'CLI reports source admission');
+  is($out,$index==2?'':JSON::PP->new->canonical->encode($cases[$index==1?3:0][5])."\n",'CLI publishes exact collection or nothing on rejection');
+  is($err,$index==2?"linkedspec: parser compilation failed\n":'','CLI retains its diagnostic protocol');
+ }
+};
+done_testing;

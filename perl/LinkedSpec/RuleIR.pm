@@ -24,12 +24,13 @@ use constant {
 };
 
 sub _select_rule_handler_variant {
- my ($node_type, $acode_count, $bcode_count, $regex_count) = @_;
+ my ($node_type, $acode_count, $bcode_count, $regex_count, $and_icode_count) = @_;
 
  $node_type   = defined $node_type ? $node_type : 'default';
  $acode_count = $acode_count // 0;
  $bcode_count = $bcode_count // 0;
  $regex_count = $regex_count // 0;
+ $and_icode_count = $and_icode_count // 0;
 
  return 'MIXED_ACTIONS' if $acode_count && $bcode_count;
  return 'REP_AND_ACODE' if $node_type =~ /REP_AND/o && $acode_count;
@@ -38,7 +39,8 @@ sub _select_rule_handler_variant {
  return 'REP_BCODE' if $node_type =~ /REP_/o && $bcode_count;
  return 'REP_BCODE' if $node_type eq 'default' && $bcode_count;
 
- if ($node_type =~ /AND/o && $acode_count) {
+ if ($node_type =~ /AND/o && ($acode_count
+     || ($and_icode_count && !$bcode_count && $node_type !~ /REP_/o))) {
   return $regex_count == 1 ? 'AND_SINGLE_ACODE' : 'AND_ACODE';
  }
  return 'AND_BCODE' if $node_type =~ /AND/o && $bcode_count;
@@ -128,7 +130,9 @@ sub _build_rule_execution_meta {
  my $bcode_count = $args{bcode_count} // 0;
  my $rep_min = $args{rep_min};
  my $rep_max = $args{rep_max};
- my $handler_variant = _select_rule_handler_variant($node_type, $acode_count, $bcode_count, $regex_count);
+ my $handler_variant = _select_rule_handler_variant(
+  $node_type, $acode_count, $bcode_count, $regex_count, $args{and_icode_count},
+ );
 
  _trace_rule_ir_decision(
   phase => 'select',
@@ -366,6 +370,7 @@ sub _collect_rule_ir {
     # in the handler as IMATCH bridge + return->assignment after regex match.
     push @{$rule_ir->{and_icode_entries}}, {
      code    => $$centry[1],
+     reidx   => $pending_reidx,
     };
     _trace_rule_ir_decision(
      phase => 'collect',
@@ -876,6 +881,7 @@ sub _plan_rule_ir_meta {
   regex_count => scalar(@{$rule_ir->{REs}}),
   acode_count => scalar(@{$rule_ir->{acode_entries}}),
   bcode_count => scalar(@{$rule_ir->{bcode_entries}}),
+  and_icode_count => scalar(@{$rule_ir->{and_icode_entries} || []}),
  );
  $meta->{family} = $rule_ir->{family} if defined $rule_ir->{family};
  $meta->{is_top} = $rule_ir->{is_top} ? 1 : 0;

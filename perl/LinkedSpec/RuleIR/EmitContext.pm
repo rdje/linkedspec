@@ -2729,16 +2729,21 @@ sub build_rule_ir_emit_context {
   $rewrite_rules,
   $rewrite_diag_acc,
  );
- # AND rules: rewrite per-regex I-block code from and_icode_entries into a single
- # and_icode string.  The handler places it after regex match (IMATCH bridge +
- # return->assignment) instead of the preamble.  Avoids MIXED_ACTIONS with bcodes.
+ # Keep each AND per-regex block's structural slot and source-unit identity.
+ # The legacy scalar remains the single-regex/blind handoff; sequence handlers
+ # use the complete slot list without inventing action/dependency entries.
  my $and_icode;
+ my @and_icode_slots;
  if (ref($rule_ir->{and_icode_entries}) eq 'ARRAY' && @{$rule_ir->{and_icode_entries}}) {
   my $source_index = 0;
   for my $entry (@{$rule_ir->{and_icode_entries}}) {
    my ($rewritten, $diag) = _rewrite_action_code_with_diagnostics($label, $entry->{code}, $rewrite_rules,
-    {kind => 'and_icode', index => $source_index++, source => $entry->{code}});
+    {kind => 'and_icode', index => $source_index, source => $entry->{code}});
    _accumulate_action_rewrite_diagnostics($rewrite_diag_acc, $diag);
+   push @and_icode_slots, {
+    regex_index => $entry->{reidx}, source_index => $source_index++,
+    code => _harmonize_scalar_binding_child_pushes($rewritten),
+   };
    $and_icode = $rewritten unless defined($and_icode);
   }
  }
@@ -2800,6 +2805,7 @@ sub build_rule_ir_emit_context {
   DEPENDENCY_REFS => $dependency_refs,
   ab_count  => \%ab_count,
   and_icode => $and_icode,
+  and_icode_slots => \@and_icode_slots,
   auto_var_decls => $auto_var_decls,
   icode     => $lifecycle_code->{icode},
   ecode     => $lifecycle_code->{ecode},

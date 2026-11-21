@@ -1077,12 +1077,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.2.4.4`
   Status: `active`
-  Priority: P1 product peer after focused2.4.3.1; broad3.2 stays deferred.
+  Priority: P1 product peer after focused2.4.3.1; broad3.2 follows repairs.
   Goal: Reject Perl callable payload effects and owner writes during active recognition.
   Evidence:2.4.1 card/fixture: Get accepts function_call/contextual_callback and both owner-write placements. Descriptors show opaque RETURN payload calls; policy checks callee effects only.
   Acceptance: Classify actual executable value/control operands and owner checkpoint-to-terminal intervals before effects; preserve inert literals, intrinsic result bindings, ordinary/post-terminal work and diagnostics. Add normal/fresh emitted RED/GREEN and direct-dependent proof; keep token21/38/39/unwind40 separate. Decompose before repair if necessary; full51.1 remains deferred.
   Children: `.2.4.4.1`, `.2.4.4.2`, `.2.4.4.3`, `.2.4.4.4`, `.2.4.4.5`, `.2.4.4.6`.
-  Verification:4.1/4.2/carrier4.3/literal4.4/conditional4.5 focused complete; per-regex4.6 and broad remain open.
+  Verification:4.1-4.6 focused implementation complete; broad3.2/51.1 remains open.
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.4.4.1`
@@ -1247,12 +1247,24 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   - [x] **LOCKSTEP** — Book/card/live; normal hooks.
 
 - ID: `DART-STARTUP-READING.2.4.4.6`
-  Status: `pending`
+  Status: `done`
+  Activation: `305ff30854bc8a6bd1eb01bdab0e0f103e55970b`.
+  Verification tier: `focused`
+  Focused checks: Per-regex Get/CLI/emitted RED/GREEN, direct planning/recognition, syntax/book/hooks.
+  Canonical trigger: Deferred3.2/51.1; existing dispatch repair.
+  Claim verification: none: Authored correctness expectations.
   Priority: P1 after4.5.
   Goal: Restore AND per-regex-only lifecycle dispatch.
-  Evidence: Selected-handler card: Child:AND /x/ I{return(7)} selects <none>/returns0, dropping the body; caller eligibility and planned variant omit it.
+  Evidence: Per-regex card:15/71 PASS; draft12/13 includes fixture corrections; authority RED1/15. Baseline/source, syntax/book; SESSION14/blind peers remain.
   Acceptance: Reconcile single/multi-regex and lifecycle-only profiles without phantom actions; preserve actual phase/result rules, normal/CLI/emitted behavior and diagnostics.
-  Commit: `pending`
+  Commit: `DART-STARTUP-READING.2.4.4.6: restore AND per-regex lifecycle dispatch`.
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Get/source; sole0.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Selection/slots/catalog.
+  - [x] **FIX** — Structural dispatch and authority.
+  - [x] **ADDRESSED (verified)** —15/71; CLI/fresh3.
+  - [x] **NO REGRESSION** — Direct dependents; broad next.
+  - [x] **LOCKSTEP** — Book/card/live/hooks.
 
 - ID: `DART-STARTUP-READING.2.5`
   Status: `pending`
@@ -1817,13 +1829,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 ## Current Frontier
 
-Product-first PNT under director24. Dart enforcement/carriers and Perl operands/initial plus non-REP owner paths are focused-verified;
-broader verification remains deferred under startup51.1. Current integration and
-black-box boundaries are governed by AGENTS.md; older dated reading evidence is historical.
+Product-first PNT under24. Recognition implementation/carriers/Perl4.1-4.6 pass focused checks;
+feature-completion verification3.2/51.1 is next. AGENTS.md governs integration/black-box boundaries.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.4.4.2.2.2` | `pending` | Full REP iteration/exit sequencing after focused non-REP paths. |
+| 1 | `DART-STARTUP-READING.2.4.3.2` | `pending` | Feature-completion verification; reconcile startup51.1. |
 
 ## Decisions
 

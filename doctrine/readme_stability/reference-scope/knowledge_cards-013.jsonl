@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":5690,"lines":62,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/structural-progressive-staged-authoring-doctrine.md","sha256":"65a9dcdcf76e8ef17a3a009ece7c259ffc4fd69b5dbedbeba6717ec9d93d8059","type":"member"}
 {"bytes":3143,"lines":42,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/substring-optional-arguments.md","sha256":"3378d2eac7ab3934c4306402a2c4a04ed9b3043578029620ed081e0d62252d55","type":"member"}
 {"bytes":2314,"lines":31,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/supplied-policy-reference-provenance.md","sha256":"6045e7c97a4b94e42993942cef1efb3a950d34f3c3ed3441d204b43cc9217435","type":"member"}
 {"bytes":17406,"lines":256,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/supporting-reading-closeout-audit.md","sha256":"0e01c3c58a7f04ba640dca503b4c4bea73d6905d455b5dd6df8edada20c3c016","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":2605,"lines":32,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/typed-path-mutation-result-checker-root-kind.md","sha256":"3507d6e4896b7d1633a12c155265f128a83b8e14490ff819bddc5934f5cef3b6","type":"member"}
 {"bytes":5326,"lines":63,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/typed-source-location-cursor-algebra-direction.md","sha256":"dd2d24fff8a59cfdcc408ae9416f7307a6a96965f3c9f5d73bd5ffdd4a5b8e20","type":"member"}
 {"bytes":17360,"lines":111,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/typed-source-location-neutral-contract-plan.md","sha256":"a2bc9ffbe05e43d53498b1dbbb940348311f6bebd4ee7605a16da0b4c69bbe9a","type":"member"}
-{"bytes":9163,"lines":66,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/typed-source-location-recurring-gate.md","sha256":"9e357910d29595bddbf84bb41312eb4a6042d04c1082bf95d3e74367ec14ded5","type":"member"}

@@ -39,12 +39,32 @@ sub build {
    return undef if ref($slot) || $slot !~ /\A\d+\z/;
    $actions{$slot} = $index unless exists $actions{$slot};
   }
+  my %lifecycle_slots;
+  my %lifecycle_sources;
+  my $lifecycle_count = @{$self->{units}{and_icode} || []};
+  return undef if $kind eq 'and_acode_seq' && $lifecycle_count && !exists($ir->{and_icode_slots});
+  if (exists $ir->{and_icode_slots}) {
+   return undef unless ref($ir->{and_icode_slots}) eq 'ARRAY';
+   return undef unless @{$ir->{and_icode_slots}} == $lifecycle_count;
+   for my $entry (@{$ir->{and_icode_slots}}) {
+    return undef unless ref($entry) eq 'HASH';
+    my ($slot, $index) = @{$entry}{qw(regex_index source_index)};
+    return undef unless defined($slot) && !ref($slot) && $slot =~ /\A\d+\z/ && $slot < $count
+     && defined($index) && !ref($index) && $index =~ /\A\d+\z/
+     && defined($entry->{code}) && !ref($entry->{code}) && !exists($lifecycle_slots{$slot})
+     && !exists($lifecycle_sources{$index});
+    $lifecycle_slots{$slot} = $index;
+    $lifecycle_sources{$index} = 1;
+   }
+  }
   for my $slot (reverse 0 .. $count - 1) {
    my $tail = $self->_phase('lecode', $body);
    $tail = $self->_unit('acode', $actions{$slot}, $tail) if exists $actions{$slot};
    $tail = $self->_phase('lscode', $tail);
    $tail = $self->_unit('and_icode', 0, $tail, rewrite_returns => 1)
     if $kind eq 'and_single_acode' && length($ir->{and_icode} // '');
+   $tail = $self->_unit('and_icode', $lifecycle_slots{$slot}, $tail, rewrite_returns => 1)
+    if $kind eq 'and_acode_seq' && exists($lifecycle_slots{$slot});
    # A miss with a custom falling-through LX reaches the required-slot
    # identity assertion, which fails before LS/actions. Check that exit too.
    my $miss = $self->_phase('lxcode', 0, default_exit => 1);
