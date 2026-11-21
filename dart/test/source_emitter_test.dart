@@ -380,27 +380,25 @@ void main() {
     timeout: const Timeout(Duration(minutes: 2)),
   );
 
-  test(
-    'generated package compiles and runs every structural family',
-    () async {
-      final scratch = Directory.systemTemp.createTempSync(
-        'linkedspec-dart-generated-family-matrix-',
-      );
-      final pubCache = Directory('${scratch.path}/pub-cache')..createSync();
-      final packageRoot = Directory.current.absolute;
-      final expectedValues = <String, Object?>{};
-      final expectedFamilies = <String, String>{};
-      final imports = StringBuffer('import \'dart:convert\';\n\n');
-      final body = StringBuffer('''
+  test('generated package compiles and runs every structural family', () async {
+    final scratch = Directory.systemTemp.createTempSync(
+      'linkedspec-dart-generated-family-matrix-',
+    );
+    final pubCache = Directory('${scratch.path}/pub-cache')..createSync();
+    final packageRoot = Directory.current.absolute;
+    final expectedValues = <String, Object?>{};
+    final expectedFamilies = <String, String>{};
+    final imports = StringBuffer('import \'dart:convert\';\n\n');
+    final body = StringBuffer('''
 void main() {
   final values = <String, Object?>{};
   final families = <String, String>{};
 ''');
 
-      try {
-        Directory('${scratch.path}/lib').createSync();
-        Directory('${scratch.path}/bin').createSync();
-        File('${scratch.path}/pubspec.yaml').writeAsStringSync('''
+    try {
+      Directory('${scratch.path}/lib').createSync();
+      Directory('${scratch.path}/bin').createSync();
+      File('${scratch.path}/pubspec.yaml').writeAsStringSync('''
 name: linkedspec_generated_family_matrix
 publish_to: none
 environment:
@@ -410,77 +408,72 @@ dependencies:
     path: ${jsonEncode(packageRoot.path)}
 ''');
 
-        for (final item in _familyCases) {
-          final compiled = compileSpec(parseSpec(item.spec));
-          final interpreterValue = LinkedSpecRuntimeEngine(
-            compiled,
-          ).execute(item.input).value;
-          final plan = buildGeneratedRulePlan(compiled);
-          final topFamily = plan.first.family;
-          expect(topFamily, item.family, reason: item.name);
-          expectedValues[item.name] = interpreterValue;
-          expectedFamilies[item.name] = item.family;
+      for (final item in _familyCases) {
+        final compiled = compileSpec(parseSpec(item.spec));
+        final interpreterValue = LinkedSpecRuntimeEngine(
+          compiled,
+        ).execute(item.input).value;
+        final plan = buildGeneratedRulePlan(compiled);
+        final topFamily = plan.first.family;
+        expect(topFamily, item.family, reason: item.name);
+        expectedValues[item.name] = interpreterValue;
+        expectedFamilies[item.name] = item.family;
 
-          final identity = 'generated-source/dart-family-${item.name}.spec';
-          File(
-            '${scratch.path}/lib/${item.name}.dart',
-          ).writeAsStringSync(emitDartSourceV2(compiled, identity));
-          imports.writeln(
-            "import 'package:linkedspec_generated_family_matrix/"
-            "${item.name}.dart' as ${item.name};",
-          );
-          body
-            ..writeln('  final ${item.name}Plan = ${item.name}.plan();')
-            ..writeln('  ${item.name}.validatePlan(${item.name}Plan);')
-            ..writeln(
-              "  values[${jsonEncode(item.name)}] = ${item.name}.execute("
-              '${jsonEncode(item.input)});',
-            )
-            ..writeln(
-              "  families[${jsonEncode(item.name)}] = "
-              '${item.name}Plan.first.family;',
-            );
-        }
-        body.writeln(
-          "  print(jsonEncode({'values': values, 'families': families}));\n}",
-        );
+        final identity = 'generated-source/dart-family-${item.name}.spec';
         File(
-          '${scratch.path}/bin/main.dart',
-        ).writeAsStringSync('$imports\n$body');
-
-        final environment = {
-          ...Platform.environment,
-          'PUB_CACHE': pubCache.path,
-        };
-        await _expectProcessSuccess(scratch, environment, const [
-          'pub',
-          'get',
-          '--offline',
-        ]);
-        await _expectProcessSuccess(scratch, environment, const [
-          'analyze',
-          '--fatal-infos',
-          '--fatal-warnings',
-        ]);
-        final run = await _expectProcessSuccess(scratch, environment, const [
-          'run',
-          'bin/main.dart',
-        ]);
-        expect(jsonDecode((run.stdout as String).trim()), {
-          'values': expectedValues,
-          'families': expectedFamilies,
-        });
-        expect(expectedFamilies.values.toSet(), {
-          for (final family in GeneratedRuleFamily.values) family.wireName,
-        });
-      } finally {
-        scratch.deleteSync(recursive: true);
+          '${scratch.path}/lib/${item.name}.dart',
+        ).writeAsStringSync(emitDartSourceV2(compiled, identity));
+        imports.writeln(
+          "import 'package:linkedspec_generated_family_matrix/"
+          "${item.name}.dart' as ${item.name};",
+        );
+        body
+          ..writeln('  final ${item.name}Plan = ${item.name}.plan();')
+          ..writeln('  ${item.name}.validatePlan(${item.name}Plan);')
+          ..writeln(
+            "  values[${jsonEncode(item.name)}] = ${item.name}.execute("
+            '${jsonEncode(item.input)});',
+          )
+          ..writeln(
+            "  families[${jsonEncode(item.name)}] = "
+            '${item.name}Plan.first.family;',
+          );
       }
+      body.writeln(
+        "  print(jsonEncode({'values': values, 'families': families}));\n}",
+      );
+      File(
+        '${scratch.path}/bin/main.dart',
+      ).writeAsStringSync('$imports\n$body');
 
-      expect(scratch.existsSync(), isFalse);
-    },
-    timeout: const Timeout(Duration(minutes: 3)),
-  );
+      final environment = {...Platform.environment, 'PUB_CACHE': pubCache.path};
+      await _expectProcessSuccess(scratch, environment, const [
+        'pub',
+        'get',
+        '--offline',
+      ]);
+      await _expectProcessSuccess(scratch, environment, const [
+        'analyze',
+        '--fatal-infos',
+        '--fatal-warnings',
+      ]);
+      final run = await _expectProcessSuccess(scratch, environment, const [
+        'run',
+        'bin/main.dart',
+      ]);
+      expect(jsonDecode((run.stdout as String).trim()), {
+        'values': expectedValues,
+        'families': expectedFamilies,
+      });
+      expect(expectedFamilies.values.toSet(), {
+        for (final family in GeneratedRuleFamily.values) family.wireName,
+      });
+    } finally {
+      scratch.deleteSync(recursive: true);
+    }
+
+    expect(scratch.existsSync(), isFalse);
+  }, timeout: const Timeout(Duration(minutes: 3)));
 
   test(
     'generated source matches the contract accepted manifest subset',

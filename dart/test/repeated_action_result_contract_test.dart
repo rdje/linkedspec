@@ -434,11 +434,9 @@ void role_bounds_and_progress(Map<String, Object?> contract) {
 Top::OR{,3}
  /x*/ -> Top[0] { return("Z") }
 ''';
-  expect(
-    LinkedSpecRuntimeEngine(_compile(zeroProgress)).parse('').value,
-    ['Z'],
-    reason: 'one accepted zero-width hit is retained before repetition stops',
-  );
+  expect(LinkedSpecRuntimeEngine(_compile(zeroProgress)).parse('').value, [
+    'Z',
+  ], reason: 'one accepted zero-width hit is retained before repetition stops');
 }
 
 void _expectSelectedTrace(List<LinkedSpecTraceEvent> events) {

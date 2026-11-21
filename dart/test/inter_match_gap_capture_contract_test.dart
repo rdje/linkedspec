@@ -87,11 +87,12 @@ Part:
         .where((row) => row.kind is RegexBodyElementKind)
         .map((row) => row.kind.toJson())
         .toList(growable: false);
-    expect(
-      partRegexRows.map((row) => row['slot_id']),
-      ['head', null, 'foot', 'é́'],
-      reason: 'named and anonymous declarations share authored order',
-    );
+    expect(partRegexRows.map((row) => row['slot_id']), [
+      'head',
+      null,
+      'foot',
+      'é́',
+    ], reason: 'named and anonymous declarations share authored order');
     for (final declaration in [
       'head=/H/',
       'head =/H/',

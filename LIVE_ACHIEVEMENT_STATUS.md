@@ -6,14 +6,15 @@ Full PNT, product first under director rule24. Rust/Perl compact literal boundar
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.4.3.2.6 restores portable malformed-observation diagnostics before handler eval and preserves context through both compiler reporting layers. Failed-handler rejection remains intact. Original observation groups3/4 RED; four focused consumers PASS93 with fresh rejection/emission, syntax and book. Exact .1.6 narrative is preserved in its canonical card under unchanged caps.
+DART-STARTUP-READING.2.24.1 corrects only the six formatter fixtures. Repeat format changes0; token/comment/literal/AST equivalence and distinguishing controls PASS;47 affected tests PASS, including their existing independent emitted routes. Runtime/gate/SDK/contracts remain unchanged. Exact .1.7 narrative is preserved within existing task caps.
 
 ## Next Action
 
-Activate DART-STARTUP-READING.2.24.1 from clean Git to correct the six verified formatter files without token changes. Entry3.2.3.1 still needs the pending director decision. Keep all3.2/51.1, backend/carrier and Dart24/25 scope; closures and secondary maintenance remain deferred under24.
+Activate DART-STARTUP-READING.2.25.1 from clean Git: freeze structural regex adapter/caller compatibility before migration. Complete non-writing gate24.2/adapter25.3 proof remains blocked by SDK25. Entry3.2.3.1 still needs its pending director decision; full3.2/51.1 and every carrier obligation remain. Closures and secondary maintenance stay deferred under24.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.24.1 —Six formatter fixtures, repeat0/equivalence/47 tests/book PASS; gate24.2 and adapters25 remain open.
 - DART-STARTUP-READING.2.4.3.2.6 —Shared pre-eval observation policy/context; focused93/4, fresh refusal/emission, syntax/book PASS.
 - DART-STARTUP-READING.2.4.3.2.3.0 —Entry/body counterevidence; candidate withdrawn; decision pending; independent diagnostic6 owned.
 - DART-STARTUP-READING.2.4.3.2.1 —Existing entry/return authority reconciled; Perl3/Rust4/carriers5 owned; runtime fixes pending.
@@ -29,7 +30,6 @@ Activate DART-STARTUP-READING.2.24.1 from clean Git to correct the six verified 
 - DART-STARTUP-READING.2.4.4.1 —Perl typed operand effects; new21/selected79, syntax and independent emitted2 PASS.
 - DART-STARTUP-READING.2.4.3.1 —Focused carrier18/combined94, strict60; fresh emitted10 and analysis PASS.
 - DART-STARTUP-READING.2.4.2 —Typed effect enforcement/preflight/staging; strict60/focused102/analysis/neutral/CLI/book PASS.
-- DART-STARTUP-READING.2.4.1 —Executable effect expectations; fixture7/analysis/neutral PASS, strict RED; implementation2.4.2 next.
 
 ## History
 

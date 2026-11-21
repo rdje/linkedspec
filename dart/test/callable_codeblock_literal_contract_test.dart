@@ -958,27 +958,25 @@ Top::
     }
   });
 
-  test(
-    'standalone emitted Dart executes the fixture and all invalid calls',
-    () {
-      final contract = _contract();
-      final fixture = _record(contract['fixture']);
-      final fixtureCompiled = _compileSource(fixture['spec_source']! as String);
-      final contextualCompiled = _compileSource(
-        _finalCodeblockEquivalenceSource(),
-      );
-      final invalidRows = (contract['invalid_call_cases']! as List)
-          .map(_record)
-          .toList(growable: false);
-      final packageRoot = Directory.current.absolute;
-      final scratch = Directory.systemTemp.createTempSync(
-        'linkedspec-dart-callable-codeblock-emitted-',
-      );
-      final pubCache = Directory('${scratch.path}/pub-cache')..createSync();
-      try {
-        Directory('${scratch.path}/lib').createSync();
-        Directory('${scratch.path}/bin').createSync();
-        File('${scratch.path}/pubspec.yaml').writeAsStringSync('''
+  test('standalone emitted Dart executes the fixture and all invalid calls', () {
+    final contract = _contract();
+    final fixture = _record(contract['fixture']);
+    final fixtureCompiled = _compileSource(fixture['spec_source']! as String);
+    final contextualCompiled = _compileSource(
+      _finalCodeblockEquivalenceSource(),
+    );
+    final invalidRows = (contract['invalid_call_cases']! as List)
+        .map(_record)
+        .toList(growable: false);
+    final packageRoot = Directory.current.absolute;
+    final scratch = Directory.systemTemp.createTempSync(
+      'linkedspec-dart-callable-codeblock-emitted-',
+    );
+    final pubCache = Directory('${scratch.path}/pub-cache')..createSync();
+    try {
+      Directory('${scratch.path}/lib').createSync();
+      Directory('${scratch.path}/bin').createSync();
+      File('${scratch.path}/pubspec.yaml').writeAsStringSync('''
 name: linkedspec_callable_codeblock_emitted_probe
 publish_to: none
 environment:
@@ -987,94 +985,87 @@ dependencies:
   linkedspec_dart:
     path: ${jsonEncode(packageRoot.path)}
 ''');
-        File('${scratch.path}/lib/fixture.dart').writeAsStringSync(
+      File('${scratch.path}/lib/fixture.dart').writeAsStringSync(
+        emitDartSourceV2(
+          fixtureCompiled,
+          'callable-codeblock/neutral-fixture.spec',
+        ),
+      );
+      File('${scratch.path}/lib/contextual.dart').writeAsStringSync(
+        emitDartSourceV2(
+          contextualCompiled,
+          'callable-codeblock/final-equivalence.spec',
+        ),
+      );
+      for (final row in invalidRows) {
+        final id = row['id']! as String;
+        File('${scratch.path}/lib/$id.dart').writeAsStringSync(
           emitDartSourceV2(
-            fixtureCompiled,
-            'callable-codeblock/neutral-fixture.spec',
+            _compileSource(_invalidCallSource(id)),
+            'callable-codeblock/$id.spec',
           ),
         );
-        File('${scratch.path}/lib/contextual.dart').writeAsStringSync(
-          emitDartSourceV2(
-            contextualCompiled,
-            'callable-codeblock/final-equivalence.spec',
-          ),
-        );
-        for (final row in invalidRows) {
-          final id = row['id']! as String;
-          File('${scratch.path}/lib/$id.dart').writeAsStringSync(
-            emitDartSourceV2(
-              _compileSource(_invalidCallSource(id)),
-              'callable-codeblock/$id.spec',
-            ),
-          );
-        }
-
-        final main = StringBuffer()
-          ..writeln("import 'dart:convert';")
-          ..writeln(
-            "import 'package:linkedspec_callable_codeblock_emitted_probe/fixture.dart' as fixture;",
-          )
-          ..writeln(
-            "import 'package:linkedspec_callable_codeblock_emitted_probe/contextual.dart' as contextual;",
-          );
-        for (final row in invalidRows) {
-          final id = row['id']! as String;
-          main.writeln(
-            "import 'package:linkedspec_callable_codeblock_emitted_probe/$id.dart' as $id;",
-          );
-        }
-        main
-          ..writeln('void main() {')
-          ..writeln('  final errors = <String, String>{};');
-        for (final row in invalidRows) {
-          final id = row['id']! as String;
-          main
-            ..writeln('  try {')
-            ..writeln("    $id.execute('x');")
-            ..writeln('  } catch (error) {')
-            ..writeln("    errors['$id'] = '\$error';")
-            ..writeln('  }');
-        }
-        main
-          ..writeln('  print(jsonEncode({')
-          ..writeln(
-            "    'fixture': fixture.execute(${jsonEncode(fixture['input'])}),",
-          )
-          ..writeln("    'contextual': contextual.execute('x'),")
-          ..writeln("    'errors': errors,")
-          ..writeln('  }));')
-          ..writeln('}');
-        File(
-          '${scratch.path}/bin/main.dart',
-        ).writeAsStringSync(main.toString());
-
-        final environment = {
-          ...Platform.environment,
-          'PUB_CACHE': pubCache.path,
-        };
-        _expectDartSuccess(scratch, environment, const [
-          'pub',
-          'get',
-          '--offline',
-        ]);
-        final run = _expectDartSuccess(scratch, environment, const [
-          'run',
-          'bin/main.dart',
-        ]);
-        final result = _record(jsonDecode((run.stdout as String).trim()));
-        expect(result['fixture'], fixture['expected']);
-        expect(result['contextual'], _finalCodeblockExpected());
-        final errors = _record(result['errors']);
-        for (final row in invalidRows) {
-          final id = row['id']! as String;
-          final expected = _record(row['expected_error']);
-          expect(errors[id], contains(expected['code']), reason: id);
-        }
-      } finally {
-        scratch.deleteSync(recursive: true);
       }
-      expect(scratch.existsSync(), isFalse);
-    },
-    timeout: const Timeout(Duration(minutes: 2)),
-  );
+
+      final main = StringBuffer()
+        ..writeln("import 'dart:convert';")
+        ..writeln(
+          "import 'package:linkedspec_callable_codeblock_emitted_probe/fixture.dart' as fixture;",
+        )
+        ..writeln(
+          "import 'package:linkedspec_callable_codeblock_emitted_probe/contextual.dart' as contextual;",
+        );
+      for (final row in invalidRows) {
+        final id = row['id']! as String;
+        main.writeln(
+          "import 'package:linkedspec_callable_codeblock_emitted_probe/$id.dart' as $id;",
+        );
+      }
+      main
+        ..writeln('void main() {')
+        ..writeln('  final errors = <String, String>{};');
+      for (final row in invalidRows) {
+        final id = row['id']! as String;
+        main
+          ..writeln('  try {')
+          ..writeln("    $id.execute('x');")
+          ..writeln('  } catch (error) {')
+          ..writeln("    errors['$id'] = '\$error';")
+          ..writeln('  }');
+      }
+      main
+        ..writeln('  print(jsonEncode({')
+        ..writeln(
+          "    'fixture': fixture.execute(${jsonEncode(fixture['input'])}),",
+        )
+        ..writeln("    'contextual': contextual.execute('x'),")
+        ..writeln("    'errors': errors,")
+        ..writeln('  }));')
+        ..writeln('}');
+      File('${scratch.path}/bin/main.dart').writeAsStringSync(main.toString());
+
+      final environment = {...Platform.environment, 'PUB_CACHE': pubCache.path};
+      _expectDartSuccess(scratch, environment, const [
+        'pub',
+        'get',
+        '--offline',
+      ]);
+      final run = _expectDartSuccess(scratch, environment, const [
+        'run',
+        'bin/main.dart',
+      ]);
+      final result = _record(jsonDecode((run.stdout as String).trim()));
+      expect(result['fixture'], fixture['expected']);
+      expect(result['contextual'], _finalCodeblockExpected());
+      final errors = _record(result['errors']);
+      for (final row in invalidRows) {
+        final id = row['id']! as String;
+        final expected = _record(row['expected_error']);
+        expect(errors[id], contains(expected['code']), reason: id);
+      }
+    } finally {
+      scratch.deleteSync(recursive: true);
+    }
+    expect(scratch.existsSync(), isFalse);
+  }, timeout: const Timeout(Duration(minutes: 2)));
 }

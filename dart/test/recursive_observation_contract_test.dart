@@ -227,21 +227,17 @@ Child::AND
 Top:: I { value = observe_recognition(observation, call(Child)); return(array(value, observation)) }
 Child: I { nested = call(Child); return("guarded") }
 ''');
-    expect(
-      LinkedSpecRuntimeEngine(nestedOrdinary).parse('').value,
-      <Object?>[
-        'guarded',
-        _expectedObservation(
-          ruleLabel: 'Child',
-          invocationId: 2,
-          parentInvocationId: 1,
-          entryOffset: 0,
-          acceptedExit: 0,
-          outcome: 'accepted',
-        ),
-      ],
-      reason: 'only the pending observed entry may become a rejection',
-    );
+    expect(LinkedSpecRuntimeEngine(nestedOrdinary).parse('').value, <Object?>[
+      'guarded',
+      _expectedObservation(
+        ruleLabel: 'Child',
+        invocationId: 2,
+        parentInvocationId: 1,
+        entryOffset: 0,
+        acceptedExit: 0,
+        outcome: 'accepted',
+      ),
+    ], reason: 'only the pending observed entry may become a rejection');
 
     final direct = _compile(r'''
 Top:: I { value = observe_recognition(top_observation, call(DirectRecur)); return(value) }

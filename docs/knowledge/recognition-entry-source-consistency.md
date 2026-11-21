@@ -217,17 +217,18 @@ product investigation now. Other maintenance remains deferred under24.
 
 ## Full Dart gate prerequisites are still real blockers
 
-Read-only formatter verification returns1 for the same six files recorded in
-[[dart-component-gate-sdk-compatibility]]: callable codeblocks, inter-match gaps,
-recursive observation, repeated action results, source emission and Unicode rule
-identity routes. Strict analysis returns2 with deprecated_implement at
-matching.dart732/1203. No Dart file is modified by either probe. The mutating full
-Dart runner is not launched as though those prerequisites were green.
+The earlier read-only formatter check returned1 for six files. Repair24.1 now
+formats exactly those files and passes repeat verification, source-equivalence
+controls and47 affected tests; see [[dart-component-gate-sdk-compatibility]].
+The historical strict-analysis probe returns2 for deprecated_implement at
+matching.dart732/1203; adapter25 remains unresolved. The full Dart runner also
+retains its mutating format stage until24.2. No complete gate is claimed green.
 
-Existing `.2.24.1/.2.24.2` own formatting and non-writing gate repair; `.2.25.1-.3`
-own adapter compatibility/migration/admission. They now prevent the full Dart leg
-required by3.2/51.1. Address only those blocking portions when scheduled after the
-entry repair. Do not suppress warnings, downgrade the SDK or silently waive them.
+Existing25.1 owns adapter compatibility before migration25.2 and full25.3 proof.
+The non-writing gate24.2 also needs that complete-proof boundary. These are
+concrete prerequisites for the full Dart leg of3.2/51.1; entry repair retains its
+separate required decision. Do not suppress warnings, downgrade the SDK or waive
+any remaining obligation.
 The facade exports RuntimeRegexAlternative, whose constructor and regex field use
 RegExp; compileRuntimeRegex itself is not exported by that facade. Thus a proposed
 Pattern/Match migration must assess that public type boundary under .2.25.1 and

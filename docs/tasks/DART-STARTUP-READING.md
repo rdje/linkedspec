@@ -170,9 +170,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Existing compiler, nested-write, receiver-mutation, progressive/staged, recursive-observation, recognition and cursor-descriptor tests; eight controlled native/authority recognition probes with lifecycle evidence; exact range/current-delta and preservation; all doctrines, both histories, Knowledge synchronization, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded required reading and defect intake; no executable, contract or infrastructure change. Recognition repair remains separately gated.
-  Comprehension: Complete compiler validators and serialized payload walkers; fixed-point observation/dispatch closure through explicit calls/functions; compiled rule/edge/payload/dependency metadata and descriptor projection; mode-owned bare-edge lowering, named/index slot resolution, dependency-pattern expansion, optional payload selection, final-codeblock normalization and last-definition order. Corpus reading begins only through its fixture constructor prefix at line 36.
-  Findings: The neutral recognition classifier is callable and rejects binding_write but has no production caller. A recognized child can mutate a binding and rollback leaves it changed. The special observation compiler closure omits action/blind transitions, allowing Observer lifecycle execution through both routes. Eight precise controls and source mechanisms are retained in docs/knowledge/dart-recognition-effect-integration-gap.md; .2.4.1-.2.4.3 own gated contract, implementation and carrier/public closeout. Earlier .2.1-.2.3 repairs remain pending.
-  Verification: Physically read compiler lines 458-1921 through EOF and corpus lines 1-36 in untruncated windows: 1,500 fragments / 47,088 baseline-identical bytes with pinned digest unchanged. All 74 selected tests pass. Eight independent probes show ordinary observation-call rejection, action/blind bypass, pure controls, write persistence after rollback and direct authority rejection. Extra runtime/test excerpts are diagnostic reading only; the eight new probes establish native/authority outcomes, with no inferred reconstructed/generated/emitted or other-backend result. Workflow/retention/book results belong to this commit.
+  Comprehension: Historical task record .1.7 in docs/knowledge/dart-compiled-spec-state.md.
+  Findings: Same historical record.
+  Verification: Same historical record.
   Commit: `DART-STARTUP-READING.1.7 - read compiler; own recognition effect bypass`
 
 - ID: `DART-STARTUP-READING.1.8`
@@ -1752,19 +1752,33 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.24`
-  Status: `pending`
+  Status: `active`
   Goal: Restore Dart formatter compatibility and make format verification non-mutating.
   Dependencies: Startup .3/.4/.5 before source or gate repair; discovered by .3.1 component verification.
   Children: `.2.24.1`, `.2.24.2`.
-  Evidence: Dart 3.13.3 / dart_style 3.1.13 rejects six baseline-identical tests; tools/run_dart_local.sh writes those files before exiting1. Exact original/formatted hashes and non-writing replay live in docs/knowledge/dart-component-gate-sdk-compatibility.md. Both diagnostic writes were restored byte-for-byte; no source repair is claimed.
+  Evidence:24.1 corrects six fixtures with focused proof; historical SDK/format drift and current recipes are in docs/knowledge/dart-component-gate-sdk-compatibility.md. Non-writing gate24.2 stays open.
 
 - ID: `DART-STARTUP-READING.2.24.1`
-  Status: `pending`
+  Status: `done`
+  Activation: `dc322b495a5270d0c7a068352c029459d14ddab5`.
+  Verification tier: `focused`
+  Focused checks: Six-file non-writing formatter RED/repeat GREEN, token/comment/AST preservation, six contract consumers, syntax/book/hooks.
+  Canonical trigger: Deferred24.2/25.3 and3.2/51.1; fixture layout only, no gate/SDK/contract change.
+  Claim verification: none: Authored source-equivalence and correctness checks.
   Goal: Apply and verify the six owned formatter corrections.
   Dependencies: Startup reading and policy prerequisites.
   Acceptance: Reproduce with the supported SDK and explicit package language3.9; inspect every edit and preserve strings/comments and executable tokens. Format only the six confirmed test files, account for baseline deltas, verify zero-change repeat formatting and relevant generated-source/contract tests. Keep runtime behavior, SDK constraints, analyzer severity and parser contracts unchanged.
-  Verification: `pending` repair; .3.1 retains exact six-file hashes and non-writing reproduction.
-  Commit: `pending`
+  Verification: Six-file formatter RED/repeat GREEN; source-equivalence controls,47 affected tests and book PASS. Card retains recipe/current-baseline limits.
+  Commit: `DART-STARTUP-READING.2.24.1: correct six Dart formatter fixtures`.
+
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Dart format non-writing exit1/six files.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Formatter3.1.13 layout; six named tests/card.
+  - [x] **FIX** — Format only the six owned files, language3.9.
+  - [x] **ADDRESSED (verified)** — Repeat format exit0; token/comment/AST controls PASS.
+  - [x] **NO REGRESSION** —47 affected tests PASS; runtime/gate unchanged.
+  - [x] **LOCKSTEP** — Book/card/live; mdbook build PASS.
 
 - ID: `DART-STARTUP-READING.2.24.2`
   Status: `pending`
@@ -1898,11 +1912,11 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 ## Current Frontier
 
 Product-first PNT under24.3.2.3.0 qualifies entry/body conflict;3.2.3.1 needs director decision.
-Diagnostic6 is focused-checked. Dart24.1 follows clean landing; entry decision and full3.2/51.1 remain.
+Diagnostic6 and formatter24.1 are focused-checked. SDK25.1 follows clean landing; entry/full3.2/51.1 remain.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.24.1` | `pending` | Six formatter corrections unblock complete Dart verification; entry3.2.3.1 awaits decision. |
+| 1 | `DART-STARTUP-READING.2.25.1` | `pending` | Freeze SDK adapter compatibility before migration and complete24.2/25.3 proof; entry decision remains. |
 
 ## Decisions
 

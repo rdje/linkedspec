@@ -1,18 +1,18 @@
 # MEMORY
 
-- activation_commit: `dcadef2fe1a82e463a05225f40068fb145e8e690` — clean diagnostic6 activation; derive current HEAD from Git.
-- latest_completed_leaf: `DART-STARTUP-READING.2.4.3.2.6` — restore observation policy diagnostics before handler compile.
-- active_work_unit: `DART-STARTUP-READING.2.4.3.2.6` (done); task_owner: docs/tasks/DART-STARTUP-READING.md.
+- activation_commit: `dc322b495a5270d0c7a068352c029459d14ddab5` — clean Dart24.1 activation; derive current HEAD from Git.
+- latest_completed_leaf: `DART-STARTUP-READING.2.24.1` — correct six Dart formatter fixtures.
+- active_work_unit: `DART-STARTUP-READING.2.24.1` (done); task_owner: docs/tasks/DART-STARTUP-READING.md.
 - run_state: Full PNT, product first under director24; continue unless paused/stopped or work exhausted.
-- next_action: Activate DART-STARTUP-READING.2.24.1 from clean Git; apply only the six verified formatter corrections, preserve tokens and run focused contract checks. Entry3.2.3.1 remains pending.
+- next_action: Activate DART-STARTUP-READING.2.25.1 from clean Git; inventory structural regex adapter/public callers and freeze compatibility before migration. Non-writing gate24.2 needs complete proof after SDK repair. Entry3.2.3.1 remains pending.
 - in_flight_uncommitted: none.
-- evidence: Shared RecursiveObservationPolicy runs after canonical event collection and before handler eval. Both compiler reporting layers preserve portable context. Original groups3/4 RED; final observation/failed-handler/transaction/generated-source consumers PASS93 across4 files, with fresh rejection/emission controls. Syntax/book PASS; normal hooks govern landing.
-- decision: DART-STARTUP-READING.2.4.3.2.3.1 owns the required director entry/body choice, asked asynchronously. No answer yet. Preserve entry then body is recommended compatibility; do not implement by assumption or elapsed time. Worked cases: docs/knowledge/recognition-entry-source-consistency.md and book capture chapter.
-- correction:3.2.1's inferred no-preselection target is withdrawn by3.2.3.0 at dcadef2fe. Its I-before-body fact does not settle incoming entry selection. The withdrawn experiment carries no admission credit.
-- scope: Decision3.2.3.1 splits all affected backends; Perl3.2.3.2, Rust4 and carriers5 remain pending. Full3.2.2/51.1 and Dart24/25 retain every original obligation. Diagnostic6 is focused-checked, not complete cross-runtime/canonical admission.
-- storage: Outputs stay ignored on the repository volume. Exact completed .1.6 narrative moves to its existing canonical card under unchanged task caps; original scope/digests/declarations/commit and historical proof remain. No proof reissue or cap increase.
+- evidence: Dart3.13.3/formatter3.1.13/language3.9 six-file RED corrected only those tests; repeat changes0. All diff hunks reviewed. Literal/comment/token/AST equivalence plus distinguishing controls PASS against activation sources; affected6 consumers PASS47 at concurrency1, including existing independent emitted routes. Book renders; normal hooks govern landing.
+- limits: No full Dart/CI or renewed cross-runtime admission. Gate24.2 remains mutating; adapter25 still has strict-analysis blockers. Runtime sources, SDK constraints, parser contracts and analyzer severity are unchanged.
+- decision: Entry DART-STARTUP-READING.2.4.3.2.3.1 still needs the pending director answer. Preserve entry then body is recommended compatibility; do not implement by assumption or elapsed time. Worked cases: docs/knowledge/recognition-entry-source-consistency.md and capture chapter.
+- scope: Decision3.2.3.1 splits all affected backends; Perl3.2.3.2, Rust4/carriers5 and full3.2.2/51.1 remain. Diagnostic6 is committed at dc322b495 with focused93/4; entry interpretation correction3.2.3.0 is dcadef2fe. No withdrawn experiment receives admission credit.
+- storage: Outputs remain ignored on the repository volume. Exact completed .1.7 narrative moves to its existing canonical card under unchanged caps; scope/digests/declarations/commit and historical claims remain. No proof reissue or cap increase.
 - peers: Token21/runtime38/39/unwind40, SESSION14, lifecycle27, blind handoff and regex54.3/switch2.9 retain owners. Deferred docs26 and other maintenance stay deferred under24.
-- discussion: PARSER-AUTHORING-APIS.6 owns eventual closure decisions/examples and agreed follow-up; deferred under24. Agenda: docs/knowledge/terse-user-function-extension-deferrals.md. Capture model/syntax/implementation remain unselected.
+- discussion: PARSER-AUTHORING-APIS.6 owns future closure decisions/examples and agreed follow-up; deferred under24. Agenda: docs/knowledge/terse-user-function-extension-deferrals.md. Capture model/syntax/implementation remain unselected.
 - priority: Artifact45.3/3.6/45.3.4, hygiene24.3/.4, decoder SUPPORTING2.4 and TOOLBOX52.3 stay owned/deferred. Other repositories remain read-only and dependencies black boxes.
-- cleanup: docs/ARTIFACT_CLEANUP.md is fresh at2026-11-21T05:17:44Z; no cleanup required. Broad classification remains deferred.
-- publication: Resolve concrete outgoing/source-reference blockers and run exact clean-HEAD canonical proof before push. Published-history rewrite requires coordinated authority.
+- cleanup: docs/ARTIFACT_CLEANUP.md is fresh at2026-11-21T05:17:44Z; no cleanup due. Broad classification remains deferred.
+- publication: Resolve outgoing/source-reference blockers and run exact clean-HEAD canonical proof before push. Published-history rewrite requires coordinated authority.

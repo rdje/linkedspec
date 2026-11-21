@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-21 — correct six Dart formatter fixtures
+
+DART-STARTUP-READING.2.24.1 applies formatter3.1.13/language3.9 layout only to the six owned tests. Non-writing RED/repeat GREEN, exact comment/literal/token and AST-shape controls against the activation source, and47 affected tests PASS, including existing independent emitted routes. Five inputs match historical hashes; source_emitter uses the current authored Count-guard baseline. All hunks reviewed; no runtime, SDK, contract, analyzer or gate change. Book/card/live sync; exact .1.7 narrative preserved under unchanged caps. Next SDK25.1; non-writing gate24.2, complete25.3/full3.2/51.1 and entry decision remain open.
+
 ## 2026-11-21 — restore observation policy diagnostics before handler compilation
 
 DART-STARTUP-READING.2.4.3.2.6 validates canonical observation events before the affected handler eval, using the same policy as final-table validation. Both compiler reporting layers retain portable target/operand/arity context. Malformed and unused observers admit no parser, descriptor or emitted module; genuine invalid-handler rejection remains. Original observation groups3/4 RED; final observation/failed-handler/transaction/generated-source consumers PASS93 across4 files, including clean-process rejection/emission. Syntax/book PASS. Exact completed .1.6 narrative moves to its existing canonical card within unchanged caps. Next Dart24.1; entry decision3.2.3.1 and full3.2/51.1 remain open.

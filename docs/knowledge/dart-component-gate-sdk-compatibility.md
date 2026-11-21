@@ -7,8 +7,8 @@ answers:
   - why does strict Dart analysis report deprecated_implement
   - are the Dart component gate failures fixed or task owned
   - did the complete Dart gate pass at reading closeout
-date: 2026-09-24
-status: confirmed failures; repairs pending under DART-STARTUP-READING.2.24 and .2.25
+date: 2026-11-21
+status: formatter24.1 focused-corrected; non-writing gate24.2 and SDK adapters25 remain pending
 tags: [dart, ci, sdk, formatter, regex, startup, defect]
 evidence: "At physical reading checkpoint 1f8f226f, Dart 3.13.3/dart_style 3.1.13 reports six changed test files and exits 1. Strict analysis separately exits 2 at matching.dart:725:42 and 1173:47 because SDK RegExp/RegExpMatch implementation is deprecated. Remaining stages independently pass 461 tests,25-owner / 47-package storage,CLI 66 twice and corpus 105. Source bytes are restored exactly; full gate remains failed."
 reverify:
@@ -17,7 +17,7 @@ reverify:
   - "cd dart && bash ../tools/run_dart_project_data.sh analyze --fatal-infos --fatal-warnings"
 ---
 
-# Exact failure and repair ownership
+# Historical failure and repair ownership
 
 `DART-STARTUP-READING.3.1` ran the unchanged `tools/run_dart_local.sh`.
 Its first format stage returned 1 after writing six committed tests. The gate uses
@@ -43,7 +43,7 @@ saved formatter diff; the committed source remains unchanged.
 
 `.2.24.1` owns the six formatting corrections after startup gates. `.2.24.2`
 separately owns a non-writing format gate, with failing/passing fixture byte-preservation
-proof and canonical infrastructure admission. Neither change is implemented here.
+proof and canonical infrastructure admission. Neither change was implemented at that checkpoint; current24.1 follows below.
 
 | Test basename under dart/test | Original bytes / SHA-256 | Formatted bytes / SHA-256 |
 | --- | --- | --- |
@@ -114,3 +114,127 @@ stages pass502 package tests, storage25 owners/47 packages, primary CLI66 twice
 and corpus105. Focused structural/current-grammar tests pass20. These results
 verify the bounded repair; they do not close `.2.24/.2.25` or make the complete
 component gate green. See [[dart-structural-pcre-parser-smoke-parity]].
+
+## Current formatter repair — 2026-11-21
+
+`DART-STARTUP-READING.2.24.1` activates at
+`dc322b495a5270d0c7a068352c029459d14ddab5`. Dart3.13.3 / formatter3.1.13
+with explicit language3.9 reproduces non-writing exit1 for exactly the six
+listed files. Five inputs still match the historical hashes above.
+`source_emitter_test.dart` instead includes the authored Count guards from
+`553f9d188`; the current activation commit is the comparison authority for all
+six files. No historical source snapshot is manufactured or committed.
+
+Formatting only those six files changes wrapping, indentation and optional
+trailing commas. Every diff hunk was reviewed. Repeat non-writing formatting
+returns0 with zero changes. The public analyzer parser/scanner comparison below
+preserves literal/comment lexemes, executable token order apart from optional
+trailing commas, and AST node shape against the activation sources. Its
+literal/comment changes and semantic one-field-record comma controls reject;
+a whitespace/optional-comma control passes. The first verifier draft inferred
+CommentToken where its next link has type Token; it failed to compile and is
+excluded from product RED credit. The corrected recipe follows.
+
+The six affected consumers pass47 tests with concurrency1, including native,
+restored/generated-plan and their independently analyzed/executed emitted
+controls. This is their existing coverage, not a new complete backend/carrier
+admission. Runtime sources, parser contracts, SDK constraints, analyzer severity
+and the gate script are unchanged. Non-writing gate24.2 and the existing
+strict-analysis adapter25 defects remain open; no complete Dart/CI PASS is
+claimed. Compatibility inventory25.1 precedes their full proof.
+
+### Reproduce the source-equivalence check
+
+From the repository root, write this authored verifier to ignored local storage:
+
+```bash
+cat > .linkedspec-data/check-dart24-format-equivalence.dart <<'DART'
+import 'dart:convert';
+import 'dart:io';
+import 'package:analyzer/dart/analysis/utilities.dart';
+import 'package:analyzer/dart/ast/ast.dart';
+import 'package:analyzer/dart/ast/token.dart';
+
+String signature(String source) {
+  final parsed = parseString(content: source, throwIfDiagnostics: false);
+  if (parsed.errors.isNotEmpty) {
+    throw StateError('Invalid verification input: ${parsed.errors}');
+  }
+  final records = <List<String>>[];
+  for (var token = parsed.unit.beginToken;; token = token.next!) {
+    for (Token? comment = token.precedingComments;
+        comment != null;
+        comment = comment.next) {
+      records.add(['comment', comment.lexeme]);
+    }
+    if (token.isEof) break;
+    final optionalComma = token.lexeme == ',' &&
+        const [')', ']', '}'].contains(token.next?.lexeme);
+    if (!optionalComma) records.add([token.type.toString(), token.lexeme]);
+  }
+  final shape = <String>[];
+  void visit(AstNode node) {
+    shape.add(node.runtimeType.toString());
+    for (final child in node.childEntities.whereType<AstNode>()) {
+      visit(child);
+    }
+    shape.add('/');
+  }
+  visit(parsed.unit);
+  return jsonEncode([records, shape]);
+}
+
+void main(List<String> args) {
+  if (args.length < 2) throw ArgumentError('base-commit relative-file...');
+  void control(String label, String a, String b, bool expectedEqual) {
+    if ((signature(a) == signature(b)) != expectedEqual) {
+      throw StateError('Equivalence control failed: $label');
+    }
+  }
+  control('layout/trailing comma', 'void f(){g(1,2);}',
+      'void f() { g(\n1,\n2,\n); }', true);
+  control('literal change', 'var x="a";', 'var x="b";', false);
+  control('comment change', '// a\nvar x=1;', '// b\nvar x=1;', false);
+  control('record comma is semantic', 'var x=(1,);', 'var x=(1);', false);
+  for (final path in args.skip(1)) {
+    if (path.startsWith('/') || path.split('/').contains('..')) {
+      throw ArgumentError('Expected repository-relative source path');
+    }
+    final old = Process.runSync('git', ['show', '${args.first}:$path'],
+        stdoutEncoding: utf8, stderrEncoding: utf8);
+    if (old.exitCode != 0) throw StateError('Cannot read baseline: ${old.stderr}');
+    if (signature(old.stdout as String) != signature(File(path).readAsStringSync())) {
+      throw StateError('Changed token, comment or AST shape: $path');
+    }
+    stdout.writeln('PASS $path');
+  }
+  stdout.writeln('PASS layout control and literal/comment/record falsifiers');
+}
+DART
+bash tools/run_dart_project_data.sh --packages=dart/.dart_tool/package_config.json \
+  .linkedspec-data/check-dart24-format-equivalence.dart \
+  dc322b495a5270d0c7a068352c029459d14ddab5 \
+  dart/test/callable_codeblock_literal_contract_test.dart \
+  dart/test/inter_match_gap_capture_contract_test.dart \
+  dart/test/recursive_observation_contract_test.dart \
+  dart/test/repeated_action_result_contract_test.dart \
+  dart/test/source_emitter_test.dart \
+  dart/test/unicode_rule_label_identity_routes_test.dart
+```
+
+It reads the original authored inputs from Git and the working files from disk.
+It requires that activation commit and the currently locked analyzer supplied by
+the existing test toolchain. It checks source equivalence in one environment;
+it does not replay a historical SDK or assert cross-version AST class identity.
+No token dump, module, log or generated snapshot is tracked.
+
+Focused test command, from `dart/`:
+
+```bash
+bash ../tools/run_dart_project_data.sh test --concurrency=1 \
+  test/callable_codeblock_literal_contract_test.dart \
+  test/inter_match_gap_capture_contract_test.dart \
+  test/recursive_observation_contract_test.dart \
+  test/repeated_action_result_contract_test.dart \
+  test/source_emitter_test.dart test/unicode_rule_label_identity_routes_test.dart
+```

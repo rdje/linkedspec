@@ -105,44 +105,39 @@ void main() {
     }
   });
 
-  test(
-    'emitted source reconstructs and executes every exact label',
-    () async {
-      const identity = 'unicode-label/emitted-規則-𐐀.spec';
-      final compiled = compileSpec(parseSpec(_source));
-      final emitted = emitDartSourceV2(compiled, identity);
-      final encodedPayload = RegExp(
-        "const _compiledSpecJsonBase64 = '([^']+)';",
-      ).firstMatch(emitted)![1]!;
-      final payload =
-          jsonDecode(
-                utf8.decode(
-                  base64Decode(encodedPayload),
-                  allowMalformed: false,
-                ),
-              )
-              as Map<String, Object?>;
-      final reconstructed = compileSpec(SpecFile.fromJson(payload));
-      expect(reconstructed.compiledRuleOrder, _allLabels);
-      expect(
-        buildGeneratedRulePlan(reconstructed).map((row) => row.label),
-        _allLabels,
-      );
+  test('emitted source reconstructs and executes every exact label', () async {
+    const identity = 'unicode-label/emitted-規則-𐐀.spec';
+    final compiled = compileSpec(parseSpec(_source));
+    final emitted = emitDartSourceV2(compiled, identity);
+    final encodedPayload = RegExp(
+      "const _compiledSpecJsonBase64 = '([^']+)';",
+    ).firstMatch(emitted)![1]!;
+    final payload =
+        jsonDecode(
+              utf8.decode(base64Decode(encodedPayload), allowMalformed: false),
+            )
+            as Map<String, Object?>;
+    final reconstructed = compileSpec(SpecFile.fromJson(payload));
+    expect(reconstructed.compiledRuleOrder, _allLabels);
+    expect(
+      buildGeneratedRulePlan(reconstructed).map((row) => row.label),
+      _allLabels,
+    );
 
-      final scratch = Directory.systemTemp.createTempSync(
-        'linkedspec-dart-unicode-label-emitted-',
-      );
-      final packageRoot = Directory.current.absolute;
-      final pubCache = Directory('${scratch.path}/pub-cache')..createSync();
-      addTearDown(() {
-        if (scratch.existsSync()) {
-          scratch.deleteSync(recursive: true);
-        }
-      });
+    final scratch = Directory.systemTemp.createTempSync(
+      'linkedspec-dart-unicode-label-emitted-',
+    );
+    final packageRoot = Directory.current.absolute;
+    final pubCache = Directory('${scratch.path}/pub-cache')..createSync();
+    addTearDown(() {
+      if (scratch.existsSync()) {
+        scratch.deleteSync(recursive: true);
+      }
+    });
 
-      Directory('${scratch.path}/lib').createSync();
-      Directory('${scratch.path}/bin').createSync();
-      File('${scratch.path}/pubspec.yaml').writeAsStringSync('''
+    Directory('${scratch.path}/lib').createSync();
+    Directory('${scratch.path}/bin').createSync();
+    File('${scratch.path}/pubspec.yaml').writeAsStringSync('''
 name: linkedspec_unicode_label_emitted_probe
 publish_to: none
 environment:
@@ -151,8 +146,8 @@ dependencies:
   linkedspec_dart:
     path: ${jsonEncode(packageRoot.path)}
 ''');
-      File('${scratch.path}/lib/generated.dart').writeAsStringSync(emitted);
-      File('${scratch.path}/bin/main.dart').writeAsStringSync('''
+    File('${scratch.path}/lib/generated.dart').writeAsStringSync(emitted);
+    File('${scratch.path}/bin/main.dart').writeAsStringSync('''
 import 'dart:convert';
 
 import 'package:linkedspec_unicode_label_emitted_probe/generated.dart'
@@ -174,30 +169,28 @@ void main() {
 }
 ''');
 
-      final environment = {...Platform.environment, 'PUB_CACHE': pubCache.path};
-      await _expectProcessSuccess(scratch, environment, const [
-        'pub',
-        'get',
-        '--offline',
-      ]);
-      await _expectProcessSuccess(scratch, environment, const [
-        'analyze',
-        '--fatal-infos',
-        '--fatal-warnings',
-      ]);
-      final run = await _expectProcessSuccess(scratch, environment, const [
-        'run',
-        'bin/main.dart',
-      ]);
-      expect(jsonDecode((run.stdout as String).trim()), {
-        'identity': identity,
-        'labels': _allLabels,
-        'plan': _allLabels,
-        'values': _allLabels,
-      });
-    },
-    timeout: const Timeout(Duration(minutes: 2)),
-  );
+    final environment = {...Platform.environment, 'PUB_CACHE': pubCache.path};
+    await _expectProcessSuccess(scratch, environment, const [
+      'pub',
+      'get',
+      '--offline',
+    ]);
+    await _expectProcessSuccess(scratch, environment, const [
+      'analyze',
+      '--fatal-infos',
+      '--fatal-warnings',
+    ]);
+    final run = await _expectProcessSuccess(scratch, environment, const [
+      'run',
+      'bin/main.dart',
+    ]);
+    expect(jsonDecode((run.stdout as String).trim()), {
+      'identity': identity,
+      'labels': _allLabels,
+      'plan': _allLabels,
+      'values': _allLabels,
+    });
+  }, timeout: const Timeout(Duration(minutes: 2)));
 
   test('strict loading and primary commands preserve every exact label', () {
     final scratch = Directory.systemTemp.createTempSync(
