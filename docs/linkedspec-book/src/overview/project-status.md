@@ -2849,7 +2849,11 @@ REP repair4.2.2.2 now adds33 focused groups, with133 direct dependents, five-mod
 syntax and eight fresh emitted positive modules passing. The original279d module
 comparison fails24/33 groups. Bound-dependent minimum/miss/maximum exits, alternative
 EX/E paths, iteration returns and rule-local dedicated bindings are repaired.
-Focused carrier/public4.3 and broad admission stay open.
+Focused carrier/public4.3 now passes9 composed groups plus14 generated-source
+contract groups. Get/file CLI/emission reject unsafe work; three new fresh modules
+retain falsey payloads, ordinary/post-terminal behavior and cross-phase results on
+repeated use. Syntax and exact book-source agreement pass. No production, public
+metadata or format change is required by this integration slice; broad admission stays open.
 Adjacent admission repairs4.4/4.5 own statement/control inline-literal failures
 and the documented direct conditional attempt discrepancy. P1 task4.6 owns an
 AND per-regex-only body that selects `<none>` and drops its code.
@@ -2859,6 +2863,7 @@ limits: `docs/knowledge/dart-recognition-effect-enforcement.md`; original diagno
 Perl mechanism and limits: `docs/knowledge/perl-recognition-executable-operand-effects.md`.
 Selected phases and exact reference-replay limits:
 `docs/knowledge/perl-recognition-selected-handler-flow.md`.
+Carrier recipes/limits: `docs/knowledge/perl-recognition-effect-carriers.md`.
 
 **Known Dart limitation — canonical Unicode key order:** the MCP serializer puts U+10000 before
 U+E000, whereas the neutral canonical-JSON implementation puts U+E000 first. ASCII and BMP-only

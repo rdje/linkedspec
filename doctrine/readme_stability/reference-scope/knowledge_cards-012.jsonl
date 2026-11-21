@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":2018,"lines":30,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-rule-call-selection-guard.md","sha256":"2138850f570e41d87e33d3697d368fc512f1a7513cff0ba90140a6f83e078b0f","type":"member"}
 {"bytes":3401,"lines":47,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-rule-code-rejection-routes.md","sha256":"b396ccbb78dcffb14bce104395fbc69388ba0ecb7e2f0f034633887483c5f6c5","type":"member"}
 {"bytes":1939,"lines":31,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-rule-invocation-accumulator-scope.md","sha256":"aab32b86c0cf9d2dc26f8ca0f450b3429a9de21ba3e08bf551155d4c9d7161b1","type":"member"}
 {"bytes":7181,"lines":94,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-rule-local-cursor-execution.md","sha256":"9a0a9b29bc8193a59255d64fa8784d61f40b9217e8e846a83362188d2b64a311","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":5690,"lines":62,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/structural-progressive-staged-authoring-doctrine.md","sha256":"65a9dcdcf76e8ef17a3a009ece7c259ffc4fd69b5dbedbeba6717ec9d93d8059","type":"member"}
 {"bytes":3143,"lines":42,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/substring-optional-arguments.md","sha256":"3378d2eac7ab3934c4306402a2c4a04ed9b3043578029620ed081e0d62252d55","type":"member"}
 {"bytes":2314,"lines":31,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/supplied-policy-reference-provenance.md","sha256":"6045e7c97a4b94e42993942cef1efb3a950d34f3c3ed3441d204b43cc9217435","type":"member"}
-{"bytes":17406,"lines":256,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/supporting-reading-closeout-audit.md","sha256":"0e01c3c58a7f04ba640dca503b4c4bea73d6905d455b5dd6df8edada20c3c016","type":"member"}

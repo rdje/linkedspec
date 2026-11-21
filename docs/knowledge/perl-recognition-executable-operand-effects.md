@@ -11,13 +11,17 @@ answers:
   - why did attached Perl branches lose recognition terminals
   - why does conditional recognize_once report no attempt on Perl
 date: 2026-11-20
-status: operands and selected owners focused-checked; carrier4.3 and broad verification pending
+status: operands/selected owners/carriers focused-checked; broad verification pending
 tags: [perl, recognition, effects, compiler, callable, ActionIR]
-evidence: "4.1: new21/selected79 and all250 helper assignments PASS. 4.2.1: focused owner27/dependents79, syntax and fresh emitted2 PASS; initial owner REDs and attached-terminal false rejection repaired. Later sequencing was pending at4.2.1; current completion is linked below. Carrier4.3 and broad verification remain pending."
+evidence: "4.1: new21/selected79 and all250 helper assignments PASS. 4.2.1: focused owner27/dependents79, syntax and fresh emitted2 PASS; initial owner REDs and attached-terminal false rejection repaired. Later sequencing was pending at4.2.1; current completion is linked below. Carrier4.3 is now focused-checked; broad verification remains pending."
 reverify:
   - "bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/recognition_owner_effects.t t/recognition_nested_effects.t t/recognition_transaction_perl_contract.t t/recursive_observation_perl_contract.t"
   - "bash tools/project_data_run.sh perl -Iperl -c perl/LinkedSpec/RecognitionEffects.pm"
 ---
+
+Carrier4.3 now passes9 composed Get/file-CLI/emission groups, with14 generated-source
+contract groups, syntax and exact book-source agreement. Three fresh modules are
+reused twice; [[perl-recognition-effect-carriers]] owns the recipe and limits.
 
 ## Selected-handler update — November20
 

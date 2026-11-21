@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-21 — verify Perl recognition effect carriers
+
+DART-STARTUP-READING.2.4.4.3 verifies Perl recognition effects through Get descriptor/parser admission, file CLI, emission rejection and three fresh emitted modules reused twice. Nine carrier groups cover falsey staged payloads, inert codeblocks/pure reads, ordinary/post-terminal functions and aggregate writes, cross-phase bindings, forbidden owner/callee/REP work and unused terminal authority. The14-group generated-source contract dependent and syntax pass; the exact book example matches the tested source. Public error envelopes and v2 metadata stay unchanged. Parent4 stays open through4.4-4.6; broad3.2/51.1 and maintenance remain deferred.
+
 ## 2026-11-21 — enforce Perl REP owner paths and rule-local binds
 
 DART-STARTUP-READING.2.4.4.2.2.2 enforces all four selected Perl REP owner paths: iteration-local versus rewritten returns, ordered/sparse and blind dispatch, minimum/miss/maximum and alternative EX/E exits. Finite-state cycle skipping preserves large-bound behavior. Dedicated transaction bindings now declare once per rule invocation, repairing action-to-hook and iteration-to-IT scope loss. Focused33 plus direct133, syntax and eight fresh emitted positives PASS; original five-module279d25b1b replay fails24/33 groups. Focused carrier4.3 and broad3.2/51.1 remain open.

@@ -1293,11 +1293,25 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   - [x] **LOCKSTEP** — Book/cards/live; normal hooks.
 
 - ID: `DART-STARTUP-READING.2.4.4.3`
-  Status: `pending`
+  Status: `done`
+  Activation: `74099048486d15b60cafed055b50d26d23318fd7`.
+  Verification tier: `focused`
+  Focused checks: Get/file-CLI/fresh emitted effect carriers, generated-source/recognition dependents, book/hooks.
+  Canonical trigger: Deferred3.2/51.1; no public contract or format change.
+  Claim verification: none: Authored correctness and integration expectations.
   Goal: Close focused Perl effect carrier/public integration after both repairs.
   Dependencies: `.4.1`, `.4.2`.
   Acceptance: Cover normal/fresh emitted negative/pure and ordinary/post-terminal behavior, update public qualifications; parent4 stays open through4.4/4.5/4.6. Full dependent/canonical proof stays3.2/51.1.
-  Commit: `pending`
+  Evidence: Carrier9/API14, syntax/book and exact example-source agreement PASS;3 fresh modules reused twice. No production change.
+  Commit: `DART-STARTUP-READING.2.4.4.3: verify Perl recognition effect carriers`.
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Get/file-CLI/fresh source cases.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Missing composed carrier consumer.
+  - [x] **FIX** — Authored integration test/public qualifications.
+  - [x] **ADDRESSED (verified)** —9/API14, syntax/book/source agreement.
+  - [x] **NO REGRESSION** — v2 contract; broad3.2/51.1 deferred.
+  - [x] **LOCKSTEP** — Book/card/live; normal hooks.
 
 - ID: `DART-STARTUP-READING.2.4.4.4`
   Status: `pending`

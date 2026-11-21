@@ -10,13 +10,17 @@ answers:
   - why does an AND per-regex-only I body disappear
   - which spelling selects a single Perl OR handler in the focused consumer
 date: 2026-11-20
-status: selected-handler focused repairs; carrier4.3 and broader verification pending
+status: selected-handler/carrier focused repairs; broader verification pending
 tags: [perl, recognition, HandlerIR, lifecycle, effects, compiler]
 evidence: "DART-STARTUP-READING.2.4.4.2.2.1: final handler22/planning5/direct-dependent106 PASS; raw-metadata69, syntax and two fresh emitted controls PASS. Original49cc85 module replay has15 failing groups/22. Final bridge-classification hardening proof is recorded below."
 reverify:
   - "bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/recognition_handler_effects.t t/recognition_owner_effects.t t/recognition_nested_effects.t t/recognition_transaction_perl_contract.t t/recursive_observation_perl_contract.t t/trace_ruleir_planning.t"
   - "bash tools/project_data_run.sh perl -Iperl -c perl/LinkedSpec/RecognitionHandlerFlow.pm"
 ---
+
+Carrier4.3 now passes9 composed Get/file-CLI/emission groups, with14 generated-source
+contract groups, syntax and exact book-source agreement. Three fresh modules are
+reused twice; [[perl-recognition-effect-carriers]] owns the recipe and limits.
 
 ## Actual selected structure, not a lifecycle-name guess
 

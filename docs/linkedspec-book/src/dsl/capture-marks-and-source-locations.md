@@ -264,6 +264,9 @@ output, authored diagnostics, exit/unbounded control, user or callable functions
 external/host work, raw code, and unknown nodes fail closed. Rule calls are classified transitively, and the
 runtime checks the same boundary before performing an effect.
 
+The focused Perl evidence below covers compiler admission and newly emitted
+execution. Runtime backstop and complete admission remain separately gated.
+
 Perl also classifies evaluated operands inside returns, control conditions,
 containers, access selectors and receiver chains. Given a registered `ident`
 function, these recognized-child expressions reject as `dynamic_callable`:
@@ -311,8 +314,8 @@ before ordinary effects. Rollback provides no variable journal.
 The focused owner consumer also covers switch common statements, pending operand
 effects, lazy stops and local returns. Two fresh emitted positive modules preserve
 the result. Selected handler paths, including all four explicit REP families, now have
-focused repairs4.2.2.1-.2. The focused carrier/public closeout4.3 and
-broad3.2/51.1 remain open.
+focused repairs4.2.2.1-.2. Focused Get/file-CLI/fresh emitted integration4.3
+also passes; adjacent admission4.4-4.6 and broad3.2/51.1 remain open.
 
 Current Perl literal lowering has a separate limitation: a bare
 `is_defined({|| ... })` statement or an inline literal in an attached condition
@@ -407,6 +410,51 @@ broader admission remains pending. A separate current limitation is owned by4.6:
 an AND rule whose sole body is a
 post-regex `I` block can select no body and drop that code. The action-present
 per-regex path is covered here; per-regex-only dispatch still needs repair.
+
+#### Perl Get, CLI and generated-source routes
+
+The focused integration checks cover the repaired source paths through normal
+Get, the file CLI, and independently loaded fresh emitted modules. A recognized
+child can return0 while its match boolean remains1:
+
+```text
+fn ident(value) { return(value) }
+Top:: I {
+ seen=3; items=[" a "]; cb={|| print("NEVER") };
+ tx=recognition_checkpoint(); matched=recognize_once(tx,call(Child));
+ length(input_text()); if(is_defined(cb)) { length(input_text()) };
+ payload=recognition_commit(tx);
+ seen=ident(add(seen,4)); items.push_back("b");
+ return(array(matched,payload,seen,items))
+}
+Child:AND
+ I { return(0) }
+ /x/
+```
+
+For input `x`, the result is `[1,0,7,[" a ","b"]]`. The callback body remains
+inert; the source reads are allowed while active; the function call and array
+mutation run after commit. Saving this source as a repository-relative file
+`recognition.spec` lets the normal CLI verify its canonical JSON result:
+
+```bash
+perl bin/linkedspec --spec-file recognition.spec --input x
+```
+
+Moving `items.push_back("b")` before commit rejects as a forbidden aggregate
+write. Get returns undef and puts the structured recognition code/effect in
+`runtime_ctx_ref`. The default CLI exits1 with no stdout and
+`linkedspec: parser compilation failed` on stderr. `emit_generated_source`
+produces no module and throws its existing `generated_source_emit_failed`
+wrapper, whose detail contains the recognition cause.
+
+Fresh emitted modules preserve the same values on repeated invocations,
+including bindings crossing REP iteration returns and action-to-LE boundaries.
+Their v2 metadata and minimal label/family plan remain unchanged. Regenerate
+outputs from authored `.spec` inputs to obtain compiler repairs; this focused
+proof concerns newly emitted handlers. Keep generated modules and test outputs
+in ignored repository-derived storage, outside Git. Full portable/runtime
+admission and the adjacent limitations described above remain open.
 
 #### Dart statement effects and staged values
 

@@ -8,12 +8,16 @@ answers:
   - why did a transaction created in an action fail in a later lifecycle hook
   - how does recognition owner analysis handle very large repetition bounds
 date: 2026-11-21
-status: focused implementation; carrier4.3 and broader3.2/51.1 remain open
+status: focused implementation/carriers; broader3.2/51.1 remains open
 tags: [perl, recognition, repetition, HandlerIR, lifecycle, scope]
 evidence: "DART-STARTUP-READING.2.4.4.2.2.2 owns the four selected REP templates, bound-dependent owner paths and dedicated rule-local bindings. Authored consumer: t/recognition_rep_handler_effects.t; final results are recorded in the task leaf."
 reverify:
   - "bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/recognition_rep_handler_effects.t t/recognition_handler_effects.t t/recognition_owner_effects.t t/recognition_nested_effects.t t/recognition_transaction_perl_contract.t t/recursive_observation_perl_contract.t t/trace_ruleir_planning.t"
 ---
+
+Carrier4.3 now passes9 composed Get/file-CLI/emission groups, with14 generated-source
+contract groups, syntax and exact book-source agreement. Three fresh modules are
+reused twice; [[perl-recognition-effect-carriers]] owns the recipe and limits.
 
 ## Selected iteration and exit structure
 

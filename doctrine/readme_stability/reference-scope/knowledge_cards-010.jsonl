@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":1822,"lines":26,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-single-numeric-array-constructor.md","sha256":"4272a587f9fda6be54390631da9f955be5f65d77a0eafd24cc8196bb7433b63f","type":"member"}
 {"bytes":10222,"lines":156,"owner":"SESSION-STARTUP-READING.54.1","path":"docs/knowledge/perl-slash-call-outer-block-validation.md","sha256":"b707897a86d356e0aca387e4c177c4cb1b33ca6b7519e4da89a43befad3a50ee","type":"member"}
 {"bytes":2447,"lines":37,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-sort-comparator-working-variable-capture.md","sha256":"b3faba1bb3168d8eb9eb194067cdb7ca225f93e2e2d7e7d578072ad258f353b5","type":"member"}
 {"bytes":3439,"lines":55,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.76.1","path":"docs/knowledge/perl-sorted-values-scalar-host-isolation.md","sha256":"e740c253650a1ca1edc9007571f30770e7eb678134d5ade8cc1a691b9548b43e","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":4756,"lines":62,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-action-edge-child-return-dispatch.md","sha256":"ed2a995cb674dcc05c325b3abca38edf360d765246bbd7245c9a977afaa96dc8","type":"member"}
 {"bytes":22850,"lines":230,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-action-parser-boundary-defects.md","sha256":"526026c797676c6b6eed055e491ee6710af201a56453f88cadcc3702a8a260da","type":"member"}
 {"bytes":3484,"lines":38,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-aggregate-selector-compile-rejection.md","sha256":"9968e38e2b2fef176f429f19445938d139e7c0abaf83299ff1d5b5f188275f93","type":"member"}
-{"bytes":8016,"lines":113,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-anonymous-capture-slice-family.md","sha256":"4aa55f8c7b698c7df694290d66b92d8aeabbbeaaf63500c004bbb3184fd3a496","type":"member"}
