@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "suite": "linkedspec-recognition-entry-perl-characterization",
+  "cases": [
+    {
+      "id": "conditional_match",
+      "family": "recognition-conditional",
+      "args": ["--spec-file", "{{REPO_ROOT}}/tests/recognition_effect_integration/conditional.spec", "--input", "p"],
+      "files": [],
+      "expect": {"exit": 0, "stdout": {"text": "[1,0,1]\n"}, "stderr": {"text": ""}, "files": []}
+    },
+    {
+      "id": "conditional_miss",
+      "family": "recognition-conditional",
+      "args": ["--spec-file", "{{REPO_ROOT}}/tests/recognition_effect_integration/conditional.spec", "--input", "x"],
+      "files": [],
+      "expect": {"exit": 0, "stdout": {"text": "[0,null,0]\n"}, "stderr": {"text": ""}, "files": []}
+    },
+    {
+      "id": "bound_match",
+      "family": "recognition-bound-control",
+      "args": ["--spec-file", "{{REPO_ROOT}}/tests/recognition_effect_integration/bound.spec", "--input", "p"],
+      "files": [],
+      "expect": {"exit": 0, "stdout": {"text": "[1,0,1]\n"}, "stderr": {"text": ""}, "files": []}
+    },
+    {
+      "id": "bound_miss",
+      "family": "recognition-bound-control",
+      "args": ["--spec-file", "{{REPO_ROOT}}/tests/recognition_effect_integration/bound.spec", "--input", "x"],
+      "files": [],
+      "expect": {"exit": 0, "stdout": {"text": "[0,null,0]\n"}, "stderr": {"text": ""}, "files": []}
+    },
+    {
+      "id": "ordinary_call_match_input",
+      "family": "recognition-call-control",
+      "args": ["--spec-file", "{{REPO_ROOT}}/tests/recognition_effect_integration/ordinary_call.spec", "--input", "p"],
+      "files": [],
+      "expect": {"exit": 0, "stdout": {"text": "[0,0]\n"}, "stderr": {"text": ""}, "files": []}
+    },
+    {
+      "id": "ordinary_call_miss_input",
+      "family": "recognition-call-control",
+      "args": ["--spec-file", "{{REPO_ROOT}}/tests/recognition_effect_integration/ordinary_call.spec", "--input", "x"],
+      "files": [],
+      "expect": {"exit": 0, "stdout": {"text": "[0,0]\n"}, "stderr": {"text": ""}, "files": []}
+    }
+  ]
+}

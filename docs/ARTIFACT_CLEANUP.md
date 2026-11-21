@@ -1,4 +1,4 @@
 # Latest artifact cleanup
 
-- Date: 2026-11-20T05:23:38Z
-- Summary: SESSION-STARTUP-READING.54.1 removed its consumed focused-test logs after terminal verification, confirming regular single-link ignored files and absence afterward. Authored tests, recipes and local build products remain; no physical-space claim. Broader cleanup/classification remains deferred under director rule24.
+- Date: 2026-11-21T05:17:44Z
+- Summary: DART-STARTUP-READING.2.4.3.2.0 removed two consumed draft CLI logs after terminal runs and the final six-route producer; regular single-link ignored same-volume files and post-removal absence verified. Authored inputs and final results remain. Broad cleanup stays deferred; no physical-space claim.

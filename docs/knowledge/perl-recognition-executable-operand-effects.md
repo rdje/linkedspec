@@ -26,7 +26,9 @@ reused twice; [[perl-recognition-effect-carriers]] owns the recipe and limits.
 Literal/admission4.4 now passes focused84 groups plus four selected Phase0 groups
 and bootstrap. Statement/control constructors and immediate handler rejection
 are canonical in [[perl-literal-predicate-admission]]. Conditional4.5 now has
-focused repair in [[perl-conditional-recognition-attempt]];4.6 and broad proof stay open.
+focused repair in [[perl-conditional-recognition-attempt]];4.6 is focused-checked in
+[[perl-and-per-regex-lifecycle-dispatch]]. Broad proof remains open; readiness
+[[recognition-entry-source-consistency]] owns the newly exposed entry discrepancy.
 
 ## Selected-handler update — November20
 

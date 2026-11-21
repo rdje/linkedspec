@@ -2875,8 +2875,19 @@ structural slot placement. The15-group consumer and56 direct-dependent groups
 pass71 across six files, including three fresh modules reused on match/miss and
 normal file CLI. Sparse/duplicate slots, captures, empty/null results and actual
 recognition admission are covered. Missing/malformed private authority rejects.
-Implementation4.1-4.6 is focused-checked; feature-completion3.2/51.1 is next.
+Implementation4.1-4.6 is focused-checked; full feature admission3.2/51.1 is open.
 Known literal/result-scope SESSION14 and blind handoff defects remain separate.
+Readiness3.2.0 checks the same early-I-return child through six normal runtime
+routes. Ordinary call returns payload0/cursor0 everywhere. With a transaction,
+Perl recognizes p and advances1, Rust reports a miss on p and x, while Dart,
+Julia and both Lua engines accept the early non-null return at cursor0 on both
+inputs. Direct and bound attempts agree within each runtime. This is an entry
+and acceptance discrepancy, not evidence of a direct-if syntax failure. The
+Perl example is a current profile rather than an adopted portable oracle.
+P1 repair3.2.1 is next; discovery/full admission3.2.2 also retains the existing
+Dart24/25 format and SDK-adapter blockers. The read-only preflights still fail;
+no full Dart or canonical PASS is claimed. The counterexample, producer and exact
+limits are in `docs/knowledge/recognition-entry-source-consistency.md`.
 The capture chapter shows repaired inline predicates and remaining healthy forms. Recipes and
 limits: `docs/knowledge/dart-recognition-effect-enforcement.md`; original diagnosis:
 `docs/knowledge/dart-recognition-effect-integration-gap.md`.

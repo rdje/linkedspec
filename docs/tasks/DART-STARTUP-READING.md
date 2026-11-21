@@ -85,7 +85,7 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Acceptance: Every child accounts for its exact source bytes and deltas, reconciles Knowledge before re-derivation,
     records comprehension and confirmed findings, runs necessary focused diagnostics and commits before the next child.
   Children: `.1.1-.1.55`; exact scopes and baseline evidence below, read in numeric order.
-  Reading-child dependencies below name committed predecessors; each was clean with brief0.
+  Reading dependencies: .1.1 depends on .0; .1.N depends on .1.(N-1) for N2-55. Each predecessor was committed clean with brief0.
   Each reading child must read its scope/deltas, reconcile facts/repairs and commit comprehension/proof.
   Parent1 Goal/Acceptance apply to every reading child.
   Verification: 55/55 children complete; `.1.1-.1.55` own exact reading/comprehension evidence. Independent .3.1/.3.2 audit verifies every child commit; .3.2 closes this reading container under the director-delegated one-time ADR0114 exception. Runtime gate failures and all repairs remain open.
@@ -93,7 +93,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.1`
   Status: `done`
-  Dependencies: `.0`.
   Scope: `dart/README.md` lines 1-528; `dart/analysis_options.yaml` lines 1-8; `dart/bin/corpus_runner.dart` lines 1-7; `dart/bin/linkedspec_dart.dart` lines 1-7; `dart/lib/linkedspec_dart.dart` lines 1-291; `dart/lib/src/action/action_ast.dart` lines 1-659
   Baseline evidence: 1500 fragments / 60321 bytes; ordered range SHA-256 `5b8b991130efbf43a7436c1be04c1e7714e523090e8444a6c3b99e95dcfa6c24`.
   Verification tier: `focused`
@@ -106,7 +105,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.2`
   Status: `done`
-  Dependencies: `.1.1`.
   Scope: `dart/lib/src/action/action_ast.dart` lines 660-1470; `dart/lib/src/action/action_contracts.dart` lines 1-689
   Baseline evidence: 1500 fragments / 36093 bytes; ordered range SHA-256 `58e542868b01b0f47b075b76542d1d93b74e55fde28c0764719afb2404c5cb86`.
   Verification tier: `focused`
@@ -119,7 +117,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.3`
   Status: `done`
-  Dependencies: `.1.2`.
   Scope: `dart/lib/src/action/action_contracts.dart` lines 690-1191; `dart/lib/src/action/action_parser.dart` lines 1-998
   Baseline evidence: 1500 fragments / 43988 bytes; ordered range SHA-256 `86d0b11709fb23b89543bc7702a52e4de20e7a662abd45991fdbf49c039a25b2`.
   Verification tier: `focused`
@@ -132,7 +129,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.4`
   Status: `done`
-  Dependencies: `.1.3`.
   Scope: `dart/lib/src/action/action_parser.dart` lines 999-2498
   Baseline evidence: 1500 fragments / 42924 bytes; ordered range SHA-256 `e1ee70f3b01280be2cc974032e13c752c5596dcb86203d0b981297bab62961c1`.
   Verification tier: `focused`
@@ -145,7 +141,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.5`
   Status: `done`
-  Dependencies: `.1.4`.
   Scope: `dart/lib/src/action/action_parser.dart` lines 2499-2536; `dart/lib/src/action/callable_contract.dart` lines 1-331; `dart/lib/src/action/function_registry.dart` lines 1-251; `dart/lib/src/ast/spec_ast.dart` lines 1-880
   Baseline evidence: 1500 fragments / 42210 bytes; ordered range SHA-256 `83113bdbe3a1f8bd8dcd844726c74d2571cc7c40582ff8a4b070f00b8808ec72`.
   Verification tier: `focused`
@@ -158,7 +153,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.6`
   Status: `done`
-  Dependencies: `.1.5`.
   Scope: `dart/lib/src/ast/spec_ast.dart` lines 881-949; `dart/lib/src/cli/linkedspec_dart_cli.dart` lines 1-222; `dart/lib/src/cli/primary_cli.dart` lines 1-752; `dart/lib/src/compiler/compiled_spec.dart` lines 1-457
   Baseline evidence: 1500 fragments / 43571 bytes; ordered range SHA-256 `f6457805cd2c3fae84295255bf78d288bfee4a5d51589deb0093326aa03ad9b3`.
   Verification tier: `focused`
@@ -171,7 +165,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.7`
   Status: `done`
-  Dependencies: `.1.6`.
   Scope: `dart/lib/src/compiler/compiled_spec.dart` lines 458-1921; `dart/lib/src/corpus/manifest_runner.dart` lines 1-36
   Baseline evidence: 1500 fragments / 47088 bytes; ordered range SHA-256 `8b79b09c5579c7f537d325f711d546a719e5ee5051b8a7b3ff1154212faa02c3`.
   Verification tier: `focused`
@@ -184,7 +177,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.8`
   Status: `done`
-  Dependencies: `.1.7`.
   Scope: `dart/lib/src/corpus/manifest_runner.dart` lines 37-563; `dart/lib/src/io/spec_loader.dart` lines 1-491; `dart/lib/src/mcp/mcp_contract.dart` lines 1-9
   Baseline evidence: 1027 fragments / 29012 bytes; ordered range SHA-256 `2a53e931922db03a565eb608c63819a85c69b122c2b2e416b864b50a807845e3`.
   Verification tier: `focused`
@@ -197,7 +189,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.9`
   Status: `done`
-  Dependencies: `.1.8`.
   Scope: `dart/lib/src/mcp/mcp_contract.dart` bytes 320-65855
   Baseline evidence: 1 fragments / 65536 bytes; ordered range SHA-256 `0f1840a572eb4dae75c8b885cb994bf9844681670769813b98485144628d1342`.
   Verification tier: `focused`
@@ -210,7 +201,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.10`
   Status: `done`
-  Dependencies: `.1.9`.
   Scope: `dart/lib/src/mcp/mcp_contract.dart` bytes 65856-83214; `dart/lib/src/mcp/mcp_contract_runtime.dart` lines 1-480; `dart/lib/src/mcp/mcp_server.dart` lines 1-1019
   Baseline evidence: 1500 fragments / 61935 bytes; ordered range SHA-256 `25354cec292d3b79780830dd1954708b52f5622be1848300a7fdb035e2cc596c`.
   Verification tier: `focused`
@@ -223,7 +213,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.11`
   Status: `done`
-  Dependencies: `.1.10`.
   Scope: `dart/lib/src/mcp/mcp_server.dart` lines 1020-1092; `dart/lib/src/mcp/mcp_wire.dart` lines 1-683; `dart/lib/src/parser/spec_parser.dart` lines 1-744
   Baseline evidence: 1500 fragments / 39800 bytes; ordered range SHA-256 `cbec781fdd0ee92e762837ad3b13c4c958e458a052e5cb44ecab17b1166bb36c`.
   Verification tier: `focused`
@@ -236,7 +225,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.12`
   Status: `done`
-  Dependencies: `.1.11`.
   Scope: `dart/lib/src/parser/spec_parser.dart` lines 745-1567; `dart/lib/src/parser/staged_parser_registry.dart` lines 1-677
   Baseline evidence: 1500 fragments / 41630 bytes; ordered range SHA-256 `279ad70c6021662ca7bc2c67131b1b6e57ddc8770d7213cb55ecebb560c57410`.
   Verification tier: `focused`
@@ -249,7 +237,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.13`
   Status: `done`
-  Dependencies: `.1.12`.
   Scope: `dart/lib/src/parser/staged_parser_registry.dart` lines 678-761; `dart/lib/src/parser/unicode_rule_label.dart` lines 1-882; `dart/lib/src/parser/user_function_definition_parser.dart` lines 1-282; `dart/lib/src/parser/user_function_definition_shell.dart` lines 1-252
   Baseline evidence: 1500 fragments / 48522 bytes; ordered range SHA-256 `3aac67289b62a4b64af576c4fc7be021e226241b1a3b5d5a57ed0a0bf30e9a2e`.
   Verification tier: `focused`
@@ -262,7 +249,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.14`
   Status: `done`
-  Dependencies: `.1.13`.
   Scope: `dart/lib/src/parser/user_function_definition_shell.dart` lines 253-1006; `dart/lib/src/runtime/bounded_child_parse_authority.dart` lines 1-746
   Baseline evidence: 1500 fragments / 44607 bytes; ordered range SHA-256 `0b7f74ece3a18212c310d4d07fcbd1c737cc20f0e1ba63fa7c49c45705b4e4b1`.
   Verification tier: `focused`
@@ -275,7 +261,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.15`
   Status: `done`
-  Dependencies: `.1.14`.
   Scope: `dart/lib/src/runtime/bounded_child_parse_authority.dart` lines 747-1504; `dart/lib/src/runtime/generated_plan.dart` lines 1-68; `dart/lib/src/runtime/interpreter.dart` lines 1-674
   Baseline evidence: 1500 fragments / 45477 bytes; ordered range SHA-256 `0a7059216664bb263dfa5684aebe8ad64a2769a48daf82180f825023cee8e587`.
   Verification tier: `focused`
@@ -288,7 +273,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.16`
   Status: `done`
-  Dependencies: `.1.15`.
   Scope: `dart/lib/src/runtime/interpreter.dart` lines 675-2174
   Baseline evidence: 1500 fragments / 43183 bytes; ordered range SHA-256 `8f0321e727ef887a325ffc9316ba3d84943f99e8876f52a10940a4f4adcd676a`.
   Verification tier: `focused`
@@ -301,7 +285,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.17`
   Status: `done`
-  Dependencies: `.1.16`.
   Scope: `dart/lib/src/runtime/interpreter.dart` lines 2175-3674
   Baseline evidence: 1500 fragments / 40984 bytes; ordered range SHA-256 `481c979fa65c5cbb5e3b55b57950c4821a34d76ba4f9807361e0e3900b1337f9`.
   Verification tier: `focused`
@@ -314,7 +297,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.18`
   Status: `done`
-  Dependencies: `.1.17`.
   Scope: `dart/lib/src/runtime/interpreter.dart` lines 3675-5174
   Baseline evidence: 1500 fragments / 45330 bytes; ordered range SHA-256 `f406ef9dc15561cb17edf029f5c24ecefffe483fa9508ac0046337ce4d28726f`.
   Verification tier: `focused`
@@ -327,7 +309,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.19`
   Status: `done`
-  Dependencies: `.1.18`.
   Scope: `dart/lib/src/runtime/interpreter.dart` lines 5175-6674
   Baseline evidence: 1500 fragments / 43446 bytes; ordered range SHA-256 `6773e512221317f9ae4d6328c1b6e5ac2637b40deb6df0354011c5848b64b768`.
   Verification tier: `focused`
@@ -340,7 +321,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.20`
   Status: `done`
-  Dependencies: `.1.19`.
   Scope: `dart/lib/src/runtime/interpreter.dart` lines 6675-8174
   Baseline evidence: 1500 fragments / 41244 bytes; ordered range SHA-256 `d782685b64732f0f5b9e4c2ad7602a6dd5a5bb86c4d04d113ede296f2c8695a5`.
   Verification tier: `focused`
@@ -353,7 +333,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.21`
   Status: `done`
-  Dependencies: `.1.20`.
   Scope: `dart/lib/src/runtime/interpreter.dart` lines 8175-9674
   Baseline evidence: 1500 fragments / 39933 bytes; ordered range SHA-256 `39c0601fbb75a0036aca7ac6561644e83545c0b6a25617a053ddd6a49e4b2cf7`.
   Verification tier: `focused`
@@ -366,7 +345,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.22`
   Status: `done`
-  Dependencies: `.1.21`.
   Scope: `dart/lib/src/runtime/interpreter.dart` lines 9675-10274; `dart/lib/src/runtime/matching.dart` lines 1-900
   Baseline evidence: 1500 fragments / 42836 bytes; ordered range SHA-256 `2bb30b2905fecc8005a1de903fa1c7d3f1f15f876f4eb7d4590cb943c25056b9`.
   Verification tier: `focused`
@@ -379,7 +357,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.23`
   Status: `done`
-  Dependencies: `.1.22`.
   Scope: `dart/lib/src/runtime/matching.dart` lines 901-1917; `dart/lib/src/runtime/recognition_transaction.dart` lines 1-483
   Baseline evidence: 1500 fragments / 41162 bytes; ordered range SHA-256 `b8c607a80450ab598246cff0a98def4fa05b730b63509fbfabb57587ee3d090d`.
   Verification tier: `focused`
@@ -392,7 +369,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.24`
   Status: `done`
-  Dependencies: `.1.23`.
   Scope: `dart/lib/src/runtime/recognition_transaction.dart` lines 484-965; `dart/lib/src/runtime/semantic_observation.dart` lines 1-113; `dart/lib/src/runtime/source_location.dart` lines 1-599; `dart/lib/src/runtime/staged_ast_enrichment.dart` lines 1-306
   Baseline evidence: 1500 fragments / 48312 bytes; ordered range SHA-256 `a09f9b09d23941bc183e07f9407082cdcd58bf093f1687190fff3e4c691d2725`.
   Verification tier: `focused`
@@ -405,7 +381,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.25`
   Status: `done`
-  Dependencies: `.1.24`.
   Activation: `9c644ecb6de2dd2009f886f3fd0342dfc1c82947` after canonical containment .9; root status empty and brief zero bytes.
   Scope: `dart/lib/src/runtime/staged_ast_enrichment.dart` lines 307-1806
   Baseline evidence: 1500 fragments / 47254 bytes; ordered range SHA-256 `bf43c5c6f0b58628cc87531c45964101688d5d41528c3d4f7c0234980573a40f`.
@@ -419,7 +394,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.26`
   Status: `done`
-  Dependencies: `.1.25`.
   Activation: `692c5363e2dbdde7def2e8b3697aa65fac737858`; root status empty, brief zero bytes, and prior commit jobs consumed.
   Scope: `dart/lib/src/runtime/staged_ast_enrichment.dart` lines 1807-3306
   Baseline evidence: 1500 fragments / 43782 bytes; ordered range SHA-256 `66adc3328ccd2542542f637e13a637bf485b6c47c53e16fcbf39d39f430aaf3c`.
@@ -433,7 +407,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.27`
   Status: `done`
-  Dependencies: `.1.26`.
   Activation: `2b8b4bd7dc29f0915e804b9aaf99c70603daf305`; root status empty, brief zero bytes, and prior commit jobs consumed.
   Scope: `dart/lib/src/runtime/staged_ast_enrichment.dart` lines 3307-3321; `dart/lib/src/runtime/staged_parse_job.dart` lines 1-296; `dart/lib/src/runtime/unicode_case_mapping.dart` lines 1-1189
   Baseline evidence: 1500 fragments / 39481 bytes; ordered range SHA-256 `2836d0a3697feb9ee846814088e1568659dff5ca55cf22e0e63a4bcb4ddc3943`.
@@ -447,7 +420,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.28`
   Status: `done`
-  Dependencies: `.1.27`.
   Activation: `dfc57ce191d4191b1d7e4fb957756bf35d63971b`; root status empty, brief zero bytes, and prior commit jobs consumed.
   Scope: `dart/lib/src/runtime/unicode_case_mapping.dart` lines 1190-2689
   Baseline evidence: 1500 fragments / 38936 bytes; ordered range SHA-256 `d3624127d86fe475310802502f59b8ef5c8d3cd1ef6f3d187603038f4d994e1c`.
@@ -461,7 +433,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.29`
   Status: `done`
-  Dependencies: `.1.28`.
   Activation: `17341bbe0b8822b1130bd346e3b966089786b68a`; root status empty, brief zero bytes, and prior commit jobs consumed.
   Scope: `dart/lib/src/runtime/unicode_case_mapping.dart` lines 2690-3835; `dart/lib/src/scaffold.dart` lines 1-7; `dart/lib/src/semantic/semantic_call_projection.dart` lines 1-347
   Baseline evidence: 1500 fragments / 37172 bytes; ordered range SHA-256 `83fc2f7982759ace4650de163a5476dec075705d2189a6b7dfaa62dbecd37b44`.
@@ -475,7 +446,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.30`
   Status: `done`
-  Dependencies: `.1.29`.
   Activation: `b80acc01545fa62662e3494f040b7b29f8ca4c00`; root status empty, brief zero bytes, and prior commit jobs consumed.
   Scope: `dart/lib/src/semantic/semantic_call_projection.dart` lines 348-1448; `dart/lib/src/semantic/semantic_index.dart` lines 1-399
   Baseline evidence: 1500 fragments / 43400 bytes; ordered range SHA-256 `dfb617b92de600f17db8c40cd395a7ae44ab3585fb9855bdee87194026c7b184`.
@@ -489,7 +459,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.31`
   Status: `done`
-  Dependencies: `.1.30`.
   Activation: `3f21f3b084fbbd8c51ce2387ed8cc1c5bb6ffa3b`; root status empty, brief zero bytes, and prior commit jobs consumed.
   Scope: `dart/lib/src/semantic/semantic_index.dart` lines 400-1231; `dart/lib/src/semantic/semantic_query.dart` lines 1-668
   Baseline evidence: 1500 fragments / 43744 bytes; ordered range SHA-256 `97e9ea5dea6e3df014713a0e97e4da4901cea4492bc8a3882432076359c1459a`.
@@ -503,7 +472,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.32`
   Status: `done`
-  Dependencies: `.1.31`.
   Activation: `26ea4d8e4f9dab177c4eb6665bc86dc379cdf88e`; root status empty, brief zero bytes, and prior commit jobs consumed.
   Scope: `dart/lib/src/semantic/semantic_query.dart` lines 669-1494; `dart/lib/src/semantic/semantic_runtime_projection.dart` lines 1-293; `dart/lib/src/semantic/semantic_static_projection.dart` lines 1-381
   Baseline evidence: 1500 fragments / 45289 bytes; ordered range SHA-256 `a9840cda06264c510391dbfee2973149c0b49d4bc166deae4ee728e56b2d8b43`.
@@ -517,7 +485,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.33`
   Status: `done`
-  Dependencies: `.1.32`.
   Activation: `802582d27453e1e27c729c50c18bd5d19b3127cf`; root status empty, brief zero bytes, and prior commit jobs consumed.
   Scope: `dart/lib/src/semantic/semantic_static_projection.dart` lines 382-1664; `dart/lib/src/semantic/sha256.dart` lines 1-162; `dart/lib/src/source_emitter.dart` lines 1-55
   Baseline evidence: 1500 fragments / 42984 bytes; ordered range SHA-256 `cdfa9bab2bdb9a54c5384b022a6ad338b6cbc2270e520f2724562c92858f9faa`.
@@ -531,7 +498,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.34`
   Status: `done`
-  Dependencies: `.1.33`.
   Activation: `df88085f2b4e794582bfcf65fcad8fc5cb9fb2d3`; root status empty, brief zero bytes, and prior commit jobs consumed.
   Scope: `dart/lib/src/source_emitter.dart` lines 56-796; `dart/lib/src/trace/trace.dart` lines 1-404; `dart/lib/src/validation/spec_validator.dart` lines 1-355
   Baseline evidence: 1500 fragments / 45347 bytes; ordered range SHA-256 `eeb90e20a592b2b167b08f10280b0b86b5778fbb3912bf0d74e37b2cb4049cea`.
@@ -545,7 +511,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.35`
   Status: `done`
-  Dependencies: `.1.34`.
   Activation: `7f32f90b406581233272301855a7b0c505d89bd9`; root status empty, brief zero bytes, and prior commit jobs consumed.
   Scope: `dart/lib/src/validation/spec_validator.dart` lines 356-1072; `dart/pubspec.lock` lines 1-381; `dart/pubspec.yaml` lines 1-10; `dart/test/action_ast_parser_test.dart` lines 1-189; `dart/test/action_contracts_test.dart` lines 1-203
   Baseline evidence: 1500 fragments / 44700 bytes; ordered range SHA-256 `2d5776c4afc82f1631de7ea0df2208c2fe899ec5059b2cf1227e7db0d969181d`.
@@ -559,7 +524,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.36`
   Status: `done`
-  Dependencies: `.1.35`.
   Activation: `6cb42d876d605830bdb429236e08d553a541fd9d`; root status empty, brief zero bytes, and prior commit jobs consumed.
   Scope: `dart/test/action_contracts_test.dart` lines 204-205; `dart/test/callable_codeblock_literal_contract_test.dart` lines 1-1080; `dart/test/compiled_spec_test.dart` lines 1-418
   Baseline evidence: 1500 fragments / 48187 bytes; ordered range SHA-256 `2e49dc784db23bc6db5df83e9df7a2f327a4e28701f862cbb723b876fb0f1c32`.
@@ -573,7 +537,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.37`
   Status: `done`
-  Dependencies: `.1.36`.
   Activation: `eaf4331e71bbc8e0c3f04162fb915bddc8cfea96`; intake .80.0 committed, root clean, brief zero bytes and commit jobs consumed.
   Scope: `dart/test/compiled_spec_test.dart` lines 419-478; `dart/test/complete_named_mark_contract_test.dart` lines 1-92; `dart/test/corpus_manifest_test.dart` lines 1-883; `dart/test/diagnostic_output_contract_test.dart` lines 1-342; `dart/test/duplicate_regex_slot_identity_contract_test.dart` lines 1-123
   Baseline evidence: 1500 fragments / 44134 bytes; ordered range SHA-256 `d8061f34d57331a6b1eb22b71e9db4b23ef20776e6fd224a393d33560af4e63e`.
@@ -587,7 +550,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.38`
   Status: `done`
-  Dependencies: `.1.37`.
   Activation: `7b9df4e722e056b6c264f1e6e7a4176bfe40bddc`; previous reading committed, root clean, brief zero bytes and all jobs consumed.
   Scope: `dart/test/duplicate_regex_slot_identity_contract_test.dart` lines 124-477; `dart/test/frontend_compiler_trace_test.dart` lines 1-112; `dart/test/function_registry_test.dart` lines 1-111; `dart/test/function_staged_trace_test.dart` lines 1-205; `dart/test/inter_match_gap_capture_contract_test.dart` lines 1-718
   Baseline evidence: 1500 fragments / 45409 bytes; ordered range SHA-256 `9e400f77481ca5ab9761503708762a188b01158025859d6ea88c923ca566962b`.
@@ -601,7 +563,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.39`
   Status: `done`
-  Dependencies: `.1.38`.
   Activation: `91d59b3c434c49387f1f9a424cacdbb38f50318c`; prior reading committed, root clean, zero-byte brief and all jobs consumed.
   Scope: `dart/test/inter_match_gap_capture_contract_test.dart` lines 719-1588; `dart/test/logical_helper_contract_test.dart` lines 1-454; `dart/test/map_leaves_mutation_contract_test.dart` lines 1-176
   Baseline evidence: 1500 fragments / 46756 bytes; ordered range SHA-256 `7532ddaf24a3a8d860edd53734f8510f02aab378c648049d8004df11b9240bbe`.
@@ -615,7 +576,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.40`
   Status: `done`
-  Dependencies: `.1.39`.
   Activation: `5886ec15b777fe059495430e29e31d67269bd9e6`; prior reading committed, root clean, zero-byte brief and all jobs consumed.
   Scope: `dart/test/map_leaves_mutation_contract_test.dart` lines 177-829; `dart/test/mcp_contract_dart_binding_test.dart` lines 1-142; `dart/test/mcp_server_dart_admission_test.dart` lines 1-705
   Baseline evidence: 1500 fragments / 49088 bytes; ordered range SHA-256 `3e97998d6e2a3be4b40a67e64370b30d81f61d499448b1545199bd5c146aad18`.
@@ -629,7 +589,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.41`
   Status: `done`
-  Dependencies: `.1.40`.
   Activation: `d2fa7b4d97c3ceeedef172ef2934d5ad595682ab`; prior reading committed, root clean, zero-byte brief and all jobs consumed.
   Scope: `dart/test/mcp_server_dart_admission_test.dart` lines 706-962; `dart/test/mcp_server_dart_dispatch_test.dart` lines 1-665; `dart/test/mcp_server_dart_stdio_test.dart` lines 1-575; `dart/test/native_pipeline_trace_test.dart` lines 1-3
   Baseline evidence: 1500 fragments / 48287 bytes; ordered range SHA-256 `9d0046da1a830ed022b091666b7529eee81e6f5f9bf7f19ec0522674d09662f5`.
@@ -643,7 +602,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.42`
   Status: `done`
-  Dependencies: `.1.41`.
   Activation: `0e832ae4e1f37091768d5335e87600522ae5c78d`; prior reading committed, root clean, zero-byte brief and all jobs consumed.
   Scope: `dart/test/native_pipeline_trace_test.dart` lines 4-182; `dart/test/primary_cli_test.dart` lines 1-303; `dart/test/progressive_span_dispatch_contract_test.dart` lines 1-614; `dart/test/punctuation_light_zero_arg_contract_test.dart` lines 1-188; `dart/test/recognition_transaction_contract_test.dart` lines 1-216
   Baseline evidence: 1500 fragments / 48485 bytes; ordered range SHA-256 `9c7110f9999de79d39fcbef6563d11e3074fa8cc0f1225ea72acde4a08d9b964`.
@@ -657,7 +615,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.43`
   Status: `done`
-  Dependencies: `.1.42`.
   Activation: `c162a5d7e576f3afe355decfa97189c2cf318a5d`; prior reading committed, root clean, zero-byte brief and all jobs consumed.
   Scope: `dart/test/recognition_transaction_contract_test.dart` lines 217-919; `dart/test/recursive_observation_contract_test.dart` lines 1-464; `dart/test/repeated_action_result_contract_test.dart` lines 1-333
   Baseline evidence: 1500 fragments / 45121 bytes; ordered range SHA-256 `f3d235974eaaeeea66058678ef238f7dc59b2f2ae3cbbebfdf45d2bd0f0c7ba9`.
@@ -671,7 +628,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.44`
   Status: `done`
-  Dependencies: `.1.43`.
   Activation: `f6e3382101b3fad031b5274c49f48ae16c2e3579`; prior reading committed, root clean, zero-byte brief and all jobs consumed.
   Scope: `dart/test/repeated_action_result_contract_test.dart` lines 334-498; `dart/test/root_rule_selection_admission_test.dart` lines 1-536; `dart/test/root_rule_selection_core_test.dart` lines 1-229; `dart/test/root_rule_selection_routes_test.dart` lines 1-272; `dart/test/rule_local_cursor_contract_test.dart` lines 1-298
   Baseline evidence: 1500 fragments / 45785 bytes; ordered range SHA-256 `9ef35e9b346de215c0aa27b98d902398b99af0c89cb80fb081025ad1300a0080`.
@@ -685,7 +641,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.45`
   Status: `done`
-  Dependencies: `.1.44`.
   Activation: `4d2b242799b74db387eb5c010bb2e83bd923360b`; prior reading committed, root clean, zero-byte brief and all jobs consumed.
   Scope: `dart/test/rule_local_cursor_contract_test.dart` lines 299-456; `dart/test/rule_local_cursor_descriptor_test.dart` lines 1-257; `dart/test/rule_local_cursor_execution_test.dart` lines 1-411; `dart/test/rule_local_cursor_normalization_test.dart` lines 1-267; `dart/test/runtime_interpreter_test.dart` lines 1-407
   Baseline evidence: 1500 fragments / 41762 bytes; ordered range SHA-256 `acfee426913e8f0602f3c8d0e24984ed8845938126fad2a4903ee06830224de6`.
@@ -699,7 +654,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.46`
   Status: `done`
-  Dependencies: `.1.45`.
   Activation: `db762cd7b35b83243467dd117e7e965072e1ddf6`; prior reading committed, root clean, zero-byte brief and all jobs consumed.
   Scope: `dart/test/runtime_interpreter_test.dart` lines 408-1821; `dart/test/runtime_matching_test.dart` lines 1-86
   Baseline evidence: 1500 fragments / 39292 bytes; ordered range SHA-256 `3f375018241ada715ebede846b8f23a8eff225c44ab7717ee258974271afcc3f`.
@@ -715,7 +669,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.47`
   Status: `done`
-  Dependencies: `.1.46`.
   Activation: `ad64f76fb0c9b79dac18d5b9723eaf108d68954b` after approved containment .11; brief empty, root clean and all jobs consumed.
   Scope: `dart/test/runtime_matching_test.dart` lines 87-256; `dart/test/scalar_text_contract_test.dart` lines 1-26; `dart/test/self_hosted_unicode_rule_label_test.dart` lines 1-60; `dart/test/semantic_index_call_projection_test.dart` lines 1-229; `dart/test/semantic_index_compilation_foundation_test.dart` lines 1-305; `dart/test/semantic_index_query_kernel_test.dart` lines 1-470; `dart/test/semantic_index_runtime_observation_routes_test.dart` lines 1-240
   Baseline evidence: 1500 fragments / 50626 bytes; ordered range SHA-256 `5a4ed53c1cb14de136ea8fbf17e38bdb4d8d0c6b2d7e7564a10f16c0b260ef8a`.
@@ -728,7 +681,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.48`
   Status: `done`
-  Dependencies: `.1.47`.
   Activation: `af15ee1c818ea50bd63eab84bfb9938e2ef59869`; clean/brief0/no jobs.
   Scope: `dart/test/semantic_index_runtime_observation_routes_test.dart` lines 241-462; `dart/test/semantic_index_runtime_observation_test.dart` lines 1-284; `dart/test/semantic_index_runtime_projection_test.dart` lines 1-281; `dart/test/semantic_index_source_foundation_test.dart` lines 1-299; `dart/test/semantic_index_static_graph_test.dart` lines 1-248; `dart/test/semantic_introspection_dart_admission_test.dart` lines 1-166
   Baseline evidence: 1500 fragments / 48937 bytes; ordered range SHA-256 `8ad7fb9cc1bf8824d136e740381789ad3cb097cc6ba3bb6f0856a909e44deb07`.
@@ -741,7 +693,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.49`
   Status: `done`
-  Dependencies: `.1.48`.
   Activation: `df34dc4cc0a88e7ece0e056581bc88a6196f1269`; clean/brief0/no jobs.
   Scope: `dart/test/semantic_introspection_dart_admission_test.dart` lines 167-779; `dart/test/smoke_test.dart` lines 1-16; `dart/test/source_boundary_compatibility_aliases_test.dart` lines 1-342; `dart/test/source_emitter_test.dart` lines 1-529
   Baseline evidence: 1500 fragments / 48927 bytes; ordered range SHA-256 `e2a11d82a1f815d300cef855cb47bc8ecae541e94b10a673fd7aa343f8123b98`.
@@ -754,7 +705,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.50`
   Status: `done`
-  Dependencies: `.1.49`.
   Activation: `fd812044d894e95664258e6b2cac6bf8e02f5f8a`; clean/brief0/no jobs.
   Scope: `dart/test/source_emitter_test.dart` lines 530-866; `dart/test/spec_ast_test.dart` lines 1-104; `dart/test/spec_loader_test.dart` lines 1-268; `dart/test/spec_parser_test.dart` lines 1-256; `dart/test/spec_validator_test.dart` lines 1-244; `dart/test/staged_ast_enrichment_contract_test.dart` lines 1-291
   Baseline evidence: 1500 fragments / 45895 bytes; ordered range SHA-256 `28ad1b8331d1a781e44aa8f0e1a1a83d54ff2a6431665ccca31ecf1caa7133d5`.
@@ -767,7 +717,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.51`
   Status: `done`
-  Dependencies: `.1.50`.
   Activation: `623844b2c7c4936efe216efbf264d8df1dcb0ec6`; clean/brief0/no jobs.
   Scope: `dart/test/staged_ast_enrichment_contract_test.dart` lines 292-1791
   Baseline evidence: 1500 fragments / 50285 bytes; ordered range SHA-256 `fb9147ec31a50756ce20735ab8b49a432ec1b7dacc13e8a20ee11803f68abbae`.
@@ -780,7 +729,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.52`
   Status: `done`
-  Dependencies: `.1.51`.
   Activation: `9092add37febb1c57293d8dc2356ca36ade12379`; clean/brief0/no jobs.
   Scope: `dart/test/staged_ast_enrichment_contract_test.dart` lines 1792-2399; `dart/test/staged_parser_registry_test.dart` lines 1-425; `dart/test/standalone_lifecycle_block_contract_test.dart` lines 1-207; `dart/test/trace_test.dart` lines 1-260
   Baseline evidence: 1500 fragments / 44374 bytes; ordered range SHA-256 `af4afe6ffa013327537799d74b93095449f46cf6d6238a6bbf316a8345f702e9`.
@@ -793,7 +741,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.53`
   Status: `done`
-  Dependencies: `.1.52`.
   Activation: `9bd2f680500ad85f76e45656805840b282538d73`; clean/brief0/no jobs.
   Scope: `dart/test/trace_test.dart` lines 261-269; `dart/test/typed_source_location_contract_test.dart` lines 1-420; `dart/test/unicode_case_mapping_test.dart` lines 1-58; `dart/test/unicode_rule_label_classifier_test.dart` lines 1-84; `dart/test/unicode_rule_label_identity_routes_test.dart` lines 1-416; `dart/test/unicode_rule_label_negative_isolation_test.dart` lines 1-443; `dart/test/unicode_rule_label_routes_test.dart` lines 1-70
   Baseline evidence: 1500 fragments / 44020 bytes; ordered range SHA-256 `e2e59b430e816290b10dd28f0d6aa8faed7bf523c673a86ee5532430e836a82a`.
@@ -806,7 +753,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.54`
   Status: `done`
-  Dependencies: `.1.53`.
   Activation: `0b06ccdc0951947be9a74936de7d108185c597af`; clean/brief0/no jobs.
   Scope: `dart/test/unicode_rule_label_routes_test.dart` lines 71-259; `dart/test/uniform_binding_contract_test.dart` lines 1-487; `dart/test/user_function_definition_parser_test.dart` lines 1-93; `dart/test/user_function_definition_shell_test.dart` lines 1-210; `dart/test/variadic_user_function_contract_test.dart` lines 1-229; `dart/test/write_vivification_contract_test.dart` lines 1-292
   Baseline evidence: 1500 fragments / 44403 bytes; ordered range SHA-256 `fceaac51ed040029358f4fdc5c94bab56751241105a9b18d1270ee36a0932a87`.
@@ -819,7 +765,6 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.1.55`
   Status: `done`
-  Dependencies: `.1.54`.
   Activation: `d62f2463dfa21cbd2fe8d0142ebb67ffcc5e6fa6`; clean/brief0/no jobs.
   Scope: `dart/test/write_vivification_contract_test.dart` lines 293-767; `dart/test_dormant/progressive_span_dispatch_authority_test.dart` lines 1-794
   Baseline evidence: 1269 fragments / 40299 bytes; ordered range SHA-256 `9b6f6e3fb70c306559fde67a2815ffad9a004e2c586bbd6e5f1663b2b3a25d0b`.
@@ -1070,9 +1015,42 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   - [x] **LOCKSTEP** — Book/card/live; hooks.
 
 - ID: `DART-STARTUP-READING.2.4.3.2`
-  Status: `pending`
+  Status: `active`
   Goal: Close3's full dependent/public/canonical verification with startup51.1 after the agreed product repairs.
   Acceptance: Retain3's complete proof scope, including new-consumer ordinary/canonical discovery and other-backend conditional source forms; qualify historical admission, run canonical gate and close parent only with actual evidence. Remain deferred until that boundary.
+  Children: `.2.4.3.2.0`, `.2.4.3.2.1`, `.2.4.3.2.2`.
+  Commit: `pending`
+
+- ID: `DART-STARTUP-READING.2.4.3.2.0`
+  Status: `done`
+  Activation: `d520cceead8c256a378ac82bc692a7c125bf697a`.
+  Verification tier: `focused`
+  Focused checks: CLI/call controls, Dart preflights, book/hooks.
+  Canonical trigger:3.2.2; no gate/contract change.
+  Claim verification: none: Authored counterexample; no portable admission.
+  Goal: Qualify readiness; preserve full3.2.
+  Evidence: Entry-consistency card: six CLI routes, ordinary state, Dart6format/2warnings; no code/gate change.
+  Commit: `DART-STARTUP-READING.2.4.3.2.0: qualify recognition admission blockers`.
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — CLI.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Card.
+  - [x] **FIX** — Intake;3.2.1 next.
+  - [x] **ADDRESSED (verified)** — Probe.
+  - [x] **NO REGRESSION** — No code/gate change.
+  - [x] **LOCKSTEP** — Book/card/hooks.
+
+- ID: `DART-STARTUP-READING.2.4.3.2.1`
+  Status: `pending`
+  Priority: P1 next.
+  Goal: Resolve recognition entry/early-return consistency against ordinary static call semantics.
+  Acceptance: Entry-consistency card; reconcile contract and split backend/carrier repairs before code; preserve parent scope/SDK owners.
+  Commit: `pending`
+
+- ID: `DART-STARTUP-READING.2.4.3.2.2`
+  Status: `pending`
+  Goal: Integrate actual consumer discovery and finish full3.2/51.1 proof.
+  Dependencies:3.2.1; Dart24/25 blockers resolved.
+  Acceptance: Complete3.2/51.1 scope: actual discovery, full Dart/canonical, carriers/public proof; evidence before parent closure.
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.4.4`
@@ -1829,12 +1807,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 ## Current Frontier
 
-Product-first PNT under24. Recognition implementation/carriers/Perl4.1-4.6 pass focused checks;
-feature-completion verification3.2/51.1 is next. AGENTS.md governs integration/black-box boundaries.
+Product-first PNT under24. Perl4.1-4.6 is focused-checked;3.2 readiness exposes entry consistency.
+Fix3.2.1 next; Dart24/25 and full3.2.2 remain. AGENTS.md governs integration/black boxes.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.4.3.2` | `pending` | Feature-completion verification; reconcile startup51.1. |
+| 1 | `DART-STARTUP-READING.2.4.3.2.1` | `pending` | P1 entry consistency before full3.2.2. |
 
 ## Decisions
 

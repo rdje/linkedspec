@@ -6,14 +6,15 @@ Full PNT, product first under director rule24. Rust/Perl compact literal boundar
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.4.4.6 restores sole-body AND lifecycle selection and per-regex slot placement without synthetic action/dependency edges. Recognition admission rejects missing/malformed private authority; generated modules include local structural rows. Final15 plus56 dependents PASS71 across six files, syntax, exact book2 source agreement/render, CLI and three fresh modules reused on match/miss. Six-module baseline controls observe4 RED/5 with a healthy action twin. Fixture/preload mistakes are excluded from repair credit. Implementation4.1-4.6 is focused-checked; feature-completion3.2/51.1 is next. SESSION14/blind/runtime peers remain owned.
+DART-STARTUP-READING.2.4.3.2.0 retains a six-runtime entry counterexample. Ordinary calls agree on payload0/cursor0; direct/bound transactions expose three profiles. The producer exits1 as expected with five differences from the Perl characterization; no portable oracle is selected. Read-only Dart format1/analysis2 reproduce existing six-file/two-warning blockers without edits. No production/canonical-gate change; exact55 reading dependencies are inherited at Parent1. P1 entry consistency3.2.1 is next; full3.2/51.1 remains owned by3.2.2 with Dart24/25 prerequisites.
 
 ## Next Action
 
-Activate DART-STARTUP-READING.2.4.3.2 from clean Git. Reconcile feature-completion verification with startup51.1, including ordinary/canonical consumer discovery, dependent/public/backend source forms and canonical scope. Maintenance, closure design and separately owned runtime/literal/blind repairs stay deferred.
+Activate P1 DART-STARTUP-READING.2.4.3.2.1 from clean Git. Reconcile entry/early-return acceptance against ordinary static-call state, then split bounded backend/carrier repairs. Preserve full3.2/51.1 scope, SDK/public-signature requirements and unrelated deferrals; no full admission is claimed.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.4.3.2.0 —Six-route entry counterexample; producer RED/5 differences; Dart preflights fail as owned; no code/gate change.
 - DART-STARTUP-READING.2.4.4.6 —AND lifecycle slots/authority;15/71, syntax/book2/render/CLI/fresh3 PASS; corrected baseline4/5 RED.
 - DART-STARTUP-READING.2.4.4.5 —Conditional/nested intrinsic lowering;169/neutral58/syntax/book2/render/source10 PASS; initial12/20 RED.
 - PARSER-AUTHORING-APIS.5 —Closure agenda captured; future design .6 deferred, product4.5 remains next.
@@ -29,7 +30,6 @@ Activate DART-STARTUP-READING.2.4.3.2 from clean Git. Reconcile feature-completi
 - DART-STARTUP-READING.2.3 —Numeric trace resolution before reset;36/analysis/Perl4/shared4 twice PASS; full CI deferred.
 - DART-STARTUP-READING.2.1.4 —Typed branch callable writers/frame discovery; focused79, exact records/scope/CLI/fresh emitted reuse PASS.
 - DART-STARTUP-READING.2.1.3 —Perl strict switch validation before effects; regression10/AST24/reference107/CLI/fresh emitted PASS; literal gap1.4 next.
-- DART-STARTUP-READING.2.1.2 —Complete attached-switch body/diagnostics/structural rejection; oracle26, focused52/CLI/emitted PASS.
 
 ## History
 

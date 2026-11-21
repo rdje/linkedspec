@@ -286,7 +286,12 @@ bodies remain data during scanning and effect validation.
 
 The four intrinsics retain their existing backend admissions. This repair's
 normal/CLI/fresh emitted source-form proof is Perl-specific; broader dependent,
-public and other-backend source-form verification stays with2.4.3.2/51.1. No new
+public and other-backend source-form verification stays with2.4.3.2/51.1.
+Readiness checks now expose different entry/early-return behavior for this child
+across runtimes; binding the attempt first does not remove that difference. The
+complete Perl example is not a portable match/cursor oracle. P1 repair3.2.1 owns
+contract reconciliation and bounded repairs before full admission3.2.2. See
+`docs/knowledge/recognition-entry-source-consistency.md`. No new
 ordinary helper or generated format version is introduced. Perl's separately
 owned boolean payload-kind defect remains runtime39: committing `false` currently
 yields scalar0 while the match channel remains true. The integer0 example above
