@@ -158,9 +158,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Existing spec-AST, compiled-state, primary-CLI and root-selection-core tests plus four selected corpus/primary process tests; seven controlled trace-level/reset adapter probes; exact range/current-delta and evidence retention; all doctrines, both histories, Knowledge synchronization, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded required reading and defect intake; no executable, contract or infrastructure change. Trace repair remains separately gated.
-  Comprehension: Spec-AST strict optional/list/map shape decoding; separate corpus and primary CLI arguments/exits; native parse/compile/invoke composition, strict UTF-8/BOM preservation, recursive key-sorted JSON, independent trace thresholds/escaping/sinks; ordered compiled-state construction and callable normalization, entry selection precedence, structural regex-slot validation and the aggregate-selector validator prefix. Compilation invokes further validators whose bodies remain owned by .1.7; no complete compiled_spec.dart reading is claimed yet.
-  Findings: Numeric trace validation accepts decimal strings that int.tryParse cannot represent; trace construction resets the selected file before conversion throws StateError. .2.3 owns the gated repair and exact seven-case evidence in docs/knowledge/dart-primary-cli-trace-overflow.md. Existing switch .2.1 and regex .2.2 remain pending.
-  Verification: Physically read all four declared ranges in untruncated windows, 1,500 fragments / 43,571 baseline-identical bytes with pinned digest unchanged. Existing selected tests pass 18 + 5 + 4 = 27. Seven adapter probes isolate signed-endpoint successes, adjacent-overflow exceptions after reset and an invalid-text usage failure preserving the file. Additional test excerpts are diagnostic reading only, not EOF credit. No whole CLI matrix, process overflow or other-backend proof is claimed. Workflow/retention/rendered-book results belong to this commit.
+  Comprehension: Historical task record .1.6 in docs/knowledge/dart-compiled-spec-state.md.
+  Findings: Same historical record.
+  Verification: Same historical record.
   Commit: `DART-STARTUP-READING.1.6 - read CLI and compiler entry; own trace overflow`
 
 - ID: `DART-STARTUP-READING.1.7`
@@ -1113,12 +1113,27 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.4.3.2.6`
-  Status: `pending`
-  Priority: P1 independent next while3.2.3.1 awaits decision.
+  Status: `done`
+  Activation: `dcadef2fe1a82e463a05225f40068fb145e8e690`.
+  Verification tier: `focused`
+  Focused checks: Get/descriptor diagnostic RED/GREEN, observation and failed-handler dependents, fresh-process/emission, syntax/book/hooks.
+  Canonical trigger: Deferred3.2/51.1; restore existing static diagnostics, no contract/schema movement.
+  Claim verification: none: Authored diagnostic correctness expectations.
+  Priority: P1; independent of entry decision3.2.3.1.
   Goal: Restore malformed observation policy diagnostics before handler compile.
   Reproduce/impact: Restored c8 fails recursive_observation_perl_contract group3: target/operand/arity errors surface as rule_handler_compile, losing portable codes/context. Probe/card retain cases; full3.2.2 blocked.
   Acceptance: Fix precedence without admitting malformed sources or hiding real compiler errors; normal/fresh/direct proof and book sync. No entry-model dependency.
-  Commit: `pending`
+  Evidence: Observation/handler/transaction/generated consumers PASS93/4; original groups3/4 RED. Syntax/book PASS; card owns cause/limits.
+  Commit: `DART-STARTUP-READING.2.4.3.2.6: restore observation policy diagnostics before handler compile`.
+
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Get/substitution; groups3/4 RED.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — SpecEntry eval precedes policy; last_error/source card.
+  - [x] **FIX** — Shared pre-eval policy; context propagation.
+  - [x] **ADDRESSED (verified)** — prove -Iperl PASS93/4; fresh negatives.
+  - [x] **NO REGRESSION** — Failed-handler/transaction/generated dependents PASS; syntax clean.
+  - [x] **LOCKSTEP** — Book/card/live; mdbook build PASS.
 
 - ID: `DART-STARTUP-READING.2.4.4`
   Status: `active`
@@ -1883,11 +1898,11 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 ## Current Frontier
 
 Product-first PNT under24.3.2.3.0 qualifies entry/body conflict;3.2.3.1 needs director decision.
-Independent P1 diagnostic6 proceeds after clean landing. Full3.2/51.1 and Dart24/25 remain.
+Diagnostic6 is focused-checked. Dart24.1 follows clean landing; entry decision and full3.2/51.1 remain.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.4.3.2.6` | `pending` | Independent P1 diagnostic repair while entry3.2.3.1 awaits decision. |
+| 1 | `DART-STARTUP-READING.2.24.1` | `pending` | Six formatter corrections unblock complete Dart verification; entry3.2.3.1 awaits decision. |
 
 ## Decisions
 

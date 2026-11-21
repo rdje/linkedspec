@@ -462,6 +462,25 @@ sub compile_spec_entry {
  my $emit_ctx = LinkedSpec::RuleIR::EmitContext::build_rule_ir_emit_context($rule_ir);
  $rule_meta->{action_rewriter} = $emit_ctx->{action_rewriter_meta};
  my $label = $emit_ctx->{label};
+ # Malformed observation forms deliberately retain their source in lowering.
+ # Validate their canonical events before eval can replace a portable policy
+ # diagnostic with a generated-Perl syntax error. Real compile failures below
+ # remain fatal, including failures in rules that are never invoked.
+ LinkedSpec::OwnerDispatch::require_pkg(__PACKAGE__, 'LinkedSpec::RecursiveObservationPolicy');
+ my $observation_diagnostic = LinkedSpec::RecursiveObservationPolicy::validate_rule_metadata(
+  $label, $rule_meta, $deps->{declared_rule_labels},
+ );
+ if (ref($observation_diagnostic) eq 'HASH') {
+  _trace_exit($trace_scope, {status=>'error', stage=>'recursive_observation_policy', label=>$label}, DUMP_HIGH);
+  die {
+   type => 'compiler_pipeline',
+   stage => 'recursive_observation_policy',
+   summary => 'Recursive observation policy rejected the compiled rule table',
+   detail => $observation_diagnostic->{code},
+   rule_label => $label,
+   %$observation_diagnostic,
+  };
+ }
  my $node_type = $emit_ctx->{node_type};
  my @REs = @{$emit_ctx->{REs}};
  my @ACODEs = @{$emit_ctx->{ACODEs}};

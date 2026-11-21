@@ -2892,9 +2892,10 @@ payloads also differ from ordinary calls, so constant0 controls cannot settle
 the context guarantee. No runtime change lands from this experiment.
 Director decision3.2.3.1 must choose and specify the entry/body contract before
 bounded backend/carrier repairs. The evidence and alternatives are recorded in
-the entry-consistency card. Independent P1 diagnostic6 repairs malformed
-observation errors currently attributed to handler compilation and can proceed
-while that decision is pending.
+the entry-consistency card. Independent P1 diagnostic6 restores portable
+malformed-observation errors before the affected handler is compiled, while
+retaining genuine invalid-handler rejection. Normal/fresh compilation and
+emission checks cover the fix; full admission remains separate.
 Discovery/full admission3.2.2 also retains the existing
 Dart24/25 format and SDK-adapter blockers. The read-only preflights still fail;
 no full Dart or canonical PASS is claimed. The counterexample, producer and exact

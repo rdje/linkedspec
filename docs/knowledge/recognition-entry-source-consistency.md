@@ -201,6 +201,12 @@ repair and can proceed while the entry decision is pending. Preserve real
 compiler-error rejection and malformed-program refusal; full admission stays
 blocked until this required consumer passes.
 
+Repair6 now runs the shared observation policy before the affected handler's
+eval and preserves portable context through both compiler reporting layers.
+Normal/fresh/emission regressions and genuine failed-handler controls govern
+its focused closeout; see [[perl-recursive-observation-admission]]. This does
+not resolve the entry decision or grant full3.2/51.1 admission.
+
 To fit the unchanged task cap, completed `.1.3-.1.5` authored narrative is routed
 verbatim from c8a667576 to existing canonical cards, with explicit historical
 labels. Only their narrative fields become pointers; scopes, baseline digests,

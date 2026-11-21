@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-21 — restore observation policy diagnostics before handler compilation
+
+DART-STARTUP-READING.2.4.3.2.6 validates canonical observation events before the affected handler eval, using the same policy as final-table validation. Both compiler reporting layers retain portable target/operand/arity context. Malformed and unused observers admit no parser, descriptor or emitted module; genuine invalid-handler rejection remains. Original observation groups3/4 RED; final observation/failed-handler/transaction/generated-source consumers PASS93 across4 files, including clean-process rejection/emission. Syntax/book PASS. Exact completed .1.6 narrative moves to its existing canonical card within unchanged caps. Next Dart24.1; entry decision3.2.3.1 and full3.2/51.1 remain open.
+
 ## 2026-11-21 — qualify entry selection before runtime repair
 
 DART-STARTUP-READING.2.4.3.2.3.0 withdraws3.2.1's inferred no-selection target. The normal Get producer distinguishes incoming entry, handler body and entry-sensitive payloads; mixed c/d and passive zero-width cases defeat the candidate. All runtime/pre-existing consumer changes are restored to c8a667576; no unsafe repair or accepted semantic change lands. Director decision3.2.3.1 is required; independent P1 diagnostic6 owns malformed observation errors already reproduced as rule_handler_compile on the restored runtime. Book/card/roadmap/live qualify the authority and retain full3.2/51.1 plus Dart24/25. Exact .1.3-.1.5 narrative routes to canonical cards within unchanged caps. Focused source/producer/diagnostic RED, syntax/book and normal hooks govern landing.

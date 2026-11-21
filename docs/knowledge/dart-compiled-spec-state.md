@@ -76,3 +76,16 @@ undefined-target rejection. The staged descriptor fixture helper tail remains
 The separately confirmed recognition, lexical/semantic and malformed selector
 findings retain their existing repair owners. These fixtures do not establish
 complete validation of caller-constructed state.
+
+## Historical task record .1.6 — routed 2026-11-21
+
+Exact authored narrative from `DART-STARTUP-READING.1.6` at
+`dcadef2fe1a82e463a05225f40068fb145e8e690`; routed only to make room for product
+repair6 under the unchanged task cap. Historical scope and evidence are unchanged;
+no reading or verification rerun is implied.
+
+```text
+  Comprehension: Spec-AST strict optional/list/map shape decoding; separate corpus and primary CLI arguments/exits; native parse/compile/invoke composition, strict UTF-8/BOM preservation, recursive key-sorted JSON, independent trace thresholds/escaping/sinks; ordered compiled-state construction and callable normalization, entry selection precedence, structural regex-slot validation and the aggregate-selector validator prefix. Compilation invokes further validators whose bodies remain owned by .1.7; no complete compiled_spec.dart reading is claimed yet.
+  Findings: Numeric trace validation accepts decimal strings that int.tryParse cannot represent; trace construction resets the selected file before conversion throws StateError. .2.3 owns the gated repair and exact seven-case evidence in docs/knowledge/dart-primary-cli-trace-overflow.md. Existing switch .2.1 and regex .2.2 remain pending.
+  Verification: Physically read all four declared ranges in untruncated windows, 1,500 fragments / 43,571 baseline-identical bytes with pinned digest unchanged. Existing selected tests pass 18 + 5 + 4 = 27. Seven adapter probes isolate signed-endpoint successes, adjacent-overflow exceptions after reset and an invalid-text usage failure preserving the file. Additional test excerpts are diagnostic reading only, not EOF credit. No whole CLI matrix, process overflow or other-backend proof is claimed. Workflow/retention/rendered-book results belong to this commit.
+```

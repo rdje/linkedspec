@@ -53,7 +53,7 @@
 {"bytes":2164,"lines":32,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-canonical-set-result-guards.md","sha256":"291fbd45208106c28f9d996fc374b25385d4c8d91df6a1b234d319570bfee75c","type":"member"}
 {"bytes":2575,"lines":35,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-capture-endpoint-match-absence-repair.md","sha256":"944468668fff4ce90414cf0fd5fdd30fefe490b446220aed9f5161131714af78","type":"member"}
 {"bytes":2962,"lines":42,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.21","path":"docs/knowledge/dart-closed-task-narrative-headroom.md","sha256":"4fde3cb8c756d3f77b017ecace606b54f4c4d7c3fa5f15357273e955e9742f6e","type":"member"}
-{"bytes":5817,"lines":78,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-compiled-spec-state.md","sha256":"d477bbfa2197f5fa4ba8b529922c42169b44d9ed550d356b63d499fd9a90df52","type":"member"}
+{"bytes":7620,"lines":91,"owner":"DART-STARTUP-READING.2.4.3.2.6","path":"docs/knowledge/dart-compiled-spec-state.md","sha256":"1057e4449e34082c9ff67e43646110092a7231d050faa885205bc6190586eb24","type":"member"}
 {"bytes":7984,"lines":116,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-component-gate-sdk-compatibility.md","sha256":"5c0aae96195d4e6296d019f5ec773a57b99ffb5f9811e94fc115e2007d1c500b","type":"member"}
 {"bytes":2264,"lines":35,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.0","path":"docs/knowledge/dart-constructed-loader-roles.md","sha256":"378c9901bdf45d11bc817e1734648320b7076d4586ae80b678305c6115a5a56a","type":"member"}
 {"bytes":2033,"lines":29,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-constructor-result-guards.md","sha256":"0590af4d3cf21dea6ade146b8c4df2b8b0ae3224454dae8d2e8882bf16cd2ba4","type":"member"}

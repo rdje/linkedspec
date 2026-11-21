@@ -74,6 +74,24 @@ statically named call. The expression preserves the ordinary child payload as `v
 terminal boundary. Accepted and failed calls bind before returning. Aborted and progress-rejected calls finalize
 the record before propagating their unchanged typed failure.
 
+Malformed requests fail during compilation. These examples show the right-hand side of
+`value = ...`; `Child` is a declared rule and `Absent` is not:
+
+| Rejected expression | Diagnostic code | Context |
+| --- | --- | --- |
+| `observe_recognition(observation["nested"], call(Child))` | `source_location_recursive_observation_target` | `binding_name` preserves `observation["nested"]`. |
+| `observe_recognition(observation, dynamic_child)` | `source_location_recursive_observation_operand` | `operand_kind` is `bare_value`. |
+| `observe_recognition()` | `source_location_recursive_observation_target` | `binding_name` is empty. |
+| `observe_recognition(observation, call(Child), 7)` | `source_location_recursive_observation_operand` | `operand_kind` is `argument_count`. |
+| `observe_recognition(observation, call(Absent))` | `source_location_recursive_observation_operand` | `operand_kind` is `static_call_missing_rule`. |
+
+Perl checks this policy before compiling the affected generated handler. `Get` returns
+`undef` with `last_error.stage = recursive_observation_policy`; the error also carries the
+owning `rule_role`, `source_id` and rejected binding or operand kind. An invalid unused
+observer is rejected too. Source emission refuses the same inputs with the existing
+`generated_source_emit_failed` wrapper and the policy code as its detail. Real handler
+syntax errors still reject at `rule_handler_compile`, including errors in unused rules.
+
 The detached harray has exactly these fields:
 
 | Field | Meaning |

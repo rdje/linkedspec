@@ -284,6 +284,79 @@ SPEC
  is($transaction_error->{effect}, 'binding_write', 'recursive observation is classified as a binding write');
 };
 
+subtest 'policy diagnostics survive normal and fresh compilation and emission' => sub {
+ my @cases = (
+  ['non-bare target', 'value=observe_recognition(observation["nested"],call(Child))',
+   'Top', {code=>'source_location_recursive_observation_target', binding_name=>'observation["nested"]'}],
+  ['unused observer with dynamic operand', 'value=observe_recognition(observation,dynamic_child)',
+   'Observer', {code=>'source_location_recursive_observation_operand', operand_kind=>'bare_value'}],
+  ['missing operands', 'value=observe_recognition()',
+   'Top', {code=>'source_location_recursive_observation_target', binding_name=>''}],
+  ['extra operand', 'value=observe_recognition(observation,call(Child),7)',
+   'Top', {code=>'source_location_recursive_observation_operand', operand_kind=>'argument_count'}],
+  ['missing static rule', 'value=observe_recognition(observation,call(Absent))',
+   'Top', {code=>'source_location_recursive_observation_operand', operand_kind=>'static_call_missing_rule'}],
+ );
+ my @fresh;
+ for my $case (@cases) {
+  my ($label, $action, $owner, $fields) = @$case;
+  my $source = ($owner eq 'Top' ? '' : "Top:: I { return(7) }\n")
+   ."$owner:".($owner eq 'Top' ? ':' : '')." I { $action; return(value) }\nChild:AND\n /x/\n";
+  my $expected = {stage=>'recursive_observation_policy', rule_role=>$owner,
+   source_id=>'input', originating_edge_or_job=>$owner.':observe_recognition', %$fields};
+  for my $descriptor (0, 1) {
+   my %ctx;
+   my $result = eval { LinkedSpec::Get(\$source, return_descriptor=>$descriptor,
+    runtime_ctx_ref=>\%ctx, trace_level=>-1) };
+   is($@, '', "$label: Get rejection remains non-throwing");
+   ok(!defined($result), "$label: no parser or descriptor is admitted");
+   my $error = $ctx{last_error} // {};
+   is_deeply({map {$_=>$error->{$_}} keys %$expected}, $expected,
+    "$label: portable policy diagnostic survives the compilation boundary");
+  }
+  my $plain = eval { LinkedSpec::Get(\$source, trace_level=>-1) };
+  is($@, '', "$label: default Get rejection remains non-throwing");
+  ok(!defined($plain), "$label: no caller context is needed for rejection");
+  push @fresh, {source=>$source, expected=>$expected};
+ }
+
+ # A clean interpreter must reject both normal compilation and source emission.
+ # Pass authored inputs as an argument; no temporary module or source snapshot.
+ my $program = <<'PERL';
+use LinkedSpec (); use JSON::PP ();
+my $cases=JSON::PP->new->decode($ARGV[0]); my @rows;
+for my $case (@$cases) {
+ my %ctx; my $source=$case->{source};
+ my $parser=LinkedSpec::Get(\$source,runtime_ctx_ref=>\%ctx,trace_level=>-1);
+ my $error=$ctx{last_error} // {};
+ my $module=eval {LinkedSpec::emit_generated_source(\$source,trace_level=>-1)};
+ my $emission_error=$@;
+ push @rows, {admitted=>defined($parser)?1:0,
+  diagnostic=>{map {$_=>$error->{$_}} keys %{$case->{expected}}},
+  emitted=>defined($module)?1:0, emission_code=>ref($emission_error) eq 'HASH'?$emission_error->{code}:undef,
+  emission_detail=>ref($emission_error) eq 'HASH'?$emission_error->{detail}:"$emission_error"};
+}
+print JSON::PP->new->canonical->encode(\@rows);
+PERL
+ open my $child, '-|', $^X, '-I'.$Bin.'/../perl', '-e', $program,
+  JSON::PP->new->encode(\@fresh) or die "cannot start fresh policy consumer: $!";
+ my $output = do {local $/; <$child>};
+ close $child;
+ is($?, 0, 'fresh policy consumer exits successfully');
+ my $rows = eval {JSON::PP->new->decode($output // '')};
+ is($@, '', 'fresh consumer returns structured observations');
+ return unless ref($rows) eq 'ARRAY';
+ is(scalar(@$rows), scalar(@fresh), 'fresh consumer reaches every malformed source');
+ for my $index (0..$#fresh) {
+  my $row=$rows->[$index] // {};
+  is($row->{admitted}, 0, "$cases[$index][0]: fresh Get refuses the source");
+  is_deeply($row->{diagnostic}, $fresh[$index]{expected}, "$cases[$index][0]: fresh policy context");
+  is($row->{emitted}, 0, "$cases[$index][0]: no generated module escapes");
+  is($row->{emission_code}, 'generated_source_emit_failed', "$cases[$index][0]: existing emission failure wrapper");
+  is($row->{emission_detail}, $fresh[$index]{expected}{code}, "$cases[$index][0]: emission retains the policy cause");
+ }
+};
+
 subtest 'accepted falsey payloads and failed selection' => sub {
  for my $case (
   ['zero', '0', 0],
