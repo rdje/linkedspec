@@ -524,6 +524,13 @@ Only the value kind is declared. `callback: codeblock(item)` is invalid because 
 
 `{|| ...}` is the zero-parameter form and a final `...rest` follows ordinary callable-signature rules. Construction is deferred; invocation uses the caller's current nonparameter stores, temporarily binds copied parameters, keeps `return(...)` block-local, and captures no lexical environment. `{|` is distinct from harray literals and current eager `{ statements }` block expressions. `with` remains an ordinary helper. The executable neutral `linkedspec-callable-codeblock-v1` contract locks this design and its fixture. Perl, Rust, Dart, Julia, and Lua parse these literals and preserve their signature/body/source/span record through assignment, user functions, serialization, and generated source. All five execute a bound value through `cb(args)`. Arguments evaluate once from left to right before temporary copied fixed/rest parameters bind. Prior parameter values restore even when the body fails; nonparameter reads and writes use the caller's current working slots. `return(...)` exits only the codeblock, a final expression is the implicit result, compatible receiver chains may continue, and a standalone call discards only the result.
 
+Lexical closures remain deferred. A director-requested design review, owned by
+`PARSER-AUTHORING-APIS.6`, will settle capture, mutation, lifetime, parser-state
+capabilities and portable carriers before any implementation is selected. Its
+agenda and decision boundaries are recorded in
+`docs/knowledge/terse-user-function-extension-deferrals.md`; the existing dynamic
+callable behavior remains the current contract.
+
 Perl can inspect an inline callable literal directly with predicates. For example,
 `is_defined({|| print("NEVER") });` discards the predicate result, while
 `if(is_defined({|| print("NEVER") })) { return(7) }` selects the branch without

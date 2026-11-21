@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-21 — own the deferred closure design agenda
+
+PARSER-AUTHORING-APIS.5 records the director-requested future closure design review under deferred .6. The canonical deferral card owns copy/shared capture, mutation/aliasing, escaped lifetime, cursor/transaction capabilities, invocation/effects and five-runtime carrier questions with distinguishing examples. Preserve current callable behavior and require a portable contract; explicit capture and separate parser capabilities remain recommendations. No capture model, syntax or implementation is adopted. Current product frontier remains DART-STARTUP-READING.2.4.4.5 after the focused-verified literal/admission repair49ae6e904.
+
+Agenda/link review and unchanged prior task-child checks PASS; `bash tools/run_mdbook_local.sh` and memory architecture PASS. Normal hooks govern landing; no proposed-closure runtime proof is claimed.
+
 ## 2026-11-21 — lower literal predicates and reject failed handlers
 
 DART-STARTUP-READING.2.4.4.4 repairs standalone/control inline-literal predicates and rejects failed generated handlers during compilation. Existing value constructors keep callable bodies inert; true/false/undef retain literal definedness. Get admits no parser or descriptor for invalid entry or unused rules, with or without a diagnostic context. Actual rule/variant/source detail survives both reporting layers; valid warnings and runtime failures retain their owners. Initial consumer16/20 RED; final20 plus AST24/callable40 PASS84, four selected Phase0 groups plus bootstrap PASS, syntax, four fresh emitted modules reused twice and file CLI pass. Exact book example and rendering pass. Next4.5 then4.6; broad3.2/51.1 and maintenance remain deferred.

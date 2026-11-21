@@ -2,16 +2,16 @@
 
 ## Metadata
 - Tree ID: `PARSER-AUTHORING-APIS`
-- Status: `proposed` (DBINP intake; named-argument direction approved and parked)
+- Status: `proposed` (design intake; directions parked)
 - Roadmap lane: `Future parser authoring, composition and semantic tooling`
 - Created: `2026-09-08`
-- Last updated: `2026-09-12`
+- Last updated: `2026-11-21`
 - Owner: repo-local workflow; intake `SESSION-STARTUP-READING.3.3.43`
 
 ## Goal
 Investigate reusable rule libraries, parameterized rules, native parser builders and fileless MCP debugging as
 related authoring capabilities atop LinkedSpec's existing infrastructure, preserving full `.spec` support.
-Also assess named arguments for user-defined functions as a separate callable-language proposal.
+Also assess named arguments and lexical closures separately.
 
 ## Non-Goals
 No syntax/API adoption, implementation, MCP capability expansion or change to the current execution frontier.
@@ -26,7 +26,7 @@ Native APIs own semantics; all-backend validation, source identity, diagnostics 
 - ID: `PARSER-AUTHORING-APIS`
   Status: `proposed`
   Goal: Assess the linked authoring ideas without activating implementation.
-  Children: `.1`, `.2`, `.3`, `.4`
+  Children: `.1`, `.2`, `.3`, `.4`, `.5`, `.6`
 - ID: `PARSER-AUTHORING-APIS.1`
   Status: `proposed`
   Goal: Investigate reusable rule libraries and static rule parameterization across specifications.
@@ -99,8 +99,25 @@ Native APIs own semantics; all-backend validation, source identity, diagnostics 
   Verification: `pending`
   Commit: `pending`
 
+- ID: `PARSER-AUTHORING-APIS.5`
+  Status: `done`
+  Activation: `49ae6e904610d763b595af4b5f59b92813a10c6d`.
+  Verification tier: `focused`
+  Focused checks: Agenda/links, book render, hooks.
+  Canonical trigger: Future contract/admission; docs only.
+  Claim verification: none: Authored discussion.
+  Goal: Own closure design agenda.
+  Evidence: Book/links PASS; .6 owns deferred design.
+  Commit: `PARSER-AUTHORING-APIS.5: own closure design agenda`.
+
+- ID: `PARSER-AUTHORING-APIS.6`
+  Status: `deferred`
+  Goal: Resolve docs/knowledge/terse-user-function-extension-deferrals.md closure agenda.
+  Acceptance: Record decisions; split agreed implementation. Director24; no activation.
+  Commit: `pending`
+
 ## Current Frontier
-None. All four investigations remain unactivated; named-argument direction .4 is approved and parked. Startup reading and repair work continues unchanged.
+None. Investigations .1-.4 and closure design .6 stay parked; .4 named direction is approved. Current product repairs continue.
 
 ## Decisions
 - `2026-09-12`: Named function arguments are a DBINP proposal under .4; the engineering recommendation and parameter-name API tradeoff are recorded. The director subsequently approved the recommended first-version direction; defaults remain a separate design step and implementation stays parked. Startup reading continues.
@@ -124,5 +141,6 @@ Named-argument direction/approval capture: `LUA-STARTUP-READING.1.14 - read MCP 
 Intake is owned by `SESSION-STARTUP-READING.3.3.43`; no investigation leaf is completed.
 
 ## Changelog
+- `2026-11-21`: .5 owns closure-design intake; .6 deferred.
 - `2026-09-12`: Lua .1.14 captures the director’s named-argument proposal and four unactivated design/planning leaves.
 - `2026-09-08`: Captured reusable libraries/generics, native builders and fileless MCP authoring/debugging as proposed work.

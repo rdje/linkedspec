@@ -6,7 +6,7 @@ Full PNT, product first under director rule24. Rust/Perl compact literal boundar
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.4.4.4 repairs standalone/control inline-literal predicates and rejects failed generated handlers during compilation. Existing value constructors keep callable bodies inert; true/false/undef retain literal definedness. Get admits no parser or descriptor for invalid entry or unused rules, with or without a diagnostic context. Actual rule/variant/source detail survives both reporting layers; valid warnings and runtime failures retain their owners. Initial consumer16/20 RED; final20 plus AST24/callable40 PASS84, four selected Phase0 groups plus bootstrap PASS, syntax, four fresh emitted modules reused twice and file CLI pass. Exact book example and rendering pass. Next4.5 then4.6; broad3.2/51.1 and maintenance remain deferred.
+PARSER-AUTHORING-APIS.5 records the director-requested future closure design review under deferred .6. The canonical deferral card owns copy/shared capture, mutation/aliasing, escaped lifetime, cursor/transaction capabilities, invocation/effects and five-runtime carrier questions with distinguishing examples. Preserve current callable behavior and require a portable contract; explicit capture and separate parser capabilities remain recommendations. No capture model, syntax or implementation is adopted. Current product frontier remains DART-STARTUP-READING.2.4.4.5 after the focused-verified literal/admission repair49ae6e904. Documentation/links, book rendering and normal integrity hooks govern the intake; no proposed-closure runtime proof is claimed.
 
 ## Next Action
 
@@ -14,6 +14,7 @@ Activate DART-STARTUP-READING.2.4.4.5 from clean Git. Reconcile direct condition
 
 ## Recent Completions
 
+- PARSER-AUTHORING-APIS.5 —Closure agenda captured; future design .6 deferred, product4.5 remains next.
 - DART-STARTUP-READING.2.4.4.4 —Literal predicates/early failed-handler rejection;84 focused, selected Phase0 four plus bootstrap, emitted4/CLI/syntax/book PASS; initial16/20 RED.
 - DART-STARTUP-READING.2.4.4.3 —Get/file-CLI/emission9/API14, three fresh modules reused, syntax/book/source agreement PASS.
 - DART-STARTUP-READING.2.4.4.2.2.2 —Four REP shapes/bounds and rule-local binds;33/133/syntax/emitted8 PASS; original24/33 RED.
@@ -29,7 +30,6 @@ Activate DART-STARTUP-READING.2.4.4.5 from clean Git. Reconcile direct condition
 - DART-STARTUP-READING.2.1.2 —Complete attached-switch body/diagnostics/structural rejection; oracle26, focused52/CLI/emitted PASS.
 - DART-STARTUP-READING.2.1.1 —26 authored complete-switch cases; Perl107 PASS, Dart16 known target gaps; implementation2.1.2 next.
 - DART-STARTUP-READING.2.6 —Unsupported source suffixes retained/rejected; source63/staged6, CLI/analysis/emitted reuse and typed-header compatibility PASS.
-- DART-STARTUP-READING.2.7 —Compact literal/argument scopes, multiline origins and literal whitespace; focused78/CLI/analysis and emitted reuse PASS.
 
 ## History
 
