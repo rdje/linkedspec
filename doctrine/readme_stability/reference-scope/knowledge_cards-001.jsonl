@@ -54,7 +54,7 @@
 {"bytes":2575,"lines":35,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-capture-endpoint-match-absence-repair.md","sha256":"944468668fff4ce90414cf0fd5fdd30fefe490b446220aed9f5161131714af78","type":"member"}
 {"bytes":2962,"lines":42,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.21","path":"docs/knowledge/dart-closed-task-narrative-headroom.md","sha256":"4fde3cb8c756d3f77b017ecace606b54f4c4d7c3fa5f15357273e955e9742f6e","type":"member"}
 {"bytes":9590,"lines":103,"owner":"DART-STARTUP-READING.2.24.1","path":"docs/knowledge/dart-compiled-spec-state.md","sha256":"17f93a3cc5d3e1811f31c0042c6daa73b0788454d3713bd05484f6ac202263da","type":"member"}
-{"bytes":13742,"lines":240,"owner":"DART-STARTUP-READING.2.24.1","path":"docs/knowledge/dart-component-gate-sdk-compatibility.md","sha256":"bffdf53f45bf80fdd195df609aeaa9b3b9bd74a65100d664486dcb02c60c9a03","type":"member"}
+{"bytes":14567,"lines":253,"owner":"DART-STARTUP-READING.2.25.2","path":"docs/knowledge/dart-component-gate-sdk-compatibility.md","sha256":"01afe48eda1b494000fd4d76f242d244048875661556f42efe6615b9b64165a2","type":"member"}
 {"bytes":2264,"lines":35,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.0","path":"docs/knowledge/dart-constructed-loader-roles.md","sha256":"378c9901bdf45d11bc817e1734648320b7076d4586ae80b678305c6115a5a56a","type":"member"}
 {"bytes":2033,"lines":29,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-constructor-result-guards.md","sha256":"0590af4d3cf21dea6ade146b8c4df2b8b0ae3224454dae8d2e8882bf16cd2ba4","type":"member"}
 {"bytes":3163,"lines":20,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-contains-source-guards.md","sha256":"e430eca911c41241a24e1484284a6e203dea75bcef7108213465a8c1a35776c8","type":"member"}
@@ -113,7 +113,7 @@
 {"bytes":3232,"lines":48,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-lua-fixed-lookbehind-support.md","sha256":"5fbc7bc73e17e26fc3fff020140b5ff5cafd6890f8e570e4cf2cc45422ffadef","type":"member"}
 {"bytes":2468,"lines":34,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-marker-switch-chain-selection.md","sha256":"3dafbb5c8f8cde4feebf5c3f635249dd5319e40f2ce4bc3a23457bf0a46d9d2e","type":"member"}
 {"bytes":14880,"lines":174,"owner":"DART-STARTUP-READING.2.25.4","path":"docs/knowledge/dart-mcp-decoded-server.md","sha256":"5d769edaaf167071bfba6761d3ab3f0e51e3f6f0e0dec69f4ccbffb0fcd6eed4","type":"member"}
-{"bytes":6027,"lines":81,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-mcp-strict-stdio.md","sha256":"cefcf4a101743aff84395984ea70aa27e9d14bc0208087c3ea8217a92bd1b7f3","type":"member"}
+{"bytes":7880,"lines":92,"owner":"DART-STARTUP-READING.2.25.2","path":"docs/knowledge/dart-mcp-strict-stdio.md","sha256":"98e6befe195434cae8bfb49c8c968eb95191e487929596cc8755b3fabd64e7cb","type":"member"}
 {"bytes":7626,"lines":98,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-mcp-unicode-key-order-gap.md","sha256":"8a0a314785594ab64f4c5b804342fd24f5f444fe7442a1eba8c582a2e1dffad7","type":"member"}
 {"bytes":3019,"lines":42,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-mdbook-usage-status.md","sha256":"30ebdc450fd464a6e64f9277957071ed7f725bd4e4ecdfcef83a1f619bf995b6","type":"member"}
 {"bytes":3863,"lines":49,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-middle-corpus-batch.md","sha256":"66aabd2faa04bf9db02b2334dbaba4a9c38eacfff2c210cd3efd89218827324c","type":"member"}

@@ -10322,7 +10322,7 @@ List<Object?> _splitStringValue(
   return source.split(literal);
 }
 
-RegExp? _regexFromValue(Object? value) {
+RuntimeRegexPattern? _regexFromValue(Object? value) {
   final pattern = value is _RuntimeRegexPattern
       ? value.pattern
       : _scalarString(value);
@@ -10382,7 +10382,7 @@ String _extendedActionRegexPattern(String pattern) {
   return output.toString();
 }
 
-RegExp? _compileRegex(String pattern, {String flags = ''}) {
+RuntimeRegexPattern? _compileRegex(String pattern, {String flags = ''}) {
   try {
     return compileRuntimeRegex(
       pattern,
@@ -10419,7 +10419,7 @@ String _regexFlagString(
 
 String _replaceRegex(
   String source,
-  RegExp regex,
+  Pattern regex,
   String replacement, {
   required bool global,
 }) {

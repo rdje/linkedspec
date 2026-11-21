@@ -79,3 +79,14 @@ final EOF, split chunks, release and fixed I/O privacy. Sink failure uses consum
 `addStream`; a separate flush-only fault is not injected by this suite. Admission's
 textual cancellation sentinel is backed by a separately executed consumer.
 Known Unicode canonical ordering remains owned by [[dart-mcp-unicode-key-order-gap]].
+
+## Historical task record — DART-STARTUP-READING.1.11
+
+Verbatim authored narrative from clean `be608d5605658c238b75c5a62d1ade696b976f79`, routed by25.2
+under unchanged task limits. No new reading, historical replay or proof credit.
+
+  Comprehension: Completes detached JSON copying with ancestor-cycle, depth, finite-number and string-key checks; strict wire preflight tracks decoded duplicate keys, surrogate pairs, numeric ID token kinds, safe ranges and depth. Line framing drains overlong input, strips CR only at LF and rechecks final EOF payload size; borrowed I/O cleanup balances pending requests, flush, cancellation and shutdown. Spec parsing covers line/header/mode collection, inline/body loops, fluent continuation and element selection through regex/action/blind/lifecycle/split prefixes; .1.12 resumes at line 745.
+
+  Findings: Both body loops silently drop @unexpected after regex or lifecycle-E elements in header/body layouts; normal validation/compilation accept all four malformed cases. Six own-line/I/edge rejection controls retain Raw and four valid controls compile. .2.6 owns repair with exact replay in docs/knowledge/dart-body-suffix-omission.md, coordinated with Rust startup .53 and existing lifecycle diagnostic precedence. The wire source has an explicit final-EOF size recheck; no new EOF runtime probe or other-backend outcome is claimed.
+
+  Verification: Read all 73 remaining server lines, all 683 wire lines and spec-parser lines 1-744 in complete bounded outputs. All 1,500 fragments / 39,800 bytes remain baseline-identical with pinned digest unchanged. Sixteen existing strict-stdio/spec-parser tests and all fourteen pre-repair probe assertions pass. The exact range/current-delta, retained evidence, doctrines, histories, Knowledge and rendered-book proof belongs to this commit; source repairs remain gated.

@@ -20,9 +20,9 @@ void main() {
     pattern: 'authored-pattern',
     regex: supplied,
   );
-  // Both annotations compile through the package umbrella today.
-  final RegExp publicRegex = direct.regex;
-  final RegExpMatch publicMatch = publicRegex.firstMatch('x')!;
+  // Owned result annotations compile through the package umbrella; SDK inputs remain valid.
+  final RuntimeRegexPattern publicRegex = direct.regex;
+  final RuntimeRegexPatternMatch publicMatch = publicRegex.firstMatch('x')!;
   print(
     jsonEncode({
       'case': 'public_constructor',
@@ -42,8 +42,8 @@ void main() {
     ('structural', squarePattern, '[x [y] z]'),
   ]) {
     final alternation = RuntimeRegexAlternation.compile([row.$2]);
-    final RegExp regex = alternation.alternatives.single.regex;
-    final RegExpMatch raw = regex.firstMatch(row.$3)!;
+    final RuntimeRegexPattern regex = alternation.alternatives.single.regex;
+    final RuntimeRegexPatternMatch raw = regex.firstMatch(row.$3)!;
     final projected = alternation.seekMatch(row.$3, 0)!;
     print(
       jsonEncode({

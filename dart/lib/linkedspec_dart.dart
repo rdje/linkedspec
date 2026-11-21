@@ -201,6 +201,8 @@ export 'src/runtime/matching.dart'
         RuntimeRegexAlternation,
         RuntimeRegexAlternative,
         RuntimeRegexMatch,
+        RuntimeRegexPattern,
+        RuntimeRegexPatternMatch,
         charOffsetToCodeUnitOffset,
         codeUnitOffsetToCharOffset,
         lineColumnAtCodeUnitOffset;

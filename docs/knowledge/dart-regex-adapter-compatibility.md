@@ -9,10 +9,13 @@ answers:
   - why does the structural function matcher ignore caseSensitive false
   - who owns the Dart structural function case option defect
   - does SDK regex migration change LinkedSpec DSL values or generated formats
+  - what Dart regex types replace RegExp and RegExpMatch results
+  - what does RuntimeRegexAlternative fromPattern accept
+  - does the Dart structural bare fluent matcher name its chain capture
 date: 2026-11-21
-status: case-mode25.4 repaired with focused proof; ADR0142 migration25.2 and full admission remain
+status: SDK views25.2 and case-mode25.4 implemented/focused-checked; full25.3/24.2 admission remains
 tags: [dart, sdk, regex, public-api, matching, compatibility]
-evidence: "Historical25.1.0 intake at2e185c7bceb2411a14bb7769a5944382f4e60bb2 characterizes SDK callers/type views without runtime changes. Current25.4 from429a34d289df9839a78151b8bc02f354beb9226e repairs actual case flow; authored structural_regex_case_options_test.dart and three direct consumers pass28, with source/restored/generated/fresh-emitted helper proof. SDK migration/full admission remain."
+evidence: "Historical25.1.0 intake at2e185c7bceb2411a14bb7769a5944382f4e60bb2 characterizes SDK callers/type views without runtime changes. Current25.4 from429a34d289df9839a78151b8bc02f354beb9226e repairs actual case flow; authored structural_regex_case_options_test.dart and three direct consumers pass28, with source/restored/generated/fresh-emitted helper proof. SDK views25.2 now pass strict analysis and focused93; full admission remains."
 reverify:
   - "bash tools/run_dart_project_data.sh --packages=dart/.dart_tool/package_config.json dart/tool/probe_regex_adapter_contract.dart"
   - "bash tools/run_dart_project_data.sh --packages=dart/.dart_tool/package_config.json dart/tool/probe_regex_adapter_type_views.dart"
@@ -20,9 +23,62 @@ reverify:
   - "cd dart && bash ../tools/run_dart_project_data.sh test --concurrency=1 test/structural_regex_case_options_test.dart test/runtime_matching_test.dart test/self_hosted_unicode_rule_label_test.dart test/same_line_regex_slot_grammar_test.dart"
 ---
 
-## Current API and actual callers
+## Current25.2 implementation and focused proof
 
-The package umbrella exports `RuntimeRegexAlternative`, `RuntimeRegexAlternation`
+From clean `be608d5605658c238b75c5a62d1ade696b976f79`, the package exports
+`RuntimeRegexPattern` over Pattern and `RuntimeRegexPatternMatch` over Match.
+The original const-declared alternative constructor retains its named SDK
+RegExp input; the const-declared `fromPattern` route accepts an owned view.
+Underlying SDK/structural object identity survives construction, copying and
+raw-match pattern readback. Arbitrary Pattern inputs have no public constructor;
+metadata/named reads dispatch only to known SDK or structural representations.
+
+`matching.dart` now uses the owned raw types for alternation/projection and
+option extraction. Structural classes implement Pattern/Match; real bounded
+scanners, captures and option storage remain. Capture instrumentation checks
+the typed nullable result and reads named suffix probes through the new view,
+preserving participating-capture proof instead of discarding non-SDK matches.
+Interpreter regex compilation returns the owned view; replacement accepts
+Pattern, while filter/split use their existing Pattern-compatible operations.
+The separate private `_RuntimeRegexPattern` action literal remains unchanged.
+
+Strict package analysis passes with fatal warnings/infos and no suppression or
+SDK change. Five-file language3.9 repeat formatting changes0. The public producer
+uses owned result annotations and its five output records are byte-identical to
+the pre-migration run. Explicit SDK result assignments require the intentional
+native source migration documented in the book; SDK input construction remains.
+
+The new `regex_pattern_views_test.dart` covers seventeen authored profiles across
+every bounded structural kind, including fixed/variadic function modes, ordinary
+normalization, all option getters, Pattern/Match/String seams, identity/copies,
+nullable groups, equal capture text with distinct live spans, option-sensitive
+span instrumentation, zero progress, unsupported recursion and normal helper
+source/restored/generated routes. Bare-fluent chains are positional group3;
+only the block has the named blkBEF capture in the current and baseline contract.
+An initial new-test assertion guessed a nonexistent chBE name; baseline/current
+source inspection corrected that instrument error, with no runtime change or
+product RED credit. The formatter then caught its long assertion before final
+analysis/testing; the corrected source repeats cleanly.
+
+Seven selected files pass93 tests: new views, case-mode regression, runtime
+matching, Unicode labels, same-line grammar, regex-helper boundaries and the
+complete staged-AST consumer. Their fresh emitted/analysis routes pass. This is
+focused implementation proof; complete component/CLI/canonical and full3.2/51.1
+scope remains25.3/24.2 after implementation. No generated payload is tracked.
+Exact historical .1.11 narrative is retained in the existing stdio card under
+unchanged task caps; all other old task fields/claims remain unchanged.
+
+Reverify the current implementation from `dart/`:
+
+```bash
+bash ../tools/run_dart_project_data.sh analyze --fatal-infos --fatal-warnings
+bash ../tools/run_dart_project_data.sh test --concurrency=1 test/regex_pattern_views_test.dart test/structural_regex_case_options_test.dart test/runtime_matching_test.dart test/self_hosted_unicode_rule_label_test.dart test/same_line_regex_slot_grammar_test.dart test/action_regex_mode_boundaries_test.dart test/staged_ast_enrichment_contract_test.dart
+```
+
+## Pre-migration API and caller inventory —25.1
+
+This25.1 snapshot precedes the implementation above. Its package umbrella exports
+`RuntimeRegexAlternative`, `RuntimeRegexAlternation`
 and `RuntimeRegexMatch`. It does not export `compileRuntimeRegex` or the private
 staged-capture recovery function. Source locations below refer to the activation
 commit; use the function names after movement.
@@ -83,7 +139,7 @@ an executable migration candidate. Reproduce by writing it beneath ignored
 `.linkedspec-data/` and running the managed Dart analyzer on that exact file.
 The authored public producer supplies the corresponding currently valid cases.
 
-## Accepted migration plan, before production implementation
+## Accepted migration plan —25.1 historical decision
 
 ADR `0142` (`docs/decisions/0142-dart-regex-type-views.md`) accepts the target
 under the standing engineering delegation:
@@ -178,7 +234,7 @@ they are characterization, not a newly adopted portable error contract or a
 confirmed valid-input defect. See the
 [named-group precondition](https://api.dart.dev/dart-core/RegExpMatch/namedGroup.html).
 
-## Verification limits and next work
+## Historical intake limits and remaining full proof
 
 At the25.1 intake, strict full-Dart analysis reports exactly the two existing
 `deprecated_implement` warnings at matching.dart732/1203. No production code is

@@ -427,60 +427,84 @@ The setup and deployment were also replayed in a separate application with a
 clean committed LinkedSpec submodule, uninitialized nested dependencies and its
 own package cache. Python is verification tooling; neither source nor compiled
 application execution delegates parsing to Python or another backend.
-The six owned formatter fixtures are now corrected with focused proof. SDK
-regex-adapter analysis and non-writing gate work remain independently tracked;
-successful consumer execution does not establish a green complete Dart gate.
+The six owned formatter fixtures are corrected with focused proof. The migrated
+regex adapters now analyze cleanly; non-writing gate work and complete Dart
+verification remain separately tracked.
 
-### SDK regex adapter repair
+### SDK regex pattern and match views
 
-The current public matching API exposes SDK types directly. This works today,
-including the admitted recursive bracket pattern:
+The Dart matching API returns `RuntimeRegexPattern` and
+`RuntimeRegexPatternMatch`. These exported extension types implement `Pattern`
+and `Match` and retain regex-specific metadata and named-group operations.
+The existing alternative constructor still accepts SDK `RegExp` inputs:
+
+```dart
+final supplied = RegExp('(?<word>x)', unicode: true);
+final alternative = RuntimeRegexAlternative(
+  index: 3,
+  pattern: 'authored-pattern',
+  regex: supplied,
+);
+final RuntimeRegexPattern raw = alternative.regex;
+final RuntimeRegexPatternMatch match = raw.firstMatch('x')!;
+assert(identical(raw, supplied));
+assert(identical(match.pattern, raw));
+assert(match.namedGroup('word') == 'x');
+final copy = RuntimeRegexAlternative.fromPattern(
+  index: 4,
+  pattern: alternative.pattern,
+  regex: raw,
+);
+assert(identical(copy.regex, raw));
+```
+
+Use `fromPattern` when copying an already compiled owned view. Both constructor
+declarations retain `const`; ordinary SDK regex creation above is a runtime
+expression. The read-only `regex` getter exposes effective pattern and all four
+option getters, `hasMatch`, `firstMatch`, `allMatches`, `matchAsPrefix` and
+`stringMatch`. Raw matches retain positional groups, `groupNames`, `namedGroup`
+and their pattern's identity. Assigning these views to `Pattern` or `Match`
+supports ordinary String APIs. Arbitrary `Pattern` inputs are not accepted as
+compiled regexes because they need not carry the required metadata.
+
+The same API keeps the admitted bounded recursive matcher:
 
 ```dart
 final alternatives = RuntimeRegexAlternation.compile([
   r'(\[(?:[^\[\]]++|(?R))+\])',
 ]);
-final RegExp raw = alternatives.alternatives.single.regex;
-final RegExpMatch match = raw.firstMatch('[x [y] z]')!;
+final RuntimeRegexPattern raw = alternatives.alternatives.single.regex;
+final RuntimeRegexPatternMatch match = raw.firstMatch('[x [y] z]')!;
 assert(match.group(0) == '[x [y] z]');
+assert(identical(match.pattern, raw));
 ```
 
-The bounded LinkedSpec matcher handles that pattern; asking the SDK to compile
-the same pattern directly throws `FormatException`. An unrelated placeholder
-SDK regex would change the raw API's actual behavior. On installed Dart3.13.3,
-strict analysis reports the existing two `deprecated_implement` warnings because
-the structural classes implement `RegExp` and `RegExpMatch`.
-
-A simple substitution of `Pattern` and `Match` would also change valid callers.
-`Pattern` has basic matching methods but no regex option getters; `Match` has
-positional groups but no `namedGroup`. Existing package callers use both.
-The compatibility intake retains an isolated static counterexample to that
-substitution and a producer of the current public behavior.
-
-The planned repair uses LinkedSpec-owned `RuntimeRegexPattern` and
-`RuntimeRegexPatternMatch` type views implementing `Pattern` and `Match`.
-They keep pattern/options, first/all/prefix matching and named-group operations.
-The existing alternative constructor continues accepting an SDK `RegExp`; a
-separate owned-pattern construction route supports copying compiled patterns.
-These are planned native Dart API types, not currently exported symbols, new
-authored DSL values, or a generated format revision. Explicit SDK result types
-will need adapting:
+The SDK itself rejects that recursive pattern. LinkedSpec's bounded matcher
+continues to execute it; structural pattern/match classes now implement
+`Pattern`/`Match` rather than the deprecated SDK interfaces. Explicit result
+annotations using `RegExp` and `RegExpMatch` need this source migration:
 
 ```text
-Current:  RegExp raw = alternative.regex;
-Planned:  RuntimeRegexPattern raw = alternative.regex;   // or inference
+Before: RegExp raw = alternative.regex;
+Now:    RuntimeRegexPattern raw = alternative.regex;   // or inference
 
-Current:  RegExpMatch match = raw.firstMatch(input)!;
-Planned:  RuntimeRegexPatternMatch match = raw.firstMatch(input)!;
+Before: RegExpMatch match = raw.firstMatch(input)!;
+Now:    RuntimeRegexPatternMatch match = raw.firstMatch(input)!;
 ```
 
-[Dart extension types](https://dart.dev/language/extension-types) provide a static
-interface over the underlying value. A language3.9 prototype on the installed
-SDK retains ordinary input/copy construction, SDK object identity, metadata and
-named reads. It is feasibility proof for that mechanism; structural migration,
-all carriers and full verification are still required. ADR `0142` accepts the migration plan under the standing engineering delegation;
-production implementation remains pending. The separate draft decision step is
-folded into the completed intake.
+[Dart extension types](https://dart.dev/language/extension-types) expose static
+views over underlying values. Ordinary SDK inputs keep their identity; the
+structural branch retains its real bounded recognizer. Authored alternative
+patterns remain separate from effective normalized patterns. Capture projection,
+lazy staged capture-span proof, helper operations and serialized/generated
+formats retain their existing behavior. The native result type change follows
+ADR `0142`; it adds no authored DSL value or pattern syntax.
+
+Strict package analysis is clean on installed Dart3.13.3 with unchanged SDK
+constraints and diagnostic settings. Focused checks cover the bounded families,
+options, nullable captures, identity, ordinary helpers, Unicode/slot behavior and
+staged native/reconstructed/generated/emitted consumers. Complete Dart and
+canonical admission remain separate under25.3/24.2 and3.2/51.1.
 
 The separate case-option repair now passes the requested case sensitivity to
 the bounded structural prefix matchers. Fixed and variadic functions accept

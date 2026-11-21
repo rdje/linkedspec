@@ -8,7 +8,7 @@ answers:
   - are the Dart component gate failures fixed or task owned
   - did the complete Dart gate pass at reading closeout
 date: 2026-11-21
-status: formatter24.1 focused-corrected; non-writing gate24.2 and SDK adapters25 remain pending
+status: formatter24.1 and SDK views25.2 focused-checked; non-writing gate24.2 and full25.3 admission remain
 tags: [dart, ci, sdk, formatter, regex, startup, defect]
 evidence: "At physical reading checkpoint 1f8f226f, Dart 3.13.3/dart_style 3.1.13 reports six changed test files and exits 1. Strict analysis separately exits 2 at matching.dart:725:42 and 1173:47 because SDK RegExp/RegExpMatch implementation is deprecated. Remaining stages independently pass 461 tests,25-owner / 47-package storage,CLI 66 twice and corpus 105. Source bytes are restored exactly; full gate remains failed."
 reverify:
@@ -16,6 +16,19 @@ reverify:
   - "bash tools/run_dart_project_data.sh format --output=none --set-exit-if-changed --language-version=3.9 dart"
   - "cd dart && bash ../tools/run_dart_project_data.sh analyze --fatal-infos --fatal-warnings"
 ---
+
+# Current implementation — 2026-11-21
+
+Formatter24.1 corrects the six fixtures below. SDK migration25.2 now replaces
+the deprecated implementation clauses with Pattern/Match and exported owned
+views under ADR0142. Strict package analysis is clean, five-file repeat format
+changes0 and seven focused consumers pass93 tests, including staged provenance
+and fresh emitted routes. The retained public producer's five output records
+are unchanged after updating its native result annotations. Full component and
+canonical verification have not been rerun by this implementation slice.
+Non-writing gate24.2 precedes full25.3/3.2/51.1 proof. Current signatures, source
+migration, recipes and limits: [[dart-regex-adapter-compatibility]].
+The failure results below retain their historical checkpoint scope.
 
 # Historical failure and repair ownership
 
@@ -139,9 +152,9 @@ The six affected consumers pass47 tests with concurrency1, including native,
 restored/generated-plan and their independently analyzed/executed emitted
 controls. This is their existing coverage, not a new complete backend/carrier
 admission. Runtime sources, parser contracts, SDK constraints, analyzer severity
-and the gate script are unchanged. Non-writing gate24.2 and the existing
-strict-analysis adapter25 defects remain open; no complete Dart/CI PASS is
-claimed. Compatibility inventory25.1 precedes their full proof.
+and the gate script are unchanged by24.1. At that formatter checkpoint,
+non-writing gate24.2 and strict-analysis adapter25 defects remain open.
+The current25.2 status is recorded above; no complete Dart/CI PASS is claimed.
 
 ### Reproduce the source-equivalence check
 

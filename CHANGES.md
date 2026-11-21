@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-21 — migrate Dart regex adapters to owned views
+
+DART-STARTUP-READING.2.25.2 implements ADR0142: exported RuntimeRegexPattern/RuntimeRegexPatternMatch retain metadata/named members over Pattern/Match, while bounded adapters stop implementing deprecated SDK interfaces. SDK-input const constructor declarations remain; fromPattern copies compiled views. Explicit SDK result annotations migrate as documented. Alternation, helper and staged-probe seams use the owned types without schema/format/DSL changes. Fatal package analysis is clean; five-file format repeat0, focused93/7 consumers, unchanged five-record public output and book3/assertions/render PASS. Full25.3/24.2 and3.2/51.1 remain. Exact .1.11 narrative is preserved in the existing card under unchanged caps. Next non-writing gate24.2 before full SDK admission.
+
 ## 2026-11-21 — honor Dart structural regex case options
 
 DART-STARTUP-READING.2.25.4 fixes valid ignore-case misses in fixed/variadic function and shared lifecycle prefixes. Requested case sensitivity now reaches per-instance prefix regexes; patterns, bounded scanners and other option handling remain unchanged. Initial14 regressions give5 default controls PASS/9 RED; repaired14 plus matching/Unicode/same-line dependents PASS28. Source/restored/generated substitutions and two fresh emitted modules reused twice pass. New test strict analysis, repeat format0, public producer, exact book example and rendering PASS. Matching analysis retains only the two SDK warnings owned25.2; full25.3/24.2 and3.2/51.1 remain. Exact .1.10 narrative is preserved in its existing card under unchanged caps. Next implement ADR0142 in25.2; entry decision remains separate.

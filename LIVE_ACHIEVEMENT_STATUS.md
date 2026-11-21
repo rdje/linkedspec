@@ -6,14 +6,15 @@ Full PNT, product first under director rule24. Rust/Perl compact literal boundar
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.25.4 repairs actual case-option flow for bounded function/shared prefixes. Initial5 controls PASS/9 RED; final focused28, new-test analysis, format0, public producer and book PASS. Normal/restored/generated and fresh emitted helpers pass. SDK migration/full proof remain separate. Exact .1.10 narrative is retained under unchanged caps.
+DART-STARTUP-READING.2.25.2 implements owned Pattern/Match views and removes deprecated SDK implementation. Fatal package analysis, format repeat0, seven focused consumers93, unchanged public producer output and book3/assertions/render PASS. SDK inputs/copies retain identity; raw SDK result annotations need documented migration. Full proof remains separate; exact .1.11 narrative is retained under unchanged caps.
 
 ## Next Action
 
-Activate DART-STARTUP-READING.2.25.2 from clean Git; implement ADR0142 pattern/match views before full25.3/24.2 proof. Entry3.2.3.1 remains a separate pending director decision. Full3.2/51.1, all carriers and deferred maintenance/closure scope remain.
+Activate DART-STARTUP-READING.2.24.2 from clean Git; make formatter verification non-writing and run its required infrastructure/canonical proof. Full25.3 SDK/component/carrier and3.2/51.1 admission follow. Entry3.2.3.1 remains a separate pending director decision; secondary maintenance/closure scope stays deferred.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.25.2 —Owned regex views; fatal analysis/format0/focused93/public/book3 PASS; full admission remains.
 - DART-STARTUP-READING.2.25.4 —Case-option RED9/focused28 GREEN; source/restored/generated/emitted/public/book PASS; SDK repair next.
 - DART-STARTUP-READING.2.25.1.0 —SDK caller/type-view intake; probes/matching11/book PASS; analysis RED2; case defect25.4 owned.
 - DART-STARTUP-READING.2.24.1 —Six formatter fixtures, repeat0/equivalence/47 tests/book PASS; gate24.2 and adapters25 remain open.
@@ -29,7 +30,6 @@ Activate DART-STARTUP-READING.2.25.2 from clean Git; implement ADR0142 pattern/m
 - DART-STARTUP-READING.2.4.4.2.2.2 —Four REP shapes/bounds and rule-local binds;33/133/syntax/emitted8 PASS; original24/33 RED.
 - DART-STARTUP-READING.2.4.4.2.2.1 —Actual non-REP flow; final22/5/106, syntax/emitted2/book2 PASS; original15/22 RED.
 - DART-STARTUP-READING.2.4.4.2.1 —Initial owner/control states, typed terminals;106 focused/syntax/emitted2 PASS.
-- DART-STARTUP-READING.2.4.4.1 —Perl typed operand effects; new21/selected79, syntax and independent emitted2 PASS.
 
 ## History
 

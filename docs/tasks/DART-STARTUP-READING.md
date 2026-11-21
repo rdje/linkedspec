@@ -218,9 +218,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Existing Dart MCP strict-stdio and spec-parser tests, and fourteen parsed-AST/validation/normal-compilation body-suffix controls; exact source ranges/current deltas and prior evidence retention; all doctrines, both histories, Knowledge freshness, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded required reading and defect intake; no executable, contract or infrastructure change.
-  Comprehension: Completes detached JSON copying with ancestor-cycle, depth, finite-number and string-key checks; strict wire preflight tracks decoded duplicate keys, surrogate pairs, numeric ID token kinds, safe ranges and depth. Line framing drains overlong input, strips CR only at LF and rechecks final EOF payload size; borrowed I/O cleanup balances pending requests, flush, cancellation and shutdown. Spec parsing covers line/header/mode collection, inline/body loops, fluent continuation and element selection through regex/action/blind/lifecycle/split prefixes; .1.12 resumes at line 745.
-  Findings: Both body loops silently drop @unexpected after regex or lifecycle-E elements in header/body layouts; normal validation/compilation accept all four malformed cases. Six own-line/I/edge rejection controls retain Raw and four valid controls compile. .2.6 owns repair with exact replay in docs/knowledge/dart-body-suffix-omission.md, coordinated with Rust startup .53 and existing lifecycle diagnostic precedence. The wire source has an explicit final-EOF size recheck; no new EOF runtime probe or other-backend outcome is claimed.
-  Verification: Read all 73 remaining server lines, all 683 wire lines and spec-parser lines 1-744 in complete bounded outputs. All 1,500 fragments / 39,800 bytes remain baseline-identical with pinned digest unchanged. Sixteen existing strict-stdio/spec-parser tests and all fourteen pre-repair probe assertions pass. The exact range/current-delta, retained evidence, doctrines, histories, Knowledge and rendered-book proof belongs to this commit; source repairs remain gated.
+  Comprehension: Historical task record .1.11 in docs/knowledge/dart-mcp-strict-stdio.md.
+  Findings: Historical task record .1.11 in docs/knowledge/dart-mcp-strict-stdio.md.
+  Verification: Historical task record .1.11 in docs/knowledge/dart-mcp-strict-stdio.md.
   Commit: `DART-STARTUP-READING.1.11 - read wire and parser; own body suffix loss`
 
 - ID: `DART-STARTUP-READING.1.12`
@@ -1831,12 +1831,26 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Commit: owned by `.2.25.1.0`.
 
 - ID: `DART-STARTUP-READING.2.25.2`
-  Status: `pending`
+  Status: `done`
+  Activation: `be608d5605658c238b75c5a62d1ade696b976f79`; clean Git/brief0, prior hooks PASS11.
+  Verification tier: `focused`
+  Focused checks: Fatal analysis; views/matching/helper/staged tests; public producer, format, book/hooks.
+  Canonical trigger: Full25.3/24.2 and3.2/51.1 per director22; no outward admission.
+  Claim verification: none: Authored correctness regressions; no population/performance claim.
   Goal: Migrate structural regex and match adapters without deprecated implementation.
   Dependencies: .2.25.1 compatibility decision.
   Acceptance: Implement the agreed adapter boundary with exact captures, named groups, code-unit/scalar offsets, ordered alternatives, zero-progress behavior and staged provenance intact. Cover both ordinary SDK regexes and every supported structural family plus negative controls. Strict analysis must pass with fatal infos/warnings; no warning suppression or capability broadening.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: Strict analysis/format0, focused93/7, public5 identity and book3/render PASS. Full25.3/24.2 remains; card owns details.
+  Commit: `DART-STARTUP-READING.2.25.2: migrate regex adapters to owned Pattern views`.
+
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Retained strict SDK analyzer RED2; public SDK-typed producer/ADR0142 characterize the boundary.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — matching.dart implements deprecated SDK interfaces; typed raw/provenance/helper seams require migration.
+  - [x] **FIX** — Export owned Pattern/Match views; preserve SDK input constructors, metadata, bounded scanners and staged probe reads.
+  - [x] **ADDRESSED (verified)** — Fatal Dart analysis clean; seven-file focused93 PASS; public producer output unchanged.
+  - [x] **NO REGRESSION** — Bounded families/options/nullable captures/slot/Unicode/provenance and emitted dependents PASS; no schema/SDK constraint changes.
+  - [x] **LOCKSTEP** — Book3 exact assertions/render PASS; native annotation migration and full-proof limits documented.
 
 - ID: `DART-STARTUP-READING.2.25.3`
   Status: `pending`
@@ -1963,11 +1977,11 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 ## Current Frontier
 
 Product-first PNT under24.3.2.3.0 qualifies entry/body conflict;3.2.3.1 needs director decision.
-SDK25.1/ADR0142 plan and focused case repair25.4 are complete; migration/full proof remain. Entry/full3.2/51.1 remain.
+SDK25.2 implements ADR0142 with focused93/clean analysis; case25.4 is complete. Non-writing24.2 then full25.3 proof remain. Entry/full3.2/51.1 remain.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.25.2` | `pending` | Implement ADR0142 type views after focused case repair; entry decision remains separate. |
+| 1 | `DART-STARTUP-READING.2.24.2` | `pending` | Make formatter verification non-writing before full25.3 SDK/component admission; entry decision remains separate. |
 
 ## Decisions
 

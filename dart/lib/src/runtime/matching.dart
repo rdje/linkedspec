@@ -20,6 +20,76 @@ enum LinkedSpecParseMode {
   }
 }
 
+/// Compiled regex operations over either an SDK regex or a bounded matcher.
+///
+/// The view preserves the underlying pattern's identity. Matchers and SDK-input
+/// alternatives construct it; arbitrary Pattern inputs are not accepted.
+extension type RuntimeRegexPattern._(Pattern _value) implements Pattern {
+  String get pattern => switch (_value) {
+    RegExp regex => regex.pattern,
+    _StructuralRegExp regex => regex.pattern,
+    _ => throw StateError('Unknown runtime regex representation'),
+  };
+
+  bool get isCaseSensitive => switch (_value) {
+    RegExp regex => regex.isCaseSensitive,
+    _StructuralRegExp regex => regex.isCaseSensitive,
+    _ => throw StateError('Unknown runtime regex representation'),
+  };
+
+  bool get isMultiLine => switch (_value) {
+    RegExp regex => regex.isMultiLine,
+    _StructuralRegExp regex => regex.isMultiLine,
+    _ => throw StateError('Unknown runtime regex representation'),
+  };
+
+  bool get isUnicode => switch (_value) {
+    RegExp regex => regex.isUnicode,
+    _StructuralRegExp regex => regex.isUnicode,
+    _ => throw StateError('Unknown runtime regex representation'),
+  };
+
+  bool get isDotAll => switch (_value) {
+    RegExp regex => regex.isDotAll,
+    _StructuralRegExp regex => regex.isDotAll,
+    _ => throw StateError('Unknown runtime regex representation'),
+  };
+
+  Iterable<RuntimeRegexPatternMatch> allMatches(
+    String input, [
+    int start = 0,
+  ]) => _value.allMatches(input, start).map(RuntimeRegexPatternMatch._);
+
+  RuntimeRegexPatternMatch? firstMatch(String input) =>
+      allMatches(input).firstOrNull;
+
+  RuntimeRegexPatternMatch? matchAsPrefix(String input, [int start = 0]) {
+    final match = _value.matchAsPrefix(input, start);
+    return match == null ? null : RuntimeRegexPatternMatch._(match);
+  }
+
+  bool hasMatch(String input) => firstMatch(input) != null;
+
+  String? stringMatch(String input) => firstMatch(input)?.group(0);
+}
+
+/// A raw match with positional and named captures and its compiled pattern view.
+extension type RuntimeRegexPatternMatch._(Match _value) implements Match {
+  RuntimeRegexPattern get pattern => RuntimeRegexPattern._(_value.pattern);
+
+  Iterable<String> get groupNames => switch (_value) {
+    RegExpMatch match => match.groupNames,
+    _StructuralRegExpMatch match => match.groupNames,
+    _ => throw StateError('Unknown runtime regex match representation'),
+  };
+
+  String? namedGroup(String name) => switch (_value) {
+    RegExpMatch match => match.namedGroup(name),
+    _StructuralRegExpMatch match => match.namedGroup(name),
+    _ => throw StateError('Unknown runtime regex match representation'),
+  };
+}
+
 final class RuntimeRegexAlternation {
   RuntimeRegexAlternation._(this.alternatives);
 
@@ -33,7 +103,7 @@ final class RuntimeRegexAlternation {
     return RuntimeRegexAlternation._(
       List.unmodifiable([
         for (final (index, pattern) in patterns.indexed)
-          RuntimeRegexAlternative(
+          RuntimeRegexAlternative.fromPattern(
             index: index,
             pattern: pattern,
             regex: compileRuntimeRegex(
@@ -79,20 +149,18 @@ final class RuntimeRegexAlternation {
     }
     final alternative = alternatives[alternativeIndex];
     final cursor = _clampCodeUnitOffset(input, codeUnitCursor);
-    final RegExpMatch? rawMatch;
+    final RuntimeRegexPatternMatch? rawMatch;
     switch (parseMode) {
       case LinkedSpecParseMode.seek:
         rawMatch = alternative.regex.allMatches(input, cursor).firstOrNull;
       case LinkedSpecParseMode.consume:
         final prefix = alternative.regex.matchAsPrefix(input, cursor);
-        rawMatch = prefix != null && prefix.start == cursor
-            ? prefix as RegExpMatch
-            : null;
+        rawMatch = prefix != null && prefix.start == cursor ? prefix : null;
     }
     if (rawMatch == null) {
       return null;
     }
-    return RuntimeRegexMatch._fromRegExpMatch(
+    return RuntimeRegexMatch._fromPatternMatch(
       input: input,
       alternativeIndex: alternative.index,
       pattern: alternative.pattern,
@@ -109,7 +177,7 @@ final class RuntimeRegexAlternation {
       if (rawMatch == null) {
         continue;
       }
-      final candidate = RuntimeRegexMatch._fromRegExpMatch(
+      final candidate = RuntimeRegexMatch._fromPatternMatch(
         input: input,
         alternativeIndex: alternative.index,
         pattern: alternative.pattern,
@@ -130,12 +198,12 @@ final class RuntimeRegexAlternation {
       if (rawMatch == null || rawMatch.start != cursor) {
         continue;
       }
-      return RuntimeRegexMatch._fromRegExpMatch(
+      return RuntimeRegexMatch._fromPatternMatch(
         input: input,
         alternativeIndex: alternative.index,
         pattern: alternative.pattern,
         regex: alternative.regex,
-        match: rawMatch as RegExpMatch,
+        match: rawMatch,
       );
     }
     return null;
@@ -152,12 +220,20 @@ final class RuntimeRegexAlternative {
   const RuntimeRegexAlternative({
     required this.index,
     required this.pattern,
-    required this.regex,
-  });
+    required RegExp regex,
+  }) : _regex = regex;
+
+  const RuntimeRegexAlternative.fromPattern({
+    required this.index,
+    required this.pattern,
+    required RuntimeRegexPattern regex,
+  }) : _regex = regex;
 
   final int index;
   final String pattern;
-  final RegExp regex;
+  final Pattern _regex;
+
+  RuntimeRegexPattern get regex => RuntimeRegexPattern._(_regex);
 }
 
 final class RuntimeRegexMatch {
@@ -193,12 +269,12 @@ final class RuntimeRegexMatch {
     );
   }
 
-  factory RuntimeRegexMatch._fromRegExpMatch({
+  factory RuntimeRegexMatch._fromPatternMatch({
     required String input,
     required int alternativeIndex,
     required String pattern,
-    required RegExp regex,
-    required RegExpMatch match,
+    required RuntimeRegexPattern regex,
+    required RuntimeRegexPatternMatch match,
   }) {
     final groups = <String>[];
     final captures = <String>[];
@@ -421,7 +497,7 @@ List<({int start, int end})?> _recoverCaptureCodeUnitSpans({
       dotAll: regexOptions & 8 != 0,
     );
     final raw = instrumentedRegex.matchAsPrefix(input, matchStart);
-    if (raw is! RegExpMatch ||
+    if (raw == null ||
         raw.start != matchStart ||
         raw.end != matchEnd ||
         raw.group(0) != matchText) {
@@ -443,7 +519,7 @@ List<({int start, int end})?> _recoverCaptureCodeUnitSpans({
   }
 }
 
-int _runtimeRegexOptions(RegExp regex) {
+int _runtimeRegexOptions(RuntimeRegexPattern regex) {
   return (regex.isCaseSensitive ? 1 : 0) |
       (regex.isMultiLine ? 2 : 0) |
       (regex.isUnicode ? 4 : 0) |
@@ -543,7 +619,7 @@ int? _captureGroupContentStart(String pattern, int openIndex) {
   return close < 0 ? null : close + 1;
 }
 
-RegExp? _compileStructuralRegex(
+_StructuralRegExp? _compileStructuralRegex(
   String pattern, {
   required bool caseSensitive,
   required bool multiLine,
@@ -750,7 +826,7 @@ String _specRuleLabelAtom(String pattern, String prefix) {
   return pattern.substring(start, end + 2);
 }
 
-final class _StructuralRegExp implements RegExp {
+final class _StructuralRegExp implements Pattern {
   _StructuralRegExp(
     this.pattern, {
     required this.kind,
@@ -772,7 +848,6 @@ final class _StructuralRegExp implements RegExp {
 
   final _StructuralRegexKind kind;
 
-  @override
   final String pattern;
 
   final bool _isCaseSensitive;
@@ -782,20 +857,19 @@ final class _StructuralRegExp implements RegExp {
   late final RegExp? _specPrefix;
   static final _cursorWhitespacePrefix = RegExp(r'\s*');
 
-  @override
   bool get isCaseSensitive => _isCaseSensitive;
 
-  @override
   bool get isMultiLine => _isMultiLine;
 
-  @override
   bool get isUnicode => _isUnicode;
 
-  @override
   bool get isDotAll => _isDotAll;
 
   @override
-  Iterable<RegExpMatch> allMatches(String input, [int start = 0]) sync* {
+  Iterable<_StructuralRegExpMatch> allMatches(
+    String input, [
+    int start = 0,
+  ]) sync* {
     var cursor = _clampCodeUnitOffset(input, start);
     var cursorAnchor = cursor;
     while (cursor <= input.length) {
@@ -810,22 +884,19 @@ final class _StructuralRegExp implements RegExp {
     }
   }
 
-  @override
-  RegExpMatch? firstMatch(String input) {
+  _StructuralRegExpMatch? firstMatch(String input) {
     return allMatches(input).firstOrNull;
   }
 
-  @override
   bool hasMatch(String input) {
     return firstMatch(input) != null;
   }
 
   @override
-  Match? matchAsPrefix(String input, [int start = 0]) {
+  _StructuralRegExpMatch? matchAsPrefix(String input, [int start = 0]) {
     return _matchAt(input, _clampCodeUnitOffset(input, start));
   }
 
-  @override
   String? stringMatch(String input) {
     return firstMatch(input)?.group(0);
   }
@@ -1220,9 +1291,9 @@ final class _StructuralRegExp implements RegExp {
   }
 }
 
-final class _StructuralRegExpMatch implements RegExpMatch {
+final class _StructuralRegExpMatch implements Match {
   const _StructuralRegExpMatch({
-    required RegExp pattern,
+    required _StructuralRegExp pattern,
     required this.input,
     required this.start,
     required this.end,
@@ -1232,12 +1303,12 @@ final class _StructuralRegExpMatch implements RegExpMatch {
        _groups = groups,
        _named = named;
 
-  final RegExp _pattern;
+  final _StructuralRegExp _pattern;
   final List<String?> _groups;
   final Map<String, String> _named;
 
   @override
-  RegExp get pattern => _pattern;
+  _StructuralRegExp get pattern => _pattern;
 
   @override
   final String input;
@@ -1251,7 +1322,6 @@ final class _StructuralRegExpMatch implements RegExpMatch {
   @override
   int get groupCount => _groups.length - 1;
 
-  @override
   Iterable<String> get groupNames => _named.keys;
 
   @override
@@ -1270,7 +1340,6 @@ final class _StructuralRegExpMatch implements RegExpMatch {
     return [for (final index in groupIndices) group(index)];
   }
 
-  @override
   String? namedGroup(String name) => _named[name];
 }
 
@@ -1431,7 +1500,7 @@ bool _isBetterSeekCandidate(
   return candidate.alternativeIndex < current.alternativeIndex;
 }
 
-RegExp compileRuntimeRegex(
+RuntimeRegexPattern compileRuntimeRegex(
   String pattern, {
   bool caseSensitive = true,
   bool multiLine = false,
@@ -1447,16 +1516,18 @@ RegExp compileRuntimeRegex(
     dotAll: dotAll,
   );
   if (structural != null) {
-    return structural;
+    return RuntimeRegexPattern._(structural);
   }
 
   final normalized = _normalizePattern(pattern);
-  return RegExp(
-    normalized.pattern,
-    caseSensitive: caseSensitive && !normalized.caseInsensitive,
-    multiLine: multiLine || normalized.multiLine,
-    unicode: effectiveUnicode,
-    dotAll: dotAll || normalized.dotAll,
+  return RuntimeRegexPattern._(
+    RegExp(
+      normalized.pattern,
+      caseSensitive: caseSensitive && !normalized.caseInsensitive,
+      multiLine: multiLine || normalized.multiLine,
+      unicode: effectiveUnicode,
+      dotAll: dotAll || normalized.dotAll,
+    ),
   );
 }
 
