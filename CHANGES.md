@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-21 — reconcile recognition entry repair targets
+
+DART-STARTUP-READING.2.4.3.2.1 follows existing I-before-match and non-null whole-rule-return authority, with owning provenance for null acceptance. The original early-return source discrepancy remains unfixed and is not rerun. Bounded Perl3.2.3, Rust3.2.4 and six-route carrier3.2.5 own actual RED/GREEN and affected entrypoints before complete3.2.2/51.1 admission. No runtime/compiler/schema/gate change. Book/roadmap/live/Knowledge state the pending repairs and preserve Dart24/25 blockers. To fit the unchanged task cap, exact completed .1.1/.1.2 narrative is routed to existing canonical cards; all other child fields and historical verification boundaries remain. Source reconciliation, independent narrative preservation, book render and normal hooks govern landing.
+
 ## 2026-11-21 — qualify recognition admission blockers
 
 DART-STARTUP-READING.2.4.3.2.0 retains authored direct/bound/ordinary-call sources and a sequential six-runtime counterexample producer. Ordinary calls agree on payload0/cursor0; transactions expose three entry/early-return profiles. The producer deliberately exits1 with five routes differing from the Perl characterization, which is not adopted as a portable oracle. P1 entry consistency3.2.1 is next; discovery/full admission3.2.2 retains the complete3.2/51.1 scope and existing Dart24/25 blockers. Read-only format1/analysis2 reproduce six-file/two-warning failures without Dart edits. No production or canonical-gate change; book/live/Knowledge qualify current evidence. Exact55 predecessor relations move to Parent1 within the unchanged task budget.

@@ -57,3 +57,15 @@ private-carrier admission. The last canonical admission remains `a67a18bf`.
 Related: [[dart-backend-scaffold-package]], [[dart-actionir-ast-parser]],
 [[dart-progressive-span-dispatch-carriers]], [[dart-recursive-observation-admission]],
 [[dart-startup-reading-coverage]].
+
+## Historical task record — routed 2026-11-21
+
+Exact authored narrative from completed `DART-STARTUP-READING.1.1` at
+`7374afdf28264df3965a2b8f2815d490f0e2810a`, routed for task capacity.
+Historical reading/test claims retain their original boundary; no rerun is implied.
+
+```text
+  Comprehension: Thin primary/corpus delegates; strict analyzer flags; 22 explicit public export directives; common kind/source/span JSON; private progressive/staged/recognition declarations; typed read/write paths and contextual-codeblock metadata. The literal-codeblock constructor ends this range; `.1.2` resumes its fields and serialization. Existing facts are reconciled in `docs/knowledge/dart-public-facade-startup-reading.md`.
+  Findings: No new confirmed defect in this owned range; existing repairs and parked authoring ideas retain their owners.
+  Verification: Physically read all six declared ranges in untruncated bounded outputs; 1,500 fragments / 60,321 bytes remain baseline-identical with the pinned range digest. Existing ActionIR/parser and spec-AST tests pass 9/9. Focused workflow, retention, pressure, Knowledge and book results belong to this commit; no claim beyond this reading/test scope.
+```

@@ -2884,7 +2884,14 @@ Julia and both Lua engines accept the early non-null return at cursor0 on both
 inputs. Direct and bound attempts agree within each runtime. This is an entry
 and acceptance discrepancy, not evidence of a direct-if syntax failure. The
 Perl example is a current profile rather than an adopted portable oracle.
-P1 repair3.2.1 is next; discovery/full admission3.2.2 also retains the existing
+Reconciliation3.2.1 follows the existing I-before-match/whole-rule-return contract
+and owning null-acceptance provenance. The repair target accepts an initial
+non-null return without inventing a regex match or cursor advance; an initial
+null return without an accepted owner remains unmatched. Perl's extra
+recognition-only selection and Rust's missing early-return acceptance have
+bounded repair owners3.2.3 and3.2.4, followed by carrier qualification3.2.5.
+These repairs are pending; the tabled runtime discrepancy remains unfixed.
+Discovery/full admission3.2.2 also retains the existing
 Dart24/25 format and SDK-adapter blockers. The read-only preflights still fail;
 no full Dart or canonical PASS is claimed. The counterexample, producer and exact
 limits are in `docs/knowledge/recognition-entry-source-consistency.md`.

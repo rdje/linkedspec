@@ -98,9 +98,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Existing Dart ActionIR/parser and spec-AST tests; exact owned-range/current-delta audit; prior evidence, all doctrines, both histories, Knowledge synchronization, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded source reading and documentation; no executable or contract changes and no new systemic uncertainty.
-  Comprehension: Thin primary/corpus delegates; strict analyzer flags; 22 explicit public export directives; common kind/source/span JSON; private progressive/staged/recognition declarations; typed read/write paths and contextual-codeblock metadata. The literal-codeblock constructor ends this range; `.1.2` resumes its fields and serialization. Existing facts are reconciled in `docs/knowledge/dart-public-facade-startup-reading.md`.
-  Findings: No new confirmed defect in this owned range; existing repairs and parked authoring ideas retain their owners.
-  Verification: Physically read all six declared ranges in untruncated bounded outputs; 1,500 fragments / 60,321 bytes remain baseline-identical with the pinned range digest. Existing ActionIR/parser and spec-AST tests pass 9/9. Focused workflow, retention, pressure, Knowledge and book results belong to this commit; no claim beyond this reading/test scope.
+  Comprehension: See `docs/knowledge/dart-public-facade-startup-reading.md#historical-task-record--routed-2026-11-21`.
+  Findings: Same historical record.
+  Verification: Same historical record.
   Commit: `DART-STARTUP-READING.1.1 - read Dart entrypoints and initial ActionIR declarations`
 
 - ID: `DART-STARTUP-READING.1.2`
@@ -110,9 +110,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Existing Dart AST/parser, action-contract, uniform-binding and callable-codeblock tests; exact owned-range/current-delta audit; prior evidence, all doctrines, both histories, Knowledge synchronization, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded source reading and documentation; no executable or contract changes and no new systemic uncertainty.
-  Comprehension: Complete literal-codeblock JSON, malformed nodes, assignments, typed receiver mutations/continuations and control bodies; exact single-variable aggregate-selector detection and its deferred-codeblock boundary. Contract tables separate canonical names, numeric/current aliases, accepted source-boundary aliases and helper families. This range ends inside _familyForCanonical; .1.3 owns its remainder and resolver implementation. Existing facts are reconciled in docs/knowledge/dart-actionir-contract-resolver.md and docs/knowledge/dart-callable-codeblock-literal-state.md.
-  Findings: No new confirmed code defect. Refresh the resolver fact's historical verification command and explain current accepted alias tables; deferred literal bodies already have documented ownership and are not an eager-selector omission.
-  Verification: Physically read both declared ranges in untruncated bounded outputs; 1,500 fragments / 36,093 bytes remain baseline-identical with the pinned digest. Existing AST/parser, contract, uniform-binding and callable-codeblock tests pass 50/50. Focused workflow, retention, pressure, Knowledge and book results belong to this commit; no claim beyond this reading/test scope.
+  Comprehension: See `docs/knowledge/dart-actionir-contract-resolver.md#historical-task-record--routed-2026-11-21`.
+  Findings: Same historical record.
+  Verification: Same historical record.
   Commit: `DART-STARTUP-READING.1.2 - read remaining ActionIR nodes and helper tables`
 
 - ID: `DART-STARTUP-READING.1.3`
@@ -1018,7 +1018,7 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Status: `active`
   Goal: Close3's full dependent/public/canonical verification with startup51.1 after the agreed product repairs.
   Acceptance: Retain3's complete proof scope, including new-consumer ordinary/canonical discovery and other-backend conditional source forms; qualify historical admission, run canonical gate and close parent only with actual evidence. Remain deferred until that boundary.
-  Children: `.2.4.3.2.0`, `.2.4.3.2.1`, `.2.4.3.2.2`.
+  Children: `.2.4.3.2.0-.2.4.3.2.5`.
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.4.3.2.0`
@@ -1040,17 +1040,42 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   - [x] **LOCKSTEP** — Book/card/hooks.
 
 - ID: `DART-STARTUP-READING.2.4.3.2.1`
-  Status: `pending`
-  Priority: P1 next.
+  Status: `done`
+  Activation: `7374afdf28264df3965a2b8f2815d490f0e2810a`.
+  Verification tier: `focused`
+  Focused checks: Existing authority/source/fixture reconciliation; exact narrative routing; book, docs and hooks.
+  Canonical trigger:3.2.2; no runtime, schema, gate or language-contract change.
+  Claim verification: none: Existing authority and bounded repair plan; no new runtime measurement.
   Goal: Resolve recognition entry/early-return consistency against ordinary static call semantics.
   Acceptance: Entry-consistency card; reconcile contract and split backend/carrier repairs before code; preserve parent scope/SDK owners.
-  Commit: `pending`
+  Evidence: Card selects existing I-before-match/non-null authority and owning-null provenance; repairs3-5 pending. Exact .1.1/.1.2 narrative routed, other fields preserved; book/hooks. No runtime fix or fresh probe.
+  Commit: `DART-STARTUP-READING.2.4.3.2.1: reconcile recognition entry repair targets`.
 
 - ID: `DART-STARTUP-READING.2.4.3.2.2`
   Status: `pending`
   Goal: Integrate actual consumer discovery and finish full3.2/51.1 proof.
-  Dependencies:3.2.1; Dart24/25 blockers resolved.
+  Dependencies:3.2.1,3-5; Dart24/25 blockers resolved.
   Acceptance: Complete3.2/51.1 scope: actual discovery, full Dart/canonical, carriers/public proof; evidence before parent closure.
+  Commit: `pending`
+
+- ID: `DART-STARTUP-READING.2.4.3.2.3`
+  Status: `pending`
+  Priority: P1 next.
+  Goal: Remove Perl recognition-only preselection; preserve ordinary entry and accepted-return provenance.
+  Acceptance: Entry-consistency card repair3; actual RED/GREEN, normal/fresh emitted and direct dependents. No ordinary-call change.
+  Commit: `pending`
+
+- ID: `DART-STARTUP-READING.2.4.3.2.4`
+  Status: `pending`
+  Goal: Preserve Rust early whole-rule return acceptance.
+  Acceptance: Card repair4; owning non-null/null provenance, caller state, native/restored/plan/fresh proof; ordinary values/cursors unchanged.
+  Commit: `pending`
+
+- ID: `DART-STARTUP-READING.2.4.3.2.5`
+  Status: `pending`
+  Dependencies:3,4.
+  Goal: Qualify shared recognition entry carriers before full admission.
+  Acceptance: Card repair5 across six routes; update characterization only after actual repairs. No reduced3.2/51.1 scope.
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.4.4`
@@ -1807,12 +1832,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 ## Current Frontier
 
-Product-first PNT under24. Perl4.1-4.6 is focused-checked;3.2 readiness exposes entry consistency.
-Fix3.2.1 next; Dart24/25 and full3.2.2 remain. AGENTS.md governs integration/black boxes.
+Product-first PNT under24. Entry targets3.2.1 use existing authority; Perl3.2.3 next, then Rust4/carriers5.
+Dart24/25 and full3.2.2/51.1 remain. AGENTS.md governs integration/black boxes.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.4.3.2.1` | `pending` | P1 entry consistency before full3.2.2. |
+| 1 | `DART-STARTUP-READING.2.4.3.2.3` | `pending` | P1 Perl entry before Rust4/carriers5/full3.2.2. |
 
 ## Decisions
 

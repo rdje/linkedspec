@@ -80,3 +80,15 @@ two contract helper lines remain .1.36 reading. All 35 selected validator/action
 root/gap/duplicate tests pass. Existing switch, lexical, registry and semantic
 findings retain their separate repair owners; no stronger completeness follows
 from these selected examples.
+
+## Historical task record — routed 2026-11-21
+
+Exact authored narrative from completed `DART-STARTUP-READING.1.2` at
+`7374afdf28264df3965a2b8f2815d490f0e2810a`, routed for task capacity.
+Historical reading/test claims retain their original boundary; no rerun is implied.
+
+```text
+  Comprehension: Complete literal-codeblock JSON, malformed nodes, assignments, typed receiver mutations/continuations and control bodies; exact single-variable aggregate-selector detection and its deferred-codeblock boundary. Contract tables separate canonical names, numeric/current aliases, accepted source-boundary aliases and helper families. This range ends inside _familyForCanonical; .1.3 owns its remainder and resolver implementation. Existing facts are reconciled in docs/knowledge/dart-actionir-contract-resolver.md and docs/knowledge/dart-callable-codeblock-literal-state.md.
+  Findings: No new confirmed code defect. Refresh the resolver fact's historical verification command and explain current accepted alias tables; deferred literal bodies already have documented ownership and are not an eager-selector omission.
+  Verification: Physically read both declared ranges in untruncated bounded outputs; 1,500 fragments / 36,093 bytes remain baseline-identical with the pinned digest. Existing AST/parser, contract, uniform-binding and callable-codeblock tests pass 50/50. Focused workflow, retention, pressure, Knowledge and book results belong to this commit; no claim beyond this reading/test scope.
+```
