@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":3712,"lines":45,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/runtime-input-boundary-validation-regression.md","sha256":"638596cdbf4d2b9d8537c2e59058d1a077a6974d3e77317039725fc9263becff","type":"member"}
 {"bytes":2127,"lines":35,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/runtimecontext-boundary.md","sha256":"3559e06549bd2a71c9d654d3e14e86804127ebb4f9179efa1c4ac6727c5173f5","type":"member"}
 {"bytes":4756,"lines":62,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-action-edge-child-return-dispatch.md","sha256":"ed2a995cb674dcc05c325b3abca38edf360d765246bbd7245c9a977afaa96dc8","type":"member"}
 {"bytes":22850,"lines":230,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-action-parser-boundary-defects.md","sha256":"526026c797676c6b6eed055e491ee6710af201a56453f88cadcc3702a8a260da","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":8240,"lines":122,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-referenced-intermediate-runtime-outliers.md","sha256":"4598da5d7b382aa3eb299e9144c05824a99bdeff94ee78e1716504b41a5812d0","type":"member"}
 {"bytes":7928,"lines":139,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-regex-input-context-drift.md","sha256":"21565aa6009ce8c3f2d4568205eaaf7d5642bf45dc29cbefd88bbff9542113b4","type":"member"}
 {"bytes":3698,"lines":48,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-retired-array-aliases-not-added.md","sha256":"23e7e4ab82ff0b694410ef327ee658a8d05c0314529f5da14246a2fd5dd4def2","type":"member"}
-{"bytes":5262,"lines":79,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-retv-propagation.md","sha256":"733e886fd44c9476b6212aa5299151275728d62718bd1cfdb086388f57550a00","type":"member"}

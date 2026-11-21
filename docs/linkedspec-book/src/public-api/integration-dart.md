@@ -427,6 +427,66 @@ The setup and deployment were also replayed in a separate application with a
 clean committed LinkedSpec submodule, uninitialized nested dependencies and its
 own package cache. Python is verification tooling; neither source nor compiled
 application execution delegates parsing to Python or another backend.
-Existing backend-wide formatter and SDK regex-adapter analysis issues remain
-tracked independently; successful consumer analysis and execution do not
-establish a green complete Dart component gate.
+The six owned formatter fixtures are now corrected with focused proof. SDK
+regex-adapter analysis and non-writing gate work remain independently tracked;
+successful consumer execution does not establish a green complete Dart gate.
+
+### SDK regex adapter repair
+
+The current public matching API exposes SDK types directly. This works today,
+including the admitted recursive bracket pattern:
+
+```dart
+final alternatives = RuntimeRegexAlternation.compile([
+  r'(\[(?:[^\[\]]++|(?R))+\])',
+]);
+final RegExp raw = alternatives.alternatives.single.regex;
+final RegExpMatch match = raw.firstMatch('[x [y] z]')!;
+assert(match.group(0) == '[x [y] z]');
+```
+
+The bounded LinkedSpec matcher handles that pattern; asking the SDK to compile
+the same pattern directly throws `FormatException`. An unrelated placeholder
+SDK regex would change the raw API's actual behavior. On installed Dart3.13.3,
+strict analysis reports the existing two `deprecated_implement` warnings because
+the structural classes implement `RegExp` and `RegExpMatch`.
+
+A simple substitution of `Pattern` and `Match` would also change valid callers.
+`Pattern` has basic matching methods but no regex option getters; `Match` has
+positional groups but no `namedGroup`. Existing package callers use both.
+The compatibility intake retains an isolated static counterexample to that
+substitution and a producer of the current public behavior.
+
+The planned repair uses LinkedSpec-owned `RuntimeRegexPattern` and
+`RuntimeRegexPatternMatch` type views implementing `Pattern` and `Match`.
+They keep pattern/options, first/all/prefix matching and named-group operations.
+The existing alternative constructor continues accepting an SDK `RegExp`; a
+separate owned-pattern construction route supports copying compiled patterns.
+These are planned native Dart API types, not currently exported symbols, new
+authored DSL values, or a generated format revision. Explicit SDK result types
+will need adapting:
+
+```text
+Current:  RegExp raw = alternative.regex;
+Planned:  RuntimeRegexPattern raw = alternative.regex;   // or inference
+
+Current:  RegExpMatch match = raw.firstMatch(input)!;
+Planned:  RuntimeRegexPatternMatch match = raw.firstMatch(input)!;
+```
+
+[Dart extension types](https://dart.dev/language/extension-types) provide a static
+interface over the underlying value. A language3.9 prototype on the installed
+SDK retains ordinary input/copy construction, SDK object identity, metadata and
+named reads. It is feasibility proof for that mechanism; structural migration,
+all carriers and full verification are still required. ADR `0142` accepts the migration plan under the standing engineering delegation;
+production implementation remains pending. The separate draft decision step is
+folded into the completed intake.
+
+The same intake found a separate valid-input defect. The current structural
+function matcher advertises `caseSensitive: false` but misses
+`FN value() { return(7) }`; lowercase `fn` matches. Static case-sensitive prefix
+regexes ignore the requested option. P1 `DART-STARTUP-READING.2.25.4` owns the
+focused repair before migration closeout. It retains the bounded structural
+families and their capture/span semantics. No SDK downgrade or warning
+suppression is planned. Current source, recipes and limits are in
+`docs/knowledge/dart-regex-adapter-compatibility.md`.

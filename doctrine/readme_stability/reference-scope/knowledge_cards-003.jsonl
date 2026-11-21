@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":1819,"lines":26,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/external-repositories-read-only.md","sha256":"60dccb5bb04ba33b673d9e1c829d65c333279c009969310980e023a3f396068f","type":"member"}
 {"bytes":2146,"lines":36,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/final-codeblock-parameter-declaration.md","sha256":"db416a3e258971cef270307b721a5e948cc2af5c61e8919c86c7ca159524d31e","type":"member"}
 {"bytes":3740,"lines":45,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/finite-engineering-notes-aggregate.md","sha256":"e059e82b466644515366a8bb8a10384e19254cafc02d6cae8feda3a58fc2157f","type":"member"}
 {"bytes":7170,"lines":120,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/finite-engineering-notes-member-0131.md","sha256":"e7244b1e151ac857044deafa3881d540f7a8ad3f845891cc53dc10110770e987","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":3510,"lines":54,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-gap-early-ls-return-cursor-drift.md","sha256":"384a215041a95037defa537802da04ea8889733379ad3a7a88686c28326afd53","type":"member"}
 {"bytes":1936,"lines":29,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-gap-slot-record-selection-guard.md","sha256":"eb92d09bcc99eab6eebb26b8cb58c5c40f5868602947feb9b6375f1d39d16db3","type":"member"}
 {"bytes":2025,"lines":31,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-gap-string-result-guards.md","sha256":"8078ebb089682d5c4fae9be2e0fb9e0579bb622c12202d4ff0f1b56694ad58ba","type":"member"}
-{"bytes":4008,"lines":43,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-generated-source-family-plan.md","sha256":"7c3efc51945da8938b306a824e7513b274fb4388ccecd3f340a806fc63b62003","type":"member"}

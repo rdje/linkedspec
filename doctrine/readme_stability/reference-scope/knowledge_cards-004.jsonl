@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":4008,"lines":43,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-generated-source-family-plan.md","sha256":"7c3efc51945da8938b306a824e7513b274fb4388ccecd3f340a806fc63b62003","type":"member"}
 {"bytes":7599,"lines":79,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-generated-source-scaffold.md","sha256":"c7932210cbb5c872b8b2665bdff2f98288d15c8856c1d1c16cf82d2950e893c8","type":"member"}
 {"bytes":7821,"lines":89,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-generated-source-v2-rule-local-cursor.md","sha256":"c1182d0f30fa27d15975c194d344b671af0617e0325b0d1fd47511956712e76f","type":"member"}
 {"bytes":6138,"lines":89,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-generic-final-codeblock-gap.md","sha256":"045c997487abd334913d0fe4d951753363202de93b35fb1251e143e1e4b900aa","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":3280,"lines":54,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-staged-function-descriptor-shape.md","sha256":"71ee9761850181db1052de5caf70ba0e4712f43cc30b0004502f951f7386b76b","type":"member"}
 {"bytes":8192,"lines":149,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-staged-registry-pattern-boundaries.md","sha256":"9cdc4c9544c3386f14aa60b8f80439bb029d230bb968c536af3d88aae29cbe0f","type":"member"}
 {"bytes":4445,"lines":75,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-staged-result-isolation-test-gap.md","sha256":"8a8bc7a2daaba4cb74788aa9e16cf369ba3a49812ff8bcc462190be100c8527f","type":"member"}
-{"bytes":2553,"lines":36,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-starter-corpus-batch.md","sha256":"aa1eae579f47ecab03292cb15ce5f71fcb70ec6f328c0a03399425efa3b3be34","type":"member"}

@@ -2900,7 +2900,13 @@ Discovery/full admission3.2.2 also retains the existing
 Dart24/25 obligations. Formatter24.1 corrects exactly the six owned test files;
 repeat formatting changes none, source/token/comment/AST checks pass, and47 affected
 tests pass including their independent emitted routes. The non-writing gate24.2
-and SDK-adapter25 remain open. No full Dart or canonical PASS is claimed. The counterexample, producer and exact
+and SDK-adapter25 remain open. SDK25.1.0 inventories the actual public RegExp/
+RegExpMatch boundary and internal callers. An isolated type-view prototype
+preserves ordinary SDK identity/construction and metadata, while explicit SDK
+annotations still require migration. ADR0142 accepts that migration plan;
+production implementation remains pending. P1 structural function case-mode repair25.4 is also owned:
+ignore-case metadata currently disagrees with actual uppercase FN matching.
+No production adapter migration or full Dart/canonical PASS is claimed. The counterexample, producer and exact
 limits are in `docs/knowledge/recognition-entry-source-consistency.md`.
 The capture chapter shows repaired inline predicates and remaining healthy forms. Recipes and
 limits: `docs/knowledge/dart-recognition-effect-enforcement.md`; original diagnosis:

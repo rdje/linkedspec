@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-21 — qualify the SDK regex type boundary
+
+DART-STARTUP-READING.2.25.1.0 maps public SDK types, helpers and staged-capture/carrier flows. Public and type-view probes pass; new tools analyze/format cleanly and matching11 passes. Full analysis remains RED2. Pattern-only substitution loses metadata/named members. The planned extension views preserve ordinary SDK identity/construction; ADR0142 freezes the migration target. No new user-approval gate follows from the original contract-decision requirement. P1 defect25.4 owns ignore-case FN misses: static prefixes ignore the stored option. Production/tests stay unchanged. Initial prototype override annotations were an instrument error, corrected without suppression. Exact .1.8/.1.9 narratives are retained under unchanged caps. Recipes/limits: docs/knowledge/dart-regex-adapter-compatibility.md.
+
 ## 2026-11-21 — preserve Dart fixture meaning through formatter repair
 
 DART-STARTUP-READING.2.24.1 reproduces exactly six non-writing changes with Dart3.13.3 / formatter3.1.13 / language3.9. Five sources match the historical intake; source_emitter_test.dart includes553f9d188 Count guards, so current activationdc322b495 is the original-source authority for every comparison. Only call wrapping, indentation and optional trailing commas change. Every diff hunk is reviewed; repeat format changes0 and six affected consumers pass47 tests with concurrency1, retaining their independent generated-source analysis/execution.

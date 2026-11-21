@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":6090,"lines":76,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-all-producer-source-composition.md","sha256":"2f17ffd2bc1ad9e0092b0344abbec284b3ebdeca5765340bf2426c0c2505471e","type":"member"}
 {"bytes":6013,"lines":105,"owner":"DART-STARTUP-READING.2.4.4.6","path":"docs/knowledge/perl-and-icode-literal-and-state-corruption.md","sha256":"768c82245e4db92ce72377c2bed2f7ea63da972326ac092224c11a62a31ab226","type":"member"}
 {"bytes":8693,"lines":147,"owner":"DART-STARTUP-READING.2.4.4.6","path":"docs/knowledge/perl-and-per-regex-lifecycle-dispatch.md","sha256":"2d0f314b2e5e620cbcda999e95af078b1505435df7516cd21881b6ed7fc76e0a","type":"member"}
 {"bytes":4398,"lines":56,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-and-single-acode-duplicate-match-locals.md","sha256":"c8c4dd110ec850a29f4d321c39b188ed84f25db137d2a0b7e762e2c4cf7c0539","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":25770,"lines":298,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-legacy-hash-kind-callback.md","sha256":"edbbde9aaf2621187dfd41f80e6462030f777e3951b9d35245dea2975ee1a88e","type":"member"}
 {"bytes":3754,"lines":52,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-legacy-mark-control-source-origins.md","sha256":"6c1da3505bc2ef98b1c316f78043b2b7492276da48a0a3f76f296777be4341cf","type":"member"}
 {"bytes":4342,"lines":59,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-legacy-named-capture-source-origins.md","sha256":"56afcfeb3808dd1535daf2ec22b166aee648652a4450791b70d155b8a54077c0","type":"member"}
-{"bytes":5115,"lines":74,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-legacy-source-producer-partition.md","sha256":"94b67ce72bf97f2769497b28b87543a592deb8e23a50344548b5104a87348b09","type":"member"}

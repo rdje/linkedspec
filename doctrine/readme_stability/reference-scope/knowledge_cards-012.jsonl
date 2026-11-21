@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":5262,"lines":79,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-retv-propagation.md","sha256":"733e886fd44c9476b6212aa5299151275728d62718bd1cfdb086388f57550a00","type":"member"}
 {"bytes":5189,"lines":52,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-root-rule-selection-admission.md","sha256":"f49e75dc4988bb07396390dda18e84761c350cd5cd787494d78fd7adf0a089ce","type":"member"}
 {"bytes":4553,"lines":50,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-root-rule-selection-core.md","sha256":"62988d611c243bcc24f205d0906a381860046fd538d9e132ca9409aa594cfc30","type":"member"}
 {"bytes":7107,"lines":75,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-root-rule-selection-preflight.md","sha256":"b89cecaa01615bfd21bbcecac9fd0881c20931689827aecb1ac198bcb05d494a","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":12467,"lines":139,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/startup-public-teaching-checker-blind-spots.md","sha256":"485e63211e64a49e71db9422fc9888a557fd07b14db2c9dc71e2d78ae9ab057f","type":"member"}
 {"bytes":26389,"lines":395,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/startup-task-chronology-compaction.md","sha256":"18f6e8bf14bb10760962851d21406f8e986bbe617ab58d0318c919d20432b4de","type":"member"}
 {"bytes":10797,"lines":174,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/startup-task-partition-plan.md","sha256":"80e74171947f5ee4eed9176f827cdf7904054944c8a0618b452bef6a7c34e7b0","type":"member"}
-{"bytes":4733,"lines":68,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/static-named-capture-lowering-and-function-fence.md","sha256":"11c348472b5ead1e2f64e3804ac52af8ccac3be57720c3c4c58fa83a5efa679f","type":"member"}

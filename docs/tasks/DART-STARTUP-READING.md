@@ -182,9 +182,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Existing Dart corpus-manifest, spec-loader, primary-CLI and MCP-binding tests; exact declared source ranges/current deltas and prior evidence retention; all doctrines, both histories, Knowledge freshness, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded required source reading and documentation; no executable, contract or infrastructure change.
-  Comprehension: Corpus validation loads every fixture before selection, preserves named/manifest order, compares matched runtime output with [expectedJson] by structural JSON equality and records execution failures per fixture. The loader separates portable names from exact host paths, selects the first regular file across ordered direct roots, preserves strict UTF-8 text/BOM and composes staged parse/validate/compile with structured stages, source identity and balanced trace scopes. MCP credit stops at the generated format/digest prefix and JSON declaration; payload reading starts in .1.9.
-  Findings: No new confirmed defect in this range. Existing corpus, loader and MCP facts retain their original evidence with dated current qualifications; prior .2.1-.2.4 repairs remain pending.
-  Verification: Physically read all three declared ranges in untruncated windows: 1,027 fragments / 29,012 baseline-identical bytes with pinned digest unchanged. All 42 selected corpus, loader, primary CLI and MCP binding tests pass, including the full 105-fixture corpus and direct 14/9/4 neutral loader cases. No test/runtime/MCP payload EOF credit is inferred from these tests. Exact current-delta, prior-evidence, doctrine, history, Knowledge and rendered-book proof belongs to this commit.
+  Comprehension: Historical task record .1.8 in docs/knowledge/dart-controlled-corpus-execution.md.
+  Findings: Same historical record.
+  Verification: Same historical record.
   Commit: `DART-STARTUP-READING.1.8 - read corpus runner and spec loader`
 
 - ID: `DART-STARTUP-READING.1.9`
@@ -194,9 +194,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Existing Dart MCP contract binding tests and neutral contract checker; generator freshness and independent embedded contract/schema/corpus equality; exact owned byte window/current deltas and prior evidence retention; all doctrines, both histories, Knowledge freshness, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded generated-source reading and documentation; no executable, contract or infrastructure change.
-  Comprehension: Raw generated JSON contains canonical discovery/list/capability/query/error frames, complete transport policy and corpus, then the schema prefix through semanticQueryRequest.page. It distinguishes semantic ok=false from tool errors and JSON-RPC errors, fixes host-only opaque handles and explicit-component lowering policy, and declares bounded framing/IDs/nesting, cancellation, EOF and output discipline. Tool schemas retain native semantic structure, closed fact keys and extensible bounded query contract IDs. .1.10 resumes the remaining schema and payloads; runtime enforcement is not inferred from data reading.
-  Findings: No new confirmed defect. Existing MCP facts retain dated admission evidence; generated-file size is qualified against the current 83,214-byte file. Parked authoring APIs remain proposed.
-  Verification: Physically read every owned byte in six complete UTF-8 windows: 320-6463, 6464-18751, 18752-31039, 31040-43327, 43328-55615 and 55616-65855. One initial combined output was truncated and replaced by a complete bounded reread; no missing bytes receive credit. All 65,536 bytes remain baseline-identical with pinned range digest unchanged. Four existing binding tests pass; neutral validation passes 35 frames / 10 raw inputs / 10 lifecycle cases / 76 rejected mutations; generator check is byte-fresh and independent decoded contract/schema/corpus equality passes. These whole-bundle checks grant no EOF or runtime reading credit. Workflow, retention and book proof belong to this commit.
+  Comprehension: Historical task record .1.9 in docs/knowledge/dart-mcp-decoded-server.md.
+  Findings: Same historical record.
+  Verification: Same historical record.
   Commit: `DART-STARTUP-READING.1.9 - read generated MCP contract window`
 
 - ID: `DART-STARTUP-READING.1.10`
@@ -1789,18 +1789,46 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.25`
-  Status: `pending`
+  Status: `active`
   Goal: Remove deprecated SDK interface implementation from structural regex adapters.
   Dependencies: Startup .3/.4/.5; finding from .3.1 strict analyzer.
-  Children: `.2.25.1`, `.2.25.2`, `.2.25.3`.
+  Children: `.2.25.1`, `.2.25.2`, `.2.25.3`, independent option repair `.2.25.4`.
   Evidence: Strict Dart3.13.3 analysis exits2 with deprecated_implement at matching.dart:725:42 and1173:47. Installed SDK lib/core/regexp.dart marks RegExp and RegExpMatch implementation deprecated, with future final classes and Pattern/Match alternatives. Exact source/SDK evidence lives in docs/knowledge/dart-component-gate-sdk-compatibility.md; no current execution failure is inferred.
 
 - ID: `DART-STARTUP-READING.2.25.1`
-  Status: `pending`
+  Status: `done`
+  Children: `.2.25.1.0` intake/ADR0142; unactivated draft `.2.25.1.1` superseded by `.0`.
   Goal: Freeze structural regex adapter and caller compatibility before migration.
   Acceptance: Inventory compileRuntimeRegex and all public/internal return, parameter and match consumers, including pattern identity, options, named groups, alternations and capture provenance. Define an adapter/composition boundary compatible with supported SDKs and existing source/reconstructed/generated/emitted routes. Preserve the bounded shipped structural-PCRE contract; if a public signature must change, obtain an explicit contract decision before implementation. Do not suppress warnings or silently downgrade the SDK.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: `.25.1.0` / ADR0142 freezes the target; production/full proof remains25.2/.3.
+  Commit: owned by `.2.25.1.0`.
+
+- ID: `DART-STARTUP-READING.2.25.1.0`
+  Status: `done`
+  Activation: `2e185c7bceb2411a14bb7769a5944382f4e60bb2`.
+  Verification tier: `focused`
+  Focused checks: Public regex/match probe, exact caller/signature inventory, strict-analysis RED, focused matching controls, book/hooks.
+  Canonical trigger: Deferred25.3/24.2 and3.2/51.1; no production migration or current API change.
+  Claim verification: none: Authored API characterization and correctness controls.
+  Goal: Qualify SDK compatibility and freeze the migration contract before production changes.
+  Acceptance: Retain complete25.1 inventory, options/named/capture/carrier requirements; demonstrate actual public callers and proposed breaks. Log/schedule discovered defects. No suppression, SDK downgrade or placeholder matcher.
+  Evidence: ADR0142; probes/tools/matching11/book PASS; full analysis RED2. Card owns callers, static breaks, limits and P1 repair25.4.
+  Commit: `DART-STARTUP-READING.2.25.1.0: qualify regex adapter compatibility and own case-mode repair`.
+
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Managed Dart public probe; SDK analysis RED2, FN false miss.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — matching.dart SDK interfaces/static prefixes; card/source.
+  - [x] **FIX** — Concrete intake/type views; ADR0142 freezes target; product repair25.4 owned.
+  - [x] **ADDRESSED (verified)** — Probe/analysis/format/matching11 PASS; static Pattern counterexample rejects.
+  - [x] **NO REGRESSION** — Production/test sources unchanged; no migration admission; git diff --check.
+  - [x] **LOCKSTEP** — Book/card/live synchronized; mdbook build PASS.
+
+- ID: `DART-STARTUP-READING.2.25.1.1`
+  Status: `superseded`
+  Goal: Record the explicit engineering contract before25.2.
+  Replacement: `.2.25.1.0` / ADR0142 completes the same decision. Draft never activated; no independent work/proof credit.
+  Commit: owned by `.2.25.1.0`.
 
 - ID: `DART-STARTUP-READING.2.25.2`
   Status: `pending`
@@ -1816,6 +1844,14 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Dependencies: .2.25.2 and .2.24 repairs.
   Acceptance: Run the complete Dart gate with every stage enabled, independently emitted/generated callers and relevant structural, Unicode, capture, staged and CLI contracts. Reconcile public signatures and book/Knowledge, prove zero unexpected source deltas and route any other-backend findings. Canonical admission remains required at this contract/infrastructure boundary under the applicable dependency-build policy.
   Verification: `pending`
+  Commit: `pending`
+
+- ID: `DART-STARTUP-READING.2.25.4`
+  Status: `pending`
+  Priority: P1 after25.1 intake/contract; independent of entry decision.
+  Goal: Honor requested case mode for structural function matching.
+  Reproduce/impact: Public probe: fixed fn matcher advertises caseSensitive=false but misses FN while lowercase and SDK prefix controls pass. _matchSpecFunction uses static case-sensitive prefixes at matching.dart1913/1916. Valid callers get false misses.
+  Acceptance: Fix actual option flow, preserve bounded pattern support, captures/spans/default mode and supported carriers; cover fixed/variadic functions and directly affected prefixes with focused RED/GREEN. All other25.1/25.2 option and25.3 proof obligations remain.
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.3`
@@ -1912,11 +1948,11 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 ## Current Frontier
 
 Product-first PNT under24.3.2.3.0 qualifies entry/body conflict;3.2.3.1 needs director decision.
-Diagnostic6 and formatter24.1 are focused-checked. SDK25.1 follows clean landing; entry/full3.2/51.1 remain.
+SDK25.1/ADR0142 plan is complete; P1 option repair25.4 then migration/full proof remain. Entry/full3.2/51.1 remain.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.25.1` | `pending` | Freeze SDK adapter compatibility before migration and complete24.2/25.3 proof; entry decision remains. |
+| 1 | `DART-STARTUP-READING.2.25.4` | `pending` | Fix actual case-option flow before SDK migration/full proof; entry decision remains separate. |
 
 ## Decisions
 

@@ -97,3 +97,15 @@ reject unsupported format, invalid/duplicate names, count/directory drift and mi
 Temporary fixtures use the managed process's repository-volume temporary directory and
 delete their owned roots in finally blocks. This is consumer reading and focused proof,
 not a new format admission or a source repair.
+
+## Historical task record .1.8 — routed 2026-11-21
+
+Exact authored narrative from `DART-STARTUP-READING.1.8` at
+`2e185c7bceb2411a14bb7769a5944382f4e60bb2`; routed for required SDK-repair task capacity.
+Historical scope and proof are unchanged; no rerun is implied.
+
+```text
+  Comprehension: Corpus validation loads every fixture before selection, preserves named/manifest order, compares matched runtime output with [expectedJson] by structural JSON equality and records execution failures per fixture. The loader separates portable names from exact host paths, selects the first regular file across ordered direct roots, preserves strict UTF-8 text/BOM and composes staged parse/validate/compile with structured stages, source identity and balanced trace scopes. MCP credit stops at the generated format/digest prefix and JSON declaration; payload reading starts in .1.9.
+  Findings: No new confirmed defect in this range. Existing corpus, loader and MCP facts retain their original evidence with dated current qualifications; prior .2.1-.2.4 repairs remain pending.
+  Verification: Physically read all three declared ranges in untruncated windows: 1,027 fragments / 29,012 baseline-identical bytes with pinned digest unchanged. All 42 selected corpus, loader, primary CLI and MCP binding tests pass, including the full 105-fixture corpus and direct 14/9/4 neutral loader cases. No test/runtime/MCP payload EOF credit is inferred from these tests. Exact current-delta, prior-evidence, doctrine, history, Knowledge and rendered-book proof belongs to this commit.
+```

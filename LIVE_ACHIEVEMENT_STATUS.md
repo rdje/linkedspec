@@ -6,14 +6,15 @@ Full PNT, product first under director rule24. Rust/Perl compact literal boundar
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.24.1 corrects only the six formatter fixtures. Repeat format changes0; token/comment/literal/AST equivalence and distinguishing controls PASS;47 affected tests PASS, including their existing independent emitted routes. Runtime/gate/SDK/contracts remain unchanged. Exact .1.7 narrative is preserved within existing task caps.
+DART-STARTUP-READING.2.25.1.0 qualifies public regex compatibility, exact internal callers and a viable type-view mechanism before migration. New probes/analysis/format and matching11 pass; full analysis remains RED2. P1 ignore-case function defect25.4 is owned. No production/current-test or API migration lands. Exact .1.8/.1.9 narrative is preserved under unchanged caps.
 
 ## Next Action
 
-Activate DART-STARTUP-READING.2.25.1 from clean Git: freeze structural regex adapter/caller compatibility before migration. Complete non-writing gate24.2/adapter25.3 proof remains blocked by SDK25. Entry3.2.3.1 still needs its pending director decision; full3.2/51.1 and every carrier obligation remain. Closures and secondary maintenance stay deferred under24.
+Activate P1 DART-STARTUP-READING.2.25.4 from clean Git to fix actual case-option flow, then migrate25.2 to the ADR0142 type views before full25.3/24.2 proof. Original25.1 does not create a user-approval gate; entry3.2.3.1 remains a separate pending director question. Full3.2/51.1, all carriers and deferred maintenance/closure scope remain.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.25.1.0 —SDK caller/type-view intake; probes/matching11/book PASS; analysis RED2; case defect25.4 owned.
 - DART-STARTUP-READING.2.24.1 —Six formatter fixtures, repeat0/equivalence/47 tests/book PASS; gate24.2 and adapters25 remain open.
 - DART-STARTUP-READING.2.4.3.2.6 —Shared pre-eval observation policy/context; focused93/4, fresh refusal/emission, syntax/book PASS.
 - DART-STARTUP-READING.2.4.3.2.3.0 —Entry/body counterevidence; candidate withdrawn; decision pending; independent diagnostic6 owned.
@@ -29,7 +30,6 @@ Activate DART-STARTUP-READING.2.25.1 from clean Git: freeze structural regex ada
 - DART-STARTUP-READING.2.4.4.2.1 —Initial owner/control states, typed terminals;106 focused/syntax/emitted2 PASS.
 - DART-STARTUP-READING.2.4.4.1 —Perl typed operand effects; new21/selected79, syntax and independent emitted2 PASS.
 - DART-STARTUP-READING.2.4.3.1 —Focused carrier18/combined94, strict60; fresh emitted10 and analysis PASS.
-- DART-STARTUP-READING.2.4.2 —Typed effect enforcement/preflight/staging; strict60/focused102/analysis/neutral/CLI/book PASS.
 
 ## History
 

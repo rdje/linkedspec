@@ -184,3 +184,5 @@ changed* lives in git (layer D), not here.
 - [0140 — Generated artifacts stay out of Git](0140-generated-artifacts-out-of-git.md) — accepted; director policy, verified-only repair and local Knowledge Map projection.
 
 - [0141 — Source-driven task indexes](0141-source-driven-task-indexes.md) — accepted; authored partition inputs, staged-source validation and ignored optional outputs.
+
+- [0142 — Dart regex type views](0142-dart-regex-type-views.md) — accepted migration plan; current API/implementation pending, preserved metadata and ordinary SDK identity, full admission separately owned.

@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":3088,"lines":35,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-interpreter-local-variable-ceiling.md","sha256":"dfb429f9476866d2e24de47e10ab378ac9f24aa55701eef80fafa337ad40b53c","type":"member"}
 {"bytes":12765,"lines":204,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-interpreter-prefix-reading-and-iteration-option-gap.md","sha256":"11d508dac997e5653c4f05cbff0d025756371770a6ee32889ed0e814a79d679b","type":"member"}
 {"bytes":23260,"lines":205,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-invocation-and-callable-consumer-reading.md","sha256":"71c3ec4aa9c7902e811a4bb1b72a269956f841d128168b407886df232e089eae","type":"member"}
 {"bytes":15807,"lines":258,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-json-matching-reading-and-integer-encoding-gap.md","sha256":"5c53696003496300395ad7b04d404bed3ae5123bd247ac7eb0fbb2792e3dacbd","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":5454,"lines":68,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-semantic-query-traversal.md","sha256":"046aef120cfb419628e418ba94b08fa2aa8ac9b080d3a62fe121a568ec724dce","type":"member"}
 {"bytes":16539,"lines":200,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-semantic-runtime-observation-authority-map.md","sha256":"bf57412177da53a0bb610c26cf3f832c417ec9a9f62e23b8f22288664072f2fb","type":"member"}
 {"bytes":5469,"lines":72,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-semantic-runtime-observation-derivation.md","sha256":"8a0f38af8b83e3d243fc664352bdabc93804db8339af973ef0ace18e90df9d86","type":"member"}
-{"bytes":5692,"lines":74,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-semantic-runtime-observation-direct-capture.md","sha256":"9482f097faa0750edfb3704b3dbafecae1cd30088666a5145d73e14872c5b85c","type":"member"}

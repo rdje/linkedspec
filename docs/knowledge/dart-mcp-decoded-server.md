@@ -149,3 +149,15 @@ collisions, clock overflow, sanitized hostile native failures and decoded cancel
 Admission's observed runtime snapshot is built by the host test, outside MCP authority.
 Its local canonical sort remains subject to the existing Unicode ordering qualification
 in [[dart-mcp-unicode-key-order-gap]]; this reading adds no native/wire Unicode result.
+
+## Historical task record .1.9 — routed 2026-11-21
+
+Exact authored narrative from `DART-STARTUP-READING.1.9` at
+`2e185c7bceb2411a14bb7769a5944382f4e60bb2`; routed for SDK intake and confirmed option-defect ownership.
+Historical scope and proof are unchanged; no rerun is implied.
+
+```text
+  Comprehension: Raw generated JSON contains canonical discovery/list/capability/query/error frames, complete transport policy and corpus, then the schema prefix through semanticQueryRequest.page. It distinguishes semantic ok=false from tool errors and JSON-RPC errors, fixes host-only opaque handles and explicit-component lowering policy, and declares bounded framing/IDs/nesting, cancellation, EOF and output discipline. Tool schemas retain native semantic structure, closed fact keys and extensible bounded query contract IDs. .1.10 resumes the remaining schema and payloads; runtime enforcement is not inferred from data reading.
+  Findings: No new confirmed defect. Existing MCP facts retain dated admission evidence; generated-file size is qualified against the current 83,214-byte file. Parked authoring APIs remain proposed.
+  Verification: Physically read every owned byte in six complete UTF-8 windows: 320-6463, 6464-18751, 18752-31039, 31040-43327, 43328-55615 and 55616-65855. One initial combined output was truncated and replaced by a complete bounded reread; no missing bytes receive credit. All 65,536 bytes remain baseline-identical with pinned range digest unchanged. Four existing binding tests pass; neutral validation passes 35 frames / 10 raw inputs / 10 lifecycle cases / 76 rejected mutations; generator check is byte-fresh and independent decoded contract/schema/corpus equality passes. These whole-bundle checks grant no EOF or runtime reading credit. Workflow, retention and book proof belong to this commit.
+```

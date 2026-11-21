@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-21 — qualify Dart regex adapter compatibility
+
+DART-STARTUP-READING.2.25.1.0 retains public SDK-typed caller and type-view producers, complete internal matching/helper/provenance/carrier inventory, and a Pattern-only static counterexample. Type views preserve ordinary SDK identity and construction in the isolated prototype; explicit SDK annotations still need migration. Original25.1 requires an engineering contract, not a new user-approval gate;ADR0142 records it in this slice before implementation. P1 case-option defect25.4 is owned and scheduled. New tools/format, matching11 and book PASS; full analysis remains RED2. Production/current tests are unchanged. Exact .1.8/.1.9 narrative is preserved under unchanged caps; full25.3/24.2 and3.2/51.1 remain open.
+
 ## 2026-11-21 — correct six Dart formatter fixtures
 
 DART-STARTUP-READING.2.24.1 applies formatter3.1.13/language3.9 layout only to the six owned tests. Non-writing RED/repeat GREEN, exact comment/literal/token and AST-shape controls against the activation source, and47 affected tests PASS, including existing independent emitted routes. Five inputs match historical hashes; source_emitter uses the current authored Count-guard baseline. All hunks reviewed; no runtime, SDK, contract, analyzer or gate change. Book/card/live sync; exact .1.7 narrative preserved under unchanged caps. Next SDK25.1; non-writing gate24.2, complete25.3/full3.2/51.1 and entry decision remain open.
