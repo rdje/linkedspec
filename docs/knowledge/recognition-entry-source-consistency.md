@@ -1,6 +1,6 @@
 ---
 id: recognition-entry-source-consistency
-title: Recognition entry repair preserves ordinary early returns and owning acceptance
+title: Recognition entry selection and ordinary handler calls need an explicit shared contract
 answers:
   - why did a shared conditional recognition source disagree across backends
   - does binding recognize_once before if remove the entry discrepancy
@@ -8,11 +8,14 @@ answers:
   - why is full recognition effect admission still open after the focused repairs
   - which new recognition consumers still need canonical discovery qualification
   - what is the repair target for recognition of an early lifecycle return
+  - why was the no-preselection entry repair withdrawn
+  - does recognize_once select an incoming rule entry or execute only its handler body
 date: 2026-11-21
-status: entry reconciliation3.2.1; Perl3/Rust4/carriers5 pending; full admission3.2.2 open
+status: entry interpretation withdrawn by3.2.3.0; decision3.2.3.1 pending; independent diagnostic6 next
 tags: [recognition, entry, parity, lifecycle, admission, dart, discovery]
-evidence: "Normal source probes at d520cceead8c256a378ac82bc692a7c125bf697a compare direct/bound attempts and ordinary call state. The authored producer and fixtures retain the counterexample. Read-only Dart preflights reproduce existing24/25 blockers. That intake is not portable admission; the reconciliation below derives repair targets from existing authority."
+evidence: "Normal source probes at d520cceead8c256a378ac82bc692a7c125bf697a compare direct/bound attempts and ordinary call state. The authored producer and fixtures retain the counterexample. Read-only Dart preflights reproduce existing24/25 blockers. That intake is not portable admission. Counterevidence at c8a667576949e51c5aaf8de082ebc44b1e7adadf withdraws the inferred no-preselection target; incoming entry versus body execution needs a director decision."
 reverify:
+  - "bash tools/project_data_run.sh env PERL5LIB= perl -Iperl tools/probe_perl_recognition_entry.pl"
   - "env -u POSIXLY_CORRECT CARGO_BUILD_JOBS=1 RUST_TEST_THREADS=1 JULIA_NUM_THREADS=1 CARGO_NET_OFFLINE=true bash tools/probe_recognition_entry_consistency.sh"
   - "bash tools/run_dart_project_data.sh format --output=none --set-exit-if-changed --language-version=3.9 dart"
   - "bash tools/run_dart_project_data.sh analyze --fatal-infos --fatal-warnings dart"
@@ -93,92 +96,118 @@ choice after producing concrete accepted/rejected examples. Do not change ordina
 call behavior merely to make transactions agree, and do not hide the discrepancy
 by substituting an easier child fixture.
 
-## Existing authority and bounded repair targets — 2026-11-21
+## Counterevidence — entry and body are separate stages
 
-This reconciliation selects repairs to existing behavior, not a new language
-contract or a majority-output oracle. The original table above remains the
-observed pre-repair state. No runtime check is rerun or claimed by this planning
-slice. Its authority chain is:
+Owner: `DART-STARTUP-READING.2.4.3.2.3.0`; contract decision:
+`DART-STARTUP-READING.2.4.3.2.3.1`. The proposed removal of selection is withdrawn.
+Every production module and pre-existing consumer changed by that experiment is
+restored byte-for-byte to clean `c8a667576949e51c5aaf8de082ebc44b1e7adadf`.
+No runtime repair or portable target is admitted by this correction.
 
-- ADR0056 section11 executes the unevaluated static call once, observes its
-  internal acceptance separately, stages that call's payload and leaves ordinary
-  calls unchanged. An extra recognition-only regex selection can skip the call
-  on a miss or alter the entry state before it runs; neither is the same path.
-- Runtime Semantics sections2,3 and5.4 put I before child attempts and give
-  lifecycle returns whole-rule authority. The existing
-  [[rust-lifecycle-i-return-dispatch-parity]] repair explicitly exits before local
-  matching. A caller's already selected entry remains distinct from a callee's
-  local regex; removing an extra selection must not erase actual caller context.
-- [[dart-accepted-null-return-provenance]],
-  [[julia-accepted-null-return-provenance]] and
-  [[lua-null-return-and-pure-observation-gaps]] preserve non-null whole-rule
-  return authority, while requiring owning acceptance for null. This is already
-  described publicly in the rule-modes chapter. Julia's authored
-  `julia/test/null_return_acceptance_cases.json` distinguishes early I/LS null
-  (unmatched at0) from early LS non-null (matched at0).
-- The actual Julia `_runtime_returned` uses `accepted || value !== nothing`;
-  Lua `_return_flow_matched` uses owning acceptance or a non-null payload.
-  Together with Dart's recorded factory these mechanisms explain the observed
-  peers. This is a bounded predicate check, not complete peer/carrier admission.
+The preceding3.2.1 interpretation confused the child's incoming entry selection
+with matching performed inside its handler. Its conclusion that I-before-local-
+matching forbids all earlier entry selection was too strong. The earlier
+non-null/null target table and backend repair directions are superseded here;
+they remain available in Git at c8a667576. The I-order, return-channel and
+owning-null facts retain their actual scopes, not the inferred equivalence.
 
-Thus, for the direct static-call child in the counterexample, an initial
-`return(0)` accepts at the unchanged cursor on both p and x. It prevents `/p/`
-from being attempted. False and empty String have the same acceptance rule;
-their payloads keep their own kinds. An initial null return with no owning
-accepted match remains unmatched. Null returned after a real accepted match is
-still successful. Do not implement any of these by testing payload truthiness,
-making all null returns succeed, or inheriting a stale previous match.
+[[rust-lifecycle-i-return-dispatch-parity]] explicitly describes a parent consuming
+an entry before the child's I block. [[rust-action-edge-child-return-dispatch]]
+explains why passive terminal handlers must not re-search an already consumed
+edge. ADR0044 preserves child-owned seek/consume policy; ADR0056 section11
+requires separate acceptance and payload channels and leaves ordinary calls
+unchanged. Its ordinary-call payload wording does not explicitly define whether
+that comparison starts before entry selection or in the selected entry context.
+The existing Perl transaction consumer also relies on entry selection before a
+different child-body matcher. These are real contract constraints, not a runtime
+majority vote or permission to replace that consumer with an easier grammar.
 
-Required distinguishing controls for the repair leaves, with a fresh checkpoint
-at0 and rollback on a miss (targets, not newly observed results):
+The normal Get producer `tools/probe_perl_recognition_entry.pl` retains six
+authored layouts and both call modes. It prints actual values/errors, with no
+portable expected oracle. Valid rows on the restored runtime have no exception
+or context error. Ordinary arrays below are `[payload,cursor]`; transaction
+arrays are `[match-marker,committed-payload,cursor]`. The marker records current
+Perl projection, not strict Boolean-kind admission. Misses are committed here to
+show the retained cursor; an explicit rollback restores its checkpoint instead.
 
-| Child path | Input | Match / committed payload / final cursor |
-| --- | --- | --- |
-| Initial I returns0 before `/p/` | p or x | true / 0 / 0 |
-| Initial I returns false before `/p/` | p or x | true / false / 0 |
-| Initial I returns empty String before `/p/` | p or x | true / empty String / 0 |
-| Initial I returns null before `/p/` | p or x | false / no staged payload / 0 |
-| `/p/` succeeds, then E returns null | p | true / null / 1 |
-| `/p/` misses, no early override | x | false / no staged payload / 0 |
-| `/(?=p)/` succeeds, then E returns null | p | true / null / 0 |
+| Layout | Input | Ordinary call | Current Perl transaction |
+| --- | --- | --- | --- |
+| I returns0 before entry `/p/` | p | `[0,0]` | `[1,0,1]` |
+| Same | x | `[0,0]` | `[0,null,0]` |
+| I returns null before entry `/p/` | p | `[null,0]` | `[1,null,1]` |
+| Entry `/c/`, body targets `/d/`, returns0 | cd | `[null,0]` | `[1,0,2]` |
+| Same | d | `[0,1]` | `[0,null,0]` |
+| Passive `/(?=c)/`, no body | c | `[0,0]` | `[1,0,0]` |
+| Same | x | `[0,0]` | `[0,null,0]` |
+| Self-slot `/p/` action returns null | p | `[null,1]` | `[0,null,1]` |
+| Same | pp | `[null,1]` | `[1,null,2]` |
+| Caller selected h; Child I returns entry_text before `/p/` | hp | `["h",1]` | `[1,"p",2]` |
+| Same | hx | `["h",1]` | `[0,null,1]` |
 
-The final row is legal one-shot zero width; it does not satisfy recursive or
-repetition progress. Also retain non-null ordinary-call payload/cursor controls,
-matched-null and actual minimum misses, partial-consumption rollback, caller
-entry/local registers and marks, parser reuse, and true/false Bool kind. A
-transaction must not gain a cursor advance absent from the actual child call.
-Pure normal-null observation remains its separately defined completion rule;
-it grants no blanket transaction match.
+The final pair distinguishes payload/context meaning, which a constant0 payload
+cannot. The mixed entry/body layout is the exact shape used by the admitted
+`t/recognition_transaction_perl_contract.t` neutral-token source: Child's entry
+is c, its action targets Payload's d, and its body returns the requested falsey
+value. Removing entry selection makes those cd attempts miss. The body-less
+zero-width source loses acceptance too. Neither failure is repaired by testing
+payload truthiness or by changing an expected result to a miss.
 
-Bounded repair owners in `docs/tasks/DART-STARTUP-READING.md`:
+An experimental no-preselection implementation passed narrow direct/fresh
+controls but failed those existing cases, so it is withdrawn. Its prototype,
+generated modules and logs are ignored local diagnostics, with no durable
+historical replay or admission credit. The committed baseline producer, unchanged
+contract consumer, canonical dispatch records and restored source retain the
+live distinguishing evidence. The first diagnostic dump reader and fresh-file
+loader also needed instrument corrections; those failed attempts are not product
+RED evidence. The branch control used numeric eq on text; the toolbox lowers it
+to `==`, while str_eq lowers to string `eq`. That fixture error is likewise not
+an engine defect.
 
-- Repair3 (`.2.4.3.2.3`): remove Perl's recognition-only preselection, using the
-  handler's actual owning acceptance. Preserve local structural matching and
-  dependency dispatch through the normal handler, including local-regex-only
-  rules that previously relied on the extra selection. Establish actual
-  RED/GREEN before replacement; normal Get/file CLI, fresh emitted modules and
-  direct recognition/lifecycle dependents must pass. Preserve ordinary calls.
-- Repair4 (`.2.4.3.2.4`): publish Rust early whole-rule return acceptance without
-  changing ordinary payload/cursor or losing caller return/match restoration.
-  Use explicit return provenance and owning structural acceptance, including
-  null; audit affected return exits before choosing the smallest mechanism.
-  Prove native, reconstructed, generated-plan and fresh emitted routes.
-- Repair5 (`.2.4.3.2.5`), after3/4: qualify shared direct/bound/ordinary sources,
-  false/0/empty/null, actual success/miss and zero-width controls across six
-  runtime routes and their supported carriers. Expand the authored producer
-  and replace its explicitly historical Perl characterization only with the
-  actual repaired target. Own any new defect rather than weakening expectations.
+### Concrete director decision, before backend changes
 
-Full discovery/admission3.2.2 follows these repairs and Dart24/25. All original
-parent3.2/51.1 requirements remain. There is no canonical PASS, carrier repair or
-runtime fix in this reconciliation. No unresolved new product choice is needed
-to begin repair3 under the existing authority above.
+1. **Preserve separate entry selection then handler-body execution.** This keeps
+   current Perl/reference source behavior and the mixed/passive admissions.
+   An initial I return runs after entry selection and before local body matching;
+   its accepted null/falsey payload is independent of truthiness. The selected
+   entry can change entry_text and cursor. Clarify the ordinary-payload guarantee
+   relative to that selected context, while keeping ordinary call behavior.
+   Other backends require bounded entry/return repairs. Self-slot re-matching
+   and caller-selected entry reuse must be made explicit, not silently guessed.
+2. **Make recognition execute the ordinary handler-call path from the current
+   state.** This keeps the literal body-call comparison and the zero-width
+   early-return model proposed in3.2.1. It changes current Perl recognition and
+   the mixed/passive source cases above. Decide how passive regex-only targets
+   are recognized without quietly changing ordinary calls or substituting easier
+   fixtures. Any desired unification of ordinary-call behavior is a broader
+   explicitly owned contract change, not an incidental adapter edit.
 
-To make room for these owners without increasing the task cap, the completed
-`.1.1/.1.2` Comprehension/Findings/Verification paragraphs are routed verbatim
-from7374afdf2 to their existing canonical fact cards' dated historical sections.
-Task pointers replace only those paragraphs. Status, scopes, digests, verification
-declarations and commit references remain; historical proof is not reissued.
+Recommendation: preserve the existing entry/body distinction for compatibility,
+then specify entry reuse, policy and payload context precisely. This is a
+recommendation, not a settled language decision. Neither option is activated by
+this intake. The director needs to resolve this genuine repository-contract
+ambiguity before entry implementation continues. Record the decision and split
+all affected Perl/Rust/Dart/Julia/Lua and carrier work under3.2.3.1; retain the
+original full3.2/51.1 scope. Do not choose by whichever tests are easiest to pass.
+
+### Independent P1 diagnostic repair
+
+The restored c8 runtime also fails the existing
+`t/recursive_observation_perl_contract.t` group `dedicated authored lowering and
+static policy`. Invalid target, operand and arity still reject, but report
+`rule_handler_compile` instead of the portable recursive-observation policy
+codes/context. The producer's three diagnostic rows reproduce it independently
+of the withdrawn entry changes. P1 `DART-STARTUP-READING.2.4.3.2.6` owns the
+repair and can proceed while the entry decision is pending. Preserve real
+compiler-error rejection and malformed-program refusal; full admission stays
+blocked until this required consumer passes.
+
+To fit the unchanged task cap, completed `.1.3-.1.5` authored narrative is routed
+verbatim from c8a667576 to existing canonical cards, with explicit historical
+labels. Only their narrative fields become pointers; scopes, baseline digests,
+verification declarations and commit references remain. No old proof is rerun or
+reissued by routing it. Deferred recipe maintenance26 owns the confirmed
+TOOLBOX2.2 ARRAY/scalar mismatch; the verified scalar-output API unblocks this
+product investigation now. Other maintenance remains deferred under24.
 
 ## Full Dart gate prerequisites are still real blockers
 

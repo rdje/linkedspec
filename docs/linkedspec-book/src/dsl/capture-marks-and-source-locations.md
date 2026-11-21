@@ -289,14 +289,33 @@ normal/CLI/fresh emitted source-form proof is Perl-specific; broader dependent,
 public and other-backend source-form verification stays with2.4.3.2/51.1.
 Readiness checks now expose different entry/early-return behavior for this child
 across runtimes; binding the attempt first does not remove that difference. The
-complete Perl example is not a portable match/cursor oracle. P1 repair3.2.1 owns
-contract reconciliation and bounded repairs before full admission3.2.2. See
+complete Perl example is not a portable match/cursor oracle. Investigation3.2.3.0
+withdraws the inferred no-preselection target: an incoming entry may be consumed
+before the child I block, independently of body matching. Director decision3.2.3.1
+will specify that boundary before backend repairs and full admission3.2.2. See
 `docs/knowledge/recognition-entry-source-consistency.md`. No new
 ordinary helper or generated format version is introduced. Perl's separately
 owned boolean payload-kind defect remains runtime39: committing `false` currently
 yields scalar0 while the match channel remains true. The integer0 example above
 is fully distinguished from a miss. Recipes and limits:
 `docs/knowledge/perl-conditional-recognition-attempt.md`.
+
+The unresolved choice is observable even in the payload. If a caller selected h
+and a child begins `I { return(entry_text()) }` before `/p/`, an ordinary body
+call currently returns h at cursor1. Perl recognition on hp selects p first and
+returns p at cursor2. A child with entry c and a body targeting d recognizes cd
+through the current transaction path, while the ordinary body call misses cd
+and accepts d. A passive zero-width regex has no body matcher to observe.
+These cases require an explicit shared entry contract; changing an expected
+value or replacing a child grammar would conceal the distinction. The proposed
+no-selection implementation is withdrawn, with no runtime behavior change.
+
+The concrete alternatives are to preserve entry selection before the body and
+specify its context, or to make recognition follow the ordinary body-call path
+and explicitly resolve passive/mixed rules. Ordinary calls remain unchanged
+until a separately agreed contract says otherwise. The current recommendation
+preserves entry/body compatibility; it is not yet an adopted decision. The full
+examples and ownership are in the entry-consistency card above.
 
 `recognition_checkpoint()` creates one opaque, rule-invocation-local linear token. `recognize_once` is a special
 form whose second operand is exactly a statically named `call(Rule)`. The call is not evaluated before the

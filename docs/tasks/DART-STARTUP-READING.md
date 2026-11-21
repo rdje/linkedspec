@@ -122,9 +122,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Existing Dart AST/parser, action-contract, punctuation-light, variadic-function, nested-write and recognition-transaction tests; controlled switch AST/resolver/native/reconstructed probes; exact range/current-delta and prior-evidence audits; all doctrines, both histories, Knowledge synchronization, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded source reading, reproducible defect intake and documentation; no executable or contract changes. The defect has gated repair children rather than a behavior change in this leaf.
-  Comprehension: Helper-family priority, immutable resolution output, structural/mutation traversal, deferred callable/intrinsic exclusions, registry positional/variadic matching and keyword rejection; parser dispatch order, literal/brace/control recognition, static recognition operands, access paths and initial nested-write checks. Ordinary offsets and explicit Unicode-character conversion remain distinct. The range ends in the nested-write diagnostic signature; .1.4 resumes that implementation.
-  Findings: Attached-switch body omission and duplicate-default replacement are confirmed in docs/knowledge/dart-attached-switch-body-omission.md. New repair .2.1.1 resolves validation expectations and .2.1.2 implements them after startup .3/.4/.5. Existing marker-switch facts do not cover this attached-branch extraction gap.
-  Verification: Physically read both ranges in untruncated bounded outputs: 1,500 fragments / 43,988 baseline-identical bytes, pinned digest unchanged. All 45 selected tests pass. Five controls show omitted trailing calls and overwritten defaults through AST/resolver, native and SpecFile reconstruction; no emitted or other-backend claim. Diagnostic runtime/test excerpts are additional reads, not whole-file credit. Workflow, retention and rendered-book results belong to this commit.
+  Comprehension: See `docs/knowledge/dart-actionir-contract-resolver.md#historical-task-record-13--routed-2026-11-21`.
+  Findings: Same historical record.
+  Verification: Same historical record.
   Commit: `DART-STARTUP-READING.1.3 - read resolver and parser; own switch body omission`
 
 - ID: `DART-STARTUP-READING.1.4`
@@ -134,9 +134,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Existing Dart AST/parser, callable-codeblock, map-leaves mutation, punctuation-light, nested-write, progressive-dispatch and staged-enrichment tests; exact range/current-delta and prior-evidence audits; all doctrines, both histories, Knowledge synchronization, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded source reading and documentation; no executable, contract or infrastructure changes.
-  Comprehension: Scalar/append/nested assignment lowering; exclusive parse_job/dispatch_span carriers; bang-only bare-receiver mutation with immediate callback and ordinary parenthesized continuation; contextual codeblock candidates; strict literal staged options and flattened provenance; fixed/rest signatures; quote/regex-aware delimiter, statement, CSV and fluent scanners. The quoted/regex scanner ends mid-function at line 2498; .1.5 owns its tail. Existing mutation, staged and callable facts remain canonical.
-  Findings: No additional confirmed defect. Attached-switch omission/default replacement remains pending under .2.1; this passing test selection does not close it.
-  Verification: Physically read all 1,500 scoped lines in five untruncated 300-line windows, 42,924 baseline-identical bytes with pinned digest unchanged. All 79 selected existing tests pass, including their covered generated/emitted routes. Exact proof remains limited to those tests; no whole parser/scanner completion is claimed before .1.5. Workflow, retention and rendered-book results belong to this commit.
+  Comprehension: See `docs/knowledge/dart-actionir-ast-parser.md#historical-task-record-14--routed-2026-11-21`.
+  Findings: Same historical record.
+  Verification: Same historical record.
   Commit: `DART-STARTUP-READING.1.4 - read assignment, mutation and scanner parsing`
 
 - ID: `DART-STARTUP-READING.1.5`
@@ -146,9 +146,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Existing Dart spec-AST, registry, action-contract, callable, validator, staged-registry and function-definition tests; five controlled regex AST/programmatic-spec probes; exact range/current-delta and evidence retention; all doctrines, both histories, Knowledge synchronization, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded required reading and defect intake; no executable, contract or infrastructure change. Concrete scanner repairs remain separately gated.
-  Comprehension: Complete parser scanner tail; metadata-owned final-codeblock normalization, including structural normalization within retained callable bodies; immutable ordered one-name function registry, fixed/variadic matching and descriptor versions; SpecFile/function/staged-job/rule/mode/body/edge JSON shapes. SourceSpan line fields, staged offsets and ActionIR offsets remain distinct. Spec AST helper decoding ends inside optional-integer handling at line 880; .1.6 owns its remainder.
-  Findings: Grouped regex-brace action scanning and lifecycle balance failures are confirmed by five controlled probes. DART-STARTUP-READING.2.2.1/.2.2.2 own fixes after startup .3/.4/.5; startup .54.3 coordinates existing cross-backend closeout. Exact source mechanism and reproduction live in docs/knowledge/dart-regex-brace-scanner-defects.md. Switch repair .2.1 remains pending.
-  Verification: Physically read all four declared ranges, 1,500 fragments / 42,210 baseline-identical bytes with pinned digest unchanged. All 55 selected tests pass. Standalone /(})/ remains a regex, its attached-if use becomes raw_perl, and programmatic SpecFile validation rejects both /}/ and /(})/ as unmatched close; ordinary-group and quoted-pattern controls execute true. The validator excerpt is diagnostic reading only; no outer collector, emitted or other-backend outcome is inferred. Workflow/retention/book proof belongs to this commit.
+  Comprehension: See `docs/knowledge/dart-actionir-ast-parser.md#historical-task-record-15--routed-2026-11-21`.
+  Findings: Same historical record.
+  Verification: Same historical record.
   Commit: `DART-STARTUP-READING.1.5 - read callable and spec state; own regex scanner defects`
 
 - ID: `DART-STARTUP-READING.1.6`
@@ -1018,7 +1018,7 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Status: `active`
   Goal: Close3's full dependent/public/canonical verification with startup51.1 after the agreed product repairs.
   Acceptance: Retain3's complete proof scope, including new-consumer ordinary/canonical discovery and other-backend conditional source forms; qualify historical admission, run canonical gate and close parent only with actual evidence. Remain deferred until that boundary.
-  Children: `.2.4.3.2.0-.2.4.3.2.5`.
+  Children: `.2.4.3.2.0-.2.4.3.2.6`.
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.4.3.2.0`
@@ -1048,34 +1048,76 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Claim verification: none: Existing authority and bounded repair plan; no new runtime measurement.
   Goal: Resolve recognition entry/early-return consistency against ordinary static call semantics.
   Acceptance: Entry-consistency card; reconcile contract and split backend/carrier repairs before code; preserve parent scope/SDK owners.
-  Evidence: Card selects existing I-before-match/non-null authority and owning-null provenance; repairs3-5 pending. Exact .1.1/.1.2 narrative routed, other fields preserved; book/hooks. No runtime fix or fresh probe.
+  Evidence: Initial interpretation/plan only;3.2.3.0 withdraws it as portable authority after entry/body counterevidence. No contract ratification or runtime fix. Exact .1.1/.1.2 narrative routing remains verified.
   Commit: `DART-STARTUP-READING.2.4.3.2.1: reconcile recognition entry repair targets`.
 
 - ID: `DART-STARTUP-READING.2.4.3.2.2`
   Status: `pending`
   Goal: Integrate actual consumer discovery and finish full3.2/51.1 proof.
-  Dependencies:3.2.1,3-5; Dart24/25 blockers resolved.
+  Dependencies:3.2.1,3-6; Dart24/25 blockers resolved.
   Acceptance: Complete3.2/51.1 scope: actual discovery, full Dart/canonical, carriers/public proof; evidence before parent closure.
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.4.3.2.3`
+  Status: `active`
+  Goal: Resolve and repair Perl entry/return behavior under the accepted transaction contract.
+  Acceptance:3.0 qualifies the withdrawn no-preselection proposal;3.1 resolves entry/body authority;3.2 implements actual repairs with normal/fresh RED/GREEN and direct dependents. Preserve ordinary calls and full3.2/51.1 scope.
+  Children: `.2.4.3.2.3.0-.2.4.3.2.3.2`.
+  Commit: `pending`
+
+- ID: `DART-STARTUP-READING.2.4.3.2.3.0`
+  Status: `done`
+  Activation: `c8a667576949e51c5aaf8de082ebc44b1e7adadf`.
+  Verification tier: `focused`
+  Focused checks: Get probe, baseline diagnostic RED, exact preservation, syntax/book/hooks.
+  Canonical trigger: Entry admission/full3.2.2; no runtime or accepted-contract change.
+  Claim verification: none: Authored counterexamples; withdrawn experiment has no durable replay credit.
+  Goal: Qualify3.2.1's interpretation before landing a regression.
+  Acceptance: Card owns examples/limits; decision3.1 and defect6 remain; full scope retained.
+  Record: docs/knowledge/recognition-entry-source-consistency.md.
+  Evidence: Baseline producer/observation confirm conflict and diagnostic6; runtime/prior consumers restored. Deferred docs26; exact historical routing; book/hooks.
+  Commit: `DART-STARTUP-READING.2.4.3.2.3.0: qualify entry selection before runtime repair`.
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — LinkedSpec::Get producer; observation group3 RED.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Runtime attempt_static; entry/body card.
+  - [x] **FIX** — Withdraw candidate; own decision3.1/repair6.
+  - [x] **ADDRESSED (verified)** — Restoration/producer PASS; diagnostic RED owned6.
+  - [x] **NO REGRESSION** — No runtime/test delta; full3.2 stays open.
+  - [x] **LOCKSTEP** — Book/card/live; normal hooks.
+
+- ID: `DART-STARTUP-READING.2.4.3.2.3.1`
   Status: `pending`
-  Priority: P1 next.
-  Goal: Remove Perl recognition-only preselection; preserve ordinary entry and accepted-return provenance.
-  Acceptance: Entry-consistency card repair3; actual RED/GREEN, normal/fresh emitted and direct dependents. No ordinary-call change.
+  Goal: Resolve the documented entry/body contract choice with the director.
+  Acceptance: Record explicit authority, payload/context meaning and accepted/rejected examples; split every affected backend/carrier before code. No majority or easier-fixture oracle.
+  Commit: `pending`
+
+- ID: `DART-STARTUP-READING.2.4.3.2.3.2`
+  Status: `pending`
+  Dependencies:3.1 decision.
+  Goal: Implement required Perl repairs under that decision.
+  Acceptance: Original entry/falsey/null/passive/mixed/caller/zero-width cases, actual RED/GREEN, normal/fresh and dependents; no scope waiver.
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.4.3.2.4`
   Status: `pending`
-  Goal: Preserve Rust early whole-rule return acceptance.
-  Acceptance: Card repair4; owning non-null/null provenance, caller state, native/restored/plan/fresh proof; ordinary values/cursors unchanged.
+  Dependencies: `.2.4.3.2.3.1` entry decision.
+  Goal: Repair Rust entry/return behavior under the accepted contract.
+  Acceptance: Chosen entry/return model; mixed/passive/initial-null/caller state and native/restored/plan/fresh proof; preserve ordinary calls.
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.4.3.2.5`
   Status: `pending`
   Dependencies:3,4.
   Goal: Qualify shared recognition entry carriers before full admission.
-  Acceptance: Card repair5 across six routes; update characterization only after actual repairs. No reduced3.2/51.1 scope.
+  Acceptance: Chosen entry model across six routes/carriers; update characterization after actual repairs; no reduced3.2/51.1 scope.
+  Commit: `pending`
+
+- ID: `DART-STARTUP-READING.2.4.3.2.6`
+  Status: `pending`
+  Priority: P1 independent next while3.2.3.1 awaits decision.
+  Goal: Restore malformed observation policy diagnostics before handler compile.
+  Reproduce/impact: Restored c8 fails recursive_observation_perl_contract group3: target/operand/arity errors surface as rule_handler_compile, losing portable codes/context. Probe/card retain cases; full3.2.2 blocked.
+  Acceptance: Fix precedence without admitting malformed sources or hiding real compiler errors; normal/fresh/direct proof and book sync. No entry-model dependency.
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.4.4`
@@ -1830,14 +1872,22 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Commit: `LIVE-DOCUMENT-PRESSURE-CONTAINMENT.11 - admit approved engineering-history member` (intake closed by its separately owned implementation)
   Decision update (2026-09-11): On 2026-09-11 the director explicitly granted a one-time canonical-receipt exception for .11 using passing focused checks, to avoid the current gate’s repeated PGEN/RGX builds. Normal commit hooks and all nine doctrines remain enabled; no full CI, dependency build or canonical receipt is claimed. All future verification boundaries retain their existing requirements.
 
+- ID: `DART-STARTUP-READING.2.26`
+  Status: `deferred`
+  Priority: P2 maintenance under24; not a current product blocker.
+  Goal: Correct known stale diagnostic recipes and recognition chapter warnings.
+  Reproduce/impact: TOOLBOX2.2 scalar-dereferences an ARRAY; E-drift card reverify uses removed parse_mode; capture chapter still calls repaired4.6/39.9.2 pending. Canonical records confirm these stale instructions/claims; no runtime inference.
+  Acceptance: Correct/verify only those identified spans and matching dump-card recipe; retain52.3's separate owner. No wider campaign.
+  Commit: `pending`
+
 ## Current Frontier
 
-Product-first PNT under24. Entry targets3.2.1 use existing authority; Perl3.2.3 next, then Rust4/carriers5.
-Dart24/25 and full3.2.2/51.1 remain. AGENTS.md governs integration/black boxes.
+Product-first PNT under24.3.2.3.0 qualifies entry/body conflict;3.2.3.1 needs director decision.
+Independent P1 diagnostic6 proceeds after clean landing. Full3.2/51.1 and Dart24/25 remain.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.4.3.2.3` | `pending` | P1 Perl entry before Rust4/carriers5/full3.2.2. |
+| 1 | `DART-STARTUP-READING.2.4.3.2.6` | `pending` | Independent P1 diagnostic repair while entry3.2.3.1 awaits decision. |
 
 ## Decisions
 

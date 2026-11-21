@@ -2884,13 +2884,17 @@ Julia and both Lua engines accept the early non-null return at cursor0 on both
 inputs. Direct and bound attempts agree within each runtime. This is an entry
 and acceptance discrepancy, not evidence of a direct-if syntax failure. The
 Perl example is a current profile rather than an adopted portable oracle.
-Reconciliation3.2.1 follows the existing I-before-match/whole-rule-return contract
-and owning null-acceptance provenance. The repair target accepts an initial
-non-null return without inventing a regex match or cursor advance; an initial
-null return without an accepted owner remains unmatched. Perl's extra
-recognition-only selection and Rust's missing early-return acceptance have
-bounded repair owners3.2.3 and3.2.4, followed by carrier qualification3.2.5.
-These repairs are pending; the tabled runtime discrepancy remains unfixed.
+Counterevidence3.2.3.0 withdraws3.2.1's inferred no-preselection target. Incoming
+rule-entry selection and handler-body matching are distinct: a passive rule has
+no body matcher, while another child may have entry c and body d. Removing
+selection breaks the existing mixed/passive transaction cases. Entry-sensitive
+payloads also differ from ordinary calls, so constant0 controls cannot settle
+the context guarantee. No runtime change lands from this experiment.
+Director decision3.2.3.1 must choose and specify the entry/body contract before
+bounded backend/carrier repairs. The evidence and alternatives are recorded in
+the entry-consistency card. Independent P1 diagnostic6 repairs malformed
+observation errors currently attributed to handler compilation and can proceed
+while that decision is pending.
 Discovery/full admission3.2.2 also retains the existing
 Dart24/25 format and SDK-adapter blockers. The read-only preflights still fail;
 no full Dart or canonical PASS is claimed. The counterexample, producer and exact

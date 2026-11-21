@@ -6,14 +6,15 @@ Full PNT, product first under director rule24. Rust/Perl compact literal boundar
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.4.3.2.1 reconciles entry repairs against existing lifecycle and owning-acceptance authority. Initial non-null returns accept without local matching or cursor advance; null needs an owning accepted path. Perl3.2.3, Rust3.2.4 and carrier3.2.5 own actual repairs/proof; none is implemented here. The previous source discrepancy remains. Exact completed .1.1/.1.2 narrative is routed to canonical cards without cap changes or historical proof renewal.
+DART-STARTUP-READING.2.4.3.2.3.0 withdraws the inferred no-preselection target after mixed/passive entry counterevidence. Entry-sensitive payload h versus p distinguishes context from the old constant0 control. Runtime/prior consumers are restored exactly; no unsafe experiment lands. The authored normal Get producer records the baseline. Observation policy diagnostic group3 also fails on that restored baseline, now owned P1 repair6. Exact .1.3-.1.5 narrative is routed without changing historical proof or caps.
 
 ## Next Action
 
-Activate P1 DART-STARTUP-READING.2.4.3.2.3 from clean Git. Repair Perl recognition-only preselection/owning acceptance through normal and fresh emitted entrypoints, with actual RED/GREEN and direct dependents. Then Rust4/carriers5; Dart24/25 and full3.2.2 retain the complete3.2/51.1 scope. Closure design stays deferred under its .6 owner.
+Activate independent P1 DART-STARTUP-READING.2.4.3.2.6 from clean Git. Entry3.2.3.1 needs the director choice recorded in the card/book and asked asynchronously; do not choose a model by assumption. Keep all3.2/51.1, backend/carrier and Dart24/25 obligations. Closure and secondary maintenance remain deferred under24.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.4.3.2.3.0 —Entry/body counterevidence; candidate withdrawn; decision pending; independent diagnostic6 owned.
 - DART-STARTUP-READING.2.4.3.2.1 —Existing entry/return authority reconciled; Perl3/Rust4/carriers5 owned; runtime fixes pending.
 - DART-STARTUP-READING.2.4.3.2.0 —Six-route entry counterexample; producer RED/5 differences; Dart preflights fail as owned; no code/gate change.
 - DART-STARTUP-READING.2.4.4.6 —AND lifecycle slots/authority;15/71, syntax/book2/render/CLI/fresh3 PASS; corrected baseline4/5 RED.
@@ -29,7 +30,6 @@ Activate P1 DART-STARTUP-READING.2.4.3.2.3 from clean Git. Repair Perl recogniti
 - DART-STARTUP-READING.2.4.2 —Typed effect enforcement/preflight/staging; strict60/focused102/analysis/neutral/CLI/book PASS.
 - DART-STARTUP-READING.2.4.1 —Executable effect expectations; fixture7/analysis/neutral PASS, strict RED; implementation2.4.2 next.
 - DART-STARTUP-READING.2.3 —Numeric trace resolution before reset;36/analysis/Perl4/shared4 twice PASS; full CI deferred.
-- DART-STARTUP-READING.2.1.4 —Typed branch callable writers/frame discovery; focused79, exact records/scope/CLI/fresh emitted reuse PASS.
 
 ## History
 

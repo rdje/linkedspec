@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-21 — qualify entry selection before runtime repair
+
+DART-STARTUP-READING.2.4.3.2.3.0 withdraws3.2.1's inferred no-selection target. The normal Get producer distinguishes incoming entry, handler body and entry-sensitive payloads; mixed c/d and passive zero-width cases defeat the candidate. All runtime/pre-existing consumer changes are restored to c8a667576; no unsafe repair or accepted semantic change lands. Director decision3.2.3.1 is required; independent P1 diagnostic6 owns malformed observation errors already reproduced as rule_handler_compile on the restored runtime. Book/card/roadmap/live qualify the authority and retain full3.2/51.1 plus Dart24/25. Exact .1.3-.1.5 narrative routes to canonical cards within unchanged caps. Focused source/producer/diagnostic RED, syntax/book and normal hooks govern landing.
+
 ## 2026-11-21 — reconcile recognition entry repair targets
 
 DART-STARTUP-READING.2.4.3.2.1 follows existing I-before-match and non-null whole-rule-return authority, with owning provenance for null acceptance. The original early-return source discrepancy remains unfixed and is not rerun. Bounded Perl3.2.3, Rust3.2.4 and six-route carrier3.2.5 own actual RED/GREEN and affected entrypoints before complete3.2.2/51.1 admission. No runtime/compiler/schema/gate change. Book/roadmap/live/Knowledge state the pending repairs and preserve Dart24/25 blockers. To fit the unchanged task cap, exact completed .1.1/.1.2 narrative is routed to existing canonical cards; all other child fields and historical verification boundaries remain. Source reconciliation, independent narrative preservation, book render and normal hooks govern landing.

@@ -82,3 +82,27 @@ Related facts: [[text-to-ast-backend-doctrine]],
 [[perl-actionir-ast-parser-seam]], [[dart-backend-interpreter-first-plan]],
 [[dart-actionir-contract-resolver]], [[dart-runtime-value-control-tree-helpers]],
 [[dart-backend-scaffold-package]].
+
+## Historical task record .1.4 — routed 2026-11-21
+
+Exact authored narrative from `DART-STARTUP-READING.1.4` at
+`c8a667576949e51c5aaf8de082ebc44b1e7adadf`; routed for required task capacity.
+Historical reading/defect/test boundaries are unchanged; no rerun is implied.
+
+```text
+  Comprehension: Scalar/append/nested assignment lowering; exclusive parse_job/dispatch_span carriers; bang-only bare-receiver mutation with immediate callback and ordinary parenthesized continuation; contextual codeblock candidates; strict literal staged options and flattened provenance; fixed/rest signatures; quote/regex-aware delimiter, statement, CSV and fluent scanners. The quoted/regex scanner ends mid-function at line 2498; .1.5 owns its tail. Existing mutation, staged and callable facts remain canonical.
+  Findings: No additional confirmed defect. Attached-switch omission/default replacement remains pending under .2.1; this passing test selection does not close it.
+  Verification: Physically read all 1,500 scoped lines in five untruncated 300-line windows, 42,924 baseline-identical bytes with pinned digest unchanged. All 79 selected existing tests pass, including their covered generated/emitted routes. Exact proof remains limited to those tests; no whole parser/scanner completion is claimed before .1.5. Workflow, retention and rendered-book results belong to this commit.
+```
+
+## Historical task record .1.5 — routed 2026-11-21
+
+Exact authored narrative from `DART-STARTUP-READING.1.5` at
+`c8a667576949e51c5aaf8de082ebc44b1e7adadf`; routed for required task capacity.
+Historical reading/defect/test boundaries are unchanged; no rerun is implied.
+
+```text
+  Comprehension: Complete parser scanner tail; metadata-owned final-codeblock normalization, including structural normalization within retained callable bodies; immutable ordered one-name function registry, fixed/variadic matching and descriptor versions; SpecFile/function/staged-job/rule/mode/body/edge JSON shapes. SourceSpan line fields, staged offsets and ActionIR offsets remain distinct. Spec AST helper decoding ends inside optional-integer handling at line 880; .1.6 owns its remainder.
+  Findings: Grouped regex-brace action scanning and lifecycle balance failures are confirmed by five controlled probes. DART-STARTUP-READING.2.2.1/.2.2.2 own fixes after startup .3/.4/.5; startup .54.3 coordinates existing cross-backend closeout. Exact source mechanism and reproduction live in docs/knowledge/dart-regex-brace-scanner-defects.md. Switch repair .2.1 remains pending.
+  Verification: Physically read all four declared ranges, 1,500 fragments / 42,210 baseline-identical bytes with pinned digest unchanged. All 55 selected tests pass. Standalone /(})/ remains a regex, its attached-if use becomes raw_perl, and programmatic SpecFile validation rejects both /}/ and /(})/ as unmatched close; ordinary-group and quoted-pattern controls execute true. The validator excerpt is diagnostic reading only; no outer collector, emitted or other-backend outcome is inferred. Workflow/retention/book proof belongs to this commit.
+```
