@@ -1,4 +1,4 @@
-November21 product frontier: Dart enforcement/carriers and Perl operands/selected owner paths are focused-checked. Perl carrier9/API14, syntax and exact book source pass; three fresh modules preserve repeated values. Next admission4.4, then4.5/4.6; broad3.2/51.1 stays open. Maintenance remains deferred under24.
+November21 product frontier: Dart enforcement/carriers and Perl operands/selected owner paths are focused-checked. Perl literal/admission4.4 now passes84 focused groups, four selected Phase0 groups plus bootstrap, syntax/book and four fresh emitted modules reused twice; initial16/20 RED. Next conditional-attempt4.5, then per-regex4.6; broad3.2/51.1 stays open. Maintenance remains deferred under24.
 
 November17 current PNT frontier: Published checkpoint3e04f083/outcome14faadc4 retained. Capacity38 is focused-verified through the existing MDBOOK narrative epoch; original nonadjacent source work resumes. Legacy dependency guard39 is scheduled before affected epochs; discovery/registration/native admission stays open.
 

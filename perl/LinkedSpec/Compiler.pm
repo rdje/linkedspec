@@ -721,12 +721,13 @@ sub build_compiled_rule_table {
     summary => ref($diagnostic) eq 'HASH' ? ($diagnostic->{summary} // 'Compiled rule-table generation failed') : 'Compiled rule-table generation failed',
     detail => $detail,
     rule_label => $active_rule_label,
-    handler_source_label => $active_handler_source_label,
+    handler_source_label => ref($diagnostic) eq 'HASH' && defined($diagnostic->{handler_source_label})
+     ? $diagnostic->{handler_source_label} : $active_handler_source_label,
     (ref($diagnostic) eq 'HASH' ? map {
      exists($diagnostic->{$_}) ? ($_ => $diagnostic->{$_}) : ()
     } qw/code target target_rule targets regex_index regex_count ownerships source_id line
          slot_name first_line authored_selector family cursor_policy edge_ownership
-         execution_shape marker marker_line/ : ()),
+         execution_shape marker marker_line handler_variant/ : ()),
    ) if ref($runtime_ctx) eq 'HASH';
    _trace_log_output(DUMP_NONE, "CRITICAL ERROR", $detail);
    _trace_exit($trace_scope, { status => 'error', stage => 'spec_entry' }, DUMP_MEDIUM);
@@ -1451,12 +1452,13 @@ unless (_call_compiler_state('is_compiled_spec_state', $compiled_spec_state)) {
      : 'Compiled rule-table build failed while compiling parsed spec entries'
    },
    rule_label => $active_build_compiled_rule_table_rule_label,
-   handler_source_label => $active_build_compiled_rule_table_handler_source_label,
+   handler_source_label => ref($diagnostic) eq 'HASH' && defined($diagnostic->{handler_source_label})
+    ? $diagnostic->{handler_source_label} : $active_build_compiled_rule_table_handler_source_label,
    (ref($diagnostic) eq 'HASH' ? map {
     exists($diagnostic->{$_}) ? ($_ => $diagnostic->{$_}) : ()
    } qw/code target target_rule targets regex_index regex_count ownerships source_id line
         slot_name first_line authored_selector family cursor_policy edge_ownership
-        execution_shape marker marker_line/ : ()),
+        execution_shape marker marker_line handler_variant/ : ()),
   );
  _trace_log_output(DUMP_NONE, "CRITICAL ERROR", "Compiled rule-table generation failed");
   _trace_exit($trace_scope, { status => 'error', stage => 'build_compiled_rule_table' }, DUMP_LOW);

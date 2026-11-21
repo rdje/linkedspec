@@ -315,15 +315,44 @@ The focused owner consumer also covers switch common statements, pending operand
 effects, lazy stops and local returns. Two fresh emitted positive modules preserve
 the result. Selected handler paths, including all four explicit REP families, now have
 focused repairs4.2.2.1-.2. Focused Get/file-CLI/fresh emitted integration4.3
-also passes; adjacent admission4.4-4.6 and broad3.2/51.1 remain open.
+also passes; literal/admission4.4 also passes focused checks;4.5/4.6 and broad3.2/51.1 remain open.
 
-Current Perl literal lowering has a separate limitation: a bare
-`is_defined({|| ... })` statement or an inline literal in an attached condition
-can leave a handler compilation error despite `Get` returning CODE. DART2.4.4.4
-owns that admission repair. Construct a bound literal before the checkpoint and
-read that binding in the condition, as in `cb={|| return(7) };` followed later by
-`if(is_defined(cb)) { length(input_text()) }`. The returned predicate example
-above is also covered; the literal body remains inert.
+Perl now lowers inline callable values in predicate statements and control
+conditions through the existing value constructor. The four standalone
+predicates `is_defined`, `is_undefined`, `is_empty`, and `is_nonempty` discard
+their result without invoking a literal body. For example, this returns7 for
+input `p` and never prints `NEVER`:
+
+```text
+Top:: I {
+ tx=recognition_checkpoint();
+ is_defined({|| print("NEVER") });
+ if(is_defined({|| print("NEVER") })) { length(input_text()) };
+ matched=recognize_once(tx,call(Probe));
+ recognition_rollback(tx);
+ return(7)
+}
+Probe:AND
+ I { return(7) }
+ /p/
+```
+
+Returned and bound predicates remain valid. Attached/marker conditions, logical
+composition, switch selectors and false while guards also keep literal bodies
+inert. Eager value-block operands evaluate once. In definedness conditions,
+`true`, `false` and `undef` are literal values: both booleans are defined,
+whereas `undef` is not. This repairs the earlier variable-name interpretation.
+These forms have focused checks, file CLI and independent emitted execution.
+
+A genuinely invalid generated handler now prevents Get from returning a parser
+or descriptor, including when the failing rule is unused. With
+`runtime_ctx_ref`, the failure is reported as
+`compiler_pipeline:rule_handler_compile`, with the failing rule, actual variant,
+synthetic source label and original compiler detail. Valid compiler warnings
+remain nonfatal. File CLI reports a compilation failure and emission returns no
+module; valid-code runtime errors retain their runtime owner. Regenerate older
+outputs from authored sources to obtain the repair. No closure capture or new
+runtime effect guard is introduced.
 
 #### Perl lifecycle paths and terminal authority
 

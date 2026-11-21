@@ -2854,16 +2854,24 @@ contract groups. Get/file CLI/emission reject unsafe work; three new fresh modul
 retain falsey payloads, ordinary/post-terminal behavior and cross-phase results on
 repeated use. Syntax and exact book-source agreement pass. No production, public
 metadata or format change is required by this integration slice; broad admission stays open.
-Adjacent admission repairs4.4/4.5 own statement/control inline-literal failures
-and the documented direct conditional attempt discrepancy. P1 task4.6 owns an
-AND per-regex-only body that selects `<none>` and drops its code.
-The capture chapter identifies the current healthy bound forms. Recipes and
+Literal/admission repair4.4 now passes84 focused groups and four selected Phase0
+groups plus bootstrap, syntax and four fresh emitted modules reused twice.
+Standalone/control predicates construct inert callable values correctly; primitive
+definedness preserves literal booleans/undef. Invalid handlers prevent Get parser
+or descriptor admission, including unused rules; precise compiler diagnostics
+retain their variant/source detail. Valid warnings and valid-code runtime failures
+retain their behavior. The initial literal/admission consumer had16/20 failing
+groups. This is focused proof, not full Phase0 or canonical admission.
+Task4.5 still owns the documented direct conditional attempt discrepancy.
+P1 task4.6 owns an AND per-regex-only body that selects `<none>` and drops its code.
+The capture chapter shows repaired inline predicates and remaining healthy forms. Recipes and
 limits: `docs/knowledge/dart-recognition-effect-enforcement.md`; original diagnosis:
 `docs/knowledge/dart-recognition-effect-integration-gap.md`.
 Perl mechanism and limits: `docs/knowledge/perl-recognition-executable-operand-effects.md`.
 Selected phases and exact reference-replay limits:
 `docs/knowledge/perl-recognition-selected-handler-flow.md`.
 Carrier recipes/limits: `docs/knowledge/perl-recognition-effect-carriers.md`.
+Literal/admission recipes/limits: `docs/knowledge/perl-literal-predicate-admission.md`.
 
 **Known Dart limitation — canonical Unicode key order:** the MCP serializer puts U+10000 before
 U+E000, whereas the neutral canonical-JSON implementation puts U+E000 first. ASCII and BMP-only

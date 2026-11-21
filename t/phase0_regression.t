@@ -11714,38 +11714,34 @@ subtest 'spec_entry_runtime_handler_records_compile_failure_context' => sub {
     plan tests => 12;
 
     my $runtime_ctx = {};
-    my $rule_meta = {
-        selected_handler_variant => 'FORCED_COMPILE_ERROR',
-    };
     my $stderr = '';
-    my $handler;
+    my ($handler, $error);
     {
         local *STDERR;
         open(STDERR, '>', \$stderr) or die "unable to capture STDERR: $!";
-        $handler = LinkedSpec::SpecEntry::_build_runtime_handler(
-            label => 'Top',
-            handler => "my (\$descr, \$STRING, \$info) = \@_;\nmy \@parts = (1)\n\@parts\n",
-            rule_meta => $rule_meta,
-            runtime_ctx => $runtime_ctx,
-        );
+        eval {
+            $handler = LinkedSpec::SpecEntry::_build_runtime_handler(
+                label => 'Top',
+                handler => "my (\$descr, \$STRING, \$info) = \@_;\nmy \@parts = (1)\n\@parts\n",
+                rule_meta => { selected_handler_variant => 'FORCED_COMPILE_ERROR' },
+                runtime_ctx => $runtime_ctx,
+            );
+        };
+        $error = $@;
     }
 
-    ok(!exists $runtime_ctx->{last_error}, 'invalid generated runtime handler source does not populate runtime error context before invocation');
-
-    my $input = 'a';
-    my $ret = $handler->({}, \$input, {});
-
-    ok(ref($handler) eq 'CODE', 'SpecEntry still returns runtime handler coderef for invalid generated source');
-    ok(!defined($ret), 'invalid generated runtime handler source returns undef at invocation time');
-    ok(ref($runtime_ctx->{last_error}) eq 'HASH', 'invalid generated runtime handler source records structured last_error');
-    is($runtime_ctx->{last_error}{type}, 'runtime_handler', 'invalid generated runtime handler source records runtime_handler type');
-    is($runtime_ctx->{last_error}{stage}, 'rule_handler_compile', 'invalid generated runtime handler source records rule_handler_compile stage');
-    is($runtime_ctx->{last_error}{owner_stage}, 'runtime_handler:rule_handler_compile', 'invalid generated runtime handler source records combined compile owner stage');
-    is($runtime_ctx->{last_error}{rule_label}, 'Top', 'invalid generated runtime handler source records failing rule label');
-    is($runtime_ctx->{last_error}{handler_source_label}, 'LinkedSpec::generated_handler:Top:FORCED_COMPILE_ERROR', 'invalid generated runtime handler source records explicit structured handler source label');
-    is($stderr, '', 'invalid generated runtime handler source does not leak compile warnings to STDERR');
-    like($runtime_ctx->{last_error}{detail}, qr/LinkedSpec::generated_handler:Top:FORCED_COMPILE_ERROR/, 'invalid generated runtime handler source detail includes the synthetic generated-handler source label');
-    like($runtime_ctx->{last_error}{detail}, qr/Missing operator|syntax error|Bareword/, 'invalid generated runtime handler source preserves captured compile warning/detail text');
+    ok(!defined($handler), 'invalid generated source returns no callable stub');
+    is(ref($error), 'HASH', 'constructor exposes a structured compilation failure');
+    is($error->{type}, 'compiler_pipeline', 'failure belongs to compilation');
+    is($error->{stage}, 'rule_handler_compile', 'precise compile stage is retained');
+    is($error->{rule_label}, 'Top', 'failing rule is retained');
+    is($error->{handler_variant}, 'FORCED_COMPILE_ERROR', 'actual variant is retained');
+    is($error->{handler_source_label}, 'LinkedSpec::generated_handler:Top:FORCED_COMPILE_ERROR', 'synthetic source label is retained');
+    ok(!exists $runtime_ctx->{last_error}, 'compiler coordinator owns context reporting');
+    is($stderr, '', 'compile warnings do not leak to STDERR');
+    like($error->{detail}, qr/LinkedSpec::generated_handler:Top:FORCED_COMPILE_ERROR/, 'detail includes the source label');
+    like($error->{detail}, qr/Missing operator|syntax error|Bareword/, 'original compiler detail is retained');
+    is($error->{summary}, 'Rule handler compilation failed', 'existing failure summary is retained');
 };
 subtest 'compiler_pipeline_records_structured_runtime_parser_failure_for_outer_die' => sub {
     plan tests => 17;
@@ -11766,18 +11762,15 @@ SPEC
             runtime_ctx => $runtime_ctx,
             validate_dependency_regex_references => sub { return 1 },
             compile_spec_entry => sub {
-                $runtime_ctx->{top_rule} = 'Top';
-                return (
-                    'Top',
-                    {
-                        handler => sub { die "__FORCED_OUTER_PARSER_DIE__\n" },
-                        dependency_refs => [],
-                        meta => {
-                            selected_handler_variant => 'FORCED_OUTER_DIE',
-                        },
-                    },
-                    'Top',
+                my ($entry, $entry_deps) = @_;
+                my @compiled = LinkedSpec::SpecEntry::compile_spec_entry(
+                    $entry,
+                    { %{$entry_deps || {}}, runtime_ctx => $runtime_ctx },
                 );
+                # Keep actual compiler capture before injecting the runtime fault.
+                $compiled[1]{handler} = sub { die "__FORCED_OUTER_PARSER_DIE__\n" };
+                $compiled[1]{meta}{selected_handler_variant} = 'FORCED_OUTER_DIE';
+                return @compiled;
             },
         },
     );

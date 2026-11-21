@@ -324,6 +324,19 @@ sub _build_runtime_handler {
   ? undef
   : ((length($compile_warning) ? $compile_warning : '') . ($@ || 'Unknown rule handler compilation failure'));
 
+ if (defined $compile_error) {
+  _trace_decision("rule_handler_compile:$label", 0, $compile_error, DUMP_NONE);
+  die {
+   type => 'compiler_pipeline',
+   stage => 'rule_handler_compile',
+   summary => 'Rule handler compilation failed',
+   detail => $compile_error,
+   rule_label => $label,
+   handler_variant => $handler_variant,
+   handler_source_label => $handler_source_label,
+  };
+ }
+
  return sub {
   my ($descr, $STRING, $info) = @_;
   my $runtime_scope = _trace_enter(
@@ -336,29 +349,6 @@ sub _build_runtime_handler {
    },
    DUMP_HIGH
   );
-  if ($compile_error) {
-   _call_runtime_ctx(
-    'set_runtime_ctx_handler_failure',
-    $runtime_ctx,
-    stage => 'rule_handler_compile',
-    summary => 'Rule handler compilation failed',
-    detail => $compile_error,
-    rule_label => $label,
-    handler_variant => $handler_variant,
-    handler_source_label => $handler_source_label,
-   );
-   _trace_decision("rule_handler_compile:$label", 0, $compile_error, DUMP_NONE);
-   _trace_exit(
-    $runtime_scope,
-    {
-     returned_defined => 0,
-     return_ref => '',
-     return_size => undef,
-    },
-    DUMP_HIGH
-   );
-   return undef
-  }
   my $progress_guard = LinkedSpec::RecognitionTransactionRuntime::enter_rule_progress(
    $descr, $STRING, $label,
   );

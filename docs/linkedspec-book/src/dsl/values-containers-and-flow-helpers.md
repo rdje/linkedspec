@@ -524,6 +524,14 @@ Only the value kind is declared. `callback: codeblock(item)` is invalid because 
 
 `{|| ...}` is the zero-parameter form and a final `...rest` follows ordinary callable-signature rules. Construction is deferred; invocation uses the caller's current nonparameter stores, temporarily binds copied parameters, keeps `return(...)` block-local, and captures no lexical environment. `{|` is distinct from harray literals and current eager `{ statements }` block expressions. `with` remains an ordinary helper. The executable neutral `linkedspec-callable-codeblock-v1` contract locks this design and its fixture. Perl, Rust, Dart, Julia, and Lua parse these literals and preserve their signature/body/source/span record through assignment, user functions, serialization, and generated source. All five execute a bound value through `cb(args)`. Arguments evaluate once from left to right before temporary copied fixed/rest parameters bind. Prior parameter values restore even when the body fails; nonparameter reads and writes use the caller's current working slots. `return(...)` exits only the codeblock, a final expression is the implicit result, compatible receiver chains may continue, and a standalone call discards only the result.
 
+Perl can inspect an inline callable literal directly with predicates. For example,
+`is_defined({|| print("NEVER") });` discards the predicate result, while
+`if(is_defined({|| print("NEVER") })) { return(7) }` selects the branch without
+running the callback. The returned-predicate and bound-variable forms retain the
+same construction behavior. `is_undefined`, `is_empty`, and `is_nonempty` also
+support standalone value-discard statements. These are inspections of a value;
+they do not invoke its body or capture a lexical environment.
+
 Use the documented `matches(subject, /pattern/)` helper for multiline patterns. Legacy raw Perl assignments such as `rx = /pattern/` can acquire a semicolon at a physical line break and match different text. This affects native and emitted Perl; repair is pending.
 ### Deferred indexed writes in Perl
 

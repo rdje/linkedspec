@@ -61,7 +61,8 @@ canonical receiver contract is items.push_back(value), as documented in
 fixture preserves the requested post-terminal aggregate mutation. No production
 repair or new helper spelling is claimed.
 
-Parent4 stays open through admission4.4/4.5/4.6. Token21, runtime38/39, unwind40,
+Literal/admission4.4 now has focused repair; see [[perl-literal-predicate-admission]].
+Parent4 stays open through4.5/4.6. Token21, runtime38/39, unwind40,
 the known literal/internal-result repair SESSION14 and full3.2/51.1 keep their
 existing owners and deferrals. Related: [[perl-recognition-executable-operand-effects]],
 [[perl-recognition-selected-handler-flow]], [[perl-recognition-repetition-owner-flow]],

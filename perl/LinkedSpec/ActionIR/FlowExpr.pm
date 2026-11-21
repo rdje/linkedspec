@@ -313,17 +313,18 @@ sub _lower_defined_target_expr {
  if ($trimmed =~ /^:([A-Za-z_][A-Za-z0-9_]*)$/o) {
   return 'do { my $__ls_actionir_unsupported_helper = "LINKEDSPEC_UNSUPPORTED_ACTIONIR_HELPER:colon_scalar_slot_use_bare_read"; undef }';
  }
- return '$'.$trimmed if $trimmed =~ /^[A-Za-z_][A-Za-z0-9_]*$/o;
+ return '$'.$trimmed if $trimmed =~ /^[A-Za-z_][A-Za-z0-9_]*$/o
+  && $trimmed !~ /\A(?:true|false|undef)\z/;
 
  my $direct_access = $lower_direct_nested_access_value_expr->($trimmed);
  return $direct_access if defined($direct_access) && length($direct_access);
 
  my $call = $parse_method_function_expr->($trimmed);
- if ($call) {
-  my $lowered = $lower_method_value_expr->($trimmed);
-  return undef unless defined($lowered) && length($lowered);
-  return $lowered;
- }
+ # Literal/block values need the same constructor lowering as returned values.
+ # In particular, a callable literal is data, never raw Perl or an eager body.
+ my $lowered = $lower_method_value_expr->($trimmed);
+ return $lowered if defined($lowered) && length($lowered);
+ return undef if $call;
 
  return $trimmed;
 }

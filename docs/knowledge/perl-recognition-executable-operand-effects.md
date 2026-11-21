@@ -23,6 +23,10 @@ Carrier4.3 now passes9 composed Get/file-CLI/emission groups, with14 generated-s
 contract groups, syntax and exact book-source agreement. Three fresh modules are
 reused twice; [[perl-recognition-effect-carriers]] owns the recipe and limits.
 
+Literal/admission4.4 now passes focused84 groups plus four selected Phase0 groups
+and bootstrap. Statement/control constructors and immediate handler rejection
+are canonical in [[perl-literal-predicate-admission]];4.5/4.6 and broad proof stay open.
+
 ## Selected-handler update — November20
 
 Non-REP lifecycle paths now have focused repair2.4.4.2.2.1; final22/5/106, syntax,
