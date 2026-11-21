@@ -1020,6 +1020,12 @@ sub _lower_flow_branch_single_statement {
  # gets a chance to serialize that value. Use the same statement contract as
  # ordinary action lowering, retaining candidate-context commit/rollback below.
  my $node = _parse_control_flow_ast_expr($trimmed, $deps);
+ my $recognition = LinkedSpec::OwnerDispatch::dispatch_owner_call(
+  __PACKAGE__, 'LinkedSpec::ActionIR::MethodLowering', '_lower_recognition_intrinsic_ast',
+  $node, $deps, 1,
+ );
+ return $finish->(length($prefix) ? "$prefix $recognition" : $recognition,
+  'recognition_intrinsic', {}) if defined($recognition);
  my %assignment_contract = (
   assign_scalar        => 'scalar_assignment_operator',
   assign_array_append  => 'array_append_operator',

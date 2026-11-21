@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":6932,"lines":81,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-lifecycle-final-value-e-drift.md","sha256":"3b9097211f985ea44670c74e845b489ea41b4fc154327cae474cf231f0b47a39","type":"member"}
 {"bytes":2594,"lines":41,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.1.0","path":"docs/knowledge/perl-literal-open-source-roles.md","sha256":"4966780332d941aba65b96495a0475feaf3ac6d30604e251adbd01b074e3aa22","type":"member"}
 {"bytes":6707,"lines":107,"owner":"DART-STARTUP-READING.2.4.4.4","path":"docs/knowledge/perl-literal-predicate-admission.md","sha256":"e114b7e3ff14cbbd3870ae03505dcf53b93a64d849024120cb23a49ac989b2d6","type":"member"}
 {"bytes":4256,"lines":61,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-local-match-writer-absence-gap.md","sha256":"926d99938c8fa4e8170d9a2efe6feec0bfb3ecb97c7b41422f8e43d71a801e53","type":"member"}
@@ -89,7 +90,7 @@
 {"bytes":3127,"lines":53,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-recognition-commit-boolean-kind-drift.md","sha256":"6b81991c66eaca18b08f150d928651db3c6ccb918b4e7d64b989546b7cd178f2","type":"member"}
 {"bytes":4622,"lines":67,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-recognition-compatibility-observation-gap.md","sha256":"aa5e8382aaa5254d38d8cca045b24f0d1486f5fbe11561ad47187017694fd0d8","type":"member"}
 {"bytes":4439,"lines":69,"owner":"DART-STARTUP-READING.2.4.4.4","path":"docs/knowledge/perl-recognition-effect-carriers.md","sha256":"d73fe783fdfb19124c4f9a9086be3ee3e9a8ffbddfbd37497071b83f7d9ba0c6","type":"member"}
-{"bytes":12905,"lines":197,"owner":"DART-STARTUP-READING.2.4.4.4","path":"docs/knowledge/perl-recognition-executable-operand-effects.md","sha256":"9126e0f347ae23fb1488c390bdbdca94ff5d706632941ee94d1802bbf522ffd5","type":"member"}
+{"bytes":13190,"lines":202,"owner":"DART-STARTUP-READING.2.4.4.5","path":"docs/knowledge/perl-recognition-executable-operand-effects.md","sha256":"2b2e8eec492ae7d6011f6d918866193dc2e629eb4c7890466167d0d95d1c5741","type":"member"}
 {"bytes":5880,"lines":88,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-recognition-invalidated-token-restoration.md","sha256":"9ce8631df3a1e1febeb6fbe804aad2fcbb838064b54442b5621350f05be1015c","type":"member"}
 {"bytes":8649,"lines":136,"owner":"DART-STARTUP-READING.2.4.4.3","path":"docs/knowledge/perl-recognition-repetition-owner-flow.md","sha256":"65e95c47a5b57bbd07a986c0c934669e5275a363d8a1ab152eb541a4b300876d","type":"member"}
 {"bytes":2910,"lines":43,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-recognition-runtime-ascii-rule-guard.md","sha256":"a8a882e66d222deedfbc1ea7a11c0ffaf28cc04e43f789b352c09cb53a549451","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":3723,"lines":49,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-semantic-introspection-admission.md","sha256":"0164bedac024e3112816c8d8290e529373f66cccbde41a0e70330ba552910c93","type":"member"}
 {"bytes":3563,"lines":44,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-semantic-introspection-authority-map.md","sha256":"725b9417c9efaa3224b160acf6355c25bf0ddbf731f2fd226942a5f1a461115f","type":"member"}
 {"bytes":4619,"lines":63,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-semantic-query-evaluator.md","sha256":"cfda07af5a3825a4cd82409f45c0cb11f940237ff4f65e7f38ab67dd5b8d7868","type":"member"}
-{"bytes":5137,"lines":67,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-semantic-runtime-observation.md","sha256":"e910e571a1a501c0bdc18d56700414dbd26f09ac05e0b969f686e1fba2e5e5b5","type":"member"}

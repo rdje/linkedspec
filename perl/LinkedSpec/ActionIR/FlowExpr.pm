@@ -418,6 +418,10 @@ sub _lower_flow_composite_expr {
 
  my $method = $call->{method} // '';
  my $args = $call->{args} || [];
+ if ($method eq 'recognize_once') {
+  my $attempt = $lower_method_value_expr->($trimmed);
+  return $finish->($attempt, 'recognition_attempt', {})
+ }
  if ($method =~ /^(?:[+\-*\/%]|==|!=|>=|<=|>|<)$/o) {
   my $lowered_value = $lower_method_value_expr->($trimmed);
   return $finish->($lowered_value, 'symbol_operator_method_value', { method => $method })

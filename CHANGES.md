@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-21 — lower conditional recognition and nested terminals
+
+DART-STARTUP-READING.2.4.4.5 repairs the ratified direct conditional recognize_once form and nested checkpoint/commit/rollback lowering. A shared dedicated emitter preserves match, staged payload and cursor channels through marker/attached/composed/switch forms. Nested scanners retain the actual selected split and native source frames; static Unicode callees use the pinned rule-name class without losing typed variable identity. Initial corrected20-group consumer has12 RED groups; final22 and147 direct-dependent groups PASS169 across seven files. Two fresh modules repeat match/miss, file CLI and both exact book examples pass; neutral58, syntax, book rendering and seven-module/ten-control825588e source proof pass. Next4.6; broad3.2/51.1 and runtime39 remain deferred.
+
 ## 2026-11-21 — own the deferred closure design agenda
 
 PARSER-AUTHORING-APIS.5 records the director-requested future closure design review under deferred .6. The canonical deferral card owns copy/shared capture, mutation/aliasing, escaped lifetime, cursor/transaction capabilities, invocation/effects and five-runtime carrier questions with distinguishing examples. Preserve current callable behavior and require a portable contract; explicit capture and separate parser capabilities remain recommendations. No capture model, syntax or implementation is adopted. Current product frontier remains DART-STARTUP-READING.2.4.4.5 after the focused-verified literal/admission repair49ae6e904.

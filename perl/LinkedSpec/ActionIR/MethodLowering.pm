@@ -13,6 +13,7 @@ use LinkedSpec::ActionIR::Trace ();
 use LinkedSpec::ActionIR::BoundaryLabels ();
 use LinkedSpec::Numeric ();
 use LinkedSpec::UnicodeCaseMapping ();
+use LinkedSpec::UnicodeXIDContinue ();
 
 use constant ACTIONIR_TRACE_OWNER => 'method_lowering';
 
@@ -781,12 +782,69 @@ sub _lower_block_side_effect_statement {
  return _lower_block_value_component_expr($trimmed, $deps)
 }
 
+sub _lower_recognition_intrinsic_ast {
+ my ($node, $deps, $statement) = @_;
+ return undef unless ref($node) eq 'HASH';
+ my $target;
+ if (($node->{kind} // '') eq 'assign_scalar') {
+  $target = $node->{name};
+  $node = $node->{value};
+ }
+ return undef unless ref($node) eq 'HASH' && ($node->{kind} // '') eq 'call';
+ my $method = $node->{name} // '';
+ return undef unless $method =~ /\A(?:recognition_checkpoint|recognize_once|recognition_commit|recognition_rollback)\z/;
+ my $reject = sub { return _actionir_ast_unsupported_helper_expr($method) };
+ return $reject->() if _user_function_body_is_active($deps)
+  || (ref($deps) eq 'HASH' && $deps->{__codeblock_scoped_value_present});
+ my $args = $node->{args};
+ my $arity = $method eq 'recognition_checkpoint' ? 0 : $method eq 'recognize_once' ? 2 : 1;
+ return $reject->() unless ref($args) eq 'ARRAY' && @$args == $arity && !$node->{trailing_block_arg};
+ my $bound = defined($target) && !ref($target) && $target =~ /\A[A-Za-z_][A-Za-z0-9_]*\z/;
+ return $reject->() if defined($target) && !$bound;
+ my $valid_target = $method eq 'recognition_rollback' ? ($statement && !$bound)
+  : $method eq 'recognize_once' ? 1 : $bound;
+ return $reject->() unless $valid_target;
+ my $token = $method eq 'recognition_checkpoint' ? $target
+  : ref($args->[0]) eq 'HASH' && ($args->[0]{kind} // '') eq 'variable' ? $args->[0]{name} : undef;
+ return $reject->() unless defined($token) && $token =~ /\A[A-Za-z_][A-Za-z0-9_]*\z/;
+ my $callee;
+ if ($method eq 'recognize_once') {
+  my $call = $args->[1];
+  if (ref($call) eq 'HASH' && ($call->{kind} // '') eq 'call' && ($call->{name} // '') eq 'call'
+      && !$call->{trailing_block_arg} && ref($call->{args}) eq 'ARRAY' && @{$call->{args}} == 1
+      && ref($call->{args}[0]) eq 'HASH') {
+   my $arg = $call->{args}[0];
+   my $label = ($arg->{kind} // '') eq 'variable' ? $arg->{name} : $arg->{source};
+   if (defined($label) && !ref($label)) {
+    $label =~ s/\A\s+|\s+\z//g;
+    $callee = $label if LinkedSpec::UnicodeXIDContinue::is_xid_continue_string($label);
+   }
+  }
+  # Invalid operands remain unevaluated; the compiler policy owns their diagnostic.
+ }
+ my $label = ref($deps) eq 'HASH' ? $deps->{rule_label} : undef;
+ return $reject->() unless defined($label) && !ref($label);
+ my $expression = LinkedSpec::OwnerDispatch::dispatch_owner_call(
+  __PACKAGE__, 'LinkedSpec::ActionIR::Contracts', '_recognition_transaction_operation_expr',
+  $label, $method, $token, $callee,
+ );
+ return $reject->() unless defined($expression);
+ return $expression unless $bound;
+ my $prefix = LinkedSpec::OwnerDispatch::dispatch_owner_call(
+  __PACKAGE__, 'LinkedSpec::ActionIR::Contracts', '_recognition_binding_prefix', $target,
+ );
+ return $prefix.$expression;
+}
+
 sub _lower_ast_block_side_effect_statement {
  my ($stmt_or_node, $deps) = @_;
  my $node = ref($stmt_or_node) eq 'HASH' && ($stmt_or_node->{kind} // '') eq 'action_stmt'
   ? $stmt_or_node->{expr}
   : $stmt_or_node;
  return undef unless ref($node) eq 'HASH';
+
+ my $recognition = _lower_recognition_intrinsic_ast($node, $deps, 1);
+ return $recognition if defined($recognition);
 
  my $kind = $node->{kind} // '';
  return _actionir_ast_unsupported_helper_expr($node->{name})
@@ -4856,6 +4914,8 @@ my $lower_numeric_array_reducer_source_expr = sub {
   }
 
   if ($kind eq 'assign_scalar') {
+   my $recognition = _lower_recognition_intrinsic_ast($node, $deps, 0);
+   return $recognition if defined($recognition);
    $target_name = $node->{name};
    $target_sigil = '$';
    $value_node = $node->{value};
@@ -5293,6 +5353,8 @@ my $lower_numeric_array_reducer_source_expr = sub {
   return $lower_ast_receiver_mutation_chain_node->($node)
    if $kind eq 'receiver_mutation_chain';
   if ($kind eq 'call') {
+   my $recognition = _lower_recognition_intrinsic_ast($node, $deps, 0);
+   return $recognition if defined($recognition);
    my $push_value = _lower_aggregate_push_value_call($node, $deps);
    return $push_value if defined($push_value) && length($push_value);
    # Typed prefixes also feed the existing logical/copy folding paths.

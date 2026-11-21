@@ -128,6 +128,10 @@ sub validate_rule_rows {
   if ($entry->{handler_paths} || $entry->{initial_transactions_only}) {
    my $basic = _validate_transaction_shape($label, $entry->{events}, \%rule,
     {skip_terminal_paths => 1, skip_operation_order => $entry->{handler_paths}});
+   # Flat legacy events cannot describe new expression/nested operations. Use
+   # their actual typed path's diagnostic; retain precedence for old statements.
+   my $extended_form = grep {$_->{extended_form}} @{$entry->{events}};
+   return $basic if ref($basic) eq 'HASH' && $extended_form;
    return ref($legacy) eq 'HASH' ? $legacy : $basic if ref($basic) eq 'HASH';
    my $shape = $entry->{handler_paths}
     ? LinkedSpec::RecognitionOwnerEffects::validate_handler(
@@ -136,6 +140,7 @@ sub validate_rule_rows {
        $entry->{blocks}, $options->{functions}, $label, undef, require_terminal => 1);
    # Preserve an existing invalid-program diagnostic. A valid typed path may
    # instead expose terminals omitted by the old attached-body event stream.
+   return $shape if ref($shape) eq 'HASH' && $extended_form;
    return ref($legacy) eq 'HASH' ? $legacy : $shape if ref($shape) eq 'HASH';
   } else {
    return $legacy if ref($legacy) eq 'HASH';

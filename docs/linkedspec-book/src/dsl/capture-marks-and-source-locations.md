@@ -220,7 +220,7 @@ callable operands and initial owner intervals now have focused repairs2.4.4.1/4.
 actual later handler/lifecycle sequencing now has focused repair4.2.2. See the
 [current backend status](../overview/project-status.md).
 
-#### Accepted authored form (current on Perl, Rust, Dart, Julia, PUC Lua, and LuaJIT)
+#### Accepted authored form
 
 Behavior-free `FUTURE-PARITY-BACKLOG.14.3.1.0` ratifies this exact shape:
 
@@ -233,12 +233,65 @@ if (recognize_once(tx, call(Child))) {
 }
 ```
 
-This is the ratified target form. Current Perl lowering requires a separately
-bound attempt result: `matched = recognize_once(tx, call(Child));`, followed by
-`if(matched)`. The direct conditional above currently rejects with
-`recognition_attempt_count` and count0 because its attempt is missing from the
-statement scanner. DART2.4.4.5 owns that contract/implementation discrepancy;
-use the bound-result form on Perl until it is resolved.
+Perl now supports this direct conditional and the separately bound form
+`matched = recognize_once(tx, call(Child)); if(matched) { ... }`. Both preserve the
+match boolean independently of the payload. Commit and rollback inside attached
+branches use their dedicated transaction operations; a committed payload is no
+longer lost to ordinary helper fallback. Marker `if`, negated/composed conditions
+and switch selectors use the same typed operation. Each path must still attempt
+once and reach one terminal before ordinary effects.
+
+Here is a complete Perl example. Input `p` returns `[1,0,1]`: true recognition,
+staged payload0, committed cursor1. Input `x` returns `[0,null,0]`: a miss, no
+payload, and restored cursor0.
+
+```text
+Top:: I {
+ tx=recognition_checkpoint();
+ if(recognize_once(tx,call(Child))) {
+  payload=recognition_commit(tx);
+  return(array(1,payload,cursor_pos()))
+ } else {
+  recognition_rollback(tx);
+  return(array(0,undef,cursor_pos()))
+ }
+}
+Child:AND
+ I { return(0) }
+ /p/
+```
+
+The equivalent marker-style body is:
+
+```text
+tx=recognition_checkpoint();
+if(recognize_once(tx,call(Child)));
+ payload=recognition_commit(tx);
+ return(array(1,payload,cursor_pos()));
+else();
+ recognition_rollback(tx);
+ return(array(0,undef,cursor_pos()));
+endif()
+```
+
+The condition creates no implicit authored result slot. Checkpoint still binds a
+bare token slot, commit binds its payload slot, and rollback is statement-only.
+Wrong arity, dynamic/quoted operands, missing or mismatched tokens, repeated
+attempts, missing terminals and forbidden effects reject before execution. New
+expression/nested forms report the typed path's actual error rather than an
+incidental count or token use from flattened legacy events.
+Static callee names use the pinned rule-name class, preserving Greek,
+precomposed and decomposed identities without normalization. Callable literal
+bodies remain data during scanning and effect validation.
+
+The four intrinsics retain their existing backend admissions. This repair's
+normal/CLI/fresh emitted source-form proof is Perl-specific; broader dependent,
+public and other-backend source-form verification stays with2.4.3.2/51.1. No new
+ordinary helper or generated format version is introduced. Perl's separately
+owned boolean payload-kind defect remains runtime39: committing `false` currently
+yields scalar0 while the match channel remains true. The integer0 example above
+is fully distinguished from a miss. Recipes and limits:
+`docs/knowledge/perl-conditional-recognition-attempt.md`.
 
 `recognition_checkpoint()` creates one opaque, rule-invocation-local linear token. `recognize_once` is a special
 form whose second operand is exactly a statically named `call(Rule)`. The call is not evaluated before the
@@ -315,7 +368,7 @@ The focused owner consumer also covers switch common statements, pending operand
 effects, lazy stops and local returns. Two fresh emitted positive modules preserve
 the result. Selected handler paths, including all four explicit REP families, now have
 focused repairs4.2.2.1-.2. Focused Get/file-CLI/fresh emitted integration4.3
-also passes; literal/admission4.4 also passes focused checks;4.5/4.6 and broad3.2/51.1 remain open.
+also passes; literal/admission4.4 and conditional4.5 also pass focused checks;4.6 and broad3.2/51.1 remain open.
 
 Perl now lowers inline callable values in predicate statements and control
 conditions through the existing value constructor. The four standalone

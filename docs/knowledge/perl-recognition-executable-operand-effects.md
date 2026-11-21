@@ -25,7 +25,8 @@ reused twice; [[perl-recognition-effect-carriers]] owns the recipe and limits.
 
 Literal/admission4.4 now passes focused84 groups plus four selected Phase0 groups
 and bootstrap. Statement/control constructors and immediate handler rejection
-are canonical in [[perl-literal-predicate-admission]];4.5/4.6 and broad proof stay open.
+are canonical in [[perl-literal-predicate-admission]]. Conditional4.5 now has
+focused repair in [[perl-conditional-recognition-attempt]];4.6 and broad proof stay open.
 
 ## Selected-handler update — November20
 
@@ -171,7 +172,11 @@ Reverify the focused owner/operand/dependent selection:
 bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/recognition_owner_effects.t t/recognition_nested_effects.t t/recognition_transaction_perl_contract.t t/recursive_observation_perl_contract.t
 ```
 
-## Conditional-attempt spelling gap — scheduled4.5
+## Conditional-attempt intake — historical; focused repair4.5
+
+Current lowering and nested-terminal repair: [[perl-conditional-recognition-attempt]].
+The original intake below describes the pre-repair discrepancy;4.6 and broad
+verification remain separate.
 
 The accepted-form example in ADR0056 section11 and the public capture chapter uses
 if(recognize_once(tx,call(Child))) after checkpoint. Normal Get rejects this with

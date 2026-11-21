@@ -5,6 +5,7 @@ use strict;
 use warnings;
 use LinkedSpec::ActionIR::AST ();
 use LinkedSpec::CallableContract ();
+use LinkedSpec::UnicodeXIDContinue ();
 
 # Authored closed-vocabulary assignments. The consumer checks all 250 neutral
 # rows; adding an ordinary helper never grants recognition safety implicitly.
@@ -126,9 +127,14 @@ sub _block {
 sub _static_target {
  my ($call) = @_;
  return undef unless ref($call) eq 'HASH' && ($call->{kind} // '') eq 'call'
-  && ($call->{name} // '') eq 'call' && ref($call->{args}) eq 'ARRAY' && @{$call->{args}} == 1;
+  && ($call->{name} // '') eq 'call' && !$call->{trailing_block_arg}
+  && ref($call->{args}) eq 'ARRAY' && @{$call->{args}} == 1;
  my $arg = $call->{args}[0];
- return ref($arg) eq 'HASH' && ($arg->{kind} // '') eq 'variable' ? $arg->{name} : undef;
+ return undef unless ref($arg) eq 'HASH';
+ my $label = ($arg->{kind} // '') eq 'variable' ? $arg->{name} : $arg->{source};
+ return undef unless defined($label) && !ref($label);
+ $label =~ s/\A\s+|\s+\z//g;
+ return LinkedSpec::UnicodeXIDContinue::is_xid_continue_string($label) ? $label : undef;
 }
 
 sub _intrinsic {
@@ -253,17 +259,17 @@ sub expression_children {
 }
 
 sub _token_block {
- my ($block, $events, $registry) = @_;
- _token_expression($_->{expr}, $events, $registry) for @{$block->{statements} || []};
+ my ($block, $events, $registry, $nested) = @_;
+ _token_expression($_->{expr}, $events, $registry, undef, $nested) for @{$block->{statements} || []};
 }
 
 sub _token_expression {
- my ($expr, $events, $registry, $target) = @_;
+ my ($expr, $events, $registry, $target, $nested) = @_;
  return unless ref($expr) eq 'HASH';
  my $kind = $expr->{kind} // '';
  return if $kind eq 'codeblock_literal' || $kind eq 'codeblock_argument';
  if ($kind eq 'assign_scalar' && _intrinsic($expr->{value})) {
-  _token_expression($expr->{value}, $events, $registry, $expr->{name});
+  _token_expression($expr->{value}, $events, $registry, $expr->{name}, $nested);
   return;
  }
  if ($kind eq 'call') {
@@ -272,10 +278,14 @@ sub _token_expression {
   my %ops = (recognition_checkpoint => 'RECOGNITION_CHECKPOINT', recognize_once => 'RECOGNIZE_ONCE',
    recognition_commit => 'RECOGNITION_COMMIT', recognition_rollback => 'RECOGNITION_ROLLBACK');
   if (exists $ops{$name}) {
-   my $valid_target = $name eq 'recognition_rollback' ? !defined($target) : defined($target);
+   # Private diagnostic precedence only; this marker grants no token authority.
+   my %profile = $nested || ($name eq 'recognize_once' && !defined($target))
+    ? (extended_form => 1) : ();
+   my $valid_target = $name eq 'recognition_rollback' ? !defined($target)
+    : $name eq 'recognize_once' ? 1 : defined($target);
    my $arity = $name eq 'recognition_checkpoint' ? 0 : $name eq 'recognize_once' ? 2 : 1;
    unless ($valid_target && @$args == $arity) {
-    push @$events, {kind => 'RECOGNITION_INVALID', raw => $expr->{source}};
+    push @$events, {kind => 'RECOGNITION_INVALID', raw => $expr->{source}, %profile};
     return;
    }
    my $token = $name eq 'recognition_checkpoint' ? $target
@@ -284,25 +294,25 @@ sub _token_expression {
    if ($name eq 'recognize_once') {
     $fields{callee} = _static_target($args->[1]);
     $fields{operand} = $args->[1]{source};
-    $fields{matched} = $target;
+    $fields{matched} = $target if defined($target);
    }
-   push @$events, {kind => $ops{$name}, args => \%fields, raw => $expr->{source}};
+   push @$events, {kind => $ops{$name}, args => \%fields, raw => $expr->{source}, %profile};
    return;
   }
   push @$events, {kind => 'VALUE_DROP', raw => $name};
   if ($name eq 'call') {
    push @$events, {kind => 'VALUE_DROP', raw => $expr->{source}};
   } else {
-   _token_expression($_, $events, $registry) for @{evaluated_arguments($expr, $registry, 0)};
+   _token_expression($_, $events, $registry, undef, 1) for @{evaluated_arguments($expr, $registry, 0)};
   }
   return;
  }
- if ($kind eq 'block_value') { _token_block($expr->{block}, $events, $registry); return }
+ if ($kind eq 'block_value') { _token_block($expr->{block}, $events, $registry, 1); return }
  if ($kind eq 'fluent_chain') {
-  _token_expression($expr->{receiver}, $events, $registry);
+  _token_expression($expr->{receiver}, $events, $registry, undef, 1);
   for my $call (@{$expr->{calls} || []}) {
    push @$events, {kind => 'VALUE_DROP', raw => $call->{method}};
-   _token_expression($_, $events, $registry) for @{evaluated_arguments($call, $registry, 1)};
+   _token_expression($_, $events, $registry, undef, 1) for @{evaluated_arguments($call, $registry, 1)};
   }
   return;
  }
@@ -312,8 +322,8 @@ sub _token_expression {
   ? $expr->{name} : $kind eq 'assign_nested_access' ? $expr->{base}
   : $kind =~ /\A(?:variable|string|number|boolean|regex|undef|raw_perl)\z/ ? $expr->{source} : undef;
  push @$events, {kind => 'VALUE_DROP', raw => $raw} if defined($raw);
- _token_expression($_, $events, $registry) for @{expression_children($expr)};
- _token_block($expr->{body}, $events, $registry) if $kind =~ /\Acontrol_/ && ref($expr->{body}) eq 'HASH';
+ _token_expression($_, $events, $registry, undef, 1) for @{expression_children($expr)};
+ _token_block($expr->{body}, $events, $registry, 1) if $kind =~ /\Acontrol_/ && ref($expr->{body}) eq 'HASH';
 }
 
 1;

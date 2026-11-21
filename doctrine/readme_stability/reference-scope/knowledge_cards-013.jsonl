@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":3143,"lines":42,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/substring-optional-arguments.md","sha256":"3378d2eac7ab3934c4306402a2c4a04ed9b3043578029620ed081e0d62252d55","type":"member"}
 {"bytes":2314,"lines":31,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/supplied-policy-reference-provenance.md","sha256":"6045e7c97a4b94e42993942cef1efb3a950d34f3c3ed3441d204b43cc9217435","type":"member"}
 {"bytes":17406,"lines":256,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/supporting-reading-closeout-audit.md","sha256":"0e01c3c58a7f04ba640dca503b4c4bea73d6905d455b5dd6df8edada20c3c016","type":"member"}
 {"bytes":28330,"lines":490,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/supporting-source-reading-coverage.md","sha256":"57fbfd04494ac6bf694f72fd4ca7d441e78cd17e723700bf3272891706241252","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":5326,"lines":63,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/typed-source-location-cursor-algebra-direction.md","sha256":"dd2d24fff8a59cfdcc408ae9416f7307a6a96965f3c9f5d73bd5ffdd4a5b8e20","type":"member"}
 {"bytes":17360,"lines":111,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/typed-source-location-neutral-contract-plan.md","sha256":"a2bc9ffbe05e43d53498b1dbbb940348311f6bebd4ee7605a16da0b4c69bbe9a","type":"member"}
 {"bytes":9163,"lines":66,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/typed-source-location-recurring-gate.md","sha256":"9e357910d29595bddbf84bb41312eb4a6042d04c1082bf95d3e74367ec14ded5","type":"member"}
-{"bytes":65285,"lines":316,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/typed-source-location-runtime-rollout-plan.md","sha256":"b2cc1cf89663f4bc0bdb491e084fa206b494394b73e8e47544c7f12a4de1dbfa","type":"member"}

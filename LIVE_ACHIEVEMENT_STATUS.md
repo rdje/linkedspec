@@ -6,14 +6,15 @@ Full PNT, product first under director rule24. Rust/Perl compact literal boundar
 
 ## Latest Completed Slice
 
-PARSER-AUTHORING-APIS.5 records the director-requested future closure design review under deferred .6. The canonical deferral card owns copy/shared capture, mutation/aliasing, escaped lifetime, cursor/transaction capabilities, invocation/effects and five-runtime carrier questions with distinguishing examples. Preserve current callable behavior and require a portable contract; explicit capture and separate parser capabilities remain recommendations. No capture model, syntax or implementation is adopted. Current product frontier remains DART-STARTUP-READING.2.4.4.5 after the focused-verified literal/admission repair49ae6e904. Documentation/links, book rendering and normal integrity hooks govern the intake; no proposed-closure runtime proof is claimed.
+DART-STARTUP-READING.2.4.4.5 repairs the ratified direct conditional recognize_once form and nested checkpoint/commit/rollback lowering. A shared dedicated emitter preserves match, staged payload and cursor channels through marker/attached/composed/switch forms. Nested scanners retain the actual selected split and native source frames; static Unicode callees use the pinned rule-name class without losing typed variable identity. Initial corrected20-group consumer has12 RED groups; final22 and147 direct-dependent groups PASS169 across seven files. Two fresh modules repeat match/miss, file CLI and both exact book examples pass; neutral58, syntax, book rendering and seven-module/ten-control825588e source proof pass. Next4.6; broad3.2/51.1 and runtime39 remain deferred.
 
 ## Next Action
 
-Activate DART-STARTUP-READING.2.4.4.5 from clean Git. Reconcile direct conditional recognize_once with assignment-only scanner admission through normal/CLI/fresh emitted controls. Keep4.6 and broad3.2/51.1 separate; maintenance remains deferred.
+Activate DART-STARTUP-READING.2.4.4.6 from clean Git. Repair AND per-regex-only lifecycle dispatch through its public normal/CLI/fresh emitted paths; keep recognition peers, broad3.2/51.1 and maintenance separately owned. Closure design PARSER-AUTHORING-APIS.6 stays deferred.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.4.4.5 —Conditional/nested intrinsic lowering;169/neutral58/syntax/book2/render/source10 PASS; initial12/20 RED.
 - PARSER-AUTHORING-APIS.5 —Closure agenda captured; future design .6 deferred, product4.5 remains next.
 - DART-STARTUP-READING.2.4.4.4 —Literal predicates/early failed-handler rejection;84 focused, selected Phase0 four plus bootstrap, emitted4/CLI/syntax/book PASS; initial16/20 RED.
 - DART-STARTUP-READING.2.4.4.3 —Get/file-CLI/emission9/API14, three fresh modules reused, syntax/book/source agreement PASS.
@@ -29,7 +30,6 @@ Activate DART-STARTUP-READING.2.4.4.5 from clean Git. Reconcile direct condition
 - DART-STARTUP-READING.2.1.3 —Perl strict switch validation before effects; regression10/AST24/reference107/CLI/fresh emitted PASS; literal gap1.4 next.
 - DART-STARTUP-READING.2.1.2 —Complete attached-switch body/diagnostics/structural rejection; oracle26, focused52/CLI/emitted PASS.
 - DART-STARTUP-READING.2.1.1 —26 authored complete-switch cases; Perl107 PASS, Dart16 known target gaps; implementation2.1.2 next.
-- DART-STARTUP-READING.2.6 —Unsupported source suffixes retained/rejected; source63/staged6, CLI/analysis/emitted reuse and typed-header compatibility PASS.
 
 ## History
 

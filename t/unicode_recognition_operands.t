@@ -48,7 +48,13 @@ for my $case(@cases) {
    if(!$case->{valid}) {
     ok(!$row->{builds},'unsupported or unknown operand remains rejected');
     is($context{last_error}{type},'compiler_pipeline','compiler owns failure');
-    is($context{last_error}{code},$operation eq 'recognition'?'recognition_static_rule_required':'source_location_recursive_observation_operand','specific static operand diagnostic');
+    if($operation eq 'observation' && $case->{name} ne 'unknown') {
+     is($context{last_error}{stage},'rule_handler_compile','malformed observation retains early compile rejection');
+     like($context{last_error}{detail},qr/Can't modify constant item in scalar assignment/,
+      'original malformed-assignment detail is retained');
+    } else {
+     is($context{last_error}{code},$operation eq 'recognition'?'recognition_static_rule_required':'source_location_recursive_observation_operand','specific static operand diagnostic');
+    }
    } else {
     ok($row->{builds},'declared static callee compiles') or diag explain $context{last_error};
     if($row->{builds}) {

@@ -531,6 +531,13 @@ agenda and decision boundaries are recorded in
 `docs/knowledge/terse-user-function-extension-deferrals.md`; the existing dynamic
 callable behavior remains the current contract.
 
+Perl also lowers `recognize_once(tx,call(Child))` directly in conditions and
+switch selectors. Its boolean result can be bound first or used directly;
+checkpoint/commit bindings and statement-only rollback retain their special
+transaction rules. Nested branch terminals use the same emitter as direct
+statements. These intrinsics remain separate from ordinary helper calls; see the
+capture chapter for complete match/miss and cursor examples.
+
 Perl can inspect an inline callable literal directly with predicates. For example,
 `is_defined({|| print("NEVER") });` discards the predicate result, while
 `if(is_defined({|| print("NEVER") })) { return(7) }` selects the branch without

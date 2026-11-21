@@ -2862,7 +2862,14 @@ or descriptor admission, including unused rules; precise compiler diagnostics
 retain their variant/source detail. Valid warnings and valid-code runtime failures
 retain their behavior. The initial literal/admission consumer had16/20 failing
 groups. This is focused proof, not full Phase0 or canonical admission.
-Task4.5 still owns the documented direct conditional attempt discrepancy.
+Conditional repair4.5 implements the ratified direct attempt form and dedicated
+nested terminals. Its22-group consumer covers descriptor operations, match/miss,
+falsey payloads, cursor state, strict invalid profiles, callback/source origins,
+Unicode callee identity, CLI and two fresh modules reused with both inputs.
+The initial corrected20-group consumer had12 failing groups. Seven focused files pass169 groups; neutral, syntax, book/example and bounded
+source controls pass. Full
+Phase0/canonical and other-backend source-form proof remain3.2/51.1.
+Existing runtime39 boolean payload-kind drift remains separate.
 P1 task4.6 owns an AND per-regex-only body that selects `<none>` and drops its code.
 The capture chapter shows repaired inline predicates and remaining healthy forms. Recipes and
 limits: `docs/knowledge/dart-recognition-effect-enforcement.md`; original diagnosis:
@@ -2872,6 +2879,7 @@ Selected phases and exact reference-replay limits:
 `docs/knowledge/perl-recognition-selected-handler-flow.md`.
 Carrier recipes/limits: `docs/knowledge/perl-recognition-effect-carriers.md`.
 Literal/admission recipes/limits: `docs/knowledge/perl-literal-predicate-admission.md`.
+Conditional recipes/limits: `docs/knowledge/perl-conditional-recognition-attempt.md`.
 
 **Known Dart limitation — canonical Unicode key order:** the MCP serializer puts U+10000 before
 U+E000, whereas the neutral canonical-JSON implementation puts U+E000 first. ASCII and BMP-only

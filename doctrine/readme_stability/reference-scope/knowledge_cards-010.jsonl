@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":5137,"lines":67,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-semantic-runtime-observation.md","sha256":"e910e571a1a501c0bdc18d56700414dbd26f09ac05e0b969f686e1fba2e5e5b5","type":"member"}
 {"bytes":5051,"lines":65,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-semantic-static-projection.md","sha256":"b40e30bb25a9f8af7705f829707a6b5c1cb50c9c45543cde78e9e6a40ae5c2e5","type":"member"}
 {"bytes":1822,"lines":26,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-single-numeric-array-constructor.md","sha256":"4272a587f9fda6be54390631da9f955be5f65d77a0eafd24cc8196bb7433b63f","type":"member"}
 {"bytes":10222,"lines":156,"owner":"SESSION-STARTUP-READING.54.1","path":"docs/knowledge/perl-slash-call-outer-block-validation.md","sha256":"b707897a86d356e0aca387e4c177c4cb1b33ca6b7519e4da89a43befad3a50ee","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":3712,"lines":45,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/runtime-input-boundary-validation-regression.md","sha256":"638596cdbf4d2b9d8537c2e59058d1a077a6974d3e77317039725fc9263becff","type":"member"}
 {"bytes":2127,"lines":35,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/runtimecontext-boundary.md","sha256":"3559e06549bd2a71c9d654d3e14e86804127ebb4f9179efa1c4ac6727c5173f5","type":"member"}
 {"bytes":4756,"lines":62,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-action-edge-child-return-dispatch.md","sha256":"ed2a995cb674dcc05c325b3abca38edf360d765246bbd7245c9a977afaa96dc8","type":"member"}
-{"bytes":22850,"lines":230,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-action-parser-boundary-defects.md","sha256":"526026c797676c6b6eed055e491ee6710af201a56453f88cadcc3702a8a260da","type":"member"}

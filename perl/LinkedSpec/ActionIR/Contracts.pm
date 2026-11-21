@@ -130,7 +130,7 @@ sub _build_inter_match_gap_contracts {
 
 #------------------------------------------------------------------------------
 # Function: _build_recognition_transaction_contracts
-# Purpose : Own the four exact authored transaction statements and preserve
+# Purpose : Own the four authored transaction operations and preserve
 #           their token/result/static-callee fields in dedicated ActionIR.
 #------------------------------------------------------------------------------
 our $__ls_recognition_rule_bindings;
@@ -142,6 +142,27 @@ sub _recognition_binding_prefix {
   return '$'.$name.' = ';
  }
  return 'my $'.$name.' = ';
+}
+
+sub _recognition_transaction_operation_expr {
+ my ($label, $method, $token, $callee) = @_;
+ return undef unless defined($label) && !ref($label)
+  && defined($token) && $token =~ /\A[A-Za-z_][A-Za-z0-9_]*\z/o;
+ my $runtime = 'LinkedSpec::RecognitionTransactionRuntime::';
+ my $arguments = '$descr, $STRING, $info, \\$IPOS, ';
+ my $rule = _quote_recognition_transaction_string($label);
+ return $runtime.'begin('.$arguments.$rule.', '
+  ._quote_recognition_transaction_string($token).')'
+  if $method eq 'recognition_checkpoint';
+ if ($method eq 'recognize_once') {
+  my $target = defined($callee) ? _quote_recognition_transaction_string($callee) : 'undef';
+  return $runtime.'attempt_static('.$arguments.'$'.$token.', '.$target.', '.$rule.')';
+ }
+ return $runtime.'finish_commit('.$arguments.'$'.$token.', '.$rule.')'
+  if $method eq 'recognition_commit';
+ return $runtime.'finish_rollback('.$arguments.'$'.$token.', '.$rule.')'
+  if $method eq 'recognition_rollback';
+ return undef;
 }
 
 sub _build_recognition_transaction_contracts {
@@ -159,9 +180,8 @@ sub _build_recognition_transaction_contracts {
      : undef;
     my $token = ref($args) eq 'HASH' ? $args->{token} : undef;
     return $code unless defined($token) && $token =~ /\A[A-Za-z_][A-Za-z0-9_]*\z/o;
-    return _recognition_binding_prefix($token).'LinkedSpec::RecognitionTransactionRuntime::begin('
-     .'$descr, $STRING, $info, \\$IPOS, '. _quote_recognition_transaction_string($label)
-     .', '. _quote_recognition_transaction_string($token) .')'
+    return _recognition_binding_prefix($token)
+     ._recognition_transaction_operation_expr($label, 'recognition_checkpoint', $token)
    },
   },
   {
@@ -176,14 +196,10 @@ sub _build_recognition_transaction_contracts {
      : undef;
     return $code unless ref($args) eq 'HASH';
     my ($matched, $token, $callee, $operand) = @{$args}{qw/matched token callee operand/};
-    return $code unless defined($matched) && $matched =~ /\A[A-Za-z_][A-Za-z0-9_]*\z/o
-     && defined($token) && $token =~ /\A[A-Za-z_][A-Za-z0-9_]*\z/o;
-    my $callee_expr = defined($callee)
-     ? _quote_recognition_transaction_string($callee)
-     : 'undef';
-    return _recognition_binding_prefix($matched).'LinkedSpec::RecognitionTransactionRuntime::attempt_static('
-     .'$descr, $STRING, $info, \\$IPOS, $'.$token.', '.$callee_expr.', '
-     ._quote_recognition_transaction_string($label).')'
+    return $code if defined($matched) && $matched !~ /\A[A-Za-z_][A-Za-z0-9_]*\z/o;
+    return $code unless defined($token) && $token =~ /\A[A-Za-z_][A-Za-z0-9_]*\z/o;
+    return (defined($matched) ? _recognition_binding_prefix($matched) : '')
+     ._recognition_transaction_operation_expr($label, 'recognize_once', $token, $callee)
    },
   },
   {
@@ -200,9 +216,8 @@ sub _build_recognition_transaction_contracts {
     my ($payload, $token) = @{$args}{qw/payload token/};
     return $code unless defined($payload) && $payload =~ /\A[A-Za-z_][A-Za-z0-9_]*\z/o
      && defined($token) && $token =~ /\A[A-Za-z_][A-Za-z0-9_]*\z/o;
-    return _recognition_binding_prefix($payload).'LinkedSpec::RecognitionTransactionRuntime::finish_commit('
-     .'$descr, $STRING, $info, \\$IPOS, $'.$token.', '
-     ._quote_recognition_transaction_string($label).')'
+    return _recognition_binding_prefix($payload)
+     ._recognition_transaction_operation_expr($label, 'recognition_commit', $token)
    },
   },
   {
@@ -217,9 +232,7 @@ sub _build_recognition_transaction_contracts {
      : undef;
     my $token = ref($args) eq 'HASH' ? $args->{token} : undef;
     return $code unless defined($token) && $token =~ /\A[A-Za-z_][A-Za-z0-9_]*\z/o;
-    return 'LinkedSpec::RecognitionTransactionRuntime::finish_rollback('
-     .'$descr, $STRING, $info, \\$IPOS, $'.$token.', '
-     ._quote_recognition_transaction_string($label).')'
+    return _recognition_transaction_operation_expr($label, 'recognition_rollback', $token)
    },
   },
  ])
