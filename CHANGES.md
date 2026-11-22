@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-22 — preserve Dart compound slash and brace boundaries
+
+DART-STARTUP-READING.2.2.1 completes its original scanner/span/diagnostic/division/carrier scope. Successful regex-first parses keep precedence; failed structural parses can resolve parenthesized slash calls by occurrence. Shared delimiter/statement/CSV/fluent/assignment walkers, source block and compact argument capture, literal normalization and independent brace validation now agree. Complete body plus recognized continuation prevents a division assignment from swallowing multiline text as a pattern. Missing/extra wrappers retain exact diagnostics; public signatures, AST JSON and emitted formats are unchanged.
+
+Authored public AST/source, wrapper, compact/condition and multiline RED controls now pass. All144 tests in10 focused regression/direct-dependent files pass, including exact Unicode-prefixed spans, regex escapes/classes/whitespace and comma/semicolon precedence. Six independently emitted modules execute twice; native/restored/plan, normal file CLI [4,true] with empty stderr, fatal analysis, non-writing format and book render pass. Full54.3/3.2/51.1 and final clean push remain deferred. Exact historical1.15 narrative is routed verbatim to its existing canonical card under unchanged task caps; original task Goals/Acceptances are preserved. Next product leaf is2.5.1 after clean landing.
+
 ## 2026-11-22 — admit Dart regex views through independent public callers
 
 DART-STARTUP-READING.2.25.3 preserves its original SDK closeout acceptance. An isolated offline application imports the public package, analyzes with fatal diagnostics, and executes SDK input/copy identity, all17 structural profiles, metadata/named/nullable captures, Unicode positions, zero-width and unsupported-recursion controls. A freshly emitted helper parser is reused twice. A separate legacy RegExp result annotation receives actual invalid_assignment, documenting the intentional source migration. All23 current view tests and changed-file fatal analysis pass; production matching, SDK constraints and generated formats are unchanged.

@@ -2,19 +2,20 @@
 
 ## Current Activity
 
-Full PNT, product first under director24. SDK/public25.3 closes the bounded regex repair with its original acceptance; exact staged canonical/Dart proof gates the normal commit. Next product repair2.2.1 follows clean landing. Full3.2/51.1 remains separate.
+Full PNT, product first under director24. Compound slash/brace2.2.1 is implemented with focused checks; next product2.5.1 after clean landing. Broad regex54.3/full3.2/51.1 and the entry3.2.3.1 director decision retain owners.
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.25.3 verifies the exported views in a separate offline caller: SDK identity/copies,17 bounded profiles, captures/options/Unicode/zero-width/negative controls and fresh emitted helper reuse. Focused23/fatal analysis/format0/book PASS; exact staged canonical/Dart receipt gates landing. ADR/index/book/Knowledge and original acceptance remain aligned; no production or SDK constraint change.
+DART-STARTUP-READING.2.2.1 preserves original scanner/span/diagnostic/division/carrier acceptance:144 tests/10 files, native/restored/plan and six fresh emitted modules repeated12, normal CLI [4,true]/empty stderr, fatal analysis/format/book PASS. Public syntax, AST JSON and emitted formats are unchanged. Canonical full admission is deferred.
 
 ## Next Action
 
-Activate product repair2.2.1 from clean Git after25.3 normal landing. Review its complete scanner/oracle acceptance and normal entrypoints first. Deferred artifact/history work, entry/body decision and closure design retain their owners.
+Activate2.5.1 from clean HEAD, read the neutral canonical JSON owner and affected Dart public/native/wire routes, and freeze the Unicode key-order contract and bounded repair scope. Secondary artifact/history and closure-design work remains deferred under24.
 
 ## Recent Completions
 
-- DART-STARTUP-READING.2.25.3 —Independent public/emitted regex caller23/fatal analysis/format/book PASS; exact canonical receipt gates landing.
+- DART-STARTUP-READING.2.2.1 —Compound slash/brace/compact/multiline repair;144 focused, CLI/fresh6/analysis/format/book PASS; broad deferred.
+- DART-STARTUP-READING.2.25.3 —Committed51bd556; independent public/emitted23, exact canonical/complete Dart3341/corpus105/CLI66x2/source integrity/normal11/HEAD receipt/clean PASS.
 - DART-STARTUP-READING.2.24.2 —Committed a81be1303; canonical13/full Phase01035/factory91-32270/complete Dart/normal11/HEAD receipt/clean PASS.
 - DART-STARTUP-READING.2.25.2 —Owned regex views; fatal analysis/format0/focused93/public/book3 PASS; full admission remains.
 - DART-STARTUP-READING.2.25.4 —Case-option RED9/focused28 GREEN; source/restored/generated/emitted/public/book PASS; SDK repair next.
@@ -29,7 +30,6 @@ Activate product repair2.2.1 from clean Git after25.3 normal landing. Review its
 - PARSER-AUTHORING-APIS.5 —Closure agenda captured; future design .6 deferred, product4.5 remains next.
 - DART-STARTUP-READING.2.4.4.4 —Literal predicates/early failed-handler rejection;84 focused, selected Phase0 four plus bootstrap, emitted4/CLI/syntax/book PASS; initial16/20 RED.
 - DART-STARTUP-READING.2.4.4.3 —Get/file-CLI/emission9/API14, three fresh modules reused, syntax/book/source agreement PASS.
-- DART-STARTUP-READING.2.4.4.2.2.2 —Four REP shapes/bounds and rule-local binds;33/133/syntax/emitted8 PASS; original24/33 RED.
 
 ## History
 

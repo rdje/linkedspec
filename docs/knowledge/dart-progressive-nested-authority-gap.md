@@ -2,6 +2,7 @@
 id: dart-progressive-nested-authority-gap
 title: Dart nested progressive requests can reset child budgets and widen effective grants
 answers:
+  - "where is the exact Dart startup reading 1.15 record"
   - "does Dart nested progressive dispatch preserve parent effective authority"
   - "can a Dart progressive child dispatch after its remaining budget reaches zero"
   - "can Dart nested progressive requests widen capabilities and ceilings"
@@ -212,4 +213,18 @@ remaining=9,calls=1))
 assert rows==expected,(rows,expected)
 print('PASS ten exact pre-repair Dart private-authority controls; nested widening remains open')
 DART_PROGRESSIVE_LIMITS_VERIFY
+```
+
+## Closed startup reading .1.15 — preserved November22
+
+These three original reading fields are preserved verbatim from the closed
+DART-STARTUP-READING.1.15 record. Routing them here makes room for the active
+parser repair metadata under the unchanged task cap. This is historical reading
+evidence, not a new progressive-runtime verification. Scope, baseline digest,
+verification tier, selected checks and commit remain in the task tree.
+
+```text
+  Comprehension: Completes bounded dispatch identity/span/transaction/registry/top-rule checks, capability/policy intersections, ceiling minima, shared token/deadline/call/depth accounting, repeated-span decrease, pre-charge, callback cleanup and result detachment. Reads generated families and their derived seek/consume/blind policy plus ordered row equality. Interpreter prefix covers typed diagnostics/results, compiled-state and entry validation, fresh execution context, leading-trivia skip, staged result completion, observer/sink error boundaries and rule-entry recursion/register/binding/recognition setup. .1.16 begins rule execution at line 675.
+  Findings: Ten private-authority controls distinguish enforced direct Dart cost/result/diagnostic bounds from missing inherited nested limits. A child reporting zero remaining steps still nests; supplied wider grants regain extra capability and max_steps/result_nodes 100. Existing startup .37.1 owns budget/grant inheritance; .37.2 owns the separate source-detail/diagnostic observations. Exact replay lives in docs/knowledge/dart-progressive-nested-authority-gap.md. No new repair ID or executable change.
+  Verification: Read authority 747-1504 and generated plan 1-68 through EOF, plus interpreter 1-674, in complete bounded outputs. All 1,500 fragments / 45,477 bytes remain baseline-identical with pinned digest. Eighty-two selected Dart tests and neutral 9/9/116/public60 checks pass; existing emitted-source consumers execute. All ten exact pre-repair assertions pass through private callbacks; no authored/emitted/other-backend reproduction of the new gap is inferred. Exact ranges, retained evidence, doctrines, histories, Knowledge and rendered-book proof belongs to this commit.
 ```

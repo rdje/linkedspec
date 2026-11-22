@@ -4,15 +4,96 @@ import 'attached_switch_body.dart';
 import '../ast/spec_ast.dart' show CallableSignature;
 
 ActionBlock parseActionBlock(String source) {
-  return _ActionParser(source, 0, source).parseBlock();
+  return _parseWithSlashChoices(source, (parser) => parser.parseBlock()).node;
 }
 
 ActionStatement parseActionStatement(String source) {
-  return _ActionParser(source, 0, source).parseStatement();
+  return _parseWithSlashChoices(
+    source,
+    (parser) => parser.parseStatement(),
+  ).node;
 }
 
 ActionExpr parseActionExpression(String source) {
-  return _ActionParser(source, 0, source).parseExpression();
+  return _parseWithSlashChoices(
+    source,
+    (parser) => parser.parseExpression(),
+  ).node;
+}
+
+// Internal compiler seam; the public umbrella retains its explicit exports.
+final class ActionBlockLexicalAnalysis {
+  const ActionBlockLexicalAnalysis(this.block, this.divisionStarts);
+
+  final ActionBlock block;
+  final Set<int> divisionStarts;
+
+  bool get isComplete => !_containsRawActionNode(block.toJson());
+}
+
+ActionBlockLexicalAnalysis analyzeActionBlockLexically(String source) {
+  final result = _parseWithSlashChoices(
+    source,
+    (parser) => parser.parseBlock(),
+  );
+  return ActionBlockLexicalAnalysis(result.node, result.divisionStarts);
+}
+
+({T node, Set<int> divisionStarts}) _parseWithSlashChoices<
+  T extends ActionNode
+>(String source, T Function(_ActionParser) parse) {
+  T attempt(_ActionLexicalChoices choices) =>
+      parse(_ActionParser(source, 0, source, lexicalChoices: choices));
+
+  final defaults = _ActionLexicalChoices(const {});
+  final original = attempt(defaults);
+  if (defaults.candidates.isEmpty ||
+      !_containsRawActionNode(original.toJson())) {
+    return (node: original, divisionStarts: const {});
+  }
+
+  // Keep regex-first success and the original failure unchanged. Only failed
+  // structural parses explore slash-call choices, retaining dependent choices.
+  final pending = <Set<int>>[];
+  final visited = <String>{''};
+  void enqueue(_ActionLexicalChoices choices) {
+    for (final offset in choices.candidates.toList().reversed) {
+      if (choices.divisionStarts.contains(offset)) continue;
+      final next = {...choices.divisionStarts, offset};
+      final key = (next.toList()..sort()).join(',');
+      if (visited.add(key)) pending.add(Set.unmodifiable(next));
+    }
+  }
+
+  enqueue(defaults);
+  while (pending.isNotEmpty) {
+    final choices = _ActionLexicalChoices(pending.removeLast());
+    T? result;
+    try {
+      result = attempt(choices);
+    } on ActionParseException {
+      // A rejected alternative cannot replace the established diagnostic.
+    } on FormatException {
+      // Contract-owned syntax errors retain their original interpretation.
+    }
+    if (result != null && !_containsRawActionNode(result.toJson())) {
+      return (node: result, divisionStarts: choices.divisionStarts);
+    }
+    enqueue(choices);
+  }
+  return (node: original, divisionStarts: const {});
+}
+
+bool _containsRawActionNode(Object? value) {
+  if (value is Map) {
+    if (value['kind'] == 'raw_perl' &&
+        value.containsKey('source_span') &&
+        value.containsKey('reason')) {
+      return true;
+    }
+    return value.values.any(_containsRawActionNode);
+  }
+  return value is List && value.any(_containsRawActionNode);
 }
 
 final class ActionParseException implements Exception {
@@ -52,19 +133,24 @@ final class _ActionParser {
     this.source,
     this.baseStart,
     this.rootSource, {
+    required this.lexicalChoices,
     this.characterSpans = false,
   });
 
   final String source;
   final int baseStart;
   final String rootSource;
+  final _ActionLexicalChoices lexicalChoices;
   final bool characterSpans;
+
+  _ActionScanScope _scope(int start) => _ActionScanScope(lexicalChoices, start);
 
   _ActionParser _child(String source, int baseStart, {bool? characterSpans}) {
     return _ActionParser(
       source,
       baseStart,
       rootSource,
+      lexicalChoices: lexicalChoices,
       characterSpans: characterSpans ?? this.characterSpans,
     );
   }
@@ -83,7 +169,11 @@ final class _ActionParser {
   }
 
   ActionBlock parseBlock() {
-    final pieces = _splitTopLevelStatements(source, baseStart);
+    final pieces = _splitTopLevelStatements(
+      source,
+      baseStart,
+      scope: _scope(baseStart),
+    );
     return ActionBlock(
       source: source,
       sourceSpan: _span(baseStart, baseStart + source.length),
@@ -194,7 +284,13 @@ final class _ActionParser {
     if (!text.startsWith('(') || !text.endsWith(')')) {
       return null;
     }
-    final close = _findMatchingDelimiter(text, 0, '(', ')');
+    final close = _findMatchingDelimiter(
+      text,
+      0,
+      '(',
+      ')',
+      scope: _scope(start),
+    );
     if (close != text.length - 1) {
       return null;
     }
@@ -236,7 +332,7 @@ final class _ActionParser {
       );
     }
     final regex = RegExp(r'^/((?:\\.|[^/])*)/([A-Za-z]*)$').firstMatch(text);
-    if (regex != null) {
+    if (regex != null && !lexicalChoices.divisionStarts.contains(start)) {
       return ActionRegexLiteralExpr(
         source: text,
         sourceSpan: _span(start, end),
@@ -258,7 +354,7 @@ final class _ActionParser {
   }
 
   ActionExpr? _parseArrayLiteral(String text, int start) {
-    if (!_outerDelimiterIsBalanced(text, '[', ']')) {
+    if (!_outerDelimiterIsBalanced(text, '[', ']', scope: _scope(start))) {
       return null;
     }
     final payload = text.substring(1, text.length - 1);
@@ -266,14 +362,18 @@ final class _ActionParser {
       source: text,
       sourceSpan: _span(start, start + text.length),
       items: [
-        for (final part in _splitTopLevelCsv(payload, start + 1))
+        for (final part in _splitTopLevelCsv(
+          payload,
+          start + 1,
+          scope: _scope(start + 1),
+        ))
           _child(part.text, part.start).parseExpression(),
       ],
     );
   }
 
   ActionExpr? _parseBraceExpr(String text, int start) {
-    if (!_outerDelimiterIsBalanced(text, '{', '}')) {
+    if (!_outerDelimiterIsBalanced(text, '{', '}', scope: _scope(start))) {
       return null;
     }
     if (text.startsWith('{|')) {
@@ -283,7 +383,8 @@ final class _ActionParser {
     if (RegExp(r'^\s+\|').hasMatch(payload)) {
       return _codeblockLiteralError(text, start, 'invalid_codeblock_opener');
     }
-    if (payload.trim().isEmpty || _hasTopLevelHashPairSeparator(payload)) {
+    if (payload.trim().isEmpty ||
+        _hasTopLevelHashPairSeparator(payload, scope: _scope(start + 1))) {
       return _parseHashLiteral(text, payload, start);
     }
     return ActionBlockValueExpr(
@@ -330,11 +431,18 @@ final class _ActionParser {
 
   ActionExpr _parseHashLiteral(String text, String payload, int start) {
     final entries = <ActionHashLiteralEntry>[];
-    for (final part in _splitTopLevelCsv(payload, start + 1)) {
+    for (final part in _splitTopLevelCsv(
+      payload,
+      start + 1,
+      scope: _scope(start + 1),
+    )) {
       if (part.text.trim().isEmpty) {
         continue;
       }
-      final separator = _findTopLevelHashPairSeparator(part.text);
+      final separator = _findTopLevelHashPairSeparator(
+        part.text,
+        scope: _scope(part.start),
+      );
       if (separator == null) {
         return ActionRawExpr(
           source: text,
@@ -371,7 +479,7 @@ final class _ActionParser {
   }
 
   ActionExpr? _parseControlFlow(String text, int start) {
-    final attached = _splitAttachedBlock(text);
+    final attached = _splitAttachedBlock(text, scope: _scope(start));
     if (attached != null) {
       final head = _trimWithOffsets(attached.head, start);
       if (head.text.isNotEmpty) {
@@ -407,7 +515,7 @@ final class _ActionParser {
     if (normalized == null) {
       return null;
     }
-    final parsed = _parseCallee(normalized.head);
+    final parsed = _parseCallee(normalized.head, scope: _scope(headStart));
     if (parsed == null) {
       return null;
     }
@@ -594,10 +702,10 @@ final class _ActionParser {
   }
 
   ActionExpr? _parseCall(String text, int start) {
-    final attached = _splitAttachedBlock(text);
+    final attached = _splitAttachedBlock(text, scope: _scope(start));
     if (attached != null) {
       final head = _trimWithOffsets(attached.head, start);
-      final parsed = _parseCallee(head.text);
+      final parsed = _parseCallee(head.text, scope: _scope(head.start));
       if (parsed == null) {
         return null;
       }
@@ -639,7 +747,7 @@ final class _ActionParser {
       );
     }
 
-    final parsed = _parseCallee(text);
+    final parsed = _parseCallee(text, scope: _scope(start));
     if (parsed == null) {
       return null;
     }
@@ -780,7 +888,7 @@ final class _ActionParser {
   }
 
   ActionValueAccessExpr? _parseValueAccess(String text, int start) {
-    final state = _ScanState();
+    final state = _ScanState(_scope(start));
     for (var index = 0; index < text.length; index += 1) {
       final ch = text[index];
       if (index > 0 &&
@@ -873,7 +981,13 @@ final class _ActionParser {
       if (text[pos] != '[') {
         return null;
       }
-      final close = _findMatchingDelimiter(text, pos, '[', ']');
+      final close = _findMatchingDelimiter(
+        text,
+        pos,
+        '[',
+        ']',
+        scope: _scope(start),
+      );
       if (close == null) {
         return null;
       }
@@ -948,7 +1062,13 @@ final class _ActionParser {
           message: 'nested write root must remain a bare identifier',
         );
       }
-      final close = _findMatchingDelimiter(left.text, pos, '[', ']');
+      final close = _findMatchingDelimiter(
+        left.text,
+        pos,
+        '[',
+        ']',
+        scope: _scope(left.start),
+      );
       if (close == null) {
         _nestedWriteSyntaxError(
           code: 'nested_write_segment_unclosed',
@@ -1006,7 +1126,7 @@ final class _ActionParser {
   }
 
   ActionExpr? _parseAssignment(String text, int start) {
-    final appendIndex = _findTopLevelToken(text, '+=');
+    final appendIndex = _findTopLevelToken(text, '+=', scope: _scope(start));
     if (appendIndex != null) {
       final left = text.substring(0, appendIndex).trim();
       if (!_isIdentifier(left)) {
@@ -1025,8 +1145,8 @@ final class _ActionParser {
     }
 
     final eqIndex =
-        _findTopLevelAssignmentEquals(text) ??
-        _findUnclosedNestedWriteAssignmentEquals(text);
+        _findTopLevelAssignmentEquals(text, scope: _scope(start)) ??
+        _findUnclosedNestedWriteAssignmentEquals(text, scope: _scope(start));
     if (eqIndex == null) {
       return null;
     }
@@ -1132,7 +1252,7 @@ final class _ActionParser {
   }
 
   ActionExpr? _parseFluentChain(String text, int start) {
-    final segments = _splitTopLevelFluentSegments(text);
+    final segments = _splitTopLevelFluentSegments(text, scope: _scope(start));
     if (segments.length <= 1) {
       return null;
     }
@@ -1202,7 +1322,7 @@ final class _ActionParser {
       );
     }
 
-    final segments = _splitTopLevelFluentSegments(text);
+    final segments = _splitTopLevelFluentSegments(text, scope: _scope(start));
     if (segments.length <= 1) {
       return null;
     }
@@ -1297,7 +1417,13 @@ final class _ActionParser {
         message: 'map_leaves! expects empty parentheses before its callback',
       );
     }
-    final argsClose = _findMatchingDelimiter(mutationText, argsOpen, '(', ')');
+    final argsClose = _findMatchingDelimiter(
+      mutationText,
+      argsOpen,
+      '(',
+      ')',
+      scope: _scope(methodStart),
+    );
     if (argsClose == null) {
       _receiverMutationSyntaxError(
         code: 'map_leaves_mutation_arguments_invalid',
@@ -1333,6 +1459,7 @@ final class _ActionParser {
       callbackOpen,
       '{',
       '}',
+      scope: _scope(methodStart),
     );
     if (callbackClose == null ||
         mutationText.substring(callbackClose + 1).trim().isNotEmpty) {
@@ -1381,16 +1508,25 @@ final class _ActionParser {
         start + segment.end,
         allowBareIdentifier: false,
       );
-      final attached = _splitAttachedBlock(segment.text);
+      final attached = _splitAttachedBlock(
+        segment.text,
+        scope: _scope(segmentStart),
+      );
       final head = _trimWithOffsets(
         attached?.head ?? segment.text,
         segmentStart,
       );
-      final callee = _parseCallee(head.text);
-      final open = _findTopLevelOpenParen(head.text);
+      final callee = _parseCallee(head.text, scope: _scope(head.start));
+      final open = _findTopLevelOpenParen(head.text, scope: _scope(head.start));
       final close = open == null
           ? null
-          : _findMatchingDelimiter(head.text, open, '(', ')');
+          : _findMatchingDelimiter(
+              head.text,
+              open,
+              '(',
+              ')',
+              scope: _scope(head.start),
+            );
       if (parsed == null || callee == null || open == null || close == null) {
         return ActionRawExpr(
           source: text,
@@ -1461,7 +1597,7 @@ final class _ActionParser {
     int end, {
     required bool allowBareIdentifier,
   }) {
-    final parsed = _parseCallee(text);
+    final parsed = _parseCallee(text, scope: _scope(start));
     if (parsed != null) {
       return ActionFluentCall(
         method: parsed.name,
@@ -1481,12 +1617,12 @@ final class _ActionParser {
         sourceSpan: _span(start, end),
       );
     }
-    final attached = _splitAttachedBlock(text);
+    final attached = _splitAttachedBlock(text, scope: _scope(start));
     if (attached == null) {
       return null;
     }
     final head = _trimWithOffsets(attached.head, start);
-    final headCall = _parseCallee(head.text);
+    final headCall = _parseCallee(head.text, scope: _scope(head.start));
     if (headCall == null) {
       return null;
     }
@@ -1531,11 +1667,18 @@ final class _ActionParser {
 
   List<ActionArgument> _parseArguments(String payload, int start) {
     final args = <ActionArgument>[];
-    for (final part in _splitTopLevelCsv(payload, start)) {
+    for (final part in _splitTopLevelCsv(
+      payload,
+      start,
+      scope: _scope(start),
+    )) {
       if (part.text.trim().isEmpty) {
         continue;
       }
-      final separator = _findTopLevelHashPairSeparator(part.text);
+      final separator = _findTopLevelHashPairSeparator(
+        part.text,
+        scope: _scope(part.start),
+      );
       if (separator != null && separator.token == ':') {
         final name = part.text.substring(0, separator.index).trim();
         if (_isIdentifier(name)) {
@@ -1555,7 +1698,10 @@ final class _ActionParser {
       }
       final parsedExpression = _child(part.text, part.start).parseExpression();
       final expression = _parenthesizedCodeblockCandidate(parsedExpression);
-      final keywordIndex = _findTopLevelAssignmentEquals(part.text);
+      final keywordIndex = _findTopLevelAssignmentEquals(
+        part.text,
+        scope: _scope(part.start),
+      );
       if (keywordIndex != null && expression is! ActionAssignScalarExpr) {
         final name = part.text.substring(0, keywordIndex).trim();
         if (_isIdentifier(name)) {
@@ -2028,21 +2174,28 @@ String _unescapeString(String payload) {
   );
 }
 
-bool _outerDelimiterIsBalanced(String text, String open, String close) {
+bool _outerDelimiterIsBalanced(
+  String text,
+  String open,
+  String close, {
+  _ActionScanScope? scope,
+}) {
   if (!text.startsWith(open) || !text.endsWith(close)) {
     return false;
   }
-  return _findMatchingDelimiter(text, 0, open, close) == text.length - 1;
+  return _findMatchingDelimiter(text, 0, open, close, scope: scope) ==
+      text.length - 1;
 }
 
 int? _findMatchingDelimiter(
   String text,
   int openIndex,
   String open,
-  String close,
-) {
+  String close, {
+  _ActionScanScope? scope,
+}) {
   var depth = 0;
-  final state = _ScanState();
+  final state = _ScanState(scope);
   for (var index = openIndex; index < text.length; index += 1) {
     final ch = text[index];
     if (_consumeQuotedOrRegex(state, text, index, ch)) {
@@ -2052,7 +2205,7 @@ int? _findMatchingDelimiter(
       state.quote = ch;
       continue;
     }
-    if (ch == '/' && looksLikeActionRegexStart(text, index)) {
+    if (ch == '/' && state.startsRegex(text, index)) {
       state.inRegex = true;
       continue;
     }
@@ -2068,9 +2221,13 @@ int? _findMatchingDelimiter(
   return null;
 }
 
-List<_TextSpan> _splitTopLevelStatements(String text, int baseStart) {
+List<_TextSpan> _splitTopLevelStatements(
+  String text,
+  int baseStart, {
+  _ActionScanScope? scope,
+}) {
   final pieces = <_TextSpan>[];
-  final state = _ScanState();
+  final state = _ScanState(scope);
   var segmentStart = 0;
   for (var index = 0; index < text.length; index += 1) {
     final ch = text[index];
@@ -2149,13 +2306,22 @@ bool _startsAttachedBranchContinuation(String text, int index) {
   return false;
 }
 
-List<_TextSpan> _splitTopLevelCsv(String text, int baseStart) {
-  return _splitTopLevelOn(text, baseStart, ',');
+List<_TextSpan> _splitTopLevelCsv(
+  String text,
+  int baseStart, {
+  _ActionScanScope? scope,
+}) {
+  return _splitTopLevelOn(text, baseStart, ',', scope: scope);
 }
 
-List<_TextSpan> _splitTopLevelOn(String text, int baseStart, String separator) {
+List<_TextSpan> _splitTopLevelOn(
+  String text,
+  int baseStart,
+  String separator, {
+  _ActionScanScope? scope,
+}) {
   final pieces = <_TextSpan>[];
-  final state = _ScanState();
+  final state = _ScanState(scope);
   var segmentStart = 0;
   for (var index = 0; index < text.length; index += 1) {
     final ch = text[index];
@@ -2183,12 +2349,15 @@ List<_TextSpan> _splitTopLevelOn(String text, int baseStart, String separator) {
   return pieces;
 }
 
-bool _hasTopLevelHashPairSeparator(String text) {
-  return _findTopLevelHashPairSeparator(text) != null;
+bool _hasTopLevelHashPairSeparator(String text, {_ActionScanScope? scope}) {
+  return _findTopLevelHashPairSeparator(text, scope: scope) != null;
 }
 
-_Separator? _findTopLevelHashPairSeparator(String text) {
-  final state = _ScanState();
+_Separator? _findTopLevelHashPairSeparator(
+  String text, {
+  _ActionScanScope? scope,
+}) {
+  final state = _ScanState(scope);
   for (var index = 0; index < text.length; index += 1) {
     final ch = text[index];
     if (_consumeScanChar(state, text, index, ch)) {
@@ -2211,8 +2380,8 @@ _Separator? _findTopLevelHashPairSeparator(String text) {
   return null;
 }
 
-int? _findTopLevelToken(String text, String token) {
-  final state = _ScanState();
+int? _findTopLevelToken(String text, String token, {_ActionScanScope? scope}) {
+  final state = _ScanState(scope);
   for (var index = 0; index <= text.length - token.length; index += 1) {
     final ch = text[index];
     if (_consumeScanChar(state, text, index, ch)) {
@@ -2225,8 +2394,8 @@ int? _findTopLevelToken(String text, String token) {
   return null;
 }
 
-int? _findTopLevelAssignmentEquals(String text) {
-  final state = _ScanState();
+int? _findTopLevelAssignmentEquals(String text, {_ActionScanScope? scope}) {
+  final state = _ScanState(scope);
   for (var index = 0; index < text.length; index += 1) {
     final ch = text[index];
     if (_consumeScanChar(state, text, index, ch)) {
@@ -2251,16 +2420,19 @@ int? _findTopLevelAssignmentEquals(String text) {
   return null;
 }
 
-int? _findUnclosedNestedWriteAssignmentEquals(String text) {
+int? _findUnclosedNestedWriteAssignmentEquals(
+  String text, {
+  _ActionScanScope? scope,
+}) {
   final root = RegExp(r'^\s*[A-Za-z_][A-Za-z0-9_]*\s*\[').firstMatch(text);
   if (root == null) {
     return null;
   }
   final open = text.indexOf('[', root.start);
-  if (_findMatchingDelimiter(text, open, '[', ']') != null) {
+  if (_findMatchingDelimiter(text, open, '[', ']', scope: scope) != null) {
     return null;
   }
-  final state = _ScanState();
+  final state = _ScanState(scope);
   for (var index = open + 1; index < text.length; index += 1) {
     final ch = text[index];
     if (_consumeQuotedOrRegex(state, text, index, ch)) {
@@ -2288,12 +2460,12 @@ int? _findUnclosedNestedWriteAssignmentEquals(String text) {
   return null;
 }
 
-_AttachedBlock? _splitAttachedBlock(String text) {
-  final open = _findTopLevelOpenBrace(text, 0);
+_AttachedBlock? _splitAttachedBlock(String text, {_ActionScanScope? scope}) {
+  final open = _findTopLevelOpenBrace(text, 0, scope: scope);
   if (open == null) {
     return null;
   }
-  final close = _findMatchingDelimiter(text, open, '{', '}');
+  final close = _findMatchingDelimiter(text, open, '{', '}', scope: scope);
   if (close == null || text.substring(close + 1).trim().isNotEmpty) {
     return null;
   }
@@ -2305,8 +2477,8 @@ _AttachedBlock? _splitAttachedBlock(String text) {
   );
 }
 
-int? _findTopLevelOpenBrace(String text, int start) {
-  final state = _ScanState();
+int? _findTopLevelOpenBrace(String text, int start, {_ActionScanScope? scope}) {
+  final state = _ScanState(scope);
   for (var index = start; index < text.length; index += 1) {
     final ch = text[index];
     if (state.quote == null &&
@@ -2322,13 +2494,20 @@ int? _findTopLevelOpenBrace(String text, int start) {
   return null;
 }
 
-_ParsedCallee? _parseCallee(String text) {
+_ParsedCallee? _parseCallee(String text, {_ActionScanScope? scope}) {
   final trimmed = text.trim();
-  final open = _findTopLevelOpenParen(trimmed);
+  final trimmedScope = scope?.shifted(text.length - text.trimLeft().length);
+  final open = _findTopLevelOpenParen(trimmed, scope: trimmedScope);
   if (open == null) {
     return null;
   }
-  final close = _findMatchingDelimiter(trimmed, open, '(', ')');
+  final close = _findMatchingDelimiter(
+    trimmed,
+    open,
+    '(',
+    ')',
+    scope: trimmedScope,
+  );
   if (close != trimmed.length - 1) {
     return null;
   }
@@ -2344,8 +2523,8 @@ _ParsedCallee? _parseCallee(String text) {
   );
 }
 
-int? _findTopLevelOpenParen(String text) {
-  final state = _ScanState();
+int? _findTopLevelOpenParen(String text, {_ActionScanScope? scope}) {
+  final state = _ScanState(scope);
   for (var index = 0; index < text.length; index += 1) {
     final ch = text[index];
     if (state.quote == null &&
@@ -2404,9 +2583,12 @@ String? _canonicalControlKeyword(String method) {
   };
 }
 
-List<_TextSpan> _splitTopLevelFluentSegments(String text) {
+List<_TextSpan> _splitTopLevelFluentSegments(
+  String text, {
+  _ActionScanScope? scope,
+}) {
   final segments = <_TextSpan>[];
-  final state = _ScanState();
+  final state = _ScanState(scope);
   var segmentStart = 0;
   for (var index = 0; index < text.length; index += 1) {
     final ch = text[index];
@@ -2462,7 +2644,75 @@ bool _isDigit(String value) {
       value.codeUnitAt(0) <= 57;
 }
 
+bool _slashCallCanReachLiteralEnd(String text, int start) {
+  final end = actionLiteralEnd(text, start);
+  if (end == text.length && text[end - 1] != '/') return true;
+
+  // Under the call interpretation, the first unescaped slash must belong to a
+  // string or start a new operand. It cannot follow an ordinary value without
+  // a separator: infix slash is not part of the action grammar.
+  String? quote;
+  for (var index = start + 1; index < end - 1; index += 1) {
+    final ch = text[index];
+    if (ch == r'\') {
+      index += 1;
+    } else if (quote != null) {
+      if (ch == quote) quote = null;
+    } else if (ch == '"' || ch == "'") {
+      quote = ch;
+    }
+  }
+  if (quote != null) return true;
+  var previous = end - 2;
+  var lineBreak = false;
+  while (previous > start && text[previous].trim().isEmpty) {
+    lineBreak |= text[previous] == '\n' || text[previous] == '\r';
+    previous -= 1;
+  }
+  return lineBreak || '([{,=:;}.|'.contains(text[previous]);
+}
+
+final class _ActionLexicalChoices {
+  _ActionLexicalChoices(this.divisionStarts);
+
+  final Set<int> divisionStarts;
+  Set<int>? _candidates;
+  Set<int> get candidates => _candidates ?? const {};
+
+  bool startsRegex(String text, int index, int baseStart) {
+    if (!looksLikeActionRegexStart(text, index)) return false;
+    final next = _nextNonWhitespaceIndex(text, index + 1);
+    if (next != null &&
+        text[next] == '(' &&
+        _slashCallCanReachLiteralEnd(text, index)) {
+      final offset = baseStart + index;
+      (_candidates ??= <int>{}).add(offset);
+      return !divisionStarts.contains(offset);
+    }
+    return true;
+  }
+}
+
+final class _ActionScanScope {
+  const _ActionScanScope(this.choices, this.baseStart);
+
+  final _ActionLexicalChoices choices;
+  final int baseStart;
+
+  bool startsRegex(String text, int index) =>
+      choices.startsRegex(text, index, baseStart);
+
+  _ActionScanScope shifted(int offset) =>
+      _ActionScanScope(choices, baseStart + offset);
+}
+
 final class _ScanState {
+  _ScanState([this.scope]);
+
+  final _ActionScanScope? scope;
+  bool startsRegex(String text, int index) =>
+      scope?.startsRegex(text, index) ?? looksLikeActionRegexStart(text, index);
+
   String? quote;
   bool escaped = false;
   bool inRegex = false;
@@ -2482,7 +2732,7 @@ bool _consumeScanChar(_ScanState state, String text, int index, String ch) {
     state.quote = ch;
     return true;
   }
-  if (ch == '/' && looksLikeActionRegexStart(text, index)) {
+  if (ch == '/' && state.startsRegex(text, index)) {
     state.inRegex = true;
     return true;
   }

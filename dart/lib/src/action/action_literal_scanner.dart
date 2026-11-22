@@ -28,12 +28,15 @@ bool looksLikeActionRegexStart(String text, int index) {
 Iterable<int> actionBraceOffsets(
   String text, {
   void Function(int)? onAmbiguousRegex,
+  Set<int> divisionStarts = const {},
 }) sync* {
   for (var index = 0; index < text.length; index += 1) {
     final ch = text[index];
     if (ch == '"' ||
         ch == "'" ||
-        (ch == '/' && looksLikeActionRegexStart(text, index))) {
+        (ch == '/' &&
+            !divisionStarts.contains(index) &&
+            looksLikeActionRegexStart(text, index))) {
       if (ch == '/' &&
           index + 1 < text.length &&
           (text[index + 1] == '(' || text[index + 1].trim().isEmpty)) {

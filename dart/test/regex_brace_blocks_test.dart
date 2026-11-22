@@ -230,12 +230,59 @@ void main() {
         File('${scratch.path}/division.dart').writeAsStringSync(
           emitDartSourceV2(division, 'division-boundary.spec'),
         );
+        final profiles = <(String, String, Object?)>[
+          (
+            'compound',
+            r'Top:: I { return([/(8,2), matches("}", /}/)]) }',
+            [4, true],
+          ),
+          (
+            'compact',
+            r'Top:: I.return([/(8,2), matches("}", /}/)]) /x/',
+            [4, true],
+          ),
+          (
+            'condition',
+            r'Top:: I.when(and(/(8,2), matches("}", /}/))) { return("yes") }.otherwise { return("no") } /x/',
+            'yes',
+          ),
+          (
+            'multiline',
+            '''Top:: I {
+label = "é🦀"
+count = /(9,3)
+text = "}
+  tail"
+return([count, matches(text, /}
+  tail/), text, label])
+}''',
+            [3, true, '}\n  tail', 'é🦀'],
+          ),
+        ];
+        for (final (name, profileSource, expected) in profiles) {
+          final spec = parseSpec(profileSource, sourceId: '$name-braces.spec');
+          assertConsumers(spec, expected);
+          File('${scratch.path}/$name.dart').writeAsStringSync(
+            emitDartSourceV2(compileSpec(spec), '$name-braces.spec'),
+          );
+        }
         File('${scratch.path}/main.dart').writeAsStringSync(r"""
 import 'dart:convert';
 import 'generated.dart' as generated;
 import 'division.dart' as division;
+import 'compound.dart' as compound;
+import 'compact.dart' as compact;
+import 'condition.dart' as condition;
+import 'multiline.dart' as multiline;
 void main() {
-  print(jsonEncode([generated.execute('x'), generated.execute('x'), division.execute('x'), division.execute('x')]));
+  print(jsonEncode([
+    generated.execute('x'), generated.execute('x'),
+    division.execute('x'), division.execute('x'),
+    compound.execute('x'), compound.execute('x'),
+    compact.execute('x'), compact.execute('x'),
+    condition.execute('x'), condition.execute('x'),
+    multiline.execute('x'), multiline.execute('x'),
+  ]));
 }
 """);
         final result = await Process.run(Platform.resolvedExecutable, [
@@ -252,6 +299,8 @@ void main() {
           [true, 4, 'é🦀}'],
           4,
           4,
+          for (final (_, _, expected) in profiles)
+            for (var repeat = 0; repeat < 2; repeat += 1) expected,
         ]);
       } finally {
         scratch.deleteSync(recursive: true);

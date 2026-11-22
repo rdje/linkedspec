@@ -1,6 +1,7 @@
 import '../ast/spec_ast.dart';
 import '../action/action_contracts.dart';
 import '../action/action_literal_scanner.dart';
+import '../action/action_parser.dart';
 import '../parser/unicode_rule_label.dart';
 import '../trace/trace.dart';
 
@@ -344,6 +345,7 @@ void _checkBalancedLifecycleBlocks(SpecFile spec) {
             source.startsWith('{') || markerRemainder.startsWith('{');
         final delta = _braceDepthDelta(
           authoredOuterBlock ? source : block.code,
+          authoredOuterBlock: authoredOuterBlock,
         );
         if (delta < 0) {
           depth = delta;
@@ -361,16 +363,61 @@ void _checkBalancedLifecycleBlocks(SpecFile spec) {
   }
 }
 
-int _braceDepthDelta(String text) {
-  var depth = 0;
-  var unmatchedClose = false;
-  for (final offset in actionBraceOffsets(text)) {
-    depth += text[offset] == '{' ? 1 : -1;
-    unmatchedClose |= depth < 0;
+int _braceDepthDelta(String text, {bool authoredOuterBlock = false}) {
+  var ambiguousRegex = false;
+  int balance(Set<int> divisionStarts) {
+    var depth = 0;
+    var unmatchedClose = false;
+    for (final offset in actionBraceOffsets(
+      text,
+      divisionStarts: divisionStarts,
+      onAmbiguousRegex: (_) => ambiguousRegex = true,
+    )) {
+      depth += text[offset] == '{' ? 1 : -1;
+      unmatchedClose |= depth < 0;
+    }
+    // A later opener cannot cancel an earlier unmatched close.
+    return depth == 0 && unmatchedClose ? -1 : depth;
   }
-  // Preserve unmatched counts; a close-before-open prefix cannot become valid
-  // merely because a later opener brings the net depth back to zero.
-  return depth == 0 && unmatchedClose ? -1 : depth;
+
+  final original = balance(const {});
+  if (!ambiguousRegex) return original;
+  var bodyStart = 0;
+  var preferredEnd = text.length;
+  if (authoredOuterBlock) {
+    final trimmed = text.trimRight();
+    bodyStart = text.indexOf('{') + 1;
+    if (bodyStart == 0) return original;
+    if (trimmed.endsWith('}')) preferredEnd = trimmed.length - 1;
+  }
+  // Resolve the complete body first. A malformed outer wrapper can leave an
+  // otherwise complete body before a missing or extra structural close.
+  final ends = <int>{preferredEnd, text.length};
+  for (
+    var close = text.indexOf('}', bodyStart);
+    close >= 0;
+    close = text.indexOf('}', close + 1)
+  ) {
+    ends.add(close);
+  }
+  for (final bodyEnd in ends) {
+    if (bodyEnd < bodyStart) continue;
+    try {
+      final analysis = analyzeActionBlockLexically(
+        text.substring(bodyStart, bodyEnd),
+      );
+      if (analysis.isComplete && analysis.divisionStarts.isNotEmpty) {
+        return balance({
+          for (final offset in analysis.divisionStarts) bodyStart + offset,
+        });
+      }
+    } on ActionParseException {
+      // Retain the established balance diagnostic for malformed code.
+    } on FormatException {
+      // Contract diagnostics remain owned by compilation.
+    }
+  }
+  return original;
 }
 
 bool _stringListsEqual(List<String> left, List<String> right) {

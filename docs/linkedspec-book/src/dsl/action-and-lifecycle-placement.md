@@ -485,10 +485,36 @@ This returns `[4,4,true]`. An authored newline can also separate the statements:
 rust/target/debug/linkedspec-rust --spec-file examples/compound-slash-braces.spec --input x
 ```
 
+The same source runs through the Dart file CLI:
+
+```sh
+bash tools/run_dart_project_data.sh run dart/bin/linkedspec_dart.dart --spec-file examples/compound-slash-braces.spec --input x
+```
+
 This example returns `[4,true]`: the first slash starts numeric division, and the next starts the pattern.
 The same body works in lifecycle, standalone, action, blind, bare and nested blocks. Grouped multiline
 patterns keep their regex meaning. Reconstructed and independently emitted Rust parsers preserve these
 results; genuinely missing block closes still reject. Broader backend admission remains separate.
+
+Dart also keeps division and a brace pattern separate inside one argument list:
+
+```text
+Top:: I.return([/(8,2), matches("}", /}/)]) /x/
+```
+
+This returns `[4,true]`. The same operands can form an attached condition:
+
+```text
+Top:: I.when(and(/(8,2), matches("}", /}/))) { return("yes") }.otherwise { return("no") } /x/
+```
+
+This returns `"yes"`. A complete pattern such as `/(x),abc/` or `/(8,2);x/`
+keeps its comma or semicolon inside the pattern, including beside a division
+call. Quoted operands and multiline patterns retain their literal contents;
+meaningful spaces after a physical newline are preserved. Missing or extra
+outer block braces still reject with their existing unmatched-brace diagnostic.
+These Dart examples retain their values through SpecFile JSON restoration,
+generated plans and independently loaded emitted libraries on repeated calls.
 
 ## Empty action edges
 

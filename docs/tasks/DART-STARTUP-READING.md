@@ -266,9 +266,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Existing progressive authority/carrier, runtime interpreter, rule-local cursor and source-emitter consumers; neutral progressive checker and ten private-authority controls; exact ranges/current deltas and prior evidence retention; all doctrines, both histories, Knowledge freshness, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded required reading and defect intake; no executable, contract or infrastructure change.
-  Comprehension: Completes bounded dispatch identity/span/transaction/registry/top-rule checks, capability/policy intersections, ceiling minima, shared token/deadline/call/depth accounting, repeated-span decrease, pre-charge, callback cleanup and result detachment. Reads generated families and their derived seek/consume/blind policy plus ordered row equality. Interpreter prefix covers typed diagnostics/results, compiled-state and entry validation, fresh execution context, leading-trivia skip, staged result completion, observer/sink error boundaries and rule-entry recursion/register/binding/recognition setup. .1.16 begins rule execution at line 675.
-  Findings: Ten private-authority controls distinguish enforced direct Dart cost/result/diagnostic bounds from missing inherited nested limits. A child reporting zero remaining steps still nests; supplied wider grants regain extra capability and max_steps/result_nodes 100. Existing startup .37.1 owns budget/grant inheritance; .37.2 owns the separate source-detail/diagnostic observations. Exact replay lives in docs/knowledge/dart-progressive-nested-authority-gap.md. No new repair ID or executable change.
-  Verification: Read authority 747-1504 and generated plan 1-68 through EOF, plus interpreter 1-674, in complete bounded outputs. All 1,500 fragments / 45,477 bytes remain baseline-identical with pinned digest. Eighty-two selected Dart tests and neutral 9/9/116/public60 checks pass; existing emitted-source consumers execute. All ten exact pre-repair assertions pass through private callbacks; no authored/emitted/other-backend reproduction of the new gap is inferred. Exact ranges, retained evidence, doctrines, histories, Knowledge and rendered-book proof belongs to this commit.
+  Comprehension: Exact historical .1.15 narrative: docs/knowledge/dart-progressive-nested-authority-gap.md.
+  Findings: Exact historical .1.15 narrative: docs/knowledge/dart-progressive-nested-authority-gap.md.
+  Verification: Exact historical .1.15 narrative: docs/knowledge/dart-progressive-nested-authority-gap.md.
   Commit: `DART-STARTUP-READING.1.15 - read dispatch and runtime; own nested authority gap`
 
 - ID: `DART-STARTUP-READING.1.16`
@@ -887,12 +887,25 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Evidence: `.1.5` public AST probes accept standalone /(})/ but turn its attached-if use into raw_perl; /}/, /(x)/ and quoted-pattern controls retain control_if. Programmatic SpecFile compilation rejects both regex-brace forms with one unmatched close, while ordinary-group and quoted-pattern controls execute true. Exact source/probes belong to docs/knowledge/dart-regex-brace-scanner-defects.md.
 
 - ID: `DART-STARTUP-READING.2.2.1`
-  Status: `pending`
+  Status: `done`
+  Activation: `51bd556efc0760f06175e62bba39c4657531cd9e`; clean Git/brief0/promoted HEAD receipt verified.
+  Verification tier: `focused`
+  Focused checks: Public ActionIR AST/spans/malformed controls; source/programmatic native/restored/generated/emitted regex and division; direct parser/scanner/validator dependents, fatal analysis, book and commit integrity.
+  Canonical trigger: Broad regex54.3/full51.1 and final clean push; existing-syntax parser repair, no DSL/AST/serialized-format movement.
+  Claim verification: none: Authored behavior expectations; no new measurement.
+  Finding: Public AST/source, malformed wrapper3, compact/condition2 and multiline RED; shared occurrence/boundary repair in docs/knowledge/dart-regex-brace-scanner-defects.md.
   Goal: Repair ActionIR regex-start classification so grouped regex braces cannot end an enclosing block.
   Dependencies: Startup `.3`, `.4` and `.5`; .2.2.2 validator repair precedes combined execution proof.
   Acceptance: Lock standalone versus nested /(})/ parsing with /}/, /(x)/, quoted patterns and symbolic division controls. Reconcile _looksLikeRegexStart and delimiter/scanner callers; preserve regex groups, escapes, classes, whitespace, exact source spans and malformed diagnostics without widening division into a regex. Add focused parser and supported execution-carrier proof after the validator repair permits normal compilation.
-  Verification: `pending` for this complete startup admission. Historical classifier failure is partially repaired by TYPE-REFERENCE-BOOK.1.2.23.3.10.7: complete grouped/whitespace-prefixed slash operands now retain literal boundaries, with exact operand spans, invalid-group helper decisions and symbolic division controls passing44 targeted Dart tests. Broader grouped-brace inventory/validator .2.2.2 and combined source/carrier/public proof remain open; no full .2.2.1 closeout is inferred.
-  Commit: `pending`
+  Verification: 144 focused tests/10 files PASS; exact spans and malformed controls, native/restored/plan and6 fresh emitted modules repeated12 PASS. Normal file CLI [4,true]/empty stderr; fatal analysis/format/book PASS. Prior TYPE23.3.10.7 partial44 remains historical; broad54.3/full3.2/51.1 deferred.
+  Commit: `DART-STARTUP-READING.2.2.1: preserve compound slash and brace boundaries`.
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Public AST/source RED.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Scanner/collector/validator; card.
+  - [x] **FIX** — Occurrence choices and complete continuation.
+  - [x] **ADDRESSED (verified)** —144/CLI/fresh6.
+  - [x] **NO REGRESSION** — Direct dependents; broad deferred.
+  - [x] **LOCKSTEP** — Book/card/live/hooks.
 
 - ID: `DART-STARTUP-READING.2.2.2`
   Status: `done`
@@ -2019,11 +2032,11 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 ## Current Frontier
 
 Product-first PNT under director24. Entry3.2.3.0 qualifies the conflict;3.2.3.1 needs director decision.
-SDK25.2/case25.4 are implemented. Gate24.2 is committed with exact canonical/Dart proof at a81be1303. Public25.3 closes with its original acceptance and exact canonical receipt; full3.2/51.1 remains.
+SDK25.2/case25.4 are implemented. Gate24.2 is committed with exact canonical/Dart proof at a81be1303. Public25.3 is committed at51bd556. Compound scanner2.2.1 is implemented/focused144; broad54.3/full3.2/51.1 remains.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.2.1` | `pending` | Next product repair after SDK25.3 normal commit and clean proof. |
+| 1 | `DART-STARTUP-READING.2.5.1` | `pending` | Next product contract/route inventory after clean2.2.1 landing. |
 
 ## Decisions
 

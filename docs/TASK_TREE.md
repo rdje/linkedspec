@@ -1,6 +1,6 @@
 # Repo-Local Task Tree Workflow
 
-Current PNT frontier: Product first under director24. SDK25.2/case25.4 are implemented. Complete Dart and focused dispatch repairs pass; exact canonical receipt governs24.2 landing. Public25.3 original acceptance follows clean landing. Entry3.2.3.1 remains a separate director decision; full3.2/51.1 and secondary deferrals remain. MEMORY.md is the bounded resume pointer.
+Current PNT frontier: Product2.2.1 is implemented/focused144 with CLI/fresh6/analysis/book proof; next2.5.1 after clean landing. SDK25.3 is committed at51bd556 with exact canonical/complete Dart proof. Entry3.2.3.1 remains a director decision; broad54.3/full3.2/51.1 and secondary deferrals retain owners. MEMORY.md is the bounded resume pointer.
 
 November5 frontier: Count P1/compiler73.7/Dart formatting73.8 are committed with focused proof. Growth assessment23.4.8 and the outgoing-scope correction are focused-checked; the fixed pre-landing range has15 commits and the director reports about11.5MB outgoing. The whole local store includes published history and the warned blob already exists at the origin base. Director authorizes RAM-window retry; normal hooks govern landing before selection23.1.35. Prospective input reuse4.12 remains separate. Canonical4683555e is the last published checkpoint.
 

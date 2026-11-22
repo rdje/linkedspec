@@ -1,6 +1,8 @@
+import 'dart:collection';
 import 'dart:convert';
 
 import '../ast/spec_ast.dart';
+import '../action/action_ast.dart' show ActionCallExpr;
 import '../action/action_literal_scanner.dart';
 import '../action/action_parser.dart';
 import '../action/action_contracts.dart';
@@ -30,7 +32,7 @@ SpecFile parseSpec(
     LinkedSpecTraceLevel.high,
   );
   try {
-    final lines = const LineSplitter().convert(source);
+    final lines = _SourceLines(const LineSplitter().convert(source));
     final rules = <Rule>[];
     var index = _skipBlanksAndComments(lines, 0);
 
@@ -92,6 +94,26 @@ SpecFile parseSpec(
     }
     rethrow;
   }
+}
+
+final class _SourceLines extends ListBase<String> {
+  _SourceLines(this._lines);
+
+  final List<String> _lines;
+  int continuationProbeDepth = 0;
+
+  @override
+  int get length => _lines.length;
+
+  @override
+  set length(int value) => throw UnsupportedError('read-only source lines');
+
+  @override
+  String operator [](int index) => _lines[index];
+
+  @override
+  void operator []=(int index, String value) =>
+      throw UnsupportedError('read-only source lines');
 }
 
 final class _LineCursor {
@@ -1164,13 +1186,14 @@ _ConsumedBlock? _consumeBlockFromRest(
   }
   // A slash call must not borrow its closing delimiter from another rule.
   // Prefer the regex-first boundary when its complete body parses; otherwise
-  // test earlier closes against the action grammar in their own bounded scope.
-  if (ambiguousRegex &&
-      !_isCompleteActionBody(text.substring(1, end == null ? null : end - 1))) {
-    final limit = end ?? text.length;
+  // test other closes against the action grammar in their own bounded scope.
+  bool completeCandidate(int candidateEnd) =>
+      _isCompleteActionBody(text.substring(1, candidateEnd - 1)) &&
+      _hasRecognizedBlockContinuation(lines, cursor.index, text, candidateEnd);
+  if (ambiguousRegex && (end == null || !completeCandidate(end))) {
     var candidate = text.indexOf('}', 1);
-    while (candidate >= 0 && candidate + 1 < limit) {
-      if (_isCompleteActionBody(text.substring(1, candidate))) {
+    while (candidate >= 0) {
+      if (candidate + 1 != end && completeCandidate(candidate + 1)) {
         end = candidate + 1;
         break;
       }
@@ -1195,7 +1218,79 @@ _ConsumedBlock? _consumeBlockFromRest(
   );
 }
 
+bool _hasRecognizedBlockContinuation(
+  List<String> lines,
+  int startLine,
+  String text,
+  int end,
+) {
+  if (lines is! _SourceLines || lines.continuationProbeDepth != 0) {
+    return true;
+  }
+  final closingLine =
+      startLine + '\n'.allMatches(text.substring(0, end)).length;
+  var line = closingLine;
+  if (line >= lines.length) return true;
+  final lineEnd = text.indexOf('\n', end);
+  var remainder = text.substring(end, lineEnd < 0 ? null : lineEnd).trim();
+  while (remainder.isEmpty || remainder.startsWith('#')) {
+    line += 1;
+    if (line >= lines.length) return true;
+    remainder = lines[line].trim();
+  }
+  if (line > closingLine && _parseRuleHeaderFields(remainder) != null) {
+    return true;
+  }
+
+  // Ask the existing rule-item readers. Their own block capture must not start
+  // another continuation probe; this lookahead only recognizes the next item.
+  lines.continuationProbeDepth += 1;
+  try {
+    final cursor = _LineCursor(line);
+    if (_parseSingleElement(
+          remainder,
+          lines,
+          cursor,
+          line + 1,
+          allowBareEdge: line > closingLine,
+        ) !=
+        null) {
+      return true;
+    }
+    if (remainder.startsWith('.')) {
+      return _parseFluentChainWithRemainder(
+        remainder,
+        lines,
+        cursor,
+        line + 1,
+      ).calls.isNotEmpty;
+    }
+  } on SpecParseException {
+    return false;
+  } on ActionParseException {
+    return false;
+  } on FormatException {
+    return false;
+  } finally {
+    lines.continuationProbeDepth -= 1;
+  }
+  return false;
+}
+
+final _parenthesizedActionSlash = RegExp(r'/\s*\(');
+
 String _normalizeBlockCode(String content) {
+  var divisionStarts = const <int>{};
+  if (_parenthesizedActionSlash.hasMatch(content)) {
+    try {
+      final analysis = analyzeActionBlockLexically(content);
+      if (analysis.isComplete) divisionStarts = analysis.divisionStarts;
+    } on ActionParseException {
+      // Keep malformed code unchanged for its existing compiler diagnostic.
+    } on FormatException {
+      // Normalization does not own contract validation.
+    }
+  }
   final output = StringBuffer();
   final pendingSpace = StringBuffer();
   var atLineStart = true;
@@ -1204,7 +1299,9 @@ String _normalizeBlockCode(String content) {
     final ch = content[index];
     if (ch == '"' ||
         ch == "'" ||
-        (ch == '/' && looksLikeActionRegexStart(content, index))) {
+        (ch == '/' &&
+            !divisionStarts.contains(index) &&
+            looksLikeActionRegexStart(content, index))) {
       if (!atLineStart) {
         output.write(pendingSpace);
       }
@@ -1236,7 +1333,7 @@ String _normalizeBlockCode(String content) {
 
 bool _isCompleteActionBody(String content) {
   try {
-    final block = parseActionBlock(_normalizeBlockCode(content));
+    final block = parseActionBlock(content);
     // Contract errors (unknown helpers, arity, etc.) belong to compilation.
     // Only incomplete/unsupported syntax distinguishes lexical boundaries here.
     return !resolveActionBlockContracts(
@@ -1497,14 +1594,26 @@ _ParenContent? _extractParenContentWithEnd(String text, [int start = 0]) {
   }
   // Keep regex-first precedence when the complete argument list parses. A
   // division call cannot borrow a delimiter from a later body/rule operand.
-  bool completeArguments(int end) => _isCompleteActionBody(
-    '__fluent_arguments__(${text.substring(start + 1, end)})',
-  );
+  bool completeArguments(int end) {
+    final source = '__fluent_arguments__(${text.substring(start + 1, end)})';
+    try {
+      final expression = parseActionExpression(source);
+      return expression is ActionCallExpr &&
+          expression.name == '__fluent_arguments__' &&
+          !resolveActionExpressionContracts(
+            expression,
+          ).diagnostics.any((diagnostic) => diagnostic.code == 'raw_perl');
+    } on ActionParseException {
+      return false;
+    } on FormatException {
+      return false;
+    }
+  }
+
   if (ambiguousRegex && (close == null || !completeArguments(close))) {
-    final limit = close ?? text.length;
     var candidate = text.indexOf(')', start + 1);
-    while (candidate >= 0 && candidate < limit) {
-      if (completeArguments(candidate)) {
+    while (candidate >= 0) {
+      if (candidate != close && completeArguments(candidate)) {
         close = candidate;
         break;
       }
