@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-22 — freeze Dart Unicode canonical ordering and repair scope
+
+DART-STARTUP-READING.2.5.1 resolves the existing neutral scalar-key contract and inventories all Dart JSON encoders. Authored Dart observations plus independent literal and neutral Python byte oracles cover six profiles through helper, normal CLI, injected public dispatch/repeated stdio, actual native semantic payloads and corpus diagnostics. The28 observations expose mixed/nested ordering defects in MCP and CLI plus corpus diagnostic formatting, preserving all values. Staged canonicalization already uses scalar order.2.5.2 owns the three concrete repairs; native-produced Unicode keys remain unproven.
+
+Known-defects mode passes the exact inventory; repaired mode is observed RED and a corrupted helper value rejects. Existing MCP binding/decoded/stdio16, fatal probe analysis, non-writing format and book render pass. The probe's indirect BytesBuilder warning is fixed with a direct import; no product RED credit. All reports/fixtures are ignored; authored instruments, expected literals and regeneration recipe are tracked. Exact closed1.16 reading narrative is routed verbatim to its existing canonical card under unchanged task caps. No production serializer, generated bundle or public format changes; full repair/admission remain next2.5.2-owned.
+
 ## 2026-11-22 — preserve Dart compound slash and brace boundaries
 
 DART-STARTUP-READING.2.2.1 completes its original scanner/span/diagnostic/division/carrier scope. Successful regex-first parses keep precedence; failed structural parses can resolve parenthesized slash calls by occurrence. Shared delimiter/statement/CSV/fluent/assignment walkers, source block and compact argument capture, literal normalization and independent brace validation now agree. Complete body plus recognized continuation prevents a division assignment from swallowing multiline text as a pattern. Missing/extra wrappers retain exact diagnostics; public signatures, AST JSON and emitted formats are unchanged.

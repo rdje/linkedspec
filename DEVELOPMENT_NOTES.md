@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-22 — compare Dart canonical bytes against independent Unicode oracles
+
+The actual neutral canonical_bytes owner orders keys by Unicode scalar values, preserving array order and normalization-distinct text. Three production sorters use UTF-16 order: MCP SplayTreeMap, primary CLI compareTo and corpus default sort. A fourth encoder in staged_ast_enrichment already uses scalar iteration, including prefixes. The source inventory covers every non-generated dart/lib jsonEncode call and finds no alternate JsonEncoder codec. Ordinary AST/source emission and diagnostic byte counts have separate roles.
+
+The retained Dart probe emits28 rows without writing artifacts. A separate Python verifier checks manual expected JSON/UTF-8, actual neutral serialization and dynamically derived SHA-256; it distinguishes value identity from text and outer-frame bytes. Controlled injected diagnostic fields reproduce the key failure, while an actual source-built graph index with Unicode logical-name values passes native/public decoded/repeated stdio. Corpus expected0 intentionally reaches the normal diagnostic formatter; that value mismatch is setup, not product RED. Known-defects mode and one corruption denial pass; repaired mode is RED. Existing MCP16/fatal analysis/format/book pass. Pure source recipes survive without generated reports.2.5.2 owns all confirmed repairs; helper ordering2.13 and other deferrals remain separate.
+
 ## 2026-11-22 — share Dart slash decisions across lexical consumers
 
 Regex-only prefix lookahead paired division slash8 with a later pattern opener29, exposing its brace as structural. Action parsing now preserves complete regex-first success and retries only plausible parenthesized slash calls after raw syntax, sharing UTF-16 occurrence offsets through child parsers and every affected walker. Impossible alternatives are pruned; exhausted retries retain the original AST/diagnostic. An internal lexical-analysis result lets normalization and independent full-source brace validation reuse the same decisions without changing public exports or serialized shapes.

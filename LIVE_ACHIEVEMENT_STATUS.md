@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Full PNT, product first under director24. Compound slash/brace2.2.1 is implemented with focused checks; next product2.5.1 after clean landing. Broad regex54.3/full3.2/51.1 and the entry3.2.3.1 director decision retain owners.
+Full PNT, product first under director24. Unicode contract/routes2.5.1 are scoped; next2.5.2 repairs MCP, primary CLI and corpus key ordering after clean landing. Parser2.2.1 is committed6fd927d. Broad54.3/full3.2/51.1 and the entry3.2.3.1 director decision retain owners.
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.2.1 preserves original scanner/span/diagnostic/division/carrier acceptance:144 tests/10 files, native/restored/plan and six fresh emitted modules repeated12, normal CLI [4,true]/empty stderr, fatal analysis/format/book PASS. Public syntax, AST JSON and emitted formats are unchanged. Canonical full admission is deferred.
+DART-STARTUP-READING.2.5.1 freezes the existing neutral contract meaning and inventories all Dart canonical encoders.28 observations with independent literal/neutral bytes and derived digests expose9 known route/case gaps. Native Unicode values agree through public dispatch/repeated wire; native Unicode keys remain unproven. Existing MCP16/fatal analysis/format/book PASS; repaired mode is RED and corrupted input rejects. Product serializers remain unchanged;2.5.2 owns repair.
 
 ## Next Action
 
-Activate2.5.1 from clean HEAD, read the neutral canonical JSON owner and affected Dart public/native/wire routes, and freeze the Unicode key-order contract and bounded repair scope. Secondary artifact/history and closure-design work remains deferred under24.
+Activate2.5.2 from clean HEAD and implement scalar ordering in the three confirmed serializers, preserving validation, arrays, normalization distinctions, generated bundle bytes and passing native-value routes. Run focused regression proof, then its designated canonical gate. Secondary artifact/history and closure design remain deferred under24.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.5.1 —Neutral Unicode contract/routes;28 observations/MCP16/analysis/book PASS, exact known defects owned2.5.2.
 - DART-STARTUP-READING.2.2.1 —Compound slash/brace/compact/multiline repair;144 focused, CLI/fresh6/analysis/format/book PASS; broad deferred.
 - DART-STARTUP-READING.2.25.3 —Committed51bd556; independent public/emitted23, exact canonical/complete Dart3341/corpus105/CLI66x2/source integrity/normal11/HEAD receipt/clean PASS.
 - DART-STARTUP-READING.2.24.2 —Committed a81be1303; canonical13/full Phase01035/factory91-32270/complete Dart/normal11/HEAD receipt/clean PASS.
@@ -29,7 +30,6 @@ Activate2.5.1 from clean HEAD, read the neutral canonical JSON owner and affecte
 - DART-STARTUP-READING.2.4.4.5 —Conditional/nested intrinsic lowering;169/neutral58/syntax/book2/render/source10 PASS; initial12/20 RED.
 - PARSER-AUTHORING-APIS.5 —Closure agenda captured; future design .6 deferred, product4.5 remains next.
 - DART-STARTUP-READING.2.4.4.4 —Literal predicates/early failed-handler rejection;84 focused, selected Phase0 four plus bootstrap, emitted4/CLI/syntax/book PASS; initial16/20 RED.
-- DART-STARTUP-READING.2.4.4.3 —Get/file-CLI/emission9/API14, three fresh modules reused, syntax/book/source agreement PASS.
 
 ## History
 

@@ -307,6 +307,30 @@ Future integration is tracked separately in `OPENAI-TOOL-API`: a structured tool
 [OpenAI's guide](https://developers.openai.com/plugins/build/app-quickstart) describes shared MCP tools and an optional ChatGPT UI; Codex embedded-UI support remains client-specific verification work.
 This plan is deferred behind existing PNT priorities. It requires separately owned execution-host and protocol/transport contracts; the semantic-only stdio server described here retains its current boundary.
 
+### Unicode key ordering
+
+Canonical JSON compares object keys lexicographically by Unicode scalar value,
+recursively. A shorter prefix comes first. Arrays keep their order, and text is
+not normalized: `é` and `e` followed by U+0301 remain distinct keys and values.
+For example, an object decoded from this JSON has U+E000 before U+10000 in its
+canonical key order:
+
+```json
+{"\uD800\uDC00":2,"\uE000":1}
+```
+
+The escapes make the two keys readable here. Canonical output carries their
+non-ASCII scalar text as UTF-8. Semantic text has no trailing newline; an outer
+stdio frame appends exactly one LF.
+
+Dart currently has a bounded ordering limitation: its MCP serializer, primary
+CLI and corpus diagnostic renderer place U+10000 before U+E000. Mixed keys inside
+nested objects are affected too, while decoded values are preserved. Repair is
+owned by `DART-STARTUP-READING.2.5.2`. The tested native semantic payload containing
+Unicode values agrees through public dispatch and repeated stdio; native-produced
+supplementary object keys remain unproven. This qualification supplements the
+finite admitted transport fixtures above.
+
 ### Normative machine artifacts
 
 Every implementation consumes one root-relative, backend-neutral bundle:

@@ -278,9 +278,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Existing Dart interpreter/cursor, recognition/recursive observation, gap/repeated-result/slot and semantic observer consumers; six public native observer failure controls; exact ranges/current deltas and prior evidence retention; all doctrines, both histories, Knowledge freshness, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded required reading and defect intake; no executable, contract or infrastructure change.
-  Comprehension: Rule execution handles initialization, blind/regex dispatch, return/error capture and nested recognition/binding/register cleanup. Blind AND retains implicit ordered child values; repetition owns lifecycle order and progress/min/max handling. Capture-enabled regex repetition installs a candidate before LS and commits the post-LE cursor before IT, while unflagged order stays unchanged. Selected slot identity drives trace/semantic events, action edges dispatch once and repeated explicit values are collected. Lifecycle I pre-registers owned bindings. Action statements distinguish attached/marker if/switch and attached while; value-block flow begins here and continues at .1.17.
-  Findings: Six public native controls confirm semantic observer failure identity loss only when a selected-slot callback unwinds through an explicit action child call. Direct/blind/final-result controls preserve the original object/stack; a successful call returns ok. _executeActionBlock translates the private semantic failure wrapper before _parse can restore it. New .2.8 owns gated passthrough and carrier/trace cleanup proof; exact replay is in docs/knowledge/dart-semantic-observer-action-failure-wrapping.md. Existing .2.1 switch and .2.4 effect defects remain owned.
-  Verification: Read interpreter 675-2174 in six complete 250-line outputs. All 1,500 fragments / 43,183 bytes remain baseline-identical with pinned digest unchanged. One hundred selected tests pass, including existing emitted gap/recognition/semantic consumers and the gap primary route. All six exact pre-repair observer assertions pass via public native parse. No fresh emitted/other-backend reproduction of the new defect is inferred. Exact ranges, retained evidence, doctrines, histories, Knowledge and rendered-book proof belongs to this commit.
+  Comprehension: Exact historical .1.16 narrative: docs/knowledge/dart-semantic-observer-action-failure-wrapping.md.
+  Findings: Exact historical .1.16 narrative: docs/knowledge/dart-semantic-observer-action-failure-wrapping.md.
+  Verification: Exact historical .1.16 narrative: docs/knowledge/dart-semantic-observer-action-failure-wrapping.md.
   Commit: `DART-STARTUP-READING.1.16 - read rule execution; own observer error wrapping`
 
 - ID: `DART-STARTUP-READING.1.17`
@@ -1340,25 +1340,38 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   - [x] **LOCKSTEP** — Book/card/live/hooks.
 
 - ID: `DART-STARTUP-READING.2.5`
-  Status: `pending`
+  Status: `active`
   Goal: Make Dart MCP canonical JSON ordering agree with the neutral owner for valid Unicode keys.
   Dependencies: Startup `.3`, `.4` and `.5`; source finding from `.1.10`.
   Children: `.2.5.1`, `.2.5.2`
-  Evidence: docs/knowledge/dart-mcp-unicode-key-order-gap.md owns four direct production-helper controls. ASCII and BMP ordering match the neutral canonical_bytes owner; a U+10000 key sorts before U+E000 in Dart, contrary to the neutral order, both at the root and nested. SplayTreeMap uses Dart's default string comparison. A fifth probe reaches public decoded dispatch through an injected schema-valid query-result seam and preserves equal JSON values with unequal neutral text bytes. Native-produced payload reach, wire and other serializers still require proof.
+  Evidence: Historical1.10 helper4/injected-dispatch1 controls remain in docs/knowledge/dart-mcp-unicode-key-order-gap.md.2.5.1 adds controlled wire, normal CLI/corpus and native Unicode-value proof;2.5.2 owns all three confirmed serializers. Native Unicode keys remain unproven.
 
 - ID: `DART-STARTUP-READING.2.5.1`
-  Status: `pending`
+  Status: `done`
+  Activation: `6fd927d796196589ee5648af0c6f67373e896d48`; clean Git/brief0/post-pointer verified.
+  Verification tier: `focused`
+  Focused checks: Public helper/dispatch/wire/native Unicode bytes against independent neutral owner; admitted ASCII controls, serializer inventory, book and commit integrity.
+  Canonical trigger: Implementation2.5.2 shared/public behavior and final clean push; existing neutral contract only here.
+  Claim verification: none: Authored correctness expectations and source-route inventory; no resource measurement.
   Goal: Freeze the exact portable Unicode key-order contract and affected Dart serializer routes.
   Dependencies: Startup `.3`, `.4` and `.5`.
   Acceptance: Compare the neutral canonical byte owner with MCP helper, public dispatch/wire and native semantic payload routes using ASCII, BMP, supplementary-plane, nested and normalization-distinct controls. Inventory other Dart canonical serializers and give each confirmed affected surface explicit ownership. Distinguish injected test payloads from values produced by native SemanticIndex; retain admitted ASCII bytes and establish independent expected UTF-8 output and digests.
-  Verification: `pending`; four helper probes have two passing controls and two mismatches; a fifth controlled query-result injection proves public decoded-dispatch text divergence. No native-produced payload, wire, emitted carrier or other-backend outcome is inferred.
-  Commit: `pending`
+  Verification: 28 authored observations/neutral and literal UTF-8/SHA oracles;9 named ordering gaps owned2.5.2. Native Unicode-value dispatch/repeated wire agree; Unicode keys unproven. Retained verifier rejects repaired mode and value corruption. Existing MCP16/fatal analysis/format/book PASS; no repair or broad admission.
+  Commit: `DART-STARTUP-READING.2.5.1: freeze Unicode canonical ordering and repair scope`.
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** —28 public/canonical observations.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Three UTF-16 sorters; card.
+  - [x] **FIX** — Contract/routes frozen; repair2.5.2 owned.
+  - [x] **ADDRESSED (verified)** — Neutral/literal oracles; two denials.
+  - [x] **NO REGRESSION** — MCP16; broad deferred.
+  - [x] **LOCKSTEP** — Book/card/live/source recipes.
 
 - ID: `DART-STARTUP-READING.2.5.2`
   Status: `pending`
   Goal: Implement the resolved canonical Unicode ordering and recurring byte-identity coverage.
   Dependencies: `.2.5.1` and startup gates.
   Acceptance: Use the resolved portable comparison on every confirmed affected owned path without normalizing keys, changing array order or weakening duplicate/string validation. Cover direct helpers and proven public native/dispatch/wire carriers with exact nested Unicode bytes, neutral identity, unchanged generated bundle and existing MCP contracts. Update public qualifications and require canonical proof if shared/public canonical behavior moves.
+  Evidence: 2.5.1 owns28-row neutral/literal proof: MCP helper/injected dispatch/repeated wire, normal CLI and corpus diagnostic show mixed/nested ordering defects with unchanged values. Repair mcp_contract_runtime.dart, primary_cli.dart and manifest_runner.dart; staged canonical sorting already uses scalar order. Native Unicode values pass; native Unicode keys remain unproven.
   Verification: `pending`
   Commit: `pending`
 
@@ -2036,7 +2049,7 @@ SDK25.2/case25.4 are implemented. Gate24.2 is committed with exact canonical/Dar
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.5.1` | `pending` | Next product contract/route inventory after clean2.2.1 landing. |
+| 1 | `DART-STARTUP-READING.2.5.2` | `pending` | Implement the resolved ordering in all three confirmed serializers after clean2.5.1 landing. |
 
 ## Decisions
 

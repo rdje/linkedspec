@@ -2,6 +2,7 @@
 id: dart-semantic-observer-action-failure-wrapping
 title: Dart action child calls replace semantic observer errors and stacks
 answers:
+  - "where is the exact Dart startup reading 1.16 record"
   - "does Dart preserve semantic observer failures inside action child calls"
   - "why does a Dart semantic callback expose RuntimeSemanticObservationSinkFailure"
   - "which task owns Dart semantic observer error identity loss"
@@ -138,4 +139,16 @@ for i,name in enumerate(names):
 assert rows==expected,(rows,expected)
 print('PASS six exact pre-repair native semantic-observer controls; action child-call identity loss remains open')
 DART_OBSERVER_ACTION_VERIFY
+```
+
+## Closed startup reading .1.16 — preserved November22
+
+These original reading fields are preserved verbatim from the closed .1.16
+record. Scope, baseline digest, tier, selected checks and commit remain in the
+task tree. This is historical reading evidence, not new observer verification.
+
+```text
+  Comprehension: Rule execution handles initialization, blind/regex dispatch, return/error capture and nested recognition/binding/register cleanup. Blind AND retains implicit ordered child values; repetition owns lifecycle order and progress/min/max handling. Capture-enabled regex repetition installs a candidate before LS and commits the post-LE cursor before IT, while unflagged order stays unchanged. Selected slot identity drives trace/semantic events, action edges dispatch once and repeated explicit values are collected. Lifecycle I pre-registers owned bindings. Action statements distinguish attached/marker if/switch and attached while; value-block flow begins here and continues at .1.17.
+  Findings: Six public native controls confirm semantic observer failure identity loss only when a selected-slot callback unwinds through an explicit action child call. Direct/blind/final-result controls preserve the original object/stack; a successful call returns ok. _executeActionBlock translates the private semantic failure wrapper before _parse can restore it. New .2.8 owns gated passthrough and carrier/trace cleanup proof; exact replay is in docs/knowledge/dart-semantic-observer-action-failure-wrapping.md. Existing .2.1 switch and .2.4 effect defects remain owned.
+  Verification: Read interpreter 675-2174 in six complete 250-line outputs. All 1,500 fragments / 43,183 bytes remain baseline-identical with pinned digest unchanged. One hundred selected tests pass, including existing emitted gap/recognition/semantic consumers and the gap primary route. All six exact pre-repair observer assertions pass via public native parse. No fresh emitted/other-backend reproduction of the new defect is inferred. Exact ranges, retained evidence, doctrines, histories, Knowledge and rendered-book proof belongs to this commit.
 ```
