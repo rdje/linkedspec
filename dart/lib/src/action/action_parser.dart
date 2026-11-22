@@ -1149,6 +1149,15 @@ final class _ActionParser {
         allowBareIdentifier: index == segments.length - 1,
       );
       if (call == null) {
+        // A bare intermediate method must not become a final alias when its
+        // prefix is reparsed. Only indexed values need this receiver fallback.
+        if (!segment.text.endsWith(']')) {
+          return ActionRawExpr(
+            source: text,
+            sourceSpan: _span(start, start + text.length),
+            reason: 'invalid_fluent_chain',
+          );
+        }
         receiverEnd = segment.end;
         break;
       }

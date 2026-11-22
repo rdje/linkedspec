@@ -23,13 +23,13 @@ command -v "$DART_CMD" >/dev/null 2>&1 || fail "required command not found: $DAR
 cd "$REPO_ROOT/dart"
 
 log "running Dart format"
-"${DART_RUN[@]}" format --set-exit-if-changed .
+"${DART_RUN[@]}" format --output=none --set-exit-if-changed .
 
 log "running Dart analyzer"
 "${DART_RUN[@]}" analyze --fatal-infos --fatal-warnings
 
 log "running Dart tests"
-"${DART_RUN[@]}" test
+"${DART_RUN[@]}" test --concurrency=1
 
 log "proving Dart project data stays in managed repository storage"
 bash "$REPO_ROOT/tools/test_dart_project_data_storage.sh" --reuse-complete-dart-gate

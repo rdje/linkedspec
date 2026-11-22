@@ -11,6 +11,7 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import re
 import subprocess
 
 
@@ -85,6 +86,9 @@ RUST_NUMERIC_SUPPORT = {
     'rust/linkedspec-runtime/src/spec_parser.rs': 'd25de1bfd0a36de1979049072431e14c3319cf9297899b9f0be56c321a165560',
     'rust/linkedspec-runtime/src/staged_parser_registry.rs': '8fdd3a75fbb411a1783d19201678b4c5df66f9f7198b8b469c475366770b1a89',
 }
+NUMERIC_SUPPORT_SOURCE = 'rust/linkedspec-core/src/lib.rs'
+NUMERIC_SUPPORT_PRIOR = 'b370de8d31e3f38da6abf8ed4702a523aa3d6d97'
+NUMERIC_SUPPORT_CURRENT = '5f7e7a7b46f39df0fc5e2089b90bac33cc8628f0a80d3685ff17bedc285f8304'
 CURRENT_IMAGE_OWNER = 'TYPE-REFERENCE-BOOK.1.2.20.1.11'
 CURRENT_IMAGE_TABLE = 'tests/language-readiness/current-source-images.json.gz'
 CURRENT_IMAGE_TABLE_SHA256 = '1b36eab6308b311933775c31da8bcb522f6dd18acb2be0a467790f3112a3f310'
@@ -165,13 +169,63 @@ TASK_INDEX_CI_SUPPORT = (
     'tools/check_task_tree_closed_capability_markers.py',
     'tools/historical_objective_images.py',
 )
+DART_CI_SOURCES = (
+    'doctrine/project_data_storage/python_temporary_owners.json', 'tools/run_ci_local.sh',
+)
+DART_CI_SUPPORT = ('tools/run_dart_local.sh', 'tools/test_dart_format_verification.py')
+DART_CI_ADMISSION = dict(version=1, owner='DART-STARTUP-READING.2.24.2',
+    activation_commit='e00770976328a86ec59590bdacd3c1a7aae80c5f',
+    sources=[
+        dict(path=DART_CI_SOURCES[0],
+             before_sha256='6c4d077d6e0d9dc500a6ee42e431d512a3ca06252f416c0ff47dc13e23a5149d',
+             current_sha256='79cfe56d61921900bdb3fd2f9b241d3aa075652a0446afcf001ac1c674e3a215'),
+        dict(path=DART_CI_SOURCES[1],
+             before_sha256='df4c425710586cdafaa561301adf19992f14880722b79990841f4f2598399c10',
+             current_sha256='3808b22529d3179c7432add2565e7daf4231a5df48d8ef80dd1da09f6aae42f5'),
+    ], support=[
+        dict(path=DART_CI_SUPPORT[0], sha256='0ecc3a8db253e94d684bad50fa66654b8d73a969e81bba0dc5c37d376599b4bf'),
+        dict(path=DART_CI_SUPPORT[1], sha256='13c7c7176c615312ee1f4c49566890d1d2914cc409fe75782849c2ee61de4511'),
+    ])
+PROGRESSIVE_SOURCE_IMAGES = (
+    ('capability_conformance/progressive_span_dispatch_contract.json',
+     '3bc07c7968f8667d330c2c8b2f47d1f574750ab0699106385fdf8c3a852b5913',
+     '2b1f177cb1b6e57ce5972f67ef4ba476716db5665a676b6979f5a3e3357e9f44'),
+    ('dart/test/progressive_span_dispatch_contract_test.dart',
+     '3014fb4ae570c7393f2de6863585fb99ffeb438e165fcee8aaf1bf5a7e222b8c',
+     '7aeed11eecb8567ef0833e9bb8913d9dce67087d85606cf813f15b36d8544cc2'),
+    ('julia/test/progressive_span_dispatch_contract_test.jl',
+     '62deb068c34a67e71ef26b693c9097a11c2b54ef844f3988c19d4f3dbe1760e1',
+     '43f94dede55ffb950fb5f3dccc954dafde89ebd756ab8f446ac98bce465248f3'),
+    ('lua/test/progressive_span_dispatch_contract_test.lua',
+     '10ad5e29d40a8a2d486c8842850cf1528aba9797bd4f16d3652cd5db9eef926b',
+     '8d456ffcf39aa2838c865a115e6bfdb3701f92d1b469e9fa583a973709bf28dd'),
+    ('rust/linkedspec-runtime/tests/progressive_span_dispatch_contract.rs',
+     'd42ccfbe4c8a6307b568db3637cea1cc83868aeac8b6ec17b5ee06958db6e9b9',
+     '9359b82f5a7782f6fcd0ba3971fcc59206fd339fb7a3b0c73ee03bd217ab3496'),
+    ('t/progressive_span_dispatch_perl_contract.t',
+     '9180f6ac7b5e64d2adc8db8dac11637f8054e0c02eb9cd3e05cfcb5e8ccd3ded',
+     'c404ebf3031e3ebc6c98a482d5b0902e51762779dcbc50e065e1ecf4ca71d372'),
+    ('tools/check_progressive_span_dispatch_contract.py',
+     '329d04e3f153f54d78180ce9b8256135f95bb06dee2c742880958af26b019990',
+     '5e6bb427f1bffe8a870123999d80b29d0f4583160030f2b0f7a2ecfda01c6d49'),
+)
+PROGRESSIVE_SOURCE_SUPPORT = ('tools/test_dart_progressive_carrier_owners.py',)
+PROGRESSIVE_SUPPORT_SHA256 = '32e20de1c3d75b2c726f796eafa51a31380086b7651a1ba0a337b2fce2999242'
 IMAGE_EVOLUTION_INPUTS = (CURRENT_IMAGE_TABLE, CURRENT_IMAGE_HELPER, CURRENT_SUCCESSOR_TABLE,
                           ADDITIONAL_IMAGE_TABLE, LATER_IMAGE_TABLE, RAM_CI_TABLE,
                           ARTIFACT_CI_TABLE, MONITOR_CI_TABLE,
-                          DECLARATION_CI_TABLE, TASK_INDEX_CI_TABLE) + RAM_CI_SUPPORT + ARTIFACT_CI_SUPPORT + TASK_INDEX_CI_SUPPORT
+                          DECLARATION_CI_TABLE, TASK_INDEX_CI_TABLE) + RAM_CI_SUPPORT + ARTIFACT_CI_SUPPORT + TASK_INDEX_CI_SUPPORT + DART_CI_SUPPORT + PROGRESSIVE_SOURCE_SUPPORT
 STORAGE_INVENTORY_OWNER = 'TYPE-REFERENCE-BOOK.1.2.20.1.19'
 STORAGE_INVENTORY_TABLE = 'tests/language-readiness/perl-storage-inventory-evolution.json.gz'
 STORAGE_INVENTORY_TABLE_SHA256 = '99e0726f0a51a06d4e2d86e030ee9385ba83bac85f03c0656396f266f4dbe164'
+PERL_STORAGE_MANIFEST = 'doctrine/project_data_storage/perl_temporary_owners.json'
+PERL_STORAGE_MANIFEST_BEFORE = 'bbe2494492873f88b8542b0c965aee5fae1f781dc1151c90b8bcc181fb97d7e7'
+PERL_STORAGE_MANIFEST_AFTER = '9cc740193fc24cb63f67c1e0661a67c5d349ed958a0f30cd5c5d3f9c264d4e9e'
+PERL_STORAGE_ADDITIONS = (
+    't/and_per_regex_lifecycle.t', 't/attached_switch_validation.t',
+    't/conditional_recognition_attempt.t', 't/literal_predicate_admission.t',
+    't/recognition_effect_carriers.t',
+)
 PHASE0_FIXTURE_OWNER = 'TYPE-REFERENCE-BOOK.1.2.20.1.21'
 PHASE0_FIXTURE = 't/phase0_regression.t'
 PHASE0_FIXTURE_TABLE = 'tests/language-readiness/phase0-fixture-calibration.json.gz'
@@ -181,7 +235,191 @@ PHASE0_VALUE_TABLE = 'tests/language-readiness/phase0-value-calibration.json.gz'
 PHASE0_VALUE_SHA256 = '83a26ab17b802e800a44650b59e07d794a804bdf3d752936870c15f8e00b199c'
 PHASE0_VALUE_ACTIVATION = '7289836f28e4873463ad1c50d354d8e66c77af8d'
 PHASE0_VALUE_BEFORE = 'c2d8dca7786c285e99b81802755aeb9d4563b0e62a55e0801e203d1e637d1d80'
+PHASE0_HANDLER_OWNER = 'DART-STARTUP-READING.2.4.4.4'
+PHASE0_HANDLER_COMMIT = '49ae6e904610d763b595af4b5f59b92813a10c6d'
+PHASE0_HANDLER_PARENT = '21fde423240e12d1bae1abdea7eb1dbf45c8cb0f'
+PHASE0_HANDLER_BEFORE = '4e08e2902f0f1be108b2a120fb04b44247733e7261593a6e4d46838f46f56a2d'
+PHASE0_HANDLER_AFTER = '057c73826e000e5cef7dd78fd716c195b6251c6444e1242b14851641adec9ef8'
+PHASE0_HANDLER_SUBTESTS = (
+    'spec_entry_runtime_handler_records_compile_failure_context',
+    'compiler_pipeline_records_structured_runtime_parser_failure_for_outer_die',
+)
+PHASE0_RUNTIME_AFTER = 'd387b3bb677bacfd36115ec59712653475860ec0c0ab830c67148b1aa7fb0c2e'
+PHASE0_RUNTIME_SUBTESTS = (
+    'get_parser_malformed_handler_runtime_error',
+    'get_parser_runtime_ctx_ref_records_runtime_parser_failure_with_spec_identity',
+    'get_parser_runtime_ctx_ref_records_invalid_input_ref_with_spec_identity',
+    'compiler_pipeline_records_structured_runtime_parser_failure_for_invalid_input_ref',
+    'compiler_pipeline_clears_stale_runtime_handler_error_after_successful_parse',
+    'compiler_pipeline_records_structured_runtime_parser_failure_for_missing_top_rule_label',
+    'compiler_pipeline_records_structured_runtime_parser_failure_for_missing_top_rule_handler',
+    'compiler_pipeline_records_structured_runtime_parser_failure_for_missing_top_rule_descriptor_entry',
+    'emit_context_canonical_action_ir_ignores_line_comment_semicolon_fragmentation',
+)
+# Authored source-identity declarations for already committed product work.
+# These do not replace any historical execution or claim current runtime parity.
+PRODUCT_IMAGE_COMMIT = 'e00770976328a86ec59590bdacd3c1a7aae80c5f'
+PRODUCT_IMAGE_TRANSITIONS = (
+    ('dart/lib/src/action/action_parser.dart', '0db5e9e87b7c1cfaf09936b9629974787038f5e3',
+     '86df15f3408ef87c0a41924274ec1b7ba9aac1a585185eca9aab047f37c37b5c',
+     '3814b6e2e50ab4ee9bd05f7c090417bc3c8cab18a908eae4e47beb9ffb8aa287'),
+    ('dart/lib/src/compiler/compiled_spec.dart', '0db5e9e87b7c1cfaf09936b9629974787038f5e3',
+     '03a3f07cd7738db70de9f4cb660d33f5b9f04bdcb924f5860b90ce01718cb914',
+     'e6167039a737f8fbb1b7c5cd7b5815f293247338d6888c9cc96011f46041a5bb'),
+    ('dart/lib/src/runtime/interpreter.dart', 'b370de8d31e3f38da6abf8ed4702a523aa3d6d97',
+     'e24574b96cb7d9c823ffa1951a5cd7db8e326ebcdeb610638a686de0e5881e4f',
+     '0d06125ec496aede358d23806ac32c0598bb2c00a86ac7386b0bee73d64d1f0b'),
+    ('dart/test/source_emitter_test.dart', '7289836f28e4873463ad1c50d354d8e66c77af8d',
+     '719e73c20242486c0b5b949d2fc702b5596bcd80d4f6c868b39318ff346f60bb',
+     'c09a020b9e86ebd2cdac116d32504d41143d7aa0bbb8bc48619db883bb5b1aeb'),
+    ('perl/LinkedSpec/ActionIR/Contracts.pm', '0db5e9e87b7c1cfaf09936b9629974787038f5e3',
+     '1cf6d6f5606a1199234f9587650763a60088e25d1bd35cc0c2046e295b801f96',
+     '1693fb15c71af21bf6e0d9f31ab1e9f054adb66375d5bc925b6c65dc2aa1e4c6'),
+    ('perl/LinkedSpec/Compiler.pm', '0db5e9e87b7c1cfaf09936b9629974787038f5e3',
+     '6dfcf226b62c1707e7a1aa4248db7b43328125ccaa56f67ad9ec1051657c2732',
+     '465711aa108aba5be83f5d83571e5d5ed7c1d7ce5186a769865a45b18f6715b3'),
+    ('rust/linkedspec-core/src/expr.rs', '0db5e9e87b7c1cfaf09936b9629974787038f5e3',
+     '81e72383a971ce6c8c306a8d6a7550ac1304b7cd5be31781daa72506ce8127bf',
+     'b759ce79cf00ece49e244dd3d04b62d9bc341f62f901b9e06e5e0c1c6c076a2e'),
+    ('rust/linkedspec-runtime/src/engine.rs', 'b370de8d31e3f38da6abf8ed4702a523aa3d6d97',
+     '7b4a57ff08dc97b80975d6e26c838d8c70766d54f3bd0d25d672fe11d008ebbb',
+     '0fcb7f50cb5a3b97264a311f4ce37953e6ffc20f6d8127bf9a828c359f1d36e5'),
+)
+# First admissions use each original milestone's exact committed source image.
+PRODUCT_FIRST_IMAGES = (
+    ('dart/lib/linkedspec_dart.dart', '2aeed31ff571025cff1040593015683400caa7c0',
+     'ed9cb30217d06fab11232ae0f47a208fd29266b2f273adf3e5a7f9f82f61a07c',
+     '978a2329360cad42295ceb7788c2f40ce48a45745e46d4ec330153157bb6edb6'),
+    ('dart/lib/src/action/action_contracts.dart', '2aeed31ff571025cff1040593015683400caa7c0',
+     '2dca43dae8e53cdfe6d5253e134e8fe05e8119decfa0a0496faaef45d231cc6f',
+     '9815319430039086134128ff3f2c7ef3918a9b5356002850f02629b81502d4b3'),
+    ('dart/lib/src/runtime/matching.dart', '8ea0c1107889b02e68eeb874970ecdbb4bb41ab2',
+     '4a8ae6e9367ab29817e18feb9df25e92a15171fa2456d4a7e18bacd455d12c57',
+     '9bb2dd6d9bb785b9a8a2b21dbe6473cfd222d4941f258be46104f430a071ed8d'),
+    ('dart/test/inter_match_gap_capture_contract_test.dart', '2aeed31ff571025cff1040593015683400caa7c0',
+     'b2b49d1abad130045ec8449bc8cd1c2a8d6012fddc1b7d45c4f29d7757636a94',
+     '6b0254543ed7dbae6583ec961d5cdaee24b2036c9664fa198035f01d50f42d73'),
+    ('dart/test/recursive_observation_contract_test.dart', '2aeed31ff571025cff1040593015683400caa7c0',
+     'cc4cac71e3924e77afd5f4c538a3efefc0323089aad13816dd762e87dca26249',
+     '1248159031e099a742918cb06cff73f7f910195d44488fc8fc814c475824da06'),
+    ('t/generated_source_contract.t', '2aeed31ff571025cff1040593015683400caa7c0',
+     '4f4620c2d605d62ff3f6afd65930452a0e6fb74dc5f7e634d2aaa6da2ef6168a',
+     '9c16c786c37ea96cb74f82c6e6b95d05fb083f04990c1139732f9082866c545e'),
+    ('t/recursive_observation_perl_contract.t', '2aeed31ff571025cff1040593015683400caa7c0',
+     'e2a343f059c2837dba157605e2e74d6b2c2ae2fb91aeb8bc27814ea704a7589b',
+     'cbc7cf2aeed28ddcdfd62636a9814ae3c31e1b7c8e3c9b5181a2f2cffb3d1cf0'),
+)
 _IMAGE_MODULE = None
+
+
+def product_first_image_admissions(records=PRODUCT_FIRST_IMAGES):
+    # Feed authored declarations to the existing validated data interface.
+    # Serialization stays in memory; no generated table or snapshot is retained.
+    protected = set(RUST_NUMERIC_IMAGES) | {
+        DART_SIGNED_SOURCE, PHASE0_FIXTURE, 'tools/run_ci_local.sh',
+        'tools/test_perl_project_data_storage.sh', 'tools/check_public_aggregate_selector_surface.py',
+    }
+    require(not {row[0] for row in records} & protected,
+            'product first image crosses existing evolution')
+    data = dict(schema_version=1, owner='DART-STARTUP-READING.2.24.2',
+        activation_commit=PRODUCT_IMAGE_COMMIT,
+        images=[dict(path=name, historical_sha256=before, prior_revision=prior,
+                     prior_sha256=before, current_sha256=after)
+                for name, prior, before, after in records])
+    raw = gzip.compress(json.dumps(data, sort_keys=True).encode(), mtime=0)
+    return _IMAGE_MODULE.ImageAdmissions(raw, digest(raw), git)
+
+
+class CurrentProductImageAdmissions:
+    """Validate current committed bytes before the unchanged historical views."""
+
+    def __init__(self, baseline, transitions=PRODUCT_IMAGE_TRANSITIONS,
+                 revision=PRODUCT_IMAGE_COMMIT):
+        self.baseline = baseline
+        self.data, self.rows = baseline.data, baseline.rows
+        previous = {row['path']: row for row in baseline.report()}
+        require(bool(transitions) and all(len(row) == 4 for row in transitions),
+                'product image declarations')
+        names = [row[0] for row in transitions]
+        require(set(names) <= set(previous) and PHASE0_FIXTURE not in names,
+                'product image scope')
+        require(names == sorted(set(names)), 'product image declarations order')
+        self.declarations = tuple(tuple(row) for row in transitions)
+        self.revision = revision
+        self.before, self.current, self.after_hashes = {}, {}, {}
+        for name, prior, before_hash, after_hash in self.declarations:
+            row = previous[name]
+            require(row['activation_commit'] == prior and row['current_sha256'] == before_hash
+                    and before_hash != after_hash, 'product image predecessor mismatch: ' + name)
+            self.before[name] = baseline.image(prior, name, before_hash)
+            self.current[name] = baseline.image(revision, name, after_hash)
+            self.after_hashes[name] = after_hash
+        for prior in {row[1] for row in self.declarations}:
+            require(git('merge-base', prior, revision).strip() == prior.encode(),
+                    'product image ancestry mismatch')
+
+    def image(self, *args):
+        return self.baseline.image(*args)
+
+    def predecessor(self, name, current):
+        return self.baseline.predecessor(name, current)
+
+    def read_predecessor(self, name, read):
+        return self.baseline.read_predecessor(name, read)
+
+    def verify(self, sources, read):
+        for name, expected in self.current.items():
+            require(read(name) == expected, 'unreviewed current source image: ' + name)
+        def preceding(name):
+            return self.before[name] if name in self.before else read(name)
+        self.baseline.verify(sources, preceding)
+        return self.report()
+
+    def report(self):
+        rows = []
+        for old in self.baseline.report():
+            name = old['path']
+            if name in self.current:
+                rows.append(dict(old, owner='DART-STARTUP-READING.2.24.2',
+                    activation_commit=self.revision, current_sha256=self.after_hashes[name],
+                    previous_current_admission=old,
+                    source_stage='exact committed product image; every prior image admission retained',
+                    scope='Source identity only; historical executions/results unchanged; current runtime admission separately required'))
+            else:
+                rows.append(old)
+        return rows
+
+    def falsify(self, sources, read):
+        return _IMAGE_MODULE.ImageAdmissions.falsify(self, sources, read)
+
+    def falsify_declarations(self, sources, read):
+        declarations = list(self.declarations)
+        first = declarations[0]
+        def changed(index, value):
+            row = tuple(value if i == index else item for i, item in enumerate(first))
+            return [row, *declarations[1:]]
+        blob = git('rev-parse', f'{self.revision}:{first[0]}').decode().strip()
+        cases = (
+            ('duplicate', declarations + declarations[:1], self.revision, 'product image declarations'),
+            ('reordered', declarations[::-1], self.revision, 'product image declarations'),
+            ('unexpected-path', changed(0, 'tools/unreviewed-source.py'), self.revision, 'product image scope'),
+            ('prior-revision', changed(1, self.revision), self.revision, 'product image predecessor mismatch'),
+            ('prior-hash', changed(2, '0' * 64), self.revision, 'product image predecessor mismatch'),
+            ('current-hash', changed(3, '0' * 64), self.revision, 'committed source image mismatch:'),
+            ('omitted', declarations[1:], self.revision, 'unreviewed current source image:'),
+            ('old-current-revision', declarations, first[1], 'committed source image mismatch:'),
+            ('blob-revision', declarations, blob, 'image revision is not a commit'),
+        )
+        rejected = []
+        for label, candidate, revision, expected in cases:
+            try:
+                CurrentProductImageAdmissions(self.baseline, candidate, revision).verify(sources, read)
+            except ValueError as error:
+                require(str(error).startswith(expected), 'unrelated product image rejection: ' + label)
+                rejected.append(label)
+            else:
+                raise ValueError('product image declaration admitted: ' + label)
+        return rejected
 
 
 def current_image_admissions(read):
@@ -200,7 +438,9 @@ def current_image_admissions(read):
     layered = _IMAGE_MODULE.SuccessorImageAdmissions(images, successors, protected=(PHASE0_FIXTURE,))
     additional = _IMAGE_MODULE.ImageAdmissions(read(ADDITIONAL_IMAGE_TABLE), ADDITIONAL_IMAGE_SHA256, git)
     require(additional.data['owner'] == CURRENT_SUCCESSOR_OWNER, 'additional image admission owner mismatch')
-    return _IMAGE_MODULE.AdditionalImageAdmissions(layered, additional)
+    baseline = _IMAGE_MODULE.AdditionalImageAdmissions(layered, additional)
+    baseline = _IMAGE_MODULE.AdditionalImageAdmissions(baseline, product_first_image_admissions())
+    return CurrentProductImageAdmissions(baseline)
 
 
 COMPILER_SCAN_BEFORE = b"    local *LinkedSpec::ActionIR::Scanner::scan_contract_ir_events = sub {\n"
@@ -765,13 +1005,388 @@ def task_index_ci_stage(read=None):
                           TASK_INDEX_CI_ACTIVATION, git, read)
 
 
+def owned_dart_ci_stage(read=None):
+    read = read_relative if read is None else read
+    current_image_admissions(read)
+    class DartCIStage(_IMAGE_MODULE.SourceBackedCIStage):
+        SOURCES, SUPPORT = DART_CI_SOURCES, DART_CI_SUPPORT
+
+        def report(self):
+            return dict(super().report(),
+                source_stage='owned current CI bytes; activation identifies committed predecessor only')
+
+    raw = json.dumps(DART_CI_ADMISSION, sort_keys=True).encode()
+    stage = DartCIStage(raw, digest(raw), 'DART-STARTUP-READING.2.24.2',
+                        PRODUCT_IMAGE_COMMIT, git, read)
+    before = stage.before['tools/run_ci_local.sh']
+    old = b' require_tracked_file tools/run_dart_local.sh\n bash "$REPO_ROOT/tools/run_dart_local.sh"\n'
+    new = (b' require_tracked_file tools/run_dart_local.sh\n'
+           b' require_tracked_file tools/test_dart_format_verification.py\n'
+           b' bash "$REPO_ROOT/tools/run_python_project_data.sh" tools/test_dart_format_verification.py --complete\n')
+    require(before.count(old) == 1, 'owned Dart CI entrypoint anchor')
+    expected = before.replace(old, new, 1)
+    for anchor, addition in (
+            (b'perl -c -Iperl t/actionir_ast_parser.t\n',
+             b'perl -c -Iperl t/primary_rewrite_source_locations.t\n'),
+            (b'prove -Iperl t/actionir_ast_parser.t\n\n',
+             b'log "running primary source occurrence regression suite"\n'
+             b'require_tracked_file t/primary_rewrite_source_locations.t\n'
+             b'prove -Iperl t/primary_rewrite_source_locations.t\n\n')):
+        require(expected.count(anchor) == 1, 'owned primary CI source anchor')
+        expected = expected.replace(anchor, anchor + addition, 1)
+    require(expected == read('tools/run_ci_local.sh'), 'owned Dart CI entrypoint inverse mismatch')
+    manifest = DART_CI_SOURCES[0]
+    _storage_manifest_inverse(read(manifest), stage.before[manifest],
+                              ('tools/factory_history.py', 'tools/test_dart_format_verification.py'),
+                              'owned Dart CI manifest additions')
+    return stage
+
+
+def falsify_owned_dart_ci():
+    stage = owned_dart_ci_stage()
+    rejected = []
+    for name in stage.SOURCES:
+        actual = read_relative(name)
+        require(actual != stage.before[name], 'ineffective owned CI source transition')
+        for label, candidate in (('appended', actual + b' '), ('missing', b''),
+                                 ('prior', stage.before[name])):
+            try:
+                stage.restore(name, candidate)
+            except ValueError as error:
+                require(str(error) == 'unreviewed artifact CI source: ' + name,
+                        'unrelated owned CI source rejection')
+                rejected.append(name + ':' + label)
+            else:
+                raise ValueError('owned CI source corruption admitted')
+    for name in stage.SOURCES + stage.SUPPORT:
+        def corrupt(path):
+            actual = read_relative(path)
+            return actual + b' ' if path == name else actual
+        try:
+            owned_dart_ci_stage(corrupt)
+        except ValueError as error:
+            kind = 'source' if name in stage.SOURCES else 'support'
+            require(str(error) == f'unreviewed artifact CI {kind}: {name}',
+                    'unrelated owned CI input rejection')
+            rejected.append(name + ':input')
+        else:
+            raise ValueError('owned CI input corruption admitted')
+    return rejected
+
+
+FACTORY_SOURCE_IMAGES = (
+    ('tools/test_generated_artifacts.py',
+     '8efb83862f525a475db067e710c1ecf99c4f1c83a01df84a0448df3f77b229cc',
+     'b29389a0d9523b88cb749668e56986e7a37a2d8e386a36eb8d67f87a4e9ff976'),
+)
+FACTORY_SOURCE_SUPPORT = (
+    ('doctrine/generated_artifacts/private_factory_observations.json',
+     '4541f222d753bd3975d4f4768f1db9fa461ccc77140b1f5d5cea9d5f57327986'),
+    ('.gitignore', '771c854482c60b4674e95fefcf09900672d8064d62bc9fbfbe59be527396ed67'),
+)
+
+
+def owned_factory_source_stage(read=None):
+    """Retain the artifact guard source required by earlier CI support checks."""
+    read = read_relative if read is None else read
+    current_image_admissions(read)
+
+    class FactoryStage(_IMAGE_MODULE.SourceBackedCIStage):
+        SOURCES = tuple(row[0] for row in FACTORY_SOURCE_IMAGES)
+        SUPPORT = tuple(row[0] for row in FACTORY_SOURCE_SUPPORT)
+
+        def report(self):
+            return dict(super().report(),
+                source_stage='owned factory destination guard; activation identifies committed predecessor only',
+                scope='Exact prior guard source retained; seven fixtures are outside old milestone inputs; live tests separate')
+
+    data = dict(version=1, owner='DART-STARTUP-READING.2.24.2',
+        activation_commit=PRODUCT_IMAGE_COMMIT,
+        sources=[dict(path=name, before_sha256=before, current_sha256=current)
+                 for name, before, current in FACTORY_SOURCE_IMAGES],
+        support=[dict(path=name, sha256=identity) for name, identity in FACTORY_SOURCE_SUPPORT])
+    raw = json.dumps(data, sort_keys=True).encode()
+    return FactoryStage(raw, digest(raw), data['owner'], PRODUCT_IMAGE_COMMIT, git, read)
+
+
+def falsify_owned_factory_source():
+    stage = owned_factory_source_stage()
+    rejected = []
+    for name in stage.SOURCES:
+        actual = read_relative(name)
+        for label, candidate in (('appended', actual + b' '), ('missing', b''),
+                                 ('prior', stage.before[name])):
+            try:
+                stage.restore(name, candidate)
+            except ValueError as error:
+                require(str(error) == 'unreviewed artifact CI source: ' + name,
+                        'unrelated factory source rejection')
+                rejected.append(name + ':' + label)
+            else:
+                raise ValueError('factory source corruption admitted')
+    for name in stage.SOURCES + stage.SUPPORT:
+        def corrupt(path):
+            raw = read_relative(path)
+            return raw + b' ' if path == name else raw
+        try:
+            owned_factory_source_stage(corrupt)
+        except ValueError as error:
+            kind = 'source' if name in stage.SOURCES else 'support'
+            require(str(error) == f'unreviewed artifact CI {kind}: {name}',
+                    'unrelated factory input rejection')
+            rejected.append(name + ':input')
+        else:
+            raise ValueError('factory input corruption admitted')
+    return rejected
+
+
+def owned_dart_action_source_stage(read=None, images=None):
+    """Keep the alias repair separate from all committed image admissions."""
+    read = read_relative if read is None else read
+    images = current_image_admissions(read) if images is None else images
+    name = 'dart/lib/src/action/action_parser.dart'
+    before_hash = '3814b6e2e50ab4ee9bd05f7c090417bc3c8cab18a908eae4e47beb9ffb8aa287'
+    after_hash = 'bc9a4eef55b2a71ccb350cc1a47b8c12cbe5fcfe123033b76de12fd3d85c8e29'
+    previous = next(row for row in images.report() if row['path'] == name)
+    require(previous['activation_commit'] == PRODUCT_IMAGE_COMMIT
+            and previous['current_sha256'] == before_hash,
+            'Dart action source predecessor mismatch')
+
+    class ActionStage(_IMAGE_MODULE.SourceBackedCIStage):
+        SOURCES, SUPPORT = (name,), ()
+
+        def report(self):
+            return dict(super().report(),
+                source_stage='owned current alias repair; activation identifies committed predecessor only',
+                scope='Source identity only; all committed images and historical results retained; live runtime proof separate')
+
+    data = dict(version=1, owner='DART-STARTUP-READING.2.24.2',
+        activation_commit=PRODUCT_IMAGE_COMMIT,
+        sources=[dict(path=name, before_sha256=before_hash, current_sha256=after_hash)],
+        support=[])
+    raw = json.dumps(data, sort_keys=True).encode()
+    stage = ActionStage(raw, digest(raw), data['owner'], PRODUCT_IMAGE_COMMIT, git, read)
+    old = b'      if (call == null) {\n        receiverEnd = segment.end;\n'
+    new = b'''      if (call == null) {
+        // A bare intermediate method must not become a final alias when its
+        // prefix is reparsed. Only indexed values need this receiver fallback.
+        if (!segment.text.endsWith(']')) {
+          return ActionRawExpr(
+            source: text,
+            sourceSpan: _span(start, start + text.length),
+            reason: 'invalid_fluent_chain',
+          );
+        }
+        receiverEnd = segment.end;
+'''
+    before = stage.before[name]
+    require(before.count(old) == 1 and before.replace(old, new, 1) == read(name),
+            'Dart action source inverse mismatch')
+    return stage
+
+
+def owned_dart_storage_source_stage(read=None, images=None):
+    read = read_relative if read is None else read
+    images = current_image_admissions(read) if images is None else images
+    name = 'tools/test_dart_project_data_storage.sh'
+    require(name not in images.rows, 'Dart storage source crosses image evolution')
+
+    class StorageStage(_IMAGE_MODULE.SourceBackedCIStage):
+        SOURCES, SUPPORT = (name,), ()
+
+        def report(self):
+            return dict(super().report(),
+                source_stage='owned current Dart storage census; activation identifies committed predecessor only',
+                scope='Source identity only; original historical input retained; live containment proof separate')
+
+    data = dict(version=1, owner='DART-STARTUP-READING.2.24.2',
+        activation_commit=PRODUCT_IMAGE_COMMIT,
+        sources=[dict(path=name,
+            before_sha256='a0366a7749aae0ca0154e39c3c8f1108053c1bd3a1ebc8a7f986bbbc2058ceff',
+            current_sha256='c334095df4597746b88ba1e09efd00c82c479c1c811dd214dcb31b6c6a5942be')],
+        support=[])
+    raw = json.dumps(data, sort_keys=True).encode()
+    stage = StorageStage(raw, digest(raw), data['owner'], PRODUCT_IMAGE_COMMIT, git, read)
+    expected = stage.before[name]
+    for anchor, addition in (
+            (b' dart/test/primary_cli_test.dart\n', b' dart/test/primary_cli_trace_levels_test.dart\n'),
+            (b' dart/test/recursive_observation_contract_test.dart\n', b' dart/test/regex_brace_blocks_test.dart\n')):
+        require(expected.count(anchor) == 1, 'Dart storage source anchor mismatch')
+        expected = expected.replace(anchor, anchor + addition, 1)
+    require(expected == read(name), 'Dart storage source inverse mismatch')
+    return stage
+
+
+def owned_rust_observation_source_stage(read=None, images=None):
+    """Preserve the committed observation fixture without changing old results."""
+    read = read_relative if read is None else read
+    images = current_image_admissions(read) if images is None else images
+    name = 'rust/linkedspec-runtime/tests/recursive_observation_contract.rs'
+    require(name not in images.rows, 'Rust observation source crosses image evolution')
+
+    class ObservationStage(_IMAGE_MODULE.SourceBackedCIStage):
+        SOURCES, SUPPORT = (name,), ()
+
+        def report(self):
+            return dict(super().report(),
+                source_stage='owned current observation fixture repair; activation identifies committed predecessor only',
+                scope='Source identity only; original diagnostic fixtures/results retained; current runtime proof separate')
+
+    data = dict(version=1, owner='DART-STARTUP-READING.2.24.2',
+        activation_commit=PRODUCT_IMAGE_COMMIT,
+        sources=[dict(path=name,
+            before_sha256='57caf58049aca5008ad8d03676b101c6a4704b4abe8eadeb24a976869d529b71',
+            current_sha256='8783f38bf1943fe8e24681299c6ac94a3a586ab6cff7f880a4fac84c6a1a4b7d')],
+        support=[])
+    raw = json.dumps(data, sort_keys=True).encode()
+    stage = ObservationStage(raw, digest(raw), data['owner'], PRODUCT_IMAGE_COMMIT, git, read)
+    expected = stage.before[name]
+    for source in (
+            b'r#"Top:: I { value = observe_recognition(observation["nested"], call(Child)) } Child::AND /x/"#',
+            b'r#"Top:: I { value = observe_recognition(observation, dynamic_child) } Child::AND /x/"#'):
+        require(expected.count(source) == 1, 'Rust observation fixture predecessor mismatch')
+        expected = expected.replace(source, source.replace(b' } Child::AND', b' }\nChild::AND'), 1)
+    anchor = b'    for (source, code) in [\n'
+    controls = b'''    // A second rule header must start a physical line. Retain the compact
+    // sources as grammar controls, separate from observation diagnostics.
+    for source in [
+        r#"Top:: I { value = observe_recognition(observation["nested"], call(Child)) } Child::AND /x/"#,
+        r#"Top:: I { value = observe_recognition(observation, dynamic_child) } Child::AND /x/"#,
+    ] {
+        let parsed = parse_spec_with_user_functions(source).expect("parse compact header control");
+        assert_eq!(
+            parsed
+                .rules
+                .iter()
+                .map(|rule| rule.header.label.as_str())
+                .collect::<Vec<_>>(),
+            ["Top"],
+            "a mid-line Child token must not declare another rule",
+        );
+        let error = compile_source(source).expect_err("compact child header must reject");
+        assert!(
+            error.contains("unsupported body content") && error.contains("Child::AND /x/"),
+            "expected the paragraph grammar rejection, got {error}",
+        );
+    }
+    eprintln!("compact-header controls: only Top declared; unconsumed Child text rejected");
+
+'''
+    require(expected.count(anchor) == 1
+            and expected.replace(anchor, controls + anchor, 1) == read(name),
+            'Rust observation fixture inverse mismatch')
+    return stage
+
+
+def falsify_owned_source(stage_factory):
+    stage = stage_factory()
+    name = stage.SOURCES[0]
+    actual = read_relative(name)
+    rejected = []
+    for label, candidate in (('appended', actual + b' '), ('missing', b''),
+                             ('prior', stage.before[name])):
+        try:
+            stage.restore(name, candidate)
+        except ValueError as error:
+            require(str(error) == 'unreviewed artifact CI source: ' + name,
+                    'unrelated owned source rejection')
+            rejected.append(label)
+        else:
+            raise ValueError('owned source corruption admitted')
+    def corrupt(path):
+        return actual + b' ' if path == name else read_relative(path)
+    try:
+        stage_factory(corrupt)
+    except ValueError as error:
+        require(str(error) == 'unreviewed artifact CI source: ' + name,
+                'unrelated owned input rejection')
+        rejected.append('input')
+    else:
+        raise ValueError('owned input corruption admitted')
+    return rejected
+
+
+def falsify_owned_dart_action_source():
+    return falsify_owned_source(owned_dart_action_source_stage)
+
+
+def falsify_owned_dart_storage_source():
+    return falsify_owned_source(owned_dart_storage_source_stage)
+
+
+def falsify_owned_rust_observation_source():
+    return falsify_owned_source(owned_rust_observation_source_stage)
+
+
+def owned_progressive_source_stage(read=None, images=None):
+    read = read_relative if read is None else read
+    images = current_image_admissions(read) if images is None else images
+    names = tuple(row[0] for row in PROGRESSIVE_SOURCE_IMAGES)
+    protected = set(images.rows) | set(RUST_NUMERIC_IMAGES) | {
+        DART_SIGNED_SOURCE, PHASE0_FIXTURE, 'tools/run_ci_local.sh',
+        'tools/test_perl_project_data_storage.sh',
+        'tools/check_public_aggregate_selector_surface.py',
+    }
+    require(not set(names) & protected, 'progressive source view crosses existing evolution')
+
+    class ProgressiveStage(_IMAGE_MODULE.SourceBackedCIStage):
+        SOURCES, SUPPORT = names, PROGRESSIVE_SOURCE_SUPPORT
+
+        def report(self):
+            return dict(super().report(),
+                source_stage='owned current progressive inputs; activation identifies committed predecessors only',
+                scope='Historical source integrity only; prior executions/results unchanged; current runtime admission separate')
+
+    data = dict(version=1, owner='DART-STARTUP-READING.2.24.2',
+        activation_commit=PRODUCT_IMAGE_COMMIT,
+        sources=[dict(path=name, before_sha256=before, current_sha256=after)
+                 for name, before, after in PROGRESSIVE_SOURCE_IMAGES],
+        support=[dict(path=PROGRESSIVE_SOURCE_SUPPORT[0], sha256=PROGRESSIVE_SUPPORT_SHA256)])
+    raw = json.dumps(data, sort_keys=True).encode()
+    return ProgressiveStage(raw, digest(raw), data['owner'], PRODUCT_IMAGE_COMMIT, git, read)
+
+
+def falsify_owned_progressive_sources():
+    stage = owned_progressive_source_stage()
+    rejected = []
+    for name in stage.SOURCES:
+        actual = read_relative(name)
+        require(actual != stage.before[name], 'ineffective progressive source transition')
+        for label, candidate in (('appended', actual + b' '), ('missing', b''),
+                                 ('prior', stage.before[name])):
+            try:
+                stage.restore(name, candidate)
+            except ValueError as error:
+                require(str(error) == 'unreviewed artifact CI source: ' + name,
+                        'unrelated progressive source rejection')
+                rejected.append(name + ':' + label)
+            else:
+                raise ValueError('progressive source corruption admitted')
+    for name in stage.SOURCES + stage.SUPPORT:
+        def corrupt(path):
+            actual = read_relative(path)
+            return actual + b' ' if path == name else actual
+        try:
+            owned_progressive_source_stage(corrupt)
+        except ValueError as error:
+            kind = 'source' if name in stage.SOURCES else 'support'
+            require(str(error) == f'unreviewed artifact CI {kind}: {name}',
+                    'unrelated progressive input rejection')
+            rejected.append(name + ':input')
+        else:
+            raise ValueError('progressive input corruption admitted')
+    return rejected
+
+
 def ram_ci_inverse(read=None, *, legacy=False):
     read = read_relative if read is None else read
     current_image_admissions(read)
     if legacy:
         return _IMAGE_MODULE.RamCIInverse(read(RAM_CI_TABLE), RAM_CI_TABLE_SHA256,
                                         RAM_CI_OWNER, RAM_CI_ACTIVATION, git, read)
-    task_indexes = task_index_ci_stage(read)
+    read = owned_factory_source_stage(read).read_before
+    current = owned_dart_ci_stage(read)
+    task_indexes = task_index_ci_stage(current.read_before)
     declarations = declaration_ci_stage(task_indexes.read_before)
     monitor = monitor_ci_stage(declarations.read_before)
     policy = artifact_ci_stage(monitor.read_before)
@@ -779,19 +1394,22 @@ def ram_ci_inverse(read=None, *, legacy=False):
                                     RAM_CI_OWNER, RAM_CI_ACTIVATION, git, policy.read_before)
     earlier = _IMAGE_MODULE.ComposedCIInverse(monitor, _IMAGE_MODULE.ComposedCIInverse(policy, prior))
     previous = _IMAGE_MODULE.ComposedCIInverse(declarations, earlier)
-    return _IMAGE_MODULE.ComposedCIInverse(task_indexes, previous)
+    historical = _IMAGE_MODULE.ComposedCIInverse(task_indexes, previous)
+    return _IMAGE_MODULE.ComposedCIInverse(current, historical)
 
 
 def verify_governance_evolution(source, contents, historical_hash):
     require(source == "tools/run_ci_local.sh", f"unapproved governance source: {source}")
     inverse = ram_ci_inverse()
+    historical = inverse.prior
     result = verify_governance_precursor(source, inverse.restore(contents), historical_hash)
     result.update(current=digest(contents), ram_preflight_owner=RAM_CI_OWNER,
                   ram_preflight_evolution=inverse.report(),
-                  generated_artifact_policy_evolution=inverse.prior.prior.prior.policy.report(),
-                  monitor_retention_ci_evolution=inverse.prior.prior.policy.report(),
-                  generated_artifact_declaration_evolution=inverse.prior.policy.report(),
-                  task_index_source_evolution=inverse.policy.report())
+                  generated_artifact_policy_evolution=historical.prior.prior.prior.policy.report(),
+                  monitor_retention_ci_evolution=historical.prior.prior.policy.report(),
+                  generated_artifact_declaration_evolution=historical.prior.policy.report(),
+                  task_index_source_evolution=historical.policy.report(),
+                  dart_format_ci_evolution=inverse.policy.report())
     return result
 
 
@@ -1122,6 +1740,124 @@ def verify_signature_regression_evolution(source, contents, historical_hash):
             "scope": "exact count/first guard-golden inverse followed by owner-bound evaluated-value test inverse, committed compiler-scanner mock-entry replacement, nested-boundary insertion, fourteen metadata assertion replacements, occurrence regression insertion and committed signature subtest/plan replacement; original Phase0 bytes recovered"}
 
 
+def numeric_support_reader(read, images):
+    actual = read(NUMERIC_SUPPORT_SOURCE)
+    current = images.image(PRODUCT_IMAGE_COMMIT, NUMERIC_SUPPORT_SOURCE, NUMERIC_SUPPORT_CURRENT)
+    require(actual == current, 'unreviewed current Rust numeric support: ' + NUMERIC_SUPPORT_SOURCE)
+    previous = images.image(NUMERIC_SUPPORT_PRIOR, NUMERIC_SUPPORT_SOURCE,
+                            RUST_NUMERIC_SUPPORT[NUMERIC_SUPPORT_SOURCE])
+    def preceding(name):
+        return previous if name == NUMERIC_SUPPORT_SOURCE else read(name)
+    return preceding, dict(owner='DART-STARTUP-READING.2.24.2', path=NUMERIC_SUPPORT_SOURCE,
+        source_commit=PRODUCT_IMAGE_COMMIT, prior_commit=NUMERIC_SUPPORT_PRIOR,
+        before_sha256=digest(previous), actual_current_sha256=digest(actual),
+        scope='Exact committed numeric-support source transition; original numeric support inputs and denials preserved')
+
+
+def falsify_current_numeric_support(images):
+    current = read_relative(NUMERIC_SUPPORT_SOURCE)
+    previous = images.image(NUMERIC_SUPPORT_PRIOR, NUMERIC_SUPPORT_SOURCE,
+                            RUST_NUMERIC_SUPPORT[NUMERIC_SUPPORT_SOURCE])
+    rejected = []
+    for label, candidate in (('source-appended', current + b'\n// unreviewed\n'),
+                             ('source-missing', b''), ('prior-stage', previous)):
+        try:
+            numeric_support_reader(
+                lambda name: candidate if name == NUMERIC_SUPPORT_SOURCE else read_relative(name), images)
+        except ValueError as error:
+            require(str(error) == 'unreviewed current Rust numeric support: ' + NUMERIC_SUPPORT_SOURCE,
+                    'unrelated numeric support rejection: ' + label)
+            rejected.append(label)
+        else:
+            raise ValueError('numeric support corruption admitted: ' + label)
+    return rejected
+
+
+def falsify_first_image_evolution_overlap():
+    cargo = ('rust/Cargo.toml', '2aeed31ff571025cff1040593015683400caa7c0',
+             RUST_NUMERIC_IMAGES['rust/Cargo.toml'][0], RUST_NUMERIC_IMAGES['rust/Cargo.toml'][2])
+    try:
+        product_first_image_admissions((*PRODUCT_FIRST_IMAGES, cargo))
+    except ValueError as error:
+        require(str(error) == 'product first image crosses existing evolution',
+                'unrelated first-image evolution rejection')
+        return ['existing-numeric-evolution']
+    raise ValueError('first image bypasses an existing evolution verifier')
+
+
+def _storage_manifest_inverse(actual, previous, additions, reason):
+    before = _IMAGE_MODULE.strict_json(previous)
+    after = _IMAGE_MODULE.strict_json(actual)
+    keys = {'schema_version', 'owner', 'kind', 'owners'}
+    require(isinstance(before, dict) and isinstance(after, dict)
+            and set(before) == set(after) == keys, reason)
+    require({key: before[key] for key in keys - {'owners'}} ==
+            {key: after[key] for key in keys - {'owners'}}
+            and isinstance(before['owners'], list)
+            and not set(additions) & set(before['owners'])
+            and after['owners'] == sorted(before['owners'] + list(additions)), reason)
+    return previous
+
+
+def _perl_storage_manifest_inverse(actual, previous):
+    return _storage_manifest_inverse(actual, previous, PERL_STORAGE_ADDITIONS,
+                                      'Perl storage manifest additions')
+
+
+def perl_storage_support_reader(read, images):
+    actual = read(PERL_STORAGE_MANIFEST)
+    require(digest(actual) == PERL_STORAGE_MANIFEST_AFTER,
+            'unreviewed current Perl storage manifest')
+    previous = images.image(PRODUCT_IMAGE_COMMIT, PERL_STORAGE_MANIFEST,
+                            PERL_STORAGE_MANIFEST_BEFORE)
+    restored = _perl_storage_manifest_inverse(actual, previous)
+    def preceding(name):
+        return restored if name == PERL_STORAGE_MANIFEST else read(name)
+    return preceding, dict(owner='DART-STARTUP-READING.2.24.2', path=PERL_STORAGE_MANIFEST,
+        activation_commit=PRODUCT_IMAGE_COMMIT, before_sha256=digest(previous),
+        actual_current_sha256=digest(actual), added_owners=list(PERL_STORAGE_ADDITIONS),
+        source_stage='owned current manifest bytes; activation identifies committed predecessor only',
+        scope='Exact five-owner addition inverse; current census and every older storage denial remain separate')
+
+
+def falsify_perl_storage_support(images):
+    actual = read_relative(PERL_STORAGE_MANIFEST)
+    previous = images.image(PRODUCT_IMAGE_COMMIT, PERL_STORAGE_MANIFEST,
+                            PERL_STORAGE_MANIFEST_BEFORE)
+    rejected = []
+    for label, candidate in (('source-appended', actual + b' '),
+                             ('source-missing', b''), ('prior-stage', previous)):
+        try:
+            perl_storage_support_reader(
+                lambda name: candidate if name == PERL_STORAGE_MANIFEST else read_relative(name), images)
+        except ValueError as error:
+            require(str(error) == 'unreviewed current Perl storage manifest',
+                    'unrelated current storage rejection: ' + label)
+            rejected.append(label)
+        else:
+            raise ValueError('current storage manifest corruption admitted: ' + label)
+    data = _IMAGE_MODULE.strict_json(actual)
+    for label in ('owner', 'missing-old-owner', 'duplicate', 'replacement'):
+        candidate = json.loads(json.dumps(data))
+        if label == 'owner':
+            candidate['owner'] = 'DART-STARTUP-READING.2.24.2'
+        elif label == 'missing-old-owner':
+            candidate['owners'].remove(_IMAGE_MODULE.strict_json(previous)['owners'][0])
+        elif label == 'duplicate':
+            candidate['owners'].append(candidate['owners'][-1])
+        else:
+            candidate['owners'][0] = 't/unreviewed-storage.t'
+        try:
+            _perl_storage_manifest_inverse(json.dumps(candidate).encode(), previous)
+        except ValueError as error:
+            require(str(error) == 'Perl storage manifest additions',
+                    'unrelated storage addition rejection: ' + label)
+            rejected.append(label)
+        else:
+            raise ValueError('storage addition corruption admitted: ' + label)
+    return rejected
+
+
 def restore_perl_storage_inventory(source, contents, read=None):
     read = read_relative if read is None else read
     raw = read(STORAGE_INVENTORY_TABLE)
@@ -1270,6 +2006,68 @@ def verify_rust_numeric_evolution(source, contents, historical_hash, read=None):
             "scope": "exact numeric source image; original historical and signed-selector results unchanged; fresh runtime/readiness compatibility is separately retained"}
 
 
+def _phase0_runtime_fixture_inverse(actual, committed):
+    restored = actual
+    for name in PHASE0_RUNTIME_SUBTESTS:
+        pattern = (rb"^subtest '" + re.escape(name.encode()) +
+                   rb"' => sub \{\n.*?^\};\n")
+        old = re.findall(pattern, committed, re.MULTILINE | re.DOTALL)
+        new = re.findall(pattern, actual, re.MULTILINE | re.DOTALL)
+        require(len(old) == len(new) == 1 and old[0] != new[0],
+                'Phase0 runtime fixture group anchor')
+        restored = restored.replace(new[0], old[0], 1)
+    require(restored == committed, 'Phase0 runtime fixture inverse mismatch')
+    return restored
+
+
+def phase0_runtime_fixture_reader(read, images):
+    """Preserve the complete committed fixture before nine reviewed repairs."""
+    actual = read(PHASE0_FIXTURE)
+    require(digest(actual) == PHASE0_RUNTIME_AFTER,
+            'unreviewed current Phase0 runtime fixture')
+    committed = images.image(PHASE0_HANDLER_COMMIT, PHASE0_FIXTURE, PHASE0_HANDLER_AFTER)
+    restored = _phase0_runtime_fixture_inverse(actual, committed)
+    def prior_stage(name):
+        return restored if name == PHASE0_FIXTURE else read(name)
+    return prior_stage, dict(owner='DART-STARTUP-READING.2.24.2', path=PHASE0_FIXTURE,
+        prior_commit=PHASE0_HANDLER_COMMIT, preserved_committed_sha256=digest(committed),
+        actual_current_sha256=digest(actual), subtests=list(PHASE0_RUNTIME_SUBTESTS),
+        scope='Nine runtime/comment fixture repairs only; exact older two/twenty/six stages and all historical results retained')
+
+
+def _phase0_handler_fixture_inverse(actual, committed):
+    restored = actual
+    for name in PHASE0_HANDLER_SUBTESTS:
+        pattern = (rb"^subtest '" + re.escape(name.encode()) +
+                   rb"' => sub \{\n.*?^\};\n")
+        old = re.findall(pattern, committed, re.MULTILINE | re.DOTALL)
+        new = re.findall(pattern, actual, re.MULTILINE | re.DOTALL)
+        require(len(old) == len(new) == 1 and old[0] != new[0],
+                'Phase0 handler fixture group anchor')
+        restored = restored.replace(new[0], old[0], 1)
+    require(restored == committed, 'Phase0 handler fixture inverse mismatch')
+    return restored
+
+
+def phase0_handler_fixture_reader(read, images):
+    """Admit only the two reviewed handler groups before older calibrations."""
+    actual = read(PHASE0_FIXTURE)
+    require(digest(actual) == PHASE0_HANDLER_AFTER,
+            'unreviewed current Phase0 handler fixture')
+    committed = images.image(PHASE0_HANDLER_PARENT, PHASE0_FIXTURE, PHASE0_HANDLER_BEFORE)
+    reviewed = images.image(PHASE0_HANDLER_COMMIT, PHASE0_FIXTURE, PHASE0_HANDLER_AFTER)
+    require(actual == reviewed, 'Phase0 handler committed image mismatch')
+    restored = _phase0_handler_fixture_inverse(actual, committed)
+    def prior_stage(name):
+        return restored if name == PHASE0_FIXTURE else read(name)
+    return prior_stage, dict(owner=PHASE0_HANDLER_OWNER,
+        admission_owner='DART-STARTUP-READING.2.24.2', path=PHASE0_FIXTURE,
+        source_commit=PHASE0_HANDLER_COMMIT, prior_commit=PHASE0_HANDLER_PARENT,
+        preserved_committed_sha256=digest(committed), actual_current_sha256=digest(actual),
+        subtests=list(PHASE0_HANDLER_SUBTESTS),
+        scope='Exact committed two-group handler fixture transition; all older inverses and historical runtime results unchanged')
+
+
 def phase0_value_fixture_reader(read, images, expected_table=PHASE0_VALUE_SHA256):
     """Invert exactly twenty value-oracle assertions before all prior stages."""
     raw = read(PHASE0_VALUE_TABLE)
@@ -1309,12 +2107,16 @@ def phase0_value_fixture_reader(read, images, expected_table=PHASE0_VALUE_SHA256
 
 
 def phase0_fixture_reader(read, images, expected_table=PHASE0_FIXTURE_SHA256):
-    prior, value_evolution = phase0_value_fixture_reader(read, images)
+    prior, runtime_evolution = phase0_runtime_fixture_reader(read, images)
+    prior, handler_evolution = phase0_handler_fixture_reader(prior, images)
+    prior, value_evolution = phase0_value_fixture_reader(prior, images)
     effective, previous = _prior_phase0_fixture_reader(prior, images, expected_table)
     return effective, dict(previous, value_calibration=value_evolution,
         prior_fixture_sha256=previous['actual_current_sha256'],
-        actual_current_sha256=value_evolution['actual_current_sha256'],
-        source_stage='actual current value fixture; twenty-assertion inverse, then prior six-assertion inverse and committed image admission')
+        actual_current_sha256=runtime_evolution['actual_current_sha256'],
+        runtime_diagnostics=runtime_evolution,
+        handler_compilation=handler_evolution,
+        source_stage='actual current runtime fixture; exact nine-group and two-group inverses, then twenty-assertion and six-assertion inverses and committed image admission')
 
 
 def _prior_phase0_fixture_reader(read, images, expected_table=PHASE0_FIXTURE_SHA256):
@@ -1362,7 +2164,9 @@ def _prior_phase0_fixture_reader(read, images, expected_table=PHASE0_FIXTURE_SHA
 
 
 def falsify_phase0_fixture(images):
-    read, _ = phase0_value_fixture_reader(read_relative, images)
+    prior, _ = phase0_runtime_fixture_reader(read_relative, images)
+    prior, _ = phase0_handler_fixture_reader(prior, images)
+    read, _ = phase0_value_fixture_reader(prior, images)
     raw = read(PHASE0_FIXTURE_TABLE)
     data = _IMAGE_MODULE.strict_json(gzip.decompress(raw))
     rejected = []
@@ -1403,7 +2207,9 @@ def falsify_phase0_fixture(images):
 
 
 def falsify_phase0_value_fixture(images):
-    raw = read_relative(PHASE0_VALUE_TABLE)
+    prior, _ = phase0_runtime_fixture_reader(read_relative, images)
+    prior, _ = phase0_handler_fixture_reader(prior, images)
+    raw = prior(PHASE0_VALUE_TABLE)
     data = _IMAGE_MODULE.strict_json(gzip.decompress(raw))
     rejected = []
     def reject(label, reader, expected, table_sha=PHASE0_VALUE_SHA256):
@@ -1414,13 +2220,13 @@ def falsify_phase0_value_fixture(images):
             rejected.append(label)
         else:
             raise ValueError('Phase0 value corruption admitted: ' + label)
-    for label, value in (('source-appended', read_relative(PHASE0_FIXTURE) + b'# unreviewed\n'),
+    for label, value in (('source-appended', prior(PHASE0_FIXTURE) + b'# unreviewed\n'),
                          ('source-missing', b''),
                          ('prior-committed-stage', images.image(PHASE0_VALUE_ACTIVATION,
                             PHASE0_FIXTURE, PHASE0_VALUE_BEFORE))):
-        reject(label, lambda name: value if name == PHASE0_FIXTURE else read_relative(name),
+        reject(label, lambda name: value if name == PHASE0_FIXTURE else prior(name),
                'unreviewed current Phase0 value fixture')
-    reject('table-bytes', lambda name: raw + b' ' if name == PHASE0_VALUE_TABLE else read_relative(name),
+    reject('table-bytes', lambda name: raw + b' ' if name == PHASE0_VALUE_TABLE else prior(name),
            'unreviewed Phase0 value table')
     for label, field, value, expected in (
             ('owner', 'owner', PHASE0_FIXTURE_OWNER, 'Phase0 value owner or path'),
@@ -1431,18 +2237,96 @@ def falsify_phase0_value_fixture(images):
             ('hunk-omission', 'hunks', data['hunks'][:-1], 'Phase0 value hunk population')):
         changed = dict(data); changed[field] = value
         candidate = gzip.compress(json.dumps(changed, sort_keys=True).encode(), mtime=0)
-        reject(label, lambda name: candidate if name == PHASE0_VALUE_TABLE else read_relative(name),
+        reject(label, lambda name: candidate if name == PHASE0_VALUE_TABLE else prior(name),
                expected, digest(candidate))
     for label, change in (('hunk-rebinding', lambda rows: rows[0].update(before=rows[0]['before'] + '# unreviewed')),
                           ('hunk-duplicate', lambda rows: rows.__setitem__(1, dict(rows[0])))):
         changed = json.loads(json.dumps(data)); change(changed['hunks'])
         candidate = gzip.compress(json.dumps(changed, sort_keys=True).encode(), mtime=0)
-        reject(label, lambda name: candidate if name == PHASE0_VALUE_TABLE else read_relative(name),
+        reject(label, lambda name: candidate if name == PHASE0_VALUE_TABLE else prior(name),
                'Phase0 value hunk anchor', digest(candidate))
     return rejected
 
 
+def falsify_phase0_handler_fixture(images):
+    read, _ = phase0_runtime_fixture_reader(read_relative, images)
+    actual = read(PHASE0_FIXTURE)
+    committed = images.image(PHASE0_HANDLER_PARENT, PHASE0_FIXTURE, PHASE0_HANDLER_BEFORE)
+    rejected = []
+    for label, value in (
+            ('source-appended', actual + b'# unreviewed\n'),
+            ('source-missing', b''),
+            ('prior-committed-stage', committed),
+            ('source-group-edit', actual.replace(b'constructor exposes', b'constructor hides', 1))):
+        require(value != actual, 'ineffective handler fixture corruption: ' + label)
+        try:
+            phase0_handler_fixture_reader(
+                lambda name: value if name == PHASE0_FIXTURE else read(name), images)
+        except ValueError as error:
+            require(str(error) == 'unreviewed current Phase0 handler fixture',
+                    'unrelated handler fixture rejection: ' + label)
+            rejected.append(label)
+        else:
+            raise ValueError('handler fixture corruption admitted: ' + label)
+    anchor = ("subtest '" + PHASE0_HANDLER_SUBTESTS[0] + "' => sub {\n").encode()
+    for label, value, expected in (
+            ('inverse-outside-group', actual + b'# unreviewed\n', 'Phase0 handler fixture inverse mismatch'),
+            ('inverse-missing-anchor', actual.replace(anchor, b'', 1), 'Phase0 handler fixture group anchor'),
+            ('inverse-duplicate-anchor', actual + anchor + b'};\n', 'Phase0 handler fixture group anchor'),
+            ('inverse-unchanged-groups', committed, 'Phase0 handler fixture group anchor')):
+        try:
+            _phase0_handler_fixture_inverse(value, committed)
+        except ValueError as error:
+            require(str(error) == expected, 'unrelated handler inverse rejection: ' + label)
+            rejected.append(label)
+        else:
+            raise ValueError('handler fixture inverse corruption admitted: ' + label)
+    return rejected
+
+
+def falsify_phase0_runtime_fixture(images):
+    actual = read_relative(PHASE0_FIXTURE)
+    committed = images.image(PHASE0_HANDLER_COMMIT, PHASE0_FIXTURE, PHASE0_HANDLER_AFTER)
+    rejected = []
+    for label, value in (
+            ('source-appended', actual + b'# unreviewed\n'),
+            ('source-missing', b''),
+            ('prior-committed-stage', committed),
+            ('runtime-assertion', actual.replace(b'forced get_parser runtime parser failure still propagates',
+                                                b'forced get_parser runtime parser failure never propagates', 1)),
+            ('comment-control', actual.replace(b'closing brace inside a line comment does not close',
+                                              b'closing brace inside a line comment closes', 1)),
+            ('unrelated-group', actual.replace(b'Discovered target specs for regression pass',
+                                              b'Discovered target specs omitted', 1))):
+        require(value != actual, 'ineffective runtime fixture corruption: ' + label)
+        try:
+            phase0_runtime_fixture_reader(
+                lambda name: value if name == PHASE0_FIXTURE else read_relative(name), images)
+        except ValueError as error:
+            require(str(error) == 'unreviewed current Phase0 runtime fixture',
+                    'unrelated runtime fixture rejection: ' + label)
+            rejected.append(label)
+        else:
+            raise ValueError('runtime fixture corruption admitted: ' + label)
+    anchor = ("subtest '" + PHASE0_RUNTIME_SUBTESTS[0] + "' => sub {\n").encode()
+    for label, value, expected in (
+            ('inverse-outside-group', actual + b'# unreviewed\n', 'Phase0 runtime fixture inverse mismatch'),
+            ('inverse-missing-anchor', actual.replace(anchor, b'', 1), 'Phase0 runtime fixture group anchor'),
+            ('inverse-duplicate-anchor', actual + anchor + b'};\n', 'Phase0 runtime fixture group anchor'),
+            ('inverse-unchanged-groups', committed, 'Phase0 runtime fixture group anchor')):
+        try:
+            _phase0_runtime_fixture_inverse(value, committed)
+        except ValueError as error:
+            require(str(error) == expected, 'unrelated runtime inverse rejection: ' + label)
+            rejected.append(label)
+        else:
+            raise ValueError('runtime fixture inverse corruption admitted: ' + label)
+    return rejected
+
+
 def audit_evidence(read=read_relative):
+    factory = owned_factory_source_stage(read)
+    read = factory.read_before
     checkpoints, sources, logs, milestones = {}, {}, {}, {}
     references = 0
 
@@ -1498,8 +2382,14 @@ def audit_evidence(read=read_relative):
             logs[log] = expected
 
     images = current_image_admissions(read)
-    fixture_read, fixture_evolution = phase0_fixture_reader(read, images)
+    action = owned_dart_action_source_stage(read, images)
+    storage = owned_dart_storage_source_stage(action.read_before, images)
+    observation = owned_rust_observation_source_stage(storage.read_before, images)
+    progressive = owned_progressive_source_stage(observation.read_before, images)
+    fixture_read, fixture_evolution = phase0_fixture_reader(progressive.read_before, images)
     source_image_evolutions = images.verify(sources, fixture_read)
+    storage_read, storage_support_evolution = perl_storage_support_reader(read, images)
+    numeric_read, numeric_support_evolution = numeric_support_reader(read, images)
     for evolution in source_image_evolutions:
         if evolution['path'] == PHASE0_FIXTURE:
             evolution['source_stage'] = 'preserved committed activation image before owner21 fixture calibration'
@@ -1515,7 +2405,7 @@ def audit_evidence(read=read_relative):
                 continue
             if source in RUST_NUMERIC_IMAGES:
                 runtime_source_updates.append(verify_rust_numeric_evolution(
-                    source, admitted, row["sha256"], read=read))
+                    source, admitted, row["sha256"], read=numeric_read))
                 continue
             if source == RUST_SIGNED_SOURCE:
                 runtime_source_updates.append(verify_rust_signed_evolution(
@@ -1527,7 +2417,7 @@ def audit_evidence(read=read_relative):
                 continue
             if source == "tools/test_perl_project_data_storage.sh":
                 governance_updates.append(verify_perl_storage_evolution(
-                    source, admitted, row["sha256"], read=read))
+                    source, admitted, row["sha256"], read=storage_read))
                 continue
             if source == "t/phase0_regression.t":
                 governance_updates.append(verify_signature_regression_evolution(
@@ -1616,6 +2506,13 @@ def audit_evidence(read=read_relative):
             "governance_updates": governance_updates, "corpora": corpora,
             "runtime_source_updates": runtime_source_updates,
             "source_image_evolutions": source_image_evolutions,
+            "storage_support_evolution": storage_support_evolution,
+            "numeric_support_evolution": numeric_support_evolution,
+            "progressive_source_evolution": progressive.report(),
+            "dart_action_source_evolution": action.report(),
+            "dart_storage_source_evolution": storage.report(),
+            "rust_observation_source_evolution": observation.report(),
+            "factory_source_evolution": factory.report(),
             "fixture_source_evolutions": [fixture_evolution],
             "matrices": matrices,
             "limits": "Evidence integrity and independent scalar slicing; runtime execution is historical per-leaf proof. No new capability or objective promotion."}
@@ -1640,17 +2537,24 @@ def falsify(report):
         except ValueError:
             continue
         raise ValueError(f"outside-path control did not reject: {target}")
-    images = current_image_admissions(read_relative)
-    fixture_read, _ = phase0_fixture_reader(read_relative, images)
+    factory = owned_factory_source_stage(read_relative)
+    images = current_image_admissions(factory.read_before)
+    action = owned_dart_action_source_stage(factory.read_before, images)
+    storage = owned_dart_storage_source_stage(action.read_before, images)
+    observation = owned_rust_observation_source_stage(storage.read_before, images)
+    progressive = owned_progressive_source_stage(observation.read_before, images)
+    fixture_read, _ = phase0_fixture_reader(progressive.read_before, images)
     images.verify(report['latest_source_inputs'], fixture_read)
     def evolution_source(path):
         return images.read_predecessor(path, fixture_read)
     ram_controls = []
-    task_indexes = task_index_ci_stage()
+    current_ci = owned_dart_ci_stage(factory.read_before)
+    task_indexes = task_index_ci_stage(current_ci.read_before)
     declarations = declaration_ci_stage(task_indexes.read_before)
     monitor = monitor_ci_stage(declarations.read_before)
     policy = artifact_ci_stage(monitor.read_before)
-    task_predecessor = task_indexes.restore('tools/run_ci_local.sh', evolution_source('tools/run_ci_local.sh'))
+    task_current = current_ci.restore('tools/run_ci_local.sh', evolution_source('tools/run_ci_local.sh'))
+    task_predecessor = task_indexes.restore('tools/run_ci_local.sh', task_current)
     monitor_source = monitor.restore('tools/run_ci_local.sh', task_predecessor)
     ram_source = policy.restore('tools/run_ci_local.sh', monitor_source)
     inverse = ram_ci_inverse(policy.read_before, legacy=True)
@@ -1758,7 +2662,7 @@ def falsify(report):
             raise ValueError('declaration input control did not reject')
     task_index_controls = []
     changed = 'tools/run_ci_local.sh'
-    current = read_relative(changed)
+    current = current_ci.read_before(changed)
     require(current != task_indexes.before[changed], 'task-index source-stage control is ineffective')
     for name, candidate in (('source-appended', current + b'# unreviewed\n'), ('source-missing', b''),
                             ('source-prior-stage', task_indexes.before[changed])):
@@ -1771,7 +2675,7 @@ def falsify(report):
             raise ValueError('task-index source control did not reject')
     for name in (TASK_INDEX_CI_TABLE,) + task_indexes.SOURCES + task_indexes.SUPPORT:
         def corrupt_task_index(path):
-            raw = read_relative(path)
+            raw = current_ci.read_before(path)
             return raw + b' ' if path == name else raw
         try:
             task_index_ci_stage(corrupt_task_index)
@@ -1790,12 +2694,14 @@ def falsify(report):
                        if row['path'] == 'tools/test_perl_project_data_storage.sh')
     storage_source = storage_row['path']
     storage_current = evolution_source(storage_source)
+    storage_read, _ = perl_storage_support_reader(read_relative, images)
     for label, candidate in (
             ('source-appended', storage_current + b'# unreviewed\n'),
             ('source-missing', b''), ('source-duplicated', storage_current * 2),
-            ('prior-stage', restore_perl_storage_inventory(storage_source, storage_current))):
+            ('prior-stage', restore_perl_storage_inventory(storage_source, storage_current, read=storage_read))):
         try:
-            verify_perl_storage_evolution(storage_source, candidate, storage_row['historical'])
+            verify_perl_storage_evolution(storage_source, candidate, storage_row['historical'],
+                                          read=storage_read)
         except ValueError as error:
             require(str(error) == 'unreviewed Perl storage inventory source',
                     'unrelated storage source rejection')
@@ -1805,7 +2711,7 @@ def falsify(report):
     for name in (STORAGE_INVENTORY_TABLE, 'tools/check_project_storage_inventory.pl',
                  'doctrine/project_data_storage/perl_temporary_owners.json'):
         def corrupt_storage(path):
-            raw = read_relative(path)
+            raw = storage_read(path)
             return raw + b' ' if path == name else raw
         try:
             verify_perl_storage_evolution(storage_source, storage_current, storage_row['historical'],
@@ -1936,7 +2842,7 @@ def falsify(report):
         elif source == "tools/test_perl_project_data_storage.sh":
             # Keep every original reason-sensitive falsifier on its actual old
             # 29-owner stage. New source/data denials are independent above.
-            current = restore_perl_storage_inventory(source, current)
+            current = restore_perl_storage_inventory(source, current, read=storage_read)
             altered = (current + b"# unreviewed edit\n",) + tuple(
                 current.replace(replacement, historical, 1)
                 for historical, replacement in PERL_STORAGE_REPLACEMENTS
@@ -2132,11 +3038,12 @@ def falsify(report):
     numeric = next((row for row in report.get("runtime_source_updates", [])
                     if row["owner"] == RUST_NUMERIC_OWNER), None)
     if numeric:
+        numeric_read, _ = numeric_support_reader(read_relative, images)
         for support in RUST_NUMERIC_SUPPORT:
-            contents = evolution_source(support)
+            contents = numeric_read(support)
             changed = contents + b"\n// unreviewed numeric support edit\n"
             def support_reader(path):
-                return changed if path == support else evolution_source(path)
+                return changed if path == support else numeric_read(path)
             try:
                 verify_rust_numeric_evolution(numeric["path"], evolution_source(numeric["path"]),
                                               numeric["historical"], read=support_reader)
@@ -2152,15 +3059,27 @@ def falsify(report):
             "runtime_source_mutations_rejected": sum(runtime_controls.values()),
             "runtime_source_mutations_by_source": runtime_controls,
             "numeric_support_mutations_rejected": support_controls,
+            "current_numeric_support_mutations_rejected": falsify_current_numeric_support(images),
+            "first_image_evolution_overlap_rejected": falsify_first_image_evolution_overlap(),
             "storage_inventory_mutations_rejected": storage_controls,
+            "current_storage_support_mutations_rejected": falsify_perl_storage_support(images),
             "current_image_mutations_rejected": images.falsify(report["latest_source_inputs"], fixture_read),
+            "current_product_image_declarations_rejected": images.falsify_declarations(report["latest_source_inputs"], fixture_read),
             "phase0_fixture_mutations_rejected": falsify_phase0_fixture(images),
             "phase0_value_fixture_mutations_rejected": falsify_phase0_value_fixture(images),
+            "phase0_handler_fixture_mutations_rejected": falsify_phase0_handler_fixture(images),
+            "phase0_runtime_fixture_mutations_rejected": falsify_phase0_runtime_fixture(images),
             "ram_preflight_ci_mutations_rejected": ram_controls,
             "generated_artifact_ci_mutations_rejected": policy_controls,
             "monitor_retention_ci_mutations_rejected": monitor_controls,
             "generated_artifact_declaration_mutations_rejected": declaration_controls,
-            "task_index_source_mutations_rejected": task_index_controls}
+            "task_index_source_mutations_rejected": task_index_controls,
+            "owned_dart_ci_mutations_rejected": falsify_owned_dart_ci(),
+            "owned_progressive_source_mutations_rejected": falsify_owned_progressive_sources(),
+            "owned_dart_action_source_mutations_rejected": falsify_owned_dart_action_source(),
+            "owned_dart_storage_source_mutations_rejected": falsify_owned_dart_storage_source(),
+            "owned_rust_observation_source_mutations_rejected": falsify_owned_rust_observation_source(),
+            "owned_factory_source_mutations_rejected": falsify_owned_factory_source()}
 
 
 def verify_summary(report, text):

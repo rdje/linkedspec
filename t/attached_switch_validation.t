@@ -23,6 +23,21 @@ sub source_for {
  return "Top::\n /x/ -> Top { result = 0; $action; return(result) }\n";
 }
 
+sub marker_switch_separator_cases {
+ my @rows;
+ for my $separator (['semicolon', '; '], ['newline', "\n"]) {
+  for my $case (['first', 'a', 0, 7], ['default', 'z', 0, 9], ['later', 'b', 1, 8]) {
+   my ($name, $selector, $later_case, $expected) = @$case;
+   my @statements = ('switch("'.$selector.'")', 'case("a")', 'result = 7');
+   push @statements, 'case("b")', 'result = 8' if $later_case;
+   push @statements, 'default()', 'result = 9', 'endswitch()';
+   push @rows, [$separator->[0].'_'.$name,
+    source_for(join($separator->[1], @statements)), $expected];
+  }
+ }
+ return \@rows;
+}
+
 sub run_command {
  my (@command) = @_;
  my $error = gensym;
@@ -192,18 +207,48 @@ subtest 'complete valid body controls use normal and generated entry points' => 
  }
 };
 
+subtest 'marker branch headers preserve newline statement separation' => sub {
+ my $serial = 0;
+ for my $case (@{marker_switch_separator_cases()}) {
+  my ($name, $source, $expected) = @$case;
+  my $original = $source;
+  my %context;
+  my $parser = LinkedSpec::Get(\$source, runtime_ctx_ref => \%context);
+  is($source, $original, "$name preserves authored source");
+  ok(ref($parser) eq 'CODE', "$name builds") or do {
+   diag(JSON::PP->new->canonical->encode($context{last_error}));
+   next;
+  };
+  my $input = 'x';
+  is($parser->(\$input), $expected, "$name selects the intended branch");
+  is($context{last_error}, undef, "$name has no handler error");
+  my $package = 'MarkerSwitchSeparator::Generated'.++$serial;
+  my $emitted = LinkedSpec::emit_generated_source(\$source, source_identity => "$name.spec");
+  my $loaded = eval "package $package; $emitted; 1";
+  ok($loaded, "$name emitted source loads") or do { diag($@); next };
+  my $execute = $package->can('Execute');
+  ok($execute, "$name exports Execute") or next;
+  for (1 .. 2) {
+   $input = 'x';
+   is($execute->(\$input), $expected, "$name emitted reuse $_");
+  }
+ }
+};
+
 subtest 'fresh emitted modules and the normal file CLI preserve the boundary' => sub {
  my $root = File::Spec->rel2abs(File::Spec->catdir($FindBin::Bin, '..'));
  my $parent = File::Spec->catdir($root, '.linkedspec-data', 'scratch');
  make_path($parent);
  my $scratch = tempdir('perl-attached-switch-XXXXXX', DIR => $parent, CLEANUP => 1);
  my @modules;
+ my %separator_sources = map { $_->[0] => $_->[1] } @{marker_switch_separator_cases()};
  for my $case (
-  ['First', 'switch(1) { case(1) { cb = {|| return(missing()) }; result = 7 }; result = 8 }'],
-  ['Second', 'switch(0) { case(1) { result = 7 } default { cb = {|n| return(num_add(n, outer)) }; outer = 40; result = cb(2) } }'],
+  ['First', source_for('switch(1) { case(1) { cb = {|| return(missing()) }; result = 7 }; result = 8 }')],
+  ['Second', source_for('switch(0) { case(1) { result = 7 } default { cb = {|n| return(num_add(n, outer)) }; outer = 40; result = cb(2) } }')],
+  ['MarkerDefault', $separator_sources{newline_default}],
+  ['MarkerLater', $separator_sources{newline_later}],
  ) {
-  my ($name, $action) = @$case;
-  my $source = source_for($action);
+  my ($name, $source) = @$case;
   my $emitted = LinkedSpec::emit_generated_source(\$source, source_identity => "$name.spec");
   my $file = File::Spec->catfile($scratch, "$name.pl");
   open my $out, '>:encoding(UTF-8)', $file or die $!;
@@ -217,15 +262,21 @@ subtest 'fresh emitted modules and the normal file CLI preserve the boundary' =>
 use strict;
 use warnings;
 use JSON::PP;
-my ($first, $second) = @ARGV;
+my ($first, $second, $marker_default, $marker_later) = @ARGV;
 do $first;
 die "first load: $@ $!" unless defined &SwitchValidation::First::Execute;
 do $second;
 die "second load: $@ $!" unless defined &SwitchValidation::Second::Execute;
+do $marker_default;
+die "marker default load: $@ $!" unless defined &SwitchValidation::MarkerDefault::Execute;
+do $marker_later;
+die "marker later load: $@ $!" unless defined &SwitchValidation::MarkerLater::Execute;
 my @values;
 for (1 .. 2) {
  my $input = 'x'; push @values, SwitchValidation::First::Execute(\$input);
  $input = 'x'; push @values, SwitchValidation::Second::Execute(\$input);
+ $input = 'x'; push @values, SwitchValidation::MarkerDefault::Execute(\$input);
+ $input = 'x'; push @values, SwitchValidation::MarkerLater::Execute(\$input);
 }
 print JSON::PP->new->encode(\@values);
 CHILD
@@ -233,7 +284,7 @@ CHILD
  my $process = run_command($^X, '-I', File::Spec->catdir($root, 'perl'), $runner, @modules);
  is($process->{status}, 0, 'fresh child loads actual emitted files') or diag($process->{stderr});
  is($process->{stderr}, '', 'emitted execution has quiet stderr');
- is_deeply(eval {JSON::PP->new->decode($process->{stdout})}, [8, 42, 8, 42], 'distinct modules retain values on reuse');
+ is_deeply(eval {JSON::PP->new->decode($process->{stdout})}, [8, 42, 9, 8, 8, 42, 9, 8], 'distinct modules retain values on reuse');
  for my $case (
   ['valid', 'switch(1) { case(1) { cb = {|| return(missing()) }; result = 7 }; result = 8 }', 0],
   ['invalid', 'print("SHOULD_NOT_RUN"); switch(1) { default {} default {} }', 1],

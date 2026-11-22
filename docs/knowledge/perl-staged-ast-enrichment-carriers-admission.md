@@ -13,7 +13,8 @@ answers:
   - "where is the Perl staged AST consumer registered"
   - "how many Perl staged AST enrichment checks pass"
   - "what staged AST enrichment backend is next after Perl"
-date: 2026-08-26
+  - "why does the Perl staged AST transaction test report binding_write"
+date: 2026-11-21
 status: current Perl admission with six-runtime recurrence and exact public assignment authoring
 tags: [perl, staged-parsing, carriers, generated-source, admission, ci, FUTURE-PARITY-BACKLOG]
 evidence: "FUTURE-PARITY-BACKLOG.14.7.3.4 adds private LinkedSpec::StagedASTEnrichmentRuntime and attaches begin/complete invocation to live and generated-v2 top-level execution. A host-only staged_ast_enrichment option supplies the caller-prepared snapshot and recursive authority; every call constructs a new StagedASTEnrichment scheduler/cache and enriches only after the complete parent AST returns. Native, normalized-descriptor, validated generated-plan, and independently loaded emitted packages return equal detached AST/sidecar/diagnostic/cache/resource records. The oracle retains four distinct snapshots, sixteen distinct compiled callback entries, four cancellation identities/callbacks, four clocks, and four independent zero-hit/one-miss caches. Normalized ActionIR args, generated plans, and emitted source contain no callback, compiled parser, registry snapshot, source authority, cancellation/deadline/budget state, mutable queue, path, or host handle. The exact consumer passes 143 top-level checks, appears once in phase-0 and once in canonical CI, and advances only Perl plus neutral governance to 78 mutations. Function-body v1, generated-source v2, language/public/outward surfaces, later backends, recurrence, and combined no-drift remain unchanged or pending."
@@ -38,6 +39,39 @@ reverify:
 ---
 
 # Perl staged-AST carrier admission
+
+## Current canonical integration repair — November21
+
+Owner: `DART-STARTUP-READING.2.24.2`. Canonical7 reaches the exact Perl consumer
+after historical recovery and progressive/staged-AST governance, then fails only
+test120 of143 at line878. Reproduce with the first reverify command above.
+The normal transaction source assigns `marker = parse_job(...)` in Child;
+admission rejects it with `recognition_effect_forbidden`, effect `binding_write`,
+where the older assertion expects `parser_registry_or_staged_dispatch`.
+This blocks the complete Dart/CI gate before Dart runs. A normal Get descriptor
+probe confirms one exclusive STAGED_PARSE_JOB_MARKER and no generic ASSIGN,
+while RecognitionEffects incorrectly adds both binding_write and staged dispatch
+from the same authored annotation. The ordered policy then correctly selects the
+incorrectly added binding effect first. The dedicated marker contract requires
+its original staged-dispatch classification; preserve the143-check consumer and
+repair the collector, rather than changing that expectation. Ordinary writes
+must retain binding precedence. The collector now recognizes only a bare scalar
+assignment with a direct parse_job call and the exact source prefix; annotation
+operand validation remains with its existing owner. Wrapped calls and indexed
+targets remain ordinary writes. Four new assertions fail before repair; all22
+nested-effect groups and the byte-identical143-check consumer now pass165.
+Module syntax and86 direct-dependent checks pass. The existing143 consumer is
+byte-identical to HEAD; no expectation was weakened. Complete canonical admission
+remains pending. Historical proofs below retain their original boundaries.
+
+November22: canonical8 subsequently exposes the same exclusive-assignment
+classification omission for dispatch_span. The shared dispatch-call predicate
+now serves both call collection and exact scalar annotations; wrapped/indexed
+assignments and ordinary-write precedence stay unchanged. Focused nested/staged/
+progressive consumers pass294 groups, with86 direct dependents and syntax clean.
+Current cause, independent lowering controls and clean RED4 are retained in
+[[perl-progressive-span-dispatch-carriers]]. Exact canonical admission remains
+required; no public helper or serialized format is added.
 
 `LinkedSpec::StagedASTEnrichmentRuntime` is a private post-AST orchestration seam. A top-level invocation may pass
 one host-only `staged_ast_enrichment` configuration containing the pre-resolved snapshot, caller capability/policy/

@@ -434,7 +434,7 @@ CURRENT_BOUNDARY = {
             },
             {
                 "path": "dart/lib/src/compiler/compiled_spec.dart",
-                "tokens": ["validateProgressiveSpanDispatchContract", "parser_registry_or_staged_dispatch"],
+                "tokens": ["validateProgressiveSpanDispatchContract", "import 'recognition_effect_policy.dart';", "validateCompiledRecognitionEffects(compiled);"],
             },
             {
                 "path": "dart/lib/src/runtime/bounded_child_parse_authority.dart",
@@ -451,6 +451,14 @@ CURRENT_BOUNDARY = {
             {
                 "path": "dart/test/progressive_span_dispatch_contract_test.dart",
                 "tokens": ["four_routes", "independently analyzed emitted source", "progressive_dispatch_span"],
+            },
+            {
+                "path": "dart/lib/src/compiler/recognition_effect_policy.dart",
+                "tokens": ["import '../action/recognition_effects.dart';", "void validateCompiledRecognitionEffects(CompiledSpec compiled)", "effects.visitBlock(payload.actionAst, compiled.functionRegistry);", "validateRecognitionEffectGraph({"],
+            },
+            {
+                "path": "dart/lib/src/action/recognition_effects.dart",
+                "tokens": ["String recognitionExpressionBaseEffect(", "ActionProgressiveDispatchSpanExpr() ||\n  ActionStagedParseJobExpr() => 'parser_registry_or_staged_dispatch',"],
             },
         ],
     },

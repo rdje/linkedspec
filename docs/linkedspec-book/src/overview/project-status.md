@@ -2510,11 +2510,11 @@ with finite remaining-reading history capacity admitted by ADR0115.
 **Independent Dart audit and current verification blockers:** all 55 reading
 commits retain exact scopes, comprehension, verification records and first-parent
 activation pointers. Every source mode/blob remains baseline-identical across
-those commits and the current tree. All 100 touched Knowledge cards and all 62
+those commits and that reading checkpoint. All 100 touched Knowledge cards and all 62
 earlier pending repair nodes remain intact.
 
-The complete Dart gate currently fails. Dart 3.13.3 / formatter 3.1.13 wants to
-reformat six test files; its current check writes files before returning failure.
+At that reading checkpoint the complete Dart gate fails. Dart 3.13.3 / formatter 3.1.13 wants to
+reformat six test files; that check writes files before returning failure.
 The diagnostic changes were restored byte-for-byte. Repair `.2.24` owns the six
 format corrections and a separately verified non-writing gate.
 
@@ -2899,8 +2899,8 @@ emission checks cover the fix; full admission remains separate.
 Discovery/full admission3.2.2 also retains the existing
 Dart24/25 obligations. Formatter24.1 corrects exactly the six owned test files;
 repeat formatting changes none, source/token/comment/AST checks pass, and47 affected
-tests pass including their independent emitted routes. The non-writing gate24.2
-and SDK-adapter25 remain open. SDK25.1.0 inventories the actual public RegExp/
+tests pass including their independent emitted routes. Non-writing gate24.2
+adds byte-preservation proof; public SDK25.3 remains open. SDK25.1.0 inventories the actual public RegExp/
 RegExpMatch boundary and internal callers. An isolated type-view prototype
 preserves ordinary SDK identity/construction and metadata, while explicit SDK
 annotations still require migration. ADR0142 accepts that migration plan;
@@ -2908,8 +2908,10 @@ implementation25.2 now exports owned Pattern/Match views while preserving SDK
 input construction, metadata, named groups, object identity and staged span
 proof. Strict package analysis is clean; focused93 tests and unchanged public
 producer output pass, including native/reconstructed/generated/fresh-emitted
-consumers. Case-mode25.4 remains covered. Complete Dart/canonical admission is
-still separate under25.3/24.2 and3.2/51.1. The counterexample, producer and exact
+consumers. Case-mode25.4 remains covered. Gate24.2's complete Dart proof passes
+format/fatal analysis,3340 tests, storage27/47, CLI66x2, corpus105 and unchanged
+tracked package bytes. Exact canonical24.2 and public25.3/3.2/51.1 admission
+remain separate. The counterexample, producer and exact
 limits are in `docs/knowledge/recognition-entry-source-consistency.md`.
 The capture chapter shows repaired inline predicates and remaining healthy forms. Recipes and
 limits: `docs/knowledge/dart-recognition-effect-enforcement.md`; original diagnosis:
@@ -3441,7 +3443,7 @@ positions/spans and diagnostics rebase to the original source identity and globa
 isolated, capabilities intersect, ceilings only narrow, cancellation/budget cannot reset, and a repeated parser/
 top/source chain must strictly shrink its span. Correction `.14.6.0.1` repaired the typed transaction row; neutral
 governance passes 2 registry entries, 2 sources/8 views, 6 authority, 6 cancellation, 8 chain, 4 execution cases,
-9 Rust + 8 Dart + 9 Julia + 9 Lua carrier paths, zero backend guards, and 10 outward guards, 26 diagnostics,
+9 Rust + 10 Dart + 9 Julia + 9 Lua carrier paths, zero backend guards, and 10 outward guards, 26 diagnostics,
 rollout 9/9, and 116 contract mutations. Public projection is current across six documents, twelve stale-current
 denials, ten outward guards, and sixty omission/injection mutations. The typed row is complete after exact recurrence;
 the rejected effect owns current node `PROGRESSIVE_DISPATCH_SPAN` and no call row; outward guards deny exposure.
@@ -3764,7 +3766,7 @@ entered. Complete Julia is 3,428, shared primary is 65/65 twice, corpus is 105/1
 67/5+3/44 at Julia admission. Lua/LuaJIT public-option removal and composed cursor admission are implemented. The
 cursor consumer passes 119/119 per ABI at its 69/6+2/49 admission boundary. Recurring cursor admission and public
 no-drift now compose Perl, Rust, Dart, Julia, PUC Lua, LuaJIT, selected 5x2x5 primary cases, support ledgers, and
-the current public surface at 79 migration files / 8 complete + 0 pending / 60 rejected mutations, including the Rust
+the current public surface at 80 migration files / 8 complete + 0 pending / 60 rejected mutations, including the Rust
 guide and common integration entry. Run
 `bash tools/check_rule_local_cursor_five_backend.sh` for the exact recurring proof. A separate shared-source root consumer
 executes its exact 15 roles on each ABI: topology RED 3/3x2 becomes 139/139x2, package 177/177x2, primary

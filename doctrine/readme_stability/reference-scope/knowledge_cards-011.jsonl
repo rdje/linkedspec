@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":3288,"lines":50,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rule-starts-open-block-validation.md","sha256":"c02590d348e15532e2779f5ce32454901346bda6c27440b953ff7b20dbc997d1","type":"member"}
 {"bytes":3712,"lines":45,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/runtime-input-boundary-validation-regression.md","sha256":"638596cdbf4d2b9d8537c2e59058d1a077a6974d3e77317039725fc9263becff","type":"member"}
 {"bytes":2127,"lines":35,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/runtimecontext-boundary.md","sha256":"3559e06549bd2a71c9d654d3e14e86804127ebb4f9179efa1c4ac6727c5173f5","type":"member"}
 {"bytes":4756,"lines":62,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-action-edge-child-return-dispatch.md","sha256":"ed2a995cb674dcc05c325b3abca38edf360d765246bbd7245c9a977afaa96dc8","type":"member"}
@@ -123,7 +124,6 @@
 {"bytes":4475,"lines":68,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-recognition-token-variable-use-gap.md","sha256":"9029e74870c5704e344c814ab036681b1cc48c5f824b76b607d81cfbfa0ae9ab","type":"member"}
 {"bytes":5747,"lines":66,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-recognition-transaction-dormant-red.md","sha256":"983db7178c1ee7151054575cfcf38e3c51c07c3d2ea5c09fa7b66acfbe947fe0","type":"member"}
 {"bytes":9910,"lines":116,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-recognition-transaction-integration.md","sha256":"f2413ba9a974c15ed4876ecc0b0778b4cab208ba37c2110cee6aba9dee2157fe","type":"member"}
-{"bytes":7589,"lines":80,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-recursive-observation-admission.md","sha256":"2bf13ad2f6086d2e98a1788d927737ddd048aafc29205c7497fb2f50a98dc8b4","type":"member"}
+{"bytes":9851,"lines":107,"owner":"DART-STARTUP-READING.2.24.2","path":"docs/knowledge/rust-recursive-observation-admission.md","sha256":"6ea11755f043252063f835412a057b607e4e4a58714bcc911bfb544e0a689c3b","type":"member"}
 {"bytes":8240,"lines":122,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-referenced-intermediate-runtime-outliers.md","sha256":"4598da5d7b382aa3eb299e9144c05824a99bdeff94ee78e1716504b41a5812d0","type":"member"}
 {"bytes":7928,"lines":139,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-regex-input-context-drift.md","sha256":"21565aa6009ce8c3f2d4568205eaaf7d5642bf45dc29cbefd88bbff9542113b4","type":"member"}
-{"bytes":3698,"lines":48,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-retired-array-aliases-not-added.md","sha256":"23e7e4ab82ff0b694410ef327ee658a8d05c0314529f5da14246a2fd5dd4def2","type":"member"}

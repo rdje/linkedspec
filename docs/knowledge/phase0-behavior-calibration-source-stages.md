@@ -5,8 +5,9 @@ answers:
   - "why did canonical Phase0 fail six generated source expectations"
   - "how does the historical auditor accept the six Phase0 fixture calibrations"
   - "does the current Phase0 fixture have a committed activation image"
-date: 2026-11-02
-status: component21 focused behavior and recovery; integrated10 canonical CI and normal hooks required
+  - "how do the failed handler Phase0 changes preserve older historical fixture inverses"
+date: 2026-11-22
+status: historical stages retained; handler24.2 focused/recovery checked; exact canonical proof required
 tags: [phase0, regression, lowering, capture, numeric, mutation, historical, provenance]
 evidence: "TYPE-REFERENCE-BOOK.1.2.20.1.21; phase0-intake.json.gz retains full failed69786 and112 source inputs; phase0-evidence-final.json.gz retains current producers/observations; objective-recovery-phase0-stable-inputs.json.gz retains189 observed/200 declared inputs."
 reverify: "bash tools/project_data_run.sh perl -Iperl docs/checkpoints/document-pressure-restoration/phase0_probe.pl --focused; bash tools/run_python_project_data.sh docs/checkpoints/document-pressure-restoration/phase0_evidence.py; use the whole canonical host gate for final acceptance."
@@ -47,3 +48,38 @@ Composed review also rejects the execution reader self-input drift after its
 auditor delegation. Final proof validates the reader itself by its exact single
 owned replacement as well as the auditor. Earlier capsules/readers remain retained;
 no unrelated input-identity check is waived.
+
+## Current failed-handler fixture admission
+
+Product commit49ae6e904 changes only the failed-handler constructor and
+outer-parser-fault subtests. DART-STARTUP-READING.2.24.2 checks that exact Git
+image, reverses the two complete groups to committed21fde423, then applies the
+unchanged twenty-value and six-assertion inverses. Current fixture bytes are
+reported separately and remain untouched. The public focused producer
+`tools/test_phase0_handler_fixture.py` checks independent whole-subtest identity
+and8/12/11 new/value/earlier denials. The exact isolated historical recovery also
+passes; current whole-runtime and canonical admission remain separate.
+Current product/support/CI input stages: [[three-objective-language-readiness]].
+
+## November22 runtime and comment fixtures
+
+Canonical11 exposes eight obsolete/incomplete runtime fault fixtures and one
+comment layout. Owner24.2 preserves all1034 named groups plus discovery. Actual
+compilation precedes six handler injections; admitted descriptor removal reaches
+the seventh runtime fault without fabricated source capture. The malformed
+handler now asserts the previously accepted immediate constructor rejection.
+The original commented-brace source remains a rejection control; LF before the
+brace supplies the valid metadata case. Focused nine-group replay passes; every
+original DSL input and runtime diagnostic remains. Full CI is still required.
+
+A new exact nine-group inverse restores the complete49ae image before the existing
+two/twenty/six chain. No historical table, result or image identity changes.
+The independent producer checks group populations, all original DSL inputs,
+diagnostic assertion order and10 current-source/inverse denials; all8/12/11 prior
+controls remain. Run:
+
+```sh
+bash tools/run_python_project_data.sh tools/test_phase0_handler_fixture.py
+```
+
+Root causes and current limits: [[dart-complete-gate-current-failures]].

@@ -2,15 +2,14 @@ use strict;
 use warnings;
 use Test::More;
 use JSON::PP ();
-use IO::Uncompress::Gunzip qw(gunzip $GunzipError);
+use lib 't/lib';
+use LinkedSpecTest::FactoryHistory ();
 use IPC::Open3 ();
 use IO::Select ();
 use Symbol qw(gensym);
 
-my $baseline_path = 'docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.5.1.2/before-native-data.json.gz';
-my $raw;
-gunzip $baseline_path => \$raw or BAIL_OUT("cannot read retained native observations: $GunzipError");
-my $captured = JSON::PP->new->decode($raw);
+my $history = LinkedSpecTest::FactoryHistory->new('control_single');
+my $captured = $history->captured;
 my $instrument = 't/actionir_control_single_native.pl';
 
 sub run_native {
@@ -46,6 +45,7 @@ for my $selection ([warm => 1], [cold => 3]) {
  is($process->{stderr}, '', "$mode diagnostic keeps its complete quiet stderr channel");
  my $actual = eval {JSON::PP->new->decode($process->{stdout})};
  BAIL_OUT("$mode native diagnostic did not return complete JSON") unless ref($actual) eq 'HASH';
+ $actual = $history->original_coordinates($actual);
  my $original = $captured->[$index]{observation};
  is_deeply([map {$_->{label}} @{$actual->{rows}}],
   [map {$_->{label}} @{$original->{rows}}], "$mode complete original row order and population");

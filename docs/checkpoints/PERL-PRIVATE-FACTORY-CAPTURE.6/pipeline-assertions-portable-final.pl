@@ -58,8 +58,9 @@ for my $index (0 .. $#$pipeline_rows) {
 }
 my $native_extra_rows = $read_native->('native-prove-context-before.json');
 # Raw historical errors remain immutable. Project only their one known owned
-# module filename into the actual current load context; actual errors, source
-# membership and original native line numbers must still compare exactly.
+# module filename into the actual current load context. The current consumer
+# also binds expected coordinates to the identical admitted dispatch statement;
+# actual errors and every other observation still compare exactly.
 require Cwd;
 require File::Spec;
 my $loaded_pipeline = $INC{'LinkedSpec/ActionIR/RewritePipeline.pm'};
@@ -76,6 +77,8 @@ for my $case (@$native_extra_rows) {
  my $count = $case->{error} =~ s/\Q$historical_pipeline\E/$loaded_pipeline/g;
  is($count, 1, "native expected filename projects exactly once $case->{kind}");
 }
+require "$pipeline_proof_dir/../../../t/lib/LinkedSpecTest/PipelineCoordinates.pm";
+$native_extra_rows = LinkedSpecTest::PipelineCoordinates::project_expected($native_extra_rows, $loaded_pipeline);
 my $extra_rows = LinkedSpec::PipelineExtraProbe::observations();
 is_deeply($extra_rows, $native_extra_rows,
  'pipeline native tied lookup non-CODE dispatch exact diagnostics and immediate callback release');

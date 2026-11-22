@@ -503,8 +503,15 @@ ADR `0142`; it adds no authored DSL value or pattern syntax.
 Strict package analysis is clean on installed Dart3.13.3 with unchanged SDK
 constraints and diagnostic settings. Focused checks cover the bounded families,
 options, nullable captures, identity, ordinary helpers, Unicode/slot behavior and
-staged native/reconstructed/generated/emitted consumers. Complete Dart and
-canonical admission remain separate under25.3/24.2 and3.2/51.1.
+staged native/reconstructed/generated/emitted consumers. The complete Dart gate
+now passes; exact canonical24.2 and public25.3/3.2/51.1 admission remain separate.
+
+Complete verification passes non-writing formatting, strict analysis and all
+3,340 discovered tests. Storage checks cover27 temporary owners and47 locked
+packages; both primary CLI environments pass66 cases each and the standalone
+corpus passes105 fixtures. The gate confirms tracked package bytes stay unchanged.
+The reached corrections preserve final-only receiver aliases, zero-minimum AND
+results, explicitly bound action choices and null after copying a missing value.
 
 The separate case-option repair now passes the requested case sensitivity to
 the bounded structural prefix matchers. Fixed and variadic functions accept
@@ -531,6 +538,75 @@ flags receive the same fix through source, reconstructed and generated-plan
 execution, and independently emitted modules. Focused checks preserve captures,
 empty parameter slots, Unicode offsets, alternative identity and line bounds.
 This repairs the option flow within the shipped bounded families; it adds no
-pattern syntax. SDK type migration, remaining option obligations and full
-component/canonical admission remain open. Recipes and limits are in
+pattern syntax. SDK type migration is implemented with focused proof; remaining
+option/carrier obligations and full component/canonical admission remain open.
+Recipes and limits are in
 `docs/knowledge/dart-regex-adapter-compatibility.md`.
+
+### Verifying without rewriting source
+
+`tools/run_dart_local.sh` checks formatting with `--output=none` and
+`--set-exit-if-changed`. Formatting drift fails the check while preserving file
+bytes. The gate then runs strict analysis, the complete test discovery, storage
+containment, CLI checks in both environments and the full corpus. Tests run with
+one suite worker on the shared host; no test selectors or exclusions are added.
+The [test runner documentation](https://pub.dev/documentation/test/latest/#test-concurrency)
+describes that concurrency option.
+
+From the repository root, the focused formatter regression is:
+
+```sh
+bash tools/run_python_project_data.sh tools/test_dart_format_verification.py
+```
+
+It exercises the actual gate arguments against unformatted and formatted local
+fixtures using the real formatter. Its analyzer sentinel stops those fixture
+runs before later stages; this focused command does not establish full-suite
+success. It also checks the real package's formatting and tracked byte identity.
+
+At the full-verification boundary, use:
+
+```sh
+LINKEDSPEC_RUN_DART=1 bash tools/run_ci_local.sh
+```
+
+The Dart branch runs the regression with `--complete`, executes every real local
+gate stage and checks tracked Dart byte identity afterward. Canonical CI binds
+its receipt to the exact staged candidate. SDK/feature admission remains tracked
+separately; a focused formatter pass alone does not grant it.
+
+The [historical input checks](../development/regression-fixtures.md#historical-input-admission-and-current-execution)
+preserve earlier source/result boundaries during this gate's qualification.
+Their success is separate from current Dart execution and SDK admission.
+
+The Unicode source check follows the active edge-remainder and Raw-retention
+guards in the native parser. It also verifies the pinned classifier and fixture
+contract. Run its focused check and the native Unicode consumers with:
+
+```sh
+bash tools/run_python_project_data.sh tools/check_unicode_rule_label_contract.py
+cd dart
+bash ../tools/run_dart_project_data.sh test --concurrency=1 \
+  test/unicode_rule_label_classifier_test.dart \
+  test/unicode_rule_label_routes_test.dart \
+  test/unicode_rule_label_negative_isolation_test.dart
+```
+
+These tests cover scalar boundaries, whole invalid-token rejection and external
+AST validation. They do not replace the complete gate above.
+
+Cursor and root-selection registration checks accept the direct Dart gate or
+the registered complete formatter wrapper. A focused-only invocation does not
+satisfy this registration. Check both forms and their rejection controls with:
+
+```sh
+bash tools/run_python_project_data.sh tools/test_dart_gate_registration.py
+```
+
+The cursor source inventory includes the authored case-option regression under
+the existing Dart owner, bringing the current census to80. Earlier dated
+admission evidence is retained; this source-inventory update supplies no new
+runtime or cross-backend admission.
+
+The task index retains its original closed-capability admission marker. Its
+historical79-file value is separate from the current80-file token census.

@@ -14,11 +14,13 @@ answers:
   - "does canonical CI select the new pipeline scope fixture"
   - "why do current factory tests differ from their frozen native observations"
   - "why does task evidence CI registration need an exact historical inverse"
-date: 2026-10-19
-status: canonical .7 receipt retained; pipeline fixture extends the selected framework suite
+  - how do seven factory regressions run without stored generated observations
+  - which Git history is required to regenerate private factory native inputs
+date: 2026-11-22
+status: original canonical .7 retained; source-only seven consumers focused, canonical24.2 pending
 tags: [perl, ci, regression, copy, verification]
 evidence: "Leaf .7 inventories91 suites/363 exact supplied inputs and46 test helpers. Original direct selection omits86 suites and132/131 tracked/syntax paths. Actual selected Bash population and historical inverse pass with effective faults; complete originals and failed instruments remain retained. Exact staged CI governs admission."
-last_verified: 2026-11-04
+last_verified: 2026-11-22
 reverify: "Current recurring consumers: bash tools/run_python_project_data.sh docs/checkpoints/document-pressure-restoration/factory_evidence.py. Dated type-evaluated-values/publish.py requires its original accepted logical inputs; capture writers are not replayed."
 ---
 
@@ -65,3 +67,35 @@ eleven independently constructed missing/duplicate/presence/disabled/substituted
 command variants. Full recovery retains200 direct input images and rejects714
 governance mutations; these are historical evidence-integrity controls, not
 fresh runtime execution. Exact staged canonical CI remains the landing gate.
+
+## Source-only replay for seven reached native consumers
+
+DART24.2 replaces only the generated-output dependency of FlowRequired and
+ControlFlow single/ifwhile/switch/output/kind/calls capture consumers. The
+authored recipes in tools/factory_history.py pin seven original Git source
+revisions and exact unchanged diagnostic-instrument hashes. All94 Perl inputs
+per revision match their original declarations (658 checks). Actual warm/cold
+replay matches complete retained native observations; system Perl is reused
+read-only, without an immutable portable toolchain claim.
+
+Ordinary tests regenerate in disposable ignored same-volume workspaces. The
+seven old data.json.gz outputs are untracked and ignored, with local bytes
+preserved. The fixtures no longer read them. Missing Git source objects fail
+explicitly; obtain the declared history rather than recreating a baseline from
+current production. Use a full-history clone for these historical regressions.
+No original observation payload is refreshed, and old output blobs still need
+their separately owned outgoing-history repair before publication.
+
+Diagnostic comparison binds original/current source identities. It maps only
+unchanged lines in the same named routine and two exact reviewed factory
+callback-wrapper pairs; unknown lines fail. Complete text/path/error/value and
+callback identity/context/slot checks remain. The accepted literal-predicate
+repair requires one authored warm/cold delta when function parsing returns
+undef: typed value lowering still runs once and returns its value. All other
+native fields and all original authority assertions remain compared.
+
+Focused seven consumers plus literal-predicate entrypoints pass8/8542. Artifact
+guard26 includes a forced-add refusal for each exact output destination without
+reading or changing existing local payloads. The original91/46 selection is
+unchanged. The actual original91-suite run passes32269 assertions with all137
+original syntax checks; fresh canonical proof remains required for this leaf.

@@ -10,7 +10,7 @@ answers:
   - "what is the current rule local cursor rollout"
   - "how many cursor migration files are governed"
   - "how many cursor drift mutations are rejected"
-date: 2026-09-24
+date: 2026-11-21
 status: recurring and public admission complete; rollout 8 complete / 0 pending
 tags: [cursor, rule-family, recurring-gate, backend-parity, generated-source, primary-cli, FUTURE-PARITY-BACKLOG]
 evidence: "FUTURE-PARITY-BACKLOG.9.1.8 adds `tools/check_rule_local_cursor_five_backend.sh`. One invocation runs the neutral checker, the 14-role Perl consumer, exact 15-role Rust/Dart/Julia consumers, the same exact 15-role Lua consumer on PUC Lua and LuaJIT, five shared primary cases across five commands and default/POSIX environments, and generated-source/capability/language-coverage ledgers. `LINKEDSPEC_RUN_CURSOR_MATRIX=1` exposes the all-toolchain gate from canonical local CI while ordinary CI syntax-checks and requires the driver. The neutral checker locks six runtime commands, exact role lists, case identities, support checks, canonical registration, and seven recurring-gate mutations. Governance is 72 migration files, 7 complete / 1 pending, and 56 rejected mutations. No compiler, runtime, descriptor, or generated-plan behavior changes."
@@ -22,6 +22,17 @@ evidence_update_2026_07_20_cursor_public_no_drift: "FUTURE-PARITY-BACKLOG.9.1.9 
 evidence_update_2026_07_29_readme_routing: "README-STABILITY-POLICY.1 removes volatile cursor status and the parse_mode token from root README, routes them to already-governed canonical owners, and removes README.md from the exact current migration group. The current ledger is 74 migration files / 8 complete + 0 pending / 60 mutations; the recurring runtime driver and behavior are unchanged."
 reverify: "bash tools/check_rule_local_cursor_five_backend.sh"
 ---
+
+## Current inventory update — November21
+
+DART-STARTUP-READING.2.24.2 registers the authored structural-regex case-option
+test under the existing Dart backend owner. Its explicit matcher-local mode is
+valid and necessary; this adds one source location to the token census.
+The current ledger is 80 migration files / 8 complete + 0 pending / 60 mutations.
+All79 earlier paths, semantic fixtures, rollout roles and drift controls remain.
+This inventory repair does not supply new runtime/parity admission. Earlier
+dated counts and evidence below remain historical.
+
 
 ## Current inventory update — October1
 

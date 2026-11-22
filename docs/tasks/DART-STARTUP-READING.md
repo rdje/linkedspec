@@ -230,9 +230,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Existing Dart spec-parser and staged-registry tests, and ten authored-source AST/compiler/native lexical controls; exact source ranges/current deltas and prior evidence retention; all doctrines, both histories, Knowledge freshness, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded required reading and defect intake; no executable, contract or infrastructure change.
-  Comprehension: Completes spec-parser conditional/fluent/bare element selection, typed action selectors, blind/bare numeric indexes, allowed edge remainders, block collection, attached when/otherwise origin tracking, compact fluent completeness/extraction and lexical helpers. Staged v1 prefix defines result records, normalized sorted dispatch, fixed builtin resolve/load/compile metadata, direct parseActionBlock execution, cache-key descriptors and function-body stitch validation through failure_policy. General v2 authority has a separate owner; .1.13 resumes the remaining index/copy/equality helpers.
-  Findings: Compact I.return("(") loses its argument, becomes return() and executes null/matched=false; quoted-close truncates and rejects, while braced/plain/spaced controls succeed. New .2.7 owns extraction, coordinated with Rust .52.2. Authored /}/ and /(})/ lifecycle controls also prove outer regex-brace truncation under existing .2.2.2; ordinary regex/quoted-brace controls execute true. Exact ten-case replay lives in docs/knowledge/dart-spec-lexical-boundary-defects.md. Earlier evidence remains intact; no generated/emitted or fresh other-backend outcome.
-  Verification: Read spec-parser lines 745-1567 through EOF and staged registry lines 1-677 in complete bounded outputs. All 1,500 fragments / 41,630 bytes remain baseline-identical with pinned digest unchanged. Seventeen existing parser/registry tests pass; ten pre-repair assertions distinguish six successful values, one silent empty-call rewrite and three truncated/rejected payloads. Exact range/current-delta, retained evidence, doctrines, histories, Knowledge and rendered-book proof belongs to this commit; source repairs remain gated.
+  Comprehension: Historical task record .1.12 in docs/knowledge/dart-core-spec-parser.md.
+  Findings: Historical task record .1.12 in docs/knowledge/dart-core-spec-parser.md.
+  Verification: Historical task record .1.12 in docs/knowledge/dart-core-spec-parser.md.
   Commit: `DART-STARTUP-READING.1.12 - finish spec parser; own lexical defects`
 
 - ID: `DART-STARTUP-READING.1.13`
@@ -242,9 +242,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Existing Dart staged registry, Unicode label identity/isolation and user-function parser/shell tests; seven body-fluent AST/validation/compiler controls; exact source ranges/current deltas, canonical Unicode table identity and prior evidence retention; all doctrines, both histories, Knowledge freshness, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded required reading and evidence reconciliation; no executable, contract or infrastructure change.
-  Comprehension: Completes staged v1 function-index parsing, metadata-preserving bodyAst copying, list/map/signature equality and contextual phase errors. Reads all 806 pinned Unicode ranges plus binary-search membership, nonempty complete-label validation and supplementary-safe UTF-16 prefix slicing. Completes function parser construction/execution, output-wrapper normalization, default cached parser and upward logical-spec lookup. Shell prefix covers projection/trace/error boundaries, definition node dispatch and fixed/typed-v1 versus variadic-v2 parameter metadata; .1.14 resumes arity/body/sidecar projection at line 253.
-  Findings: Seven targeted controls establish standalone body-fluent suffix loss: .Töp() becomes T; .Top-Rule() and .Top() @unexpected match the accepted .Top() AST and compile. Own-line/no-ASCII-prefix controls retain Raw and reject. Existing .2.6 now owns the fluent adapter's hardcoded empty remainder before the already-owned body-loop loss. Exact replay is in docs/knowledge/dart-body-fluent-suffix-loss.md. The generated Unicode authority passes; no runtime invocation or fresh other-backend behavior is inferred from these seven probes.
-  Verification: Read staged registry 678-761, all 882 Unicode classifier lines, all 282 function-parser lines and shell 1-252 in complete bounded outputs. All 1,500 fragments / 48,522 bytes remain baseline-identical with pinned digest unchanged. Twenty-five selected tests pass, including Unicode emitted execution; neutral regeneration passes 806 ranges, nine positive/eight negative fixtures and two distinct pairs. All seven pre-repair probe assertions pass. Exact range/current-delta, retained evidence, doctrines, histories, Knowledge and rendered-book proof belongs to this commit; repairs remain gated.
+  Comprehension: Exact historical narrative: docs/knowledge/dart-body-fluent-suffix-loss.md.
+  Findings: Exact historical narrative and seven probes remain in that canonical card.
+  Verification: Exact original reading/test narrative is retained there; no new replay.
   Commit: `DART-STARTUP-READING.1.13 - read Unicode and function bridge; own fluent suffix loss`
 
 - ID: `DART-STARTUP-READING.1.14`
@@ -1781,12 +1781,39 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   - [x] **LOCKSTEP** — Book/card/live; mdbook build PASS.
 
 - ID: `DART-STARTUP-READING.2.24.2`
-  Status: `pending`
+  Status: `done`
+  Activation: `e00770976328a86ec59590bdacd3c1a7aae80c5f`; clean Git/brief0, SDK hooks PASS11.
+  Verification tier: `canonical`
+  Focused checks: Formatter/input/Unicode/driver/progressive/Perl/Rust; recovery/book/hooks.
+  Canonical trigger: Staged full CI/Dart; infrastructure.
+  Claim verification: none: Authored CI correctness; no new performance measurement.
+  Resource policy: Worker1; stages/discovery retained.
+  Documentation correction: SDK25.2 pending wording repaired.
+  CI repair: Own blockers1-7 and Dart D1-D4; docs/knowledge/dart-complete-gate-current-failures.md.
+  Canonical12: FAIL1/32269, location489-to573; source-bound expected view GREEN2066; full CI required.
+  Factory blocker: Canonical10 fails7/158. Replay7 matches originals; focused8/8542, original91/32269 and guard26 PASS. Seven outputs untracked/local bytes retained; guard view6 preserves prior CI. Exact canonical required; broad45.3.6 deferred. Details: dart-complete-gate-current-failures.
+  Rust observation repair: Canonical9 fails1/7; compact-header controls pass. Two fixture LF edits give named GREEN1/format0. Original inputs/five diagnostics/six other tests retained; source-view4 PASS; full7/canonical receipt governs landing.
+  Priority: P1; reached canonical blockers repaired before landing.
+  Progressive repair: Canonical8 fails1/129; exclusive-node probe confirms collector error. Shared predicate RED4/GREEN294 plus86/syntax; consumer expectations retained.
+  D1: Bind keep explicitly; next/no-next carrier controls PASS3, runtime unchanged.
+  D2: AND{,3} permits0; two expectation fixes PASS all36 rows/routes; format0, runtime unchanged.
+  D3: Indexed-only fallback restores final-only aliases; RED2/control1 to focused34, analysis/format0 PASS.
+  D4: ADR0138/Perl/Dart null controls justify one oracle cell; corpus unit105 PASS.
+  Storage blocker: Complete2 passes3340 tests, then census25-to27 fails; register exact trace/brace owners, preserve containment.
   Goal: Ensure the Dart format gate reports drift without modifying the workspace.
   Dependencies: .2.24.1; gate change is separately owned infrastructure.
   Acceptance: Use the formatter's non-writing verification mode while retaining failure on drift. Prove a deliberately unformatted repository-local fixture fails with bytes unchanged, a formatted fixture passes, and the real package is unchanged by both focused and complete gate execution. Preserve all remaining gate stages and storage containment; run canonical infrastructure proof under the applicable dependency-build policy.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: Dart3340/27-47/CLI66x2/corpus105/bytes; Perl294+86/source19/switch36/focused48 PASS. Exact canonical receipt governs landing.
+  Commit: `DART-STARTUP-READING.2.24.2: verify Dart formatting without rewriting sources`.
+
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Dart formatter consumer RED1: gate rewrites drift fixture.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — run_dart_local.sh format defaults to write output.
+  - [x] **FIX** — Non-writing format; one test worker; CI complete producer checks package identity.
+  - [x] **ADDRESSED (verified)** — Dart fixture/package byte proof PASS; receipt gates landing.
+  - [x] **NO REGRESSION** — Original stages/groups retained; exact canonical receipt gates landing.
+  - [x] **LOCKSTEP** — Book render PASS; recipes/current SDK status/live/task aligned.
 
 - ID: `DART-STARTUP-READING.2.25`
   Status: `active`
@@ -1969,6 +1996,7 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 - ID: `DART-STARTUP-READING.2.26`
   Status: `deferred`
   Priority: P2 maintenance under24; not a current product blocker.
+  Deferred finding: TOOLBOX4.3.4 says21 temp owners; test_dart_project_data_storage.sh declares25. Reconcile after current product/gate work; no activation.
   Goal: Correct known stale diagnostic recipes and recognition chapter warnings.
   Reproduce/impact: TOOLBOX2.2 scalar-dereferences an ARRAY; E-drift card reverify uses removed parse_mode; capture chapter still calls repaired4.6/39.9.2 pending. Canonical records confirm these stale instructions/claims; no runtime inference.
   Acceptance: Correct/verify only those identified spans and matching dump-card recipe; retain52.3's separate owner. No wider campaign.
@@ -1976,12 +2004,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 ## Current Frontier
 
-Product-first PNT under24.3.2.3.0 qualifies entry/body conflict;3.2.3.1 needs director decision.
-SDK25.2 implements ADR0142 with focused93/clean analysis; case25.4 is complete. Non-writing24.2 then full25.3 proof remain. Entry/full3.2/51.1 remain.
+Product-first PNT under director24. Entry3.2.3.0 qualifies the conflict;3.2.3.1 needs director decision.
+SDK25.2/case25.4 are implemented. Complete Dart and focused dispatch repairs pass; exact canonical receipt governs24.2 landing. Public25.3 original acceptance is next; full3.2/51.1 remains.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.24.2` | `pending` | Make formatter verification non-writing before full25.3 SDK/component admission; entry decision remains separate. |
+| 1 | `DART-STARTUP-READING.2.24.2` | `done` | Non-writing gate and reached repairs; exact receipt gates landing. |
 
 ## Decisions
 

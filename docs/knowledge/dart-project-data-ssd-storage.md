@@ -16,7 +16,7 @@ answers:
   - where does Dart telemetry configuration live during LinkedSpec workflows
   - does supported Dart execution read the developer home
   - why can a bare dart test make the repository wrapper wait before test discovery
-date: 2026-09-02
+date: 2026-11-21
 status: current
 tags: [dart, pub, storage, filesystem, ssd, cache, temporary-data, generated-source, trace, PROJECT-DATA-SSD-ROOTING]
 evidence: "PROJECT-DATA-SSD-ROOTING.2.3 adds tools/test_dart_project_data_storage.sh and invokes it from tools/run_dart_local.sh. The oracle locks 18 tracked Directory.systemTemp owners, verifies TMPDIR/PUB_CACHE and the managed run share the repository device, resolves all 47 hosted pubspec.lock packages and hashes offline, and exercises trace/generated-source paths. The canonical cache contains 5,903 payload files / 63,744,165 bytes with hash 039c5fd8728ea44f23b028ee9400846c353e71a071d46da355b8e1e0d857f29e; 47 package-index JSON files match the shared cache after removing only _fetchedAt, normalized hash 21e59ae7c96ad7a94b77f7e854a685d4729c22623486a1acea4ab444777f067b. Full proof passes 337 package tests, primary 66x2, corpus 105/105. After use, the two exact current/former shared active-root records are deleted and residue is zero; ambiguous shared package payload remains untouched and unused. Process proof .4.2 exposes Dartdev's pre-command HOME telemetry read and adds tools/run_dart_project_data.sh plus LINKEDSPEC_DART_HOME, so every maintained Dart command uses the repository-local Dart home without changing CLI behavior."
@@ -41,11 +41,19 @@ The canonical cache covers all 47 hosted packages and hashes in `dart/pubspec.lo
 shared cache only in `_fetchedAt`; after removing that volatile field their canonical JSON hash is
 `21e59ae7c96ad7a94b77f7e854a685d4729c22623486a1acea4ab444777f067b`.
 
-The storage oracle locks exactly 24 maintained Dart `Directory.systemTemp` owners. Its census includes cached and
+The storage oracle locks exactly27 maintained Dart `Directory.systemTemp` owners. Its census includes cached and
 non-ignored untracked Dart source, so a new first-commit owner cannot evade the manifest before `git add`; ignored
 package/build state remains outside the source inventory. A native pipeline test directly requires
 `Directory.systemTemp` to resolve to routed `TMPDIR`; the shell boundary independently checks filesystem device
 identity, package configuration, offline resolution, generated caller packages, traces, and cleanup.
+
+November21 gate24.2 reaches the census after all3340 package tests pass and
+finds25 declared versus27 actual owners. The two omitted existing paths are
+`dart/test/primary_cli_trace_levels_test.dart` and
+`dart/test/regex_brace_blocks_test.dart`. Both use routed temporary storage and
+delete their own workspace in finally. Registering only those two paths passes
+the27-owner/47-package storage oracle, retaining every containment check. This
+does not itself supply later CLI/corpus or complete-gate admission.
 
 Migration moved the warmed SSD cache atomically from its noncanonical target-era location into the canonical
 cache, so no duplicate source remains. Only after offline and full-gate use were the two exact shared

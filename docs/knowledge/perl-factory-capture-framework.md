@@ -29,7 +29,7 @@ answers:
   - "can an opaque pipeline factory donate a nested publication"
   - "why do native Perl diagnostic filenames differ under prove"
   - "why can an oracle reader add a line suffix to native Perl errors"
-date: 2026-10-19
+date: 2026-11-22
 status: bounded factory/dependency and pipeline invocation scopes verified; output/mapping/parent admissions open
 tags: [perl, actionir, callbacks, contexts, identity, source-emission]
 evidence: "Leaf .6 preserves whole603/full115985 at64b66167c, original native96 plus distinct9-row callable/load-context epochs and failed instruments. Supplied426 inputs verify2065 assertions, 13 exact semantic source inverses and91 suites/32235 assertions. Actual public native return_general callback/origin/source/producer/input identities match. Output/mapping and complete private/parent admission remain separate."
@@ -86,18 +86,48 @@ authority. The public lowering facade independently selects its actual native
 return_general lower callback in the current registry. Already supplied rules
 keep their references but gain no authority from public IDs or an earlier scope.
 
-Native diagnostics depend on their actual load/reader context. App::Prove converts
+The original .6 diagnostic epoch depends on its actual load/reader context. App::Prove converts
 `-Iperl` to a derived absolute include before any LinkedSpec import; direct Perl
 can retain a relative module filename. Raw original channels remain immutable.
-The current fixture projects only the expected historical owned filename into
+That epoch projects only the expected historical owned filename into
 the actual current `%INC` module, guards physical membership, and preserves the
 entire actual error and native line. It explicitly closes oracle readers before
 the call so Perl does not append their last-read line context.
 
 Original framework224 and native closure-reference failures remain historical.
-Current .6 supplied proof has2065 assertions,13 syntax-valid exact source
+The .6 supplied epoch has2065 assertions,13 syntax-valid exact source
 inverses and91 direct suites/32235 assertions in426 complete inputs. The original
 native96, standalone/preload/prove-context9 epochs and every failed instrument
 remain separate. Current native lowerers still return ordinary text: no typed/raw
 output construction, child-packet composition, interval translation, quoted-first
 replacement fix or complete private/mapped/parent admission follows from scopes.
+
+## November22 current diagnostic coordinates
+
+DART-STARTUP-READING.2.24.2 canonical12 passes all preceding reached gates but
+fails one of32269 factory TAP tests. Comparing every field of all nine extra
+probe rows finds exactly four differences: array, zero, missing and undefined
+callable errors point to the same dispatch statement at current line573 rather
+than the frozen line489. Values, traces, aliases, lookup/release order and all
+other fields remain equal. This is source relocation, not a different error.
+
+The current authored fixture now projects expected coordinates only. Its helper
+`t/lib/LinkedSpecTest/PipelineCoordinates.pm` reads the admitted e007 source,
+verifies its whole23b55703... identity, and locates the identical unique dispatch
+statement in the same named routine in that source and the actual owned loaded
+module. Both source readers close before invoking the native probe. The complete
+actual diagnostics remain untouched; frozen observations and original claims do
+not change. Missing history fails explicitly, consistent with the factory replay
+requirements; this is not a new historical/toolchain replay claim.
+
+All original2065 assertions remain, followed by one independent source-coordinate
+control subtest. The native invocation independently identifies the actual line.
+Controls reject changed/duplicate statements, foreign/duplicate routines, wrong
+coordinates/files, lost errors and duplicate kinds. Projection does not mutate
+actual observations or erase changed message text. Focused current fixture passes
+2066 reported TAP tests. Exact fresh canonical proof still governs24.2 landing.
+
+The existing .6 native-before/native-prove-context-before observations remain
+unchanged legacy historical inputs. Their generated-tracking/replay repair stays
+owned by deferred TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6 after current product work,
+unless it becomes a concrete blocker. No new observation payload is tracked.

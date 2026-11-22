@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":2665,"lines":16,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-numeric-comparison-source-guards.md","sha256":"2d9605f11057a2fce8c322063dfb77c1511f79b2eba9e96f3c4f9cd6e284bd40","type":"member"}
 {"bytes":3777,"lines":55,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-offline-generated-callers-require-dependency-free-package.md","sha256":"a7ee540f49939326050ad8f14eef4f2429c2a0ffcbfef97be4ef7ed633aae468","type":"member"}
 {"bytes":3299,"lines":47,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.80.3","path":"docs/knowledge/dart-open-arity-concat-result-guards.md","sha256":"e4023f03a011b14fca10bfad7970e6f60ddd5f27b4f29093a7506343a7a176eb","type":"member"}
 {"bytes":2158,"lines":31,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-ordinary-blind-progress-authority-boundary.md","sha256":"bbb5903b150bb5379f7a9f71b848390bd5556c0d698a1ecfeb4c774e1abbaa54","type":"member"}
@@ -14,9 +15,9 @@
 {"bytes":11898,"lines":215,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-progressive-nested-authority-gap.md","sha256":"adcccefbb33a33452ee27a4245d02a7f84e495e2610df50d75c4b22a1c584d4c","type":"member"}
 {"bytes":4918,"lines":53,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-progressive-span-dispatch-admission.md","sha256":"a220a5c1c50619931d6583614688002119e10c0e6df97360c46966f7f2625249","type":"member"}
 {"bytes":10388,"lines":114,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-progressive-span-dispatch-authority.md","sha256":"c0d14b4e0934eb65306de739db4ad39f9f6911d75ac3e950ca9f60a90c4d8b95","type":"member"}
-{"bytes":6830,"lines":74,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-progressive-span-dispatch-carriers.md","sha256":"4ed82974a0ce6f7995e99ae14d627893a629a917babb62865ce092c369c28d3c","type":"member"}
+{"bytes":9991,"lines":121,"owner":"DART-STARTUP-READING.2.24.2","path":"docs/knowledge/dart-progressive-span-dispatch-carriers.md","sha256":"5688092c36080fd149b19e86617456bcdb576b88bdfd814122b566fec0b0a4db","type":"member"}
 {"bytes":4701,"lines":44,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-progressive-span-dispatch-dormant-red.md","sha256":"62d00db807308fc22420066c8d375dfb2f44ef5dd9483589f104d11c325d6928","type":"member"}
-{"bytes":8985,"lines":69,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-project-data-ssd-storage.md","sha256":"c9df6669e9d5e6bfaa71171c57cefdd884ba15f5fd929eeeba3e803f0b1af190","type":"member"}
+{"bytes":9494,"lines":77,"owner":"DART-STARTUP-READING.2.24.2","path":"docs/knowledge/dart-project-data-ssd-storage.md","sha256":"e67ff73fd966ce0675da12d34c76fa403e34b63e91cac797cdff08990b1be0fb","type":"member"}
 {"bytes":5022,"lines":71,"owner":"DART-STARTUP-READING.2.4.3.2.1","path":"docs/knowledge/dart-public-facade-startup-reading.md","sha256":"58b2ba4e3fd33e9b68c7b0ed28afe4f0ae1e862c8eeadd1b8acb08fc75f7a052","type":"member"}
 {"bytes":2733,"lines":42,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-pure-blind-dependency-regex-gap.md","sha256":"ad4b84528b509de4be29133582c970c6eb0a715bad9c9fa9affb15d2b8e297f0","type":"member"}
 {"bytes":2207,"lines":34,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-push-snapshot-result-guards.md","sha256":"629530536819d9b9b8b5e11acd9bc6932ecda9afe9b71462a9edc55198ea1b01","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":2627,"lines":34,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/exhaustive-current-actionir-capability-proof.md","sha256":"5499e0de828a69d05d59d3391073de5784007aa91fd870cd060009ac27d75286","type":"member"}
 {"bytes":8985,"lines":110,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/explicit-or-action-result-shape-parity-gap.md","sha256":"98e20142178242decfa3fb071bf887726549f67d1e072ad87dfba0bf9d4a4b28","type":"member"}
 {"bytes":4148,"lines":54,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/explicit-push-result-source-gap.md","sha256":"2358628da27f65d229b1f6cb7dc656f8032097c48ad602ee281b424e2eec9dee","type":"member"}
-{"bytes":3146,"lines":40,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/explicit-set-result-source-gap.md","sha256":"d4978c2ab9a1203bb82c399e0404be11c717a5a9f0ca706fd8ca996b454f3e01","type":"member"}

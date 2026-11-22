@@ -16,7 +16,17 @@ action-edge and lifecycle-marker surfaces. Compact lifecycle receiver chains suc
 they execute as the same ordered lifecycle statements as the equivalent `{ ... }` block.
 
 **Fluent style** chains calls on action edges with `.method(args)`. A final zero-argument receiver method may use
-the punctuation-light `.method` spelling:
+the punctuation-light `.method` spelling.
+
+`values.sorted().count` keeps parentheses on the intermediate `sorted` call.
+`values.sorted.count()` rejects because a bare method is allowed only at the end
+of its chain. Indexed results remain expression receivers:
+`values.copy()[0].count()` counts the first copied Array; for
+`values = [[1, 2], [3]]`, its result is2.
+
+Copy preserves null/missing values. On Perl and Dart,
+`missing.copy().count_keys()` yields `undef`: the copied value is not a Hash.
+An actual empty Hash remains countable: `{}.copy().count_keys()` yields0.
 
 ```text
 /[A-Za-z_, ]+/ -> FieldList
@@ -129,6 +139,51 @@ Marker-style `endswitch` (or `endswitch()`) follows the same rule. When another 
 line, the compiler preserves the newline as the LinkedSpec separator and emits whatever
 host-language boundary its switch representation requires. Authors do not add a trailing
 semicolon merely because the statement is `endswitch`.
+
+Perl's marker-style `case(...)` and `default()` headers also accept a newline
+before their first body statement, including a later case after an earlier branch:
+
+```text
+Top::
+ /x/ -> Top {
+   result = 0;
+   switch("b")
+   case("a")
+   result = 7
+   case("b")
+   result = 8
+   default()
+   result = 9
+   endswitch()
+   return(result)
+ }
+```
+
+Input `x` returns `8`. Changing the selector to `"z"` returns the default value
+`9`. Explicit semicolons between these same statements give the same behavior.
+
+### Dart action-choice iterations
+
+In Dart's Default/OR action-choice execution, authored outgoing edges select
+the eligible regex slots. Add an edge for a declaration that should participate
+in that choice. For example:
+
+```text
+Top::
+ I { after_next = 0 }
+ -> Skip { next(); after_next = 1 }
+ /keep/ -> Top
+ E { return(array(match_text(), after_next)) }
+
+Skip:
+ /skip/
+```
+
+On `skipkeep`, this returns `["keep",0]` at cursor8. The next statement skips
+the rest of that action before the following iteration. Both `next` and
+`next()` support ordinary statement separators. Removing the whole next
+statement instead returns `["keep",1]`. The `/keep/ -> Top` edge explicitly
+admits the keep slot; its catalog declaration alone is not an action candidate.
 
 ## Control-flow expression forms
 

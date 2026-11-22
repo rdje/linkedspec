@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "owner": "DART-STARTUP-READING.2.24.2",
+  "paths": [
+    "docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.4.0-before-native-data.json.gz",
+    "docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.5.1.2/before-native-data.json.gz",
+    "docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.5.2/before-complete-native-data.json.gz",
+    "docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.5.3/before-native-data.json.gz",
+    "docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.5.4/before-complete-native-data.json.gz",
+    "docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.5.5/before-complete-native-data.json.gz",
+    "docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.5.6/before-complete-native-data.json.gz"
+  ],
+  "globs": [],
+  "snapshot_globs": []
+}

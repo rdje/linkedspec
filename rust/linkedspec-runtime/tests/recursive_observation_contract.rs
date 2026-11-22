@@ -93,13 +93,39 @@ fn authored_form_lowers_once_to_a_dedicated_non_eager_node_and_rejects_static_dr
     let serialized = serde_json::to_string(&compiled).expect("serialize observation AST");
     assert_eq!(serialized.matches("observe_recognition").count(), 1);
 
+    // A second rule header must start a physical line. Retain the compact
+    // sources as grammar controls, separate from observation diagnostics.
+    for source in [
+        r#"Top:: I { value = observe_recognition(observation["nested"], call(Child)) } Child::AND /x/"#,
+        r#"Top:: I { value = observe_recognition(observation, dynamic_child) } Child::AND /x/"#,
+    ] {
+        let parsed = parse_spec_with_user_functions(source).expect("parse compact header control");
+        assert_eq!(
+            parsed
+                .rules
+                .iter()
+                .map(|rule| rule.header.label.as_str())
+                .collect::<Vec<_>>(),
+            ["Top"],
+            "a mid-line Child token must not declare another rule",
+        );
+        let error = compile_source(source).expect_err("compact child header must reject");
+        assert!(
+            error.contains("unsupported body content") && error.contains("Child::AND /x/"),
+            "expected the paragraph grammar rejection, got {error}",
+        );
+    }
+    eprintln!("compact-header controls: only Top declared; unconsumed Child text rejected");
+
     for (source, code) in [
         (
-            r#"Top:: I { value = observe_recognition(observation["nested"], call(Child)) } Child::AND /x/"#,
+            r#"Top:: I { value = observe_recognition(observation["nested"], call(Child)) }
+Child::AND /x/"#,
             "source_location_recursive_observation_target",
         ),
         (
-            r#"Top:: I { value = observe_recognition(observation, dynamic_child) } Child::AND /x/"#,
+            r#"Top:: I { value = observe_recognition(observation, dynamic_child) }
+Child::AND /x/"#,
             "source_location_recursive_observation_operand",
         ),
         (

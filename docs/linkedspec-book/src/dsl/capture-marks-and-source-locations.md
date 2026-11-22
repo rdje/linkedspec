@@ -376,6 +376,17 @@ Ordinary function calls outside an active recognition path remain valid. Constru
 an inert literal remains valid too: `return(is_defined({|| return(missing_helper()) }))`
 does not invoke its body. A bare-target void transform such as `trim_each(items)`
 adds its aggregate mutation effect; a detached value transform remains pure.
+An exact staged marker annotation has its dedicated staged-dispatch effect:
+
+```text
+marker = parse_job(entry_text(), hash("node_kind", "expression", "payload_kind", "embedded_expression", "spec", "expr-v1", "result_policy", "replace_marker", "on_error", "fail"))
+```
+
+Inside a recognized child, Perl rejects this declaration before execution with
+`recognition_effect_forbidden`/`parser_registry_or_staged_dispatch`. It is one
+dedicated annotation. Adding an ordinary write such as `seen = 1` before or after
+it instead selects `binding_write` by the existing diagnostic order. Both paths
+remain forbidden; non-assignment calls do not acquire marker authority.
 These Perl paths have focused checks passing. Initial owner intervals now reject
 the same forbidden effects before work, including attached/marker branches,
 consecutive initial chunks and ordinary transitive rule calls. Ordinary writes
@@ -841,16 +852,27 @@ The executable neutral authority remains the cross-backend source of truth. The 
 value = dispatch_span("expr-v1", "Expr", span)
 ```
 
+In Perl, this reserved assignment owns one `PROGRESSIVE_DISPATCH_SPAN` node and
+no generic `ASSIGN`. If reachable inside uncommitted recognition, it rejects with
+`recognition_effect_forbidden` and effect `parser_registry_or_staged_dispatch`.
+An ordinary write before or after it retains `binding_write` priority. Indexed
+targets and wrapped calls remain ordinary assignments, rather than this reserved form.
+
 The parser identity and top rule are static normalized literals; `span` is one bare local direct-span harray. The
 child uses a bounded source view whose typed positions and diagnostics rebase to the original source; parent
 cursor/marks/transactions stay isolated; capability and policy ceilings only narrow; cancellation and remaining
 budget propagate; and repeated parser/top/source dispatch must strictly shrink the span. The existing staged
 function-body adapter does not satisfy this contract. The neutral checker passes 2 registry entries, 2 sources/8
-views, 6 authority, 6 cancellation, 8 chain, and 4 execution cases, 9 Rust + 8 Dart + 9 Julia + 9 Lua carrier
+views, 6 authority, 6 cancellation, 8 chain, and 4 execution cases, 9 Rust + 10 Dart + 9 Julia + 9 Lua carrier
 paths, zero backend guards, and 10 outward guards, 26 diagnostics, rollout 9/9, and 116 contract mutations. Its
 public projection additionally governs six current documents, rejects twelve stale claims, scans the same ten
-outward paths, and rejects sixty omission/injection mutations. One repository-routed recurrence driver runs
-neutral plus all six runtimes and four support ledgers:
+outward paths, and rejects sixty omission/injection mutations.
+
+The Dart carrier inventory includes its shared recognition policy and classifier. Compilation rejects dispatch
+reachable from recognition attempts or active owner intervals. Runtime guards check mutable execution state,
+and the private child authority independently rejects an active transaction before invoking the child.
+
+One repository-routed recurrence driver runs neutral plus all six runtimes and four support ledgers:
 
 ```bash
 bash tools/check_progressive_span_dispatch_six_runtime.sh

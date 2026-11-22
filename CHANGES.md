@@ -12,6 +12,44 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-22 — verify Dart formatting without rewriting sources
+
+Canonical12 passes fresh recovery and the primary9 suite, then original91/32269 has one failure: the native non-CODE dispatch statement moved from489 to573. The complete nine-row probe differs only in four coordinate suffixes. A source-bound expected-coordinate view verifies admitted e007 bytes and the identical unique statement/routine in the actual loaded module; complete actual errors and frozen records remain untouched. All2065 original assertions remain plus an independent source/coordinate control subtest; focused2066 passes. No historical claim/payload refresh or broad generated-output classification is activated. Full exact canonical proof remains required.
+
+Canonical11 completes Phase0 with48 failed groups/1035. Bounded runtime repairs add newline marker-header terminators, preserve actual primary source occurrences through edits, and bind equal nested markers to their statement frame. The original39 structured groups pass unchanged; source9/private-origin10 pass19 and direct AST/switch pass36. Eight runtime fault fixtures and one comment group pass focused replay after actual compile-then-fault setup and accepted constructor rejection. All1034 named groups, original DSL inputs and runtime diagnostics remain. A nine-group source inverse precedes all older stages;10 new and8/12/11 prior denials pass. CI retains every old stage. Broad residual mapping, entry/body policy and public25.3 remain open; full1035/fresh recovery/exact canonical receipt are required.
+
+The formatter gate now verifies drift without writing package files and retains every analyzer/test/storage/CLI/corpus stage. Direct complete proof passes3340 tests, storage27/47, CLI66x2, corpus105 and final tracked-package identity. Exact staged canonical proof governs landing.
+
+Canonical10 passes the current Rust observation7/7 and typed-source4/4 consumers, then fails158 assertions in seven of91 private-factory suites. Source-bound diagnostic mapping and the accepted once-only literal-value fallback repair those comparisons without production edits. Source-only replay from seven actual authored Git revisions matches every complete retained warm/cold observation and658 Perl input identities. The reached consumers plus normal literal-predicate entrypoints pass8/8542; original91/32269 and137 syntax checks pass. Artifact guard26 includes forced-add refusals for all seven exact outputs. Their tracking is removed while every local byte and authored instrument remain. One exact guard-source view retains earlier CI support with six denials; the seven fixtures need no historical wrappers. Broader artifact/history repair stays deferred. Exact staged canonical proof remains required.
+
+Canonical9 passes the staged-AST/progressive/gap/recognition runtime routes, then exits101 at one Rust recursive-observation static fixture while its six other cases pass. Two same-line child headers test paragraph rejection before the expected observation diagnostics. Retain both compact inputs as grammar controls and give the target/operand fixtures new header lines without changing their assertions. The named case is RED before repair and GREEN afterward; rustfmt passes. One exact Git source view adds four denials, preserving all seven test identities and six other test bodies. Actual composed recovery retains714/runtime9 and zero healthy forbidden reads/writes. The exact staged canonical receipt governs the complete current consumer and remaining gate admission.
+
+Canonical8 passes all11 doctrines, actual recovery714/runtime9 with zero healthy forbidden reads/writes, and all six staged-AST consumers, then fails1/129 at Perl progressive effect classification. Public lowering proves one dedicated progressive node and no ASSIGN, while typed collection adds binding_write. A shared closed call predicate now handles both exact scalar dispatch annotations. Clean progressive RED4 becomes combined nested/staged/progressive GREEN294, with86 direct dependents and syntax clean. Normal exact/spaced descriptors, ordinary writes before/after and indexed/wrapped controls preserve their boundaries; consumer expectations remain intact. The first added positive instrument mistakenly excluded parse_job's operand read and was corrected without product RED credit. Fresh exact canonical admission is still required.
+
+Dart D1-D4 now have focused corrections. Restrict receiver-prefix fallback to indexed values so a bare intermediate method cannot gain final-alias privileges; indexed execution/control1 and two REDs become34 passing tests with clean analysis/format. Bind keep explicitly under the existing active-edge contract; next/no-next tests pass3 across native/reconstructed/generated routes. ADR0138 and independent Perl/Dart null-versus-empty-Hash controls justify changing only the last corpus expected cell0-to-null; its105-case unit passes. Complete2 passes all3340 discovered tests, then reaches a25-to27 storage census mismatch. Register only the verified CLI-trace/regex-brace owners; containment and47-package offline proof pass. At that point Complete3 is required for the remaining normal CLI/corpus stages and package identity.
+
+Complete3 exits0: format247/zero changes, fatal analysis, all3340 tests, storage27/47, CLI66x2 and standalone corpus105 pass; the final producer verifies tracked package bytes unchanged. The alias and storage sources receive separate exact current/predecessor views before unchanged historical image checks. Each supplies four corruption denials and a source-backed inverse; actual isolated recovery exits0, preserving714 governance/runtime9 and zero healthy forbidden reads/writes. The parser's existing e007 committed image remains intact. No historical output/table is replaced, and current code is never swapped. Full staged canonical admission remains required.
+
+D2 is an incorrect family-test expectation: AND{,3} has minimum0. Only its two max-only rows now expect an empty collection on the consume miss. The exact named test passes all36 rows and native/normalized/generated routes; repeat non-writing format changes0. Runtime and entry/body policy are unchanged.
+
+Direct complete Dart1 now reaches full discovery: format/fatal analysis pass,3332 tests pass and4 fail.24.2 owns the exact next/family/alias/hash-receiver failures as immediate P1 blockers, preserving all original expectations pending root diagnosis. Later storage/CLI/corpus stages are not reached. Current facts/reproductions live in dart-complete-gate-current-failures. Exact .1.13 historical narrative is routed to its existing fluent card under unchanged caps solely to fit required blocker ownership; other old fields/claims remain.
+
+Canonical7 passes all11/restoration/recovery and progressive/staged-AST governance, then fails1/143 in the exact Perl consumer before Dart. The normal descriptor has one exclusive marker and no ASSIGN, but typed effect collection duplicates a generic binding effect.24.2 repairs that classification without changing policy order, marker lowering or the143-check consumer. Four new RED assertions distinguish exact/spaced annotations from true ordinary writes; the new22-group consumer plus unchanged143 pass165, with86 direct-dependent checks and syntax clean. Full exact CI/Dart remains pending. No additional historical source view is needed for these two previously absent source inputs.
+
+Canonical6 clears all11/restoration, then historical recovery rejects the progressive integration. Seven exact current/predecessor views cover the contract, checker and five consumers; support identity and29 source/input denials pass. Actual isolated recovery retains714 governance/runtime9, all earlier source/fixture/support controls and zero healthy forbidden reads/writes. Original results/tables/captures remain unchanged; current runtime admission stays separate. Full exact canonical CI/Dart remains required.
+
+Canonical5 clears recovery/Unicode/cursor/source-location, then exposes a progressive source-owner guard left behind by effect extraction7f9354e.24.2 binds compiler/policy/classifier, retains all eight old paths and116/60 controls, and adds two actual owners. Twelve source/file denials pass; four other backend consumers change only their count. The actual Dart consumer reveals three stale fixtures; valid pure/ordinary controls now distinguish exact static rejection and separate post-admission runtime/private-authority defenses. All seven groups, changed-file fatal analysis and repeat format pass. No runtime implementation changes; exact canonical CI/Dart remains required.
+
+Canonical4 clears recovery/Unicode, then exposes direct-only Dart registration checks.24.2 admits the verified complete wrapper in both cursor/root checkers, preserving60/54 original drift controls. Two positive forms and8 source denials per checker pass. Exactly one authored matcher test joins the existing cursor inventory,79-to80; all prior paths, semantic inputs, rollout and dated evidence remain. Three census denials and fresh historical recovery pass; no Dart source changes. Full exact canonical CI/Dart remains required.
+
+Canonical3 passes the historical recovery, then rejects a Unicode checker marker removed by source-suffix repair2.6.24.2 binds that check to the current edge-remainder/Raw-retention guards. The managed checker, three source-guard denials and13 actual Dart Unicode tests pass; all other checks and Dart sources are unchanged. Exact canonical CI/Dart proof remains required.
+
+The reached historical recovery blocker is repaired through exact source-bound fixture, product-image, support and CI predecessor views. Authored declarations preserve all old inputs/results and existing evolution owners. Focused controls and the exact isolated recovery PASS, retaining714 governance and all three runtime-source populations with zero healthy forbidden reads/writes. Cargo keeps its original three numeric controls; new first admissions reject ownership overlap. No product source, old table or generated snapshot is rewritten. Fresh exact canonical/Dart proof is required before landing.
+
+The first exact canonical run passed all eleven doctrines, then rejected undeclared temporary owners before Dart.24.2 reviews and registers five authored Perl tests and its new Python producer, all using ignored repository-local scratch. Exact census/negative controls remain unchanged; a fresh canonical run is required. Other storage/history work stays deferred.
+
+DART-STARTUP-READING.2.24.2 adds non-writing format verification while retaining drift failure. The actual gate argv rewrites an isolated drift fixture before repair; the retained real-formatter consumer now proves drift/pass fixture and actual-package byte identity. The test stage uses one worker with unchanged discovery. Canonical CI's Dart branch invokes the producer's complete mode, running every real gate stage and checking tracked bytes afterward; exact staged canonical proof with Dart enabled is required before this infrastructure commit lands. Syntax/book PASS. SDK status wording is corrected, .1.12 history is preserved under unchanged caps, and the unrelated TOOLBOX count discrepancy stays deferred26. Full SDK admission remains25.3.
+
 ## 2026-11-21 — migrate Dart regex adapters to owned views
 
 DART-STARTUP-READING.2.25.2 implements ADR0142: exported RuntimeRegexPattern/RuntimeRegexPatternMatch retain metadata/named members over Pattern/Match, while bounded adapters stop implementing deprecated SDK interfaces. SDK-input const constructor declarations remain; fromPattern copies compiled views. Explicit SDK result annotations migrate as documented. Alternation, helper and staged-probe seams use the owned types without schema/format/DSL changes. Fatal package analysis is clean; five-file format repeat0, focused93/7 consumers, unchanged five-record public output and book3/assertions/render PASS. Full25.3/24.2 and3.2/51.1 remain. Exact .1.11 narrative is preserved in the existing card under unchanged caps. Next non-writing gate24.2 before full SDK admission.
@@ -186,159 +224,3 @@ GENERATED-TASK-INDEX.1.0: Preserve partition choices, authority/bounds and histo
 ## 2026-11-19 — preserve task capacity directly from authored Git sources
 
 GENERATED-TASK-INDEX.0: Existing v1 admission selects59 closed Julia Verification fields and renews34168 bytes. All142 IDs,83 whole unselected bodies,70479 tail bytes and every non-Verification byte remain exact; eight oracle faults/two native mutations reject, public59+whole/native1169 PASS. TYPE parts/index/shared tools stay unchanged. Only authored selection/source-pin inputs and recipes are retained; generated reports stay ignored. Verified TYPE index1294-byte derivation and native missing-output2 are owned immediately by.1 before untracking. No new Julia reading/runtime admission. Focused data/doc gates and normal hooks govern landing.
-
-## 2026-11-19 — untrack two verified monitor-copy cohorts
-
-Remove tracking only from122 publisher-generated sidecars/251573 bytes. Original/index/local payloads and both five-source capsules remain exact; source/index controls, current generation, two historical readers and book checks pass. Existing guard/base/CI/source stages are unchanged; full CI stays at publication. No selected local file is deleted. Owner TYPE-REFERENCE-BOOK.1.2.23.4.45.3.1.
-
-## 2026-11-19 — untrack verified monitor copies and extend indexed declarations
-
-TYPE-REFERENCE-BOOK.1.2.23.4.45.3.0: Only62 copied monitor sidecars/191259 bytes lose tracking; all local hashes/modes and five Git-exact source inputs remain. Native current62/5 regeneration passes and its run disappears. Final detector18 and real-family force-add0/1/0 preserve the real index. A Windows-drive omission is reproduced and fixed; earlier17-case observations remain dated. Reviewed source shards extend the unchanged base. Exact Git457 preimages preserve old714/14/14 controls with12 new denials; old cleanup reader0 is historical integrity, not fresh Rust. Unpublished blobs remain for parent45.3 repair before publication. No generated report/snapshot is committed. Exact staged canonical CI governs landing. Recipes/limits: docs/checkpoints/generated-monitor-telemetry45-2026-11-19/REVIEW.md.
-
-## 2026-11-19 — bound outgoing monitor retention
-
-TYPE-REFERENCE-BOOK.1.2.23.4.45.2.2: Stream the actual Git pack without default raw retention; keep one bounded atomic latest receipt and leased diagnostics. Explicit --retain-pack preserves required consumer bytes locally. Final public146696756-byte/hash match at22 ahead, latest3/run absent; recurring three native measurements/six controls/exit71 and28 private refusals PASS. Real crash debris is fixed with managed publication temporaries. Completed native7440 checks are recovered after a disclosed post-reader TypeError; only consumed case packs/index293602904 logical bytes removed. Exact Git source preimages preserve historical monitor counts;14 separate CI stage denials retain prior714 governance controls. Authored metadata only, no generated payloads. Exact staged canonical CI governs landing. Recipes/limits: docs/checkpoints/monitor-retention45-2026-11-19/REVIEW.md.
-
-## 2026-11-19 — remove verified history-fixture source copies
-
-REPO-HYGIENE.24.2: Removed716184 distinct single-link copies of88 canonical Git history inputs after full byte/identity and host-liveness checks. Exact final226789 entries preserve102884 regular payloads/logical identities,120965 directories and2940 symlinks. Twelve controls/ten refusals and public post-disposal41 checks PASS; managed run absent/legacy588 unchanged. Legacy gdu61.20 ->2.33GB; root269986222080 ->211270926336 bytes, with local output overhead and physical-space limits explicit. First private liveness scope/count labels and active-root guard are qualified before disposal; original local observations remain. No generated payload/archive is tracked. Unmatched classification24.4 and checker24.3 remain scheduled; P1 bounded retention45.2.2/output45.3 follow. Recipes: docs/checkpoints/REPO-HYGIENE.24.2/REVIEW.md.
-
-## 2026-11-18 — bound history-fixture lifetime and protect report destinations
-
-REPO-HYGIENE.24.1: The committed helper passes41 checks but leaves a104124416-byte fixture outside managed cleanup; its pure report validator also accepts README.md. Allocate fixtures only inside the validated live managed run. Require fresh ignored reports outside scratch and create exclusively through checked directory handles. Final41 semantic rows match the baseline; success/default failure clean up, requested failure retention survives then purges only its isolated run, and all reports survive. Thirteen path/ownership/overwrite controls pass. Existing legacy copies remain for verified-only .24.2 classification. Exact staged canonical CI governs landing; no generated reports or snapshots are committed. Recipes and limits: docs/checkpoints/REPO-HYGIENE.24/REVIEW.md.
-
-## 2026-11-18 — regenerate and clean the Rust target
-
-TYPE-REFERENCE-BOOK.1.2.23.4.45.2.1: Removed original822736 target names/42762395648 allocated unique file bytes after fresh six PASS; stores/dependency preparation preserved. One focused reproduction passes six again, with all3708 payloads/full metadata exact across cleanup. Later six allocation-only transitions preserve every payload/logical stat field; actual payload/inode corruptions reject. Per-path byte proof replaces the invalid allocation-as-identity assumption; original aggregate refusal remains disclosed under4.2. Current target1.98GB; dated root du265335283712 bytes, about95.78GB lower than before monitor cleanup by that method. No physical/APFS net-space or full Rust/native admission. P1 fixture leak REPO-HYGIENE.24 follows. Evidence: docs/checkpoints/rust-target-cleanup45-2026-11-18/REVIEW.md.
-
-## 2026-11-18 — retire verified inactive diagnostic packs
-
-TYPE-REFERENCE-BOOK.1.2.23.4.45.2.0: Removed52 verified generated PACKs after producer stream hashes and final identity/lsof checks:55471996809 logical/55472107520 allocated metadata bytes; eight excluded packs unchanged. Current monitor regenerated146735949 bytes/18 ahead at4c6. Real corruption/link/boundary/held-file/replacement/unlink controls pass. Earlier cohort archive plans superseded by policy0140; authored recipes retained, historical raw replay unavailable. Cargo207.2GiB dry-run counts hardlinked names; unique target allocated42.76GB, not207GiB recoverable. Rust45.2.1 then P1 fixture leak REPO-HYGIENE.24 precede retention/audit. No physical/APFS or native admission. Evidence: docs/checkpoints/local-monitor-cleanup45-2026-11-18/REVIEW.md.
-
-## 2026-11-18 — keep generated artifacts out of Git
-
-TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.0: Adopted GENERATED_ARTIFACT_POLICY.md and global instructions for Codex, Claude Code and Gemini CLI. Registered an index-based guard with actual forced-add RED/authored-source GREEN; removed automatic Knowledge Map staging and regenerate it locally. Removed verified monitor archives/payloads, ten CPython cache files and canceled current-case generated additions from tracking, retaining authored sources and all local files. Replayed only17 unpublished commits, rebinding epoch pointers to identical source blobs; cached origin/main unchanged. Same monitor recipe:1100581449 ->146541681 bytes before the corrective commit. Unclassified checkpoint candidates remain owned45.3; no published-history rewrite or physical-space claim. Canonical CI is required for landing.
-
-## 2026-11-18 — retain operative fields in a v1 task-data epoch
-
-TYPE-REFERENCE-BOOK.1.2.23.4.44.0: Field-preserving v1 data epoch retains180 IDs/all88 unselected bodies/every non-Verification byte and complete prefix/frontier/125283-byte tail. Exactly92 closed fields renew37716 bytes. Nine controls/93 exact public queries/seeded29-epoch native587-to679 validation pass; canonical parser retains143 Scope inputs and detects a changed Scope. Reading stays deferred89/143; tools/CORE/format/caps unchanged. Parent admission44.1/shared operative-field guard44.2 and39/41 remain open. Evidence: `docs/checkpoints/task-capacity44-fields-2026-11-18/REVIEW.md`.
-
-## 2026-11-18 — recover the bounded largest-pack seed
-
-TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.0: Frozen52 older main estimates total55471996809 bytes; selected largest1499665864-byte source independently restores through50923 ranges/1524 recipes/670490328 payload bytes. Eight corruptions/actual-original order RED pass;662 native dictionary stdout bodies recover by verified Git identities. Actual encoder-work denial passes and restores both sidecars/alias after an initial strict sidecar refusal. Originals intact; remaining51 cohort members and canonical45.2 admission/disposal stay open. Evidence: `docs/checkpoints/monitor-cohort-seed45-2026-11-18/REVIEW.md`. First hook aggregate refusal is retained; only new prose is routed with exact reconstruction/four controls, accepted predecessors unchanged. Capacity44 precedes further growth, then new-monitor retention/reuse under45.1.1.1.
-
-## 2026-11-18 — qualify exact two-pack byte recovery
-
-TYPE-REFERENCE-BOOK.1.2.23.4.45.1.0: Two dated monitor packs independently restore175920419 original bytes; qualified2841 ranges/121 recipes/47583349 payload bytes, excluding supporting evidence and existing Git dictionaries. Eight semantic controls, actual-original ordering RED and native private-cap ordering pass. Original conservative epoch/refusal retained; originals untouched. Full cohort45.1.1 and canonical disposal45.2 remain open. Evidence: `docs/checkpoints/monitor-pack-recovery45-2026-11-18/REVIEW.md`.
-
-## 2026-11-18 — dispose of inactive closed compiler-cache groups
-
-TYPE-REFERENCE-BOOK.1.2.23.4.45.0: Removed1410 closed/unbound compiler-cache inodes:6585719947 logical/6588628992 allocated metadata bytes;25720 other entries retained. Rust6 passes with both old caches unavailable. Eight outside-link losses independently qualified; selected inodes original-exact, retained post-Rust stat identities exact. Twelve private/ten transition/five recovery controls pass; roots restored/no quarantine. Recreated cache retained; no physical/APFS net-space or full native claim. Evidence: `docs/checkpoints/compiler-cache-cleanup45-2026-11-18/REVIEW.md`.
-
-## 2026-11-18 — retain Perl root source anchors before path interpretation
-
-TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.1: All159 sources/322 I/O sites/52 unbound candidates retain655547 tokens/817218 nodes/51989 symbols/1002 opaque source gaps. Nine specimens/source RED/13 controls/current159 PASS. Distinct refused instruments remain retained. No binding/path/runtime/fixture admission. Safe cleanup45 is next under the director request. Evidence: `docs/checkpoints/perl-root-source-anchors-2026-11-18/REVIEW.md`.
-
-## 2026-11-18 — retain ten commentary-only task epochs within existing limits
-
-TYPE-REFERENCE-BOOK.1.2.23.4.43: Ten independently qualified commentary-only data epochs preserve52 IDs/all current contracts/open bodies/prefixes/tails;37 pointers renew9383 bytes. All62 public original-source queries and80 controls pass. Scope-bearing Conformance stays unchanged; further safe capacity is owned44. Historical audits/tests/retirements/reading remain historical; no tool/cap or native admission change. Evidence: `docs/checkpoints/task-capacity43-2026-11-18/REVIEW.md`.
-
-## 2026-11-18 — bound root qualification and preserve the existing index guard
-
-TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.0: Preserve root-parent contracts and every old ordered node/body; split plan0/source anchors1/conditional constructions2/reconciliation3, with capacity43 first. Existing TYPE index guard independently accepts the retained index and rejects canonical oversize at its exact bound. No new path/binding/fixture or runtime admission. Evidence: `docs/checkpoints/perl-root-qualification-plan-2026-11-18/REVIEW.md`.
-
-## 2026-11-18 — qualify closed path expressions and historical target identities
-
-TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.1: Preserve159 sources/322 IO/open192. Closed direct34(input32/output2),52 unbound initializer candidates/one closed/no corpus constructor request;33 conditional targets equal earlier32+baseline bytes/modes. Twelve inert specimens, actual source RED and11 evidence controls/current pass. No new fixture coverage or binding/root/native/registration admission. Evidence: `docs/checkpoints/perl-closed-path-expressions-2026-11-18/REVIEW.md`.
-
-## 2026-11-18 — qualify direct-open structural source data
-
-TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.0: Preserve all159 sources/322 inherited IO and helper fields. Add full322 statement trees/192 bounded operands/10128 Variable-family nodes;88579 leaf spans/eight authored specimens/changed-source RED/ten corruptions pass. Refine direct-open work into structure0/closed expressions1/root qualification2/reconciliation3. No finite path or native/semantic admission. Evidence: `docs/checkpoints/perl-direct-paths-2026-11-18/REVIEW.md`.
-
-## 2026-11-18 — preserve six historical task sources within existing limits
-
-TYPE-REFERENCE-BOOK.1.2.23.4.42: Six source-qualified data epochs preserve33 IDs/all CORE, complete unselected bodies/prefixes/tails;25 commentary pointers renew9649 bytes and39 source queries recover exact originals. Independent48 controls pass. Original audits/tests remain historical; wildcard/native custody4.2, legacy8 and guards39/41 remain open. The original native traceback is preserved losslessly after an actual portability refusal; the unchanged focused path gate and independent channel bridge pass. Evidence: `docs/checkpoints/task-capacity-six-2026-11-17/REVIEW.md`.
-
-## 2026-11-17 — bound finite Perl path qualification
-
-TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.0: Preserve the finite-path parent and every old task contract. Ordered slices own direct-open constructions, helper/caller target candidates and complete reconciliation. Inherited source/site/helper populations and all unresolved/generated/semantic/native limits remain; this plan executes no inspected helper and resolves no path. Evidence: `docs/checkpoints/perl-finite-path-plan-2026-11-17/REVIEW.md`.
-
-## 2026-11-17 — renew qualified task capacity without nested contract loss
-
-TYPE-REFERENCE-BOOK.1.2.23.4.40: PHASE6-DOCUMENTATION epoch preserves9 ordered IDs/all CORE, one full unselected body, prefix and entire15683-byte frontier/tail. Eight commentary pointers reduce26685 to23730 bytes, renewing2955. All ten public queries, independent seven controls and current target/manifest check pass. MEDIUM projection loses two indented definitions; source unchanged, excluded and guard/history audit41 owned. Original May claims stay historical. Evidence: `docs/checkpoints/task-headroom-qualified-2026-11-17/REVIEW.md`.
-
-## 2026-11-17 — qualify Perl read-helper formal and caller source forms
-
-TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.1: Retained159 sources/322 IO sites:128 file-read source routes,83 named read-helper definitions,81 adjacent-formal and one direct-argument relation. All342 matching Words remain:83 declarations/14 keys/243 same-source named call forms/two without a bounded formal relation. Of243 caller relations,172 have a syntactically scalar prefix and71 remain missing/list-expansion unqualified. Twelve source specimens plus phase control, actual formal-swap RED, nine evidence controls/promotion RED and current159 pass. No evaluated path, callee, phase or runtime/admission closure. Staged whitespace repair uses an exact archived-source landing bridge; controlled native outputs remain identical. Evidence: `docs/checkpoints/perl-read-helper-sites-2026-11-17/REVIEW.md`.
-
-## 2026-11-17 — bound Perl helper/caller source qualification
-
-TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.0: Preserve the full helper/caller parent contract and all159 inherited sources. Ordered children own formal/open/call-site qualification, finite literal/root/File::Spec target paths, then reconciliation. All unmatched, library/process/generated, broader semantics and native/registration owners stay open; no new source classification or execution. Evidence: `docs/checkpoints/perl-helper-caller-plan-2026-11-17/REVIEW.md`.
-
-## 2026-11-17 — qualify nonadjacent Perl literal source candidates
-
-TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.1: Bounded single-my literal source pass:159 sources/322 IO sites/192 opens/3218 quoted variable statements/188 literal declarations; no new nonadjacent binding, one adjacent baseline preserved and122 unresolved file operands retained. Eight source specimens, actual intervening-write RED, eight evidence controls and current160 input identities pass. No source program executes; broader semantics/native/registration admission remains open. Evidence: `docs/checkpoints/perl-nonadjacent-literals-2026-11-17/REVIEW.md`.
-
-## 2026-11-17 — renew closed book-task narrative capacity
-
-TYPE-REFERENCE-BOOK.1.2.23.4.38: Existing MDBOOK-VARIANT-AGNOSTIC epoch preserves8 IDs/all CORE/two complete bodies/full18599-byte tail; six pointers renew6521 current-text bytes. All nine public queries, independent ten-control recovery and current target/manifest check pass. The actual legacy dependency alias RED/canonical GREEN is excluded here and owned by pending39; no shared tool, cap, runtime or original book-proof change. Larger source proposals and the actual failed legacy-field preservation probe remain intact; current writer uses only qualified canonical contract fields. Guard39 is P2 after agreed coverage, earlier before any epoch needing that legacy dependency spelling. Evidence: `docs/checkpoints/task-headroom-closed-2026-11-17/REVIEW.md`.
-
-## 2026-11-17 — publish the approximate-budget checkpoint
-
-TYPE-REFERENCE-BOOK.1.2.23.4.30.2.1: Published checkpoint3e04f083 after the exact default canonical gate and normal hooks. Fresh Git/API/local refs agree; hosted runs0 matches disabled CI. The local outgoing estimate was1499665864 bytes, not wire size. Historical event recovery and six controls pass; source discovery/registration/native admission and monitor gaps remain open. The parent manual list omitted37; this handoff repairs37/new38 using bounded public-query proof. This later focused record needs fresh canonical proof at its own next push. Evidence: `docs/checkpoints/publication-outcome-2026-11-17/REVIEW.md`.
-
-## 2026-11-17 — prepare the director-authorized canonical checkpoint
-
-TYPE-REFERENCE-BOOK.1.2.23.4.30.2.0: Prepare the exact staged checkpoint and align the public budget paragraph with the received director clarification. Full canonical CI and normal hooks remain mandatory; original discovery/registration/native-admission owners stay open. No push or new test/coverage/wire metric is claimed by preparation. Exact staged-candidate receipt and normal hooks gate this canonical leaf. Actual publication observations belong to push/outcome1. Evidence: `docs/checkpoints/publication-checkpoint-2026-11-17/REVIEW.md`.
-
-## 2026-11-17 — retain the dated artifact review and publication-priority handoff
-
-TYPE-REFERENCE-BOOK.1.2.23.4.37: 1322 dated metadata rows agree across the eight published scopes; six evidence controls and a stage-byte source RED pass. All artifacts/caches/proof remain retained; nothing removed. The actual logical Git-index input exactly matches its clean-base tree inverse, avoiding a duplicate large index packet. Director clarifies approximate1.5GB: finish current37, full CI and normal workflow, then checkpoint push; discovery/registration/native admission remains open. The original helper-plan reader refuses the real live-state handoff; default recovery now binds accepted36428fa1 while explicit current mode stays distinct. Old RED/new historical GREEN/current RED and original sources remain retained. Evidence: `docs/checkpoints/artifact-review-2026-11-17/REVIEW.md`.
-
-## 2026-11-17 — bound the remaining Perl helper and path work
-
-TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.0: Split the helper/path obligation into nonadjacent literal bindings, helper/caller targets, library/process/non-open origins and final reconciliation. Parent Goal/Acceptance/Continuation and the full inherited159-source cohort remain binding; generated/inline, independent semantics and native/publication prerequisites stay separate. Evidence: `docs/checkpoints/perl-helper-path-plan-2026-11-17/REVIEW.md`.
-
-## 2026-11-17 — reconcile remaining Perl IO source forms
-
-TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.1.2: 159 retained sources/322 IO sites round-trip under PPI1.270; all320 original sites and34 earlier literal sites reconcile. Open forms:32 literal reads/two literal writes/35 scalar-output declarations/one process pipe/96 unresolved read operands/26 unresolved write operands. Non-open:121 readline syntax sites and nine Word candidates. Four independent specimens, actual scalar-reference removal RED and six evidence controls pass; current177 inputs agree. No application execution. Evidence: `docs/checkpoints/perl-other-io-2026-11-17/REVIEW.md`.
-
-## 2026-11-17 — qualify adjacent Perl literal-variable inputs
-
-TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.1.1: All159 original/named Perl sources round-trip under PPI1.270:192 open sites, one bounded adjacent literal-variable read and191 unmatched sites. The read supplies the historical scalar-copy comparison baseline, never a new runtime verdict. Current190 input bodies/modes, six independent source specimens, actual intervening-write RED and seven evidence controls pass. No application source executes. Evidence: `docs/checkpoints/perl-variable-literal-qualification-2026-11-17/REVIEW.md`.
-
-## 2026-11-17 — renew staged closed-task narrative capacity
-
-TYPE-REFERENCE-BOOK.1.2.23.4.36: The existing staged-task epoch preserves15 ordered IDs/all CORE fields, two full unselected bodies and the19108-byte frontier/tail. Thirteen closed pointers reduce current text43523 to31551 bytes, renewing11972 bytes under unchanged limits. All16 public queries/ten corruption controls/current target-manifest identities pass. Parent links35/36 pass three public queries/two controls. No SDK or new runtime/admission credit. Evidence: `docs/checkpoints/task-headroom-staged-2026-11-17/REVIEW.md`.
-
-## 2026-11-17 — qualify literal Perl open paths
-
-TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.1.0: The bounded literal-open grammar classifies34 of191 open Word sites across145 Perl sources:32 input reads/32 targets and two declared output writes. All157 unmatched open sites remain explicit. Current189 bodies/modes, five independent source specimens and eight evidence controls pass. Actual changed read-to-write source makes the old oracle RED at lexer exit0. No application test, runtime IO or output production is observed. Evidence: `docs/checkpoints/perl-literal-open-qualification-2026-11-17/REVIEW.md`.
-
-## 2026-11-17 — qualify named Perl includes
-
-TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.0: Fourteen named Perl includes across three parents resolve to twelve suite sources and two probe libraries; one nested cold-child source is retained separately. All fifteen target/context documents round-trip under PPI1.270; current31 bodies/modes, earlier eleven callable edges and eight corruption controls pass. Caller-guarded plans, helper standalone guards, truth/defined load checks and parent source-selection multiplicities2/2/1 remain explicit. No application test or cold child runs. Evidence: `docs/checkpoints/perl-named-includes-2026-11-17/REVIEW.md`.
-
-## 2026-11-17 — freeze Perl loader token census
-
-TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.0: All145 Perl source documents round-trip through installed PPI1.270 with no unknown-token qualification or stderr. Overlapping lexical candidate groups are122 IO/readline,143 eval/process,84 named-helper,127 non-Word/heredoc and three nonblock-do files. Four controlled specimens pass; actual promoted-quote source is RED against the old oracle, and the controlled compiler sentinel exits255 while static lexing succeeds. Current162 input bodies/modes pass. These are lexical candidates, not resolved file edges or reached runtime calls; no LinkedSpec test/SDK execution. Evidence: `docs/checkpoints/perl-loader-token-census-2026-11-17/REVIEW.md`.
-
-## 2026-11-17 — qualify bounded Lua named selection
-
-TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.0: Eleven Lua candidates have no direct configured-driver/shared-runner operands or literal basename references in1107 regular Git blobs under six named project subtrees. Two isolated inert Bash blocks select44 operands each; missing/duplicate runner controls are RED at exit0. Shared source has83 literal dofile calls, no dynamic dofile sites and all16 earlier named candidates. Current23, positive locator and qualified reader proof pass; seven shared helper bodies are unchanged. Actual expanded-reader first-use capture is missing and remains disclosed under4.2; no SDK or complete transitive/admission claim. Evidence: `docs/checkpoints/lua-transitive-selection-2026-11-17/REVIEW.md`.
-
-## 2026-11-17 — qualify generated Rust loader inputs
-
-TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.2: Generated Rust source qualification resolves320 bindings/319 targets: manifest plus315 corpus files, three Count macros/two fixtures and one embedded grammar. Three parent tests/two emitted test templates/three Cargo command templates/eleven filesystem sites, 17 Count rows/two trace selectors,442 current inputs/321 historical identities/twelve controls pass. Original duplicate-method refusal remains exact; no Cargo/SDK or admission. Evidence: `docs/checkpoints/rust-generated-loader-qualification-2026-11-17/REVIEW.md`.
-
-## 2026-11-17 — renew closed Perl AST task narrative headroom
-
-TYPE-REFERENCE-BOOK.1.2.23.4.35: Existing epoch preserves28 IDs/all CORE/five unchanged bodies/full52263-byte tail;23 closed pointers reduce88302 to75228 current bytes. All29 public queries/ten controls/current target-manifest identity pass;13074 text bytes renewed. No SDK or physical-reclamation claim. Evidence: `docs/checkpoints/task-headroom-perl-ast-2026-11-17/REVIEW.md`.
-
-## 2026-11-17 — qualify ordinary Rust source loaders
-
-TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.1: Rust21 sources retain38 literal fixtures plus21 embedded grammar dependencies,59 bindings to39 targets,21 filesystem sites, five readbacks/six write-only exports/twelve env sites/seven emitted-string roles/three row selectors/two execution qualifications. Historical61/eleven victim-sensitive controls/current159 and two original reader refusals pass. No Cargo/SDK or admission. Evidence: `docs/checkpoints/rust-loader-qualification-2026-11-16/REVIEW.md`. The first normal hook rejects task bytes1753 over the unchanged ceiling. Exact candidate/diagnostic retention and a bounded new summary restore227-byte headroom; all unselected bodies and contracts persist. Immediate existing-epoch renewal35 precedes continuation.
-
-## 2026-11-16 — qualify Julia direct loader roles
-
-TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.0: Julia20 sources account for all52 file-read sites,69 fixture/grammar/support bindings to49 targets,14 same-process generated Modules and12 optional capture conditions. Three execution qualifications,69 older identities,13 corrected controls and current169 pass; a separate victim oracle exposes the original positional-control defect. No Julia/SDK execution or admission. Evidence: `docs/checkpoints/julia-loader-qualification-2026-11-16/REVIEW.md`.

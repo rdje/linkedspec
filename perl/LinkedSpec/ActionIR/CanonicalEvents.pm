@@ -125,6 +125,27 @@ sub _registered_user_function_value_drop_event {
  }
 }
 
+sub _helper_can_match_statement {
+ my ($event, $frame, $code, $statement) = @_;
+ # Unknown/custom splitter results keep the existing opaque queue behavior.
+ return 1 unless ref($frame) eq 'HASH' && defined($frame->{source})
+  && !ref($frame->{source}) && defined($code) && !ref($code)
+  && $frame->{source} eq $code && defined($frame->{raw})
+  && !ref($frame->{raw}) && $frame->{raw} eq $statement;
+ my $span = $frame->{source_span};
+ return 1 unless ref($span) eq 'HASH' && defined($span->{start}) && defined($span->{end})
+  && !ref($span->{start}) && !ref($span->{end})
+  && $span->{start} =~ /\A[0-9]+\z/o && $span->{end} =~ /\A[0-9]+\z/o
+  && $span->{start} <= $span->{end} && $span->{end} <= length($code)
+  && substr($code, $span->{start}, $span->{end} - $span->{start}) eq $statement;
+ my $origin = LinkedSpec::ActionIR::SourceOrigins::_origin_for($event);
+ # A frame cannot grant missing helper authority or reinterpret custom trimming.
+ return 1 unless $origin && $origin->{raw} eq $statement;
+ return $origin->{source} eq $code
+  && $origin->{source_span}{start} == $span->{start}
+  && $origin->{source_span}{end} == $span->{end}
+}
+
 sub _build_canonical_action_ir_events {
  my ($label, $code, $helper_events, $deps) = @_;
  $deps = {} unless ref($deps) eq 'HASH';
@@ -196,9 +217,18 @@ sub _build_canonical_action_ir_events {
   my $frame = $source_frames ? $source_frames->[$statement_index] : undef;
   ++$statement_index;
   my $matched_helper = 0;
-  if (exists $helper_event_queue{$statement} && @{$helper_event_queue{$statement}}) {
+  my $queue = $helper_event_queue{$statement};
+  my $matched_index;
+  if (ref($queue) eq 'ARRAY' && @$queue) {
+   for my $index (0 .. $#$queue) {
+    next unless _helper_can_match_statement($queue->[$index], $frame, $code, $statement);
+    $matched_index = $index;
+    last;
+   }
+  }
+  if (defined($matched_index)) {
    $matched_helper = 1;
-   my $event = shift @{$helper_event_queue{$statement}};
+   my ($event) = splice(@$queue, $matched_index, 1);
    my $exclusive_statement = delete $event->{_exclusive_statement};
    delete $helper_event_queue{$statement} if $exclusive_statement;
    push @canonical_events, $event;

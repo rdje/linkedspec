@@ -23,7 +23,13 @@ answers:
   - "why can nested successor verification report an intermediate image"
   - "which exact RAM CI inverse preserves earlier objective controls"
   - "how does generated-artifact policy preserve the historical CI source stages"
-date: 2026-11-19
+  - "why did historical recovery reject committed November21 product sources"
+  - "how does the Dart formatter CI inverse preserve earlier historical checks"
+  - "why must first image admission preserve dedicated runtime evolution controls"
+  - "why does historical recovery reject the progressive carrier integration"
+  - "how do seven progressive source views preserve historical objective evidence"
+  - "how does current Dart alias and storage repair preserve committed historical images"
+date: 2026-11-21
 status: bounded evidence reconciliation; exact canonical acceptance governs parent closure
 tags: [language-readiness, recursion, context, lossless, authoring, evidence]
 evidence: "Historical probes retain evidence, authoring costs and open defects; no completeness claim follows."
@@ -231,3 +237,95 @@ qualified recovery passes12 new refusals,714 original governance denials and
 both prior14-control populations. The unchanged CI body is an identity source
 row; the prior-stage falsifier targets the actually changed detector. No old
 runtime result or generated source snapshot is refreshed.
+
+## November21 product and Dart CI input stages
+
+`DART-STARTUP-READING.2.24.2` reaches stale source guards while qualifying the
+non-writing Dart gate. Authored declarations in `verify_objectives.py` admit
+exact Git images at e00770976 after their existing committed predecessors.
+Eight successor declarations retain the complete previous admission records;
+seven first admissions retain the exact source hashes/revisions recorded by the
+original milestones. No source file is swapped, historical execution rerun, or
+historical result promoted to current runtime proof. The earlier tables remain
+unchanged. Declaration serialization is in memory, with no new generated table.
+
+First admissions exclude paths already owned by dedicated evolution verifiers.
+In particular, Cargo.toml stays with the numeric evolution and retains its three
+reason-sensitive denials. The current Rust module-registration support image is
+checked against e007 before the older numeric-support bytes are exposed to its
+original five support controls. Current-source denials remain separate.
+
+Phase0 first reverses exactly the two committed49ae handler-compilation subtests,
+then the existing twenty- and six-assertion inverses. The Perl inventory support
+view verifies only the five reviewed temporary-owner additions and restores the
+exact committed manifest before the older storage checks. The live storage
+census continues to validate the current manifest.
+
+The owned Dart CI stage uses the existing `SourceBackedCIStage` interface with
+literal source/preimage and producer-support declarations. It verifies the exact
+complete-mode wrapper insertion and one Python temporary-owner addition, then
+restores Git e007 inputs before the unchanged task-index, declaration, monitor,
+policy and RAM stages. Its activation identifies the committed predecessor;
+the candidate bytes are not described as a committed image. New CI controls have
+their own result field, and all earlier controls keep their original inputs.
+
+Canonical6 subsequently rejects the intentional progressive contract change.
+The actual frozen input set also contains its checker and all five admitted
+consumer sources. Seven authored source/preimage pairs now bind their exact
+current hashes to regular Git e007 preimages, each matching the original
+milestone source hash. The existing source-backed interface validates those
+current bytes and the independent owner-regression producer before supplying
+the old bytes in memory. Its activation identifies only the committed
+predecessors; no current candidate is described as a committed capture.
+
+These seven paths are disjoint from the existing image and runtime-evolution
+owners. Their separate progressive_source_evolution report does not alter the
+original governance/runtime update populations. Twenty-one direct source
+corruptions and eight source/support input faults reject. The independent
+source-view producer compares all seven preimages to Git and retains the earlier
+26 image, nine declaration, seven storage, three numeric and ten CI denials.
+Current progressive semantics remain covered by the live checker and Dart
+consumer described in [[dart-progressive-span-dispatch-carriers]]. No old
+checkpoint, result, source table, captured archive or runtime matrix is rewritten.
+
+Focused commands:
+
+```sh
+bash tools/run_python_project_data.sh tools/test_phase0_handler_fixture.py
+bash tools/run_python_project_data.sh tools/test_current_objective_images.py
+```
+
+The exact isolated recovery command in this card passes with zero healthy
+original-log reads or tracked-file writes. It retains714 governance denials,
+the three original runtime-source populations,26 current-image denials and the
+new fixture/declaration/support/CI denials plus seven progressive views and29
+source/support denials. Healthy original-log reads and tracked writes remain0.
+This is historical-integrity proof.
+Exact staged canonical CI with Dart enabled and actual package byte-preservation
+remains required before24.2 lands; full SDK/public admission remains25.3.
+
+## November21 current alias and storage source views
+
+The reached Dart alias defect changes action_parser after the exact e007 image
+admission above. A new single-source view validates its actual current hash,
+regular Git e007 predecessor and exact nine-line guard insertion. It supplies
+only that predecessor to the existing committed image chain; no old admission
+hash or historical result moves. A separate report identifies current bytes
+without describing the uncommitted candidate as a committed capture.
+
+The reached storage census repair similarly adds only the CLI-trace and
+regex-brace owner declarations to test_dart_project_data_storage.sh. Its regular
+Git preimage matches the original frozen source hash. Its own exact source view,
+two-insertion inverse and separate current report preserve that original input.
+Each stage rejects appended, missing, prior and corrupt actual input (four
+controls). The independent source-image producer checks both against real Git
+and preserves every earlier26/9/7/3/10/29 control population. Sources remain
+unchanged by this proof. Current runtime and containment proof come from the
+real Dart gate, separately from historical integrity.
+
+The actual isolated recovery with both views exits0. Healthy original-log reads
+and tracked-file writes remain0; all original714 governance/runtime9,26 image,
+nine declaration,31 Phase0, seven storage, three numeric, ten CI and29 progressive
+denials remain, with four alias and four Dart-storage denials added. The exact
+current-source reports match the actual files; this is historical-integrity
+proof, alongside the separately passing complete Dart component.

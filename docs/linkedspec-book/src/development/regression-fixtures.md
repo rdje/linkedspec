@@ -20,6 +20,16 @@ The test file includes several kinds of checks:
   to `noncore/` and no longer participates in the core gate,
 - trace and runtime-context checks.
 
+Runtime fault fixtures compile their authored specification before injecting a handler or descriptor failure. This preserves compiler admission and tests the intended invocation diagnostic. Invalid generated code is rejected during construction. Line comments consume a same-line closing brace, so a valid action places that brace on the following line.
+
+The source-preservation check below retains all named Phase0 groups and original DSL inputs, checks the reviewed fixture changes, and applies every earlier historical inverse without changing recorded results:
+
+```sh
+bash tools/run_python_project_data.sh tools/test_phase0_handler_fixture.py
+```
+
+Native diagnostic fixtures retain their complete historical observations. When an unchanged dispatch statement moves, the current factory consumer derives its location from both the admitted Git source and the actual loaded module, then projects the expected coordinate. Actual error text, callback behavior, and lifetime observations remain intact. Changed or ambiguous dispatch statements fail the source check; altered messages still fail comparison. These fixtures require their declared Git history.
+
 ### Validation fuzzing harness
 
 A dedicated validation fuzzing harness exists at:
@@ -74,6 +84,26 @@ An edited artifact, copied source or added selector remains a positive candidate
 the existing untracked-discovery and concurrent-scan checks still run. This
 classification grants no authoring compatibility or executable admission.
 
+## Diagnostic fixtures must reach the intended layer
+
+A negative observation fixture needs valid rule boundaries before it can prove
+an observation-specific diagnostic:
+
+```text
+Top:: I { value = observe_recognition(observation["nested"], call(Child)) }
+Child::AND /x/
+```
+
+The invalid target produces `source_location_recursive_observation_target`.
+Putting `Child::AND /x/` after the closing brace on the same physical line instead
+leaves unsupported text in `Top`; it tests paragraph rejection before observation
+validation. Compact authoring permits a header and its members on one line, while
+each next rule header starts a new line.
+
+The Rust observation consumer retains both malformed compact inputs as grammar
+controls and uses separate lines for its target/operand fixtures. Its original
+diagnostic expectations and six other behavior/carrier tests remain unchanged.
+
 ## Behavior checks across lowering changes
 
 Compiler output can add materialized receiver values or endpoint guards without
@@ -100,3 +130,74 @@ image and predecessor checks. It reports the actual current fixture hash as a
 separate source stage; it does not refresh old hashes or claim a new runtime
 admission from historical results. Complete canonical CI and normal commit hooks
 remain the landing requirements.
+
+## Regenerating private-factory comparison inputs
+
+Seven native callback regression suites reconstruct their comparison inputs
+from authored historical Git sources and unchanged diagnostic instruments.
+Their recipes are in `tools/factory_history.py`; generated observation files
+are local outputs and are not version controlled. Use a full-history clone:
+missing declared Git objects produce an explicit error, and current sources
+never stand in for the historical implementation.
+
+Run an individual consumer from the repository root:
+
+```sh
+bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/actionir_flow_required_capture.t
+```
+
+The helper runs warm and cold instruments against the original Perl namespace
+in disposable ignored storage on the repository volume. It reuses installed
+Perl and its standard libraries; it does not promise an archived toolchain.
+No stored observation file is needed. The complete original case population,
+callback arguments, identities, effects and authority assertions remain checked.
+
+Diagnostics retain their full text and source paths. Only source-bound
+unchanged statements and two explicitly reviewed callback-wrapper sites map
+to their original line coordinates; unknown edits fail. The predicate fixture
+also expresses the current value-lowering contract explicitly: a rejected
+function-call parse does not prevent once-only lowering of a literal or block
+value. Historical data is never refreshed to manufacture a passing oracle.
+
+## Historical input admission and current execution
+
+Canonical CI also checks retained historical observations. It validates current
+source identities before exposing exact predecessor views to the older
+oracles. These views stay in memory; they preserve the current checkout and
+every original historical result. A passing historical audit does not establish
+that the current runtime passes those language objectives.
+
+The progressive span-dispatch integration has a reviewed view for its contract,
+checker, and five backend consumers. It verifies exact current hashes and its
+supporting regression producer, then supplies their real Git predecessor bytes
+in memory. This preserves earlier evidence after effect-owner extraction and
+admission-fixture repairs. Current behavior is checked by current consumers;
+the historical view grants no new runtime admission.
+
+The failed-handler fixture transition restores exactly two committed subtests
+before the existing twenty-value and six-assertion inverses. Product source
+admissions bind whole files to exact Git images and retain all earlier admission
+records. First admissions exclude paths with an existing evolution verifier;
+for example, the numeric Cargo configuration keeps its original controls.
+Owned manifest and Dart CI changes have separate guards before the older CI
+stages. Their activation identifies a committed predecessor, while uncommitted
+candidate bytes remain explicitly labeled.
+
+From the repository root, check these input transitions with:
+
+```sh
+bash tools/run_python_project_data.sh tools/test_phase0_handler_fixture.py
+bash tools/run_python_project_data.sh tools/test_current_objective_images.py
+```
+
+The exact historical recovery replay is:
+
+```sh
+bash tools/run_python_project_data.sh docs/checkpoints/SPEC-LANGUAGE-SELF-CONTAINMENT.1.3.3.0.4.2.1-proof.py
+```
+
+These checks retain the older denial controls and test new source corruption
+separately. Commit the authored recipes and declarations; generated observations
+and fixtures stay in ignored repository-local storage. This admission creates
+no generated source snapshot. Current execution still requires the selected
+runtime checks and the receipt-bound canonical gate at its designated boundary.

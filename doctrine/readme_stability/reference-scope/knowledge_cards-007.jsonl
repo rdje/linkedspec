@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":5469,"lines":72,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-semantic-runtime-observation-derivation.md","sha256":"8a0f38af8b83e3d243fc664352bdabc93804db8339af973ef0ace18e90df9d86","type":"member"}
 {"bytes":5692,"lines":74,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-semantic-runtime-observation-direct-capture.md","sha256":"9482f097faa0750edfb3704b3dbafecae1cd30088666a5145d73e14872c5b85c","type":"member"}
 {"bytes":5846,"lines":72,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-semantic-runtime-observation-generated-routes.md","sha256":"45cd82c48161a7746bcfce04d8275492be81a20affb125c08e7372c4abf04c8e","type":"member"}
 {"bytes":5853,"lines":73,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-semantic-source-foundation.md","sha256":"7a2002006994fd5265833d18e09b9a5fbf246cd5555a900555018ead4de5a7bd","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":2689,"lines":34,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-actionir-user-call-diagnostic-handoff.md","sha256":"552f283a95af4d1dbf973e5d80d862f5a3171ce4e181cfefb83f19dfae32d046","type":"member"}
 {"bytes":2476,"lines":38,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.1.1","path":"docs/knowledge/perl-adjacent-literal-variable-bindings.md","sha256":"7115332da7b7a7e4d0abca5eeed2e4e0af343e7bc28f3d2b5d8c62893d63187b","type":"member"}
 {"bytes":2944,"lines":38,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-aggregate-selector-compile-rejection.md","sha256":"82c5afb450faeddf052b29bbf356767ffacb5b29c332622f58cf1e9bf010879d","type":"member"}
-{"bytes":4757,"lines":60,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-all-producer-source-acceptance.md","sha256":"729dacfff9fcad6a61b8d2ec9b0ff95b7f053d965e82f117dca55be84dd6dfef","type":"member"}

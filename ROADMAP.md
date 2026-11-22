@@ -1,4 +1,4 @@
-November21 product frontier: Readiness3.2.0 exposes three recognition entry profiles across six runtime routes despite equal ordinary-call payload/cursor. Authored producer retains the counterexample, not a portable oracle. P1 contract/entry repair3.2.1 is next; full discovery/admission3.2.2 retains3.2/51.1 scope and existing Dart24/25 blockers. Prior4.1-4.6 remains focused-checked; no new runtime or gate change. Maintenance remains separate under24.
+November21 product frontier: SDK25.2/case25.4 are implemented. Gate24.2 passes the complete Dart component and source preservation; exact canonical receipt governs landing. Public25.3 original acceptance follows clean landing. Entry3.2.3.1 remains a separate director decision; full3.2/51.1 retain scope. Maintenance stays deferred under24.
 November21 DBIQNP follow-up: PARSER-AUTHORING-APIS.5 owns closure-agenda intake; deferred .6 owns eventual decisions and agreed follow-up. Capture semantics and implementation remain unselected; closure work remains deferred under24.
 
 November17 current PNT frontier: Published checkpoint3e04f083/outcome14faadc4 retained. Capacity38 is focused-verified through the existing MDBOOK narrative epoch; original nonadjacent source work resumes. Legacy dependency guard39 is scheduled before affected epochs; discovery/registration/native admission stays open.
@@ -59,7 +59,7 @@ The full-reading audit is separately deferred. Ordinary fixes use targeted readi
 CI evidence intake `SESSION-STARTUP-READING.80.0` records eleven visible Rust test-build stages / 78m02s and a separate newer-OS pre-main observation. Pending `.80.1-.4` own public RGX build observations, upstream reports and LinkedSpec-owned target retention; the September13 director update cancels the build-on-update-only/no-rebuild requirement and authorizes normal Cargo builds. `.81.1-.2` own current-OS causal diagnosis/remediation; all implementation gates remain. Canonical capacity commit `bef5dafd` passes nine doctrines, required consumers, CLI 66x2 and Phase0 1032/1032 (1163s for Phase0 only; 25 optional skips). Containment `.11` closes under that explicit one-time focused exception at ad64f76f; Dart reading closes under .3.2 / ADR0114; Julia has completed52/52 reading groups; containment .13 is committed at30723f0f0 under ADR0116 and .3.2 closes reading under explicit ADR0117 approval; Lua .1.2 source reading is next; the original CI intake is committed at eaf4331e and the former build-on-update directive is preserved as superseded history.
 
 
-Rule-local cursor rollout is closed at 79 files / 8 complete + 0 pending / 60 mutations; recurring backend proof
+Rule-local cursor rollout is closed at 80 files / 8 complete + 0 pending / 60 mutations; recurring backend proof
 remains `tools/check_rule_local_cursor_five_backend.sh`.
 Duplicate-slot rollout is closed at 7 complete / 0 pending; recurring proof remains
 `tools/check_duplicate_regex_slot_identity_five_backend.sh`.

@@ -206,6 +206,7 @@ void main() {
       );
       final seeks = row['cursor_policy'] == 'seek';
       final expected = switch (id) {
+        'word_and_upper_open_body' || 'word_and_upper_open_top' => <Object?>[],
         _ when !seeks => null,
         'default_body' ||
         'default_top' ||

@@ -48,7 +48,7 @@ The retained Perl regression subset has focused passing evidence. `pick_keys` ke
 > and primary help/request trace no longer expose the retired flag. One exact
 > 15-role consumer now admits the complete projection on both Lua ABIs;
 > v1 generated artifacts must be regenerated. The recurring six-runtime plus
-> selected 5x2x5 gate and current public surfaces are admitted at 79 migration
+> selected 5x2x5 gate and current public surfaces are admitted at 80 migration
 > files, 8 complete / 0 pending, and 60 rejected mutations.
 >
 > **Accepted source-location/cursor architecture:** ADR `0056` requires one backend-neutral immutable model
@@ -202,7 +202,7 @@ The retained Perl regression subset has focused passing evidence. `pick_keys` ke
 > Progressive neutral `.14.6.1` reserves
 > `value = dispatch_span("expr-v1", "Expr", span)` as a dedicated fail-only private expression. Its checker passes
 > 2 immutable registry entries, 2 sources/8 rebased views, 6 authority, 6 cancellation, 8 chain, 4 execution
-> cases, 9 Rust + 8 Dart + 9 Julia + 9 Lua carrier paths and 10 outward guards with zero backend guards, 26
+> cases, 9 Rust + 10 Dart + 9 Julia + 9 Lua carrier paths and 10 outward guards with zero backend guards, 26
 > diagnostics, 9/9 rollout, 116 contract mutations, and public governance over six documents / twelve stale
 > denials / ten outward guards / sixty mutations. Perl, exact cfg-enabled Rust, Dart, Julia, PUC Lua, and LuaJIT
 > are privately admitted. The exact five-source/six-route recurrence driver plus four support ledgers owns the

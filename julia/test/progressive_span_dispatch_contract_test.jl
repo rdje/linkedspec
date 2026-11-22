@@ -177,7 +177,7 @@ end
             "chain_cases" => 8,
             "execution_cases" => 4,
             "rust_carrier_paths" => 9,
-            "dart_carrier_paths" => 8,
+            "dart_carrier_paths" => 10,
             "julia_carrier_paths" => 9,
             "lua_carrier_paths" => 9,
             "backend_guard_groups" => 0,

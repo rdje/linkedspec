@@ -6,7 +6,8 @@ answers:
   - does Dart body fluent parsing discard invalid suffixes
   - where is the Dart standalone fluent remainder lost
   - which repair owns Dart body fluent whole-token parsing
-date: 2026-11-20
+  - where is the exact Dart reading child 13 narrative
+date: 2026-11-21
 status: normal source acceptance repaired with focused checks under DART-STARTUP-READING.2.6
 tags: [dart, parser, fluent, unicode, diagnostics, DART-STARTUP-READING]
 evidence: "DART2.6 forwards standalone fluent remainders and preserves failed suffixes in both body loops. The three previously accepted malformed fluent forms now retain Raw and reject; all7 original fluent controls are frozen in body_suffix_retention_test.dart. Selected69 focused tests pass."
@@ -123,3 +124,13 @@ DART_BODY_FLUENT_VERIFY
 
 Related: [[unicode-rule-label-contract]], [[dart-core-spec-parser]],
 [[dart-semantic-introspection-authority-map]], [[dart-spec-lexical-boundary-defects]].
+
+## Exact reading narrative — DART-STARTUP-READING.1.13
+
+These three historical fields are routed verbatim from the completed task leaf
+to permit current blocker ownership under the unchanged task-family budget.
+They describe the September9 reading checkpoint, not a new runtime replay.
+
+  Comprehension: Completes staged v1 function-index parsing, metadata-preserving bodyAst copying, list/map/signature equality and contextual phase errors. Reads all 806 pinned Unicode ranges plus binary-search membership, nonempty complete-label validation and supplementary-safe UTF-16 prefix slicing. Completes function parser construction/execution, output-wrapper normalization, default cached parser and upward logical-spec lookup. Shell prefix covers projection/trace/error boundaries, definition node dispatch and fixed/typed-v1 versus variadic-v2 parameter metadata; .1.14 resumes arity/body/sidecar projection at line 253.
+  Findings: Seven targeted controls establish standalone body-fluent suffix loss: .Töp() becomes T; .Top-Rule() and .Top() @unexpected match the accepted .Top() AST and compile. Own-line/no-ASCII-prefix controls retain Raw and reject. Existing .2.6 now owns the fluent adapter's hardcoded empty remainder before the already-owned body-loop loss. Exact replay is in docs/knowledge/dart-body-fluent-suffix-loss.md. The generated Unicode authority passes; no runtime invocation or fresh other-backend behavior is inferred from these seven probes.
+  Verification: Read staged registry 678-761, all 882 Unicode classifier lines, all 282 function-parser lines and shell 1-252 in complete bounded outputs. All 1,500 fragments / 48,522 bytes remain baseline-identical with pinned digest unchanged. Twenty-five selected tests pass, including Unicode emitted execution; neutral regeneration passes 806 ranges, nine positive/eight negative fixtures and two distinct pairs. All seven pre-repair probe assertions pass. Exact range/current-delta, retained evidence, doctrines, histories, Knowledge and rendered-book proof belongs to this commit; repairs remain gated.

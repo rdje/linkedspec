@@ -625,7 +625,8 @@ def main() -> None:
         "_parseBlindEdgePrefix",
         "_parseBareEdgePrefix",
         "takeRuleLabelPrefix",
-        "_startsWithEdgeToken",
+        "_hasValidEdgeRemainder",
+        "if (!_isLifecycleDiagnosticHeader(elements, trimmed)) {",
     ):
         if marker not in dart_parser:
             fail(f"Dart native label scanner marker missing: {marker}")

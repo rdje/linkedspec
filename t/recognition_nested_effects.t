@@ -56,6 +56,51 @@ sub compile_source {
  return ($value, $context{last_error} // {});
 }
 
+subtest 'exclusive dispatch declarations keep their dedicated effect' => sub {
+ for my $declaration (
+  ['parse_job', 'parse_job(entry_text(), hash("node_kind", "expression", '
+   .'"payload_kind", "embedded_expression", "spec", "expr-v1", '
+   .'"result_policy", "replace_marker", "on_error", "fail"))', 'STAGED_PARSE_JOB_MARKER'],
+  ['dispatch_span', 'dispatch_span("expr-v1", "Expr", span)', 'PROGRESSIVE_DISPATCH_SPAN'],
+ ) {
+  my ($helper, $call, $node) = @$declaration;
+  my $spaced_call = $call;
+  $spaced_call =~ s/\A\Q$helper\E/$helper /;
+  for my $body ("marker = $call; return(marker)", "marker\t=\t$spaced_call; return(marker)") {
+   my ($descriptor) = compile_source(program($body, ordinary => 1), return_descriptor => 1);
+   ok(defined($descriptor), "$helper compiles outside recognition");
+   my $nodes = $descriptor->{spec}{Child}{meta}{action_rewriter}{canonical_action_ir_nodes} || [];
+   is(scalar(grep { $_ eq $node } @$nodes), 1, "$helper has one dedicated node");
+   is(scalar(grep { $_ eq 'ASSIGN' } @$nodes), 0, "$helper has no generic ASSIGN");
+  }
+  for my $case (
+   ['exact marker', "marker = $call; return(marker)", 0],
+   ['spaced marker', "marker\t=\t$spaced_call; return(marker)", 0],
+   ['ordinary write before marker', "seen = 1; marker = $call; return(marker)", 1],
+   ['ordinary write after marker', "marker = $call; seen = 1; return(marker)", 1],
+  ) {
+   my ($name, $body, $binding) = @$case;
+   $name = "$helper $name";
+   my $effects = LinkedSpec::RecognitionEffects::source_effects([
+    {kind => 'icode', source => $body},
+   ]);
+   ok($effects->{base}{parser_registry_or_staged_dispatch}, "$name retains the staged effect");
+   is($effects->{base}{binding_write} ? 1 : 0, $binding, "$name counts only ordinary writes");
+   my ($parser, $error) = compile_source(program($body));
+   ok(!defined($parser), "$name rejects before execution");
+   is($error->{code}, 'recognition_effect_forbidden', "$name keeps the portable code");
+   is($error->{effect}, $binding ? 'binding_write' : 'parser_registry_or_staged_dispatch',
+    "$name keeps dedicated effects and ordered ordinary-write precedence");
+  }
+  for my $body ("items[0] = $call", "marker = copy($call)") {
+   my $effects = LinkedSpec::RecognitionEffects::source_effects([
+    {kind => 'icode', source => $body},
+   ]);
+   ok($effects->{base}{binding_write}, "$helper non-annotation assignment keeps its binding effect");
+  }
+ }
+};
+
 my $function = "fn ident(value) { return(value) }\n";
 my @negative = (
  ['function return', 'return(ident(7))', 'dynamic_callable'],

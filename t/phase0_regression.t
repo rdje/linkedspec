@@ -4139,18 +4139,17 @@ SPEC
     close($fh);
     ok(-f $tmp_spec, 'temporary malformed-handler spec created');
 
-    my ($ok_get, $parser, $err_get, $out_get, $warn_get) = run_get_parser_with_captured_io($tmp_spec);
+    my $runtime_ctx;
+    my ($ok_get, $parser, $err_get, $out_get, $warn_get) = run_get_parser_with_captured_io(
+        $tmp_spec,
+        runtime_ctx_ref => \$runtime_ctx,
+    );
     ok($ok_get, 'malformed-handler get_parser call returns without die') or diag(normalize_error($err_get));
-    ok(defined($parser) && ref($parser) eq 'CODE', 'malformed-handler get_parser returns parser coderef');
-
-    my $input = 'a';
-    my ($ok_run, $ast, $err_run, $out_run, $warn_run, $inner_eval_err) =
-        run_parser_with_captured_io($parser, \$input);
-
-    ok($ok_run, 'malformed-handler parser invocation returns without outer die') or diag(normalize_error($err_run));
-    ok(!defined($ast), 'malformed-handler parser invocation returns undef AST');
-    ok(length($inner_eval_err) > 0, 'malformed-handler parser invocation exposes inner eval error');
-    like($inner_eval_err, qr/syntax error/i, 'malformed-handler inner eval error reports syntax issue');
+    ok(!defined($parser), 'malformed-handler get_parser rejects invalid generated code during construction');
+    is($runtime_ctx->{last_error}{type}, 'compiler_pipeline', 'malformed handler records compiler failure');
+    is($runtime_ctx->{last_error}{stage}, 'rule_handler_compile', 'malformed handler records handler compilation stage');
+    like($runtime_ctx->{last_error}{detail}, qr/syntax error/i, 'malformed-handler construction preserves syntax detail');
+    is($runtime_ctx->{last_error}{spec_path}, $tmp_spec, 'malformed-handler construction preserves named source identity');
 
     unlink($tmp_spec);
 };
@@ -11567,21 +11566,16 @@ SPEC
 
     my $runtime_ctx;
     my ($ok_get, $parser, $err_get, $out_get, $warn_get);
+    require LinkedSpec::Compiler;
+    my $compile = LinkedSpec::Compiler::_default_compile_spec_entry_cb();
     {
         no warnings 'redefine';
         local *LinkedSpec::Compiler::_default_compile_spec_entry_cb = sub {
             return sub {
-                return (
-                    'Top',
-                    {
-                        handler => sub { die "__FORCED_GET_PARSER_RUNTIME_PARSER_FAILURE__\n" },
-                        dependency_refs => [],
-                        meta => {
-                            selected_handler_variant => 'FORCED_GET_PARSER_RUNTIME_PARSER_FAILURE',
-                        },
-                    },
-                    'Top',
-                );
+                my @compiled = $compile->(@_);
+                $compiled[1]{handler} = sub { die "__FORCED_GET_PARSER_RUNTIME_PARSER_FAILURE__\n" };
+                $compiled[1]{meta}{selected_handler_variant} = 'FORCED_GET_PARSER_RUNTIME_PARSER_FAILURE';
+                return @compiled;
             };
         };
         ($ok_get, $parser, $err_get, $out_get, $warn_get) = run_get_parser_with_captured_io(
@@ -11629,21 +11623,16 @@ SPEC
 
     my $runtime_ctx;
     my ($ok_get, $parser, $err_get, $out_get, $warn_get);
+    require LinkedSpec::Compiler;
+    my $compile = LinkedSpec::Compiler::_default_compile_spec_entry_cb();
     {
         no warnings 'redefine';
         local *LinkedSpec::Compiler::_default_compile_spec_entry_cb = sub {
             return sub {
-                return (
-                    'Top',
-                    {
-                        handler => sub { return ['ok'] },
-                        dependency_refs => [],
-                        meta => {
-                            selected_handler_variant => 'FORCED_GET_PARSER_INVALID_INPUT_REF',
-                        },
-                    },
-                    'Top',
-                );
+                my @compiled = $compile->(@_);
+                $compiled[1]{handler} = sub { return ['ok'] };
+                $compiled[1]{meta}{selected_handler_variant} = 'FORCED_GET_PARSER_INVALID_INPUT_REF';
+                return @compiled;
             };
         };
         ($ok_get, $parser, $err_get, $out_get, $warn_get) = run_get_parser_with_captured_io(
@@ -11800,6 +11789,8 @@ SPEC
 };
 subtest 'compiler_pipeline_records_structured_runtime_parser_failure_for_invalid_input_ref' => sub {
     plan tests => 17;
+    require LinkedSpec::Compiler;
+    require LinkedSpec::SpecEntry;
 
     my $spec_content = <<'SPEC';
 Top::
@@ -11817,18 +11808,15 @@ SPEC
             runtime_ctx => $runtime_ctx,
             validate_dependency_regex_references => sub { return 1 },
             compile_spec_entry => sub {
-                $runtime_ctx->{top_rule} = 'Top';
-                return (
-                    'Top',
-                    {
-                        handler => sub { return ['ok'] },
-                        dependency_refs => [],
-                        meta => {
-                            selected_handler_variant => 'FORCED_INVALID_INPUT_REF',
-                        },
-                    },
-                    'Top',
+                my ($entry, $entry_deps) = @_;
+                my @compiled = LinkedSpec::SpecEntry::compile_spec_entry(
+                    $entry,
+                    { %{$entry_deps || {}}, runtime_ctx => $runtime_ctx },
                 );
+                $runtime_ctx->{top_rule} = 'Top';
+                $compiled[1]{handler} = sub { return ['ok'] };
+                $compiled[1]{meta}{selected_handler_variant} = 'FORCED_INVALID_INPUT_REF';
+                return @compiled;
             },
         },
     );
@@ -11857,6 +11845,8 @@ SPEC
 };
 subtest 'compiler_pipeline_clears_stale_runtime_handler_error_after_successful_parse' => sub {
     plan tests => 8;
+    require LinkedSpec::Compiler;
+    require LinkedSpec::SpecEntry;
 
     my $spec_content = <<'SPEC';
 Top::
@@ -11874,29 +11864,26 @@ SPEC
             runtime_ctx => $runtime_ctx,
             validate_dependency_regex_references => sub { return 1 },
             compile_spec_entry => sub {
-                $runtime_ctx->{top_rule} = 'Top';
-                return (
-                    'Top',
-                    {
-                        handler => sub {
-                            $runtime_ctx->{last_error} = {
-                                type => 'runtime_handler',
-                                stage => 'rule_handler_eval',
-                                owner_stage => 'runtime_handler:rule_handler_eval',
-                                summary => 'Rule handler execution failed',
-                                detail => '__STALE_RUNTIME_HANDLER__',
-                                rule_label => 'Top',
-                                handler_variant => 'FORCED_STALE_RUNTIME_HANDLER',
-                            };
-                            return ['ok'];
-                        },
-                        dependency_refs => [],
-                        meta => {
-                            selected_handler_variant => 'FORCED_STALE_RUNTIME_HANDLER',
-                        },
-                    },
-                    'Top',
+                my ($entry, $entry_deps) = @_;
+                my @compiled = LinkedSpec::SpecEntry::compile_spec_entry(
+                    $entry,
+                    { %{$entry_deps || {}}, runtime_ctx => $runtime_ctx },
                 );
+                $runtime_ctx->{top_rule} = 'Top';
+                $compiled[1]{handler} = sub {
+                    $runtime_ctx->{last_error} = {
+                        type => 'runtime_handler',
+                        stage => 'rule_handler_eval',
+                        owner_stage => 'runtime_handler:rule_handler_eval',
+                        summary => 'Rule handler execution failed',
+                        detail => '__STALE_RUNTIME_HANDLER__',
+                        rule_label => 'Top',
+                        handler_variant => 'FORCED_STALE_RUNTIME_HANDLER',
+                    };
+                    return ['ok'];
+                };
+                $compiled[1]{meta}{selected_handler_variant} = 'FORCED_STALE_RUNTIME_HANDLER';
+                return @compiled;
             },
         },
     );
@@ -11917,6 +11904,8 @@ SPEC
 };
 subtest 'compiler_pipeline_records_structured_runtime_parser_failure_for_missing_top_rule_label' => sub {
     plan tests => 15;
+    require LinkedSpec::Compiler;
+    require LinkedSpec::SpecEntry;
 
     my $spec_content = <<'SPEC';
 Top::
@@ -11937,17 +11926,14 @@ SPEC
             {
                 runtime_ctx => $runtime_ctx,
                 compile_spec_entry => sub {
-                    return (
-                        'Top',
-                        {
-                            handler => sub { return ['ok'] },
-                            dependency_refs => [],
-                            meta => {
-                                selected_handler_variant => 'FORCED_MISSING_TOP_RULE_LABEL',
-                            },
-                        },
-                        'Top',
+                    my ($entry, $entry_deps) = @_;
+                    my @compiled = LinkedSpec::SpecEntry::compile_spec_entry(
+                        $entry,
+                        { %{$entry_deps || {}}, runtime_ctx => $runtime_ctx },
                     );
+                    $compiled[1]{handler} = sub { return ['ok'] };
+                    $compiled[1]{meta}{selected_handler_variant} = 'FORCED_MISSING_TOP_RULE_LABEL';
+                    return @compiled;
                 },
             },
         );
@@ -11976,6 +11962,8 @@ SPEC
 };
 subtest 'compiler_pipeline_records_structured_runtime_parser_failure_for_missing_top_rule_handler' => sub {
     plan tests => 17;
+    require LinkedSpec::Compiler;
+    require LinkedSpec::SpecEntry;
 
     my $spec_content = <<'SPEC';
 Top::
@@ -11996,17 +11984,15 @@ SPEC
             {
                 runtime_ctx => $runtime_ctx,
                 compile_spec_entry => sub {
-                    $runtime_ctx->{top_rule} = 'Top';
-                    return (
-                        'Top',
-                        {
-                            dependency_refs => [],
-                            meta => {
-                                selected_handler_variant => 'FORCED_MISSING_TOP_HANDLER',
-                            },
-                        },
-                        'Top',
+                    my ($entry, $entry_deps) = @_;
+                    my @compiled = LinkedSpec::SpecEntry::compile_spec_entry(
+                        $entry,
+                        { %{$entry_deps || {}}, runtime_ctx => $runtime_ctx },
                     );
+                    $runtime_ctx->{top_rule} = 'Top';
+                    delete $compiled[1]{handler};
+                    $compiled[1]{meta}{selected_handler_variant} = 'FORCED_MISSING_TOP_HANDLER';
+                    return @compiled;
                 },
             },
         );
@@ -12036,7 +12022,9 @@ SPEC
     is($runtime_ctx->{last_error}{handler_source_label}, 'LinkedSpec::generated_handler:Top:FORCED_MISSING_TOP_HANDLER', 'missing top-rule handler records generated handler source label');
 };
 subtest 'compiler_pipeline_records_structured_runtime_parser_failure_for_missing_top_rule_descriptor_entry' => sub {
-    plan tests => 17;
+    plan tests => 18;
+    require LinkedSpec::Compiler;
+    require LinkedSpec::CompilerState;
 
     my $spec_content = <<'SPEC';
 Top::
@@ -12047,28 +12035,25 @@ SPEC
         top_rule => undef,
         parser_source_chunks_ref => [],
     };
-    my $parser = LinkedSpec::Compiler::run_get_pipeline(
-        \$spec_content,
-        { top_rule => 'Top' },
-        {
-            runtime_ctx => $runtime_ctx,
-            compile_spec_entry => sub {
-                return (
-                    'Leaf',
-                    {
-                        handler => sub { return ['?Leaf:'] },
-                        dependency_refs => [],
-                        meta => {
-                            selected_handler_variant => 'FORCED_MISSING_TOP_DESCRIPTOR_ENTRY',
-                        },
-                    },
-                );
-            },
-            bootstrap_parse => sub { return (1, [['__TOP__']], '') },
-        },
-    );
+    my ($parser, $descriptor);
+    my $to_legacy = \&LinkedSpec::CompilerState::compiled_descriptor_state_to_legacy_descriptor;
+    {
+        no warnings 'redefine';
+        local *LinkedSpec::CompilerState::compiled_descriptor_state_to_legacy_descriptor = sub {
+            $descriptor = $to_legacy->(@_);
+            return $descriptor;
+        };
+        $parser = LinkedSpec::Compiler::run_get_pipeline(
+            \$spec_content,
+            { top_rule => 'Top' },
+            { runtime_ctx => $runtime_ctx },
+        );
+    }
 
     ok(defined($parser) && ref($parser) eq 'CODE', 'compiler pipeline still returns parser coderef for missing top-rule descriptor-entry test');
+    ok(ref($descriptor->{spec}{Top}) eq 'HASH', 'actual compilation supplies Top before descriptor removal');
+    # Inject only the runtime defect after real source capture and admission.
+    delete $descriptor->{spec}{Top};
 
     my $input = 'a';
     my ($ok_run, $ast, $err_run, $out_run, $warn_run, $inner_eval_err) =
@@ -41728,9 +41713,9 @@ SPEC
     like($rewritten, qr/&\{\$\$descr\{spec\}\{Leaf\}\{handler\}\}\(\$descr, \$STRING, \$minfo\)$/, 'canonical-IR lowering preserves CALL rewrite after nested semicolon payload helper');
 };
 subtest 'emit_context_canonical_action_ir_ignores_line_comment_semicolon_fragmentation' => sub {
-    plan tests => 8;
+    plan tests => 10;
 
-    my $spec_content = <<'SPEC';
+    my $commented_brace_spec = <<'SPEC';
 Top::&
  /a/ -> Top { call(Leaf); # keep; comment }
 
@@ -41738,6 +41723,13 @@ Leaf:
  /a/ -> Leaf { return(1) }
 SPEC
 
+    my %commented_brace_ctx;
+    my $invalid = LinkedSpec::Get(\$commented_brace_spec, runtime_ctx_ref => \%commented_brace_ctx);
+    ok(!defined($invalid), 'closing brace inside a line comment does not close the action');
+    is($commented_brace_ctx{last_error}{stage}, 'bootstrap_parse', 'commented closing brace rejects during bootstrap parsing');
+
+    my $spec_content = $commented_brace_spec;
+    $spec_content =~ s/# keep; comment \}/# keep; comment\n }/;
     my $descr = LinkedSpec::Get(\$spec_content, return_descriptor => 1);
     ok(defined($descr) && ref($descr) eq 'HASH', 'descriptor build succeeds for line-comment semicolon canonical action-IR check');
 

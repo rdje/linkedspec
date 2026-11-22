@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":4445,"lines":75,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-staged-result-isolation-test-gap.md","sha256":"8a8bc7a2daaba4cb74788aa9e16cf369ba3a49812ff8bcc462190be100c8527f","type":"member"}
 {"bytes":2553,"lines":36,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-starter-corpus-batch.md","sha256":"aa1eae579f47ecab03292cb15ce5f71fcb70ec6f328c0a03399425efa3b3be34","type":"member"}
 {"bytes":8884,"lines":141,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-startup-reading-coverage.md","sha256":"980f74c9b93a890f129298a1d4098433d45ff7983ad85a98d33c2d58b5fc562b","type":"member"}
 {"bytes":2732,"lines":34,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-statement-regex-mutation.md","sha256":"94ddcd6a2b5015b06616b628384a7cdc18c44561a40cb15584bbca3a33c7f9e5","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":3691,"lines":20,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-index-source-guards.md","sha256":"2b6396c10ce820b142b7752f93ae2dbd8a1e808896a2073eaa8874507ffb3ad3","type":"member"}
 {"bytes":12011,"lines":193,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-interpreter-callable-reading-and-child-false-gap.md","sha256":"98451ee20b89e695e52b7b7f7d9d8f1f8f22b4fa0a77f38b1664b3d52bb3865a","type":"member"}
 {"bytes":16252,"lines":268,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-interpreter-helper-reading-and-false-delimiter-gap.md","sha256":"6d5c3647a80728860cae74b98a4d7ee328ad59ffb07dcd76c27e298f88be4a65","type":"member"}
-{"bytes":12853,"lines":208,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-interpreter-json-reading-and-option-table-gap.md","sha256":"bae138f3453017efa8f3d418a0713e3dbcb4658eb21a3222f171ab8ee6064a64","type":"member"}

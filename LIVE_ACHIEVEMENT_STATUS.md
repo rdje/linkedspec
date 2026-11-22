@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Full PNT, product first under director rule24. Rust/Perl compact literal boundaries and cat arity/helper precedence are focused-checked. Continue concrete product defects through normal entrypoints; artifact/history/governance and other deferred maintenance stay deferred unless blockers or explicitly reprioritized.
+Full PNT, product first under director24. DART-STARTUP-READING.2.24.2 completes the non-writing Dart formatter gate and bounded reached product repairs. All original gate stages, source/result stages and test populations remain. Exact staged canonical admission governs the normal commit; the next product leaf is original SDK/public25.3.
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.25.2 implements owned Pattern/Match views and removes deprecated SDK implementation. Fatal package analysis, format repeat0, seven focused consumers93, unchanged public producer output and book3/assertions/render PASS. SDK inputs/copies retain identity; raw SDK result annotations need documented migration. Full proof remains separate; exact .1.11 narrative is retained under unchanged caps.
+DART-STARTUP-READING.2.24.2 verifies formatter drift without package mutation. Complete Dart component proof passes3340 tests plus storage/CLI/corpus and byte identity. Perl progressive effects, newline markers, primary occurrence mapping and nested queue selection have focused proof; original39 structured and nine runtime/comment groups pass. Factory source replay retains complete observations, with seven verified outputs untracked and every local byte retained. The expected diagnostic coordinate view preserves all2065 original assertions plus new controls; focused2066 passes. Full canonical receipt is required for this landing.
 
 ## Next Action
 
-Activate DART-STARTUP-READING.2.24.2 from clean Git; make formatter verification non-writing and run its required infrastructure/canonical proof. Full25.3 SDK/component/carrier and3.2/51.1 admission follow. Entry3.2.3.1 remains a separate pending director decision; secondary maintenance/closure scope stays deferred.
+Activate original25.3 after clean landing: complete public SDK admission through independent emitted/generated callers, structural/Unicode/capture/staged/CLI routes and public documentation. Keep all original acceptance criteria. Deferred artifact/history work, entry/body decision and closure design retain their existing owners.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.24.2 —Non-writing formatter and bounded reached product repairs; exact canonical receipt gates landing.
 - DART-STARTUP-READING.2.25.2 —Owned regex views; fatal analysis/format0/focused93/public/book3 PASS; full admission remains.
 - DART-STARTUP-READING.2.25.4 —Case-option RED9/focused28 GREEN; source/restored/generated/emitted/public/book PASS; SDK repair next.
 - DART-STARTUP-READING.2.25.1.0 —SDK caller/type-view intake; probes/matching11/book PASS; analysis RED2; case defect25.4 owned.
@@ -29,7 +30,6 @@ Activate DART-STARTUP-READING.2.24.2 from clean Git; make formatter verification
 - DART-STARTUP-READING.2.4.4.3 —Get/file-CLI/emission9/API14, three fresh modules reused, syntax/book/source agreement PASS.
 - DART-STARTUP-READING.2.4.4.2.2.2 —Four REP shapes/bounds and rule-local binds;33/133/syntax/emitted8 PASS; original24/33 RED.
 - DART-STARTUP-READING.2.4.4.2.2.1 —Actual non-REP flow; final22/5/106, syntax/emitted2/book2 PASS; original15/22 RED.
-- DART-STARTUP-READING.2.4.4.2.1 —Initial owner/control states, typed terminals;106 focused/syntax/emitted2 PASS.
 
 ## History
 

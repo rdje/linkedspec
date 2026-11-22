@@ -572,6 +572,13 @@ evidence closes the observed case as external per-artifact policy/cache state, n
 - **HOW:** `bash tools/test_dart_project_data_storage.sh`. `tools/run_dart_local.sh` invokes the oracle after the
   complete package-test proof and reuses that result.
 
+**Formatter byte-preservation:** run `bash tools/run_python_project_data.sh tools/test_dart_format_verification.py`
+when changing the Dart gate's format command. It transports the actual gate argv to real drift/pass fixtures,
+checks rejection without writes, and verifies the real package stays unchanged. The analyzer boundary is a
+sentinel in those focused fixtures; it supplies no full-suite proof. Add `--complete` only at a full-verification
+boundary: it executes every real Dart gate stage and checks tracked package byte identity afterward.
+Canonical CI uses that complete path when `LINKEDSPEC_RUN_DART=1`. Fixtures stay in ignored repository storage.
+
 ### 4.3.5 Julia targeted commands and SSD-local storage oracle
 
 - **WHAT:** `tools/run_julia_project_data.sh` executes one Julia command with repository-derived managed temp and

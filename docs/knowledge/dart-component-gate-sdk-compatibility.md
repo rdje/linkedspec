@@ -7,8 +7,13 @@ answers:
   - why does strict Dart analysis report deprecated_implement
   - are the Dart component gate failures fixed or task owned
   - did the complete Dart gate pass at reading closeout
-date: 2026-11-21
-status: formatter24.1 and SDK views25.2 focused-checked; non-writing gate24.2 and full25.3 admission remain
+  - does the Dart format gate rewrite files when checking drift
+  - how is Dart complete gate source byte identity checked
+  - why does Unicode CI require the removed Dart startsWithEdgeToken helper
+  - why does cursor or root CI claim the registered Dart backend driver is missing
+  - how does complete formatter verification register the Dart local gate
+date: 2026-11-22
+status: complete Dart component passes;24.2 exact canonical proof and25.3 public admission govern completion
 tags: [dart, ci, sdk, formatter, regex, startup, defect]
 evidence: "At physical reading checkpoint 1f8f226f, Dart 3.13.3/dart_style 3.1.13 reports six changed test files and exits 1. Strict analysis separately exits 2 at matching.dart:725:42 and 1173:47 because SDK RegExp/RegExpMatch implementation is deprecated. Remaining stages independently pass 461 tests,25-owner / 47-package storage,CLI 66 twice and corpus 105. Source bytes are restored exactly; full gate remains failed."
 reverify:
@@ -17,18 +22,271 @@ reverify:
   - "cd dart && bash ../tools/run_dart_project_data.sh analyze --fatal-infos --fatal-warnings"
 ---
 
-# Current implementation — 2026-11-21
+# Current implementation — 2026-11-22
+
+Canonical8 passes recovery and staged consumers on six routes, then exposes
+progressive effect classification1/129. The shared predicate passes focused294;
+current cause: [[perl-progressive-span-dispatch-carriers]]. Fresh exact
+CI admission is still required.
+Complete3 passes3340 tests, format/analysis, storage27-47, CLI66x2, corpus105 and byte identity.
+Four repaired failures, exact contracts and limits: [[dart-complete-gate-current-failures]].
 
 Formatter24.1 corrects the six fixtures below. SDK migration25.2 now replaces
 the deprecated implementation clauses with Pattern/Match and exported owned
 views under ADR0142. Strict package analysis is clean, five-file repeat format
 changes0 and seven focused consumers pass93 tests, including staged provenance
 and fresh emitted routes. The retained public producer's five output records
-are unchanged after updating its native result annotations. Full component and
-canonical verification have not been rerun by this implementation slice.
+are unchanged after updating its native result annotations. At25.2 that proof was
+focused;24.2 supplies the complete component result above, with canonical receipt required.
 Non-writing gate24.2 precedes full25.3/3.2/51.1 proof. Current signatures, source
 migration, recipes and limits: [[dart-regex-adapter-compatibility]].
 The failure results below retain their historical checkpoint scope.
+
+## Non-writing gate implementation24.2
+
+From clean e00770976328a86ec59590bdacd3c1a7aae80c5f, the actual gate's formatter
+argv rewrites a deliberately unformatted isolated fixture and the new consumer
+fails with that exact reason. Adding `--output=none` preserves drift bytes while
+retaining exit1; an independently formatted fixture reaches the analyzer
+sentinel with bytes unchanged. The same transported production argv checks the
+real package with zero changes and exact tracked-source identity. The sentinel
+only bounds the fixture proof; it is not a replacement analyzer or test result.
+
+`tools/test_dart_format_verification.py` retains that authored producer. Its
+`--complete` mode executes the unchanged remaining gate stages and checks the
+tracked Dart source hashes afterward, propagating a real stage failure. The
+canonical Dart branch invokes that complete mode when LINKEDSPEC_RUN_DART=1;
+this infrastructure commit requires exact staged canonical proof. Full SDK
+admission remains25.3/3.2/51.1 rather than being inferred from focused checks.
+
+The test stage adds only `--concurrency=1`, preserving discovery and coverage.
+This applies director23's conservative shared-host worker policy; the option is
+documented by the [test runner](https://pub.dev/documentation/test/latest/#test-concurrency).
+All generated proxies/fixtures remain ignored same-volume data. .1.12's exact
+historical narrative is routed to the existing parser card under unchanged caps.
+The final SDK case paragraph's stale pending-migration wording is corrected;
+the unrelated TOOLBOX temp-owner count discrepancy is logged under deferred26.
+
+Reverify with `bash tools/run_python_project_data.sh tools/test_dart_format_verification.py`.
+Use `LINKEDSPEC_RUN_DART=1 bash tools/run_ci_local.sh` only on the fully staged
+canonical candidate with current host headroom and approved macOS execution.
+
+### Reached canonical storage blocker
+
+Canonical run1 for24.2 passed all eleven doctrines, then failed in the document
+restoration review's actual-source storage census before reaching Dart. The public
+checker reproduces exit255 for five unregistered Perl temporary owners:
+`t/and_per_regex_lifecycle.t`, `t/attached_switch_validation.t`,
+`t/conditional_recognition_attempt.t`, `t/literal_predicate_admission.t` and
+`t/recognition_effect_carriers.t`. Their actual `tempdir` calls select
+repository-derived `.linkedspec-data/scratch` with cleanup enabled. The separate
+Python census rejects the new `tools/test_dart_format_verification.py`; its
+TemporaryDirectory explicitly selects that same ignored scratch root and checks
+containment and device identity. Python entrypoint and shell owner censuses pass.
+
+24.2 owns this concrete blocker and registers those six reviewed files in the
+existing manifests, retaining schema, canonical owner, all previous declarations,
+exact population comparison and negative controls. No generated data is tracked.
+Reproduce each census with `perl tools/check_project_storage_inventory.pl --kind
+perl_temporary_owners` (and `python_temporary_owners`, `python_entrypoints`,
+`shell_temporary_owners`). All four actual censuses and all nine population cases
+per kind pass, together with the frozen same-count replacement and Git-failure
+controls. Existing manifest fields/entries are unchanged. The authored producer
+is `docs/checkpoints/document-pressure-restoration/storage_inventory.py`;
+running it through the project Python wrapper replays those controls as part of
+its review. Full exact-candidate CI must be rerun; the failed run
+provides neither a canonical receipt nor complete Dart proof. Other deferred
+storage/history work remains deferred.
+
+### Reached historical fixture and runtime-image blockers
+
+Run2 passed all eleven doctrines and the complete storage review, then the
+isolated recovery command rejected `t/phase0_regression.t` as an unreviewed
+current value fixture. Targeted history identifies the only later fixture edit:
+product commit49ae6e904610d763b595af4b5f59b92813a10c6d changes the failed-handler
+and outer-parser-fault subtests under DART-STARTUP-READING.2.4.4.4. The old
+twenty-assertion value inverse expects the preceding whole-file image.
+
+24.2 adds an exact committed two-group inverse before that existing twenty-
+assertion and six-assertion chain. The focused public-reader producer
+`tools/test_phase0_handler_fixture.py` reproduces the original rejection, then
+passes exact current/predecessor identity, independent whole-subtest comparison,
+and8/12/11 handler/value/earlier denials without changing the Phase0 fixture.
+An initial missing-import setup error was corrected; it supplies no product RED.
+No generated capsule/table is refreshed or added.
+
+The replay then exposes unadmitted committed product images, changed numeric
+support and the two owned CI source changes.24.2 reviews their exact Git
+transitions and adds source-bound predecessor views. Existing evolution owners
+remain authoritative: Cargo.toml is excluded from first-image admission so its
+three numeric denials remain active. Current manifests and the Dart CI producer
+have separate byte/semantic guards; their old historical readers retain the
+original inputs. No product source is restored or replaced on disk.
+
+`tools/test_current_objective_images.py` passes26 image denials,9 declaration,
+7 storage-support,3 numeric-support and10 owned-CI denials plus the evolution
+overlap guard. The exact failed recovery command now exits0 with714 original
+governance denials, all three runtime-source populations and zero healthy
+original-log reads or tracked-file writes. Current and predecessor source bytes
+are independently checked against Git; no generated capsule/table is refreshed.
+Canonical homes and complete recipes: [[three-objective-language-readiness]] and
+[[phase0-behavior-calibration-source-stages]].
+
+Both earlier canonical runs failed before Dart and supply no receipt. Fresh
+exact-candidate canonical CI/Dart proof is still required before landing; no
+current runtime/objective admission follows from historical integrity. Broad
+artifact classification and unrelated historical repair remain deferred.
+
+### Reached Unicode scanner-marker blocker
+
+Run3 passes all eleven doctrines, document/storage integration and the isolated
+historical recovery, then exits1 in `tools/check_unicode_rule_label_contract.py`:
+`Dart native label scanner marker missing: _startsWithEdgeToken`. Dart is not
+reached and no canonical receipt is supplied.24.2 owns this integration defect.
+The same managed checker command reproduces exit1 independently.
+
+Git commit `fd3ab7b55dae58f74f88f39ac65efaaf79928a6d` (source-suffix repair2.6)
+replaces the arrow-only fallback with Raw retention for every unsupported body
+remainder except the established lifecycle-I diagnostic header. It removes the
+unused `_startsWithEdgeToken`; Unicode prefix scanning remains unchanged. The
+checker still requires that dead helper. The repair must bind its source check
+to the current edge-remainder and Raw-retention guards, preserve all other
+Unicode generation/fixture/source checks, and rerun actual native Unicode routes.
+See [[unicode-rule-label-contract]] for the unchanged language contract.
+
+The managed checker now passes with806 ranges/9 positive/8 negative/2 distinct
+pairs. All its other checks are unchanged. This in-memory recipe exercises the
+actual public checker and rejects omission of either current guard or the
+existing Unicode prefix scanner without modifying Dart files:
+
+```python
+import importlib.util
+from pathlib import Path
+from unittest.mock import patch
+
+spec = importlib.util.spec_from_file_location(
+    'unicode_check', Path('tools/check_unicode_rule_label_contract.py'))
+check = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(check)
+read_original = Path.read_text
+source = check.DART_PARSER_PATH.read_text(encoding='utf-8')
+for marker in ('_hasValidEdgeRemainder',
+               'if (!_isLifecycleDiagnosticHeader(elements, trimmed)) {',
+               'takeRuleLabelPrefix'):
+    assert marker in source
+    def read(path, *args, **kwargs):
+        if path == check.DART_PARSER_PATH:
+            return source.replace(marker, 'MISSING_UNICODE_GUARD')
+        return read_original(path, *args, **kwargs)
+    with patch.object(Path, 'read_text', new=read):
+        try:
+            check.main()
+        except SystemExit as error:
+            assert str(error) == ('unicode-rule-label-contract: ERROR: '
+                                 'Dart native label scanner marker missing: ' + marker)
+        else:
+            raise AssertionError('missing guard admitted: ' + marker)
+print('PASS three in-memory source-guard denials; no Dart source changed')
+```
+
+Save that authored recipe under ignored repository-local storage and invoke it
+through `tools/run_python_project_data.sh`. These denials check source wiring;
+the existing Dart Unicode tests provide the separate parser/validator proof.
+
+The native classifier, routes and negative-isolation suites freshly pass13
+tests with concurrency1, including whole-token rejection and primary commands.
+Use the three-file command in the Dart integration book. Current Dart source
+bytes remain unchanged. Full exact canonical CI/Dart must still pass before
+landing; this repair changes only the checker and its documentation.
+
+### Reached cursor-contract driver-registration blocker
+
+Run4 passes isolated historical recovery and the repaired Unicode check, then
+exits1 in `tools/check_rule_local_cursor_contract.py` with `canonical driver
+omits the registered Dart backend driver`.24.2 owns this integration defect:
+the checker requires a direct shell call in canonical CI, while CI now invokes
+the complete formatter producer. That producer's `--complete` branch executes
+the unchanged registered Dart gate and checks package bytes after it. Dart is
+not reached, no receipt is supplied, and current runtime admission is unchanged.
+The repair must verify this composed invocation, retain direct-driver support
+and reject omitted full execution instead of accepting a focused-only wrapper.
+
+Targeted consumer discovery also reproduces the same defect in
+`tools/check_root_rule_selection_contract.py`; both repairs belong to24.2.
+They retain their consumer/role/suite/public/contract checks and accept either
+the original direct driver line or the exact complete-wrapper line plus its
+tracked producer registration. The composed path checks the producer's declared
+gate, complete branch and backend call. These are source-wiring checks; actual
+complete Dart execution remains a separate mandatory canonical stage.
+
+`tools/test_dart_gate_registration.py` exercises both public validators without
+writing source: current complete and legacy direct controls, plus focused-only,
+lookalike flag, commented invocation, missing tracked declaration/file, wrong
+backend, omitted complete branch and omitted execution. Run it through the
+project Python wrapper alongside both normal contract checkers. Registration
+repair changes no runtime, language fixture or historical result; the separate
+source-inventory repair below changes only metadata.
+
+After registration repair, the actual cursor census identifies one unowned
+source: `dart/test/structural_regex_case_options_test.dart`, introduced by25.4.
+Its explicit `parseMode: LinkedSpecParseMode.consume` selects the matcher-local
+alternative API; its default is seek, so removing the argument changes coverage.
+This is not a retired runtime-global override. Existing September24 inventory
+guidance classifies the same kind of matching probe under the Dart backend.
+24.2 therefore registers exactly this path and current count80, with all79
+prior paths retained. Current mirrors follow the census; dated admission records
+remain unchanged. This metadata repair changes no semantic fixture or rollout.
+
+Both normal public checkers now pass with their original60 cursor/54 root JSON
+drift mutations unchanged. The authored registration producer separately passes
+the two positive modes and8 source denials for each checker, then proves the
+exact one-path79-to80 change against clean Git. Missing/new/unowned/same-count
+source coverage remains fail-closed; no Dart source is changed. The first local
+editor attempt stopped on a duplicated public marker before writing contract
+metadata; its retry plans/asserts all changes before writing. That editor error
+supplies no product RED credit. Complete canonical CI/Dart is still required.
+
+The pressure preflight independently locks the task index's closed-capability
+anchor at its original79-file admission. That stable marker remains unchanged
+in the index and both declared consumers; the current80-file token census is a
+separate value. The metadata producer preserves this distinction. No limits or
+stable-marker authorities are changed to admit the inventory repair.
+
+### Reached progressive carrier-owner blocker
+
+Run5 passes all11 doctrines, restoration, isolated historical recovery and the
+Unicode/cursor/source-location contracts, then exits1 in the progressive
+span-dispatch checker before Dart. It still requires the effect classification
+literal in compiled_spec.dart. Commit7f9354e638397e83ba9a8992312e9f8a342e34b1
+correctly moved effect analysis into recognition_effect_policy.dart and
+recognition_effects.dart. The current compiler invokes the policy, whose graph
+uses the shared classifier; ActionProgressiveDispatchSpanExpr remains rejected
+as parser_registry_or_staged_dispatch.24.2 owns this integration defect.
+
+Reproduce with `bash tools/run_python_project_data.sh
+tools/check_progressive_span_dispatch_contract.py`. Repair must bind all three
+owners, preserve existing carrier paths and all116 drift controls, and prove
+actual progressive rejection through the existing Dart admission consumer.
+No Dart runtime change or completed full-CI claim follows from this failure.
+
+The first direct Dart carrier run has three failures: its old8-path count,
+an unrelated span binding_write masking the intended static dispatch rejection,
+and a runtime-backstop fixture now rejected during compilation.24.2 owns the
+fixture integration. Preserve the exact static reason and an independently
+reached runtime defense; accepting a compile failure as runtime proof is invalid.
+
+The repaired guard retains eight paths and adds two extracted owners; all116/60
+controls pass. The authored owner producer rejects12 source/file faults and
+guards four count-only backend mirrors. Dart7/fatal analysis/format pass with
+valid static/ordinary controls and separate live/authority defenses. Recipes,
+fixture iterations and limits: [[dart-progressive-span-dispatch-carriers]].
+
+Canonical6 clears all11/restoration, then historical recovery rejects the new
+progressive contract bytes. Its frozen inputs also include the checker and five
+consumers.24.2 owns exact current/predecessor views for these seven inputs;
+[[three-objective-language-readiness]] owns the historical integrity boundary.
+Seven guarded views and29 source/support denials now pass exact isolated
+recovery, retaining714 governance/runtime9 and zero healthy forbidden reads/writes.
 
 # Historical failure and repair ownership
 

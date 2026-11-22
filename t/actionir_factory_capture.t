@@ -228,4 +228,59 @@ is_deeply(\@outside_release, ['released'], 'unregistered callback follows its na
  require "$root/docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.6/pipeline-composition-fixed.pl";
 }
 
+subtest 'pipeline diagnostic coordinates retain real statements and complete observations' => sub {
+ my $loaded = $INC{'LinkedSpec/ActionIR/RewritePipeline.pm'};
+ open my $input, '<:raw', $loaded or die $!;
+ my $source = do {local $/; <$input>};
+ close $input or die $!;
+ my $actual = LinkedSpec::PipelineExtraProbe::observations();
+ my ($observed_line) = $actual->[4]{error} =~ /\bat \Q$loaded\E line ([0-9]+)\.\n\z/;
+ ok(defined($observed_line), 'independent actual non-CODE invocation identifies its source line');
+ my $line = LinkedSpecTest::PipelineCoordinates::dispatch_line($source);
+ is($line, $observed_line, 'source authority identifies the actual native dispatch site');
+ is(LinkedSpecTest::PipelineCoordinates::dispatch_line("# relocated\n".$source), $line + 1,
+  'unrelated preceding source movement translates the coordinate');
+
+ my @lines = split /\n/, $source, -1;
+ my $statement = $lines[$observed_line - 1];
+ for my $case (
+  ['changed statement', sub {my @copy = @lines; $copy[$observed_line - 1] .= ' # changed'; join "\n", @copy}],
+  ['duplicate statement', sub {my @copy = @lines; splice @copy, $observed_line, 0, $statement; join "\n", @copy}],
+  ['foreign routine', sub {my $copy = $source; $copy =~ s/^sub _lower_action_code_from_canonical_ir\b/sub foreign_dispatch/m; $copy}],
+  ['duplicate routine', sub {$source."\nsub _lower_action_code_from_canonical_ir {}\n"}],
+ ) {
+  my ($name, $changed) = @$case;
+  my $accepted = eval {LinkedSpecTest::PipelineCoordinates::dispatch_line($changed->()); 1};
+  ok(!$accepted && $@ =~ /^pipeline diagnostic dispatch source is missing, changed or ambiguous/,
+   "$name cannot acquire a source coordinate");
+ }
+
+ my $codec = JSON::PP->new->canonical;
+ my $original = $codec->encode($actual);
+ my $projected = LinkedSpecTest::PipelineCoordinates::project_rows($actual, $loaded, $line, $line + 7);
+ is($codec->encode($actual), $original, 'expected-coordinate view does not mutate actual native observations');
+ for my $index (4 .. 7) {
+  my %expected = %{$actual->[$index]};
+  $expected{error} =~ s/line [0-9]+\.\n\z/'line '.($line + 7).".\n"/e;
+  is_deeply($projected->[$index], \%expected, "native message, trace and release fields remain exact for row$index");
+ }
+ for my $case (
+  ['wrong coordinate', sub {$_[0][4]{error} =~ s/line [0-9]+\.\n\z/'line '.($line + 1).".\n"/e}],
+  ['foreign file', sub {$_[0][4]{error} =~ s/\Q$loaded\E/foreign.pm/}],
+  ['missing error', sub {$_[0][4]{error} = undef}],
+  ['duplicate kind', sub {push @{$_[0]}, {%{$_[0][4]}}}],
+ ) {
+  my ($name, $change) = @$case;
+  my $changed = $codec->decode($original);
+  $change->($changed);
+  my $accepted = eval {LinkedSpecTest::PipelineCoordinates::project_rows($changed, $loaded, $line, $line + 7); 1};
+  ok(!$accepted, "$name fails closed instead of weakening the diagnostic comparison");
+ }
+ my $changed = $codec->decode($original);
+ $changed->[4]{error} =~ s/Not a CODE reference/changed native error/;
+ my $retained = LinkedSpecTest::PipelineCoordinates::project_rows($changed, $loaded, $line, $line);
+ isnt($codec->encode($retained), $original, 'a changed message remains different after coordinate projection');
+ done_testing;
+};
+
 done_testing;

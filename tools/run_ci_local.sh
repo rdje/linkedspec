@@ -742,6 +742,7 @@ perl -c tools/check_generated_source_contract.pl
 perl -c tools/check_language_capability_coverage.pl
 perl -c tools/check_native_spec_resolution_contract.pl
 perl -c -Iperl t/actionir_ast_parser.t
+perl -c -Iperl t/primary_rewrite_source_locations.t
 perl -c -Iperl t/actionir_receiver_scalar_copy.t
 perl -c -Iperl t/actionir_receiver_scalar_copy_probe.pl
 perl -c -Iperl perl/LinkedSpec/ActionIR/RawDependencies.pm
@@ -1152,6 +1153,10 @@ perl tools/check_language_capability_coverage.pl
 log "running ActionIR AST parser focused suite"
 prove -Iperl t/actionir_ast_parser.t
 
+log "running primary source occurrence regression suite"
+require_tracked_file t/primary_rewrite_source_locations.t
+prove -Iperl t/primary_rewrite_source_locations.t
+
 log "running scalar receiver-copy regression suite"
 prove -Iperl t/actionir_receiver_scalar_copy.t
 
@@ -1367,7 +1372,8 @@ fi
 if [[ "${LINKEDSPEC_RUN_DART:-0}" == "1" ]]; then
  log "running optional Dart local gate (LINKEDSPEC_RUN_DART=1)"
  require_tracked_file tools/run_dart_local.sh
- bash "$REPO_ROOT/tools/run_dart_local.sh"
+ require_tracked_file tools/test_dart_format_verification.py
+ bash "$REPO_ROOT/tools/run_python_project_data.sh" tools/test_dart_format_verification.py --complete
 else
  log "skipping optional Dart local gate (set LINKEDSPEC_RUN_DART=1 to include it when a Dart SDK is available)"
 fi

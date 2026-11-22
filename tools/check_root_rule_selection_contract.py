@@ -914,10 +914,32 @@ def validate_dart_admission(
         f"require_tracked_file {admission['consumer_path']}" in canonical_text,
         "canonical driver omits the Dart admission consumer",
     )
-    require(
-        f'bash "$REPO_ROOT/{admission["backend_driver"]}"' in canonical_text,
-        "canonical driver omits the registered Dart backend driver",
-    )
+    backend_invocation = f'bash "$REPO_ROOT/{admission["backend_driver"]}"'
+    registration_lines = {line.strip() for line in canonical_text.splitlines()}
+    if backend_invocation not in registration_lines:
+        # Complete formatter verification composes the registered Dart gate.
+        formatter_invocation = (
+            'bash "$REPO_ROOT/tools/run_python_project_data.sh" '
+            'tools/test_dart_format_verification.py --complete'
+        )
+        formatter_path = ROOT / "tools/test_dart_format_verification.py"
+        require(
+            formatter_invocation in registration_lines
+            and "require_tracked_file tools/test_dart_format_verification.py"
+            in registration_lines
+            and formatter_path.is_file(),
+            "canonical driver omits the registered Dart backend driver",
+        )
+        formatter_text = formatter_path.read_text(encoding="utf-8")
+        for marker in (
+            f"GATE = ROOT / {admission['backend_driver']!r}",
+            "if args.complete:",
+            "subprocess.run(['bash', str(GATE)], cwd=ROOT, env=base_env)",
+        ):
+            require(
+                marker in formatter_text,
+                "Dart complete formatter wrapper omits the registered backend gate",
+            )
     backend_text = backend_path.read_text(encoding="utf-8")
     require(
         '"${DART_RUN[@]}" test' in backend_text,

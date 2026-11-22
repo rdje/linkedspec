@@ -852,13 +852,13 @@ signature and grouped-pattern populations cover 27 and 72 authored rows,
 respectively. These scanner cases do not admit
 new executable syntax or establish another backend's behavior.
 
-Selection and replacement have separate source obligations. In current Perl,
-an assignment selected from executable source can still replace an earlier
-identical spelling inside a literal after preceding statements are lowered:
+Selection and replacement have separate source obligations. For primary canonical
+statements, Perl now carries the selected original location through earlier edits.
+The quoted-first order preserves its literal while executing the real assignment:
 
 ```spec
 Top:: I { quoted='out=matches("x", /x/)'; out=matches("x", /x/); return([quoted,out]) }
-# current Perl: handler compilation fails after the quoted payload is rewritten
+# result: the unchanged quoted String and 1, as in the reverse-order example below
 ```
 
 The reverse order preserves the literal and executes the actual assignment:
@@ -869,19 +869,22 @@ Top:: I { out=matches("x", /x/); quoted='out=matches("x", /x/)'; return([quoted,
 ```
 
 The typed AST and selected scanner origin distinguish the real occurrence from
-its quoted twin. Replacement must retain that distinction as earlier statements
-expand; finding equal text in the rewritten action loses it. Repeated assignments,
-interleaved equal spellings and data inside lowered expressions need the same
-protection. The selected-occurrence repair remains open; successful reverse-order
-execution does not establish the failing order or ActionIR readiness.
+its quoted twin. Primary replacement translates that original interval through
+the current rewritten frame. Generated helper text contributes no original
+coordinates. Focused native and fresh emitted checks cover both orders, repeated
+assignments, Unicode marker text and once-only value-block evaluation. Producer-
+bound mapping for executable text retained by an enclosing rewrite remains separate.
 
 Perl retains selected original coordinates in a private rewrite invocation through
 the helper and canonical event copies. Raw fallback statements and synthesized
 value drops receive coordinates only from the canonical splitter's actual returned
 array and unchanged entry frames. Copied arrays, foreign source and transformed
 entries cannot borrow those coordinates. This channel adds no public event fields
-and does not yet translate original intervals across preceding replacements, so
-the failing quoted-first example above still needs that separate repair.
+and supplies the primary replacement map. Canonical matching also checks a known
+helper origin against the actual statement frame: an outer default or endswitch
+cannot borrow the origin of an earlier nested marker with the same spelling.
+Opaque/custom callbacks retain their existing behavior without borrowing missing
+authority from a matching frame.
 
 An interval-only replacement candidate was rejected before landing. Its quoted-first
 cases preserved the literal, but treating every enclosing replacement as consumption
@@ -895,8 +898,9 @@ if(is_nonempty(trim(capture_slice()))); push(items, trim(capture_slice())); endi
 The outer conditional and push become Perl expressions while retaining executable
 `capture_slice()` calls. Those real calls still require their later helper lowering.
 The rejected candidate marked their original intervals missing and left unresolved
-host calls in the generated handler. The current runtime replacement still uses
-the preceding verified pipeline. A safe replacement repair must preserve explicit
+host calls in the generated handler. The current primary map preserves that
+accepted nested capture case by retaining the existing residual continuation path.
+Full residual mapping must preserve explicit
 producer-bound authority for those nested continuations while denying generated or
 quoted equal spellings and already consumed duplicate events. It must retain
 canonical family order and callback behavior; an unrestricted generated-text search
@@ -910,8 +914,14 @@ context and exceptions retain their existing behavior. For example, generating
 the text `capture_slice()` gives it no original source coordinates, while an
 explicit copy records its selected original character interval. Duplicate copies
 remain separate fragments so later translation can reject ambiguous continuations.
-Producer integration and interval translation remain subsequent work; this
-standalone foundation does not change the quoted-first example above.
+Full residual producer integration and translation remain subsequent work. The
+standalone foundation supplies authority interfaces; the bounded primary map
+described above is a separate consumer.
+
+Regenerate standalone Perl modules from authored specs to install these compiler
+fixes. Public descriptor fields and the generated format remain unchanged. The
+bounded repair has focused proof; full regression and canonical admission remain
+required.
 
 Input authority and output authority have separate boundaries. The standalone
 AST constructor collector now retains the callback's actual returned root and
@@ -995,8 +1005,8 @@ after selection. An unchanged neighboring branch remains valid. A failed nested
 scope restores the enclosing chain, and scope exit removes its authority.
 
 This input composition is verified before production factory and output
-integration. It does not change the quoted-first replacement example or establish
-complete private Phase0 or mapped/canonical admission.
+integration. By itself it grants no replacement authority; the primary map above
+is separate. Complete private Phase0 and residual mapped/canonical admission remain.
 
 Private dependency calls preserve native context while isolating publication.
 The standalone framework now lets a factory register its actual callback in the
@@ -2742,9 +2752,9 @@ emit and return `same` without donating a packet to a known outer callback.
 
 This wiring does not build mapped output. Native lowerers continue returning
 ordinary strings; later output builders must explicitly retain and compose
-actual child captures. The existing replacement algorithm and quoted-first
-defect remain with their repair owners. Complete private Phase 0, interval
-mapping and independent parent/canonical admission remain separate.
+actual child captures. The bounded primary replacement above uses original
+intervals; producer-bound residual mapping and independent parent/canonical
+admission remain separately owned. Complete private Phase 0 is still pending.
 
 At `debug` trace level, the Perl reference pipeline reports these stages with
 `actionir:<owner>:<phase>:<label>:<decision>` decisions. That trace can show scanner helper-event discovery,

@@ -19,6 +19,14 @@ docs/checkpoints/**/__pycache__/
 
 # Verified generated outputs (GENERATED_ARTIFACT_POLICY.md).
 /KNOWLEDGE_MAP.md
+# Private-factory observations regenerate from authored Git sources/instruments.
+/docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.4.0-before-native-data.json.gz
+/docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.5.1.2/before-native-data.json.gz
+/docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.5.2/before-complete-native-data.json.gz
+/docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.5.3/before-native-data.json.gz
+/docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.5.4/before-complete-native-data.json.gz
+/docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.5.5/before-complete-native-data.json.gz
+/docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.5.6/before-complete-native-data.json.gz
 **/__pycache__/
 *.pyc
 /docs/checkpoints/monitor-pack-recovery45-2026-11-18/**/*.gz

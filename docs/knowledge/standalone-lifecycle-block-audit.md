@@ -22,7 +22,7 @@ answers:
   - "how must a Dart next action block be owned after bare blocks became lifecycle I"
   - "can lifecycle fluent calls have whitespace before their argument list"
   - "why did Dart and Julia reject I.return ([])"
-date: 2026-09-08
+date: 2026-11-21
 status: implemented on all five backends and six runtime routes under FUTURE-PARITY-BACKLOG.15.1-.2
 tags: [dsl, lifecycle, codeblock, parser, perl, rust, dart, julia, lua, parity, FUTURE-PARITY-BACKLOG]
 evidence: "FUTURE-PARITY-BACKLOG.15.0 ratified ADR 0094 from the five-backend audit. `.15.1` adds one neutral explicit/bare twin contract to Perl/Rust and repairs Rust duplicate-I order. `.15.2` makes Dart, Julia, PUC Lua, and LuaJIT emit lifecycle I directly; preserves exact source/opening line and explicit-twin ActionIR semantics; proves native, reconstructed, emitted/generated, ownership, malformed, and inert legacy-plain paths; and gives specs/spec.spec a standalone production plus reserved lifecycle precedence. Dart and Julia retain a post-lifecycle raw suffix only when it is not a recognized rule header, preserving established typed action-diagnostic precedence. All explicit/bare duplicate combinations return first-second in authored order. The exact recurring gate covers five backends, six runtime routes, self-hosting, generated/capability/language ledgers, and public no-drift."
@@ -112,6 +112,15 @@ semantics do not change for this repair.
 
 Related: [[rule-local-cursor-and-bare-edge-contract]], [[spec-lifecycle-retv-order]],
 [[terse-lifecycle-value-drop-return-channel]], and [[FUTURE-PARITY-BACKLOG]].
+
+## November21 Dart next-fixture qualification
+
+The older fixture-ownership record above retains its dated scope. Current Dart
+action choice uses only authored outgoing edge candidates under TYPE36.2; the
+bare `/keep/` catalog declaration therefore is not locally eligible.24.2 binds
+it explicitly with `/keep/ -> Top`, retaining keep/cursor8 assertions, and adds
+observable next/no-next controls. Current proof belongs to
+[[dart-complete-gate-current-failures]]; no new Lua or Perl result is inferred.
 
 ## September 8 Rust consumer boundaries
 

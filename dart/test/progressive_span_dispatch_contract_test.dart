@@ -12,6 +12,7 @@ import 'dart:io';
 
 import 'package:linkedspec_dart/linkedspec_dart.dart';
 import 'package:linkedspec_dart/src/runtime/bounded_child_parse_authority.dart';
+import 'package:linkedspec_dart/src/runtime/recognition_transaction.dart';
 import 'package:test/test.dart';
 
 typedef _JsonObject = Map<String, Object?>;
@@ -55,7 +56,7 @@ void main() {
         'chain_cases': 8,
         'execution_cases': 4,
         'rust_carrier_paths': 9,
-        'dart_carrier_paths': 8,
+        'dart_carrier_paths': 10,
         'julia_carrier_paths': 9,
         'lua_carrier_paths': 9,
         'backend_guard_groups': 0,
@@ -269,11 +270,38 @@ void main() {
         'progressive_span_binding_required',
       ),
       (
-        r'''Top:: I { tx = recognition_checkpoint(); matched = recognize_once(tx, call(Child)); recognition_rollback(tx); return(matched) }
-Child:: I { span = hash("source_id", "input", "start", 0, "end", 1, "provenance", "authored"); value = dispatch_span("expr-v1", "Expr", span); return(value) } /never/''',
+        r'''Top:: I { span = hash("source_id", "input", "start", 0, "end", 1, "provenance", "authored"); tx = recognition_checkpoint(); matched = recognize_once(tx, call(Child)); recognition_rollback(tx); return(matched) }
+Child:: I { value = dispatch_span("expr-v1", "Expr", span); return(value) } /never/''',
         'recognition_effect_forbidden:parser_registry_or_staged_dispatch',
       ),
     ]) {
+      if (code ==
+          'recognition_effect_forbidden:parser_registry_or_staged_dispatch') {
+        expect(
+          () => _compile(
+            source.replaceFirst(
+              'value = dispatch_span("expr-v1", "Expr", span); return(value)',
+              'return(span)',
+            ),
+          ),
+          returnsNormally,
+          reason: 'pure setup must not mask the dispatch effect',
+        );
+        final ordinary = source.replaceFirst(
+          'tx = recognition_checkpoint(); matched = recognize_once(tx, call(Child)); recognition_rollback(tx); return(matched)',
+          'return(call(Child))',
+        );
+        expect(ordinary, isNot(source));
+        expect(
+          LinkedSpecRuntimeEngine(
+            _compile(ordinary),
+            boundedChildParseAuthority: _executionSeed('abc'),
+          ).execute('abc').value,
+          _expectedValue,
+          reason:
+              'the same dispatch must have valid operands outside recognition',
+        );
+      }
       expect(
         () => _compile(source),
         throwsA(predicate((error) => '$error'.contains(code), code)),
@@ -284,25 +312,97 @@ Child:: I { span = hash("source_id", "input", "start", 0, "end", 1, "provenance"
   test('live recognition transaction is rejected defensively', () {
     const source = r'''
 Top:: I {
- tx = recognition_checkpoint()
  span = hash("source_id", "input", "start", 0, "end", 1, "provenance", "authored")
- value = dispatch_span("expr-v1", "Expr", span)
+ tx = recognition_checkpoint()
+ matched = recognize_once(tx, call(Child))
  recognition_rollback(tx)
- return(value)
+ return(false)
 }
-/never/
+Child:AND
+ /a/
+ E { return(false) }
 ''';
+    final original = _compile(source);
+    final statements = List<ActionStatement>.of(
+      original.rule('Top')!.lifecycleActionPayloads.single.actionAst.statements,
+    );
+    final compiled = _withTopStatements(original, statements);
+    var dispatches = 0;
+    final seed = _executionSeed('abc', onDispatch: () => dispatches++);
     expect(
-      () => LinkedSpecRuntimeEngine(
-        _compile(source),
-        boundedChildParseAuthority: _executionSeed('abc'),
-      ).parse('abc'),
+      LinkedSpecRuntimeEngine(
+        compiled,
+        boundedChildParseAuthority: seed,
+      ).execute('abc').value,
+      false,
+    );
+    var inserted = false;
+    expect(
+      () => LinkedSpecRuntimeEngine(compiled, boundedChildParseAuthority: seed)
+          .execute(
+            'abc',
+            semanticObservationSink: (event) {
+              if (!inserted &&
+                  event.eventKind ==
+                      RuntimeSemanticObservationEventKind.regexSlotSelected &&
+                  event.ruleLabel == 'Child') {
+                inserted = true;
+                statements.insert(
+                  3,
+                  parseActionBlock(
+                    'value = dispatch_span("expr-v1", "Expr", span)',
+                  ).statements.single,
+                );
+              }
+            },
+          ),
       throwsA(
-        predicate(
-          (error) => '$error'.contains('progressive_transaction_forbidden'),
-          'live recognition transaction rejection',
+        isA<RecognitionTransactionException>()
+            .having(
+              (error) => error.toJson()['code'],
+              'code',
+              'recognition_effect_forbidden',
+            )
+            .having(
+              (error) => error.toJson()['effect'],
+              'effect',
+              'parser_registry_or_staged_dispatch',
+            ),
+      ),
+    );
+    expect(inserted, isTrue, reason: 'change the actual AST after admission');
+    expect(dispatches, 0, reason: 'forbidden work must not reach the child');
+
+    final state = seed.start();
+    const span = <String, Object?>{
+      'source_id': 'input',
+      'start': 0,
+      'end': 1,
+      'provenance': 'authored',
+    };
+    Object? dispatch(bool active) => state.dispatch(
+      origin: 'Top:dispatch_span',
+      parserId: 'expr-v1',
+      topRule: 'Expr',
+      span: span,
+      transactionActive: active,
+    );
+    expect(dispatch(false), _expectedValue);
+    expect(dispatches, 1);
+    expect(
+      () => dispatch(true),
+      throwsA(
+        isA<ProgressiveDispatchException>().having(
+          (error) => error.code,
+          'code',
+          'progressive_transaction_forbidden',
         ),
       ),
+    );
+    expect(
+      dispatches,
+      1,
+      reason: 'the authority also rejects before child work',
     );
   });
 
@@ -455,7 +555,10 @@ Top:: I {
   });
 }
 
-ProgressiveExecutionSeed _executionSeed(String input) {
+ProgressiveExecutionSeed _executionSeed(
+  String input, {
+  void Function()? onDispatch,
+}) {
   final ceilings = ProgressiveCeilings(
     sourceDetail: ProgressiveSourceDetail.text,
     policyModes: const <String>['deterministic', 'fail-only'],
@@ -467,9 +570,12 @@ ProgressiveExecutionSeed _executionSeed(String input) {
     entries: <ProgressiveRegistryEntry>[
       ProgressiveRegistryEntry(
         parserId: 'expr-v1',
-        compiledAuthority: (request) => <String, Object?>{
-          'kind': 'identifier',
-          'text': request.sourceView.text,
+        compiledAuthority: (request) {
+          onDispatch?.call();
+          return <String, Object?>{
+            'kind': 'identifier',
+            'text': request.sourceView.text,
+          };
         },
         fingerprint: _fingerprint,
         allowedTopRules: const <String>['Expr'],
@@ -563,6 +669,50 @@ void main() {
   );
 }
 ''';
+
+CompiledSpec _withTopStatements(
+  CompiledSpec old,
+  List<ActionStatement> statements,
+) {
+  final top = old.rule('Top')!;
+  final payload = top.lifecycleActionPayloads.single;
+  final replacement = CompiledRule(
+    label: top.label,
+    header: top.header,
+    modeMetadata: top.modeMetadata,
+    regexPatterns: top.regexPatterns,
+    regexSlots: top.regexSlots,
+    captureGaps: top.captureGaps,
+    dependencyRefs: top.dependencyRefs,
+    actionEdges: top.actionEdges,
+    blindEdges: top.blindEdges,
+    plainActionPayloads: top.plainActionPayloads,
+    bodyElements: top.bodyElements,
+    lifecycleActionPayloads: [
+      CompiledActionPayload(
+        role: payload.role,
+        line: payload.line,
+        source: payload.source,
+        code: payload.code,
+        contracts: payload.contracts,
+        lifecycle: payload.lifecycle,
+        actionAst: ActionBlock(
+          source: payload.actionAst.source,
+          sourceSpan: payload.actionAst.sourceSpan,
+          statements: statements,
+        ),
+      ),
+    ],
+  );
+  return CompiledSpec(
+    definitionOrder: old.definitionOrder,
+    compiledRuleOrder: old.compiledRuleOrder,
+    rulesByLabel: {...old.rulesByLabel, 'Top': replacement},
+    redefinedRuleLabels: old.redefinedRuleLabels,
+    functionRegistry: old.functionRegistry,
+    dependencyRegexState: old.dependencyRegexState,
+  );
+}
 
 CompiledSpec _compile(String source) =>
     compileSpec(parseSpecWithStagedUserFunctionDefinitions(source));

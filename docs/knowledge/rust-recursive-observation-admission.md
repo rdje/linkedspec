@@ -15,11 +15,14 @@ answers:
   - "does serialized Rust reconstruction preserve recursive observation"
   - "is Rust recursive observation admitted in canonical CI"
   - "how does Rust recursive observation preserve repeated action result collection"
-date: 2026-09-08
-status: Rust admission complete; current public closeout is recorded in the typed-source rollout plan
+  - "why does the Rust observation target fixture report unsupported body content"
+  - "must an observation diagnostic fixture declare its child on a new line"
+date: 2026-11-22
+status: historical Rust admission retained; current static fixture focused-checked; exact canonical receipt governs landing
 tags: [rust, source-location, recursion, observation, generated-source, admission, FUTURE-PARITY-BACKLOG]
 evidence: "FUTURE-PARITY-BACKLOG.14.4.3 adds dedicated ObserveRecognition parsing/serialization, compiler-wide static and transaction-effect validation, direct-parent and rejected-attempt identity in the existing RecognitionTransactionAuthority, pending-entry-only observation scopes, ephemeral runtime completions, detached typed record construction, action-edge single-dispatch policy, and native/generated execution. rust/linkedspec-runtime/tests/recursive_observation_contract.rs passes seven final-path cases across native, serialized reconstruction, generated-plan, and independently compiled emitted source, including a regression proving nested ordinary self-recursion is not misclassified as an observed edge. Observation-only and existing self-finalizer action edges share the governed execute-and-collect branch; tools/check_repeated_action_result_contract.py locks the resulting collect_or_return_action_value! topology at eight sites, and the Rust repeated-action consumer passes 3/3 after consolidation. The typed-source checker records Perl and Rust on the still-pending recursive_observation row at 8 complete / 6 pending / 72 mutations. Recognition remains 129 current + four dedicated transaction nodes / 246 calls / 58 mutations because observation is an existing binding_write effect rather than another neutral inventory row."
 reverify: "bash tools/run_cargo_local.sh test --locked --offline --manifest-path rust/Cargo.toml -p linkedspec-runtime --test typed_source_location_contract --test recursive_observation_contract --test recognition_transaction_contract && bash tools/run_python_project_data.sh tools/check_typed_source_location_contract.py && bash tools/run_python_project_data.sh tools/check_recognition_transaction_contract.py && perl tools/check_language_capability_coverage.pl"
+evidence_update_2026_11_22: "Canonical24.2 run9 exits101 at one static fixture; six other recursive-observation tests pass. Public parse/validate controls show two compact sources declare only Top and reject trailing Child text. The unchanged diagnostic assertions are RED before two header line breaks and GREEN afterward; rustfmt passes. Exact Git source-view checks retain all seven test identities, all five diagnostic expectations, both compact inputs and the six other test bodies, with four new corruption denials. This is focused current proof, not a fresh full seven-test admission."
 ---
 
 Rust recognizes exactly `value = observe_recognition(observation, call(Child))` as one dedicated private
@@ -78,3 +81,27 @@ This is source evidence, not a fresh native observation run. Current neutral typ
 ## 2026-09-08 consumer reading
 
 SESSION-STARTUP-READING.3.3.58 completes the baseline-identical consumer. The complete consumer reading covers static non-eager binding, detached Unicode/falsey records, failed and zero-regex outcomes, child edges, ordinary nested recursion versus observed nonprogress, original abort diagnostics and checked emitted status. Its Cargo input shares repair .78 in [[rust-emitted-cargo-manifest-path-portability-gap]]. Construction proof does not rerun observation semantics or supersede the dated admission results.
+
+## November22 diagnostic-fixture boundary repair
+
+`DART-STARTUP-READING.2.24.2` owns the reached canonical blocker. The two
+target/operand fixtures placed `Child::AND /x/` after the `Top` block on the same
+physical line. The canonical `specs/spec.spec` rule-header pattern is line-anchored;
+the public Rust parser declares only `Top`, and validation rejects the leftover
+child text before observation validation can run. This is a malformed fixture,
+not a change to observation target or operand policy.
+
+Retain both original compact inputs as explicit grammar-rejection controls.
+Place each child declaration on its own line in the diagnostic fixtures; keep
+every original diagnostic assertion and all six other tests unchanged. The
+exact named static test now passes. Canonical9's six other passing cases remain
+dated evidence; the complete current consumer is a required canonical stage.
+The historical source view binds committed e00770976 bytes and the exact current
+fixture separately, restoring only these reviewed fixture/control edits in
+memory. It preserves old observations without granting compact-header support
+or claiming a historical runtime replay.
+
+Actual composed recovery exits0, preserving714 governance/runtime9, all earlier
+source/fixture/support controls and zero healthy forbidden reads/tracked writes.
+The new view's four source corruptions reject. This is historical integrity;
+the exact staged canonical receipt separately governs current-runtime admission.

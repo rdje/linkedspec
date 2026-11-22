@@ -143,6 +143,26 @@ sub _intrinsic {
   && ($expr->{name} // '') =~ /\A(?:recognition_checkpoint|recognize_once|recognition_commit|recognition_rollback)\z/;
 }
 
+sub _dispatch_call {
+ my ($expr) = @_;
+ return ref($expr) eq 'HASH' && ($expr->{kind} // '') eq 'call'
+  && !ref($expr->{name})
+  && ($expr->{name} // '') =~ /\A(?:parse_job|dispatch_span)\z/;
+}
+
+sub _exclusive_dispatch_assignment {
+ my ($expr) = @_;
+ return 0 unless ($expr->{kind} // '') eq 'assign_scalar'
+  && _dispatch_call($expr->{value});
+ my $call_name = $expr->{value}{name};
+ my $target = $expr->{name};
+ my $source = $expr->{source};
+ return 0 unless defined($target) && !ref($target)
+  && $target =~ /\A[A-Za-z_][A-Za-z0-9_]*\z/
+  && defined($source) && !ref($source);
+ return $source =~ /\A\s*\Q$target\E\s*=\s*\Q$call_name\E\s*\(/s;
+}
+
 sub _call {
  my ($call, $effects, $registry, $void, $receiver, $shallow) = @_;
  my $name = $receiver ? $call->{method} : $call->{name};
@@ -160,7 +180,7 @@ sub _call {
   ? $registry->{by_name}{$name} : undef;
  $effect = 'dynamic_callable' if $effect eq 'unknown_or_raw' && ref($definition) eq 'HASH';
  $effect = 'binding_write' if !$receiver && ($name // '') eq 'observe_recognition';
- $effect = 'parser_registry_or_staged_dispatch' if !$receiver && ($name // '') =~ /\A(?:parse_job|dispatch_span)\z/;
+ $effect = 'parser_registry_or_staged_dispatch' if !$receiver && _dispatch_call($call);
  $effects->{base}{$effect} = 1;
  if ($effect eq 'rule_recognition') {
   my $target = !$receiver ? _static_target($call) : undef;
@@ -231,6 +251,9 @@ sub _visit {
  );
  my $effect = $base{$kind} // 'unknown_or_raw';
  $effect = 'transaction_state' if $kind eq 'assign_scalar' && _intrinsic($expr->{value});
+ # These reserved assignments lower to one exclusive node, not ASSIGN plus call.
+ # Its owner validates operands; wrapped/non-scalar writes stay ordinary.
+ $effect = 'parser_registry_or_staged_dispatch' if _exclusive_dispatch_assignment($expr);
  $effects->{base}{$effect} = 1;
  return if $shallow;
  _visit($_, $effects, $registry, 0, 0) for @{expression_children($expr)};

@@ -133,6 +133,45 @@ void main() {
     }
   });
 
+  test('receiver prefix keeps indexed value calls', () {
+    final expression = parseActionExpression('values.copy()[0].count()');
+    expect(expression, isA<ActionFluentChainExpr>());
+    expect(
+      (expression as ActionFluentChainExpr).receiver,
+      isA<ActionValueAccessExpr>(),
+    );
+    final parsed = parseSpecWithStagedUserFunctionDefinitions(r'''
+Top::
+ I { values = [[1, 2], [3]]; return(values.copy()[0].count()) }
+ /never/
+''');
+    final restored = SpecFile.fromJson(
+      (jsonDecode(jsonEncode(parsed.toJson())) as Map).cast<String, Object?>(),
+    );
+    for (final spec in [parsed, restored]) {
+      validateSpec(spec);
+      final compiled = compileSpec(spec);
+      expect(LinkedSpecRuntimeEngine(compiled).parse('x').value, 2);
+      expect(
+        executeGeneratedParserV2(
+          compiled,
+          buildGeneratedRulePlan(compiled),
+          'x',
+          'punctuation/indexed-receiver.spec',
+        ),
+        2,
+      );
+    }
+  });
+
+  for (final source in ['values.sorted.count()', 'values.sorted.count']) {
+    test('receiver prefix rejects intermediate alias $source', () {
+      final expression = parseActionExpression(source);
+      expect(expression, isA<ActionRawExpr>());
+      expect((expression as ActionRawExpr).reason, 'invalid_fluent_chain');
+    });
+  }
+
   test('terminal alias preserves existing Dart method resolution', () {
     final count = LinkedSpecRuntimeEngine(
       _compileSource(_actionSource('return(values.count)')),

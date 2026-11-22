@@ -2,15 +2,14 @@ use strict;
 use warnings;
 use Test::More;
 use JSON::PP ();
-use IO::Uncompress::Gunzip qw(gunzip $GunzipError);
+use lib 't/lib';
+use LinkedSpecTest::FactoryHistory ();
 use IPC::Open3 ();
 use IO::Select ();
 use Symbol qw(gensym);
 
-my $baseline_path = 'docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.4.0-before-native-data.json.gz';
-my $raw;
-gunzip $baseline_path => \$raw or BAIL_OUT("cannot read retained native observations: $GunzipError");
-my $captured = JSON::PP->new->decode($raw);
+my $history = LinkedSpecTest::FactoryHistory->new('flow_required');
+my $captured = $history->captured;
 my $instrument = 't/actionir_flow_required_native.pl';
 
 sub run_native {
@@ -36,6 +35,17 @@ sub run_native {
          stdout => $bytes{$out_number}, stderr => $bytes{$err_number}};
 }
 
+my $controls = run_native('bash', 'tools/run_python_project_data.sh',
+ 'tools/factory_history.py', 'flow_required', '--self-test');
+is($controls->{returncode}, 0, 'source-bound coordinate controls pass');
+is($controls->{stderr}, '', 'coordinate controls remain quiet');
+like($controls->{stdout}, qr/two exact callback controls PASS\n\z/,
+ 'changed statements, changed routines and both exact factory wrappers are checked');
+my $unmapped = eval { $history->original_line('perl/LinkedSpec/ActionIR/FlowExpr.pm', 999999) };
+like($@, qr/no unchanged factory statement/, 'unmapped diagnostics fail rather than losing coordinates');
+is_deeply($history->original_coordinates({value => 'at perl/LinkedSpec/ActionIR/FlowExpr.pm line 999999'}),
+ {value => 'at perl/LinkedSpec/ActionIR/FlowExpr.pm line 999999'}, 'ordinary values are never coordinate-normalized');
+
 for my $selection ([warm => 1], [cold => 3]) {
  my ($mode, $index) = @$selection;
  my @command = ($^X, '-Iperl', $instrument, $mode eq 'cold' ? ('cold') : ());
@@ -44,6 +54,7 @@ for my $selection ([warm => 1], [cold => 3]) {
  is($process->{stderr}, '', "$mode diagnostic keeps its complete quiet stderr channel");
  my $actual = eval {JSON::PP->new->decode($process->{stdout})};
  BAIL_OUT("$mode native diagnostic did not return complete JSON") unless ref($actual) eq 'HASH';
+ $actual = $history->original_coordinates($actual);
  my $original = $captured->[$index]{observation};
  is_deeply([map {$_->{label}} @{$actual->{rows}}],
   [map {$_->{label}} @{$original->{rows}}], "$mode complete original row order and population");
@@ -53,7 +64,22 @@ for my $selection ([warm => 1], [cold => 3]) {
  is($actual->{trace_loaded}, 0, "$mode keeps Trace lazy");
  for my $row (@{$actual->{rows}}) {
   my $label = $row->{label};
-  is_deeply($row->{native}, $original{$label}{native},
+  my $expected = $original{$label}{native};
+  if ($label eq 'effect/defined/parse_method_function_expr/undefined') {
+   # The accepted literal-predicate repair lowers all values after a rejected
+   # direct access, including values whose function parser returns undef.
+   # Preserve the historical row and author only that contract's exact delta.
+   is($expected->{result}, 'custom()', "$mode historical parser-undefined fallback is retained");
+   is_deeply([map {$_->{key}} @{$expected->{calls}}],
+    [qw(trim_action_ir_value lower_direct_nested_access_value_expr parse_method_function_expr)],
+    "$mode original callback sequence is retained before value-lowering calibration");
+   $expected = {%$expected, result => 'VALUE', calls => [@{$expected->{calls}}, {
+    key => 'lower_method_value_expr', number => 1, context => 'scalar', args => ['custom()'],
+    incoming_error => 'caller-error', first_readonly => 0, first_is_caller_slot => 0,
+    first_is_argument_array => 0,
+   }]};
+  }
+  is_deeply($row->{native}, $expected,
    "$mode/$label preserves complete native arguments/context/maps/values/effects/errors");
   next if $mode eq 'cold';
   my $options = $row->{options};

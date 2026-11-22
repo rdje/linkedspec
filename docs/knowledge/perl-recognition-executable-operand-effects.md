@@ -10,7 +10,8 @@ answers:
   - does Perl enforce owner effects between checkpoint and terminal
   - why did attached Perl branches lose recognition terminals
   - why does conditional recognize_once report no attempt on Perl
-date: 2026-11-20
+  - how are exclusive dispatch assignments classified in recognition effects
+date: 2026-11-22
 status: operands/selected owners/carriers focused-checked; broad verification pending
 tags: [perl, recognition, effects, compiler, callable, ActionIR]
 evidence: "4.1: new21/selected79 and all250 helper assignments PASS. 4.2.1: focused owner27/dependents79, syntax and fresh emitted2 PASS; initial owner REDs and attached-terminal false rejection repaired. Later sequencing was pending at4.2.1; current completion is linked below. Carrier4.3 is now focused-checked; broad verification remains pending."
@@ -22,6 +23,11 @@ reverify:
 Carrier4.3 now passes9 composed Get/file-CLI/emission groups, with14 generated-source
 contract groups, syntax and exact book-source agreement. Three fresh modules are
 reused twice; [[perl-recognition-effect-carriers]] owns the recipe and limits.
+
+Later canonical24.2 exposes a duplicate binding effect on the exclusive staged
+marker annotation. Current repair and original143-test preservation are owned by
+[[perl-staged-ast-enrichment-carriers-admission]]; the historical21-group proof
+below keeps its original scope.
 
 Literal/admission4.4 now passes focused84 groups plus four selected Phase0 groups
 and bootstrap. Statement/control constructors and immediate handler rejection
@@ -202,3 +208,17 @@ signature controls are in the final27-group owner run. The earlier105/26 evidenc
 predates this guard. The expanded four-file run exposed one incorrect new error
 expectation; the corrected final owner27 and the other79 groups pass separately.
 The canceled pre-commit attempt landed no commit and bypassed no hook.
+
+## Exclusive dispatch assignments — November22
+
+The closed dispatch-call predicate is shared by ordinary call collection and
+exact scalar-assignment recognition. parse_job and dispatch_span lower to
+dedicated nodes whose effects are parser_registry_or_staged_dispatch; they must
+not gain a second generic binding_write. Operand validation stays with their
+dedicated owners, while indexed targets, wrapped calls and other writes keep
+their binding effects and precedence. Both exact/spaced forms are independently
+checked through normal Get descriptors before testing transaction refusal.
+Current repair proof is294 nested/staged/progressive groups plus86 dependents,
+with clean syntax; exact canonical admission remains required. Scope/cause:
+[[perl-progressive-span-dispatch-carriers]] and
+[[perl-staged-ast-enrichment-carriers-admission]].

@@ -124,8 +124,73 @@ sub _flush_implicit_if_closures {
  return join(' ', @closures)
 }
 
+sub _replace_rewritten_source {
+ my ($text_ref, $pieces, $pos, $length, $replacement) = @_;
+ if (ref($pieces) eq 'ARRAY') {
+  die 'invalid rewritten source edit'
+   unless defined($pos) && defined($length) && $pos >= 0 && $length >= 0
+    && $pos + $length <= length($$text_ref);
+  my ($cursor, $end) = (0, $pos + $length);
+  my (@before, @after);
+  for my $piece (@$pieces) {
+   my $piece_end = $cursor + $piece->{length};
+   if ($piece_end <= $pos) {
+    push @before, {%$piece};
+   } elsif ($cursor >= $end) {
+    push @after, {%$piece};
+   } else {
+    if ($pos > $cursor) {
+     push @before, {source_start => $piece->{source_start}, length => $pos - $cursor};
+    }
+    if ($piece_end > $end) {
+     push @after, {
+      source_start => defined($piece->{source_start})
+       ? $piece->{source_start} + $end - $cursor : undef,
+      length => $piece_end - $end,
+     };
+    }
+   }
+   $cursor = $piece_end;
+  }
+  die 'rewritten source map length mismatch' unless $cursor == length($$text_ref);
+  my @updated = (@before,
+   length($replacement) ? {source_start => undef, length => length($replacement)} : (),
+   @after);
+  my @compact;
+  for my $piece (@updated) {
+   next unless $piece->{length};
+   my $last = $compact[-1];
+   if ($last && (
+    (!defined($last->{source_start}) && !defined($piece->{source_start}))
+    || (defined($last->{source_start}) && defined($piece->{source_start})
+     && $last->{source_start} + $last->{length} == $piece->{source_start})
+   )) {
+    $last->{length} += $piece->{length};
+   } else {
+    push @compact, {%$piece};
+   }
+  }
+  @$pieces = @compact;
+ }
+ substr($$text_ref, $pos, $length, $replacement);
+ return
+}
+
+sub _map_original_source_span {
+ my ($pieces, $start, $length) = @_;
+ my $cursor = 0;
+ for my $piece (@$pieces) {
+  if (defined($piece->{source_start}) && $start >= $piece->{source_start}
+   && $start + $length <= $piece->{source_start} + $piece->{length}) {
+   return ($cursor + $start - $piece->{source_start}, $length)
+  }
+  $cursor += $piece->{length};
+ }
+ return (-1, 0)
+}
+
 sub _insert_pending_implicit_if_closures_before_stmt {
- my ($rewritten_ref, $ctx, $source_stmt, $event) = @_;
+ my ($rewritten_ref, $ctx, $source_stmt, $event, $pieces, $original_span) = @_;
  return unless @{$ctx->{if_stack} || []};
  if (_event_continues_implicit_if_flow($event)) {
   LinkedSpec::ActionIR::Trace::decision(
@@ -141,6 +206,8 @@ sub _insert_pending_implicit_if_closures_before_stmt {
   );
   return;
  }
+ # A consumed primary statement cannot locate an insertion in generated text.
+ return if ref($original_span) eq 'ARRAY' && $original_span->[0] < 0;
 
  my $closures = _flush_implicit_if_closures($ctx);
  return unless defined($closures) && length($closures);
@@ -157,13 +224,14 @@ sub _insert_pending_implicit_if_closures_before_stmt {
   },
  );
 
- my $pos = index($$rewritten_ref, $source_stmt);
+ my $pos = ref($original_span) eq 'ARRAY'
+  ? $original_span->[0] : index($$rewritten_ref, $source_stmt);
  if ($pos >= 0) {
-  substr($$rewritten_ref, $pos, 0, $closures.' ');
+  _replace_rewritten_source($rewritten_ref, $pieces, $pos, 0, $closures.' ');
   return;
  }
 
- $$rewritten_ref .= ' '.$closures;
+ _replace_rewritten_source($rewritten_ref, $pieces, length($$rewritten_ref), 0, ' '.$closures);
 }
 
 sub _separator_was_implicit_newline {
@@ -182,13 +250,15 @@ sub _lowered_statement_needs_terminator {
  return 0 unless length($trimmed);
  return 0 if $trimmed =~ /;\z/o;
  return 0 if $trimmed =~ /\{\z/o;
- return 1 if defined($contract_id) && $contract_id eq 'endswitch_flow';
+ # Marker branches close a prior case before starting their hit assignment.
+ # That leading brace does not make the assignment a completed statement.
+ return 1 if defined($contract_id) && $contract_id =~ /\A(?:case|default|endswitch)_flow\z/o;
  return 0 if $trimmed =~ /^\}\s*(?:elsif\b|else\b)?/o;
  return 1
 }
 
 sub _insert_pending_newline_terminator {
- my ($rewritten_ref, $previous_lowered) = @_;
+ my ($rewritten_ref, $previous_lowered, $pieces) = @_;
  return unless ref($previous_lowered) eq 'HASH';
  return unless $previous_lowered->{implicit_newline_separator};
  return unless _lowered_statement_needs_terminator(
@@ -197,7 +267,7 @@ sub _insert_pending_newline_terminator {
  );
  my $insert_pos = $previous_lowered->{rewritten_end};
  return unless defined($insert_pos) && $insert_pos >= 0 && $insert_pos <= length($$rewritten_ref);
- substr($$rewritten_ref, $insert_pos, 0, ';');
+ _replace_rewritten_source($rewritten_ref, $pieces, $insert_pos, 0, ';');
  $previous_lowered->{rewritten_end} = $insert_pos + 1;
  return
 }
@@ -385,6 +455,7 @@ sub _lower_action_code_from_canonical_ir {
 
  my %rewrite_by_id = map { $_->{id} => $_ } @$rewrite_rules;
  my $rewritten = $code;
+ my $source_pieces = defined($code) ? [{source_start => 0, length => length($code)}] : [];
  my $lower_ctx = {
   if_stack      => [],
   switch_stack  => [],
@@ -400,7 +471,15 @@ sub _lower_action_code_from_canonical_ir {
   my $source_stmt = $event->{raw};
   next unless defined($source_stmt) && length($source_stmt);
 
-  my ($source_pos, $source_len) = _find_source_stmt_span($code, $source_stmt, $source_search_pos);
+  my $is_unmatched_helper_scan_event = (($event->{source} // '') eq 'unmatched_helper_scan_event') ? 1 : 0;
+  # Primary events retain actual original authority. Residual helpers still
+  # use their existing continuation path until producer-bound mapping is ready.
+  my $origin = $is_unmatched_helper_scan_event ? undef
+   : LinkedSpec::ActionIR::SourceOrigins::_origin_for($event);
+  $origin = undef if $origin && $origin->{source} ne $code;
+  my ($source_pos, $source_len) = $origin
+   ? ($origin->{source_span}{start}, $origin->{source_span}{end} - $origin->{source_span}{start})
+   : _find_source_stmt_span($code, $source_stmt, $source_search_pos);
   if (
    defined($previous_lowered) &&
    $source_pos >= 0 &&
@@ -409,12 +488,15 @@ sub _lower_action_code_from_canonical_ir {
   ) {
    my $separator = substr($code, $previous_lowered->{source_end}, $source_pos - $previous_lowered->{source_end});
    $previous_lowered->{implicit_newline_separator} = _separator_was_implicit_newline($separator);
-   _insert_pending_newline_terminator(\$rewritten, $previous_lowered);
+   _insert_pending_newline_terminator(\$rewritten, $previous_lowered, $source_pieces);
   }
 
-  _insert_pending_implicit_if_closures_before_stmt(\$rewritten, $lower_ctx, $source_stmt, $event);
+  my $original_span = $origin
+   ? [_map_original_source_span($source_pieces, $source_pos, $source_len)] : undef;
+  _insert_pending_implicit_if_closures_before_stmt(
+   \$rewritten, $lower_ctx, $source_stmt, $event, $source_pieces, $original_span,
+  );
 
-  my $is_unmatched_helper_scan_event = (($event->{source} // '') eq 'unmatched_helper_scan_event') ? 1 : 0;
   if ($is_unmatched_helper_scan_event && _unmatched_event_is_inside_ambiguous_raw_statement($event, $canonical_events)) {
    LinkedSpec::ActionIR::Trace::decision(
     owner => 'rewrite_pipeline',
@@ -467,7 +549,9 @@ sub _lower_action_code_from_canonical_ir {
    next;
   }
 
-  my ($pos, $replace_len) = _find_source_stmt_span($rewritten, $source_stmt, 0);
+  my ($pos, $replace_len) = $origin
+   ? _map_original_source_span($source_pieces, $source_pos, $source_len)
+   : _find_source_stmt_span($rewritten, $source_stmt, 0);
   if ($pos < 0) {
    LinkedSpec::ActionIR::Trace::decision(
     owner => 'rewrite_pipeline',
@@ -504,7 +588,7 @@ sub _lower_action_code_from_canonical_ir {
    $source_search_pos = $source_pos + $source_len if $source_pos >= 0;
    next;
   }
-  substr($rewritten, $pos, $replace_len, $lowered_stmt);
+  _replace_rewritten_source(\$rewritten, $source_pieces, $pos, $replace_len, $lowered_stmt);
   LinkedSpec::ActionIR::Trace::decision(
    owner => 'rewrite_pipeline',
    phase => 'lower_action_code_from_canonical_ir',
@@ -541,7 +625,7 @@ sub _lower_action_code_from_canonical_ir {
     closure_count => $closure_count,
    },
   );
-  $rewritten .= ' '.$implicit_closures;
+  _replace_rewritten_source(\$rewritten, $source_pieces, length($rewritten), 0, ' '.$implicit_closures);
  }
 	 if (@{$lower_ctx->{if_stack}} || @{$lower_ctx->{switch_stack}}) {
   LinkedSpec::ActionIR::Trace::decision(

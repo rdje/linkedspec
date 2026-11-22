@@ -1567,7 +1567,7 @@ Top::
     final engine = _engine(r'''
 Top::
  -> Skip { next() }
- /keep/
+ /keep/ -> Top
  E { return(match_text()) }
 
 Skip:
@@ -1578,6 +1578,53 @@ Skip:
 
     expect(result.value, 'keep');
     expect(result.cursorCodeUnit, 8);
+  });
+
+  test('statement next skips following action statements across carriers', () {
+    void check(String statement, int expectedAfter) {
+      final source =
+          r'''
+Top::
+ I { after_next = 0 }
+ -> Skip {
+  __NEXT__
+  after_next = 1
+ }
+ /keep/ -> Top
+ E { return(array(match_text(), after_next)) }
+
+Skip:
+ /skip/
+'''
+              .replaceFirst('__NEXT__', statement);
+      final parsed = parseSpec(source);
+      final restored = SpecFile.fromJson(
+        (jsonDecode(jsonEncode(parsed.toJson())) as Map)
+            .cast<String, Object?>(),
+      );
+      for (final spec in [parsed, restored]) {
+        validateSpec(spec);
+        final compiled = compileSpec(spec);
+        final result = LinkedSpecRuntimeEngine(compiled).parse('skipkeep');
+        expect(result.value, ['keep', expectedAfter], reason: statement);
+        expect(result.cursorCodeUnit, 8, reason: statement);
+        expect(
+          executeGeneratedParserV2(
+            compiled,
+            buildGeneratedRulePlan(compiled),
+            'skipkeep',
+            'runtime/statement-next.spec',
+          ),
+          ['keep', expectedAfter],
+          reason: statement,
+        );
+      }
+    }
+
+    for (final statement in ['next()', 'next();', 'next', 'next;']) {
+      check(statement, 0);
+    }
+    check('', 1);
   });
 
   test('wraps action runtime failures with structured diagnostics', () {

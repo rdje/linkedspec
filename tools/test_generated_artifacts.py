@@ -73,6 +73,28 @@ def main():
             stage('tools/authored_artifact_guard_fixture.py', b'# Authored source fixture\n')
             check(True)
 
+            # These reached factory outputs were previously undeclared. Keep
+            # each exact destination covered even when somebody forces it back
+            # into the index; retain all authored neighbouring inputs.
+            factory_declaration = 'doctrine/generated_artifacts/private_factory_observations.json'
+            factory = (ROOT / factory_declaration).read_bytes()
+            stage(factory_declaration, factory)
+            factory_view = scratch / 'factory-worktree'
+            factory_view.mkdir()
+            (factory_view / '.gitignore').write_bytes((ROOT / '.gitignore').read_bytes())
+            factory_env = dict(env, GIT_DIR=git_dir, GIT_WORK_TREE=str(factory_view))
+            for path in json.loads(factory)['paths']:
+                target = factory_view / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(b'regeneratable factory observation fixture\n')
+                subprocess.run(['git', 'check-ignore', '--no-index', '--', path],
+                               cwd=factory_view, env=factory_env, check=True, capture_output=True)
+                subprocess.run(['git', 'add', '--force', '--', path], cwd=factory_view,
+                               env=factory_env, check=True, capture_output=True)
+                check(False, path)
+                remove(path)
+            check(True)
+
             declaration = dict(version=1, owner='artifact-guard test', paths=[],
                                globs=['tools/generated_artifact_guard_fixture/*'], snapshot_globs=[])
             stage(SHARD, json.dumps(declaration).encode())
