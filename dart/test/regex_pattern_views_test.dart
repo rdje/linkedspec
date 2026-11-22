@@ -12,6 +12,14 @@ const _object =
     r'->\s*\K(?&object_structure)(?(DEFINE)(?<array_structure>\[(?&content)\])(?<object_structure>\{(?&content)\})(?<content>(?:[^{}\[\]]*|(?&array_structure)|(?&object_structure))*))';
 const _standaloneLine =
     r'''(?m:^[ \t]*(?<blkSLB>\{(?:[^{}"']++|"(?:\\.|[^"])*+"|'(?:\\.|[^'])*+'|(?&blkSLB))*+\})[ \t]*(?=\r?$))''';
+const _helperSource =
+    '''
+Top:: I {
+  text = "a[x [y]]b"
+  regex_subst(text, /$_square/, "-", "g")
+  return([text, ["[x [y]]", "x"].filter_match(/$_square/), split("a[x [y]]b", /$_square/)])
+}
+''';
 
 void main() {
   test(
@@ -230,15 +238,7 @@ void main() {
   });
 
   test('normal source helpers retain structural Pattern behavior', () {
-    final source =
-        '''
-Top:: I {
-  text = "a[x [y]]b"
-  regex_subst(text, /$_square/, "-", "g")
-  return([text, ["[x [y]]", "x"].filter_match(/$_square/), split("a[x [y]]b", /$_square/)])
-}
-''';
-    final spec = parseSpec(source);
+    final spec = parseSpec(_helperSource);
     final compiled = compileSpec(spec);
     final restored = SpecFile.fromJson(
       (jsonDecode(jsonEncode(spec.toJson())) as Map).cast<String, Object?>(),
@@ -263,4 +263,220 @@ Top:: I {
       expected,
     );
   });
+
+  test(
+    'isolated public caller retains views and fresh emitted helpers',
+    () async {
+      final root = Platform.environment['LINKEDSPEC_REPO_ROOT'];
+      if (root == null || root.isEmpty) {
+        throw StateError('Run this test through the project-data wrapper');
+      }
+      final scratchRoot = Directory('$root/.linkedspec-data/scratch')
+        ..createSync(recursive: true);
+      final scratch = scratchRoot.createTempSync('dart-regex-api-');
+      try {
+        Directory('${scratch.path}/bin').createSync();
+        Directory('${scratch.path}/lib').createSync();
+        File('${scratch.path}/pubspec.yaml').writeAsStringSync('''
+name: linkedspec_regex_api_probe
+publish_to: none
+environment:
+  sdk: ">=3.9.0 <4.0.0"
+dependencies:
+  linkedspec_dart:
+    path: ../../../dart
+''');
+        File('${scratch.path}/profiles.json').writeAsStringSync(
+          jsonEncode([
+            for (final (name, pattern, subject, _, _) in families)
+              {'name': name, 'pattern': pattern, 'subject': subject},
+          ]),
+        );
+        File('${scratch.path}/lib/generated.dart').writeAsStringSync(
+          emitDartSourceV2(
+            compileSpec(parseSpec(_helperSource)),
+            'regex-views/isolated-helper.spec',
+          ),
+        );
+        File('${scratch.path}/bin/main.dart').writeAsStringSync(r'''
+import 'dart:convert';
+import 'dart:io';
+import 'package:linkedspec_dart/linkedspec_dart.dart';
+import 'package:linkedspec_regex_api_probe/generated.dart' as generated;
+
+void main(List<String> args) {
+  final supplied = RegExp('(?<word>x)', unicode: true);
+  final alternative = RuntimeRegexAlternative(
+    index: 3, pattern: 'authored-pattern', regex: supplied,
+  );
+  final RuntimeRegexPattern sdk = alternative.regex;
+  final RuntimeRegexPatternMatch sdkMatch = sdk.firstMatch('🙂x')!;
+  final Pattern sdkPattern = sdk;
+  final Match asMatch = sdkMatch;
+  final sdkCopy = RuntimeRegexAlternative.fromPattern(
+    index: 4, pattern: alternative.pattern, regex: sdk,
+  );
+  final rows = <Object?>[];
+  for (final row in jsonDecode(File(args.single).readAsStringSync()) as List) {
+    final compiled = RuntimeRegexAlternation.compile(
+      [row['pattern'] as String],
+      caseSensitive: false, multiLine: true, unicode: true, dotAll: true,
+    );
+    final RuntimeRegexPattern regex = compiled.alternatives.single.regex;
+    final RuntimeRegexPatternMatch match = regex.firstMatch(row['subject'])!;
+    final Pattern patternView = regex;
+    final Match matchView = match;
+    final copy = RuntimeRegexAlternative.fromPattern(
+      index: 8, pattern: compiled.alternatives.single.pattern, regex: regex,
+    );
+    rows.add({
+      'name': row['name'],
+      'pattern': regex.pattern,
+      'authored': compiled.alternatives.single.pattern,
+      'whole': match.group(0),
+      'named': {for (final name in match.groupNames) name: match.namedGroup(name)},
+      'operations': [
+        regex.stringMatch(row['subject']),
+        regex.matchAsPrefix(row['subject'])?.group(0),
+        patternView.allMatches(row['subject']).map((value) => value[0]).toList(),
+        regex.hasMatch(row['subject']), regex.hasMatch('!'),
+      ],
+      'options': [regex.isCaseSensitive, regex.isMultiLine,
+        regex.isUnicode, regex.isDotAll],
+      'identity': [identical(match.pattern, regex), identical(copy.regex, regex),
+        identical(matchView.pattern, patternView)],
+    });
+  }
+  final nullable = RuntimeRegexAlternation.compile(
+    [r'(?ims)(?P<left>a)?(?P<right>b)'], unicode: true,
+  ).seekMatch('🙂B', 0)!;
+  final empty = RuntimeRegexAlternation.compile([r'(?<empty>)']);
+  var recursionRejected = false;
+  try {
+    RuntimeRegexAlternation.compile(['(?R)']);
+  } on FormatException {
+    recursionRejected = true;
+  }
+  print(jsonEncode({
+    'sdk': {
+      'identity': [identical(sdk, supplied), identical(sdkCopy.regex, supplied),
+        identical(sdkMatch.pattern, sdk), identical(asMatch, sdkMatch)],
+      'groups': sdkMatch.groups([0, 1]),
+      'named': sdkMatch.namedGroup('word'),
+      'range': [asMatch.start, asMatch.end],
+      'split': 'axa'.split(sdkPattern),
+      'replace': 'axa'.replaceAll(sdk, '-'),
+    },
+    'families': rows,
+    'nullable': {
+      'groups': nullable.groups, 'captures': nullable.captures,
+      'named': nullable.named,
+      'range': [nullable.codeUnitStart, nullable.codeUnitEnd,
+        nullable.charStart, nullable.charEnd],
+    },
+    'zero_width': empty.alternatives.single.regex.allMatches('xx')
+      .map((match) => match.start).toList(),
+    'recursion_rejected': recursionRejected,
+    'emitted': [generated.execute(''), generated.execute('')],
+  }));
+}
+''');
+        final environment = {
+          ...Platform.environment,
+          'PUB_CACHE': '${scratch.path}/pub-cache',
+        };
+        Future<ProcessResult> run(List<String> arguments) async {
+          final result = await Process.run(
+            Platform.resolvedExecutable,
+            arguments,
+            workingDirectory: scratch.path,
+            environment: environment,
+          );
+          expect(
+            result.exitCode,
+            0,
+            reason: '$arguments\n${result.stdout}\n${result.stderr}',
+          );
+          return result;
+        }
+
+        await run(['pub', 'get', '--offline']);
+        await run(['analyze', '--fatal-infos', '--fatal-warnings']);
+        final result = await run(['run', 'bin/main.dart', 'profiles.json']);
+        expect(jsonDecode((result.stdout as String).trim()), {
+          'sdk': {
+            'identity': [true, true, true, true],
+            'groups': ['x', 'x'],
+            'named': 'x',
+            'range': [2, 3],
+            'split': ['a', 'a'],
+            'replace': 'a-a',
+          },
+          'families': [
+            for (final (name, pattern, _, expected, named) in families)
+              {
+                'name': name,
+                'pattern': pattern,
+                'authored': pattern,
+                'whole': expected,
+                'named': named,
+                'operations': [
+                  expected,
+                  expected,
+                  [expected],
+                  true,
+                  false,
+                ],
+                'options': [false, true, true, true],
+                'identity': [true, true, true],
+              },
+          ],
+          'nullable': {
+            'groups': ['B', '', 'B'],
+            'captures': ['B'],
+            'named': {'right': 'B'},
+            'range': [2, 3, 1, 2],
+          },
+          'zero_width': [0, 1, 2],
+          'recursion_rejected': true,
+          'emitted': [
+            for (var repeat = 0; repeat < 2; repeat += 1)
+              [
+                'a-b',
+                ['[x [y]]'],
+                ['a', 'b'],
+              ],
+          ],
+        });
+        File('${scratch.path}/bin/legacy_result.dart').writeAsStringSync(r'''
+import 'package:linkedspec_dart/linkedspec_dart.dart';
+void main() {
+  final alternative = RuntimeRegexAlternative(
+    index: 0, pattern: 'x', regex: RegExp('x'),
+  );
+  final RegExp legacy = alternative.regex;
+  print(legacy.pattern);
+}
+''');
+        final legacy = await Process.run(
+          Platform.resolvedExecutable,
+          [
+            'analyze',
+            '--fatal-infos',
+            '--fatal-warnings',
+            'bin/legacy_result.dart',
+          ],
+          workingDirectory: scratch.path,
+          environment: environment,
+        );
+        expect(legacy.exitCode, isNot(0));
+        expect(legacy.stdout, contains('invalid_assignment'));
+        expect(legacy.stdout, contains('RuntimeRegexPattern'));
+        expect(legacy.stdout, contains('RegExp'));
+      } finally {
+        scratch.deleteSync(recursive: true);
+      }
+      expect(scratch.existsSync(), isFalse);
+    },
+  );
 }

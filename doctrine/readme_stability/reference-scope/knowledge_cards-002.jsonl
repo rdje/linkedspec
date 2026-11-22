@@ -34,7 +34,7 @@
 {"bytes":8247,"lines":112,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-recognition-transaction-dormant-red.md","sha256":"217dff2ad4ac4301d77cc9e6c783ea0dccc6ee24f6099a65f806a8f2af540c0a","type":"member"}
 {"bytes":3263,"lines":50,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-recursive-dispatch-rule-local-scope.md","sha256":"80be721fa2902cdcc4252869e6994f1225cf5719ea6c7cc254254459819ee73d","type":"member"}
 {"bytes":7624,"lines":82,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-recursive-observation-admission.md","sha256":"0cff0553e4a2a234f90c8496df4c2e90d40426faaf644b7313871d78d0160c50","type":"member"}
-{"bytes":17613,"lines":251,"owner":"DART-STARTUP-READING.2.25.2","path":"docs/knowledge/dart-regex-adapter-compatibility.md","sha256":"57fc308a28d658080431775b4d00dc29b30275fed272777be2a9ad774266e2ef","type":"member"}
+{"bytes":19793,"lines":283,"owner":"DART-STARTUP-READING.2.25.3","path":"docs/knowledge/dart-regex-adapter-compatibility.md","sha256":"bce40732b8eb3f64e30b38a02601cfe1017b782908e4acc64eb0aeb0f4dec821","type":"member"}
 {"bytes":8294,"lines":123,"owner":"DART-STARTUP-READING.2.7","path":"docs/knowledge/dart-regex-brace-scanner-defects.md","sha256":"632823899789a479a504fe0f6e40edaa74ec9f6d03c42437ef985dcce1e66f9f","type":"member"}
 {"bytes":3790,"lines":52,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-regex-dialect-bridge.md","sha256":"49c857fe360d965fb653b2af6db3cac7b1ab61daee39db72039b27ee8d529b64","type":"member"}
 {"bytes":8772,"lines":99,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-regex-quantifier-literal-corruption.md","sha256":"ce09f6f67763afb04b087250b2f5f277f16b6cc36995ce480c2408afb36976a6","type":"member"}

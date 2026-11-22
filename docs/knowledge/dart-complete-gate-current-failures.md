@@ -11,7 +11,7 @@ answers:
   - who owns seven generated factory observation inputs still tracked in Git
   - which canonical11 Phase0 failures block the non-writing Dart gate repair
 date: 2026-11-22
-status: complete Dart component passes; exact canonical24.2 and separate public25.3 admission remain
+status: canonical24.2 committed; original failures resolved; public25.3 separately receipt-bound
 tags: [dart, ci, runtime, parser, corpus, defect]
 evidence: "Complete1 reports3332 passing tests/four failures. Focused contract repairs follow; complete2 passes3340 tests then exposes storage census25-to27 drift. Complete3 passes every real stage and tracked package byte preservation. Exact staged canonical24.2 and original SDK/public25.3 admission remain separate."
 reverify:
@@ -19,6 +19,14 @@ reverify:
 ---
 
 ## Current owner and schedule
+
+November22 closeout:24.2 landed at
+`a81be13032715fb67530939940058426e89982f5` after actual canonical13 exit0,
+full Phase0 1035 PASS, original factory91/32270 PASS and complete Dart/source
+preservation PASS. All eleven normal commit doctrines and the promoted exact-HEAD
+receipt pass; Git and the commit brief were clean. The dated failure narrative
+below is retained. Current public SDK admission remains25.3; full3.2/51.1,
+entry/body policy and deferred artifact/history repair retain their owners.
 
 `DART-STARTUP-READING.2.24.2` owns all four as P1 blockers to its complete-gate
 acceptance. This activates only the work needed to repair and verify these

@@ -428,8 +428,9 @@ clean committed LinkedSpec submodule, uninitialized nested dependencies and its
 own package cache. Python is verification tooling; neither source nor compiled
 application execution delegates parsing to Python or another backend.
 The six owned formatter fixtures are corrected with focused proof. The migrated
-regex adapters now analyze cleanly; non-writing gate work and complete Dart
-verification remain separately tracked.
+regex adapters analyze cleanly. The complete non-writing Dart gate is committed
+with canonical proof; public SDK caller admission and the broader parser
+admission retain their own task boundaries.
 
 ### SDK regex pattern and match views
 
@@ -504,10 +505,20 @@ Strict package analysis is clean on installed Dart3.13.3 with unchanged SDK
 constraints and diagnostic settings. Focused checks cover the bounded families,
 options, nullable captures, identity, ordinary helpers, Unicode/slot behavior and
 staged native/reconstructed/generated/emitted consumers. The complete Dart gate
-now passes; exact canonical24.2 and public25.3/3.2/51.1 admission remain separate.
+passes with canonical24.2 proof. SDK closeout25.3 additionally verifies a separate
+offline application importing the public package: it analyzes and runs SDK input
+and owned copies, all17 bounded structural profiles, named/nullable captures,
+Unicode coordinates, zero-width matching and unsupported-recursion rejection.
+It executes a freshly emitted helper parser twice. A legacy SDK result annotation
+fails in a separate real-analyzer control, so the documented source migration
+cannot silently disappear. The caller's generated files and package cache are
+ignored repository-local data and removed after the check.
+
+SDK admission requires the exact staged canonical gate with complete Dart; it
+does not close the broader3.2/51.1 parser work or the separate entry/body decision.
 
 Complete verification passes non-writing formatting, strict analysis and all
-3,340 discovered tests. Storage checks cover27 temporary owners and47 locked
+discovered tests. Storage checks cover27 default-temporary owners and47 locked
 packages; both primary CLI environments pass66 cases each and the standalone
 corpus passes105 fixtures. The gate confirms tracked package bytes stay unchanged.
 The reached corrections preserve final-only receiver aliases, zero-minimum AND

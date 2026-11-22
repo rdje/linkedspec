@@ -3,10 +3,10 @@
 ## Metadata
 
 - Tree ID: `DART-STARTUP-READING`
-- Status: `active` / reading closed under .3.2 / ADR0114; 25 repair roots remain open
+- Status: `active` / reading closed under .3.2 / ADR0114; separate repairs/admission remain
 - Roadmap lane: `Session required reading / SESSION-STARTUP-READING.3.4`
 - Created: `2026-09-09`
-- Last updated: `2026-11-21`
+- Last updated: `2026-11-22`
 - Owner: repo-local workflow
 
 ## Goal
@@ -254,9 +254,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Existing Dart function-shell/parser/staged-registry, dormant progressive authority and admitted progressive carrier consumers; exact source ranges/current deltas and prior evidence retention; all doctrines, both histories, Knowledge freshness, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded required reading and defect intake; no executable, contract or infrastructure change.
-  Comprehension: Completes shell arity, scalar text/span containment, sidecar kind/name/signature/text/span/policy checks, deterministic parent/job normalization, nonoverlapping source stripping preserving CR/LF, strict variadic signature fields and typed declaration errors. Function SourceSpan retains line fields; scalar body spans remain in sidecars. Bounded authority prefix covers immutable registry/configuration, host-only fresh execution seed, shared cancellation identity, defensive arguments and callback-scoped source view. View operations rebase local scalar positions/spans/diagnostics, enforce offset and diagnostic byte bounds, and guard retained nested requests against expiry. Invocation setup validates decoded sources, limits and active-chain spans; .1.15 resumes constructor state and the actual dispatch algorithm.
-  Findings: No new confirmed defect in this owned range. Shell validation and private authority evidence remain bounded to the inspected source and selected consumers; .2.1-.2.7 repairs and parked authoring proposals retain their owners.
-  Verification: Read shell 253-1006 through EOF and authority 1-746 in complete bounded outputs. All 1,500 fragments / 44,607 bytes remain baseline-identical with the pinned range digest. Twenty-four selected tests pass, including four authority groups and seven admitted carrier groups with independently analyzed/executed emitted Dart source. Exact range/current-delta, retained evidence, doctrines, histories, Knowledge and rendered-book proof belongs to this commit; no fresh complete-backend/all-runtime gate is inferred.
+  Comprehension: Exact historical .1.14 narrative: docs/knowledge/dart-function-definition-shell-projection.md.
+  Findings: Exact historical .1.14 narrative: docs/knowledge/dart-function-definition-shell-projection.md.
+  Verification: Exact historical .1.14 narrative: docs/knowledge/dart-function-definition-shell-projection.md.
   Commit: `DART-STARTUP-READING.1.14 - finish function projection and read bounded authority`
 
 - ID: `DART-STARTUP-READING.1.15`
@@ -1816,11 +1816,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   - [x] **LOCKSTEP** — Book render PASS; recipes/current SDK status/live/task aligned.
 
 - ID: `DART-STARTUP-READING.2.25`
-  Status: `active`
+  Status: `done`
   Goal: Remove deprecated SDK interface implementation from structural regex adapters.
   Dependencies: Startup .3/.4/.5; finding from .3.1 strict analyzer.
   Children: `.2.25.1`, `.2.25.2`, `.2.25.3`, independent option repair `.2.25.4`.
-  Evidence: Strict Dart3.13.3 analysis exits2 with deprecated_implement at matching.dart:725:42 and1173:47. Installed SDK lib/core/regexp.dart marks RegExp and RegExpMatch implementation deprecated, with future final classes and Pattern/Match alternatives. Exact source/SDK evidence lives in docs/knowledge/dart-component-gate-sdk-compatibility.md; no current execution failure is inferred.
+  Evidence: At intake, strict Dart3.13.3 analysis exits2 with deprecated_implement at matching.dart:725:42 and1173:47. Installed SDK lib/core/regexp.dart marks RegExp and RegExpMatch implementation deprecated, with future final classes and Pattern/Match alternatives. Exact source/SDK evidence lives in docs/knowledge/dart-component-gate-sdk-compatibility.md; no current execution failure is inferred.
+  Verification: SDK25.2/case25.4 and public25.3 close this bounded repair; exact staged canonical/Dart receipt gates landing. Broader3.2/51.1 remains.
 
 - ID: `DART-STARTUP-READING.2.25.1`
   Status: `done`
@@ -1880,12 +1881,25 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   - [x] **LOCKSTEP** — Book3 exact assertions/render PASS; native annotation migration and full-proof limits documented.
 
 - ID: `DART-STARTUP-READING.2.25.3`
-  Status: `pending`
+  Status: `done`
+  Activation: `a81be13032715fb67530939940058426e89982f5`; clean Git/brief0/HEAD receipt/11 hooks PASS.
+  Verification tier: `canonical`
+  Focused checks: Public views23/emitted caller, fatal analysis/format, book/preservation; complete Dart and full CI.
+  Canonical trigger: Public SDK repair admission; exact staged CI/Dart.
+  Claim verification: none: Authored correctness controls; no performance/SDK replay claim.
   Goal: Close SDK adapter repair across supported callers and the complete Dart gate.
   Dependencies: .2.25.2 and .2.24 repairs.
   Acceptance: Run the complete Dart gate with every stage enabled, independently emitted/generated callers and relevant structural, Unicode, capture, staged and CLI contracts. Reconcile public signatures and book/Knowledge, prove zero unexpected source deltas and route any other-backend findings. Canonical admission remains required at this contract/infrastructure boundary under the applicable dependency-build policy.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: Focused23/changed-file fatal analysis/repeat format/book PASS; independent caller and real legacy-type rejection. Exact staged canonical/Dart receipt required before normal commit. Full3.2/51.1 remains.
+  Commit: `DART-STARTUP-READING.2.25.3: admit regex views through independent public callers`.
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — ADR0142 SDK warning/type evidence retained.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — matching.dart SDK interfaces; ADR0142.
+  - [x] **FIX** — Views/case repair; independent public/emitted caller.
+  - [x] **ADDRESSED (verified)** —23/analysis/format0/book PASS; receipt gates landing.
+  - [x] **NO REGRESSION** — Original acceptance retained; exact full CI/Dart.
+  - [x] **LOCKSTEP** — ADR/book/facts/live; exact .1.14 history, same caps.
 
 - ID: `DART-STARTUP-READING.2.25.4`
   Status: `done`
@@ -2005,11 +2019,11 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 ## Current Frontier
 
 Product-first PNT under director24. Entry3.2.3.0 qualifies the conflict;3.2.3.1 needs director decision.
-SDK25.2/case25.4 are implemented. Complete Dart and focused dispatch repairs pass; exact canonical receipt governs24.2 landing. Public25.3 original acceptance is next; full3.2/51.1 remains.
+SDK25.2/case25.4 are implemented. Gate24.2 is committed with exact canonical/Dart proof at a81be1303. Public25.3 closes with its original acceptance and exact canonical receipt; full3.2/51.1 remains.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.24.2` | `done` | Non-writing gate and reached repairs; exact receipt gates landing. |
+| 1 | `DART-STARTUP-READING.2.2.1` | `pending` | Next product repair after SDK25.3 normal commit and clean proof. |
 
 ## Decisions
 

@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-22 — admit Dart regex views through independent public callers
+
+DART-STARTUP-READING.2.25.3 preserves its original SDK closeout acceptance. An isolated offline application imports the public package, analyzes with fatal diagnostics, and executes SDK input/copy identity, all17 structural profiles, metadata/named/nullable captures, Unicode positions, zero-width and unsupported-recursion controls. A freshly emitted helper parser is reused twice. A separate legacy RegExp result annotation receives actual invalid_assignment, documenting the intentional source migration. All23 current view tests and changed-file fatal analysis pass; production matching, SDK constraints and generated formats are unchanged.
+
+ADR0142/index/book/Knowledge now distinguish implemented25.2, case25.4 and committed canonical24.2 from receipt-bound public25.3 and broader3.2/51.1. Exact .1.14 narrative is retained verbatim in its existing canonical card under unchanged task caps. The original acceptance, all other task contracts and public code examples remain. Complete Dart runs inside exact staged canonical admission before the normal commit; focused caller proof does not replace it. Secondary artifact/history work and the entry/body decision retain their existing owners. Next product repair is2.2.1 after clean landing.
+
 ## 2026-11-22 — verify Dart formatting without rewriting sources
 
 Canonical12 passes fresh recovery and the primary9 suite, then original91/32269 has one failure: the native non-CODE dispatch statement moved from489 to573. The complete nine-row probe differs only in four coordinate suffixes. A source-bound expected-coordinate view verifies admitted e007 bytes and the identical unique statement/routine in the actual loaded module; complete actual errors and frozen records remain untouched. All2065 original assertions remain plus an independent source/coordinate control subtest; focused2066 passes. No historical claim/payload refresh or broad generated-output classification is activated. Full exact canonical proof remains required.

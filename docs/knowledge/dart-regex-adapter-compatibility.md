@@ -12,16 +12,48 @@ answers:
   - what Dart regex types replace RegExp and RegExpMatch results
   - what does RuntimeRegexAlternative fromPattern accept
   - does the Dart structural bare fluent matcher name its chain capture
-date: 2026-11-21
-status: SDK views25.2 and case-mode25.4 implemented/focused-checked; full25.3/24.2 admission remains
+  - how are the public Dart regex views verified in an independent application
+  - does a legacy RegExp result assignment still compile after migration
+date: 2026-11-22
+status: SDK views25.2 and case25.4 implemented; canonical24.2 complete; public closeout25.3 receipt-bound
 tags: [dart, sdk, regex, public-api, matching, compatibility]
 evidence: "Historical25.1.0 intake at2e185c7bceb2411a14bb7769a5944382f4e60bb2 characterizes SDK callers/type views without runtime changes. Current25.4 from429a34d289df9839a78151b8bc02f354beb9226e repairs actual case flow; authored structural_regex_case_options_test.dart and three direct consumers pass28, with source/restored/generated/fresh-emitted helper proof. SDK views25.2 now pass strict analysis and focused93; full admission remains."
 reverify:
+  - "cd dart && bash ../tools/run_dart_project_data.sh test --concurrency=1 test/regex_pattern_views_test.dart"
+  - "bash tools/run_python_project_data.sh tools/test_dart_format_verification.py --complete"
   - "bash tools/run_dart_project_data.sh --packages=dart/.dart_tool/package_config.json dart/tool/probe_regex_adapter_contract.dart"
   - "bash tools/run_dart_project_data.sh --packages=dart/.dart_tool/package_config.json dart/tool/probe_regex_adapter_type_views.dart"
   - "cd dart && bash ../tools/run_dart_project_data.sh test --concurrency=1 test/runtime_matching_test.dart test/self_hosted_unicode_rule_label_test.dart"
   - "cd dart && bash ../tools/run_dart_project_data.sh test --concurrency=1 test/structural_regex_case_options_test.dart test/runtime_matching_test.dart test/self_hosted_unicode_rule_label_test.dart test/same_line_regex_slot_grammar_test.dart"
 ---
+
+## November22 public caller closeout
+
+Canonical24.2 is committed at `a81be13032715fb67530939940058426e89982f5`:
+actual full CI/Dart exit0, all eleven normal-hook doctrines, clean Git and the
+promoted exact-HEAD receipt pass. The complete Dart producer verifies non-writing
+format, fatal analysis, all discovered tests, storage, both CLI environments,
+the full corpus and tracked package byte identity. This closes24.2, not the
+broader3.2/51.1 parser admission or the independent entry/body decision.
+
+The25.3 addition to `regex_pattern_views_test.dart` creates an offline caller
+application in ignored repository-local scratch. Its dependency path is relative
+to that temporary package. It uses the public umbrella import and real fatal
+analysis, then runs ordinary SDK input/copies, all seventeen authored bounded
+structural profiles, named/nullable captures, metadata and Pattern/Match identity,
+Unicode code-unit/scalar positions, zero-width iteration and unsupported-recursion
+rejection. A freshly emitted substitution/filter/split parser executes twice.
+The parent compares the complete JSON result against the authored expectations;
+no assert-enabled mode or private runtime import supplies the caller proof.
+
+A separate legacy SDK result annotation fails actual analysis with
+invalid_assignment naming RuntimeRegexPattern and RegExp. This distinguishes
+the intentional source migration from preserved SDK input construction. All23
+current view tests pass. Package metadata, caller profiles, emitted module and
+cache are deleted in finally. No generated payload is tracked. The new test
+does not change production matching or SDK constraints. Exact staged canonical
+CI with complete Dart gates25.3 landing; selected proof is not a replacement.
+No historical minimum-SDK execution or performance claim is made.
 
 ## Current25.2 implementation and focused proof
 

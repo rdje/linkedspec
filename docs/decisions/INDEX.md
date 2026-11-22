@@ -185,4 +185,4 @@ changed* lives in git (layer D), not here.
 
 - [0141 — Source-driven task indexes](0141-source-driven-task-indexes.md) — accepted; authored partition inputs, staged-source validation and ignored optional outputs.
 
-- [0142 — Dart regex type views](0142-dart-regex-type-views.md) — accepted migration plan; current API/implementation pending, preserved metadata and ordinary SDK identity, full admission separately owned.
+- [0142 — Dart regex type views](0142-dart-regex-type-views.md) — accepted; owned views implemented25.2, SDK identity/metadata retained, public admission25.3 and broader3.2/51.1 separately scoped.

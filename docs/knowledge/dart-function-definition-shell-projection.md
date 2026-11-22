@@ -122,3 +122,13 @@ packaged copy makes the launcher fail. A missing packaged file is rejected befor
 the frontend can search ancestors. Source and compiled consumers preserve the
 same existing parser behavior, including after a Unicode-path move. The library
 does not gain an explicit asset-root option or a different discovery policy.
+
+## Historical task record — DART-STARTUP-READING.1.14
+
+Verbatim authored narrative from clean `a81be13032715fb67530939940058426e89982f5`, routed by SDK25.3
+only to make room for its required task metadata under unchanged task caps.
+Scope, source identities, verification selection and commit remain in the tree.
+
+  Comprehension: Completes shell arity, scalar text/span containment, sidecar kind/name/signature/text/span/policy checks, deterministic parent/job normalization, nonoverlapping source stripping preserving CR/LF, strict variadic signature fields and typed declaration errors. Function SourceSpan retains line fields; scalar body spans remain in sidecars. Bounded authority prefix covers immutable registry/configuration, host-only fresh execution seed, shared cancellation identity, defensive arguments and callback-scoped source view. View operations rebase local scalar positions/spans/diagnostics, enforce offset and diagnostic byte bounds, and guard retained nested requests against expiry. Invocation setup validates decoded sources, limits and active-chain spans; .1.15 resumes constructor state and the actual dispatch algorithm.
+  Findings: No new confirmed defect in this owned range. Shell validation and private authority evidence remain bounded to the inspected source and selected consumers; .2.1-.2.7 repairs and parked authoring proposals retain their owners.
+  Verification: Read shell 253-1006 through EOF and authority 1-746 in complete bounded outputs. All 1,500 fragments / 44,607 bytes remain baseline-identical with the pinned range digest. Twenty-four selected tests pass, including four authority groups and seven admitted carrier groups with independently analyzed/executed emitted Dart source. Exact range/current-delta, retained evidence, doctrines, histories, Knowledge and rendered-book proof belongs to this commit; no fresh complete-backend/all-runtime gate is inferred.

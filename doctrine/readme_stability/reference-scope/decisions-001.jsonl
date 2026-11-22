@@ -12,5 +12,5 @@
 {"bytes":13619,"lines":78,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/decisions/0139-approved-archive-reference-contracts.md","sha256":"de203c5e9ebe39d823b73d0a35b261a56d12a6e6f80293e282998684a13c4798","type":"member"}
 {"bytes":2730,"lines":46,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.0","path":"docs/decisions/0140-generated-artifacts-out-of-git.md","sha256":"7a2040344590e9a6621aabfa9b344b8528b53c7b80cbb1d9a037b6ba4c7da424","type":"member"}
 {"bytes":7719,"lines":63,"owner":"GENERATED-TASK-INDEX.1.1","path":"docs/decisions/0141-source-driven-task-indexes.md","sha256":"9bf1ce4779f6b907282328c2ae08b7cc318e6ad6768aa03fda294694a03c19fb","type":"member"}
-{"bytes":6064,"lines":103,"owner":"DART-STARTUP-READING.2.25.1.0","path":"docs/decisions/0142-dart-regex-type-views.md","sha256":"4421bedd079c3610b4f19610316ad84f4d52a75e28b16f645077d9c2d76f99ad","type":"member"}
-{"bytes":39805,"lines":188,"owner":"DART-STARTUP-READING.2.25.1.0","path":"docs/decisions/INDEX.md","sha256":"5566839e146c78a27479eb2a440761b24ea001563f63c4c93b967129be31affd","type":"member"}
+{"bytes":7699,"lines":130,"owner":"DART-STARTUP-READING.2.25.3","path":"docs/decisions/0142-dart-regex-type-views.md","sha256":"fbb88772ee4d2a59a7d90f62e70cccdd5fd2e74705667370aeb7efee81352870","type":"member"}
+{"bytes":39796,"lines":188,"owner":"DART-STARTUP-READING.2.25.3","path":"docs/decisions/INDEX.md","sha256":"43895a52b018840d6e8bb9a4ef0d45bd442c2489e81c14ff218bb245825e2956","type":"member"}

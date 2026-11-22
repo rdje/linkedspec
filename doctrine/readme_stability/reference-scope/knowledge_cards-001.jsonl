@@ -54,7 +54,7 @@
 {"bytes":2575,"lines":35,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-capture-endpoint-match-absence-repair.md","sha256":"944468668fff4ce90414cf0fd5fdd30fefe490b446220aed9f5161131714af78","type":"member"}
 {"bytes":2962,"lines":42,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.21","path":"docs/knowledge/dart-closed-task-narrative-headroom.md","sha256":"4fde3cb8c756d3f77b017ecace606b54f4c4d7c3fa5f15357273e955e9742f6e","type":"member"}
 {"bytes":9590,"lines":103,"owner":"DART-STARTUP-READING.2.24.1","path":"docs/knowledge/dart-compiled-spec-state.md","sha256":"17f93a3cc5d3e1811f31c0042c6daa73b0788454d3713bd05484f6ac202263da","type":"member"}
-{"bytes":24621,"lines":359,"owner":"DART-STARTUP-READING.2.24.2","path":"docs/knowledge/dart-complete-gate-current-failures.md","sha256":"57d668c61c814e7dd84f58953037e99faa036c27fcad5fc1c4dbdc9fe5e533be","type":"member"}
+{"bytes":25118,"lines":367,"owner":"DART-STARTUP-READING.2.25.3","path":"docs/knowledge/dart-complete-gate-current-failures.md","sha256":"4b4b74f7ca0d34930ac1558ca485718b73bfe136804d6b3e5264706e21e91962","type":"member"}
 {"bytes":30505,"lines":511,"owner":"DART-STARTUP-READING.2.24.2","path":"docs/knowledge/dart-component-gate-sdk-compatibility.md","sha256":"4bd0fff376105ef1e1b67071ba9b78449507e224194e239dca9b098f05866654","type":"member"}
 {"bytes":2264,"lines":35,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.0","path":"docs/knowledge/dart-constructed-loader-roles.md","sha256":"378c9901bdf45d11bc817e1734648320b7076d4586ae80b678305c6115a5a56a","type":"member"}
 {"bytes":2033,"lines":29,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-constructor-result-guards.md","sha256":"0590af4d3cf21dea6ade146b8c4df2b8b0ae3224454dae8d2e8882bf16cd2ba4","type":"member"}
@@ -78,7 +78,7 @@
 {"bytes":4223,"lines":65,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-frontend-compiler-trace-events.md","sha256":"6b9c3314991fe8d645ebb47dda98688742e0adbb70bf6589dc019886db20b29f","type":"member"}
 {"bytes":2964,"lines":52,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-frontend-validation.md","sha256":"4f5e9d6c1b9ce65c05e1c62399e1b6ca792b5536c2b99b6d78a347bbde5dd2fa","type":"member"}
 {"bytes":2951,"lines":45,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-full-pipeline-trace-gap.md","sha256":"ed80f461622fc78d426fc5c31fd3e1a67bbfae2f6ae9aa794283b71a9f87d20b","type":"member"}
-{"bytes":9273,"lines":124,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-function-definition-shell-projection.md","sha256":"1046e98ea466d6e61000169b921680945565a1400235defe2f82edad14710809","type":"member"}
+{"bytes":11191,"lines":134,"owner":"DART-STARTUP-READING.2.25.3","path":"docs/knowledge/dart-function-definition-shell-projection.md","sha256":"827dbc22edd6c6977f87c1abadd4efdb5fc54e8ea47b2f76ca259d7efea4c1c7","type":"member"}
 {"bytes":3283,"lines":51,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-function-registry.md","sha256":"2b923b1a0491adf4499b6dd5fd4fc3db6a2cbbd71092257870573bf3b8066f52","type":"member"}
 {"bytes":2754,"lines":39,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-function-staged-trace-events.md","sha256":"6ef091c00c2a6ea7612e55db0f831ef45aaeefe592bf22f07f525f3f853f8c7e","type":"member"}
 {"bytes":3861,"lines":60,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-gap-early-ls-return-cursor-drift.md","sha256":"98f9c0f9adbc838ff8ce7dd5dccad31d535a9e6a79bc4600119129d785013bf9","type":"member"}
