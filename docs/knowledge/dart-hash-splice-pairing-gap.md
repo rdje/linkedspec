@@ -2,6 +2,7 @@
 id: dart-hash-splice-pairing-gap
 title: Dart pairs hash arguments before splicing and loses authored fields
 answers:
+  - "where is the exact Dart startup reading 1.19 record"
   - why does Dart hash flat produce a container text key
   - does Dart hash preserve pairs following a splice
   - does Dart hash support flat_array key value tokens
@@ -108,4 +109,18 @@ for index,((name,expr),d,p,value) in enumerate(zip(cases,dart,perl,expected)):
         assert p['value']==wanted,p
 print('PASS nine exact Dart native/reconstructed results and nine source-backed Perl facade comparisons')
 DART_HASH_SPLICE_VERIFY
+```
+
+
+## Closed startup reading .1.19 — preserved November23
+
+These original reading fields are retained verbatim from clean fda2020a3.
+Scope, baseline digest, tier, selected checks and commit stay in the task tree.
+This is historical source preservation for observer2.8.1 commit headroom,
+not fresh runtime verification or completion of the associated repair.
+
+```text
+  Comprehension: Explicit writes and helper mutations guard identity before evaluating operands; push distinguishes implicit edge/rule accumulators from explicit targets. Array construction expands explicit splice values while hash construction pairs raw arguments before a map-only merge. Diagnostic/logical arity checks precede effects; fluent receiver dispatch selects copied typed views. Split/substitution/end mutations rebind only their documented statement shapes. Capture helpers project through source authority, update marks/cursors only after successful projection, and boundary capture selects the earliest valid target match. Eager logical arguments differ from lazy coalesce. The range ends inside passive action-child tracing; .1.20 finishes dispatch and begins supporting value helpers.
+  Findings: Nine Dart native/reconstructed controls and nine source-backed Perl comparisons establish constructor splice pairing/order loss. Leading/middle map splices create container-text keys and lose fields; late map merging defeats authored duplicate order; flat_array is not recognized as a hash splice. Perl's flat_array control succeeds, while six map forms lower to its already-owned unsupported hash sentinel. New .2.11.1-.2.11.3 own Dart contract reconciliation, repair and carrier/public proof alongside FUTURE-PARITY-BACKLOG.5, which also already owns the three dropped array-transform rebindings seen here.
+  Verification: Read interpreter 5175-6674 in six complete 250-line outputs. All 1,500 fragments / 43,446 bytes remain baseline-identical with pinned digest unchanged. All 122 selected tests pass, including existing emitted and CLI consumers. Nine exact native/reconstructed outputs and nine Perl facade/source comparisons pass; new Dart emitted or other-backend results are not inferred. The splice-classifier diagnostic excerpt beyond 6674 adds no whole-file reading credit. Exact ranges, retained evidence, doctrines, histories, Knowledge and rendered-book proof belongs to this commit.
 ```

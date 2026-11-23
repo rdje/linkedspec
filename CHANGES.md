@@ -12,6 +12,14 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-23 — preserve Dart observer errors through action child calls
+
+DART-STARTUP-READING.2.8.1 lets the private semantic-observer failure marker pass through `_executeActionBlock`, so existing native/generated boundaries restore the caller's exact object and StackTrace. Lifecycle/action-edge, nested calls, attached controls, callbacks and legal function arguments preserve identity instead of producing a replacement runtime/generated exception. Existing cleanup, diagnostics, control signals, pure-function restrictions, public signatures and generated formats remain intact.
+
+Eleven authored success fixtures validate literal values/cursors/events. RED54 native/reconstructed/plan cases and54 each public-generated/fresh-emitted report rows become GREEN;202 focused tests plus6 selected return/next/exit/runtime-diagnostic checks pass. Fatal analysis5, non-writing format, exact book example with assertions and mdBook render pass. Tests retain prior/final events correctly, balance traces and reuse engines/emitters after failure. The original LOW trace-label assumption was an instrument error, corrected before counting product RED. Sources/recipes stay tracked; output and isolated packages stay ignored. Parent2.8 remains open for separately deferred canonical/public closeout2.8.2 under director22/24. Next product2.9 after clean focused landing. The first normal commit exposes the existing task-collection cap; only closed1.18/.19/.20 narrative fields move verbatim to their existing fact cards. Exact source and nine corruption controls pass without changing IDs, goals, acceptance, tools or limits.
+
+The prelanding review also catches stale observer and Unicode limitations in the book status page. Both current capsules now match their canonical repair records and retain the distinct focused/canonical limits; historical reading evidence remains unchanged.
+
 ## 2026-11-22 — sort Dart canonical JSON keys by Unicode scalar
 
 DART-STARTUP-READING.2.5.2 implements the resolved key-order contract in MCP serialization, normal CLI stdout and corpus mismatch diagnostics. One internal scalar-iterator comparator handles prefixes without normalization. Existing map/string validation, array order, values, generated MCP data, public exports and the correct staged encoder remain unchanged. Exact MCP/CLI/corpus regression tests observe three REDs before the fix; six focused consumers pass62 tests afterward, including recurring decoded/repeated stdio and nine comparator boundaries.

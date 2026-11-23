@@ -7,6 +7,9 @@ import 'package:linkedspec_dart/linkedspec_dart.dart';
 import 'package:linkedspec_dart/src/semantic/sha256.dart';
 import 'package:test/test.dart';
 
+import 'fixtures/semantic_observer_action_cases.dart';
+import 'fixtures/semantic_observer_action_probe.dart';
+
 const _input = 'ab\n';
 const _responseDigest =
     '36897041c6f71b95b577ce7b38f42d3649c6adffc6c37c069944a90f6eb65887';
@@ -103,6 +106,7 @@ void main() {
       );
       expect(_eventJson(tracedEvents), _eventJson(_expectedEvents));
       _expectTwentiethDigest(base, tracedEvents);
+      _expectGeneratedActionObservers(scratch);
     } finally {
       scratch.deleteSync(recursive: true);
     }
@@ -194,6 +198,26 @@ Top::
             'semantic-introspection/emitted-exit.spec',
           ),
         );
+        for (final (index, fixture) in observerActionCases.indexed) {
+          File(
+            '${scratch.path}/lib/observer_action_$index.dart',
+          ).writeAsStringSync(
+            emitDartSourceV2(
+              _compileActionFixture(fixture),
+              'observer-actions/${fixture.id}.spec',
+            ),
+          );
+        }
+        File(
+          '${scratch.path}/lib/observer_action_probe.dart',
+        ).writeAsStringSync(
+          File(
+            'test/fixtures/semantic_observer_action_probe.dart',
+          ).readAsStringSync(),
+        );
+        File(
+          '${scratch.path}/bin/observer_actions.dart',
+        ).writeAsStringSync(_observerActionCallerSource());
         File('${scratch.path}/bin/main.dart').writeAsStringSync(r'''
 import 'dart:convert';
 import 'dart:io';
@@ -341,6 +365,15 @@ void main() {
           exitEvents.single.eventKind,
           RuntimeSemanticObservationEventKind.regexSlotSelected,
         );
+        final actionRun = await _expectProcessSuccess(
+          scratch,
+          environment,
+          const ['run', 'bin/observer_actions.dart'],
+        );
+        final actionRows = (jsonDecode(actionRun.stdout as String) as List)
+            .map((row) => (row as Map).cast<String, Object?>())
+            .toList();
+        _expectActionObserverReports(actionRows);
       } finally {
         scratch.deleteSync(recursive: true);
       }
@@ -460,3 +493,150 @@ Future<ProcessResult> _expectProcessSuccess(
 }
 
 final class _CallerObservationFailure implements Exception {}
+
+CompiledSpec _compileActionFixture(ObserverActionCase fixture) {
+  final parsed = parseSpecWithStagedUserFunctionDefinitions(fixture.source);
+  validateSpec(parsed);
+  return compileSpec(parsed);
+}
+
+List<Map<String, Object?>> _actionEventJson(ObserverActionCase fixture) => [
+  for (final (label, position) in fixture.slots)
+    RuntimeSemanticObservationEvent.regexSlotSelected(
+      ruleLabel: label,
+      targetRule: label,
+      regexIndex: 0,
+      position: position,
+    ).toJson(),
+  RuntimeSemanticObservationEvent.ruleResult(
+    ruleLabel: 'Top',
+    position: 1,
+    input: 'x',
+  ).toJson(),
+];
+
+void _expectActionObserverReports(List<Map<String, Object?>> rows) {
+  expect(rows.map((row) => row['name']).toList(), [
+    for (final fixture in observerActionCases)
+      for (final mode in ['direct', 'traced']) ...[
+        '${fixture.id}/$mode/success',
+        for (final scenario in ['slot', 'final'])
+          for (final kind in ['state_error', 'runtime_error', 'opaque_object'])
+            '${fixture.id}/$mode/$scenario/$kind',
+      ],
+  ]);
+  final fixtures = {
+    for (final fixture in observerActionCases) fixture.id: fixture,
+  };
+  final failures = <String>[];
+  for (final row in rows) {
+    final route = row['route']! as String;
+    final name = row['name']! as String;
+    final fixture = fixtures[route.split('/').first]!;
+    final expected = _actionEventJson(fixture);
+    final traceExpected = route.endsWith('/traced') ? true : null;
+    expect(row['trace_balanced'], traceExpected, reason: name);
+    if (row['scenario'] == 'success') {
+      expect(row['value'], 'ok', reason: name);
+      expect(row['events'], expected, reason: name);
+      continue;
+    }
+    expect(
+      row['events'],
+      row['scenario'] == 'final'
+          ? expected
+          : expected.take(expected.length - 1).toList(),
+      reason: name,
+    );
+    expect(row['later_value'], 'ok', reason: name);
+    expect(row['later_events'], expected, reason: name);
+    expect(row['later_trace_balanced'], traceExpected, reason: name);
+    if (row['same_error'] != true || row['same_stack'] != true) {
+      failures.add('$name -> ${row['error_type']}');
+    }
+  }
+  expect(
+    failures,
+    isEmpty,
+    reason:
+        '${failures.length} named caller identity failures: ${jsonEncode(failures)}',
+  );
+}
+
+void _expectGeneratedActionObservers(Directory scratch) {
+  final rows = <Map<String, Object?>>[];
+  for (final fixture in observerActionCases) {
+    final compiled = _compileActionFixture(fixture);
+    final plan = buildGeneratedRulePlan(compiled);
+    final identity = 'observer-actions/${fixture.id}.spec';
+    rows.addAll(
+      runObserverActionProbe(
+        '${fixture.id}/direct',
+        fixture.slots.last.$1,
+        (sink) => executeGeneratedParserV2(
+          compiled,
+          plan,
+          'x',
+          identity,
+          semanticObservationSink: sink,
+        ),
+      ),
+    );
+    final tracePath = '${scratch.path}/observer-action.trace';
+    rows.addAll(
+      runObserverActionProbe(
+        '${fixture.id}/traced',
+        fixture.slots.last.$1,
+        (sink) => executeGeneratedParserWithTraceV2(
+          compiled,
+          plan,
+          'x',
+          LinkedSpecTraceConfig(
+            level: LinkedSpecTraceLevel.debug,
+            traceFile: tracePath,
+            sinkMode: LinkedSpecTraceSinkMode.route,
+            resetFile: true,
+          ),
+          identity,
+          semanticObservationSink: sink,
+        ),
+        tracePath: tracePath,
+      ),
+    );
+  }
+  _expectActionObserverReports(rows);
+}
+
+String _observerActionCallerSource() {
+  final out = StringBuffer()
+    ..writeln("import 'dart:convert';")
+    ..writeln("import 'package:linkedspec_dart/linkedspec_dart.dart';")
+    ..writeln(
+      "import 'package:linkedspec_semantic_emitted_probe/observer_action_probe.dart';",
+    );
+  for (final (index, _) in observerActionCases.indexed) {
+    out.writeln(
+      "import 'package:linkedspec_semantic_emitted_probe/observer_action_$index.dart' as action$index;",
+    );
+  }
+  out.writeln('void main() { final rows = <Map<String, Object?>>[];');
+  for (final (index, fixture) in observerActionCases.indexed) {
+    final target = jsonEncode(fixture.slots.last.$1);
+    final direct = jsonEncode('${fixture.id}/direct');
+    final traced = jsonEncode('${fixture.id}/traced');
+    final path = jsonEncode('observer-${fixture.id}.trace');
+    out.writeln(
+      "rows.addAll(runObserverActionProbe($direct, $target, "
+      "(sink) => action$index.execute('x', semanticObservationSink: sink)));",
+    );
+    out.writeln(
+      "rows.addAll(runObserverActionProbe($traced, $target, "
+      "(sink) => action$index.executeWithTrace('x', "
+      'const LinkedSpecTraceConfig(level: LinkedSpecTraceLevel.debug, '
+      'traceFile: $path, sinkMode: LinkedSpecTraceSinkMode.route, resetFile: true), '
+      'semanticObservationSink: sink), tracePath: $path));',
+    );
+  }
+  out.writeln('print(jsonEncode(rows)); }');
+  return out.toString();
+}

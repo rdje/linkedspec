@@ -2,6 +2,7 @@
 id: dart-large-number-helper-corruption
 title: Dart numeric helpers and scalar text corrupt large finite values
 answers:
+  - "where is the exact Dart startup reading 1.20 record"
   - why does Dart adding zero change a large finite number
   - why does Dart cat clamp 1e20 to a signed integer endpoint
   - can Dart num_add wrap and num_abs return a negative result
@@ -104,4 +105,18 @@ for (name,expr),d,p,dv,pv in zip(cases,dart,perl,dvalues,pvalues):
     assert p['lowering'] in emitted,name
 print('PASS eleven exact Dart native/reconstructed and Perl facade/source number controls: six differences, five agreements')
 DART_NUMBER_BOUNDARY_VERIFY
+```
+
+
+## Closed startup reading .1.20 — preserved November23
+
+These original reading fields are retained verbatim from clean fda2020a3.
+Scope, baseline digest, tier, selected checks and commit stay in the task tree.
+This is historical source preservation for observer2.8.1 commit headroom,
+not fresh runtime verification or completion of the associated repair.
+
+```text
+  Comprehension: Complete action-child dispatch and splice classifiers, pure/array/hash helper families, copied selection and key transforms, scalar conversion/predicates and rune-based substring/split behavior. Numeric helpers enforce strict finite decimal inputs, arities and invalid-null policy, then delegate arithmetic and integral normalization to host num operations. Runtime context initializes source, progressive, staged and recognition authorities; invocation frames snapshot/restore marks, retain original errors during cleanup and record accepted/failed/aborted/rejected observations. The range ends after noteRecognitionMatch; .1.21 continues context/frame and binding machinery.
+  Findings: Eleven paired number cases show six sign/magnitude corruptions with five controls (.2.12); eight Unicode cases show five lexical-order differences with three controls (.2.13); six slice cases show two wrapped end-overflow RangeErrors with four controls (.2.14). Every case has native/SpecFile-JSON plus Perl Get/generated-source evidence. Existing startup .55/.60, MCP .2.5 and FUTURE-PARITY-BACKLOG.5 retain disjoint numeric/text, slice, canonical-order and helper-caveat ownership. No runtime repair or fresh Dart emitted defect result is claimed.
+  Verification: Read interpreter 6675-8174 in six complete 250-line outputs: 1,500 fragments / 41,244 baseline-identical bytes with unchanged digest. The corrected complete selection passes 111 tests, including exact scalar-numeric/text fixtures and existing emitted/CLI consumers; the initial command misspelled the gap test filename, then the actual gap test passed separately before final selection. Neutral numeric proof passes 55 cases / 18 helpers. Exact pre-repair 11/8/6 case assertions, source-backed Perl comparisons, range/retention audits, doctrines, histories, Knowledge and rendered-book evidence belong to this commit.
 ```

@@ -7,14 +7,17 @@ answers:
   - "why does a Dart semantic callback expose RuntimeSemanticObservationSinkFailure"
   - "which task owns Dart semantic observer error identity loss"
   - "do direct and blind Dart semantic observer failures preserve original stacks"
-date: 2026-09-09
-status: confirmed-open
+date: 2026-11-23
+status: focused repair implemented; canonical/public parent closeout deferred2.8.2
 tags: [dart, semantic-introspection, observation, callback, errors, DART-STARTUP-READING]
-evidence: "DART-STARTUP-READING.1.16; six public native parse controls; interpreter.dart _emitSemanticObservation at 1542, _executeActionBlock at 1751 with generic translation at 1779-1782, outer passthrough at 485; gated repair .2.8."
-reverify: "Run DART_OBSERVER_ACTION, the managed Dart invocation and DART_OBSERVER_ACTION_VERIFY below; assertions describe pre-repair output."
+evidence: "DART-STARTUP-READING.2.8.1; original six native controls retained. Eleven authored sources expose54 native/reconstructed/plan failures and54 each public-generated/fresh-emitted identity failures before repair. One semantic wrapper rethrow arm passes focused202; selected6/fatal5/format/book-example/render pass below. Canonical parent .2.8.2 remains deferred."
+reverify: "Run the November23 focused commands for current behavior. DART_OBSERVER_ACTION and its verifier retain the historical pre-repair oracle and intentionally no longer describe repaired output."
 ---
 
 # Action-block wrapping interrupts observer passthrough
+
+The September diagnosis and pre-repair replay below are historical. The
+November23 section records the focused repair and current reproduction.
 
 The current callback contract in [[dart-semantic-runtime-observation-authority-map]]
 requires the exact original caller error object and stack after trace scopes close.
@@ -152,3 +155,177 @@ task tree. This is historical reading evidence, not new observer verification.
   Findings: Six public native controls confirm semantic observer failure identity loss only when a selected-slot callback unwinds through an explicit action child call. Direct/blind/final-result controls preserve the original object/stack; a successful call returns ok. _executeActionBlock translates the private semantic failure wrapper before _parse can restore it. New .2.8 owns gated passthrough and carrier/trace cleanup proof; exact replay is in docs/knowledge/dart-semantic-observer-action-failure-wrapping.md. Existing .2.1 switch and .2.4 effect defects remain owned.
   Verification: Read interpreter 675-2174 in six complete 250-line outputs. All 1,500 fragments / 43,183 bytes remain baseline-identical with pinned digest unchanged. One hundred selected tests pass, including existing emitted gap/recognition/semantic consumers and the gap primary route. All six exact pre-repair observer assertions pass via public native parse. No fresh emitted/other-backend reproduction of the new defect is inferred. Exact ranges, retained evidence, doctrines, histories, Knowledge and rendered-book proof belongs to this commit.
 ```
+
+
+## November23 — action-mediated callback repair
+
+Owner `DART-STARTUP-READING.2.8.1` starts from clean fda2020a3. Its only
+production change adds `_RuntimeSemanticObservationSinkFailure` to the explicit
+rethrow arms in `_executeActionBlock`. The outer parse boundary retains the
+original caller object and StackTrace; public generated helpers retain their
+own semantic marker so ordinary generated-error translation cannot replace it.
+No wrapper payload, public signature, event schema or generated format changes.
+
+The catch audit covers native emission and outer parse restoration, rule
+try/finally cleanup, contextual/receiver bindings, bound-callable parameter
+restoration, user-function store restoration, recursive-observation rethrow and
+recognition-frame teardown. The other broad interpreter catch parses a function
+body; it does not execute a caller callback. Existing diagnostic-sink, runtime
+error, recognition and return/next/exit branches stay unchanged.
+
+Authored inputs live in dart/test/fixtures/semantic_observer_action_cases.dart.
+Eleven exact source/value/cursor/event controls cover direct, blind, I/E lifecycle,
+action-edge, nested child calls, attached if/while, bound/contextual callbacks and
+legal pure-function arguments. The native/reconstructed/plan matrix observes54
+selected-slot identity REDs and89 passing controls. Public generated helpers and
+fresh offline emitted modules each validate154 exact named report rows and expose
+54 selected-slot identity failures, preserving other observations and trace balance.
+The authored caller probe is copied unchanged into the isolated caller; outputs,
+trace files, package data and reports stay ignored and are cleaned by its owner.
+
+The first test draft assumed a LOW parse trace label; current parsing emits HIGH.
+That instrument-only assertion was corrected before the54 product REDs were
+recorded. No product trace-level repair or93-failure claim is made.
+
+After the two-line production repair, the initial145 tests pass. A repeated pure-
+function denial/no-observation control then joins the directly affected semantic,
+diagnostic, trace, recognition and callable tests:202 pass. Tests check StateError,
+caller RuntimeInterpreterException and opaque Object identity plus the exact
+retained stack. They also reuse engines/emitters after failure, validate balanced
+scopes and indentation, and require fresh ordered observations on later calls.
+
+A selected-slot callback failure omits final completion. A callback failure while
+receiving the final result retains that already-delivered event. Pure functions
+continue to reject parser-state calls in their bodies; caller-side argument
+execution remains legal. The book's existing exact-identity promise now has child-
+call examples and focused composition coverage. Parent `.2.8` stays open;
+`.2.8.2` owns deferred canonical/public closeout under director22/24. Fresh
+other-backend repair, complete startup admission and zero remaining defects are
+not established by this focused leaf.
+
+Current reproduction from repository root:
+
+```sh
+cd dart
+bash ../tools/run_dart_project_data.sh test test/semantic_observer_action_failure_test.dart test/semantic_index_runtime_observation_routes_test.dart test/semantic_index_runtime_observation_test.dart test/diagnostic_output_contract_test.dart test/trace_test.dart test/recognition_transaction_contract_test.dart test/user_function_parser_context_boundary_test.dart test/callable_codeblock_literal_contract_test.dart --concurrency=1
+```
+
+
+Final focused validation adds six explicitly selected runtime control/diagnostic
+checks; all pass. Fatal analysis of the five changed Dart files reports no issues,
+and non-writing format reports zero changes. The exact public-book program runs
+with assertions enabled and empty stdout/stderr; mdBook render exits0. Its existing
+search-index-size warning remains secondary work. These checks complete the
+focused implementation; they do not substitute for deferred canonical2.8.2.
+
+
+## Book status synchronization — November23
+
+The prelanding next-task review found that
+`docs/linkedspec-book/src/overview/project-status.md` still described the observer
+failure and the already committed Unicode-order defect as current limitations.
+The API chapter and canonical repair cards had been updated, but their separate
+status capsules had been missed. This is documentation drift, owned and corrected
+by2.8.1 before landing. The two capsules now distinguish focused observer proof
+from deferred2.8.2 closeout, and committed2.5.2 canonical proof from unproven
+native-produced supplementary keys. Historical reading observations remain dated
+evidence. No runtime, test or public contract changed for this correction.
+
+The second normal commit attempt was deliberately stopped after identifying this
+defect, rather than for its elapsed time. Git retained HEADfda2020a3 and the full
+candidate. The corrected book rerender passes (the existing search-index size
+warning remains deferred); source admission declarations are refreshed before
+reviewing and retrying normal hooks. Broad
+startup/public closeout remains separately owned; this is a bounded consistency
+repair for these completed features.
+
+## Normal commit task-cap prerequisite — November23
+
+The first normal observer commit is rejected by the existing aggregate task-source
+cap. The clean activation had almost no spare task space; adding the owned
+implementation/closeout records crosses that bound. This is a concrete blocker
+to landing the already-passing product fix, owned inside `.2.8.1` under director24.
+The remaining failed hook is stopped; HEAD and every working file are retained.
+
+Only the necessary closed reading fields from `.1.18`, `.1.19` and `.1.20` move
+to their existing callback/hash/numeric fact cards. Task nodes retain their
+stable metadata and three direct pointers. All original IDs, Goals, Acceptances,
+selected checks, scopes, baseline digests and commits remain intact. Limits,
+registries, tools and active product contracts are unchanged. The historical
+text is source, not fresh execution or current parity proof.
+
+This authored check compares the nine literal fields with committed source,
+rejects an in-memory corruption of each, and verifies that every other byte of
+the three closed task records is unchanged. Run it through the project wrapper:
+
+```sh
+bash tools/project_data_run.sh python3 - <<'DART_OBSERVER_TASK_HEADROOM_RUN'
+import re
+from pathlib import Path
+source = Path('docs/knowledge/dart-semantic-observer-action-failure-wrapping.md').read_text()
+blocks = re.findall(r'```python\n(# DART_OBSERVER_TASK_HEADROOM\n.*?)\n```', source, re.S)
+assert len(blocks) == 1
+exec(compile(blocks[0], 'retained-observer-task-headroom-check', 'exec'))
+DART_OBSERVER_TASK_HEADROOM_RUN
+```
+
+The command executes this exact authored fence without creating tracked output:
+
+```python
+# DART_OBSERVER_TASK_HEADROOM
+import re
+import subprocess
+from pathlib import Path
+
+base = subprocess.check_output([
+    'git', 'show',
+    'fda2020a3ef6e2269753a8e6e0a7b1276e28d133:docs/tasks/DART-STARTUP-READING.md',
+]).decode('utf-8')
+current = Path('docs/tasks/DART-STARTUP-READING.md').read_text()
+homes = {
+    'DART-STARTUP-READING.1.18': 'docs/knowledge/dart-callback-helper-recursion-identity-gap.md',
+    'DART-STARTUP-READING.1.19': 'docs/knowledge/dart-hash-splice-pairing-gap.md',
+    'DART-STARTUP-READING.1.20': 'docs/knowledge/dart-large-number-helper-corruption.md',
+}
+
+def node(text, leaf):
+    match = re.search(r'^- ID: `'+re.escape(leaf)+r'`\n(.*?)(?=^- ID: |^## |\Z)', text, re.M|re.S)
+    assert match, leaf
+    return match[0]
+
+payloads = {home: Path(home).read_bytes() for home in homes.values()}
+fields_by_home = {}
+for leaf, home in homes.items():
+    old = node(base, leaf)
+    fields = list(re.finditer(r'^  (Comprehension|Findings|Verification):[^\n]*(?:\n    [^\n]*)*\n', old, re.M))
+    assert [field[1] for field in fields] == ['Comprehension', 'Findings', 'Verification']
+    fields_by_home[home] = [field[0].encode('utf-8') for field in fields]
+    expected = old
+    short = leaf.removeprefix('DART-STARTUP-READING.')
+    for field in fields:
+        expected = expected.replace(field[0], f'  {field[1]}: Exact historical .{short} narrative: {home}.\n', 1)
+    assert node(current, leaf) == expected, leaf
+
+def exact(payloads):
+    return all(payloads[home].count(field) == 1
+               for home, fields in fields_by_home.items() for field in fields)
+
+assert exact(payloads)
+red = 0
+for home, fields in fields_by_home.items():
+    for field in fields:
+        changed = dict(payloads)
+        changed[home] = changed[home].replace(field, b'CORRUPTED CLOSED FIELD\n', 1)
+        assert not exact(changed)
+        red += 1
+assert red == 9
+assert subprocess.check_output(['git', 'diff', 'HEAD', '--',
+    'doctrine/readme_stability/routes.jsonl',
+    'scripts/check_task_tree_partitions.pl',
+    'tools/check_task_narrative.py']) == b''
+print('PASS three exact closed records/nine verbatim fields; nine corruption REDs; limits/tools unchanged')
+```
+
+After this preservation check, run `bash scripts/check_task_tree_metadata.sh`
+and the ordinary staged integrity checks. The normal per-leaf commit must pass
+all hooks again. Broader verification remains deferred to `.2.8.2`.

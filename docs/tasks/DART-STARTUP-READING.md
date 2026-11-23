@@ -6,7 +6,7 @@
 - Status: `active` / reading closed under .3.2 / ADR0114; separate repairs/admission remain
 - Roadmap lane: `Session required reading / SESSION-STARTUP-READING.3.4`
 - Created: `2026-09-09`
-- Last updated: `2026-11-22`
+- Last updated: `2026-11-23`
 - Owner: repo-local workflow
 
 ## Goal
@@ -302,9 +302,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Existing Dart interpreter/callable/variadic/mutation/observation/source/logical/diagnostic consumers; nine native/SpecFile-JSON callback identity controls; exact ranges/current deltas and prior evidence retention; all doctrines, both histories, Knowledge freshness, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded required reading and defect intake; no executable, contract or infrastructure change.
-  Comprehension: Observation completion binds the record before returning or rethrowing. Receiver mutation validates the binding/root kind, snapshots original shape, guards identity during copied/restored callback traversal, commits once and releases before continuation. Helper dispatch separates statement mutations, registered functions, logical arity, lazy controls, typed capture/position/cursor projections, diagnostic sinks and bound-codeblock fallback. Codeblocks evaluate arguments, reject arity/cycles and restore temporary parameters; functions use fresh local stores and restore caller stores. Receiver helpers preserve special with/tree/coalesce/split dispatch. The range ends at _callSet; .1.19 continues helper implementations.
-  Findings: Nine native/SpecFile-JSON controls confirm four false recursion rejections for distinct nested with/map_leaves callbacks and wrong with identity/cycle for real helper-mediated cb recursion. Three successful single/sequential/different-helper controls and direct cb recursion distinguish the defect. _executeCodeblockValue keys its active list by the supplied name, while helper/receiver/tree callers supply helper names. New .2.10 owns callback identity and exact real-cycle/carrier proof; Lua's existing fact is comparison evidence only. Existing .2.4/.2.8/.2.9 and other repairs remain intact.
-  Verification: Read interpreter 3675-5174 in six complete 250-line outputs. All 1,500 fragments / 45,330 bytes remain baseline-identical with pinned digest unchanged. All 140 selected tests pass, including existing emitted and CLI consumers. Nine exact pre-repair native/reconstructed controls pass; no new generated/emitted or other-backend defect result is inferred. Exact ranges, retained evidence, doctrines, histories, Knowledge and rendered-book proof belongs to this commit.
+  Comprehension: Exact historical .1.18 narrative: docs/knowledge/dart-callback-helper-recursion-identity-gap.md.
+  Findings: Exact historical .1.18 narrative: docs/knowledge/dart-callback-helper-recursion-identity-gap.md.
+  Verification: Exact historical .1.18 narrative: docs/knowledge/dart-callback-helper-recursion-identity-gap.md.
   Commit: `DART-STARTUP-READING.1.18 - read helper dispatch; own callback identity gap`
 
 - ID: `DART-STARTUP-READING.1.19`
@@ -314,9 +314,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Existing Dart interpreter/binding/source/logical/diagnostic/mutation consumers; nine native/SpecFile-JSON hash controls and nine Perl facade/generated-source comparisons; exact ranges/current deltas and prior evidence retention; all doctrines, both histories, Knowledge freshness, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded required reading and defect intake; no executable, contract or infrastructure change.
-  Comprehension: Explicit writes and helper mutations guard identity before evaluating operands; push distinguishes implicit edge/rule accumulators from explicit targets. Array construction expands explicit splice values while hash construction pairs raw arguments before a map-only merge. Diagnostic/logical arity checks precede effects; fluent receiver dispatch selects copied typed views. Split/substitution/end mutations rebind only their documented statement shapes. Capture helpers project through source authority, update marks/cursors only after successful projection, and boundary capture selects the earliest valid target match. Eager logical arguments differ from lazy coalesce. The range ends inside passive action-child tracing; .1.20 finishes dispatch and begins supporting value helpers.
-  Findings: Nine Dart native/reconstructed controls and nine source-backed Perl comparisons establish constructor splice pairing/order loss. Leading/middle map splices create container-text keys and lose fields; late map merging defeats authored duplicate order; flat_array is not recognized as a hash splice. Perl's flat_array control succeeds, while six map forms lower to its already-owned unsupported hash sentinel. New .2.11.1-.2.11.3 own Dart contract reconciliation, repair and carrier/public proof alongside FUTURE-PARITY-BACKLOG.5, which also already owns the three dropped array-transform rebindings seen here.
-  Verification: Read interpreter 5175-6674 in six complete 250-line outputs. All 1,500 fragments / 43,446 bytes remain baseline-identical with pinned digest unchanged. All 122 selected tests pass, including existing emitted and CLI consumers. Nine exact native/reconstructed outputs and nine Perl facade/source comparisons pass; new Dart emitted or other-backend results are not inferred. The splice-classifier diagnostic excerpt beyond 6674 adds no whole-file reading credit. Exact ranges, retained evidence, doctrines, histories, Knowledge and rendered-book proof belongs to this commit.
+  Comprehension: Exact historical .1.19 narrative: docs/knowledge/dart-hash-splice-pairing-gap.md.
+  Findings: Exact historical .1.19 narrative: docs/knowledge/dart-hash-splice-pairing-gap.md.
+  Verification: Exact historical .1.19 narrative: docs/knowledge/dart-hash-splice-pairing-gap.md.
   Commit: `DART-STARTUP-READING.1.19 - read helper implementations; own hash splice pairing`
 
 - ID: `DART-STARTUP-READING.1.20`
@@ -326,9 +326,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Existing Dart interpreter/contracts/binding/source/recognition/observation/gap/scalar-text consumers; neutral numeric 55-case authority; eleven number, eight Unicode-order and six slice controls through native/SpecFile-JSON and Perl facade/generated source; exact ranges/current deltas and prior retention; all doctrines, both histories, Knowledge freshness, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded required reading and defect intake; no executable, contract or infrastructure change.
-  Comprehension: Complete action-child dispatch and splice classifiers, pure/array/hash helper families, copied selection and key transforms, scalar conversion/predicates and rune-based substring/split behavior. Numeric helpers enforce strict finite decimal inputs, arities and invalid-null policy, then delegate arithmetic and integral normalization to host num operations. Runtime context initializes source, progressive, staged and recognition authorities; invocation frames snapshot/restore marks, retain original errors during cleanup and record accepted/failed/aborted/rejected observations. The range ends after noteRecognitionMatch; .1.21 continues context/frame and binding machinery.
-  Findings: Eleven paired number cases show six sign/magnitude corruptions with five controls (.2.12); eight Unicode cases show five lexical-order differences with three controls (.2.13); six slice cases show two wrapped end-overflow RangeErrors with four controls (.2.14). Every case has native/SpecFile-JSON plus Perl Get/generated-source evidence. Existing startup .55/.60, MCP .2.5 and FUTURE-PARITY-BACKLOG.5 retain disjoint numeric/text, slice, canonical-order and helper-caveat ownership. No runtime repair or fresh Dart emitted defect result is claimed.
-  Verification: Read interpreter 6675-8174 in six complete 250-line outputs: 1,500 fragments / 41,244 baseline-identical bytes with unchanged digest. The corrected complete selection passes 111 tests, including exact scalar-numeric/text fixtures and existing emitted/CLI consumers; the initial command misspelled the gap test filename, then the actual gap test passed separately before final selection. Neutral numeric proof passes 55 cases / 18 helpers. Exact pre-repair 11/8/6 case assertions, source-backed Perl comparisons, range/retention audits, doctrines, histories, Knowledge and rendered-book evidence belong to this commit.
+  Comprehension: Exact historical .1.20 narrative: docs/knowledge/dart-large-number-helper-corruption.md.
+  Findings: Exact historical .1.20 narrative: docs/knowledge/dart-large-number-helper-corruption.md.
+  Verification: Exact historical .1.20 narrative: docs/knowledge/dart-large-number-helper-corruption.md.
   Commit: `DART-STARTUP-READING.1.20 - read value helpers; own numeric order and slice gaps`
 
 - ID: `DART-STARTUP-READING.1.21`
@@ -1430,11 +1430,44 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   - [x] **LOCKSTEP** — PASS; card.
 
 - ID: `DART-STARTUP-READING.2.8`
-  Status: `pending`
+  Status: `in_progress`
+  Children: `.2.8.1`, `.2.8.2`
+  Current verification: `.2.8.1` implements the complete supported repair with focused202 plus6 and generated/emitted proof; `.2.8.2` keeps canonical/public parent closeout deferred under director22/24. Original Goal/Acceptance remain unchanged.
   Goal: Preserve original semantic observer errors and stacks through action-mediated child execution.
   Dependencies: Startup `.3`, `.4` and `.5`; source finding from `.1.16`.
   Acceptance: Preserve the exact caller error object and original stack through explicit child calls inside lifecycle/action/function/control bodies, including nested wrappers, while keeping trace scopes and rule/recognition/binding cleanup balanced. Audit catch boundaries rather than fixing only the first example; preserve diagnostic-output failures, exits, next/return signals and normal runtime diagnostics. Lock direct/blind/explicit-call selected-slot failures, final-result failures and successful observer controls through native, reconstructed, generated-plan and fresh emitted direct/traced routes. Retain invocation-local observation order and absence of final events on failure; update public evidence and use canonical proof at public closeout.
-  Verification: `pending`; six public native controls show only the explicit child-call slot failure loses both object and stack identity, becoming RuntimeInterpreterException with the private wrapper type in its message. _executeActionBlock lacks the semantic failure passthrough that _parse already provides. Exact replay and source locations live in docs/knowledge/dart-semantic-observer-action-failure-wrapping.md; no fresh defect reproduction through emitted or other-backend routes.
+  Historical intake: six public native controls show only the explicit child-call slot failure loses both object and stack identity, becoming RuntimeInterpreterException with the private wrapper type in its message. _executeActionBlock lacks the semantic failure passthrough that _parse already provides. Exact replay and source locations live in docs/knowledge/dart-semantic-observer-action-failure-wrapping.md; no fresh defect reproduction through emitted or other-backend routes.
+  Commit: `pending`
+
+- ID: `DART-STARTUP-READING.2.8.1`
+  Status: `done`
+  Activation: `fda2020a3ef6e2269753a8e6e0a7b1276e28d133`; clean Git, brief0, post-pointer and exact promoted canonical receipt verified.
+  Verification tier: `focused`
+  Focused checks: Observer error/stack RED/GREEN through supported native/reconstructed/generated-plan/fresh-emitted direct and traced routes, nested lifecycle/action/callable/control composition and cleanup; directly affected diagnostic/control/recognition contracts, fatal analysis, format, book and normal hooks.
+  Canonical trigger: Deferred `.2.8.2` owns canonical public/parent closeout after the selected repair implementation phase; no new public format, schema or parser-state authority.
+  Claim verification: none: Authored correctness assertions, no resource measurement.
+  Goal: Implement the complete supported observer-failure repair and focused carrier coverage without changing the parent contract.
+  Dependencies: Parent `.2.8` prerequisites; clean canonical `.2.5.2` landing.
+  Acceptance: Audit execution catches, preserve exact caller error/stack through nested action-mediated child calls, balance trace and invocation cleanup, and retain diagnostic sinks, runtime diagnostics and return/next/exit behavior. Cover direct/blind/explicit selected-slot failures, final-result failures and success across all parent carriers. Selected-slot failure omits final completion; a final-result callback failure retains the event that invoked it. Pure functions retain parser-state denial; cover legal argument/callback routes and unchanged rejection of forbidden child calls. Update book examples and facts; keep parent canonical closeout open.
+  Documentation: Own API examples and current status capsules: the prelanding review found stale observer/Unicode limitations despite their repaired canonical homes. Correct both; retain historical intake and separate admission limits. Pure-function restrictions stay locked by user_function_parser_context_boundary_test.dart.
+  Verification: Eleven literal success controls PASS. Native/reconstructed/plan RED54 with89 healthy; public-generated/fresh-emitted RED54 each in154-row reports. The two-line passthrough passes202 focused plus6 selected return/next/exit/runtime-diagnostic tests. Fatal analysis5, non-writing format5/zero changes, exact book example with assertions and book render PASS. Source audit/finally cleanup, three caller error kinds, original stacks, later reuse and pure-function denial are retained in the canonical card. Normal hooks govern landing; canonical/public parent2.8.2 remains deferred.
+  Gate prerequisite: Initial commit hits the task cap. Exact .1.18/.19/.20 fields now reside in existing cards; preservation/nine corruption controls and full task metadata PASS. IDs/contracts/limits unchanged.
+  Commit: `DART-STARTUP-READING.2.8.1: preserve observer errors through actions`.
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — RED54 native cases and54 each public/emitted identities; initial LOW-label instrument error excluded.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Missing semantic marker passthrough; execution catches/finally audit recorded in card.
+  - [x] **FIX** — Two-line rethrow arm; existing outer native/generated restoration retained.
+  - [x] **ADDRESSED (verified)** — Focused202 plus selected6; all required supported carrier reports and exact event/stack checks PASS.
+  - [x] **NO REGRESSION** — Diagnostic/control/recognition/callable/pure-function/trace controls; parent canonical proof separately deferred2.8.2.
+  - [x] **LOCKSTEP** — Book example/asserted execution/render, cards/live docs and authored regeneration recipes; outputs ignored.
+
+- ID: `DART-STARTUP-READING.2.8.2`
+  Status: `deferred`
+  Goal: Run designated canonical/public observer closeout after the selected Dart repair implementation phase.
+  Dependencies: `.2.8.1`; director22/24 defers broad verification while product implementation can progress.
+  Acceptance: Recompose completed route/cleanup owners, run exact staged canonical proof with the affected complete Dart surface, publish bounded outcomes and close parent `.2.8` only after its original acceptance is verified. Do not infer other-backend repair, new parser-state rights or broader startup admission.
+  Verification: `pending`; declare its canonical tier on activation, per this tree's pending-child convention.
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.9`
@@ -2062,7 +2095,7 @@ SDK25.2/case25.4 are implemented. Gate24.2 is committed with exact canonical/Dar
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.8` | `pending` | Preserve semantic observer error/stack identity after clean2.5.2 canonical landing. |
+| 1 | `DART-STARTUP-READING.2.9` | `pending` | Implement value-block local return and complete attached-branch selection after clean focused2.8.1 landing;2.8.2 canonical/public closeout stays deferred. |
 
 ## Decisions
 
@@ -2103,6 +2136,8 @@ SDK25.2/case25.4 are implemented. Gate24.2 is committed with exact canonical/Dar
 - Repair implementation remains gated by required reading and policy adoption; this does not block reading.
 
 ## Verification Log
+
+- `2026-11-23`:2.8.1 restores observer identity with RED54/54/54, focused202/selected6, fatal5/format/book-example/render PASS; canonical/public parent2.8.2 remains deferred.
 
 - `2026-09-11` .3.2: Dart reading closes under .3.2 / ADR0114, exercising the director's explicit delegated decision for this reading-only boundary. Independent proof covers all 55 commits, 115 baseline-identical files, 80,297 fragments and 2,471,305 bytes. All 25 repair roots / 69 pending nodes remain open. Committed diagnostics pass 461 tests, storage25/47, CLI66 twice and corpus105; the full Dart gate remains failed on formatting and two SDK warnings. No canonical CI or PGEN/RGX build ran. Next is startup .3.5 Julia decomposition. All69 repair bodies remain exact; all55 child and100 touched Knowledge records are preserved; all source modes/blobs are unchanged.
 
@@ -2222,6 +2257,8 @@ SDK25.2/case25.4 are implemented. Gate24.2 is committed with exact canonical/Dar
   containment `.7.4` commit; no Dart reading verification is claimed here.
 
 ## Commit Log
+
+- `2026-11-23`: `DART-STARTUP-READING.2.8.1: preserve observer errors through actions`; derive actual commit from Git. Next product2.9 after clean landing.
 
 - .3.2: `DART-STARTUP-READING.3.2 - close verified Dart reading under delegated decision`.
 

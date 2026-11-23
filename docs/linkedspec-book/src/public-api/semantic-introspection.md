@@ -936,6 +936,53 @@ runtime closes any active trace scope. Successful observation does not change re
 diagnostic values. An immediate runtime exit may leave already-delivered slot events but never fabricates a final
 successful result event.
 
+The same callback error and original stack propagate when observation happens inside a child call from an action,
+lifecycle block, bound or contextual codeblock, attached control body, or a caller-side function argument. For
+example, this complete Dart program catches the original error raised while the child selects its regex:
+
+```dart
+import 'package:linkedspec_dart/linkedspec_dart.dart';
+
+void main() {
+  final parsed = parseSpec('''
+Top::
+ I { return(call(Child)) }
+Child:
+ /x/
+ E { return("ok") }
+''');
+  validateSpec(parsed);
+  final engine = LinkedSpecRuntimeEngine(compileSpec(parsed));
+  final failure = StateError('stop observing');
+  final originalStack = StackTrace.fromString('caller observation site');
+  final events = <RuntimeSemanticObservationEvent>[];
+  try {
+    engine.parse('x', semanticObservationSink: (event) {
+      events.add(event);
+      if (event.eventKind ==
+          RuntimeSemanticObservationEventKind.regexSlotSelected) {
+        Error.throwWithStackTrace(failure, originalStack);
+      }
+    });
+    throw StateError('observer returned normally');
+  } on Object catch (error, stack) {
+    assert(identical(error, failure));
+    assert(identical(stack, originalStack));
+    assert(events.length == 1 && events.single.targetRule == 'Child');
+  }
+}
+```
+
+After a selected-slot callback fails, previously delivered events remain in the caller's list and execution emits
+no final `rule_result`. If the callback throws while receiving `rule_result`, that event has already been delivered
+and remains in the list. Trace scopes close in both cases, and a later invocation starts with fresh observations.
+Pure functions retain their parser-state restrictions: evaluate `call(Child)` in the caller and pass its result
+as an ordinary argument, as in `identity(call(Child))`.
+
+Focused regressions cover these action-mediated cases through native and JSON-reconstructed engines, the validated
+plan entry, public generated helpers, and fresh emitted modules, including direct and traced execution. The broader
+Dart repair-phase canonical/public closeout remains separately owned by `DART-STARTUP-READING.2.8.2`.
+
 Direct `parse`/`execute`, loaded and reconstructed engines, trace convenience methods, and the validated generated-
 plan engine entry share this capture. Route propagation `.10.5.5.3` also adds the optional sink to public
 `executeGeneratedParserV2` / `executeGeneratedParserWithTraceV2` and emitted-library `execute` / `executeWithTrace`.

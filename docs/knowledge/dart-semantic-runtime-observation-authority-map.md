@@ -15,10 +15,10 @@ answers:
   - "can Dart semantic query execute the parser"
   - "what is the Dart semantic runtime observation implementation split"
 date: 2026-07-27
-status: composition-closed typed capture, immutable derivation, and every public generated/emitted/traced route
+status: composition closed; action-mediated identity repaired with focused proof; canonical parent closeout deferred
 tags: [dart, semantic-introspection, runtime, observation, trace, diagnostics, generated-source]
 evidence: dart/lib/src/runtime/semantic_observation.dart; dart/lib/src/runtime/interpreter.dart; dart/lib/src/semantic/semantic_runtime_projection.dart; dart/lib/src/source_emitter.dart; dart/lib/src/io/spec_loader.dart; dart/test/semantic_index_runtime_observation_test.dart; dart/test/semantic_index_runtime_projection_test.dart; dart/test/semantic_index_runtime_observation_routes_test.dart; capability_conformance/semantic_introspection_model.json; docs/tasks/FUTURE-PARITY-BACKLOG.md leaves .10.5.5.0-.4
-last_verified: 2026-07-27
+last_verified: 2026-11-23
 reverify:
   - "rg -n 'RuntimeDiagnosticOutputSink|_recordRegexSlotSelected|RuntimeParseResult|executeGeneratedWithPlan|semanticObservationSink' dart/lib/src/runtime/interpreter.dart"
   - "rg -n '_Generated(DiagnosticOutput|SemanticObservation)SinkFailure|executeGeneratedParserV2|executeGeneratedParserWithTraceV2|semanticObservationSink|Object\\? execute\\(' dart/lib/src/source_emitter.dart"
@@ -163,3 +163,23 @@ and non-owning selector/slot pairs, detach input/output and preserve the base.
 All 24 selected tests pass, including standalone emitted observation and the
 existing admission consumer. These controlled routes do not close .2.8's
 separate action-mediated wrapper failure or establish an MCP execution surface.
+
+
+## November23 — focused action-mediated identity repair
+
+`DART-STARTUP-READING.2.8.1` repairs the qualified September9 gap with one
+semantic-failure passthrough arm in `_executeActionBlock`. Eleven authored
+sources cover lifecycle/actions, nested calls, attached controls, bound/contextual
+callbacks and legal function arguments. Native/reconstructed/generated-plan
+execution exposes54 identity REDs; public generated helpers and fresh emitted
+modules each expose54 named REDs in154-row direct/traced reports. The repair
+passes202 focused tests including exact original object/stack, event order,
+trace balance, later invocation reuse, diagnostics, recognition and pure-function
+restrictions. Exact sources, scope and replay live in
+[[dart-semantic-observer-action-failure-wrapping]].
+
+Slot-callback failure omits final completion; a final-result callback failure
+retains the event already delivered. Existing rule/recognition/binding finally
+blocks and generated restoration boundaries are unchanged. Parent `.2.8` remains
+open for deferred canonical/public closeout `.2.8.2`; this focused implementation
+does not establish new other-backend or complete startup admission.

@@ -1,20 +1,22 @@
 # MEMORY
 
-- activation_commit: `67c2fffad92fc1daa72cff125782132cd3154211` — clean product2.5.2 base; derive current HEAD from Git.
-- latest_completed_leaf: `DART-STARTUP-READING.2.5.2`; subject `DART-STARTUP-READING.2.5.2: sort canonical JSON keys by Unicode scalar`.
-- active_work_unit: `DART-STARTUP-READING.2.5.2` (done; clean handoff); task_owner: docs/tasks/DART-STARTUP-READING.md.
-- run_state: Full PNT, product first under director24; continue unless paused/stopped or work exhausted.
-- next_action: Activate pending DART-STARTUP-READING.2.8 from clean HEAD; read its observer-error card and affected catch/cleanup boundaries, then preserve original semantic observer errors/stacks across all required supported carriers.
+- activation_commit: `fda2020a3ef6e2269753a8e6e0a7b1276e28d133` — clean observer-repair activation; derive current HEAD from Git.
+- latest_completed_leaf: `DART-STARTUP-READING.2.8.1`; subject `DART-STARTUP-READING.2.8.1: preserve observer errors through actions`.
+- active_work_unit: `DART-STARTUP-READING.2.8.1` (done; clean focused handoff); task_owner: docs/tasks/DART-STARTUP-READING.md.
+- run_state: Full PNT, product first under director22/24; continue unless paused/stopped or work exhausted.
+- next_action: Activate pending DART-STARTUP-READING.2.9 from clean HEAD; read its mixed-control card and repair value-block local return/complete attached-branch selection with focused carrier proof.
 - in_flight_uncommitted: none.
-- local_execution_record: .linkedspec-data/dart2-5-2-current-jobs.json; ignored live job/result journal.
-- completed: Parser2.2.1 committed6fd927d; contract2.5.1 committed67c2fff.2.5.2 implements scalar ordering in MCP/CLI/corpus with RED3/GREEN62, neutral28/zero mismatches, fatal analysis, format, normal CLI example and book proof. Exact canonical receipt governs landing.
-- canonical_home: docs/knowledge/dart-mcp-unicode-key-order-gap.md; authored tools/probe_dart_canonical_unicode.dart and tools/verify_dart_canonical_unicode.py. Staged canonical sorting already uses scalar order; source emission has a separate serialization contract.
-- verification: Canonical1 exits1 on stale alias-only source guard. Exact committed scanner/parent admission preserves old inverse/report; focused source controls and isolated recovery0 pass. New exact canonical CI with complete Dart/MCP composition is required before commit. Native Unicode keys remain unproven; broad54.3/full3.2/51.1/final push separate.
-- prior_gate: SDK25.3 committed51bd556 has exact canonical/complete Dart3341/corpus105/CLI66x2/source preservation. This focused successor invalidates its HEAD receipt by identity; canonical proof remains deferred to its owner.
-- source_records: Exact closed1.12/.13/.14/.15/.16/.17 narratives remain in existing parser/fluent/function-shell/progressive cards under unchanged caps. All original task Goals/Acceptances remain exact.
-- decision: Entry3.2.3.1 still needs the pending director answer; see docs/knowledge/recognition-entry-source-consistency.md. Do not implement by assumption.
-- discussion: PARSER-AUTHORING-APIS.6 owns future closure decisions/examples and agreed follow-up; deferred under24. The existing agenda covers every requested point. Capture model/syntax/implementation remain unselected.
-- priority: Artifact45.3/3.6/45.3.4, hygiene24.3/.4, SUPPORTING2.4 and TOOLBOX52.3 remain deferred. Publication needs outgoing/source-reference blockers and exact clean-HEAD proof; published-history rewrite needs coordinated authority.
-- warning: Known managed-wrapper setpgid recurrence stays SESSION-STARTUP-READING.7-owned. No new cause/group guarantee, recover or purge; defer unless it blocks product work.
-- cleanup: Last record2026-11-21T05:17:44Z; safe bounded cleanup is due, owned secondary work. Preserve authored/unique inputs and active outputs.
-- peers: Token21/runtime38/39/unwind40, SESSION14, lifecycle27, blind handoff and switch2.9 retain owners. Other repositories read-only; RGX/PGEN black boxes. Generated outputs remain ignored on this volume.
+- local_execution_record: .linkedspec-data/dart2-8-1-current-jobs.json; ignored live job/result journal.
+- completed_unicode: fda2020a3 has RED3/GREEN62 and independent28/zero gaps, exact canonical0/all11, private91/32270, Phase01035, complete Dart3378/corpus105/CLI66x2/tracked bytes unchanged, six-runtime MCP and selected5x2x3 CLI proof. Post-pointer, promoted HEAD receipt, clean Git and brief0 verified before activation.
+- completed_observer: Two-line semantic marker passthrough; RED54/54/54 becomes focused202/selected6 PASS. Fatal5, format5/zero changes, exact book example with assertions and render PASS; three caller kinds, event/stack identity, balanced traces/later reuse and pure-function denial covered. Parent2.8 remains open.
+- canonical_home: docs/knowledge/dart-semantic-observer-action-failure-wrapping.md; authority map docs/knowledge/dart-semantic-runtime-observation-authority-map.md. The historical six native controls identify the repaired action catch gap.
+- contracts: Preserve diagnostic sinks, normal runtime diagnostics, return/next/exit and trace/rule/recognition/binding cleanup. Slot failure omits final completion; final-result callback failure retains its already-delivered event. Pure functions retain parser-state denial; legal caller-side arguments remain allowed.
+- documentation: Book API example and status capsules document exact caller identity and the prior Unicode repair with qualified evidence. Original parent Goal/Acceptance remain unchanged.
+- gate_prerequisite: Initial task-cap rejection resolved by routing exact closed1.18/.19/.20 fields to existing cards; nine corruption controls/full task metadata PASS, limits unchanged. Check task headroom before adding the next leaf metadata.
+- verification: Current leaf is focused; separate2.8.2 owns deferred canonical/public parent closeout after implementation phase. The prior fda2020a3 receipt is historical after this successor. Broad54.3/full3.2/51.1 and final clean push retain owners; no new other-backend, format or parser-state rights.
+- decision: Entry3.2.3.1 needs the pending director answer; see docs/knowledge/recognition-entry-source-consistency.md. Do not implement by assumption.
+- discussion: PARSER-AUTHORING-APIS.6 owns eventual closure decisions and agreed follow-up; deferred under24. Capture model, syntax and implementation remain unselected.
+- priority: Artifact45.3/3.6/45.3.4, hygiene24.3/.4, SUPPORTING2.4 and TOOLBOX52.3 remain deferred. Publication needs outgoing/source-reference repairs; published-history rewrite needs coordinated authority.
+- warning: Known managed-wrapper setpgid recurrence remains SESSION-STARTUP-READING.7-owned. No new cause/group guarantee, recover or purge; defer unless it blocks product work.
+- cleanup: Last record2026-11-21T05:17:44Z; safe bounded cleanup is due secondary work. Preserve authored/unique inputs and active outputs.
+- peers: Token21/runtime38/39/unwind40, SESSION14, lifecycle27, blind handoff and switch2.9 retain owners. Other repositories read-only; RGX/PGEN black boxes. Outputs remain ignored on this volume.

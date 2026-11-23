@@ -2036,6 +2036,8 @@ final class LinkedSpecRuntimeEngine {
       rethrow;
     } on _RuntimeDiagnosticOutputSinkFailure {
       rethrow;
+    } on _RuntimeSemanticObservationSinkFailure {
+      rethrow;
     } on RecognitionTransactionException {
       rethrow;
     } on RuntimeInterpreterException {

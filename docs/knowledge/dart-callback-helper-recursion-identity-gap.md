@@ -2,6 +2,7 @@
 id: dart-callback-helper-recursion-identity-gap
 title: Dart uses helper names as callback recursion identities
 answers:
+  - "where is the exact Dart startup reading 1.18 record"
   - why does nested Dart with report codeblock recursion
   - can Dart nest distinct map_leaves callbacks
   - does Dart preserve bound callback identity through with
@@ -140,3 +141,17 @@ its unchanged replay is retained as setup evidence, not product-candidate RED.
 Exact sources/channels: callback-identity-dart-intake.json.gz. Existing2.10 keeps
 fresh emitted/trace/full alias/context/public closeout open. Julia31.6.3 and remaining
 scoped31.6.4 follow before unrelated selection/parent admission; no full proof claim.
+
+
+## Closed startup reading .1.18 — preserved November23
+
+These original reading fields are retained verbatim from clean fda2020a3.
+Scope, baseline digest, tier, selected checks and commit stay in the task tree.
+This is historical source preservation for observer2.8.1 commit headroom,
+not fresh runtime verification or completion of the associated repair.
+
+```text
+  Comprehension: Observation completion binds the record before returning or rethrowing. Receiver mutation validates the binding/root kind, snapshots original shape, guards identity during copied/restored callback traversal, commits once and releases before continuation. Helper dispatch separates statement mutations, registered functions, logical arity, lazy controls, typed capture/position/cursor projections, diagnostic sinks and bound-codeblock fallback. Codeblocks evaluate arguments, reject arity/cycles and restore temporary parameters; functions use fresh local stores and restore caller stores. Receiver helpers preserve special with/tree/coalesce/split dispatch. The range ends at _callSet; .1.19 continues helper implementations.
+  Findings: Nine native/SpecFile-JSON controls confirm four false recursion rejections for distinct nested with/map_leaves callbacks and wrong with identity/cycle for real helper-mediated cb recursion. Three successful single/sequential/different-helper controls and direct cb recursion distinguish the defect. _executeCodeblockValue keys its active list by the supplied name, while helper/receiver/tree callers supply helper names. New .2.10 owns callback identity and exact real-cycle/carrier proof; Lua's existing fact is comparison evidence only. Existing .2.4/.2.8/.2.9 and other repairs remain intact.
+  Verification: Read interpreter 3675-5174 in six complete 250-line outputs. All 1,500 fragments / 45,330 bytes remain baseline-identical with pinned digest unchanged. All 140 selected tests pass, including existing emitted and CLI consumers. Nine exact pre-repair native/reconstructed controls pass; no new generated/emitted or other-backend defect result is inferred. Exact ranges, retained evidence, doctrines, histories, Knowledge and rendered-book proof belongs to this commit.
+```

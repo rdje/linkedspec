@@ -2924,14 +2924,15 @@ Literal/admission recipes/limits: `docs/knowledge/perl-literal-predicate-admissi
 Conditional recipes/limits: `docs/knowledge/perl-conditional-recognition-attempt.md`.
 Per-regex recipes/limits: `docs/knowledge/perl-and-per-regex-lifecycle-dispatch.md`.
 
-**Known Dart limitation — canonical Unicode key order:** the MCP serializer puts U+10000 before
-U+E000, whereas the neutral canonical-JSON implementation puts U+E000 first. ASCII and BMP-only
-controls agree; root and nested supplementary-plane controls differ. A schema-valid response
-injected through the existing test seam also reaches public decoded dispatch with equal structured
-JSON values but different canonical text bytes. This does not establish that a normal native index
-produces those keys. `DART-STARTUP-READING.2.5.1-.2.5.2` own affected-route proof and repair;
-`docs/knowledge/dart-mcp-unicode-key-order-gap.md` retains all five probes. The 11 passing existing
-tests do not close this defect; wire, other serializers and other backends remain unproven by it.
+**Dart canonical Unicode key order is repaired:** MCP serialization, normal CLI
+stdout and corpus diagnostics now share Unicode-scalar key ordering: U+E000
+precedes U+10000. Arrays, values and normalization-distinct strings retain their
+identity; the staged encoder already had the correct ordering. Repair2.5.2 passes
+62 focused tests, the independent28-observation byte oracle and its exact canonical
+gate with complete Dart/MCP composition. Controlled injected keys and native
+Unicode values are separate evidence; native-produced supplementary object keys
+remain unproven. The original probes, regression sources and verification limits
+are retained in `docs/knowledge/dart-mcp-unicode-key-order-gap.md`.
 
 **Dart source-tail repair — focused checks passing:** DART2.6 retains unsupported
 suffixes after regex, lifecycle and body-fluent elements for default validation.
@@ -2970,14 +2971,17 @@ Existing startup `.37.1` owns inherited budget/grant enforcement; `.37.2` owns t
 source-detail/diagnostic review. Passing ordinary carrier tests do not close this nested
 boundary; fixes remain behind the required-reading and policy gates.
 
-**Known Dart limitation — semantic observer failures inside actions:** a callback failure during
-an explicit `call(Child)` inside an action loses its original error object and stack. The
-action-block catch reports a runtime exception naming an internal wrapper. Direct rule,
-blind-dispatch and final-result failures preserve both identities; the same explicit call
-succeeds with a nonthrowing observer. Six public native controls are preserved in
-`docs/knowledge/dart-semantic-observer-action-failure-wrapping.md`. Pending repair
-`DART-STARTUP-READING.2.8` owns passthrough, nested-route coverage and trace/cleanup proof.
-Existing emitted consumer passes do not establish this new failure boundary.
+**Dart semantic observer action failures are repaired — focused checks passing:**
+repair2.8.1 preserves the caller's exact error object and original stack through
+action-mediated `call(Child)`, including nested lifecycle, control and callback
+bodies. Native, reconstructed, generated-plan, public-generated and freshly
+emitted direct/traced controls pass with ordered events, balanced scopes and later
+reuse. A selected-slot failure omits final completion; failure in a final-result
+callback retains the event already delivered. Pure functions retain their existing
+parser-state restriction. The asserted example is in the semantic-introspection
+chapter; original intake, sources and focused202 plus6 results are retained in
+`docs/knowledge/dart-semantic-observer-action-failure-wrapping.md`.
+Parent2.8 remains open for separately deferred canonical/public closeout2.8.2.
 
 **Known Dart limitation — marker switches with attached branches:** the marker
 outer form `switch(1); case(1) { result = 7 }; default; result = 9; endswitch()`
