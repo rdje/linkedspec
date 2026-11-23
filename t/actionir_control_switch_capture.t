@@ -10,6 +10,9 @@ use Symbol qw(gensym);
 
 my $history = LinkedSpecTest::FactoryHistory->new('control_switch');
 my $captured = $history->captured;
+my $codec = JSON::PP->new->canonical;
+my $captured_before = $codec->encode($captured);
+my $closed_marker_results = 0;
 my $instrument = 't/actionir_control_switch_native.pl';
 
 sub run_native {
@@ -57,7 +60,19 @@ for my $selection ([warm => 1], [cold => 3]) {
  is($actual->{trace_loaded}, 0, "$mode keeps Trace lazy");
  for my $row (@{$actual->{rows}}) {
   my $label = $row->{label};
-  is_deeply($row->{native}, $original{$label}{native},
+  my $expected = $original{$label}{native};
+  # DART-STARTUP-READING.2.9.3.2.2.1 intentionally consumes a closed branch's
+  # marker inside an active switch. Retain the old observation and change only
+  # this authored result expectation; every other native field remains exact.
+  if ($label =~ m{\Aordinary/endcase_closed/(scalar|list)\z}) {
+   my $context = $1;
+   $expected = $codec->decode($codec->encode($expected));
+   is_deeply($expected->{result}, $context eq 'list' ? [undef] : undef,
+    "$mode/$label retains the historical declining result");
+   $expected->{result} = $context eq 'list' ? [';'] : ';';
+   ++$closed_marker_results;
+  }
+  is_deeply($row->{native}, $expected,
    "$mode/$label preserves complete native arguments/context/maps/values/effects/errors");
   next if $mode eq 'cold';
   my $options = $row->{options};
@@ -76,4 +91,6 @@ for my $selection ([warm => 1], [cold => 3]) {
    "$label leaves reference-valued dependencies without an ordinary scalar packet");
  }
 }
+is($closed_marker_results, 4, 'only warm/cold scalar/list closed-marker results change');
+is($codec->encode($captured), $captured_before, 'historical observations are not mutated');
 done_testing;

@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-23 — compile Perl eager case operands and explicit closers
+
+DART-STARTUP-READING.2.9.3.2.2.1 consumes optional endcase markers inside an active switch after attached branches and delegates eager case blocks to the existing value compiler. Open plain branches and out-of-switch rejection keep their paths; selector/first-match laziness, local operand returns and rule returns remain distinct. Initial13/21 RED becomes21 PASS with15 native/fresh sources twice and exact book2. Direct switch/AST36 and corrected factory1647 pass; exactly four authored closed-marker result changes retain old observations/all other fields. Normal hooks govern landing. Sibling early-default fallback and full33/canonical closeout remain open. Exact closed narratives are retained with21 preservation/corruption controls; outputs stay ignored.
+
 ## 2026-11-23 — compile Perl typed value switches
 
 DART-STARTUP-READING.2.9.3.2.1 extends the typed local-flow compiler to complete attached and marker switch bodies. Selectors run once, case matches are lazy, and default waits for all candidate cases before the later ordinary tail. Nested switches/values, regex flags, literal labels, local null returns, scoped with and pure value functions retain their boundaries. The shared return path now uses the existing optional-scope normalizer over typed argument nodes.

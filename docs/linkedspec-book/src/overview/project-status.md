@@ -3004,10 +3004,14 @@ own full bodies, regex flags and optional-scope return normalization. New38 chec
 cover34 native sources and fresh emitted modules executed twice, both exact book
 examples and poisoned-source/projection controls. The final focused selection passes101 checks, including the63 direct
 compatibility checks; syntax/render pass. Canonical2.9.2 still owns permanent
-CI registration of the two new Perl regression files. Function statement bodies and lexical capture remain deferred.
-Ordinary rule marker fallback/eager operands remain3.2.2-owned, including a newly
-exposed explicit endcase after an attached case that remains a raw host call.
-Authored inputs and expected values are retained for its immediate-next repair.
+CI registration of the three new Perl regression files. Function statement bodies and lexical capture remain deferred.
+Ordinary marker operand repair3.2.2.1 consumes explicit endcase after an attached
+branch and compiles eager case values with local returns. New21 checks pass,
+including15 native sources and15 fresh emitted modules twice and both exact
+marker examples. Direct switch/AST36 pass; factory1647 passes with four explicit
+closed-marker result changes while preserving historical observations and all
+other fields. Early-default ordering remains sibling3.2.2.2-owned. The flow-helper
+chapter gives the exact marker examples and current backend scope.
 Full33-source focused reconciliation3.3 and canonical/public2.9.2 remain separate.
 The historical33-source intake (7 healthy/26 gaps) includes one source outside the
 Perl function MVP; the original source is retained. The no-edge default E omission

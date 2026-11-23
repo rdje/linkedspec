@@ -190,3 +190,14 @@ Related: [[dart-staged-ast-enrichment-marker-provenance]],
 [[general-staged-ast-enrichment-neutral-contract]],
 [[dart-staged-resource-boundary-gaps]],
 [[rust-staged-returned-marker-validation-gaps]].
+
+
+## Historical task record .1.27 — routed November23
+
+Exact closed reading narratives retained for required product-task capacity.
+Other task fields, source contracts and historical qualifications are unchanged.
+
+
+  Comprehension: Final staged-enrichment helpers compare scalar values and ordered string lists, completing that module. staged_parse_job.dart validates exact direct/derived record keys, materializes caller-authorized scalar spans, maps live entry/local match and capture code-unit ranges through SourceAuthority, and returns detached inert v2 marker/sidecar data. Source failures receive stable declaration code/phase/origin. The direct helper incorrectly promotes diagnostic fallback strings before validating original source/provenance types; derived segments reuse it. Generated Unicode 17 data is pinned to its contract/digest and read through lower-map U+A7A0, including dotted-I expansion and deliberate Greek/Latin identity entries. Remaining tables and the evaluator remain .1.28/.1.29 reading.
+  Findings: Seventeen private validator cases compared with the existing neutral evaluator establish six malformed acceptances and eleven agreeing controls. Null/integer/object provenance becomes `<invalid>`; null/integer source_id selects an existing `<runtime>` source; derived segments repeat the coercion. Literal placeholder strings remain valid controls. DART-STARTUP-READING.2.19 and two children own strict original-type validation and actual-entrypoint/carrier proof; existing .2.1-.2.18 and startup evidence remains intact. No ordinary authored or other-backend runtime failure is inferred.
+  Verification: Read staged enrichment 3307-3321 and staged_parse_job 1-296 through EOF plus Unicode case mapping 1-1189 in complete untruncated outputs: 1,500 fragments / 39,481 baseline-identical bytes with unchanged ordered digest. All 33 selected tests pass, including twelve Unicode fixtures through direct/helper/receiver/array paths and existing staged four-route proof. Unicode regeneration byte-compares the neutral artifact and all five modules and passes twelve neutral fixtures. The durable seventeen-case recipe/independent evaluator check, exact 115-path/169-range/55-child coverage, prior-record retention, doctrines, both histories, Knowledge and rendered-book proof belong to this commit.

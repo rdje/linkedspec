@@ -2617,6 +2617,51 @@ the first branch or after `endcase()`, while Rust, Dart, Julia, and Lua skip the
 
 Use `switch(...)` when the rule is classification-by-one-value. Use `if(...)` / `elseif(...)` when each branch asks a different question.
 
+### Perl marker switch operands and closers
+
+In Perl, an explicit `endcase` may follow an attached branch inside an active
+marker switch. The attached body has already closed; the marker adds no action
+or value. With input `x`, this parser returns `7`:
+
+```text
+Top::
+ /x/ -> Top {
+   result = 0;
+   switch(1);
+     case(1) { result = 7 };
+     endcase;
+   endswitch;
+   return(result)
+ }
+```
+
+The selector and computed case operands may be expression-valued blocks.
+Each reached operand has its own local return boundary. The selector runs once;
+later case operands and default actions are skipped after a match. This parser
+returns `[7,"SAB"]` on input `x`:
+
+```text
+Top::
+ /x/ -> Top {
+   order = "";
+   result = 0;
+   switch({ order = cat(order,"S"); return(1) });
+     case({ order = cat(order,"A"); return(1) }) {
+       order = cat(order,"B");
+       result = 7
+     };
+     endcase;
+     case({ order = cat(order,"unreached"); 1 }) { result = 9 };
+     default { result = 10 };
+   endswitch;
+   return([result,order])
+ }
+```
+
+These are immediate operands. Their local returns do not return from the rule.
+The rule's final `return` still selects its result. This adds no lexical capture
+or closure behavior, and an `endcase` outside a switch remains invalid.
+
 ### Perl value-block if and while
 
 Perl expression-valued blocks keep `return(...)` and `return_undef()` local

@@ -271,6 +271,7 @@ homes = {
     '1.24': 'docs/knowledge/dart-recognition-effect-integration-gap.md',
     '1.25': 'docs/knowledge/dart-staged-ast-enrichment-recursive-authority.md',
     '1.26': 'docs/knowledge/dart-staged-ast-enrichment-recursive-authority.md',
+    '1.27': 'docs/knowledge/dart-staged-provenance-type-validation-gap.md',
 }
 red = 0
 for leaf, home in homes.items():
@@ -281,8 +282,6 @@ for leaf, home in homes.items():
     payload = Path(home).read_bytes()
     expected = old
     for field in fields:
-        if leaf == '1.26' and field[1] != 'Comprehension':
-            continue
         original = field[0].encode()
         assert payload.count(original) == 1
         corrupted = payload.replace(original, b'CORRUPTED CLOSED FIELD\n', 1)
@@ -291,7 +290,7 @@ for leaf, home in homes.items():
         noun = 'findings' if leaf == '1.23' and field[1] == 'Findings' else 'narrative'
         expected = expected.replace(field[0], f'  {field[1]}: Exact historical .{leaf} {noun}: {home}.\n', 1)
     assert re.search(pattern, current, re.M|re.S)[0] == expected
-assert red == 16
+assert red == 21
 for match in re.finditer(r'^- ID: `([^`]+)`\n(.*?)(?=^- ID: |^## |\Z)', base, re.M|re.S):
     new = re.search(r'^- ID: `'+re.escape(match[1])+r'`\n(.*?)(?=^- ID: |^## |\Z)', current, re.M|re.S)[1]
     for field in ['Goal', 'Acceptance']:
@@ -299,7 +298,7 @@ for match in re.finditer(r'^- ID: `([^`]+)`\n(.*?)(?=^- ID: |^## |\Z)', base, re
 assert subprocess.check_output(['git', 'diff', 'HEAD', '--',
     'doctrine/readme_stability/routes.jsonl', 'scripts/check_task_tree_partitions.pl',
     'tools/check_task_narrative.py']) == b''
-print('PASS six exact records/sixteen verbatim fields and corruption controls; original contracts/limits unchanged')
+print('PASS seven exact records/twenty-one verbatim fields and corruption controls; original contracts/limits unchanged')
 ```
 
 

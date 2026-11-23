@@ -9,7 +9,9 @@ answers:
   - "does Perl reject duplicate defaults in attached switches"
   - "why did Perl empty case headers silently no-op"
   - "when does Perl validate attached switch branch syntax"
-date: 2026-11-20
+  - "does endcase after an attached branch work in Perl"
+  - "can Perl switch case operands be eager value blocks"
+date: 2026-11-23
 status: current
 tags: [actionir, ast, perl-reference, control-flow, switch, lowering]
 evidence: "PERL-ACTIONIR-AST-MIGRATION.4.4.3 changed ActionIR::ControlFlow so switch, case, default, endcase, and endswitch statements parse through LinkedSpec::ActionIR::AST before entering the existing switch lowerers. The bridge materializes switch source expressions, case match values, attached case/default bodies, parsed switch branch lists, and end markers from typed fields; attached control_switch nodes prefer parsed cases/default over generic body fallback. Focused t/actionir_ast_parser.t fake-source tests poison original text, fake fallback bodies, and AST source fields for attached and marker forms. Existing switch stack behavior, branch order, default-once semantics, and generated Perl shape remain stable."
@@ -94,3 +96,49 @@ The failed fresh batch stops at that legacy source; it does not establish fresh
 proof for later rows. Current typed-switch verification uses the independently
 healthy plain-case/endcase equivalent and keeps the failing original with its
 repair owner. Neither its expected value nor the shared Dart fixture is changed.
+
+
+## November23 — marker operands and explicit branch boundaries
+
+DART-STARTUP-READING.2.9.3.2.2.1 repairs the retained closer defect and the
+original marker_lazy_case_effects source. The public lowering probe previously
+left endcase() raw after an attached case, and emitted eager case bodies as
+host-shaped brace expressions. The selector already used the value-block path.
+
+ControlFlow::_lower_endcase_flow_statement now emits an empty statement when an
+active switch has no open guard, including after an attached case/default.
+Closing an open plain branch still emits its closing brace; a marker without a
+switch still declines through the original rejection path. No context key,
+public event field, source-coordinate authority or switch-state shape changes.
+The closed-marker native return intentionally changes from undef to semicolon;
+the historical factory observation remains a historical observation.
+
+ControlFlow::_lower_switch_case_value_expr routes a leading brace through the
+existing control value lowerer. Ordinary labels/composite operands keep their
+original dependency route, and regex operands retain their match mode. Reached
+blocks execute eagerly with local returns; first-match guards skip later
+operands. Rule returns, nested switches and the existing outside-branch policy
+retain their boundaries. No closure or format capability is added.
+
+The authored producer is t/mixed_marker_control_perl.t. It retains both exact
+peer sources/values, the unchanged shared lazy-effects source with only the
+explicit-action adapter, ten authored controls and two exact public book fences.
+Initial thirteen of twenty-one top-level checks fail: twelve native groups and
+the incomplete/aborted fresh batch. Nine modules emit, but its first module fails;
+no fresh-row result is claimed for that RED. After repair all twenty-one checks
+pass: fifteen native sources twice and every actual emitted module in a fresh
+child twice, exact values/source identities and quiet stderr. Direct switch/AST checks pass36. The initial three-file direct run has exactly
+four failures among1677 checks, all intentional warm/cold scalar/list closed-marker
+results. The factory test now checks the original undef observations, copies only
+those four result expectations to semicolon, and preserves every other field and
+the historical data. The corrected factory run passes1647, including exact
+population and original-observation immutability. Regenerate with:
+
+```sh
+prove -Iperl t/mixed_marker_control_perl.t
+prove -Iperl t/attached_switch_validation.t t/actionir_ast_parser.t t/actionir_control_switch_capture.t
+```
+
+Early-default fallback remains sibling2.9.3.2.2.2; complete33-source reconciliation
+remains3.3, and canonical CI registration/public admission remains2.9.2.
+Generated modules, manifests and proof logs stay ignored on this repository volume.

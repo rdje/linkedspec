@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-23 — preserve marker operand and closer boundaries
+
+The case matcher now selects the existing eager-value lowerer only for a leading brace, preserving ordinary label/composite callback behavior. An active switch with no open case emits a semicolon for endcase, so attached guards need no second closing brace or raw call. The intended closed-marker return changes; historical factory inputs/observations stay intact. New21/native15x2/fresh15x2/book2 pass; direct36 and corrected factory1647 pass, with four explicit result changes and immutable old observations. Mechanisms and recipe: docs/knowledge/perl-actionir-ast-switch-control-lowering.md. Early fallback/full33/canonical remain separate.
+
 ## 2026-11-23 — retain complete typed switch value flow
 
 The shared local-flow compiler groups same-depth attached/plain switch branches, preserves nested marker boundaries and defers default until all possible matches. Typed label/regex operands and the existing scope normalizer avoid source reconstruction. Final101 checks (new38/direct63), native34/fresh34x2/book2/poison pass; the original bad root closer source remains owned by3.2.2. Source recipes/limits: docs/knowledge/perl-actionir-ast-block-value-lowering.md. Canonical/public and full33 reconciliation stay deferred; no function-statement or closure capability is added.

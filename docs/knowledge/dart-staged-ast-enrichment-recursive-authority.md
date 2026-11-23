@@ -134,7 +134,10 @@ observations below retain their historical meaning.
 
 ## Historical task record .1.26 — routed November23
 
-Only its exact Comprehension field moves for current commit capacity; all other
-closed task fields remain in place and all historical qualifications remain.
+Its three exact narrative fields move for required product-commit capacity; all
+other closed task fields and historical qualifications remain unchanged.
 
   Comprehension: Resource admission sanitizes cancellation/clock callbacks, rechecks post-callback authority and spends shared/job steps only after validation. Failure policies copy portable diagnostics and settle fail/text/node outcomes; local source positions/spans rebase through ordered scalar provenance, with invalid local ranges explicitly marked. Returned markers retain full lineage and mapped stitch paths; recurrence requires exact tuple uniqueness and strictly smaller contained source extent. Plain detachment rejects live/cyclic/nonfinite values under node bounds. Marker discovery, exact-target matching and result-policy stitching are separate validations. Typed path/canonical JSON ordering uses Unicode scalars; snapshot helpers enforce positive ceilings and immutable ordered candidates. The range ends after _deepEqual's Map branch; .1.27 owns the final 15 lines before EOF.
+
+  Findings: Eleven exact private recursive scheduler controls confirm two defects: tiny positive diagnostic allowances retain fallback records larger than their remaining ceiling, including a second sentinel at zero (.2.17); a seeded exhausted signed-maximum call counter wraps and admits a callback (.2.18). Seven boundary/ordinary controls remain valid. Both repairs are decomposed, gated and reproduced in docs/knowledge/dart-staged-resource-boundary-gaps.md. No other-backend or fresh production-carrier defect proof is claimed; prior findings remain intact.
+  Verification: Physically read staged_ast_enrichment.dart 1807-3306 in six complete untruncated 250-line windows: 1,500 fragments / 43,782 baseline-identical bytes with unchanged ordered digest. All 44 selected tests pass; neutral governance passes 123 semantic/129 public mutations. The durable generator and independent byte/callback/counter assertions reproduce all eleven controls. Full 115-path/169-range/55-child reconstruction, prior-record retention, doctrines, both histories, Knowledge and rendered-book proof belong to this commit.

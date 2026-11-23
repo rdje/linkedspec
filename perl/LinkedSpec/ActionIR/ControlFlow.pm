@@ -183,7 +183,11 @@ sub _lower_switch_case_value_expr {
  if ($trimmed =~ m{^/(?:\\.|[^/])*/[a-z]*$}io) {
   return {mode => 'regex', expr => $trimmed}
  }
- my $lowered = $lower_flow_composite_expr->($trimmed);
+ # A reached case operand is an eager value, just like the selector. Preserve
+ # the existing composite dependency route for ordinary labels/expressions.
+ my $lowered = $trimmed =~ /^\{/s
+  ? _lower_control_flow_value_expr($trimmed, $deps)
+  : $lower_flow_composite_expr->($trimmed);
  return undef unless defined($lowered) && length($lowered);
 
  # SPEC-FORMAT-TERSE.15.2.2 — a bare word in switch-case LABEL position is a literal
@@ -1603,7 +1607,9 @@ sub _lower_endcase_flow_statement {
  my $switch_stack = $ctx->{switch_stack} || [];
  return undef unless @$switch_stack;
  my $switch_state = $switch_stack->[-1];
- return undef unless $switch_state->{open_case};
+ # Attached branches close their own guard. Their optional explicit boundary
+ # still consumes the marker; an empty statement preserves any prior value.
+ return ';' unless $switch_state->{open_case};
  $switch_state->{open_case} = 0;
  return '}'
 }

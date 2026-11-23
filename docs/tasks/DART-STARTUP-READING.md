@@ -401,8 +401,8 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Focused checks: 44 staged-AST, registry, progressive, typed-source and matching direct-dependent tests; exact owned range/current deltas, prior evidence retention, all doctrines, both histories, Knowledge freshness, rendered mdBook and staged scope.
   Canonical trigger: `none` — bounded required reading and documentation; no source, public contract or infrastructure changes.
   Comprehension: Exact historical .1.26 narrative: docs/knowledge/dart-staged-ast-enrichment-recursive-authority.md.
-  Findings: Eleven exact private recursive scheduler controls confirm two defects: tiny positive diagnostic allowances retain fallback records larger than their remaining ceiling, including a second sentinel at zero (.2.17); a seeded exhausted signed-maximum call counter wraps and admits a callback (.2.18). Seven boundary/ordinary controls remain valid. Both repairs are decomposed, gated and reproduced in docs/knowledge/dart-staged-resource-boundary-gaps.md. No other-backend or fresh production-carrier defect proof is claimed; prior findings remain intact.
-  Verification: Physically read staged_ast_enrichment.dart 1807-3306 in six complete untruncated 250-line windows: 1,500 fragments / 43,782 baseline-identical bytes with unchanged ordered digest. All 44 selected tests pass; neutral governance passes 123 semantic/129 public mutations. The durable generator and independent byte/callback/counter assertions reproduce all eleven controls. Full 115-path/169-range/55-child reconstruction, prior-record retention, doctrines, both histories, Knowledge and rendered-book proof belong to this commit.
+  Findings: Exact historical .1.26 narrative: docs/knowledge/dart-staged-ast-enrichment-recursive-authority.md.
+  Verification: Exact historical .1.26 narrative: docs/knowledge/dart-staged-ast-enrichment-recursive-authority.md.
   Commit: `DART-STARTUP-READING.1.26 - own staged diagnostic and call-counter boundary gaps`
 
 - ID: `DART-STARTUP-READING.1.27`
@@ -413,9 +413,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: 33 staged-AST, typed-source, matching, scalar-text and Unicode casing tests; seventeen private/neutral provenance controls and generated Unicode byte/12-fixture proof; exact owned range/current deltas, prior evidence retention, all doctrines, both histories, Knowledge freshness, rendered mdBook and staged scope.
   Canonical trigger: `none` — bounded required reading and documentation; no source, public contract or infrastructure changes.
-  Comprehension: Final staged-enrichment helpers compare scalar values and ordered string lists, completing that module. staged_parse_job.dart validates exact direct/derived record keys, materializes caller-authorized scalar spans, maps live entry/local match and capture code-unit ranges through SourceAuthority, and returns detached inert v2 marker/sidecar data. Source failures receive stable declaration code/phase/origin. The direct helper incorrectly promotes diagnostic fallback strings before validating original source/provenance types; derived segments reuse it. Generated Unicode 17 data is pinned to its contract/digest and read through lower-map U+A7A0, including dotted-I expansion and deliberate Greek/Latin identity entries. Remaining tables and the evaluator remain .1.28/.1.29 reading.
-  Findings: Seventeen private validator cases compared with the existing neutral evaluator establish six malformed acceptances and eleven agreeing controls. Null/integer/object provenance becomes `<invalid>`; null/integer source_id selects an existing `<runtime>` source; derived segments repeat the coercion. Literal placeholder strings remain valid controls. DART-STARTUP-READING.2.19 and two children own strict original-type validation and actual-entrypoint/carrier proof; existing .2.1-.2.18 and startup evidence remains intact. No ordinary authored or other-backend runtime failure is inferred.
-  Verification: Read staged enrichment 3307-3321 and staged_parse_job 1-296 through EOF plus Unicode case mapping 1-1189 in complete untruncated outputs: 1,500 fragments / 39,481 baseline-identical bytes with unchanged ordered digest. All 33 selected tests pass, including twelve Unicode fixtures through direct/helper/receiver/array paths and existing staged four-route proof. Unicode regeneration byte-compares the neutral artifact and all five modules and passes twelve neutral fixtures. The durable seventeen-case recipe/independent evaluator check, exact 115-path/169-range/55-child coverage, prior-record retention, doctrines, both histories, Knowledge and rendered-book proof belong to this commit.
+  Comprehension: Exact historical .1.27 narrative: docs/knowledge/dart-staged-provenance-type-validation-gap.md.
+  Findings: Exact historical .1.27 narrative: docs/knowledge/dart-staged-provenance-type-validation-gap.md.
+  Verification: Exact historical .1.27 narrative: docs/knowledge/dart-staged-provenance-type-validation-gap.md.
   Commit: `DART-STARTUP-READING.1.27 - read staged declarations and own provenance type gap`
 
 - ID: `DART-STARTUP-READING.1.28`
@@ -1506,7 +1506,7 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Goal: Complete canonical/public admission for mixed value controls after the implementation phase.
   Dependencies: `.2.9.1`; director22/24.
   Acceptance: Recompose parent2.9 contracts and current carrier evidence; run exact staged canonical proof and close parent only after full acceptance. Broader51.1/54.3 and peers retain owners.
-  Verification: `pending`; canonical activation registers t/mixed_value_if_while_perl.t and t/mixed_value_switch_perl.t in CI.
+  Verification: `pending`; canonical activation registers t/mixed_value_if_while_perl.t, t/mixed_value_switch_perl.t and t/mixed_marker_control_perl.t in CI.
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.9.3`
@@ -1567,10 +1567,37 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   - [x] **LOCKSTEP** — Exact book2/render/cards/live;16 preservation controls.
 
 - ID: `DART-STARTUP-READING.2.9.3.2.2`
-  Status: `pending`
+  Status: `in_progress`
+  Children: `.2.9.3.2.2.1` closers/eager operands; `.2.9.3.2.2.2` early-default fallback.
   Goal: Repair ordinary rule marker fallback order and eager selector/case lowering.
-  P1 defect: Explicit endcase after an attached case remains raw and raises undefined endcase at execution. Authored peer fixture retains both safe and outside-policy sources; fix immediately after3.2.1.
+  P1 defect: Attached-case endcase previously stayed raw/undefined; child3.2.2.1 fixes it with retained peer inputs. Early fallback remains sibling-owned.
   Acceptance: Original marker sources and healthy controls; preserve rule returns, nested attached/plain groups, effects, current outside-branch policy, source identity and diagnostics through public native/fresh paths. Declare tier on activation.
+  Verification: `pending`
+  Commit: `pending`
+
+- ID: `DART-STARTUP-READING.2.9.3.2.2.1`
+  Status: `done`
+  Activation: `44e00a46b61a22524af40cd96d9bf9fd3d2ef43a`; all11/post-pointer/brief0/clean verified.
+  Verification tier: `focused`
+  Focused checks: Native/fresh authored closer and eager-case RED/GREEN, exact book examples, attached-switch/AST/direct factory compatibility; syntax/hooks.
+  Canonical trigger: Parent2.9.2/51.1/final push; existing statement contract, no format movement.
+  Claim verification: none: Authored correctness assertions.
+  Goal: Consume explicit attached-branch closers and compile eager case values.
+  Acceptance: Retain both peer sources/values and original lazy-effects case; selector once, lazy matches, eager-local returns, rule returns and outside-branch policy. Keep out-of-switch validation. Route remaining closed1.26 and1.27 narratives verbatim for required capacity; preserve contracts/limits. Early fallback remains sibling-owned.
+  Verification: RED13/21 to21/native15x2/fresh15x2/book2 PASS; direct36 and corrected factory1647 PASS, four intended results/old data exact. Syntax/render/21-field preservation PASS; normal hooks govern landing.
+  Commit: `DART-STARTUP-READING.2.9.3.2.2.1: compile eager case values and consume closers`
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Get RED13/21; public raw endcase/eager case source.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — ControlFlow declines closed guards and uses composite case blocks.
+  - [x] **FIX** — Closed marker emits semicolon; eager cases reuse value lowering.
+  - [x] **ADDRESSED (verified)** — Get/native15x2/fresh15x2/new21/book2 PASS.
+  - [x] **NO REGRESSION** — Direct36/factory1647; four intended results, old observations exact.
+  - [x] **LOCKSTEP** — Book/render/cards/live;21 exact field controls; normal hooks govern landing.
+
+- ID: `DART-STARTUP-READING.2.9.3.2.2.2`
+  Status: `pending`
+  Goal: Repair early-default fallback in ordinary rule marker groups.
+  Acceptance: Preserve original shared default-before-case sources, first-match/lazy effects, attached/plain/nested bodies, rule return and source authority through native/fresh execution; preserve outside policy. Declare tier on activation.
   Verification: `pending`
   Commit: `pending`
 
@@ -2197,7 +2224,7 @@ SDK25.2/case25.4 are implemented. Gate24.2 is committed with exact canonical/Dar
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.9.3.2.2` | `pending` | Next ordinary marker fallback/eager operands/closer; full focused3.3 and canonical2.9.2 remain separate. |
+| 1 | `DART-STARTUP-READING.2.9.3.2.2.2` | `pending` | Early fallback; full focused3.3/canonical2.9.2 remain separate. |
 
 ## Decisions
 
@@ -2238,6 +2265,8 @@ SDK25.2/case25.4 are implemented. Gate24.2 is committed with exact canonical/Dar
 - Repair implementation remains gated by required reading and policy adoption; this does not block reading.
 
 ## Verification Log
+
+- November23 marker2.2.1:21/native15x2/fresh15x2/book2, direct36/factory1647 PASS; card owns exact limits.
 
 - `2026-11-23`:2.8.1 restores observer identity with RED54/54/54, focused202/selected6, fatal5/format/book-example/render PASS; canonical/public parent2.8.2 remains deferred.
 
@@ -2360,6 +2389,8 @@ SDK25.2/case25.4 are implemented. Gate24.2 is committed with exact canonical/Dar
 
 ## Commit Log
 
+- November23: `DART-STARTUP-READING.2.9.3.2.2.1: compile eager case values and consume closers`; derive identity from Git.
+
 - `2026-11-23`: `DART-STARTUP-READING.2.8.1: preserve observer errors through actions`; derive actual commit from Git. Next product2.9 after clean landing.
 
 - .3.2: `DART-STARTUP-READING.3.2 - close verified Dart reading under delegated decision`.
@@ -2477,6 +2508,8 @@ SDK25.2/case25.4 are implemented. Gate24.2 is committed with exact canonical/Dar
 - `DART-STARTUP-READING.1.1 - read Dart entrypoints and initial ActionIR declarations` closes the first exact source-reading child.
 
 ## Changelog
+
+- November23: Marker operands/closers complete; sibling fallback next.
 
 - `2026-09-11`: .3.2 / ADR0114 close verified Dart reading under delegated authority and route Julia. Failed gates, all69 pending repair nodes and future canonical requirements remain.
 
