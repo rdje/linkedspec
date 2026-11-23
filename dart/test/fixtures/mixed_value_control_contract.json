@@ -1,0 +1,279 @@
+{
+  "schema": "authored-mixed-value-control-v1",
+  "cases": [
+    {
+      "id": "direct_return",
+      "source": "Top::\n /x/\n E { result = { return(\"local\"); \"tail\" }; return(array(\"continued\", result)) }\n",
+      "value": [
+        "continued",
+        "local"
+      ]
+    },
+    {
+      "id": "marker_if_return",
+      "source": "Top::\n /x/\n E { result = { if(true); return(\"local\"); endif(); \"tail\" }; return(array(\"continued\", result)) }\n",
+      "value": [
+        "continued",
+        "local"
+      ]
+    },
+    {
+      "id": "marker_if_attached_if",
+      "source": "Top::\n /x/\n E { result = { if(true); if(true) { return(\"local\") }; endif(); \"tail\" }; return(array(\"continued\", result)) }\n",
+      "value": [
+        "continued",
+        "local"
+      ]
+    },
+    {
+      "id": "marker_if_attached_else",
+      "source": "Top::\n /x/\n E { result = { if(true); if(false) { return(\"bad\") } else { return(\"local\") }; endif(); \"tail\" }; return(array(\"continued\", result)) }\n",
+      "value": [
+        "continued",
+        "local"
+      ]
+    },
+    {
+      "id": "marker_if_attached_while",
+      "source": "Top::\n /x/\n E { result = { if(true); while(true) { return(\"local\") }; endif(); \"tail\" }; return(array(\"continued\", result)) }\n",
+      "value": [
+        "continued",
+        "local"
+      ]
+    },
+    {
+      "id": "marker_if_attached_switch",
+      "source": "Top::\n /x/\n E { result = { if(true); switch(1) { case(1) { return(\"local\") } }; endif(); \"tail\" }; return(array(\"continued\", result)) }\n",
+      "value": [
+        "continued",
+        "local"
+      ]
+    },
+    {
+      "id": "marker_switch_return",
+      "source": "Top::\n /x/\n E { result = { switch(1); case(1); return(\"local\"); endcase(); endswitch(); \"tail\" }; return(array(\"continued\", result)) }\n",
+      "value": [
+        "continued",
+        "local"
+      ]
+    },
+    {
+      "id": "marker_switch_attached_if",
+      "source": "Top::\n /x/\n E { result = { switch(1); case(1); if(true) { return(\"local\") }; endcase(); endswitch(); \"tail\" }; return(array(\"continued\", result)) }\n",
+      "value": [
+        "continued",
+        "local"
+      ]
+    },
+    {
+      "id": "attached_if_attached_else",
+      "source": "Top::\n /x/\n E { result = { if(true) { if(false) { return(\"bad\") } else { return(\"local\") } }; \"tail\" }; return(array(\"continued\", result)) }\n",
+      "value": [
+        "continued",
+        "local"
+      ]
+    },
+    {
+      "id": "marker_if_nested_marker",
+      "source": "Top::\n /x/\n E { result = { if(true); if(false); return(\"bad\"); else(); return(\"local\"); endif(); endif(); \"tail\" }; return(array(\"continued\", result)) }\n",
+      "value": [
+        "continued",
+        "local"
+      ]
+    },
+    {
+      "id": "marker_if_attached_elseif",
+      "source": "Top::\n /x/\n E { result = { if(true); if(false) { return(\"bad\") } elseif(true) { return(\"local\") } else { return(\"bad\") }; endif(); \"tail\" }; return(array(\"continued\", result)) }\n",
+      "value": [
+        "continued",
+        "local"
+      ]
+    },
+    {
+      "id": "marker_switch_nested_attached_switch",
+      "source": "Top::\n /x/\n E { result = { switch(2); case(2); switch(1) { case(1) { return(\"local\") } default { return(\"bad\") } }; endswitch(); \"tail\" }; return(array(\"continued\", result)) }\n",
+      "value": [
+        "continued",
+        "local"
+      ]
+    },
+    {
+      "id": "nested_marker_if_in_attached_while",
+      "source": "Top::\n /x/\n E { result = { if(true); while(true) { if(true); if(false) {} else { return(\"local\") }; endif() }; endif(); \"tail\" }; return(array(\"continued\", result)) }\n",
+      "value": [
+        "continued",
+        "local"
+      ]
+    },
+    {
+      "id": "dead_attached_bodies",
+      "source": "Top::\n /x/\n E { result = { if(true); if(false) { missing_dead() } elseif(false) { missing_dead() } else { return(\"local\") }; endif(); \"tail\" }; return(array(\"continued\", result)) }\n",
+      "value": [
+        "continued",
+        "local"
+      ]
+    },
+    {
+      "id": "attached_if_undef",
+      "source": "Top::\n /x/\n E { result = { if(true); if(true) { return_undef() }; endif(); \"tail\" }; return(array(\"continued\", result)) }\n",
+      "value": [
+        "continued",
+        null
+      ]
+    },
+    {
+      "id": "attached_while_undef",
+      "source": "Top::\n /x/\n E { result = { switch(1); case(1); while(true) { return_undef() }; endswitch(); \"tail\" }; return(array(\"continued\", result)) }\n",
+      "value": [
+        "continued",
+        null
+      ]
+    },
+    {
+      "id": "attached_switch_undef",
+      "source": "Top::\n /x/\n E { result = { if(true); switch(1) { case(1) { return_undef() } }; endif(); \"tail\" }; return(array(\"continued\", result)) }\n",
+      "value": [
+        "continued",
+        null
+      ]
+    },
+    {
+      "id": "attached_fallthrough",
+      "source": "Top::\n /x/\n E { result = { n=0; if(true); if(false) { n=9 } else { n=2 }; while(num_lt(n,4)) { n=num_add(n,1) }; endif(); n }; return(array(\"continued\", result)) }\n",
+      "value": [
+        "continued",
+        4
+      ]
+    },
+    {
+      "id": "if_conditions_once_lazy",
+      "source": "Top::\n /x/\n E { order=\"\"; result={ if(true); if({order=cat(order,\"A\");false}) { return(\"bad\") } elseif({order=cat(order,\"B\");true}) { return(\"local\") } elseif({order=cat(order,\"BAD\");true}) { return(\"bad\") } else { return(\"bad\") }; endif(); \"tail\" }; return([\"continued\",result,order]) }\n",
+      "value": [
+        "continued",
+        "local",
+        "AB"
+      ]
+    },
+    {
+      "id": "scoped_with_local_return",
+      "source": "Top::\n /x/\n E { value=\"outer\"; result=with(\"inner\") { if(true); if(false) {} else { return(value) }; endif(); \"bad\" }; return([\"continued\",result,value]) }\n",
+      "value": [
+        "continued",
+        "inner",
+        "outer"
+      ]
+    },
+    {
+      "id": "bound_callable_local_return",
+      "source": "Top::\n /x/\n E { arg=\"outer\"; cb={|arg| if(true); while(true) { return(arg) }; endif(); \"bad\" }; result=cb(\"inner\"); return([\"continued\",result,arg]) }\n",
+      "value": [
+        "continued",
+        "inner",
+        "outer"
+      ]
+    },
+    {
+      "id": "function_local_return",
+      "source": "fn choose(arg) { if(true); if(false) {} else { return(arg) }; endif(); \"bad\" }\nTop::\n /x/ E { arg=\"outer\"; result=choose(\"inner\"); return([\"continued\",result,arg]) }\n",
+      "value": [
+        "continued",
+        "inner",
+        "outer"
+      ]
+    },
+    {
+      "id": "marker_attached_case",
+      "source": "Top::\n /x/\n E { result=0; switch(1); case(1) { result=7 }; default; result=9; endswitch(); return(result) }\n",
+      "value": 7
+    },
+    {
+      "id": "marker_attached_default",
+      "source": "Top::\n /x/\n E { result=0; switch(2); case(1); result=9; default { result=7 }; endswitch(); return(result) }\n",
+      "value": 7
+    },
+    {
+      "id": "marker_attached_first_match",
+      "source": "Top::\n /x/\n E { result=0; switch(1); case(1) { result=7 }; case(1) { result=9 }; default { result=10 }; endswitch(); return(result) }\n",
+      "value": 7
+    },
+    {
+      "id": "marker_default_before_case",
+      "source": "Top::\n /x/\n E { result=0; switch(1); default { result=9 }; case(1) { result=7 }; endswitch(); return(result) }\n",
+      "value": 7
+    },
+    {
+      "id": "marker_default_before_case_fallback",
+      "source": "Top::\n /x/\n E { result=0; switch(2); default; result=7; case(1) { result=9 }; endswitch(); return(result) }\n",
+      "value": 7
+    },
+    {
+      "id": "marker_attached_rule_return",
+      "source": "Top::\n /x/\n E { switch(1); case(1) { return(\"rule\") }; default { return(\"bad\") }; endswitch(); return(\"bad\") }\n",
+      "value": "rule"
+    },
+    {
+      "id": "marker_nested_attached",
+      "source": "Top::\n /x/\n E { result=0; switch(1); case(1); switch(2); case(1) { result=9 }; case(2) { result=7 }; default { result=10 }; endswitch(); endcase(); default { result=11 }; endswitch(); return(result) }\n",
+      "value": 7
+    },
+    {
+      "id": "marker_nonbranch_policy",
+      "source": "Top::\n /x/\n E { result=0; switch(1); result=9; case(1) { result=7 }; result=10; endcase(); result=11; default { result=12 }; endswitch(); return(result) }\n",
+      "value": 7
+    },
+    {
+      "id": "marker_lazy_case_effects",
+      "source": "Top::\n /x/\n E { order=\"\"; result=0; switch({order=cat(order,\"S\");1}); case({order=cat(order,\"A\");1}) { result=7 }; case({order=cat(order,\"BAD\");1}) { result=9 }; default { result=10 }; endswitch(); return([result,order]) }\n",
+      "value": [
+        7,
+        "SA"
+      ]
+    },
+    {
+      "id": "value_marker_attached_case",
+      "source": "Top::\n /x/\n E { result = { switch(1); case(1) { return(\"local\") }; default { return(\"bad\") }; endswitch(); \"tail\" }; return(array(\"continued\", result)) }\n",
+      "value": [
+        "continued",
+        "local"
+      ]
+    },
+    {
+      "id": "value_marker_attached_default",
+      "source": "Top::\n /x/\n E { result = { switch(2); case(1) { return(\"bad\") }; default { if(false) {} else { return(\"local\") } }; endswitch(); \"tail\" }; return(array(\"continued\", result)) }\n",
+      "value": [
+        "continued",
+        "local"
+      ]
+    },
+    {
+      "id": "value_marker_attached_undef",
+      "source": "Top::\n /x/\n E { result = { switch(1); case(1) { return_undef() }; default { return(\"bad\") }; endswitch(); \"tail\" }; return(array(\"continued\", result)) }\n",
+      "value": [
+        "continued",
+        null
+      ]
+    }
+  ],
+  "failures": [
+    {
+      "id": "helper",
+      "source": "Top::\n /[xy]/ E { result={ if(true); if(str_eq(entry_text(),\"x\")) { missing_mixed_control() }; endif(); \"safe\" }; return([\"continued\",result]) }\n",
+      "control_source": "Top::\n /[xy]/ E { if(str_eq(entry_text(),\"x\")) { missing_mixed_control() }; return([\"continued\",\"safe\"]) }\n",
+      "message": "unknown_helper",
+      "healthy_value": [
+        "continued",
+        "safe"
+      ]
+    },
+    {
+      "id": "guard",
+      "source": "Top::\n /[xy]/ E { result={ if(true); if(str_eq(entry_text(),\"x\")) { while(true) {} }; endif(); \"safe\" }; return([\"continued\",result]) }\n",
+      "control_source": "Top::\n /[xy]/ E { if(str_eq(entry_text(),\"x\")) { while(true) {} }; return([\"continued\",\"safe\"]) }\n",
+      "message": "while iteration safety limit",
+      "healthy_value": [
+        "continued",
+        "safe"
+      ]
+    }
+  ]
+}

@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-23 — share Dart value-control authority
+
+Marker ranges reuse the value dispatcher; switch selection retains attached bodies and deferred fallback. Reserved control operands restore eager blocks before typed-node construction. Existing spans/return channels remain. New38/direct79/runtime9, CLI/fresh34x2, fatal/format and book2/render pass. Mechanisms, recipes and Perl26/P1 ownership: docs/knowledge/dart-mixed-control-value-block-gap.md. Canonical2.9.2 stays deferred.
+
 ## 2026-11-23 — retain semantic observer markers until their owning boundary
 
 The runtime observer seam stores the caller error and stack in `_RuntimeSemanticObservationSinkFailure`; `_parse` restores both. Generated helpers place a distinct marker around their caller first, then restore it before ordinary generated-error translation. `_executeActionBlock` had translated the native semantic marker, preventing both outer restorations. Its two-line semantic rethrow arm now matches the existing diagnostic-output handling. Other execution catches preserve errors; the remaining broad function-body catch is parse-only. Rule/recognition frames, scoped callback bindings and function snapshots retain their existing finally cleanup.

@@ -2,6 +2,7 @@
 id: dart-runtime-matching-state
 title: Dart runtime matching state supports seek/consume regex matching, char offsets, and entry/local match registers
 answers:
+  - "where is the exact Dart startup reading 1.22 record"
   - where is the Dart runtime matching code
   - does Dart support seek and consume regex matching
   - how does Dart track entry and local match state
@@ -87,3 +88,16 @@ rejection, captures, separate entry/local registers and zero-progress checks.
 All eight matching tests pass within the 30-test selection. Scalar and current
 self-hosted Unicode consumers also pass; these checks do not close the existing
 regex-literal corruption owner .2.16 or admit arbitrary PCRE support.
+
+## Closed startup reading .1.22 — preserved November23
+
+DART-STARTUP-READING.2.9.1 routes only this closed narrative to make room for
+its implementation ownership. The fields below are verbatim from2119a1c9b;
+scope, baseline, selected checks, tier and commit remain in the task tree.
+This is historical reading evidence, not fresh runtime or parity proof.
+
+```text
+  Comprehension: Finish legacy hash-index mutation, identity guard diagnostics, typed nested-write evaluation/classification/copy/atomic publish, callable record decoding and detached aggregate helpers. Nested writes evaluate all selectors and RHS before reading the root and create only missing dense containers, retaining structural diagnostics and completed expression effects. Matching compiles authored alternatives separately, retains whole and compact participating captures plus original group indexes/options, and projects code-unit boundaries to scalar/line locations. Staged capture recovery lazily instruments named suffix probes and caches only whole-match/text-proven ranges; numeric backreferences and unprovable instrumentation return absence. Structural pattern dispatch recognizes bounded shipped families, derives Unicode rule-label atoms and retains regex options. The range ends inside _matchEbnfReturnScalar; .1.23 completes matching then begins recognition_transaction.dart.
+  Findings: No new defect is established. Existing write-vivification, callable-literal, staged-provenance and bounded structural-PCRE cards match the read mechanisms. Numeric index conversion inventory remains .2.12; input slicing .2.14/.2.15 and all earlier owners stay pending. Bounded structural matchers do not imply general PCRE support; no fresh cross-backend comparison or repaired behavior is claimed.
+  Verification: Read interpreter 9675-10274 through EOF and matching 1-900 in five complete 300-line windows: 1,500 fragments / 42,836 baseline-identical bytes with unchanged digest. All 132 selected tests pass, including generated/emitted/CLI consumers and staged four-route admission; the shipped structural corpus window passes 31/31. Exact range/retention audits, doctrines, histories, Knowledge and rendered-book proof belong to this commit.
+```

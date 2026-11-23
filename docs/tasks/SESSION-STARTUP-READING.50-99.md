@@ -118,6 +118,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Priority: Deferred maintenance under director rule24; reopen only for a concrete current-product blocker or explicit reprioritization.
   Goal: Reconcile TOOLBOX.md's stale standalone-block rejection paragraph with the implemented lifecycle-I contract.
   Reproduction/impact: TOOLBOX.md before section1 says Perl must reject rule-leading braces, while docs/knowledge/standalone-lifecycle-block-audit.md and rust/README.md document the implemented five-backend shorthand. This does not block52.1; current authoritative contract is already located.
+  Additional defect: §2.2 chunks scalar-dereference fails; public dump/descriptor unblock Dart2.9.1. Repair recipe on reactivation; its card retains error.
   Acceptance: Review current public contract and correct only stale instructions when reactivated; no runtime or broader documentation campaign.
 - ID: `SESSION-STARTUP-READING.52.2`
   Status: `done`

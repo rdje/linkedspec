@@ -2,6 +2,7 @@
 id: dart-input-slice-boundary-gaps
 title: Dart typed input slicing overflows its end and accepts unsupported zero arity
 answers:
+  - "where is the exact Dart startup reading 1.21 record"
   - why does Dart input_slice return null for a large positive width
   - does Dart typedSourceSlice clip width before adding its start
   - is zero argument input_slice portable
@@ -110,4 +111,17 @@ for (name,expr),d,p,value in zip(cases,dart,perl,values):
         assert p['value']==value and p['context_error'] is None,p
 print('PASS nine exact Dart native/reconstructed and Perl facade/source controls: two typed-slice overflows, six agreements, one unsupported zero-argument difference')
 DART_TYPED_SLICE_VERIFY
+```
+
+## Closed startup reading .1.21 — preserved November23
+
+DART-STARTUP-READING.2.9.1 routes only this closed narrative to make room for
+its implementation ownership. The fields below are verbatim from2119a1c9b;
+scope, baseline, selected checks, tier and commit remain in the task tree.
+This is historical reading evidence, not fresh runtime or parity proof.
+
+```text
+  Comprehension: Gap candidates/entry slots and recursive observations use recognition/source authorities; observation writes are guarded by their expression caller before child execution. Recognition checkpoints copy state, commit accepted state and rollback cursor/boundary/marks. Typed position/span/materialization projections convert SourceLocationException to absence. Binding identities distinguish visible stores from active mutation guards; rule-local first-write snapshots, callback scopes and whole-store snapshots restore copied values and identities. Cursor anchors validate source boundaries; binding views preserve absence/kind, copy aggregates and keep legacy stores distinct. The range ends inside legacy _assignHashIndex; .1.22 finishes interpreter helpers then starts matching.dart.
+  Findings: Nine exact paired controls show two typed input-slice overflow nulls, six successful controls and one zero-argument discrepancy. Existing .2.14 now owns typed-source clipping alongside array/substr overflow; new .2.15 owns documented two-argument arity and early rejection, coordinated with FUTURE-PARITY-BACKLOG.5. The suspected observation binding guard bypass is ruled out by the caller's _assertReceiverMutationWritable at 3664. No source repair or fresh Dart emitted defect proof is claimed.
+  Verification: Read interpreter 8175-9674 in six complete 250-line outputs: 1,500 fragments / 39,933 baseline-identical bytes with unchanged digest. All 124 selected tests and six contract tests pass, including existing emitted/CLI consumers. Nine exact native/reconstructed and Perl facade/source assertions retain values, matched/cursor, helper diagnostics and the zero-argument Perl handler context. Range/retention audits, doctrines, histories, Knowledge and rendered-book proof belong to this commit.
 ```

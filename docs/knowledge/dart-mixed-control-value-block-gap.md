@@ -1,21 +1,28 @@
 ---
 id: dart-mixed-control-value-block-gap
-title: Dart marker-selected value ranges lose attached-control return locality and else selection
+title: Dart mixed value controls preserve local returns and complete branch selection
 answers:
+  - "why do Dart eager control operands keep value block ownership"
+  - "which task owns the Perl mixed control value lowering gaps"
   - "where is the exact Dart startup reading 1.17 record"
   - does Dart keep mixed marker and attached control returns block local
   - why does a Dart attached else inside a marker value branch get skipped
   - which task owns Dart mixed control value block execution
   - do reconstructed Dart specs preserve the mixed control return defect
   - "does Dart marker switch execute attached case bodies"
-date: 2026-09-09
-status: confirmed-open
+date: 2026-11-23
+status: Dart2.9.1 implemented with focused checks; parent admission and Perl2.9.3 open
 tags: [dart, runtime, controls, value-block, return, startup, defect]
 evidence: "DART-STARTUP-READING.1.17; ten typed-AST/contract/native/SpecFile-JSON controls; interpreter.dart _executeValueStatementRange at 2337, generic expression fallback at 2397, action-control adapter at 2732 and structured-control dispatch at 3572; gated repair .2.9."
-reverify: "Run DART_MIXED_CONTROLS, the managed Dart invocation and DART_MIXED_CONTROLS_VERIFY below; assertions describe pre-repair output."
+reverify: "cd dart && bash ../tools/run_dart_project_data.sh test test/mixed_value_control_test.dart test/attached_switch_body_test.dart; historical DART_MIXED_CONTROLS assertions below describe pre-repair output."
 ---
 
 # Mixed control value-block execution
+
+Current implementation and focused verification are recorded in the November23
+sections below. The following September intake and its assertions are historical.
+
+## September9 pre-repair intake
 
 An expression-valued block must keep its return local and allow the surrounding
 rule to continue. In Dart, a marker-selected value range handles nested marker
@@ -174,4 +181,224 @@ This is historical reading evidence, not a new value-control verification.
   Comprehension: Value execution intercepts direct local returns, selects marker ranges with nesting-aware boundaries and handles attached value if/while/switch separately. Inline controls evaluate selected branches lazily. Helper/receiver with and tree callbacks use copied values and finally-restored bindings; hash traversal sorts keys and recurses into maps, array traversal recurses into lists, with the other aggregate treated as a leaf. Expression dispatch preserves literal/aggregate values, cached typed codeblocks, named writes and read paths, and delegates recognition/staged/progressive authority. The range ends inside observe-recognition child execution; .1.18 continues it.
   Findings: Ten typed-AST/contract/native/SpecFile-JSON controls confirm that _executeValueStatementRange sends attached controls into the action executor: four nested cases escape the value block and return from the surrounding rule. A single-statement attached-if adapter also loses sibling else, yielding the tail instead. Five direct/marker-only/attached-only controls retain local return; all diagnostics are empty. New .2.9 owns value-aware dispatch, mixed nesting and carrier proof; exact replay is in docs/knowledge/dart-mixed-control-value-block-gap.md. Earlier repairs remain intact.
   Verification: Read interpreter 2175-3674 in six complete 250-line outputs. All 1,500 fragments / 40,984 bytes remain baseline-identical with pinned digest unchanged. All 124 selected tests pass, including their emitted and CLI consumers. Ten exact pre-repair probes pass for native and SpecFile reconstruction; no generated/emitted or other-backend defect outcome is inferred. Exact ranges, retained evidence, doctrines, histories, Knowledge and rendered-book proof belongs to this commit.
+```
+
+## November23 — implementation intake and dependencies
+
+Activation2119a1c9b has clean Git, empty brief, passing post-pointer and all11
+ordinary hooks from observer2.8.1. Parent2.9 retains its original contract;
+implementation2.9.1 owns the complete supported repair, with canonical/public
+closeout separately deferred2.9.2 under director22/24. No repair is claimed by
+this activation. Resolve branch ordering through the documented grammar and
+public Perl facades before selecting an implementation; retain the separate
+marker nonbranch-statement policy with FUTURE-PARITY-BACKLOG.5.
+
+The first runtime repair yields32/34 cases. The two remaining eager-operand
+effects controls throw `unsupported action expression contextual_codeblock_candidate`.
+Typed if/while/switch/case nodes keep an immutable condition/source/match
+reference from `action_parser.dart`'s shared `firstArg`. The callable normalizer
+visits control argument contents but does not restore a parenthesized candidate
+in those typed operands. Restore the existing eager block kind when constructing
+these reserved control nodes, retaining their argument/source/span identity;
+generic callable contracts keep their post-registry authority. This is a
+necessary2.9.1 dependency, not permission to drop the two cases or grant new
+callback semantics. Public AST RED/GREEN and direct parser/callable dependents
+must verify it before landing.
+
+Initial public intake needs investigation before it can be an oracle. The Dart
+harness first fails to load because it passes plan rows to an engine API requiring
+the validated family map; this is an instrument error, not product RED. After
+correcting that adapter,34 authored cases yield27 first-native failures and7
+healthy controls. The separate Perl Get run uniformly returns0 for33 sources,
+including the direct-return control, with no exception or last_error. That result
+is suspicious and is not accepted as control semantics or a new peer defect.
+Implementation pauses while2.9.1 owns public descriptor/source/lifecycle probes
+to establish its cause. Preserve the existing entry/body decision boundary;
+do not resolve3.2.3.1 by assumption.
+
+The public descriptor and generated-source probe explain those zeros: the
+no-edge default source has `action_mode=none`, `selected_handler_variant=<none>`
+and no emitted E body, although its RETURN metadata is retained and the public
+action lowerer produces `return 7`. An I constant returns7; the explicit
+`/x/ -> Top { return(7) }` twin returns7, and its direct value-block twin returns
+`["continued","local"]`. This is the existing
+[[perl-lifecycle-final-value-e-drift]] defect, owned by
+SESSION-STARTUP-READING.27. Reuse its documented explicit action carrier for
+control semantics; do not treat no-edge E zeros as expectations, fix that peer
+here, or infer entry/body policy. The33-source action-carrier comparison excludes
+the separately owned marker nonbranch-statement policy.
+
+The corrected explicit-action run actually executes33 authored sources:7 match
+their literal expectations and26 expose Perl peer gaps (generated-handler syntax
+errors or missing function value). Direct block return, bound callable locality,
+attached marker case/default/first-match/rule-return and nested marker selection
+are the seven healthy controls. Public lowering of a selected mixed value block
+retains raw `if(true)` control text in its expression body; default-before-case
+also yields invalid host control source. These observations establish current
+Perl gaps, not a change to the documented local-return or first-match/fallback
+contract. DART-STARTUP-READING.2.9.3 owns their P1 repair after2.9.1 and before
+independent2.11, with full reference carrier and teaching proof. Continue the
+bounded Dart repair now; no other runtime defect is inferred.
+
+The initial source-capture harness also dereferenced
+`parser_source_chunks_ref` as a scalar and exited25 after the successful dump;
+that is an instrument failure, not a normal runtime rejection. Inspecting the
+printed generated source and the separate public descriptor avoids relying on
+that capture assumption. The first action-carrier adapter has an unmatched
+replacement delimiter and never executes; its corrected retry is separate.
+
+The task-source cap blocks adding the required ownership. Only the closed1.21
+and1.22 narrative fields move verbatim to their existing input-slice and matching
+cards; metadata, baseline, selected checks, tier, commit and every original task
+Goal/Acceptance remain. No cap or infrastructure change is made. The following
+authored check retains exact-source preservation and a distinguishing corruption
+for each moved field. Run its fence through `tools/project_data_run.sh python3`;
+generated outputs remain ignored.
+
+```python
+# DART_MIXED_TASK_HEADROOM
+import re
+import subprocess
+from pathlib import Path
+
+base = subprocess.check_output(['git', 'show',
+    '2119a1c9bfb41fc7b1765150dd9cd439a1b3db79:docs/tasks/DART-STARTUP-READING.md']).decode()
+current = Path('docs/tasks/DART-STARTUP-READING.md').read_text()
+homes = {
+    '1.21': 'docs/knowledge/dart-input-slice-boundary-gaps.md',
+    '1.22': 'docs/knowledge/dart-runtime-matching-state.md',
+    '1.23': 'docs/knowledge/dart-regex-quantifier-literal-corruption.md',
+}
+red = 0
+for leaf, home in homes.items():
+    pattern = r'^- ID: `DART-STARTUP-READING\.'+re.escape(leaf)+r'`\n(.*?)(?=^- ID: |^## |\Z)'
+    old = re.search(pattern, base, re.M|re.S)[0]
+    selected = 'Findings' if leaf == '1.23' else 'Comprehension|Findings|Verification'
+    fields = list(re.finditer(r'^  ('+selected+r'):[^\n]*(?:\n    [^\n]*)*\n', old, re.M))
+    assert len(fields) == (1 if leaf == '1.23' else 3)
+    payload = Path(home).read_bytes()
+    expected = old
+    for field in fields:
+        original = field[0].encode()
+        assert payload.count(original) == 1
+        corrupted = payload.replace(original, b'CORRUPTED CLOSED FIELD\n', 1)
+        assert corrupted.count(original) == 0
+        red += 1
+        noun = 'findings' if leaf == '1.23' else 'narrative'
+        expected = expected.replace(field[0], f'  {field[1]}: Exact historical .{leaf} {noun}: {home}.\n', 1)
+    assert re.search(pattern, current, re.M|re.S)[0] == expected
+assert red == 7
+for match in re.finditer(r'^- ID: `([^`]+)`\n(.*?)(?=^- ID: |^## |\Z)', base, re.M|re.S):
+    new = re.search(r'^- ID: `'+re.escape(match[1])+r'`\n(.*?)(?=^- ID: |^## |\Z)', current, re.M|re.S)[1]
+    for field in ['Goal', 'Acceptance']:
+        assert re.findall(r'^  '+field+r':.*$', match[2], re.M) == re.findall(r'^  '+field+r':.*$', new, re.M)
+assert subprocess.check_output(['git', 'diff', 'HEAD', '--',
+    'doctrine/readme_stability/routes.jsonl', 'scripts/check_task_tree_partitions.pl',
+    'tools/check_task_narrative.py']) == b''
+print('PASS two exact records/one finding/seven verbatim fields and corruption controls; original contracts/limits unchanged')
+```
+
+
+## Implemented Dart repair and focused proof — November23
+
+The selected range now delegates to `_executeValueStatements` with its own bounded
+statement list and `finalExpressionYields=false`. The same authority handles
+attached and marker controls, complete sibling branch lists, local return and
+return_undef. Retained statement nodes keep their source/spans. Marker switch
+selection retains either an attached body or a plain range, tracks nested marker
+boundaries, evaluates its selector once and cases lazily until the first match,
+and retains default separately as fallback. Action and value adapters use their
+existing return channels. Statements outside marker branches remain skipped under
+the separately owned FUTURE5 policy.
+
+The shared control-head first argument now restores a parenthesized eager block
+before constructing reserved if/elseif/while/switch/case nodes. Both the typed
+operand and argument retain that existing block value, source and UTF-16 span.
+This adds no AST kind, format version, callable slot, lexical capture or parser
+state permission. Generic callable normalization remains post-registry.
+
+The retained authored oracle is
+`dart/test/fixtures/mixed_value_control_contract.json`:34 success sources plus
+helper/guard failure sources and independent direct controls. The initial native
+run has27 first-native failures and7 healthy cases; it does not establish RED on
+carriers skipped after the first assertion. The initial runtime repair passes32;
+eager operands explain the remaining2. The public AST sentinel is separately
+RED before its parser repair. The later positional-argument JSON assertion used
+an incorrect value wrapper; that instrument-only error is corrected before GREEN.
+
+Final new38 tests pass:34 literal cases, five eager AST headers/source spans,
+two failure groups and an observer-identity group. Native, SpecFile-JSON and both
+validated plan routes repeat with and without caller-owned trace; nested scopes
+balance, helper/guard messages and diagnostic codes match direct controls, later
+calls succeed, and the observer's exact object/stack and event prefix survive.
+Callback/function parameter restoration, return_undef, dead branches, nesting,
+first-match/default and once-only/lazy effect order have literal expectations.
+
+Direct dependents pass79 unique tests across five files (78 in the combined run
+plus the corrected emitted consumer). Fresh34 modules execute twice, legacy
+switch outputs remain8/42/8/42, and two fresh generated faults retain their wire
+codes/details and later healthy results. Normal file CLI success and its existing
+terse failure boundary pass. The first CLI assertion incorrectly expected verbose
+stderr; the next driver attempted to JSON-encode a GeneratedSourceCode enum.
+Both are harness errors, corrected without changing runtime expectations. The
+final fresh consumer passes. Selected runtime9, fatal analysis4 and non-writing
+format4/zero changes pass. Both exact new book fences execute with assertions,
+empty output and cursor1; mdBook renders with its already-deferred search warning.
+
+Regenerate selected proof with the project Dart runner:
+
+```sh
+(cd dart && bash ../tools/run_dart_project_data.sh test --concurrency=1 \
+  test/mixed_value_control_test.dart test/attached_switch_body_test.dart \
+  test/action_ast_parser_test.dart test/callable_codeblock_literal_contract_test.dart \
+  test/recognition_transaction_contract_test.dart \
+  test/user_function_parser_context_boundary_test.dart)
+```
+
+Fresh consumers reuse the existing attached-switch scratch owner and remove only
+their own directory in finally. Generated modules, logs, reports and rendered
+book remain ignored on this repository volume. Exact examples are the two text
+fences under `Dart mixed controls and local returns` in the flow-helper reference;
+run them through the public parse/compile/engine APIs on input x and assert
+`["continued","local"]` and7, matched true/cursor1. Full canonical/public parent
+closeout remains2.9.2; this is focused implementation proof, not full Dart or
+cross-backend admission. Perl2.9.3 is next P1 product work. Lifecycle27 and entry
+policy3.2.3.1 retain their distinct owners. The stale TOOLBOX chunks-dereference
+recipe is recorded with deferred SESSION52.3; printed dump/descriptor already
+unblock this repair.
+
+The cap also needs room for the completed verification and newly owned peer.
+Only closed1.23 Findings moves verbatim to its existing regex card; all other
+1.23 bytes remain in the task tree. The retained preservation fence above now
+checks seven fields/corruption controls and every original Goal/Acceptance.
+
+## Reproduce the Perl action-carrier intake
+
+This diagnostic recipe reads the same authored sources and expected values. It
+changes only no-edge E placement to the already healthy explicit self action;
+marker nonbranch policy remains excluded. It reports observations, not acceptance
+of known failures. At2119a1c9b the33 rows have7 matches/26 gaps. Lifecycle E zeros,
+syntax-adapter errors and failed chunks capture are excluded from that count.
+
+```sh
+bash tools/project_data_run.sh perl -Iperl -MLinkedSpec -MJSON::PP - <<'PERL_MIXED_CONTROL_INTAKE'
+use strict; use warnings;
+open my $fh, '<:raw', 'dart/test/fixtures/mixed_value_control_contract.json' or die $!;
+my $fixture; { local $/; $fixture = JSON::PP->new->utf8->decode(<$fh>); }
+my $json = JSON::PP->new->canonical->allow_nonref;
+for my $row (@{$fixture->{cases}}) {
+    next if $row->{id} eq 'marker_nonbranch_policy';
+    my $source = $row->{source};
+    my $replacement = ' /x/ -> Top {';
+    my $changed = ($source =~ s{ /x/\s+E \{}{$replacement});
+    die "missing action carrier $row->{id}" unless $changed == 1;
+    my (%ctx, $actual, $error);
+    eval {
+        my $parser = LinkedSpec::Get(\$source, runtime_ctx_ref => \%ctx);
+        my $input = 'x'; $actual = $parser->(\$input); 1;
+    } or $error = "$@";
+    print $json->encode({id => $row->{id}, expected => $row->{value},
+        actual => $actual, error => $error, last_error => $ctx{last_error}}), "\n";
+}
+PERL_MIXED_CONTROL_INTAKE
 ```

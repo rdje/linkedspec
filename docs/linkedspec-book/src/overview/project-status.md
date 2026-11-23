@@ -2983,24 +2983,26 @@ chapter; original intake, sources and focused202 plus6 results are retained in
 `docs/knowledge/dart-semantic-observer-action-failure-wrapping.md`.
 Parent2.8 remains open for separately deferred canonical/public closeout2.8.2.
 
-**Known Dart limitation — marker switches with attached branches:** the marker
-outer form `switch(1); case(1) { result = 7 }; default; result = 9; endswitch()`
-currently chooses the default and leaves9 instead of7. Its selector only recognizes
-plain marker branches. Repair2.9 owns attached-branch selection after the currently
-selected Perl literal repair2.1.4; this is separate from the repaired attached-outer form
-`switch(1) { ... }`. The normal-route probe and root cause are recorded in
-`docs/knowledge/dart-mixed-control-value-block-gap.md`.
+**Dart mixed controls are repaired — focused checks passing:**
+implementation2.9.1 uses the same value-aware dispatcher for marker-selected
+ranges and complete value blocks. Attached if/elseif/else, while and switch keep
+returns local; `return_undef()` exits the local block without falling through.
+Marker switches select attached or plain branches and retain default as fallback
+before a later matching case. Eager control operands retain value-block ownership,
+source and spans. New38 tests,79 direct dependents and runtime9 pass, including fresh34 modules
+executed twice, negative/reuse/CLI and diagnostic/guard/observer controls. Fatal
+analysis, non-writing format, both exact book examples and render pass.
+The flow-helper chapter gives worked examples. Parent2.9 and separately deferred
+canonical/public closeout2.9.2 remain open; exact scope and original failures are
+in `docs/knowledge/dart-mixed-control-value-block-gap.md`.
 
-**Known Dart limitation — mixed controls in value blocks:** an attached if, while or switch
-inside a marker-selected value branch can turn a block-local return into a surrounding-rule
-return. An attached false if / else inside the same range can skip the else entirely. For
-example, assigning `{ if(true); if(true) { return("local") }; endif(); "tail" }`
-returns "local" from the rule before its continuation. Direct returns, marker-only nesting
-and the attached-only controls retain the local value. Ten typed-AST/native/reconstructed
-controls and precise source locations are preserved in
-`docs/knowledge/dart-mixed-control-value-block-gap.md`. Pending repair
-`DART-STARTUP-READING.2.9` owns value-aware dispatch and mixed nesting/carrier coverage.
-The new defect has not been freshly tested in emitted code or another backend.
+**Known Perl limitation — mixed-control value lowering:** an explicit-action
+comparison over33 authored sources exposes26 syntax/missing-value gaps while7
+controls pass. Public lowering can leave raw control text inside a value block;
+default-before-case can also produce invalid host source. P1 repair2.9.3 follows
+the Dart implementation. The no-edge default E omission is the separate existing
+lifecycle27 defect; its zero results are excluded as a control-flow oracle.
+These observations do not establish defects or repairs in other backends.
 
 **Known Dart limitation — nested callback identity:** distinct nested `with` callbacks
 can fail with a false `with -> with` recursion cycle. Nested `map_leaves` callbacks

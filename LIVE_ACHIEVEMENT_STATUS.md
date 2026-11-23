@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Full PNT, product first under director22/24. Observer2.8.1 implements the supported error/stack repair with focused202/selected6 and analysis/format/book proof. Canonical/public parent2.8.2 remains deferred. Next product2.9 after clean commit. Unicode2.5.2 is committed fda2020a3 with exact canonical/Dart/MCP proof; broad54.3/full3.2/51.1 and entry3.2.3.1 retain owners.
+Full PNT, product first under22/24. Dart mixed-control2.9.1 is implemented with focused38/direct79/runtime9, fresh34x2/failure reuse/CLI and book2 proof. Next P1 product Perl2.9.3 owns26 explicit-action lowering gaps. Canonical/public2.8.2/2.9.2 and broader startup admission stay deferred. Entry3.2.3.1 retains its director decision.
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.8.1 adds one semantic-marker passthrough arm, preserving original caller error/stack across action-mediated child execution. Eleven source controls plus RED54/54/54 become focused202/selected6 PASS, including all required direct/traced carriers, balanced scopes and later reuse. Fatal analysis5, non-writing format, exact asserted book example and render pass. Full canonical/public closeout remains2.8.2-owned; parent2.8 stays open.
+DART-STARTUP-READING.2.9.1 shares bounded value dispatch, selects attached/plain marker branches with fallback, and restores eager control operand ownership. Native RED27/7 healthy becomes38 new tests; direct79/runtime9/fatal4/format0/fresh34x2/CLI/book2/render pass. Diagnostic/guard/observer identity, traces and reuse are covered. Full canonical/public parent closeout stays deferred2.9.2.
 
 ## Next Action
 
-Activate2.9 from clean HEAD. Read its mixed-control card and affected value-statement selection/return boundaries, then repair local return and complete attached-branch selection with focused supported-carrier proof. Keep2.8.2 broad verification and secondary artifact/history/closure work deferred under director22/24.
+Activate P1 DART-STARTUP-READING.2.9.3 from clean HEAD. Use the authored fixture and public Perl lowering/Get to repair mixed value-control and fallback gaps, splitting safe implementation slices as needed. Preserve7 healthy controls and the separate lifecycle27/entry-policy boundaries; keep secondary maintenance deferred.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.9.1 —Mixed value/marker/eager repair; focused38/direct79/runtime9/fresh34x2/CLI/book2 PASS; P1 Perl26 next, canonical deferred.
 - DART-STARTUP-READING.2.8.1 —Observer error/stack passthrough; RED54/54/54, focused202/selected6, fatal5/format/book PASS; parent canonical2.8.2 deferred.
 - DART-STARTUP-READING.2.5.2 —Committed fda2020a3; scalar JSON order, exact canonical/Dart3378/corpus105/CLI66x2/MCP PASS.
 - DART-STARTUP-READING.2.5.1 —Neutral Unicode contract/routes;28 observations/MCP16/analysis/book PASS, exact known defects owned2.5.2.
@@ -29,7 +30,6 @@ Activate2.9 from clean HEAD. Read its mixed-control card and affected value-stat
 - DART-STARTUP-READING.2.4.3.2.1 —Existing entry/return authority reconciled; Perl3/Rust4/carriers5 owned; runtime fixes pending.
 - DART-STARTUP-READING.2.4.3.2.0 —Six-route entry counterexample; producer RED/5 differences; Dart preflights fail as owned; no code/gate change.
 - DART-STARTUP-READING.2.4.4.6 —AND lifecycle slots/authority;15/71, syntax/book2/render/CLI/fresh3 PASS; corrected baseline4/5 RED.
-- DART-STARTUP-READING.2.4.4.5 —Conditional/nested intrinsic lowering;169/neutral58/syntax/book2/render/source10 PASS; initial12/20 RED.
 
 ## History
 

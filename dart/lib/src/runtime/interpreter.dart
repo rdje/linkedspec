@@ -2244,7 +2244,16 @@ final class LinkedSpecRuntimeEngine {
       ruleLabel,
       currentEdge,
     );
-    if (selection.start != null && selection.end != null) {
+    final attachedBody = selection.attachedBody;
+    if (attachedBody != null) {
+      final result = _executeActionBlock(
+        attachedBody,
+        context,
+        ruleLabel,
+        currentEdge: currentEdge,
+      );
+      if (result != null) throw result;
+    } else if (selection.start != null && selection.end != null) {
       _executeActionStatementRange(
         statements,
         selection.start!,
@@ -2628,6 +2637,19 @@ final class LinkedSpecRuntimeEngine {
       ruleLabel,
       currentEdge,
     );
+    final attachedBody = selection.attachedBody;
+    if (attachedBody != null) {
+      return _ValueStatementStep(
+        selection.nextIndex,
+        _executeValueBlockStatements(
+          attachedBody,
+          context,
+          ruleLabel,
+          currentEdge,
+          finalExpressionYields: false,
+        ),
+      );
+    }
     if (selection.start == null || selection.end == null) {
       return _ValueStatementStep(
         selection.nextIndex,
@@ -2655,67 +2677,15 @@ final class LinkedSpecRuntimeEngine {
     String ruleLabel,
     _CurrentActionEdge? currentEdge,
   ) {
-    for (var cursor = start; cursor < end; cursor += 1) {
-      final statement = statements[cursor];
-      final expr = statement.expr;
-
-      if (expr is ActionControlIfExpr &&
-          expr.branchRole == 'if' &&
-          expr.body == null) {
-        final step = _executeValueMarkerIfChainStatement(
-          statements,
-          cursor,
-          context,
-          ruleLabel,
-          currentEdge,
-        );
-        if (step.flow.returned) {
-          return step.flow;
-        }
-        cursor = step.nextIndex;
-        continue;
-      }
-
-      if (_isMarkerSwitchStart(expr)) {
-        final step = _executeValueMarkerSwitchChainStatement(
-          statements,
-          cursor,
-          context,
-          ruleLabel,
-          currentEdge,
-        );
-        if (step.flow.returned) {
-          return step.flow;
-        }
-        cursor = step.nextIndex;
-        continue;
-      }
-
-      final returnPayload = _localReturnPayload(expr);
-      if (returnPayload != null) {
-        return _ValueBlockFlow.returned(
-          returnPayload.hasValue
-              ? _copyValue(
-                  _evaluateExpression(
-                    returnPayload.value!,
-                    context,
-                    ruleLabel,
-                    currentEdge: currentEdge,
-                  ),
-                )
-              : null,
-        );
-      }
-
-      _evaluateExpression(
-        expr,
-        context,
-        ruleLabel,
-        currentEdge: currentEdge,
-        statementContext: true,
-      );
-    }
-    return const _ValueBlockFlow.continued();
+    // Keep the selected range bounded, while sharing attached/marker control
+    // dispatch and local-return handling with every other value-block caller.
+    return _executeValueStatements(
+      statements.sublist(start, end),
+      context,
+      ruleLabel,
+      currentEdge,
+      finalExpressionYields: false,
+    );
   }
 
   _MarkerIfSelection _selectMarkerIfChain(
@@ -2831,10 +2801,23 @@ final class LinkedSpecRuntimeEngine {
     );
     int? selectedStart;
     int? selectedEnd;
+    ActionBlock? selectedBody;
+    int? defaultStart;
+    int? defaultEnd;
+    ActionBlock? defaultBody;
     var selected = false;
+    var scanningDefault = false;
+    var hasDefault = false;
     var branchMatched = false;
     var depth = 0;
     var nextIndex = statements.length - 1;
+
+    void closeRange(int end) {
+      if (selected) selectedEnd = end;
+      if (scanningDefault) defaultEnd = end;
+      selected = false;
+      scanningDefault = false;
+    }
 
     for (var cursor = index + 1; cursor < statements.length; cursor += 1) {
       final expr = statements[cursor].expr;
@@ -2847,20 +2830,13 @@ final class LinkedSpecRuntimeEngine {
           depth -= 1;
           continue;
         }
-        if (selected && selectedEnd == null) {
-          selectedEnd = cursor;
-        }
+        closeRange(cursor);
         nextIndex = cursor;
         break;
       }
-      if (depth != 0) {
-        continue;
-      }
-      if (expr is ActionControlCaseExpr && expr.body == null) {
-        if (selected && selectedEnd == null) {
-          selectedEnd = cursor;
-        }
-        selected = false;
+      if (depth != 0) continue;
+      if (expr is ActionControlCaseExpr) {
+        closeRange(cursor);
         if (!branchMatched) {
           final candidate = _evaluateSwitchCaseMatch(
             expr.match,
@@ -2869,39 +2845,38 @@ final class LinkedSpecRuntimeEngine {
             currentEdge,
           );
           if (_stringValue(candidate) == _stringValue(selector)) {
-            selectedStart = cursor + 1;
-            selected = true;
             branchMatched = true;
+            selectedBody = expr.body;
+            if (selectedBody == null) {
+              selectedStart = cursor + 1;
+              selected = true;
+            }
           }
         }
         continue;
       }
-      if (expr is ActionControlDefaultExpr && expr.body == null) {
-        if (selected && selectedEnd == null) {
-          selectedEnd = cursor;
-        }
-        selected = false;
-        if (!branchMatched) {
-          selectedStart = cursor + 1;
-          selected = true;
-          branchMatched = true;
+      if (expr is ActionControlDefaultExpr) {
+        closeRange(cursor);
+        // Default is fallback even when it precedes a later matching case.
+        // Capturing its range does not evaluate or execute the fallback body.
+        if (!hasDefault) {
+          hasDefault = true;
+          defaultBody = expr.body;
+          if (defaultBody == null) {
+            defaultStart = cursor + 1;
+            scanningDefault = true;
+          }
         }
         continue;
       }
-      if (_isMarkerCaseEnd(expr)) {
-        if (selected && selectedEnd == null) {
-          selectedEnd = cursor;
-        }
-        selected = false;
-      }
+      if (_isMarkerCaseEnd(expr)) closeRange(cursor);
     }
+    closeRange(statements.length);
 
-    if (selected && selectedEnd == null) {
-      selectedEnd = statements.length;
-    }
     return _MarkerSwitchSelection(
-      start: selectedStart,
-      end: selectedEnd,
+      start: branchMatched ? selectedStart : defaultStart,
+      end: branchMatched ? selectedEnd : defaultEnd,
+      attachedBody: branchMatched ? selectedBody : defaultBody,
       nextIndex: nextIndex,
     );
   }
@@ -11681,11 +11656,13 @@ final class _MarkerSwitchSelection {
     required this.start,
     required this.end,
     required this.nextIndex,
+    this.attachedBody,
   });
 
   final int? start;
   final int? end;
   final int nextIndex;
+  final ActionBlock? attachedBody;
 }
 
 final class _ValueBlockFlow {

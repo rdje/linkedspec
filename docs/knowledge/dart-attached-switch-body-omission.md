@@ -191,3 +191,12 @@ DART_SWITCH_PROBE
 
 Related: [[dart-actionir-contract-resolver]], [[dart-actionir-ast-parser]],
 [[dart-marker-switch-chain-selection]], [[dart-runtime-value-control-tree-helpers]].
+
+## November23 — mixed-control repair implemented
+
+DART-STARTUP-READING.2.9.1 now preserves local return/sibling selection in
+marker value ranges and selects attached/plain marker-switch branches with
+first-match/fallback semantics. Eager control operands keep value ownership.
+Focused native/restored/plan/fresh-emitted proof passes; canonical/public2.9.2
+remains deferred. [[dart-mixed-control-value-block-gap]] retains current scope,
+authored sources, exact recipes and the separately owned Perl2.9.3 gaps.

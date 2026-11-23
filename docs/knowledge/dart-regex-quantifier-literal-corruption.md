@@ -2,6 +2,7 @@
 id: dart-regex-quantifier-literal-corruption
 title: Dart lower-unbounded regex normalization rewrites escaped literals and character classes
 answers:
+  - "where are the exact Dart startup reading 1.23 findings"
   - why does Dart change literal regex braces comma two into braces zero comma two
   - does Dart regex quantifier normalization respect character classes
   - why does a Dart character class unexpectedly accept zero
@@ -96,4 +97,14 @@ for (name,pattern,input),d,p,(host,reference,bridge) in zip(cases,dart,perl,expe
     assert emitted.count("'(?^:"+quoted+")'")==2,name
 print('PASS six public Dart alternation/native/reconstructed and Perl facade/source controls: three literal corruptions and three agreements')
 DART_REGEX_LITERAL_VERIFY
+```
+
+## Closed reading .1.23 findings — preserved November23
+
+DART-STARTUP-READING.2.9.1 routes only this exact field to allow its completed
+verification/next-owner metadata under the existing task cap. Every other field
+remains unchanged in the task tree. This is historical intake, not a new regex test.
+
+```text
+  Findings: Six exact controls prove lower-unbounded quantifier normalization rewrites escaped literal braces and character-class text: three parser-level literal corruptions and three agreements, including actual quantifier support. New .2.16 owns lexical normalization and carriers. Existing regex-brace scanners .2.2/startup .54 and disconnected recognition effect enforcement .2.4 remain distinct. No repair or fresh Dart emitted defect proof is claimed.
 ```

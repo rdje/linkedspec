@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-23 — preserve Dart mixed value control flow
+
+DART-STARTUP-READING.2.9.1 delegates bounded marker value ranges to the complete value dispatcher, preserving local return/return_undef and sibling attached branches. Marker switches retain attached/plain bodies and first-match/default fallback, including default before cases. A required parser dependency restores eager control operands before immutable typed-node construction; generic callback contracts, original source/spans, action return channels and existing formats remain intact.
+
+Native RED27/7 healthy becomes final38 tests with eager AST, lazy/once-only effects, callback/function restoration, trace cleanup, fault diagnostics/guards, observer object/stack and later reuse. Direct79, selected runtime9, fatal4, non-writing format4/zero changes, fresh34 modules twice/two failures and later reuse, normal CLI and exact book2/render pass. Initial plan/AST/CLI/enum harness errors are excluded from product RED. Canonical/public2.9.2 stays deferred. Public Perl explicit-action33 has7 healthy/26 lowering gaps, now P1 owner2.9.3 next; lifecycle27 explains excluded no-edge E zeros. Closed1.21/.1.22 and only1.23 Findings are routed verbatim under unchanged task caps; seven preservation/corruption controls retain original contracts. Generated proof and modules remain ignored.
+
 ## 2026-11-23 — preserve Dart observer errors through action child calls
 
 DART-STARTUP-READING.2.8.1 lets the private semantic-observer failure marker pass through `_executeActionBlock`, so existing native/generated boundaries restore the caller's exact object and StackTrace. Lifecycle/action-edge, nested calls, attached controls, callbacks and legal function arguments preserve identity instead of producing a replacement runtime/generated exception. Existing cleanup, diagnostics, control signals, pure-function restrictions, public signatures and generated formats remain intact.

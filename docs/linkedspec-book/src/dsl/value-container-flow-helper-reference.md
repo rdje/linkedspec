@@ -2617,6 +2617,66 @@ the first branch or after `endcase()`, while Rust, Dart, Julia, and Lua skip the
 
 Use `switch(...)` when the rule is classification-by-one-value. Use `if(...)` / `elseif(...)` when each branch asks a different question.
 
+### Dart mixed controls and local returns
+
+Dart keeps a return inside an expression-valued block local even when marker
+and attached controls are nested. Sibling `elseif` and `else` branches remain
+part of the selected chain. For input `x`, this parser returns
+`["continued","local"]`; the surrounding action reaches its final return:
+
+```text
+Top::
+ /x/
+ E {
+   result = {
+     if(true);
+       if(false) { return("unreached") }
+       elseif(true) { return("local") }
+       else { return("unreached") };
+     endif();
+     "tail"
+   };
+   return(["continued", result])
+ }
+```
+
+The same local-return boundary applies inside callable and user-function bodies.
+`return_undef()` still exits the local block and yields undef; it does not fall
+through to `"tail"`. A loop or switch selected inside that value block uses the
+same rule. A top-level action return retains its surrounding-rule meaning.
+
+Dart marker switches accept attached and plain branches together. A default is
+fallback even when it appears before a later matching case. This parser returns7:
+
+```text
+Top::
+ /x/
+ E {
+   result = 0;
+   switch(1);
+     default { result = 9 };
+     case(1) { result = 7 };
+   endswitch();
+   return(result)
+ }
+```
+
+The selector runs once; case expressions run only until the first match, and
+unselected bodies remain lazy. Parenthesized eager blocks in a control condition,
+switch subject or case expression are values. For example, an expression such as
+`{ order = cat(order, "A"); true }` performs its update only when that condition
+is reached. It does not create a deferred callback. Existing callback signatures
+and their invocation-time binding rules remain separate.
+
+These Dart repairs have focused implementation proof; canonical/public closeout
+remains `DART-STARTUP-READING.2.9.2`. Perl still has separately owned mixed-control
+value-lowering and marker-fallback gaps under `.2.9.3`; do not infer portable
+execution of these examples from the Dart result. Its no-edge default-rule E
+omission remains `SESSION-STARTUP-READING.27`. The existing marker policy for
+statements outside a branch, described above, is unchanged.
+Use the updated Dart package when running these parsers, and rebuild AOT
+applications against it. The generated-source format has not changed.
+
 ## Attached `while` flow
 
 All five current backends accept attached-block `while` for repeated statement bodies. The condition is evaluated

@@ -540,7 +540,29 @@ final class _ActionParser {
             fullStart + attached.closeIndex + 1,
           );
 
-    ActionExpr? firstArg() => args.length == 1 ? args.single.value : null;
+    ActionExpr? firstArg() {
+      if (args.length != 1) return null;
+      final argument = args.single;
+      final value = argument.value;
+      // Reserved control heads consume values, never contextual callbacks.
+      if (value is ActionContextualCodeblockCandidateExpr &&
+          value.syntax == ActionContextualBlockSyntax.parenthesized) {
+        final restored = ActionBlockValueExpr(
+          source: value.source,
+          sourceSpan: value.sourceSpan,
+          block: value.bodyAst,
+        );
+        args[0] = switch (argument) {
+          ActionPositionalArgument() => ActionPositionalArgument(restored),
+          ActionKeywordArgument(:final name) => ActionKeywordArgument(
+            name: name,
+            value: restored,
+          ),
+        };
+        return restored;
+      }
+      return value;
+    }
 
     switch (parsed.name) {
       case 'if':

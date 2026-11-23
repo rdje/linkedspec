@@ -338,9 +338,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: 124 interpreter/binding/source/recognition/observation/gap/write/mutation tests plus six ActionIR contract tests; nine native/SpecFile-JSON and Perl Get/generated-source controls; exact ranges/current deltas, prior retention, all doctrines, both histories, Knowledge freshness, rendered mdBook and staged scope.
   Canonical trigger: `none` — bounded required reading and defect intake; no executable, contract or infrastructure change.
-  Comprehension: Gap candidates/entry slots and recursive observations use recognition/source authorities; observation writes are guarded by their expression caller before child execution. Recognition checkpoints copy state, commit accepted state and rollback cursor/boundary/marks. Typed position/span/materialization projections convert SourceLocationException to absence. Binding identities distinguish visible stores from active mutation guards; rule-local first-write snapshots, callback scopes and whole-store snapshots restore copied values and identities. Cursor anchors validate source boundaries; binding views preserve absence/kind, copy aggregates and keep legacy stores distinct. The range ends inside legacy _assignHashIndex; .1.22 finishes interpreter helpers then starts matching.dart.
-  Findings: Nine exact paired controls show two typed input-slice overflow nulls, six successful controls and one zero-argument discrepancy. Existing .2.14 now owns typed-source clipping alongside array/substr overflow; new .2.15 owns documented two-argument arity and early rejection, coordinated with FUTURE-PARITY-BACKLOG.5. The suspected observation binding guard bypass is ruled out by the caller's _assertReceiverMutationWritable at 3664. No source repair or fresh Dart emitted defect proof is claimed.
-  Verification: Read interpreter 8175-9674 in six complete 250-line outputs: 1,500 fragments / 39,933 baseline-identical bytes with unchanged digest. All 124 selected tests and six contract tests pass, including existing emitted/CLI consumers. Nine exact native/reconstructed and Perl facade/source assertions retain values, matched/cursor, helper diagnostics and the zero-argument Perl handler context. Range/retention audits, doctrines, histories, Knowledge and rendered-book proof belong to this commit.
+  Comprehension: Exact historical .1.21 narrative: docs/knowledge/dart-input-slice-boundary-gaps.md.
+  Findings: Exact historical .1.21 narrative: docs/knowledge/dart-input-slice-boundary-gaps.md.
+  Verification: Exact historical .1.21 narrative: docs/knowledge/dart-input-slice-boundary-gaps.md.
   Commit: `DART-STARTUP-READING.1.21 - read context bindings; own input slice boundaries`
 
 - ID: `DART-STARTUP-READING.1.22`
@@ -350,9 +350,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: 132 interpreter/matcher/write/mutation/callable/staged/slot/self-hosted Unicode tests and the 31-case structural corpus window; exact ranges/current deltas, prior retention, all doctrines, both histories, Knowledge freshness, rendered mdBook and staged scope.
   Canonical trigger: `none` — bounded required reading/reconciliation; no executable, contract or infrastructure change.
-  Comprehension: Finish legacy hash-index mutation, identity guard diagnostics, typed nested-write evaluation/classification/copy/atomic publish, callable record decoding and detached aggregate helpers. Nested writes evaluate all selectors and RHS before reading the root and create only missing dense containers, retaining structural diagnostics and completed expression effects. Matching compiles authored alternatives separately, retains whole and compact participating captures plus original group indexes/options, and projects code-unit boundaries to scalar/line locations. Staged capture recovery lazily instruments named suffix probes and caches only whole-match/text-proven ranges; numeric backreferences and unprovable instrumentation return absence. Structural pattern dispatch recognizes bounded shipped families, derives Unicode rule-label atoms and retains regex options. The range ends inside _matchEbnfReturnScalar; .1.23 completes matching then begins recognition_transaction.dart.
-  Findings: No new defect is established. Existing write-vivification, callable-literal, staged-provenance and bounded structural-PCRE cards match the read mechanisms. Numeric index conversion inventory remains .2.12; input slicing .2.14/.2.15 and all earlier owners stay pending. Bounded structural matchers do not imply general PCRE support; no fresh cross-backend comparison or repaired behavior is claimed.
-  Verification: Read interpreter 9675-10274 through EOF and matching 1-900 in five complete 300-line windows: 1,500 fragments / 42,836 baseline-identical bytes with unchanged digest. All 132 selected tests pass, including generated/emitted/CLI consumers and staged four-route admission; the shipped structural corpus window passes 31/31. Exact range/retention audits, doctrines, histories, Knowledge and rendered-book proof belong to this commit.
+  Comprehension: Exact historical .1.22 narrative: docs/knowledge/dart-runtime-matching-state.md.
+  Findings: Exact historical .1.22 narrative: docs/knowledge/dart-runtime-matching-state.md.
+  Verification: Exact historical .1.22 narrative: docs/knowledge/dart-runtime-matching-state.md.
   Commit: `DART-STARTUP-READING.1.22 - finish interpreter; read matching and provenance`
 
 - ID: `DART-STARTUP-READING.1.23`
@@ -363,7 +363,7 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Focused checks: 99 matcher/interpreter/recognition/observation/gap/self-hosted/source tests; six public-alternation/native/SpecFile-JSON and Perl regex/Get/source controls; exact ranges/current deltas, prior retention, all doctrines, both histories, Knowledge freshness, rendered mdBook and staged scope.
   Canonical trigger: `none` — bounded required reading and defect intake; no executable, contract or infrastructure change.
   Comprehension: Complete structural block/fluent/function/EBNF matching, immutable match/register handoff, scalar offset and line/column projections, earliest-start/authored-order seek choice, dialect normalization and bounded lexical helpers. Structural codeblocks balance quotes/braces; physical-line surfaces require suffix closure. Normalization lifts supported inline flags, maps POSIX classes, named captures and lower bounds, and removes possessive markers. Recognition begins with private detached frame state, typed diagnostics, opaque token/frame wrappers, authority/source/lineage identities and gap snapshots. Invocation entry accepts only a matching active parent gap slot; leave requires stack order and restores/invalidates an unfinished token before terminal-required rejection. .1.24 continues state synchronization and remaining authority methods.
-  Findings: Six exact controls prove lower-unbounded quantifier normalization rewrites escaped literal braces and character-class text: three parser-level literal corruptions and three agreements, including actual quantifier support. New .2.16 owns lexical normalization and carriers. Existing regex-brace scanners .2.2/startup .54 and disconnected recognition effect enforcement .2.4 remain distinct. No repair or fresh Dart emitted defect proof is claimed.
+  Findings: Exact historical .1.23 findings: docs/knowledge/dart-regex-quantifier-literal-corruption.md.
   Verification: Read matching 901-1917 through EOF and recognition_transaction 1-483 in full bounded outputs: 1,500 fragments / 41,162 baseline-identical bytes with unchanged digest. All 99 selected tests pass, including existing emitted/CLI consumers. Final six-case probe uses public RuntimeRegexAlternation after correcting an initial harness call to internal compileRuntimeRegex; raw host, exact normalized pattern, native/reconstructed results and two Perl generated-pattern occurrences are asserted. Range/retention audits, doctrines, histories, Knowledge and rendered-book proof belong to this commit.
   Commit: `DART-STARTUP-READING.1.23 - finish matching; own regex literal normalization`
 
@@ -1471,12 +1471,49 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.9`
-  Status: `pending`
+  Status: `in_progress`
+  Children: `.2.9.1` focused Dart implementation; `.2.9.2` deferred canonical/public closeout; `.2.9.3` Perl peer repair.
   Goal: Preserve block-local return and complete attached-branch selection inside marker-selected value ranges.
   Dependencies: Startup `.3`, `.4` and `.5`; source finding from `.1.17`.
   Acceptance: Use one value-aware authority for marker/attached selection and local return, including sibling if/elseif/else, while/switch and callbacks/functions. Preserve lazy once-only evaluation, return_undef, dead branches, scope cleanup, diagnostics and iteration guards; normal/restored/plan/fresh emitted positive/negative proof. Resolve uncertainties against grammar/Perl; own peers; update book and canonical public closeout.
-  Verification: `pending`; canonical card retains10 native/restored controls:4 premature rule returns,1 skipped else,5 healthy. _executeValueStatementRange uses action dispatch without sibling else. No generated/emitted/peer proof.
-  Additional scope2.1.2: Normal marker-outer attached-case probe returns9 instead of7; _selectMarkerSwitchChain excludes branches with bodies. Own repair with2.9 after selected2.1.3; no attached-outer blocker. Card retains source/recipe/impact.
+  Verification: Focused2.9.1 passes38/direct79/runtime9 with restored/plan/fresh-module and CLI proof. Canonical2.9.2 is deferred; Perl26 is owned2.9.3. The card retains the original10-case intake and current recipes.
+  Historical scope2.1.2: Marker-outer attached-case returns9 instead of7 because selection excludes bodies. This intake extends2.9; current2.9.1 repair/proof is recorded below. It is not an attached-outer blocker.
+  Commit: `pending`
+
+- ID: `DART-STARTUP-READING.2.9.1`
+  Status: `done`
+  Activation: `2119a1c9bfb41fc7b1765150dd9cd439a1b3db79`; clean Git, brief0, post-pointer and all11 ordinary hooks verified.
+  Verification tier: `focused`
+  Focused checks: Literal RED/GREEN and all supported carriers; local/rule returns, lazy effects, scopes, diagnostics/guards, direct controls/CLI, analysis/format/book/hooks; card details.
+  Canonical trigger: Deferred `.2.9.2` public/parent closeout after implementation; no schema/generated-format movement.
+  Claim verification: none: Authored correctness expectations; no resource measurement.
+  Goal: Implement the full supported mixed-control repair with focused carrier proof.
+  Acceptance: Reuse value-aware statement dispatch for bounded marker ranges; retain sibling branch selection and local return/return_undef through controls, callbacks and functions. Select attached/plain marker-switch branches correctly with once-only lazy matching and nesting. Preserve action returns, diagnostic/iteration/cleanup boundaries and the separately owned marker nonbranch-statement policy. Resolve unclear selection via grammar/public Perl; update book and retain parent closeout.
+  Gate prerequisite: Exact closed1.21/.1.22 plus1.23 Findings routed; seven source/corruption controls; metadata/contracts/limits unchanged.
+  Verification: Native RED27/7 healthy; final38, direct79, runtime9, fatal4/format0, fresh34x2/negative reuse/CLI and book2/render PASS. Card retains mechanisms/recipes; Perl26 owned2.9.3; canonical2.9.2 deferred.
+  Commit: `DART-STARTUP-READING.2.9.1: preserve mixed value control flow`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Runtime27 and eager AST RED; card.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Range/selection/eager ownership; card.
+  - [x] **FIX** — Shared value dispatch/complete branches/eager operands.
+  - [x] **ADDRESSED (verified)** — Native/restored/plan/emitted/CLI PASS.
+  - [x] **NO REGRESSION** — Direct79/runtime9; cleanup/diagnostics PASS.
+  - [x] **LOCKSTEP** — Book2/render/cards/live; outputs ignored.
+
+- ID: `DART-STARTUP-READING.2.9.2`
+  Status: `deferred`
+  Goal: Complete canonical/public admission for mixed value controls after the implementation phase.
+  Dependencies: `.2.9.1`; director22/24.
+  Acceptance: Recompose parent2.9 contracts and current carrier evidence; run exact staged canonical proof and close parent only after full acceptance. Broader51.1/54.3 and peers retain owners.
+  Verification: `pending`; declare canonical tier on activation.
+  Commit: `pending`
+
+- ID: `DART-STARTUP-READING.2.9.3`
+  Status: `pending`
+  Priority: P1 product peer; after `.2.9.1`, before independent2.11.
+  Goal: Repair Perl mixed-control value lowering and marker fallback ordering.
+  Acceptance: Resolve26 gaps/33 explicit-action sources through public lowering/Get, preserving7 healthy controls. Cover local return/undef, lazy effects, functions/callbacks, native/fresh emitted and book; no entry/body-policy inference. Card retains inputs, syntax/missing-value outcomes and recipes. Declare tier on activation.
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.10`
@@ -2095,7 +2132,7 @@ SDK25.2/case25.4 are implemented. Gate24.2 is committed with exact canonical/Dar
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.9` | `pending` | Implement value-block local return and complete attached-branch selection after clean focused2.8.1 landing;2.8.2 canonical/public closeout stays deferred. |
+| 1 | `DART-STARTUP-READING.2.9.3` | `pending` | P1 Perl mixed-control lowering/fallback repair after clean2.9.1; independent2.11 and canonical2.8.2/2.9.2 remain deferred. |
 
 ## Decisions
 

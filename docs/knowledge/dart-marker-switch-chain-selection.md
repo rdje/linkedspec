@@ -32,3 +32,12 @@ from the surrounding rule. The shared range executor also causes the mixed marke
 failures in [[dart-mixed-control-value-block-gap]]. Ten native/reconstructed controls own
 this separate composition defect under DART-STARTUP-READING.2.9; the historical admission
 does not establish mixed attached/marker value-return locality.
+
+## November23 — mixed-control repair implemented
+
+DART-STARTUP-READING.2.9.1 now preserves local return/sibling selection in
+marker value ranges and selects attached/plain marker-switch branches with
+first-match/fallback semantics. Eager control operands keep value ownership.
+Focused native/restored/plan/fresh-emitted proof passes; canonical/public2.9.2
+remains deferred. [[dart-mixed-control-value-block-gap]] retains current scope,
+authored sources, exact recipes and the separately owned Perl2.9.3 gaps.

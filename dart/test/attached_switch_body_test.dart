@@ -398,12 +398,93 @@ void main() {
             ),
           );
         }
-        File('${scratch.path}/main.dart').writeAsStringSync(r'''
-import 'dart:convert';
-import 'mixed.dart' as mixed;
-import 'fallback.dart' as fallback;
-void main() { print(jsonEncode([mixed.execute('x'), fallback.execute('x'), mixed.execute('x'), fallback.execute('x')])); }
-''');
+        final mixedFixture =
+            jsonDecode(
+                  File(
+                    'test/fixtures/mixed_value_control_contract.json',
+                  ).readAsStringSync(),
+                )
+                as Map;
+        final mixedCases = mixedFixture['cases'] as List;
+        final failures = mixedFixture['failures'] as List;
+        final driver = StringBuffer(
+          "import 'dart:convert';\n"
+          "import 'package:linkedspec_dart/linkedspec_dart.dart';\n"
+          "import 'mixed.dart' as mixed;\n"
+          "import 'fallback.dart' as fallback;\n",
+        );
+        for (var i = 0; i < mixedCases.length; i++) {
+          final row = mixedCases[i] as Map;
+          File('${scratch.path}/control_$i.dart').writeAsStringSync(
+            emitDartSourceV2(
+              compileSpec(
+                parseSpecWithStagedUserFunctionDefinitions(
+                  row['source'] as String,
+                ),
+              ),
+              'control_$i.spec',
+            ),
+          );
+          driver.writeln("import 'control_$i.dart' as c$i;");
+        }
+        for (var i = 0; i < failures.length; i++) {
+          final row = failures[i] as Map;
+          File('${scratch.path}/fault_$i.dart').writeAsStringSync(
+            emitDartSourceV2(
+              compileSpec(parseSpec(row['source'] as String)),
+              'fault_$i.spec',
+            ),
+          );
+          driver.writeln("import 'fault_$i.dart' as f$i;");
+        }
+        final mixedSource =
+            (mixedCases.singleWhere(
+                      (row) => (row as Map)['id'] == 'marker_if_attached_else',
+                    )
+                    as Map)['source']
+                as String;
+        input.writeAsStringSync(mixedSource);
+        final mixedCli = await cli(['--spec-file', input.path, '--input', 'x']);
+        expect(
+          mixedCli.exitCode,
+          0,
+          reason: '${mixedCli.stdout}\n${mixedCli.stderr}',
+        );
+        expect(jsonDecode((mixedCli.stdout as String).trim()), [
+          'continued',
+          'local',
+        ]);
+        expect(mixedCli.stderr, '');
+        input.writeAsStringSync((failures.first as Map)['source'] as String);
+        final failedCli = await cli([
+          '--spec-file',
+          input.path,
+          '--input',
+          'x',
+        ]);
+        expect(failedCli.exitCode, 1);
+        expect(failedCli.stdout, '');
+        expect(failedCli.stderr, 'linkedspec: parser invocation failed\n');
+        driver.writeln('void main() { final failures = <Object?>[];');
+        for (var i = 0; i < failures.length; i++) {
+          driver.writeln(
+            "try { f$i.execute('x'); throw StateError('expected failure'); } "
+            "on GeneratedSourceException catch (error) { failures.add({"
+            "'id':${jsonEncode((failures[i] as Map)['id'])}, 'code':error.code.wireName, "
+            "'detail':error.detail, 'later':f$i.execute('y')}); }",
+          );
+        }
+        driver.writeln(
+          "print(jsonEncode({'legacy':[mixed.execute('x'),fallback.execute('x'),"
+          "mixed.execute('x'),fallback.execute('x')], 'mixed':[",
+        );
+        for (var attempt = 0; attempt < 2; attempt++) {
+          for (var i = 0; i < mixedCases.length; i++) {
+            driver.writeln("c$i.execute('x'),");
+          }
+        }
+        driver.writeln("], 'failures':failures})); }");
+        File('${scratch.path}/main.dart').writeAsStringSync(driver.toString());
         final emitted = await Process.run(Platform.resolvedExecutable, [
           '--packages=${Directory.current.path}/.dart_tool/package_config.json',
           '${scratch.path}/main.dart',
@@ -413,7 +494,26 @@ void main() { print(jsonEncode([mixed.execute('x'), fallback.execute('x'), mixed
           0,
           reason: '${emitted.stdout}\n${emitted.stderr}',
         );
-        expect(jsonDecode((emitted.stdout as String).trim()), [8, 42, 8, 42]);
+        expect(emitted.stderr, '');
+        final report = jsonDecode((emitted.stdout as String).trim()) as Map;
+        expect(report['legacy'], [8, 42, 8, 42]);
+        expect(report['mixed'], [
+          for (var attempt = 0; attempt < 2; attempt++)
+            for (final row in mixedCases) (row as Map)['value'],
+        ]);
+        final errors = report['failures'] as List;
+        expect(errors.length, failures.length);
+        for (var i = 0; i < failures.length; i++) {
+          final expected = failures[i] as Map;
+          final error = errors[i] as Map;
+          expect(error['id'], expected['id']);
+          expect(
+            error['code'],
+            GeneratedSourceCode.generatedExecutionFailed.wireName,
+          );
+          expect(error['detail'], contains(expected['message'] as String));
+          expect(error['later'], expected['healthy_value']);
+        }
       } finally {
         scratch.deleteSync(recursive: true);
       }
