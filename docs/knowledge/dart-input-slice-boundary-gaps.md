@@ -1,20 +1,38 @@
 ---
 id: dart-input-slice-boundary-gaps
-title: Dart typed input slicing overflows its end and accepts unsupported zero arity
+title: Dart typed input clipping repaired while unsupported zero arity remains
 answers:
   - "where is the exact Dart startup reading 1.21 record"
   - why does Dart input_slice return null for a large positive width
   - does Dart typedSourceSlice clip width before adding its start
   - is zero argument input_slice portable
   - which task owns input_slice arity and typed slice overflow
-date: 2026-09-09
-status: confirmed-open
+date: 2026-11-24
+status: clipping implemented2.14.1 with focused proof; arity2.15 remains open
 tags: [dart, perl, source, slice, overflow, arity, startup, defect]
 evidence: "DART-STARTUP-READING.1.21; nine native/SpecFile-JSON and Perl Get/generated-source comparisons: two overflow failures, six agreements, one zero-argument discrepancy; .2.14 owns safe clipping and .2.15 owns documented arity."
-reverify: "Run DART_TYPED_SLICE and DART_TYPED_SLICE_VERIFY below; assertions pin the exact pre-repair carrier results and Perl handler context."
+reverify:
+  - "cd dart && bash ../tools/run_dart_project_data.sh test --concurrency=1 test/slice_end_clipping_test.dart"
+  - "Use Current public reference replay in docs/knowledge/dart-slice-end-overflow.md; September replay below is historical. Arity2.15 retains its separate fresh-intake obligation."
 ---
 
-# Public input slicing boundary evidence
+# November24 — typed end clipping repaired
+
+`DART-STARTUP-READING.2.14.1` now clips width before adding clampedStart in the
+shared typed-source slice path. The original eight two-argument sources are
+retained exactly in dart/test/slice_end_clipping_test.dart and return their
+literal suffix/empty targets. Native/actual JSON-restored routes cover Unicode
+scalar widths, maximal counts, end/beyond/empty input and once-only operands
+without moving the cursor. New49/direct8 and analysis/format pass; current
+original14 Perl values/kinds/context/source pass. Full recipe and limits:
+[[dart-slice-end-overflow]]. Wider2.14.2 admission remains deferred.
+
+The September matched=false null observations below predate the accepted-null
+provenance repair; current matched-child carriers retain matched=true for null.
+Arity2.15 stays open and the zero-argument branch is unchanged. This correction
+adds no whole-input overload; use `input_text()` for whole input.
+
+# September9 public input slicing boundary evidence
 
 Every source uses zero-regex Top:: -> Done with return(expression), Done: /x/,
 and input xabc. All nine Dart helper resolutions have empty diagnostics.

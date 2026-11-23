@@ -18,8 +18,8 @@ answers:
   - does Dart runtime support push_back statement only
   - does Dart runtime support split_tagged_records
   - does Dart runtime read bare array working variables in receiver chains
-date: 2026-11-23
-status: lexical ordering focused; scalar guards retained; slice/full admission open
+date: 2026-11-24
+status: lexical ordering and slice clipping focused; scalar guards retained; full admission open
 tags: [dart, runtime, helpers, array, receiver-chains, DART-BACKEND-PARITY]
 evidence: "TYPE22.3 repairs tagged-record String-input/Array-output guards, receiver regex/minimum shape with native/restored/plan checks. Array4.3.3/end12.1.4/transform5.3.2; selected/copy/count/aggregate/join23.3 focused fixtures."
 reverify:
@@ -27,6 +27,10 @@ reverify:
   - "cd dart && bash ../tools/run_dart_project_data.sh test test/emptiness_result_receivers_test.dart test/has_key_result_receivers_test.dart test/tagged_record_receivers_test.dart"
   - "cd dart && bash ../tools/run_dart_project_data.sh test test/value_copy_test.dart test/receiver_copy_arity_test.dart test/logical_receiver_methods_test.dart test/selected_value_receivers_test.dart"
 ---
+
+## November24 — focused slice clipping repair
+
+Array slice now clips an accepted width before adding the bounded start under DART-STARTUP-READING.2.14.1. Original6+typed8/new49/direct8, current Perl14 and analysis/format pass; copied sources and once-only operands retain controls. Wider2.14.2 admission stays deferred. September overflow observations below are historical intake: [[dart-slice-end-overflow]].
 
 ## November23 — focused lexical runtime repair
 

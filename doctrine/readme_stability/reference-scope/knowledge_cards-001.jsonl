@@ -98,7 +98,7 @@
 {"bytes":2666,"lines":33,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-hlink-scalar-held-array-append.md","sha256":"37fdad8356702e66f0d5a6da11290803a38450c13457f1df4e755e01a579e87a","type":"member"}
 {"bytes":3199,"lines":44,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-implicit-blind-repetition-collections.md","sha256":"6d315c7ce4538c8df8c64197357959a2cb9996bbf827cc939c08f211e88d15a8","type":"member"}
 {"bytes":4098,"lines":21,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-index-source-guards.md","sha256":"cb2e53a48bcb42b164e631eab1203450bdf2bee6e6e067970267e05c81e5c71a","type":"member"}
-{"bytes":11802,"lines":127,"owner":"DART-STARTUP-READING.2.9.1","path":"docs/knowledge/dart-input-slice-boundary-gaps.md","sha256":"c7bc75519240ac1ad5ec769c3a0b653d1e7df1f12d6c5448824092ac5331ba59","type":"member"}
+{"bytes":12977,"lines":145,"owner":"DART-STARTUP-READING.2.14.1","path":"docs/knowledge/dart-input-slice-boundary-gaps.md","sha256":"91568442cbf6433f7fce81b59d2d8f4fdbff54f8e741272529d9c51e256aa7f9","type":"member"}
 {"bytes":9909,"lines":140,"owner":"DART-STARTUP-READING.2.9.3.2.2.2","path":"docs/knowledge/dart-julia-unicode-17-case-mapping.md","sha256":"40b8ad55d9dce56ac5e63eca5da4090a5106a8625d41518a5898622da208a19e","type":"member"}
 {"bytes":3671,"lines":54,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.75.6.3.1","path":"docs/knowledge/dart-key-count-result-guards.md","sha256":"0cc99aff3481db586cea61d578f8a9f71fa3d5d3afa5f29f66c01c7d39979216","type":"member"}
 {"bytes":25489,"lines":297,"owner":"DART-STARTUP-READING.2.12.2","path":"docs/knowledge/dart-large-number-helper-corruption.md","sha256":"514e97764acf7bc1ca8b3924d98a0ad2898cf32f65f2914c95e59f1eedf7759d","type":"member"}

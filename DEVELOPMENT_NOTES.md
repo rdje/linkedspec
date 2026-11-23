@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-24 — bound slice width before host-integer addition
+
+_sliceEnd computes start + min(width, size-start) only after callers bound start. _callSlice and _charSubstring keep their existing end guards/coercions; typedSourceSlice keeps clamping and typed span/materialization. This prevents accepted maximal positive widths from wrapping. The character helper has only the pure _callSubstr caller; statement substr/regex_subst dispatches separately through _executeRegexSubstitutionStatement, confirmed by focused regression.
+
+The49-test public-source consumer retains original6 and typed8 expressions. It starts33 GREEN/16 RED and finishes49 GREEN, with source-copy, ordered operand, cursor, scalar Unicode and existing negative-count compatibility controls. Optional-substring/typed-source6 and string/regex-statement2 pass8; fatal analysis/format pass. The empty-input route now JSON-reconstructs the same parsed spec and asserts cursor0. Current Perl14 values/kinds/context and actual lowering presence pass; no standalone module execution is claimed. Historical typed null/matched=false observations predate accepted-null provenance; the new carrier correctly asserts child-owned matched=true. Canonical recipe/limits: docs/knowledge/dart-slice-end-overflow.md. Wider admission2.14.2 and arity2.15 remain separate.
+
 ## 2026-11-23 — reuse the scalar comparator at all lexical seams
 
 The existing compareUnicodeScalarStrings now orders Array scalar text, Hash key/value views, all str_* relations and four Hash traversal loops. The sorted branch owner is _callArrayHelper; the contract inventory had incorrectly listed _callPureHelper. The comparator/serializer implementations are unchanged. Numeric median sorting stays numeric. Copied source values, exact equality, normalization-distinct strings, nullable conversion, Bool results, receiver guards, scoped callback bindings, index-ordered Array traversal and final mutation rebinding remain under their existing authorities.

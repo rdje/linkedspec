@@ -1,19 +1,116 @@
 ---
 id: dart-slice-end-overflow
-title: Dart array slice and substr overflow before clipping a large end
+title: Dart slice widths clip before adding their bounded starts
 answers:
   - can a large Dart slice length throw a RangeError
   - why does Dart substr compute a negative end for a positive length
   - does Dart clip slice length before adding the start
   - which task owns Dart array and string slice overflow repair
-date: 2026-09-09
-status: confirmed-open
+date: 2026-11-24
+status: runtime2.14.1 implemented with focused proof; carrier2.14.2 deferred
 tags: [dart, array, string, slice, bounds, overflow, startup, defect]
-evidence: "DART-STARTUP-READING.1.20; six Dart native/SpecFile-JSON and Perl facade/source controls; interpreter.dart _callSlice adds start+length at 7067 and _charSubstring repeats it at 7897; gated .2.14.1/.2.14.2 alongside Rust startup .60 and Dart numeric .2.12."
-reverify: "Run DART_SLICE_END and DART_SLICE_END_VERIFY below; assertions pin pre-repair values and exact wrapped errors."
+evidence: "DART-STARTUP-READING.2.14.1; original6+typed8 identities retained; new49/native/actual SpecFile GREEN after33/16 intake, direct8/analyze/format and current Perl14 values/kinds/context/source PASS. Wider carriers remain deferred."
+reverify:
+  - "cd dart && bash ../tools/run_dart_project_data.sh test --concurrency=1 test/slice_end_clipping_test.dart test/substring_optional_arguments_test.dart test/typed_source_location_contract_test.dart"
+  - "Run Current public reference replay below for fourteen current public Perl value/kind/context/source checks."
 ---
 
-# End addition before clipping
+# Implemented clipping repair — November24
+
+`DART-STARTUP-READING.2.14.1` adds one private `_sliceEnd` helper and uses it in
+`_callSlice`, `_charSubstring` and `typedSourceSlice`. Callers already bound the
+start. The helper clips width against `size - start` before adding it, so an
+accepted maximum width cannot wrap the end. Existing count conversion, optional
+substring/null/Boolean compatibility and input_slice arity remain unchanged.
+The character helper has only the pure `_callSubstr` caller; statement regex
+substitution has its own dispatch and is verified separately.
+
+The ordinary49-test regression retains all original six array/string and eight
+two-argument typed input expressions exactly. It first reaches33 passing/16
+failing tests, then49 GREEN through native and actual JSON-restored SpecFile
+routes. Literal suffixes cover direct/receiver forms, adjacent/maximal counts,
+end/beyond/empty/zero/omitted widths, scalar Unicode, independent copied values,
+once-only operands and cursor preservation. Negative-count examples retain
+current Dart compatibility without selecting a new portable count policy.
+The empty-input test uses the same parsed spec for its actual JSON reconstruction.
+
+Direct optional-substring/typed-source6 and string/regex-statement2 tests pass8;
+fatal analysis and read-only format pass. The public Perl original14 values,
+JSON kinds, final context and actual source lowerings pass, without standalone
+module credit. The two September typed null observations had matched=false;
+current child-owned accepted-null provenance preserves matched=true even before
+the value repair. The new test asserts that current carrier boundary rather
+than reusing the historical observer assumption.
+
+This is focused implementation proof. Carrier/primary/canonical2.14.2 remains
+deferred under22/24 while arity2.15.1 proceeds. No arity repair or whole-input
+input_slice overload is admitted; the documented two-argument form is at
+`docs/linkedspec-book/src/dsl/source-boundary-helper-reference.md`. Whole input
+uses `input_text()`. Rust60 and generic count-policy owners remain separate.
+
+## Current public reference replay
+
+The source inputs and expected values are authored in the ordinary test. This
+recipe reads only literal records, checks the retained fourteen original names
+and expressions, then executes the current public Perl facade and inspects its
+actual generated source. Outputs remain ignored/local; no historical runtime or
+standalone module execution is inferred.
+
+```bash
+# DART_SLICE_REFERENCE_REPLAY
+bash tools/project_data_run.sh python3 - <<'DART_SLICE_REFERENCE_INPUT'
+from pathlib import Path
+import ast,json,re
+new=Path('dart/test/slice_end_clipping_test.dart').read_text()
+rows=[]
+for card,marker,begin,end,input_text,count in [
+ ('dart-slice-end-overflow.md','DART_SLICE_END','ORIGINAL_6_BEGIN','ORIGINAL_6_END','x',6),
+ ('dart-input-slice-boundary-gaps.md','DART_TYPED_SLICE','ORIGINAL_TYPED_8_BEGIN','ORIGINAL_TYPED_8_END','xabc',8)]:
+ section=new.split('// '+begin,1)[1].split('// '+end,1)[0]
+ cases=ast.literal_eval(re.search(r'<_Case>(\[.*\]);',section,re.S)[1])
+ assert len(cases)==count
+ old=Path('docs/knowledge/'+card).read_text()
+ code=old.split("<<'"+marker+"'\n",1)[1].split('\n'+marker,1)[0]
+ literals=[n.args[0].value for n in ast.walk(ast.parse(code)) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and n.func.attr=='write_text' and n.args and isinstance(n.args[0],ast.Constant) and isinstance(n.args[0].value,str) and n.args[0].value.startswith('[[')]
+ assert len(literals)==1
+ assert [[name,expression] for name,expression,value in cases]==json.loads(literals[0])[:count]
+ for name,expression,value in cases: rows.append({'id':name,'expression':expression,'input':input_text,'expected':value})
+root=Path('.linkedspec-data/dart-slice-repair');root.mkdir(parents=True,exist_ok=True)
+(root/'peer-input.json').write_text(json.dumps(rows)+'\n')
+print('PASS14 exact original source identities')
+DART_SLICE_REFERENCE_INPUT
+bash tools/project_data_run.sh perl -Iperl -MJSON::PP -MLinkedSpec -e '
+my $json=JSON::PP->new->canonical(1)->utf8(1);
+my $raw; { local $/; $raw=<STDIN>; }
+my $cases=$json->decode($raw); my @rows; my $failed=0;
+for my $entry (@$cases) {
+ my $expression=$entry->{expression};
+ my $source="Top::\n -> Done { return($expression) }\n\nDone:\n /x/\n";
+ my (%context,$emitted);
+ my $lowering=LinkedSpec::call_spec_handler_subst("Top","return($expression)");
+ my $parser=LinkedSpec::Get(\$source,runtime_ctx_ref=>\%context,dump_parser_source=>1,parser_source_ref=>\$emitted);
+ my $input=$entry->{input}; my $value=$parser->(\$input);
+ my $present=index($emitted,$lowering)>=0;
+ my $same=$json->encode($value) eq $json->encode($entry->{expected});
+ push @rows,{id=>$entry->{id},expression=>$expression,value=>$value,context_error=>$context{last_error},lowering_present=>$present?JSON::PP::true:JSON::PP::false};
+ $failed ||= !$same || !$present || defined($context{last_error});
+}
+print $json->encode(\@rows),"\n"; exit($failed?1:0);
+' < .linkedspec-data/dart-slice-repair/peer-input.json > .linkedspec-data/dart-slice-repair/peer-output.json 2> .linkedspec-data/dart-slice-repair/peer.stderr
+bash tools/project_data_run.sh python3 - <<'DART_SLICE_REFERENCE_CHECK'
+from pathlib import Path
+import json
+p=Path('.linkedspec-data/dart-slice-repair');a=json.loads((p/'peer-input.json').read_text());b=json.loads((p/'peer-output.json').read_text())
+assert len(a)==len(b)==14 and (p/'peer.stderr').read_text()==''
+for expected,observed in zip(a,b):
+ assert observed['id']==expected['id'] and observed['expression']==expected['expression']
+ assert type(observed['value']) is type(expected['expected']) and observed['value']==expected['expected'],observed
+ assert observed['context_error'] is None and observed['lowering_present'] is True,observed
+print('PASS14 current public Perl values/kinds/context and actual source lowerings; no standalone module claim')
+DART_SLICE_REFERENCE_CHECK
+```
+
+# September9 intake — end addition before clipping
 
 Both array slice and string substr accept a large positive length at offset zero.
 Moving the start to one makes start+length overflow the host integer before the end

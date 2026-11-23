@@ -459,6 +459,12 @@ Cursor helpers read the live parser cursor. Whole-input helpers ignore the curso
 
 `input_slice(start, width)` evaluates both boundary expressions once, then reads from the whole current input. `input_len()` and `input_end_pos()` are numerically the same today because the input starts at position zero. Use `input_len()` when the concept is width. Use `input_end_pos()` when the concept is a boundary.
 
+Dart now clips an oversized accepted width to the remaining Unicode-scalar input
+before adding the bounded start. With `xabc`, `input_slice(1,9223372036854775807)`
+returns `"abc"` and a start at the end returns `""`; the read leaves the live
+cursor unchanged. These focused native/restored examples and their wider
+admission scope are described in [Dart slice clipping](values-containers-and-flow-helpers.md#current-dart-slice-clipping).
+
 Example:
 
 ```text

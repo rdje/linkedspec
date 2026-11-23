@@ -3096,26 +3096,24 @@ diagnostic-qualified under separate2.13.4; MCP byte contracts remain independent
 See [current Dart lexical ordering](../dsl/values-containers-and-flow-helpers.md#current-dart-lexical-ordering)
 and `docs/knowledge/dart-helper-unicode-order-gap.md`.
 
-**Known Dart limitation — slice-end overflow:** `slice([1,2,3],1,9223372036854775807)`
-and `substr("abc",1,9223372036854775807)` fail because adding the start overflows before
-clipping. Perl returns `[2,3]` and `"bc"`. Small widths and the same large width at offset zero
-succeed on both backends. Six exact native/reconstructed and Perl comparisons are retained
-in `docs/knowledge/dart-slice-end-overflow.md`; `DART-STARTUP-READING.2.14` owns repair.
-These new findings do not claim fresh Dart emitted defect proof or completed fixes.
+**Dart slice clipping — focused implementation passing:** Array slice, character
+substring and typed input slicing now clip the width before adding the start.
+All49 regressions pass after16 intake failures, including the exact original6
+array/string and8 typed-input sources. Direct8, current Perl14 values/source,
+analysis/format and book examples pass. Copies, scalar Unicode, once-only
+operands and cursor behavior retain controls. Wider2.14.2 admission is deferred;
+input_slice arity remains separately2.15-owned. See
+[Dart slice clipping](../dsl/values-containers-and-flow-helpers.md#current-dart-slice-clipping)
+and `docs/knowledge/dart-slice-end-overflow.md`.
 
-**Additional Dart input-slice limitations:** on input `"xabc"`,
-`input_slice(1,9223372036854775807)` returns null instead of `"abc"`, and the same
-large width at offset four returns null instead of an empty string. The end overflows
-before typed source projection. Existing `.2.14` now owns this route alongside array/substr
-clipping. Six valid two-argument controls agree with Perl.
-
-The documented signature requires `input_slice(start, length)`. Dart additionally accepts
-`input_slice()` as whole input, while Perl leaves that call raw and reports a generated-handler
-error. Use `input_text()` for whole input. New `DART-STARTUP-READING.2.15` owns consistent
-early arity handling, coordinated with the existing helper-arity backlog. Nine exact
-native/reconstructed and Perl facade/source cases live in
-`docs/knowledge/dart-input-slice-boundary-gaps.md`; no fresh Dart emitted defect result or
-completed repair is claimed.
+**Remaining input-slice signature work:** the documented operation is
+`input_slice(start, width)`; use `input_text()` for whole input. Separate
+`DART-STARTUP-READING.2.15` owns consistent early arity handling and compatibility.
+Its historical nine-case intake recorded Dart's zero-argument whole-input fallback
+and a raw reference handler error. The two width-overflow cases in that intake
+are now repaired by2.14.1 above. Current clipping proof and deferred carrier2.14.2
+remain distinct from the pending arity repair. Details:
+`docs/knowledge/dart-input-slice-boundary-gaps.md`.
 
 **Known Dart limitation — regex literal normalization:** the adapter changes escaped
 literal `^\{,2}$` to `^\{0,2}$`, rejecting `"{,2}"` and accepting `"{0,2}"`.

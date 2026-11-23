@@ -2,20 +2,21 @@
 
 ## Current Activity
 
-Full PNT, product first under22/24. Lexical2.13.2 implements scalar order at eight seams against frozen53, with focused54/direct54 PASS. Next product2.14.1 repairs slice overflow. Broader numeric/lexical carrier admission, mixed precision2.12.4 and source2.13.4 remain deferred.
+Full PNT, product first under22/24. Slice2.14.1 implements safe end clipping with49/direct8/current Perl14 PASS. Lexical38309220a is normal-committed/clean-verified. Next product2.15.1 owns input_slice arity; broader carriers, mixed precision and source2.13.4 remain deferred.
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.13.2 repairs Array sorting, Hash key/value views, string relations and four Hash callback loops using the existing scalar comparator. New54 tests pass after23 passing/31 failing intake; unchanged53/native+actual SpecFile and reviewer/counterexamples pass. Direct54/fatal analysis/format/book pass; frozen4 inputs and45 exact source-preservation controls retain original contracts/limits. This is focused implementation proof; wider lexical carrier/canonical admission has not run.
+DART-STARTUP-READING.2.14.1 clips width before adding start in array slice, character substring and typed-source slicing. Original6+typed8 sources remain exact; new49 pass after33 passing/16 failing intake. Direct8, current Perl14 values/kinds/context/actual source and fatal analysis/format/book pass. Copies, ordered operands, cursor, scalar Unicode and existing count/optional/null/Boolean behavior retain focused controls. Wider2.14.2 admission remains deferred; no arity repair or whole-input overload is granted.
 
-Contract8bf09cc99 is normal-committed/all11/post-pointer/brief0/clean with exact18-path identity. Numericf4ef92322 has focused61/new64/direct27, all11/clean and exact19-path identity. Constructor0a9cfa1e7 retains its stated canonical/full Dart/CLI/corpus proof and narrower historical limits.
+Lexical38309220a passes frozen53/new54/direct54, normal11/post-pointer/brief0/clean and exact25 landed identities/frozen4. Contract8bf09cc99 and numericf4ef92322 retain their stated focused checkpoints; constructor0a9cfa1e7 retains its stated canonical proof.
 
 ## Next Action
 
-Activate DART-STARTUP-READING.2.14.1 from clean HEAD and repair overflowing end clipping for array, substring and typed-source slices. Retain count/coercion policies and verify the preserved intake plus boundary controls. Keep broader verification/source2.13.4 deferred under22/24.
+Activate DART-STARTUP-READING.2.15.1 from clean HEAD. Reconcile the documented two-argument input_slice contract with actual current preflight/lowering and reject unsupported arities before operand effects, preserving repaired valid slices and separately owned helper-policy boundaries.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.14.1 —Safe array/string/typed-source ends; original14/new49/direct8/Perl14/analysis/format/book PASS; wider admission deferred.
 - DART-STARTUP-READING.2.13.2 —Eight scalar-order seams repaired; frozen53/new54/direct54/reviewer/analysis/format/book PASS; wider admission deferred.
 - DART-STARTUP-READING.2.13.1 —Frozen53/original8,31 RED22 controls, actual callbacks4, qualified Perl43/source/input REDs/direct45/book PASS.
 - DART-STARTUP-READING.2.12.2 —Finite arithmetic/text fixed; unchanged61/new64/direct27/analysis/format/book PASS; wider admission deferred.
@@ -31,7 +32,6 @@ Activate DART-STARTUP-READING.2.14.1 from clean HEAD and repair overflowing end 
 - DART-STARTUP-READING.2.9.1 —Mixed value/marker/eager repair; focused38/direct79/runtime9/fresh34x2/CLI/book2 PASS; P1 Perl26 next, canonical deferred.
 - DART-STARTUP-READING.2.8.1 —Observer error/stack passthrough; RED54/54/54, focused202/selected6, fatal5/format/book PASS; parent canonical2.8.2 deferred.
 - DART-STARTUP-READING.2.5.2 —Committed fda2020a3; scalar JSON order, exact canonical/Dart3378/corpus105/CLI66x2/MCP PASS.
-- DART-STARTUP-READING.2.5.1 —Neutral Unicode contract/routes;28 observations/MCP16/analysis/book PASS, exact known defects owned2.5.2.
 
 ## History
 

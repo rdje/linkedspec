@@ -1,12 +1,15 @@
 # MEMORY
 
-- activation_commit: `8bf09cc990dff37c40fff28a0be7db3f95b862d3` — clean lexical-runtime activation; derive current HEAD from Git.
-- latest_completed_leaf: `DART-STARTUP-READING.2.13.2`; subject `DART-STARTUP-READING.2.13.2: apply scalar order across lexical helpers`.
-- active_work_unit: `DART-STARTUP-READING.2.13.2` (done); next2.14.1 pending.
+- activation_commit: `38309220affcfbc6b6e726c1d8eac23215482240` — clean slice-runtime activation; derive current HEAD from Git.
+- latest_completed_leaf: `DART-STARTUP-READING.2.14.1`; subject `DART-STARTUP-READING.2.14.1: clip slice widths before adding offsets`.
+- active_work_unit: `DART-STARTUP-READING.2.14.1` (done); next2.15.1 pending.
 - run_state: Full PNT, product first under director22/24; continue until paused/stopped or exhausted.
-- next_action: Activate slice2.14.1 from clean HEAD; repair overflowing array/string/typed-source end clipping against preserved inputs and focused boundary controls. Keep wider verification deferred under22/24.
+- next_action: Activate arity2.15.1 from clean HEAD; reconcile documented input_slice(start,width) with actual preflight/Perl lowering, then repair unsupported arities before effects while preserving valid clipping.
 - in_flight_uncommitted: none.
-- local_execution_record: .linkedspec-data/dart-lexical-repair-current-jobs.json; contract/numeric journals remain ignored/local.
+- local_execution_record: .linkedspec-data/dart-slice-repair-current-jobs.json; prior journals remain ignored/local.
+- slice_home: docs/knowledge/dart-slice-end-overflow.md and docs/knowledge/dart-input-slice-boundary-gaps.md; canonical new test dart/test/slice_end_clipping_test.dart retains original6+typed8.
+- slice_focused: New49/native+actual SpecFile GREEN after33/16; direct8/fatal analysis/format, current Perl14 values/kinds/context/actual source and exact retained reference recipe PASS. Count/optional/null/Boolean policies retained; regex statements separate. Wider2.14.2 deferred, arity2.15 open.
+- lexical_checkpoint: 38309220affcfbc6b6e726c1d8eac23215482240; normal20869/all11/post-pointer/brief0/clean; exact25 hashes/diffSHA4234d7c5 and frozen4 verified. Focused; no new canonical HEAD receipt.
 - lexical_home: docs/knowledge/dart-helper-unicode-order-gap.md; authored fixture dart/test/fixtures/lexical_order_contract.json; tools/probe_dart_lexical_order.dart, tools/probe_perl_lexical_order.pl and tools/review_dart_lexical_contract.py.
 - lexical_focused: Frozen53/native+actual SpecFile GREEN after31 RED. New54 GREEN after23/31; unchanged reviewer/source+oracle RED controls, direct54/analyze/format/book/45 preservation controls PASS. Four Hash traversal orders repaired; frozen4 unchanged. Wider2.13.3 deferred.
 - source_qualification: Perl43 lexical values/source agree;42 clean/1 maximum-scalar diagnostic-qualified. Capture records actual stdout; initial non-JSON peer epoch uncredited. Encode/SourceLocation six controls reproduce noncharacter rejection; deferred2.13.4 owns source/diagnostic repair under24. No clean noncharacter transport admission.

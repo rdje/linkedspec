@@ -137,6 +137,40 @@ The maximum-scalar Perl reference case returns the expected sort but emits sourc
 validation diagnostics for U+FFFF/U+10FFFF. That source boundary has a separate
 repair owner; no clean file/transport admission is claimed for those characters.
 
+### Current Dart slice clipping
+
+Dart array `slice`, character `substr` and whole-input `input_slice` clip an
+accepted nonnegative width to the remaining source before calculating the end.
+A maximum integer width therefore returns the remaining suffix safely.
+Character and input offsets count Unicode scalars, so an emoji occupies one
+position. At or beyond the end, the result is an empty array or string.
+
+| Expression | Input when needed | Dart result |
+| --- | --- | --- |
+| `slice([1,2,3],1,9223372036854775807)` | — | `[2,3]` |
+| `"abc".substr(1,9223372036854775807)` | — | `"bc"` |
+| `substr("a🙂é",1,9223372036854775807)` | — | `"🙂é"` |
+| `input_slice(1,9223372036854775807)` | `xabc` | `"abc"` |
+| `input_slice(4,9223372036854775807)` | `xabc` | `""` |
+| `input_slice(1,1)` | `x🙂éZ` | `"🙂"` |
+
+For input `xabc`, this returns `"abc"`. The slice reads absolute input positions;
+it does not advance the cursor beyond the child match:
+
+```text
+Top::
+ -> Done { return(input_slice(1, 9223372036854775807)) }
+
+Done:
+ /x/
+```
+
+Array results remain independent copies. Boundary expressions execute once in
+their authored order. Omitted substring length still reads the suffix; explicit
+null retains its documented null result. Use `input_text()` for whole input.
+Focused native/restored and direct dependent checks pass; wider generated and
+primary slice admission remain deferred.
+
 ### Evaluated values and later side effects
 
 Perl retains each evaluated array element, hash key/value and callable argument before the next operand executes. A later assignment or mutation updates the working binding; earlier values retain what was read. This returns `["before","inside","inside"]`:

@@ -11,7 +11,7 @@ answers:
   - does Dart runtime support numeric aliases and symbol callees
   - does Dart runtime support number receiver chains
   - does Dart runtime support str_eq string comparisons
-date: 2026-11-23
+date: 2026-11-24
 status: current
 tags: [dart, runtime, helpers, string, numeric, DART-BACKEND-PARITY]
 evidence: "String/numeric4.3.2; definedness11.3, numeric comparison15.3/arithmetic16.3 and scalar String19.3 focused proof. Prior full fact/11.3 detail and historical-list pointer at Git82635ca70466e0d475c31597c378a1bb2c7c2248."
@@ -19,6 +19,10 @@ reverify:
   - "cd dart && bash ../tools/run_dart_project_data.sh test test/substring_optional_arguments_test.dart test/scalar_string_results_test.dart"
   - "cd dart && bash ../tools/run_dart_project_data.sh test test/scalar_arithmetic_results_test.dart test/numeric_comparison_results_test.dart"
 ---
+
+## November24 — focused substring clipping repair
+
+Character substr now clips an accepted width before adding its bounded scalar start under DART-STARTUP-READING.2.14.1. Optional/null/Boolean behavior and statement regex substitution keep their existing routes; new49/direct8/current Perl14 and analysis/format pass. Wider2.14.2 admission stays deferred; September overflow observations below are historical intake: [[dart-slice-end-overflow]].
 
 ## November23 — focused lexical runtime repair
 

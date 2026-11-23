@@ -9544,6 +9544,10 @@ Object? _callDrop(List<Object?> values, {required bool front}) {
   return [for (final item in items.take(end)) _copyValue(item)];
 }
 
+// Callers bound start to [0, size]. Clip the width before adding the start.
+int _sliceEnd(int size, int start, int width) =>
+    start + math.min(width, size - start);
+
 Object? _callSlice(List<Object?> values) {
   final items = _arrayItems(values.isEmpty ? null : values.first);
   if (items == null) {
@@ -9557,7 +9561,7 @@ Object? _callSlice(List<Object?> values) {
   if (start >= items.length) {
     return <Object?>[];
   }
-  final end = math.min(items.length, start + length);
+  final end = _sliceEnd(items.length, start, length);
   return [for (final item in items.sublist(start, end)) _copyValue(item)];
 }
 
@@ -10573,7 +10577,7 @@ String _charSubstring(String value, int start, int? length) {
   }
   final end = length == null
       ? chars.length
-      : math.min(chars.length, start + length);
+      : _sliceEnd(chars.length, start, length);
   return String.fromCharCodes(chars.sublist(start, end));
 }
 
@@ -11382,7 +11386,7 @@ final class _RuntimeExecutionContext {
       return null;
     }
     final clampedStart = start.clamp(0, length);
-    final end = math.min(length, clampedStart + width);
+    final end = _sliceEnd(length, clampedStart, width);
     final span = typedSpanFromScalars(clampedStart, end, ruleLabel, projection);
     if (span == null) {
       return null;

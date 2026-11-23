@@ -1840,22 +1840,28 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.14`
-  Status: `pending`
+  Status: `in_progress`
   Goal: Clip Dart array/string/typed-input slice lengths without overflowing start plus length.
   Dependencies: Startup gates; findings from `.1.20`/`.1.21`; coordinate Rust startup .60 and separate Dart numeric conversion .2.12.
   Children: `.2.14.1`, `.2.14.2`
-  Evidence: docs/knowledge/dart-slice-end-overflow.md retains six Dart native/SpecFile-JSON and Perl facade/source controls. slice([1,2,3],1,9223372036854775807) and substr("abc",1,9223372036854775807) throw wrapped RangeError with end -9223372036854775808; Perl returns [2,3] and "bc". Small lengths and the same large length at zero succeed. Both Dart helpers add before clipping. Reading .1.21 adds two public input_slice overflow nulls with six valid controls in docs/knowledge/dart-input-slice-boundary-gaps.md: typedSourceSlice also adds before clipping, then source projection converts the invalid endpoint to null; Perl retains the suffix/empty end. Zero-argument discrepancy stays under .2.15.
+  Evidence: Historical intake in docs/knowledge/dart-slice-end-overflow.md retains six Dart native/SpecFile-JSON and Perl facade/source controls. slice([1,2,3],1,9223372036854775807) and substr("abc",1,9223372036854775807) throw wrapped RangeError with end -9223372036854775808; Perl returns [2,3] and "bc". Small lengths and the same large length at zero succeed. Both Dart helpers add before clipping. Reading .1.21 adds two public input_slice overflow nulls with six valid controls in docs/knowledge/dart-input-slice-boundary-gaps.md: typedSourceSlice also adds before clipping, then source projection converts the invalid endpoint to null; Perl retains the suffix/empty end. Zero-argument discrepancy stays under .2.15; focused2.14.1 now repairs the clipping paths.
 
 - ID: `DART-STARTUP-READING.2.14.1`
-  Status: `pending`
+  Status: `done`
+  Activation: `38309220affcfbc6b6e726c1d8eac23215482240`; lexical normal20869/all11/post-pointer/brief0/clean;25 landed identities/frozen4 verified.
+  Verification tier: `focused`
+  Focused checks: Original6+typed8, direct/receiver boundary/copy/effect regressions and substring/source/regex dependents; analysis/format/book, histories/hooks.
+  Canonical trigger: Deferred carrier2.14.2/final push; no neutral contract, generated format or CI owner changes.
+  Claim verification: none: Authored clipping correctness regressions against preserved inputs.
   Goal: Repair array, scalar-string and typed-source end clipping with overflow-safe bounds arithmetic.
   Dependencies: Startup gates; coordinate existing slice contract and .2.12 numeric conversion inventory.
   Acceptance: Preserve the complete remaining suffix for a valid oversized width without computing an overflowing end first. Lock all six array/string intake cases and the eight two-argument typed input controls from .1.21 plus exact end, beyond end, zero/omitted lengths, empty values, Unicode scalar substrings and adjacent integer bounds. Keep negative/invalid count policy under its existing helper owner; retain copies, once-only evaluation and structured diagnostics. Cover direct and receiver forms, and audit the shared substring consumer before changing statement mutation behavior.
-  Verification: `pending`; .1.20 retains two array/string failures and four controls; .1.21 adds two typed-input null failures and six valid controls, all native/reconstructed with source-backed Perl comparisons. Arity .2.15 stays separate; no repair or emitted defect result.
-  Commit: `pending`
+  Verification: Original14 source identities exact; new49 reached33 GREEN/16 RED then49 GREEN, direct8/analyze/format/book PASS. Current Perl14 values/kinds/context/source PASS. Count/arity policy unchanged; wider admission deferred.
+  Commit: `DART-STARTUP-READING.2.14.1: clip slice widths before adding offsets`
 
 - ID: `DART-STARTUP-READING.2.14.2`
-  Status: `pending`
+  Status: `deferred`
+  Priority: Deferred verification under22/24 until eligible product repairs are implemented.
   Goal: Close overflow-safe slicing through carriers and public evidence.
   Dependencies: `.2.14.1`.
   Acceptance: Prove repaired direct/receiver and established mutation consumers through native, reconstructed, generated-plan and fresh emitted/primary routes, with independent expected suffixes and the confirmed typed input_slice route, preserving valid typed positions/spans and absence diagnostics. Run helper/binding/source/corpus dependents, retain Rust .60 ownership, update public examples and execute canonical closeout.
@@ -2347,13 +2353,14 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 ## Current Frontier
 
 Product-first PNT under22/24. Numeric2.12.2 implements unchanged61 with focused64/direct27 PASS.
-Lexical2.13.2 implements frozen53 with54/direct54 PASS; next product2.14.1 fixes slice overflow.
-Carriers2.12.3/2.13.3, mixed2.12.4 and source2.13.4 stay deferred.
+Lexical2.13.2 is committed38309220a; slice2.14.1 now has49/direct8/Perl14 PASS.
+Next product2.15.1 owns input_slice arity; broader verification remains deferred.
+Carriers2.12.3/2.13.3/2.14.2, mixed2.12.4 and source2.13.4 stay deferred.
 Entry3.2.3.1 still needs its director decision.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.14.1` | `pending` | Repair array/string/typed-source slice-end overflow with focused proof. |
+| 1 | `DART-STARTUP-READING.2.15.1` | `pending` | Enforce documented input_slice arity and preserve valid clipping. |
 
 ## Decisions
 

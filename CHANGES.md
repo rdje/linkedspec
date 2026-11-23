@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-24 — clip Dart slice widths before adding offsets
+
+DART-STARTUP-READING.2.14.1 shares one private end calculation across array slice, scalar substring and typed input slicing. Accepted widths are clipped to the remaining length before addition, preserving valid suffixes instead of wrapped RangeErrors or typed nulls. Count conversion, optional/null/Boolean substring behavior and the separate statement regex path retain their existing contracts.
+
+Original6+typed8 source identities are exact. New49 tests move from33 passing/16 failing to49 passing on native/actual JSON-restored SpecFile, with direct/receiver, end/empty/Unicode, copy and once-only controls. Direct8/fatal analysis/format and current public Perl14 values/kinds/context/actual source lowerings pass. The exact retained reference recipe regenerates only ignored outputs; book examples bind to passing source inputs. Broader2.14.2 admission remains deferred under22/24; arity2.15.1 is next, with no whole-input overload granted.
+
 ## 2026-11-23 — apply scalar order across Dart lexical helpers
 
 DART-STARTUP-READING.2.13.2 imports the existing scalar comparator at eight runtime seams: Array sorted scalar text, Hash sorted key/value views, six string relations and four Hash callback loops. Frozen53 now pass through native/actual JSON-restored SpecFile, fixing31 intake ordering failures. Copies, lexical numeric conversion, equality, prefixes, distinct Unicode spellings, callback scopes/effects and final bang rebinding retain their existing behavior.
