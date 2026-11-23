@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-23 — compile Perl local if and while value flow
+
+DART-STARTUP-READING.2.9.3.1 groups typed attached/marker if branches and attached while inside eager value blocks. Nested explicit returns share that block's completion flag; nested value blocks keep independent boundaries. Lazy conditions, local null returns, scoped with restoration and the existing loop guard are preserved. Function statements and closures gain no new rights.
+
+Native RED16/20 becomes new28/direct63 PASS, including22 native/fresh emitted sources twice, exact book2, typed source poisoning, guard failure/reuse and unchanged function-MVP diagnostics; module/Phase0 syntax and mdBook render pass. Switches/fallback3.2 and complete33-source reconciliation3.3 remain open; canonical2.9.2 is deferred. Only exact closed reading fields route to existing cards for required task capacity; twelve preservation/corruption controls retain original contracts and limits. Outputs stay ignored.
+
 ## 2026-11-23 — preserve Dart mixed value control flow
 
 DART-STARTUP-READING.2.9.1 delegates bounded marker value ranges to the complete value dispatcher, preserving local return/return_undef and sibling attached branches. Marker switches retain attached/plain bodies and first-match/default fallback, including default before cases. A required parser dependency restores eager control operands before immutable typed-node construction; generic callback contracts, original source/spans, action return channels and existing formats remain intact.

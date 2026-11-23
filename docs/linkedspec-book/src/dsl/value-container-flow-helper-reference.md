@@ -2617,6 +2617,56 @@ the first branch or after `endcase()`, while Rust, Dart, Julia, and Lua skip the
 
 Use `switch(...)` when the rule is classification-by-one-value. Use `if(...)` / `elseif(...)` when each branch asks a different question.
 
+### Perl value-block if and while
+
+Perl expression-valued blocks keep `return(...)` and `return_undef()` local
+through attached and marker `if` branches and attached `while` loops. Only the
+selected branch runs. Conditions run once when reached; returning from a loop
+body skips its next condition check and later statements in the value block.
+For input `x`, this explicit action returns `["continued","local"]`:
+
+```text
+Top::
+ /x/ -> Top {
+   result = {
+     if(true);
+       if(false) { return("unreached") }
+       elseif(true) { return("local") }
+       else { return("unreached") };
+     endif();
+     "tail"
+   };
+   return(["continued", result])
+ }
+```
+
+An attached control is a statement: a branch's last expression does not become
+the surrounding block's implicit result. An explicit null return does complete
+that block. This example returns `["continued",undef,1]`, with one loop iteration:
+
+```text
+Top::
+ /x/ -> Top {
+   seen = 0;
+   result = {
+     while(true) { seen = num_add(seen,1); return_undef() };
+     "unreached"
+   };
+   return(["continued", result, seen])
+ }
+```
+
+A nested expression-valued block has its own return boundary. Scoped `with`
+bodies restore the caller's `value` after completion. The existing while guard
+still fails after 10000 iterations. These focused Perl repairs do not add
+statement bodies to the pure-function MVP: use a value expression such as
+`fn choose(arg) { return(if(true,arg,else("fallback"))) }` there. Callable
+codeblocks retain their existing invocation bindings and local-return behavior.
+Perl mixed value switches and marker fallback ordering remain owned by
+`DART-STARTUP-READING.2.9.3.2`; full focused closeout and canonical admission
+remain separate. The explicit action above also avoids the separately owned
+no-edge default-rule `E` omission.
+
 ### Dart mixed controls and local returns
 
 Dart keeps a return inside an expression-valued block local even when marker
@@ -2669,9 +2719,9 @@ is reached. It does not create a deferred callback. Existing callback signatures
 and their invocation-time binding rules remain separate.
 
 These Dart repairs have focused implementation proof; canonical/public closeout
-remains `DART-STARTUP-READING.2.9.2`. Perl still has separately owned mixed-control
-value-lowering and marker-fallback gaps under `.2.9.3`; do not infer portable
-execution of these examples from the Dart result. Its no-edge default-rule E
+remains `DART-STARTUP-READING.2.9.2`. The Perl if/while subset above has focused proof; mixed value switches and
+marker fallback remain separately owned under `.2.9.3.2`. Do not infer portable
+switch execution from the Dart result. Its no-edge default-rule E
 omission remains `SESSION-STARTUP-READING.27`. The existing marker policy for
 statements outside a branch, described above, is unchanged.
 Use the updated Dart package when running these parsers, and rebuild AOT

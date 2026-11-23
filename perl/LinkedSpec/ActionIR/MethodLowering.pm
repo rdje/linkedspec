@@ -938,6 +938,143 @@ sub _lower_block_local_return_payload_expr {
  return $payload_expr
 }
 
+# Controls in an eager value block share that block's completion channel.
+# Attached statement bodies suppress implicit values; nested eager blocks invoke
+# the value lowerer again and therefore get their own lexical channel.
+sub _lower_ast_if_while_block_value {
+ my ($node, $lower_value, $lower_statement) = @_;
+ my $statements = $node->{block}{statements};
+ return undef unless ref($statements) eq 'ARRAY';
+ my $expr_at = sub {
+  my ($items, $index) = @_;
+  my $statement = $items->[$index];
+  return ref($statement) eq 'HASH' ? $statement->{expr} : undef;
+ };
+ my $is_arm = sub {
+  my ($expr) = @_;
+  return ref($expr) eq 'HASH'
+   && (($expr->{kind} // '') eq 'control_else'
+    || (($expr->{kind} // '') eq 'control_if' && ($expr->{branch_role} // '') eq 'elseif'));
+ };
+ my $truth = sub {
+  my ($condition) = @_;
+  my $value = $lower_value->($condition);
+  return undef unless defined($value) && length($value);
+  return 'do { require LinkedSpec::RuntimeLogical; LinkedSpec::RuntimeLogical::truthy('.$value.') }';
+ };
+ my $lower_sequence;
+ $lower_sequence = sub {
+  my ($items, $yield_final) = @_;
+  return undef unless ref($items) eq 'ARRAY';
+  my @output;
+  for (my $index = 0; $index < @$items; ++$index) {
+   my $expr = $expr_at->($items, $index);
+   return undef unless ref($expr) eq 'HASH';
+   my $kind = $expr->{kind} // '';
+   my $lowered;
+   if ($kind eq 'control_if' && ($expr->{branch_role} // '') eq 'if') {
+    my @branches;
+    if (ref($expr->{body}) eq 'HASH') {
+     push @branches, {condition=>$expr->{condition}, statements=>$expr->{body}{statements}};
+     my $has_else = 0;
+     while ($index + 1 < @$items && $is_arm->($expr_at->($items, $index + 1))) {
+      my $arm = $expr_at->($items, ++$index);
+      return undef if $has_else || ref($arm->{body}) ne 'HASH';
+      $has_else = ($arm->{kind} // '') eq 'control_else';
+      push @branches, {statements=>$arm->{body}{statements},
+       $has_else ? () : (condition=>$arm->{condition})};
+     }
+    } else {
+     push @branches, {condition=>$expr->{condition}, statements=>[]};
+     my ($depth, $closed, $has_else) = (1, 0, 0);
+     while (++$index < @$items) {
+      my $inner = $expr_at->($items, $index);
+      return undef unless ref($inner) eq 'HASH';
+      my $inner_kind = $inner->{kind} // '';
+      # An attached group's sibling arms belong to it, never to the enclosing
+      # marker. Keep them together before considering marker branch delimiters.
+      if ($inner_kind eq 'control_if' && ($inner->{branch_role} // '') eq 'if'
+          && ref($inner->{body}) eq 'HASH') {
+       push @{$branches[-1]{statements}}, $items->[$index];
+       while ($index + 1 < @$items) {
+        my $arm = $expr_at->($items, $index + 1);
+        last unless $is_arm->($arm) && ref($arm->{body}) eq 'HASH';
+        push @{$branches[-1]{statements}}, $items->[++$index];
+       }
+       next;
+      }
+      if ($inner_kind eq 'control_if' && ($inner->{branch_role} // '') eq 'if') {
+       ++$depth;
+      } elsif ($inner_kind eq 'control_endif') {
+       if (--$depth == 0) { $closed=1; last }
+      } elsif ($depth == 1 && $is_arm->($inner)) {
+       return undef if $has_else || exists($inner->{body});
+       $has_else = $inner_kind eq 'control_else';
+       push @branches, {statements=>[], $has_else ? () : (condition=>$inner->{condition})};
+       next;
+      }
+      push @{$branches[-1]{statements}}, $items->[$index];
+     }
+     return undef unless $closed;
+    }
+    my @arms;
+    for my $branch (@branches) {
+     my $body = $lower_sequence->($branch->{statements}, 0);
+     return undef unless defined $body;
+     if (exists $branch->{condition}) {
+      my $condition = $truth->($branch->{condition});
+      return undef unless defined $condition;
+      push @arms, (@arms ? 'elsif' : 'if').' ('.$condition.') { '.$body.' }';
+     } else {
+      push @arms, 'else { '.$body.' }';
+     }
+    }
+    $lowered = join(' ', @arms);
+   } elsif ($kind eq 'control_while' && ref($expr->{body}) eq 'HASH') {
+    my $condition = $truth->($expr->{condition});
+    my $body = $lower_sequence->($expr->{body}{statements}, 0);
+    return undef unless defined($condition) && defined($body);
+    $lowered = 'do { my $__ls_value_while_guard = 0; '
+     .'for (; !$__ls_block_done && '.$condition.'; ) { '
+     .'die "LinkedSpec while iteration safety limit exceeded after 10000 iterations" '
+     .'if ++$__ls_value_while_guard > 10000; '.$body.' } }';
+   } elsif ($kind =~ /\Acontrol_/) {
+    # Switch lowering and malformed/unmatched marker diagnostics retain their
+    # existing owners; never reconstruct unsupported typed controls as values.
+    return undef;
+   } elsif ($kind eq 'call' && ($expr->{name} // '') =~ /\A(?:return|return_undef)\z/) {
+    my $args = $expr->{args};
+    return undef unless ref($args) eq 'ARRAY';
+    my @effective = @$args;
+    my $null = $expr->{name} eq 'return_undef';
+    shift @effective if $null && @effective == 1 && ($effective[0]{kind} // '') eq 'variable';
+    return undef if @effective > ($null ? 0 : 1);
+    my $value = @effective ? $lower_value->($effective[0]) : 'undef';
+    return undef unless defined($value) && length($value);
+    $lowered = '$__ls_block_value = '.$value.'; $__ls_block_done = 1;';
+   } elsif ($yield_final && $index == $#$items) {
+    my $value = $lower_value->($expr);
+    return undef unless defined($value) && length($value);
+    $lowered = '$__ls_block_value = '.$value.';';
+   } else {
+    $lowered = $lower_statement->($items->[$index]);
+    return undef unless defined($lowered) && length($lowered);
+    $lowered .= ';';
+   }
+   push @output, 'unless ($__ls_block_done) { '.$lowered.' };';
+  }
+  return join(' ', @output);
+ };
+ # Retain one strong owner during compilation, with a weak recursive link so
+ # exceptions and ordinary completion both release the temporary compiler.
+ my $compile_sequence = $lower_sequence;
+ require Scalar::Util;
+ Scalar::Util::weaken($lower_sequence);
+ my $body = $compile_sequence->($statements, 1);
+ return undef unless defined $body;
+ return 'do { my $__ls_block_done = 0; my $__ls_block_value; '.$body.' $__ls_block_value }'
+}
+
 sub _lower_block_value_expr {
  my ($expr, $deps) = @_;
  my $require_dep = sub {
@@ -5086,6 +5223,25 @@ my $lower_numeric_array_reducer_source_expr = sub {
   return undef unless ref($node) eq 'HASH' && ($node->{kind} // '') eq 'block_value';
   my $statements = $node->{block}{statements};
   return undef unless ref($statements) eq 'ARRAY' && @$statements;
+
+  if (grep { ref($_->{expr}) eq 'HASH'
+      && (($_->{expr}{kind} // '') =~ /\Acontrol_/
+       || (($_->{expr}{kind} // '') eq 'call' && ($_->{expr}{name} // '') eq 'return_undef'))
+     } @$statements) {
+   return _lower_ast_if_while_block_value($node, sub {
+    my ($expr) = @_;
+    my $value = $lower_ast_value_node->($expr, { bare_scalar_read => 1 });
+    $value = $legacy_method_value_expr->($expr->{source})
+     unless defined($value) && length($value);
+    return $value;
+   }, sub {
+    my ($statement) = @_;
+    my $lowered = _lower_ast_block_side_effect_statement($statement, $deps);
+    $lowered = _lower_block_side_effect_statement($statement->{source}, $deps)
+     unless defined($lowered) && length($lowered);
+    return $lowered;
+   });
+  }
 
   my @return_payloads;
   my $has_nonfinal_return = 0;

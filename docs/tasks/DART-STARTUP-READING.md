@@ -362,9 +362,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: 99 matcher/interpreter/recognition/observation/gap/self-hosted/source tests; six public-alternation/native/SpecFile-JSON and Perl regex/Get/source controls; exact ranges/current deltas, prior retention, all doctrines, both histories, Knowledge freshness, rendered mdBook and staged scope.
   Canonical trigger: `none` — bounded required reading and defect intake; no executable, contract or infrastructure change.
-  Comprehension: Complete structural block/fluent/function/EBNF matching, immutable match/register handoff, scalar offset and line/column projections, earliest-start/authored-order seek choice, dialect normalization and bounded lexical helpers. Structural codeblocks balance quotes/braces; physical-line surfaces require suffix closure. Normalization lifts supported inline flags, maps POSIX classes, named captures and lower bounds, and removes possessive markers. Recognition begins with private detached frame state, typed diagnostics, opaque token/frame wrappers, authority/source/lineage identities and gap snapshots. Invocation entry accepts only a matching active parent gap slot; leave requires stack order and restores/invalidates an unfinished token before terminal-required rejection. .1.24 continues state synchronization and remaining authority methods.
+  Comprehension: Exact historical .1.23 narrative: docs/knowledge/dart-regex-quantifier-literal-corruption.md.
   Findings: Exact historical .1.23 findings: docs/knowledge/dart-regex-quantifier-literal-corruption.md.
-  Verification: Read matching 901-1917 through EOF and recognition_transaction 1-483 in full bounded outputs: 1,500 fragments / 41,162 baseline-identical bytes with unchanged digest. All 99 selected tests pass, including existing emitted/CLI consumers. Final six-case probe uses public RuntimeRegexAlternation after correcting an initial harness call to internal compileRuntimeRegex; raw host, exact normalized pattern, native/reconstructed results and two Perl generated-pattern occurrences are asserted. Range/retention audits, doctrines, histories, Knowledge and rendered-book proof belong to this commit.
+  Verification: Exact historical .1.23 narrative: docs/knowledge/dart-regex-quantifier-literal-corruption.md.
   Commit: `DART-STARTUP-READING.1.23 - finish matching; own regex literal normalization`
 
 - ID: `DART-STARTUP-READING.1.24`
@@ -374,9 +374,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: 58 recognition/recursive-observation/gap/typed-source/semantic-index/staged tests; exact draft engineering-history rollover/source/manifest proof and restoration; exact ranges/current deltas, prior retention, all doctrines, both histories, Knowledge freshness, rendered mdBook and staged scope.
   Canonical trigger: `none` — bounded required reading/reconciliation and a Knowledge link correction; no executable, contract or infrastructure change; .5 is a capacity proposal only.
-  Comprehension: Finish source-local recognition frame/gap synchronization, candidate/commit/tail transitions and detached entry slots. Checkpoint rejects any active stack token after restoration; attempts distinguish match presence from payload, terminal operations enforce exact attempt count, and misuse restores state before invalidation. Effect classification computes a recursive fixed point but its known production integration gap remains .2.4. Semantic observations detach two event kinds, hash UTF-8 input identity and use a synchronous optional sink; immutable derivation validates retained observations separately. Typed source uses private authority/source/scalar identities, exact code-unit boundary lookup, Unicode line/column/UTF-8 tables and ordered concatenation with owned-span validation. Staged entry definitions deep-own reusable snapshots/options, validate frozen registries, create fresh per-execution authority/cache and reject expired recursive contexts. .1.25 continues staged execution from line 307.
-  Findings: No new runtime defect is established. Mandatory engineering-history draft rollover exposes two exhausted count controls; .5 owns the exact unapproved proposal. A concise new record preserves this completed slice within current limits, leaving 50 bytes below rollover; full comprehension stays here and in linked cards. Existing recognition .2.4, semantic wrapper .2.8, numeric .2.12 and typed input_slice .2.14/.2.15 owners retain their evidence. Correct the recognition card's nonexistent Dart source-location link to the existing typed-source rollout authority; prior dated facts remain unchanged. Private source authority validation does not repair input_slice arithmetic or admit a parser-builder API.
-  Verification: Read recognition 484-965 through EOF, semantic_observation 1-113 through EOF, source_location 1-599 through EOF and staged_ast_enrichment 1-306 in full bounded outputs: 1,500 fragments / 48,312 baseline-identical bytes with unchanged digest. All 58 selected tests pass, including the existing gap primary and staged carrier consumers. The draft archive exactly preserves clean source lines 249-447 (199 lines / 31,079 bytes); routing rejects only files 27/26 and manifest lines 26/25. After verified restoration of only this uncommitted rollover, every old history byte remains unchanged and the root is 453 lines / 58,932 bytes. Range/retention audits, doctrines, histories, Knowledge and rendered-book proof belong to this commit.
+  Comprehension: Exact historical .1.24 narrative: docs/knowledge/dart-recognition-effect-integration-gap.md.
+  Findings: Exact historical .1.24 narrative: docs/knowledge/dart-recognition-effect-integration-gap.md.
+  Verification: Exact historical .1.24 narrative: docs/knowledge/dart-recognition-effect-integration-gap.md.
   Commit: `DART-STARTUP-READING.1.24 - finish recognition and source authority reading`
 
 - ID: `DART-STARTUP-READING.1.25`
@@ -1510,10 +1510,45 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.9.3`
-  Status: `pending`
+  Status: `in_progress`
+  Children: `.2.9.3.1` if/while values; `.2.9.3.2` switches/fallback; `.2.9.3.3` boundary and carrier closeout.
   Priority: P1 product peer; after `.2.9.1`, before independent2.11.
   Goal: Repair Perl mixed-control value lowering and marker fallback ordering.
   Acceptance: Resolve26 gaps/33 explicit-action sources through public lowering/Get, preserving7 healthy controls. Cover local return/undef, lazy effects, functions/callbacks, native/fresh emitted and book; no entry/body-policy inference. Card retains inputs, syntax/missing-value outcomes and recipes. Declare tier on activation.
+  Verification: Public descriptor confirms the function-statement case is outside the existing MVP (choose unresolved, raw0); original oracle remains. Children repair supported syntax without extending functions.
+  Commit: `pending`
+
+- ID: `DART-STARTUP-READING.2.9.3.1`
+  Status: `done`
+  Activation: `cd780538349471bb7c740771b18c99d9db776751`; clean parent activation.
+  Verification tier: `focused`
+  Focused checks: Public if/while value-block RED/GREEN, typed source poison, fresh execution, direct block/callback/function consumers and book/hooks.
+  Canonical trigger: Parent2.9.2/51.1/final push; existing-contract repair.
+  Claim verification: none: Authored correctness assertions.
+  Goal: Compile nested if/while value statements with local return boundaries.
+  Acceptance: Group attached/marker if arms, retain lazy once-only conditions and guarded while, propagate return/undef locally, preserve final values/scoped with and existing callable/function boundaries. Switches stay .3.2-owned. Exact1.24 narrative routing retains contracts and limits.
+  Verification: RED16/20 becomes new28/direct63 PASS; native/fresh22x2/book2/guard/reuse/MVP and poisoned AST pass; syntax/render PASS. Card retains exact recipes and limits.
+  Commit: `DART-STARTUP-READING.2.9.3.1: compile local if and while value flow`
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Public Get syntax errors and call_spec_handler_subst/typed-source RED.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — call_spec_handler_subst retains raw if; MethodLowering block_value sends controls to value fallback.
+  - [x] **FIX** — MethodLowering typed if/while compiler shares local done/value; ordinary and nested boundaries retained.
+  - [x] **ADDRESSED (verified)** — Public Get RED16/20 to28 PASS, fresh22x2; direct63 and exact book2 pass.
+  - [x] **NO REGRESSION** — Direct63; Perl/module syntax; no new function scope.
+  - [x] **LOCKSTEP** — Exact book2/native/fresh/render, cards/live and preserved source fields.
+
+- ID: `DART-STARTUP-READING.2.9.3.2`
+  Status: `pending`
+  Goal: Repair typed value switches and marker fallback ordering.
+  Acceptance: Parent original switch cases, lazy effects, local/rule returns, nested attached/plain branches; preserve nonbranch-policy boundary. Declare tier on activation.
+  Verification: `pending`
+  Commit: `pending`
+
+- ID: `DART-STARTUP-READING.2.9.3.3`
+  Status: `pending`
+  Goal: Reconcile original33 cases and complete focused Perl carrier/book closeout.
+  Acceptance: Retain unsupported function-statement source/expected value and deterministic MVP diagnostics; healthy value-function counterpart; all supported native/fresh cases, errors/reuse, direct dependents and book. No new function or closure scope. Declare tier on activation.
+  Verification: `pending`
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.10`
@@ -2132,7 +2167,7 @@ SDK25.2/case25.4 are implemented. Gate24.2 is committed with exact canonical/Dar
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.9.3` | `pending` | P1 Perl mixed-control lowering/fallback repair after clean2.9.1; independent2.11 and canonical2.8.2/2.9.2 remain deferred. |
+| 1 | `DART-STARTUP-READING.2.9.3.2` | `pending` | Next Perl switches/fallback after clean2.9.3.1; full focused3.3 and canonical2.9.2 remain separate. |
 
 ## Decisions
 

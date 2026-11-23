@@ -268,14 +268,14 @@ homes = {
     '1.21': 'docs/knowledge/dart-input-slice-boundary-gaps.md',
     '1.22': 'docs/knowledge/dart-runtime-matching-state.md',
     '1.23': 'docs/knowledge/dart-regex-quantifier-literal-corruption.md',
+    '1.24': 'docs/knowledge/dart-recognition-effect-integration-gap.md',
 }
 red = 0
 for leaf, home in homes.items():
     pattern = r'^- ID: `DART-STARTUP-READING\.'+re.escape(leaf)+r'`\n(.*?)(?=^- ID: |^## |\Z)'
     old = re.search(pattern, base, re.M|re.S)[0]
-    selected = 'Findings' if leaf == '1.23' else 'Comprehension|Findings|Verification'
-    fields = list(re.finditer(r'^  ('+selected+r'):[^\n]*(?:\n    [^\n]*)*\n', old, re.M))
-    assert len(fields) == (1 if leaf == '1.23' else 3)
+    fields = list(re.finditer(r'^  (Comprehension|Findings|Verification):[^\n]*(?:\n    [^\n]*)*\n', old, re.M))
+    assert len(fields) == 3
     payload = Path(home).read_bytes()
     expected = old
     for field in fields:
@@ -284,10 +284,10 @@ for leaf, home in homes.items():
         corrupted = payload.replace(original, b'CORRUPTED CLOSED FIELD\n', 1)
         assert corrupted.count(original) == 0
         red += 1
-        noun = 'findings' if leaf == '1.23' else 'narrative'
+        noun = 'findings' if leaf == '1.23' and field[1] == 'Findings' else 'narrative'
         expected = expected.replace(field[0], f'  {field[1]}: Exact historical .{leaf} {noun}: {home}.\n', 1)
     assert re.search(pattern, current, re.M|re.S)[0] == expected
-assert red == 7
+assert red == 12
 for match in re.finditer(r'^- ID: `([^`]+)`\n(.*?)(?=^- ID: |^## |\Z)', base, re.M|re.S):
     new = re.search(r'^- ID: `'+re.escape(match[1])+r'`\n(.*?)(?=^- ID: |^## |\Z)', current, re.M|re.S)[1]
     for field in ['Goal', 'Acceptance']:
@@ -295,7 +295,7 @@ for match in re.finditer(r'^- ID: `([^`]+)`\n(.*?)(?=^- ID: |^## |\Z)', base, re
 assert subprocess.check_output(['git', 'diff', 'HEAD', '--',
     'doctrine/readme_stability/routes.jsonl', 'scripts/check_task_tree_partitions.pl',
     'tools/check_task_narrative.py']) == b''
-print('PASS two exact records/one finding/seven verbatim fields and corruption controls; original contracts/limits unchanged')
+print('PASS four exact records/twelve verbatim fields and corruption controls; original contracts/limits unchanged')
 ```
 
 
@@ -402,3 +402,48 @@ for my $row (@{$fixture->{cases}}) {
 }
 PERL_MIXED_CONTROL_INTAKE
 ```
+
+## Perl2.9.3 activation — November23
+
+Dart2.9.1 is committedcd7805383 with all11 hooks, post-pointer, brief0 and
+clean Git verified. P1 Perl2.9.3 now owns the existing33-source/26-gap repair.
+No Perl behavior change or new acceptance is claimed by activation. The normal
+producer and intended values remain the authored fixture and public recipe above.
+
+Only remaining closed1.23 Comprehension/Verification move verbatim to its existing
+regex card to allow activation metadata. The preservation producer above now
+retains all old seven controls plus two additional exact-field corruptions:9
+fields across3 records. Original source2119a1c9b and all original task contracts
+remain authoritative; the earlier seven-field outcome is dated atcd7805383.
+
+Before implementation, inspect the typed block/statement lowering and its source
+fallback against the public malformed output. Reuse existing callable local-flow
+contracts where appropriate; correlate function-MVP ownership. Keep lifecycle27,
+marker nonbranch policy and entry/body3.2.3.1 separate. Canonical2.9.2 remains
+deferred; normal/public fresh proof must complete this focused implementation.
+
+## Bounded Perl implementation children — November23
+
+Public return_descriptor on the original function_local_return source (only the
+documented explicit action adapter applied) reports choose as its sole unresolved
+helper, raw_perl_dependency_count0 and language_agnostic_action_ir_ready0. This
+confirms the existing value-oriented function MVP boundary recorded in
+[[perl-deferred-control-and-metadata-prerequisites]]. The initial26 gaps include
+this unsupported source; its authored expected value stays unchanged as the Dart
+oracle, not a new portable function-statement requirement. .2.9.3.3 retains the
+source/diagnostics and a supported value-function counterpart. Closure design
+PARSER-AUTHORING-APIS.6 stays deferred; no lexical capture is adopted.
+
+Parent2.9.3 keeps its original Goal/Acceptance and is split for safe commits:
+.3.1 if/while value statements, .3.2 switches/fallback and .3.3 complete focused
+carrier/boundary closeout. Full canonical2.9.2 remains deferred. Only exact closed
+1.24 narrative fields additionally route to its existing recognition card; the
+retained producer now checks twelve fields/four records and corruption controls.
+
+Perl child2.9.3.1 focused proof is terminal: new28/direct63 PASS, native/fresh22
+sources twice in a fresh process, exact book2, guard/reuse, MVP diagnostics,
+poisoned typed AST and syntax/render PASS. Fifteen original shared fixtures are
+selected unchanged (13 failed before repair,2 healthy); all original33 remain
+retained for later complete reconciliation. Switches/fallback3.2 and focused
+closeout3.3 are pending; no complete26-gap or canonical closeout is claimed.
+Current mechanism/recipes: [[perl-actionir-ast-block-value-lowering]].

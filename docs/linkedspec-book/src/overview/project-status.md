@@ -2996,13 +2996,19 @@ The flow-helper chapter gives worked examples. Parent2.9 and separately deferred
 canonical/public closeout2.9.2 remain open; exact scope and original failures are
 in `docs/knowledge/dart-mixed-control-value-block-gap.md`.
 
-**Known Perl limitation — mixed-control value lowering:** an explicit-action
-comparison over33 authored sources exposes26 syntax/missing-value gaps while7
-controls pass. Public lowering can leave raw control text inside a value block;
-default-before-case can also produce invalid host source. P1 repair2.9.3 follows
-the Dart implementation. The no-edge default E omission is the separate existing
-lifecycle27 defect; its zero results are excluded as a control-flow oracle.
-These observations do not establish defects or repairs in other backends.
+**Perl if/while value blocks are repaired — focused checks passing:**
+implementation2.9.3.1 compiles typed attached/marker if branches and attached while
+with a local return/undef boundary. Nested values, lazy conditions, scoped with,
+the existing loop guard, failure/reuse and function-MVP diagnostics pass. New28
+checks and direct AST/with consumers make63 successful checks;22 positive sources
+run natively and twice in fresh emitted code, including both exact book examples.
+Syntax checks and render pass. This adds neither function statement bodies nor
+lexical capture. Switches/fallback2.9.3.2 and full focused reconciliation2.9.3.3
+remain open, with canonical/public2.9.2 separately deferred. The original33-source
+comparison (7 healthy/26 gaps) is retained as historical intake; its function
+statement case is outside the existing Perl MVP. The separate no-edge default E
+omission remains lifecycle27-owned and is excluded from the control-flow oracle.
+See `docs/knowledge/perl-actionir-ast-block-value-lowering.md` for current proof.
 
 **Known Dart limitation — nested callback identity:** distinct nested `with` callbacks
 can fail with a false `with -> with` recursion cycle. Nested `map_leaves` callbacks
