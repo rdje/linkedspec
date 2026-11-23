@@ -491,9 +491,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Twenty-eight Dart static/source/compilation/call/query tests and neutral semantic contract; eight public native compiled/index/runtime controls and durable recipe; exact range/current deltas, prior evidence retention, all doctrines, both histories, Knowledge freshness, rendered mdBook and staged scope.
   Canonical trigger: `none` — bounded required reading, diagnostic intake and documentation; no source, public contract or infrastructure changes.
-  Comprehension: Static completion normalizes missing-target failures, joins authored rule/member/edge/lifecycle identity to compiled owners, emits canonical graph/source/decision evidence and extends call/staged/generated projection. Action-edge guards require compiled selector agreement; grouped or regex-decoy target substring scanning can lose the authored selector before that guard. Regex slots retain authored self/standalone ownership; lifecycle payload count/marker checks reject mismatched joins. Member ranges track delimiters/quotes/leading regex, while explicit target scanning searches whole-member arrow/name substrings. Typed return shapes retain literals, containers and codeblock signatures; rule shape prefers whole-rule E then known edge shape, wrapping repetition. IDs escape exact UTF-8 bytes before canonical rank/order sorting. Dependency-free SHA-256 pads exact bytes, expands 64 words and masks 32-bit rounds; existing vectors and graph source identity remain selected proof. Emitter prefix defines generated v2/format2, diagnostic callback identity wrapper and begins the semantic counterpart; completion belongs to .1.34.
-  Findings: Eight public native compiled/index/runtime controls establish four semantic constructor failures while every source compiles and executes its expected input. Shared-selector groups with both prefix/non-prefix targets extend existing startup .70.1/.70.3; regex-arrow absent/mismatched selector decoys are owned by new .2.22 and two children. Four separate/clean/same-index/direct controls preserve correct query source forms and byte spans. The strict identity guard exposes the earlier source-correlation error; do not weaken it. All earlier .2.1-.2.21/startup findings remain intact. No raw-query, UTF-8-constructor, observed/emitted/reconstructed, other-backend or MCP reproduction is claimed.
-  Verification: Physically read semantic_static_projection.dart 382-1664 through EOF in six complete untruncated outputs, sha256.dart 1-162 through EOF, and source_emitter.dart 1-55 in complete outputs: 1,500 fragments / 42,984 baseline-identical bytes with unchanged ordered digest. All 28 selected tests and neutral semantic six-group/twenty-query/128-mutation checks pass at unchanged rollout9/0/admission6/0. Both complete eight-case recipe blocks replay; independent assertions verify compiled target/index/block facts, exact constructor failures, all eight runtime values and successful query source forms/member text/UTF-8 spans. Full 115-path/169-range/55-child reconstruction, prior evidence retention, doctrines, both histories, Knowledge and rendered-book proof belong to this commit.
+  Comprehension: Exact historical .1.33 narrative: docs/knowledge/dart-semantic-indexed-edge-correlation-gaps.md.
+  Findings: Exact historical .1.33 narrative: docs/knowledge/dart-semantic-indexed-edge-correlation-gaps.md.
+  Verification: Exact historical .1.33 narrative: docs/knowledge/dart-semantic-indexed-edge-correlation-gaps.md.
   Commit: `DART-STARTUP-READING.1.33 - own indexed edge source-correlation failures`
 
 - ID: `DART-STARTUP-READING.1.34`
@@ -1639,6 +1639,7 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 - ID: `DART-STARTUP-READING.2.10`
   Status: `in_progress` — bounded runtime prerequisite implemented by TYPE-REFERENCE-BOOK.1.2.23.3.31.6.2; broad closeout remains open.
+  Deferred public correction: Overview's nested-callback limitation is stale against31.6.2. Reconcile in this closeout after numeric2.12.3 under24; no activation here.
   Goal: Separate callback recursion identity from helper names while preserving real bound-codeblock recursion rejection.
   Dependencies: Startup `.3`, `.4` and `.5` remain required for full startup/public closeout; source finding from `.1.18`. The director’s focused feature phase executes bounded runtime prerequisite TYPE-REFERENCE-BOOK.1.2.23.3.31.6.2 without a new full-reading audit.
   Acceptance: Allow distinct nested contextual/explicit callbacks through helper and receiver with and tree traversal without treating the helper name as callable identity. Preserve the bound callback identity through helper/receiver dispatch so direct, mutual and helper-mediated cycles report the correct ordered callable cycle. Resolve callbacks before installing scoped values; preserve once-only argument evaluation, copied parameter/rest values, restoration on success/failure and the separate map_leaves! receiver guard. Cover nested same/different helpers, sequential calls, named callbacks and real recursion through native, reconstructed, generated-plan and fresh emitted execution. Use the existing neutral contract and Lua identity record as evidence, not fresh backend proof; own any cross-backend follow-up. Update public evidence and use canonical proof at public closeout.
@@ -1726,24 +1727,40 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   - [x] **LOCKSTEP** — Book/render/KM/36 preservation/history PASS; exact canonical receipt governs normal commit.
 
 - ID: `DART-STARTUP-READING.2.12`
-  Status: `pending`
+  Status: `in_progress`
   Goal: Preserve finite Dart numeric values through arithmetic and scalar-text conversion.
   Dependencies: Startup `.3`, `.4` and `.5`; finding from `.1.20`; coordinate startup .55 numeric/text boundaries and .20 numeric input grammar.
-  Children: `.2.12.1`, `.2.12.2`, `.2.12.3`
+  Children: `.2.12.1`, `.2.12.2`, `.2.12.3`, `.2.12.4`
   Evidence: docs/knowledge/dart-large-number-helper-corruption.md retains eleven native/SpecFile-JSON and Perl facade/source controls. Direct positive/negative 1e20 survives, but adding zero or cat clamps to signed-64 endpoints. max-int plus one wraps negative, and abs(min-int) remains negative. Perl preserves the corresponding finite values. Five direct/small/invalid controls agree; these are value changes, not a claim to arbitrary-precision arithmetic.
 
 - ID: `DART-STARTUP-READING.2.12.1`
-  Status: `pending`
+  Status: `done`
+  Activation: `0a9cfa1e7d85b4d37ef2a950b964a834692d3e48`; constructor/all11/HEAD receipt/post-pointer/brief0/clean.
+  Verification tier: `focused`
+  Focused checks: Numeric61/original11, actual source/oracle REDs, Perl11+2; neutral1/direct26, format/analyze/book,39 preservation controls, histories/hooks.
+  Canonical trigger: Designated2.12.3/final push; no runtime, neutral-contract, generated-format or CI-owner change.
+  Claim verification: none: Authored correctness examples and source inventory.
+  Gate prerequisite: Exact closed1.33 fields/card and39 controls; contracts/limits unchanged.
   Goal: Freeze numeric range, conversion and scalar-text expectations for the affected Dart consumers.
   Dependencies: Startup gates; coordinate SESSION-STARTUP-READING.55.1/.55.2 and .20.
   Acceptance: Lock all eleven intake cases against independent finite-value expectations and the scalar-numeric contract. Audit integral conversion and arithmetic in helpers, reducers, scalar text, indexes/diagnostics and actual callers; distinguish measured failures from source inventory. Reconcile decimal/scientific spelling separately from magnitude and sign preservation. Define supported adjacent integer/double boundaries, fractions, nonfinite results and signed zero without promising arbitrary precision or silently adopting a host's overflow.
-  Verification: `pending`; two helper saturations, two text saturations, integer addition wrap and negative abs reproduce through both Dart carriers; five controls agree with Perl.
-  Commit: `pending`
+  Verification: Reviewer61/32RED29 controls; original6/5, Perl11+2/source and2 actual input REDs PASS; neutral1/direct26/analyze/format/book/39 controls. No runtime change; comparison2.12.4 deferred.
+  Correction: Fixed Hash/scalar inventory distinction; cancelled pre-landing commit143.
+  Commit: `DART-STARTUP-READING.2.12.1: freeze finite numeric boundary expectations`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Public Dart32 RED/29 controls; LinkedSpec::Get/source13 PASS.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Numeric/json/text seams in dart/lib/src/runtime/interpreter.dart.
+  - [x] **FIX** — Freeze61/input inventory; runtime2.12.2 next, mixed policy separate.
+  - [x] **ADDRESSED (verified)** — Reviewer/original11/Perl13 and2 actual input REDs PASS.
+  - [x] **NO REGRESSION** — Neutral1/direct26, fatal analysis/format PASS; runtime unchanged.
+  - [x] **LOCKSTEP** — Numeric book/render/KM/39 controls/history; normal hooks required.
 
 - ID: `DART-STARTUP-READING.2.12.2`
   Status: `pending`
   Goal: Remove Dart helper saturation and unchecked host-integer arithmetic at the resolved boundaries.
   Dependencies: `.2.12.1` and startup gates.
+  Boundary ownership: Current61 includes remainder511/-512 instead of1 and max-int avg/even median-1. Repair owned here. Mixed comparison1/0 agrees with Perl; qualified observations and policy2.12.4 stay separate.
   Acceptance: Preserve accepted finite results without unconditional out-of-range toInt conversion; prevent integer wrap and negative absolute values. Apply one resolved conversion policy to the confirmed numeric and text consumers; audit reducers and remainder/rounding paths without claiming untested repair. Preserve invalid-to-null, exact arities, boolean rejection, strict decimal inputs, small integer kinds and signed zero. Add focused independent boundary and regression controls.
   Verification: `pending`
   Commit: `pending`
@@ -1754,6 +1771,15 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Dependencies: `.2.12.2`.
   Acceptance: Verify native, reconstructed, generated-plan and fresh emitted/primary execution, with exact value/kind/sign/text controls and nested outward consumers. Run scalar-numeric/text and direct-dependent checks, coordinate separately owned backend work, update public limitations and use canonical verification at public closeout.
   Verification: `pending`
+  Commit: `pending`
+
+- ID: `DART-STARTUP-READING.2.12.4`
+  Status: `deferred`
+  Priority: P2 policy after2.12.3 under24; current product repair proceeds.
+  Goal: Settle mixed represented-integer/double comparison precision.
+  Reproduce/impact: Perl/Dart max-int versus2^63.0 returns eq1/lt0; mathematical represented ordering is0/1. Both public/source probes agree; no normative defect classification. Exact model/coercion remains unselected.
+  Acceptance: Resolve the director choice and number-model/ordering scope, coordinate existing Rust55.1 and separate spelling55.2, then own any required backend/carrier/docs repair with independent controls. Preserve both original observations.
+  Blocker: Director precision question pending; no blocker to2.12.2.
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.13`
@@ -2294,12 +2320,13 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 ## Current Frontier
 
-Product-first PNT under director24. Entry3.2.3.0 qualifies the conflict;3.2.3.1 needs director decision.
-SDK25.2/case25.4 are implemented. Gate24.2 is committed with exact canonical/Dart proof at a81be1303. Public25.3 is committed at51bd556. Compound scanner2.2.1 is implemented/focused144; broad54.3/full3.2/51.1 remains.
+Product-first PNT under22/24. Numeric2.12.1 freezes61 with32 corruptions/29 controls;
+implementation2.12.2 is next. Mixed precision2.12.4 and broader admission/maintenance stay separate.
+Entry3.2.3.1 still needs its director decision.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.12.1` | `pending` | Freeze finite numeric range/text expectations before repairing corruption. |
+| 1 | `DART-STARTUP-READING.2.12.2` | `pending` | Implement the unchanged numeric contract; retain qualified comparison2. |
 
 ## Decisions
 

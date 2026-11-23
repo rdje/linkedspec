@@ -12,6 +12,14 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-23 — freeze Dart finite numeric boundary expectations
+
+DART-STARTUP-READING.2.12.1 retains the exact original11 and authors61 total cases with value/kind/sign/zero/text expectations. Native and JSON-round-tripped SpecFile routes reproduce32 corruptions with29 controls; the original six failures/five agreements remain. Added coverage exposes integer remainder511/-512 instead of1 and max-int average/even-median-1. The conversion/arithmetic inventory follows actual numeric, text, key, diagnostic and index callers, distinguishing execution from source-only inventory. Runtime code is unchanged;2.12.2 implements next and2.12.3 owns wider carrier/public admission.
+
+Public Perl13 prove the original11 finite values plus two qualified comparisons and exact actual source lowerings, without context errors. Both Perl/Dart retain mixed max-int/upper-double eq1/lt0; the initial mathematical0/1 draft was not reference-reconciled and receives no normative credit. Deferred2.12.4 owns the pending precision/coercion decision. Scientific/full-decimal text policy remains separate. The corrected observer retains current accepted-null provenance; Perl comparison coerces a copy so recorded text stays String.
+
+The independent reviewer validates all61 observations and original source identity, then actual source/oracle mutations fail a healthy42 control. Fatal analysis/format, neutral1/direct26 and rendered numeric book pass. Exact closed1.33 fields move verbatim to their canonical card;39 preservation/corruption controls retain all original contracts/limits. Generated outputs remain ignored/local; no proof payload is tracked. Constructor0a9cfa1e7 is confirmed clean with exact landed39-path identity, promoted canonical receipt, normal11 and brief0. A stale overview callback paragraph is logged under its already-deferred2.10 closeout, without activating it.
+
 ## 2026-11-23 — register Dart constructor carrier and source regression
 
 DART-STARTUP-READING.2.11.3 retains the unchanged29/original9 and4 boundary inputs. Five admission groups pass: actual probe population/native/SpecFile values,8 corrupt-result controls,2 changed-source/oracle inputs, validated native/restored plans twice, and29 fresh analyzed emitted modules with two calls each. A different actual emitted body with the same logical identity fails the original oracle; restoring it passes again. Ordinary discovery and explicit canonical CI require/run the authored probe, fixture and consumer.

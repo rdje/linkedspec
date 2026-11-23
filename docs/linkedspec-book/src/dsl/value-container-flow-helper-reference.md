@@ -1041,6 +1041,10 @@ Comparisons return numeric `1`/`0`. Rounding uses halves away from zero; integer
 modulo is `a - floor(a/b)*b`, with a nonzero result having the divisor's sign.
 Array-form min/max and array reducers have their separate signatures below.
 
+Dart's confirmed large-value conversion, arithmetic and reducer limits are described
+in [current Dart numeric limits](values-containers-and-flow-helpers.md#current-dart-numeric-limits).
+The repair contract is frozen; implementation and wider carrier admission remain pending.
+
 | Helper | Result | Use it when |
 | --- | --- | --- |
 | `num_abs(value)` | scalar number or `undef` | absolute value. |

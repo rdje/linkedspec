@@ -124,3 +124,16 @@ print('Two grouped failures extend startup .70; two regex-arrow failures belong 
 print('All eight runtime values equal their exact input; successful source forms, members and byte spans verified')
 DART133_VERIFY
 ```
+
+
+## Closed startup reading .1.33 — preserved November23
+
+These three original fields are retained verbatim from clean 0a9cfa1e7d85b4d37ef2a950b964a834692d3e48.
+Other metadata, baseline, scope, tier, selected checks and commit remain in the task tree.
+This is source preservation for numeric2.12.1 task headroom, with no new runtime verification.
+
+```text
+  Comprehension: Static completion normalizes missing-target failures, joins authored rule/member/edge/lifecycle identity to compiled owners, emits canonical graph/source/decision evidence and extends call/staged/generated projection. Action-edge guards require compiled selector agreement; grouped or regex-decoy target substring scanning can lose the authored selector before that guard. Regex slots retain authored self/standalone ownership; lifecycle payload count/marker checks reject mismatched joins. Member ranges track delimiters/quotes/leading regex, while explicit target scanning searches whole-member arrow/name substrings. Typed return shapes retain literals, containers and codeblock signatures; rule shape prefers whole-rule E then known edge shape, wrapping repetition. IDs escape exact UTF-8 bytes before canonical rank/order sorting. Dependency-free SHA-256 pads exact bytes, expands 64 words and masks 32-bit rounds; existing vectors and graph source identity remain selected proof. Emitter prefix defines generated v2/format2, diagnostic callback identity wrapper and begins the semantic counterpart; completion belongs to .1.34.
+  Findings: Eight public native compiled/index/runtime controls establish four semantic constructor failures while every source compiles and executes its expected input. Shared-selector groups with both prefix/non-prefix targets extend existing startup .70.1/.70.3; regex-arrow absent/mismatched selector decoys are owned by new .2.22 and two children. Four separate/clean/same-index/direct controls preserve correct query source forms and byte spans. The strict identity guard exposes the earlier source-correlation error; do not weaken it. All earlier .2.1-.2.21/startup findings remain intact. No raw-query, UTF-8-constructor, observed/emitted/reconstructed, other-backend or MCP reproduction is claimed.
+  Verification: Physically read semantic_static_projection.dart 382-1664 through EOF in six complete untruncated outputs, sha256.dart 1-162 through EOF, and source_emitter.dart 1-55 in complete outputs: 1,500 fragments / 42,984 baseline-identical bytes with unchanged ordered digest. All 28 selected tests and neutral semantic six-group/twenty-query/128-mutation checks pass at unchanged rollout9/0/admission6/0. Both complete eight-case recipe blocks replay; independent assertions verify compiled target/index/block facts, exact constructor failures, all eight runtime values and successful query source forms/member text/UTF-8 spans. Full 115-path/169-range/55-child reconstruction, prior evidence retention, doctrines, both histories, Knowledge and rendered-book proof belong to this commit.
+```

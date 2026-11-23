@@ -7,14 +7,152 @@ answers:
   - why does Dart cat clamp 1e20 to a signed integer endpoint
   - can Dart num_add wrap and num_abs return a negative result
   - which task owns Dart finite number conversion and arithmetic repair
-date: 2026-09-09
-status: confirmed-open
+  - why does Dart num_mod of the maximum integer return 511
+  - why can Dart average or median of positive maximum integers be negative
+  - why does Dart compare its maximum integer as equal to the next double
+  - does Dart Hash key conversion use the cat scalar-text adapter
+date: 2026-11-23
+status: contract frozen; implementation2.12.2 and carrier admission2.12.3 pending
 tags: [dart, numeric, scalar-text, overflow, conversion, startup, defect]
-evidence: "DART-STARTUP-READING.1.20; eleven Dart native/SpecFile-JSON and Perl facade/source controls; interpreter.dart numeric add at 7493, abs at 7532, fold at 7614, _jsonNumber conversion at 7740 and scalar text conversion at 7879; gated .2.12.1-.2.12.3 alongside startup .55 and .20."
-reverify: "Run DART_NUMBER_BOUNDARY and DART_NUMBER_BOUNDARY_VERIFY below; assertions pin pre-repair output and JSON kinds."
+evidence: "DART-STARTUP-READING.2.12.1; authored61 including exact original11 and2 qualified reference comparisons; actual native/JSON-round-tripped SpecFile32 RED/29 controls; original6 RED/5 agreements; current Perl11+2 finite values/source lowerings; actual source/oracle counterexamples. Runtime unchanged from clean0a9cfa1e7."
+reverify: "bash tools/run_python_project_data.sh tools/review_dart_numeric_contract.py --pre-repair --perl; current producer tools/probe_dart_numeric_boundaries.dart. The pre-repair flag requires the intake runtime; historical September fences retain their original dated limits."
 ---
 
-# Large finite value corruption
+# Current finite-number contract — November23
+
+`DART-STARTUP-READING.2.12.1` freezes
+`dart/test/fixtures/finite_numeric_boundary_contract.json` before the runtime repair.
+Its original eleven names and expressions are checked against the authored September
+recipe retained in clean `0a9cfa1e7d85b4d37ef2a950b964a834692d3e48`.
+Fifty additional cases cover adjacent integer/double values, conversion,
+arithmetic, rounding, modulo, reducers, invalid inputs and signed zero, including
+two explicitly qualified reference-comparison observations.
+The fixture contains authored expectations, not captured candidate outputs.
+
+All61 execute through native and actual JSON-round-tripped SpecFile routes. The
+corrected intake has32 failing values/kinds and29 healthy controls; both routes
+agree, have no helper diagnostics, and finish at cursor1. The original eleven
+retain six value corruptions and five agreements. This is contract/intake proof;
+implementation2.12.2 and carrier/public admission2.12.3 remain separate.
+
+## Resolved result boundaries
+
+- Keep exact signed64 integer inputs and in-range integer results. Promote wider
+  arithmetic results to the existing finite binary64 representation; never wrap.
+  This grants no arbitrary-precision public value or wider exact-integer promise.
+- A finite whole double normalizes to integer only within `[-2^63,2^63)`.
+  The upper bound is exclusive; comparing against a rounded double version of
+  signed64 maximum does not establish a safe conversion. Wider finite results
+  preserve their represented magnitude and sign as numbers.
+- Preserve integer means and even medians that fit signed64, including the mean
+  of two maximum integers. Intermediate integer overflow must not change their
+  value. Other binary64 rounding and nonfinite-result rejection remain explicit.
+- Preserve two qualified current reference-comparison observations while the
+  precision policy remains unselected: max-int versus double `2^63` yields eq1/lt0
+  on both Perl and Dart. Mathematically the represented integer precedes that
+  double, but the existing numeric authority does not settle this coercion edge.
+  Policy2.12.4 owns the explicit director question and any subsequent repair;
+  these rows do not ratify a new portable precision or equality contract.
+- Keep strict decimal-string inputs, Boolean rejection, arities, invalid-null,
+  halves-away-from-zero rounding and divisor-signed integer remainder from ADR0029.
+  Helper negative zero normalizes to integer0; the direct `-0.0` literal retains
+  its number/sign, while scalar text is `"0"`.
+- The selected Dart-local text examples for positive/negative1e20 use full decimal
+  digits without `.0`, preserving their magnitude. Perl currently uses scientific
+  strings `"1e+20"`/`"-1e+20"`. Portable spelling remains SESSION55.2-owned; this
+  intake neither changes the neutral text fixture nor grants cross-backend spelling.
+  Hash keys use the independent `_stringValue` route; no uniform key spelling is inferred.
+
+## Additional reproduced failures and ownership
+
+The same actual native/SpecFile probe returns511 for
+`num_mod(9223372036854775807,3)` and-512 for
+`num_mod(-9223372036854775808,3)`, where both floor remainders are1.
+Average and even median of two maximum integers return-1. These are newly measured
+Dart failures, owned by2.12.2 alongside the saturation/wrap repair;2.12.3 owns their
+carrier/public admission. There is no fresh emitted-execution claim here.
+
+The mixed comparisons `num_eq(9223372036854775807,9223372036854775808.0)` and
+corresponding `num_lt` return1/0 on both Dart and current Perl, with each actual
+Perl lowering present and no context error. The initial draft selected0/1 before
+checking the reference; that target receives no normative credit. The two rows
+now explicitly retain the current reference compatibility and remain separate
+from the32 corruption cases. Deferred2.12.4 owns the precision/coercion decision,
+after product2.12.3; the pending director question does not block2.12.2. No new
+Perl defect or five-backend comparison policy is inferred from these observations.
+
+The mechanisms are localized in `dart/lib/src/runtime/interpreter.dart`:
+`_callNumericHelper` computes modulo through an integer-returning floor and
+unchecked multiplication/subtraction; average/median add native integers before
+division. `_numericCompare` delegates to mixed `num` operators and retains the
+reference coercion pending2.12.4. The public probe exposes actual returned values
+before classification; the arithmetic expectations are independent.
+
+## Conversion and consumer inventory at clean0a9cfa1e7
+
+This is an affected-source inventory, not a claim that every listed route has a
+fresh measured defect. The61 cases above identify the executed failure population.
+
+| Source seam | Actual callers and required boundary |
+| --- | --- |
+| `_numValue`, `_numericList` | Finite numeric operands or strict untrimmed decimal text; shared scalar helpers and array reducers. Action literal parsing uses `num.parse` in `action/action_parser.dart`; source numeric grammar remains startup20-owned. |
+| `_numericFold`, `_unaryNumber`, `_minMax` | Add/subtract/multiply/divide, abs/floor/ceil/round, scalar/array min/max; preserve arities and null handling. Ordinary free/receiver aliases share `_callPureHelper` and this numeric dispatcher. |
+| `_callNumericHelper` reducer branches | Sum, average, odd/even median, range, clamp and signed modulo all reach `_jsonNumber`; native integer intermediate arithmetic and integer-returning rounding require repair. |
+| `_jsonNumber`, `_isInteger` | Final numeric normalization across those helpers/reducers. Range checking must precede `toInt`; finite/zero and exact integer input handling remain explicit. |
+| `_numericCompare` | All six numeric relations, including their governed word/symbol/receiver routes. Current mixed coercion agrees with Perl in the two qualified rows; policy2.12.4 remains separate from the arithmetic repair. |
+| `_scalarString` | `cat`, scalar/String bridges, length, split/substr/replace/affix/predicates, lexical sort/compare, Array scalar-key/contains/join/transforms/grep/wrap and regex pattern/flag/replacement conversion. A numeric scalar-text correction propagates through these callers. |
+| `_stringValue` | Independent null-to-empty/host interpolation used by Hash construction/read/write/key helpers and evaluated rule names. It does not call `_scalarString`. A numeric producer correction can change its input value; scalar-text spelling and Hash-key spelling are not one adapter or one admitted contract. |
+| `_diagnosticOutputFragment` | `print`, `say` and `print_each` use the same scalar text adapter. Outward value/key/diagnostic checks belong to2.12.3, not an inferred fresh result here. |
+| `_intValue`, `_nonNegativeInt` | Exit status, input_slice start/width, take/drop/slice counts and substr offsets. These retain separate count/Boolean/default policies; slice end overflow remains2.14-owned. Do not replace their contract with numeric-result projection. |
+| `_captureAt`, `_indexValue`, `_arrayIndex`, `_literalNonNegativeInteger` | Capture/read indexes, legacy bound-list writes and indexed child-push overload use integral coercions. Preserve their respective selector policies; this source inventory is not a new executed index/diagnostic defect claim. |
+| Staged direct text plan | `action/action_parser.dart` checks finite/nonnegative/whole group index before `toInt`. It is metadata/provenance validation, not a numeric helper result. |
+| Other integer domains | `parser/spec_parser.dart` parses bounded counts/selectors with `int.tryParse`; staged registry parses function path indexes; semantic static projection parses selector correlation; trace/CLI parse integer options. Primary CLI trace uses BigInt and caps at500 before `toInt`. Recognition transaction's `validateProgress` converts neutral fixture offsets. MCP converts two-digit SHA256 hex bytes with `int.parse`; semantic query's `double.tryParse` is a lexical predicate. These are distinct input/metadata domains and are unchanged. |
+| Result/carrier boundary | `_copyValue` leaves primitive numbers unchanged and `RuntimeParseResult.toJson` exposes the value. Generated-plan/source execution delegates to `executeGeneratedWithPlan` and the runtime; fresh plan/emitted/primary admission remains2.12.3-owned. |
+
+Paths in the table are under `dart/lib/src/` unless given in full. Rebuild the
+conversion inventory with `rg -n` for `toInt`, `truncateToDouble`, rounding and
+numeric parsers under `dart/lib`, then follow the named actual callers. This is
+scoped to numeric-value and conversion consumers, not every cursor counter or
+internal integer addition in the parser.
+
+## Current authored probes and distinguishing controls
+
+```bash
+bash tools/run_dart_project_data.sh run tools/probe_dart_numeric_boundaries.dart --check dart/test/fixtures/finite_numeric_boundary_contract.json
+bash tools/project_data_run.sh perl -Iperl tools/probe_perl_numeric_boundaries.pl --check --include-qualified dart/test/fixtures/finite_numeric_boundary_contract.json
+bash tools/run_python_project_data.sh tools/review_dart_numeric_contract.py --pre-repair --perl
+```
+
+At this intake the first command exits1 on the32 actual differences; the peer and
+reviewer exit0. After implementation, omit `--pre-repair` and require the unchanged
+61 expectations to pass. The reviewer independently checks kinds, values, signs,
+acceptance, cursor, diagnostics, route/population identity and original source
+expressions rather than trusting `matches_contract`. A healthy one-case42 probe
+passes; changing the actual source to43 or its independent oracle to43 makes the
+real Dart producer fail and changes the distinguished observation. No file is
+written by these probes/reviewer; optional captured logs stay ignored/local.
+
+Current Perl11 plus the two qualified comparisons use public `LinkedSpec::Get`,
+`call_spec_handler_subst` and actual dumped source. Finite values agree within
+their stated scope and each exact lowering occurs in the generated source, with
+no context error. The two text results retain String kind.
+This is source inspection plus facade execution, not fresh standalone Perl module
+execution or a complete historical toolchain replay.
+
+The observer/contract corrections are explicit. The first Dart epoch reported40 RED because
+it reused September's `matched=false` assumption for null. The accepted-null
+repair [[dart-accepted-null-return-provenance]] now correctly preserves this
+carrier's matched child, even for null; all61 raw observations stay unchanged when
+the probe uses authored `matched=true`/cursor1, restoring six healthy null controls.
+That34-RED draft still included the two unvalidated mixed-comparison targets;
+actual Perl reconciliation qualifies them as reference observations, leaving32
+corruptions and29 controls without changing runtime code or observed values.
+The first Perl checker numerically compared the stored scalar itself, changing
+the two text values' JSON kind. It now coerces a copy; corrected fresh11 preserve
+the actual scientific Strings. Earlier local epochs remain separate and receive
+no corrected-observer/text-kind credit. No runtime source changes in this slice.
+
+## September9 intake — historical
 
 Dart preserves direct positive and negative 1e20 literal returns. Applying num_add(value, 0)
 or scalar-text cat changes their magnitude to a signed-64 endpoint. Integer addition can

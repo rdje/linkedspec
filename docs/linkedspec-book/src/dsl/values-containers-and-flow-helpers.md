@@ -53,6 +53,23 @@ On Rust this returns `["100000000000000000000",21,{"100000000000000000000":7}]`.
 
 Embedding a nonfinite Rust numeric value produces JSON null. The portable `cat` spelling contract remains distinct from this numeric transport behavior.
 
+### Current Dart numeric limits
+
+Dart currently preserves direct positive and negative `100000000000000000000` literal returns, but several numeric and scalar-text operations corrupt those values. The repair contract is frozen; implementation is pending.
+
+| Expression | Current Dart result |
+| --- | --- |
+| `num_add(100000000000000000000,0)` | `9223372036854775807` |
+| `num_add(-100000000000000000000,0)` | `-9223372036854775808` |
+| `cat(100000000000000000000,"")` | `"9223372036854775807"` |
+| `cat(-100000000000000000000,"")` | `"-9223372036854775808"` |
+| `num_add(9223372036854775807,1)` | `-9223372036854775808` |
+| `num_abs(-9223372036854775808)` | `-9223372036854775808` |
+
+Remainders, rounding and aggregate reducers also have confirmed large-value failures. The planned correction preserves finite magnitude and sign, prevents integer wrap and keeps existing invalid-to-null and signed-zero rules. It does not promise arbitrary-precision integers. Scientific versus full-decimal scalar-text spelling remains a separate portable policy.
+
+At the adjacent mixed-number boundary, both Perl and Dart currently return `1` for `num_eq(9223372036854775807,9223372036854775808.0)` and `0` for the corresponding `num_lt`. These are qualified reference observations; the precision/coercion decision is separate from the value-corruption repair.
+
 ### Evaluated values and later side effects
 
 Perl retains each evaluated array element, hash key/value and callable argument before the next operand executes. A later assignment or mutation updates the working binding; earlier values retain what was read. This returns `["before","inside","inside"]`:

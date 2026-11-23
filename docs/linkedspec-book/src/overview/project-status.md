@@ -3034,8 +3034,9 @@ baseline20 mismatches while retaining nine controls, ordered effects, early
 source snapshots, nested isolation and removed-selector rejection. The five-group
 consumer tests the actual probe population and changed source/expectation inputs;
 a changed emitted module fails the original oracle and restoration passes again.
-It runs in ordinary Dart discovery and explicit canonical CI, whose exact receipt
-governs public closeout. Canonical one-source flat_array splicing is recognized;
+It runs in ordinary Dart discovery and explicit canonical CI. The exact candidate
+passed canonical CI with the complete Dart gate, both CLI modes and the corpus;
+the receipt is promoted to the committed admission. Canonical one-source flat_array splicing is recognized;
 existing variadic Hash-value compatibility and broader arity caveats remain.
 
 Current Perl comparison now passes all nine original values and their emitted
@@ -3044,6 +3045,15 @@ the separate generic-flat repair resolved them. The source observer is qualified
 for assignment bookkeeping and proves returned payload inclusion only. Broader
 odd-arity/map-list policy stays separate; no new Dart builtin alias is granted.
 Recipes and exact limits: `docs/knowledge/dart-hash-splice-pairing-gap.md`.
+
+**Dart finite-number contract, implementation pending:** the authored61 preserve
+the original eleven inputs and add conversion/arithmetic/reducer/invalid/zero
+boundaries. Current native and JSON-round-tripped SpecFile execution exposes32
+corruptions with29 controls. Two controls retain current Perl/Dart mixed-number
+coercion as qualified observations, with a separate precision-policy decision.
+Perl's original eleven finite values and inspected source lowerings pass. The
+numeric runtime repair is next; no new emitted or portable comparison admission
+is claimed. See the [current numeric limits](../dsl/values-containers-and-flow-helpers.md#current-dart-numeric-limits).
 
 **Known Dart limitation — nested callback identity:** distinct nested `with` callbacks
 can fail with a false `with -> with` recursion cycle. Nested `map_leaves` callbacks
