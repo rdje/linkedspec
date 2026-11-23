@@ -2,6 +2,8 @@
 id: three-objective-language-readiness
 title: Three bounded probes compose existing primitives while preserving authoring costs and open defects
 answers:
+  - "why did constructor admission reject committed mixed control sources"
+  - "how does constructor CI admission preserve older historical controls"
   - "what do the three language readiness objectives establish together"
   - "does successful nesting context and lossless parsing prove language completeness"
   - "which authoring costs remain after the three representative probes"
@@ -30,7 +32,7 @@ answers:
   - "how do seven progressive source views preserve historical objective evidence"
   - "why does historical recovery reject the committed Dart compound scanner repair"
   - "how does current Dart alias and storage repair preserve committed historical images"
-date: 2026-11-22
+date: 2026-11-23
 status: bounded evidence reconciliation; exact canonical acceptance governs parent closure
 tags: [language-readiness, recursion, context, lossless, authoring, evidence]
 evidence: "Historical probes retain evidence, authoring costs and open defects; no completeness claim follows."
@@ -354,3 +356,47 @@ exits0: all134 restored inputs/84,613,241 bytes and22 recovery controls retain t
 identities, deterministic capture agrees, and healthy original-log reads and
 tracked writes remain0. This is historical integrity, not fresh historical runtime
 execution. A fresh exact staged canonical run remains required for landing.
+
+## November23 constructor admission prerequisites
+
+`DART-STARTUP-READING.2.11.3` owns only the source-view repairs reached while
+qualifying constructor admission. Canonical30661 passes the repaired storage
+review, then rejects the current action parser before backend/Dart execution.
+The focused source checker also reaches the changed interpreter; direct controls
+reject the candidate CI registration and three added Perl owner declarations.
+These are source-admission boundaries, not new parser failures or historical replay.
+
+The action view checks committed mixed-controlcd780 and parent2119, retaining the
+complete preceding scanner admission, scanner6fd/parent51bd and alias inverse.
+The independent producer executes both earlier validators from their actual Git
+sources and compares their full reports. Alias-only and scanner-only input reject
+as current source. The runtime view separately verifies the exact regular Git
+images and parents for observer2119, mixed-controlcd780 and constructor6d79, then
+exposes the unchanged e007 runtime image to every earlier inverse and falsifier.
+No old image declaration, historical result or runtime expectation is refreshed.
+
+The candidate view checks both exact CI insertions and the three owner additions
+against committed6d79 preimages. It also pins the actual constructor consumer,
+fixture and probe. Earlier CI and storage controls consume their original source
+views; new candidate controls reject additional drift. These views compose before
+the existing factory source reader while its own report and controls stay intact.
+The switch-capture fixture's two final assertions are checked against actual
+committedba129 source; removing exactly those additions preserves its original
+tail comparison and historical-capture immutability assertion.
+
+The source-image producer passes all earlier control populations plus eleven
+constructor and four runtime-successor denials. The first isolated replay80230
+finds one remaining storage falsifier receiving live input; its caller is repaired
+to use the existing predecessor view, without changing any old hash or control.
+The complete original isolated producer then exits0 as62367. It preserves134
+recovered inputs/84,613,241 bytes, deterministic capture,22 recovery controls,
+714 governance denials,9 runtime-source denials and every earlier image/source
+population. Healthy original-log reads and tracked writes remain0. Its actual
+reader closes241 observed inputs within251 declarations, including the three
+constructor sources; outputs remain ignored local data.
+
+Use the existing `reverify` command in this card and
+`bash tools/run_python_project_data.sh tools/test_current_objective_images.py`.
+This proves historical integrity and exact source identities. It supplies no fresh
+historical runtime execution, other-backend admission or whole canonical pass.
+The exact staged canonical gate with the complete Dart component remains required.

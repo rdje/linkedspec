@@ -2,6 +2,10 @@
 id: dart-hash-splice-pairing-gap
 title: Dart hash construction copies explicit splice tokens before pairing
 answers:
+  - "which Dart hash splice regression runs in canonical CI"
+  - "does Dart hash splice proof execute fresh emitted modules"
+  - "how does Dart hash splice proof reject missing cases or fake source"
+  - "does Dart spec validation reserve flat_array as a builtin helper name"
   - "what is the Dart hash constructor splice token contract"
   - "does current Perl still reject hash flat meta map splices"
   - "which helper forms splice into Dart hash constructors"
@@ -12,10 +16,10 @@ answers:
   - does Dart hash support flat_array key value tokens
   - which task owns Dart hash splice order and duplicate repair
 date: 2026-11-23
-status: implementation2.11.2 focused passing; carrier/public admission2.11.3 pending
+status: constructor carrier regression implemented; canonical receipt governs public closeout
 tags: [dart, runtime, hash, harray, constructor, flat, splice, startup, defect]
-evidence: "DART-STARTUP-READING.2.11.2 fixes raw argument pairing and late map merging. The unchanged29 authored expectations/original9 pass on native and SpecFile routes (baseline20 mismatches/9 matching controls); selected6 Array/Hash/binding regressions pass, including the existing variadic flat_array Hash-value form. Canonical one-source flat_array splices are recognized; broader arity/odd/map-list policy remains FUTURE5-owned. Full carriers/public admission remain2.11.3-owned. Dated peer/source observations and original intake are retained below."
-reverify: "Run tools/probe_dart_hash_splice.dart --check against dart/test/fixtures/hash_constructor_splice_contract.json through tools/run_dart_project_data.sh;29 native/SpecFile expectations now pass. Exact selected compatibility command and limits below."
+evidence: "DART-STARTUP-READING.2.11.3 retains the unchanged29 fixture/original9 and4 boundaries. Five admission groups pass: real native/SpecFile probe, exact population and8 result corruptions,2 actual source/expectation counterexamples, validated native/restored plans repeated twice, independently analyzed fresh29 emitted modules with two calls each plus an actual emitted-source RED and restored GREEN. Ordinary discovery and explicit canonical CI run the authored consumer/probe/fixture. Whole exact canonical receipt is required at commit; broader FUTURE5 policies and other-backend admission remain separate."
+reverify: "From dart, run bash ../tools/run_dart_project_data.sh test --concurrency=1 test/hash_constructor_splice_test.dart; source/probe/fixture and precise scope below. Public closeout also requires the exact staged canonical gate with the complete Dart gate selected."
 ---
 
 # Hash splice pairing and ordering
@@ -264,3 +268,159 @@ nine-case Perl comparison remains dated contract-leaf evidence. Exact closed1.31
 narratives move verbatim to their existing semantic card only for required task
 capacity, extending the source-preservation fence to eleven records/thirty-three
 fields/corruptions without changing original goals, acceptances or limits.
+
+
+## Supported carriers and recurring admission — November23
+
+DART-STARTUP-READING.2.11.3 activates from clean repair commit6d79b3cbb
+(normal53102 terminal0/all11/post-pointer/brief0/clean). The authored consumer
+`dart/test/hash_constructor_splice_test.dart` retains the exact ordered29 case
+identities, original9 population, original carrier and four separately scoped
+boundary inputs. Fixture, probe and runtime bytes remain unchanged from6d79b3cbb.
+Ordinary Dart test discovery and the explicit hash-constructor stage in
+`tools/run_ci_local.sh` execute the consumer. The canonical preflight requires
+all three authored input/producer/consumer paths.
+
+Five focused groups pass. The actual probe --check process returns all33 rows;
+all29 positive values/diagnostics/match/cursor controls pass natively and after
+SpecFile reconstruction. Eight altered result rows independently reject omitted
+or duplicate identities, wrong values, false matches, wrong cursors, a premature
+selector failure, a different selector failure and Bool-to-zero substitution.
+Two separate ignored fixture copies change the actual body or expected value;
+the real probe exits1 and returns the distinguishing observed value in each case.
+This tests the producer, rather than accepting precomputed expected transcripts.
+
+Validated generated plans execute each case twice from both native and JSON-
+restored specs, including ordered effects, early snapshots and nested isolation.
+A fresh offline caller package imports29 actual emitted modules. Fatal analysis
+passes and each module executes twice against the independent expected values.
+Replacing the actual first module with different emitted body code but the same
+logical source identity changes both observed values and fails the original
+oracle. Restoring the original module then passes all29 again. No whole-module
+identity is inferred from descriptive source text, and no Perl success is inferred
+from these Dart carriers. The two original odd-token probes retain observations,
+not portable value expectations; removed-selector rejection is checked at the
+precise compile phase, and harray remains an unknown builtin.
+
+`_checkFunctionRegistry` in `dart/lib/src/validation/spec_validator.dart` already
+rejects user function names colliding with known helpers/controls; flat_array was
+already reserved. Runtime function resolution retains valid other names before
+helper dispatch. This repair introduces no new builtin name or alias. Existing
+variadic Hash-value compatibility retains its original focused owner/evidence;
+the complete Dart component gate includes its existing regression.
+
+The fresh caller uses a relative path dependency and ignored repository-volume
+storage. Its uniquely owned files are removed after each completed test; the
+source recipe regenerates them. The output destination is declared in the artifact
+policy. An actual forced addition in a private index/object store rejects the
+output under the existing base policy, while authored input passes and the real
+index remains unchanged. No generated modules, captures or proof payloads enter Git.
+
+Run the recurring consumer from the repository root:
+
+```sh
+cd dart
+bash ../tools/run_dart_project_data.sh test --concurrency=1 --reporter expanded test/hash_constructor_splice_test.dart
+```
+
+At public closeout, stage the exact complete candidate and run the canonical gate
+in approved host execution after checking total host RAM:
+
+```sh
+LINKEDSPEC_RUN_DART=1 bash tools/run_ci_local.sh
+```
+
+Its exact-candidate receipt and normal hooks govern admission. The complete Dart
+gate supplies component analysis/format/tests, default/POSIX primary CLI and full
+corpus checks. Neither the focused five groups nor a Dart carrier result alone
+establishes whole-project or other-backend verification. Broader odd/flat-arity/
+wrong-source/map-list policy remains FUTURE-PARITY-BACKLOG.5-owned. Exact closed1.32
+narratives retain36 source/corruption controls over twelve records under unchanged
+contracts/limits; this is only the task-capacity prerequisite for this leaf.
+
+
+### First canonical boundary and minimum storage prerequisite
+
+Canonical92786 passed all11 doctrines, artifact26 and the source/Knowledge controls,
+then stopped1 in document-pressure-restoration storage review before backend/Dart/
+CLI/corpus execution. The exact Perl temporary-owner census reported only
+`t/mixed_marker_control_perl.t`, `t/mixed_value_if_while_perl.t` and
+`t/mixed_value_switch_perl.t` as unexpected. Their existing File::Temp directories
+already use repository-local scratch and CLEANUP; the curated inventory omitted
+the new producers. This leaf owns only those three required declarations and
+focused census/review proof before a new exact canonical attempt. The broader
+Perl recurring-suite registration/formal closeout remains2.9.2-owned and deferred.
+The failed log remains separate and supplies no success receipt or full-gate claim.
+
+
+The minimum repair adds exactly those three sorted entries to
+`doctrine/project_data_storage/perl_temporary_owners.json`, preserving all prior
+members and the original schema/owner. The exact census now passes38 files;
+storage_inventory.py's four exact populations and distinguishing rejection controls
+pass, as does the real Perl allocation/device/trace/CLI-workspace cleanup oracle.
+The test producers and allocation paths are unchanged. A separate complete
+canonical retry is still required; original failed log/epoch is retained.
+
+The original top-level document-pressure-restoration review now exits0 as well,
+including its input/snapshot/history corruption controls. This is focused proof
+of the repaired failed boundary, not a substitute for the complete canonical retry.
+
+### Second canonical boundary and exact source views
+
+Retry30661 passes that storage review, all eleven doctrines and the source controls,
+then stops1 in isolated historical-objective recovery on an unreviewed action
+parser. The existing scanner image predates committed mixed-controlcd780. Focused
+checks also reject the interpreter's committed observer/control/hash successors
+and this candidate's CI/Perl-owner edits. This leaf owns only their exact source
+admissions needed to finish constructor qualification. Product sources stay fixed.
+
+The source checker passes with every earlier control population retained and
+eleven new constructor/four runtime denials. The complete isolated producer62367
+then exits0 after repairing one missed predecessor-view caller. Original134
+inputs/84,613,241 bytes,22 recovery controls,714 governance denials and zero healthy
+forbidden reads/writes remain. These are historical-integrity/source checks, not
+fresh runtime execution or a whole canonical result. Exact stages, original Git
+validators, the independently checked switch-fixture evolution and limits live in
+[[three-objective-language-readiness]]. A new complete staged canonical run is
+still required; both failed canonical logs remain separate and uncredited.
+
+
+### Third canonical boundary: current native diagnostic statements
+
+Retry32723 passes storage, all eleven doctrines and isolated historical recovery,
+then the exact five-group Dart hash stage. It later fails the91-suite private
+factory population: three native consumers differ in20 fatal line coordinates,
+and the pipeline fixture exits after1988 assertions because its exact dispatch
+matcher predates the early-switch fallback arm. The failed32198-test run has no
+receipt and does not prove the later complete Dart component/CLI/corpus stages.
+
+Committedba129 inserted four lines before unchanged validation statements;
+committed2f0 moved the same ordinary callback selection and arguments into its
+fallback arm. This leaf repairs only those reached test prerequisites. The
+pipeline helper admits the exact old and current statements in the same unique
+routine; actual native invocation independently identifies its diagnostic site.
+Its existing changed/duplicate statement, foreign/duplicate routine, file, line,
+kind and message controls still reject weakened comparisons.
+
+The three consumers reuse FactoryHistory's same-routine unchanged-statement
+mapping and full-row comparison. New authored recipes pin the original5.0,
+5.1.0 and5.1.1 Git revisions and unchanged instruments. Each regenerated warm/cold
+observation matches the complete original local payload before untracking it.
+Only these three verified generated outputs lose tracking; local bytes remain,
+with exact ignored destinations and an artifact declaration. Tests regenerate
+from the recipes rather than read the outputs. Missing history still fails
+explicitly; this is same-host replay without a portable toolchain claim.
+
+Focused four fixtures pass4202 assertions, and the existing coordinate
+shift/changed-statement/routine/two-wrapper controls pass. Broader artifact/history
+repair remains deferred; a fresh complete staged canonical run is required.
+
+```sh
+bash tools/run_python_project_data.sh tools/factory_history.py control_foundation --check-retained
+bash tools/run_python_project_data.sh tools/factory_history.py control_expansion --check-retained
+bash tools/run_python_project_data.sh tools/factory_history.py control_attached --check-retained
+bash tools/project_data_run.sh prove -Iperl t/actionir_control_foundation_capture.t t/actionir_control_expansion_capture.t t/actionir_control_attached_capture.t t/actionir_factory_capture.t
+```
+
+The optional --check-retained commands compare preserved local migration bytes;
+ordinary tests require only the declared Git source objects and authored sources.

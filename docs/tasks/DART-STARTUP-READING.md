@@ -478,9 +478,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Twenty-one Dart query/runtime-projection/static-graph/runtime-observation tests and neutral semantic contract; retain earlier counterexamples by exact source identity; exact range/current deltas, prior evidence retention, all doctrines, both histories, Knowledge freshness, rendered mdBook and staged scope.
   Canonical trigger: `none` — bounded required reading and documentation; no source, public contract or infrastructure changes.
-  Comprehension: Query validation completes exact integer bounds, source policy and operation combinations. Evaluation uses detached canonical records, rejects unknown subjects/cursors, pages the filtered primary stream and traverses relations breadth-first with relation/frontier deduplication before canonical output order. Logical costs count returned records/relations, not host work. Explain reserves one decision record and pages its steps; its secondary relations follow those steps under the existing neutral operation, not a newly inferred general resource contract. Source privacy redacts governed facts and projects identity/span/text/digest under immutable ceilings; raw rejected-cursor evidence retains the already-owned .2.21 boundary. Runtime projection validates a compiled unobserved base, typed event fields, exactly one final successful entry result, stable input identity and selector/slot membership. It copies static evidence, derives shapes from static rule/edge facts, appends execution/events/observed_as relations and preserves the base. Static prefix defines canonical kind order, detached internal oracle access and failed-compilation records, rule shape unknown, normalized diagnostics and the beginning of unknown-target explanations; remaining failed/compiled projection and lexical correlation belong to .1.33.
-  Findings: No new confirmed defect. Existing .2.21 owns native non-JSON rejected-response detachment; .2.20 and startup .67 own source/container projection, and .2.8 owns action-mediated observer error identity. Older query-kernel wording is explicitly qualified with .2.21; all earlier findings and repair gates remain intact. Captured observations are caller evidence, not proof produced by query execution.
-  Verification: Physically read semantic_query.dart 669-1494 through EOF in four complete untruncated outputs, semantic_runtime_projection.dart 1-293 through EOF in one complete output, and semantic_static_projection.dart 1-381 in two complete outputs: 1,500 fragments / 45,289 baseline-identical bytes with unchanged ordered digest. All 21 selected tests pass, including nineteen static typed/raw response digests, twenty-six malformed JSON boundaries and the twentieth observed-runtime digest. Neutral semantic checks pass six groups, twenty queries and 128 mutations at unchanged rollout9/0/admission6/0. Earlier native eight-case rejection and nine-case call-projection recipes remain retained evidence at unchanged source identity; no fresh counterexample/carrier/MCP rerun is claimed. Full 115-path/169-range/55-child reconstruction, prior evidence retention, doctrines, both histories, Knowledge and rendered-book proof belong to this commit.
+  Comprehension: Exact historical .1.32 narrative: docs/knowledge/dart-semantic-query-traversal-kernel.md.
+  Findings: Exact historical .1.32 narrative: docs/knowledge/dart-semantic-query-traversal-kernel.md.
+  Verification: Exact historical .1.32 narrative: docs/knowledge/dart-semantic-query-traversal-kernel.md.
   Commit: `DART-STARTUP-READING.1.32 - complete query and runtime projection reading`
 
 - ID: `DART-STARTUP-READING.1.33`
@@ -1649,10 +1649,11 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Bounded commit subject: TYPE-REFERENCE-BOOK.1.2.23.3.31.6.2 - distinguish Dart callback invocations from helper labels; derive identity from Git. Parent commit/admission remains open.
 
 - ID: `DART-STARTUP-READING.2.11`
-  Status: `in_progress`
+  Status: `done`
   Goal: Preserve authored hash-constructor splices and pair order in Dart.
   Dependencies: Startup `.3`, `.4` and `.5`; finding from `.1.19`; coordinate existing FUTURE-PARITY-BACKLOG.5 helper-context decisions.
   Children: `.2.11.1`, `.2.11.2`, `.2.11.3`
+  Verification: Children retain contract/runtime/recurring carrier proof; exact canonical receipt governs closeout.
   Evidence: Historical September9; docs/knowledge/dart-hash-splice-pairing-gap.md retains nine native/SpecFile-JSON cases and nine Perl facade comparisons. Dart pairs raw aggregate arguments before a late map-only merge, creating container-text keys, losing following fields and overriding later authored duplicates. flat_array is absent from hash splice classification. Perl handles the flat_array control correctly; all six map-splice cases lower to its already-owned unsupported hash sentinel. Plain pairs and ordinary nested maps succeed on both backends.
 
 - ID: `DART-STARTUP-READING.2.11.1`
@@ -1701,12 +1702,28 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   - [x] **LOCKSTEP** — Five exact book examples/render/KM/33 preservation controls/history PASS; full admission2.11.3 separate.
 
 - ID: `DART-STARTUP-READING.2.11.3`
-  Status: `pending`
+  Status: `done`
+  Canonical prerequisites: Perl38 owners/source views repaired; isolated62367 PASS. Retry32723 fails native coordinates/pipeline matcher after Dart hash5 PASS. Minimum helper repair:4/4202 and exact3 historical regenerations PASS; verified outputs untracked/local-preserved. Fresh canonical required; broad2.9.2/cleanup deferred. Details: docs/knowledge/dart-hash-splice-pairing-gap.md.
+
+  Activation: `6d79b3cbb315075bef57883e5bd37bcc5424aab9`; normal53102/all11/post-pointer/brief0/clean.
+  Verification tier: `canonical`
+  Focused checks: Unchanged29/probe population/source controls; native/restored/plans/fresh emitted; constructor/binding/book checks.
+  Canonical trigger: Carrier/public closeout and CI registration; exact staged canonical receipt before commit.
+  Claim verification: none: Authored regression expectations and structural admission controls.
+  Gate prerequisite: Exact1.32 narratives retained;36 preservation controls; original contracts/limits unchanged.
   Goal: Close Dart constructor splice repair across supported carriers and public evidence.
   Dependencies: `.2.11.2`.
   Acceptance: Prove native, SpecFile reconstruction, generated-plan and fresh emitted execution with independent output/effect/copy controls; run direct-dependent constructor, binding, corpus and public checks. Update the book and canonical facts, retain separately unresolved FUTURE-PARITY-BACKLOG.5 semantics, and use canonical verification at public closeout. Do not infer other backend success from Dart carrier agreement.
-  Verification: `pending`; register the authored Dart probe --check/fixture with carrier/source/population proof before canonical/public closeout.
-  Commit: `pending`
+  Verification: Five groups PASS; unchanged29/native/SpecFile/plans/fresh,8 result faults/2 input faults/actual emitted RED-restored GREEN. Selected fatal analysis/format and source views/isolated recovery PASS. Exact staged canonical receipt required at normal commit; component/CLI/corpus selected through complete Dart gate.
+  Commit: `DART-STARTUP-READING.2.11.3: admit constructor splice carrier regression`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Actual --check probe/all33 rows; source and expectation counterexamples exit1.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — _callHash repair6d79b3cbb; actual emitted-body replacement changes returned values with identity retained.
+  - [x] **FIX** — Ordinary-discovery consumer and explicit CI registration; fixture/probe/consumer paths required.
+  - [x] **ADDRESSED (verified)** — Unchanged29 native/SpecFile/plans/fresh PASS;8 result corruptions and2 source/oracle controls reject; emitted RED then restored GREEN.
+  - [x] **NO REGRESSION** — Current direct6 and fatal selected analysis PASS; exact canonical/complete Dart component/CLI/corpus required before commit.
+  - [x] **LOCKSTEP** — Book/render/KM/36 preservation/history PASS; exact canonical receipt governs normal commit.
 
 - ID: `DART-STARTUP-READING.2.12`
   Status: `pending`
@@ -2282,7 +2299,7 @@ SDK25.2/case25.4 are implemented. Gate24.2 is committed with exact canonical/Dar
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.11.3` | `pending` | Prove supported carriers and register constructor checks; canonical/public admission. |
+| 1 | `DART-STARTUP-READING.2.12.1` | `pending` | Freeze finite numeric range/text expectations before repairing corruption. |
 
 ## Decisions
 
@@ -2702,3 +2719,7 @@ SDK25.2/case25.4 are implemented. Gate24.2 is committed with exact canonical/Dar
 - `2026-09-09`: Admit pending ownership, exact baseline pointers and the startup bridge; decomposition is next.
 
 - November23: `.2.11.2` implements copied constructor tokens before pairing; unchanged29/native+SpecFile and selected6 PASS. Canonical/full carriers remain2.11.3-owned.
+
+- November23: `.2.11.3` retains unchanged29 with recurring native/restored/plan/fresh/source proof; canonical receipt governs closeout. Next product slice2.12.1; broader callback2.10 closeout stays separate.
+
+- November23: Canonical92786 stopped on three omitted Perl temporary owners; minimum declarations/38-file census/four-population controls/storage oracle PASS. Exact retry required; broad2.9.2 deferred.

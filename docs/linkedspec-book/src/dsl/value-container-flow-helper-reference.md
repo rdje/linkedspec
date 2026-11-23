@@ -644,7 +644,9 @@ Use flattening when a surrounding `array(...)` or `hash(...)` is already the pay
 **Dart implementation:** explicit Hash/Array splices now expand copied tokens
 before Hash pairing, so positioned splices retain following fields and later
 pairs override earlier duplicates. The29 authored examples pass through native
-and SpecFile execution; full generated-carrier/public admission is still pending.
+and SpecFile execution, validated plans from both forms, and independently analyzed
+fresh emitted modules. Recurring source/population checks run through ordinary
+Dart test discovery and the canonical gate.
 Use `hash` as the Dart constructor name; `harray` is not added as a builtin alias.
 
 A terminal receiver splice inserts its members before the following pair:

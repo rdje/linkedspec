@@ -9,6 +9,9 @@ my $before_revision = 'e00770976328a86ec59590bdacd3c1a7aae80c5f';
 my $source_path = 'perl/LinkedSpec/ActionIR/RewritePipeline.pm';
 my $before_sha256 = '23b5570368b5a7ffe4d0c54f5eb01bc805c5ed7da437495e90c0b76956d42901';
 my $dispatch = '  my $lowered_stmt = do { my $apply = $rewrite_by_id{$contract_id}{apply}; _capture_canonical_apply($apply, sub { $apply->(@_) }, $source_stmt, $lower_ctx) };';
+# 2f0e16c63 moved the ordinary dispatch into the early-switch fallback arm.
+# Admit that exact statement too; neither callback selection nor arguments changed.
+my $fallback_dispatch = '   $lowered_stmt = do { my $apply = $rewrite_by_id{$contract_id}{apply}; _capture_canonical_apply($apply, sub { $apply->(@_) }, $source_stmt, $lower_ctx) };';
 
 sub dispatch_line {
  my ($source) = @_;
@@ -20,7 +23,8 @@ sub dispatch_line {
    $inside = $1 eq '_lower_action_code_from_canonical_ir';
    ++$routines if $inside;
   }
-  push @sites, $index + 1 if $inside && $lines[$index] eq $dispatch;
+  push @sites, $index + 1 if $inside &&
+   ($lines[$index] eq $dispatch || $lines[$index] eq $fallback_dispatch);
  }
  die 'pipeline diagnostic dispatch source is missing, changed or ambiguous'
   unless $routines == 1 && @sites == 1;

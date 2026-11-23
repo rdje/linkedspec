@@ -292,6 +292,9 @@ require_tracked_file tools/verification_receipt.sh
 require_tracked_file tools/run_rust_local.sh
 require_tracked_file tools/run_dart_local.sh
 require_tracked_file tools/run_dart_project_data.sh
+require_tracked_file dart/test/hash_constructor_splice_test.dart
+require_tracked_file dart/test/fixtures/hash_constructor_splice_contract.json
+require_tracked_file tools/probe_dart_hash_splice.dart
 require_tracked_file tools/run_julia_local.sh
 require_tracked_file tools/run_julia_project_data.sh
 require_tracked_file tools/run_lua_local.sh
@@ -934,6 +937,9 @@ cargo test --manifest-path rust/Cargo.toml -p linkedspec-runtime --test typed_so
 
 log "running exact Dart typed source-location value, projection, and recursive-observation admission consumers"
 (cd dart && bash ../tools/run_dart_project_data.sh test --reporter failures-only test/typed_source_location_contract_test.dart test/recursive_observation_contract_test.dart)
+
+log "running exact Dart hash constructor splice admission"
+(cd dart && bash ../tools/run_dart_project_data.sh test --concurrency=1 --reporter failures-only test/hash_constructor_splice_test.dart)
 
 log "running exact Julia typed source-location value and projection admission consumer"
 bash tools/run_julia_project_data.sh --project=julia --startup-file=no --history-file=no -e 'using LinkedSpecJulia, JSON3, Test; include("julia/test/typed_source_location_contract_test.jl"); include("julia/test/recursive_observation_contract_test.jl")'

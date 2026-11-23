@@ -214,7 +214,11 @@ PROGRESSIVE_SUPPORT_SHA256 = '32e20de1c3d75b2c726f796eafa51a31380086b7651a1ba0a3
 IMAGE_EVOLUTION_INPUTS = (CURRENT_IMAGE_TABLE, CURRENT_IMAGE_HELPER, CURRENT_SUCCESSOR_TABLE,
                           ADDITIONAL_IMAGE_TABLE, LATER_IMAGE_TABLE, RAM_CI_TABLE,
                           ARTIFACT_CI_TABLE, MONITOR_CI_TABLE,
-                          DECLARATION_CI_TABLE, TASK_INDEX_CI_TABLE) + RAM_CI_SUPPORT + ARTIFACT_CI_SUPPORT + TASK_INDEX_CI_SUPPORT + DART_CI_SUPPORT + PROGRESSIVE_SOURCE_SUPPORT
+                          DECLARATION_CI_TABLE, TASK_INDEX_CI_TABLE) + RAM_CI_SUPPORT + ARTIFACT_CI_SUPPORT + TASK_INDEX_CI_SUPPORT + DART_CI_SUPPORT + PROGRESSIVE_SOURCE_SUPPORT + (
+    'dart/test/hash_constructor_splice_test.dart',
+    'dart/test/fixtures/hash_constructor_splice_contract.json',
+    'tools/probe_dart_hash_splice.dart',
+)
 STORAGE_INVENTORY_OWNER = 'TYPE-REFERENCE-BOOK.1.2.20.1.19'
 STORAGE_INVENTORY_TABLE = 'tests/language-readiness/perl-storage-inventory-evolution.json.gz'
 STORAGE_INVENTORY_TABLE_SHA256 = '99e0726f0a51a06d4e2d86e030ee9385ba83bac85f03c0656396f266f4dbe164'
@@ -1006,7 +1010,7 @@ def task_index_ci_stage(read=None):
 
 
 def owned_dart_ci_stage(read=None):
-    read = read_relative if read is None else read
+    read = owned_factory_source_stage().read_before if read is None else read
     current_image_admissions(read)
     class DartCIStage(_IMAGE_MODULE.SourceBackedCIStage):
         SOURCES, SUPPORT = DART_CI_SOURCES, DART_CI_SUPPORT
@@ -1043,10 +1047,11 @@ def owned_dart_ci_stage(read=None):
 
 
 def falsify_owned_dart_ci():
-    stage = owned_dart_ci_stage()
+    read = owned_factory_source_stage().read_before
+    stage = owned_dart_ci_stage(read)
     rejected = []
     for name in stage.SOURCES:
-        actual = read_relative(name)
+        actual = read(name)
         require(actual != stage.before[name], 'ineffective owned CI source transition')
         for label, candidate in (('appended', actual + b' '), ('missing', b''),
                                  ('prior', stage.before[name])):
@@ -1060,7 +1065,7 @@ def falsify_owned_dart_ci():
                 raise ValueError('owned CI source corruption admitted')
     for name in stage.SOURCES + stage.SUPPORT:
         def corrupt(path):
-            actual = read_relative(path)
+            actual = read(path)
             return actual + b' ' if path == name else actual
         try:
             owned_dart_ci_stage(corrupt)
@@ -1086,9 +1091,141 @@ FACTORY_SOURCE_SUPPORT = (
 )
 
 
+def owned_constructor_admission_stage(read=None):
+    """Expose the prior CI and owner manifest after checking this exact candidate."""
+    read = read_relative if read is None else read
+    current_image_admissions(read)
+    activation = '6d79b3cbb315075bef57883e5bd37bcc5424aab9'
+
+    class ConstructorStage(_IMAGE_MODULE.SourceBackedCIStage):
+        SOURCES = ('tools/run_ci_local.sh', PERL_STORAGE_MANIFEST)
+        SUPPORT = ('dart/test/hash_constructor_splice_test.dart',
+                   'dart/test/fixtures/hash_constructor_splice_contract.json',
+                   'tools/probe_dart_hash_splice.dart')
+
+        def report(self):
+            return dict(super().report(), support=self.data['support'],
+                source_stage='owned constructor admission; activation identifies committed preimages only',
+                scope='Exact CI registration and three owner declarations; historical runtime results unchanged')
+
+    data = dict(version=1, owner='DART-STARTUP-READING.2.11.3',
+        activation_commit=activation,
+        sources=[
+            dict(path='tools/run_ci_local.sh',
+                 before_sha256='3808b22529d3179c7432add2565e7daf4231a5df48d8ef80dd1da09f6aae42f5',
+                 current_sha256='f50ff9cf0d63da3c17860061142150474f9eeeb3ea59a0f8d64677f020c07131'),
+            dict(path=PERL_STORAGE_MANIFEST,
+                 before_sha256=PERL_STORAGE_MANIFEST_AFTER,
+                 current_sha256='354950181e4fe1a44aaeae72819915121e47417c9c7e839f94900d50859ce7fb')],
+        support=[dict(path=name, sha256=identity) for name, identity in (
+            (ConstructorStage.SUPPORT[0], 'cb5eeea6190b4a25f96efe0c39c983bc954247e32fb3ce7f8272fed4894385cb'),
+            (ConstructorStage.SUPPORT[1], '58ad8c2f9d74a16f58495de0ee40c56c42e39199cfbe61f3422c572f08e79b0d'),
+            (ConstructorStage.SUPPORT[2], '5ae28310c08551749d8776a4e3b124ed41b80524b5ecf2e5ac61d38d2aa753c0'))])
+    raw = json.dumps(data, sort_keys=True).encode()
+    stage = ConstructorStage(raw, digest(raw), data['owner'], activation, git, read)
+    before = stage.before['tools/run_ci_local.sh']
+    anchor = b'require_tracked_file tools/run_dart_project_data.sh\n'
+    addition = (b'require_tracked_file dart/test/hash_constructor_splice_test.dart\n'
+                b'require_tracked_file dart/test/fixtures/hash_constructor_splice_contract.json\n'
+                b'require_tracked_file tools/probe_dart_hash_splice.dart\n')
+    require(before.count(anchor) == 1, 'constructor CI input anchor')
+    expected = before.replace(anchor, anchor + addition, 1)
+    anchor = b'log "running exact Julia typed source-location value and projection admission consumer"\n'
+    addition = (b'log "running exact Dart hash constructor splice admission"\n'
+                b'(cd dart && bash ../tools/run_dart_project_data.sh test --concurrency=1 --reporter failures-only test/hash_constructor_splice_test.dart)\n\n')
+    require(expected.count(anchor) == 1, 'constructor CI invocation anchor')
+    require(expected.replace(anchor, addition + anchor, 1) == read('tools/run_ci_local.sh'),
+            'constructor CI exact insertion mismatch')
+    _storage_manifest_inverse(read(PERL_STORAGE_MANIFEST), stage.before[PERL_STORAGE_MANIFEST],
+        ('t/mixed_marker_control_perl.t', 't/mixed_value_if_while_perl.t',
+         't/mixed_value_switch_perl.t'), 'constructor Perl owner additions')
+    return stage
+
+
+def owned_dart_runtime_successor_stage(read=None):
+    """Keep committed observer/control/hash repairs above the old runtime image."""
+    read = read_relative if read is None else read
+    images = current_image_admissions(read)
+    name = DART_SIGNED_SOURCE
+    transitions = (
+        ('DART-STARTUP-READING.2.8.1', 'fda2020a3ef6e2269753a8e6e0a7b1276e28d133',
+         '2119a1c9bfb41fc7b1765150dd9cd439a1b3db79',
+         '0d06125ec496aede358d23806ac32c0598bb2c00a86ac7386b0bee73d64d1f0b',
+         'fbf15ad710d86b462288b527c4e1afb6f6d7584ed9828d4dcb02b55b01001c97'),
+        ('DART-STARTUP-READING.2.9.1', '2119a1c9bfb41fc7b1765150dd9cd439a1b3db79',
+         'cd780538349471bb7c740771b18c99d9db776751',
+         'fbf15ad710d86b462288b527c4e1afb6f6d7584ed9828d4dcb02b55b01001c97',
+         'f8c4daa87bcbb1a06fc1fcd9948143a7e5d3ac8d0ee648f62a6aa81639de0868'),
+        ('DART-STARTUP-READING.2.11.2', 'e3850691bc93885361a6379f080885a1e306d0f8',
+         '6d79b3cbb315075bef57883e5bd37bcc5424aab9',
+         'f8c4daa87bcbb1a06fc1fcd9948143a7e5d3ac8d0ee648f62a6aa81639de0868',
+         'f24ae802cfe8e8b2c386742ae6f3f2709e7d815c419e00acb019f594d5b3617e'))
+
+    class RuntimeStage(_IMAGE_MODULE.SourceBackedCIStage):
+        SOURCES, SUPPORT = (name,), ()
+
+        def report(self):
+            return dict(super().report(), committed_transitions=[
+                dict(owner=owner, activation_commit=parent, source_commit=commit,
+                     before_sha256=before, current_sha256=after)
+                for owner, parent, commit, before, after in transitions],
+                source_stage='committed runtime successors above the unchanged e007 image',
+                scope='Exact source identities only; all historical executions and controls retained')
+
+    data = dict(version=1, owner='DART-STARTUP-READING.2.11.3',
+        activation_commit=PRODUCT_IMAGE_COMMIT,
+        sources=[dict(path=name, before_sha256=transitions[0][3],
+                      current_sha256=transitions[-1][4])], support=[])
+    raw = json.dumps(data, sort_keys=True).encode()
+    stage = RuntimeStage(raw, digest(raw), data['owner'], PRODUCT_IMAGE_COMMIT, git, read)
+    previous = stage.before[name]
+    for _, parent, commit, before, after in transitions:
+        require(git('rev-parse', commit + '^1').strip() == parent.encode(),
+                'Dart runtime successor parent mismatch')
+        require(images.image(parent, name, before) == previous,
+                'Dart runtime successor predecessor mismatch')
+        previous = images.image(commit, name, after)
+    require(previous == read(name), 'Dart runtime successor committed image mismatch')
+    return stage
+
+
+def falsify_current_source_stage(stage_factory):
+    stage = stage_factory()
+    rejected = []
+    for name in stage.SOURCES:
+        actual = stage.read(name)
+        for label, candidate in (('appended', actual + b' '), ('missing', b''),
+                                 ('prior', stage.before[name])):
+            try:
+                stage.restore(name, candidate)
+            except ValueError as error:
+                require(str(error) == 'unreviewed artifact CI source: ' + name,
+                        'unrelated current source rejection')
+                rejected.append(name + ':' + label)
+            else:
+                raise ValueError('current source corruption admitted')
+    for name in stage.SOURCES + stage.SUPPORT:
+        def corrupt(path):
+            actual = stage.read(path)
+            return actual + b' ' if path == name else actual
+        try:
+            stage_factory(corrupt)
+        except ValueError as error:
+            kind = 'source' if name in stage.SOURCES else 'support'
+            require(str(error) == f'unreviewed artifact CI {kind}: {name}',
+                    'unrelated current input rejection')
+            rejected.append(name + ':input')
+        else:
+            raise ValueError('current input corruption admitted')
+    return rejected
+
+
 def owned_factory_source_stage(read=None):
     """Retain the artifact guard source required by earlier CI support checks."""
     read = read_relative if read is None else read
+    constructor = owned_constructor_admission_stage(read)
+    runtime = owned_dart_runtime_successor_stage(constructor.read_before)
+    read = runtime.read_before
     current_image_admissions(read)
 
     class FactoryStage(_IMAGE_MODULE.SourceBackedCIStage):
@@ -1106,7 +1243,10 @@ def owned_factory_source_stage(read=None):
                  for name, before, current in FACTORY_SOURCE_IMAGES],
         support=[dict(path=name, sha256=identity) for name, identity in FACTORY_SOURCE_SUPPORT])
     raw = json.dumps(data, sort_keys=True).encode()
-    return FactoryStage(raw, digest(raw), data['owner'], PRODUCT_IMAGE_COMMIT, git, read)
+    stage = FactoryStage(raw, digest(raw), data['owner'], PRODUCT_IMAGE_COMMIT, git, read)
+    stage.constructor_admission = constructor
+    stage.runtime_successor = runtime
+    return stage
 
 
 def falsify_owned_factory_source():
@@ -1141,7 +1281,7 @@ def falsify_owned_factory_source():
 
 
 def owned_dart_action_source_stage(read=None, images=None):
-    """Retain the alias inverse beneath the exact committed scanner successor."""
+    """Retain alias/scanner stages beneath the committed control-head repair."""
     read = read_relative if read is None else read
     images = current_image_admissions(read) if images is None else images
     name = 'dart/lib/src/action/action_parser.dart'
@@ -1150,6 +1290,9 @@ def owned_dart_action_source_stage(read=None, images=None):
     after_hash = 'bb4277f30ae6d327df893873f53a22d19e07c38d5e7c7af01f968f183faf4db1'
     scanner_parent = '51bd556efc0760f06175e62bba39c4657531cd9e'
     scanner_commit = '6fd927d796196589ee5648af0c6f67373e896d48'
+    mixed_parent = '2119a1c9bfb41fc7b1765150dd9cd439a1b3db79'
+    mixed_commit = 'cd780538349471bb7c740771b18c99d9db776751'
+    mixed_hash = '4cfc4cc1076242ddd3d35f600ce2c4bbc946cfc893aa85f03d2a629de14a0cc0'
     scope = 'Source identity only; all committed images and historical results retained; live runtime proof separate'
     alias_admission = dict(owner='DART-STARTUP-READING.2.24.2',
         activation_commit=PRODUCT_IMAGE_COMMIT,
@@ -1160,22 +1303,33 @@ def owned_dart_action_source_stage(read=None, images=None):
     require(previous['activation_commit'] == PRODUCT_IMAGE_COMMIT
             and previous['current_sha256'] == before_hash,
             'Dart action source predecessor mismatch')
+    scanner_transition = dict(owner='DART-STARTUP-READING.2.2.1',
+        activation_commit=scanner_parent, source_commit=scanner_commit,
+        before_sha256=alias_hash, current_sha256=after_hash)
+    scanner_admission = dict(owner='DART-STARTUP-READING.2.5.2',
+        activation_commit=PRODUCT_IMAGE_COMMIT,
+        sources=[dict(path=name, before_sha256=before_hash, current_sha256=after_hash)],
+        source_stage='committed scanner successor above the preserved alias inverse',
+        scope=scope, previous_alias_admission=alias_admission,
+        committed_scanner_transition=scanner_transition)
 
     class ActionStage(_IMAGE_MODULE.SourceBackedCIStage):
         SOURCES, SUPPORT = (name,), ()
 
         def report(self):
             return dict(super().report(),
-                source_stage='committed scanner successor above the preserved alias inverse',
+                source_stage='committed control-head successor above preserved scanner and alias stages',
                 scope=scope,
                 previous_alias_admission=alias_admission,
-                committed_scanner_transition=dict(owner='DART-STARTUP-READING.2.2.1',
-                    activation_commit=scanner_parent, source_commit=scanner_commit,
-                    before_sha256=alias_hash, current_sha256=after_hash))
+                committed_scanner_transition=scanner_transition,
+                previous_scanner_admission=scanner_admission,
+                committed_mixed_transition=dict(owner='DART-STARTUP-READING.2.9.1',
+                    activation_commit=mixed_parent, source_commit=mixed_commit,
+                    before_sha256=after_hash, current_sha256=mixed_hash))
 
-    data = dict(version=1, owner='DART-STARTUP-READING.2.5.2',
+    data = dict(version=1, owner='DART-STARTUP-READING.2.11.3',
         activation_commit=PRODUCT_IMAGE_COMMIT,
-        sources=[dict(path=name, before_sha256=before_hash, current_sha256=after_hash)],
+        sources=[dict(path=name, before_sha256=before_hash, current_sha256=mixed_hash)],
         support=[])
     raw = json.dumps(data, sort_keys=True).encode()
     stage = ActionStage(raw, digest(raw), data['owner'], PRODUCT_IMAGE_COMMIT, git, read)
@@ -1199,8 +1353,13 @@ def owned_dart_action_source_stage(read=None, images=None):
             'Dart scanner source parent mismatch')
     require(before.count(old) == 1 and before.replace(old, new, 1) == alias_source,
             'Dart action source inverse mismatch')
-    require(scanner_source.count(new) == 1 and scanner_source == read(name),
+    require(scanner_source.count(new) == 1
+            and scanner_source == images.image(mixed_parent, name, after_hash),
             'Dart scanner source committed image mismatch')
+    require(git('rev-parse', mixed_commit + '^1').strip() == mixed_parent.encode(),
+            'Dart control-head source parent mismatch')
+    require(images.image(mixed_commit, name, mixed_hash) == read(name),
+            'Dart control-head source committed image mismatch')
     return stage
 
 
@@ -1840,7 +1999,8 @@ def perl_storage_support_reader(read, images):
 
 
 def falsify_perl_storage_support(images):
-    actual = read_relative(PERL_STORAGE_MANIFEST)
+    read = owned_factory_source_stage().read_before
+    actual = read(PERL_STORAGE_MANIFEST)
     previous = images.image(PRODUCT_IMAGE_COMMIT, PERL_STORAGE_MANIFEST,
                             PERL_STORAGE_MANIFEST_BEFORE)
     rejected = []
@@ -1848,7 +2008,7 @@ def falsify_perl_storage_support(images):
                              ('source-missing', b''), ('prior-stage', previous)):
         try:
             perl_storage_support_reader(
-                lambda name: candidate if name == PERL_STORAGE_MANIFEST else read_relative(name), images)
+                lambda name: candidate if name == PERL_STORAGE_MANIFEST else read(name), images)
         except ValueError as error:
             require(str(error) == 'unreviewed current Perl storage manifest',
                     'unrelated current storage rejection: ' + label)
@@ -2532,6 +2692,8 @@ def audit_evidence(read=read_relative):
             "dart_storage_source_evolution": storage.report(),
             "rust_observation_source_evolution": observation.report(),
             "factory_source_evolution": factory.report(),
+            "constructor_admission_source_evolution": factory.constructor_admission.report(),
+            "dart_runtime_successor_evolution": factory.runtime_successor.report(),
             "fixture_source_evolutions": [fixture_evolution],
             "matrices": matrices,
             "limits": "Evidence integrity and independent scalar slicing; runtime execution is historical per-leaf proof. No new capability or objective promotion."}
@@ -2713,7 +2875,7 @@ def falsify(report):
                        if row['path'] == 'tools/test_perl_project_data_storage.sh')
     storage_source = storage_row['path']
     storage_current = evolution_source(storage_source)
-    storage_read, _ = perl_storage_support_reader(read_relative, images)
+    storage_read, _ = perl_storage_support_reader(factory.read_before, images)
     for label, candidate in (
             ('source-appended', storage_current + b'# unreviewed\n'),
             ('source-missing', b''), ('source-duplicated', storage_current * 2),
@@ -3098,7 +3260,9 @@ def falsify(report):
             "owned_dart_action_source_mutations_rejected": falsify_owned_dart_action_source(),
             "owned_dart_storage_source_mutations_rejected": falsify_owned_dart_storage_source(),
             "owned_rust_observation_source_mutations_rejected": falsify_owned_rust_observation_source(),
-            "owned_factory_source_mutations_rejected": falsify_owned_factory_source()}
+            "owned_factory_source_mutations_rejected": falsify_owned_factory_source(),
+            "constructor_admission_mutations_rejected": falsify_current_source_stage(owned_constructor_admission_stage),
+            "dart_runtime_successor_mutations_rejected": falsify_current_source_stage(owned_dart_runtime_successor_stage)}
 
 
 def verify_summary(report, text):

@@ -28,6 +28,21 @@ RECIPES = {
         't/actionir_flow_required_native.pl',
         'fdb3f5b40c4c333b8904d10f1b5af7fd8f6d6eaa1977da21317b91ed0a859c73',
         'docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.4.0-before-native-data.json.gz'),
+    'control_foundation': (
+        'aa88233432976a019b41d05578f8e6a5f6e3c082',
+        't/actionir_control_foundation_native.pl',
+        '75a1e74a51e76f6c86fc6b5bb87a641f6f8b9ddbb148c8581ffb91ded51327ab',
+        'docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.5.0/before-native-data.json.gz'),
+    'control_expansion': (
+        '9f9b47973f0d0be2ee5e048dd71a28f91e8016ed',
+        't/actionir_control_expansion_native.pl',
+        'dde5d16129f5ecef8170173abac2c7287046e5352cb2e128c8c7f8f016e57e06',
+        'docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.5.1.0/before-native-data.json.gz'),
+    'control_attached': (
+        'a4a9e5c503460a8bd7db06e57b827dd053724d00',
+        't/actionir_control_attached_native_fixed.pl',
+        '2f863d14cae94281c8523314fa9272dc0b04b07a22c24dad31888896bb15645d',
+        'docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.5.1.1/before-fixed-native-data.json.gz'),
     'control_single': (
         'c7570b71642e1889ab03ee07c29273dabdf16989',
         't/actionir_control_single_native.pl',

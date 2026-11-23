@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "owner": "DART-STARTUP-READING.2.11.3",
+  "paths": [],
+  "globs": [
+    ".linkedspec-data/dart-hash-splice-admission/**"
+  ],
+  "snapshot_globs": []
+}

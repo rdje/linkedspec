@@ -12,6 +12,18 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-23 — register Dart constructor carrier and source regression
+
+DART-STARTUP-READING.2.11.3 retains the unchanged29/original9 and4 boundary inputs. Five admission groups pass: actual probe population/native/SpecFile values,8 corrupt-result controls,2 changed-source/oracle inputs, validated native/restored plans twice, and29 fresh analyzed emitted modules with two calls each. A different actual emitted body with the same logical identity fails the original oracle; restoring it passes again. Ordinary discovery and explicit canonical CI require/run the authored probe, fixture and consumer.
+
+Generated callers use relative dependencies and ignored repository-volume storage; only source recipes/concise outcomes are retained. An actual forced ignored addition rejects in a private index/object store while authored source passes and the real index stays unchanged. Exact staged canonical receipt with the complete serial Dart gate/CLI/corpus governs public closeout. Broader FUTURE5 caveats and other-backend admission remain separate. Book/canonical facts are updated; exact closed1.32 narratives retain36 source/corruption controls under unchanged contracts/limits. Next product2.12.1 resolves numeric corruption expectations.
+
+Canonical attempt92786 stopped before backend/Dart/CLI/corpus because the storage inventory omitted three existing mixed-control Perl temporary owners. This leaf adds only those entries: exact38-file census, four-population rejection controls and real Perl allocation/trace/CLI cleanup pass. The failed log remains separate; a new exact canonical retry is required. Broad Perl2.9.2 closeout stays deferred.
+
+Retry30661 passes that boundary, then reaches stale historical source guards. Exact committed parser/runtime successors and candidate CI/owner views now preserve all prior images, inputs and controls. Focused source checks pass with eleven new constructor/four runtime denials. Isolated62367 exits0 with original134 inputs/84,613,241 bytes,22 recovery controls,714 governance denials and zero healthy forbidden reads/writes. This is historical integrity; whole canonical/Dart admission still requires a new exact staged run. Details: docs/knowledge/three-objective-language-readiness.md.
+
+Retry32723 passes the exact Dart hash5 stage and original isolated recovery, then exposes stale native diagnostic coordinates in three consumers and the pipeline matcher. Minimum test-helper repair retains complete original observations and unchanged production. Four focused fixtures pass4202 assertions. Three exact warm/cold historical regenerations match their original local payloads before verified untracking; recipes/ignore rules retain regeneration and local copies. No broader cleanup or canonical success is inferred; fresh exact CI remains required. Details: docs/knowledge/dart-hash-splice-pairing-gap.md.
+
 ## 2026-11-23 — preserve Dart hash splice tokens and authored order
 
 DART-STARTUP-READING.2.11.2 evaluates/copies each argument contribution and expands explicit splice tokens before Hash pairing, removing the late map merge. Canonical one-source flat_array and zero-extra receiver splices join existing flat/flat_hash roles; existing variadic Hash-value behavior remains compatible under separately owned arity policy. Ordinary containers remain nested, later duplicates win, and earlier source snapshots/nested isolation are retained.

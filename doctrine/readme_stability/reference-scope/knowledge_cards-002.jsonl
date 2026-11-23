@@ -73,7 +73,7 @@
 {"bytes":4111,"lines":52,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-semantic-query-authority-map.md","sha256":"56f1ace3eabf8215cf53736a5cfc9c287e5a35ecf85eb6c012cf5bebbfefa2e1","type":"member"}
 {"bytes":3707,"lines":47,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-semantic-query-public-api.md","sha256":"2d328b23e0c961d0faa837d1763f207a988249add5a7caa5e6522e17d7e8a908","type":"member"}
 {"bytes":4006,"lines":57,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-semantic-query-record-kernel.md","sha256":"dce3fed0f5a16afd18b8f1eaaaf0210e233b1bc70d14cf4eb4d6f2fa190412a6","type":"member"}
-{"bytes":4050,"lines":56,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-semantic-query-traversal-kernel.md","sha256":"e4868c287380889997d70d53938f3d01544ca8e80addf8a6b15f8b5fef7a594e","type":"member"}
+{"bytes":6921,"lines":65,"owner":"DART-STARTUP-READING.2.11.3","path":"docs/knowledge/dart-semantic-query-traversal-kernel.md","sha256":"72cc5413fcfdb669eec0206e2b8d897b4d77714acabff722e6d7bcd2f4f6367c","type":"member"}
 {"bytes":12951,"lines":185,"owner":"DART-STARTUP-READING.2.8.1","path":"docs/knowledge/dart-semantic-runtime-observation-authority-map.md","sha256":"ed54c8f6c2a8bdce84294d4cc09b75ef44eea1c66cc823026143cd15fc754cb1","type":"member"}
 {"bytes":6978,"lines":81,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-shipped-corpus-smoke-split.md","sha256":"c73f046ef51cb1f5ed7a130275f85ea9f060b4772a4182dd3fb2a57dc5ef64f7","type":"member"}
 {"bytes":8919,"lines":107,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-slice-end-overflow.md","sha256":"ad216ad92de08c30dacab07a27f34d3fa5cd6341714598719768b31c3a2f965e","type":"member"}

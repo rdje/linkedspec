@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "owner": "DART-STARTUP-READING.2.11.3",
+  "paths": [
+    "docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.5.0/before-native-data.json.gz",
+    "docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.5.1.0/before-native-data.json.gz",
+    "docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.5.1.1/before-fixed-native-data.json.gz"
+  ],
+  "globs": [],
+  "snapshot_globs": []
+}

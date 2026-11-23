@@ -39,6 +39,25 @@ def main():
     audit = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(audit)
     factory_stage = audit.owned_factory_source_stage()
+    constructor_stage = factory_stage.constructor_admission
+    runtime_stage = factory_stage.runtime_successor
+    for name in constructor_stage.SOURCES:
+        assert constructor_stage.read_before(name) == git('show', f'6d79b3cbb315075bef57883e5bd37bcc5424aab9:{name}')
+        assert constructor_stage.read(name) == (ROOT / name).read_bytes()
+    runtime_name = 'dart/lib/src/runtime/interpreter.dart'
+    assert runtime_stage.read_before(runtime_name) == git('show', f'{REVIEW}:{runtime_name}')
+    previous_runtime = runtime_stage.before[runtime_name]
+    for transition in runtime_stage.report()['committed_transitions']:
+        parent, commit = transition['activation_commit'], transition['source_commit']
+        assert git('rev-parse', commit + '^1').decode().strip() == parent
+        assert previous_runtime == git('show', f'{parent}:{runtime_name}')
+        assert audit.digest(previous_runtime) == transition['before_sha256']
+        previous_runtime = git('show', f'{commit}:{runtime_name}')
+        assert audit.digest(previous_runtime) == transition['current_sha256']
+    assert previous_runtime == (ROOT / runtime_name).read_bytes()
+    constructor_controls = audit.falsify_current_source_stage(audit.owned_constructor_admission_stage)
+    runtime_successor_controls = audit.falsify_current_source_stage(audit.owned_dart_runtime_successor_stage)
+    assert len(constructor_controls) == 11 and len(runtime_successor_controls) == 4
     images = audit.current_image_admissions(factory_stage.read_before)
     # The scanner successor must retain the actual earlier alias validator.
     scanner_commit = '6fd927d796196589ee5648af0c6f67373e896d48'
@@ -64,13 +83,36 @@ def main():
     assert git('rev-parse', scanner_commit + '^1').decode().strip() == scanner_parent
     assert audit.digest(alias_source) == scanner['before_sha256']
     assert audit.digest(git('show', f'{scanner_commit}:{action_name}')) == scanner['current_sha256']
-    assert (ROOT / action_name).read_bytes() == git('show', f'{scanner_commit}:{action_name}')
-    try:
-        audit.owned_dart_action_source_stage(alias_read, images)
-    except ValueError as error:
-        assert str(error) == 'unreviewed artifact CI source: ' + action_name
-    else:
-        raise AssertionError('alias predecessor admitted as current scanner source')
+    scanner_source = git('show', f'{scanner_commit}:{action_name}')
+    scanner_read = lambda name: scanner_source if name == action_name else factory_stage.read_before(name)
+    prior_tree = ast.parse(git('show', '6d79b3cbb315075bef57883e5bd37bcc5424aab9:tests/language-readiness/verify_objectives.py'))
+    prior_function = next(node for node in prior_tree.body
+                          if isinstance(node, ast.FunctionDef)
+                          and node.name == 'owned_dart_action_source_stage')
+    prior_namespace = dict(audit.__dict__)
+    exec(compile(ast.Module(body=[prior_function], type_ignores=[]),
+                 '<committed-scanner-validator>', 'exec'), prior_namespace)
+    prior_action = prior_namespace['owned_dart_action_source_stage'](scanner_read, images)
+    assert action_report['previous_scanner_admission'] == prior_action.report()
+    mixed = action_report['committed_mixed_transition']
+    mixed_commit = 'cd780538349471bb7c740771b18c99d9db776751'
+    mixed_parent = '2119a1c9bfb41fc7b1765150dd9cd439a1b3db79'
+    assert mixed['owner'] == 'DART-STARTUP-READING.2.9.1'
+    assert mixed['source_commit'] == mixed_commit
+    assert mixed['activation_commit'] == mixed_parent
+    assert git('rev-parse', mixed_commit + '^1').decode().strip() == mixed_parent
+    assert scanner_source == git('show', f'{mixed_parent}:{action_name}')
+    assert audit.digest(scanner_source) == mixed['before_sha256']
+    current_action = git('show', f'{mixed_commit}:{action_name}')
+    assert audit.digest(current_action) == mixed['current_sha256']
+    assert (ROOT / action_name).read_bytes() == current_action
+    for predecessor_read in (alias_read, scanner_read):
+        try:
+            audit.owned_dart_action_source_stage(predecessor_read, images)
+        except ValueError as error:
+            assert str(error) == 'unreviewed artifact CI source: ' + action_name
+        else:
+            raise AssertionError('predecessor admitted as current control-head source')
     read, _ = audit.phase0_fixture_reader(action.read_before, images)
     sources = {row['path']: {'sha256': row['historical_sha256']} for row in images.report()}
     current = {name: (ROOT / name).read_bytes() for name in sources}
@@ -130,10 +172,10 @@ def main():
     assert images.falsify_declarations(sources, read) == [row[0] for row in controls]
     storage_name = 'doctrine/project_data_storage/perl_temporary_owners.json'
     storage_before = (ROOT / storage_name).read_bytes()
-    storage_read, storage = audit.perl_storage_support_reader(audit.read_relative, images)
+    storage_read, storage = audit.perl_storage_support_reader(factory_stage.read_before, images)
     assert storage_read(storage_name) == git('show', f'{REVIEW}:{storage_name}')
     assert storage['activation_commit'] == REVIEW
-    assert storage['actual_current_sha256'] == audit.digest(storage_before)
+    assert storage['actual_current_sha256'] == audit.digest(factory_stage.read_before(storage_name))
     storage_controls = audit.falsify_perl_storage_support(images)
     assert len(storage_controls) == 7
     assert (ROOT / storage_name).read_bytes() == storage_before
@@ -228,7 +270,17 @@ def main():
                        b'  next if $mode eq \'cold\';'):
             assert old.count(anchor) == new.count(anchor) == 1
         tail = b'  next if $mode eq \'cold\';'
-        assert old.split(tail, 1)[1] == new.split(tail, 1)[1]
+        current_tail = new.split(tail, 1)[1]
+        if key == 'control_switch':
+            # The product repair adds two post-loop assertions while retaining
+            # every earlier loading/authority check and the historical capture.
+            assert new == git('show', f'ba1294242d972b7dffa9715ba4a92f9e0c617a57:{name}')
+            additions = (
+                b"is($closed_marker_results, 4, 'only warm/cold scalar/list closed-marker results change');\n"
+                b"is($codec->encode($captured), $captured_before, 'historical observations are not mutated');\n")
+            assert current_tail.count(additions) == 1
+            current_tail = current_tail.replace(additions, b'', 1)
+        assert old.split(tail, 1)[1] == current_tail, name
         assert b'my $original = $captured->[$index]{observation};' in new
         assert b'$actual = $history->original_coordinates($actual);' in new
     try:
@@ -242,6 +294,7 @@ def main():
           f'{len(rejected)} source denials; {len(controls)} declaration denials; '
           f'{len(storage_controls)} storage/{len(numeric_controls)} numeric denials; '
           f'{len(ci_controls)} owned CI denials; '
+          f'{len(constructor_controls)} constructor/{len(runtime_successor_controls)} runtime successor denials; '
           f'7 progressive views/{len(progressive_controls)} denials; '
           f'1 alias/scanner view/{len(action_controls)} denials plus alias-predecessor rejection; '
           f'1 Dart storage view/{len(dart_storage_controls)} denials; '
