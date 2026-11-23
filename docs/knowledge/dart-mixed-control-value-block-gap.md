@@ -269,6 +269,8 @@ homes = {
     '1.22': 'docs/knowledge/dart-runtime-matching-state.md',
     '1.23': 'docs/knowledge/dart-regex-quantifier-literal-corruption.md',
     '1.24': 'docs/knowledge/dart-recognition-effect-integration-gap.md',
+    '1.25': 'docs/knowledge/dart-staged-ast-enrichment-recursive-authority.md',
+    '1.26': 'docs/knowledge/dart-staged-ast-enrichment-recursive-authority.md',
 }
 red = 0
 for leaf, home in homes.items():
@@ -279,6 +281,8 @@ for leaf, home in homes.items():
     payload = Path(home).read_bytes()
     expected = old
     for field in fields:
+        if leaf == '1.26' and field[1] != 'Comprehension':
+            continue
         original = field[0].encode()
         assert payload.count(original) == 1
         corrupted = payload.replace(original, b'CORRUPTED CLOSED FIELD\n', 1)
@@ -287,7 +291,7 @@ for leaf, home in homes.items():
         noun = 'findings' if leaf == '1.23' and field[1] == 'Findings' else 'narrative'
         expected = expected.replace(field[0], f'  {field[1]}: Exact historical .{leaf} {noun}: {home}.\n', 1)
     assert re.search(pattern, current, re.M|re.S)[0] == expected
-assert red == 12
+assert red == 16
 for match in re.finditer(r'^- ID: `([^`]+)`\n(.*?)(?=^- ID: |^## |\Z)', base, re.M|re.S):
     new = re.search(r'^- ID: `'+re.escape(match[1])+r'`\n(.*?)(?=^- ID: |^## |\Z)', current, re.M|re.S)[1]
     for field in ['Goal', 'Acceptance']:
@@ -295,7 +299,7 @@ for match in re.finditer(r'^- ID: `([^`]+)`\n(.*?)(?=^- ID: |^## |\Z)', base, re
 assert subprocess.check_output(['git', 'diff', 'HEAD', '--',
     'doctrine/readme_stability/routes.jsonl', 'scripts/check_task_tree_partitions.pl',
     'tools/check_task_narrative.py']) == b''
-print('PASS four exact records/twelve verbatim fields and corruption controls; original contracts/limits unchanged')
+print('PASS six exact records/sixteen verbatim fields and corruption controls; original contracts/limits unchanged')
 ```
 
 
@@ -447,3 +451,40 @@ selected unchanged (13 failed before repair,2 healthy); all original33 remain
 retained for later complete reconciliation. Switches/fallback3.2 and focused
 closeout3.3 are pending; no complete26-gap or canonical closeout is claimed.
 Current mechanism/recipes: [[perl-actionir-ast-block-value-lowering]].
+
+## Typed value-switch activation — November23
+
+If/while child2.9.3.1 committeda60b86107 after actual normal66026 exit0, all11,
+explicit post-pointer0, brief0 and clean Git. Parent3.2 retains its full original
+Goal/Acceptance and now has two safe compiler owners:3.2.1 typed eager values and
+3.2.2 ordinary rule marker fallback/eager operands.3.3 retains the complete33
+reference/carrier reconciliation. No implementation or contract is dropped.
+
+New owner3.2.1 activates from that clean commit. The current normative guide and
+attached-switch contract retain first-match and single-default fallback, including
+default before a case. The separate marker outside-branch policy remains FUTURE5.
+Only exact closed1.25 narrative fields additionally route to the existing recursive
+authority card for required capacity; the retained check now covers15 fields/5
+records with source equality/corruptions and all original Goal/Acceptance fields.
+
+Typed-switch3.2.1 now passes38 top-level checks, including34 native sources, all34
+in a fresh emitted process twice, both exact book examples and the full-body/
+regex/scoped-return poison sentinel. All9 original selected value-switch sources
+are unchanged. The current compiler is also covered by63 passing existing
+if/while/AST/with checks from the prior combined run. That99-check command exits1
+for an invalid proposed healthy legacy control and its dependent fresh batch;
+the exact original is retained with P1 marker owner3.2.2, and the corrected
+healthy plain-case counterpart passes in the final38. No whole-command99 GREEN
+or full33/canonical closeout is claimed. Current mechanisms/recipes are in
+[[perl-actionir-ast-block-value-lowering]].
+
+Required new peer ownership puts the task collection143B over its unchanged cap.
+Only closed1.26 Comprehension additionally moves verbatim to the same recursive
+authority card. Its other fields remain source-identical. The retained producer
+now checks16 selected field corruptions across6 records, plus all original task
+contracts; no limit or verification tool changes.
+
+The corrected final four-file focused run exits0 with101 checks. Syntax, task
+metadata and both bounded histories pass. Canonical2.9.2 explicitly owns adding
+the two new Perl regression files to its named CI selection; that deferred work
+is not claimed complete by these ordinary implementation leaves.

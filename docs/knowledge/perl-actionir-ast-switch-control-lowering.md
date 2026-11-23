@@ -71,3 +71,26 @@ comparison confirms the independent gap. It is not counted as healthy regression
 P1 repair2.1.4 is next. Exact source, normal failure, distinguishing plain-assignment
 control and bounded comparison producer are in
 `docs/knowledge/perl-switch-callable-literal-gap.md`.
+
+## November23 — explicit endcase after an attached marker case
+
+A new proposed healthy comparison in typed-switch2.9.3.2.1 exposes an existing
+ordinary rule-marker defect: the explicit endcase after an attached case remains
+a raw call and Get reports runtime_handler/rule_handler_eval with undefined
+LinkedSpec::SpecEntry::endcase. ControlFlow::_lower_endcase_flow_statement returns
+undef when open_case is false; the attached case already cleared that state.
+RewritePipeline treats that result as no rewrite and leaves the DSL call in host
+source. This is distinct from the repaired newline-terminator gap.
+
+P1 owner DART-STARTUP-READING.2.9.3.2.2 repairs it immediately after the current
+typed-value leaf, alongside ordinary marker fallback/eager operands. Authored
+inputs and literal expectations are retained in
+`t/fixtures/mixed_marker_control_perl.json`: a portable attached-case/endcase
+source expects7; the original outside-policy source expects Perl's legacy11.
+FUTURE5 still owns cross-backend outside-statement normalization. The current
+typed value compiler already handles the corresponding closing boundary.
+
+The failed fresh batch stops at that legacy source; it does not establish fresh
+proof for later rows. Current typed-switch verification uses the independently
+healthy plain-case/endcase equivalent and keeps the failing original with its
+repair owner. Neither its expected value nor the shared Dart fixture is changed.

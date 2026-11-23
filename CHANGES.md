@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-23 — compile Perl typed value switches
+
+DART-STARTUP-READING.2.9.3.2.1 extends the typed local-flow compiler to complete attached and marker switch bodies. Selectors run once, case matches are lazy, and default waits for all candidate cases before the later ordinary tail. Nested switches/values, regex flags, literal labels, local null returns, scoped with and pure value functions retain their boundaries. The shared return path now uses the existing optional-scope normalizer over typed argument nodes.
+
+Initial23/24 RED and a matched direct/conditional scope failure become new38 PASS, including34 native sources and fresh emitted modules twice, exact book2 and full-body/regex/scoped-return poison controls. The existing63 direct checks pass. A proposed healthy root comparison exposes an unlowered endcase after an attached case; its authored original and expectations are retained with immediate-next P1 owner3.2.2. Its healthy plain-case counterpart passes. Corrected final focused selection exits0 with101 checks; syntax/task/history pass. Source admission, book and normal hooks govern landing; full33/canonical closeout remains separate. Exact closed1.25 fields and only1.26 Comprehension move under unchanged limits with16 preservation/corruption controls. Generated output stays ignored.
+
 ## 2026-11-23 — compile Perl local if and while value flow
 
 DART-STARTUP-READING.2.9.3.1 groups typed attached/marker if branches and attached while inside eager value blocks. Nested explicit returns share that block's completion flag; nested value blocks keep independent boundaries. Lazy conditions, local null returns, scoped with restoration and the existing loop guard are preserved. Function statements and closures gain no new rights.

@@ -122,3 +122,19 @@ neutral authorities pass. Normal64-byte diagnostic truncation and ordinary call
 limits do not resolve .2.17 tiny-allowance overruns or .2.18 wrapped admission.
 Physical reading ends at1791 inside emitted production admission setup; .1.52
 owns the remainder. No scheduler, introspection or MCP behavior changes.
+
+## Historical task record .1.25 — routed November23
+
+Exact closed reading narrative; relocation only. The dates, limits and prior
+observations below retain their historical meaning.
+
+  Comprehension: Execution state consumes completion before dispatch, rejects live recognition transactions and sanitizes outcome-sink failures. Frozen snapshots require exact opaque callback bindings and replace logical callback names before hashing. Resolution rejects alias/relative collisions and ambiguities, then uses ordered frozen roots/providers without loading. Effective authority checks versions/top, intersects capabilities/policies and narrows all ceilings; cache keys normalize the eight identity fields and cache callbacks only. Both schedulers prepare and reserve a complete depth before callbacks. Recursive dispatch checks shared resources, expires callback contexts on return/throw, detaches and node-bounds success, settles bounded failures, and queues returned markers with their full lineage for the next depth. This range ends after the per-plan recursive loop; .1.26 resumes its return and resource/projection helpers.
+  Findings: No new confirmed defect in this range. The compatible one-depth API and production recursive authority remain distinct; reading does not admit dynamic loading, parser builders or a new serialization route. Existing Dart .2.1-.2.16 and startup owners retain their evidence.
+  Verification: Physically read staged_ast_enrichment.dart 307-1806 in six complete, untruncated 250-line outputs: 1,500 fragments / 47,254 baseline-identical bytes with unchanged ordered digest. All 44 selected tests pass, including exact recursive predicates, breadth-first execution, shared bounds, diagnostic rebasing and existing four-route carrier proof. Full plan reconstruction retains 115 paths / 169 ranges / all 55 child bounds. Prior-record retention, doctrines, both histories, Knowledge and rendered-book results belong to this commit.
+
+## Historical task record .1.26 — routed November23
+
+Only its exact Comprehension field moves for current commit capacity; all other
+closed task fields remain in place and all historical qualifications remain.
+
+  Comprehension: Resource admission sanitizes cancellation/clock callbacks, rechecks post-callback authority and spends shared/job steps only after validation. Failure policies copy portable diagnostics and settle fail/text/node outcomes; local source positions/spans rebase through ordered scalar provenance, with invalid local ranges explicitly marked. Returned markers retain full lineage and mapped stitch paths; recurrence requires exact tuple uniqueness and strictly smaller contained source extent. Plain detachment rejects live/cyclic/nonfinite values under node bounds. Marker discovery, exact-target matching and result-policy stitching are separate validations. Typed path/canonical JSON ordering uses Unicode scalars; snapshot helpers enforce positive ceilings and immutable ordered candidates. The range ends after _deepEqual's Map branch; .1.27 owns the final 15 lines before EOF.

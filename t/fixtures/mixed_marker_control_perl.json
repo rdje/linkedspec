@@ -1,0 +1,17 @@
+{
+  "schema": "authored-perl-mixed-marker-contract-v1",
+  "owner": "DART-STARTUP-READING.2.9.3.2.2",
+  "cases": [
+    {
+      "id": "attached_case_explicit_endcase",
+      "source": "Top:: /x/ -> Top { result=0; switch(1); case(1) {result=7}; endcase(); endswitch(); return(result) }\n",
+      "value": 7
+    },
+    {
+      "id": "outside_attached_endcase",
+      "source": "Top:: /x/ -> Top { n=0; switch(1); n=9; case(1) {n=7}; n=10; endcase(); n=11; default {n=12}; endswitch(); return(n) }\n",
+      "value": 11,
+      "scope": "Perl legacy outside-branch policy only; FUTURE5 still owns normalization"
+    }
+  ]
+}

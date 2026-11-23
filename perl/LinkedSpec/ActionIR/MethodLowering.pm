@@ -938,11 +938,74 @@ sub _lower_block_local_return_payload_expr {
  return $payload_expr
 }
 
+# Group only same-depth switch headers. Plain branches own their following
+# statements; statements outside attached branches retain Perl's existing order.
+sub _group_ast_switch_value_statements {
+ my ($statements) = @_;
+ return undef unless ref($statements) eq 'ARRAY';
+ my (@entries, $plain);
+ my ($switch_depth, $if_depth, $default_seen) = (0, 0, 0);
+ my $append = sub {
+  my ($statement) = @_;
+  if ($plain) {
+   push @{$plain->{statements}}, $statement;
+  } else {
+   push @entries, {kind=>'ordinary', statements=>[]}
+    unless @entries && $entries[-1]{kind} eq 'ordinary';
+   push @{$entries[-1]{statements}}, $statement;
+  }
+ };
+ foreach my $statement (@$statements) {
+  my $expr = ref($statement) eq 'HASH' ? $statement->{expr} : undef;
+  return undef unless ref($expr) eq 'HASH';
+  my $kind = $expr->{kind} // '';
+  my $marker_switch = $kind eq 'control_switch' && !exists($expr->{body});
+  if ($switch_depth) {
+   ++$switch_depth if $marker_switch;
+   --$switch_depth if $kind eq 'control_endswitch';
+   $append->($statement);
+   next;
+  }
+  if ($marker_switch) {
+   $switch_depth = 1;
+   $append->($statement);
+   next;
+  }
+  if ($kind eq 'control_if' && ($expr->{branch_role} // '') eq 'if' && !exists($expr->{body})) {
+   ++$if_depth;
+   $append->($statement);
+   next;
+  }
+  if ($if_depth) {
+   --$if_depth if $kind eq 'control_endif';
+   $append->($statement);
+   next;
+  }
+  if ($kind eq 'control_case' || $kind eq 'control_default') {
+   return undef if $kind eq 'control_default' && $default_seen++;
+   my $entry = {kind=>$kind, statements=>ref($expr->{body}) eq 'HASH' ? $expr->{body}{statements} : []};
+   $entry->{match} = $expr->{match} if $kind eq 'control_case';
+   return undef unless ref($entry->{statements}) eq 'ARRAY';
+   push @entries, $entry;
+   $plain = exists($expr->{body}) ? undef : $entry;
+   next;
+  }
+  if ($kind eq 'control_endcase') {
+   $plain = undef;
+   next;
+  }
+  return undef if $kind eq 'control_endswitch';
+  $append->($statement);
+ }
+ return undef if $switch_depth || $if_depth;
+ return \@entries
+}
+
 # Controls in an eager value block share that block's completion channel.
 # Attached statement bodies suppress implicit values; nested eager blocks invoke
 # the value lowerer again and therefore get their own lexical channel.
-sub _lower_ast_if_while_block_value {
- my ($node, $lower_value, $lower_statement) = @_;
+sub _lower_ast_control_block_value {
+ my ($node, $lower_value, $lower_statement, $lower_case, $normalize_return) = @_;
  my $statements = $node->{block}{statements};
  return undef unless ref($statements) eq 'ARRAY';
  my $expr_at = sub {
@@ -1030,6 +1093,58 @@ sub _lower_ast_if_while_block_value {
      }
     }
     $lowered = join(' ', @arms);
+   } elsif ($kind eq 'control_switch') {
+    my $switch_statements;
+    if (ref($expr->{body}) eq 'HASH') {
+     $switch_statements = $expr->{body}{statements};
+    } else {
+     my @body;
+     my ($depth, $closed) = (1, 0);
+     while (++$index < @$items) {
+      my $inner = $expr_at->($items, $index);
+      return undef unless ref($inner) eq 'HASH';
+      my $inner_kind = $inner->{kind} // '';
+      ++$depth if $inner_kind eq 'control_switch' && !exists($inner->{body});
+      if ($inner_kind eq 'control_endswitch' && --$depth == 0) { $closed=1; last }
+      push @body, $items->[$index];
+     }
+     return undef unless $closed;
+     $switch_statements = \@body;
+    }
+    my $selector = $lower_value->($expr->{source_expr});
+    my $entries = _group_ast_switch_value_statements($switch_statements);
+    return undef unless defined($selector) && length($selector) && ref($entries) eq 'ARRAY';
+    my ($default_at, $last_case) = (-1, -1);
+    for my $entry_index (0 .. $#$entries) {
+     $default_at = $entry_index if $entries->[$entry_index]{kind} eq 'control_default';
+     $last_case = $entry_index if $entries->[$entry_index]{kind} eq 'control_case';
+    }
+    # A default waits for all possible matching cases, then precedes any later
+    # ordinary tail. Compile bodies in authored order without evaluating them.
+    my $fallback_at = $default_at > $last_case ? $default_at : $last_case;
+    my (@parts, $default_body);
+    for my $entry_index (0 .. $#$entries) {
+     my $entry = $entries->[$entry_index];
+     my $body = $lower_sequence->($entry->{statements}, 0);
+     return undef unless defined $body;
+     if ($entry->{kind} eq 'control_default') {
+      $default_body = $body;
+     } elsif ($entry->{kind} eq 'control_case') {
+      my $match = $lower_case->($entry->{match});
+      return undef unless ref($match) eq 'HASH' && defined($match->{expr});
+      my $test = '$__ls_value_switch '.($match->{mode} eq 'regex' ? '=~' : 'eq').' '.$match->{expr};
+      push @parts, 'unless ($__ls_block_done) { if (!$__ls_value_switch_hit && '.$test.') { '
+       .'$__ls_value_switch_hit = 1; '.$body.' } };';
+     } else {
+      push @parts, $body;
+     }
+     if ($default_at >= 0 && $entry_index == $fallback_at) {
+      push @parts, 'unless ($__ls_block_done) { if (!$__ls_value_switch_hit) { '
+       .'$__ls_value_switch_hit = 1; '.$default_body.' } };';
+     }
+    }
+    $lowered = 'do { my $__ls_value_switch = '.$selector.'; my $__ls_value_switch_hit = 0; '
+     .join(' ', @parts).' }';
    } elsif ($kind eq 'control_while' && ref($expr->{body}) eq 'HASH') {
     my $condition = $truth->($expr->{condition});
     my $body = $lower_sequence->($expr->{body}{statements}, 0);
@@ -1039,16 +1154,13 @@ sub _lower_ast_if_while_block_value {
      .'die "LinkedSpec while iteration safety limit exceeded after 10000 iterations" '
      .'if ++$__ls_value_while_guard > 10000; '.$body.' } }';
    } elsif ($kind =~ /\Acontrol_/) {
-    # Switch lowering and malformed/unmatched marker diagnostics retain their
-    # existing owners; never reconstruct unsupported typed controls as values.
+    # Malformed/unmatched controls retain their existing diagnostic path;
+    # never reconstruct unsupported typed controls as ordinary values.
     return undef;
    } elsif ($kind eq 'call' && ($expr->{name} // '') =~ /\A(?:return|return_undef)\z/) {
-    my $args = $expr->{args};
+    my $args = $normalize_return->($expr);
     return undef unless ref($args) eq 'ARRAY';
     my @effective = @$args;
-    my $null = $expr->{name} eq 'return_undef';
-    shift @effective if $null && @effective == 1 && ($effective[0]{kind} // '') eq 'variable';
-    return undef if @effective > ($null ? 0 : 1);
     my $value = @effective ? $lower_value->($effective[0]) : 'undef';
     return undef unless defined($value) && length($value);
     $lowered = '$__ls_block_value = '.$value.'; $__ls_block_done = 1;';
@@ -5228,19 +5340,54 @@ my $lower_numeric_array_reducer_source_expr = sub {
       && (($_->{expr}{kind} // '') =~ /\Acontrol_/
        || (($_->{expr}{kind} // '') eq 'call' && ($_->{expr}{name} // '') eq 'return_undef'))
      } @$statements) {
-   return _lower_ast_if_while_block_value($node, sub {
+   my $lower_value = sub {
     my ($expr) = @_;
     my $value = $lower_ast_value_node->($expr, { bare_scalar_read => 1 });
     $value = $legacy_method_value_expr->($expr->{source})
      unless defined($value) && length($value);
     return $value;
-   }, sub {
+   };
+   my $lower_statement = sub {
     my ($statement) = @_;
     my $lowered = _lower_ast_block_side_effect_statement($statement, $deps);
     $lowered = _lower_block_side_effect_statement($statement->{source}, $deps)
      unless defined($lowered) && length($lowered);
     return $lowered;
-   });
+   };
+   my $lower_case = sub {
+    my ($match) = @_;
+    return undef unless ref($match) eq 'HASH';
+    my $kind = $match->{kind} // '';
+    if ($kind eq 'regex') {
+     return undef unless defined($match->{pattern}) && defined($match->{flags});
+     return {mode=>'regex', expr=>'/'.$match->{pattern}.'/'.$match->{flags}};
+    }
+    my $value = $kind eq 'variable' || $kind eq 'undef'
+     ? _normalize_method_tag_expr($kind eq 'undef' ? 'undef' : $match->{name}, $deps)
+     : $lower_value->($match);
+    return defined($value) && length($value) ? {mode=>'eq', expr=>$value} : undef;
+   };
+   my $normalize_return = sub {
+    my ($return) = @_;
+    my $args = $return->{args};
+    return undef unless ref($args) eq 'ARRAY';
+    # Only typed bare tokens may act as the optional leading scope. Payloads
+    # remain their original AST nodes; poisoned source text is never reparsed.
+    my @tokens = map {
+     my $kind = ref($_) eq 'HASH' ? ($_->{kind} // '') : '';
+     $kind eq 'variable' ? (($_->{sigil} // '').($_->{name} // ''))
+      : $kind eq 'boolean' ? ($_->{value} ? 'true' : 'false')
+      : $kind eq 'undef' ? 'undef' : '()';
+    } @$args;
+    my $effective = $normalize_method_args_with_optional_scope->(
+     \@tokens, 0, $return->{name} eq 'return_undef' ? 0 : 1, 1,
+    );
+    return undef unless $effective;
+    my @nodes = @$args;
+    splice(@nodes, 0, @$args - @$effective);
+    return \@nodes;
+   };
+   return _lower_ast_control_block_value($node, $lower_value, $lower_statement, $lower_case, $normalize_return);
   }
 
   my @return_payloads;

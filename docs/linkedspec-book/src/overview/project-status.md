@@ -2996,19 +2996,23 @@ The flow-helper chapter gives worked examples. Parent2.9 and separately deferred
 canonical/public closeout2.9.2 remain open; exact scope and original failures are
 in `docs/knowledge/dart-mixed-control-value-block-gap.md`.
 
-**Perl if/while value blocks are repaired — focused checks passing:**
-implementation2.9.3.1 compiles typed attached/marker if branches and attached while
-with a local return/undef boundary. Nested values, lazy conditions, scoped with,
-the existing loop guard, failure/reuse and function-MVP diagnostics pass. New28
-checks and direct AST/with consumers make63 successful checks;22 positive sources
-run natively and twice in fresh emitted code, including both exact book examples.
-Syntax checks and render pass. This adds neither function statement bodies nor
-lexical capture. Switches/fallback2.9.3.2 and full focused reconciliation2.9.3.3
-remain open, with canonical/public2.9.2 separately deferred. The original33-source
-comparison (7 healthy/26 gaps) is retained as historical intake; its function
-statement case is outside the existing Perl MVP. The separate no-edge default E
-omission remains lifecycle27-owned and is excluded from the control-flow oracle.
-See `docs/knowledge/perl-actionir-ast-block-value-lowering.md` for current proof.
+**Perl eager value controls are repaired — focused checks passing:**
+implementation3.1 compiles if/while;3.2.1 adds complete attached and marker switch
+bodies. Selector and case effects stay once-only/lazy, default is fallback before
+a later matching case, and nested returns/null results remain local. Typed fields
+own full bodies, regex flags and optional-scope return normalization. New38 checks
+cover34 native sources and fresh emitted modules executed twice, both exact book
+examples and poisoned-source/projection controls. The final focused selection passes101 checks, including the63 direct
+compatibility checks; syntax/render pass. Canonical2.9.2 still owns permanent
+CI registration of the two new Perl regression files. Function statement bodies and lexical capture remain deferred.
+Ordinary rule marker fallback/eager operands remain3.2.2-owned, including a newly
+exposed explicit endcase after an attached case that remains a raw host call.
+Authored inputs and expected values are retained for its immediate-next repair.
+Full33-source focused reconciliation3.3 and canonical/public2.9.2 remain separate.
+The historical33-source intake (7 healthy/26 gaps) includes one source outside the
+Perl function MVP; the original source is retained. The no-edge default E omission
+remains lifecycle27-owned. Current mechanisms/recipes are in
+`docs/knowledge/perl-actionir-ast-block-value-lowering.md`.
 
 **Known Dart limitation — nested callback identity:** distinct nested `with` callbacks
 can fail with a false `with -> with` recursion cycle. Nested `map_leaves` callbacks

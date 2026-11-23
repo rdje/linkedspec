@@ -8,12 +8,16 @@ answers:
   - "which leaf moved block-value statements to AST"
   - "do Perl mixed if and while value blocks preserve local returns"
   - "does mixed value repair add function statement bodies or closures"
+  - "do Perl switches inside eager value blocks return locally"
+  - "how does a typed Perl value switch retain default before cases"
+  - "why did scoped returns in mixed value controls fail"
+  - "which task registers the Perl mixed value control tests with canonical CI"
   - "how are block-value side effects lowered in Perl ActionIR"
 date: 2026-11-23
-status: current; focused if/while extension, switch closeout separate
+status: current; focused typed value controls, ordinary marker/whole closeout separate
 tags: [actionir, ast, perl-reference, method-lowering, block-values]
 evidence: "PERL-ACTIONIR-AST-MIGRATION.4.3 changed MethodLowering so parsed block_value nodes route through the AST value path before the legacy block splitter. Inside AST block values, non-final side-effect statements lower from action_stmt.expr nodes, block-local return payloads lower from typed return call arguments, and final block expressions lower from typed statement expressions. The existing guarded $__ls_block_done / $__ls_block_value early-return shape and legacy fallback remain stable. Focused t/actionir_ast_parser.t coverage poisons original block text and every AST source field to prove the output comes from typed block/statement fields."
-reverify: "prove -Iperl t/actionir_ast_parser.t && prove -q -Iperl t/phase0_regression.t"
+reverify: "prove -Iperl t/mixed_value_switch_perl.t t/mixed_value_if_while_perl.t t/actionir_ast_parser.t t/deferred_with_contract.t"
 ---
 
 # Perl ActionIR Block-Value AST Lowering
@@ -103,3 +107,77 @@ and a weak recursive link, so ordinary completion and thrown errors release it.
 The exact current producer rerun exits0 with28/28; the earlier direct63 result
 remains valid focused compatibility proof. Updated status capsule and both book
 examples receive a final render before landing.
+
+## Typed-switch successor and optional-scope dependency — November23
+
+DART-STARTUP-READING.2.9.3.2.1 activates from cleana60b86107. Public Get on
+`result={return(Top,"local");"bad"};return(["continued",result])` returns the
+literal continued/local pair. Wrapping that return in attached if fails handler
+compilation at raw if text. The typed control helper's fixed argument count
+rejects the existing optional scope, whereas the direct-block path invokes the
+canonical method-argument normalizer. This remaining gap is owned by the active
+switch leaf and must be repaired with the same normalizer, retaining typed payload
+authority. The matched public source pair is retained as authored test controls;
+no scope syntax or function/callback capability is added.
+
+The initial switch producer exits1:23/24 top-level failures, comprising22 native
+sources and the poisoned-source/full-body sentinel. Nine are unchanged original
+shared fixtures. Additional scoped-return controls are separately reproduced
+before implementation; they are not counted in that initial24 population.
+
+## Current typed value-control compiler — November23
+
+Successor3.2.1 renames the helper to `_lower_ast_control_block_value` and adds
+`_group_ast_switch_value_statements`. The complete retained attached body, or a
+bounded marker range through its matching endswitch, owns grouping. A stale
+cases/default projection cannot replace it. Same-depth headers form attached or
+plain branches; nested marker switch/if ranges retain their own boundaries.
+Ordinary outside statements keep Perl's existing order; portable specs must
+continue to follow the separately owned FUTURE5 placement rule.
+
+Each switch has lexical selector/hit variables. The selector runs once; case
+comparisons short-circuit after the first match. A single default waits until
+the last candidate case has been considered, then runs before any later ordinary
+tail. Bodies are compiled in authored order and execute only when selected.
+Attached and plain bodies share the containing value block's done/value flags;
+a nested eager value creates its own flags. Fallthrough switches contribute no
+implicit value. Bare variable labels use the existing literal-tag normalizer;
+regex labels reconstruct typed pattern/flags, and computed matches use the
+ordinary typed value lowerer.
+
+The optional-scope dependency uses the existing method-argument normalizer with
+typed bare tokens and authored payload precedence. Its result selects original
+argument AST nodes; no poisoned source is reparsed. Direct scoped return, mixed
+if/switch return and null return controls pass. Existing function-statement
+rejection, pure-function stores, dynamic callable binding and parser authority
+remain unchanged. A pure function may return a supported value block; this does
+not admit direct statement function bodies or lexical closures.
+
+The first native switch producer exits1 with23/24 failures. The first repair
+passes28. The expanded99-check attempt exposes a newly proposed healthy ordinary
+marker source that actually leaves endcase after an attached branch unlowered;
+that native row and the fresh batch stopping at it fail. All63 existing direct
+checks pass, and every other new native row passes. The original failing source
+and literal expectations remain in t/fixtures/mixed_marker_control_perl.json
+under immediate-next owner3.2.2; a healthy plain-case counterpart independently
+checks current outside-branch policy. Final producer exits0 with38 checks:
+34 native sources and34 actual fresh modules executed twice, empty fresh stderr,
+exact book2 and typed full-body/regex/scoped-return source poisoning. Compiler
+bytes did not change between the63 direct successes and final38 run.
+
+PerlFacade, MethodLowering and Phase0 syntax checks pass; mdBook renders. The
+selected producer is t/mixed_value_switch_perl.t with the unchanged9 shared
+fixtures, authored distinguishing controls and exact book inputs. Outputs stay
+in ignored repository-volume scratch and emitted modules clean up automatically.
+Use the front-matter focused command to regenerate. Ordinary rule fallback/eager
+operands/endcase are3.2.2-owned; original33 full focused reconciliation is3.3;
+canonical/public2.9.2 remains deferred. No full Phase0/CI or other-backend proof
+is implied by this slice.
+
+The corrected final focused command over all four selected files exits0 with101
+top-level checks. Both syntax checks and complete task metadata/histories pass.
+The earlier99-check failure stays historical; final101 is a distinct actual run.
+CI registration of t/mixed_value_if_while_perl.t and t/mixed_value_switch_perl.t
+is explicitly owned by deferred canonical2.9.2: the current local CI script uses
+named test selections and does not yet invoke these new files. Implemented with
+focused proof is therefore distinct from permanent canonical/public admission.

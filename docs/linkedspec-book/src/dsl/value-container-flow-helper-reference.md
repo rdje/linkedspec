@@ -2662,10 +2662,66 @@ still fails after 10000 iterations. These focused Perl repairs do not add
 statement bodies to the pure-function MVP: use a value expression such as
 `fn choose(arg) { return(if(true,arg,else("fallback"))) }` there. Callable
 codeblocks retain their existing invocation bindings and local-return behavior.
-Perl mixed value switches and marker fallback ordering remain owned by
-`DART-STARTUP-READING.2.9.3.2`; full focused closeout and canonical admission
-remain separate. The explicit action above also avoids the separately owned
+Perl value-block switches are described next. Ordinary rule marker fallback
+and complete focused/canonical admission retain their separate owners. The explicit action above also avoids the separately owned
 no-edge default-rule `E` omission.
+
+### Perl value-block switches
+
+A Perl expression-valued block may contain attached or marker-delimited switches,
+including mixed plain and attached case bodies. The selector runs once; cases run
+in order until the first match. A default is fallback even when written before a
+later matching case. With input `x`, this parser returns `["continued","chosen"]`:
+
+```text
+Top::
+ /x/ -> Top {
+   result = {
+     switch("word");
+       default { return("fallback") };
+       case(word) { if(true) { return("chosen") } };
+     endswitch();
+     "unreached"
+   };
+   return(["continued", result])
+ }
+```
+
+The bare `word` case label is the literal tag `"word"`. Computed case expressions
+are eager values when reached, and regex labels retain their flags. A selected
+case's return completes the surrounding value block, including through nested
+if/while/switch controls. `return_undef()` also completes it locally. This example
+returns `[undef,"SC"]`: the selector and selected case each append once, and the
+unselected default stays skipped.
+
+```text
+Top::
+ /x/ -> Top {
+   order = "";
+   result = {
+     switch({ order = cat(order,"S"); "X" }) {
+       case(/x/i) { order = cat(order,"C"); return_undef() };
+       default { order = cat(order,"D"); return("unreached") }
+     };
+     "unreached"
+   };
+   return([result, order])
+ }
+```
+
+A switch statement without an explicit local return contributes no implicit
+value; execution continues to the block's final expression. Nested value blocks
+keep their own return boundaries. The optional leading scope on `return` keeps
+its existing normalization inside controls, for example `return(Top,"chosen")`.
+Scoped `with` restores its caller binding after a switch returns. Pure functions
+may use these as value expressions; direct function statement bodies and deferred
+callable vocabularies retain their existing limits. Portable specifications still
+keep every statement inside a case/default range, as described above.
+
+This typed value-block repair has focused proof. Ordinary rule marker fallback
+and eager case lowering remain owned by `DART-STARTUP-READING.2.9.3.2.2`; complete
+reference/carrier closeout is `.2.9.3.3`, with canonical/public `.2.9.2` separate.
+The explicit action examples avoid the existing no-edge default-rule E omission.
 
 ### Dart mixed controls and local returns
 
@@ -2719,8 +2775,8 @@ is reached. It does not create a deferred callback. Existing callback signatures
 and their invocation-time binding rules remain separate.
 
 These Dart repairs have focused implementation proof; canonical/public closeout
-remains `DART-STARTUP-READING.2.9.2`. The Perl if/while subset above has focused proof; mixed value switches and
-marker fallback remain separately owned under `.2.9.3.2`. Do not infer portable
+remains `DART-STARTUP-READING.2.9.2`. Perl if/while and typed value switches above have focused proof; ordinary rule
+marker fallback remains separately owned under `.2.9.3.2.2`. Do not infer portable
 switch execution from the Dart result. Its no-edge default-rule E
 omission remains `SESSION-STARTUP-READING.27`. The existing marker policy for
 statements outside a branch, described above, is unchanged.

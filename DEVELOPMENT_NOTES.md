@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-23 — retain complete typed switch value flow
+
+The shared local-flow compiler groups same-depth attached/plain switch branches, preserves nested marker boundaries and defers default until all possible matches. Typed label/regex operands and the existing scope normalizer avoid source reconstruction. Final101 checks (new38/direct63), native34/fresh34x2/book2/poison pass; the original bad root closer source remains owned by3.2.2. Source recipes/limits: docs/knowledge/perl-actionir-ast-block-value-lowering.md. Canonical/public and full33 reconciliation stay deferred; no function-statement or closure capability is added.
+
 ## 2026-11-23 — compile value-local Perl control flow
 
 DART-STARTUP-READING.2.9.3.1 adds a typed if/while block compiler with guarded local done/value state and independent nested value boundaries. New28/direct63, fresh22x2/book2, guard/reuse, MVP/typed-source and syntax/render pass; switches/fallback and full33 reconciliation remain separate. Mechanisms/recipes: docs/knowledge/perl-actionir-ast-block-value-lowering.md. Exact closed narratives and all original contracts are preserved; twelve corruption controls pass. Canonical proof remains deferred.
