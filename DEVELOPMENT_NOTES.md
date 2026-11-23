@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-23 — reuse the scalar comparator at all lexical seams
+
+The existing compareUnicodeScalarStrings now orders Array scalar text, Hash key/value views, all str_* relations and four Hash traversal loops. The sorted branch owner is _callArrayHelper; the contract inventory had incorrectly listed _callPureHelper. The comparator/serializer implementations are unchanged. Numeric median sorting stays numeric. Copied source values, exact equality, normalization-distinct strings, nullable conversion, Bool results, receiver guards, scoped callback bindings, index-ordered Array traversal and final mutation rebinding remain under their existing authorities.
+
+The54-test ordinary consumer checks every frozen53 case on native/actual JSON-restored SpecFile with recursively typed values, helper diagnostics, acceptance and cursor. It observes31 first-native failures/23 healthy tests before repair, then54 GREEN. The independent unchanged reviewer now requires53 target values and real changed-source/oracle RED controls. Direct43 plus scalar comparator9/tree2 pass54, and fatal analysis/format pass. Wider carrier/canonical2.13.3 stays deferred under22/24; the source2.13.4 noncharacter diagnostics are not repaired or reclassified. Exact1.35 historical fields remain in the selector card under45 original/corruption controls. Next product work is slice2.14.1.
+
 ## 2026-11-23 — distinguish lexical order from source-domain diagnostics
 
 The eight affected runtime seams comprise sorted Array scalar text, Hash sorted key/value views, six string relations and four Hash callback loops. Current53 inputs independently retain exact UTF-16 intake results and scalar-order targets, with native/actual SpecFile agreement. Walk/map/reduce/bang traversal defects are now executed rather than inferred from source. Their non-order copy/scope/commit behavior and array index traversal remain controls. Existing compareUnicodeScalarStrings can be reused after the contract commit; its serializer callers do not establish language policy by themselves. Numeric sorting, null conversion, Boolean predicates and malformed-text boundaries retain separate owners.

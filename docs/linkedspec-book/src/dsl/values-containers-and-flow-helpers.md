@@ -100,28 +100,38 @@ precision/coercion decision remains pending.
 
 ### Current Dart lexical ordering
 
-Lexical comparison follows Unicode scalar order on valid scalar strings, with an
-exact shorter prefix first and no Unicode normalization. Composed `é` and the
-sequence `e` plus U+0301 stay distinct. Sorting is lexical even for numeric
-values: `sorted([2,10])` returns `[10,2]`, preserving the integer elements.
+Dart lexical helpers now compare valid strings in Unicode scalar order. The
+shorter exact prefix comes first and no Unicode normalization is performed.
+Composed `é` and the sequence `e` plus U+0301 stay distinct. Sorting is lexical
+even for numeric values: `sorted([2,10])` returns `[10,2]`, preserving the integer
+elements.
 
-Dart still uses UTF-16 order at several helper paths. For the two characters
-U+E000 (called low below) and U+10000 (high), these checked native/restored results
-show the current limitation and the resolved repair target:
+For U+E000 (low below) and U+10000 (high), the checked native/restored results are:
 
-| Operation | Current Dart | Target in scalar order |
-| --- | --- | --- |
-| sort `[low,high]` | `[high,low]` | `[low,high]` |
-| keys of `{low:1,high:2}` | `[high,low]` | `[low,high]` |
-| values ordered by those keys | `[2,1]` | `[1,2]` |
-| `str_lt(low,high)` | `false` | `true` |
-| `str_gt(low,high)` | `true` | `false` |
+| Operation | Dart result |
+| --- | --- |
+| sort `[low,high]` | `[low,high]` |
+| keys of `{low:1,high:2}` | `[low,high]` |
+| values ordered by those keys | `[1,2]` |
+| `str_lt(low,high)` | `true` |
+| `str_gt(low,high)` | `false` |
 
-Hash `walk_leaves`, `map_leaves`, `reduce_leaves` and `map_leaves!` also visit high
-before low. Their repair will retain depth-first traversal, source copies,
-callback scope restoration and the mutating form’s final rebinding.
-Array-tree traversal remains in index order. The contract is frozen; runtime
-implementation is next. Generated and primary lexical admission remain separate.
+For input `x`, this returns `["e","é","é"]`, preserving the two different Unicode
+spellings:
+
+```text
+Top::
+ -> Done { return(sorted(["é","é","e"])) }
+
+Done:
+ /x/
+```
+
+Hash `walk_leaves`, `map_leaves`, `reduce_leaves` and `map_leaves!` follow the same
+scalar key order at each depth. Source copies, callback scope restoration and
+the mutating form's final rebinding retain their existing behavior. Array-tree
+traversal remains in index order. Focused native/restored contract and direct
+dependent checks pass; generated and primary lexical admission remain deferred.
 
 The maximum-scalar Perl reference case returns the expected sort but emits source
 validation diagnostics for U+FFFF/U+10FFFF. That source boundary has a separate

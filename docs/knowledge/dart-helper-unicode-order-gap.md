@@ -1,6 +1,6 @@
 ---
 id: dart-helper-unicode-order-gap
-title: Dart lexical helpers use UTF-16 order instead of Perl character order
+title: Dart scalar lexical ordering implemented across helpers and callbacks
 answers:
   - why does Dart sorted put U+10000 before U+E000
   - do Dart sorted_keys and sorted_values agree with Perl for supplementary characters
@@ -8,13 +8,45 @@ answers:
   - which task owns Dart lexical helper Unicode ordering repair
   - why does Perl lexical probe emit strict Unicode diagnostics for noncharacters
 date: 2026-11-23
-status: lexical contract frozen53; implementation2.13.2 pending; noncharacter source repair2.13.4 deferred
+status: runtime2.13.2 implemented with focused proof; carriers2.13.3 and source2.13.4 deferred
 tags: [dart, unicode, ordering, helpers, hash, string, startup, defect]
-evidence: "DART-STARTUP-READING.2.13.1; unchanged original8 identities; current53/native/actual JSON-restored SpecFile31 ordering RED22 controls; four actual callback-order failures; Perl43 values/source with42 clean and1 noncharacter-diagnostic qualification. Runtime unchanged from f4ef92322."
-reverify: "bash tools/run_python_project_data.sh tools/review_dart_lexical_contract.py --pre-repair --perl; omit --pre-repair after runtime implementation. The historical September replay retains its original limits."
+evidence: "DART-STARTUP-READING.2.13.2; frozen53/native/actual SpecFile GREEN after31 RED; ordinary54 GREEN after23/31 intake, direct54/analyze/format. Helper/key views and four Hash traversal seams reuse existing scalar comparator. Wider carriers and qualified source diagnostic repair remain deferred."
+reverify: "bash tools/run_python_project_data.sh tools/review_dart_lexical_contract.py; cd dart && bash ../tools/run_dart_project_data.sh test --concurrency=1 test/lexical_order_test.dart"
 ---
 
-# November23 lexical contract and consumer inventory
+# Implemented lexical runtime repair — November23
+
+`DART-STARTUP-READING.2.13.2` imports the existing internal
+`compareUnicodeScalarStrings` at the eight frozen seams: Array sorted scalar
+text, Hash sorted keys/values, string relations and four Hash callback loops.
+The comparator itself and serializer callers are unchanged. Numeric median
+sorting, scalar conversion, predicate Bool/null policy, source guards, copied
+values, callback scopes, once-only effects and final bang rebinding retain their
+existing contracts. Valid Unicode scalars now follow lexicographic scalar/prefix
+order without normalization; duplicate and equality behavior is retained.
+
+The new ordinary regression starts at23 passing/31 failing tests and finishes54
+GREEN. It executes every unchanged53 case through native and actual JSON-restored
+SpecFile routes, checks recursively typed values, acceptance, cursor and helper
+diagnostics, and guards the source qualification/population. The unchanged
+independent reviewer passes all53 with actual changed-source/oracle RED controls.
+Direct lexical/hash/callback43 plus comparator9 and tree2 pass54 tests. Fatal
+analysis/read-only format pass; all four frozen input hashes remain exact.
+
+Inventory correction: the sorted branch belongs to `_callArrayHelper`; the
+contract leaf incorrectly named `_callPureHelper` instead of the actual branch
+owner. The source seam and checked behavior are unchanged.
+
+The old eight-source inventory and31 intake failures below are historical at
+f4ef92322; they do not describe the repaired runtime. This is focused product
+implementation proof. Generated-plan/fresh emitted/primary and canonical
+admission2.13.3 remain deferred under22/24 while product2.14.1 proceeds. Perl's
+noncharacter diagnostics remain qualified and2.13.4-owned; no source-domain or
+transport repair is inferred. Three closed1.35 fields remain verbatim in the
+existing selector card;45 preservation/corruption controls retain all original
+Goal/Acceptance contracts and unchanged limits.
+
+# November23 contract intake and inventory at f4ef92322
 
 `dart/test/fixtures/lexical_order_contract.json` authors53 expectations, retaining
 the exact original eight names/expressions from clean f4ef92322. The resolved
@@ -46,7 +78,7 @@ These four callback ordering failures are owned by2.13.2 alongside the helpers.
 
 | Actual seam in dart/lib/src/runtime/interpreter.dart | Consumer / retained boundary |
 | --- | --- |
-| `_callPureHelper` sorted branch (9459) | Free and ordinary Array receiver sort copied values by `_scalarString(..., nullAsEmpty:true)`. Preserve scalar conversion and source order outside the returned sorted copy. |
+| `_callArrayHelper` sorted branch (9459) | Free and ordinary Array receiver sort copied values by `_scalarString(..., nullAsEmpty:true)`. Preserve scalar conversion and source order outside the returned sorted copy. |
 | `_callSortedKeys` (9777), `_callSortedValues` (9786) | Free/Hash receiver key views share key order; values stay paired with their key and copied. |
 | `_callStringCompareHelper` (9986) | Six free/receiver lexical relations; Bool result and nullable scalar conversion remain unchanged. Numeric relations remain separate. |
 | `_walkHashTree`, `_mapHashTree`, `_reduceHashTree` (3501/3535/3568) | Sorted-key depth-first Hash traversal; nested Hash interiors and non-Hash leaves, scoped callback bindings and copied values retain existing contracts. Array traversal remains index-ordered. |

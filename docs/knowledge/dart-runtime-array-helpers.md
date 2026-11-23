@@ -18,8 +18,8 @@ answers:
   - does Dart runtime support push_back statement only
   - does Dart runtime support split_tagged_records
   - does Dart runtime read bare array working variables in receiver chains
-date: 2026-11-02
-status: scalar/default/index/predicate guards; ordering/slice/admission open
+date: 2026-11-23
+status: lexical ordering focused; scalar guards retained; slice/full admission open
 tags: [dart, runtime, helpers, array, receiver-chains, DART-BACKEND-PARITY]
 evidence: "TYPE22.3 repairs tagged-record String-input/Array-output guards, receiver regex/minimum shape with native/restored/plan checks. Array4.3.3/end12.1.4/transform5.3.2; selected/copy/count/aggregate/join23.3 focused fixtures."
 reverify:
@@ -27,6 +27,11 @@ reverify:
   - "cd dart && bash ../tools/run_dart_project_data.sh test test/emptiness_result_receivers_test.dart test/has_key_result_receivers_test.dart test/tagged_record_receivers_test.dart"
   - "cd dart && bash ../tools/run_dart_project_data.sh test test/value_copy_test.dart test/receiver_copy_arity_test.dart test/logical_receiver_methods_test.dart test/selected_value_receivers_test.dart"
 ---
+
+## November23 — focused lexical runtime repair
+
+Array sorted now uses scalar order; copied values and lexical numeric text remain unchanged. Slice repair/full carrier admission stay separate. Frozen53/native/actual SpecFile, new54/direct54 and analysis/format pass under DART-STARTUP-READING.2.13.2. Wider admission2.13.3 is deferred; dated September ordering observations below are historical intake. Canonical details: [[dart-helper-unicode-order-gap]].
+
 
 Dart runtime array helper execution lives in
 `dart/lib/src/runtime/interpreter.dart`.

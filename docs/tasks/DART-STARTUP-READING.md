@@ -517,9 +517,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Thirty-five Dart validator/action-parser/action-contract/root/gap/duplicate-slot tests, including existing emitted and primary roles; neutral gap and duplicate-slot contracts; ten public reconstructed selector controls and exact durable replay; exact range/current deltas, prior evidence retention, all doctrines, both histories, Knowledge freshness, rendered mdBook and staged scope.
   Canonical trigger: `none` — bounded required reading and defect intake; no source, public contract or infrastructure changes.
-  Comprehension: Validation tail keeps quoted brace-depth scanning, bare/action/blind ownership diagnostics, grouped shared-block requirements, directive uniqueness and legacy-marker conflicts, loop/seek/action eligibility, same-line adjacency exclusion, named/numeric/unindexed target resolution, lightweight escaped/class/parenthesis regex checks and authored-edge-only strict-unused analysis. Entry selection and markers grant no strict exemption. Package inputs retain SDK >=3.9.0 <4.0.0, no production dependencies, one direct test development dependency and 47 hosted locked packages. Action parser tests cover value-drop statements, literals and nested access, typed assignments, fluent/trailing contextual blocks, quoted delimiters, structured controls and explicit Raw fallback. Contract tests cover canonical numeric/helper mappings, structural writes, unknown/Raw diagnostics, reserved built-in collisions, gap-family membership and exact-arity user calls before fallback; the helper tail continues in .1.36.
-  Findings: Ten public SpecFile-JSON reconstruction/validation/compiled/descriptor/runtime controls confirm two malformed named/null acceptances selecting anonymous /a/ at index 0 or 1. Three valid selectors and three rejecting-name controls bound the defect. Numeric-null and unindexed-text provenance are separately accepted census inputs, not additional wrong-slot claims. Nullable equality in validation and compilation confuses missing names with anonymous slot IDs. New .2.23 plus two repair children own the required name guard, compatible carrier census and recurrence; all earlier Dart/startup owners remain intact.
-  Verification: Physically read validator 356-1072 through EOF in three complete 239-line outputs, lock 1-381 through EOF in two outputs, manifest 1-10 and action-parser tests 1-189 through EOF, then action-contract tests 1-203: 1,500 fragments / 44,700 baseline-identical bytes with unchanged ordered digest. All 35 selected tests pass, including existing independently emitted/primary gap and duplicate-slot roles. Neutral gap passes 9/0/63 plus public8/15/10/34; duplicate identity passes 7/0/59. Both complete tracked reproduction blocks replay; independent assertions check every reconstructed selector, diagnostic, resolved descriptor and runtime value. This defect proof does not newly cover authored syntax, emitted/generated, semantic-index/MCP or other backends. Full 115-path/169-range/55-child reconstruction, prior evidence retention, doctrines, both histories, Knowledge and rendered-book proof belong to this commit.
+  Comprehension: Exact historical .1.35 narrative: docs/knowledge/dart-null-named-selector-validation-gap.md.
+  Findings: Exact historical .1.35 narrative: docs/knowledge/dart-null-named-selector-validation-gap.md.
+  Verification: Exact historical .1.35 narrative: docs/knowledge/dart-null-named-selector-validation-gap.md.
   Commit: `DART-STARTUP-READING.1.35 - own null named-selector validation gap`
 
 - ID: `DART-STARTUP-READING.1.36`
@@ -1794,7 +1794,7 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Goal: Align Dart lexical helper ordering with the resolved portable character order.
   Dependencies: Startup gates; finding from `.1.20`; coordinate the separate MCP canonical-order repair .2.5.
   Children: `.2.13.1`, `.2.13.2`, `.2.13.3`, `.2.13.4`
-  Evidence: docs/knowledge/dart-helper-unicode-order-gap.md retains eight native/SpecFile-JSON and Perl facade/source controls. sorted, sorted_keys, sorted_values and str_lt/str_gt put U+10000 before U+E000 on Dart, opposite Perl. ASCII, BMP-only and equality controls agree. Current53 executes eight affected seams and confirms four callback-order failures (.2.13.1).
+  Evidence: Historical intake in docs/knowledge/dart-helper-unicode-order-gap.md retains eight native/SpecFile-JSON and Perl facade/source controls. sorted, sorted_keys, sorted_values and str_lt/str_gt formerly put U+10000 before U+E000 on Dart, opposite Perl. ASCII, BMP-only and equality controls agree. Intake53 confirms eight seams/callback4; focused2.13.2 now repairs31 failures.
 
 - ID: `DART-STARTUP-READING.2.13.1`
   Status: `done`
@@ -1810,15 +1810,21 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Commit: `DART-STARTUP-READING.2.13.1: freeze scalar lexical ordering expectations`
 
 - ID: `DART-STARTUP-READING.2.13.2`
-  Status: `pending`
+  Status: `done`
+  Activation: `8bf09cc990dff37c40fff28a0be7db3f95b862d3`; contract normal52946/all11/post-pointer/brief0/clean;18 landed identities verified.
+  Verification tier: `focused`
+  Focused checks: Frozen53/native/SpecFile, new ordinary regressions, reviewer/counterexamples, direct lexical/hash/callback/comparator checks; analysis/format/book,45 preservation controls, histories/hooks.
+  Canonical trigger: Deferred carrier2.13.3/final push; no neutral contract, generated format or CI owner changes.
+  Claim verification: none: Authored correctness regressions against frozen lexical expectations.
   Goal: Apply the resolved comparison consistently across confirmed Dart helper paths.
   Dependencies: `.2.13.1` and startup gates.
   Acceptance: Replace incidental UTF-16 ordering at owned seams with the resolved comparator without normalizing strings, changing equality, array source order, duplicate handling or copied values. Keep sorted_values aligned with sorted_keys. Preserve callback sequencing and diagnostics where the inventory proves an affected traversal, and add independent positive/negative tests for each repaired route.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: New54 reached23 GREEN/31 RED, then54 GREEN; unchanged53/reviewer and actual source/oracle REDs PASS. Direct54/fatal analysis/format/book/45 preservation/history PASS. Frozen4 unchanged; wider admission deferred.
+  Commit: `DART-STARTUP-READING.2.13.2: apply scalar order across lexical helpers`
 
 - ID: `DART-STARTUP-READING.2.13.3`
-  Status: `pending`
+  Status: `deferred`
+  Priority: Deferred verification under22/24 until eligible product repairs are implemented; no carrier/canonical success claimed.
   Goal: Close lexical-order repair through supported carriers and public evidence.
   Dependencies: `.2.13.2`.
   Acceptance: Prove direct/receiver and native/reconstructed/generated/emitted helper results against independent code-point expectations; verify callback order only on established affected routes. Run direct-dependent helper, scalar and public checks, coordinate MCP .2.5 without conflating contracts, update public teaching and execute canonical closeout.
@@ -2341,12 +2347,13 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 ## Current Frontier
 
 Product-first PNT under22/24. Numeric2.12.2 implements unchanged61 with focused64/direct27 PASS.
-Lexical2.13.1 freezes53; implement2.13.2 next. Carrier2.12.3, mixed2.12.4 and source2.13.4 stay deferred.
+Lexical2.13.2 implements frozen53 with54/direct54 PASS; next product2.14.1 fixes slice overflow.
+Carriers2.12.3/2.13.3, mixed2.12.4 and source2.13.4 stay deferred.
 Entry3.2.3.1 still needs its director decision.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.13.2` | `pending` | Implement frozen53 at eight lexical seams; retain qualified source boundary. |
+| 1 | `DART-STARTUP-READING.2.14.1` | `pending` | Repair array/string/typed-source slice-end overflow with focused proof. |
 
 ## Decisions
 

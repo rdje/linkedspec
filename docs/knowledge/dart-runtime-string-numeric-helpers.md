@@ -11,7 +11,7 @@ answers:
   - does Dart runtime support numeric aliases and symbol callees
   - does Dart runtime support number receiver chains
   - does Dart runtime support str_eq string comparisons
-date: 2026-10-27
+date: 2026-11-23
 status: current
 tags: [dart, runtime, helpers, string, numeric, DART-BACKEND-PARITY]
 evidence: "String/numeric4.3.2; definedness11.3, numeric comparison15.3/arithmetic16.3 and scalar String19.3 focused proof. Prior full fact/11.3 detail and historical-list pointer at Git82635ca70466e0d475c31597c378a1bb2c7c2248."
@@ -19,6 +19,11 @@ reverify:
   - "cd dart && bash ../tools/run_dart_project_data.sh test test/substring_optional_arguments_test.dart test/scalar_string_results_test.dart"
   - "cd dart && bash ../tools/run_dart_project_data.sh test test/scalar_arithmetic_results_test.dart test/numeric_comparison_results_test.dart"
 ---
+
+## November23 — focused lexical runtime repair
+
+The six str_* relations now use scalar/prefix ordering, preserving Bool results, null propagation, scalar conversion and source guards. Frozen53/native/actual SpecFile, new54/direct54 and analysis/format pass under DART-STARTUP-READING.2.13.2. Wider admission2.13.3 is deferred; dated September ordering observations below are historical intake. Canonical details: [[dart-helper-unicode-order-gap]].
+
 
 Dart's interpreter.dart canonicalActionHelperName dispatch shares implementations across helper/receiver/word/symbol forms. Pure strings cover cat, trim/case/length/substr, literal/regex predicates, replacement/removal/split, coalescing and generic definedness/emptiness; lexical str_* remain distinct. Numeric arithmetic/rounding/reducer/clamp/comparison aliases use the same dispatcher. Compatible raw.trim().lowercase() and score.abs().ceil() compose. Array/Hash breadth: [[dart-runtime-array-helpers]], [[dart-runtime-hash-helpers]]. Detailed historical lists/commands/related pointers remain at the Git record above.
 

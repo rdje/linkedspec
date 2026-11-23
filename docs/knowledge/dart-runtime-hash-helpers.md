@@ -11,12 +11,17 @@ answers:
   - does Dart runtime support flat_hash
   - does Dart runtime support direct hash index assignment values
   - does Dart runtime splice flat hash values inside hash constructor
-date: 2026-07-13
+date: 2026-11-23
 status: current
 tags: [dart, runtime, helpers, hash, receiver-chains, DART-BACKEND-PARITY]
 evidence: "DART-BACKEND-PARITY.4.3.4 extends dart/lib/src/runtime/interpreter.dart, test/runtime_interpreter_test.dart, and test/action_contracts_test.dart. Focused tests prove hash receiver chains, key/value views, sorted key/value arrays, key predicates, merge/drop/pick/rename/set helpers, direct hash-index assignment values, statement/value set_key boundaries, bare base/overlay merge behavior, flat_hash, and explicit flat-style hash splicing inside hash(...). FUTURE-PARITY-BACKLOG.12.1 later made bare typed bindings canonical and rejected exact aggregate selectors."
 reverify: "cd dart && bash ../tools/run_dart_project_data.sh test test/runtime_interpreter_test.dart && bash ../tools/run_dart_project_data.sh test test/action_contracts_test.dart && bash ../tools/run_dart_project_data.sh analyze --fatal-infos --fatal-warnings && bash ../tools/run_dart_project_data.sh run bin/corpus_runner.dart --corpus ../rust/linkedspec-runtime/tests/corpus --execute --case terse_2_3_4_deep_pure_helper_composition"
 ---
+
+## November23 — focused lexical runtime repair
+
+Hash sorted_keys/sorted_values and walk_leaves/map_leaves/reduce_leaves/map_leaves! traversal now use scalar key order. Pairing, source copies, scopes and final mutation rebinding retain their contracts. Frozen53/native/actual SpecFile, new54/direct54 and analysis/format pass under DART-STARTUP-READING.2.13.2. Wider admission2.13.3 is deferred; dated September ordering observations below are historical intake. Canonical details: [[dart-helper-unicode-order-gap]].
+
 
 Dart runtime hash helper execution lives in
 `dart/lib/src/runtime/interpreter.dart`.

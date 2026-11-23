@@ -11,6 +11,7 @@ import '../ast/spec_ast.dart';
 import '../compiler/compiled_spec.dart';
 import '../compiler/recognition_effect_policy.dart';
 import '../trace/trace.dart';
+import '../unicode_scalar_order.dart';
 import '../validation/spec_validator.dart';
 import 'bounded_child_parse_authority.dart';
 import 'generated_plan.dart';
@@ -3506,7 +3507,7 @@ final class LinkedSpecRuntimeEngine {
     _CurrentActionEdge? currentEdge,
   ) {
     void walk(Map<String, Object?> node, List<String> path) {
-      final keys = node.keys.toList()..sort();
+      final keys = node.keys.toList()..sort(compareUnicodeScalarStrings);
       for (final key in keys) {
         final value = node[key];
         final nextPath = [...path, key];
@@ -3541,7 +3542,7 @@ final class LinkedSpecRuntimeEngine {
   ) {
     Map<String, Object?> mapNode(Map<String, Object?> node, List<String> path) {
       final result = <String, Object?>{};
-      final keys = node.keys.toList()..sort();
+      final keys = node.keys.toList()..sort(compareUnicodeScalarStrings);
       for (final key in keys) {
         final value = node[key];
         final nextPath = [...path, key];
@@ -3575,7 +3576,7 @@ final class LinkedSpecRuntimeEngine {
   ) {
     var acc = _copyValue(initial);
     void reduceNode(Map<String, Object?> node, List<String> path) {
-      final keys = node.keys.toList()..sort();
+      final keys = node.keys.toList()..sort(compareUnicodeScalarStrings);
       for (final key in keys) {
         final value = node[key];
         final nextPath = [...path, key];
@@ -4502,7 +4503,7 @@ final class LinkedSpecRuntimeEngine {
   ) {
     Map<String, Object?> mapNode(Map<String, Object?> node, List<String> path) {
       final result = <String, Object?>{};
-      final keys = node.keys.toList()..sort();
+      final keys = node.keys.toList()..sort(compareUnicodeScalarStrings);
       for (final key in keys) {
         final value = node[key];
         final nextPath = [...path, key];
@@ -9459,10 +9460,10 @@ Object? _callArrayHelper(String helperName, List<Object?> values) {
     'sorted' => _arrayTransform(values, (items) {
       final sorted = [for (final item in items) _copyValue(item)]
         ..sort(
-          (left, right) => _scalarString(
-            left,
-            nullAsEmpty: true,
-          )!.compareTo(_scalarString(right, nullAsEmpty: true)!),
+          (left, right) => compareUnicodeScalarStrings(
+            _scalarString(left, nullAsEmpty: true)!,
+            _scalarString(right, nullAsEmpty: true)!,
+          ),
         );
       return sorted;
     }),
@@ -9779,7 +9780,7 @@ Object? _callSortedKeys(List<Object?> values) {
   if (hash == null) {
     return <Object?>[];
   }
-  final keys = hash.keys.toList()..sort();
+  final keys = hash.keys.toList()..sort(compareUnicodeScalarStrings);
   return keys;
 }
 
@@ -9789,7 +9790,7 @@ Object? _callSortedValues(List<Object?> values) {
     return <Object?>[];
   }
   final entries = hash.entries.toList()
-    ..sort((left, right) => left.key.compareTo(right.key));
+    ..sort((left, right) => compareUnicodeScalarStrings(left.key, right.key));
   return [for (final entry in entries) _copyValue(entry.value)];
 }
 
@@ -9992,7 +9993,7 @@ Object? _callStringCompareHelper(String helperName, List<Object?> values) {
   if (left == null || right == null) {
     return null;
   }
-  final comparison = left.compareTo(right);
+  final comparison = compareUnicodeScalarStrings(left, right);
   return switch (helperName) {
     'str_eq' => comparison == 0,
     'str_ne' => comparison != 0,

@@ -1,15 +1,16 @@
 # MEMORY
 
-- activation_commit: `f4ef92322181427a1b3cf068f93e18c5f0e1dad7` — clean lexical-contract activation; derive current HEAD from Git.
-- latest_completed_leaf: `DART-STARTUP-READING.2.13.1`; subject `DART-STARTUP-READING.2.13.1: freeze scalar lexical ordering expectations`.
-- active_work_unit: `DART-STARTUP-READING.2.13.1` (done); next2.13.2 pending.
+- activation_commit: `8bf09cc990dff37c40fff28a0be7db3f95b862d3` — clean lexical-runtime activation; derive current HEAD from Git.
+- latest_completed_leaf: `DART-STARTUP-READING.2.13.2`; subject `DART-STARTUP-READING.2.13.2: apply scalar order across lexical helpers`.
+- active_work_unit: `DART-STARTUP-READING.2.13.2` (done); next2.14.1 pending.
 - run_state: Full PNT, product first under director22/24; continue until paused/stopped or exhausted.
-- next_action: Activate lexical2.13.2 from clean HEAD; implement unchanged53 using the resolved comparator at eight owned runtime seams. Preserve copies/callback scopes/effects and keep wider verification deferred.
+- next_action: Activate slice2.14.1 from clean HEAD; repair overflowing array/string/typed-source end clipping against preserved inputs and focused boundary controls. Keep wider verification deferred under22/24.
 - in_flight_uncommitted: none.
-- local_execution_record: .linkedspec-data/dart-lexical-contract-current-jobs.json; prior numeric journal remains ignored/local.
+- local_execution_record: .linkedspec-data/dart-lexical-repair-current-jobs.json; contract/numeric journals remain ignored/local.
 - lexical_home: docs/knowledge/dart-helper-unicode-order-gap.md; authored fixture dart/test/fixtures/lexical_order_contract.json; tools/probe_dart_lexical_order.dart, tools/probe_perl_lexical_order.pl and tools/review_dart_lexical_contract.py.
-- lexical_focused: Unchanged original8 source identity;53/native+actual SpecFile31 RED22 controls, exact typed UTF16 intake/scalar oracle, actual source/oracle REDs; direct45/analyze/format/book PASS. Four Hash traversal order failures confirmed; runtime unchangedf4ef92322.
+- lexical_focused: Frozen53/native+actual SpecFile GREEN after31 RED. New54 GREEN after23/31; unchanged reviewer/source+oracle RED controls, direct54/analyze/format/book/45 preservation controls PASS. Four Hash traversal orders repaired; frozen4 unchanged. Wider2.13.3 deferred.
 - source_qualification: Perl43 lexical values/source agree;42 clean/1 maximum-scalar diagnostic-qualified. Capture records actual stdout; initial non-JSON peer epoch uncredited. Encode/SourceLocation six controls reproduce noncharacter rejection; deferred2.13.4 owns source/diagnostic repair under24. No clean noncharacter transport admission.
+- lexical_contract_checkpoint: 8bf09cc990dff37c40fff28a0be7db3f95b862d3; normal52946/all11/post-pointer/brief0/clean; exact18 landed hashes/diffSHAd8602cbc and runtime identity verified.
 - numeric_checkpoint: f4ef92322181427a1b3cf068f93e18c5f0e1dad7; normal19600/all11/post-pointer/brief0/clean; exact19 landed hashes/diffSHA40d1fc18 and frozen4 verified. Focused tier; no new canonical HEAD receipt.
 - numeric_home: docs/knowledge/dart-large-number-helper-corruption.md; fixture dart/test/fixtures/finite_numeric_boundary_contract.json; tools/probe_dart_numeric_boundaries.dart, tools/probe_perl_numeric_boundaries.pl and tools/review_dart_numeric_contract.py.
 - numeric_contract: Signed64 in-range integers retained; wider finite binary64 results preserve value/sign without wrap; exclusive upper toInt bound; exact in-range integer means/medians; existing strict input/arity/null/round/modulo/zero rules. No arbitrary-precision promise. Text magnitudes fixed separately from portable scientific/decimal spelling55.2.
@@ -17,7 +18,7 @@
 - correction: Initial40RED had6 stale null-match observer failures; corrected34 draft had2 unvalidated mixed comparison targets. Perl agrees1/0; final32RED/29 controls retains qualified reference2. Perl checker coerces a copy to preserve recorded text String kind. Prior local epochs remain separate/uncredited.
 - decision: DART2.12.4 owns deferred mixed integer/double precision/coercion after2.12.3. Director question pending, no policy selected and no blocker to2.12.2. Entry3.2.3.1 needs its existing separate answer.
 - constructor_checkpoint: 0a9cfa1e7/all11/post-pointer0/promoted HEAD receipt0/brief0/clean; landed39-path hash and36 authored inputs match;3 generated baselines local-preserved/ignored/untracked. Canonical/full Dart3565/CLI66x2/corpus105/factory91-32276/Phase01035/original isolated recovery PASS; optional full matrices unclaimed.
-- gate_prerequisite: Exact closed1.34 fields retained in existing emitter card;42 preservation controls; every original Goal/Acceptance and all caps unchanged.
+- gate_prerequisite: Exact closed1.35 fields retained in existing selector card;45 preservation controls; every original Goal/Acceptance and all caps unchanged.
 - deferred: Broader2.8.2/2.9.2/2.10/54.3/full3.2/51.1 and artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain owners under24. The stale overview callback limitation is explicitly2.10-owned, not activated here.
 - discussion: PARSER-AUTHORING-APIS.6 owns closure agenda/agreed follow-up, deferred; capture model, syntax and implementation unselected.
 - boundaries: Other repositories read-only; RGX/PGEN black boxes. Managed-wrapper setpgid recurrence remains SESSION.7-owned. No history rewrite/push without existing publication prerequisites/authority.

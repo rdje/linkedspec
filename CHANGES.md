@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-23 — apply scalar order across Dart lexical helpers
+
+DART-STARTUP-READING.2.13.2 imports the existing scalar comparator at eight runtime seams: Array sorted scalar text, Hash sorted key/value views, six string relations and four Hash callback loops. Frozen53 now pass through native/actual JSON-restored SpecFile, fixing31 intake ordering failures. Copies, lexical numeric conversion, equality, prefixes, distinct Unicode spellings, callback scopes/effects and final bang rebinding retain their existing behavior.
+
+New ordinary54 tests move from23 passing/31 failing to54 passing. The unchanged reviewer and actual source/oracle RED controls, direct54, fatal analysis/format and rendered book pass. Frozen4 input hashes remain unchanged. Closed1.35 narratives are preserved verbatim in their existing selector card, with45 controls and original contracts/limits retained. Wider carrier/canonical2.13.3 stays deferred under22/24 while product2.14.1 proceeds; qualified Perl source2.13.4 is unchanged. Generated outputs remain ignored/local.
+
 ## 2026-11-23 — freeze Dart scalar lexical ordering expectations
 
 DART-STARTUP-READING.2.13.1 authors53 lexical inputs with the exact original8 identities. Native/actual JSON-restored SpecFile reproduces31 ordering failures with22 controls, including four Hash callback traversal paths. The eight-seam inventory separates scalar helpers/key views/callback loops from numeric median and independently governed MCP bytes. Unicode scalar order, prefixes, equality, distinct composed/decomposed text, lexical numeric conversion, copies and once-only effects are frozen before runtime2.13.2.

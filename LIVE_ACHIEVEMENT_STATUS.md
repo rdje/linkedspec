@@ -2,20 +2,21 @@
 
 ## Current Activity
 
-Full PNT, product first under22/24. Numeric2.12.2 is committedf4ef92322 with focused proof and normal11/clean identity checks. Lexical2.13.1 freezes53 expectations; runtime2.13.2 is next. Broader numeric carrier2.12.3, mixed precision2.12.4 and noncharacter source2.13.4 remain deferred.
+Full PNT, product first under22/24. Lexical2.13.2 implements scalar order at eight seams against frozen53, with focused54/direct54 PASS. Next product2.14.1 repairs slice overflow. Broader numeric/lexical carrier admission, mixed precision2.12.4 and source2.13.4 remain deferred.
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.13.1 retains original8 inputs and freezes53 lexical cases:31 ordering failures/22 controls on native/actual JSON-restored SpecFile, including four actual Hash callback-order failures. The eight-seam inventory and independent scalar/UTF-16 targets preserve non-order behavior. Perl43 lexical values/source agree, with42 clean outputs and1 diagnostic-qualified noncharacter case. Changed source/oracle inputs reject, direct45/fatal analysis/format/book pass. Runtime implementation remains next; no new generated/primary lexical admission is claimed.
+DART-STARTUP-READING.2.13.2 repairs Array sorting, Hash key/value views, string relations and four Hash callback loops using the existing scalar comparator. New54 tests pass after23 passing/31 failing intake; unchanged53/native+actual SpecFile and reviewer/counterexamples pass. Direct54/fatal analysis/format/book pass; frozen4 inputs and45 exact source-preservation controls retain original contracts/limits. This is focused implementation proof; wider lexical carrier/canonical admission has not run.
 
-Numericf4ef92322 passes unchanged61/new64/direct27, all11 normal hooks/post-pointer and exact19-path identity with brief0/clean. Constructor0a9cfa1e7 retains exact canonical/full Dart3565/CLI66x2/corpus105 and its stated narrower historical limits.
+Contract8bf09cc99 is normal-committed/all11/post-pointer/brief0/clean with exact18-path identity. Numericf4ef92322 has focused61/new64/direct27, all11/clean and exact19-path identity. Constructor0a9cfa1e7 retains its stated canonical/full Dart/CLI/corpus proof and narrower historical limits.
 
 ## Next Action
 
-Activate DART-STARTUP-READING.2.13.2 from clean HEAD and apply the resolved comparator at the eight owned seams, preserving frozen53 and non-order callback/copy/guard behavior. Keep broader verification and secondary source2.13.4 deferred under22/24.
+Activate DART-STARTUP-READING.2.14.1 from clean HEAD and repair overflowing end clipping for array, substring and typed-source slices. Retain count/coercion policies and verify the preserved intake plus boundary controls. Keep broader verification/source2.13.4 deferred under22/24.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.13.2 —Eight scalar-order seams repaired; frozen53/new54/direct54/reviewer/analysis/format/book PASS; wider admission deferred.
 - DART-STARTUP-READING.2.13.1 —Frozen53/original8,31 RED22 controls, actual callbacks4, qualified Perl43/source/input REDs/direct45/book PASS.
 - DART-STARTUP-READING.2.12.2 —Finite arithmetic/text fixed; unchanged61/new64/direct27/analysis/format/book PASS; wider admission deferred.
 - DART-STARTUP-READING.2.12.1 —Contract61/original11,32 RED/29 controls, Perl13/source,2 actual input REDs, neutral1/direct26/book PASS; runtime next.
@@ -31,7 +32,6 @@ Activate DART-STARTUP-READING.2.13.2 from clean HEAD and apply the resolved comp
 - DART-STARTUP-READING.2.8.1 —Observer error/stack passthrough; RED54/54/54, focused202/selected6, fatal5/format/book PASS; parent canonical2.8.2 deferred.
 - DART-STARTUP-READING.2.5.2 —Committed fda2020a3; scalar JSON order, exact canonical/Dart3378/corpus105/CLI66x2/MCP PASS.
 - DART-STARTUP-READING.2.5.1 —Neutral Unicode contract/routes;28 observations/MCP16/analysis/book PASS, exact known defects owned2.5.2.
-- DART-STARTUP-READING.2.2.1 —Compound slash/brace/compact/multiline repair;144 focused, CLI/fresh6/analysis/format/book PASS; broad deferred.
 
 ## History
 

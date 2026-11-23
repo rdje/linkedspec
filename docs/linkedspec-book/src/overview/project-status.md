@@ -3084,16 +3084,16 @@ focused repair is implemented; broader carrier admission stays separate. Recipes
 and limits: `docs/knowledge/dart-large-number-helper-corruption.md`. Portable text
 spelling and mixed precision decisions remain separately owned.
 
-**Known Dart limitation — Unicode helper ordering:** the frozen53-case contract
-reproduces31 native/restored ordering failures with22 controls, retaining all
-original8 inputs. Free/receiver relations, Array sorting, Hash key/value views
-and four Hash callback traversals use UTF-16 order at the affected seams. Resolved
-scalar order, prefix/equality and distinct Unicode spellings are frozen before
-implementation2.13.2. Current Perl43 lexical values/source lowerings agree;42 have
-clean producer output and one noncharacter source is diagnostic-qualified under
-separate repair2.13.4. MCP canonical ordering remains independently owned by2.5;
-new generated/primary lexical admission is not claimed. See
-[current Dart lexical ordering](../dsl/values-containers-and-flow-helpers.md#current-dart-lexical-ordering)
+**Dart lexical scalar ordering — focused implementation passing:** the eight
+runtime seams now use the existing scalar comparator. All frozen53 cases pass
+through native/actual JSON-restored SpecFile execution, fixing31 intake ordering
+failures including four Hash callback traversals. The new54 regression, direct54,
+independent reviewer/counterexamples and analysis/format pass. Prefix/equality,
+distinct Unicode spellings, copies, callback scope and ordered effects retain
+explicit controls. Generated/primary/canonical lexical admission2.13.3 stays
+deferred while slice repair2.14.1 proceeds. Perl's one noncharacter source remains
+diagnostic-qualified under separate2.13.4; MCP byte contracts remain independent.
+See [current Dart lexical ordering](../dsl/values-containers-and-flow-helpers.md#current-dart-lexical-ordering)
 and `docs/knowledge/dart-helper-unicode-order-gap.md`.
 
 **Known Dart limitation — slice-end overflow:** `slice([1,2,3],1,9223372036854775807)`
