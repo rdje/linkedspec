@@ -10,10 +10,10 @@ answers:
   - does SplayTreeMap preserve the LinkedSpec canonical key order
   - where is the Dart MCP Unicode serialization repair owned
 date: 2026-11-22
-status: neutral contract/routes scoped by2.5.1; MCP/CLI/corpus repair owned by2.5.2
+status: implemented2.5.2 with focused62/neutral28 proof; exact canonical gate governs landing
 tags: [dart, mcp, unicode, canonical-json, defect, startup]
-evidence: "DART-STARTUP-READING.1.10 reads mcp_contract_runtime.dart. Its _canonicalJsonValue uses default SplayTreeMap ordering. Four direct calls through McpServerTestHarness.canonicalJson match neutral canonical_bytes on ASCII/BMP controls but reverse U+E000 and U+10000 at root and nested object levels. No source repair is made; public native payload reach and other serializers remain separately scoped."
-reverify: "Prepare the ignored fixture under Current replay, run tools/probe_dart_canonical_unicode.dart and tools/verify_dart_canonical_unicode.py --expect known-defects. Repaired mode remains RED until2.5.2."
+evidence: "DART-STARTUP-READING.2.5.1 freezes six literal/neutral profiles and three affected serializers.2.5.2 observes three permanent REDs, implements one shared scalar comparator and passes62 focused tests plus all28 independent production-route observations in repaired mode. Native Unicode keys remain unproven; the exact canonical receipt is required before landing."
+reverify: "Prepare the ignored fixture under Current replay, run tools/probe_dart_canonical_unicode.dart and tools/verify_dart_canonical_unicode.py --expect repaired. The historical inventory remains below."
 ---
 
 # Unicode key-order mismatch
@@ -103,9 +103,10 @@ print('PASS controlled injected dispatch reproduces canonical byte mismatch with
 DART_MCP_UNICODE_DISPATCH_COMPARE
 ```
 
-## November22 — resolved contract and normal route inventory
+## November22 — contract and pre-repair route inventory
 
-Owner: `DART-STARTUP-READING.2.5.1`, from clean6fd927d. The existing neutral
+The following inventory precedes repair2.5.2. Owner: `DART-STARTUP-READING.2.5.1`,
+from clean6fd927d. The existing neutral
 `tools/check_mcp_semantic_transport_contract.py::canonical_bytes` sorts valid
 Unicode keys lexicographically by scalar values at every map level. Shorter
 prefixes come first. U+E000 precedes U+10000. Arrays retain authored order;
@@ -135,7 +136,7 @@ Unicode **values** under the current schema keys. Native-produced supplementary
 object keys remain unproven; injected diagnostic fields are explicitly separate.
 No emitted-library or other-backend result is inferred.
 
-| Canonical consumer | Current finding | Repair owner |
+| Canonical consumer | Pre-repair finding | Repair owner |
 | --- | --- | --- |
 | MCP `_canonicalJsonValue` in dart/lib/src/mcp/mcp_contract_runtime.dart | Default SplayTreeMap reverses the mixed keys; helper and injected public dispatch/stdio reproduce it. |2.5.2 |
 | CLI `_canonicalJson` in dart/lib/src/cli/primary_cli.dart | Normal inline-source execution preserves values but emits the mixed/nested keys in UTF-16 order. |2.5.2 |
@@ -163,6 +164,32 @@ Initial fatal analysis found an instrument-only indirect BytesBuilder export
 warning; its direct dart:typed_data import corrects it. No product RED is assigned
 to that warning or to an unsupported syntax-check wrapper invocation.
 
+## November22 — implemented scalar ordering
+
+`DART-STARTUP-READING.2.5.2` starts from clean67c2fff. Three new permanent tests
+first fail on exact MCP, primary-CLI and corpus diagnostic ordering differences,
+with values intact. One internal comparator in dart/lib/src/unicode_scalar_order.dart
+compares scalar iterators and handles prefixes without normalization. MCP's
+SplayTreeMap, CLI entry comparison and corpus key sorting use it. Existing
+validation, arrays, generated MCP data, public exports and the already-correct
+staged encoder are unchanged.
+
+All62 tests in six directly affected files pass, including the original tests,
+nine scalar/equality/prefix controls and a recurring decoded/repeated-stdio test.
+The latter checks literal semantic text, actual structured JSON key order,
+normalization-distinct keys, nested array order and EOF/sink/handle cleanup. Its
+diagnostic keys are injected; the native profile remains separate. Fatal
+analysis covers all ten changed Dart files. The unchanged independent verifier
+passes all28 rows in repaired mode with zero mismatches and the same literal
+UTF-8 expectations/digests. The primary CLI also emits `{"Ａ":1,"𝄞":2}`
+with one LF and empty stderr through its normal executable.
+
+Canonical landing requires the exact staged CI receipt with complete Dart and
+the MCP composition selected. Broad54.3/full3.2/51.1 remain separately owned;
+there is no new minimum-SDK, other-platform, performance or native-Unicode-key
+claim. Historical known-defects mode describes the pre-repair inventory, while
+current revalidation requires repaired mode.
+
 ## Current replay
 
 Run from repository root. Only the authored fixture recipe and instruments are
@@ -181,9 +208,9 @@ value={'outer':[{chr(0x10000):2,chr(0xe000):1},{'z':3,'a':4}]}
 (case/'expected.json').write_text('0\n')
 DART_CANONICAL_FIXTURE
 bash tools/run_dart_project_data.sh run tools/probe_dart_canonical_unicode.dart .linkedspec-data/scratch/dart2-5-1-corpus > .linkedspec-data/dart2-5-1-probe.jsonl 2> .linkedspec-data/dart2-5-1-probe.stderr
-bash tools/run_python_project_data.sh tools/verify_dart_canonical_unicode.py .linkedspec-data/dart2-5-1-probe.jsonl --expect known-defects
+bash tools/run_python_project_data.sh tools/verify_dart_canonical_unicode.py .linkedspec-data/dart2-5-1-probe.jsonl --expect repaired
 ```
 
-Use the same input with `--expect repaired` after2.5.2; it must require zero
-mismatches, rather than changing the neutral or literal expectations. The older
+Current repaired mode requires zero mismatches with unchanged neutral and literal
+expectations. Historical known-defects mode describes2.5.1. The older
 September recipes above preserve the pre-repair observations and their limits.

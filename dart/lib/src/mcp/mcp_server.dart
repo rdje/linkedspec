@@ -8,6 +8,7 @@ import 'dart:typed_data';
 import '../semantic/semantic_index.dart'
     show SemanticIndex, SemanticSourceDetail;
 import '../semantic/sha256.dart' show sha256Hex;
+import '../unicode_scalar_order.dart';
 
 part 'mcp_contract.dart';
 part 'mcp_contract_runtime.dart';

@@ -1,5 +1,6 @@
 """Exercise exact product-source admission without changing historical images."""
 
+import ast
 import importlib.util
 from pathlib import Path
 import subprocess
@@ -39,7 +40,37 @@ def main():
     spec.loader.exec_module(audit)
     factory_stage = audit.owned_factory_source_stage()
     images = audit.current_image_admissions(factory_stage.read_before)
+    # The scanner successor must retain the actual earlier alias validator.
+    scanner_commit = '6fd927d796196589ee5648af0c6f67373e896d48'
+    scanner_parent = '51bd556efc0760f06175e62bba39c4657531cd9e'
+    action_name = 'dart/lib/src/action/action_parser.dart'
+    alias_source = git('show', f'{scanner_parent}:{action_name}')
+    old_tree = ast.parse(git('show', f'{scanner_parent}:tests/language-readiness/verify_objectives.py'))
+    old_function = next(node for node in old_tree.body
+                        if isinstance(node, ast.FunctionDef)
+                        and node.name == 'owned_dart_action_source_stage')
+    old_namespace = dict(audit.__dict__)
+    exec(compile(ast.Module(body=[old_function], type_ignores=[]),
+                 '<committed-alias-validator>', 'exec'), old_namespace)
+    alias_read = lambda name: alias_source if name == action_name else factory_stage.read_before(name)
+    previous_action = old_namespace['owned_dart_action_source_stage'](alias_read, images)
     action = audit.owned_dart_action_source_stage(factory_stage.read_before, images)
+    action_report = action.report()
+    assert action_report['previous_alias_admission'] == previous_action.report()
+    scanner = action_report['committed_scanner_transition']
+    assert scanner['owner'] == 'DART-STARTUP-READING.2.2.1'
+    assert scanner['activation_commit'] == scanner_parent
+    assert scanner['source_commit'] == scanner_commit
+    assert git('rev-parse', scanner_commit + '^1').decode().strip() == scanner_parent
+    assert audit.digest(alias_source) == scanner['before_sha256']
+    assert audit.digest(git('show', f'{scanner_commit}:{action_name}')) == scanner['current_sha256']
+    assert (ROOT / action_name).read_bytes() == git('show', f'{scanner_commit}:{action_name}')
+    try:
+        audit.owned_dart_action_source_stage(alias_read, images)
+    except ValueError as error:
+        assert str(error) == 'unreviewed artifact CI source: ' + action_name
+    else:
+        raise AssertionError('alias predecessor admitted as current scanner source')
     read, _ = audit.phase0_fixture_reader(action.read_before, images)
     sources = {row['path']: {'sha256': row['historical_sha256']} for row in images.report()}
     current = {name: (ROOT / name).read_bytes() for name in sources}
@@ -212,7 +243,7 @@ def main():
           f'{len(storage_controls)} storage/{len(numeric_controls)} numeric denials; '
           f'{len(ci_controls)} owned CI denials; '
           f'7 progressive views/{len(progressive_controls)} denials; '
-          f'1 alias view/{len(action_controls)} denials; '
+          f'1 alias/scanner view/{len(action_controls)} denials plus alias-predecessor rejection; '
           f'1 Dart storage view/{len(dart_storage_controls)} denials; '
           f'1 Rust observation view/{len(observation_controls)} denials; '
           f'1 factory guard view/{len(factory_controls)} denials; '

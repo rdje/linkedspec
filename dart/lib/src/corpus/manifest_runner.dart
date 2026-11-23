@@ -7,6 +7,7 @@ import '../parser/spec_parser.dart' show SpecParseException, parseSpec;
 import '../parser/staged_parser_registry.dart';
 import '../parser/user_function_definition_parser.dart';
 import '../runtime/interpreter.dart';
+import '../unicode_scalar_order.dart';
 import '../validation/spec_validator.dart';
 
 final class CorpusManifestException implements Exception {
@@ -556,7 +557,8 @@ Object? _canonicalJson(Object? value) {
     return [for (final item in value) _canonicalJson(item)];
   }
   if (value is Map) {
-    final keys = value.keys.map((key) => key.toString()).toList()..sort();
+    final keys = value.keys.map((key) => key.toString()).toList()
+      ..sort(compareUnicodeScalarStrings);
     return {for (final key in keys) key: _canonicalJson(value[key])};
   }
   return value;

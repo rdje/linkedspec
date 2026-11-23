@@ -323,13 +323,25 @@ The escapes make the two keys readable here. Canonical output carries their
 non-ASCII scalar text as UTF-8. Semantic text has no trailing newline; an outer
 stdio frame appends exactly one LF.
 
-Dart currently has a bounded ordering limitation: its MCP serializer, primary
-CLI and corpus diagnostic renderer place U+10000 before U+E000. Mixed keys inside
-nested objects are affected too, while decoded values are preserved. Repair is
-owned by `DART-STARTUP-READING.2.5.2`. The tested native semantic payload containing
-Unicode values agrees through public dispatch and repeated stdio; native-produced
-supplementary object keys remain unproven. This qualification supplements the
-finite admitted transport fixtures above.
+Dart uses this ordering in MCP text and stdio, primary CLI JSON and corpus
+diagnostics, including nested objects and shared prefixes. Values and array
+order are preserved. Tests exercise supplementary object keys through controlled
+schema-valid diagnostics; an actual source-built native response with Unicode
+values also retains byte identity through dispatch and repeated stdio. A native-
+produced supplementary object-key case remains unproven.
+
+For example, from the repository root the primary CLI orders fullwidth A
+(U+FF21) before musical G clef (U+1D11E):
+
+```sh
+bash tools/run_dart_project_data.sh run dart/bin/linkedspec_dart.dart --inline-spec 'Top:: I { return({"𝄞":2,"Ａ":1}) }' --input x
+```
+
+Expected stdout, followed by one LF:
+
+```json
+{"Ａ":1,"𝄞":2}
+```
 
 ### Normative machine artifacts
 

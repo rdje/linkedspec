@@ -14,6 +14,105 @@ const _dartServerName = 'linkedspec-semantic-dart';
 const _ioLogRecord = 'linkedspec_mcp_io_failure\n';
 
 void main() {
+  test('Unicode scalar order survives dispatch and repeated stdio', () async {
+    // Injected diagnostic keys exercise serialization; they are not claimed
+    // to originate in the native graph index.
+    final payload =
+        ((_frame('semantic_ok_false_response')['result']
+                    as Map)['structuredContent']
+                as Map)
+            .cast<String, Object?>();
+    final fields = <String, Object?>{
+      'reason': 'operation_combination',
+      '\u{10000}': 2,
+      '\uE000': 1,
+      'é': 'composed',
+      'e\u0301': 'decomposed',
+      'nested': [
+        {'\u{10000}': 2, '\uE000': 1},
+        2,
+        1,
+      ],
+    };
+    ((payload['diagnostics'] as List).first as Map)['fields'] = fields;
+    const fieldsText =
+        '"fields":{"e\u0301":"decomposed","nested":[{"\uE000":1,"\u{10000}":2},2,1],'
+        '"reason":"operation_combination","é":"composed","\uE000":1,"\u{10000}":2}';
+    final server = McpServerTestHarness.create(
+      entropy: () => List<int>.filled(32, 7),
+      nowMs: () => 0,
+      queryIndex: (_, _) => payload,
+    );
+    final output = _SinkProbe();
+    final log = _SinkProbe();
+    try {
+      final authorization = utf8.encode('unicode-principal');
+      final handle = server.registerIndex(_graphIndex(), authorization);
+      Map<String, Object?> request(int id) {
+        final value = _frame('query_call_request')..['id'] = id;
+        ((value['params'] as Map)['arguments'] as Map)['handle'] = handle;
+        return value;
+      }
+
+      final decoded = server.dispatch(request(70), authorization)!;
+      final decodedResult = decoded['result'] as Map;
+      expect(decodedResult['isError'], isFalse);
+      expect(
+        ((decodedResult['content'] as List).first as Map)['text'],
+        contains(fieldsText),
+      );
+      expect(decodedResult['structuredContent'], payload);
+
+      final input = [
+        request(71),
+        request(72),
+      ].map((value) => jsonEncode(value) + '\n').join();
+      await server.serveStdio(
+        Stream<List<int>>.value(utf8.encode(input)),
+        output.sink,
+        authorization,
+        log: log.sink,
+      );
+      final lines = const LineSplitter().convert(output.text);
+      expect(lines, hasLength(2));
+      expect(output.bytes.last, 0x0A);
+      for (var index = 0; index < lines.length; index += 1) {
+        final response = jsonDecode(lines[index]) as Map;
+        expect(response['id'], 71 + index);
+        final result = response['result'] as Map;
+        expect(result['structuredContent'], payload);
+        expect(
+          ((result['content'] as List).first as Map)['text'],
+          contains(fieldsText),
+        );
+        final wireFields =
+            (((result['structuredContent'] as Map)['diagnostics'] as List).first
+                    as Map)['fields']
+                as Map;
+        expect(wireFields.keys.toList(), [
+          'e\u0301',
+          'nested',
+          'reason',
+          'é',
+          '\uE000',
+          '\u{10000}',
+        ]);
+        final nested = wireFields['nested'] as List;
+        expect((nested.first as Map).keys.toList(), ['\uE000', '\u{10000}']);
+        expect(nested.skip(1).toList(), [2, 1]);
+      }
+      expect(log.bytes, isEmpty);
+      expect(output.closed, isFalse);
+      expect(log.closed, isFalse);
+      expect(McpServerTestHarness.registeredHandles(server), 0);
+      expect(McpServerTestHarness.activeRequests(server), 0);
+    } finally {
+      server.shutdown();
+      await output.sink.close();
+      await log.sink.close();
+    }
+  });
+
   test('public stdio matches every neutral raw classification', () async {
     final corpus = _corpus();
     for (final row

@@ -77,7 +77,7 @@ Object? _canonicalJsonValue(Object? value) {
     return <Object?>[for (final child in value) _canonicalJsonValue(child)];
   }
   if (value is Map) {
-    final sorted = SplayTreeMap<String, Object?>();
+    final sorted = SplayTreeMap<String, Object?>(compareUnicodeScalarStrings);
     for (final entry in value.entries) {
       if (entry.key is! String) {
         throw const _McpContractError();

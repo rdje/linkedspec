@@ -139,4 +139,22 @@ void main() {
       '{"a":{"a":[{"a":true,"z":false}],"β":"é"},"z":1}',
     );
   });
+
+  test('canonical JSON uses Unicode scalar order without normalizing keys', () {
+    expect(
+      McpServerTestHarness.canonicalJson({
+        'p\u{10000}': 2,
+        'p': 0,
+        'p\uE000': 1,
+        'nested': [
+          {'\u{10000}': 2, '\uE000': 1},
+          2,
+          1,
+        ],
+        'é': 'composed',
+        'e\u0301': 'decomposed',
+      }),
+      '{"e\u0301":"decomposed","nested":[{"\uE000":1,"\u{10000}":2},2,1],"p":0,"p\uE000":1,"p\u{10000}":2,"é":"composed"}',
+    );
+  });
 }

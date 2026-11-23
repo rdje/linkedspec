@@ -290,9 +290,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Existing Dart interpreter/ActionIR/callable/binding/write/mutation consumers; ten typed-AST/contract/native/SpecFile-JSON mixed-control probes; exact ranges/current deltas and prior evidence retention; all doctrines, both histories, Knowledge freshness, mdBook rendering and staged scope.
   Canonical trigger: `none` — bounded required reading and defect intake; no executable, contract or infrastructure change.
-  Comprehension: Value execution intercepts direct local returns, selects marker ranges with nesting-aware boundaries and handles attached value if/while/switch separately. Inline controls evaluate selected branches lazily. Helper/receiver with and tree callbacks use copied values and finally-restored bindings; hash traversal sorts keys and recurses into maps, array traversal recurses into lists, with the other aggregate treated as a leaf. Expression dispatch preserves literal/aggregate values, cached typed codeblocks, named writes and read paths, and delegates recognition/staged/progressive authority. The range ends inside observe-recognition child execution; .1.18 continues it.
-  Findings: Ten typed-AST/contract/native/SpecFile-JSON controls confirm that _executeValueStatementRange sends attached controls into the action executor: four nested cases escape the value block and return from the surrounding rule. A single-statement attached-if adapter also loses sibling else, yielding the tail instead. Five direct/marker-only/attached-only controls retain local return; all diagnostics are empty. New .2.9 owns value-aware dispatch, mixed nesting and carrier proof; exact replay is in docs/knowledge/dart-mixed-control-value-block-gap.md. Earlier repairs remain intact.
-  Verification: Read interpreter 2175-3674 in six complete 250-line outputs. All 1,500 fragments / 40,984 bytes remain baseline-identical with pinned digest unchanged. All 124 selected tests pass, including their emitted and CLI consumers. Ten exact pre-repair probes pass for native and SpecFile reconstruction; no generated/emitted or other-backend defect outcome is inferred. Exact ranges, retained evidence, doctrines, histories, Knowledge and rendered-book proof belongs to this commit.
+  Comprehension: Exact historical .1.17 narrative: docs/knowledge/dart-mixed-control-value-block-gap.md.
+  Findings: Exact historical .1.17 narrative: docs/knowledge/dart-mixed-control-value-block-gap.md.
+  Verification: Exact historical .1.17 narrative: docs/knowledge/dart-mixed-control-value-block-gap.md.
   Commit: `DART-STARTUP-READING.1.17 - read value execution; own mixed control gap`
 
 - ID: `DART-STARTUP-READING.1.18`
@@ -1340,11 +1340,11 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   - [x] **LOCKSTEP** — Book/card/live/hooks.
 
 - ID: `DART-STARTUP-READING.2.5`
-  Status: `active`
+  Status: `done`
   Goal: Make Dart MCP canonical JSON ordering agree with the neutral owner for valid Unicode keys.
   Dependencies: Startup `.3`, `.4` and `.5`; source finding from `.1.10`.
   Children: `.2.5.1`, `.2.5.2`
-  Evidence: Historical1.10 helper4/injected-dispatch1 controls remain in docs/knowledge/dart-mcp-unicode-key-order-gap.md.2.5.1 adds controlled wire, normal CLI/corpus and native Unicode-value proof;2.5.2 owns all three confirmed serializers. Native Unicode keys remain unproven.
+  Evidence: 2.5.1 freezes the neutral contract/routes;2.5.2 repairs all three serializers with focused62/independent28 proof and designated exact canonical landing. Historical intake and native/injected bounds remain in docs/knowledge/dart-mcp-unicode-key-order-gap.md.
 
 - ID: `DART-STARTUP-READING.2.5.1`
   Status: `done`
@@ -1367,13 +1367,26 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   - [x] **LOCKSTEP** — Book/card/live/source recipes.
 
 - ID: `DART-STARTUP-READING.2.5.2`
-  Status: `pending`
+  Status: `done`
+  Activation: `67c2fffad92fc1daa72cff125782132cd3154211`; clean Git/brief0/post-pointer verified.
+  Verification tier: `canonical`
+  Focused checks: Exact Unicode byte RED/GREEN in MCP/CLI/corpus, scalar/prefix controls, retained independent probe repaired mode, existing validation/native/wire and direct dependents, fatal analysis/format/book.
+  Canonical trigger: Shared/public canonical bytes change; exact staged full CI after implementation, then normal hooks and clean handoff.
+  Claim verification: none: Authored correctness assertions; no resource measurement.
   Goal: Implement the resolved canonical Unicode ordering and recurring byte-identity coverage.
   Dependencies: `.2.5.1` and startup gates.
   Acceptance: Use the resolved portable comparison on every confirmed affected owned path without normalizing keys, changing array order or weakening duplicate/string validation. Cover direct helpers and proven public native/dispatch/wire carriers with exact nested Unicode bytes, neutral identity, unchanged generated bundle and existing MCP contracts. Update public qualifications and require canonical proof if shared/public canonical behavior moves.
   Evidence: 2.5.1 owns28-row neutral/literal proof: MCP helper/injected dispatch/repeated wire, normal CLI and corpus diagnostic show mixed/nested ordering defects with unchanged values. Repair mcp_contract_runtime.dart, primary_cli.dart and manifest_runner.dart; staged canonical sorting already uses scalar order. Native Unicode values pass; native Unicode keys remain unproven.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: RED3 becomes GREEN62 in six direct consumers; scalar/prefix, literal text, recurring dispatch/repeated wire, native values and cleanup covered. Unchanged independent oracle repaired28/zero gaps; fatal10/format/book/normal CLI example PASS. Exact staged CI with complete Dart/MCP composition is required for landing; broad54.3/full3.2/51.1 separate.
+  Gate prerequisite: Canonical1 exits1 at alias-only action-parser guard after committed6fd scanner repair. Exact Git successor/parent binding preserves alias inverse/report and all old denials; extra predecessor rejection and isolated134-input/22-control recovery0 pass. Source guard RED/GREEN and replay are in three-objective-language-readiness card. Fresh exact canonical proof remains required.
+  Commit: `DART-STARTUP-READING.2.5.2: sort canonical JSON keys by Unicode scalar`.
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Three exact Unicode-byte REDs.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — MCP/CLI/corpus UTF-16 sort; card.
+  - [x] **FIX** — Shared scalar comparator; validation unchanged.
+  - [x] **ADDRESSED (verified)** —62/neutral28/CLI.
+  - [x] **NO REGRESSION** — Direct consumers; exact canonical receipt required.
+  - [x] **LOCKSTEP** — Book/cards/live; generated bundle unchanged.
 
 - ID: `DART-STARTUP-READING.2.6`
   Status: `done`
@@ -2049,7 +2062,7 @@ SDK25.2/case25.4 are implemented. Gate24.2 is committed with exact canonical/Dar
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.5.2` | `pending` | Implement the resolved ordering in all three confirmed serializers after clean2.5.1 landing. |
+| 1 | `DART-STARTUP-READING.2.8` | `pending` | Preserve semantic observer error/stack identity after clean2.5.2 canonical landing. |
 
 ## Decisions
 

@@ -12,6 +12,14 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-22 — sort Dart canonical JSON keys by Unicode scalar
+
+DART-STARTUP-READING.2.5.2 implements the resolved key-order contract in MCP serialization, normal CLI stdout and corpus mismatch diagnostics. One internal scalar-iterator comparator handles prefixes without normalization. Existing map/string validation, array order, values, generated MCP data, public exports and the correct staged encoder remain unchanged. Exact MCP/CLI/corpus regression tests observe three REDs before the fix; six focused consumers pass62 tests afterward, including recurring decoded/repeated stdio and nine comparator boundaries.
+
+The unchanged literal/neutral Python oracle passes all28 production-route observations in repaired mode with zero mismatches and unchanged expected digests. Fatal analysis10, non-writing format, normal CLI example and book render pass. Native Unicode-value identity remains distinct from controlled injected keys; native-produced Unicode keys remain unproven. Exact staged canonical CI with complete Dart and MCP composition governs landing; broad54.3/full3.2/51.1 remain separate. Original task contracts and exact closed1.17 narrative are preserved under unchanged caps. Reports and fixtures remain ignored; sources and recipes stay tracked. Next product task is2.8 after clean canonical landing.
+
+Canonical1 exposes an alias-only historical source guard after committed scanner repair6fd927d. The narrow prerequisite repair binds its exact regular Git image/parent, preserves the original alias inverse/report and all old denials, and adds an alias-predecessor rejection. Focused historical recovery exits0 with134 input identities,22 recovery controls and zero healthy original-log reads/tracked writes. Full canonical proof must be rerun for the revised candidate; no historical runtime result is refreshed.
+
 ## 2026-11-22 — freeze Dart Unicode canonical ordering and repair scope
 
 DART-STARTUP-READING.2.5.1 resolves the existing neutral scalar-key contract and inventories all Dart JSON encoders. Authored Dart observations plus independent literal and neutral Python byte oracles cover six profiles through helper, normal CLI, injected public dispatch/repeated stdio, actual native semantic payloads and corpus diagnostics. The28 observations expose mixed/nested ordering defects in MCP and CLI plus corpus diagnostic formatting, preserving all values. Staged canonicalization already uses scalar order.2.5.2 owns the three concrete repairs; native-produced Unicode keys remain unproven.

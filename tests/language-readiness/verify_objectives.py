@@ -1141,12 +1141,21 @@ def falsify_owned_factory_source():
 
 
 def owned_dart_action_source_stage(read=None, images=None):
-    """Keep the alias repair separate from all committed image admissions."""
+    """Retain the alias inverse beneath the exact committed scanner successor."""
     read = read_relative if read is None else read
     images = current_image_admissions(read) if images is None else images
     name = 'dart/lib/src/action/action_parser.dart'
     before_hash = '3814b6e2e50ab4ee9bd05f7c090417bc3c8cab18a908eae4e47beb9ffb8aa287'
-    after_hash = 'bc9a4eef55b2a71ccb350cc1a47b8c12cbe5fcfe123033b76de12fd3d85c8e29'
+    alias_hash = 'bc9a4eef55b2a71ccb350cc1a47b8c12cbe5fcfe123033b76de12fd3d85c8e29'
+    after_hash = 'bb4277f30ae6d327df893873f53a22d19e07c38d5e7c7af01f968f183faf4db1'
+    scanner_parent = '51bd556efc0760f06175e62bba39c4657531cd9e'
+    scanner_commit = '6fd927d796196589ee5648af0c6f67373e896d48'
+    scope = 'Source identity only; all committed images and historical results retained; live runtime proof separate'
+    alias_admission = dict(owner='DART-STARTUP-READING.2.24.2',
+        activation_commit=PRODUCT_IMAGE_COMMIT,
+        sources=[dict(path=name, before_sha256=before_hash, current_sha256=alias_hash)],
+        source_stage='owned current alias repair; activation identifies committed predecessor only',
+        scope=scope)
     previous = next(row for row in images.report() if row['path'] == name)
     require(previous['activation_commit'] == PRODUCT_IMAGE_COMMIT
             and previous['current_sha256'] == before_hash,
@@ -1157,10 +1166,14 @@ def owned_dart_action_source_stage(read=None, images=None):
 
         def report(self):
             return dict(super().report(),
-                source_stage='owned current alias repair; activation identifies committed predecessor only',
-                scope='Source identity only; all committed images and historical results retained; live runtime proof separate')
+                source_stage='committed scanner successor above the preserved alias inverse',
+                scope=scope,
+                previous_alias_admission=alias_admission,
+                committed_scanner_transition=dict(owner='DART-STARTUP-READING.2.2.1',
+                    activation_commit=scanner_parent, source_commit=scanner_commit,
+                    before_sha256=alias_hash, current_sha256=after_hash))
 
-    data = dict(version=1, owner='DART-STARTUP-READING.2.24.2',
+    data = dict(version=1, owner='DART-STARTUP-READING.2.5.2',
         activation_commit=PRODUCT_IMAGE_COMMIT,
         sources=[dict(path=name, before_sha256=before_hash, current_sha256=after_hash)],
         support=[])
@@ -1180,8 +1193,14 @@ def owned_dart_action_source_stage(read=None, images=None):
         receiverEnd = segment.end;
 '''
     before = stage.before[name]
-    require(before.count(old) == 1 and before.replace(old, new, 1) == read(name),
+    alias_source = images.image(scanner_parent, name, alias_hash)
+    scanner_source = images.image(scanner_commit, name, after_hash)
+    require(git('rev-parse', scanner_commit + '^1').strip() == scanner_parent.encode(),
+            'Dart scanner source parent mismatch')
+    require(before.count(old) == 1 and before.replace(old, new, 1) == alias_source,
             'Dart action source inverse mismatch')
+    require(scanner_source.count(new) == 1 and scanner_source == read(name),
+            'Dart scanner source committed image mismatch')
     return stage
 
 

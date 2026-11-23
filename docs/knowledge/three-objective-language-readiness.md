@@ -28,8 +28,9 @@ answers:
   - "why must first image admission preserve dedicated runtime evolution controls"
   - "why does historical recovery reject the progressive carrier integration"
   - "how do seven progressive source views preserve historical objective evidence"
+  - "why does historical recovery reject the committed Dart compound scanner repair"
   - "how does current Dart alias and storage repair preserve committed historical images"
-date: 2026-11-21
+date: 2026-11-22
 status: bounded evidence reconciliation; exact canonical acceptance governs parent closure
 tags: [language-readiness, recursion, context, lossless, authoring, evidence]
 evidence: "Historical probes retain evidence, authoring costs and open defects; no completeness claim follows."
@@ -329,3 +330,27 @@ nine declaration,31 Phase0, seven storage, three numeric, ten CI and29 progressi
 denials remain, with four alias and four Dart-storage denials added. The exact
 current-source reports match the actual files; this is historical-integrity
 proof, alongside the separately passing complete Dart component.
+
+## November22 committed scanner successor
+
+Unicode leaf `DART-STARTUP-READING.2.5.2` reaches an integration prerequisite:
+canonical run1 exits1 at `owned_dart_action_source_stage`, which still expects
+the alias-only action parser. Product scanner repair6fd927d changes that file.
+Its parent51bd556 contains the exact alias bytes; both are regular Git images.
+
+The source-backed stage now verifies the exact committed6fd927d parser and its
+51bd556 parent before exposing the original e007 parser to historical readers.
+The original alias replacement inverse still reconstructs51bd556 byte for byte;
+the complete previous alias report is retained separately. No product source,
+historical table, original input/hash/result or historical runtime is replaced.
+
+`tools/test_current_objective_images.py` first reproduces the same source RED,
+then passes all earlier controls after repair. It executes the actual51bd556
+alias-validator function from Git and requires exact report equality, independently
+checks both scanner images/parent, and rejects alias-only bytes as current source.
+Existing four source denials remain. Replay with
+`bash tools/run_python_project_data.sh docs/checkpoints/SPEC-LANGUAGE-SELF-CONTAINMENT.1.3.3.0.4.2.1-proof.py`
+exits0: all134 restored inputs/84,613,241 bytes and22 recovery controls retain their
+identities, deterministic capture agrees, and healthy original-log reads and
+tracked writes remain0. This is historical integrity, not fresh historical runtime
+execution. A fresh exact staged canonical run remains required for landing.

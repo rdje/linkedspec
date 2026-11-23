@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-22 — share scalar key comparison across Dart canonical serializers
+
+Dart String.compareTo orders UTF-16 units, reversing U+E000 and U+10000. The internal unicode_scalar_order.dart iterates scalar values, returns at the first difference, and handles exhausted prefixes without changing strings. MCP supplies it to SplayTreeMap; CLI retains key stringification and corpus retains its existing JSON-value path. Validation, lazy/parse behavior, public exports and staged digest canonicalization are unchanged. Language helper ordering remains separately owned by2.13.
+
+Three permanent byte regressions are RED before implementation. All62 focused tests pass afterward, including exact literals, normalization distinctions, nested arrays and a recurring injected decoded/stdio test that checks actual structured key order, literal text, ids and cleanup. Its keys are not claimed native. The retained independent probe/verifier passes28 repaired observations with unchanged UTF-8 literals/digests; real native Unicode values and a visible primary-CLI example agree. Fatal analysis/format/book pass. Exact canonical receipt with complete Dart/MCP composition is mandatory for landing, without implying broader project, SDK or platform admission. The generated bundle stays byte-identical. Historical1.17 reading fields remain verbatim in their existing canonical card.
+
+Canonical1 catches a stale current-source admission for the committed2.2.1 scanner. The repair verifies6fd927d and parent51bd556 as exact Git images, preserves the alias replacement inverse and complete earlier report, and supplies e007 bytes only to historical readers. Independent controls execute the real older validator from Git and reject the alias-only predecessor as current. Focused isolated recovery0 preserves134 identities/22 controls and zero healthy original reads/tracked writes. Historical integrity does not establish fresh runtime execution; a new exact canonical receipt is still required.
+
 ## 2026-11-22 — compare Dart canonical bytes against independent Unicode oracles
 
 The actual neutral canonical_bytes owner orders keys by Unicode scalar values, preserving array order and normalization-distinct text. Three production sorters use UTF-16 order: MCP SplayTreeMap, primary CLI compareTo and corpus default sort. A fourth encoder in staged_ast_enrichment already uses scalar iteration, including prefixes. The source inventory covers every non-generated dart/lib jsonEncode call and finds no alternate JsonEncoder codec. Ordinary AST/source emission and diagnostic byte counts have separate roles.

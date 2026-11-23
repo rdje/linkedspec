@@ -7,7 +7,7 @@ answers:
   - are Dart primary CLI nested JSON keys canonical
   - does Dart primary CLI support top rule after global parse mode removal
   - how many shared primary CLI cases does Dart pass after 1.5.3.2
-date: 2026-07-10
+date: 2026-11-22
 status: current
 tags: [dart, cli, runtime, json, unicode, parity, FUTURE-PARITY-BACKLOG]
 evidence: "FUTURE-PARITY-BACKLOG.1.5.3.2 composes compiled requests through LinkedSpecRuntimeEngine and historically reaches 41/61; .1.5.3.3 adds canonical trace and reaches 61/61. Rule-local cursor .9.1.5.5 later removes global mode while retaining top-rule selection/direct values and reaches 63/63 twice."
@@ -33,3 +33,20 @@ only ADR `0024` canonical trace records, sinks, reset/append, emoji, escaping, b
 Related facts: [[dart-primary-cli-boundary]], [[canonical-primary-cli-trace-protocol]],
 [[native-in-memory-backend-contract]], [[user-observable-backend-cli-parity-contract]],
 [[dart-canonical-primary-cli-trace]].
+
+## November22 — Unicode scalar key ordering
+
+DART-STARTUP-READING.2.5.1 proves the normal CLI's UTF-16 mixed-key ordering
+mismatch with equal decoded values.2.5.2 replaces only the key comparison with
+the shared internal scalar comparator. Nested objects, supplementary keys,
+prefixes and normalization-distinct keys retain the neutral order. Arrays and
+values stay unchanged; stdout still has exactly one LF and stderr stays empty.
+The new permanent CLI regression is observed RED before repair and passes after.
+Six-file focused proof passes62 tests, and the independent retained probe agrees
+on all28 helper/CLI/MCP/native/corpus observations. The visible primary-command
+example returns `{"Ａ":1,"𝄞":2}`. Generated data and public command options
+are unchanged; exact canonical verification governs landing.
+
+Current recipe, literal/neutral oracles, native/injected limits and complete
+serializer ownership: [[dart-mcp-unicode-key-order-gap]]. Native-produced Unicode
+semantic object keys and broader project admission remain separately qualified.

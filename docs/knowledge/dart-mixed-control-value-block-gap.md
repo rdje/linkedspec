@@ -2,6 +2,7 @@
 id: dart-mixed-control-value-block-gap
 title: Dart marker-selected value ranges lose attached-control return locality and else selection
 answers:
+  - "where is the exact Dart startup reading 1.17 record"
   - does Dart keep mixed marker and attached control returns block local
   - why does a Dart attached else inside a marker value branch get skipped
   - which task owns Dart mixed control value block execution
@@ -162,3 +163,15 @@ DART2.9 owns this repair alongside its existing marker-range composition defects
 after the currently selected2.1.3. Preserve attached and plain branch bodies and
 first-match/default selection, with exact positive/negative carrier tests. This is
 not an attached-outer2.1.2 regression or a reason to reopen deferred maintenance.
+
+## Closed startup reading .1.17 — preserved November22
+
+These original fields are retained verbatim from the closed reading record.
+Scope, baseline digest, tier, selected checks and commit remain in the task tree.
+This is historical reading evidence, not a new value-control verification.
+
+```text
+  Comprehension: Value execution intercepts direct local returns, selects marker ranges with nesting-aware boundaries and handles attached value if/while/switch separately. Inline controls evaluate selected branches lazily. Helper/receiver with and tree callbacks use copied values and finally-restored bindings; hash traversal sorts keys and recurses into maps, array traversal recurses into lists, with the other aggregate treated as a leaf. Expression dispatch preserves literal/aggregate values, cached typed codeblocks, named writes and read paths, and delegates recognition/staged/progressive authority. The range ends inside observe-recognition child execution; .1.18 continues it.
+  Findings: Ten typed-AST/contract/native/SpecFile-JSON controls confirm that _executeValueStatementRange sends attached controls into the action executor: four nested cases escape the value block and return from the surrounding rule. A single-statement attached-if adapter also loses sibling else, yielding the tail instead. Five direct/marker-only/attached-only controls retain local return; all diagnostics are empty. New .2.9 owns value-aware dispatch, mixed nesting and carrier proof; exact replay is in docs/knowledge/dart-mixed-control-value-block-gap.md. Earlier repairs remain intact.
+  Verification: Read interpreter 2175-3674 in six complete 250-line outputs. All 1,500 fragments / 40,984 bytes remain baseline-identical with pinned digest unchanged. All 124 selected tests pass, including their emitted and CLI consumers. Ten exact pre-repair probes pass for native and SpecFile reconstruction; no generated/emitted or other-backend defect outcome is inferred. Exact ranges, retained evidence, doctrines, histories, Knowledge and rendered-book proof belongs to this commit.
+```

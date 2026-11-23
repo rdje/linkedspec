@@ -6,6 +6,7 @@ import '../compiler/compiled_spec.dart';
 import '../io/spec_loader.dart';
 import '../parser/user_function_definition_parser.dart';
 import '../runtime/interpreter.dart';
+import '../unicode_scalar_order.dart';
 
 const linkedspecDartDisplayCommand = 'dart run bin/linkedspec_dart.dart';
 
@@ -733,7 +734,10 @@ Object? _canonicalJson(Object? value) {
   if (value is Map) {
     final entries = value.entries.toList()
       ..sort(
-        (left, right) => left.key.toString().compareTo(right.key.toString()),
+        (left, right) => compareUnicodeScalarStrings(
+          left.key.toString(),
+          right.key.toString(),
+        ),
       );
     return {
       for (final entry in entries)

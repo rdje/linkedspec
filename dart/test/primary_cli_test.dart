@@ -5,6 +5,26 @@ import 'package:linkedspec_dart/src/cli/primary_cli.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('canonical CLI uses Unicode scalar order and preserves arrays', () {
+    const source = '''
+Top:: I { return({"\u{10000}":2,"\uE000":1,"nested":[{"\u{10000}":2,"\uE000":1},2,1],"é":"composed","e\u0301":"decomposed"}) }
+''';
+    final output = runLinkedSpecDartPrimaryCli(const [
+      '--inline-spec',
+      source,
+      '--input',
+      'x',
+    ]);
+    expect(output.exitCode, 0);
+    expect(output.stderrBytes, isEmpty);
+    expect(
+      output.stdoutBytes,
+      utf8.encode(
+        '{"e\u0301":"decomposed","nested":[{"\uE000":1,"\u{10000}":2},2,1],"é":"composed","\uE000":1,"\u{10000}":2}\n',
+      ),
+    );
+  });
+
   test('renders the exact shared help template for the Dart token', () {
     final expected = File('../cli_conformance/cases/help/stdout.txt')
         .readAsStringSync()

@@ -5,6 +5,38 @@ import 'package:linkedspec_dart/linkedspec_dart.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('mismatch diagnostics use Unicode scalar order', () {
+    final root = Directory.systemTemp.createTempSync(
+      'linkedspec-dart-corpus-unicode-',
+    );
+    try {
+      _writeManifest(root, ['unicode']);
+      _writeFixture(
+        root,
+        'unicode',
+        specSource:
+            'Top:: I { return({"outer":[{"\u{10000}":2,"\uE000":1},2,1]}) }',
+        expectedJson: 0,
+      );
+      final result = executeCorpusFixtures(root.path).results.single;
+      expect(result.actualValue, {
+        'outer': [
+          {'\uE000': 1, '\u{10000}': 2},
+          2,
+          1,
+        ],
+      });
+      // The intentional value mismatch reaches the normal formatter.
+      expect(result.failure, contains('expected (reference, wrapped): [0]'));
+      expect(
+        result.failure,
+        endsWith('[{"outer":[{"\uE000":1,"\u{10000}":2},2,1]}]'),
+      );
+    } finally {
+      root.deleteSync(recursive: true);
+    }
+  });
+
   test('loads checked-in corpus manifest and fixture files', () {
     final result = loadCorpusFixtures(
       '../rust/linkedspec-runtime/tests/corpus',
