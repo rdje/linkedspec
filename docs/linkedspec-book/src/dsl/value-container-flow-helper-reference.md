@@ -641,15 +641,51 @@ return(hash(
 
 Use flattening when a surrounding `array(...)` or `hash(...)` is already the payload boundary and the existing collection should be opened into that boundary.
 
-**Dart qualification:** positioned Hash/Array splices in `hash(...)` still have a
-known pairing defect. The accepted contract expands explicit splice tokens before
-pairing and keeps later duplicate values; ordinary containers remain nested.
-The29-case repair fixture is frozen, with20 current native/reconstructed
-mismatches. Implementation is next under DART-STARTUP-READING.2.11.2; this is not
-a claim that the Dart examples already pass. Use the canonical Dart constructor
-name `hash`; this repair does not add `harray` as a builtin alias. Portable
-programs should keep constructor tokens paired and avoid relying on map-to-list
-iteration order; those broader caveats retain their existing owners.
+**Dart implementation:** explicit Hash/Array splices now expand copied tokens
+before Hash pairing, so positioned splices retain following fields and later
+pairs override earlier duplicates. The29 authored examples pass through native
+and SpecFile execution; full generated-carrier/public admission is still pending.
+Use `hash` as the Dart constructor name; `harray` is not added as a builtin alias.
+
+A terminal receiver splice inserts its members before the following pair:
+
+```text
+pairs=["a",1]; return(hash(pairs.flat_array(),"b",2))
+```
+
+The result is `{"a":1,"b":2}`. An empty splice contributes no tokens:
+
+```text
+return(hash(flat_array([]),"b",2))
+```
+
+That returns `{"b":2}`. Passing the same kind of Array without explicit flattening
+keeps it as one nested field value:
+
+```text
+pairs=["a",1]; return(hash("payload",pairs,"b",2))
+```
+
+That returns `{"payload":["a",1],"b":2}`. Duplicate values follow authored order:
+
+```text
+meta = {"a": 1}; return(hash(flat(meta), "a", 2))
+```
+
+This returns `{"a":2}`. Reversing the pair and splice reverses the winner:
+
+```text
+meta = {"a": 1}; return(hash("a", 2, flat(meta)))
+```
+
+This returns `{"a":1}`. Arguments execute once from left to right. Dart copies each
+contribution before evaluating the next argument, including nested containers,
+so a later source update cannot change the constructed snapshot.
+
+For portable programs, use the catalog's one-source `flat_array(source)` or
+zero-extra receiver `.flat_array()` spelling and keep the expanded tokens paired.
+Dart preserves its existing variadic Hash-value form, but broader arity rules,
+unpaired tokens and map-to-list iteration order remain separate decisions.
 
 ## Assignment, calls, appends, and returns
 

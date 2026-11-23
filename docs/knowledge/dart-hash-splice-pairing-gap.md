@@ -1,6 +1,6 @@
 ---
 id: dart-hash-splice-pairing-gap
-title: Dart pairs hash arguments before splicing and loses authored fields
+title: Dart hash construction copies explicit splice tokens before pairing
 answers:
   - "what is the Dart hash constructor splice token contract"
   - "does current Perl still reject hash flat meta map splices"
@@ -12,10 +12,10 @@ answers:
   - does Dart hash support flat_array key value tokens
   - which task owns Dart hash splice order and duplicate repair
 date: 2026-11-23
-status: contract2.11.1 frozen; implementation2.11.2 and carrier admission2.11.3 pending
+status: implementation2.11.2 focused passing; carrier/public admission2.11.3 pending
 tags: [dart, runtime, hash, harray, constructor, flat, splice, startup, defect]
-evidence: "Dated September9 intake is retained below. Current2.11.1 freezes29 authored expectations/original9 and4 boundaries; public Dart native/SpecFile has20 mismatches/9 matching outputs, while current Perl passes9 values/9 emitted return inclusions. Existing1.1.6 generic-flat repair and Get presence instrumentation explain changed peer/source observations. Runtime implementation remains2.11.2; no emitted/full admission claim."
-reverify: "Collect current public baselines with tools/probe_dart_hash_splice.dart and tools/probe_perl_hash_splice.pl using dart/test/fixtures/hash_constructor_splice_contract.json; Dart --check is expected RED until2.11.2. Commands and exact scope below."
+evidence: "DART-STARTUP-READING.2.11.2 fixes raw argument pairing and late map merging. The unchanged29 authored expectations/original9 pass on native and SpecFile routes (baseline20 mismatches/9 matching controls); selected6 Array/Hash/binding regressions pass, including the existing variadic flat_array Hash-value form. Canonical one-source flat_array splices are recognized; broader arity/odd/map-list policy remains FUTURE5-owned. Full carriers/public admission remain2.11.3-owned. Dated peer/source observations and original intake are retained below."
+reverify: "Run tools/probe_dart_hash_splice.dart --check against dart/test/fixtures/hash_constructor_splice_contract.json through tools/run_dart_project_data.sh;29 native/SpecFile expectations now pass. Exact selected compatibility command and limits below."
 ---
 
 # Hash splice pairing and ordering
@@ -173,7 +173,7 @@ a portable rejection assertion here. Broader odd-arity/wrong-source/flat-arity a
 map-list ordering remain FUTURE-PARITY-BACKLOG.5-owned; observed compatibility
 outputs do not decide those policies.
 
-## Current observations and resolved peer/source investigation
+## Pre-implementation November23 baseline and resolved peer/source investigation
 
 The Dart public producer completes all33 rows with empty stderr. All29 positive
 bodies have no helper-contract diagnostics, match input x at cursor1 and agree
@@ -211,9 +211,56 @@ bash tools/run_dart_project_data.sh run tools/probe_dart_hash_splice.dart --chec
 bash tools/project_data_run.sh perl -Iperl tools/probe_perl_hash_splice.pl dart/test/fixtures/hash_constructor_splice_contract.json
 ```
 
-Dart --check currently exits1 for the twenty unimplemented expectations; ordinary
+At the pre-implementation baseline, Dart --check exited1 for the twenty unimplemented expectations; ordinary
 collection without --check exits0 and reports observations. Perl exits0 with all
 nine values and actual emitted return inclusions. Neither command is a canonical
-CI or cross-backend admission gate. Implementation2.11.2 must make the Dart
+CI or cross-backend admission gate. Implementation2.11.2 below makes the Dart
 expectations pass without changing them. Carrier/public2.11.3 owns full supported
 routes, registration of the authored probe/fixture and designated canonical proof.
+
+
+## Implemented Dart repair and focused proof — November23
+
+DART-STARTUP-READING.2.11.2 activates from clean contract commit e3850691b
+(normal96413 terminal0/all11/post-pointer/brief0/clean). `_callHash` now evaluates
+each argument once, immediately copies its contribution and expands authored
+splice values through the existing container-token helper before pairing.
+The second, out-of-order map merge is removed. Pair insertion follows the copied
+token stream, so ordinary nested containers, earlier source snapshots and later
+duplicate values retain their intended values.
+
+Hash classification keeps existing flat/flat_hash roles and adds the catalog's
+one-source `flat_array(source)` / zero-extra `source.flat_array()` shape.
+The existing variadic `flat_array(array("p","q"),"r")` Hash-value regression
+remains an aggregate value. This preserves compatibility while its broader arity
+policy stays with FUTURE-PARITY-BACKLOG.5; it does not define variadic portability.
+A needed once-only snapshot is taken before later arguments can mutate its source.
+
+The unchanged fixture and producer complete the same33 rows. All29 positive
+expectations now pass on both native and SpecFile reconstruction, with empty
+helper diagnostics, matched=true and cursor1. This resolves the original20 RED
+while keeping the nine previously matching controls. The ordered-effect value
+remains KVSTW; nested-source mutation and earlier-source snapshot controls pass.
+Removed hash(meta) still rejects during compile with aggregate_selector_removed.
+Direct odd input and expanded odd tokens currently retain only the paired prefix;
+the expanded-odd observation changed from an empty object when its list began to
+splice. Neither observation selects the portable unpaired-token policy. Harray
+inventory remains unknown_helper, with no new builtin alias.
+
+Six selected existing Array/Hash-helper and uniform-binding tests pass, including
+variadic Hash-value compatibility, ordinary constructors and selector rejection.
+Selected fatal analysis and format pass. Run from the repository root:
+
+```sh
+bash tools/run_dart_project_data.sh run tools/probe_dart_hash_splice.dart --check dart/test/fixtures/hash_constructor_splice_contract.json
+cd dart
+bash ../tools/run_dart_project_data.sh test test/runtime_interpreter_test.dart test/uniform_binding_contract_test.dart --name '^(executes (array|hash) helpers.*|exact aggregate selectors fail at the Dart compile boundary|dead fluent and unused function selectors also fail compilation|generated boundaries reject caller-constructed selector AST|retained aggregate constructors and literals still execute)$'
+```
+
+These are focused implementation checks. Generated-plan/fresh emitted routes,
+source/population controls, permanent registration and canonical/public admission
+remain2.11.3-owned; no new Perl or other-backend admission is inferred. The original
+nine-case Perl comparison remains dated contract-leaf evidence. Exact closed1.31
+narratives move verbatim to their existing semantic card only for required task
+capacity, extending the source-preservation fence to eleven records/thirty-three
+fields/corruptions without changing original goals, acceptances or limits.

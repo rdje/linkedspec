@@ -7780,22 +7780,24 @@ final class LinkedSpecRuntimeEngine {
     String ruleLabel,
     _CurrentActionEdge? currentEdge,
   ) {
+    final values = <Object?>[];
+    for (final arg in args) {
+      final value = _evaluateExpression(
+        arg,
+        context,
+        ruleLabel,
+        currentEdge: currentEdge,
+      );
+      if (_isHashSpliceArgument(arg)) {
+        _appendArraySpliceValue(values, value);
+      } else {
+        values.add(_copyValue(value));
+      }
+    }
     final entries = <String, Object?>{};
-    final values = [
-      for (final arg in args)
-        _evaluateExpression(arg, context, ruleLabel, currentEdge: currentEdge),
-    ];
     for (var index = 0; index + 1 < values.length; index += 2) {
       final key = _stringValue(values[index]);
-      final value = _copyValue(values[index + 1]);
-      entries[key] = value;
-    }
-    for (final (index, value) in values.indexed) {
-      if (_isHashSpliceArgument(args[index]) && value is Map) {
-        for (final entry in _asHash(value).entries) {
-          entries[entry.key] = _copyValue(entry.value);
-        }
-      }
+      entries[key] = values[index + 1];
     }
     return entries;
   }
@@ -9168,17 +9170,20 @@ final class LinkedSpecRuntimeEngine {
 }
 
 bool _isHashSpliceArgument(ActionExpr expr) {
-  return switch (expr) {
-    ActionCallExpr(:final name) => {
-      'flat',
-      'flat_hash',
-    }.contains(canonicalActionHelperName(name)),
-    ActionFluentChainExpr(:final calls) when calls.isNotEmpty => {
-      'flat',
-      'flat_hash',
-    }.contains(canonicalActionHelperName(calls.last.method)),
-    _ => false,
+  final (name, sourceCount) = switch (expr) {
+    ActionCallExpr(:final name, :final args) => (name, args.length),
+    ActionFluentChainExpr(:final calls) when calls.isNotEmpty => (
+      calls.last.method,
+      calls.last.args.length + 1,
+    ),
+    _ => ('', 0),
   };
+  final helper = canonicalActionHelperName(name);
+  // Add the catalog's one-source flat_array splice. Existing variadic forms
+  // retain their aggregate value until their separate arity contract is resolved.
+  return helper == 'flat' ||
+      helper == 'flat_hash' ||
+      (helper == 'flat_array' && sourceCount == 1);
 }
 
 bool _isArraySpliceArgument(ActionExpr expr) {

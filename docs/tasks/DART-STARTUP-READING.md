@@ -465,9 +465,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Eighteen Dart source/compilation/query tests; neutral semantic contract; eight native raw-query rejection controls and durable recipe; exact range/current deltas, prior evidence retention, all doctrines, both histories, Knowledge freshness, rendered mdBook and staged scope.
   Canonical trigger: `none` — bounded required reading, diagnostic intake and documentation; no source, public contract or infrastructure changes.
-  Comprehension: Index construction validates options and strict UTF-8/scalar input, copies private source authority, captures staged parse/validation/compile/entry/generated-plan outcomes, and builds detached static projection without target execution or path loading. Source maps preserve byte/code-unit/scalar boundaries and original newline positions; exact lookup rejects mid-scalar offsets. Caller source ceilings govern identity/spans/text. Observation creates a derived immutable projection; queries only read captured authority. Query prefix defines immutable typed request/response values, bounded page/budget defaults and exact neutral shape/operation/filter/order validation through after_id rejection. Shared plain-value helpers copy maps/lists but retain other values unchanged; remaining query evaluation belongs to .1.32.
-  Findings: Eight native public queryNeutral controls establish four defective non-JSON rejected cursors: direct/nested mutable host objects change an existing response's serialization; plain objects and NaN leave unencodable responses. Three cases retain host identity, two mutate serialization and two fail encoding, with overlapping counts. Four ordinary JSON controls remain detached/serializable. New .2.21 and two children own native-domain rejection, recurrence and the shared-public-constructor census. The typed String? cursor cannot carry these host objects; no MCP, other-backend or parser-execution defect is inferred. Earlier .2.1-.2.20 and startup findings remain intact.
-  Verification: Physically read semantic_index.dart 400-1231 through EOF in four complete untruncated outputs and semantic_query.dart 1-668 in three complete outputs: 1,500 fragments / 43,744 baseline-identical bytes with unchanged ordered digest. All 18 selected tests pass; neutral semantic checks pass six groups, twenty queries and 128 mutations at unchanged rollout9/0/admission6/0. Eight native controls independently verify rejection codes, detached JSON controls, caller identity and before/after JSON encoding; both durable recipe blocks replay. Diagnostic reads of query rejection helpers beyond 668 earn no extra reading credit. Full 115-path/169-range/55-child reconstruction, prior evidence retention, doctrines, both histories, Knowledge and rendered-book proof belong to this commit.
+  Comprehension: Exact historical .1.31 narrative: docs/knowledge/dart-semantic-native-rejection-immutability-gap.md.
+  Findings: Exact historical .1.31 narrative: docs/knowledge/dart-semantic-native-rejection-immutability-gap.md.
+  Verification: Exact historical .1.31 narrative: docs/knowledge/dart-semantic-native-rejection-immutability-gap.md.
   Commit: `DART-STARTUP-READING.1.31 - own native semantic rejection immutability gap`
 
 - ID: `DART-STARTUP-READING.1.32`
@@ -1679,12 +1679,26 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   - [x] **LOCKSTEP** — Book/render/cards/live/KM/30 controls PASS; normal hooks.
 
 - ID: `DART-STARTUP-READING.2.11.2`
-  Status: `pending`
+  Status: `done`
+  Activation: `e3850691bc93885361a6379f080885a1e306d0f8`; normal96413/all11/post-pointer/brief0/clean.
+  Verification tier: `focused`
+  Focused checks: Frozen29/native+SpecFile RED-GREEN; selected Array/Hash/binding compatibility; fatal analysis/format/book/hooks.
+  Canonical trigger: Designated2.11.3/51.1/final push; runtime repair only, no format change.
+  Claim verification: none: Existing authored expected-value and diagnostic examples.
+  Gate prerequisite: Exact1.31 narratives routed verbatim;33 preservation controls; original contracts/limits unchanged.
   Goal: Implement the resolved Dart constructor splice stream before key/value insertion.
   Dependencies: `.2.11.1` and startup gates.
   Acceptance: Remove raw aggregate pairing and the out-of-order second map merge; recognize the resolved direct/receiver splice shapes, including flat_array, and preserve subsequent ordinary pairs and last-authored duplicate behavior. Keep ordinary aggregates nested, copy results deeply and evaluate arguments exactly once in authored order. Lock empty/multiple splices, alias forms, mutation isolation and invalid/odd-shape diagnostics against the resolved contract.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: Unchanged29/native+SpecFile GREEN from20 RED/9 controls; selected6 PASS; format/fatal analysis PASS. Same33 rows/selector compile rejection retained. Book/KM/33 preservation controls/history PASS; normal hooks.
+  Commit: `DART-STARTUP-READING.2.11.2: expand hash splice tokens before pairing`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Frozen29 public probe:20 RED/9 controls at e3850691b.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — _callHash in dart/lib/src/runtime/interpreter.dart paired raw values and merged maps last.
+  - [x] **FIX** — Copy/expand each contribution before pairing; canonical one-source flat_array; retain variadic value form.
+  - [x] **ADDRESSED (verified)** — Same29 values/33 rows/native+SpecFile PASS; effects/snapshots/isolation/selector retained.
+  - [x] **NO REGRESSION** — Six selected existing Array/Hash/uniform-binding tests and fatal selected analysis PASS.
+  - [x] **LOCKSTEP** — Five exact book examples/render/KM/33 preservation controls/history PASS; full admission2.11.3 separate.
 
 - ID: `DART-STARTUP-READING.2.11.3`
   Status: `pending`
@@ -2268,7 +2282,7 @@ SDK25.2/case25.4 are implemented. Gate24.2 is committed with exact canonical/Dar
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.11.2` | `pending` | Implement frozen constructor splice stream; admission separate. |
+| 1 | `DART-STARTUP-READING.2.11.3` | `pending` | Prove supported carriers and register constructor checks; canonical/public admission. |
 
 ## Decisions
 
@@ -2686,3 +2700,5 @@ SDK25.2/case25.4 are implemented. Gate24.2 is committed with exact canonical/Dar
 - `2026-09-09`: `.1.1` completes the first physical-reading checkpoint and routes `.1.2`.
 - `2026-09-09`: `.0` completes exact decomposition and routes `.1.1`; source-reading credit remains zero.
 - `2026-09-09`: Admit pending ownership, exact baseline pointers and the startup bridge; decomposition is next.
+
+- November23: `.2.11.2` implements copied constructor tokens before pairing; unchanged29/native+SpecFile and selected6 PASS. Canonical/full carriers remain2.11.3-owned.

@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-23 — snapshot Hash contributions before later arguments
+
+Raw Hash-argument pairing followed by a late map merge loses subsequent fields and violates authored duplicate order. _callHash now uses the existing recursive-copy token appender while evaluating each contribution, then pairs that copied stream once. Snapshotting at contribution time protects earlier sources from later writes. The new flat_array classifier adds only the catalog's one-source/zero-extra receiver forms, preserving the existing variadic Hash-value regression until FUTURE5 resolves broader arity policy. Unchanged29/native+SpecFile and selected6 compatibility tests pass; full carrier/canonical admission remains2.11.3-owned. Recipes and exact boundaries: docs/knowledge/dart-hash-splice-pairing-gap.md.
+
 ## 2026-11-23 — separate constructor expectations from current host behavior
 
 The Dart contract fixture defines paired explicit-splice token streams independently of the raw-pair/late-map-merge implementation. Public native/SpecFile observations expose20 mismatches and9 matching controls; the authored checker retains diagnostic and value-kind distinctions. Current Perl peer values are all healthy because SPEC-LANGUAGE-SELF-CONTAINMENT.1.1.6 already repaired runtime-kind generic flat. Public source capture shows Get's assignment-presence wrapper, so direct full-body bytes are not an inclusion oracle; the corrected probe compares the actual returned constructor lowering and passes9. Exact recipes/limits: docs/knowledge/dart-hash-splice-pairing-gap.md. Runtime changes, full carriers and admission remain separate; the old odd-arity recipe issue stays deferred2.26.

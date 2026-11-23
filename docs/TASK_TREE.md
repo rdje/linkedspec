@@ -1,6 +1,6 @@
 # Repo-Local Task Tree Workflow
 
-Current PNT frontier: Dart constructor contract2.11.1 frozen29/original9/4 boundaries; current Dart20 RED/9 controls, Perl9 values/return-source checks pass. Next2.11.2 implements the stream; full carrier/public admission remains separate. MEMORY.md is the resume pointer; secondary work stays deferred.
+Current PNT frontier: Dart constructor2.11.2 implemented; unchanged29/native+SpecFile and selected6 regressions PASS. Next2.11.3 proves supported full carriers, recurring controls and canonical/public admission. MEMORY.md is the resume pointer; secondary work stays deferred.
 
 November5 frontier: Count P1/compiler73.7/Dart formatting73.8 are committed with focused proof. Growth assessment23.4.8 and the outgoing-scope correction are focused-checked; the fixed pre-landing range has15 commits and the director reports about11.5MB outgoing. The whole local store includes published history and the warned blob already exists at the origin base. Director authorizes RAM-window retry; normal hooks govern landing before selection23.1.35. Prospective input reuse4.12 remains separate. Canonical4683555e is the last published checkpoint.
 

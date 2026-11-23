@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Full PNT, product first under22/24. Dart constructor contract2.11.1 is frozen with29 independent expectations/original9 and4 boundaries. Current native/SpecFile has20 mismatches/9 matching controls; implementation2.11.2 is next. Current Perl9 peer values/emitted return checks pass. Perl33 reconciliation committed80039216c9/all11/post-pointer/brief0/clean. Full admission and secondary deferrals retain their owners.
+Full PNT, product first under22/24. Dart constructor2.11.2 is implemented with focused native/SpecFile29 and selected6 passing. Full carriers/registration/canonical-public2.11.3 is next. Contracte3850691b landed normal96413/all11/post-pointer/brief0/clean. Current Perl9 peer comparison remains dated contract proof; secondary work stays deferred.
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.11.1 freezes paired explicit-splice tokens, ordinary nesting, later duplicate values, once-only effects, source snapshots and nested isolation. Authored producers/fixture retain original9 and current compatibility limits; syntax/fatal selected analysis/format/book/KM/30 preservation controls pass. All9 current Perl results now match because existing1.1.6 repaired generic flat. Get assignment-presence bookkeeping explains the initial whole-body observer error; corrected return-payload inclusion passes9. No Dart implementation/full carrier/canonical claim.
+DART-STARTUP-READING.2.11.2 copies each authored contribution, expands explicit splice tokens before pairing and removes the late map merge. Unchanged29 expectations pass on native/SpecFile from20 baseline mismatches/9 controls. Canonical one-source flat_array/zero-extra receiver splices work while the existing variadic Hash-value regression stays compatible. Six selected Array/Hash/binding tests, fatal analysis and format pass. Ordered effects/snapshots/nested isolation and selector rejection are retained. Full carrier/canonical admission remains separate.
 
 ## Next Action
 
-Activate DART-STARTUP-READING.2.11.2 from clean committed HEAD and implement the frozen constructor token stream before pairing. Preserve the29 expected values and explicit compatibility boundaries; run focused RED/GREEN and direct-dependent checks, update the book and commit. Full2.11.3/canonical and secondary work stay separate.
+Activate DART-STARTUP-READING.2.11.3 from clean HEAD; prove supported generated-plan/fresh emitted routes, source/population controls and recurring registration, then designated canonical/public admission. Preserve FUTURE5 policy boundaries and all other deferred work.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.11.2 —Copied splice stream; unchanged29/native+SpecFile/selected6 GREEN; full carrier/admission next.
 - DART-STARTUP-READING.2.11.1 —Contract29/original9/4 boundaries frozen; Dart20 RED/9 controls, Perl9 values/returns PASS; implementation next.
 - DART-STARTUP-READING.2.9.3.3 —Original33/MVP focused-reconciled;183/3 files/native73x2/fresh73x2/guards2/book8 PASS; canonical separate.
 - DART-STARTUP-READING.2.9.3.2.2.2 —Early marker fallback;55/native43x2/fresh43x2/book4/direct1754 and source/arity guards PASS; full33 next.
@@ -29,7 +30,6 @@ Activate DART-STARTUP-READING.2.11.2 from clean committed HEAD and implement the
 - DART-STARTUP-READING.2.24.2 —Committed a81be1303; canonical13/full Phase01035/factory91-32270/complete Dart/normal11/HEAD receipt/clean PASS.
 - DART-STARTUP-READING.2.25.2 —Owned regex views; fatal analysis/format0/focused93/public/book3 PASS; full admission remains.
 - DART-STARTUP-READING.2.25.4 —Case-option RED9/focused28 GREEN; source/restored/generated/emitted/public/book PASS; SDK repair next.
-- DART-STARTUP-READING.2.25.1.0 —SDK caller/type-view intake; probes/matching11/book PASS; analysis RED2; case defect25.4 owned.
 
 ## History
 

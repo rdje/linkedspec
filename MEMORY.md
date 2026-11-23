@@ -1,21 +1,21 @@
 # MEMORY
 
-- activation_commit: `80039216c9db8a72336b5e59955a362aee9f4d3d` — clean constructor-contract activation; derive current HEAD from Git.
-- latest_completed_leaf: `DART-STARTUP-READING.2.11.1`; subject `DART-STARTUP-READING.2.11.1: freeze hash constructor splice expectations`.
-- active_work_unit: `DART-STARTUP-READING.2.11.1` (done); next2.11.2 pending.
+- activation_commit: `e3850691bc93885361a6379f080885a1e306d0f8` — clean constructor-contract activation; derive current HEAD from Git.
+- latest_completed_leaf: `DART-STARTUP-READING.2.11.2`; subject `DART-STARTUP-READING.2.11.2: expand hash splice tokens before pairing`.
+- active_work_unit: `DART-STARTUP-READING.2.11.2` (done); next2.11.3 pending.
 - run_state: Full PNT, product first under director22/24; continue until paused/stopped or exhausted.
-- next_action: Activate DART-STARTUP-READING.2.11.2 from clean HEAD; keep the frozen29 expectations, implement explicit constructor token expansion before pairing, preserve compatibility boundaries, run focused proof and commit. Full carriers/public2.11.3 remain separate.
+- next_action: Activate DART-STARTUP-READING.2.11.3 from clean HEAD; prove supported generated-plan/fresh emitted carriers, source/population/registration controls and designated canonical/public admission without broadening FUTURE5 policies.
 - in_flight_uncommitted: none.
-- local_execution_record: .linkedspec-data/dart-hash-splice-contract-current-jobs.json; ignored current job/result journal.
-- completed_contract: Authored29 expectations retain original9 bodies/carrier and4 separately qualified boundary probes. Public Dart native/SpecFile completes all cases with20 mismatches/9 matching controls, valid diagnostics/match/cursor. Runtime remains unchanged: baseline --check exits1 until2.11.2. Fixture/source identity, selected fatal analysis, format, Perl syntax, book/KM/30 preservation controls PASS.
+- local_execution_record: .linkedspec-data/dart-hash-splice-implementation-current-jobs.json; ignored current job/result journal.
+- completed_contract: Unchanged authored29/original9 and4 boundary inputs retained. Baseline20 RED/9 controls now29 GREEN on native/SpecFile with empty diagnostics/match/cursor controls. Selected6 Array/Hash/binding tests and fatal analysis/format pass; book/KM/source-preservation checks accompany this focused leaf.
 - peer_reconciliation: Current Perl9 values and9 actual emitted return payloads pass with no hash sentinel/context errors. Existing SPEC-LANGUAGE-SELF-CONTAINMENT.1.1.6 repaired generic flat after September. Whole-body observer failed because Get instruments assignment presence; corrected return-granularity observer passes, old epoch retained/uncredited. No whole-module or fresh emitted execution claim.
 - canonical_home: docs/knowledge/dart-hash-splice-pairing-gap.md; inputs dart/test/fixtures/hash_constructor_splice_contract.json; producers tools/probe_dart_hash_splice.dart and tools/probe_perl_hash_splice.pl.
-- selected_contract: Expand explicit direct/terminal receiver flat/flat_array/flat_hash sources into copied tokens before pairing; ordinary aggregates stay nested, empty splices add none, later duplicates win. Preserve once-only order, source snapshots and nested isolation. Current Dart constructor name stays hash; no harray builtin grant.
-- boundaries: Removed hash(meta) rejects during compile with aggregate_selector_removed. Direct/expanded odd observations do not decide portable policy. Broader odd/flat-arity/wrong-source/map-list ordering stays FUTURE-PARITY-BACKLOG.5-owned. All original task Goal/Acceptance remain.
+- selected_contract: _callHash copies/expands each explicit contribution before pairing; removes the late map merge. Existing flat/flat_hash roles plus canonical one-source flat_array/zero-extra receiver splice; ordinary aggregates remain nested and existing variadic Hash-value form stays compatible. Ordered effects/snapshots/nested isolation pass.
+- boundaries: Removed hash(meta) still compile-rejects aggregate_selector_removed. Direct/expanded odd forms retain only paired prefix on current Dart; these observations do not decide portable policy. Broader odd/flat-arity/wrong-source/map-list ordering stays FUTURE-PARITY-BACKLOG.5-owned; no harray builtin grant.
 - admission:2.11.3 owns supported full carriers, actual source/population controls, recurring probe/fixture registration and designated canonical/public proof. Prior2.9.2 registers the three Perl mixed-control producers and formal ancestor closeout; broader54.3/full3.2/51.1 and observer2.8.2 remain separate.
 - prior_product: Perl33 reconciliation80039216c9 normal67883 exit0/all11/post-pointer0/brief0/clean.183/3 files PASS; all32 supported originals and original function-MVP boundary, native73x2/fresh73x2/guards2/book8. Smaller22/34 producers run once natively/twice fresh; earlier shorthand corrected. Direct1754 remains dated2f0e16c639 evidence.
-- verification: Ordinary focused contract commit; no Dart implementation, full CI or new cross-backend admission claimed. Final clean push needs exact canonical proof and publication repairs; no published-history rewrite without required authority.
-- gate_prerequisite: Exact closed1.21-.1.30 narratives retain30 source/corruption controls over10 records and every original contract/limit; task headroom remains small.
+- verification: Ordinary focused implementation commit; full generated/emitted/canonical and cross-backend admission are unclaimed. Final clean push needs exact canonical proof and publication repairs; no published-history rewrite without required authority.
+- gate_prerequisite: Exact closed1.21-.1.31 narratives retain33 source/corruption controls over11 records and every original contract/limit; required task capacity only.
 - decision: Entry3.2.3.1 needs the pending director answer; docs/knowledge/recognition-entry-source-consistency.md. No implementation by assumption.
 - discussion: PARSER-AUTHORING-APIS.6 owns the complete closure decision agenda/agreed follow-up; deferred under24. Capture model, syntax and implementation remain unselected.
 - priority: Artifact45.3/3.6/45.3.4, hygiene24.3/.4, SUPPORTING2.4 and TOOLBOX52.3 stay deferred. Stale odd-arity reverify option is recorded under deferred2.26. Other repositories read-only; RGX/PGEN black boxes.

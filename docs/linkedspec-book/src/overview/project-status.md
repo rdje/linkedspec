@@ -3027,13 +3027,15 @@ this focused result is not full canonical verification. The separate no-edge
 scope are in `docs/knowledge/dart-mixed-control-value-block-gap.md`; the flow-helper
 chapter provides the worked examples.
 
-**Dart constructor splice contract frozen; implementation pending:**
-The existing explicit-splice contract now has29 independent examples, retaining
-all nine original inputs and adding receiver, empty, duplicate, effect, copy and
-ordered-token boundaries. Current native and SpecFile routes agree but differ
-from20 expectations; nine controls match. The runtime pairs raw arguments before
-a late map merge, so fields are lost and earlier splices can override later
-pairs. Implementation2.11.2 is next; full carriers/public admission are2.11.3-owned.
+**Dart constructor splice repair implemented; full admission pending:**
+The unchanged29 independent examples pass on native and SpecFile routes,
+resolving the baseline20 mismatches while retaining nine controls. Arguments
+contribute copied splice tokens before pairing, so following fields and later
+duplicate values survive in authored order. Ordered effects, nested isolation,
+earlier-source snapshots and removed-selector rejection pass. Six selected
+Array/Hash/binding regressions pass, including the existing variadic Hash-value
+form. Canonical one-source flat_array splicing is recognized; broader arity
+rules remain separate. Full carriers/public admission are2.11.3-owned.
 
 Current Perl comparison now passes all nine original values and their emitted
 return-payload checks. The earlier six map-sentinel failures are historical:
@@ -3052,16 +3054,14 @@ native/reconstructed controls are retained in
 `DART-STARTUP-READING.2.10` owns distinct callback nesting and retained named recursion.
 No fresh emitted or other-backend result is claimed for this newly measured boundary.
 
-**Known Dart limitation — hash splice pairing:** with `meta = {"a": 1}`,
-`hash(flat(meta), "b", 2)` currently returns `{"{a: 1}":"b","a":1}`, losing field `b`.
-A leading `flat_array(["a", 1])` similarly becomes a container-text key; that flat-array
-control succeeds on Perl. Dart also merges all map splices last, defeating later authored
-duplicate values. Plain pairs and ordinary nested maps work on both backends. Perl's six
-map-splice controls return null through its separately owned unsupported-helper boundary,
-so those results do not define the intended map-splice output. Exact nine-case comparisons
-live in `docs/knowledge/dart-hash-splice-pairing-gap.md`. Pending `DART-STARTUP-READING.2.11`
-owns Dart repair and carrier proof alongside `FUTURE-PARITY-BACKLOG.5` helper decisions.
-Fresh Dart defect proof covers native/reconstructed execution; emitted results are not inferred.
+**Dart hash splice pairing — focused repair:** with `meta = {"a": 1}`,
+`hash(flat(meta), "b", 2)` now returns `{"a":1,"b":2}` on the checked native and
+reconstructed routes. Leading flat_array tokens, ordinary nested values and
+last-authored duplicates are covered by the unchanged29 examples above. The old
+six Perl map-sentinel observations are historical; current original-nine Perl
+comparison passed at the contract leaf. Exact recipes and retained limits live
+in `docs/knowledge/dart-hash-splice-pairing-gap.md`. Full emitted/generated proof
+and admission remain pending, alongside existing FUTURE-PARITY-BACKLOG.5 caveats.
 
 **Known Dart limitation — large numeric values:** direct `1e20`-magnitude decimal literals
 survive, but adding zero or using `cat` can clamp their value to a signed-64 endpoint.
