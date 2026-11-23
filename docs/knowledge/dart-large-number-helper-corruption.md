@@ -1,6 +1,6 @@
 ---
 id: dart-large-number-helper-corruption
-title: Dart numeric helpers and scalar text corrupt large finite values
+title: Dart finite numeric arithmetic and scalar text boundary repair
 answers:
   - "where is the exact Dart startup reading 1.20 record"
   - why does Dart adding zero change a large finite number
@@ -12,13 +12,50 @@ answers:
   - why does Dart compare its maximum integer as equal to the next double
   - does Dart Hash key conversion use the cat scalar-text adapter
 date: 2026-11-23
-status: contract frozen; implementation2.12.2 and carrier admission2.12.3 pending
+status: runtime2.12.2 implemented with focused proof; carrier admission2.12.3 deferred
 tags: [dart, numeric, scalar-text, overflow, conversion, startup, defect]
-evidence: "DART-STARTUP-READING.2.12.1; authored61 including exact original11 and2 qualified reference comparisons; actual native/JSON-round-tripped SpecFile32 RED/29 controls; original6 RED/5 agreements; current Perl11+2 finite values/source lowerings; actual source/oracle counterexamples. Runtime unchanged from clean0a9cfa1e7."
-reverify: "bash tools/run_python_project_data.sh tools/review_dart_numeric_contract.py --pre-repair --perl; current producer tools/probe_dart_numeric_boundaries.dart. The pre-repair flag requires the intake runtime; historical September fences retain their original dated limits."
+evidence: "DART-STARTUP-READING.2.12.2; unchanged61/native/JSON-round-tripped SpecFile GREEN after32 RED; ordinary64 regression GREEN after30/34 intake; direct27 and fatal analysis/format. Carrier admission2.12.3 remains separate."
+reverify: "bash tools/run_python_project_data.sh tools/review_dart_numeric_contract.py; cd dart && bash ../tools/run_dart_project_data.sh test --concurrency=1 test/finite_numeric_boundary_test.dart"
 ---
 
-# Current finite-number contract — November23
+# Implemented runtime repair — November23
+
+`DART-STARTUP-READING.2.12.2` repairs the runtime against the unchanged61 authored
+expectations. The independent reviewer now passes all61 on native and actual
+JSON-round-tripped SpecFile execution, including two actual source/oracle RED
+controls. Ordinary discovery adds64 tests: the61 cases, a population guard and
+two groups for integer intermediates/division/rounding and extreme finite means.
+The initial new test file reached30 passing/34 failing cases before production
+changes; final64 pass. The final extreme group also tests the scaled fractional
+mean path. Direct neutral1 plus arithmetic/reducer/text/null26 pass. Fatal analysis
+and read-only formatting pass after explicit generic types correct the new test's
+strict-raw-type warnings. Frozen fixture/probe/reviewer bytes remain unchanged.
+
+`_jsonNumber` retains integer inputs and uses the exclusive positive bound before
+converting whole doubles. Private BigInt intermediates preserve all-integer folds
+and sums before one bounded projection; wider final results become binary64, never
+public BigInt. Exact integral division, minimum-int absolute value and range use
+safe integer arithmetic. Rounding leaves integer inputs intact and uses double
+rounding before guarded projection. Remainder computes exact represented whole
+operands, then adjusts to the divisor's sign. Whole-value means use exact sums and
+quotient/remainder, avoiding both native integer wrap and an overflowing floating
+sum; fractional means scale operands if the unscaled sum is nonfinite. Other
+binary64 rounding/nonfinite rejection remain explicit.
+
+Scalar text uses the same guarded numeric normalization and Dart finite spelling,
+removing only a redundant terminal `.0`; independent Hash `_stringValue` and
+count/index conversions are unchanged. `_numericCompare` is unchanged, preserving
+the two qualified1/0 reference rows. The pending director precision question is
+not answered by this repair.
+
+Broader generated-plan/fresh emitted/primary and canonical numeric admission stays
+owned by deferred2.12.3 under director22/24 while product repair2.13 proceeds. No
+complete numeric carrier or cross-backend admission is inferred from focused GREEN.
+The three closed1.34 narrative fields are preserved verbatim in the emitter card;
+the existing preservation fence now checks14 records/42 controls and all original
+Goal/Acceptance contracts under unchanged limits.
+
+# Frozen contract intake before repair — November23
 
 `DART-STARTUP-READING.2.12.1` freezes
 `dart/test/fixtures/finite_numeric_boundary_contract.json` before the runtime repair.

@@ -257,6 +257,8 @@ generated outputs remain ignored.
 
 Numeric2.12.1 extends this same preservation check with the three closed1.33 fields in its existing indexed-edge card. The original twelve records/36 controls remain; no task contract or cap changes.
 
+Numeric2.12.2 also retains the three exact closed1.34 fields in the existing emitter card; the original13 records/39 controls stay covered.
+
 ```python
 # DART_MIXED_TASK_HEADROOM
 import re
@@ -280,6 +282,7 @@ homes = {
     '1.31': 'docs/knowledge/dart-semantic-native-rejection-immutability-gap.md',
     '1.32': 'docs/knowledge/dart-semantic-query-traversal-kernel.md',
     '1.33': 'docs/knowledge/dart-semantic-indexed-edge-correlation-gaps.md',
+    '1.34': 'docs/knowledge/dart-generated-source-deferred.md',
 }
 red = 0
 for leaf, home in homes.items():
@@ -298,7 +301,7 @@ for leaf, home in homes.items():
         noun = 'findings' if leaf == '1.23' and field[1] == 'Findings' else 'narrative'
         expected = expected.replace(field[0], f'  {field[1]}: Exact historical .{leaf} {noun}: {home}.\n', 1)
     assert re.search(pattern, current, re.M|re.S)[0] == expected
-assert red == 39
+assert red == 42
 for match in re.finditer(r'^- ID: `([^`]+)`\n(.*?)(?=^- ID: |^## |\Z)', base, re.M|re.S):
     new = re.search(r'^- ID: `'+re.escape(match[1])+r'`\n(.*?)(?=^- ID: |^## |\Z)', current, re.M|re.S)[1]
     for field in ['Goal', 'Acceptance']:
@@ -306,7 +309,7 @@ for match in re.finditer(r'^- ID: `([^`]+)`\n(.*?)(?=^- ID: |^## |\Z)', base, re
 assert subprocess.check_output(['git', 'diff', 'HEAD', '--',
     'doctrine/readme_stability/routes.jsonl', 'scripts/check_task_tree_partitions.pl',
     'tools/check_task_narrative.py']) == b''
-print('PASS thirteen exact records/thirty-nine verbatim fields and corruption controls; original contracts/limits unchanged')
+print('PASS fourteen exact records/forty-two verbatim fields and corruption controls; original contracts/limits unchanged')
 ```
 
 

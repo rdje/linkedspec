@@ -55,20 +55,48 @@ Embedding a nonfinite Rust numeric value produces JSON null. The portable `cat` 
 
 ### Current Dart numeric limits
 
-Dart currently preserves direct positive and negative `100000000000000000000` literal returns, but several numeric and scalar-text operations corrupt those values. The repair contract is frozen; implementation is pending.
+Dart numeric helpers now preserve finite wide values and prevent signed integer
+wrap. Exact signed64 inputs and in-range integer results stay integers; wider
+results use finite binary64 numbers. This provides no arbitrary-precision public
+value. The following expressions are checked through native and JSON-restored
+specifications:
 
-| Expression | Current Dart result |
+| Expression | Dart result |
 | --- | --- |
-| `num_add(100000000000000000000,0)` | `9223372036854775807` |
-| `num_add(-100000000000000000000,0)` | `-9223372036854775808` |
-| `cat(100000000000000000000,"")` | `"9223372036854775807"` |
-| `cat(-100000000000000000000,"")` | `"-9223372036854775808"` |
-| `num_add(9223372036854775807,1)` | `-9223372036854775808` |
-| `num_abs(-9223372036854775808)` | `-9223372036854775808` |
+| `num_add(100000000000000000000,0)` | number `1e20` |
+| `num_add(-100000000000000000000,0)` | number `-1e20` |
+| `cat(100000000000000000000,"")` | `"100000000000000000000"` |
+| `cat(-100000000000000000000,"")` | `"-100000000000000000000"` |
+| `num_add(9223372036854775807,1)` | number `9223372036854775808.0` |
+| `num_abs(-9223372036854775808)` | number `9223372036854775808.0` |
+| `num_add(9223372036854775807,1,-1)` | integer `9223372036854775807` |
+| `num_mod(9223372036854775807,3)` | integer `1` |
+| `num_mod(100000000000000000000,-3)` | integer `-2` |
+| `num_avg([9223372036854775807,9223372036854775807])` | integer `9223372036854775807` |
+| `num_median([9223372036854775807,9223372036854775807])` | integer `9223372036854775807` |
+| `num_floor(100000000000000000000)` | number `1e20` |
 
-Remainders, rounding and aggregate reducers also have confirmed large-value failures. The planned correction preserves finite magnitude and sign, prevents integer wrap and keeps existing invalid-to-null and signed-zero rules. It does not promise arbitrary-precision integers. Scientific versus full-decimal scalar-text spelling remains a separate portable policy.
+Integer addition, subtraction, multiplication and sum retain exact intermediate
+values until the final result is projected. Integer division retains an exact
+integral quotient when available. Absolute value, rounding, remainder, range and
+mean/median avoid the former wrapped or saturated intermediates. Whole doubles
+normalize to integers only within `[-2^63,2^63)`; the upper bound is exclusive.
+Other binary64 rounding still applies and nonfinite results return `undef`.
 
-At the adjacent mixed-number boundary, both Perl and Dart currently return `1` for `num_eq(9223372036854775807,9223372036854775808.0)` and `0` for the corresponding `num_lt`. These are qualified reference observations; the precision/coercion decision is separate from the value-corruption repair.
+Strict decimal inputs, arities and invalid-to-null behavior retain their existing
+rules. Helper `-0.0` becomes integer `0`; a direct `-0.0` literal retains its sign,
+and scalar text renders zero as `"0"`. Wider number text uses Dart's finite-number
+spelling without a redundant `.0`; scientific versus decimal spelling across
+backends remains a separate policy. Hash key conversion has its own adapter.
+
+The focused contract and direct dependent checks pass. Generated-plan, fresh
+emitted and primary numeric admission remain deferred under the separate carrier
+verification task.
+
+At the adjacent mixed-number boundary, both Perl and Dart currently return `1`
+for `num_eq(9223372036854775807,9223372036854775808.0)` and `0` for the corresponding
+`num_lt`. These qualified reference observations are preserved; the separate
+precision/coercion decision remains pending.
 
 ### Evaluated values and later side effects
 

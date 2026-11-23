@@ -504,9 +504,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Twenty-seven Dart emitter/trace/frontend-validation/spec-validation tests, including isolated offline emitted callers, ten families and the accepted manifest subset; neutral generated-source contract; exact range/current deltas, prior evidence retention, all doctrines, both histories, Knowledge freshness, rendered mdBook and staged scope.
   Canonical trigger: `none` — bounded required reading and documentation; no source, public contract or infrastructure changes.
-  Comprehension: Emitter completes stable generated errors/metadata, exact ten-family classification and label/family plans, contract-first rejection, compiled invariant checks, direct/traced execution and original diagnostic/semantic callback failure passthrough. Normalized effective SpecFile state is strict UTF-8/Base64 inside deterministic Dart source with escaped identity/label literals; lazy reconstruction follows contract validation. Ordinary generated execute accepts opaque progressive/staged seeds; the traced convenience signature retains only its declared top-rule/config/sinks, and the admitted private seeded carrier remains execute. Plan validation checks row count, order, known family and exact classification before engine execution. Trace defines numeric/alias levels, explicit environment-derived config, immutable copies of observed event/line lists, synchronous stdout/file/mirror routing and balanced scope indentation; file setup/reset is constructor behavior independent of event filtering. Validation prefix defines portable fields and check order, Unicode declarations/targets, duplicates, named regex slots, registry/signature/parameter restrictions, malformed Raw rejection and balanced lifecycle checks. Remaining edge/gap/regex/strict validation belongs to .1.35.
-  Findings: No new confirmed defect. Existing Dart .2.3 owns primary-CLI overflow/reset ordering, .2.8 owns action-mediated observer identity, .2.2 owns lifecycle/regex-brace scanning, .2.4 owns recognition effects, and .2.20-.2.22/startup .67/.70 retain semantic findings. The neutral generated-source v1 ledger is the documented shared semantic baseline, while current Dart artifacts remain v2/format2; no version movement or new traced seed capability is inferred.
-  Verification: Physically read source_emitter.dart 56-796 through EOF in three complete untruncated 247-line outputs, trace.dart 1-404 through EOF in two complete 202-line outputs, and spec_validator.dart 1-355 in two complete outputs: 1,500 fragments / 45,347 baseline-identical bytes with unchanged ordered digest. All 27 selected tests pass, including isolated offline generated caller analysis/execution, ten structural families and interpreter-first accepted eight-case manifest proof. The neutral generated-source checker passes ten families/one behavior case, Dart/Julia/Lua8/105 plus strict Rust105/105 registered breadth and census100/0/0; this static contract check is not a fresh other-backend runtime run. Prior semantic and private counterexamples are retained at unchanged source identity. Full 115-path/169-range/55-child reconstruction, prior evidence retention, doctrines, both histories, Knowledge and rendered-book proof belong to this commit.
+  Comprehension: Exact historical .1.34 narrative: docs/knowledge/dart-generated-source-deferred.md.
+  Findings: Exact historical .1.34 narrative: docs/knowledge/dart-generated-source-deferred.md.
+  Verification: Exact historical .1.34 narrative: docs/knowledge/dart-generated-source-deferred.md.
   Commit: `DART-STARTUP-READING.1.34 - complete emitter and trace reading`
 
 - ID: `DART-STARTUP-READING.1.35`
@@ -1757,16 +1757,23 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   - [x] **LOCKSTEP** — Numeric book/render/KM/39 controls/history; normal hooks required.
 
 - ID: `DART-STARTUP-READING.2.12.2`
-  Status: `pending`
+  Status: `done`
+  Activation: `1b47851e4abfcdf9865b23ebc513a619879c6046`; normal32173/all11/post-pointer/brief0/clean, exact22-path identity verified.
+  Verification tier: `focused`
+  Focused checks: Unchanged61 numeric contract/native/SpecFile, ordinary regression discovery, arithmetic/reducer/null/text dependents; fatal analysis/format, book,42 preservation controls, histories/hooks.
+  Canonical trigger: Deferred carrier/public2.12.3 and final push; existing numeric repair changes no neutral contract, generated format or CI owner.
+  Claim verification: none: Authored correctness regressions against the frozen contract.
+  Gate prerequisite: Exact closed1.34 fields preserved in existing emitter card;42 controls, original contracts/limits retained.
   Goal: Remove Dart helper saturation and unchecked host-integer arithmetic at the resolved boundaries.
   Dependencies: `.2.12.1` and startup gates.
   Boundary ownership: Current61 includes remainder511/-512 instead of1 and max-int avg/even median-1. Repair owned here. Mixed comparison1/0 agrees with Perl; qualified observations and policy2.12.4 stay separate.
   Acceptance: Preserve accepted finite results without unconditional out-of-range toInt conversion; prevent integer wrap and negative absolute values. Apply one resolved conversion policy to the confirmed numeric and text consumers; audit reducers and remainder/rounding paths without claiming untested repair. Preserve invalid-to-null, exact arities, boolean rejection, strict decimal inputs, small integer kinds and signed zero. Add focused independent boundary and regression controls.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: Original64 reached30 GREEN/34 RED; unchanged61/native+actual SpecFile now GREEN, reviewer/source+oracle REDs PASS. New64/direct27/fatal analysis/format/book/42 preservation/history pass; wider admission deferred.
+  Commit: `DART-STARTUP-READING.2.12.2: preserve finite numeric arithmetic and text`
 
 - ID: `DART-STARTUP-READING.2.12.3`
-  Status: `pending`
+  Status: `deferred`
+  Priority: Deferred verification under22/24 until eligible Dart product repairs are implemented; no CI registration or carrier success claimed.
   Goal: Close Dart numeric boundary repair through carriers and public evidence.
   Dependencies: `.2.12.2`.
   Acceptance: Verify native, reconstructed, generated-plan and fresh emitted/primary execution, with exact value/kind/sign/text controls and nested outward consumers. Run scalar-numeric/text and direct-dependent checks, coordinate separately owned backend work, update public limitations and use canonical verification at public closeout.
@@ -2320,13 +2327,13 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 ## Current Frontier
 
-Product-first PNT under22/24. Numeric2.12.1 freezes61 with32 corruptions/29 controls;
-implementation2.12.2 is next. Mixed precision2.12.4 and broader admission/maintenance stay separate.
+Product-first PNT under22/24. Numeric2.12.2 implements unchanged61 with focused64/direct27 PASS.
+Next product2.13.1 resolves lexical order; carrier2.12.3 and mixed policy2.12.4 remain deferred.
 Entry3.2.3.1 still needs its director decision.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.12.2` | `pending` | Implement the unchanged numeric contract; retain qualified comparison2. |
+| 1 | `DART-STARTUP-READING.2.13.1` | `pending` | Freeze lexical order/affected consumers, then implement2.13.2. |
 
 ## Decisions
 

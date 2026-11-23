@@ -85,7 +85,7 @@
 {"bytes":3234,"lines":38,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-gap-reader-surplus-arguments.md","sha256":"bce469ff56448a2cc51c50de345825bcd58aba883d4a7c2846e8117a461522ba","type":"member"}
 {"bytes":2564,"lines":38,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-gap-slot-record-selection-guard.md","sha256":"75d97403c0610630a21e1e64c2d65790ea275eab2ae915e1f6ec011ad1c6e80c","type":"member"}
 {"bytes":1886,"lines":30,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-gap-string-result-guards.md","sha256":"80d321c36d35b6375d227859010abc34823f803a6b93e77cd2aad3cb0146933e","type":"member"}
-{"bytes":5617,"lines":83,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-generated-source-deferred.md","sha256":"e09796e68c99f77139b67088b25f452f8c9f6d6db506d857d2c0627260ae194e","type":"member"}
+{"bytes":8740,"lines":97,"owner":"DART-STARTUP-READING.2.12.2","path":"docs/knowledge/dart-generated-source-deferred.md","sha256":"a8ea64f557a52eecb79b08877d55561ca4230e928c75ed7815433b07302dee06","type":"member"}
 {"bytes":6320,"lines":81,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-generated-source-v2-rule-local-cursor.md","sha256":"d9bee8dc4635244335e4f1fdd00673489f7ab451e80a9ec9c122454c439736d1","type":"member"}
 {"bytes":3829,"lines":44,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-generic-final-codeblock-gap.md","sha256":"629b28050ed912b554cf5b600970e32b3c697428ddb4fc8e4378131b6fdbbf66","type":"member"}
 {"bytes":3860,"lines":54,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-global-cursor-option-removal.md","sha256":"ea79861aee78ef7ac3669e60f84c2d3a538a9fe7d1e80e80c35b1a60e7163277","type":"member"}
@@ -101,7 +101,7 @@
 {"bytes":11802,"lines":127,"owner":"DART-STARTUP-READING.2.9.1","path":"docs/knowledge/dart-input-slice-boundary-gaps.md","sha256":"c7bc75519240ac1ad5ec769c3a0b653d1e7df1f12d6c5448824092ac5331ba59","type":"member"}
 {"bytes":9909,"lines":140,"owner":"DART-STARTUP-READING.2.9.3.2.2.2","path":"docs/knowledge/dart-julia-unicode-17-case-mapping.md","sha256":"40b8ad55d9dce56ac5e63eca5da4090a5106a8625d41518a5898622da208a19e","type":"member"}
 {"bytes":3671,"lines":54,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.75.6.3.1","path":"docs/knowledge/dart-key-count-result-guards.md","sha256":"0cc99aff3481db586cea61d578f8a9f71fa3d5d3afa5f29f66c01c7d39979216","type":"member"}
-{"bytes":23214,"lines":260,"owner":"DART-STARTUP-READING.2.12.1","path":"docs/knowledge/dart-large-number-helper-corruption.md","sha256":"2f922ed6bfe06bb3b74948257b998c487604e2df61343fc52ff76c7e46c83e7d","type":"member"}
+{"bytes":25489,"lines":297,"owner":"DART-STARTUP-READING.2.12.2","path":"docs/knowledge/dart-large-number-helper-corruption.md","sha256":"514e97764acf7bc1ca8b3924d98a0ad2898cf32f65f2914c95e59f1eedf7759d","type":"member"}
 {"bytes":3927,"lines":42,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-legacy-structural-accumulator-parity.md","sha256":"b2e604bd2ca7ee5ea97a38880f89feaefcd0738f3ec83bb86b4dc5233bf71f00","type":"member"}
 {"bytes":3245,"lines":46,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.75.3","path":"docs/knowledge/dart-length-result-guards.md","sha256":"ac83fca2549629d118739e2f5cf5f3e090b454a236504ccfa5b9e7e79408cc96","type":"member"}
 {"bytes":2634,"lines":16,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-lexical-result-source-guards.md","sha256":"055f8d1d8a2613fd606b2ebc8e7d8a2f8157a0da5b8eb405528286c5e33bc019","type":"member"}
@@ -118,7 +118,7 @@
 {"bytes":15436,"lines":216,"owner":"DART-STARTUP-READING.2.5.2","path":"docs/knowledge/dart-mcp-unicode-key-order-gap.md","sha256":"296c6edb79be19f85ade5fdfd5119ccb46054ba61b3ba56a1dcd3d8d016a1eab","type":"member"}
 {"bytes":3019,"lines":42,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-mdbook-usage-status.md","sha256":"30ebdc450fd464a6e64f9277957071ed7f725bd4e4ecdfcef83a1f619bf995b6","type":"member"}
 {"bytes":3863,"lines":49,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-middle-corpus-batch.md","sha256":"66aabd2faa04bf9db02b2334dbaba4a9c38eacfff2c210cd3efd89218827324c","type":"member"}
-{"bytes":34540,"lines":500,"owner":"DART-STARTUP-READING.2.12.1","path":"docs/knowledge/dart-mixed-control-value-block-gap.md","sha256":"c11b40a14c20a167ef280eca021acee5df187c15974b5e9b8ebe84beb08ca108","type":"member"}
+{"bytes":34743,"lines":503,"owner":"DART-STARTUP-READING.2.12.2","path":"docs/knowledge/dart-mixed-control-value-block-gap.md","sha256":"851fe10e7b4fa9488244d09cd926a0feeaeee3d00a60d6d474854416eee6dda5","type":"member"}
 {"bytes":4186,"lines":60,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-named-capture-endpoint-absence-gap.md","sha256":"dcf2826eb139e5a5e9a274895f6f71fa6d0d6a939957a4f6414ca68cb53d954e","type":"member"}
 {"bytes":2741,"lines":38,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-named-capture-endpoint-presence-repair.md","sha256":"fda8d45874bb7e03ab425f1a0ed8b5b63ef17cc066eda2d6ab91d3130e8b8856","type":"member"}
 {"bytes":2341,"lines":36,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-native-full-pipeline-trace.md","sha256":"57fac06e646c9be46227cd5d6b9cef69661484b0cdb78dd9dbf7118190364e55","type":"member"}

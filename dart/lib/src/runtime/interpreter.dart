@@ -10012,17 +10012,29 @@ Object? _callNumericHelper(String helperName, List<Object?> values) {
       if (values.length < 2) {
         return null;
       }
-      return _numericFold(values, (left, right) => left + right);
+      return _numericFold(
+        values,
+        _addNumbers,
+        combineIntegers: (left, right) => left + right,
+      );
     case 'num_sub':
       if (values.length != 2) {
         return null;
       }
-      return _numericFold(values, (left, right) => left - right);
+      return _numericFold(
+        values,
+        _subtractNumbers,
+        combineIntegers: (left, right) => left - right,
+      );
     case 'num_mul':
       if (values.length < 2) {
         return null;
       }
-      return _numericFold(values, (left, right) => left * right);
+      return _numericFold(
+        values,
+        _multiplyNumbers,
+        combineIntegers: (left, right) => left * right,
+      );
     case 'num_div':
       if (values.length != 2) {
         return null;
@@ -10030,6 +10042,13 @@ Object? _callNumericHelper(String helperName, List<Object?> values) {
       return _numericFold(values, (left, right) {
         if (right == 0) {
           throw const _InvalidNumericResult();
+        }
+        if (left is int && right is int) {
+          final numerator = BigInt.from(left);
+          final denominator = BigInt.from(right);
+          if (numerator.remainder(denominator) == BigInt.zero) {
+            return _projectInteger(numerator ~/ denominator);
+          }
         }
         return left / right;
       });
@@ -10046,27 +10065,47 @@ Object? _callNumericHelper(String helperName, List<Object?> values) {
           !_isInteger(right)) {
         return null;
       }
-      return _jsonNumber(left - (left / right).floor() * right);
+      final divisor = BigInt.from(right);
+      var remainder = BigInt.from(left).remainder(divisor);
+      if (remainder != BigInt.zero &&
+          remainder.isNegative != divisor.isNegative) {
+        remainder += divisor;
+      }
+      return _jsonNumber(_projectInteger(remainder));
     case 'num_abs':
       if (values.length != 1) {
         return null;
       }
-      return _unaryNumber(values, (value) => value.abs());
+      return _unaryNumber(
+        values,
+        (value) => value is int
+            ? _projectInteger(BigInt.from(value).abs())
+            : value.abs(),
+      );
     case 'num_floor':
       if (values.length != 1) {
         return null;
       }
-      return _unaryNumber(values, (value) => value.floor());
+      return _unaryNumber(
+        values,
+        (value) => value is int ? value : value.floorToDouble(),
+      );
     case 'num_ceil':
       if (values.length != 1) {
         return null;
       }
-      return _unaryNumber(values, (value) => value.ceil());
+      return _unaryNumber(
+        values,
+        (value) => value is int ? value : value.ceilToDouble(),
+      );
     case 'num_round':
       if (values.length != 1) {
         return null;
       }
-      return _unaryNumber(values, (value) => value.round());
+      return _unaryNumber(
+        values,
+        (value) => value is int ? value : value.roundToDouble(),
+      );
     case 'num_min':
       return _minMax(values, math.min);
     case 'num_max':
@@ -10087,15 +10126,13 @@ Object? _callNumericHelper(String helperName, List<Object?> values) {
       if (numbers == null) {
         return null;
       }
-      return _jsonNumber(numbers.fold<num>(0, (sum, value) => sum + value));
+      return _jsonNumber(_sumNumbers(numbers));
     case 'num_avg':
       final numbers = _numericList(values.isEmpty ? null : values.first);
       if (numbers == null || numbers.isEmpty) {
         return null;
       }
-      return _jsonNumber(
-        numbers.fold<num>(0, (sum, value) => sum + value) / numbers.length,
-      );
+      return _jsonNumber(_meanNumbers(numbers));
     case 'num_median':
       final numbers = _numericList(values.isEmpty ? null : values.first);
       if (numbers == null || numbers.isEmpty) {
@@ -10106,7 +10143,7 @@ Object? _callNumericHelper(String helperName, List<Object?> values) {
       if (sorted.length.isOdd) {
         return _jsonNumber(sorted[middle]);
       }
-      return _jsonNumber((sorted[middle - 1] + sorted[middle]) / 2);
+      return _jsonNumber(_meanNumbers([sorted[middle - 1], sorted[middle]]));
     case 'num_range':
       final numbers = _numericList(values.isEmpty ? null : values.first);
       if (numbers == null || numbers.isEmpty) {
@@ -10118,7 +10155,7 @@ Object? _callNumericHelper(String helperName, List<Object?> values) {
         minimum = math.min(minimum, value);
         maximum = math.max(maximum, value);
       }
-      return _jsonNumber(maximum - minimum);
+      return _jsonNumber(_subtractNumbers(maximum, minimum));
     case 'num_eq':
     case 'num_ne':
     case 'num_gt':
@@ -10135,28 +10172,92 @@ Object? _callNumericHelper(String helperName, List<Object?> values) {
 
 Object? _numericFold(
   List<Object?> values,
-  num Function(num left, num right) combine,
-) {
+  num Function(num left, num right) combine, {
+  BigInt Function(BigInt left, BigInt right)? combineIntegers,
+}) {
   if (values.isEmpty) {
     return null;
   }
-  final first = _numValue(values.first);
-  if (first == null) {
+  final numbers = _numericList(values);
+  if (numbers == null) {
     return null;
   }
-  var current = first;
+  // Project only the final integer result: an overflowing prefix may cancel.
+  if (combineIntegers != null && numbers.every((value) => value is int)) {
+    var integer = BigInt.from(numbers.first);
+    for (final next in numbers.skip(1)) {
+      integer = combineIntegers(integer, BigInt.from(next));
+    }
+    return _jsonNumber(_projectInteger(integer));
+  }
+  var current = numbers.first;
   try {
-    for (final value in values.skip(1)) {
-      final next = _numValue(value);
-      if (next == null) {
-        return null;
-      }
+    for (final next in numbers.skip(1)) {
       current = combine(current, next);
     }
   } on _InvalidNumericResult {
     return null;
   }
   return _jsonNumber(current);
+}
+
+final _minimumInteger = -(BigInt.one << 63);
+final _maximumInteger = (BigInt.one << 63) - BigInt.one;
+
+num _projectInteger(BigInt value) {
+  if (value >= _minimumInteger && value <= _maximumInteger) {
+    return value.toInt();
+  }
+  return value.toDouble();
+}
+
+num _addNumbers(num left, num right) => left is int && right is int
+    ? _projectInteger(BigInt.from(left) + BigInt.from(right))
+    : left + right;
+
+num _subtractNumbers(num left, num right) => left is int && right is int
+    ? _projectInteger(BigInt.from(left) - BigInt.from(right))
+    : left - right;
+
+num _multiplyNumbers(num left, num right) => left is int && right is int
+    ? _projectInteger(BigInt.from(left) * BigInt.from(right))
+    : left * right;
+
+num _sumNumbers(List<num> numbers) {
+  if (numbers.every((value) => value is int)) {
+    final sum = numbers.fold<BigInt>(
+      BigInt.zero,
+      (sum, value) => sum + BigInt.from(value),
+    );
+    return _projectInteger(sum);
+  }
+  return numbers.fold<num>(0, _addNumbers);
+}
+
+num _meanNumbers(List<num> numbers) {
+  if (numbers.every(_isInteger)) {
+    // Whole doubles also admit an exact private intermediate, so a finite mean
+    // need not overflow merely because its unscaled sum exceeds binary64.
+    final sum = numbers.fold<BigInt>(
+      BigInt.zero,
+      (sum, value) => sum + BigInt.from(value),
+    );
+    final count = BigInt.from(numbers.length);
+    final quotient = sum ~/ count;
+    final remainder = sum.remainder(count);
+    if (remainder == BigInt.zero) {
+      return _projectInteger(quotient);
+    }
+    return quotient.toDouble() + remainder.toDouble() / numbers.length;
+  }
+  final sum = _sumNumbers(numbers);
+  if (sum.isFinite) {
+    return sum / numbers.length;
+  }
+  return numbers.fold<double>(
+    0,
+    (mean, value) => mean + value / numbers.length,
+  );
 }
 
 Object? _unaryNumber(List<Object?> values, num Function(num value) transform) {
@@ -10258,7 +10359,14 @@ Object? _jsonNumber(num value) {
   if (!value.isFinite) {
     return null;
   }
-  if (_isInteger(value)) {
+  // int.MAX_VALUE rounds up when represented as double; the upper limit must
+  // therefore be exclusive rather than a comparison with int.MAX_VALUE.
+  if (value is int) {
+    return value;
+  }
+  if (_isInteger(value) &&
+      value >= -9223372036854775808.0 &&
+      value < 9223372036854775808.0) {
     return value.toInt();
   }
   return value;
@@ -10447,10 +10555,8 @@ String? _scalarString(Object? value, {bool nullAsEmpty = false}) {
     if (value == 0) {
       return '0';
     }
-    if (value == value.truncateToDouble()) {
-      return value.toInt().toString();
-    }
-    return value.toString();
+    final text = _jsonNumber(value).toString();
+    return text.endsWith('.0') ? text.substring(0, text.length - 2) : text;
   }
   return '$value';
 }

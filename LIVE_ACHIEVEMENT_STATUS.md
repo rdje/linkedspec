@@ -2,20 +2,21 @@
 
 ## Current Activity
 
-Full PNT, product first under22/24. Numeric2.12.1 freezes61/original11 with32 actual corruptions and29 controls. Runtime2.12.2 is next; carrier/public2.12.3 follows. Qualified mixed comparison2.12.4 and broader verification/maintenance remain separate.
+Full PNT, product first under22/24. Numeric2.12.2 implements finite arithmetic and scalar text against unchanged61. Focused proof passes; broader carrier/canonical admission2.12.3 remains deferred while product2.13.1 lexical ordering proceeds. Mixed precision2.12.4 retains its pending director choice.
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.12.1 authors the finite numeric contract/probes/reviewer and complete affected-source inventory. Original11 source identity is retained. Native/JSON-round-tripped SpecFile61 and two actual source/oracle controls pass the intake reviewer; Perl11+2 finite values and actual generated-source lowerings pass. Both mixed comparison observations agree with the reference; their precision decision is deferred with a pending director question. Neutral1/direct26, fatal analysis/format, numeric book/render and39 exact source-preservation controls pass. Runtime implementation remains pending.
+DART-STARTUP-READING.2.12.2 prevents native integer wrap, finite-double saturation and scalar-text magnitude loss. New64 regression tests pass after30 passing/34 failing intake; unchanged61/native+JSON-restored SpecFile and independent source/oracle controls pass. Neutral1/direct26, fatal analysis/format and numeric book/render pass. Frozen inputs remain unchanged;42 exact source-preservation controls retain all original contracts/limits. This is focused implementation proof; full numeric carrier admission has not run.
 
-Constructor2.11.3 is committed0a9cfa1e7 after exact canonical/full Dart3565, CLI66x2/corpus105, factory91/32276, Phase01035 and original isolated recovery. All11 normal hooks/post-pointer/promoted receipt pass, brief is0, landed39-path identity matches, and the clean checkpoint was verified before numeric activation. Optional full runtime matrices remain unclaimed.
+Constructor2.11.3 remains committed0a9cfa1e7 with exact canonical/full Dart3565, CLI66x2/corpus105, factory91/32276, Phase01035 and original isolated recovery. Optional full runtime matrices remain unclaimed.
 
 ## Next Action
 
-Activate DART-STARTUP-READING.2.12.2 from clean HEAD and implement the unchanged numeric contract, preserving strict input/null/arity/zero behavior and the two qualified reference comparisons. No arbitrary-precision public value or portable text-spelling choice is granted.
+Activate DART-STARTUP-READING.2.13.1 from clean HEAD, reconcile the existing lexical authority and freeze affected consumers, then implement2.13.2. Keep numeric carrier2.12.3, mixed precision2.12.4 and secondary work deferred under22/24.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.12.2 —Finite arithmetic/text fixed; unchanged61/new64/direct27/analysis/format/book PASS; wider admission deferred.
 - DART-STARTUP-READING.2.12.1 —Contract61/original11,32 RED/29 controls, Perl13/source,2 actual input REDs, neutral1/direct26/book PASS; runtime next.
 - DART-STARTUP-READING.2.11.3 —Committed0a9cfa1e7; exact canonical/full Dart3565/CLI66x2/corpus105, normal11/HEAD receipt/brief0/clean PASS.
 - DART-STARTUP-READING.2.11.2 —Copied splice stream; unchanged29/native+SpecFile/selected6 GREEN; full carrier/admission next.
@@ -31,7 +32,6 @@ Activate DART-STARTUP-READING.2.12.2 from clean HEAD and implement the unchanged
 - DART-STARTUP-READING.2.5.1 —Neutral Unicode contract/routes;28 observations/MCP16/analysis/book PASS, exact known defects owned2.5.2.
 - DART-STARTUP-READING.2.2.1 —Compound slash/brace/compact/multiline repair;144 focused, CLI/fresh6/analysis/format/book PASS; broad deferred.
 - DART-STARTUP-READING.2.25.3 —Committed51bd556; independent public/emitted23, exact canonical/complete Dart3341/corpus105/CLI66x2/source integrity/normal11/HEAD receipt/clean PASS.
-- DART-STARTUP-READING.2.24.2 —Committed a81be1303; canonical13/full Phase01035/factory91-32270/complete Dart/normal11/HEAD receipt/clean PASS.
 
 ## History
 

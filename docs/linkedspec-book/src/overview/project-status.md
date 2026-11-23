@@ -3046,14 +3046,16 @@ for assignment bookkeeping and proves returned payload inclusion only. Broader
 odd-arity/map-list policy stays separate; no new Dart builtin alias is granted.
 Recipes and exact limits: `docs/knowledge/dart-hash-splice-pairing-gap.md`.
 
-**Dart finite-number contract, implementation pending:** the authored61 preserve
-the original eleven inputs and add conversion/arithmetic/reducer/invalid/zero
-boundaries. Current native and JSON-round-tripped SpecFile execution exposes32
-corruptions with29 controls. Two controls retain current Perl/Dart mixed-number
-coercion as qualified observations, with a separate precision-policy decision.
-Perl's original eleven finite values and inspected source lowerings pass. The
-numeric runtime repair is next; no new emitted or portable comparison admission
-is claimed. See the [current numeric limits](../dsl/values-containers-and-flow-helpers.md#current-dart-numeric-limits).
+**Dart finite-number runtime repair — focused checks passing:** the unchanged61
+contract cases now pass through native and JSON-round-tripped SpecFile execution.
+This corrects32 intake corruptions while retaining29 controls. Integer arithmetic,
+absolute value, rounding, remainder, reducers and scalar text preserve the resolved
+finite boundaries; additional controls cover canceling integer intermediates,
+exact division and extreme finite means. The64-test regression, independent
+contract reviewer and27 direct dependent tests pass. Generated-plan, fresh emitted
+and primary numeric admission remain deferred. The two qualified mixed-number
+comparisons retain reference coercion pending a separate policy decision. See the
+[current numeric limits](../dsl/values-containers-and-flow-helpers.md#current-dart-numeric-limits).
 
 **Known Dart limitation — nested callback identity:** distinct nested `with` callbacks
 can fail with a false `with -> with` recursion cycle. Nested `map_leaves` callbacks
@@ -3074,13 +3076,13 @@ comparison passed at the contract leaf. Exact recipes and retained limits live
 in `docs/knowledge/dart-hash-splice-pairing-gap.md`. Generated-plan and fresh emitted checks now cover the same29 cases; the exact
 canonical receipt governs admission. Existing FUTURE-PARITY-BACKLOG.5 caveats remain.
 
-**Known Dart limitation — large numeric values:** direct `1e20`-magnitude decimal literals
-survive, but adding zero or using `cat` can clamp their value to a signed-64 endpoint.
-`num_add(9223372036854775807, 1)` wraps negative, and `num_abs(-9223372036854775808)`
-remains negative. Eleven exact native/reconstructed and Perl comparisons distinguish six
-corruptions from five controls in `docs/knowledge/dart-large-number-helper-corruption.md`.
-`DART-STARTUP-READING.2.12` owns repair, coordinated with startup `.55`. Text spelling and
-numeric value preservation remain separate decisions; arbitrary precision is not promised.
+**Dart large numeric values:** native/restored helper and scalar-text conversion
+now retain wide finite magnitude and sign. For example, adding zero to `1e20`
+preserves that number, max-int plus one becomes positive `2^63`, and abs(min-int)
+becomes positive `2^63`. Exact in-range integer results remain integers. The
+focused repair is implemented; broader carrier admission stays separate. Recipes
+and limits: `docs/knowledge/dart-large-number-helper-corruption.md`. Portable text
+spelling and mixed precision decisions remain separately owned.
 
 **Known Dart limitation — Unicode helper ordering:** `sorted`, `sorted_keys`,
 `sorted_values` and `str_lt`/`str_gt` put U+10000 before U+E000, opposite the Perl reference.

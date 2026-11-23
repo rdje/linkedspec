@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-23 — project numeric results once after exact intermediates
+
+An overflowed integer prefix can cancel: MAX+1-1 and an oversized product followed by0 must retain their final exact integer result. BigInt remains private; all-integer folds/sums project once to signed64 or binary64. Checked pair operations protect integer prefixes on mixed paths. Integral division and rounding retain exact maximum/minimum integer identities; positive2^63 never enters toInt. Modulo computes exact represented whole operands and adjusts remainder sign to its divisor. Means of whole operands use quotient/remainder before projection, avoiding integer wrap and floating sum overflow; fractional means scale when the unscaled sum is nonfinite. Remaining binary64 precision/nonfinite limits remain explicit.
+
+The scalar-text adapter reuses guarded normalization and preserves Dart finite spelling except redundant terminal .0. Hash keys retain independent _stringValue; counts/selectors retain their own policies. Unchanged61 and additional integer/extreme-mean regressions pass through native/actual JSON-restored SpecFile. The new test's raw generic warnings were corrected before fatal analysis passed; production analysis was clean. Frozen producer/fixture/reviewer identities remain exact. Wider carriers2.12.3 and precision2.12.4 remain deferred; next product2.13.1 resolves lexical policy and consumers. No CI/hook/neutral contract or generated format is changed.
+
 ## 2026-11-23 — separate finite value repair from mixed precision policy
 
 The numeric contract preserves signed64 integer results, uses finite binary64 beyond that domain, and makes the positive integer-projection bound exclusive. Integer intermediates in add/subtract/multiply/abs/reducers, integer-returning rounding, and floor-based remainder require correction; one unconditional toInt guard alone cannot repair the32 measured cases. Scalar text serves string bridges and diagnostics; independent _stringValue interpolation serves Hash keys and evaluated rule names. Count/index/metadata conversions retain distinct policies and are recorded as source inventory, with slice overflow still2.14-owned.

@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-23 — preserve Dart finite numeric arithmetic and text
+
+DART-STARTUP-READING.2.12.2 implements the unchanged61-case contract. Integer folds/sums use exact private intermediates before bounded projection, exact integral division remains integer, and abs/round/modulo/range/mean/median avoid wrap or saturation. Finite whole doubles convert only within [-2^63,2^63); scalar text retains wide magnitude and strips only redundant terminal .0. Public results remain int/double/null; count/index conversion and mixed comparison policy are unchanged.
+
+New ordinary64 tests move from30 passing/34 failing to64 passing. The independent61-case/native/JSON-round-tripped reviewer and actual source/oracle RED controls pass, as do neutral1/direct26, fatal analysis/format and rendered numeric book. Frozen fixture/probe/reviewer hashes are unchanged. Three closed1.34 fields retain exact source bytes in their existing card;42 preservation controls and original contracts/limits pass. Generated logs remain ignored/local. Wider carrier/canonical admission2.12.3 is deferred under22/24 while product2.13 proceeds; no full verification claim is made.
+
 ## 2026-11-23 — freeze Dart finite numeric boundary expectations
 
 DART-STARTUP-READING.2.12.1 retains the exact original11 and authors61 total cases with value/kind/sign/zero/text expectations. Native and JSON-round-tripped SpecFile routes reproduce32 corruptions with29 controls; the original six failures/five agreements remain. Added coverage exposes integer remainder511/-512 instead of1 and max-int average/even-median-1. The conversion/arithmetic inventory follows actual numeric, text, key, diagnostic and index callers, distinguishing execution from source-only inventory. Runtime code is unchanged;2.12.2 implements next and2.12.3 owns wider carrier/public admission.

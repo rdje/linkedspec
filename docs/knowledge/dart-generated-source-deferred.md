@@ -2,6 +2,7 @@
 id: dart-generated-source-deferred
 title: Dart generated source is admitted with exact ten-family and manifest proof
 answers:
+  - "where is the exact Dart startup reading 1.34 record"
   - "does Dart generated source exist now"
   - "what did DART-BACKEND-PARITY.7.2 decide"
   - "why was generated Dart source deferred"
@@ -81,3 +82,16 @@ The neutral checker retains its v1 semantic ledger and current census100/0/0;
 as documented in [[dart-generated-source-v2-rule-local-cursor]], current Dart
 artifacts remain v2/format2. No fresh other-backend runtime run or new defect
 is claimed.
+
+
+## Closed startup reading .1.34 — preserved November23
+
+Three original fields are retained verbatim from clean 1b47851e4abfcdf9865b23ebc513a619879c6046.
+Other metadata/scope/baseline/checks/commit remain in the task tree. This frees only
+the headroom required by numeric2.12.2; no new runtime verification is claimed.
+
+```text
+  Comprehension: Emitter completes stable generated errors/metadata, exact ten-family classification and label/family plans, contract-first rejection, compiled invariant checks, direct/traced execution and original diagnostic/semantic callback failure passthrough. Normalized effective SpecFile state is strict UTF-8/Base64 inside deterministic Dart source with escaped identity/label literals; lazy reconstruction follows contract validation. Ordinary generated execute accepts opaque progressive/staged seeds; the traced convenience signature retains only its declared top-rule/config/sinks, and the admitted private seeded carrier remains execute. Plan validation checks row count, order, known family and exact classification before engine execution. Trace defines numeric/alias levels, explicit environment-derived config, immutable copies of observed event/line lists, synchronous stdout/file/mirror routing and balanced scope indentation; file setup/reset is constructor behavior independent of event filtering. Validation prefix defines portable fields and check order, Unicode declarations/targets, duplicates, named regex slots, registry/signature/parameter restrictions, malformed Raw rejection and balanced lifecycle checks. Remaining edge/gap/regex/strict validation belongs to .1.35.
+  Findings: No new confirmed defect. Existing Dart .2.3 owns primary-CLI overflow/reset ordering, .2.8 owns action-mediated observer identity, .2.2 owns lifecycle/regex-brace scanning, .2.4 owns recognition effects, and .2.20-.2.22/startup .67/.70 retain semantic findings. The neutral generated-source v1 ledger is the documented shared semantic baseline, while current Dart artifacts remain v2/format2; no version movement or new traced seed capability is inferred.
+  Verification: Physically read source_emitter.dart 56-796 through EOF in three complete untruncated 247-line outputs, trace.dart 1-404 through EOF in two complete 202-line outputs, and spec_validator.dart 1-355 in two complete outputs: 1,500 fragments / 45,347 baseline-identical bytes with unchanged ordered digest. All 27 selected tests pass, including isolated offline generated caller analysis/execution, ten structural families and interpreter-first accepted eight-case manifest proof. The neutral generated-source checker passes ten families/one behavior case, Dart/Julia/Lua8/105 plus strict Rust105/105 registered breadth and census100/0/0; this static contract check is not a fresh other-backend runtime run. Prior semantic and private counterexamples are retained at unchanged source identity. Full 115-path/169-range/55-child reconstruction, prior evidence retention, doctrines, both histories, Knowledge and rendered-book proof belong to this commit.
+```
