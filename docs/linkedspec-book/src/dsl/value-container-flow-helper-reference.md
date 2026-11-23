@@ -2662,6 +2662,48 @@ These are immediate operands. Their local returns do not return from the rule.
 The rule's final `return` still selects its result. This adds no lexical capture
 or closure behavior, and an `endcase` outside a switch remains invalid.
 
+### Perl marker fallback order
+
+In a Perl marker switch, a default written before a case remains fallback. It
+waits until every possible matching case has been considered. With input `x`,
+this parser returns `7`:
+
+```text
+Top::
+ /x/ -> Top {
+   result = 0;
+   switch(1);
+     default { result = 9 };
+     case(1) { result = 7 };
+   endswitch();
+   return(result)
+ }
+```
+
+Plain and attached branch bodies may be mixed. An explicit return in a selected
+rule branch returns from the rule; returns inside eager operands stay local to
+those operands. This parser returns `[7,"SAD"]`: selector `S`, unmatched case
+operand `A`, then fallback `D`. The statement after the switch is skipped.
+
+```text
+Top::
+ /x/ -> Top {
+   order = "";
+   switch({ order = cat(order,"S"); 2 });
+     default {
+       order = cat(order,"D");
+       return([7,order])
+     };
+     case({ order = cat(order,"A"); 1 }) { return("unreached") };
+   endswitch();
+   return("unreached")
+ }
+```
+
+Nested marker switches keep their own branch boundaries. Keep executable switch
+statements within branches for portable specs; the separately owned differences
+for statements outside branches are unchanged by this Perl repair.
+
 ### Perl value-block if and while
 
 Perl expression-valued blocks keep `return(...)` and `return_undef()` local

@@ -467,16 +467,21 @@ sub _lower_action_code_from_canonical_ir {
  my $source_search_pos = 0;
  my $previous_lowered;
  my $canonical_events = $canonical_ir_diag->{canonical_action_ir_events} || [];
+ my @consumed_switch_ranges;
  foreach my $event (@$canonical_events) {
   my $source_stmt = $event->{raw};
   next unless defined($source_stmt) && length($source_stmt);
+  my $actual_origin = LinkedSpec::ActionIR::SourceOrigins::_origin_for($event);
+  $actual_origin = undef if $actual_origin && $actual_origin->{source} ne $code;
+  next if $actual_origin && grep {
+   $actual_origin->{source_span}{start} >= $_->[0]
+    && $actual_origin->{source_span}{end} <= $_->[1]
+  } @consumed_switch_ranges;
 
   my $is_unmatched_helper_scan_event = (($event->{source} // '') eq 'unmatched_helper_scan_event') ? 1 : 0;
   # Primary events retain actual original authority. Residual helpers still
   # use their existing continuation path until producer-bound mapping is ready.
-  my $origin = $is_unmatched_helper_scan_event ? undef
-   : LinkedSpec::ActionIR::SourceOrigins::_origin_for($event);
-  $origin = undef if $origin && $origin->{source} ne $code;
+  my $origin = $is_unmatched_helper_scan_event ? undef : $actual_origin;
   my ($source_pos, $source_len) = $origin
    ? ($origin->{source_span}{start}, $origin->{source_span}{end} - $origin->{source_span}{start})
    : _find_source_stmt_span($code, $source_stmt, $source_search_pos);
@@ -570,7 +575,21 @@ sub _lower_action_code_from_canonical_ir {
   }
 
   local $lower_ctx->{event} = $event;
-  my $lowered_stmt = do { my $apply = $rewrite_by_id{$contract_id}{apply}; _capture_canonical_apply($apply, sub { $apply->(@_) }, $source_stmt, $lower_ctx) };
+  my $switch_group = $origin && $contract_id eq 'switch_flow'
+   ? _original_early_default_switch_range($code, $canonical_events, $event) : undef;
+  if ($switch_group) {
+   my ($group_pos) = _map_original_source_span($source_pieces, $source_pos,
+    $switch_group->{source_end} - $source_pos);
+   $switch_group = undef if $group_pos < 0;
+  }
+  my $lowered_stmt;
+  if ($switch_group) {
+   local $lower_ctx->{early_default_switch_group} = $switch_group;
+   my $apply = $rewrite_by_id{$contract_id}{apply};
+   $lowered_stmt = _capture_canonical_apply($apply, sub { $apply->(@_) }, $source_stmt, $lower_ctx);
+  } else {
+   $lowered_stmt = do { my $apply = $rewrite_by_id{$contract_id}{apply}; _capture_canonical_apply($apply, sub { $apply->(@_) }, $source_stmt, $lower_ctx) };
+  }
   if (!(defined($lowered_stmt) && length($lowered_stmt)) || $lowered_stmt eq $source_stmt) {
    LinkedSpec::ActionIR::Trace::decision(
     owner => 'rewrite_pipeline',
@@ -587,6 +606,12 @@ sub _lower_action_code_from_canonical_ir {
    $previous_lowered = undef;
    $source_search_pos = $source_pos + $source_len if $source_pos >= 0;
    next;
+  }
+  if ($switch_group && $switch_group->{lowered}) {
+   $source_len = $switch_group->{source_end} - $source_pos;
+   ($pos, $replace_len) = _map_original_source_span($source_pieces, $source_pos, $source_len);
+   die 'grouped switch source range lost its original input' if $pos < 0;
+   push @consumed_switch_ranges, [$source_pos, $switch_group->{source_end}];
   }
   _replace_rewritten_source(\$rewritten, $source_pieces, $pos, $replace_len, $lowered_stmt);
   LinkedSpec::ActionIR::Trace::decision(
@@ -844,6 +869,57 @@ sub _capture_canonical_apply {
  my $opaque = shift;
  return LinkedSpec::ActionIR::SourceEmissions::_capture_emission(
   ref($callback) eq 'CODE' ? $callback : $opaque, @_)->{value}
+}
+
+# Only actual selected original events may bound a complete marker range. AST
+# nodes classify syntax; their descriptive source_span fields never select it.
+sub _event_opens_marker_switch {
+ my ($event) = @_;
+ return 0 unless ($event->{contract_id} // '') eq 'switch_flow';
+ my $node = LinkedSpec::ActionIR::AST::parse_action_expr($event->{raw});
+ return 0 unless ref($node) eq 'HASH';
+ return !exists($node->{body}) if ($node->{kind} // '') eq 'control_switch';
+ return 0 unless ($node->{kind} // '') eq 'call' && ($node->{name} // '') eq 'switch'
+  && !$node->{trailing_block_arg};
+ my $args = $node->{args};
+ return 0 unless ref($args) eq 'ARRAY' && @$args;
+ if (@$args > 1 && ref($args->[1]) eq 'HASH') {
+  my $second=$args->[1];
+  return 0 if ($second->{kind} // '') =~ /\Acontrol_(?:case|default)\z/
+   || (($second->{kind} // '') eq 'call' && ($second->{name} // '') =~ /\A(?:case|default)\z/);
+ }
+ # Legacy optional-scope headers are validated by the existing switch lowerer.
+ return 1
+}
+
+sub _original_early_default_switch_range {
+ my ($code, $events, $header) = @_;
+ return undef unless _event_opens_marker_switch($header);
+ my $origin=LinkedSpec::ActionIR::SourceOrigins::_origin_for($header);
+ return undef unless $origin && $origin->{source} eq $code;
+ foreach my $event (@$events) {
+  next unless ($event->{source} // '') eq 'unmatched_helper_scan_event';
+  my $input=LinkedSpec::ActionIR::SourceOrigins::_origin_for($event);
+  return undef unless $input && $input->{source} eq $code;
+ }
+ my ($selected, $depth, $previous_end) = (0, 1, $origin->{source_span}{end});
+ foreach my $event (@$events) {
+  next if ($event->{source} // '') eq 'unmatched_helper_scan_event';
+  my $input=LinkedSpec::ActionIR::SourceOrigins::_origin_for($event);
+  if (!$selected) { $selected=1 if $event == $header; next }
+  return undef unless $input && $input->{source} eq $code
+   && $input->{source_span}{start} >= $previous_end;
+  $previous_end=$input->{source_span}{end};
+  ++$depth if _event_opens_marker_switch($event);
+  next unless ($event->{contract_id} // '') eq 'endswitch_flow';
+  next unless --$depth == 0;
+  my $body=substr($code, $origin->{source_span}{end},
+   $input->{source_span}{start} - $origin->{source_span}{end});
+  return undef unless $body =~ /\bdefault\b.*\bcase\s*\(/s;
+  return {body_source=>$body, source_end=>$input->{source_span}{end},
+   closing_raw=>$event->{raw}, lowered=>0};
+ }
+ return undef
 }
 
 1;

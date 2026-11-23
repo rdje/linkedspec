@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Full PNT, product first under22/24. Perl marker-operand3.2.2.1 is implemented with focused21/native15x2/fresh15x2/book2, direct36 and corrected factory1647 PASS. Typed-switch3.2.1 committed44e00a46b/all11/post-pointer/brief0/clean. Early fallback sibling3.2.2.2 and complete focused3.3 are next; canonical/public and secondary deferrals retain their owners.
+Full PNT, product first under22/24. Perl early marker fallback3.2.2.2 is implemented with final55/native43x2/fresh43x2/book4 and direct1754 PASS. Prior marker operands/closers3.2.2.1 committedba1294242/all11/post-pointer/brief0/clean. Original33/carrier reconciliation3.3 follows; canonical/public and secondary deferrals retain their owners.
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.9.3.2.2.1 consumes closed-branch endcase within an active switch and compiles eager case operands through the existing value path. Initial13/21 RED becomes21 PASS. All15 native and15 fresh modules run twice; exact book2 and source/value oracles pass. Direct36 pass. Factory first exposes exactly four intentional closed-marker result differences; explicit authored expectations preserve the original observations and all other fields, final1647 PASS. No closure/format scope added.
+DART-STARTUP-READING.2.9.3.2.2.2 groups complete original marker intervals and same-depth attached/plain branches while retaining normal rule writers. Defaults compile in authored order but run after all candidate cases, before the later ordinary tail. Corrected RED24/52 becomes final55,43 native/fresh sources twice and book4; all1754 direct assertions pass. Tagged/root versus eager-local returns, source authority, invalid-closing rejection and outside policy remain. Syntax/render/Knowledge/24-field preservation pass. No schema/closure scope added.
 
 ## Next Action
 
-Activate DART-STARTUP-READING.2.9.3.2.2.2 from clean committed HEAD. Repair early-default fallback in ordinary marker groups with original shared inputs, nested/plain/attached bodies, rule returns and source authority. Then3.3 reconciles all33 sources/carriers; canonical2.9.2 registers all three new Perl tests. Deferred entry/lifecycle/secondary work stays deferred.
+Activate DART-STARTUP-READING.2.9.3.3 from clean committed HEAD. Reconcile every original33 source, retain the unsupported function-statement source and deterministic MVP boundary, and complete focused native/fresh/error/reuse/book checks. Canonical2.9.2 still owns registration of all three new Perl tests and public closeout. Deferred entry/lifecycle/secondary work stays deferred.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.9.3.2.2.2 —Early marker fallback;55/native43x2/fresh43x2/book4/direct1754 and source/arity guards PASS; full33 next.
 - DART-STARTUP-READING.2.9.3.2.2.1 —Explicit closers/eager cases;21/native15x2/fresh15x2/book2, direct36 and corrected factory1647 PASS; early fallback next.
 - DART-STARTUP-READING.2.9.3.2.1 —Typed value switches/scope returns;38/native34/fresh34x2/book2/poison and existing63 direct PASS; ordinary markers next.
 - DART-STARTUP-READING.2.9.3.1 —Perl local if/while values; new28/direct63/native/fresh22x2/book2/guard/reuse/MVP PASS; switches next.
@@ -29,7 +30,6 @@ Activate DART-STARTUP-READING.2.9.3.2.2.2 from clean committed HEAD. Repair earl
 - DART-STARTUP-READING.2.25.1.0 —SDK caller/type-view intake; probes/matching11/book PASS; analysis RED2; case defect25.4 owned.
 - DART-STARTUP-READING.2.24.1 —Six formatter fixtures, repeat0/equivalence/47 tests/book PASS; gate24.2 and adapters25 remain open.
 - DART-STARTUP-READING.2.4.3.2.6 —Shared pre-eval observation policy/context; focused93/4, fresh refusal/emission, syntax/book PASS.
-- DART-STARTUP-READING.2.4.3.2.3.0 —Entry/body counterevidence; candidate withdrawn; decision pending; independent diagnostic6 owned.
 
 ## History
 

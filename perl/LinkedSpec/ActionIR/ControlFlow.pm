@@ -1088,10 +1088,22 @@ sub _lower_flow_branch_action_list {
  return undef unless ref($action_exprs) eq 'ARRAY';
 
  my @actions;
- foreach my $action_expr (@$action_exprs) {
-  my $lowered_actions = _lower_flow_branch_action_expr($action_expr, $ctx, $deps, $branch_ctx);
-  return undef unless ref($lowered_actions) eq 'ARRAY';
- push @actions, @$lowered_actions;
+ if (_flow_actions_may_have_early_default($action_exprs)) {
+  my @expanded;
+  foreach my $action_expr (@$action_exprs) {
+   my $items = _expand_flow_branch_action_exprs($action_expr, $deps);
+   return undef unless ref($items) eq 'ARRAY';
+   push @expanded, @$items;
+  }
+  my $lowered = _lower_flow_sequence_with_early_defaults(\@expanded, $branch_ctx, $deps);
+  return undef unless ref($lowered) eq 'ARRAY';
+  @actions = @$lowered;
+ } else {
+  foreach my $action_expr (@$action_exprs) {
+   my $lowered_actions = _lower_flow_branch_action_expr($action_expr, $ctx, $deps, $branch_ctx);
+   return undef unless ref($lowered_actions) eq 'ARRAY';
+   push @actions, @$lowered_actions;
+  }
  }
 
  my $implicit_closures = _flush_implicit_if_closures($branch_ctx);
@@ -1230,15 +1242,26 @@ sub _lower_attached_switch_body {
 
  my $action_exprs = _expand_flow_branch_action_exprs($attached_block, $deps);
  return undef unless ref($action_exprs) eq 'ARRAY';
+ my $may_group = _flow_actions_may_have_early_default($action_exprs);
+ if ($may_group) {
+  my $grouped = _lower_early_default_switch_body($action_exprs, $ctx, $switch_state, $deps);
+  return $grouped if ref($grouped) eq 'ARRAY';
+ }
 
  my $branch_ctx = _new_flow_branch_rewrite_ctx($ctx);
  push @{$branch_ctx->{switch_stack}}, $switch_state;
 
  my @actions;
- foreach my $action_expr (@$action_exprs) {
-  my $lowered_action = _lower_flow_branch_single_statement($action_expr, $branch_ctx, $deps);
-  return undef unless defined($lowered_action) && length($lowered_action);
-  push @actions, $lowered_action;
+ if ($may_group) {
+  my $lowered = _lower_flow_sequence_with_early_defaults($action_exprs, $branch_ctx, $deps);
+  return undef unless ref($lowered) eq 'ARRAY';
+  @actions = @$lowered;
+ } else {
+  foreach my $action_expr (@$action_exprs) {
+   my $lowered_action = _lower_flow_branch_single_statement($action_expr, $branch_ctx, $deps);
+   return undef unless defined($lowered_action) && length($lowered_action);
+   push @actions, $lowered_action;
+  }
  }
 
  my $implicit_if_closures = _flush_implicit_if_closures($branch_ctx);
@@ -1418,6 +1441,25 @@ sub _lower_switch_flow_statement {
    hit_var => $hit_var,
    action_count => scalar(@$actions),
   });
+ }
+
+ my $group = $ctx->{early_default_switch_group};
+ my $group_body = ref($group) eq 'HASH' ? $group->{body} : undef;
+ if (ref($group) eq 'HASH' && defined($group->{body_source}) && !ref($group->{body_source})) {
+  $group_body = _expand_flow_branch_action_exprs('{'.$group->{body_source}.'}', $deps);
+ }
+ if (ref($group) eq 'HASH' && defined($group->{closing_raw})) {
+  my $closing = _parse_method_expr_with_optional_attached_block($group->{closing_raw}, $deps);
+  $group_body = undef unless _flow_group_is_marker($closing, 'endswitch', $deps);
+ }
+ if (ref($group_body) eq 'ARRAY') {
+  my $actions = _lower_early_default_switch_body($group_body, $ctx, $switch_state, $deps);
+  if (ref($actions) eq 'ARRAY') {
+   $group->{lowered} = 1;
+   my $body = @$actions ? '; '.join('; ', @$actions) : '';
+   return $finish->("do { my \$$switch_var = $switch_expr; my \$$hit_var = 0$body }",
+    'early_default_marker_switch', {action_count => scalar(@$actions)});
+  }
  }
 
  $ctx->{switch_stack} ||= [];
@@ -1824,6 +1866,161 @@ sub _lower_exit_now_statement {
   ._runtime_diagnostic_string_literal($rule_label).', '
   .'$__ls_exit_status'
   .') }'
+}
+
+# Only the previously unsupported early-default surface needs complete grouping.
+# Leave ordinary branch dependency calls and native contexts on their old path.
+sub _flow_actions_may_have_early_default {
+ my ($items) = @_;
+ return 0 unless ref($items) eq 'ARRAY';
+ return 0 if grep { !defined($_) || ref($_) } @$items;
+ return join('; ', @$items) =~ /\bdefault\b.*\bcase\s*\(/s ? 1 : 0
+}
+
+sub _flow_group_is_marker {
+ my ($parsed, $family, $deps) = @_;
+ return 0 unless ref($parsed) eq 'HASH' && ref($parsed->{call}) eq 'HASH'
+  && !defined($parsed->{attached_block});
+ my $method = $parsed->{call}{method} // '';
+ my $matches_family = $family eq 'if' ? $method =~ /\A(?:if|i|when)\z/ : $method eq $family;
+ return 0 unless $matches_family;
+ my $args = $parsed->{call}{args} || [];
+ return 0 unless ref($args) eq 'ARRAY';
+ my $normalizer = ref($deps) eq 'HASH' ? $deps->{normalize_method_args_with_optional_scope} : undef;
+ return 0 unless ref($normalizer) eq 'CODE';
+ my $normalize = _bind_emission_dependency($normalizer);
+ if ($family =~ /\A(?:endcase|endswitch|endif)\z/) {
+  return $normalize->($args, 0, 0) ? 1 : 0;
+ }
+ my $inline = @$args > 1 && ($family eq 'switch'
+  ? _switch_arg_starts_inline_branch($args->[1])
+  : _if_arg_starts_inline_action_or_branch($args->[1]));
+ my $effective = $inline ? [@$args] : $normalize->($args, 1, undef);
+ return ref($effective) eq 'ARRAY' && @$effective == 1 ? 1 : 0
+}
+
+# Group actual input statements, not AST source/span descriptions. Attached
+# bodies pass through the existing typed control bridge and normal rule writer.
+sub _lower_early_default_switch_body {
+ my ($items, $ctx, $switch_state, $deps) = @_;
+ return undef unless _flow_actions_may_have_early_default($items);
+ my (@entries, $plain);
+ my ($switch_depth, $if_depth, $default_seen) = (0, 0, 0);
+ my $append = sub {
+  my ($source) = @_;
+  if ($plain) { push @{$plain->{actions}}, $source; return }
+  push @entries, {kind=>'ordinary', actions=>[]}
+   unless @entries && $entries[-1]{kind} eq 'ordinary';
+  push @{$entries[-1]{actions}}, $source;
+ };
+ foreach my $source (@$items) {
+  my $parsed = _parse_method_expr_with_optional_attached_block($source, $deps);
+  my $method = ref($parsed) eq 'HASH' && ref($parsed->{call}) eq 'HASH'
+   ? ($parsed->{call}{method} // '') : '';
+  my $marker_switch = _flow_group_is_marker($parsed, 'switch', $deps);
+  if ($switch_depth) {
+   ++$switch_depth if $marker_switch;
+   --$switch_depth if _flow_group_is_marker($parsed, 'endswitch', $deps);
+   $append->($source);
+   next;
+  }
+  if ($marker_switch) { $switch_depth=1; $append->($source); next }
+  if (_flow_group_is_marker($parsed, 'if', $deps)) {
+   ++$if_depth; $append->($source); next;
+  }
+  if ($if_depth) {
+   --$if_depth if _flow_group_is_marker($parsed, 'endif', $deps);
+   $append->($source);
+   next;
+  }
+  if ($method eq 'case' || $method eq 'default') {
+   return undef if $method eq 'default' && $default_seen++;
+   my $args = $parsed->{call}{args} || [];
+   return undef unless ref($args) eq 'ARRAY' && !grep { !defined($_) || ref($_) } @$args;
+   my $actions = defined($parsed->{attached_block})
+    ? _expand_flow_branch_action_exprs($parsed->{attached_block}, $deps) : [];
+   return undef unless ref($actions) eq 'ARRAY';
+   my $entry = {kind=>$method, head=>$method.'('.join(', ', @$args).')', actions=>$actions};
+   push @entries, $entry;
+   $plain = defined($parsed->{attached_block}) ? undef : $entry;
+   next;
+  }
+  if (_flow_group_is_marker($parsed, 'endcase', $deps)) { $plain=undef; next }
+  return undef if _flow_group_is_marker($parsed, 'endswitch', $deps);
+  $append->($source);
+ }
+ return undef if $switch_depth || $if_depth;
+ my ($default_at, $last_case) = (-1, -1);
+ for my $index (0 .. $#entries) {
+  $default_at=$index if $entries[$index]{kind} eq 'default';
+  $last_case=$index if $entries[$index]{kind} eq 'case';
+ }
+ return undef unless $default_at >= 0 && $default_at < $last_case;
+
+ my $work = _new_flow_branch_rewrite_ctx($ctx);
+ my (@actions, $fallback);
+ for my $index (0 .. $#entries) {
+  my $entry=$entries[$index];
+  if ($entry->{kind} eq 'ordinary') {
+   my $lowered=_lower_flow_branch_action_list($entry->{actions}, $work, $deps);
+   return undef unless ref($lowered) eq 'ARRAY';
+   push @actions, @$lowered;
+  } else {
+   # Compile in authored order, with independent compile-time branch state.
+   # All guards use the same runtime selector/hit pair. Only emission of the
+   # fallback waits, so rule returns and all normal statement helpers stay exact.
+   my $branch=_new_flow_branch_rewrite_ctx($work);
+   push @{$branch->{switch_stack}}, {%$switch_state, open_case=>0, default_seen=>0};
+   my $source=$entry->{head}.' { '.join('; ', @{$entry->{actions}}).' }';
+   my $lowerer=$entry->{kind} eq 'case' ? \&_lower_case_flow_statement : \&_lower_default_flow_statement;
+   my $lowered=_bind_emission_dependency($lowerer)->($source, $branch, $deps);
+   return undef unless defined($lowered) && length($lowered);
+   $work->{switch_counter}=$branch->{switch_counter};
+   $work->{while_counter}=$branch->{while_counter};
+   if ($entry->{kind} eq 'default') { $fallback=$lowered }
+   else { push @actions, $lowered }
+  }
+  push @actions, $fallback if $index == $last_case;
+ }
+ $ctx->{switch_counter}=$work->{switch_counter};
+ $ctx->{while_counter}=$work->{while_counter};
+ return \@actions
+}
+
+sub _lower_flow_sequence_with_early_defaults {
+ my ($items, $ctx, $deps) = @_;
+ my @actions;
+ for (my $index=0; $index < @$items; ++$index) {
+  my $parsed = $items->[$index] =~ /\A\s*switch\s*\(/
+   ? _parse_method_expr_with_optional_attached_block($items->[$index], $deps) : undef;
+  my $group;
+  my $last;
+  if (_flow_group_is_marker($parsed, 'switch', $deps)) {
+   my $depth=1;
+   for (my $end=$index+1; $end < @$items; ++$end) {
+    next unless $items->[$end] =~ /\A\s*(?:switch|endswitch)\b/;
+    my $inner=_parse_method_expr_with_optional_attached_block($items->[$end], $deps);
+    ++$depth if _flow_group_is_marker($inner, 'switch', $deps);
+    if (_flow_group_is_marker($inner, 'endswitch', $deps) && --$depth == 0) {
+     $last=$end;
+     my @body=@$items[$index+1 .. $end-1];
+     $group={body=>\@body, lowered=>0};
+     last;
+    }
+   }
+  }
+  my $lowered;
+  if ($group) {
+   local $ctx->{early_default_switch_group}=$group;
+   $lowered=_lower_flow_branch_single_statement($items->[$index], $ctx, $deps);
+  } else {
+   $lowered=_lower_flow_branch_single_statement($items->[$index], $ctx, $deps);
+  }
+  return undef unless defined($lowered) && length($lowered);
+  push @actions, $lowered;
+  $index=$last if $group && $group->{lowered};
+ }
+ return \@actions
 }
 
 # Forward original argument aliases and native context without eager loading.

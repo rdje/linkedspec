@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-23 — group marker fallback without changing return scope
+
+The early-default compiler retains ControlFlow case/default writers rather than substituting value-local statement semantics. Independent compile-time branch states share the runtime selector/hit variables; delaying only default emission retains authored compilation order and ordinary tail placement. SourceOrigins endpoints authorize complete ranges, and success alone consumes their original events. Unlocated residuals decline and closing markers retain their normalizer. Final55/native43x2/fresh43x2/book4 plus direct1754 pass; four healthy root/tag/null/local controls and negative authority/arity controls are retained. Exact mechanism and recipes: docs/knowledge/perl-actionir-ast-switch-control-lowering.md. Full33/canonical and other deferrals remain open.
+
 ## 2026-11-23 — preserve marker operand and closer boundaries
 
 The case matcher now selects the existing eager-value lowerer only for a leading brace, preserving ordinary label/composite callback behavior. An active switch with no open case emits a semicolon for endcase, so attached guards need no second closing brace or raw call. The intended closed-marker return changes; historical factory inputs/observations stay intact. New21/native15x2/fresh15x2/book2 pass; direct36 and corrected factory1647 pass, with four explicit result changes and immutable old observations. Mechanisms and recipe: docs/knowledge/perl-actionir-ast-switch-control-lowering.md. Early fallback/full33/canonical remain separate.

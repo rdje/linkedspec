@@ -128,3 +128,13 @@ full mappings preserve unmapped code points without normalization or host casing
 Fresh casing39 and selection1 pass, including all twelve direct/helper/receiver/
 array fixtures. Fresh regeneration preserves all modules,1563/1581 mappings and
 158/464 ranges. The managed replay is in [[julia-semantic-call-staged-projection-plan]].
+
+
+## Historical task record .1.28 — routed November23
+
+Exact closed reading narratives retained for required product-task capacity.
+Other task fields, contracts and historical qualifications remain unchanged.
+
+  Comprehension: The remaining lower table preserves fullwidth/supplementary mappings and deliberate ligature identities, ending at U+1E921. The upper table begins at ASCII and is read through U+A76F. Full mappings include sharp-s to SS, U+0149 to 02BC 004E, ordered Greek base/combining expansions, and shared uppercase targets for both lowercase sigma forms. These fixed sequences are full casing data, not reversible conversion, case folding or normalization. The remaining upper table, contextual property ranges and evaluator belong to .1.29; the previously documented Final Sigma evaluator is not replaced by the ordinary sigma table entry.
+  Findings: No new confirmed defect in this generated-data range. All prior Dart .2.1-.2.19 and startup repairs retain their exact evidence and gates. The generator remains the sole author; no Unicode input, generated module, contract or runtime behavior changed.
+  Verification: Physically read unicode_case_mapping.dart 1190-2689 in six complete untruncated 250-line outputs: 1,500 fragments / 38,936 baseline-identical bytes with unchanged ordered digest. Fresh managed checking regenerates the neutral artifact and all five backend modules byte-identically and passes twelve independent fixtures, retaining 1563/1581 mappings and 158/464 property ranges. The 33-test Dart execution and seventeen provenance controls remain dated .1.27/dfc57ce1 evidence, with exact source identity retained; no duplicate fresh runtime claim is made. Full 115-path/169-range/55-child reconstruction, prior-record retention, doctrines, both histories, Knowledge and rendered-book proof belong to this commit.

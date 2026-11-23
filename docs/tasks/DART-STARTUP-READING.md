@@ -426,9 +426,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Managed Unicode contract regeneration and twelve independent neutral fixtures; retain .1.27 Dart execution proof by exact source identity; exact owned range/current deltas, prior evidence retention, all doctrines, both histories, Knowledge freshness, rendered mdBook and staged scope.
   Canonical trigger: `none` — bounded generated-table reading and documentation; no source, public contract or infrastructure changes.
-  Comprehension: The remaining lower table preserves fullwidth/supplementary mappings and deliberate ligature identities, ending at U+1E921. The upper table begins at ASCII and is read through U+A76F. Full mappings include sharp-s to SS, U+0149 to 02BC 004E, ordered Greek base/combining expansions, and shared uppercase targets for both lowercase sigma forms. These fixed sequences are full casing data, not reversible conversion, case folding or normalization. The remaining upper table, contextual property ranges and evaluator belong to .1.29; the previously documented Final Sigma evaluator is not replaced by the ordinary sigma table entry.
-  Findings: No new confirmed defect in this generated-data range. All prior Dart .2.1-.2.19 and startup repairs retain their exact evidence and gates. The generator remains the sole author; no Unicode input, generated module, contract or runtime behavior changed.
-  Verification: Physically read unicode_case_mapping.dart 1190-2689 in six complete untruncated 250-line outputs: 1,500 fragments / 38,936 baseline-identical bytes with unchanged ordered digest. Fresh managed checking regenerates the neutral artifact and all five backend modules byte-identically and passes twelve independent fixtures, retaining 1563/1581 mappings and 158/464 property ranges. The 33-test Dart execution and seventeen provenance controls remain dated .1.27/dfc57ce1 evidence, with exact source identity retained; no duplicate fresh runtime claim is made. Full 115-path/169-range/55-child reconstruction, prior-record retention, doctrines, both histories, Knowledge and rendered-book proof belong to this commit.
+  Comprehension: Exact historical .1.28 narrative: docs/knowledge/dart-julia-unicode-17-case-mapping.md.
+  Findings: Exact historical .1.28 narrative: docs/knowledge/dart-julia-unicode-17-case-mapping.md.
+  Verification: Exact historical .1.28 narrative: docs/knowledge/dart-julia-unicode-17-case-mapping.md.
   Commit: `DART-STARTUP-READING.1.28 - read Unicode lower completion and upper mappings`
 
 - ID: `DART-STARTUP-READING.1.29`
@@ -1595,11 +1595,25 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   - [x] **LOCKSTEP** — Book/render/cards/live;21 exact field controls; normal hooks govern landing.
 
 - ID: `DART-STARTUP-READING.2.9.3.2.2.2`
-  Status: `pending`
+  Status: `done`
+  Activation: `ba1294242d972b7dffa9715ba4a92f9e0c617a57`; all11/post-pointer/brief0/clean verified.
+  Verification tier: `focused`
+  Focused checks: Fallback/root/local flow, native/fresh, source/arity guards, direct1754, book/hooks.
+  Canonical trigger: Parent2.9.2/51.1/final push; no format change.
+  Claim verification: none: Authored correctness assertions.
+  Gate prerequisite: Exact1.28 fields retained;24 controls, original contracts/limits unchanged.
   Goal: Repair early-default fallback in ordinary rule marker groups.
   Acceptance: Preserve original shared default-before-case sources, first-match/lazy effects, attached/plain/nested bodies, rule return and source authority through native/fresh execution; preserve outside policy. Declare tier on activation.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: RED24/52 to55/native43x2/fresh43x2/book4/direct1754 PASS; syntax/render/Knowledge/24-field preservation PASS; normal hooks.
+  Commit: `DART-STARTUP-READING.2.9.3.2.2.2: preserve marker fallback order`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Get23 native groups RED; initial observer error corrected.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — ControlFlow default_seen rejects cases; only headers were lowered.
+  - [x] **FIX** — Complete original ranges; normal branch writers defer fallback.
+  - [x] **ADDRESSED (verified)** — Native43x2/fresh43x2/new55/book4 and boundary guards PASS.
+  - [x] **NO REGRESSION** — Direct1754/5 files; original sources, syntax and24 fields PASS.
+  - [x] **LOCKSTEP** — Book/render/cards/live/24 controls PASS; normal hooks.
 
 - ID: `DART-STARTUP-READING.2.9.3.3`
   Status: `pending`
@@ -2224,7 +2238,7 @@ SDK25.2/case25.4 are implemented. Gate24.2 is committed with exact canonical/Dar
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.9.3.2.2.2` | `pending` | Early fallback; full focused3.3/canonical2.9.2 remain separate. |
+| 1 | `DART-STARTUP-READING.2.9.3.3` | `pending` | Full33/carriers; canonical2.9.2 separate. |
 
 ## Decisions
 
@@ -2265,6 +2279,8 @@ SDK25.2/case25.4 are implemented. Gate24.2 is committed with exact canonical/Dar
 - Repair implementation remains gated by required reading and policy adoption; this does not block reading.
 
 ## Verification Log
+
+- November23 marker2.2.2:55/native43x2/fresh43x2/book4/direct1754 and24 controls PASS; full33 next.
 
 - November23 marker2.2.1:21/native15x2/fresh15x2/book2, direct36/factory1647 PASS; card owns exact limits.
 
@@ -2389,6 +2405,8 @@ SDK25.2/case25.4 are implemented. Gate24.2 is committed with exact canonical/Dar
 
 ## Commit Log
 
+- November23: `DART-STARTUP-READING.2.9.3.2.2.2: preserve marker fallback order`; identity from Git.
+
 - November23: `DART-STARTUP-READING.2.9.3.2.2.1: compile eager case values and consume closers`; derive identity from Git.
 
 - `2026-11-23`: `DART-STARTUP-READING.2.8.1: preserve observer errors through actions`; derive actual commit from Git. Next product2.9 after clean landing.
@@ -2508,6 +2526,8 @@ SDK25.2/case25.4 are implemented. Gate24.2 is committed with exact canonical/Dar
 - `DART-STARTUP-READING.1.1 - read Dart entrypoints and initial ActionIR declarations` closes the first exact source-reading child.
 
 ## Changelog
+
+- November23: Early marker fallback focused; full33 next.
 
 - November23: Marker operands/closers complete; sibling fallback next.
 

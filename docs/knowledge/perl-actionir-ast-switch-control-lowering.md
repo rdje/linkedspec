@@ -11,11 +11,14 @@ answers:
   - "when does Perl validate attached switch branch syntax"
   - "does endcase after an attached branch work in Perl"
   - "can Perl switch case operands be eager value blocks"
+  - "does Perl marker default remain fallback before later cases"
+  - "how are rule returns preserved through early default switches"
+  - "can public event spans choose a complete switch replacement"
 date: 2026-11-23
 status: current
 tags: [actionir, ast, perl-reference, control-flow, switch, lowering]
 evidence: "PERL-ACTIONIR-AST-MIGRATION.4.4.3 changed ActionIR::ControlFlow so switch, case, default, endcase, and endswitch statements parse through LinkedSpec::ActionIR::AST before entering the existing switch lowerers. The bridge materializes switch source expressions, case match values, attached case/default bodies, parsed switch branch lists, and end markers from typed fields; attached control_switch nodes prefer parsed cases/default over generic body fallback. Focused t/actionir_ast_parser.t fake-source tests poison original text, fake fallback bodies, and AST source fields for attached and marker forms. Existing switch stack behavior, branch order, default-once semantics, and generated Perl shape remain stable."
-reverify: "prove -Iperl t/attached_switch_validation.t t/actionir_ast_parser.t && perl tools/check_attached_switch_reference.pl"
+reverify: "prove -Iperl t/mixed_marker_control_perl.t t/attached_switch_validation.t t/actionir_ast_parser.t"
 ---
 
 `PERL-ACTIONIR-AST-MIGRATION.4.4.3` moves the switch-family structured-control
@@ -142,3 +145,72 @@ prove -Iperl t/attached_switch_validation.t t/actionir_ast_parser.t t/actionir_c
 Early-default fallback remains sibling2.9.3.2.2.2; complete33-source reconciliation
 remains3.3, and canonical CI registration/public admission remains2.9.2.
 Generated modules, manifests and proof logs stay ignored on this repository volume.
+
+
+## Early-default activation — November23
+
+Sibling3.2.2.2 activates from clean ba1294242 after actual normal52910 exit0,
+all11/post-pointer/brief0/clean. The parent Goal/Acceptance stays intact.
+Root grouping must retain normal rule statement lowering. The value compiler's
+local-return normalizer is a different contract and is not a replacement for it.
+A read-only public Get/call_spec_handler_subst probe confirms healthy controls:
+return(Top,7,8) and a selected ordinary marker branch both return ["?Top:",7,8]
+and emit the existing tagged array; return_undef(Top) returns null; an eager
+value return inside a selected branch leaves the rule running and returns
+["continued",7]. The exact four authored bodies are retained by the regression producer.
+This is a normal-rule compatibility requirement, not adoption of new syntax.
+Ordinary diagnostic/action helpers must retain their existing statement path too.
+Actual SourceOrigins header/terminator events must authorize complete replacement
+ranges; descriptive AST/public spans cannot choose or extend those ranges.
+
+
+## Implemented early-default repair and focused proof — November23
+
+ControlFlow groups same-depth attached and plain branch inputs, keeping nested
+marker if/switch boundaries and Perl's existing ordinary-statement placement.
+Each branch uses the normal case/default statement compiler with independent
+compile-time branch state and the same runtime selector/hit pair. Bodies compile
+in authored order. Only emission of default waits until after the last case and
+before the later ordinary tail. This preserves once-only/lazy operands, first
+match, all normal statement helpers and tagged/multiple-payload rule returns.
+Eager operand/value returns keep their existing local boundary. Nested branch
+lists and mixed attached outer bodies use the same range handling. Inline
+composites retain their existing contract; no new syntax or capture is added.
+
+RewritePipeline bounds each complete replacement by actual original header and
+terminator events from SourceOrigins. AST nodes classify marker versus attached
+or inline syntax; descriptive spans cannot choose or extend a replacement.
+Grouping is acknowledged only on success. The original interval must still map
+contiguously, consumed original events are skipped, and public canonical records
+remain unchanged. An unlocated legacy residual conservatively leaves the old
+continuation path. The existing terminator normalizer validates closing arity
+before it can be consumed. No SourceEmissions permission or public format moves.
+
+The first expanded run fails25/52:23 native groups, an incomplete/aborted fresh
+batch and an observer that did not attach through Get's normalized action text.
+The corrected direct public call_spec_handler_subst observer passes while the
+same23 native groups and fresh batch fail24/52. No authority RED is claimed for
+that instrument error. First implementation passes52 with42 native/fresh sources.
+The final producer adds a qualified-header source, an unlocated residual control
+and paired invalid-closing controls; all55 checks pass. All43 native sources and
+actual emitted modules execute twice, with exact IDs/values and quiet fresh
+stderr. Four exact marker/fallback book fences execute. Misleading public spans
+leave generated code unchanged; the unlocated residual cannot borrow them, and
+invalid closing arity retains the normal rejection stage.
+
+All five directly affected switch/AST/factory/original-span/source-emission files
+pass1754 assertions. Production bytes are unchanged between that run and final55.
+The authored producer remains t/mixed_marker_control_perl.t; its three selected
+shared sources, original two peer inputs, independent controls and four book
+fences retain literal expectations. Regenerate the direct proof with:
+
+```sh
+prove -Iperl t/attached_switch_validation.t t/actionir_ast_parser.t t/actionir_control_switch_capture.t t/primary_rewrite_source_locations.t t/actionir_source_emissions.t
+```
+
+Only exact closed1.28 reading narratives additionally route for required task
+capacity. The existing source-preservation fence now checks eight complete
+records/twenty-four verbatim fields and corruption controls, all original
+Goal/Acceptance fields and unchanged limits. Full33-source reconciliation3.3,
+function-MVP diagnostics and canonical/public2.9.2 remain open. Keep every output
+ignored on the repository volume; retain authored sources and recipes instead.

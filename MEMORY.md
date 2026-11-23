@@ -1,21 +1,22 @@
 # MEMORY
 
-- activation_commit: `44e00a46b61a22524af40cd96d9bf9fd3d2ef43a` — clean marker-operand activation; derive current HEAD from Git.
-- latest_completed_leaf: `DART-STARTUP-READING.2.9.3.2.2.1`; subject `DART-STARTUP-READING.2.9.3.2.2.1: compile eager case values and consume closers`.
-- active_work_unit: `DART-STARTUP-READING.2.9.3.2.2.1` (done); next eligible sibling3.2.2.2 pending.
+- activation_commit: `ba1294242d972b7dffa9715ba4a92f9e0c617a57` — clean early-default activation; derive current HEAD from Git.
+- latest_completed_leaf: `DART-STARTUP-READING.2.9.3.2.2.2`; subject `DART-STARTUP-READING.2.9.3.2.2.2: preserve marker fallback order`.
+- active_work_unit: `DART-STARTUP-READING.2.9.3.2.2.2` (done); next eligible3.3 pending.
 - run_state: Full PNT, product first under director22/24; continue unless paused/stopped or work exhausted.
-- next_action: Activate DART-STARTUP-READING.2.9.3.2.2.2 from clean HEAD; repair early-default fallback with original inputs/nested rule returns/source authority, then3.3 reconciles all33.
+- next_action: Activate DART-STARTUP-READING.2.9.3.3 from clean HEAD; reconcile all original33 sources/carriers, retain the function-MVP boundary, errors/reuse and book, then commit. Canonical/public2.9.2 remains separate.
 - in_flight_uncommitted: none.
-- local_execution_record: .linkedspec-data/perl-marker-operands-current-jobs.json; ignored current job/result journal.
-- completed_marker_operands: Initial13/21 RED to21 PASS; native15x2/fresh15x2/book2, direct36 and corrected factory1647 pass. Four deliberate closed-marker results change; historical observations/all other fields stay exact. Ordinary labels keep their dependency route. Canonical2.9.2 registers all three new Perl tests.
+- local_execution_record: .linkedspec-data/perl-marker-fallback-current-jobs.json; ignored current job/result journal.
+- completed_marker_fallback: Corrected RED24/52 to final55/native43x2/fresh43x2/book4 and direct1754 PASS; source/arity guards, qualified headers, normal/tagged returns and outside-policy controls pass. Syntax/render/Knowledge/24-field preservation PASS. No whole33/canonical claim.
+- completed_marker_operands: ba1294242 committed via normal52910 exit0/all11/post-pointer0/brief0/clean. Initial13/21 RED to21 PASS; native15x2/fresh15x2/book2, direct36 and corrected factory1647 pass. Four deliberate closed-marker results change; historical observations/all other fields stay exact. Ordinary labels keep their dependency route. Canonical2.9.2 registers all three new Perl tests.
 - completed_switch: 44e00a46b committed/all11/post-pointer0/brief0/clean. Typed complete-body/range grouping, once-only/lazy first match, positioned default fallback, local/null/nested returns and canonical optional-scope normalization. Initial23/24 RED plus scoped direct/if control becomes new38/native34/fresh34x2/book2/poison PASS; final101/4 files, syntax/render/task/history PASS. Canonical2.9.2 owns CI registration of those two tests alongside the new marker test. No whole33/canonical closeout claimed.
-- canonical_home: docs/knowledge/perl-actionir-ast-switch-control-lowering.md; current producer t/mixed_marker_control_perl.t; retained peer/shared inputs, fresh consumer and exact book2. Prior value-control home: docs/knowledge/perl-actionir-ast-block-value-lowering.md.
-- next_defect: Sibling3.2.2.2 owns original marker_default_before_case and marker_default_before_case_fallback sources; no fallback closeout claimed here.
-- contracts: Parent3.2/3.2.2 original Goal/Acceptance remain. Closers/eager cases3.2.2.1 complete; early fallback3.2.2.2 and full focused3.3 open. No function statement, closure, parser-authority or format expansion.
+- canonical_home: docs/knowledge/perl-actionir-ast-switch-control-lowering.md; producer t/mixed_marker_control_perl.t; retained peer/shared sources,43 native/fresh inputs and book4. Value-control home: docs/knowledge/perl-actionir-ast-block-value-lowering.md.
+- next_defect: Full33 reconciliation3.3 still owns the unchanged function-statement source/expected value and deterministic choose-unresolved/raw0/unready MVP boundary; do not widen it.
+- contracts: Parent3.2/3.2.2 Goal/Acceptance remain; implementation children are focused, aggregate/full33 and canonical/public admission remain open. No function statement, closure, parser-authority or format expansion.
 - completed_if_while: a60b86107 actual normal66026 exit0/all11/post-pointer0/brief0/clean. RED16/20 to new28/direct63/native/fresh22x2/book2/guard/reuse/typed poison PASS. Its old local-scope gap is repaired by the current shared normalizer.
 - completed_dart: cd7805383 mixed2.9.1 focused38/direct79/runtime9/fatal4/format0/fresh34x2/fault reuse/CLI/book2 PASS; observer2119a1c9b focused202/selected6; Unicodefda2020a3 retains historical exact canonical/Dart/MCP proof.
 - verification: Current leaf focused;2.8.2/2.9.2 and broad54.3/full3.2/51.1 retain deferred canonical/public closeout. Final clean push needs exact canonical proof and publication repairs; no published-history rewrite without required authority. Do not rerun full CI merely for focused commits.
-- gate_prerequisite: Exact closed1.21-.1.27 narrative fields retain21 source/corruption controls and original contracts/limits; current task headroom remains bounded.
+- gate_prerequisite: Exact closed1.21-.1.28 narratives retain24 source/corruption controls over8 records and all original contracts/limits; task headroom remains small.
 - decision: Entry3.2.3.1 needs the pending director answer; docs/knowledge/recognition-entry-source-consistency.md. No implementation by assumption.
 - discussion: PARSER-AUTHORING-APIS.6 owns the complete closure decision agenda/agreed follow-up; deferred under24. Capture model, syntax and implementation remain unselected.
 - priority: Artifact45.3/3.6/45.3.4, hygiene24.3/.4, SUPPORTING2.4 and TOOLBOX52.3 stay deferred. Other repositories read-only; RGX/PGEN black boxes.
