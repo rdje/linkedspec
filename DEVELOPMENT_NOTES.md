@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-23 — separate constructor expectations from current host behavior
+
+The Dart contract fixture defines paired explicit-splice token streams independently of the raw-pair/late-map-merge implementation. Public native/SpecFile observations expose20 mismatches and9 matching controls; the authored checker retains diagnostic and value-kind distinctions. Current Perl peer values are all healthy because SPEC-LANGUAGE-SELF-CONTAINMENT.1.1.6 already repaired runtime-kind generic flat. Public source capture shows Get's assignment-presence wrapper, so direct full-body bytes are not an inclusion oracle; the corrected probe compares the actual returned constructor lowering and passes9. Exact recipes/limits: docs/knowledge/dart-hash-splice-pairing-gap.md. Runtime changes, full carriers and admission remain separate; the old odd-arity recipe issue stays deferred2.26.
+
 ## 2026-11-23 — preserve entrypoint error contracts during full-source reconciliation
 
 Fresh emitted Execute wraps the ordinary while guard in generated_source_error/generated_execution_failed/execute_generated with detail/source/rule/family attribution; native Get retains its inner-eval/context channel. Actual public emission and the Compiler wrapper explain the initial instrument mismatch. The corrected three-producer selection passes183 checks, original32 supported values/MVP boundary, native73x2/fresh73x2 and both guard/reuse routes. Smaller22/34-source native loops run once, fresh loops twice; current summaries now state that scope explicitly. Exact recipes and correction: docs/knowledge/dart-mixed-control-value-block-gap.md and docs/knowledge/perl-generated-source-contract-v2.md. No runtime policy changes or fresh direct1754 claim.

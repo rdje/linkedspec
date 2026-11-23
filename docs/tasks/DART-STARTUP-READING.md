@@ -452,9 +452,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Twenty-eight Dart semantic call/static/source/compilation/query tests; neutral semantic contract; nine public-query/typed-action/runtime controls and durable recipe; exact range/current deltas, prior evidence retention, all doctrines, both histories, Knowledge freshness, rendered mdBook and staged scope.
   Canonical trigger: `none` — bounded required reading, diagnostic intake and documentation; no source, public contract or infrastructure changes.
-  Comprehension: Complete typed call/binding emission, accepted registry resolution, return-variable read relations, edge/rule shape propagation, function signature/source correlation, staged payload/job/result projection and selected generated-plan provenance. Staged body AST equality and contract checks are internal authority guards. Call traversal currently unwraps scalar assignment and calls but stops at array/composite nodes; source cursors scan the whole edge with string-only lexical skipping. Separate binding occurrence counters preserve repeated identity. The index prefix defines caller-selected source ceilings, immutable identity/span/snapshot/compilation/entry/generated-plan values, detached diagnostic fields, equality and hashing; constructor/source-map implementations remain for .1.31.
-  Findings: Nine public Dart query/typed-action/runtime controls confirm array-call omission with null binding source under existing startup .67.2, and regex text supplying a real call/binding source under new .2.20/.2.20.1-.2.20.2. Seven valid/arity-rejection controls distinguish exact direct/nested/string/repeated sources and reject zero/two arguments; the earlier Perl/Rust false-acceptance and Rust repeated-ID failures are not reproduced on these Dart routes. All prior .2.1-.2.19/startup evidence and repair gates remain intact. No runtime repair or other-backend/MCP reproduction is claimed.
-  Verification: Physically read semantic_call_projection.dart 348-1448 through EOF in five complete untruncated outputs and semantic_index.dart 1-399 in two complete outputs: 1,500 fragments / 43,400 baseline-identical bytes with unchanged ordered digest. All 28 selected Dart tests pass; neutral semantics passes six groups, twenty queries and 128 rejected mutations at unchanged rollout 9/0 / admission 6/0. The complete nine-case recipe cross-checks actual public responses against typed ActionIR, accepted contracts, exact source bytes and separate runtime results; array returns ["x"] with its active trim omitted, regex-decoy query cites bytes 44-51 instead of typed RHS 70-81. Seven controls pass. Full 115-path/169-range/55-child reconstruction, prior evidence retention, doctrines, both histories, Knowledge and rendered-book proof belong to this commit.
+  Comprehension: Exact historical .1.30 narrative: docs/knowledge/dart-semantic-call-projection-counterexamples.md.
+  Findings: Exact historical .1.30 narrative: docs/knowledge/dart-semantic-call-projection-counterexamples.md.
+  Verification: Exact historical .1.30 narrative: docs/knowledge/dart-semantic-call-projection-counterexamples.md.
   Commit: `DART-STARTUP-READING.1.30 - own semantic container and source-correlation findings`
 
 - ID: `DART-STARTUP-READING.1.31`
@@ -1649,19 +1649,34 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Bounded commit subject: TYPE-REFERENCE-BOOK.1.2.23.3.31.6.2 - distinguish Dart callback invocations from helper labels; derive identity from Git. Parent commit/admission remains open.
 
 - ID: `DART-STARTUP-READING.2.11`
-  Status: `pending`
+  Status: `in_progress`
   Goal: Preserve authored hash-constructor splices and pair order in Dart.
   Dependencies: Startup `.3`, `.4` and `.5`; finding from `.1.19`; coordinate existing FUTURE-PARITY-BACKLOG.5 helper-context decisions.
   Children: `.2.11.1`, `.2.11.2`, `.2.11.3`
-  Evidence: docs/knowledge/dart-hash-splice-pairing-gap.md retains nine native/SpecFile-JSON cases and nine Perl facade comparisons. Dart pairs raw aggregate arguments before a late map-only merge, creating container-text keys, losing following fields and overriding later authored duplicates. flat_array is absent from hash splice classification. Perl handles the flat_array control correctly; all six map-splice cases lower to its already-owned unsupported hash sentinel. Plain pairs and ordinary nested maps succeed on both backends.
+  Evidence: Historical September9; docs/knowledge/dart-hash-splice-pairing-gap.md retains nine native/SpecFile-JSON cases and nine Perl facade comparisons. Dart pairs raw aggregate arguments before a late map-only merge, creating container-text keys, losing following fields and overriding later authored duplicates. flat_array is absent from hash splice classification. Perl handles the flat_array control correctly; all six map-splice cases lower to its already-owned unsupported hash sentinel. Plain pairs and ordinary nested maps succeed on both backends.
 
 - ID: `DART-STARTUP-READING.2.11.1`
-  Status: `pending`
+  Status: `done`
+  Activation: `80039216c9db8a72336b5e59955a362aee9f4d3d`; normal67883/all11/post-pointer/brief0/clean.
+  Verification tier: `focused`
+  Focused checks: Authored29/original9, Dart/Perl probes, diagnostics/source bounds, fatal analysis/book/hooks.
+  Canonical trigger: Designated2.11.3/51.1/final push; existing constructor contract, no format change.
+  Claim verification: none: Authored expected-value and diagnostic examples.
+  Gate prerequisite: Exact1.30 narratives retained;30 controls, original contracts/limits unchanged.
   Goal: Resolve exact constructor token and map splice expectations without selecting a host's incidental behavior.
   Dependencies: Startup gates; coordinate FUTURE-PARITY-BACKLOG.5.
   Acceptance: Freeze independent expected results for leading, middle, trailing, repeated and empty splices, duplicate order, direct/receiver aliases and ordinary nested values. Reconcile current Dart documentation, Lua's dated ordered-splice contract and the fresh Perl flat-array success/map-sentinel distinction. Separate already-owned odd-arity and map list-context decisions from the Dart loss of authored pairs; route other backend findings to their existing owners. Preserve explicit syntax, once-only ordered evaluation, copy isolation and removed-selector rejection.
-  Verification: `pending`; intake verifies nine Dart native/reconstructed cases and nine Perl facade comparisons, not all accepted spellings or backend carriers.
-  Commit: `pending`
+  Verification: Contract29/original9 valid; Dart20 RED/9 controls; Perl9 values/returns pass. Existing1.1.6/presence explain peer/instrument changes. Format/analyze/book/KM/30 controls PASS; normal hooks.
+  Commit: `DART-STARTUP-READING.2.11.1: freeze hash constructor splice expectations`
+
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Dart20 RED; LinkedSpec::Get/call_spec_handler_subst reverify9.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — dart/lib/src/runtime/interpreter.dart:7777 raw pairing; perl/LinkedSpec/ActionIR/MethodLowering.pm:1864 presence.
+  - [x] **FIX** — Freeze29 literal expectations; retain policies, correct source observer. Runtime2.11.2 next.
+  - [x] **ADDRESSED (verified)** — Original9 identity/29 inputs/4 boundaries and Perl9 emitted-return checks PASS.
+  - [x] **NO REGRESSION** — Runtime unchanged; fatal selected analysis and Perl syntax PASS.
+  - [x] **LOCKSTEP** — Book/render/cards/live/KM/30 controls PASS; normal hooks.
 
 - ID: `DART-STARTUP-READING.2.11.2`
   Status: `pending`
@@ -1676,7 +1691,7 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Goal: Close Dart constructor splice repair across supported carriers and public evidence.
   Dependencies: `.2.11.2`.
   Acceptance: Prove native, SpecFile reconstruction, generated-plan and fresh emitted execution with independent output/effect/copy controls; run direct-dependent constructor, binding, corpus and public checks. Update the book and canonical facts, retain separately unresolved FUTURE-PARITY-BACKLOG.5 semantics, and use canonical verification at public closeout. Do not infer other backend success from Dart carrier agreement.
-  Verification: `pending`
+  Verification: `pending`; register the authored Dart probe --check/fixture with carrier/source/population proof before canonical/public closeout.
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.12`
@@ -2240,7 +2255,7 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 - ID: `DART-STARTUP-READING.2.26`
   Status: `deferred`
   Priority: P2 maintenance under24; not a current product blocker.
-  Deferred finding: TOOLBOX4.3.4 says21 temp owners; test_dart_project_data_storage.sh declares25. Reconcile after current product/gate work; no activation.
+  Deferred finding: TOOLBOX4.3.4 says21 temp owners; test_dart_project_data_storage.sh declares25. Reconcile after current product/gate work; no activation. Odd-arity card reverify also retains removed parse_mode; same deferred recipe owner.
   Goal: Correct known stale diagnostic recipes and recognition chapter warnings.
   Reproduce/impact: TOOLBOX2.2 scalar-dereferences an ARRAY; E-drift card reverify uses removed parse_mode; capture chapter still calls repaired4.6/39.9.2 pending. Canonical records confirm these stale instructions/claims; no runtime inference.
   Acceptance: Correct/verify only those identified spans and matching dump-card recipe; retain52.3's separate owner. No wider campaign.
@@ -2253,7 +2268,7 @@ SDK25.2/case25.4 are implemented. Gate24.2 is committed with exact canonical/Dar
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.11.1` | `pending` | Resolve ordered constructor splices; canonical2.9.2 deferred. |
+| 1 | `DART-STARTUP-READING.2.11.2` | `pending` | Implement frozen constructor splice stream; admission separate. |
 
 ## Decisions
 
@@ -2294,6 +2309,8 @@ SDK25.2/case25.4 are implemented. Gate24.2 is committed with exact canonical/Dar
 - Repair implementation remains gated by required reading and policy adoption; this does not block reading.
 
 ## Verification Log
+
+- November23 contract2.11.1:29 literals/original9/4 boundaries valid; Dart20 RED; Perl9 current values/return-source checks PASS.
 
 - November23 reconciliation3.3:183/3 files, native73x2/fresh73x2/MVP/guards2/book8 PASS; old repeat shorthand corrected.
 
@@ -2422,6 +2439,8 @@ SDK25.2/case25.4 are implemented. Gate24.2 is committed with exact canonical/Dar
 
 ## Commit Log
 
+- November23: `DART-STARTUP-READING.2.11.1: freeze hash constructor splice expectations`; identity from Git.
+
 - November23: `DART-STARTUP-READING.2.9.3.3: reconcile original mixed-control sources`; identity from Git.
 
 - November23: `DART-STARTUP-READING.2.9.3.2.2.2: preserve marker fallback order`; identity from Git.
@@ -2545,6 +2564,8 @@ SDK25.2/case25.4 are implemented. Gate24.2 is committed with exact canonical/Dar
 - `DART-STARTUP-READING.1.1 - read Dart entrypoints and initial ActionIR declarations` closes the first exact source-reading child.
 
 ## Changelog
+
+- November23: Constructor contract frozen; implementation2.11.2 next, no runtime fix claimed.
 
 - November23: Original33 focused-reconciled; canonical remains separate.
 

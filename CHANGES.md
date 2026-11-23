@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-23 — freeze Dart hash-constructor splice expectations
+
+DART-STARTUP-READING.2.11.1 retains the nine original bodies/carrier and adds twenty independent constructor expectations plus four qualified boundaries. Explicit direct/receiver splice values expand before pairing; ordinary aggregates stay nested, later duplicates win, and ordered effects/source snapshots/deep isolation are retained. Broader odd-arity/map-list policy remains separately owned; no new Dart harray builtin is granted. Runtime code is unchanged and implementation2.11.2 remains next.
+
+Current Dart native/SpecFile baseline has20 mismatches/9 matching outputs with valid diagnostics/match/cursor controls. Current Perl instead passes all nine original values and emitted return-payload checks: the existing1.1.6 generic-flat repair explains the change from September. An initial whole-body inclusion observer failed because Get instruments assignment presence; the corrected return-granularity observer passes9, preserving the original uncredited epoch. Authored probes/fixture, selected fatal analysis and Perl syntax pass; no fresh emitted/full admission or old-revision replay is claimed. Exact closed1.30 narratives retain30 source/corruption controls under unchanged contracts/limits.
+
 ## 2026-11-23 — reconcile all original Perl mixed-control sources
 
 DART-STARTUP-READING.2.9.3.3 retains ordered original33 identities, all32 supported values and the original function-statement source/value with deterministic MVP metadata. The expanded integration repeats73 positives natively/fresh twice. Three focused files pass183 checks, including two guard/error/recovery sources and all eight exact book fences. Native inner-eval and emitted structured error boundaries retain their contracts; an initial116/117 result reflected six incorrect instrument assertions, not product RED. Production/fixture bytes are unchanged; direct1754 stays dated2f0e16c639 proof.

@@ -1,0 +1,322 @@
+{
+  "schema": "authored-dart-hash-splice-contract-v1",
+  "carrier": {
+    "prefix": "Top::\n -> Done { ",
+    "suffix": " }\n\nDone:\n /x/\n",
+    "input": "x"
+  },
+  "scope": "Explicit constructor splices producing paired tokens; ordinary aggregates remain nested. Object key iteration order is not a portable list guarantee. Broader odd-arity policy remains FUTURE-PARITY-BACKLOG.5.",
+  "cases": [
+    {
+      "id": "plain_pairs",
+      "origin": "original9",
+      "body": "meta = {\"a\": 1}; return(hash(\"a\", 1, \"b\", 2))",
+      "value": {
+        "a": 1,
+        "b": 2
+      }
+    },
+    {
+      "id": "trailing_map",
+      "origin": "original9",
+      "body": "meta = {\"a\": 1}; return(hash(\"b\", 2, flat(meta)))",
+      "value": {
+        "b": 2,
+        "a": 1
+      }
+    },
+    {
+      "id": "leading_map",
+      "origin": "original9",
+      "body": "meta = {\"a\": 1}; return(hash(flat(meta), \"b\", 2))",
+      "value": {
+        "a": 1,
+        "b": 2
+      }
+    },
+    {
+      "id": "middle_map",
+      "origin": "original9",
+      "body": "meta = {\"a\": 1}; return(hash(\"p\", 0, flat(meta), \"b\", 2))",
+      "value": {
+        "p": 0,
+        "a": 1,
+        "b": 2
+      }
+    },
+    {
+      "id": "leading_duplicate",
+      "origin": "original9",
+      "body": "meta = {\"a\": 1}; return(hash(flat(meta), \"a\", 2))",
+      "value": {
+        "a": 2
+      }
+    },
+    {
+      "id": "trailing_duplicate",
+      "origin": "original9",
+      "body": "meta = {\"a\": 1}; return(hash(\"a\", 2, flat(meta)))",
+      "value": {
+        "a": 1
+      }
+    },
+    {
+      "id": "sole_map",
+      "origin": "original9",
+      "body": "meta = {\"a\": 1}; return(hash(flat(meta)))",
+      "value": {
+        "a": 1
+      }
+    },
+    {
+      "id": "leading_flat_array",
+      "origin": "original9",
+      "body": "meta = {\"a\": 1}; return(hash(flat_array([\"a\", 1]), \"b\", 2))",
+      "value": {
+        "a": 1,
+        "b": 2
+      }
+    },
+    {
+      "id": "nested_map_value",
+      "origin": "original9",
+      "body": "meta = {\"a\": 1}; return(hash(\"payload\", meta, \"b\", 2))",
+      "value": {
+        "payload": {
+          "a": 1
+        },
+        "b": 2
+      }
+    },
+    {
+      "id": "flat_hash_leading",
+      "origin": "contract",
+      "body": "meta={\"a\":1}; return(hash(flat_hash(meta),\"b\",2))",
+      "value": {
+        "a": 1,
+        "b": 2
+      }
+    },
+    {
+      "id": "flat_hash_receiver",
+      "origin": "contract",
+      "body": "meta={\"a\":1}; return(hash(meta.flat_hash(),\"b\",2))",
+      "value": {
+        "a": 1,
+        "b": 2
+      }
+    },
+    {
+      "id": "flat_receiver_map",
+      "origin": "contract",
+      "body": "meta={\"a\":1}; return(hash(meta.flat(),\"b\",2))",
+      "value": {
+        "a": 1,
+        "b": 2
+      }
+    },
+    {
+      "id": "flat_array_receiver",
+      "origin": "contract",
+      "body": "pairs=[\"a\",1]; return(hash(pairs.flat_array(),\"b\",2))",
+      "value": {
+        "a": 1,
+        "b": 2
+      }
+    },
+    {
+      "id": "flat_generic_array",
+      "origin": "contract",
+      "body": "pairs=[\"a\",1]; return(hash(flat(pairs),\"b\",2))",
+      "value": {
+        "a": 1,
+        "b": 2
+      }
+    },
+    {
+      "id": "flat_receiver_array",
+      "origin": "contract",
+      "body": "pairs=[\"a\",1]; return(hash(pairs.flat(),\"b\",2))",
+      "value": {
+        "a": 1,
+        "b": 2
+      }
+    },
+    {
+      "id": "multiple_map_splices",
+      "origin": "contract",
+      "body": "meta={\"a\":1}; other={\"a\":2,\"b\":3}; return(hash(flat_hash(meta),\"a\",4,flat_hash(other),\"c\",5))",
+      "value": {
+        "a": 2,
+        "b": 3,
+        "c": 5
+      }
+    },
+    {
+      "id": "multiple_token_splices",
+      "origin": "contract",
+      "body": "return(hash(flat_array([\"a\",1]),flat_array([\"b\",2]),\"a\",3))",
+      "value": {
+        "a": 3,
+        "b": 2
+      }
+    },
+    {
+      "id": "empty_map_leading",
+      "origin": "contract",
+      "body": "meta=hash(); return(hash(flat_hash(meta),\"b\",2))",
+      "value": {
+        "b": 2
+      }
+    },
+    {
+      "id": "empty_map_only",
+      "origin": "contract",
+      "body": "meta=hash(); return(hash(flat(meta)))",
+      "value": {}
+    },
+    {
+      "id": "empty_array_leading",
+      "origin": "contract",
+      "body": "return(hash(flat_array([]),\"b\",2))",
+      "value": {
+        "b": 2
+      }
+    },
+    {
+      "id": "empty_array_only",
+      "origin": "contract",
+      "body": "return(hash([].flat_array()))",
+      "value": {}
+    },
+    {
+      "id": "ordinary_nested_array",
+      "origin": "contract",
+      "body": "pairs=[\"a\",1]; return(hash(\"payload\",pairs,\"b\",2))",
+      "value": {
+        "payload": [
+          "a",
+          1
+        ],
+        "b": 2
+      }
+    },
+    {
+      "id": "ordered_evaluation",
+      "origin": "contract",
+      "body": "order=\"\"; result=hash({order=cat(order,\"K\");\"a\"},{order=cat(order,\"V\");1},flat({order=cat(order,\"S\");{\"b\":2}}),{order=cat(order,\"T\");\"c\"},{order=cat(order,\"W\");3}); return([result,order])",
+      "value": [
+        {
+          "a": 1,
+          "b": 2,
+          "c": 3
+        },
+        "KVSTW"
+      ]
+    },
+    {
+      "id": "copy_isolation",
+      "origin": "contract",
+      "body": "meta={\"a\":{\"items\":[1]}}; pairs=[\"b\",{\"items\":[2]}]; result=hash(flat(meta),flat_array(pairs)); meta[\"a\"][\"items\"][0]=9; pairs[1][\"items\"][0]=8; return([result,meta,pairs])",
+      "value": [
+        {
+          "a": {
+            "items": [
+              1
+            ]
+          },
+          "b": {
+            "items": [
+              2
+            ]
+          }
+        },
+        {
+          "a": {
+            "items": [
+              9
+            ]
+          }
+        },
+        [
+          "b",
+          {
+            "items": [
+              8
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "id": "earlier_source_snapshot",
+      "origin": "contract",
+      "body": "meta={\"a\":1}; result=hash(flat_hash(meta),{meta={\"a\":9};\"b\"},2); return([result,meta])",
+      "value": [
+        {
+          "a": 1,
+          "b": 2
+        },
+        {
+          "a": 9
+        }
+      ]
+    },
+    {
+      "id": "zero_arguments",
+      "origin": "contract",
+      "body": "return(hash())",
+      "value": {}
+    },
+    {
+      "id": "primitive_tokens",
+      "origin": "contract",
+      "body": "return(hash(flat_array([\"false\",false,\"missing\",undef,\"zero\",0])))",
+      "value": {
+        "false": false,
+        "missing": null,
+        "zero": 0
+      }
+    },
+    {
+      "id": "token_key_boundary",
+      "origin": "contract",
+      "body": "return(hash(flat_array([\"a\"]),1,\"b\",2))",
+      "value": {
+        "a": 1,
+        "b": 2
+      }
+    },
+    {
+      "id": "token_value_boundary",
+      "origin": "contract",
+      "body": "return(hash(\"a\",flat_array([1,\"b\"]),2))",
+      "value": {
+        "a": 1,
+        "b": 2
+      }
+    }
+  ],
+  "boundary_probes": [
+    {
+      "id": "removed_selector",
+      "body": "meta={\"a\":1}; return(hash(meta))",
+      "scope": "must_reject_before_execution"
+    },
+    {
+      "id": "direct_odd",
+      "body": "return(hash(\"a\",1,\"dangling\"))",
+      "scope": "observe_existing_Dart_only; portable decision FUTURE-PARITY-BACKLOG.5"
+    },
+    {
+      "id": "expanded_odd",
+      "body": "return(hash(flat_array([\"a\",1,\"dangling\"])))",
+      "scope": "unpaired token policy remains FUTURE-PARITY-BACKLOG.5"
+    },
+    {
+      "id": "harray_name",
+      "body": "return(harray(flat_array([\"a\",1])))",
+      "scope": "inventory only; no new builtin alias grant"
+    }
+  ]
+}

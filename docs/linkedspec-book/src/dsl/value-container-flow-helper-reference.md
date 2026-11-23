@@ -641,6 +641,16 @@ return(hash(
 
 Use flattening when a surrounding `array(...)` or `hash(...)` is already the payload boundary and the existing collection should be opened into that boundary.
 
+**Dart qualification:** positioned Hash/Array splices in `hash(...)` still have a
+known pairing defect. The accepted contract expands explicit splice tokens before
+pairing and keeps later duplicate values; ordinary containers remain nested.
+The29-case repair fixture is frozen, with20 current native/reconstructed
+mismatches. Implementation is next under DART-STARTUP-READING.2.11.2; this is not
+a claim that the Dart examples already pass. Use the canonical Dart constructor
+name `hash`; this repair does not add `harray` as a builtin alias. Portable
+programs should keep constructor tokens paired and avoid relying on map-to-list
+iteration order; those broader caveats retain their existing owners.
+
 ## Assignment, calls, appends, and returns
 
 These helpers mutate or dispatch rule state. The assignment forms also have the value contracts noted below.

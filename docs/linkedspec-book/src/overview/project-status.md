@@ -3027,6 +3027,21 @@ this focused result is not full canonical verification. The separate no-edge
 scope are in `docs/knowledge/dart-mixed-control-value-block-gap.md`; the flow-helper
 chapter provides the worked examples.
 
+**Dart constructor splice contract frozen; implementation pending:**
+The existing explicit-splice contract now has29 independent examples, retaining
+all nine original inputs and adding receiver, empty, duplicate, effect, copy and
+ordered-token boundaries. Current native and SpecFile routes agree but differ
+from20 expectations; nine controls match. The runtime pairs raw arguments before
+a late map merge, so fields are lost and earlier splices can override later
+pairs. Implementation2.11.2 is next; full carriers/public admission are2.11.3-owned.
+
+Current Perl comparison now passes all nine original values and their emitted
+return-payload checks. The earlier six map-sentinel failures are historical:
+the separate generic-flat repair resolved them. The source observer is qualified
+for assignment bookkeeping and proves returned payload inclusion only. Broader
+odd-arity/map-list policy stays separate; no new Dart builtin alias is granted.
+Recipes and exact limits: `docs/knowledge/dart-hash-splice-pairing-gap.md`.
+
 **Known Dart limitation — nested callback identity:** distinct nested `with` callbacks
 can fail with a false `with -> with` recursion cycle. Nested `map_leaves` callbacks
 have the same collision. A bound callback recursing through `with(v, cb)` also reports
