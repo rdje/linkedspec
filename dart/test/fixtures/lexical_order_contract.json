@@ -1,0 +1,525 @@
+{
+  "schema": "authored-dart-lexical-order-contract-v1",
+  "domain": "Valid Unicode scalar strings; lexicographic scalar order, exact prefixes, no normalization. Existing scalar-text and null policies remain distinct.",
+  "carrier": {
+    "prefix": "Top::\n -> Done { return(",
+    "suffix": ") }\n\nDone:\n /x/\n",
+    "input": "x",
+    "matched": true,
+    "cursor": 1
+  },
+  "cases": [
+    {
+      "id": "ascii_sorted",
+      "origin": "original8",
+      "peer": true,
+      "expression": "sorted([\"b\", \"a\"])",
+      "expected": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "bmp_sorted",
+      "origin": "original8",
+      "peer": true,
+      "expression": "sorted([\"\", \"퟿\"])",
+      "expected": [
+        "퟿",
+        ""
+      ]
+    },
+    {
+      "id": "cross_sorted",
+      "origin": "original8",
+      "peer": true,
+      "expression": "sorted([\"\", \"𐀀\"])",
+      "expected": [
+        "",
+        "𐀀"
+      ]
+    },
+    {
+      "id": "cross_sorted_keys",
+      "origin": "original8",
+      "peer": true,
+      "expression": "sorted_keys({\"\": 1, \"𐀀\": 2})",
+      "expected": [
+        "",
+        "𐀀"
+      ]
+    },
+    {
+      "id": "cross_sorted_values",
+      "origin": "original8",
+      "peer": true,
+      "expression": "sorted_values({\"\": 1, \"𐀀\": 2})",
+      "expected": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "cross_less",
+      "origin": "original8",
+      "peer": true,
+      "expression": "if(str_lt(\"\", \"𐀀\"), 1, 0)",
+      "expected": 1
+    },
+    {
+      "id": "cross_greater",
+      "origin": "original8",
+      "peer": true,
+      "expression": "if(str_gt(\"\", \"𐀀\"), 1, 0)",
+      "expected": 0
+    },
+    {
+      "id": "same_scalar_equal",
+      "origin": "original8",
+      "peer": true,
+      "expression": "if(str_eq(\"𐀀\", \"𐀀\"), 1, 0)",
+      "expected": 1
+    },
+    {
+      "id": "forward_str_eq",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "if(str_eq(\"\",\"𐀀\"),1,0)",
+      "expected": 0
+    },
+    {
+      "id": "forward_str_ne",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "if(str_ne(\"\",\"𐀀\"),1,0)",
+      "expected": 1
+    },
+    {
+      "id": "forward_str_gt",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "if(str_gt(\"\",\"𐀀\"),1,0)",
+      "expected": 0
+    },
+    {
+      "id": "forward_str_ge",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "if(str_ge(\"\",\"𐀀\"),1,0)",
+      "expected": 0
+    },
+    {
+      "id": "forward_str_lt",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "if(str_lt(\"\",\"𐀀\"),1,0)",
+      "expected": 1
+    },
+    {
+      "id": "forward_str_le",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "if(str_le(\"\",\"𐀀\"),1,0)",
+      "expected": 1
+    },
+    {
+      "id": "reverse_str_eq",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "if(str_eq(\"𐀀\",\"\"),1,0)",
+      "expected": 0
+    },
+    {
+      "id": "reverse_str_ne",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "if(str_ne(\"𐀀\",\"\"),1,0)",
+      "expected": 1
+    },
+    {
+      "id": "reverse_str_gt",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "if(str_gt(\"𐀀\",\"\"),1,0)",
+      "expected": 1
+    },
+    {
+      "id": "reverse_str_ge",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "if(str_ge(\"𐀀\",\"\"),1,0)",
+      "expected": 1
+    },
+    {
+      "id": "reverse_str_lt",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "if(str_lt(\"𐀀\",\"\"),1,0)",
+      "expected": 0
+    },
+    {
+      "id": "reverse_str_le",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "if(str_le(\"𐀀\",\"\"),1,0)",
+      "expected": 0
+    },
+    {
+      "id": "receiver_str_eq",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "if(\"\".str_eq(\"𐀀\"),1,0)",
+      "expected": 0
+    },
+    {
+      "id": "receiver_str_ne",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "if(\"\".str_ne(\"𐀀\"),1,0)",
+      "expected": 1
+    },
+    {
+      "id": "receiver_str_gt",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "if(\"\".str_gt(\"𐀀\"),1,0)",
+      "expected": 0
+    },
+    {
+      "id": "receiver_str_ge",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "if(\"\".str_ge(\"𐀀\"),1,0)",
+      "expected": 0
+    },
+    {
+      "id": "receiver_str_lt",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "if(\"\".str_lt(\"𐀀\"),1,0)",
+      "expected": 1
+    },
+    {
+      "id": "receiver_str_le",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "if(\"\".str_le(\"𐀀\"),1,0)",
+      "expected": 1
+    },
+    {
+      "id": "reversed_mixed_sort",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "sorted([\"𐀀\",\"\",\"a\"])",
+      "expected": [
+        "a",
+        "",
+        "𐀀"
+      ]
+    },
+    {
+      "id": "maximum_scalar_sort",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "sorted([\"􏿿\",\"𐀀\",\"￿\",\"\"])",
+      "expected": [
+        "",
+        "￿",
+        "𐀀",
+        "􏿿"
+      ],
+      "qualification": "Perl returns lexical value but emits SourceLocation strict-Unicode diagnostics for noncharacters; source/transport repair2.13.4, no clean portable admission.",
+      "peer_warning": true
+    },
+    {
+      "id": "prefix_sort",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "sorted([\"𐀀b\",\"𐀀\",\"𐀀a\"])",
+      "expected": [
+        "𐀀",
+        "𐀀a",
+        "𐀀b"
+      ]
+    },
+    {
+      "id": "normalization_distinct_sort",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "sorted([\"é\",\"é\",\"e\"])",
+      "expected": [
+        "e",
+        "é",
+        "é"
+      ]
+    },
+    {
+      "id": "duplicate_sort",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "sorted([\"𐀀\",\"\",\"𐀀\",\"\"])",
+      "expected": [
+        "",
+        "",
+        "𐀀",
+        "𐀀"
+      ]
+    },
+    {
+      "id": "receiver_sorted",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "[\"\",\"𐀀\"].sorted()",
+      "expected": [
+        "",
+        "𐀀"
+      ]
+    },
+    {
+      "id": "receiver_sorted_keys",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "hash(\"𐀀\",2,\"\",1).sorted_keys()",
+      "expected": [
+        "",
+        "𐀀"
+      ]
+    },
+    {
+      "id": "receiver_sorted_values",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "hash(\"𐀀\",2,\"\",1).sorted_values()",
+      "expected": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "nested_sorted_values",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "sorted_values({\"𐀀\":{\"tag\":\"H\"},\"\":{\"tag\":\"L\"}})",
+      "expected": [
+        {
+          "tag": "L"
+        },
+        {
+          "tag": "H"
+        }
+      ]
+    },
+    {
+      "id": "empty_array",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "sorted([])",
+      "expected": []
+    },
+    {
+      "id": "empty_keys",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "sorted_keys(hash())",
+      "expected": []
+    },
+    {
+      "id": "empty_values",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "sorted_values(hash())",
+      "expected": []
+    },
+    {
+      "id": "lexical_numbers",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "sorted([2,10])",
+      "expected": [
+        10,
+        2
+      ]
+    },
+    {
+      "id": "prefix_comparison",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "if(str_lt(\"𐀀\",\"𐀀a\"),1,0)",
+      "expected": 1
+    },
+    {
+      "id": "empty_prefix",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "if(str_lt(\"\",\"𐀀\"),1,0)",
+      "expected": 1
+    },
+    {
+      "id": "normalization_not_equal",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "if(str_eq(\"é\",\"é\"),1,0)",
+      "expected": 0
+    },
+    {
+      "id": "normalization_order",
+      "origin": "boundary",
+      "peer": true,
+      "expression": "if(str_lt(\"é\",\"é\"),1,0)",
+      "expected": 1
+    },
+    {
+      "id": "raw_boolean_free",
+      "origin": "boundary",
+      "peer": false,
+      "expression": "str_lt(\"\",\"𐀀\")",
+      "expected": true
+    },
+    {
+      "id": "raw_boolean_receiver",
+      "origin": "boundary",
+      "peer": false,
+      "expression": "\"\".str_gt(\"𐀀\")",
+      "expected": false
+    },
+    {
+      "id": "null_propagation",
+      "origin": "boundary",
+      "peer": false,
+      "expression": "str_eq(undef,\"\")",
+      "expected": null
+    },
+    {
+      "id": "boolean_scalar_text",
+      "origin": "boundary",
+      "peer": false,
+      "expression": "str_eq(false,\"0\")",
+      "expected": true
+    },
+    {
+      "id": "walk_paths",
+      "origin": "callback",
+      "peer": false,
+      "expression": "{seen=[];tree={\"𐀀\":\"H\",\"\":{\"b\":\"B\",\"a\":\"A\"}};out=tree.walk_leaves(){seen+=join_values(\"/\",path);return(value)};return([seen,out,tree])}",
+      "expected": [
+        [
+          "/a",
+          "/b",
+          "𐀀"
+        ],
+        {
+          "𐀀": "H",
+          "": {
+            "b": "B",
+            "a": "A"
+          }
+        },
+        {
+          "𐀀": "H",
+          "": {
+            "b": "B",
+            "a": "A"
+          }
+        }
+      ]
+    },
+    {
+      "id": "map_paths_and_scope",
+      "origin": "callback",
+      "peer": false,
+      "expression": "{seen=[];key=\"outer\";path=[\"outer\"];tree={\"𐀀\":\"H\",\"\":{\"b\":\"B\",\"a\":\"A\"}};out=tree.map_leaves(){seen+=join_values(\"/\",path);return(cat(value,\"!\"))};return([seen,out,tree,key,path])}",
+      "expected": [
+        [
+          "/a",
+          "/b",
+          "𐀀"
+        ],
+        {
+          "": {
+            "a": "A!",
+            "b": "B!"
+          },
+          "𐀀": "H!"
+        },
+        {
+          "𐀀": "H",
+          "": {
+            "b": "B",
+            "a": "A"
+          }
+        },
+        "outer",
+        [
+          "outer"
+        ]
+      ]
+    },
+    {
+      "id": "reduce_paths",
+      "origin": "callback",
+      "peer": false,
+      "expression": "{tree={\"𐀀\":\"H\",\"\":{\"b\":\"B\",\"a\":\"A\"}};return(tree.reduce_leaves(\"\"){return(cat(acc,join_values(\"/\",path),\";\"))})}",
+      "expected": "/a;/b;𐀀;"
+    },
+    {
+      "id": "bang_paths_and_copy",
+      "origin": "callback",
+      "peer": false,
+      "expression": "{seen=[];tree={\"𐀀\":\"H\",\"\":{\"b\":\"B\",\"a\":\"A\"}};original=copy(tree);out=tree.map_leaves!(){seen+=join_values(\"/\",path);return(cat(value,\"!\"))};return([seen,out,tree,original])}",
+      "expected": [
+        [
+          "/a",
+          "/b",
+          "𐀀"
+        ],
+        {
+          "": {
+            "a": "A!",
+            "b": "B!"
+          },
+          "𐀀": "H!"
+        },
+        {
+          "": {
+            "a": "A!",
+            "b": "B!"
+          },
+          "𐀀": "H!"
+        },
+        {
+          "𐀀": "H",
+          "": {
+            "b": "B",
+            "a": "A"
+          }
+        }
+      ]
+    },
+    {
+      "id": "array_index_order",
+      "origin": "callback",
+      "peer": false,
+      "expression": "[[\"𐀀\",\"\"],{\"𐀀\":2,\"\":1}].reduce_leaves(\"\"){return(cat(acc,join_values(\"/\",path),\";\"))}",
+      "expected": "0/0;0/1;1;"
+    },
+    {
+      "id": "sort_copy_and_once",
+      "origin": "callback",
+      "peer": false,
+      "expression": "{seen=[];items=[\"𐀀\",\"\"];out=sorted({seen+=\"S\";return(items)});return([out,items,seen])}",
+      "expected": [
+        [
+          "",
+          "𐀀"
+        ],
+        [
+          "𐀀",
+          ""
+        ],
+        [
+          "S"
+        ]
+      ]
+    }
+  ]
+}

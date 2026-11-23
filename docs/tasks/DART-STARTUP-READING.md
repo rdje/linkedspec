@@ -1790,19 +1790,24 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.13`
-  Status: `pending`
+  Status: `in_progress`
   Goal: Align Dart lexical helper ordering with the resolved portable character order.
   Dependencies: Startup gates; finding from `.1.20`; coordinate the separate MCP canonical-order repair .2.5.
-  Children: `.2.13.1`, `.2.13.2`, `.2.13.3`
-  Evidence: docs/knowledge/dart-helper-unicode-order-gap.md retains eight native/SpecFile-JSON and Perl facade/source controls. sorted, sorted_keys, sorted_values and str_lt/str_gt put U+10000 before U+E000 on Dart, opposite Perl. ASCII, BMP-only and equality controls agree. Four helper seams use host UTF-16 ordering; callback-key sorting is source inventory, not freshly executed defect proof.
+  Children: `.2.13.1`, `.2.13.2`, `.2.13.3`, `.2.13.4`
+  Evidence: docs/knowledge/dart-helper-unicode-order-gap.md retains eight native/SpecFile-JSON and Perl facade/source controls. sorted, sorted_keys, sorted_values and str_lt/str_gt put U+10000 before U+E000 on Dart, opposite Perl. ASCII, BMP-only and equality controls agree. Current53 executes eight affected seams and confirms four callback-order failures (.2.13.1).
 
 - ID: `DART-STARTUP-READING.2.13.1`
-  Status: `pending`
+  Status: `done`
+  Activation: `f4ef92322181427a1b3cf068f93e18c5f0e1dad7`; numeric normal/all11/post-pointer/brief0/clean;19 hashes.
+  Verification tier: `focused`
+  Focused checks: Original8 lexical/public Perl source, authored scalar-order boundaries and callback inventory; direct string/hash/array checks, analysis/format/book, histories/hooks.
+  Canonical trigger: Deferred carrier2.13.3/final push; no neutral contract, runtime or CI-owner change.
+  Claim verification: none: Authored lexical correctness expectations and source inventory.
   Goal: Freeze portable lexical order and all affected helper consumers.
   Dependencies: Startup gates; coordinate .2.5 and existing string/hash helper contracts.
   Acceptance: Reconcile the preserved Perl lexical comparison contract with Unicode scalar ordering and the separately governed MCP canonical-byte contract; do not infer a public helper policy solely from the serializer. Lock the eight intake cases plus supplementary/BMP boundaries, prefixes, equality and normalization-distinct text. Audit sorted arrays, hash views, all str_* relations and sorted callback traversal with exact route/effect ownership.
-  Verification: `pending`; five paired helper differences and three agreements are measured; no fresh callback-order, emitted or other-backend result.
-  Commit: `pending`
+  Verification: 53/native+SpecFile31 RED22 controls; original8 exact; Perl43 values/source (1 diagnostic-qualified),2 input REDs/direct45/analysis/format/book PASS. Runtime unchanged.
+  Commit: `DART-STARTUP-READING.2.13.1: freeze scalar lexical ordering expectations`
 
 - ID: `DART-STARTUP-READING.2.13.2`
   Status: `pending`
@@ -1818,6 +1823,14 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Dependencies: `.2.13.2`.
   Acceptance: Prove direct/receiver and native/reconstructed/generated/emitted helper results against independent code-point expectations; verify callback order only on established affected routes. Run direct-dependent helper, scalar and public checks, coordinate MCP .2.5 without conflating contracts, update public teaching and execute canonical closeout.
   Verification: `pending`
+  Commit: `pending`
+
+- ID: `DART-STARTUP-READING.2.13.4`
+  Status: `deferred`
+  Priority: P2 source/diagnostic repair under24; lexical implementation proceeds.
+  Goal: Reconcile noncharacter source validation and leaked failure traces.
+  Reproduce/impact: Lexical maximum_scalar_sort returns values but Perl emits strict-Unicode failures. Encode/SourceLocation reject FFFF/10FFFF; exact recipe/root in docs/knowledge/dart-helper-unicode-order-gap.md.
+  Acceptance: Resolve scalar-domain rejection and diagnostics under existing text contracts; verify facade/file boundaries before closing.
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.14`
@@ -2328,12 +2341,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 ## Current Frontier
 
 Product-first PNT under22/24. Numeric2.12.2 implements unchanged61 with focused64/direct27 PASS.
-Next product2.13.1 resolves lexical order; carrier2.12.3 and mixed policy2.12.4 remain deferred.
+Lexical2.13.1 freezes53; implement2.13.2 next. Carrier2.12.3, mixed2.12.4 and source2.13.4 stay deferred.
 Entry3.2.3.1 still needs its director decision.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.13.1` | `pending` | Freeze lexical order/affected consumers, then implement2.13.2. |
+| 1 | `DART-STARTUP-READING.2.13.2` | `pending` | Implement frozen53 at eight lexical seams; retain qualified source boundary. |
 
 ## Decisions
 

@@ -1,12 +1,16 @@
 # MEMORY
 
-- activation_commit: `1b47851e4abfcdf9865b23ebc513a619879c6046` — clean numeric-runtime activation; derive current HEAD from Git.
-- latest_completed_leaf: `DART-STARTUP-READING.2.12.2`; subject `DART-STARTUP-READING.2.12.2: preserve finite numeric arithmetic and text`.
-- active_work_unit: `DART-STARTUP-READING.2.12.2` (done); next eligible leaf `DART-STARTUP-READING.2.13.1`.
+- activation_commit: `f4ef92322181427a1b3cf068f93e18c5f0e1dad7` — clean lexical-contract activation; derive current HEAD from Git.
+- latest_completed_leaf: `DART-STARTUP-READING.2.13.1`; subject `DART-STARTUP-READING.2.13.1: freeze scalar lexical ordering expectations`.
+- active_work_unit: `DART-STARTUP-READING.2.13.1` (done); next2.13.2 pending.
 - run_state: Full PNT, product first under director22/24; continue until paused/stopped or exhausted.
-- next_action: Activate lexical2.13.1 from clean HEAD; reconcile existing lexical authority and freeze affected consumers before implementation2.13.2. Keep broader numeric carrier2.12.3 deferred under22/24.
-- in_flight_uncommitted: none; numeric runtime leaf completed with focused proof and normal commit workflow.
-- local_execution_record: .linkedspec-data/dart-numeric-repair-current-jobs.json; ignored execution journal.
+- next_action: Activate lexical2.13.2 from clean HEAD; implement unchanged53 using the resolved comparator at eight owned runtime seams. Preserve copies/callback scopes/effects and keep wider verification deferred.
+- in_flight_uncommitted: none.
+- local_execution_record: .linkedspec-data/dart-lexical-contract-current-jobs.json; prior numeric journal remains ignored/local.
+- lexical_home: docs/knowledge/dart-helper-unicode-order-gap.md; authored fixture dart/test/fixtures/lexical_order_contract.json; tools/probe_dart_lexical_order.dart, tools/probe_perl_lexical_order.pl and tools/review_dart_lexical_contract.py.
+- lexical_focused: Unchanged original8 source identity;53/native+actual SpecFile31 RED22 controls, exact typed UTF16 intake/scalar oracle, actual source/oracle REDs; direct45/analyze/format/book PASS. Four Hash traversal order failures confirmed; runtime unchangedf4ef92322.
+- source_qualification: Perl43 lexical values/source agree;42 clean/1 maximum-scalar diagnostic-qualified. Capture records actual stdout; initial non-JSON peer epoch uncredited. Encode/SourceLocation six controls reproduce noncharacter rejection; deferred2.13.4 owns source/diagnostic repair under24. No clean noncharacter transport admission.
+- numeric_checkpoint: f4ef92322181427a1b3cf068f93e18c5f0e1dad7; normal19600/all11/post-pointer/brief0/clean; exact19 landed hashes/diffSHA40d1fc18 and frozen4 verified. Focused tier; no new canonical HEAD receipt.
 - numeric_home: docs/knowledge/dart-large-number-helper-corruption.md; fixture dart/test/fixtures/finite_numeric_boundary_contract.json; tools/probe_dart_numeric_boundaries.dart, tools/probe_perl_numeric_boundaries.pl and tools/review_dart_numeric_contract.py.
 - numeric_contract: Signed64 in-range integers retained; wider finite binary64 results preserve value/sign without wrap; exclusive upper toInt bound; exact in-range integer means/medians; existing strict input/arity/null/round/modulo/zero rules. No arbitrary-precision promise. Text magnitudes fixed separately from portable scientific/decimal spelling55.2.
 - focused: Numeric61/native+actual JSON-restored SpecFile GREEN; original32 RED fixed/29 controls retained. New64 GREEN after30/34; reviewer/source+oracle RED controls, neutral1/direct26, fatal analysis/format/book/42 preservation controls PASS. Frozen fixture/probes/reviewer unchanged. No fresh numeric plan/emitted/primary/canonical admission.

@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-23 — freeze Dart scalar lexical ordering expectations
+
+DART-STARTUP-READING.2.13.1 authors53 lexical inputs with the exact original8 identities. Native/actual JSON-restored SpecFile reproduces31 ordering failures with22 controls, including four Hash callback traversal paths. The eight-seam inventory separates scalar helpers/key views/callback loops from numeric median and independently governed MCP bytes. Unicode scalar order, prefixes, equality, distinct composed/decomposed text, lexical numeric conversion, copies and once-only effects are frozen before runtime2.13.2.
+
+The independent reviewer validates actual typed intake values and changed source/oracle RED controls. Public Perl43 values/source lowerings agree;42 have clean producer output. One noncharacter source emits strict-Unicode traces despite returning its lexical value. The observer captures rather than hides those traces; the first non-JSON peer epoch is uncredited. Direct Encode/SourceLocation six controls establish its separate source/diagnostic owner2.13.4, deferred under24. Direct45, fatal analysis/format, book and source-preservation/history checks pass. Runtime, neutral schema, generated format and CI remain unchanged; generated observations stay ignored/local.
+
 ## 2026-11-23 — preserve Dart finite numeric arithmetic and text
 
 DART-STARTUP-READING.2.12.2 implements the unchanged61-case contract. Integer folds/sums use exact private intermediates before bounded projection, exact integral division remains integer, and abs/round/modulo/range/mean/median avoid wrap or saturation. Finite whole doubles convert only within [-2^63,2^63); scalar text retains wide magnitude and strips only redundant terminal .0. Public results remain int/double/null; count/index conversion and mixed comparison policy are unchanged.

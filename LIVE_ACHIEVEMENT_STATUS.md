@@ -2,20 +2,21 @@
 
 ## Current Activity
 
-Full PNT, product first under22/24. Numeric2.12.2 implements finite arithmetic and scalar text against unchanged61. Focused proof passes; broader carrier/canonical admission2.12.3 remains deferred while product2.13.1 lexical ordering proceeds. Mixed precision2.12.4 retains its pending director choice.
+Full PNT, product first under22/24. Numeric2.12.2 is committedf4ef92322 with focused proof and normal11/clean identity checks. Lexical2.13.1 freezes53 expectations; runtime2.13.2 is next. Broader numeric carrier2.12.3, mixed precision2.12.4 and noncharacter source2.13.4 remain deferred.
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.12.2 prevents native integer wrap, finite-double saturation and scalar-text magnitude loss. New64 regression tests pass after30 passing/34 failing intake; unchanged61/native+JSON-restored SpecFile and independent source/oracle controls pass. Neutral1/direct26, fatal analysis/format and numeric book/render pass. Frozen inputs remain unchanged;42 exact source-preservation controls retain all original contracts/limits. This is focused implementation proof; full numeric carrier admission has not run.
+DART-STARTUP-READING.2.13.1 retains original8 inputs and freezes53 lexical cases:31 ordering failures/22 controls on native/actual JSON-restored SpecFile, including four actual Hash callback-order failures. The eight-seam inventory and independent scalar/UTF-16 targets preserve non-order behavior. Perl43 lexical values/source agree, with42 clean outputs and1 diagnostic-qualified noncharacter case. Changed source/oracle inputs reject, direct45/fatal analysis/format/book pass. Runtime implementation remains next; no new generated/primary lexical admission is claimed.
 
-Constructor2.11.3 remains committed0a9cfa1e7 with exact canonical/full Dart3565, CLI66x2/corpus105, factory91/32276, Phase01035 and original isolated recovery. Optional full runtime matrices remain unclaimed.
+Numericf4ef92322 passes unchanged61/new64/direct27, all11 normal hooks/post-pointer and exact19-path identity with brief0/clean. Constructor0a9cfa1e7 retains exact canonical/full Dart3565/CLI66x2/corpus105 and its stated narrower historical limits.
 
 ## Next Action
 
-Activate DART-STARTUP-READING.2.13.1 from clean HEAD, reconcile the existing lexical authority and freeze affected consumers, then implement2.13.2. Keep numeric carrier2.12.3, mixed precision2.12.4 and secondary work deferred under22/24.
+Activate DART-STARTUP-READING.2.13.2 from clean HEAD and apply the resolved comparator at the eight owned seams, preserving frozen53 and non-order callback/copy/guard behavior. Keep broader verification and secondary source2.13.4 deferred under22/24.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.13.1 —Frozen53/original8,31 RED22 controls, actual callbacks4, qualified Perl43/source/input REDs/direct45/book PASS.
 - DART-STARTUP-READING.2.12.2 —Finite arithmetic/text fixed; unchanged61/new64/direct27/analysis/format/book PASS; wider admission deferred.
 - DART-STARTUP-READING.2.12.1 —Contract61/original11,32 RED/29 controls, Perl13/source,2 actual input REDs, neutral1/direct26/book PASS; runtime next.
 - DART-STARTUP-READING.2.11.3 —Committed0a9cfa1e7; exact canonical/full Dart3565/CLI66x2/corpus105, normal11/HEAD receipt/brief0/clean PASS.
@@ -31,7 +32,6 @@ Activate DART-STARTUP-READING.2.13.1 from clean HEAD, reconcile the existing lex
 - DART-STARTUP-READING.2.5.2 —Committed fda2020a3; scalar JSON order, exact canonical/Dart3378/corpus105/CLI66x2/MCP PASS.
 - DART-STARTUP-READING.2.5.1 —Neutral Unicode contract/routes;28 observations/MCP16/analysis/book PASS, exact known defects owned2.5.2.
 - DART-STARTUP-READING.2.2.1 —Compound slash/brace/compact/multiline repair;144 focused, CLI/fresh6/analysis/format/book PASS; broad deferred.
-- DART-STARTUP-READING.2.25.3 —Committed51bd556; independent public/emitted23, exact canonical/complete Dart3341/corpus105/CLI66x2/source integrity/normal11/HEAD receipt/clean PASS.
 
 ## History
 

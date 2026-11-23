@@ -3084,12 +3084,17 @@ focused repair is implemented; broader carrier admission stays separate. Recipes
 and limits: `docs/knowledge/dart-large-number-helper-corruption.md`. Portable text
 spelling and mixed precision decisions remain separately owned.
 
-**Known Dart limitation — Unicode helper ordering:** `sorted`, `sorted_keys`,
-`sorted_values` and `str_lt`/`str_gt` put U+10000 before U+E000, opposite the Perl reference.
-ASCII, BMP-only and equality controls agree. Eight native/reconstructed and Perl comparisons
-live in `docs/knowledge/dart-helper-unicode-order-gap.md`. `DART-STARTUP-READING.2.13` owns
-the lexical contract, affected consumers and repair; MCP canonical ordering remains under
-`.2.5`. Fresh callback traversal or emitted-Dart behavior is not inferred.
+**Known Dart limitation — Unicode helper ordering:** the frozen53-case contract
+reproduces31 native/restored ordering failures with22 controls, retaining all
+original8 inputs. Free/receiver relations, Array sorting, Hash key/value views
+and four Hash callback traversals use UTF-16 order at the affected seams. Resolved
+scalar order, prefix/equality and distinct Unicode spellings are frozen before
+implementation2.13.2. Current Perl43 lexical values/source lowerings agree;42 have
+clean producer output and one noncharacter source is diagnostic-qualified under
+separate repair2.13.4. MCP canonical ordering remains independently owned by2.5;
+new generated/primary lexical admission is not claimed. See
+[current Dart lexical ordering](../dsl/values-containers-and-flow-helpers.md#current-dart-lexical-ordering)
+and `docs/knowledge/dart-helper-unicode-order-gap.md`.
 
 **Known Dart limitation — slice-end overflow:** `slice([1,2,3],1,9223372036854775807)`
 and `substr("abc",1,9223372036854775807)` fail because adding the start overflows before

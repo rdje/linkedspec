@@ -94,7 +94,7 @@
 {"bytes":3971,"lines":57,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.77.3","path":"docs/knowledge/dart-hash-value-result-guards.md","sha256":"bda82b73eb69a443410dffc120ce31a7c0d56614b1c45dd0934c879f21e2ffb3","type":"member"}
 {"bytes":4025,"lines":56,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.76.3","path":"docs/knowledge/dart-hash-view-result-guards.md","sha256":"949bdd196f508dce20a55f2acf2a2b1c204e178b192aaee33a3e638b88214e43","type":"member"}
 {"bytes":3484,"lines":44,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-helper-action-surface-bridge.md","sha256":"be2b9a5c1438b388efb5f36882e24b787aad3041f1abd8030de5dc394d9fe01a","type":"member"}
-{"bytes":8495,"lines":101,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-helper-unicode-order-gap.md","sha256":"b500001e4d15f40d46f18651d945f340424fc531aceb7932a10581d1b5c4e8ce","type":"member"}
+{"bytes":15545,"lines":197,"owner":"DART-STARTUP-READING.2.13.1","path":"docs/knowledge/dart-helper-unicode-order-gap.md","sha256":"8905567868de7fadbbd806fa55677e52b17db5109e2dd6fe2df2a00a40028cbb","type":"member"}
 {"bytes":2666,"lines":33,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-hlink-scalar-held-array-append.md","sha256":"37fdad8356702e66f0d5a6da11290803a38450c13457f1df4e755e01a579e87a","type":"member"}
 {"bytes":3199,"lines":44,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-implicit-blind-repetition-collections.md","sha256":"6d315c7ce4538c8df8c64197357959a2cb9996bbf827cc939c08f211e88d15a8","type":"member"}
 {"bytes":4098,"lines":21,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-index-source-guards.md","sha256":"cb2e53a48bcb42b164e631eab1203450bdf2bee6e6e067970267e05c81e5c71a","type":"member"}
