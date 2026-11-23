@@ -214,3 +214,6 @@ records/twenty-four verbatim fields and corruption controls, all original
 Goal/Acceptance fields and unchanged limits. Full33-source reconciliation3.3,
 function-MVP diagnostics and canonical/public2.9.2 remain open. Keep every output
 ignored on the repository volume; retain authored sources and recipes instead.
+
+
+Original33 focused reconciliation3.3 now passes183 checks in the three mixed-control producers, including117 expanded marker checks,73 native/fresh positives twice, the retained function-MVP boundary, guards2 and book8. Exact scope/corrected prior repeat shorthand: [[dart-mixed-control-value-block-gap]]. Canonical/public2.9.2 and formal ancestor closeout remain separate.

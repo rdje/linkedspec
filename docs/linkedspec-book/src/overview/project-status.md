@@ -2996,29 +2996,36 @@ The flow-helper chapter gives worked examples. Parent2.9 and separately deferred
 canonical/public closeout2.9.2 remain open; exact scope and original failures are
 in `docs/knowledge/dart-mixed-control-value-block-gap.md`.
 
-**Perl eager value controls are repaired — focused checks passing:**
-implementation3.1 compiles if/while;3.2.1 adds complete attached and marker switch
-bodies. Selector and case effects stay once-only/lazy, default is fallback before
-a later matching case, and nested returns/null results remain local. Typed fields
-own full bodies, regex flags and optional-scope return normalization. New38 checks
-cover34 native sources and fresh emitted modules executed twice, both exact book
-examples and poisoned-source/projection controls. The final focused selection passes101 checks, including the63 direct
-compatibility checks; syntax/render pass. Canonical2.9.2 still owns permanent
-CI registration of the three new Perl regression files. Function statement bodies and lexical capture remain deferred.
-Ordinary marker repairs3.2.2.1/.2 consume explicit attached-branch closers,
-compile eager case operands and retain early defaults as fallback through nested
-attached/plain groups. The normal rule statement writer preserves tagged rule
-returns and local eager returns. Latest55 checks pass with43 native sources and
-43 fresh emitted modules twice, four exact marker/fallback book examples and
-source-authority/closing-arity controls. All1754 assertions in five direct
-switch/AST/factory/provenance files pass. Public spans cannot select replacement
-ranges; unknown legacy locations retain their old path. The flow-helper chapter
-shows the exact examples and backend scope. Full verification remains separate.
-Full33-source focused reconciliation3.3 and canonical/public2.9.2 remain separate.
-The historical33-source intake (7 healthy/26 gaps) includes one source outside the
-Perl function MVP; the original source is retained. The no-edge default E omission
-remains lifecycle27-owned. Current mechanisms/recipes are in
-`docs/knowledge/perl-actionir-ast-block-value-lowering.md`.
+**Perl mixed value controls are repaired — focused reconciliation passing:**
+If/while and attached/marker switches preserve local returns and null results.
+Selectors and case operands run once when reached; the first matching case wins,
+and an earlier default remains fallback. Ordinary marker groups retain normal
+rule returns, nested attached/plain bodies and original-source authority.
+
+The complete original33-source intake is now reconciled: all32 supported sources
+match their unchanged literal results, including the seven original healthy
+controls and twenty-five repaired cases. The remaining function-statement source
+and its expected Dart value are retained, with deterministic Perl metadata:
+`choose` unresolved, zero raw dependencies and explicitly unready. A distinct
+supported value-function counterpart succeeds. This adds no statement-body or
+closure capability to the Perl function MVP.
+
+Three focused regression files pass183 checks. The expanded integration executes
+73 positive sources twice natively and twice through fresh emitted modules; the
+smaller if/while and typed-switch producers execute22 and34 positives once
+natively and twice fresh. All eight exact flow-helper chapter examples pass.
+Two guard sources preserve the native inner-eval and emitted structured-error
+boundaries, then recover on two healthy calls per parser. The emitted error keeps
+`generated_execution_failed`, its guard detail and source/rule/family attribution.
+Earlier native/fresh repeat shorthand is qualified by these exact scopes.
+
+Production is unchanged from2f0e16c639, which retains the dated1754 direct
+switch/AST/factory/provenance assertions. Canonical2.9.2 still owns permanent CI
+registration of the three new regression files and formal parent/public closeout;
+this focused result is not full canonical verification. The separate no-edge
+`E` omission and marker nonbranch policy retain their owners. Current recipes and
+scope are in `docs/knowledge/dart-mixed-control-value-block-gap.md`; the flow-helper
+chapter provides the worked examples.
 
 **Known Dart limitation — nested callback identity:** distinct nested `with` callbacks
 can fail with a false `with -> with` recursion cycle. Nested `map_leaves` callbacks

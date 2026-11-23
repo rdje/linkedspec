@@ -1,6 +1,6 @@
 # Repo-Local Task Tree Workflow
 
-Current PNT frontier: Perl early marker fallback3.2.2.2 passes55/native43x2/fresh43x2/book4 and direct1754; operands/closers3.2.2.1 committedba1294242/all11/clean. Next full33/carrier reconciliation3.3; canonical2.9.2/broad admission stay deferred. MEMORY.md is the resume pointer.
+Current PNT frontier: Perl original33 reconciliation3.3 passes183/3 files, native73x2/fresh73x2/MVP/guards2/book8; canonical/formal parent closeout remains2.9.2. Next product2.11.1 resolves the Dart splice-stream contract. Secondary work stays deferred. MEMORY.md is the resume pointer.
 
 November5 frontier: Count P1/compiler73.7/Dart formatting73.8 are committed with focused proof. Growth assessment23.4.8 and the outgoing-scope correction are focused-checked; the fixed pre-landing range has15 commits and the director reports about11.5MB outgoing. The whole local store includes published history and the warned blob already exists at the origin base. Director authorizes RAM-window retry; normal hooks govern landing before selection23.1.35. Prospective input reuse4.12 remains separate. Canonical4683555e is the last published checkpoint.
 

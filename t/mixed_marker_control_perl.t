@@ -17,14 +17,53 @@ sub read_text {
  return $text;
 }
 
+sub run_fresh_perl {
+ my ($program, @args) = @_;
+ my $error = gensym;
+ my $pid = open3(my $input, my $output, $error, $^X, '-Iperl', '-e', $program, @args);
+ close $input;
+ my $select = IO::Select->new($output, $error);
+ my ($stdout, $stderr) = ('', '');
+ my $out_fd = fileno($output);
+ while ($select->count) {
+  for my $handle ($select->can_read) {
+   my $read = sysread($handle, my $chunk, 8192);
+   die $! unless defined $read;
+   if (!$read) { $select->remove($handle); close $handle; next }
+   if (fileno($handle) == $out_fd) { $stdout .= $chunk }
+   else { $stderr .= $chunk }
+  }
+ }
+ waitpid($pid, 0);
+ return ($?, $stdout, $stderr);
+}
+
 my $codec = JSON::PP->new->canonical;
 my $peer = $codec->decode(read_text('t/fixtures/mixed_marker_control_perl.json'));
 my @cases = @{$peer->{cases}};
 is(scalar @cases, 2, 'both originally failing explicit-closer sources retained');
 my $shared = $codec->decode(read_text('dart/test/fixtures/mixed_value_control_contract.json'));
-my %selected = map { $_=>1 } qw(marker_lazy_case_effects marker_default_before_case marker_default_before_case_fallback);
-my @selected = grep { $selected{$_->{id}} } @{$shared->{cases}};
-is(scalar @selected, 3, 'all original ordinary-marker source contracts retained');
+my $shared_snapshot = $codec->encode($shared);
+# The original Perl intake excluded only the separately owned nonbranch policy.
+# Keep its complete cohort here, including the unsupported function source below.
+my @original_ids = qw(
+ direct_return marker_if_return marker_if_attached_if marker_if_attached_else
+ marker_if_attached_while marker_if_attached_switch marker_switch_return
+ marker_switch_attached_if attached_if_attached_else marker_if_nested_marker
+ marker_if_attached_elseif marker_switch_nested_attached_switch
+ nested_marker_if_in_attached_while dead_attached_bodies attached_if_undef
+ attached_while_undef attached_switch_undef attached_fallthrough
+ if_conditions_once_lazy scoped_with_local_return bound_callable_local_return
+ function_local_return marker_attached_case marker_attached_default
+ marker_attached_first_match marker_default_before_case
+ marker_default_before_case_fallback marker_attached_rule_return
+ marker_nested_attached marker_lazy_case_effects value_marker_attached_case
+ value_marker_attached_default value_marker_attached_undef
+);
+my @original = grep { $_->{id} ne 'marker_nonbranch_policy' } @{$shared->{cases}};
+is_deeply([map { $_->{id} } @original], \@original_ids,
+ 'all original33 identities and their order retained');
+my @selected = grep { $_->{id} ne 'function_local_return' } @original;
 for my $case (@selected) {
  my $source = $case->{source};
  is(($source =~ s{ /x/\s+E \{}{ /x/ -> Top \{}), 1, 'only documented explicit-action adapter');
@@ -67,6 +106,11 @@ my @extra = (
  ['nested_value_return_control', 'result=0; switch(1); case(1) {result={return(7);9}}; default {result=10}; endswitch(); return(["continued",result])', ['continued',7]],
 );
 push @cases, map { +{id=>$_->[0], source=>"Top:: /x/ -> Top { $_->[1] }\n", value=>$_->[2]} } @extra;
+push @cases, {
+ id => 'supported_value_function_counterpart',
+ source => qq{fn choose(arg) { return(if(true,arg,else("bad"))) }\nTop:: /x/ -> Top { arg="outer"; result=choose("inner"); return(["continued",result,arg]) }\n},
+ value => ['continued', 'inner', 'outer'],
+};
 my $book = read_text('docs/linkedspec-book/src/dsl/value-container-flow-helper-reference.md');
 my ($section) = $book =~ /### Perl marker switch operands and closers\n(.*?)(?=^### |\z)/ms;
 my @examples = $section =~ /```text\n(.*?)```/sg;
@@ -134,20 +178,8 @@ subtest 'fresh emitted modules retain values and boundaries on reuse' => sub {
   }
   print JSON::PP->new->canonical->encode(\@results);
  };
- my $error = gensym;
- my $pid = open3(my $input, my $output, $error, $^X, '-Iperl', '-e', $child, $manifest);
- close $input;
- my $select=IO::Select->new($output,$error);
- my ($stdout,$stderr)=('',''); my $out_fd=fileno($output);
- while ($select->count) {
-  for my $handle ($select->can_read) {
-   my $read=sysread($handle,my $chunk,8192); die $! unless defined $read;
-   if (!$read) {$select->remove($handle); close $handle; next}
-   if (fileno($handle)==$out_fd) {$stdout.=$chunk} else {$stderr.=$chunk}
-  }
- }
- waitpid($pid,0);
- is($?,0,'fresh child completes');
+ my ($status, $stdout, $stderr) = run_fresh_perl($child, $manifest);
+ is($status,0,'fresh child completes');
  is($stderr,'','fresh modules have quiet stderr');
  my $rows=eval {$codec->decode($stdout)};
  ok(ref($rows) eq 'ARRAY','fresh results are structured') or diag $stdout;
@@ -157,6 +189,92 @@ subtest 'fresh emitted modules retain values and boundaries on reuse' => sub {
    is($rows->[$i]{id},$cases[$i]{id},'fresh source identity');
    is_deeply($rows->[$i]{values},[($cases[$i]{value}) x 2],$cases[$i]{id}.' exact fresh values twice');
   }
+ }
+};
+
+subtest 'original function-statement source retains its MVP boundary' => sub {
+ my ($case) = grep { $_->{id} eq 'function_local_return' } @original;
+ ok($case, 'original function case is present');
+ return unless $case;
+ is_deeply($case->{value}, ['continued','inner','outer'], 'original Dart value oracle is unchanged');
+ my $source = $case->{source};
+ is(($source =~ s{ /x/\s+E \{}{ /x/ -> Top \{}), 1, 'only documented explicit-action adapter');
+ my $adapted = $source;
+ my $descriptor = LinkedSpec::Get(\$source, return_descriptor=>1);
+ is($source, $adapted, 'descriptor construction preserves the supplied source');
+ my $meta = $descriptor->{spec}{Top}{meta}{action_rewriter};
+ is_deeply($meta->{unresolved_helpers}, ['choose'], 'unsupported statement body has deterministic unresolved helper');
+ is($meta->{raw_perl_dependency_count}, 0, 'unsupported body gains no host dependency');
+ is($meta->{language_agnostic_action_ir_ready}, 0, 'unsupported body is explicitly unready');
+};
+
+subtest 'guard diagnostics and healthy reuse preserve each public entry point' => sub {
+ my @bodies = (
+  'result={ if(true); if(str_eq(input_text(),"x")) { while(true) {} }; endif(); "safe" }; return(["continued",result])',
+  'if(str_eq(input_text(),"x")) { while(true) {} }; return(["continued","safe"])',
+ );
+ for my $index (0 .. $#bodies) {
+  my $source = 'Top:: /[xy]/ -> Top { '.$bodies[$index]." }\n";
+  my %context;
+  my $parser = LinkedSpec::Get(\$source, runtime_ctx_ref=>\%context);
+  ok(ref($parser) eq 'CODE', 'guard source builds normally');
+  next unless ref($parser) eq 'CODE';
+  my ($value, $inner_error);
+  my $bad = 'x';
+  my $ok = eval { $value=$parser->(\$bad); $inner_error=$@; 1 };
+  ok($ok, 'native facade owns handler failure') or diag $@;
+  is($value, undef, 'native guard returns no successful value');
+  like($inner_error, qr/LinkedSpec while iteration safety limit exceeded after 10000 iterations/,
+   'native guard retains the existing error');
+  for (1 .. 2) {
+   my $good = 'y';
+   is_deeply($parser->(\$good), ['continued','safe'], 'native parser recovers on reuse');
+   is($context{last_error}, undef, 'native successful reuse clears failure');
+  }
+  my $path = $scratch.'/guard-'.$index.'.pl';
+  open my $file, '>', $path or die $!;
+  print {$file} LinkedSpec::emit_generated_source(\$source, source_identity=>'mixed-guard-'.$index.'.spec') or die $!;
+  close $file or die $!;
+  my $child = q{
+   use strict; use warnings; use JSON::PP ();
+   open my $file, '<', shift or die $!;
+   my $source=do {local $/; <$file>}; close $file or die $!;
+   my $loaded=eval "package LinkedSpec::FreshMixedGuard; $source; 1"; die $@ unless $loaded;
+   my ($value,$inner_error);
+   my $bad='x';
+   my $ok=eval {$value=LinkedSpec::FreshMixedGuard::Execute(\$bad); $inner_error=$@; 1};
+   my $outer_error=$@;
+   my @healthy;
+   for (1..2) {
+    my $good='y';
+    my $result=LinkedSpec::FreshMixedGuard::Execute(\$good);
+    my $error=$@;
+    push @healthy,{value=>$result,error=>$error};
+   }
+   print JSON::PP->new->canonical->encode({ok=>$ok,value=>$value,inner_error=>$inner_error,
+    outer_error=>$outer_error,healthy=>\@healthy});
+  };
+  my ($status,$stdout,$stderr)=run_fresh_perl($child,$path);
+  is($status,0,'fresh guard child completes');
+  is($stderr,'','fresh guard and recovery have quiet stderr');
+  my $result=eval {$codec->decode($stdout)};
+  ok(ref($result) eq 'HASH','fresh guard observations are structured') or diag $stdout;
+  next unless ref($result) eq 'HASH';
+  ok(!$result->{ok},'fresh Execute throws its existing structured failure');
+  my $error=$result->{outer_error};
+  is(ref($error),'HASH','fresh Execute retains its structured error envelope');
+  next unless ref($error) eq 'HASH';
+  is($error->{type},'generated_source_error','fresh error type is preserved');
+  is($error->{code},'generated_execution_failed','fresh execution error code is preserved');
+  is($error->{stage},'execute_generated','fresh execution error stage is preserved');
+  is($error->{source_identity},'mixed-guard-'.$index.'.spec','fresh error retains source identity');
+  is($error->{rule_label},'Top','fresh error retains its rule label');
+  is($error->{handler_family},'default','fresh error retains its handler family');
+  is($result->{value},undef,'fresh guard returns no successful value');
+  like($error->{detail},qr/LinkedSpec while iteration safety limit exceeded after 10000 iterations/,
+   'fresh guard retains the existing error');
+  is_deeply($result->{healthy},[({value=>['continued','safe'],error=>''}) x 2],
+   'fresh parser recovers twice with no stale error');
  }
 };
 
@@ -236,4 +354,5 @@ subtest 'invalid closing arity keeps the normal compilation failure' => sub {
  ok(defined($stages[0]),'healthy-path control defines the rejection stage');
  is($stages[1],$stages[0],'early-default grouping keeps the existing rejection stage');
 };
+is($codec->encode($shared),$shared_snapshot,'all original authored sources and expected values remain unchanged');
 done_testing();

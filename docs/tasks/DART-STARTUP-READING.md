@@ -439,9 +439,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Eleven Dart call/static/casing tests, including all twelve Unicode fixtures through direct/helper/receiver/array paths; neutral semantic contract; exact range/current deltas, retained .1.28 Unicode generation proof, prior evidence retention, all doctrines, both histories, Knowledge freshness, rendered mdBook and staged scope.
   Canonical trigger: `none` — bounded required reading and documentation; no source, public contract or infrastructure change.
-  Comprehension: Complete upper mappings through U+1E943, merged Cased/Case_Ignorable ranges, binary-search membership and original-rune Final Sigma context. Lowercase sigma requires a preceding cased scalar and no following cased scalar after skipping case-ignorable characters; other mappings expand fixed sequences and preserve unmapped runes. Scaffold only names the package and existing 105-fixture/CLI status. Semantic projection merges typed function and rule definitions by authored UTF-8 start, correlates call occurrences monotonically inside bounded sources, seeds function parameter shapes, traverses function and edge ActionIR, and begins owner/name/occurrence binding construction. Its three explicit helper contracts and empty-function guard remain existing bounded behavior; traversal/binding completion belongs to .1.30.
-  Findings: No new confirmed defect. The unchanged empty-function early return is already owned by SESSION-STARTUP-READING.22 and its three gated children; retain the dated zero-versus-five runtime evidence without claiming a fresh reproduction or broad call coverage from the finite fixtures. All Dart .2.1-.2.19 and earlier startup findings remain intact. No source or generated data changed.
-  Verification: Physically read Unicode mapping 2690-3835 through EOF in four complete untruncated outputs, scaffold 1-7 through EOF, and semantic call projection 1-347 in two complete outputs: 1,500 fragments / 37,172 baseline-identical bytes with unchanged ordered digest. All eleven selected Dart tests pass: four exact call/staged/generated/Unicode/detachment tests, six static graph/privacy/failure/occurrence tests, and one casing test executing all twelve fixtures on direct/helper/receiver/array routes. Fresh neutral semantic checking passes six fixture groups, twenty exact queries and 128 rejected mutations; rollout 9/0 and admission 6/0 remain unchanged governance counts. Unicode regeneration/12 neutral fixtures remain .1.28/17341bbe proof by exact source identity; no other-backend fresh execution is claimed. Full coverage reconstruction, prior-record retention, doctrines, both histories, Knowledge and rendered-book proof belong to this commit.
+  Comprehension: Exact historical .1.29 narrative: docs/knowledge/dart-semantic-call-projection-counterexamples.md.
+  Findings: Exact historical .1.29 narrative: docs/knowledge/dart-semantic-call-projection-counterexamples.md.
+  Verification: Exact historical .1.29 narrative: docs/knowledge/dart-semantic-call-projection-counterexamples.md.
   Commit: `DART-STARTUP-READING.1.29 - complete Unicode and begin semantic call projection`
 
 - ID: `DART-STARTUP-READING.1.30`
@@ -1515,7 +1515,7 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Priority: P1 product peer; after `.2.9.1`, before independent2.11.
   Goal: Repair Perl mixed-control value lowering and marker fallback ordering.
   Acceptance: Resolve26 gaps/33 explicit-action sources through public lowering/Get, preserving7 healthy controls. Cover local return/undef, lazy effects, functions/callbacks, native/fresh emitted and book; no entry/body-policy inference. Card retains inputs, syntax/missing-value outcomes and recipes. Declare tier on activation.
-  Verification: Public descriptor confirms the function-statement case is outside the existing MVP (choose unresolved, raw0); original oracle remains. Children repair supported syntax without extending functions.
+  Verification: All supported originals pass3.3; original function MVP retained. Formal parent/canonical closeout remains2.9.2.
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.9.3.1`
@@ -1527,7 +1527,7 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Claim verification: none: Authored correctness assertions.
   Goal: Compile nested if/while value statements with local return boundaries.
   Acceptance: Group attached/marker if arms, retain lazy once-only conditions and guarded while, propagate return/undef locally, preserve final values/scoped with and existing callable/function boundaries. Switches stay .3.2-owned. Exact1.24 narrative routing retains contracts and limits.
-  Verification: RED16/20 becomes new28/direct63 PASS; native/fresh22x2/book2/guard/reuse/MVP and poisoned AST pass; syntax/render PASS. Card retains exact recipes and limits.
+  Verification: RED16/20 becomes new28/direct63 PASS; native22/fresh22x2/book2/guard/reuse/MVP and poisoned AST pass; syntax/render PASS. Card retains exact recipes and limits.
   Commit: `DART-STARTUP-READING.2.9.3.1: compile local if and while value flow`
   TOOLBOX Acceptance Checklist:
   - [x] **REPRODUCE / ISSUE** — Public Get syntax errors and call_spec_handler_subst/typed-source RED.
@@ -1542,7 +1542,7 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Children: `.2.9.3.2.1` typed values; `.2.9.3.2.2` rule marker fallback.
   Goal: Repair typed value switches and marker fallback ordering.
   Acceptance: Parent original switch cases, lazy effects, local/rule returns, nested attached/plain branches; preserve nonbranch-policy boundary. Declare tier on activation.
-  Verification: `pending`
+  Verification: Children/full33 focused PASS; canonical2.9.2 owns formal parent closeout.
   Commit: `pending`
 
 
@@ -1556,7 +1556,7 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Goal: Compile attached and marker switches inside eager Perl value blocks.
   Dependency defect: Public direct scoped return is healthy; the control-value path rejects its optional scope and falls to invalid source. Reuse the existing normalizer; owned/fixed here.
   Acceptance: Keep selector once and case matches lazy; first match/default fallback, attached/plain/nested branch grouping, local return/undef and independent nested values. Preserve Perl outside-branch behavior and function/callable boundaries; rule-marker lowering stays .2.2-owned. Route exact closed1.25 narratives and only1.26 Comprehension for required capacity; preserve original contracts/limits.
-  Verification: Final101/4 files PASS, including new38/native/fresh34x2/book2/typed fields; syntax/render and16-field preservation PASS. Card retains prior RED and peer ownership.
+  Verification: Final101/4 files PASS, including new38/native34/fresh34x2/book2/typed fields; syntax/render and16-field preservation PASS. Card retains prior RED and peer ownership.
   Commit: `DART-STARTUP-READING.2.9.3.2.1: compile typed value switches`
   TOOLBOX Acceptance Checklist:
   - [x] **REPRODUCE / ISSUE** — Get23/24 RED; scoped return direct/conditional pair.
@@ -1572,7 +1572,7 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Goal: Repair ordinary rule marker fallback order and eager selector/case lowering.
   P1 defect: Attached-case endcase previously stayed raw/undefined; child3.2.2.1 fixes it with retained peer inputs. Early fallback remains sibling-owned.
   Acceptance: Original marker sources and healthy controls; preserve rule returns, nested attached/plain groups, effects, current outside-branch policy, source identity and diagnostics through public native/fresh paths. Declare tier on activation.
-  Verification: `pending`
+  Verification: Children/full33 focused PASS; canonical2.9.2 owns formal parent closeout.
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.9.3.2.2.1`
@@ -1616,11 +1616,26 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   - [x] **LOCKSTEP** — Book/render/cards/live/24 controls PASS; normal hooks.
 
 - ID: `DART-STARTUP-READING.2.9.3.3`
-  Status: `pending`
+  Status: `done`
+  Activation: `2f0e16c639d2b20488e294e2467f366c354400f6`; normal92408/all11/post-pointer/brief0/clean.
+  Verification tier: `focused`
+  Focused checks: Original33 identities/values and MVP boundary; native/fresh reuse, guard errors, three mixed-control producers/direct dependents and exact book examples/hooks.
+  Canonical trigger: Parent2.9.2/51.1/final push; existing contract, no format movement.
+  Claim verification: none: Authored correctness assertions.
+  Gate prerequisite: Exact1.29 fields retained;27 controls, original contracts/limits unchanged. New3.3 proof routes to its Perl card.
   Goal: Reconcile original33 cases and complete focused Perl carrier/book closeout.
   Acceptance: Retain unsupported function-statement source/expected value and deterministic MVP diagnostics; healthy value-function counterpart; all supported native/fresh cases, errors/reuse, direct dependents and book. No new function or closure scope. Declare tier on activation.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: Final183/3 files PASS; native73x2/fresh73x2, original33/MVP, guards2/book8. Initial1/117 failure was an entrypoint instrument error; syntax/render/Knowledge/27 controls PASS; normal hooks.
+  Commit: `DART-STARTUP-READING.2.9.3.3: reconcile original mixed-control sources`
+
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — LinkedSpec::Get/return_descriptor retain original33/MVP.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — perl/LinkedSpec/Compiler.pm:429 generated-source wrapper explains instrument error.
+  - [x] **FIX** — Whole-source/native/fresh oracle; correct entrypoint diagnostics.
+  - [x] **ADDRESSED (verified)** — Final183 PASS; native73x2/fresh73x2, guards2/book8.
+  - [x] **NO REGRESSION** — Production/fixture unchanged; direct1754 dated2f0e16c639.
+  - [x] **LOCKSTEP** — Book/render/cards/live/Knowledge/27 controls PASS; normal hooks.
 
 - ID: `DART-STARTUP-READING.2.10`
   Status: `in_progress` — bounded runtime prerequisite implemented by TYPE-REFERENCE-BOOK.1.2.23.3.31.6.2; broad closeout remains open.
@@ -2238,7 +2253,7 @@ SDK25.2/case25.4 are implemented. Gate24.2 is committed with exact canonical/Dar
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.9.3.3` | `pending` | Full33/carriers; canonical2.9.2 separate. |
+| 1 | `DART-STARTUP-READING.2.11.1` | `pending` | Resolve ordered constructor splices; canonical2.9.2 deferred. |
 
 ## Decisions
 
@@ -2279,6 +2294,8 @@ SDK25.2/case25.4 are implemented. Gate24.2 is committed with exact canonical/Dar
 - Repair implementation remains gated by required reading and policy adoption; this does not block reading.
 
 ## Verification Log
+
+- November23 reconciliation3.3:183/3 files, native73x2/fresh73x2/MVP/guards2/book8 PASS; old repeat shorthand corrected.
 
 - November23 marker2.2.2:55/native43x2/fresh43x2/book4/direct1754 and24 controls PASS; full33 next.
 
@@ -2405,6 +2422,8 @@ SDK25.2/case25.4 are implemented. Gate24.2 is committed with exact canonical/Dar
 
 ## Commit Log
 
+- November23: `DART-STARTUP-READING.2.9.3.3: reconcile original mixed-control sources`; identity from Git.
+
 - November23: `DART-STARTUP-READING.2.9.3.2.2.2: preserve marker fallback order`; identity from Git.
 
 - November23: `DART-STARTUP-READING.2.9.3.2.2.1: compile eager case values and consume closers`; derive identity from Git.
@@ -2526,6 +2545,8 @@ SDK25.2/case25.4 are implemented. Gate24.2 is committed with exact canonical/Dar
 - `DART-STARTUP-READING.1.1 - read Dart entrypoints and initial ActionIR declarations` closes the first exact source-reading child.
 
 ## Changelog
+
+- November23: Original33 focused-reconciled; canonical remains separate.
 
 - November23: Early marker fallback focused; full33 next.
 

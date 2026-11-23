@@ -2,6 +2,8 @@
 id: perl-actionir-ast-block-value-lowering
 title: Perl block values consume ActionIR AST block/statement nodes
 answers:
+  - "which original mixed control cases pass on Perl after repair"
+  - "how many native and fresh repetitions do Perl mixed control producers cover"
   - "are Perl expression-valued block statements lowered from AST"
   - "does block-local return lowering consume AST"
   - "does _lower_block_value_expr still split source text first"
@@ -14,10 +16,10 @@ answers:
   - "which task registers the Perl mixed value control tests with canonical CI"
   - "how are block-value side effects lowered in Perl ActionIR"
 date: 2026-11-23
-status: current; focused typed value controls, ordinary marker/whole closeout separate
+status: current; supported mixed controls and original33 focused-reconciled; canonical2.9.2 separate
 tags: [actionir, ast, perl-reference, method-lowering, block-values]
 evidence: "PERL-ACTIONIR-AST-MIGRATION.4.3 changed MethodLowering so parsed block_value nodes route through the AST value path before the legacy block splitter. Inside AST block values, non-final side-effect statements lower from action_stmt.expr nodes, block-local return payloads lower from typed return call arguments, and final block expressions lower from typed statement expressions. The existing guarded $__ls_block_done / $__ls_block_value early-return shape and legacy fallback remain stable. Focused t/actionir_ast_parser.t coverage poisons original block text and every AST source field to prove the output comes from typed block/statement fields."
-reverify: "prove -Iperl t/mixed_value_switch_perl.t t/mixed_value_if_while_perl.t t/actionir_ast_parser.t t/deferred_with_contract.t"
+reverify: "prove -Iperl t/mixed_marker_control_perl.t t/mixed_value_switch_perl.t t/mixed_value_if_while_perl.t t/actionir_ast_parser.t t/deferred_with_contract.t"
 ---
 
 # Perl ActionIR Block-Value AST Lowering
@@ -181,3 +183,33 @@ CI registration of t/mixed_value_if_while_perl.t and t/mixed_value_switch_perl.t
 is explicitly owned by deferred canonical2.9.2: the current local CI script uses
 named test selections and does not yet invoke these new files. Implemented with
 focused proof is therefore distinct from permanent canonical/public admission.
+
+
+## Full original-source reconciliation activation — November23
+
+DART-STARTUP-READING.2.9.3.3 activates from clean2f0e16c639 after actual normal92408 exit0/all11/post-pointer/brief0/clean. The original33 cohort remains unchanged: seven healthy controls, twenty-five supported gaps repaired by the bounded children, and the function-statement source outside the existing Perl MVP. Preserve its original source/value and choose-unresolved/raw0/unready metadata beside a distinct supported value-function control. The separately owned marker nonbranch-policy and no-edge E lifecycle source stay excluded from this control-semantics admission. Full native/fresh reuse, guard failure/recovery, all eight exact chapter examples and direct-dependent proof are pending. Parent canonical2.9.2 remains separate. Only exact closed1.29 narrative fields route to their existing semantic card for required capacity; the preservation fence now retains nine complete records/twenty-seven fields/corruptions and all original contracts/limits.
+
+
+## Reconciliation instruments and repeat-coverage clarification
+
+The first3.3 producer passes all32 supported original sources and73 positive native/fresh sources, plus the original function-MVP descriptor. Its sole failing top-level test (116/117 pass) has six incorrect assertions expecting native inner-eval behavior from emitted Execute. A separate public emission/fresh-load probe returns the existing generated_source_error/generated_execution_failed/execute_generated envelope with the guard detail and source/rule/family attribution. The actual emitted wrapper and Compiler.pm429-437 explain it. Correct the instrument, preserve each entrypoint boundary and verify later healthy reuse; no product RED or runtime policy change is claimed. The canonical error-boundary home is [[perl-generated-source-contract-v2]].
+
+Carrier review also corrects earlier native/fresh22x2 and native/fresh34x2 shorthand: the original if/while and typed-switch producers invoke each positive source once natively and twice in a fresh emitted module. Their authored loops establish that scope; they do not prove two native calls. This leaf owns correcting current task/pointer/status wording and explicitly separating it from the expanded integration producer, which calls each positive source twice on both routes. Historical commits remain available; no missing native repeat is manufactured.
+
+
+## Completed focused original33 reconciliation — November23
+
+Final3.3 selection passes183 top-level checks across t/mixed_marker_control_perl.t (117), t/mixed_value_if_while_perl.t (28) and t/mixed_value_switch_perl.t (38). The expanded integration retains exact ordered original33 IDs: all32 supported originals match their unchanged literal values and the original function-statement source/value retains choose-unresolved/raw0/unready metadata. A separate supported pure value-function counterpart passes. Seven original healthy controls remain; the twenty-five supported gaps are repaired by the preceding implementation children. No new function/closure or no-edge E/nonbranch policy is adopted.
+
+All73 integration positives execute twice natively and twice through actual emitted modules in a fresh process. Two additional guard sources (mixed value and ordinary action) preserve their distinct native/fresh error boundaries and recover twice per parser; all44 nested guard assertions pass. The separate smaller producers retain22 and34 positive sources, each once natively and twice fresh. Across the selection all eight exact chapter fences pass. Earlier native/fresh22x2 and34x2 shorthand is corrected to this scope. Original source/value snapshots remain unchanged. Production bytes are unchanged from2f0e16c639; its direct1754 result remains dated evidence, not a new run.
+
+The first integration run's116/117 result was the six erroneous fresh-boundary assertions described above; the corrected instrument passes. Regenerate current focused proof with:
+
+```sh
+prove -Iperl t/mixed_marker_control_perl.t t/mixed_value_if_while_perl.t t/mixed_value_switch_perl.t
+```
+
+Formal ancestor closeout, canonical CI registration/admission2.9.2 and broader51.1 remain deferred. Independent product work continues at2.11.1; closure design and secondary cleanup remain deferred.
+
+
+Reference admission64807 rejected the intake card per-file bound before writing scope metadata. Only this new3.3 narrative moved to the existing Perl canonical home; old intake/history/preservation fields and all limits are unchanged.

@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-23 — preserve entrypoint error contracts during full-source reconciliation
+
+Fresh emitted Execute wraps the ordinary while guard in generated_source_error/generated_execution_failed/execute_generated with detail/source/rule/family attribution; native Get retains its inner-eval/context channel. Actual public emission and the Compiler wrapper explain the initial instrument mismatch. The corrected three-producer selection passes183 checks, original32 supported values/MVP boundary, native73x2/fresh73x2 and both guard/reuse routes. Smaller22/34-source native loops run once, fresh loops twice; current summaries now state that scope explicitly. Exact recipes and correction: docs/knowledge/dart-mixed-control-value-block-gap.md and docs/knowledge/perl-generated-source-contract-v2.md. No runtime policy changes or fresh direct1754 claim.
+
 ## 2026-11-23 — group marker fallback without changing return scope
 
 The early-default compiler retains ControlFlow case/default writers rather than substituting value-local statement semantics. Independent compile-time branch states share the runtime selector/hit variables; delaying only default emission retains authored compilation order and ordinary tail placement. SourceOrigins endpoints authorize complete ranges, and success alone consumes their original events. Unlocated residuals decline and closing markers retain their normalizer. Final55/native43x2/fresh43x2/book4 plus direct1754 pass; four healthy root/tag/null/local controls and negative authority/arity controls are retained. Exact mechanism and recipes: docs/knowledge/perl-actionir-ast-switch-control-lowering.md. Full33/canonical and other deferrals remain open.

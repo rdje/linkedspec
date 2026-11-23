@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-23 — reconcile all original Perl mixed-control sources
+
+DART-STARTUP-READING.2.9.3.3 retains ordered original33 identities, all32 supported values and the original function-statement source/value with deterministic MVP metadata. The expanded integration repeats73 positives natively/fresh twice. Three focused files pass183 checks, including two guard/error/recovery sources and all eight exact book fences. Native inner-eval and emitted structured error boundaries retain their contracts; an initial116/117 result reflected six incorrect instrument assertions, not product RED. Production/fixture bytes are unchanged; direct1754 stays dated2f0e16c639 proof.
+
+Current task/pointer/status wording corrects earlier repeat shorthand: the smaller22/34-source producers run once natively and twice fresh. Exact closed1.29 narratives route verbatim under unchanged contracts/limits with27 preservation controls. Canonical2.9.2/formal ancestor closeout and secondary work stay deferred; next product contract is2.11.1. Generated output remains ignored.
+
 ## 2026-11-23 — retain early Perl marker defaults as fallback
 
 DART-STARTUP-READING.2.9.3.2.2.2 groups complete original marker ranges and attached/plain branches while retaining the normal rule statement compiler. Default bodies compile in authored order and run after all possible cases, before the later ordinary tail. Nested ranges, lazy operands, tagged/root versus local returns and the current outside-branch policy retain their contracts. Actual SourceOrigins endpoints bound replacements; public spans do not, unlocated residuals decline and invalid closing arity is preserved.

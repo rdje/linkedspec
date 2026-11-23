@@ -11,7 +11,9 @@ answers:
   - "does parse_mode change Perl generated source bytes"
   - "what happens if emit_generated_source receives parse_mode"
   - "what functions does generated Perl source expose"
-date: 2026-09-24
+  - "how does emitted Perl Execute report a while guard failure"
+  - "does fresh Perl Execute use the native Get inner eval error boundary"
+date: 2026-11-23
 status: current
 supersedes: perl-generated-source-contract-v1
 tags: [perl, generated-source, cursor, public-api, trace, diagnostics, FUTURE-PARITY-BACKLOG]
@@ -61,3 +63,22 @@ ordered rule-local cursor migrations.
 Related facts: [[perl-rule-local-cursor-rollout-boundaries]],
 [[rule-local-cursor-neutral-contract]], and
 [[perl-generated-source-contract-v1]].
+
+## Ordinary handler failure and reuse
+
+For the existing while iteration guard, native `Get` returns no successful value
+and retains the handler error through its inner-eval/context boundary. Fresh
+emitted `Execute` instead throws the existing plain structured envelope:
+`type=generated_source_error`, `code=generated_execution_failed`,
+`stage=execute_generated`. Its detail retains the guard message; source identity,
+rule label and handler family retain their attribution. The emitted wrapper and
+its owner in `perl/LinkedSpec/Compiler.pm` construct this envelope after the
+handler eval. This is an existing public boundary, not a new throwing policy.
+
+`DART-STARTUP-READING.2.9.3.3` checks both ordinary-action and mixed-value guard
+sources, followed by two healthy calls on each same parser. The authored producer
+is `t/mixed_marker_control_perl.t`; run `prove -Iperl t/mixed_marker_control_perl.t`.
+An initial test wrongly expected native inner-eval behavior from emitted Execute;
+the public emission/fresh-load probe and actual wrapper identify that instrument
+error. It is not product RED. Keep typed diagnostic objects intact when inspecting
+other failures; see [[perl-typed-error-json-observation-boundary]].
