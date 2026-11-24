@@ -3091,7 +3091,7 @@ failures including four Hash callback traversals. The new54 regression, direct54
 independent reviewer/counterexamples and analysis/format pass. Prefix/equality,
 distinct Unicode spellings, copies, callback scope and ordered effects retain
 explicit controls. Generated/primary/canonical lexical admission2.13.3 stays
-deferred while slice repair2.14.1 proceeds. Perl's one noncharacter source remains
+deferred while subsequent product repairs proceed. Perl's one noncharacter source remains
 diagnostic-qualified under separate2.13.4; MCP byte contracts remain independent.
 See [current Dart lexical ordering](../dsl/values-containers-and-flow-helpers.md#current-dart-lexical-ordering)
 and `docs/knowledge/dart-helper-unicode-order-gap.md`.
@@ -3106,14 +3106,22 @@ input_slice arity remains separately2.15-owned. See
 [Dart slice clipping](../dsl/values-containers-and-flow-helpers.md#current-dart-slice-clipping)
 and `docs/knowledge/dart-slice-end-overflow.md`.
 
-**Remaining input-slice signature work:** the documented operation is
-`input_slice(start, width)`; use `input_text()` for whole input. Separate
-`DART-STARTUP-READING.2.15` owns consistent early arity handling and compatibility.
-Its historical nine-case intake recorded Dart's zero-argument whole-input fallback
-and a raw reference handler error. The two width-overflow cases in that intake
-are now repaired by2.14.1 above. Current clipping proof and deferred carrier2.14.2
-remain distinct from the pending arity repair. Details:
-`docs/knowledge/dart-input-slice-boundary-gaps.md`.
+**Input-slice signature — focused Dart/Perl repair passing:**
+`input_slice(start, width)` now requires exactly two positional operands before
+their effects. Missing/surplus and colon-keyword calls report typed helper arity
+fields instead of Dart defaults or Perl raw handler failures. Use `input_text()`
+for whole input. New Dart18/native-restored and Perl17/Get/source pass, including
+once-only child-rule sink events. Direct Perl41/Dart80 plus cursor1 and selected
+syntax/analysis/format pass. Broader carrier/all-backend/canonical2.15.2 remains
+deferred; this does not establish every backend's rejection behavior.
+
+Two source-backed composition repairs remain owned: P1 `.2.15.4` addresses
+printed eager operands on Perl input_slice/substr that still fail compilation;
+P2 `.2.15.3` addresses unsupported receiver syntax that can fall into host
+concatenation. No receiver overload is granted. Valid two-argument slicing and
+result-method chains are distinct from those forms. See
+[input and cursor helpers](../dsl/source-boundary-helper-reference.md#cursor-and-whole-input-helpers)
+and `docs/knowledge/dart-input-slice-boundary-gaps.md`.
 
 **Known Dart limitation — regex literal normalization:** the adapter changes escaped
 literal `^\{,2}$` to `^\{0,2}$`, rejecting `"{,2}"` and accepting `"{0,2}"`.

@@ -1,20 +1,97 @@
 ---
 id: dart-input-slice-boundary-gaps
-title: Dart typed input clipping repaired while unsupported zero arity remains
+title: Dart and Perl input_slice enforce two positional arguments before effects
 answers:
+  - "does input_slice reject missing surplus or keyword arguments before effects"
+  - "why does standalone rule-call lowering differ from the compiled Get table"
   - "where is the exact Dart startup reading 1.21 record"
   - why does Dart input_slice return null for a large positive width
   - does Dart typedSourceSlice clip width before adding its start
   - is zero argument input_slice portable
   - which task owns input_slice arity and typed slice overflow
 date: 2026-11-24
-status: clipping implemented2.14.1 with focused proof; arity2.15 remains open
+status: clipping2.14.1 and free arity2.15.1 implemented with focused proof; carrier and composition work open
 tags: [dart, perl, source, slice, overflow, arity, startup, defect]
-evidence: "DART-STARTUP-READING.1.21; nine native/SpecFile-JSON and Perl Get/generated-source comparisons: two overflow failures, six agreements, one zero-argument discrepancy; .2.14 owns safe clipping and .2.15 owns documented arity."
+evidence: "DART-STARTUP-READING.1.21; nine native/SpecFile-JSON and Perl Get/generated-source comparisons: two overflow failures, six agreements, one zero-argument discrepancy; .2.14 owns safe clipping and .2.15 owns documented arity. November24 .2.15.1 enforces exact2 before effects: Dart18/Perl17 and focused Perl41/Dart80+cursor1 pass; source/sink observer corrections and composition owners are disclosed below."
 reverify:
-  - "cd dart && bash ../tools/run_dart_project_data.sh test --concurrency=1 test/slice_end_clipping_test.dart"
-  - "Use Current public reference replay in docs/knowledge/dart-slice-end-overflow.md; September replay below is historical. Arity2.15 retains its separate fresh-intake obligation."
+  - "cd dart && bash ../tools/run_dart_project_data.sh test --concurrency=1 test/input_slice_arity_test.dart test/slice_end_clipping_test.dart"
+  - "bash tools/project_data_run.sh prove -Iperl t/input_slice_arity.t t/logical_receiver_method_contract.t t/typed_source_location_perl_contract.t"
+
 ---
+
+# November24 — free arity repaired with focused proof
+
+DART-STARTUP-READING.2.15.1 restores input_slice(start,width): exactly two
+positional operands. Zero/one/surplus and colon-keyword calls raise typed
+helper_arity_mismatch before their operand expressions run when reached.
+Use input_text() for whole input. Valid count conversion/clipping is unchanged;
+no receiver overload or generic named-argument rule is added.
+
+Dart _validatePositionalHelperArity runs after user-function resolution and
+retains existing logical diagnostic fields/summaries. _callInputSlice no longer
+has empty/one-argument fallbacks. Perl's value-call table admits the exact2 shape;
+_input_slice_arity_error_expr preflights typed nodes and the legacy backstop.
+The old optional-scope normalizer is no longer used for this helper: the actual
+public input_slice(unknown_scope,1,2) source returned ab before repair, although
+that overload was never in the documented signature. The generic error emitter
+retains logical output while giving malformed slicing a marked typed error
+instead of raw handler eval/compile failure.
+
+Authored tests/fixtures/input_slice_arity_cases.json drives Dart18 and Perl17.
+The corrected baseline has8/10 and7/10 controls/failures, then both are GREEN.
+Dart checks native and actual JSON-restored SpecFile. Perl uses public Get and
+actual handler source, typed code/helper/actual/expected/rule fields, and
+arguments_evaluated0. Child rule outputs arrive through diagnosticOutputSink /
+invocation diagnostic_sink, in SW order exactly once; invalid calls emit none.
+No host output is expected. The quiet default sink was an initial observer error.
+Standalone call_spec_handler_subst uses descriptor {handler} slots while Get's
+compiled rule table stores coderefs directly. The source observer projects only
+four named fixture labels and checks every other lowering byte in actual source;
+a separate actual-source probe proves that projection for the continuation too.
+An earlier sole source assertion was therefore not a product failure.
+
+Final focused86659 passes Perl41 and Dart80 plus cursor1, Perl/module/Phase0
+syntax, fatal selected Dart analysis and formatting. Complete Phase0, fresh
+emitted/primary and all-backend/canonical admission2.15.2 are not claimed.
+P1 eager-output2.15.4 is next: post-repair public probes still fail both printed
+input_slice/substr block operands. P2 unsupported receiver2.15.3 follows.
+Intake epochs below remain historical, including the uncredited unknown-helper
+and premature/sink/source observer attempts; no bulk proof outputs enter Git.
+
+# November24 — fresh arity intake, repair in progress
+
+Arity2.15.1 freshly reproduces native/actual JSON-restored zero, one and three
+argument acceptance: xabc/abc/ab. Colon-keyword start/width also returns ab.
+Public Perl Get/source leaves zero/one/three calls raw, returning null with
+runtime_handler/rule_handler_eval undefined-subroutine details (current generated
+line61). Colon-keywords instead leak into source_slice_text operand declarations
+and fail handler compilation. Valid input_slice(1,2) and input_text() agree ab/xabc.
+No runtime repair or fresh carrier admission is claimed by this intake.
+
+A separate receiver defect is owned/scheduled by2.15.3 after eager-output2.15.4:
+`"x".input_slice(1,2)` returns xab on public Perl Get. Actual lowering and captured
+handler contain `return "x".do { my $__ls_input_slice_start = 1;` followed by the
+ordinary source_slice_text call. MethodLowering's typed fluent dispatcher has no
+input_slice receiver case; `_lower_return_payload_expr` then rewrites only the
+inner call in its legacy raw fallback (current MethodLowering.pm9396), and the
+Perl dot concatenates x with ab. Contracts.pm2065-2070 also owns an unanchored
+input_slice lowering pass. Dart reports unsupported runtime fluent method, after
+receiver evaluation. This does not establish an admitted receiver overload.
+2.15.3 must reconcile the typed boundary and intentional raw compatibility before
+repair, then prove literal/effect/continuation controls. The free two-argument
+arity repair does not depend on this separate receiver work.
+
+The initial probes using fail("operand") encounter an unknown helper: Perl
+replaces the enclosing expression with its unsupported marker, while Dart throws
+unknown_helper when it evaluates it. Those cases do not prove effects or arity
+preflight. Permanent regressions use the admitted print output sink instead.
+A separate valid eager-output operand fails Perl compilation, also on substr;
+2.15.4 owns its source-backed cause/repair in [[perl-actionir-ast-block-value-lowering]].
+Current arity regressions use child-rule calls for output effects.
+An early read while the producer was live is uncredited; terminal65808 completed
+both12-row producers with identical Dart native/restored observations and no
+producer stderr. Local output remains ignored; source-backed commands/results
+will be retained with the accepted regression producer, not as proof payloads.
 
 # November24 — typed end clipping repaired
 

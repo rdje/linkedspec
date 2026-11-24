@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-24 — preflight source slicing at typed and legacy boundaries
+
+Dart's renamed _validatePositionalHelperArity adds input_slice's exact2 case after user-function resolution, retaining every existing logical diagnostic field/summary. _callInputSlice now receives two operands; its count conversions and overflow-safe projection stay unchanged. Perl admits input_slice in the value-call table and checks counts/colon-keywords before argument lowering, with a matching legacy backstop. The generic helper-error emitter keeps logical output bytes unchanged. Strict2 removes the old optional-scope loophole; public Get/source independently returned ab for input_slice(unknown_scope,1,2) before repair, although the canonical signature never admitted that overload.
+
+Authored tests/fixtures/input_slice_arity_cases.json feeds Dart18/native+actual JSON and Perl17/public Get/source. Final RED populations are10 malformed cases with8 Dart/7 Perl healthy controls; child rules send admitted print events through invocation sinks in SW order. Initial fail(...) probes were unknown-helper controls, not effect proof. Initial eager-print operands expose a separate real Perl compilation gap (also on substr), owned2.15.4. The first call-based Perl observer incorrectly expected host stdout and literal standalone source; corrected invocation diagnostic_sink and four exact fixture-label handler-slot projections are verified against actual Get output. A continuation needed the same projection; no product change was inferred from that sole observer failure. Final focused selection86659 passes Perl41/Dart80+cursor1, syntax/fatal analysis/format. Post-repair public probes82171 confirm both eager-output failures remain;2.15.4 is next, receiver2.15.3 P2 follows. Full carrier/canonical2.15.2 remains deferred.
+
+Only closed1.36/1.37 narrative fields move verbatim to their existing cards for required repair/defect metadata;51 preservation controls retain every original contract and limit. DBIQNP AST-consumption discussion is queued in the active tree Open Questions, without API approval or a pivot.
+
 ## 2026-11-24 — bound slice width before host-integer addition
 
 _sliceEnd computes start + min(width, size-start) only after callers bound start. _callSlice and _charSubstring keep their existing end guards/coercions; typedSourceSlice keeps clamping and typed span/materialization. This prevents accepted maximal positive widths from wrapping. The character helper has only the pure _callSubstr caller; statement substr/regex_subst dispatches separately through _executeRegexSubstitutionStatement, confirmed by focused regression.

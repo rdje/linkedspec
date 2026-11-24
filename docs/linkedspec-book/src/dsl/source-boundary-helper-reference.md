@@ -459,6 +459,34 @@ Cursor helpers read the live parser cursor. Whole-input helpers ignore the curso
 
 `input_slice(start, width)` evaluates both boundary expressions once, then reads from the whole current input. `input_len()` and `input_end_pos()` are numerically the same today because the input starts at position zero. Use `input_len()` when the concept is width. Use `input_end_pos()` when the concept is a boundary.
 
+Dart and Perl enforce two positional arguments before evaluating the operands
+of a reached `input_slice` call. Missing, surplus and colon-keyword arguments
+raise `helper_arity_mismatch`; they do not supply defaults or ignore extras.
+The diagnostic names the helper and rule and records the actual positional
+count and expected `exactly 2 positional arguments`. Whole-input reads use
+`input_text()`.
+
+Examples on input `xabc`:
+
+| Expression | Result |
+| --- | --- |
+| `input_slice(1, 2)` | `"ab"` |
+| `input_slice(4, 0)` | `""` |
+| `input_text()` | `"xabc"` |
+| `input_slice(1, 2).uppercase()` | `"AB"` |
+| `input_slice()` | arity diagnostic |
+| `input_slice(1)` | arity diagnostic |
+| `input_slice(1, 2, 3)` | arity diagnostic before operands |
+| `input_slice(start: 1, width: 2)` | positional-signature diagnostic |
+
+Perl also rejects a surplus bare leading token instead of treating it as an
+implicit scope. Result-method chains remain supported; a receiver-shaped
+`value.input_slice(...)` is outside this function signature. Its unsupported
+Perl fallback is under separate repair. Printed eager operand blocks also have
+a confirmed Perl compilation limitation; ordinary numeric and rule-call
+operands retain focused controls. See the [current implementation status](../overview/project-status.md)
+for these separately owned composition repairs and wider carrier scope.
+
 Dart now clips an oversized accepted width to the remaining Unicode-scalar input
 before adding the bounded start. With `xabc`, `input_slice(1,9223372036854775807)`
 returns `"abc"` and a start at the end returns `""`; the read leaves the live

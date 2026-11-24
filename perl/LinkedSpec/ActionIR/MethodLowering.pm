@@ -83,11 +83,8 @@ sub _runtime_logical_string_literal {
  return "'$value'"
 }
 
-sub _runtime_logical_arity_expr {
- my ($helper, $actual, $deps) = @_;
- my $expected = ($helper eq 'not')
-  ? 'exactly 1 positional argument'
-  : 'at least 1 positional argument';
+sub _runtime_helper_arity_expr {
+ my ($helper, $actual, $expected, $deps) = @_;
  my $rule_label = ref($deps) eq 'HASH' ? ($deps->{rule_label} // '') : '';
  return 'do { require LinkedSpec::RuntimeDiagnosticOutput; '
   .'LinkedSpec::RuntimeDiagnosticOutput::helper_arity_mismatch('
@@ -97,6 +94,26 @@ sub _runtime_logical_arity_expr {
   .(0 + $actual).', '
   ._runtime_logical_string_literal($expected)
   .') }'
+}
+
+sub _runtime_logical_arity_expr {
+ my ($helper, $actual, $deps) = @_;
+ my $expected = ($helper eq 'not')
+  ? 'exactly 1 positional argument'
+  : 'at least 1 positional argument';
+ return _runtime_helper_arity_expr($helper, $actual, $expected, $deps)
+}
+
+sub _input_slice_arity_error_expr {
+ my ($args, $deps) = @_;
+ my $positional = grep {
+  my $source = ref($_) eq 'HASH' ? ($_->{source} // '') : $_;
+  # Colon-keyword arguments are raw nodes in the current Perl AST.
+  !defined($source) || $source !~ /\A\s*[A-Za-z_]\w*\s*:(?!:)/o;
+ } @$args;
+ return undef if @$args == 2 && $positional == 2;
+ return _runtime_helper_arity_expr('input_slice', $positional,
+  'exactly 2 positional arguments', $deps)
 }
 
 sub _runtime_logical_evaluate_expr {
@@ -4468,6 +4485,7 @@ my $lower_numeric_array_reducer_source_expr = sub {
   return _lower_method_value_expr($source_trimmed, $compat_deps)
  };
  my %ast_value_only_call_arity = (
+  input_slice      => [2, 2],
   trim             => [1, 1],
   lowercase        => [1, 1],
   uppercase        => [1, 1],
@@ -5702,6 +5720,10 @@ my $lower_numeric_array_reducer_source_expr = sub {
 	 return $named_capture if defined($named_capture) && length($named_capture);
 	 my $args = $node->{args} || [];
   return undef unless ref($args) eq 'ARRAY';
+  if (($node->{name} // '') eq 'input_slice') {
+   my $arity_error = _input_slice_arity_error_expr($args, $deps);
+   return $arity_error if defined $arity_error;
+  }
   my $method = $ast_value_only_call_method->($node->{name}, scalar(@$args));
   return undef unless defined($method) && length($method);
 
@@ -7762,8 +7784,9 @@ my $lower_numeric_array_reducer_source_expr = sub {
   return _lower_static_named_capture_call_expr(_parse_method_value_ast_expr($trimmed, $deps), $deps);
  }
  if ($method_call && $method_call->{method} eq 'input_slice') {
-  my $input_slice_args = $normalize_method_args_with_optional_scope->($method_call->{args} || [], 2, 2);
-  return undef unless $input_slice_args;
+  my $input_slice_args = $method_call->{args} || [];
+  my $arity_error = _input_slice_arity_error_expr($input_slice_args, $deps);
+  return $arity_error if defined $arity_error;
 
   my $start_expr = _lower_method_value_expr($input_slice_args->[0], $deps);
   $start_expr = $trim_action_ir_value->($input_slice_args->[0]) unless defined($start_expr) && length($start_expr);

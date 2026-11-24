@@ -1,0 +1,94 @@
+{
+  "valid": [
+    {
+      "id": "small",
+      "expression": "input_slice(1, 2)",
+      "expected": "ab"
+    },
+    {
+      "id": "whole_input",
+      "expression": "input_text()",
+      "expected": "xabc"
+    },
+    {
+      "id": "maximum_width",
+      "expression": "input_slice(1, 9223372036854775807)",
+      "expected": "abc"
+    },
+    {
+      "id": "at_end",
+      "expression": "input_slice(4, 0)",
+      "expected": ""
+    },
+    {
+      "id": "unicode",
+      "expression": "input_slice(1, 2)",
+      "input": "x\ud83d\ude42\u00e9Z",
+      "expected": "\ud83d\ude42\u00e9"
+    },
+    {
+      "id": "result_receiver",
+      "expression": "input_slice(1, 2).uppercase()",
+      "expected": "AB"
+    },
+    {
+      "id": "once_only",
+      "expression": "input_slice(call(SliceStart), call(SliceWidth))",
+      "expected": "ab",
+      "output": "SW"
+    }
+  ],
+  "invalid": [
+    {
+      "id": "zero_arguments",
+      "expression": "input_slice()",
+      "actual_arity": 0
+    },
+    {
+      "id": "one_argument",
+      "expression": "input_slice(1)",
+      "actual_arity": 1
+    },
+    {
+      "id": "three_arguments",
+      "expression": "input_slice(1, 2, 3)",
+      "actual_arity": 3
+    },
+    {
+      "id": "bare_leading_argument",
+      "expression": "input_slice(unknown_scope, 1, 2)",
+      "actual_arity": 3
+    },
+    {
+      "id": "missing_width_effect",
+      "expression": "input_slice(call(SliceStart))",
+      "actual_arity": 1
+    },
+    {
+      "id": "surplus_effects",
+      "expression": "input_slice(call(SliceStart), call(SliceWidth), call(SliceExtra))",
+      "actual_arity": 3
+    },
+    {
+      "id": "keyword_arguments",
+      "expression": "input_slice(start: call(SliceStart), width: call(SliceWidth))",
+      "actual_arity": 0
+    },
+    {
+      "id": "mixed_keyword",
+      "expression": "input_slice(call(SliceStart), width: call(SliceWidth))",
+      "actual_arity": 1
+    },
+    {
+      "id": "source_error_before_continuation",
+      "expression": "input_slice().cat(call(SliceSuffix))",
+      "actual_arity": 0
+    },
+    {
+      "id": "nested_source_error",
+      "expression": "array(input_slice(call(SliceStart)), 7)",
+      "actual_arity": 1
+    }
+  ],
+  "rules": "\nSliceStart:\n I { print(\"S\"); return(1) }\n\nSliceWidth:\n I { print(\"W\"); return(2) }\n\nSliceExtra:\n I { print(\"X\"); return(3) }\n\nSliceSuffix:\n I { print(\"C\"); return(\"!\") }\n"
+}

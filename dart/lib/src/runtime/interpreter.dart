@@ -4710,7 +4710,7 @@ final class LinkedSpecRuntimeEngine {
         'got ${positionalArgs.length} in rule $ruleLabel',
       );
     }
-    _validateLogicalHelperArity(call, helperName, context, ruleLabel);
+    _validatePositionalHelperArity(call, helperName, context, ruleLabel);
     _validateZeroArgumentHelperArity(call, helperName, context, ruleLabel);
     switch (helperName) {
       case 'return':
@@ -7809,9 +7809,6 @@ final class LinkedSpecRuntimeEngine {
     String ruleLabel,
     _CurrentActionEdge? currentEdge,
   ) {
-    if (args.isEmpty) {
-      return context.typedSourceText(ruleLabel, 'input_slice');
-    }
     final start = _nonNegativeInt(
       _evaluateExpression(
         args[0],
@@ -7821,17 +7818,15 @@ final class LinkedSpecRuntimeEngine {
       ),
       0,
     );
-    final width = args.length >= 2
-        ? _nonNegativeInt(
-            _evaluateExpression(
-              args[1],
-              context,
-              ruleLabel,
-              currentEdge: currentEdge,
-            ),
-            context.input.runes.length,
-          )
-        : context.input.runes.length - start;
+    final width = _nonNegativeInt(
+      _evaluateExpression(
+        args[1],
+        context,
+        ruleLabel,
+        currentEdge: currentEdge,
+      ),
+      context.input.runes.length,
+    );
     return context.typedSourceSlice(start, width, ruleLabel, 'input_slice');
   }
 
@@ -7931,7 +7926,7 @@ final class LinkedSpecRuntimeEngine {
     );
   }
 
-  void _validateLogicalHelperArity(
+  void _validatePositionalHelperArity(
     ActionCallExpr call,
     String helperName,
     _RuntimeExecutionContext context,
@@ -7940,6 +7935,7 @@ final class LinkedSpecRuntimeEngine {
     final expected = switch (helperName) {
       'and' || 'or' => 'at least 1 positional argument',
       'not' => 'exactly 1 positional argument',
+      'input_slice' => 'exactly 2 positional arguments',
       _ => null,
     };
     if (expected == null) {
@@ -7953,6 +7949,7 @@ final class LinkedSpecRuntimeEngine {
     final validCount = switch (helperName) {
       'and' || 'or' => positionalCount >= 1,
       'not' => positionalCount == 1,
+      'input_slice' => positionalCount == 2,
       _ => true,
     };
     if (allPositional && validCount) {
@@ -7967,7 +7964,9 @@ final class LinkedSpecRuntimeEngine {
       message,
       diagnostic: context.diagnostic(
         stage: 'helper_arity_mismatch',
-        summary: 'Dart runtime logical-helper arity mismatch',
+        summary: helperName == 'input_slice'
+            ? 'Dart runtime helper arity mismatch'
+            : 'Dart runtime logical-helper arity mismatch',
         detail: message,
         code: 'helper_arity_mismatch',
         helperName: helperName,

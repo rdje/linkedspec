@@ -2,6 +2,8 @@
 id: perl-actionir-ast-block-value-lowering
 title: Perl block values consume ActionIR AST block/statement nodes
 answers:
+  - "why does Perl print inside an input_slice eager operand fail compilation"
+  - "which task owns diagnostic rewriting inside Perl eager block operands"
   - "which original mixed control cases pass on Perl after repair"
   - "how many native and fresh repetitions do Perl mixed control producers cover"
   - "are Perl expression-valued block statements lowered from AST"
@@ -213,3 +215,39 @@ Formal ancestor closeout, canonical CI registration/admission2.9.2 and broader51
 
 
 Reference admission64807 rejected the intake card per-file bound before writing scope metadata. Only this new3.3 narrative moved to the existing Perl canonical home; old intake/history/preservation fields and all limits are unchanged.
+
+## New output/operand composition gap — November24
+
+Owned/scheduled product repair DART-STARTUP-READING.2.15.4 is the P1 successor to free arity2.15.1; P2 receiver2.15.3 follows. Public Get with Top:: -> Done { return(expression) },
+Done: /x/, inputxabc fails handler compilation for both
+input_slice({print("S");1},{print("W");2}) and
+substr({print("S");"xabc"},1,2). Actual call_spec_handler_subst output places
+RuntimeDiagnosticOutput::emit do-statements inside the original bare braces
+assigned to helper temporaries; the required outer do is absent.
+
+The distinguishing public lowering controls input_slice({1},{2}) and
+input_slice({a=1;1},{b=2;2}) produce proper outer do blocks. Manually introducing
+`do { require LinkedSpec::RuntimeDiagnosticOutput; 1 };1` into the first operand
+reproduces raw-brace fallback. Diagnostic-output rewriting therefore exposes an
+unsupported composed host-do statement to subsequent eager-block lowering.
+The original typed AST classifies print operands as block_value, whereas the
+composed source no longer reaches a successful typed block materialization.
+The repair must preserve typed block authority before/through diagnostic rewriting;
+it is separate from malformed input_slice arity. MethodLowering::_lower_block_value_expr
+and the composed helper substitution sequence own the mechanism.
+
+Regenerate the distinguishing lowering with the public tool, replacing the
+expression with each literal control above; use Get/dump_parser_source for the
+handler compilation observation. All outputs remain ignored/local.
+
+```sh
+bash tools/project_data_run.sh perl -Iperl -MLinkedSpec -e 'print LinkedSpec::call_spec_handler_subst("Top", q{return(input_slice({print("S");1},{print("W");2}))}), "\n"'
+```
+
+Initial arity regression30568 reaches6/17 Perl controls with11 failures: ten
+malformed calls plus this valid-operand defect. Its Dart18 has8 controls/10 RED.
+That mixed intake is not the final arity population. The arity fixture now uses
+separately named child rules for admitted print effects; its new baseline is
+required before any runtime changes. No eager-output repair is claimed.
+
+Post-arity public probe82171 still fails both printed eager operands at handler compilation. Numeric/assignment/do contrasts remain relevant. Current arity proof instead observes child-rule effects through invocation diagnostic_sink; the first call-based observer assumed host stdout and literal descriptor-slot source, and is uncredited until corrected. Final source projection is narrowly verified for the four fixture rule labels. No eager-output fix is implied by the passing arity tests.

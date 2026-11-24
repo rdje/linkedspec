@@ -1,14 +1,17 @@
 # MEMORY
 
-- activation_commit: `38309220affcfbc6b6e726c1d8eac23215482240` — clean slice-runtime activation; derive current HEAD from Git.
-- latest_completed_leaf: `DART-STARTUP-READING.2.14.1`; subject `DART-STARTUP-READING.2.14.1: clip slice widths before adding offsets`.
-- active_work_unit: `DART-STARTUP-READING.2.14.1` (done); next2.15.1 pending.
+- activation_commit: `77e7f64c6420460ddf02909868adac4d654b6a7d` — clean input-slice arity activation; derive current HEAD from Git.
+- latest_completed_leaf: `DART-STARTUP-READING.2.15.1`; subject `DART-STARTUP-READING.2.15.1: reject malformed input_slice calls before effects`.
+- active_work_unit: `DART-STARTUP-READING.2.15.1` (done); next2.15.4 pending.
 - run_state: Full PNT, product first under director22/24; continue until paused/stopped or exhausted.
-- next_action: Activate arity2.15.1 from clean HEAD; reconcile documented input_slice(start,width) with actual preflight/Perl lowering, then repair unsupported arities before effects while preserving valid clipping.
+- next_action: Activate P1 eager-output2.15.4 from clean HEAD; reproduce the retained input_slice/substr print/do composition failure and repair the minimum typed-lowering boundary. P2 receiver2.15.3 follows.
 - in_flight_uncommitted: none.
-- local_execution_record: .linkedspec-data/dart-slice-repair-current-jobs.json; prior journals remain ignored/local.
+- local_execution_record: .linkedspec-data/dart-input-slice-arity-current-jobs.json; prior journals remain ignored/local.
+- arity_home: docs/knowledge/dart-input-slice-boundary-gaps.md; tests/fixtures/input_slice_arity_cases.json, dart/test/input_slice_arity_test.dart and t/input_slice_arity.t are authored producers.
+- arity_focused: Dart18/native+actual JSON and Perl17/Get/source GREEN after corrected8/10 and7/10. Direct86659 Perl41/Dart80+cursor1, syntax/fatal analysis/format PASS; current eager-output failures82171 confirmed. Broader2.15.2 deferred.
 - slice_home: docs/knowledge/dart-slice-end-overflow.md and docs/knowledge/dart-input-slice-boundary-gaps.md; canonical new test dart/test/slice_end_clipping_test.dart retains original6+typed8.
-- slice_focused: New49/native+actual SpecFile GREEN after33/16; direct8/fatal analysis/format, current Perl14 values/kinds/context/actual source and exact retained reference recipe PASS. Count/optional/null/Boolean policies retained; regex statements separate. Wider2.14.2 deferred, arity2.15 open.
+- slice_checkpoint: 77e7f64c6420460ddf02909868adac4d654b6a7d; normal/all11/post-pointer/brief0/clean; exact22 identities/diffSHA791fc1fb verified. Focused tier, no new canonical receipt.
+- slice_focused: New49/native+actual SpecFile GREEN after33/16; direct8/fatal analysis/format, current Perl14 values/kinds/context/actual source and exact retained reference recipe PASS. Count/optional/null/Boolean policies retained; regex statements separate. Wider2.14.2 deferred; free arity2.15.1 implemented with focused proof.
 - lexical_checkpoint: 38309220affcfbc6b6e726c1d8eac23215482240; normal20869/all11/post-pointer/brief0/clean; exact25 hashes/diffSHA4234d7c5 and frozen4 verified. Focused; no new canonical HEAD receipt.
 - lexical_home: docs/knowledge/dart-helper-unicode-order-gap.md; authored fixture dart/test/fixtures/lexical_order_contract.json; tools/probe_dart_lexical_order.dart, tools/probe_perl_lexical_order.pl and tools/review_dart_lexical_contract.py.
 - lexical_focused: Frozen53/native+actual SpecFile GREEN after31 RED. New54 GREEN after23/31; unchanged reviewer/source+oracle RED controls, direct54/analyze/format/book/45 preservation controls PASS. Four Hash traversal orders repaired; frozen4 unchanged. Wider2.13.3 deferred.
@@ -21,8 +24,8 @@
 - correction: Initial40RED had6 stale null-match observer failures; corrected34 draft had2 unvalidated mixed comparison targets. Perl agrees1/0; final32RED/29 controls retains qualified reference2. Perl checker coerces a copy to preserve recorded text String kind. Prior local epochs remain separate/uncredited.
 - decision: DART2.12.4 owns deferred mixed integer/double precision/coercion after2.12.3. Director question pending, no policy selected and no blocker to2.12.2. Entry3.2.3.1 needs its existing separate answer.
 - constructor_checkpoint: 0a9cfa1e7/all11/post-pointer0/promoted HEAD receipt0/brief0/clean; landed39-path hash and36 authored inputs match;3 generated baselines local-preserved/ignored/untracked. Canonical/full Dart3565/CLI66x2/corpus105/factory91-32276/Phase01035/original isolated recovery PASS; optional full matrices unclaimed.
-- gate_prerequisite: Exact closed1.35 fields retained in existing selector card;45 preservation controls; every original Goal/Acceptance and all caps unchanged.
+- gate_prerequisite: Exact closed1.36/1.37 fields routed to their existing cards;51 preservation controls; every original Goal/Acceptance and all caps unchanged.
 - deferred: Broader2.8.2/2.9.2/2.10/54.3/full3.2/51.1 and artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain owners under24. The stale overview callback limitation is explicitly2.10-owned, not activated here.
-- discussion: PARSER-AUTHORING-APIS.6 owns closure agenda/agreed follow-up, deferred; capture model, syntax and implementation unselected.
+- discussion: Closure agenda stays deferred under PARSER-AUTHORING-APIS.6. November24 DBIQNP AST-consumption proposal is queued in the active tree Open Questions; no API/implementation approval or pivot.
 - boundaries: Other repositories read-only; RGX/PGEN black boxes. Managed-wrapper setpgid recurrence remains SESSION.7-owned. No history rewrite/push without existing publication prerequisites/authority.
 - cleanup: Last record2026-11-21T05:17:44Z; due secondary work remains deferred while product progress is available. Preserve authored/unique inputs and active outputs; generated outputs stay ignored on this volume.

@@ -2,6 +2,7 @@
 id: dart-diagnostic-output-events
 title: Dart native diagnostic helpers use typed caller-owned per-invocation events
 answers:
+  - "where is the exact Dart startup reading 1.37 record"
   - how do I capture Dart print say and print_each diagnostic output
   - what is Dart RuntimeDiagnosticOutputEvent
   - which Dart runtime methods accept diagnosticOutputSink
@@ -83,3 +84,15 @@ passes with current and clean pinned source, alongside 23 native API tests.
 Neither caller error identity nor stack handling changes. Native trace remains
 separate and unconfigured by this adapter; inherited trace controls leave a
 sentinel file untouched. See [[backend-integration-inventory]] for packaging.
+
+## Closed startup reading .1.37 — preserved November24
+
+Arity2.15.1 routes only these closed narrative fields for required defect and
+verification metadata. Verbatim from2119a1c9b; all contracts/limits remain.
+This is historical reading evidence, not fresh execution proof.
+
+```text
+  Comprehension: Compiled-test helpers finish function body payload/job metadata and 1-based LF source coordinates. Named-mark tests bind exactly seven names and compare the neutral Unicode fixture across native, generated-plan, emitted-state reconstruction and primary CLI routes; they do not compile an independent emitted module or prove same-label recursive isolation. Corpus tests retain concrete portmap/HLink/helper/accumulator/parser-smoke/function/vhistory shapes, full 105-fixture success, controlled scalar/aggregate/dispatch/lifecycle results, mismatch collection, named/bounded selection, dedicated corpus CLI and primary-command separation, manifest schema/count/name/directory/file rejection, and owned temporary-fixture cleanup. Diagnostic tests exercise quiet/eager aliases, scalar rendering, arity-before-effects, wrong-kind silence, immediate exit, synchronous caller error identity, trace separation and generated direct/traced outcomes. Duplicate-slot entry binds exactly fifteen roles, five fixtures and structural target/index identity, then covers native/choice/repetition/cross-target/loaded routes and begins reconstruction through line 123.
+  Findings: No new confirmed defect. All earlier Dart .2.1-.2.23 and startup owners remain pending with their exact evidence. Diagnostic-output callback proof does not close the separately owned semantic-observer wrapping gap .2.8. Current capacity is canonical at bef5dafd; CI evidence intake is committed at eaf4331e under .80.0.
+  Verification: Physically read compiled tests 419-478 through EOF, all 92 named-mark lines, corpus 1-883 in four complete outputs, diagnostic 1-342 in two complete ranges, and duplicate-slot 1-123: 1,500 fragments / 44,134 bytes with exact baseline/current identity and ordered digest. All 38 selected tests pass; the full-corpus test executes 105/105, and the duplicate consumer executes all fifteen declared roles. Neutral named-mark passes seven helpers/three mutations; diagnostic passes three helpers/eleven render cases/six scenarios/8 complete/0 pending/20 mutations; duplicate-slot passes five fixtures/two diagnostics/six runtime rows/7 complete/0 pending/59 mutations. Generated-plan execution and reconstructed emitted payload are distinct from independent emitted compilation; no new cross-backend or MCP proof is claimed. Full declared-scope reconstruction, previous evidence preservation, Knowledge, book, memory, both history checks, doctrines and staged scope/whitespace belong to this focused commit.
+```

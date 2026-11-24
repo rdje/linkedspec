@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-24 — reject malformed input_slice calls before effects
+
+DART-STARTUP-READING.2.15.1 enforces the existing two-positional-argument signature on Dart and Perl. Zero/one/surplus calls and colon-keyword arguments now produce typed helper_arity_mismatch before their operands run. Dart removes its whole-input/suffix fallbacks; Perl replaces raw undefined-helper or compilation fallbacks and rejects the previously tolerated bare leading scope token. Whole input remains input_text(). Valid slicing, count conversion and logical diagnostics retain their contracts.
+
+New Dart18 passes after8 controls/10 failures; Perl17 passes after the corrected7 controls/10 failures. Actual JSON-restored Dart and native Perl Get/source retain Unicode, maximal width, end, result chains and once-only child-rule sink events. Direct selection passes Perl41 and Dart80 plus cursor1, syntax/fatal analysis/format. Printed eager operands and unsupported receiver composition are separately owned2.15.4/.3; broader2.15.2 admission stays deferred. Next product work is the P1 eager-output composition repair after clean landing.
+
 ## 2026-11-24 — clip Dart slice widths before adding offsets
 
 DART-STARTUP-READING.2.14.1 shares one private end calculation across array slice, scalar substring and typed input slicing. Accepted widths are clipped to the remaining length before addition, preserving valid suffixes instead of wrapped RangeErrors or typed nulls. Count conversion, optional/null/Boolean substring behavior and the separate statement regex path retain their existing contracts.
