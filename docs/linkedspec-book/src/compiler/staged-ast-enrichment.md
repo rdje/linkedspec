@@ -200,7 +200,7 @@ not backend exception text. The complete current inventory is:
 Compile-time declaration failures carry the authored origin and bad operand/option. Dispatch failures also carry
 the job id, resolved identity when available, and stage chain. Child failure adds parser/top, path, provenance,
 policy, cache, and nested-diagnostic context. An oversized diagnostic is replaced by the portable
-truncation record. Dart and Perl now terminate if that complete replacement cannot fit; other backend
+truncation record. Dart, Perl and Rust now terminate if that complete replacement cannot fit; remaining backend
 repairs remain open as described below.
 
 ### Current diagnostic byte limitation
@@ -216,7 +216,7 @@ These are canonical compact UTF-8 record sizes. The same 188-byte record appears
 and as a thrown record with `fail`. Current counters debit one logical record, excluding copies and
 list punctuation. A zero counter therefore does not prove that a diagnostic fits its effective grant.
 The audit itself changes no runtime behavior or public-carrier admission. The selected repair
-contract is below; Dart and Perl native focused repairs now pass, while other backend fixes and
+contract is below; Dart, Perl and Rust native focused repairs now pass, while remaining backend fixes and
 executable/canonical adoption are pending. Tiny grants in those backends remain unreliable
 hard caps. Additional historical Perl controls confirmed fatal static-preflight
 and one-depth bypasses; its focused repair now closes both. Other hosts' one-depth behavior
@@ -225,7 +225,7 @@ The authored fixture and `tools/probe_staged_diagnostic_bytes.sh` reproduce the 
 all outputs remain ignored local data. The earlier Dart reading is detailed in
 [Known Dart resource boundary limitations](#known-dart-resource-boundary-limitations).
 
-### Selected hard-cap repair contract — Dart and Perl focused implementations passing
+### Selected hard-cap repair contract — Dart, Perl and Rust focused implementations passing
 
 This budget covers diagnostics from prepared jobs. Input and registry validation retain their
 existing error contract; the separate 128-byte bound below is specifically the terminal
@@ -259,7 +259,7 @@ through both native scheduler entrypoints. Existing fitting diagnostics and mark
 their semantics. One-depth execution continues to leave returned markers inert. Other backend
 repairs, executable-contract adoption and supported-carrier verification remain pending.
 
-For example, a failing Dart or Perl child under a 64-byte diagnostic grant now terminates with the exact
+For example, a failing Dart, Perl or Rust child under a 64-byte diagnostic grant now terminates with the exact
 61-byte error above under all three failure policies. A 189-byte grant accepts the complete 189-byte
 fallback; 188 bytes does not. A second successful child may still finish after the first failure
 spends that allowance. A second failure must abort if no complete diagnostic fits. Entry ceilings,
@@ -276,7 +276,15 @@ recursive execution authority, so returned markers remain inert and callback arg
 Fatal static preflight also receives the remaining invocation allowance: a prior depth's spending cannot
 be bypassed. The original two preflight and three one-depth policy probes now pass their independent
 target checker. The original 11 recursive rows preserve fitting 189-byte fallbacks and 1,674-byte full
-diagnostics. This remains focused native proof; Rust, Julia, Lua and full shared adoption remain open.
+diagnostics. This remains focused native proof; remaining ports and full shared adoption stay open.
+
+Rust `.2.17.5` now passes 39 frozen boundary tests and two existing native compatibility helpers after
+26 RED/15 healthy controls. A synchronous diagnostic counter is shared across each invocation without
+giving one-depth callbacks recursive authority. Prepared stitch errors and fatal preflight use the same
+allowance. The original 64-byte compatibility input is preserved; its old oversized-success expectation
+becomes the selected terminal error. Crate checking, formatting and the original 11 native observations
+pass, including fitting 189-byte fallbacks and 1,671-byte complete diagnostics. The full emitted-carrier
+consumer is separately deferred until feature completion; Julia, Lua and shared adoption remain open.
 
 ## Recursion, cancellation, and detachment
 

@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-24 — enforce hard staged diagnostic byte limits in Rust
+
+DART-STARTUP-READING.2.17.5 enforces ADR0143 through Rust one-depth/recursive settlement and prepared/preflight errors. One synchronous diagnostic counter preserves callback authority and the public resource record; fallback recheck precedes exact debit or fixed terminal failure. Frozen39 plus existing native2 move26 RED/15 healthy to41 GREEN; original11, crate check and format pass. Original64 input and the entire prior consumer are preserved apart from the selected expectation and two focused entrypoints. Full carrier/shared adoption remains deferred; Julia follows the settled shared decision.
+
 ## 2026-11-24 — enforce hard staged diagnostic byte limits in Perl
 
 DART-STARTUP-READING.2.17.4 enforces ADR0143 through both Perl entrypoints and fatal preflight. A required diagnostic counter replaces both undef bypasses without enabling one-depth recursion; complete fallback recheck and exact debit precede policy settlement. Frozen 39 controls move 25 RED/14 healthy to GREEN; unchanged legacy143, original11 native rows, preflight2/one-depth3 target oracle and syntax pass. Other ports and executable/carrier/canonical adoption remain pending; next Rust2.17.5.

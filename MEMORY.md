@@ -1,21 +1,21 @@
 # MEMORY
 
-- activation_commit: `993c28228e3d279f88286114815b638ba426f334` — clean Perl diagnostic-byte repair activation; derive HEAD from Git.
-- latest_completed_leaf: `DART-STARTUP-READING.2.17.4`; subject `DART-STARTUP-READING.2.17.4: enforce hard staged diagnostic byte caps in Perl`.
-- active_work_unit: `DART-STARTUP-READING.2.17.4` (completed); clean handoff to Rust2.17.5.
+- activation_commit: `def980ac37a621c8c21560659a17c3b158b6b7aa` — clean Rust diagnostic-byte repair activation; derive HEAD from Git.
+- latest_completed_leaf: `DART-STARTUP-READING.2.17.5`; subject `DART-STARTUP-READING.2.17.5: enforce hard staged diagnostic byte caps in Rust`.
+- active_work_unit: `DART-STARTUP-READING.2.17.5` (completed); clean handoff to Julia2.14 native repair.
 - run_state: Full PNT, product first under22/24; continue until paused/stopped or exhausted.
-- next_action: Activate Rust2.17.5 from clean committed HEAD; port shared hard diagnostic caps through one-depth/recursive/prepared/preflight paths with original inputs and frozen RED/GREEN, then existing Julia/Lua owners.
+- next_action: From clean HEAD, continue JULIA-STARTUP-READING.2.14: record that the shared .2.14.1 decision is fulfilled by ADR0143/56e4bb3b, then activate implementation .2.14.2 after checking its startup prerequisites. Preserve native inputs and add frozen one-depth/recursive controls. Lua and full adoption follow.
 - in_flight_uncommitted: none; intended clean post-landing state. Actual native jobs and exact candidate identities remain in the ignored execution journal until verified.
-- local_execution_record: .linkedspec-data/perl-diagnostic-byte-limits-current-jobs.json; frozen39/direct143/original11/preflight2/one-depth3/syntax PASS. Prior Dart journal completed clean normal8486/exact17/focused4/frozen2.
-- latest_checkpoint: Perl2.17.4 focused implementation complete; normal hooks/post-commit identity checks govern landing. No canonical receipt/push; derive current HEAD from Git.
-- current_home: ADR0143, docs/knowledge/staged-diagnostic-byte-accounting.md and docs/knowledge/perl-staged-diagnostic-hard-caps.md; Dart/Perl focused repairs pass, other ports and full adoption pending.
+- local_execution_record: .linkedspec-data/rust-diagnostic-byte-limits-current-jobs.json; frozen39/native2/original11/crate/format/source PASS. Prior Perl journal completed clean normal78629/post86259/exact19/focused5/frozen1.
+- latest_checkpoint: Rust2.17.5 focused implementation complete; normal hooks/post-commit identity checks govern landing. No canonical receipt/push; derive current HEAD from Git.
+- current_home: ADR0143, docs/knowledge/staged-diagnostic-byte-accounting.md and docs/knowledge/rust-staged-diagnostic-hard-caps.md; Dart/Perl/Rust focused repairs pass, Julia/Lua and full adoption pending.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
 - other_product_homes: docs/knowledge/dart-large-number-helper-corruption.md; docs/knowledge/dart-helper-unicode-order-gap.md; docs/knowledge/dart-slice-end-overflow.md. Use Knowledge Map if a path/query changed; do not excavate old live chronology.
 - canonical_boundary: Last full receipt is constructor0a9cfa1e7; exact full Dart3565/CLI66x2/corpus105 and prior qualified gates apply to that identity. Later focused commits do not inherit its canonical receipt.
 - deferred_verification: Broader2.8.2/2.9.2/2.10/2.12.3/2.13.3/2.14.2/2.15.2/2.16.2/2.28.2, startup54.3/full3.2/51.1 retain owners until the agreed product implementations are ready.
-- deferred_decisions: Hard diagnostic caps are settled; Dart/Perl focused native repairs pass, remaining ports and executable/carrier/canonical adoption pending. Mixed arithmetic2.12.4 and Entry3.2.3.1 retain nonblocking questions.
+- deferred_decisions: Hard diagnostic caps settled; Dart/Perl/Rust native focus passes. Julia/Lua implementations and full executable/carrier/canonical adoption remain. Mixed2.12.4 and Entry3.2.3.1 retain nonblocking questions.
 - secondary_findings: DART2.30 owns returned-marker charge27 versus peer1, deferred P2 after byte repair. DART2.27 owns stale Perl-only emitter intro; SPEC…7.2.2.1 owns quoted helper metadata. Keep secondary work deferred under24.
 - discussion: PARSER-AUTHORING-APIS.8–.12/closure6 stay deferred. Canonical docs/knowledge/parser-authoring-dbinp-intake.md owns the service/AST agenda; prefer coherent native APIs with no additional mandatory file, optional manifests only after a worked flow proves need.
 - maintenance: Artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain deferred owners. Known managed-wrapper setpgid recurrence remains SESSION.7-owned; it did not prevent the verified final book render.

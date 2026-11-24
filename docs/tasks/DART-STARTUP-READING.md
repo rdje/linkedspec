@@ -2074,13 +2074,18 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Commit: This commit.
 
 - ID: `DART-STARTUP-READING.2.17.5`
-  Status: `pending`
+  Status: `done`
+  Activation: `def980ac37a621c8c21560659a17c3b158b6b7aa`; clean/all11/exact19.
+  Verification tier: `focused`
+  Focused checks: Original11/both APIs; bounds/entry/cumulative/policies/lineage/preflight/stitch/inert; existing native helpers, crate check/format, book/integrity.
+  Canonical trigger: Full carrier consumer/shared2.17.3 after all ports; final push.
+  Claim verification: none: Deterministic native bounds/compatibility assertions; no performance/admission claim.
   Goal: Repair Rust staged diagnostic byte overruns under the selected shared rule.
   Dependencies: `.2.17.1`; priority P1, after accounting decision.
   Evidence: .2.17.1.1 admitted API reproduces original seven diagnostic sizes; entry64 retains188; lineage373; fail throws188. Recipe/card: docs/knowledge/staged-diagnostic-byte-accounting.md.
   Acceptance: Enforce selected effective/cumulative limits with exact policies, lineage and fitting controls; keep focused implementation separate from supported-carrier/canonical admission.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: Frozen39/native2:26 RED/15 healthy to41 GREEN; original11, crate/format PASS. Whole prior consumer/input oracle plus3 corruptions PASS. Book/integrity govern landing; full carrier/shared2.17.3 deferred.
+  Commit: This commit.
 
 - ID: `DART-STARTUP-READING.2.18`
   Status: `in_progress`
@@ -2582,13 +2587,11 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 ## Current Frontier
 
-Product-first PNT under22/24. Inline2.29.1 passes44/selected197 and Perl13 including the existing scoped-policy contrast. Audit2.17.1.1 records66 API observations/42 byte-cap RED controls. Hard-cap decision2.17.1.2 settled; native repairs next; independent call-counter2.18.1 passesnew19/selected38 selected. Provenance2.19.1 passes26/selected64 and original17/neutral0 mismatches. Semantic source2.20.1 passes21/selected31 and original9 exact-field comparison. Dart2.17.2 passes58/direct19/original11; Perl2.17.4 passes39/direct143/original11/preflight2/one-depth3; next Rust5 and existing Julia/Lua owners.
-Broader2.12.3/2.13.3/2.14.2/2.15.2/2.16.2/2.28.2/2.29.2, mixed2.12.4/source2.13.4 and maintenance stay deferred.
-Entry3.2.3.1 retains its separate director question.
+Product-first PNT under22/24. Dart/Perl/Rust native hard caps pass focused checks. Julia/Lua implementations precede full shared2.17.3; other owners remain deferred under24.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.17.5` | `pending` | Port the shared hard-cap target to Rust. |
+| 1 | `JULIA-STARTUP-READING.2.14.1` | `pending` | Record settled ADR0143 before native2.14.2. |
 
 ## Decisions
 

@@ -1303,18 +1303,17 @@ fn prove_recursive_authority(neutral: &Value) {
             Err(json!({"code": "child_parse_error", "detail": "x".repeat(1024)}))
         }),
     );
-    let truncated = enrich_recursively(
+    let exhausted = enrich_recursively(
         &diagnostic_registry,
         &json!({"payload": staged_marker("bad", 0, "replace_marker", None, "keep_text")}),
         &diagnostic_options,
         &open_authority,
     )
-    .expect("oversized keep-text diagnostic is bounded");
+    .expect_err("no complete diagnostic fits the unchanged 64-byte grant");
     assert_eq!(
-        truncated.diagnostics[0]["code"],
-        "staged_diagnostic_truncated"
+        exhausted.as_record(),
+        json!({"code": "staged_diagnostic_limit_exceeded", "phase": "execute"})
     );
-    assert_eq!(truncated.resources.remaining_diagnostic_bytes, 0);
 
     let cancel_checks = Arc::new(AtomicUsize::new(0));
     let safe_cancel_authority = {
@@ -1416,6 +1415,17 @@ impl Drop for EmittedProject {
     fn drop(&mut self) {
         let _ = fs::remove_dir_all(&self.root);
     }
+}
+
+// Keep focused native compatibility available without rebuilding emitted carriers.
+#[test]
+fn native_current_depth_authority() {
+    prove_current_depth_authority(&contract());
+}
+
+#[test]
+fn native_recursive_authority() {
+    prove_recursive_authority(&contract());
 }
 
 #[test]

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Full product-first PNT under22/24. DART-STARTUP-READING.2.17.4 enforces ADR0143 through both Perl entrypoints and fatal preflight. A required diagnostic counter replaces both undef bypasses without enabling one-depth recursion; complete fallback recheck and exact debit precede policy settlement. Frozen 39 controls move 25 RED/14 healthy to GREEN; unchanged legacy143, original11 native rows, preflight2/one-depth3 target oracle and syntax pass. Other ports and executable/carrier/canonical adoption remain pending; next Rust2.17.5.
+Full product-first PNT under22/24. DART-STARTUP-READING.2.17.5 enforces ADR0143 through Rust one-depth/recursive settlement and prepared/preflight errors. One synchronous diagnostic counter preserves callback authority and the public resource record; fallback recheck precedes exact debit or fixed terminal failure. Frozen39 plus existing native2 move26 RED/15 healthy to41 GREEN; original11, crate check and format pass. Original64 input and the entire prior consumer are preserved apart from the selected expectation and two focused entrypoints. Full carrier/shared adoption remains deferred; Julia follows the settled shared decision.
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.17.4 enforces ADR0143 through both Perl entrypoints and fatal preflight. A required diagnostic counter replaces both undef bypasses without enabling one-depth recursion; complete fallback recheck and exact debit precede policy settlement. Frozen 39 controls move 25 RED/14 healthy to GREEN; unchanged legacy143, original11 native rows, preflight2/one-depth3 target oracle and syntax pass. Other ports and executable/carrier/canonical adoption remain pending; next Rust2.17.5. Normal hooks govern landing.
+DART-STARTUP-READING.2.17.5 enforces ADR0143 through Rust one-depth/recursive settlement and prepared/preflight errors. One synchronous diagnostic counter preserves callback authority and the public resource record; fallback recheck precedes exact debit or fixed terminal failure. Frozen39 plus existing native2 move26 RED/15 healthy to41 GREEN; original11, crate check and format pass. Original64 input and the entire prior consumer are preserved apart from the selected expectation and two focused entrypoints. Full carrier/shared adoption remains deferred; Julia follows the settled shared decision. Normal hooks govern landing.
 
 ## Next Action
 
-After clean Perl landing, activate DART-STARTUP-READING.2.17.5. Port the selected hard-cap contract to Rust through both native entrypoints, including prepared errors and fatal preflight. Preserve original inputs, observe frozen RED/GREEN, and keep shared canonical adoption deferred until all ports are implemented.
+From clean HEAD, continue JULIA-STARTUP-READING.2.14: record that the shared .2.14.1 decision is fulfilled by ADR0143/56e4bb3b, then activate implementation .2.14.2 after checking its startup prerequisites. Preserve native inputs and add frozen one-depth/recursive controls. Lua and full adoption follow.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.17.5 —Rust hard caps; frozen39/native2/original11/crate/format and complete prior-consumer input preservation PASS; full carriers deferred.
 - DART-STARTUP-READING.2.17.4 —Perl hard caps and both undef bypasses repaired; frozen39/direct143/original11/preflight2/one-depth3/syntax PASS; full adoption pending.
 - DART-STARTUP-READING.2.17.2 —Hard byte caps/fixed terminal error; frozen58/direct19/original11/analysis/format PASS; other ports and carriers pending.
 - DART-STARTUP-READING.2.17.1.2 —Hard-cap repair target settled; native/carrier implementation pending; Perl preflight/one-depth controls and92-field preservation.
@@ -29,7 +30,6 @@ After clean Perl landing, activate DART-STARTUP-READING.2.17.5. Port the selecte
 - PARSER-AUTHORING-APIS.7 —Service/AST agenda owned; five assessments deferred, current product frontier retained.
 - DART-STARTUP-READING.2.15.1 —Exact2 preflight; new Dart18/Perl17, direct Perl41/Dart80+cursor1 and syntax/analysis/format PASS; wider admission deferred.
 - DART-STARTUP-READING.2.14.1 —Safe array/string/typed-source ends; original14/new49/direct8/Perl14/analysis/format/book PASS; wider admission deferred.
-- DART-STARTUP-READING.2.13.2 —Eight scalar-order seams repaired; frozen53/new54/direct54/reviewer/analysis/format/book PASS; wider admission deferred.
 
 ## History
 

@@ -295,7 +295,12 @@ struct InvocationState {
     remaining_steps: u64,
     total_calls: u64,
     remaining_result_nodes: u64,
-    remaining_diagnostic_bytes: u64,
+}
+
+// Diagnostic settlement is synchronous and independent of callback authority.
+// One-depth execution shares this counter without enabling recursive contexts.
+struct DiagnosticBudget {
+    remaining_bytes: u64,
 }
 
 type Callback =
@@ -1121,6 +1126,9 @@ pub fn enrich_current_depth(
     options: &Value,
 ) -> Result<StagedEnrichmentOutcome, StagedAstEnrichmentError> {
     let options = EnrichmentOptions::from_value(options)?;
+    let mut diagnostic_budget = DiagnosticBudget {
+        remaining_bytes: options.caller_ceilings.max_diagnostic_bytes,
+    };
     let mut working = ast.clone();
     let mut discovered = Vec::new();
     discover_current_depth(&working, &mut Vec::new(), &mut discovered);
@@ -1130,12 +1138,20 @@ pub fn enrich_current_depth(
         .collect::<Result<Vec<_>, _>>()?;
     plans.sort_by(compare_plans);
     for plan in &plans {
-        validate_stitch_target(&working, plan)?;
+        budgeted_plan_result(
+            &mut diagnostic_budget,
+            plan,
+            validate_stitch_target(&working, plan),
+        )?;
     }
 
     let mut diagnostics = Vec::new();
     for plan in &mut plans {
-        validate_stitch_target(&working, plan)?;
+        budgeted_plan_result(
+            &mut diagnostic_budget,
+            plan,
+            validate_stitch_target(&working, plan),
+        )?;
         let cached = registry.cached_plan(plan);
         debug_assert_eq!(cached.resolved_spec_id, plan.resolved_spec_id);
         debug_assert_eq!(cached.top_rule, plan.top_rule);
@@ -1154,16 +1170,30 @@ pub fn enrich_current_depth(
                 &plan.sidecar,
             ) {
                 Ok(result) => {
-                    stitch_value(&mut working, plan, result)?;
+                    budgeted_plan_result(
+                        &mut diagnostic_budget,
+                        plan,
+                        stitch_value(&mut working, plan, result),
+                    )?;
                     plan.sidecar["state"] = json!("succeeded");
                 }
-                Err(diagnostic) => {
-                    settle_failure(&mut working, plan, diagnostic, &mut diagnostics)?
-                }
+                Err(diagnostic) => settle_failure(
+                    &mut working,
+                    plan,
+                    diagnostic,
+                    &mut diagnostics,
+                    &mut diagnostic_budget,
+                )?,
             },
             Ok(Err(child)) => {
                 let diagnostic = child_failure_diagnostic(&plan.sidecar, &child, false);
-                settle_failure(&mut working, plan, diagnostic, &mut diagnostics)?;
+                settle_failure(
+                    &mut working,
+                    plan,
+                    diagnostic,
+                    &mut diagnostics,
+                    &mut diagnostic_budget,
+                )?;
             }
             Err(_) => {
                 let diagnostic = child_failure_diagnostic(
@@ -1171,7 +1201,13 @@ pub fn enrich_current_depth(
                     &json!({"code": "staged_child_exception"}),
                     false,
                 );
-                settle_failure(&mut working, plan, diagnostic, &mut diagnostics)?;
+                settle_failure(
+                    &mut working,
+                    plan,
+                    diagnostic,
+                    &mut diagnostics,
+                    &mut diagnostic_budget,
+                )?;
             }
         }
     }
@@ -1191,13 +1227,15 @@ pub fn enrich_recursively(
     authority: &StagedRecursiveAuthority,
 ) -> Result<StagedRecursiveOutcome, StagedAstEnrichmentError> {
     let options = EnrichmentOptions::from_value(options)?;
+    let mut diagnostic_budget = DiagnosticBudget {
+        remaining_bytes: options.caller_ceilings.max_diagnostic_bytes,
+    };
     let invocation = Arc::new(Mutex::new(InvocationState {
         remaining_steps: authority
             .remaining_steps
             .min(options.caller_ceilings.max_steps),
         total_calls: authority.total_calls,
         remaining_result_nodes: options.caller_ceilings.max_result_nodes,
-        remaining_diagnostic_bytes: options.caller_ceilings.max_diagnostic_bytes,
     }));
     let mut working = ast.clone();
     let mut discovered = Vec::new();
@@ -1228,19 +1266,29 @@ pub fn enrich_recursively(
             .collect::<Result<Vec<_>, _>>()?;
         plans.sort_by(compare_plans);
         for plan in &plans {
-            validate_stitch_target(&working, plan)?;
+            budgeted_plan_result(
+                &mut diagnostic_budget,
+                plan,
+                validate_stitch_target(&working, plan),
+            )?;
         }
         for plan in &plans {
             if plan.sidecar["failure_policy"] == "fail"
                 && let Some(diagnostic) = &plan.preflight_diagnostic
             {
-                let diagnostic = bounded_diagnostic(&invocation, plan, diagnostic);
+                let diagnostic = bounded_diagnostic(&mut diagnostic_budget, plan, diagnostic)?;
                 return Err(StagedAstEnrichmentError { record: diagnostic });
             }
         }
 
-        let settled =
-            execute_recursive_depth(registry, &mut working, &mut plans, authority, &invocation)?;
+        let settled = execute_recursive_depth(
+            registry,
+            &mut working,
+            &mut plans,
+            authority,
+            &invocation,
+            &mut diagnostic_budget,
+        )?;
         sidecars.extend(plans.into_iter().map(|plan| plan.sidecar));
         diagnostics.extend(settled.diagnostics);
         queue = settled.next_depth;
@@ -1253,7 +1301,7 @@ pub fn enrich_recursively(
             remaining_steps: state.remaining_steps,
             total_calls: state.total_calls,
             remaining_result_nodes: state.remaining_result_nodes,
-            remaining_diagnostic_bytes: state.remaining_diagnostic_bytes,
+            remaining_diagnostic_bytes: diagnostic_budget.remaining_bytes,
         }
     };
     Ok(StagedRecursiveOutcome {
@@ -1575,11 +1623,16 @@ fn execute_recursive_depth(
     plans: &mut [PreparedPlan],
     authority: &StagedRecursiveAuthority,
     invocation: &Arc<Mutex<InvocationState>>,
+    diagnostic_budget: &mut DiagnosticBudget,
 ) -> Result<RecursiveDepthOutcome, StagedAstEnrichmentError> {
     let mut next_depth = Vec::new();
     let mut diagnostics = Vec::new();
     for plan in plans {
-        validate_stitch_target(working, plan)?;
+        budgeted_plan_result(
+            diagnostic_budget,
+            plan,
+            validate_stitch_target(working, plan),
+        )?;
         let mut diagnostic = plan.preflight_diagnostic.clone();
         let mut detached_result = None;
 
@@ -1634,8 +1687,13 @@ fn execute_recursive_depth(
         }
 
         if let Some(diagnostic) = diagnostic {
-            let diagnostic = bounded_diagnostic(invocation, plan, &diagnostic);
-            settle_failure(working, plan, diagnostic, &mut diagnostics)?;
+            settle_failure(
+                working,
+                plan,
+                diagnostic,
+                &mut diagnostics,
+                diagnostic_budget,
+            )?;
             continue;
         }
 
@@ -1652,7 +1710,8 @@ fn execute_recursive_depth(
             state.remaining_result_nodes =
                 state.remaining_result_nodes.saturating_sub(result_nodes);
         }
-        let base_path = result_base_path(working, plan)?;
+        let base_path =
+            budgeted_plan_result(diagnostic_budget, plan, result_base_path(working, plan))?;
         let mut child_frames = plan.active_frames.clone();
         child_frames.push(StageFrame {
             tuple: plan.active_tuple.clone(),
@@ -1665,7 +1724,7 @@ fn execute_recursive_depth(
                 .to_owned(),
         });
         collect_queued_markers(&result, &base_path, &child_frames, &mut next_depth);
-        stitch_value(working, plan, result)?;
+        budgeted_plan_result(diagnostic_budget, plan, stitch_value(working, plan, result))?;
         plan.sidecar["state"] = json!("succeeded");
     }
     Ok(RecursiveDepthOutcome {
@@ -1956,24 +2015,34 @@ fn settle_failure(
     plan: &mut PreparedPlan,
     diagnostic: Value,
     diagnostics: &mut Vec<Value>,
+    diagnostic_budget: &mut DiagnosticBudget,
 ) -> Result<(), StagedAstEnrichmentError> {
+    let diagnostic = bounded_diagnostic(diagnostic_budget, plan, &diagnostic)?;
     diagnostics.push(diagnostic.clone());
     plan.sidecar["diagnostic"] = diagnostic.clone();
     match plan.sidecar["failure_policy"].as_str() {
         Some("fail") => Err(StagedAstEnrichmentError { record: diagnostic }),
         Some("keep_text") => {
-            materialize_marker_text(working, plan)?;
+            budgeted_plan_result(
+                diagnostic_budget,
+                plan,
+                materialize_marker_text(working, plan),
+            )?;
             plan.sidecar["state"] = json!("failed_keep_text");
             Ok(())
         }
         Some("diagnostic_node") => {
-            stitch_value(
-                working,
+            budgeted_plan_result(
+                diagnostic_budget,
                 plan,
-                json!({
-                    "kind": "staged_parse_diagnostic",
-                    "diagnostic": diagnostic,
-                }),
+                stitch_value(
+                    working,
+                    plan,
+                    json!({
+                        "kind": "staged_parse_diagnostic",
+                        "diagnostic": diagnostic,
+                    }),
+                ),
             )?;
             plan.sidecar["state"] = json!("failed_diagnostic_node");
             Ok(())
@@ -2277,16 +2346,30 @@ fn rebase_diagnostic(
     Ok(Value::Object(rebased))
 }
 
+// Only pass uncharged pure-operation results here. Failure-policy settlement
+// charges before dispatch and must not be wrapped, which would charge twice.
+fn budgeted_plan_result<T>(
+    budget: &mut DiagnosticBudget,
+    plan: &PreparedPlan,
+    result: Result<T, StagedAstEnrichmentError>,
+) -> Result<T, StagedAstEnrichmentError> {
+    match result {
+        Ok(value) => Ok(value),
+        Err(error) => Err(StagedAstEnrichmentError {
+            record: bounded_diagnostic(budget, plan, &error.record)?,
+        }),
+    }
+}
+
 fn bounded_diagnostic(
-    invocation: &Arc<Mutex<InvocationState>>,
+    budget: &mut DiagnosticBudget,
     plan: &PreparedPlan,
     diagnostic: &Value,
-) -> Value {
-    let mut state = invocation.lock().expect("staged invocation mutex poisoned");
+) -> Result<Value, StagedAstEnrichmentError> {
     let maximum = plan.effective["max_diagnostic_bytes"]
         .as_u64()
         .unwrap_or(0)
-        .min(state.remaining_diagnostic_bytes);
+        .min(budget.remaining_bytes);
     let mut owned = diagnostic.clone();
     let mut bytes = canonical_json(&owned).len() as u64;
     if bytes > maximum {
@@ -2299,8 +2382,15 @@ fn bounded_diagnostic(
         });
         bytes = canonical_json(&owned).len() as u64;
     }
-    state.remaining_diagnostic_bytes = state.remaining_diagnostic_bytes.saturating_sub(bytes);
-    owned
+    if bytes > maximum {
+        // ADR0143: fixed 61-byte record under a separate 128-byte transport cap.
+        // No child diagnostic, lineage or caller-controlled data can escape here.
+        return Err(StagedAstEnrichmentError {
+            record: json!({"code": "staged_diagnostic_limit_exceeded", "phase": "execute"}),
+        });
+    }
+    budget.remaining_bytes -= bytes;
+    Ok(owned)
 }
 
 fn payload_digest(text: &str) -> String {
