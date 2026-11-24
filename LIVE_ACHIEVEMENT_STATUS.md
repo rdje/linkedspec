@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Full PNT, product first under22/24. Named-capture2.28.1 passes65/selected153 Dart and Perl19. Next2.29.1 repairs the separately confirmed compound-class inline-flag corruption; diagnostic accounting2.17.1 follows. Broader carriers, service discussions and maintenance remain deferred.
+Full PNT, product first under22/24. Inline2.29.1 passes44/selected197 and Perl13 including the existing scoped-policy contrast. Next2.17.1 reconciles staged diagnostic byte accounting; wider carriers, service discussions and maintenance retain deferred owners.
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.28.1 preserves escaped/class text and real Python-style named captures, including recognized nested POSIX tokens. Original56 retains25 RED/31 controls; three added cases produce7 RED/58 controls then65 GREEN. Lower80/direct8, fatal analysis/format and Perl19 regex/Get/source pass. Incomplete normal50234 was stopped before landing; final normal workflow governs the complete candidate. Broader2.28.2/CI registration remains deferred.
+DART-STARTUP-READING.2.29.1 preserves inline-looking class text through the shared lexical walk. Unchanged44 GREEN after26 RED/18 controls; named65/lower80/direct8 yield197, with fatal analysis/format. Perl13 passes12 shared outcomes/1 existing scope contrast; all5 public compound rows agree and original3 outputs are unchanged. Normal hooks govern landing; broader2.29.2/2.28.2/2.16.2 remains deferred.
 
 ## Next Action
 
-Activate DART-STARTUP-READING.2.29.1 after clean named-capture landing. Retain the authored public inline/POSIX witness and real-flag control, prove native/actual JSON boundaries, then repair the literal context without changing scoped-flag lifting. A fresh session is recommended at this clean handoff; PNT is not paused.
+Activate DART-STARTUP-READING.2.17.1 after clean inline landing. Reconcile UTF-8 diagnostic byte accounting and mandatory sentinel fields against reference/staged backend authorities before selecting a compatible repair. Keep service/closure assessments and maintenance deferred.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.29.1 —Inline class literals; unchanged44/selected197/Perl13/probe5/analysis/format PASS; wider admission deferred.
 - DART-STARTUP-READING.2.28.1 —Compound-aware named literals; original56/expanded65/selected153/Perl19/source/analysis/format PASS; inline2.29 next.
 - DART-STARTUP-READING.2.16.1 —Literal-safe lower bounds; unchanged80/direct88/Perl6/source/analysis/format PASS; separate named class repair2.28 next.
 - DART-STARTUP-READING.2.15.3.1 —Typed receiver preflight; new Perl19/Dart17, direct57/84 and analysis/format PASS; raw compatibility preserved.
@@ -29,7 +30,6 @@ Activate DART-STARTUP-READING.2.29.1 after clean named-capture landing. Retain t
 - DART-STARTUP-READING.2.11.2 —Copied splice stream; unchanged29/native+SpecFile/selected6 GREEN; full carrier/admission next.
 - DART-STARTUP-READING.2.11.1 —Contract29/original9/4 boundaries frozen; Dart20 RED/9 controls, Perl9 values/returns PASS; implementation next.
 - DART-STARTUP-READING.2.9.3.3 —Original33/MVP focused-reconciled;183/3 files/native73x2/fresh73x2/guards2/book8 PASS; canonical separate.
-- DART-STARTUP-READING.2.9.3.2.2.2 —Early marker fallback;55/native43x2/fresh43x2/book4/direct1754 and source/arity guards PASS; full33 next.
 
 ## History
 

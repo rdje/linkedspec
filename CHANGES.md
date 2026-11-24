@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-24 — preserve literal inline flags in Dart regex classes
+
+DART-STARTUP-READING.2.29.1 routes inline modifier recognition through the existing compound-class-aware token walker, removing the duplicate scanner and obsolete flag predicate. Literal i/m/s and scoped-looking text inside classes retain their bytes and do not set options. Real modifier grammar, global scoped-flag lifting, explicit option merging and public/schema fields remain unchanged.
+
+Unchanged44 tests move26 RED/18 controls to GREEN through public/native/actual JSON routes; named65/lower80/direct8 produce197 selected, with fatal selected analysis/format passing. Perl13 public regex/Get/source cases pass, including12 shared outcomes and the explicit existing scoped-policy contrast. All5 compound probe rows now agree, and original3 adjacent outputs remain byte-identical. Exact input/book and78 closed-field preservation controls retain original contracts/caps. Book/live/roadmap records agree; wider2.29.2/2.28.2/2.16.2 and CI registration remain deferred. Next product2.17.1 reconciles staged diagnostic byte accounting.
+
 ## 2026-11-24 — preserve literal text during Dart named-capture normalization
 
 DART-STARTUP-READING.2.28.1 limits Python-style capture translation to executable tokens outside escaped text/classes. A private lexical walk serves named and lower-bound passes with separate unchanged grammars, preserving recognized nested POSIX tokens through their inner close. Literal P survives positive/compound classes and remains excluded by negated classes. Real capture identity, source, options, offsets, tie order and host errors retain controls.

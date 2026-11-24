@@ -18,7 +18,7 @@ date: 2026-11-24
 status: current
 tags: [dart, regex, corpus, DART-BACKEND-PARITY]
 evidence: "Basic normalizer DART6.2.4.1 and bounded structural6.2.4.6; TYPE23.2.12 adds literal x/unknown/invalid helper boundaries. Full prior record at Gitd08fb16f5d709964351903c32fce6cfadcaa4dbe for this path."
-reverify: "cd dart && bash ../tools/run_dart_project_data.sh test --concurrency=1 test/regex_named_capture_literal_test.dart test/regex_quantifier_literal_test.dart test/runtime_matching_test.dart && cd .. && bash tools/project_data_run.sh prove -Iperl t/dart_named_capture_literal_reference.t"
+reverify: "cd dart && bash ../tools/run_dart_project_data.sh test --concurrency=1 test/regex_inline_flag_literal_test.dart test/regex_named_capture_literal_test.dart test/regex_quantifier_literal_test.dart test/runtime_matching_test.dart && cd .. && bash tools/project_data_run.sh prove -Iperl t/dart_inline_flag_literal_reference.t"
 ---
 
 The bridge is deliberately a dialect normalizer, not a replacement regex engine.
@@ -160,7 +160,7 @@ fixture rows/four errors and test producer remain unchanged. Three authored
 compound-class extensions retain the witness, digit control and a real capture
 after the compound class. Expanded RED/GREEN and the final outcome follow below.
 
-## Final compound-aware named-capture outcome
+## Named-capture2.28.1 outcome before inline successor
 
 The shared walk now recognizes an existing supported POSIX class token through
 `_posixCharacterClassAt` while inside an outer class. It copies that token's
@@ -189,8 +189,71 @@ claim native/restored/emitted recurrence for that distinct defect. Run from dart
 `bash ../tools/run_dart_project_data.sh run ../tools/probe_dart_compound_regex_context.dart`.
 Saved stdout stays ignored under .linkedspec-data/regex-named-capture.
 
-The current named-capture implementation does not repair inline flag scanning.
+That named-capture slice did not repair inline flag scanning; the successor
+below now supplies its focused implementation.
 Existing scoped-flag lifting remains unchanged. Broader named2.28.2 and lower2.16.2
 carrier/CI admission remain deferred. The first normal commit was stopped on the
 confirmed incomplete candidate; only a subsequent complete normal hook run may
 establish landing. No earlier partial hook run is credited as all11 passing.
+
+## Current inline flag repair2.29.1
+
+From clean aaad14ba7, `_normalizeInlineFlagGroups` delegates to the existing
+`_replaceRegexTokensOutsideClasses` instead of maintaining a separate scanner.
+Its token grammar remains `[ims]+` followed by `:` or `)`; real flags accumulate
+into the same booleans, a scoped header becomes `(?:`, and the existing whole-
+regex lifting policy remains. The obsolete `_isInlineRegexFlag` predicate is
+removed. Normalizer order, SDK option merging and public/schema fields do not
+change. All three named/lower/inline passes now share the recognized POSIX token
+boundary, escape parity and class handling.
+
+Authored `tests/fixtures/dart_inline_flag_literal_cases.json` has13 patterns and
+three malformed-pattern controls. The unchanged Dart producer's44 tests move
+from26 RED/18 passing controls to44 GREEN: public pattern/options/capture identity,
+native and actual JSON-restored parser values/source, i/m/s and scoped lookalike
+class text, negative classes, real flags, escaped/even-backslash contexts,
+Unicode/dotAll, explicit caller options and tie/scalar offsets. SDK targets are
+authored independently. Named65/lower80/direct8 remain unchanged (197 selected);
+fatal selected analysis and nonmutating format pass.
+
+`t/dart_inline_flag_literal_reference.t` passes13 public Perl regex/Get/value/
+context/source cases. Twelve have shared expected outcomes. The retained scoped
+contrast `^(?i:a)b$` on AB matches in Dart because flags lift globally, while Perl
+keeps the scoped modifier and rejects it. `reference_matches=false` records that
+existing difference explicitly; no local flag-scope adoption or parity claim is
+made. All three emitted map roles retain the host-compiled original regex text;
+no new standalone emitted execution is inferred.
+
+The retained compound public probe now has all five rows agreeing with their
+explicit SDK pattern/match targets and both declared case-sensitivity values.
+The original three-row adjacent probe stays byte-identical to the clean named
+checkpoint. Run them from dart with the managed wrapper as above; saved stdout
+and logs stay ignored under .linkedspec-data/regex-inline-flags. Tests, fixture,
+instruments and source recipes remain tracked. Broader2.29.2/2.28.2/2.16.2 carrier,
+recurrence and canonical admission remain deferred under22/24. Next product2.17.1
+reconciles diagnostic byte accounting; no new accounting decision is adopted here.
+
+```python
+# DART_INLINE_FLAG_BOOK_AND_REFERENCE
+import hashlib
+import json
+import re
+from pathlib import Path
+
+raw = Path('tests/fixtures/dart_inline_flag_literal_cases.json').read_bytes()
+assert hashlib.sha256(raw).hexdigest() == 'f5d9d54c5fca5072717f123d87265a1c98c80a561d85651ad24b535e1ee65499'
+fixture = json.loads(raw)
+assert len(fixture['cases']) == 13 and len(fixture['invalid']) == 3
+contrast = [row for row in fixture['cases'] if 'reference_matches' in row]
+assert len(contrast) == 1
+assert [contrast[0][k] for k in ['id', 'pattern', 'input', 'matches', 'reference_matches']] == [
+    'real_scoped_global_policy', '^(?i:a)b$', 'AB', True, False]
+first = fixture['cases'][0]
+assert [first[k] for k in ['pattern', 'input', 'normalized', 'matches']] == [
+    '^[[:digit:](?i)]$', 'i', '^[0-9(?i)]$', True]
+book = Path('docs/linkedspec-book/src/user-model/regex-in-spec.md').read_text()
+section = book.split('## Dart inline flag literals\n', 1)[1].split('## Keep regexes', 1)[0]
+example = re.search(r'^```text\n(.*?)^```', section, re.M|re.S)[1]
+assert example == 'Top::\n -> Done { return("hit") }\n\nDone:\n /'+first['pattern']+'/\n'
+print('PASS exact frozen inline inputs, existing Perl scoped contrast and public book source')
+```

@@ -661,10 +661,10 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Focused checks: Exact scoped bytes/current deltas; runtime interpreter and matching Dart tests, plus direct-dependent contract proof when warranted by the read source; prior evidence preservation, Knowledge, doctrines, histories, mdBook, memory and staged scope/whitespace.
   Canonical trigger: `none` — bounded required reading and documentation; no source, contract or infrastructure changes.
   Finding ownership: This leaf owns correction of the stale current nested-write paragraph/status in dart-runtime-core-value-capture-helpers. The dated July 13 fact predates write-vivification-dart-runtime September 2; runtime_interpreter_test 732-789 now expects dense missing-root/intermediate creation. Preserve historical prose while making the current answer point to admitted write-vivification semantics; verify with the existing named regression and neutral contract. No runtime repair or scope pivot.
-  Comprehension: Interpreter suffix completes repetition lifecycle order, explicit rewind/save-restore semantics, non-consuming capture boundaries, capture slices and ordinary BMP character helpers. It covers dense missing-root/intermediate writes and detached snapshots, named captures, string/regex/numeric aliases, the 55-case scalar contract, array/hash pure-versus-mutation boundaries, value/marker controls, callback traversal and binding restoration, pure user-function argument isolation/arity/recursion diagnostics, exact selection and callable failures, absent versus zero-width matches and exact pure/position/control/anonymous/named fixtures. Matching prefix tests seek/consume, authored tie and duplicate-slot identity, compiled regex lists, and begins astral capture assertions through 86. These two consumers execute native runtime/matcher routes only; passing normal numeric/Unicode/callback cases does not close earlier overflow, astral-helper, mixed-control or callback-identity defects.
+  Comprehension: Exact historical .1.46 narrative: docs/knowledge/dart-runtime-rule-interpreter.md.
   Capacity intake: .7 owns the next mandatory engineering archive; exact governed draft and 22 real-validator boundary checks pass, all 62 prior history files are restored, and a complete concise dated note lets this verified reading commit before waiting. No limit increase or pivot is applied.
-  Findings: Corrected the stale current core-helper fact denying dense nested-write creation; retained the superseded paragraph as dated history and routed current semantics to the admitted September authority. No new runtime defect or repair completion is inferred from passing existing fixtures.
-  Verification: Read interpreter 408-643, 644-879, 880-1115, 1116-1351, 1352-1587 and 1588-1821 EOF, then matching 1-86. Exact 1,500 fragments / 39,292 baseline-identical bytes and ordered scope digest pass. All 68 tests in the two selected files pass. Neutral write proof is 5 valid/7 invalid syntax, 11 successes, 16 structural and three evaluation failures, three read exclusions, eight compositions and 105 rejected mutations; numeric is 55 cases/18 helpers; named marks seven helpers/three mutations. The full matching file runs but its unread suffix receives no reading credit. The current July helper fact wrongly denied missing-container creation; the September write-vivification authority and existing dense-write regression establish its correction. Prior prose is retained as dated history. Full coverage/preservation, Knowledge/book/memory/histories, whitespace/staged scope and commit-hook doctrines govern the focused commit.
+  Findings: Exact historical .1.46 narrative: docs/knowledge/dart-runtime-rule-interpreter.md.
+  Verification: Exact historical .1.46 narrative: docs/knowledge/dart-runtime-rule-interpreter.md.
   Commit: `DART-STARTUP-READING.1.46 - complete interpreter consumer reading`
 
 - ID: `DART-STARTUP-READING.1.47`
@@ -2468,18 +2468,23 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 
 - ID: `DART-STARTUP-READING.2.29`
-  Status: `pending`
-  Priority: P2 next product repair after clean2.28.1, before diagnostic accounting2.17.1.
+  Status: `in_progress`
+  Priority: P2; focused implementation2.29.1 done, broader2.29.2 deferred; next product2.17.1.
   Goal: Preserve compound-class literals during inline regex flag normalization.
   Children: `.2.29.1`, `.2.29.2`
-  Evidence: Public8861 retained tools/probe_dart_compound_regex_context.dart: ^[[:digit:](?i)]$ loses literal i, becomes ^[0-9]$ and unexpectedly sets caseSensitive=false. Independent explicit target accepts i with caseSensitive=true. Actual inline modifier control passes. Root: inline scanning mistakes inner POSIX close for outer class close. Canonical docs/knowledge/dart-regex-dialect-bridge.md; no parser/emitted result inferred.
+  Evidence: Historical public8861, retained tools/probe_dart_compound_regex_context.dart: ^[[:digit:](?i)]$ loses literal i, becomes ^[0-9]$ and unexpectedly sets caseSensitive=false. Independent explicit target accepts i with caseSensitive=true. Actual inline modifier control passes. Root: inline scanning mistakes inner POSIX close for outer class close. Canonical docs/knowledge/dart-regex-dialect-bridge.md; no parser/emitted result inferred.
 
 - ID: `DART-STARTUP-READING.2.29.1`
-  Status: `pending`
+  Status: `done`
+  Activation: `aaad14ba7f3c4e588ce0de2b5520695cb20d7914`; normal1317/all11/post-pointer/brief0/clean, exact24 landing verified.
+  Verification tier: `focused`
+  Focused checks: Independent source/options/literal/capture/error public/native/actual JSON cases; Perl13 including scoped-policy contrast; named65/lower80/matcher8; fatal analysis/format, book and mandatory commit integrity.
+  Canonical trigger: Deferred .2.29.2 and final clean push.
+  Claim verification: none: Regex literal/options correctness; no performance measurement.
   Goal: Keep inline modifiers literal inside compound POSIX classes.
   Acceptance: Retain the public witness and real-flag control; prove native/actual JSON source, match, capture and option behavior before repair. Recognize supported nested class tokens without expanding flag grammar or changing existing global scoped-flag lifting. Preserve named65/lower80 and direct matcher controls where shared lexical code changes. Declare verification tier on activation.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: Unchanged44 GREEN after26 RED/18 controls; prior153 yields197 selected. Fatal analysis/format, Perl13 (12 shared/1 existing scoped-policy contrast), all5 compound probe rows and original3 unchanged PASS. Exact source/book and78 preservation controls retain contracts/limits. Broader2.29.2 deferred; normal hooks govern landing.
+  Commit: `DART-STARTUP-READING.2.29.1: preserve inline flag literals in classes`
 
 - ID: `DART-STARTUP-READING.2.29.2`
   Status: `deferred`
@@ -2492,13 +2497,13 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 ## Current Frontier
 
-Product-first PNT under22/24. Named-capture2.28.1 passes65/selected153 and Perl19/source controls. Next2.29.1 repairs compound-class inline flag handling, then2.17.1 reconciles diagnostic byte accounting.
-Broader2.12.3/2.13.3/2.14.2/2.15.2/2.16.2, mixed2.12.4/source2.13.4 and maintenance stay deferred.
+Product-first PNT under22/24. Inline2.29.1 passes44/selected197 and Perl13 including the existing scoped-policy contrast. Next2.17.1 reconciles staged diagnostic byte accounting before its compatible repair.
+Broader2.12.3/2.13.3/2.14.2/2.15.2/2.16.2/2.28.2/2.29.2, mixed2.12.4/source2.13.4 and maintenance stay deferred.
 Entry3.2.3.1 retains its separate director question.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.29.1` | `pending` | Preserve compound-class inline flag text after clean named-capture landing. |
+| 1 | `DART-STARTUP-READING.2.17.1` | `pending` | Reconcile hard byte ceilings with mandatory staged diagnostic sentinel fields. |
 
 ## Decisions
 

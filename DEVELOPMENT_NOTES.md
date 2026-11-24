@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-24 — share inline modifier lexical boundaries
+
+The inline pass now recognizes [ims]+ with a colon/closing-parenthesis terminator through _replaceRegexTokensOutsideClasses. Its replacement accumulates the same option booleans and preserves whole-regex scoped lifting. The shared walk already protects escapes, outer classes and recognized inner POSIX tokens; removing the separate scanner prevents its premature inner-close decision. Named/lower passes and option merging retain their contracts.
+
+All44 authored tests pass after26 RED/18 controls, with prior153 and fatal analysis/format. Perl13 preserves12 shared outcomes plus the intentional AB scoped-flag contrast; no parity is inferred for that difference. Public5 now agree and original3 remain identical. The canonical regex card retains exact inputs, replay commands and book identity. Only closed1.46 narrative fields move verbatim to the interpreter card to fit the verification record;78 preservation controls retain original contracts/limits. Wider carrier/CI proof remains deferred.
+
 ## 2026-11-24 — share regex lexical boundaries without changing token grammars
 
 The named-capture pass previously matched (?P<name> anywhere. The private _replaceRegexTokensOutsideClasses copies escaped pairs, tracks class boundaries and tries each pass-specific prefix grammar at its opening code unit. Named captures retain ASCII [A-Za-z_][A-Za-z0-9_]*; lower bounds retain {,digits}. The recognized nested POSIX token is copied unchanged using the existing _posixCharacterClassAt end boundary, so its inner ] cannot end the outer class. POSIX replacement remains in its existing later pass. Original56 and compound3x3 controls yield65 named tests; unchanged lower80/direct8 produce153 selected.

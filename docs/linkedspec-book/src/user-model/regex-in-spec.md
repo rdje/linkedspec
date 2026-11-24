@@ -123,11 +123,44 @@ with independent Perl regex/Get/source comparisons. Wider generated/emitted and
 primary-carrier admission remains deferred. Scoped inline flags still use the
 existing whole-regex lifting policy; this repair does not add local flag scope.
 
-A separate Dart gap remains when compound POSIX class text contains an inline
-flag-like literal such as `(?i)`: it can lose class members and enable a global
-option. The next repair owns that case; see the
-[current status](../overview/project-status.md). Named-capture preservation above
-does not imply that this separate inline pass is repaired.
+## Dart inline flag literals
+
+The basic Dart bridge recognizes `i`, `m` and `s` modifier groups only outside
+escaped text and character classes. Text such as `(?i)` inside a compound POSIX
+class contributes literal members; it does not enable an option or disappear.
+This also applies to scoped-looking class text:
+
+| Pattern | Input | Dart result |
+| --- | --- | --- |
+| `/^[[:digit:](?i)]$/` | `i` | match a literal member; case-sensitive |
+| `/^[[:digit:](?m)]$/` | `m` | match a literal member; multiline remains off |
+| `/^[[:digit:](?s)]$/` | `s` | match a literal member; dotAll remains off |
+| `/^[^[:digit:](?i)]$/` | `i` | no match; the negated class excludes it |
+| `/^[[:digit:](?s:a)]$/` | `s` | match literal text; dotAll remains off |
+| `/^[[:digit:]](?i)a$/` | `3A` | match; the real modifier enables case-insensitivity |
+
+This complete specification returns `"hit"` for input `i`:
+
+```text
+Top::
+ -> Done { return("hit") }
+
+Done:
+ /^[[:digit:](?i)]$/
+```
+
+Existing scoped groups still lift their options to the whole compiled Dart
+regex. For example `/^(?i:a)b$/` matches `AB` in Dart; Perl's local scoped option
+does not make the final `b` case-insensitive, so that same input does not match
+there. This compatibility limitation remains unchanged. The repair preserves
+literal class text; it does not introduce local scope or new inline flag letters.
+Explicit caller options, authored source, capture numbering and host errors keep
+their existing boundaries.
+
+Public matcher, native parser and actual JSON-restored tests pass with an
+independent Perl reference and the explicit scoped-policy contrast. Wider
+carrier/recurrence admission remains deferred; see the
+[current status](../overview/project-status.md).
 
 ## Keep regexes at readable boundaries
 

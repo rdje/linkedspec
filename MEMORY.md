@@ -1,14 +1,14 @@
 # MEMORY
 
-- activation_commit: `43854712beb2c6991741b13d30c5fb2e8498c772` — clean named-capture literal activation; derive current HEAD from Git.
-- latest_completed_leaf: `DART-STARTUP-READING.2.28.1`; subject `DART-STARTUP-READING.2.28.1: preserve literal text in named capture normalization`.
-- active_work_unit: `DART-STARTUP-READING.2.28.1` (completed); next2.29.1 awaits clean landing.
+- activation_commit: `aaad14ba7f3c4e588ce0de2b5520695cb20d7914` — clean inline-flag activation; derive current HEAD from Git.
+- latest_completed_leaf: `DART-STARTUP-READING.2.29.1`; subject `DART-STARTUP-READING.2.29.1: preserve inline flag literals in classes`.
+- active_work_unit: `DART-STARTUP-READING.2.29.1` (completed); next2.17.1 awaits clean landing.
 - run_state: Full PNT, product first under22/24; continue until paused/stopped or exhausted.
-- next_action: Activate2.29.1; use the canonical regex card and retained compound probe, prove inline literal/native/actual JSON boundaries before repair, and preserve existing scoped-flag lifting. Diagnostic accounting2.17.1 follows.
+- next_action: Activate2.17.1; reconcile hard UTF-8 diagnostic ceilings with mandatory truncation-sentinel fields using canonical intake and exact reference/backend probes before choosing a compatible repair.
 - in_flight_uncommitted: none; intended clean post-landing handoff.
-- local_execution_record: .linkedspec-data/dart-named-capture-literal-current-jobs.json; focused jobs terminal, incomplete normal50234 actual1/HEAD unchanged, final normal workflow records its result locally.
-- latest_checkpoint: 43854712beb2c6991741b13d30c5fb2e8498c772; normal15603 actual0/all11/post-pointer/brief0/clean, exact23 landed/worktree identities and binary diffSHA294ff61f verified. No new canonical receipt/push.
-- current_home: docs/knowledge/dart-regex-dialect-bridge.md; original56/extended65 GREEN, selected153/Perl19/fatal analysis/format PASS. Compound source/root cause, original-input/book identity and inline2.29 public-only gap are retained. Broader2.28.2 deferred.
+- local_execution_record: .linkedspec-data/dart-inline-flags-current-jobs.json; focused jobs terminal; final normal workflow records its result locally. Prior named journal completed normal1317/exact24 landing.
+- latest_checkpoint: aaad14ba7f3c4e588ce0de2b5520695cb20d7914; normal1317 actual0/all11/post-pointer/brief0/clean, exact24 landed/worktree hashes and binary diffSHAeb2a21ba verified. No new canonical receipt/push.
+- current_home: docs/knowledge/dart-regex-dialect-bridge.md; inline44 GREEN after26 RED/18 controls, selected197/Perl13/probe5/analysis/format PASS; global scoped lifting retained. Original3 outputs and exact input/book controls remain. Wider2.29.2/2.28.2/2.16.2 deferred.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

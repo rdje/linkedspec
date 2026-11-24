@@ -1,0 +1,132 @@
+{
+  "cases": [
+    {
+      "id": "compound_literal_i",
+      "pattern": "^[[:digit:](?i)]$",
+      "input": "i",
+      "matches": true,
+      "normalized": "^[0-9(?i)]$"
+    },
+    {
+      "id": "compound_literal_m",
+      "pattern": "^[[:digit:](?m)]$",
+      "input": "m",
+      "matches": true,
+      "normalized": "^[0-9(?m)]$"
+    },
+    {
+      "id": "compound_literal_s",
+      "pattern": "^[[:digit:](?s)]$",
+      "input": "s",
+      "matches": true,
+      "normalized": "^[0-9(?s)]$"
+    },
+    {
+      "id": "negated_compound_i",
+      "pattern": "^[^[:digit:](?i)]$",
+      "input": "i",
+      "matches": false,
+      "normalized": "^[^0-9(?i)]$"
+    },
+    {
+      "id": "scoped_lookalike_literal",
+      "pattern": "^[[:digit:](?s:a)]$",
+      "input": "s",
+      "matches": true,
+      "normalized": "^[0-9(?s:a)]$"
+    },
+    {
+      "id": "multiple_literal_flags",
+      "pattern": "^[[:digit:](?im)]$",
+      "input": "m",
+      "matches": true,
+      "normalized": "^[0-9(?im)]$"
+    },
+    {
+      "id": "named_capture_around_class",
+      "pattern": "^(?P<word>[[:digit:](?i)]+)$",
+      "input": "i3",
+      "matches": true,
+      "normalized": "^(?<word>[0-9(?i)]+)$",
+      "captures": [
+        "i3"
+      ],
+      "named": {
+        "word": "i3"
+      }
+    },
+    {
+      "id": "real_inline_after_class",
+      "pattern": "^[[:digit:]](?i)a$",
+      "input": "3A",
+      "matches": true,
+      "normalized": "^[0-9]a$",
+      "case_sensitive": false
+    },
+    {
+      "id": "real_scoped_global_policy",
+      "pattern": "^(?i:a)b$",
+      "input": "AB",
+      "matches": true,
+      "normalized": "^(?:a)b$",
+      "case_sensitive": false,
+      "reference_matches": false
+    },
+    {
+      "id": "escaped_open_parenthesis",
+      "pattern": "^\\(?i\\)$",
+      "input": "i)",
+      "matches": true,
+      "normalized": "^\\(?i\\)$"
+    },
+    {
+      "id": "even_backslash_real_flag",
+      "pattern": "^\\\\(?i)a$",
+      "input": "\\A",
+      "matches": true,
+      "normalized": "^\\\\a$",
+      "case_sensitive": false
+    },
+    {
+      "id": "Unicode_and_dot_all",
+      "pattern": "(?s)^🙂(.)$",
+      "input": "🙂\n",
+      "matches": true,
+      "normalized": "^🙂(.)$",
+      "dot_all": true,
+      "captures": [
+        "\n"
+      ]
+    },
+    {
+      "id": "combined_real_and_literal",
+      "pattern": "(?ims)^[[:digit:](?i)](.)$",
+      "input": "i\n",
+      "matches": true,
+      "normalized": "^[0-9(?i)](.)$",
+      "case_sensitive": false,
+      "multi_line": true,
+      "dot_all": true,
+      "captures": [
+        "\n"
+      ]
+    }
+  ],
+  "invalid": [
+    {
+      "id": "unsupported_inline_x",
+      "pattern": "(?x)a",
+      "source": "(?x)a"
+    },
+    {
+      "id": "unterminated_class_after_flag",
+      "pattern": "(?i)^[",
+      "source": "^["
+    },
+    {
+      "id": "unterminated_flag_token",
+      "pattern": "(?i",
+      "source": "(?i"
+    }
+  ]
+}

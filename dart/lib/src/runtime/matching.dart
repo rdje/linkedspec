@@ -1575,72 +1575,28 @@ String _normalizePythonNamedCaptureSyntax(String pattern) {
 }
 
 _NormalizedRegexPattern _normalizeInlineFlagGroups(String pattern) {
-  final output = StringBuffer();
   var caseInsensitive = false;
   var multiLine = false;
   var dotAll = false;
-  var escaped = false;
-  var inClass = false;
-
-  for (var index = 0; index < pattern.length; index += 1) {
-    final code = pattern.codeUnitAt(index);
-    if (escaped) {
-      output.writeCharCode(code);
-      escaped = false;
-      continue;
-    }
-    if (code == _backslash) {
-      output.writeCharCode(code);
-      escaped = true;
-      continue;
-    }
-    if (code == _openBracket) {
-      inClass = true;
-      output.writeCharCode(code);
-      continue;
-    }
-    if (code == _closeBracket) {
-      inClass = false;
-      output.writeCharCode(code);
-      continue;
-    }
-    if (!inClass &&
-        index + 3 <= pattern.length &&
-        pattern.codeUnitAt(index) == _openParen &&
-        pattern.codeUnitAt(index + 1) == _question) {
-      var flagIndex = index + 2;
-      while (flagIndex < pattern.length &&
-          _isInlineRegexFlag(pattern[flagIndex])) {
-        flagIndex += 1;
-      }
-      if (flagIndex > index + 2 && flagIndex < pattern.length) {
-        final terminator = pattern.codeUnitAt(flagIndex);
-        if (terminator == _closeParen || terminator == _colon) {
-          final flags = pattern.substring(index + 2, flagIndex);
-          caseInsensitive = caseInsensitive || flags.contains('i');
-          multiLine = multiLine || flags.contains('m');
-          dotAll = dotAll || flags.contains('s');
-          if (terminator == _colon) {
-            output.write('(?:');
-          }
-          index = flagIndex;
-          continue;
-        }
-      }
-    }
-    output.write(pattern[index]);
-  }
+  final normalized = _replaceRegexTokensOutsideClasses(
+    pattern,
+    _openParen,
+    RegExp(r'\(\?([ims]+)([:)])'),
+    (match) {
+      final flags = match[1]!;
+      caseInsensitive = caseInsensitive || flags.contains('i');
+      multiLine = multiLine || flags.contains('m');
+      dotAll = dotAll || flags.contains('s');
+      return match[2] == ':' ? '(?:' : '';
+    },
+  );
 
   return _NormalizedRegexPattern(
-    pattern: output.toString(),
+    pattern: normalized,
     caseInsensitive: caseInsensitive,
     multiLine: multiLine,
     dotAll: dotAll,
   );
-}
-
-bool _isInlineRegexFlag(String value) {
-  return value == 'i' || value == 'm' || value == 's';
 }
 
 String _normalizePosixCharacterClasses(String pattern) {

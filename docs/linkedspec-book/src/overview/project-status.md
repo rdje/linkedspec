@@ -3148,25 +3148,28 @@ alternative order retain controls. See [regex literals](../user-model/regex-in-s
 
 Wider carrier/canonical admission `.2.16.2` remains deferred.
 
-**Dart named-capture normalization — focused repair passing:** `.2.28.1` now
+**Dart named-capture normalization — focused repair passing:** `.2.28.1`
 preserves escaped/class text, including recognized nested POSIX tokens, while
 translating actual Python-style capture headers with the existing ASCII grammar.
-Original56 pass after25 RED/31 controls. Review caught a compound-class gap
-before landing and stopped the incomplete first commit attempt. Three added
-cases produce7 RED/58 controls, then expanded65 GREEN; unchanged lower80/direct8
-yield153 selected. Fatal selected analysis/format and independent Perl19
-regex/Get/source checks pass. Original16/four-error inputs, source, capture and
-book-example identity retain explicit controls. See
-[named captures](../user-model/regex-in-spec.md#dart-named-capture-syntax).
+Its65 tests continue to pass under the inline successor. Original16/four-error
+inputs, source/capture identity and the complete book example remain explicit
+controls. See [named captures](../user-model/regex-in-spec.md#dart-named-capture-syntax).
 
-Broader named carrier/recurrence/CI admission `.2.28.2` remains deferred. A retained
-five-row public probe confirms the repaired named cases and a separate inline
-pass defect: `^[[:digit:](?i)]$` loses literal `i` and unexpectedly enables
-case-insensitive matching. Real inline flag control still passes. `.2.29.1` owns
-that next product repair; native/restored/emitted evidence for it is not yet
-claimed. `.2.29.2` retains deferred wider admission; diagnostic-accounting
-`.2.17.1` follows the inline implementation.
-Existing scoped-flag lifting, possessive and regex-brace scanner policies remain.
+**Dart inline flag literals — focused repair passing:** `.2.29.1` now keeps
+`(?i)`, `(?m)`, `(?s)` and scoped-looking text literal inside compound classes.
+Real modifiers retain their current behavior. All44 new tests pass after26
+RED/18 controls; named65/lower80/direct8 yield197 selected tests, with fatal
+selected analysis and format passing. Public matching and native/actual JSON
+parsers retain options, source, captures and values. All five retained public
+compound probe rows now agree with their independent targets. Perl13 regex/Get/
+source cases pass:12 shared outcomes and one existing scoped-flag contrast.
+Dart still lifts scoped flags globally; Perl retains local scope. See
+[inline flag literals](../user-model/regex-in-spec.md#dart-inline-flag-literals).
+
+Broader `.2.16.2`/`.2.28.2`/`.2.29.2` carrier, recurrence and canonical admission
+remain deferred. These focused implementations do not claim fresh standalone
+execution or full CI. Next product2.17.1 reconciles staged diagnostic byte ceilings
+with mandatory sentinel fields before selecting a compatible repair.
 
 **Approved continuity capacity:** the director approved intake `DART-STARTUP-READING.4`.
 Containment `.8` and ADR0110 admit exactly 31 change-history files and a manifest of
