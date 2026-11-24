@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Full product-first PNT under22/24. JULIA-STARTUP-READING.2.14.2 enforces ADR0143 through both native schedulers with one diagnostic counter, complete fallback recheck and fixed terminal failure. Frozen53 cases pass390 assertions after31 RED/22 healthy cases; original native9 pass255, and original11 plus call-boundary13 pass. Prepared cancellation/clock validation now shares the budget. Original64 compatibility input and all other consumer bytes are preserved. Lua and full carrier/shared/canonical adoption remain pending.
+Full product-first PNT under22/24. LUA-STARTUP-READING.2.26.2 enforces ADR0143 through both native schedulers, prepared failures and entry/post resource probes. Frozen57 cases pass410 assertions per runtime after31 RED/26 healthy cases; existing native339, original11 and four-file syntax pass on explicit localPUC5.4.8 and LuaJIT. The original64 consumer input and all other bytes are preserved except its selected oracle. All five native repairs now pass focused checks; shared vocabulary/carriers/runner registration and canonical adoption remain pending. Default toolchain guards/full conformance stay2.2-owned.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.14.2 enforces ADR0143 through both native schedulers with one diagnostic counter, complete fallback recheck and fixed terminal failure. Frozen53 cases pass390 assertions after31 RED/22 healthy cases; original native9 pass255, and original11 plus call-boundary13 pass. Prepared cancellation/clock validation now shares the budget. Original64 compatibility input and all other consumer bytes are preserved. Lua and full carrier/shared/canonical adoption remain pending. Normal hooks govern landing.
+LUA-STARTUP-READING.2.26.2 enforces ADR0143 through both native schedulers, prepared failures and entry/post resource probes. Frozen57 cases pass410 assertions per runtime after31 RED/26 healthy cases; existing native339, original11 and four-file syntax pass on explicit localPUC5.4.8 and LuaJIT. The original64 consumer input and all other bytes are preserved except its selected oracle. All five native repairs now pass focused checks; shared vocabulary/carriers/runner registration and canonical adoption remain pending. Default toolchain guards/full conformance stay2.2-owned. Normal hooks govern landing.
 
 ## Next Action
 
-From clean HEAD, continue LUA-STARTUP-READING.2.26: align the already committed shared decision under .2.26.1, check real technical prerequisites, then native implementation .2.26.2. Shared executable/carrier/canonical adoption follows the native ports.
+From clean HEAD, activate DART-STARTUP-READING.2.17.3 for shared executable vocabulary, neutral/runtime consumers, canonical-runner registration and supported fresh carriers. All five native implementations pass focused proof; full adoption and canonical CI remain unverified. Use the explicit local5.4.8 pair for supported Lua proof; default2.2 guards remain open.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.26.2 —Both native hard caps; frozen57/410/native339/original11/syntax per explicit5.4.8 and LuaJIT; whole-consumer preservation PASS; full adoption deferred.
 - JULIA-STARTUP-READING.2.14.2 —Both native hard caps; frozen53/390, native9/255, original11/call13 and full legacy-input preservation PASS; full carriers deferred.
 - DART-STARTUP-READING.2.17.5 —Rust hard caps; frozen39/native2/original11/crate/format and complete prior-consumer input preservation PASS; full carriers deferred.
 - DART-STARTUP-READING.2.17.4 —Perl hard caps and both undef bypasses repaired; frozen39/direct143/original11/preflight2/one-depth3/syntax PASS; full adoption pending.
@@ -29,7 +30,6 @@ From clean HEAD, continue LUA-STARTUP-READING.2.26: align the already committed 
 - DART-STARTUP-READING.2.15.3.1 —Typed receiver preflight; new Perl19/Dart17, direct57/84 and analysis/format PASS; raw compatibility preserved.
 - DART-STARTUP-READING.2.15.4 —Typed diagnostic eager operands fixed; new21/direct82/native/fresh/source-authority PASS; receiver2.15.3 next.
 - PARSER-AUTHORING-APIS.7 —Service/AST agenda owned; five assessments deferred, current product frontier retained.
-- DART-STARTUP-READING.2.15.1 —Exact2 preflight; new Dart18/Perl17, direct Perl41/Dart80+cursor1 and syntax/analysis/format PASS; wider admission deferred.
 
 ## History
 

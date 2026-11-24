@@ -1816,19 +1816,26 @@ check_same_json(
 
 local diagnostic_options = enrichment_options()
 diagnostic_options.caller_ceilings.max_diagnostic_bytes = 64
-local truncated = staged_ast_enrichment.enrich_recursively(
-  enrichment_registry(function()
-    return staged_ast_enrichment.child_failure(json.harray({
-      code = "child_parse_error",
-      detail = string.rep("x", 1024),
-    }))
-  end),
-  json.harray({ payload = enrichment_marker("bad", 0, "replace_marker", nil, "keep_text") }),
-  diagnostic_options,
-  recursive_authority()
-)
-check_equal(truncated.diagnostics[1].code, "staged_diagnostic_truncated", "diagnostic truncation")
-check_equal(truncated.resources.remaining_diagnostic_bytes, 0, "diagnostic bytes are cumulative")
+local exhausted_ok, exhausted = capture(function()
+  return staged_ast_enrichment.enrich_recursively(
+    enrichment_registry(function()
+      return staged_ast_enrichment.child_failure(json.harray({
+        code = "child_parse_error",
+        detail = string.rep("x", 1024),
+      }))
+    end),
+    json.harray({ payload = enrichment_marker("bad", 0, "replace_marker", nil, "keep_text") }),
+    diagnostic_options,
+    recursive_authority()
+  )
+end)
+check_equal(exhausted_ok, false, "no complete diagnostic fits original64-byte grant")
+check(staged_ast_enrichment.is_error(exhausted), "native terminal diagnostic error")
+if staged_ast_enrichment.is_error(exhausted) then
+  check_same_json(staged_ast_enrichment.to_json(exhausted), json.harray({
+    code = "staged_diagnostic_limit_exceeded", phase = "execute",
+  }), "exact terminal diagnostic record")
+end
 
 local safe_cancel_checks = 0
 local safe_cancel_ok, safe_cancel = capture(function()

@@ -1811,7 +1811,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 
 ## Current Frontier
 
-Product-first PNT under22/24. Shared ADR0143 is settled; native Julia2.14.2 passes focused proof. Lua follows, then full carrier/shared adoption. Normal published Cargo builds remain authorized; other repositories stay read-only.
+Native Julia2.14.2 and all peer ports pass focused proof; shared adoption follows. Normal published builds remain authorized; other repositories stay read-only. See MEMORY.md.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |

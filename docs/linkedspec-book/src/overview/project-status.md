@@ -3158,10 +3158,10 @@ Dart still lifts scoped flags globally; Perl retains local scope. See
 Broader `.2.16.2`/`.2.28.2`/`.2.29.2` carrier, recurrence and canonical admission
 remain deferred. These focused implementations do not claim fresh standalone
 execution or full CI. Decision2.17.1.2 settles the hard diagnostic cap repair target;
-Dart, Perl, Rust and Julia native implementations now pass focused checks; Lua and later executable adoption stay open.
+All five native implementations now pass focused checks; shared executable/carrier/canonical adoption stays open.
 The counter and provenance repairs below pass focused checks. Semantic source2.20.1 passes21/selected31;
 diagnostic2.17.2 passes58/direct19/original11. Perl2.17.4 passes39/direct143/original11 and preflight2/one-depth3;
-Rust2.17.5 passes39/native2/original11/crate/format; Julia2.14.2 passes53 cases/390 assertions, native9/255, original11 and call13. Lua follows the settled shared decision.
+Rust2.17.5 passes39/native2/original11/crate/format; Julia2.14.2 passes53 cases/390 assertions, native9/255, original11 and call13. Lua2.26.2 passes57/410 and native339 per explicit5.4.8 and LuaJIT; shared adoption follows.
 
 **Approved continuity capacity:** the director approved intake `DART-STARTUP-READING.4`.
 Containment `.8` and ADR0110 admit exactly 31 change-history files and a manifest of
@@ -3171,7 +3171,7 @@ every earlier record; 22 executions of the actual capacity validator verify the 
 The exact staged canonical gate governs landing. Other root, segment and aggregate ceilings
 remain unchanged; this closed the change-history prerequisite at containment .8.
 
-**Staged diagnostic byte boundaries — Dart, Perl, Rust and Julia focused repairs passing:** the historical private six-host audit at
+**Staged diagnostic byte boundaries — all five native focused repairs passing:** the historical private six-host audit at
 659739a55c5e retains a 188-byte record under a 64-byte grant, and 375 bytes across
 siblings after the counter reaches zero. The audit distinguishes copies, entry
 narrowing, failure policies and lineage; it establishes no fresh public-carrier
@@ -3189,8 +3189,10 @@ after26 RED/15 healthy, with original11, crate checking and format passing. Its 
 remains unchanged, and its full carrier consumer stays deferred. Julia2.14.2 passes53 frozen cases/390
 assertions after31 RED/22 healthy cases, original native9/255, original11 and call13. Both APIs, UTF-8
 text, growing lineage and prepared cancellation/clock validation use the shared allowance; its original64
-input remains unchanged. Lua repair and executable/carrier/canonical adoption remain open.
-No fresh carrier admission or untested host behavior is inferred.
+input remains unchanged. Lua2.26.2 passes57 frozen cases/410 assertions after31 RED/26 healthy cases
+and native339/original11/syntax per explicit localPUC5.4.8 and LuaJIT. Prepared probes share the cap;
+its original64 input is unchanged. Shared vocabulary/runner/carrier/canonical adoption remains open;
+default Lua toolchain guards/full conformance remain2.2-owned. No fresh carrier admission is inferred.
 [The staged chapter](../compiler/staged-ast-enrichment.md#current-diagnostic-byte-limitation)
 and `docs/knowledge/staged-diagnostic-byte-accounting.md` retain the scoped evidence.
 

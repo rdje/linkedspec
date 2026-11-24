@@ -2587,7 +2587,7 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 ## Current Frontier
 
-Dart/Perl/Rust/Julia native hard caps pass focused checks. Lua follows, then shared2.17.3; MEMORY.md owns the next activation. Other owners remain deferred under24.
+All five native hard caps pass focused checks; shared2.17.3 follows. MEMORY.md owns the next activation. Other owners remain deferred under24.
 
 ## Decisions
 

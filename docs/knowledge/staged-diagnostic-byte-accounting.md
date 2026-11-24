@@ -1,6 +1,6 @@
 ---
 id: staged-diagnostic-byte-accounting
-title: Dart, Perl, Rust and Julia enforce staged diagnostic hard caps; Lua and full adoption stay open
+title: All five native staged schedulers enforce hard diagnostic caps; full adoption stays open
 answers:
   - "what does max_diagnostic_bytes count"
   - "what happens when a staged truncation sentinel cannot fit"
@@ -9,7 +9,7 @@ answers:
   - "does Perl one-depth enrichment enforce max_diagnostic_bytes"
   - "does Dart enforce diagnostic byte limits in both enrichment entrypoints"
 date: 2026-11-24
-status: Dart, Perl, Rust and Julia focused repairs passing; Lua and full adoption pending
+status: all five native repairs pass focused checks; executable/carrier/canonical adoption pending
 tags: [staged-parsing, diagnostics, budgets, contract, DART-STARTUP-READING]
 evidence: "DART-STARTUP-READING.2.17.1.1: 11 authored cases on Perl/Rust/Dart/Julia/PUC Lua/LuaJIT, 66 observations and42 independent byte-cap RED controls; no runtime repair or new policy adopted."
 reverify: "Dart: run the three focused tests and DART_DIAGNOSTIC_HARD_CAP_FOCUSED recipe below. Perl: use the native tests/probes and default target checker in perl-staged-diagnostic-hard-caps. Known-pre-repair mode requires the captured old runtime. Historical six-host audit: tools/probe_staged_diagnostic_bytes.sh at its captured epoch; check RAM headroom. Outputs stay ignored."
@@ -31,8 +31,11 @@ owns its implementation and recipes. Rust2.17.5 now passes39 new/2 existing nati
 crate check/format and original11; [[rust-staged-diagnostic-hard-caps]] owns that proof.
 Julia2.14.2 now passes frozen53 cases/390 assertions, native9/255, original11 and call13;
 [[julia-staged-diagnostic-hard-caps]] owns both-entrypoint and prepared-probe repair.
-Lua repairs and later executable/canonical adoption retain their owners. Tiny Lua diagnostic
-grants remain unreliable until that repair lands; do not infer fresh carrier admission.
+Lua2.26.2 passes57 frozen cases/410 assertions, native339 and original11 per explicit
+PUC5.4.8 and LuaJIT; [[lua-staged-diagnostic-hard-caps]] owns that proof and controlled
+primary setup. All five native implementations now pass focused checks. Shared executable
+vocabulary, runner registration and supported-carrier/canonical adoption remain open;
+default Lua toolchain guards/full conformance retain2.2. No fresh carrier admission is inferred.
 The original audit and Perl bypass controls below remain historical; neither is
 a fresh six-host/public-carrier result after these repairs.
 

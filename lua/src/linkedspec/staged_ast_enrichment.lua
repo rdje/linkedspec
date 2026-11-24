@@ -1104,42 +1104,84 @@ local function target_path(plan)
   return path
 end
 
-local function validate_prepared_depth(ast, plans)
+local function bounded_diagnostic(budget, plan, diagnostic)
+  local maximum = math.min(plan.effective.max_diagnostic_bytes, budget.remaining_bytes)
+  local owned = copy_plain(diagnostic)
+  local bytes = #json.encode(owned)
+  if bytes > maximum then
+    owned = json.harray({
+      code = "staged_diagnostic_truncated",
+      phase = "execute",
+      stage_chain = copy_plain(plan.sidecar.stage_chain),
+      job_id = plan.sidecar.job_id,
+      maximum_bytes = maximum,
+    })
+    bytes = #json.encode(owned)
+  end
+  if bytes > maximum then raise("staged_diagnostic_limit_exceeded", "execute") end
+  budget.remaining_bytes = budget.remaining_bytes - bytes
+  return owned
+end
+
+local unpack_results = table.unpack or unpack
+local function pack_results(...) return { n = select("#", ...), ... } end
+
+-- Only operations that have not charged a diagnostic belong in this boundary.
+-- Preserve nil-leading/multiple returns from resource admission without retrying.
+local function budgeted_operation(budget, plan, operation)
+  local results = pack_results(pcall(operation))
+  if results[1] then return unpack_results(results, 2, results.n) end
+  local failure = results[2]
+  if not M.is_error(failure) then error(failure, 0) end
+  local record = M.to_json(failure)
+  if record.code == "staged_diagnostic_limit_exceeded" and record.phase == "execute" then
+    local fields = 0
+    for _ in pairs(record) do fields = fields + 1 end
+    if fields == 2 then error(failure, 0) end
+  end
+  raise_record(bounded_diagnostic(budget, plan, record))
+end
+
+local function validate_prepared_depth(ast, plans, budget)
   local ids = {}
   for _, plan in ipairs(plans) do
-    local job_id = plan.sidecar.job_id
-    if ids[job_id] then
-      raise("staged_duplicate_job_id", "prepare", {
-        job_id = job_id,
-        parent_ast_path = plan.sidecar.parent_ast_path,
-      })
-    end
-    ids[job_id] = true
-    validate_stitch_target(ast, plan)
+    budgeted_operation(budget, plan, function()
+      local job_id = plan.sidecar.job_id
+      if ids[job_id] then
+        raise("staged_duplicate_job_id", "prepare", {
+          job_id = job_id,
+          parent_ast_path = plan.sidecar.parent_ast_path,
+        })
+      end
+      ids[job_id] = true
+      validate_stitch_target(ast, plan)
+    end)
   end
   local claims = {}
   for _, plan in ipairs(plans) do
-    if plan.sidecar.result_policy ~= "replace_marker" then
-      local path = target_path(plan)
-      local append = plan.sidecar.result_policy == "append_child"
-      if not append then
-        for _, queued in ipairs(plans) do
-          if queued ~= plan and path_is_prefix(path, queued.path) then
+    budgeted_operation(budget, plan, function()
+      if plan.sidecar.result_policy ~= "replace_marker" then
+        local path = target_path(plan)
+        local append = plan.sidecar.result_policy == "append_child"
+        if not append then
+          for _, queued in ipairs(plans) do
+            if queued ~= plan and path_is_prefix(path, queued.path) then
+              stitch_error(plan, "staged_stitch_target_collision", { into = plan.sidecar.into })
+            end
+          end
+        end
+        for _, prior in ipairs(claims) do
+          local same = compare_components(path, prior.path) == 0
+          local incompatible = (same and not (append and prior.append)) or
+            (not append and path_is_prefix(path, prior.path)) or
+            (not prior.append and path_is_prefix(prior.path, path))
+          if incompatible then
             stitch_error(plan, "staged_stitch_target_collision", { into = plan.sidecar.into })
           end
         end
+        claims[#claims + 1] = { path = path, append = append }
       end
-      for _, prior in ipairs(claims) do
-        local same = compare_components(path, prior.path) == 0
-        local incompatible = (same and not (append and prior.append)) or
-          (not append and path_is_prefix(path, prior.path)) or
-          (not prior.append and path_is_prefix(prior.path, path))
-        if incompatible then
-          stitch_error(plan, "staged_stitch_target_collision", { into = plan.sidecar.into })
-        end
-      end
-      claims[#claims + 1] = { path = path, append = append }
-    end
+    end)
   end
 end
 
@@ -1599,6 +1641,17 @@ local function cached_plan(registry, plan)
   return cached
 end
 
+local function prepared_cached_plan(registry, plan, budget)
+  return budgeted_operation(budget, plan, function()
+    local cached = cached_plan(registry, plan)
+    if cached.resolved_spec_id ~= plan.resolved_spec_id or cached.top_rule ~= plan.top_rule or
+        json.encode(cached.effective_capabilities) ~= json.encode(plan.effective.capabilities) then
+      snapshot_error("plan_cache")
+    end
+    return cached
+  end)
+end
+
 local function detachment_diagnostic(plan, failure)
   if failure.reason == "node_limit" then
     return json.harray({
@@ -1645,8 +1698,8 @@ local function child_failure_diagnostic(plan, child)
   })
 end
 
-local function settle_failure(working, plan, diagnostic, diagnostics)
-  local owned = copy_plain(diagnostic)
+local function settle_failure(working, plan, diagnostic, diagnostics, budget)
+  local owned = bounded_diagnostic(budget, plan, diagnostic)
   diagnostics[#diagnostics + 1] = owned
   plan.sidecar.diagnostic = copy_plain(owned)
   local policy = plan.sidecar.failure_policy
@@ -1654,15 +1707,21 @@ local function settle_failure(working, plan, diagnostic, diagnostics)
     raise_record(owned)
   elseif policy == "keep_text" then
     plan.sidecar.state = "failed_keep_text"
-    return materialize_text(working, plan)
+    return budgeted_operation(budget, plan, function()
+      return materialize_text(working, plan)
+    end)
   elseif policy == "diagnostic_node" then
     plan.sidecar.state = "failed_diagnostic_node"
-    return stitch_value(working, plan, json.harray({
-      kind = "staged_parse_diagnostic",
-      diagnostic = copy_plain(owned),
-    }))
+    return budgeted_operation(budget, plan, function()
+      return stitch_value(working, plan, json.harray({
+        kind = "staged_parse_diagnostic",
+        diagnostic = copy_plain(owned),
+      }))
+    end)
   end
-  marker_error(plan.sidecar, "staged_failure_policy_invalid")
+  budgeted_operation(budget, plan, function()
+    marker_error(plan.sidecar, "staged_failure_policy_invalid")
+  end)
 end
 
 local function child_request(plan)
@@ -1787,23 +1846,6 @@ local function dispatch_resource_check(authority, invocation, plan, spend)
   return nil, effective_remaining - authority.required_steps
 end
 
-local function bounded_diagnostic(invocation, plan, diagnostic)
-  local maximum = math.min(plan.effective.max_diagnostic_bytes, invocation.remaining_diagnostic_bytes)
-  local owned = copy_plain(diagnostic)
-  local bytes = #json.encode(owned)
-  if bytes > maximum then
-    owned = json.harray({
-      code = "staged_diagnostic_truncated",
-      phase = "execute",
-      stage_chain = copy_plain(plan.sidecar.stage_chain),
-      job_id = plan.sidecar.job_id,
-      maximum_bytes = maximum,
-    })
-    bytes = #json.encode(owned)
-  end
-  invocation.remaining_diagnostic_bytes = math.max(0, invocation.remaining_diagnostic_bytes - bytes)
-  return owned
-end
 
 local function portable_recursive_diagnostic(value, provenance)
   local detached = detach_plain(value, 256)
@@ -1907,23 +1949,21 @@ local function collect_queued_markers(value, path, active_frames, result)
   end
 end
 
-local function execute_recursive_depth(registry, working, plans, authority, invocation)
+local function execute_recursive_depth(registry, working, plans, authority, invocation, budget)
   local next_depth = {}
   local diagnostics = json.array()
   for _, plan in ipairs(plans) do
-    validate_stitch_target(working, plan)
+    budgeted_operation(budget, plan, function() validate_stitch_target(working, plan) end)
     local diagnostic = plan.preflight_diagnostic
     local detached_result
     local detached_nodes = 0
     if diagnostic == nil then
       local job_remaining_steps
-      diagnostic, job_remaining_steps = dispatch_resource_check(authority, invocation, plan, true)
+      diagnostic, job_remaining_steps = budgeted_operation(budget, plan, function()
+        return dispatch_resource_check(authority, invocation, plan, true)
+      end)
       if diagnostic == nil then
-        local cached = cached_plan(registry, plan)
-        if cached.resolved_spec_id ~= plan.resolved_spec_id or cached.top_rule ~= plan.top_rule or
-            json.encode(cached.effective_capabilities) ~= json.encode(plan.effective.capabilities) then
-          snapshot_error("plan_cache")
-        end
+        local cached = prepared_cached_plan(registry, plan, budget)
         local context = recursive_runtime_context(authority, invocation, plan, job_remaining_steps)
         local ok, execution = pcall(
           cached.callback,
@@ -1945,7 +1985,9 @@ local function execute_recursive_depth(registry, working, plans, authority, invo
           }
         end
         if execution_state.succeeded then
-          diagnostic = dispatch_resource_check(authority, invocation, plan, false)
+          diagnostic = budgeted_operation(budget, plan, function()
+            return dispatch_resource_check(authority, invocation, plan, false)
+          end)
           if diagnostic == nil then
             local maximum = math.min(plan.effective.max_result_nodes, invocation.remaining_result_nodes)
             detached_result, detached_nodes, diagnostic =
@@ -1957,14 +1999,15 @@ local function execute_recursive_depth(registry, working, plans, authority, invo
       end
     end
     if diagnostic ~= nil then
-      local bounded = bounded_diagnostic(invocation, plan, diagnostic)
-      working = settle_failure(working, plan, bounded, diagnostics)
+      working = settle_failure(working, plan, diagnostic, diagnostics, budget)
     else
       invocation.remaining_result_nodes = math.max(
         0,
         invocation.remaining_result_nodes - detached_nodes
       )
-      local base_path = result_base_path(working, plan)
+      local base_path = budgeted_operation(budget, plan, function()
+        return result_base_path(working, plan)
+      end)
       local child_frames = {}
       for index, frame in ipairs(plan.active_frames) do child_frames[index] = frame end
       child_frames[#child_frames + 1] = {
@@ -1974,8 +2017,10 @@ local function execute_recursive_depth(registry, working, plans, authority, invo
         provenance = copy_plain(plan.sidecar.provenance),
         job_id = plan.sidecar.job_id,
       }
-      collect_queued_markers(detached_result, base_path, child_frames, next_depth)
-      working = stitch_value(working, plan, detached_result)
+      working = budgeted_operation(budget, plan, function()
+        collect_queued_markers(detached_result, base_path, child_frames, next_depth)
+        return stitch_value(working, plan, detached_result)
+      end)
       plan.sidecar.state = "succeeded"
     end
   end
@@ -1990,8 +2035,8 @@ function M.enrich_recursively(registry, ast, options, authority_token)
     remaining_steps = math.min(authority.remaining_steps, parsed_options.caller_ceilings.max_steps),
     total_calls = authority.total_calls,
     remaining_result_nodes = parsed_options.caller_ceilings.max_result_nodes,
-    remaining_diagnostic_bytes = parsed_options.caller_ceilings.max_diagnostic_bytes,
   }
+  local budget = { remaining_bytes = parsed_options.caller_ceilings.max_diagnostic_bytes }
   local working, copy_record = detach_plain(ast, MAX_EXACT_INTEGER)
   if working == nil then snapshot_error("parent_ast:" .. tostring(copy_record.reason)) end
   local discovered = {}
@@ -2017,10 +2062,10 @@ function M.enrich_recursively(registry, ast, options, authority_token)
       plans[index] = plan
     end
     table.sort(plans, plan_less)
-    validate_prepared_depth(working, plans)
+    validate_prepared_depth(working, plans, budget)
     for _, plan in ipairs(plans) do
       if plan.sidecar.failure_policy == "fail" and plan.preflight_diagnostic ~= nil then
-        raise_record(bounded_diagnostic(invocation, plan, plan.preflight_diagnostic))
+        raise_record(bounded_diagnostic(budget, plan, plan.preflight_diagnostic))
       end
     end
     local depth_diagnostics
@@ -2029,7 +2074,8 @@ function M.enrich_recursively(registry, ast, options, authority_token)
       working,
       plans,
       authority,
-      invocation
+      invocation,
+      budget
     )
     for _, plan in ipairs(plans) do sidecars[#sidecars + 1] = copy_plain(plan.sidecar) end
     for _, diagnostic in ipairs(depth_diagnostics) do
@@ -2046,7 +2092,7 @@ function M.enrich_recursively(registry, ast, options, authority_token)
       remaining_steps = invocation.remaining_steps,
       total_calls = invocation.total_calls,
       remaining_result_nodes = invocation.remaining_result_nodes,
-      remaining_diagnostic_bytes = invocation.remaining_diagnostic_bytes,
+      remaining_diagnostic_bytes = budget.remaining_bytes,
     }),
   })
 end
@@ -2132,6 +2178,7 @@ end
 function M.enrich_current_depth(registry, ast, options)
   registry_state(registry)
   local parsed_options = parse_options(options)
+  local budget = { remaining_bytes = parsed_options.caller_ceilings.max_diagnostic_bytes }
   local copied, copy_record = detach_plain(ast, MAX_EXACT_INTEGER)
   if copied == nil then snapshot_error("parent_ast:" .. tostring(copy_record.reason)) end
   local working = copied
@@ -2140,16 +2187,12 @@ function M.enrich_current_depth(registry, ast, options)
   local plans = {}
   for index, marker in ipairs(discovered) do plans[index] = prepare_plan(registry, marker, parsed_options) end
   table.sort(plans, plan_less)
-  validate_prepared_depth(working, plans)
+  validate_prepared_depth(working, plans, budget)
 
   local diagnostics = json.array()
   for _, plan in ipairs(plans) do
-    validate_stitch_target(working, plan)
-    local cached = cached_plan(registry, plan)
-    if cached.resolved_spec_id ~= plan.resolved_spec_id or cached.top_rule ~= plan.top_rule or
-        json.encode(cached.effective_capabilities) ~= json.encode(plan.effective.capabilities) then
-      snapshot_error("plan_cache")
-    end
+    budgeted_operation(budget, plan, function() validate_stitch_target(working, plan) end)
+    local cached = prepared_cached_plan(registry, plan, budget)
     local context = runtime_context()
     local ok, execution = pcall(cached.callback, child_request(plan), context)
     local execution_state = ok and type(execution) == "table" and private_state[execution] or nil
@@ -2159,17 +2202,20 @@ function M.enrich_current_depth(registry, ast, options)
     if execution_state.succeeded then
       local detached, record = detach_plain(execution_state.value, plan.effective.max_result_nodes)
       if detached ~= nil then
-        working = stitch_value(working, plan, detached)
+        working = budgeted_operation(budget, plan, function()
+          return stitch_value(working, plan, detached)
+        end)
         plan.sidecar.state = "succeeded"
       else
-        working = settle_failure(working, plan, detachment_diagnostic(plan, record), diagnostics)
+        working = settle_failure(working, plan, detachment_diagnostic(plan, record), diagnostics, budget)
       end
     else
       working = settle_failure(
         working,
         plan,
         child_failure_diagnostic(plan, execution_state.value),
-        diagnostics
+        diagnostics,
+        budget
       )
     end
   end

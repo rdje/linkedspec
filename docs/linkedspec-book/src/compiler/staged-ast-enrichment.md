@@ -216,22 +216,21 @@ These are canonical compact UTF-8 record sizes. The same 188-byte record appears
 and as a thrown record with `fail`. Current counters debit one logical record, excluding copies and
 list punctuation. A zero counter therefore does not prove that a diagnostic fits its effective grant.
 The audit itself changes no runtime behavior or public-carrier admission. The selected repair
-contract is below; Dart, Perl, Rust and Julia native focused repairs now pass, while Lua and
-executable/canonical adoption are pending. Tiny grants in Lua remain unreliable
-hard caps. Additional historical Perl controls confirmed fatal static-preflight
+contract is below; all five native backend repairs now pass focused checks.
+Executable vocabulary, runner registration, supported carriers and canonical adoption remain pending. Additional historical Perl controls confirmed fatal static-preflight
 and one-depth bypasses; its focused repair now closes both. Other hosts' one-depth behavior
 requires their own checks.
 The authored fixture and `tools/probe_staged_diagnostic_bytes.sh` reproduce the bounded audit;
 all outputs remain ignored local data. The earlier Dart reading is detailed in
 [Known Dart resource boundary limitations](#known-dart-resource-boundary-limitations).
 
-### Selected hard-cap repair contract — Dart, Perl, Rust and Julia focused implementations passing
+### Selected hard-cap repair contract — all five native implementations passing focused checks
 
 This budget covers diagnostics from prepared jobs. Input and registry validation retain their
 existing error contract; the separate 128-byte bound below is specifically the terminal
 diagnostic-budget error record.
 
-`max_diagnostic_bytes` will bound canonical compact UTF-8 JSON bytes of logical diagnostic
+`max_diagnostic_bytes` bounds canonical compact UTF-8 JSON bytes of logical diagnostic
 records across one enrichment invocation, whether one-depth or recursive. Each separate
 failure is charged once; presentation copies in sidecars, lists or diagnostic nodes are not
 additional charges. This is a logical-record limit, not a heap or whole-response-size limit.
@@ -256,10 +255,10 @@ successful work. A later success need not fail merely because prior diagnostics 
 
 ADR0143 records this target under `DART-STARTUP-READING.2.17.1.2`. Dart `.2.17.2` now implements it
 through both native scheduler entrypoints. Existing fitting diagnostics and marker formats retain
-their semantics. One-depth execution continues to leave returned markers inert. Other backend
-repairs, executable-contract adoption and supported-carrier verification remain pending.
+their semantics. One-depth execution continues to leave returned markers inert. Shared
+executable-contract adoption and supported-carrier verification remain pending.
 
-For example, a failing Dart, Perl, Rust or Julia child under a 64-byte diagnostic grant now terminates with the exact
+For example, a failing child on any of the five native backends under a 64-byte diagnostic grant terminates with the exact
 61-byte error above under all three failure policies. A 189-byte grant accepts the complete 189-byte
 fallback; 188 bytes does not. A second successful child may still finish after the first failure
 spends that allowance. A second failure must abort if no complete diagnostic fits. Entry ceilings,
@@ -276,7 +275,7 @@ recursive execution authority, so returned markers remain inert and callback arg
 Fatal static preflight also receives the remaining invocation allowance: a prior depth's spending cannot
 be bypassed. The original two preflight and three one-depth policy probes now pass their independent
 target checker. The original 11 recursive rows preserve fitting 189-byte fallbacks and 1,674-byte full
-diagnostics. This remains focused native proof; remaining ports and full shared adoption stay open.
+diagnostics. This remains focused native proof; full shared adoption stays open.
 
 Rust `.2.17.5` now passes 39 frozen boundary tests and two existing native compatibility helpers after
 26 RED/15 healthy controls. A synchronous diagnostic counter is shared across each invocation without
@@ -284,7 +283,7 @@ giving one-depth callbacks recursive authority. Prepared stitch errors and fatal
 allowance. The original 64-byte compatibility input is preserved; its old oversized-success expectation
 becomes the selected terminal error. Crate checking, formatting and the original 11 native observations
 pass, including fitting 189-byte fallbacks and 1,671-byte complete diagnostics. The full emitted-carrier
-consumer is separately deferred until feature completion; Lua and shared adoption remain open.
+consumer remains separately deferred; shared adoption remains open.
 
 Julia `.2.14.2` passes 53 frozen cases (390 assertions), nine existing native testsets (255 assertions),
 the original 11-row probe and four unchanged ordinary/maximum call-boundary controls (13 assertions).
@@ -295,6 +294,17 @@ even when its error phase says prepare. A 64-byte grant terminates; a fitting 40
 the original validation record and callback count. The original 64-byte compatibility input is unchanged;
 only its pre-RED oversized-success expectation becomes the terminal error. Full reconstructed/generated/
 emitted carriers, shared vocabulary/runner registration and canonical admission remain later tasks.
+
+Lua `.2.26.2` passes 57 frozen native cases (410 assertions) and the selected existing native span
+(339 assertions) on each of explicit PUC5.4.8 and LuaJIT. The original 11-row probes and syntax checks
+pass too. Both APIs share one diagnostic-only allowance; resource-check return values, step/call/node
+authority and one-depth inert markers remain unchanged. Invalid prepared cancellation/clock probes at
+entry/post obey the same cap; fitting validation records and callback counts remain intact. The original
+64-byte compatibility input remains64; only its selected terminal expectation changes. A verified official
+5.4.8 source archive provides ignored repository-local interpreter/headers through existing environment
+overrides. Default runtime/header identity guards and full Lua conformance remain separately open.
+All five native implementations now pass focused proof. Shared executable diagnostic vocabulary,
+canonical-runner registration, fresh supported carriers and canonical admission are the next boundary.
 
 ## Recursion, cancellation, and detachment
 

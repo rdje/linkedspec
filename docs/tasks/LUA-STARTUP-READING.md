@@ -836,7 +836,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `LUA-STARTUP-READING.1.51 - finish Lua source reading and verify final consumers`.
 
 - ID: `LUA-STARTUP-READING.2`
-  Status: `pending`
+  Status: `in_progress`
   Goal: Own every newly confirmed Lua defect or coverage gap without losing existing shared repair ownership.
   Children: `.2.1` owns README status; `.2.2` primary identity; `.2.3` native error safety; `.2.4` executable diagnostic teaching; `.2.5` complete quoted-literal parsing; `.2.6` harray pair completeness; `.2.7` complete switch contract diagnostics; `.2.8` iteration/options/matching-cursor validation; `.2.9` false delimiter preservation; `.2.10` whole child-result false preservation; `.2.11` exact representable integer JSON encoding; `.2.12` finite private recognition coordinates and progress; `.2.13` scalar/reducer and typed-slice integer overflow; `.2.14` semantic diagnostic null preservation; `.2.15` rejected semantic query false evidence; `.2.16` mixed structural-slot correlation; `.2.17` regex-aware call source correlation; `.2.18` explicit child-slot runtime match ownership; `.2.19` conditional entry-explanation coverage; `.2.20` explicit generated-contract validation; `.2.21` finite typed-source diagnostic coordinates; `.2.22` native AST false-field defaults; `.2.23` typed JSON array and payload validation; `.2.24` complete outer parser delimiters and lexical state; `.2.25` complete staged typed-array copying; `.2.26` retained staged diagnostic bytes; `.2.27` marker detachment cycle/null handling; `.2.28` private capture-range admission; `.2.29` original provenance and complete segments; `.2.30` trace error precedence and cleanup; `.2.31` source-bound function payload metadata; `.2.32` non-mutating codeblock function projection; `.2.33` complete nested runtime-argument array admission; `.2.34` actual absent-field observation fixtures and proof; `.2.35` failure-state write-vivification fixture coverage.
   Reading .1.25 owners: `.2.29` owns original provenance types and complete derived segment membership; `.2.30` owns trace failure precedence and scope cleanup.
@@ -1960,7 +1960,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Dependencies: .3.1 committed; the director has authorized disposition of the committed reading-only proposal. Reuse unchanged compatible dependency products; the build-reuse requirement does not block reading.
   Acceptance: Reverify the committed audit and all source/repair boundaries; close only reading containers after the required disposition. Never report the known PUC5.5 component failures or excluded native regex cases as passing. Normal hooks, memory, book and continuity remain required; no runtime, gate, receipt, capacity or dependency change belongs to this closeout.
   Verification: Lua reading closes under the director-authorized ADR0119 disposition. Both exact .3.1 recipes pass again: 51 unique reading commits/activations, 149 ranges, 99 baseline-identical files, 71,269 fragments /2,732,450 bytes and 51 unchanged comprehension cards. All 35 repair roots/145 pending nodes remain exact. Known PUC5.5 native120/121 and generated79/80 failures, four native-error exclusions, absent full Lua/PUC5.4 proof and startup .28.7 remain explicit. Close only Lua .1/.3/.3.2 and startup .3.6; no canonical CI/receipt or dependency build. The requirement is reuse of compatible unchanged RGX/PGEN products, not a restriction on reading. Next startup .3.7 inventories and bounds remaining supporting ranges; all repairs, later verification, formal book/policy and parked features remain.
-  Candidate verification: Both exact committed audit recipes pass again. Preservation verifies 1428 prior files and 2586/2590 prior task nodes, exactly four intended reading closures and no new task nodes; all 145 pending Lua repair nodes, 92 Known headings, historical audit/proposal/recipes and chronology bytes remain exact. Knowledge generation is 1138 facts/9086 keys; memory is 60 lines; histories are 368/298 lines with no rollover. Book build and exact rendered reading/failed-result/authorization text pass; normal doctrine hooks govern landing.
+  Candidate verification: Exact historical field: docs/knowledge/lua-startup-reading-coverage.md.
   Commit: `LUA-STARTUP-READING.3.2 - close authorized Lua reading and resume supporting inventory`.
 
 - ID: `LUA-STARTUP-READING.4`
@@ -2051,7 +2051,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.26`
-  Status: `pending`
+  Status: `in_progress`
   Goal: Make retained Lua staged diagnostics obey the shared byte-ceiling contract.
   Dependencies: Startup .3/.4/.5 and supported-PUC .2.2; coordinate shared accounting DART-STARTUP-READING.2.17.1 and Julia .2.14.
   Evidence: .1.24 independently measures seven private recursive cases: allowance 1 retains 187 bytes; allowance 64 retains 188 for one failure and 375 across two, including a second sentinel with maximum_bytes 0. Zero rejects; 256/4096 controls fit. bounded_diagnostic at lines1790-1806 measures but does not recheck its fallback, then clamps remaining bytes at zero. Existing staged consumers pass 890 per host. Ordinary and maximum-exact exhausted-call controls correctly reject; no Lua call-overflow defect or production-carrier recurrence is inferred.
@@ -2061,20 +2061,27 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.26.1`
-  Status: `pending`
+  Status: `done`
   Goal: Reconcile Lua diagnostic accounting with the shared truncation decision.
   Dependencies: Shared DART-STARTUP-READING.2.17.1 and startup prerequisites.
   Acceptance: Map the adopted unit and too-small/exhausted behavior to Lua sentinel fields, stage-chain growth, sidecar copies and diagnostic-node settlement. Preserve the measured failure as historical evidence; do not silently exempt fallback bytes or change other backends here.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: Shared decision fulfilled by56e4bb3b/ADR0143; exact fallback, cumulative bytes, tiny grants, lineage/copies/policies settled. Local mirror aligned by native2.26.2.
+  Commit: `56e4bb3b5e35f276a13b5df976d599273530365c` (shared decision).
 
 - ID: `LUA-STARTUP-READING.2.26.2`
-  Status: `pending`
+  Status: `done`
+  Activation: `76284d789b1eaa28d1322e041363b0825036ac21`; clean/all11/exact30.
+  Verification tier: `focused`
+  Focused checks: Both APIs/hosts; original11, fit/cumulative/entry/policy/preflight/lineage/UTF-8; native compatibility/call bounds, book/integrity.
+  Canonical trigger: Full routes/shared2.17.3/Lua2.26.3 after native ports; final push.
+  Claim verification: none: Deterministic native resource/compatibility checks; no performance/admission claim.
+  Prerequisite: Explicit local5.4.8/runtime headers; default guards/full conformance remain2.2-owned.
+  Evidence: Prepared probes emitted103/99 bytes under64; entry/post controls now enforce the cap.
   Goal: Enforce the adopted retained diagnostic limit in Lua recursive settlement.
   Dependencies: .2.26.1 committed cleanly.
   Acceptance: Check the final retained representation and cumulative remainder before publication; handle tiny positive allowances and later exhausted siblings according to the shared contract. Preserve failure policies, source context and valid diagnostics without resetting authority.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: PASS frozen57/410/native339/original11/syntax per5.4.8/JIT; source/book/integrity. Full2.26.3 pending.
+  Commit: This leaf commit.
 
 - ID: `LUA-STARTUP-READING.2.26.3`
   Status: `pending`
@@ -2296,11 +2303,11 @@ all member limits and each actual leaf's checks. No unique evidence is discarded
 
 ## Current Frontier
 
+All five native hard-cap repairs pass focused checks; shared adoption follows. Default Lua2.2 guards/full conformance stay open; see MEMORY.md.
+
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `TYPE-REFERENCE-BOOK.1.2.23.2.7` | `pending` | Assess has_key truth-value result continuation; bounded index checks complete, full admission separate. |
-
-The earlier integration-guide frontier is historical and byte-recoverable at Git5856cfcb630f08df2ff9532241c38a78e6138de1. Current MEMORY/AGENTS and feature-first directives govern resumption; no historical dependency-build assumptions override the RGX/PGEN black-box boundary.
+| 1 | `LUA-STARTUP-READING.2.26.3` | `pending` | Full proof with shared2.17.3. |
 
 ## Decisions
 

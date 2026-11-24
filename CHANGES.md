@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-24 — enforce hard staged diagnostic byte limits in Lua
+
+LUA-STARTUP-READING.2.26.2 enforces ADR0143 through both native schedulers, prepared failures and entry/post resource probes. Frozen57 cases pass410 assertions per runtime after31 RED/26 healthy cases; existing native339, original11 and four-file syntax pass on explicit localPUC5.4.8 and LuaJIT. The original64 consumer input and all other bytes are preserved except its selected oracle. All five native repairs now pass focused checks; shared vocabulary/carriers/runner registration and canonical adoption remain pending. Default toolchain guards/full conformance stay2.2-owned.
+
 ## 2026-11-24 — enforce hard staged diagnostic byte limits in Julia
 
 JULIA-STARTUP-READING.2.14.2 enforces ADR0143 through both native schedulers with one diagnostic counter, complete fallback recheck and fixed terminal failure. Frozen53 cases pass390 assertions after31 RED/22 healthy cases; original native9 pass255, and original11 plus call-boundary13 pass. Prepared cancellation/clock validation now shares the budget. Original64 compatibility input and all other consumer bytes are preserved. Lua and full carrier/shared/canonical adoption remain pending.

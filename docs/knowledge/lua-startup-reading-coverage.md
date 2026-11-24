@@ -192,3 +192,41 @@ for name in records[0]['growth']:
 print('PASS exact 52-commit comparable growth; first new history records exclude rollover subtraction; SHA',digest(records))
 LUA_COMPARABLE_READING_GROWTH
 ```
+
+## Verbatim closed3.2 candidate verification — November24
+
+  Candidate verification: Both exact committed audit recipes pass again. Preservation verifies 1428 prior files and 2586/2590 prior task nodes, exactly four intended reading closures and no new task nodes; all 145 pending Lua repair nodes, 92 Known headings, historical audit/proposal/recipes and chronology bytes remain exact. Knowledge generation is 1138 facts/9086 keys; memory is 60 lines; histories are 368/298 lines with no rollover. Book build and exact rendered reading/failed-result/authorization text pass; normal doctrine hooks govern landing.
+
+The diagnostic native repair routes only this narrative field for required capacity.
+All other closed3.2 fields, approvals, Goal/Acceptance contracts and limits stay exact.
+
+```python
+# LUA_DIAGNOSTIC_REPAIR_HEADROOM
+from pathlib import Path
+import subprocess,re
+base='76284d789b1eaa28d1322e041363b0825036ac21'
+tree='docs/tasks/LUA-STARTUP-READING.md'
+home='docs/knowledge/lua-startup-reading-coverage.md'
+git=lambda name:subprocess.check_output(['git','show',base+':'+name]).decode()
+def node(text,identity):
+    a=text.index('- ID: `'+identity+'`')
+    return text[a:text.index('\n- ID:',a+1)]
+closed=node(git(tree),'LUA-STARTUP-READING.3.2')
+field=next(line for line in closed.splitlines() if line.startswith('  Candidate verification:'))
+pointer='  Candidate verification: Exact historical field: docs/knowledge/lua-startup-reading-coverage.md.'
+def verify(tree_text,home_text):
+    assert node(tree_text,'LUA-STARTUP-READING.3.2')==closed.replace(field,pointer,1)
+    assert home_text.startswith(git(home))
+    assert home_text.splitlines().count(field)==1
+current,card=Path(tree).read_text(),Path(home).read_text()
+verify(current,card)
+for bad_tree,bad_card in [(current,card.replace(field,field+'!',1)),
+    (current.replace('  Dependencies: .3.1 committed;','  Dependencies: changed .3.1 committed;',1),card)]:
+    try:verify(bad_tree,bad_card)
+    except AssertionError:pass
+    else:raise AssertionError('changed closed Lua history accepted')
+for name in [tree,'docs/tasks/JULIA-STARTUP-READING.md','docs/tasks/DART-STARTUP-READING.md']:
+    fields=lambda text:[line for line in text.splitlines() if re.match(r'  (?:Goal|Acceptance):',line)]
+    assert fields(Path(name).read_text())==fields(git(name))
+print('PASS closed Lua3.2 field/whole-node preservation,2 corruptions and all original contracts')
+```
