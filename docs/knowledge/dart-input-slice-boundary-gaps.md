@@ -1,7 +1,8 @@
 ---
 id: dart-input-slice-boundary-gaps
-title: Dart and Perl input_slice enforce two positional arguments before effects
+title: Dart and Perl input_slice enforce the function-only boundary before effects
 answers:
+  - "does Perl classify input_slice receiver syntax as portable ActionIR"
   - "does input_slice reject missing surplus or keyword arguments before effects"
   - "why does standalone rule-call lowering differ from the compiled Get table"
   - "where is the exact Dart startup reading 1.21 record"
@@ -10,7 +11,7 @@ answers:
   - is zero argument input_slice portable
   - which task owns input_slice arity and typed slice overflow
 date: 2026-11-24
-status: clipping2.14.1, arity2.15.1 and eager-output2.15.4 focused-repaired; receiver/carrier work open
+status: clipping, arity and eager-output focused-repaired; receiver child2.15.3.1 focused-repaired; all-backend admission open
 tags: [dart, perl, source, slice, overflow, arity, startup, defect]
 evidence: "DART-STARTUP-READING.1.21; nine native/SpecFile-JSON and Perl Get/generated-source comparisons: two overflow failures, six agreements, one zero-argument discrepancy; .2.14 owns safe clipping and .2.15 owns documented arity. November24 .2.15.1 enforces exact2 before effects: Dart18/Perl17 and focused Perl41/Dart80+cursor1 pass; source/sink observer corrections and composition owners are disclosed below."
 reverify:
@@ -18,6 +19,61 @@ reverify:
   - "bash tools/project_data_run.sh prove -Iperl t/input_slice_arity.t t/logical_receiver_method_contract.t t/typed_source_location_perl_contract.t"
 
 ---
+
+# November24 — typed receiver rejection and raw compatibility
+
+Focused child DART-STARTUP-READING.2.15.3.1 repairs the reproduced Dart/Perl
+boundary; original parent2.15.3 and all-backend/carrier2.15.2 remain open.
+MethodLowering's typed fluent preflight returns the existing unsupported-helper
+marker before lowering receiver/operand/preceding-chain effects. A raw_perl
+receiver stays on the existing compatibility path: the public AST represents
+`$prefix . input_slice(1,2)` as a fluent chain whose receiver is raw_perl, whereas
+`"x".input_slice(1,2)` has a typed String receiver. Rejecting both would break
+intentional raw compatibility. Bare host return remains raw as before.
+Dart preflights all calls in the reached chain before its existing arity/source
+paths and raises the same unsupported fluent method RuntimeInterpreterException.
+No receiver overload, new error schema or cross-backend rejection API is adopted.
+
+Perl's marker yields undef and descriptor unresolved_helpers=[input_slice],
+unready. Nested cat also yields undef because its established loop rejects any
+undefined operand; it does not treat undef as empty text. Source presence is
+still disclosed: keyword arguments are two raw_perl argument nodes and retain
+raw_perl_dependency_count2 despite preflight suppressing their evaluation. Unselected
+if branches stay unexecuted, while Perl's descriptor discloses their invalid
+source. Logical and/or are deliberately eager per [[logical-helper-neutral-contract]].
+Quoted method text preserves its String value but still gets the existing false
+unresolved metadata; [[perl-quoted-action-source-ownership]] retains its pending
+repair owner. This slice neither hides nor repairs that deferred diagnostic issue.
+
+Authored tests/fixtures/input_slice_receiver_cases.json drives
+`t/input_slice_receiver.t` and `dart/test/input_slice_receiver_test.dart`.
+Final unchanged inputs have observed Perl19:11 RED/8 controls and Dart17:6 RED/11
+controls on exact clean2296a4eb7 production bytes. Initial test assumptions about
+eager logical helpers, cat(undefined) and keyword source metadata were corrected
+using their canonical contracts/public AST/lowerings before this final replay.
+An overly broad first guard was caught by the raw compatibility control and
+narrowed to typed receivers. Those preliminary epochs are not the final proof.
+Final unchanged inputs pass Perl19 and Dart17; direct selections pass Perl57
+and Dart84. Fatal selected Dart analysis and nonmutating formatting pass.
+The six RED Dart tests stop at their first failing native carrier; final GREEN
+executes both native and actual JSON-restored routes for every test. No JSON
+RED execution is inferred for the later five effect cases from that test loop.
+
+```bash
+bash tools/project_data_run.sh prove -Iperl t/input_slice_receiver.t t/input_slice_arity.t t/eager_diagnostic_operands_perl.t
+cd dart
+bash ../tools/run_dart_project_data.sh test --concurrency=1 test/input_slice_receiver_test.dart test/input_slice_arity_test.dart test/slice_end_clipping_test.dart
+bash ../tools/run_dart_project_data.sh analyze --fatal-infos --fatal-warnings lib/src/runtime/interpreter.dart test/input_slice_receiver_test.dart
+```
+
+Perl checks public Get execution, actual captured handler source, standalone
+lowering, descriptor metadata, output sinks and handler errors. Dart checks native
+and actual JSON-restored SpecFile values/match/cursor and exact existing exception
+fields. There is no new fresh emitted execution, generated-plan/primary or other
+backend admission here. Final tests, fixture and source are retained; generated
+logs/probes remain ignored. Historical transient test variants are not retained
+replay capsules; the final corrected producer and observed RED/GREEN scope are
+explicitly distinguished.
 
 # November24 — free arity repaired with focused proof
 
@@ -56,7 +112,8 @@ emitted/primary and all-backend/canonical admission2.15.2 are not claimed.
 Eager-output2.15.4 now repairs the printed input_slice/substr operands and typed
 say/print_each composition: expanded21/direct82 pass, including fresh emitted
 reuse and typed-source authority. Current source/limits are in
-[[perl-actionir-ast-block-value-lowering]]. P2 receiver2.15.3 is next.
+[[perl-actionir-ast-block-value-lowering]]. Receiver child2.15.3.1 is now
+focused-repaired above; all-backend parent/carrier acceptance remains open.
 Intake epochs below remain historical, including the uncredited unknown-helper
 and premature/sink/source observer attempts; no bulk proof outputs enter Git.
 
@@ -222,3 +279,11 @@ This is historical reading evidence, not fresh runtime or parity proof.
   Findings: Nine exact paired controls show two typed input-slice overflow nulls, six successful controls and one zero-argument discrepancy. Existing .2.14 now owns typed-source clipping alongside array/substr overflow; new .2.15 owns documented two-argument arity and early rejection, coordinated with FUTURE-PARITY-BACKLOG.5. The suspected observation binding guard bypass is ruled out by the caller's _assertReceiverMutationWritable at 3664. No source repair or fresh Dart emitted defect proof is claimed.
   Verification: Read interpreter 8175-9674 in six complete 250-line outputs: 1,500 fragments / 39,933 baseline-identical bytes with unchanged digest. All 124 selected tests and six contract tests pass, including existing emitted/CLI consumers. Nine exact native/reconstructed and Perl facade/source assertions retain values, matched/cursor, helper diagnostics and the zero-argument Perl handler context. Range/retention audits, doctrines, histories, Knowledge and rendered-book proof belong to this commit.
 ```
+
+# Receiver classification and effects — November24 before repair
+
+DART-STARTUP-READING.2.15.3 activates from clean2296a4eb7, after eager-output normal/all11/post-pointer/brief0 and exact23 identities. Current public Get/descriptor/call_spec_handler_subst probe99537 exits0 over11 authored inputs. Valid free slicing, result uppercase and child-rule operand calls return ab/AB/ab, with SW once for the effectful free call.
+
+Literal and spaced receiver spellings return xab; nesting under cat returns okxab. Their ASTs are fluent_chain (or the enclosing call), and the Top descriptor reports ready1/raw0/unresolved0. Effectful receiver operands instead run SW, or RSW with a child-rule receiver, then fail at rule_handler_eval with unresolved input_slice. A receiver continuation runs C before failure despite ready1/raw0. These are actual admitted print sink events, not unknown fail probes.
+
+The intentional raw controls retain a distinct classification: bare host return and dollar-scalar concatenation return pre-ab, with ready0/raw1 and ready0/raw2 respectively. The repair must use typed ownership/rejection before effects while preserving these raw compatibility sources, valid free calls and result-method chains. No receiver overload or runtime repair is claimed by this intake. Current source-unit/readiness meanings remain in [[perl-raw-readiness-source-unit-provenance]].

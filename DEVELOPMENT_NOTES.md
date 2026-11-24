@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-24 — distinguish typed receiver rejection from raw host concatenation
+
+The Perl AST represents both "x".input_slice(...) and $prefix . input_slice(...) as fluent chains, but the latter receiver is raw_perl. The typed preflight must preserve that distinction: reject the typed form before lowering effects while retaining the explicit raw compatibility path and its dependency disclosure. Keyword arguments also remain two raw source nodes even when an unsupported receiver suppresses evaluation. Dart can use its existing exception earlier without changing its diagnostic schema.
+
+The existing cat helper rejects undef; logical and/or remain eager, so unreached-code proof uses an unselected if branch. Final corrected producers are replayed against exact2296 source and then pass unchanged19/17 with direct57/84. Preliminary assumptions/guard failures are preserved in the canonical input-slice card, without claiming replay capsules for transient tests. Quoted method text still causes false unresolved metadata; the existing pending SPEC-LANGUAGE-SELF-CONTAINMENT.1.3.3.0.7.2.2.1 owns that P2 repair under24. Necessary closed1.40/1.41/1.42 narrative routing retains66 original-field/corruption controls and unchanged contracts/caps. No broad cleanup, new format or other-backend admission is bundled.
+
 ## 2026-11-24 — lower diagnostic calls while their operand ASTs remain available
 
 Perl eager blocks lacked a typed diagnostic-call path. Falling back to text let later output rewriting insert a host do expression inside bare braces, after which block materialization failed. MethodLowering::_lower_ast_diagnostic_output_call now preflights print/say/print_each before lowering each original argument node, retains existing print_each array/scalar/function-binding treatment, and delegates to ControlFlow runtime constructors. Both typed block statements and value calls use it; the existing local-return completion channel stays intact.

@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-24 — reject typed input_slice receivers before effects
+
+DART-STARTUP-READING.2.15.3.1 closes the reproduced Dart/Perl receiver defect without adding an overload. Perl returns its existing unsupported-helper marker/undef and unready descriptor; Dart raises its existing unsupported fluent method exception before receiver, operands or preceding chain methods execute. Valid free calls/result chains and raw-Perl concatenation remain compatible. Raw keyword source dependencies stay disclosed even when effects are suppressed.
+
+Final unchanged authored inputs move Perl19 from11 RED/8 controls and Dart17 from6 RED/11 controls to GREEN. Direct selections pass Perl57/Dart84; fatal selected Dart analysis and nonmutating format pass. Perl tests actual Get/source/descriptor, Dart native/actual JSON restoration. Initial observer assumptions and a broad-guard compatibility failure are disclosed canonically. Book examples explain the existing different rejection APIs. All-backend parent/carrier admission2.15.2 and Perl CI registration remain deferred; next product2.16.1 repairs regex normalization. No new fresh emitted execution or full CI is claimed.
+
 ## 2026-11-24 — preserve typed diagnostic operands in Perl
 
 DART-STARTUP-READING.2.15.4 adds one typed print/say/print_each bridge before source fallback, reusing existing ControlFlow arity/error/emission constructors. Original argument ASTs, once-only order, block-local returns and print_each binding kinds are retained. Valid printed input_slice/substr operands now compile; affected emitted parsers require regeneration. No AST/generated-format or receiver-overload change is made.

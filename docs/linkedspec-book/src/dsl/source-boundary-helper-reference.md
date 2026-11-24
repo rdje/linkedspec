@@ -480,10 +480,33 @@ Examples on input `xabc`:
 | `input_slice(start: 1, width: 2)` | positional-signature diagnostic |
 
 Perl also rejects a surplus bare leading token instead of treating it as an
-implicit scope. Result-method chains remain supported; a receiver-shaped
-`value.input_slice(...)` is outside this function signature. Its unsupported
-Perl fallback is under separate repair. See the [current implementation status](../overview/project-status.md)
-for that receiver boundary and wider carrier scope.
+implicit scope. Result-method chains remain supported; `value.input_slice(...)`
+is outside this function signature. Dart and Perl reject that typed receiver
+shape before evaluating the receiver, its arguments, or earlier methods in the
+same chain. For example:
+
+| Expression | Behavior on `xabc` |
+| --- | --- |
+| `input_slice(1,2).uppercase()` | `"AB"` |
+| `cat("x",input_slice(1,2))` | `"xab"` |
+| `"x".input_slice(1,2)` | unsupported receiver |
+| `{print("R");"x"}.input_slice(1,2)` | unsupported receiver; no `R` event |
+| `"x".input_slice(1,2).cat({print("C");"!"})` | unsupported receiver; no `C` event |
+
+Dart raises its existing `RuntimeInterpreterException` with an unsupported fluent
+method diagnostic. Perl uses its existing unsupported ActionIR helper marker:
+the receiver expression yields `undef`, and the descriptor lists `input_slice`
+in `unresolved_helpers` and marks the rule unready. Consequently,
+`cat("ok","x".input_slice(1,2))` also yields `undef`, because `cat` rejects an
+undefined operand. The runtimes retain these different rejection APIs.
+
+An unselected `if` branch does not execute the invalid expression. Perl's
+descriptor still reports unsupported source present in that branch. Explicit
+raw-Perl concatenation remains a compatibility path with raw dependencies; use
+`cat` for portable concatenation. Previously emitted Perl parsers need
+regeneration to gain this correction. These are focused Dart native/restored
+and Perl public-parser/source checks; wider backend and carrier admission remains
+separate in the [current implementation status](../overview/project-status.md).
 
 Perl eager operands now retain diagnostic output while computing their values.
 For input `xabc`, this specification returns `"ab"` and delivers `"S"`, then `"W"`,

@@ -6058,6 +6058,10 @@ my $lower_numeric_array_reducer_source_expr = sub {
   for (my $index = 0; $index < @$calls; ++$index) {
    my $call = $calls->[$index];
    my $method = $call->{method} // '';
+   # input_slice is function-only in typed chains. A raw-Perl receiver keeps
+   # its compatibility concatenation path and remains an explicit dependency.
+   return _actionir_ast_unsupported_helper_expr($method)
+    if $method eq 'input_slice' && ($receiver->{kind} // '') ne 'raw_perl';
    my $aggregate_args = $call->{args} || [];
    # A function receiver supplies the first free-helper operand. Reject a bad
    # initial pipeline signature before legacy folding can manufacture host calls.

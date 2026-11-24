@@ -582,9 +582,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Exact scoped bytes/current deltas; receiver-mutation and MCP binding/admission Dart tests; neutral mutation/MCP transport/admission checks and generated-binding freshness; prior evidence preservation, Knowledge, doctrines, histories, mdBook, memory and staged scope/whitespace.
   Canonical trigger: `none` — bounded required reading and documentation; no source, contract or infrastructure changes.
-  Comprehension: Mutation tests cover typed scalar spans, original-shape traversal and copied frames, shadow binding identity, six callback/one continuation compositions, detached outputs, invalid receiver and pre-effect reentrant guards across helper routes, exact diagnostic-sink error identity and corrupt serialized receiver rejection. One representative count_keys continuation traverses native/reconstructed/generated/primary and independent offline emitted direct execution after plain analyze. Binding tests verify digest isolation, closed schema/UTF-8 budgets, 28 accepted plus seven rejected canonical frames and nested key serialization. Admission reads all twelve role bodies: twenty native identities, ten raw outcomes, ten lifecycle cases, four indistinguishable handle states, policy lowering, borrowed sinks, fixed I/O sanitization, shutdown and source authority fences. Pre-emission cancellation and native hostile-failure roles additionally assert textual sentinels in separate focused consumers; they do not execute those seams here. Helpers after 705 remain .1.41.
-  Findings: No new confirmed defect. MCP canonical-key ordering .2.5 and callback identity .2.10 remain open; passing representative fixtures do not close them. The mutation caller has plain analysis and direct execution only; strict/traced full-matrix emission is not claimed. Source repairs retain startup gates.
-  Verification: Read mutation 177-829 through EOF in three complete outputs, binding 1-142 through EOF, and admission 1-705 in three 235-line outputs; exact 1,500 fragments / 49,088 baseline-identical bytes and ordered digest. All 16 selected tests pass. Mutation neutral passes 4 valid/14 invalid/5 exclusions/10 success/8 pre-commit failures, six callback/one continuation compositions and 167+592 mutations. MCP transport passes 35 frames/10 raw/10 lifecycle/76 mutations; admission remains 5/5 implementations, 6/6 runtimes, rollout complete/141 mutations; generated binding is byte-fresh at 83,214 bytes. These neutral ledger checks do not rerun the other runtimes. Full coverage/preservation, Knowledge/book/memory/histories, whitespace and staged scope plus commit-hook doctrines govern this focused commit.
+  Comprehension: Exact historical .1.40 narrative: docs/knowledge/dart-native-mcp-server-plan.md.
+  Findings: Exact historical .1.40 narrative: docs/knowledge/dart-native-mcp-server-plan.md.
+  Verification: Exact historical .1.40 narrative: docs/knowledge/dart-native-mcp-server-plan.md.
   Commit: `DART-STARTUP-READING.1.40 - complete mutation and MCP contract reading`
 
 - ID: `DART-STARTUP-READING.1.41`
@@ -595,9 +595,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Exact scoped bytes/current deltas; MCP binding/admission/dispatch/stdio tests; neutral MCP transport/admission checks and binding freshness; prior evidence preservation, Knowledge, doctrines, histories, mdBook, memory and staged scope/whitespace.
   Canonical trigger: `none` — bounded required reading and documentation; no source, contract or infrastructure changes.
-  Comprehension: Admission helpers materialize six snapshots, including host-side parser execution with three A/B observations; this is host authority, not MCP parser authority. They bind frame order, raw encoding, response digest and borrowed sink probes. Dispatch verifies cloned requests, immutable index identity, explicit policy denial before native calls, omitted/partial overlay native diagnostics, four unavailable states, copied authorization, expiration/capacity, clock overflow, bounded entropy collisions, sanitized native failures and decoded cancellation. Stdio covers duplicate decoded keys, invalid surrogate/numeric forms, lexical IDs and safe/UTF-8 limits, exact CRLF maximum, overlong recovery/final EOF, chunked responses, injected pre-emission cancellation with zero bytes/active requests, late cancellation finality, release and I/O privacy. Sink failure uses consumer addStream; there is no separate flush-only fault injection. Native trace lines 1-3 are imports only.
-  Findings: No new confirmed defect. Admission sort shares the known Unicode ordering qualification .2.5; passing fixtures add no native/wire Unicode result. Imports alone grant no native trace test-body credit. All source-repair gates remain.
-  Verification: Physically read admission 706-962 through EOF, dispatch 1-665 through EOF in 222/222/221-line outputs, stdio 1-575 through EOF in 192/192/191-line outputs, and native trace 1-3: exact 1,500 fragments / 48,287 baseline-identical bytes and ordered digest. All 17 MCP binding/admission/dispatch/stdio tests pass, including cancellation and hostile-native seams referenced by admission. Neutral transport passes 35 frames/10 raw/10 lifecycle/76 mutations, admission remains 5/5 implementations plus 6/6 runtimes complete/141 mutations, and binding freshness passes at 83,214 bytes. Other runtimes are not rerun. Full coverage/preservation, Knowledge/book/memory/histories, whitespace/staged scope and commit-hook doctrines govern the focused commit.
+  Comprehension: Exact historical .1.41 narrative: docs/knowledge/dart-native-mcp-server-plan.md.
+  Findings: Exact historical .1.41 narrative: docs/knowledge/dart-native-mcp-server-plan.md.
+  Verification: Exact historical .1.41 narrative: docs/knowledge/dart-native-mcp-server-plan.md.
   Commit: `DART-STARTUP-READING.1.41 - complete MCP dispatch and stdio reading`
 
 - ID: `DART-STARTUP-READING.1.42`
@@ -608,9 +608,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Exact scoped bytes/current deltas; native trace, primary CLI, progressive, zero-argument and recognition Dart tests; neutral progressive/zero-argument/recognition contracts; prior evidence preservation, Knowledge, doctrines, histories, mdBook, memory and staged scope/whitespace.
   Canonical trigger: `none` — bounded required reading and documentation; no source, contract or infrastructure changes.
-  Comprehension: Native pipeline tests reuse one emitter across loader/frontend/function/staged/compiler/runtime, compare compiled/result JSON and balanced scopes, keep disabled tracing quiet and preserve structured validation errors; temporary roots follow managed TMPDIR. CLI tests cover exact help/options, removed global mode, compile-before-input ordering, phase-owned malformed UTF-8, BOM/newline preservation, named lookup order, top-rule override, nested JSON, exact low trace, routed emoji reset and setup failure. Progressive consumer pins the complete neutral inventory but keeps v1 staged registry separate, requires one logical-only dedicated node, rejects malformed/static recognition forms and live transactions, starts fresh opaque host seeds, proves native/reconstructed/generated results and strictly analyzes/runs one emitted source in the current package. Punctuation aliases compare semantic ASTs with source metadata removed, retain variable/exclusion boundaries and preserve known contains-without-needle zero; emission reconstructs embedded state only. Recognition prefix pins current 138/250/58 and nine completed legs, isolates same-label invocation/mark generations and starts the eight-positive-token loop.
-  Findings: No new confirmed defect. Known trace overflow .2.3, recognition effect integration .2.4, private nested progressive authority startup .37 and contains arity backlog .5 are not closed by these covered fixtures. Progressive emission uses the current package, not a newly resolved external package; punctuation emission is state reconstruction only. All source-repair gates remain.
-  Verification: Read native trace 4-182 through EOF, primary CLI 1-303 through EOF in 152/151-line outputs, progressive 1-614 through EOF in 205/205/204-line outputs, punctuation 1-188 through EOF and recognition 1-216: exact 1,500 fragments / 48,485 baseline-identical bytes and ordered digest. All 39 selected tests pass, including progressive and existing recognition emitted consumers; unread recognition implementation remains .1.43. Progressive neutral is 9/9 complete/116 mutations plus public 6/12/10/60; punctuation is 6 standalone/4 receiver/6 invalid with exact fixture; recognition is 138 ActionIR/250 calls/58 mutations, 9/9 complete, public 3/26/45 and guide 1/14/18. No full process CLI matrix or other runtime is rerun. Full coverage/preservation, Knowledge/book/memory/histories, whitespace/staged scope and commit-hook doctrines govern this focused commit.
+  Comprehension: Exact historical .1.42 narrative: docs/knowledge/dart-native-full-pipeline-trace.md.
+  Findings: Exact historical .1.42 narrative: docs/knowledge/dart-native-full-pipeline-trace.md.
+  Verification: Exact historical .1.42 narrative: docs/knowledge/dart-native-full-pipeline-trace.md.
   Commit: `DART-STARTUP-READING.1.42 - read trace CLI and progressive consumers`
 
 - ID: `DART-STARTUP-READING.1.43`
@@ -779,7 +779,7 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Status: `pending`
   Goal: Reconcile and retain ownership of every confirmed Dart finding established during the reading.
   Dependencies: Findings from `.1`; implementation additionally requires startup `.3`, `.4` and `.5`.
-  Children: `.2.1`, `.2.2`, `.2.3`, `.2.4`, `.2.5`, `.2.6`, `.2.7`, `.2.8`, `.2.9`, `.2.10`, `.2.11`, `.2.12`, `.2.13`, `.2.14`, `.2.15`, `.2.16`, `.2.17`, `.2.18`, `.2.19`, `.2.20`, `.2.21`, `.2.22`, `.2.23`, `.2.24`, `.2.25`; further confirmed findings receive disjoint owners here.
+  Children: `.2.1`, `.2.2`, `.2.3`, `.2.4`, `.2.5`, `.2.6`, `.2.7`, `.2.8`, `.2.9`, `.2.10`, `.2.11`, `.2.12`, `.2.13`, `.2.14`, `.2.15`, `.2.16`, `.2.17`, `.2.18`, `.2.19`, `.2.20`, `.2.21`, `.2.22`, `.2.23`, `.2.24`, `.2.25`, `.2.26`, `.2.27`; further confirmed findings receive disjoint owners here.
   Acceptance: Cross-reference existing owners for known defects; create disjoint bounded repair children here
     immediately for new confirmed defects, with mechanism, source, reproduction, acceptance and unblock conditions.
     If no new repair is needed, close this intake with an explicit complete reconciliation rather than inventing work.
@@ -1899,7 +1899,7 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 - ID: `DART-STARTUP-READING.2.15.2`
   Status: `deferred`
   Priority: Deferred carrier/admission verification under22/24 until eligible product repairs are implemented.
-  Deferred gate: Register t/input_slice_arity.t and t/eager_diagnostic_operands_perl.t in canonical CI under this existing deferred owner.
+  Deferred gate: Register t/input_slice_arity.t, t/eager_diagnostic_operands_perl.t and t/input_slice_receiver.t in canonical CI under this existing deferred owner.
   Goal: Close input_slice arity parity through supported carriers and public evidence.
   Dependencies: `.2.15.1`.
   Acceptance: Exercise the exact signature and rejection boundary on all backends and supported native/reconstructed/generated/emitted/primary carriers, keeping source offsets, valid slice behavior and structured diagnostics intact. Update the helper catalog, book and Knowledge with measured scope; run direct dependents and canonical closeout. Do not infer other backend failures from this Dart/Perl intake.
@@ -1907,13 +1907,34 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.15.3`
-  Status: `pending`
-  Priority: P2 product repair after2.15.4; separate from deferred carrier admission.
+  Status: `in_progress`
+  Priority: P2; focused Dart/Perl child .2.15.3.1 is done; all-backend admission remains deferred with .2.15.2.
+  Children: `.2.15.3.1`
+  Residual acceptance: Preserve this original all-backend acceptance; .2.15.2 owns remaining-backend/carrier verification and this parent cannot close from two-backend focused proof.
+  Activation: `2296a4eb7e7b8647aabad9b220af240dfae5ead9`; normal44671/all11/post-pointer/brief0/clean and exact23 identities verified.
   Goal: Reconcile unsupported input_slice receiver calls without host-concatenation leakage or operand effects.
   Dependencies: `.2.15.1`; source-backed receiver intake in docs/knowledge/dart-input-slice-boundary-gaps.md.
   Acceptance: Confirm the existing function-only source-helper boundary; reject unsupported receiver-shaped calls before receiver/operand effects through each backend's established rejection API. Preserve valid free input_slice, result-method chains and intentional raw-Perl compatibility. Lock the confirmed literal concatenation, effect and nested/continuation controls without granting a new receiver overload; trace any remaining ambiguity before selecting a repair.
-  Verification: Current public Perl Get/source returns xab for "x".input_slice(1,2); fallback leaves "x".do after rewriting the inner call. Dart rejects the method after source evaluation. No effect ordering is credited to unknown fail probes.
+  Verification: Historical intake returned xab via Perl dot fallback and Dart rejected after receiver evaluation. Child .2.15.3.1 now repairs these two backends with focused new19/17/direct57/84; remaining-backend/carrier acceptance stays open under .2.15.2. Unknown fail probes receive no effect-order credit.
   Commit: `pending`
+
+
+- ID: `DART-STARTUP-READING.2.15.3.1`
+  Status: `done`
+  Goal: Repair the reproduced Dart/Perl input_slice receiver rejection before chain effects, preserving their existing rejection APIs and raw-Perl compatibility.
+  Dependencies: `.2.15.1`, `.2.15.4`; parent `.2.15.3` retains all-backend acceptance.
+  Activation: `2296a4eb7e7b8647aabad9b220af240dfae5ead9`; investigation only before this bounded child was selected.
+  Verification tier: `focused`
+  Focused checks: Authored receiver/value/effect/metadata/raw controls through Get/actual source and Dart native/actual JSON restoration; directly affected tests, fatal selected analysis, book and integrity hooks.
+  Canonical trigger: All-backend/carrier `.2.15.2` and final push; no full admission in this child.
+  Claim verification: none: Correctness regression and source-backed explanation; no new performance measurement.
+  Acceptance: Literal, nested, effectful and continuation receiver calls use the existing unsupported-helper result/descriptor in Perl and existing RuntimeInterpreterException in Dart before receiver, operand or preceding chain effects; valid free calls and result chains still work. Explicit raw-Perl concatenation remains compatible and unready. Preserve unexecuted-branch behavior and document the backend-specific diagnostics honestly.
+  Verification: Final accepted inputs on exact2296 source: Perl19 has11 RED/8 controls, Dart17 has6 RED/11 controls; unchanged inputs now GREEN with direct Perl57/Dart84. Dart native/actual JSON-restored, exact exception fields, fatal analysis and format pass. Perl Get/actual source/descriptor/effects preserve raw receivers and keyword raw2 presence. Preliminary logical/cat/metadata test assumptions and broad-guard failure are disclosed in the canonical card. No fresh standalone execution or full/backend admission is claimed.
+  Deferred finding: Quoted return("x.input_slice(1,2)") keeps its exact value but descriptor says unresolved input_slice / unready. Existing SPEC-LANGUAGE-SELF-CONTAINMENT.1.3.3.0.7.2.2.1 owns the Diagnostics unresolved-pattern/marker-origin repair; P2 after eligible product work under24. Record/control in docs/knowledge/perl-quoted-action-source-ownership.md; no scope expansion here.
+  Documentation checks: Perl module/facade/Phase0 syntax; exact existing book example;66 preservation controls; reference scope2027/18; Knowledge1822/12922; memory/history pressure, mdBook and whitespace PASS. Engineering notes warn below rollover; no broad verification.
+  Commit corrections: Attempt47696 stopped only owned hooks after the task-byte cap failed; closed1.41 routing still left1002 bytes excess, so1.42 also moved verbatim with66 preservation controls. Retry11886 rejected duplicate parent/child verification declarations; only child .2.15.3.1 now owns them. Final normal hooks govern landing; no cap increase or code/test change.
+  Commit: `DART-STARTUP-READING.2.15.3.1: reject typed input_slice receivers before effects`
+
 
 - ID: `DART-STARTUP-READING.2.15.4`
   Status: `done`
@@ -2396,15 +2417,23 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Acceptance: Correct/verify only those identified spans and matching dump-card recipe; retain52.3's separate owner. No wider campaign.
   Commit: `pending`
 
+- ID: `DART-STARTUP-READING.2.27`
+  Status: `deferred`
+  Priority: P3 documentation under24, after eligible product repairs; not a receiver-work blocker.
+  Goal: Correct the stale Perl-only emitted-backend introduction.
+  Reproduce/impact: docs/linkedspec-book/src/dsl/actionir-lowering-mental-model.md line11 says the emitted backend is Perl. Canonical Dart emitted-source/admission proof already contradicts that restriction; readers receive a wrong backend-coverage summary.
+  Acceptance: Reconcile only this intro with current canonical source contracts/admissions and link their owners; verify the book. Preserve distinctions between implemented emitted routes and broader unverified behavior. Do not activate a wider book audit or backend matrix.
+  Commit: `pending`
+
 ## Current Frontier
 
-Product-first PNT under22/24. Eager-output2.15.4 passes expanded21/direct82 with native/fresh proof. Next P2 receiver2.15.3; arity2700aaff9/service-intake97f213473 are clean-verified.
+Product-first PNT under22/24. Receiver child2.15.3.1 passes new Perl19/Dart17 and direct57/84 with existing rejection APIs and raw compatibility. Next product2.16.1; original all-backend2.15.3 acceptance remains open.
 Broader2.12.3/2.13.3/2.14.2/2.15.2, mixed2.12.4/source2.13.4 and maintenance stay deferred.
 Entry3.2.3.1 retains its separate director question.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.15.3` | `pending` | Reconcile unsupported receiver fallback with the function-only contract. |
+| 1 | `DART-STARTUP-READING.2.16.1` | `pending` | Repair literal-corrupting regex quantifier normalization after clean receiver landing. |
 
 ## Decisions
 
@@ -2844,3 +2873,5 @@ Entry3.2.3.1 retains its separate director question.
 - November23: `.2.11.3` retains unchanged29 with recurring native/restored/plan/fresh/source proof; canonical receipt governs closeout. Next product slice2.12.1; broader callback2.10 closeout stays separate.
 
 - November23: Canonical92786 stopped on three omitted Perl temporary owners; minimum declarations/38-file census/four-population controls/storage oracle PASS. Exact retry required; broad2.9.2 deferred.
+
+- November24: .2.15.3.1 repairs typed Dart/Perl receiver rejection; new19/17 and direct57/84 pass. Parent all-backend acceptance stays open; product2.16.1 follows clean landing.

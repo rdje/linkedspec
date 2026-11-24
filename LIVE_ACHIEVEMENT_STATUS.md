@@ -2,20 +2,19 @@
 
 ## Current Activity
 
-Full PNT, product first under22/24. Perl eager-output2.15.4 is implemented with focused21/direct82 passing, including native/fresh execution. Next P2 receiver2.15.3; broader carriers, deferred service/closure assessments and maintenance retain their owners.
+Full PNT, product first under22/24. Typed receiver child2.15.3.1 is implemented with focused Perl19/Dart17 and direct57/84 passing. Next product2.16.1 repairs literal-corrupting regex normalization; wider carriers and maintenance retain deferred owners.
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.15.4 preserves typed print/say/print_each operands through existing ControlFlow emitters before source fallback. The corrected original18 moves14 RED/4 controls to18 GREEN; expanded21 and the four-file selection pass82. Sixteen positive sources execute once natively and twice per fresh emitted module. Local returns, source poisoning, binding kinds, Unicode, clipping, cursor stability and arity preflight retain controls. Regenerate affected older emitted Perl modules; broader admission2.15.2 remains deferred.
-
-Service-intake97f213473 is normal-committed/clean-verified with exact18 identities/all11/post-pointer/brief0; arity2700aaff9 and earlier focused/canonical checkpoints retain their stated scopes.
+DART-STARTUP-READING.2.15.3.1 rejects typed input_slice receivers before receiver/operand/preceding-chain effects through the existing backend rejection APIs. Raw Perl receivers keep compatibility; raw keyword source presence stays disclosed. Final unchanged inputs pass after Perl11/Dart6 RED; fatal selected analysis and format pass. Native/restored/actual-source/descriptor controls are focused proof, not all-backend or fresh standalone admission.
 
 ## Next Action
 
-Activate DART-STARTUP-READING.2.15.3 from clean HEAD: resolve the unsupported receiver fallback against the function-only contract and intentional raw compatibility, then implement literal/effect/continuation controls. Deferred assessment8 owns the extra-layer/file question; no new file format or design implementation is adopted.
+Activate DART-STARTUP-READING.2.16.1 after clean receiver landing; retain six original regex normalization cases before implementation. Service assessments8-12 and closure6 remain deferred, with no new API/file format adopted.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.15.3.1 —Typed receiver preflight; new Perl19/Dart17, direct57/84 and analysis/format PASS; raw compatibility preserved.
 - DART-STARTUP-READING.2.15.4 —Typed diagnostic eager operands fixed; new21/direct82/native/fresh/source-authority PASS; receiver2.15.3 next.
 - PARSER-AUTHORING-APIS.7 —Service/AST agenda owned; five assessments deferred, current product frontier retained.
 - DART-STARTUP-READING.2.15.1 —Exact2 preflight; new Dart18/Perl17, direct Perl41/Dart80+cursor1 and syntax/analysis/format PASS; wider admission deferred.
@@ -31,7 +30,6 @@ Activate DART-STARTUP-READING.2.15.3 from clean HEAD: resolve the unsupported re
 - DART-STARTUP-READING.2.9.3.2.2.2 —Early marker fallback;55/native43x2/fresh43x2/book4/direct1754 and source/arity guards PASS; full33 next.
 - DART-STARTUP-READING.2.9.3.2.2.1 —Explicit closers/eager cases;21/native15x2/fresh15x2/book2, direct36 and corrected factory1647 PASS; early fallback next.
 - DART-STARTUP-READING.2.9.3.2.1 —Typed value switches/scope returns;38/native34/fresh34x2/book2/poison and existing63 direct PASS; ordinary markers next.
-- DART-STARTUP-READING.2.9.3.1 —Perl local if/while values; new28/direct63/native22/fresh22x2/book2/guard/reuse/MVP PASS; switches next.
 
 ## History
 

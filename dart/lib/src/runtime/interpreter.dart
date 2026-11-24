@@ -4136,6 +4136,15 @@ final class LinkedSpecRuntimeEngine {
           statementContext: statementContext,
         );
       case ActionFluentChainExpr(:final receiver, :final calls):
+        // input_slice is function-only. Reject its receiver shape before any
+        // source or preceding method in this chain can produce effects.
+        for (final call in calls) {
+          if (canonicalActionHelperName(call.method) == 'input_slice') {
+            throw RuntimeInterpreterException(
+              "unsupported runtime fluent method '.${call.method}' in rule $ruleLabel",
+            );
+          }
+        }
         // Reject invalid receiver arities before source/operand effects while
         // keeping valid value chains dynamic.
         if (calls.any((call) {

@@ -68,3 +68,17 @@ repair remains .7.3.
 The Unicode trace capture retains the actual Trace.pm:199 warnings and complete raw
 trace bytes. Its preserving command exits1; this is not quiet trace acceptance or a
 quote grammar failure. The separately scheduled sink repair must not suppress warnings.
+
+## November24 receiver control — existing diagnostic owner remains pending
+
+Authored tests/fixtures/input_slice_receiver_cases.json quoted_method_text returns
+`x.input_slice(1,2)` exactly through public Get, with no events or handler error.
+The descriptor nevertheless reports unresolved_helpers=[input_slice], raw0 and
+unready. Diagnostics::_find_unresolved_action_helpers applies Contracts' unanchored
+input_slice unresolved_pattern directly to statement text; this is a metadata
+false positive, not receiver execution. Existing pending
+SPEC-LANGUAGE-SELF-CONTAINMENT.1.3.3.0.7.2.2.1 owns executable occurrence and marker
+origin repair. Priority P2 after eligible product fixes under director24; it does
+not block receiver repair. t/input_slice_receiver.t retains value and explicit
+current metadata controls. A blanket quoted-string exemption remains incorrect
+because real compiler-generated unsupported markers are quoted too.

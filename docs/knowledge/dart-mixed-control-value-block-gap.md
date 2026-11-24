@@ -25,8 +25,7 @@ sections below. The following September intake and its assertions are historical
 ## September9 pre-repair intake
 
 An expression-valued block must keep its return local and allow the surrounding
-rule to continue. In Dart, a marker-selected value range handles nested marker
-if/switch and immediate return calls explicitly, but sends an attached control
+rule to continue. In Dart, a marker-selected value range handles nested marker if/switch and immediate return calls explicitly, but sends an attached control
 through the general expression evaluator. That evaluator enters the action
 statement path, which raises the surrounding action's return signal.
 
@@ -47,8 +46,7 @@ Top::
  }
 ~~~
 
-Input is x. Native and reconstructed outcomes agree in all ten cases, with
-matched=true and cursorCodeUnit=1:
+Input is x. Native and reconstructed outcomes agree in all ten cases, with matched=true and cursorCodeUnit=1:
 
 | BODY structure | Current value |
 | --- | --- |
@@ -290,6 +288,9 @@ homes = {
     '1.37': 'docs/knowledge/dart-diagnostic-output-events.md',
     '1.38': 'docs/knowledge/inter-match-gap-dart-implementation-plan.md',
     '1.39': 'docs/knowledge/inter-match-gap-dart-implementation-plan.md',
+    '1.40': 'docs/knowledge/dart-native-mcp-server-plan.md',
+    '1.41': 'docs/knowledge/dart-native-mcp-server-plan.md',
+    '1.42': 'docs/knowledge/dart-native-full-pipeline-trace.md',
 }
 red = 0
 for leaf, home in homes.items():
@@ -308,7 +309,7 @@ for leaf, home in homes.items():
         noun = 'findings' if leaf == '1.23' and field[1] == 'Findings' else 'narrative'
         expected = expected.replace(field[0], f'  {field[1]}: Exact historical .{leaf} {noun}: {home}.\n', 1)
     assert re.search(pattern, current, re.M|re.S)[0] == expected
-assert red == 57
+assert red == 66
 for match in re.finditer(r'^- ID: `([^`]+)`\n(.*?)(?=^- ID: |^## |\Z)', base, re.M|re.S):
     new = re.search(r'^- ID: `'+re.escape(match[1])+r'`\n(.*?)(?=^- ID: |^## |\Z)', current, re.M|re.S)[1]
     for field in ['Goal', 'Acceptance']:
@@ -316,9 +317,8 @@ for match in re.finditer(r'^- ID: `([^`]+)`\n(.*?)(?=^- ID: |^## |\Z)', base, re
 assert subprocess.check_output(['git', 'diff', 'HEAD', '--',
     'doctrine/readme_stability/routes.jsonl', 'scripts/check_task_tree_partitions.pl',
     'tools/check_task_narrative.py']) == b''
-print('PASS nineteen exact records/fifty-seven verbatim fields and corruption controls; original contracts/limits unchanged')
+print('PASS 22 exact records/66 verbatim fields and corruption controls; original contracts/limits unchanged')
 ```
-
 
 ## Implemented Dart repair and focused proof — November23
 

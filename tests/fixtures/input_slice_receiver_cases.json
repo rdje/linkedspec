@@ -1,0 +1,99 @@
+{
+  "rules": "\nReceiver:: I { print(\"R\"); return(\"x\") }\nStart:: I { print(\"S\"); return(1) }\nWidth:: I { print(\"W\"); return(2) }\nSuffix:: I { print(\"C\"); return(\"!\") }\n",
+  "valid": [
+    {
+      "id": "free",
+      "expression": "input_slice(1,2)",
+      "expected": "ab"
+    },
+    {
+      "id": "result_chain",
+      "expression": "input_slice(1,2).uppercase()",
+      "expected": "AB"
+    },
+    {
+      "id": "free_effects",
+      "expression": "input_slice(call(Start),call(Width))",
+      "expected": "ab",
+      "output": "SW"
+    },
+    {
+      "id": "result_chain_effects",
+      "expression": "input_slice(call(Start),call(Width)).cat(call(Suffix))",
+      "expected": "ab!",
+      "output": "SWC"
+    },
+    {
+      "id": "quoted_method_text",
+      "expression": "\"x.input_slice(1,2)\"",
+      "expected": "x.input_slice(1,2)",
+      "ready": false,
+      "unresolved": [
+        "input_slice"
+      ]
+    }
+  ],
+  "invalid": [
+    {
+      "id": "literal",
+      "expression": "\"x\".input_slice(1,2)"
+    },
+    {
+      "id": "spaced",
+      "expression": "\"x\" . input_slice(1,2)"
+    },
+    {
+      "id": "operand_effects",
+      "expression": "\"x\".input_slice(call(Start),call(Width))"
+    },
+    {
+      "id": "receiver_effects",
+      "expression": "call(Receiver).input_slice(call(Start),call(Width))"
+    },
+    {
+      "id": "block_receiver",
+      "expression": "{print(\"R\");\"x\"}.input_slice({print(\"S\");1},{print(\"W\");2})"
+    },
+    {
+      "id": "nested",
+      "expression": "cat(\"ok\",\"x\".input_slice(1,2))"
+    },
+    {
+      "id": "continuation",
+      "expression": "\"x\".input_slice(1,2).cat(call(Suffix))"
+    },
+    {
+      "id": "preceding_method",
+      "expression": "call(Receiver).cat(call(Suffix)).input_slice(call(Start),call(Width))"
+    },
+    {
+      "id": "later_method",
+      "expression": "call(Receiver).uppercase().input_slice(call(Start),call(Width)).cat(call(Suffix))"
+    },
+    {
+      "id": "missing_arguments",
+      "expression": "call(Receiver).input_slice()"
+    },
+    {
+      "id": "keyword_arguments",
+      "expression": "call(Receiver).input_slice(start:call(Start),width:call(Width))",
+      "raw_dependencies": 2
+    }
+  ],
+  "unreached": {
+    "action": "if(false){return(call(Receiver).input_slice(call(Start),call(Width)))};return(\"safe\")",
+    "expected": "safe"
+  },
+  "raw_perl": [
+    {
+      "id": "bare_return",
+      "action": "return \"pre-\".input_slice(1,2)",
+      "expected": "pre-ab"
+    },
+    {
+      "id": "scalar_concat",
+      "action": "$prefix=\"pre-\"; return($prefix . input_slice(1,2))",
+      "expected": "pre-ab"
+    }
+  ]
+}

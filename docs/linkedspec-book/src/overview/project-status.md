@@ -3125,9 +3125,16 @@ arity-before-effects retain controls. The four-file direct selection passes82.
 Broader canonical2.15.2, including registration of the new regression producers,
 remains deferred. Regenerate affected emitted Perl modules.
 
-Next, P2 `.2.15.3` addresses unsupported receiver syntax that can fall into host
-concatenation. No receiver overload is granted. Valid two-argument slicing and
-result-method chains are distinct from that form. See
+**Function-only input slicing — focused receiver repair passing:** `.2.15.3.1`
+rejects typed receiver syntax before receiver, argument or preceding chain effects.
+Perl retains its unsupported-helper marker/undef and unready descriptor; Dart keeps
+its existing unsupported fluent method exception. Raw-Perl concatenation remains
+compatible and explicitly unready. New Perl19/Dart17 and direct57/84 pass, including
+native/restored, actual source/metadata and lazy-control checks. Fatal selected Dart
+analysis and format pass. Parent all-backend acceptance and wider carrier/CI
+registration remain deferred under `.2.15.2`; no fresh standalone execution is
+claimed for this receiver repair. No receiver overload is granted. Next product
+`.2.16.1` addresses regex normalization. See
 [input and cursor helpers](../dsl/source-boundary-helper-reference.md#cursor-and-whole-input-helpers)
 and `docs/knowledge/dart-input-slice-boundary-gaps.md`.
 
