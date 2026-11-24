@@ -80,8 +80,54 @@ This correction has focused public-matcher, native-parser and JSON-restored
 Dart checks, with independent Perl reference cases. Wider generated/emitted and
 primary-carrier admission remains separate. The other bridge policies, including
 scoped-flag lifting and possessive-marker removal, retain their existing limits.
-A separately tracked named-capture rewrite can still alter class text containing
-`(?P<name>`; see the [current implementation status](../overview/project-status.md).
+See also the named-capture boundary below and the
+[current implementation status](../overview/project-status.md).
+
+## Dart named-capture syntax
+
+Dart's bridge translates Python-style `(?P<name>...)` to its host spelling
+`(?<name>...)` only for unescaped capture tokens outside character classes.
+Names use the existing ASCII grammar `[A-Za-z_][A-Za-z0-9_]*`; the bridge does
+not broaden that grammar. Existing Dart-style named captures remain supported.
+Literal text that resembles a capture header keeps its original meaning:
+
+| Pattern | Input | Result |
+| --- | --- | --- |
+| `/^(?P<word>a)(\d+)$/` | `a42` | match; named `word` is `a`, positional groups are `a`, `42` |
+| `/^[(?P<word>)]$/` | `P` | match one literal class member; no captures |
+| `/^[^(?P<word>)]$/` | `P` | no match; the negated class excludes `P` |
+| `/^\(\?P<word>a\)$/` | `(?P<word>a)` | match literal text; no captures |
+| `/^(?P<word>[(?P<literal>)]+)$/` | `P` | one capture named `word`; the class creates no capture |
+| `/^[[:digit:](?P<word>)]$/` | `P` | match one literal member of the compound class; no captures |
+| `/^[[:digit:](?P<literal>)](?P<word>a)$/` | `Pa` | match; only `word` captures `a` |
+
+This complete specification returns `"hit"` on input `P`:
+
+```text
+Top::
+ -> Done { return("hit") }
+
+Done:
+ /^[(?P<word>)]$/
+```
+
+Escaping the opening parenthesis prevents capture-token translation, even when
+an immediately following `?` is an ordinary quantifier. Backslash parity and
+escaped class closers retain the host regex meaning. Capture numbering,
+authored pattern/alternative identity and regex options stay intact. Invalid
+patterns retain the host error boundary; unsupported Python-style names are not
+silently accepted.
+
+Focused public-matcher, native-parser and actual JSON-restored checks pass,
+with independent Perl regex/Get/source comparisons. Wider generated/emitted and
+primary-carrier admission remains deferred. Scoped inline flags still use the
+existing whole-regex lifting policy; this repair does not add local flag scope.
+
+A separate Dart gap remains when compound POSIX class text contains an inline
+flag-like literal such as `(?i)`: it can lose class members and enable a global
+option. The next repair owns that case; see the
+[current status](../overview/project-status.md). Named-capture preservation above
+does not imply that this separate inline pass is repaired.
 
 ## Keep regexes at readable boundaries
 

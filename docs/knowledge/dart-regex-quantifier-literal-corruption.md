@@ -25,7 +25,9 @@ unescaped `{,ASCII-digits}` tokens outside classes gain the zero lower bound;
 digit text is copied without numeric conversion. Escape parity, escaped class
 ends, literal brackets and incomplete/non-digit braces retain their context.
 Malformed outside-class quantifiers still reach the existing host error boundary.
-The other normalization passes and all public/schema fields are unchanged.
+That2.16.1 slice left the other passes unchanged. Subsequent named2.28.1 shares
+_replaceRegexTokensOutsideClasses with recognized nested POSIX token boundaries;
+the same lower80 pass again in selected153. Public/schema fields stay unchanged.
 
 Authored tests/fixtures/dart_quantifier_literal_cases.json retains the original
 six ids/patterns/inputs exactly, plus18 directed lexical cases and4 invalid forms.
@@ -49,8 +51,9 @@ Required adjacent inspection also confirms a separate Python-named-capture class
 rewrite defect. Authored tools/probe_dart_regex_literal_context.dart retains the
 actual public producer and three inputs; final rerun58365 is byte-identical to
 initial56590/66168 output. POSIX/possessive literal controls remain healthy, while
-`P` is lost from `^[(?P<word>)]$`. Pending product2.28 owns repair immediately after
-this clean slice. Details and public-only scope: [[dart-regex-dialect-bridge]].
+`P` was lost from `^[(?P<word>)]$` at that epoch. Focused2.28.1 now repairs it
+with65/153 and Perl19 passing; wider2.28.2 stays deferred. Exact history and
+current scope: [[dart-regex-dialect-bridge]].
 
 The source/identity fence below reads the committed pre-repair intake recipe,
 compares every original tuple and couples the public book example to the exact

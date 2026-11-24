@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-24 — preserve literal text during Dart named-capture normalization
+
+DART-STARTUP-READING.2.28.1 limits Python-style capture translation to executable tokens outside escaped text/classes. A private lexical walk serves named and lower-bound passes with separate unchanged grammars, preserving recognized nested POSIX tokens through their inner close. Literal P survives positive/compound classes and remains excluded by negated classes. Real capture identity, source, options, offsets, tie order and host errors retain controls.
+
+Original56 pass after25 RED/31 controls. Review found a compound POSIX gap before landing: the incomplete normal50234 was safely stopped with actual1 and HEAD unchanged. Three retained extensions produce7 RED/58 controls, then unchanged expanded65 GREEN. Lower80/direct8 yield153 selected; fatal analysis/format, Perl19 regex/Get/value/context/source and exact original16/four-error/book checks pass. The initial Perl Unicode source observer correction remains disclosed. An authored five-row public compound probe confirms named repair and separately owns inline literal loss under next2.29.1; real inline flags remain a control. Book/live/roadmap records agree, closed1.44/.45 narratives retain75 exact preservation controls and unchanged limits. Broader2.28.2/CI registration stays deferred; no fresh emitted/primary or canonical admission is inferred.
+
 ## 2026-11-24 — preserve literal regex text during Dart lower-bound normalization
 
 DART-STARTUP-READING.2.16.1 replaces unconditional {,n} replacement with escape/class state and ASCII-digit token scanning. Real lower bounds still normalize; escaped braces and class members retain their authored meaning. Source/capture identity, alternative order, Unicode offsets, options and malformed-pattern error boundaries remain intact. Other normalization policies are unchanged.

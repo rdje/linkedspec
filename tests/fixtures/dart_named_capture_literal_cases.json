@@ -1,0 +1,219 @@
+{
+  "cases": [
+    {
+      "id": "class_literal_P",
+      "pattern": "^[(?P<word>)]$",
+      "input": "P",
+      "matches": true,
+      "normalized": "^[(?P<word>)]$",
+      "raw_host_matches": true
+    },
+    {
+      "id": "class_other_member",
+      "pattern": "^[(?P<word>)]$",
+      "input": "w",
+      "matches": true,
+      "normalized": "^[(?P<word>)]$",
+      "raw_host_matches": true
+    },
+    {
+      "id": "class_nonmember",
+      "pattern": "^[(?P<word>)]$",
+      "input": "x",
+      "matches": false,
+      "normalized": "^[(?P<word>)]$",
+      "raw_host_matches": false
+    },
+    {
+      "id": "negated_class_P",
+      "pattern": "^[^(?P<word>)]$",
+      "input": "P",
+      "matches": false,
+      "normalized": "^[^(?P<word>)]$",
+      "raw_host_matches": false
+    },
+    {
+      "id": "escaped_open_parenthesis",
+      "pattern": "^\\(?P<word>\\)$",
+      "input": "P<word>)",
+      "matches": true,
+      "normalized": "^\\(?P<word>\\)$",
+      "raw_host_matches": true
+    },
+    {
+      "id": "fully_escaped_literal",
+      "pattern": "^\\(\\?P<word>a\\)$",
+      "input": "(?P<word>a)",
+      "matches": true,
+      "normalized": "^\\(\\?P<word>a\\)$",
+      "raw_host_matches": true
+    },
+    {
+      "id": "odd_backslash_parity",
+      "pattern": "^\\\\\\(?P<word>\\)$",
+      "input": "\\P<word>)",
+      "matches": true,
+      "normalized": "^\\\\\\(?P<word>\\)$",
+      "raw_host_matches": true
+    },
+    {
+      "id": "even_backslash_capture",
+      "pattern": "^\\\\(?P<word>a)$",
+      "input": "\\a",
+      "matches": true,
+      "normalized": "^\\\\(?<word>a)$",
+      "captures": [
+        "a"
+      ],
+      "named": {
+        "word": "a"
+      }
+    },
+    {
+      "id": "escaped_class_close",
+      "pattern": "^[\\](?P<word>)]+$",
+      "input": "]P",
+      "matches": true,
+      "normalized": "^[\\](?P<word>)]+$",
+      "raw_host_matches": true
+    },
+    {
+      "id": "backslash_class_member",
+      "pattern": "^[\\\\(?P<word>)]+$",
+      "input": "\\P",
+      "matches": true,
+      "normalized": "^[\\\\(?P<word>)]+$",
+      "raw_host_matches": true
+    },
+    {
+      "id": "capture_after_class",
+      "pattern": "^[P](?P<word>a)(\\d+)$",
+      "input": "Pa42",
+      "matches": true,
+      "normalized": "^[P](?<word>a)(\\d+)$",
+      "captures": [
+        "a",
+        "42"
+      ],
+      "named": {
+        "word": "a"
+      }
+    },
+    {
+      "id": "ASCII_capture_names",
+      "pattern": "^(?P<_word2>a)(?P<UPPER9>b)$",
+      "input": "ab",
+      "matches": true,
+      "normalized": "^(?<_word2>a)(?<UPPER9>b)$",
+      "captures": [
+        "a",
+        "b"
+      ],
+      "named": {
+        "_word2": "a",
+        "UPPER9": "b"
+      }
+    },
+    {
+      "id": "Dart_named_capture",
+      "pattern": "^(?<word>a)$",
+      "input": "a",
+      "matches": true,
+      "normalized": "^(?<word>a)$",
+      "captures": [
+        "a"
+      ],
+      "named": {
+        "word": "a"
+      }
+    },
+    {
+      "id": "real_capture_around_literal",
+      "pattern": "^(?P<word>[(?P<literal>)]+)$",
+      "input": "P",
+      "matches": true,
+      "normalized": "^(?<word>[(?P<literal>)]+)$",
+      "captures": [
+        "P"
+      ],
+      "named": {
+        "word": "P"
+      }
+    },
+    {
+      "id": "Unicode_prefix_capture",
+      "pattern": "^🙂(?P<word>a)$",
+      "input": "🙂a",
+      "matches": true,
+      "normalized": "^🙂(?<word>a)$",
+      "captures": [
+        "a"
+      ],
+      "named": {
+        "word": "a"
+      }
+    },
+    {
+      "id": "neighboring_dialect_passes",
+      "pattern": "^(?P<word>[[:alpha:]]{,2}+)$",
+      "input": "ab",
+      "matches": true,
+      "normalized": "^(?<word>[A-Za-z]{0,2})$",
+      "captures": [
+        "ab"
+      ],
+      "named": {
+        "word": "ab"
+      }
+    },
+    {
+      "id": "compound_POSIX_literal_P",
+      "pattern": "^[[:digit:](?P<word>)]$",
+      "input": "P",
+      "matches": true,
+      "normalized": "^[0-9(?P<word>)]$"
+    },
+    {
+      "id": "compound_POSIX_digit_control",
+      "pattern": "^[[:digit:](?P<word>)]$",
+      "input": "3",
+      "matches": true,
+      "normalized": "^[0-9(?P<word>)]$"
+    },
+    {
+      "id": "compound_POSIX_then_capture",
+      "pattern": "^[[:digit:](?P<literal>)](?P<word>a)$",
+      "input": "Pa",
+      "matches": true,
+      "normalized": "^[0-9(?P<literal>)](?<word>a)$",
+      "captures": [
+        "a"
+      ],
+      "named": {
+        "word": "a"
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "id": "digit_name_unsupported",
+      "pattern": "^(?P<9word>a)$",
+      "source": "^(?P<9word>a)$"
+    },
+    {
+      "id": "hyphen_name_unsupported",
+      "pattern": "^(?P<word-name>a)$",
+      "source": "^(?P<word-name>a)$"
+    },
+    {
+      "id": "Unicode_name_unsupported",
+      "pattern": "^(?P<é>a)$",
+      "source": "^(?P<é>a)$"
+    },
+    {
+      "id": "unterminated_real_capture",
+      "pattern": "^(?P<word>a",
+      "source": "^(?<word>a"
+    }
+  ]
+}

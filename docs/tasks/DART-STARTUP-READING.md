@@ -634,9 +634,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Exact scoped bytes/current deltas; repeated-action, root-rule admission/core/routes and rule-local cursor Dart tests; neutral repeated-action/root-rule/cursor contracts; prior evidence preservation, Knowledge, doctrines, histories, mdBook, memory and staged scope/whitespace.
   Canonical trigger: `none` — bounded required reading and documentation; no source, contract or infrastructure changes.
-  Comprehension: Repeated-action suffix checks native/generated slot traces, explicit repetition versus scalar pipe through the primary adapter, exact corpus bytes with trimmed input, whole-rule lifecycle return authority, optional/bounded/minimum behavior and one retained zero-width hit before stopping. Root admission binds fifteen unique roles; core resolves explicit selector/first marker/first rule without authored identity mutation, preserves zero-rule validation ownership and rejects missing selection before user code. Strict unused analysis remains authored-edge-only. Loaded/reconstructed descriptors, generated direct/traced basis fields, precise portable errors and stale-contract-before-selection ordering agree. Root emitted roles inspect source markers and selector plumbing only; standalone root emission remains source-emitter proof outside this selected suite. Cursor prefix binds fifteen roles, seek/consume examples, normalized/loaded policy, descriptor identity, minimal generated family rows, obsolete contract rejection, mixed/recursive/ordered/anchored execution and begins static retired-option scanning through 298; its emitted role also inspects source only.
-  Findings: No new confirmed defect. Root/cursor emitted admission roles inspect source; independent emitted root/cursor execution cannot be inferred from their names. Repeated-action independently executes emitted code in this selection. Prior defects and source-repair gates remain.
-  Verification: Read repeated-action 334-498 through EOF, root admission 1-536 through EOF in 179/179/178-line outputs, root core 1-229 through EOF, root routes 1-272 through EOF in two 136-line outputs and cursor admission 1-298 in two 149-line outputs: exact 1,500 fragments / 45,785 baseline-identical bytes and ordered digest. All 13 selected tests pass, including the existing independent repeated-action emitted caller. Repeated neutral is eight modes/ten special/eight complete/zero pending/54 mutations; root selection is eight selections/three failures/three strict/five backends/seven complete/zero pending/24 public/18 denials/54 mutations; cursor is 36 families/18 edges/eight parent-child/74 migration files/eight complete/zero pending/60 mutations. No root-specific independent emitted or full CLI/other-runtime gate is newly claimed. Full coverage/preservation, Knowledge/book/memory/histories, whitespace/staged scope and commit-hook doctrines govern the focused commit.
+  Comprehension: Exact historical .1.44 narrative: docs/knowledge/dart-root-rule-selection-routes.md.
+  Findings: Exact historical .1.44 narrative: docs/knowledge/dart-root-rule-selection-routes.md.
+  Verification: Exact historical .1.44 narrative: docs/knowledge/dart-root-rule-selection-routes.md.
   Commit: `DART-STARTUP-READING.1.44 - complete root selection consumer reading`
 
 - ID: `DART-STARTUP-READING.1.45`
@@ -647,9 +647,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Exact scoped bytes/current deltas; cursor admission/descriptor/execution/normalization and interpreter Dart tests; neutral rule-local cursor contract; prior evidence preservation, Knowledge, doctrines, histories, mdBook, memory and staged scope/whitespace.
   Canonical trigger: `none` — bounded required reading and documentation; no source, contract or infrastructure changes.
-  Comprehension: Cursor admission finishes retired-option/CLI denial and exact diagnostic coverage after normalized reconstruction. Descriptor tests compare exact outer/meta/rule fields, authored identity and ordered resolved edges across direct/normalized-AST/loaded routes; action omitted slot becomes zero, blind slot is null, optional source_form is absent. This is an outward projection, not a descriptor decoder. Execution covers all 36 families, eight parent-child and two structural cases through live/reconstructed/generated-v2 routes; each entered rule rederives policy, generated rows contain only label/family, loaded native trace attributes consume/seek per entry, and obsolete global options are source-scanned. Normalization checks exact family metadata, typed complete-line/header-rest bare candidates, lifecycle priority, all contract edges/ownership sets, precise diagnostic fields and JSON roundtrips. These consumers do not independently compile and run emitted modules. Interpreter prefix covers lifecycle collection, child pushes and numeric payload selection, leading-trivia behavior, indexed reads, self-close slots, recursive aggregates, caller-visible undeclared mutations, sequential blind results, rule-local marks, BMP multibyte capture, OR miss/bounds/zero-progress behavior and begins the exact repetition lifecycle assertion.
-  Findings: No new confirmed defect. Cursor generated-v2 execution is in-process; emitted entry-point source inspection does not establish standalone emitted execution. Full interpreter test success grants no unread-source credit and does not close earlier defects.
-  Verification: Physically read cursor admission 299-456 EOF, descriptor 1-257 EOF, execution 1-206 and 207-411 EOF, normalization 1-267 EOF, and interpreter 1-207/208-407. Execution/normalization outputs lost at a context boundary were reread in full before granting credit. Exact 1,500 fragments / 41,762 bytes and ordered scope digest match the baseline. All 75 tests from the five selected files pass; the full interpreter test file runs, but physical reading stops at 407. Neutral cursor passes 36 family spellings/18 edges/eight parent-child/74 migration files/eight complete/zero pending/60 mutations. Existing emitted admission roles remain source-inspection proof only. Full coverage/preservation, Knowledge/book/memory/histories, whitespace/staged scope and commit-hook doctrines govern the focused commit.
+  Comprehension: Exact historical .1.45 narrative: docs/knowledge/dart-rule-local-cursor-execution.md.
+  Findings: Exact historical .1.45 narrative: docs/knowledge/dart-rule-local-cursor-execution.md.
+  Verification: Exact historical .1.45 narrative: docs/knowledge/dart-rule-local-cursor-execution.md.
   Commit: `DART-STARTUP-READING.1.45 - complete cursor consumer reading`
 
 - ID: `DART-STARTUP-READING.1.46`
@@ -2435,8 +2435,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.28`
-  Status: `pending`
+  Status: `in_progress`
   Priority: P2 product repair immediately after clean .2.16.1; no current quantifier preemption.
+  Children: `.2.28.1`, `.2.28.2`
   Goal: Preserve literal character-class text during Python-style named-capture normalization.
   Reproduce/impact: Public RuntimeRegexAlternation.compile([r'^[(?P<word>)]$']) rewrites the class to ^[(?<word>)]$ and rejects P, while raw Dart RegExp accepts it. _normalizePythonNamedCaptureSyntax uses a global replacement without class/escape context. Parser consumers can receive false negatives.
   Acceptance: Reproduce through public/native/restored routes and independent literal oracles; rewrite real (?P<name>...) capture tokens while preserving escaped/class text, capture identity, source and errors. Retain POSIX/possessive controls and existing scoped-flag policy. Broader carriers remain separately deferred until implementation.
@@ -2444,15 +2445,60 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Commit: `pending`
 
 
+- ID: `DART-STARTUP-READING.2.28.1`
+  Status: `done`
+  Activation: `43854712beb2c6991741b13d30c5fb2e8498c772`; normal15603 actual0/all11/post-pointer/brief0/clean and exact23 landed/worktree identities verified.
+  Verification tier: `focused`
+  Focused checks: Existing public witness plus independent real-capture/literal/escape/class/source/error controls through public matcher and native/actual JSON restoration; directly affected quantifier/matcher regressions, fatal analysis, format, book and mandatory integrity checks.
+  Canonical trigger: Deferred .2.28.2 and final clean push.
+  Claim verification: none: Existing regex token-boundary correctness; no performance measurement.
+  Goal: Normalize supported Python-style named-capture tokens only in executable regex context.
+  Acceptance: Preserve class/escaped text while translating real tokens with the existing ASCII name grammar. Retain authored pattern/capture identity and host diagnostic boundaries. Reuse a private lexical boundary only where it keeps both named and lower-bound policies unchanged; retain all lower-bound80 controls if that path changes. No new syntax, flag scope or carrier admission.
+  Verification: Original56 retained; extended65 GREEN after compound7 RED/58 controls; lower80/direct8 yield153. Fatal analysis/format, Perl19/Get/source and75 preservation controls PASS. Normal50234 stopped before landing incomplete compound handling (actual1); full normal hooks govern this candidate. Canonical card retains exact inputs/book and new inline2.29 owner; broader2.28.2 deferred.
+  Commit: `DART-STARTUP-READING.2.28.1: preserve literal text in named capture normalization`
+
+- ID: `DART-STARTUP-READING.2.28.2`
+  Status: `deferred`
+  Priority: Deferred carrier/admission under22/24 until eligible product repairs are implemented.
+  Goal: Admit the named-capture literal repair through supported generated/emitted/primary carriers and recurrence.
+  Dependencies: `.2.28.1`; coordinate lower-bound `.2.16.2` without weakening either scope.
+  Acceptance: Retain independent source/capture/literal and error oracles, exact carrier identities and producer recurrence; synchronize public claims and run canonical closeout. No broad admission inferred from focused implementation.
+  Verification: `pending`
+  Commit: `pending`
+
+
+- ID: `DART-STARTUP-READING.2.29`
+  Status: `pending`
+  Priority: P2 next product repair after clean2.28.1, before diagnostic accounting2.17.1.
+  Goal: Preserve compound-class literals during inline regex flag normalization.
+  Children: `.2.29.1`, `.2.29.2`
+  Evidence: Public8861 retained tools/probe_dart_compound_regex_context.dart: ^[[:digit:](?i)]$ loses literal i, becomes ^[0-9]$ and unexpectedly sets caseSensitive=false. Independent explicit target accepts i with caseSensitive=true. Actual inline modifier control passes. Root: inline scanning mistakes inner POSIX close for outer class close. Canonical docs/knowledge/dart-regex-dialect-bridge.md; no parser/emitted result inferred.
+
+- ID: `DART-STARTUP-READING.2.29.1`
+  Status: `pending`
+  Goal: Keep inline modifiers literal inside compound POSIX classes.
+  Acceptance: Retain the public witness and real-flag control; prove native/actual JSON source, match, capture and option behavior before repair. Recognize supported nested class tokens without expanding flag grammar or changing existing global scoped-flag lifting. Preserve named65/lower80 and direct matcher controls where shared lexical code changes. Declare verification tier on activation.
+  Verification: `pending`
+  Commit: `pending`
+
+- ID: `DART-STARTUP-READING.2.29.2`
+  Status: `deferred`
+  Goal: Admit inline-class literal preservation through supported carriers and recurrence.
+  Dependencies: `.2.29.1`; coordinate regex .2.16.2/.2.28.2.
+  Acceptance: Retain independent literal/options/source/error oracles and exact supported carrier identities; register recurrence and run canonical public closeout after product implementation. No fresh/emitted or other-backend admission inferred from the public probe.
+  Verification: `pending`
+  Commit: `pending`
+
+
 ## Current Frontier
 
-Product-first PNT under22/24. Lower-bound2.16.1 passes unchanged80/direct88 and Perl6 with source/identity controls. Next product2.28 repairs the separately confirmed named-capture class rewrite after clean landing.
+Product-first PNT under22/24. Named-capture2.28.1 passes65/selected153 and Perl19/source controls. Next2.29.1 repairs compound-class inline flag handling, then2.17.1 reconciles diagnostic byte accounting.
 Broader2.12.3/2.13.3/2.14.2/2.15.2/2.16.2, mixed2.12.4/source2.13.4 and maintenance stay deferred.
 Entry3.2.3.1 retains its separate director question.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.28` | `pending` | Preserve named-capture-shaped literal class data after clean lower-bound landing. |
+| 1 | `DART-STARTUP-READING.2.29.1` | `pending` | Preserve compound-class inline flag text after clean named-capture landing. |
 
 ## Decisions
 

@@ -1566,7 +1566,9 @@ final class _NormalizedRegexPattern {
 }
 
 String _normalizePythonNamedCaptureSyntax(String pattern) {
-  return pattern.replaceAllMapped(
+  return _replaceRegexTokensOutsideClasses(
+    pattern,
+    _openParen,
     RegExp(r'\(\?P<([A-Za-z_][A-Za-z0-9_]*)>'),
     (match) => '(?<${match[1]}>',
   );
@@ -1738,6 +1740,22 @@ const _posixCharacterClassReplacements = {
 };
 
 String _normalizeLowerUnboundedQuantifiers(String pattern) {
+  return _replaceRegexTokensOutsideClasses(
+    pattern,
+    _openBrace,
+    RegExp(r'\{,(\d+)\}'),
+    (match) => '{0,${match[1]}}',
+  );
+}
+
+// These token grammars contain no escapes or class delimiters themselves.
+// Preserve literal text before asking either dialect pass to rewrite a token.
+String _replaceRegexTokensOutsideClasses(
+  String pattern,
+  int tokenStart,
+  RegExp token,
+  String Function(Match) replace,
+) {
   final output = StringBuffer();
   var escaped = false;
   var inClass = false;
@@ -1754,25 +1772,26 @@ String _normalizeLowerUnboundedQuantifiers(String pattern) {
       escaped = true;
       continue;
     }
+    if (inClass && code == _openBracket) {
+      final posix = _posixCharacterClassAt(pattern, index);
+      if (posix != null) {
+        // The inner POSIX close belongs to this token, not the outer class.
+        output.write(pattern.substring(index, posix.endIndex + 1));
+        index = posix.endIndex;
+        continue;
+      }
+    }
     if (code == _openBracket) {
       inClass = true;
     } else if (code == _closeBracket) {
       inClass = false;
     }
 
-    if (!inClass &&
-        code == _openBrace &&
-        index + 2 < pattern.length &&
-        pattern[index + 1] == ',') {
-      final digitsStart = index + 2;
-      var end = digitsStart;
-      while (end < pattern.length && _isDigitCode(pattern.codeUnitAt(end))) {
-        end += 1;
-      }
-      if (end > digitsStart && _hasCodeUnit(pattern, end, _closeBrace)) {
-        output.write('{0,');
-        output.write(pattern.substring(digitsStart, end + 1));
-        index = end;
+    if (!inClass && code == tokenStart) {
+      final match = token.matchAsPrefix(pattern, index);
+      if (match != null) {
+        output.write(replace(match));
+        index = match.end - 1;
         continue;
       }
     }

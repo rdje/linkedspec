@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Full PNT, product first under22/24. Lower-bound regex2.16.1 is implemented with unchanged80/direct88 and Perl6 passing. Next product2.28 fixes the separately confirmed named-capture class corruption; broader carriers and maintenance retain deferred owners.
+Full PNT, product first under22/24. Named-capture2.28.1 passes65/selected153 Dart and Perl19. Next2.29.1 repairs the separately confirmed compound-class inline-flag corruption; diagnostic accounting2.17.1 follows. Broader carriers, service discussions and maintenance remain deferred.
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.16.1 normalizes only unescaped lower-bound tokens outside classes. All80 targeted tests pass after29 RED/51 controls; matcher8/fatal selected analysis/format and Perl6/source3-role checks pass. Original6 inputs and public/source/capture/options/error controls remain. Public adjacent3 observations are unchanged; named literal-P loss is2.28-owned. Wider2.16.2 is deferred, with no new emitted/primary/canonical admission.
+DART-STARTUP-READING.2.28.1 preserves escaped/class text and real Python-style named captures, including recognized nested POSIX tokens. Original56 retains25 RED/31 controls; three added cases produce7 RED/58 controls then65 GREEN. Lower80/direct8, fatal analysis/format and Perl19 regex/Get/source pass. Incomplete normal50234 was stopped before landing; final normal workflow governs the complete candidate. Broader2.28.2/CI registration remains deferred.
 
 ## Next Action
 
-Activate DART-STARTUP-READING.2.28 after clean lower-bound landing. Prove the named-capture class witness through native/restored parsers and retain the existing real-capture and lexical boundaries before its bounded repair. Service/closure assessments remain deferred.
+Activate DART-STARTUP-READING.2.29.1 after clean named-capture landing. Retain the authored public inline/POSIX witness and real-flag control, prove native/actual JSON boundaries, then repair the literal context without changing scoped-flag lifting. A fresh session is recommended at this clean handoff; PNT is not paused.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.28.1 —Compound-aware named literals; original56/expanded65/selected153/Perl19/source/analysis/format PASS; inline2.29 next.
 - DART-STARTUP-READING.2.16.1 —Literal-safe lower bounds; unchanged80/direct88/Perl6/source/analysis/format PASS; separate named class repair2.28 next.
 - DART-STARTUP-READING.2.15.3.1 —Typed receiver preflight; new Perl19/Dart17, direct57/84 and analysis/format PASS; raw compatibility preserved.
 - DART-STARTUP-READING.2.15.4 —Typed diagnostic eager operands fixed; new21/direct82/native/fresh/source-authority PASS; receiver2.15.3 next.
@@ -29,7 +30,6 @@ Activate DART-STARTUP-READING.2.28 after clean lower-bound landing. Prove the na
 - DART-STARTUP-READING.2.11.1 —Contract29/original9/4 boundaries frozen; Dart20 RED/9 controls, Perl9 values/returns PASS; implementation next.
 - DART-STARTUP-READING.2.9.3.3 —Original33/MVP focused-reconciled;183/3 files/native73x2/fresh73x2/guards2/book8 PASS; canonical separate.
 - DART-STARTUP-READING.2.9.3.2.2.2 —Early marker fallback;55/native43x2/fresh43x2/book4/direct1754 and source/arity guards PASS; full33 next.
-- DART-STARTUP-READING.2.9.3.2.2.1 —Explicit closers/eager cases;21/native15x2/fresh15x2/book2, direct36 and corrected factory1647 PASS; early fallback next.
 
 ## History
 

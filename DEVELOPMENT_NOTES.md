@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-24 — share regex lexical boundaries without changing token grammars
+
+The named-capture pass previously matched (?P<name> anywhere. The private _replaceRegexTokensOutsideClasses copies escaped pairs, tracks class boundaries and tries each pass-specific prefix grammar at its opening code unit. Named captures retain ASCII [A-Za-z_][A-Za-z0-9_]*; lower bounds retain {,digits}. The recognized nested POSIX token is copied unchanged using the existing _posixCharacterClassAt end boundary, so its inner ] cannot end the outer class. POSIX replacement remains in its existing later pass. Original56 and compound3x3 controls yield65 named tests; unchanged lower80/direct8 produce153 selected.
+
+Review caught compound-class corruption before landing and stopped only the verified owned hook group4502; native50234 returned1 with HEAD43854712beb2 unchanged. Three new cases retain literal P, a digit control and a real capture after the class; they move7 RED/58 controls to65 GREEN. The retained five-row public probe also confirms the inline pass's separate inner-close defect, now next2.29.1-owned. Its real flag control remains healthy. Scoped-flag lifting is unchanged. Perl19/Get/source pass with the independent host regex wrapper observer, whose original Unicode (?^u:) correction is disclosed canonically. Exact original16/four-error fixture and book identities, plus closed1.44/.45 fields under75 preservation controls, retain original contracts and limits.
+
 ## 2026-11-24 — normalize quantifier tokens without interpreting literal data
 
 Dart's lower-bound pass now scans escape parity and character-class membership before recognizing complete ASCII {,digits} tokens. It copies digit spelling without integer conversion and leaves malformed/incomplete tokens for the same host boundary. It reuses the matcher's existing digit and code-unit helpers; adjacent POSIX, named-capture, flag and possessive passes are unchanged. Unchanged80/new plus matcher8 pass with the original6 source tuples, independent native/restored tests, public source/capture/options and diagnostic controls.

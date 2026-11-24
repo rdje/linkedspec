@@ -291,6 +291,8 @@ homes = {
     '1.41': 'docs/knowledge/dart-native-mcp-server-plan.md',
     '1.42': 'docs/knowledge/dart-native-full-pipeline-trace.md',
     '1.43': 'docs/knowledge/dart-recognition-effect-integration-gap.md',
+    '1.44': 'docs/knowledge/dart-root-rule-selection-routes.md',
+    '1.45': 'docs/knowledge/dart-rule-local-cursor-execution.md',
 }
 red = 0
 for leaf, home in homes.items():
@@ -309,7 +311,7 @@ for leaf, home in homes.items():
         noun = 'findings' if leaf == '1.23' and field[1] == 'Findings' else 'narrative'
         expected = expected.replace(field[0], f'  {field[1]}: Exact historical .{leaf} {noun}: {home}.\n', 1)
     assert re.search(pattern, current, re.M|re.S)[0] == expected
-assert red == 69
+assert red == 75
 for match in re.finditer(r'^- ID: `([^`]+)`\n(.*?)(?=^- ID: |^## |\Z)', base, re.M|re.S):
     new = re.search(r'^- ID: `'+re.escape(match[1])+r'`\n(.*?)(?=^- ID: |^## |\Z)', current, re.M|re.S)[1]
     for field in ['Goal', 'Acceptance']:
@@ -317,15 +319,13 @@ for match in re.finditer(r'^- ID: `([^`]+)`\n(.*?)(?=^- ID: |^## |\Z)', base, re
 assert subprocess.check_output(['git', 'diff', 'HEAD', '--',
     'doctrine/readme_stability/routes.jsonl', 'scripts/check_task_tree_partitions.pl',
     'tools/check_task_narrative.py']) == b''
-print('PASS 23 exact records/69 verbatim fields and corruption controls; original contracts/limits unchanged')
+print('PASS 25 exact records/75 verbatim fields and corruption controls; original contracts/limits unchanged')
 ```
 
 ## Implemented Dart repair and focused proof — November23
 
-The selected range now delegates to `_executeValueStatements` with its own bounded
-statement list and `finalExpressionYields=false`. The same authority handles
-attached and marker controls, complete sibling branch lists, local return and
-return_undef. Retained statement nodes keep their source/spans. Marker switch
+The selected range now delegates to `_executeValueStatements` with its own bounded statement list and `finalExpressionYields=false`. The same authority handles
+attached and marker controls, complete sibling branch lists, local return and return_undef. Retained statement nodes keep their source/spans. Marker switch
 selection retains either an attached body or a plain range, tracks nested marker
 boundaries, evaluates its selector once and cases lazily until the first match,
 and retains default separately as fallback. Action and value adapters use their

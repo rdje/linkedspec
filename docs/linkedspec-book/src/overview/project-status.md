@@ -3146,12 +3146,27 @@ Perl regex/Get/source cases pass, with all three current emitted-source map role
 checked directly. Source identity, options, captures, malformed-pattern errors and
 alternative order retain controls. See [regex literals](../user-model/regex-in-spec.md#dart-lower-bound-shorthand).
 
-Wider carrier/canonical admission `.2.16.2` remains deferred. The required adjacent
-inspection found a separate class-literal defect: Python-style named-capture
-rewriting changes `^[(?P<word>)]$` to `^[(?<word>)]$`, losing literal `P`.
-`.2.28` owns the next product repair; no parser/emitted admission for that new
-finding is claimed by the public-facade probe. Existing scoped-flag/possessive
-policies and regex-brace scanner owners remain separate.
+Wider carrier/canonical admission `.2.16.2` remains deferred.
+
+**Dart named-capture normalization — focused repair passing:** `.2.28.1` now
+preserves escaped/class text, including recognized nested POSIX tokens, while
+translating actual Python-style capture headers with the existing ASCII grammar.
+Original56 pass after25 RED/31 controls. Review caught a compound-class gap
+before landing and stopped the incomplete first commit attempt. Three added
+cases produce7 RED/58 controls, then expanded65 GREEN; unchanged lower80/direct8
+yield153 selected. Fatal selected analysis/format and independent Perl19
+regex/Get/source checks pass. Original16/four-error inputs, source, capture and
+book-example identity retain explicit controls. See
+[named captures](../user-model/regex-in-spec.md#dart-named-capture-syntax).
+
+Broader named carrier/recurrence/CI admission `.2.28.2` remains deferred. A retained
+five-row public probe confirms the repaired named cases and a separate inline
+pass defect: `^[[:digit:](?i)]$` loses literal `i` and unexpectedly enables
+case-insensitive matching. Real inline flag control still passes. `.2.29.1` owns
+that next product repair; native/restored/emitted evidence for it is not yet
+claimed. `.2.29.2` retains deferred wider admission; diagnostic-accounting
+`.2.17.1` follows the inline implementation.
+Existing scoped-flag lifting, possessive and regex-brace scanner policies remain.
 
 **Approved continuity capacity:** the director approved intake `DART-STARTUP-READING.4`.
 Containment `.8` and ADR0110 admit exactly 31 change-history files and a manifest of
