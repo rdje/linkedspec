@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-24 — enforce hard staged diagnostic byte limits in Dart
+
+DART-STARTUP-READING.2.17.2 enforces ADR0143 through Dart one-depth and recursive schedulers: one invocation budget, exact record debit, complete fallback recheck and fixed61-byte terminal error when neither fits. Frozen39 new/19 legacy tests move26 RED/32 controls to58 GREEN; direct call-counter19, original11 native rows, fatal analysis and format pass. Other ports and executable/carrier/canonical adoption remain pending; next Perl2.17.4.
+
 ## 2026-11-24 — settle the staged diagnostic hard-cap repair contract
 
 DART-STARTUP-READING.2.17.1.2 settles the selected hard-cap repair target: logical records charged once, complete fallback rechecked, and terminal code/phase error capped separately at128 JSON bytes. No runtime, machine artifact or admission changes. Perl preflight2/one-depth3 controls reproduce four violations and one fitting control; source92 and target examples govern focused validation. Next Dart2.17.2, then Perl2.17.4/Rust2.17.5 and the existing Julia2.14/Lua2.26 owners; executable/canonical adoption follows the feature repairs.

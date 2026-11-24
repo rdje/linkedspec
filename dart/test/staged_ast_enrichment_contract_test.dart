@@ -1548,18 +1548,23 @@ Child::
         'detail': 'x' * 1024,
       }),
     );
-    final truncated = enrichStagedRecursively(
-      registry: diagnosticRegistry,
-      ast: <String, Object?>{
-        'payload': _marker(text: 'x', end: 1, failurePolicy: 'keep_text'),
-      },
-      options: _enrichmentOptions(maxDiagnosticBytes: 64),
-      authority: _recursiveAuthority(),
+    expect(
+      () => enrichStagedRecursively(
+        registry: diagnosticRegistry,
+        ast: <String, Object?>{
+          'payload': _marker(text: 'x', end: 1, failurePolicy: 'keep_text'),
+        },
+        options: _enrichmentOptions(maxDiagnosticBytes: 64),
+        authority: _recursiveAuthority(),
+      ),
+      throwsA(
+        isA<StagedAstEnrichmentException>().having(
+          (error) => error.toJson(),
+          'bounded terminal error',
+          {'code': 'staged_diagnostic_limit_exceeded', 'phase': 'execute'},
+        ),
+      ),
     );
-    expect(truncated.diagnostics.single['code'], 'staged_diagnostic_truncated');
-    expect(truncated.diagnostics.single['maximum_bytes'], 64);
-    expect(truncated.resources.remainingDiagnosticBytes, 0);
-    expect(_object(truncated.ast)['payload'], 'x');
   });
 
   test('direct and derived child diagnostics rebase to original sources', () {

@@ -200,11 +200,12 @@ not backend exception text. The complete current inventory is:
 Compile-time declaration failures carry the authored origin and bad operand/option. Dispatch failures also carry
 the job id, resolved identity when available, and stage chain. Child failure adds parser/top, path, provenance,
 policy, cache, and nested-diagnostic context. An oversized diagnostic is replaced by the portable
-truncation record, but that replacement can itself exceed the allowance; see the shared limitation below.
+truncation record. Dart now terminates if that complete replacement cannot fit; other backend
+repairs remain open as described below.
 
 ### Current diagnostic byte limitation
 
-A focused recursive frozen-callback API audit reproduces the fallback-size gap in Perl, Rust, Dart, Julia,
+A historical recursive frozen-callback API audit reproduces the fallback-size gap in Perl, Rust, Dart, Julia,
 PUC Lua and LuaJIT. A 64-byte allowance retains an 188-byte record; two failing siblings retain
 188 + 187 bytes while reporting zero remaining. Narrowing the registry entry to 64 with a 4096-byte
 caller grant still retains 188 bytes. One ancestor expands the record to 373 bytes in the logical-marker
@@ -214,15 +215,16 @@ These are canonical compact UTF-8 record sizes. The same 188-byte record appears
 `keep_text` (diagnostic list and sidecar), three times with `diagnostic_node` (also in the AST),
 and as a thrown record with `fail`. Current counters debit one logical record, excluding copies and
 list punctuation. A zero counter therefore does not prove that a diagnostic fits its effective grant.
-The audit changes no runtime behavior or public-carrier admission. The selected repair
-contract is below; backend fixes and executable/canonical adoption are pending. Current tiny
-grants remain unreliable hard caps. Additional Perl controls confirm fatal static-preflight
+The audit itself changes no runtime behavior or public-carrier admission. The selected repair
+contract is below; Dart's native focused repair now passes, while other backend fixes and
+executable/canonical adoption are pending. Tiny grants in those backends remain unreliable
+hard caps. Additional Perl controls confirm fatal static-preflight
 and one-depth bypasses; other hosts' one-depth behavior requires their own checks.
 The authored fixture and `tools/probe_staged_diagnostic_bytes.sh` reproduce the bounded audit;
 all outputs remain ignored local data. The earlier Dart reading is detailed in
 [Known Dart resource boundary limitations](#known-dart-resource-boundary-limitations).
 
-### Selected hard-cap repair contract — implementation pending
+### Selected hard-cap repair contract — Dart focused implementation passing
 
 This budget covers diagnostics from prepared jobs. Input and registry validation retain their
 existing error contract; the separate 128-byte bound below is specifically the terminal
@@ -251,10 +253,21 @@ unbounded child error, lineage, job id or caller text. It is not recursively cha
 diagnostic allowance. A zero initial grant still rejects; a tiny positive grant remains valid for
 successful work. A later success need not fail merely because prior diagnostics spent the allowance.
 
-ADR0143 records this target under `DART-STARTUP-READING.2.17.1.2`. Native backend repairs come next,
-then executable-contract and supported-carrier verification. The terminal code and hard-cap enforcement
-are **not implemented or admitted by this decision**; existing fitting diagnostics and marker formats
-retain their semantics. One-depth execution continues to leave returned markers inert.
+ADR0143 records this target under `DART-STARTUP-READING.2.17.1.2`. Dart `.2.17.2` now implements it
+through both native scheduler entrypoints. Existing fitting diagnostics and marker formats retain
+their semantics. One-depth execution continues to leave returned markers inert. Other backend
+repairs, executable-contract adoption and supported-carrier verification remain pending.
+
+For example, a failing Dart child under a64-byte diagnostic grant now terminates with the exact
+61-byte error above under all three failure policies. A189-byte grant accepts the complete189-byte
+fallback;188 bytes does not. A second successful child may still finish after the first failure
+spends that allowance. A second failure must abort if no complete diagnostic fits. Entry ceilings,
+siblings and recursive depths share the caller's remaining allowance without resetting it.
+
+The frozen39 new and19 existing Dart tests pass after26 RED/32 controls; direct call-counter19,
+the original11 native observations, selected fatal analysis and format pass too. Prepared stitch
+collisions and fatal static-cycle preflight use the same byte boundary. This is focused native
+implementation evidence; it does not establish new emitted-carrier or full canonical admission.
 
 ## Recursion, cancellation, and detachment
 
@@ -891,7 +904,8 @@ Diagnostic sizes count each canonical compact UTF-8 record before any list-wrapp
 sidecar-copy overhead. The fallback is measured but not checked again against the ceiling;
 clamping the remaining counter to zero does not make the retained bytes fit. At that historical boundary,
 call admission also added one before comparing to the maximum, allowing signed integer wrap.
-The call-counter repair below closes that gap; diagnostic-byte accounting remains open.
+The call-counter repair below closes that gap; Dart's focused diagnostic repair above now enforces
+the selected hard cap. Other ports and supported-carrier/canonical verification remain open.
 
 Seven controls remain valid: zero diagnostic allowance rejects before callback, fitting
 single/sibling diagnostics stay within 256/4096-byte grants, ordinary 31/32 call admission

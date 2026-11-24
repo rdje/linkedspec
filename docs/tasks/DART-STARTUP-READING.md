@@ -2031,17 +2031,22 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Decision intake2026-11-24: Director selects hard cap; terminate when no diagnostic fits, even keep_text/diagnostic_node, with separately bounded resource-error transport. Selection recorded at300f0e876; ADR0143 settles the repair target here. Native implementation and executable/canonical adoption remain pending.
   Dependencies: `.2.17.1.1` and any required missing evidence; preserve parent acceptance.
   Acceptance: State exactly which bytes and copies consume authority and what happens when required context cannot fit. Reconcile exact failure policies and narrowing without unlimited metadata exemptions; involve the director only for a genuine unresolved contract conflict. Own every backend implementation and compatibility consequence. Shared contract/schema adoption and public admission require the appropriate canonical boundary; this decision does not itself assert implementation.
-  Verification: ADR0143 fixes target unit/minimum/recheck/terminal128-byte transport and policy override; no runtime/admission change. Perl preflight2/one-depth3 controls pass known-gap mode with four violations/one fit; default target RED1. Source-based one-depth recipe regenerates executed inputs exactly. Native carriers reviewed; source92, book and integrity govern landing. Backend repairs precede executable/canonical adoption.
+  Verification: Exact historical .2.17.1.2 narrative: docs/knowledge/staged-diagnostic-byte-accounting.md.
   Commit: This commit.
 
 
 - ID: `DART-STARTUP-READING.2.17.2`
-  Status: `pending`
+  Status: `done`
+  Activation: `56e4bb3b5e35f276a13b5df976d599273530365c`; clean/all11/exact24.
+  Verification tier: `focused`
+  Focused checks: Original11, both entrypoints, fit/cumulative/lineage/policies/preflight/inert markers; direct staged compatibility, analysis, book and integrity.
+  Canonical trigger: Shared feature2.17.3 after backend ports; final clean push.
+  Claim verification: none: Deterministic resource-contract assertions; no performance/admission claim.
   Goal: Enforce the selected staged diagnostic-byte contract in Dart.
   Dependencies: `.2.17.1`.
   Acceptance: Lock the seven intake controls and reject or represent diagnostics within the selected effective and cumulative boundary, including repeated siblings and long lineage. Preserve zero-limit validation, ordinary complete diagnostics, portable error fields and failure-policy behavior. Measure canonical UTF-8 bytes independently of the remaining counter; never treat saturation at zero as sufficient proof.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: Frozen39 new/19 legacy:26 RED/32 controls to58 GREEN; direct call-counter19 and unchanged original11 API rows PASS. Exact189/short188, zero-success, cumulative/entry/lineage/all-policy/preflight/stitch/inert controls, fatal analysis/format. Book/integrity normal hooks govern landing; broader2.17.3 deferred.
+  Commit: This commit.
 
 - ID: `DART-STARTUP-READING.2.17.3`
   Status: `pending`
@@ -2147,8 +2152,8 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Claim verification: none: Deterministic semantic-source correctness assertions over authored sources; no new measured capability/performance/statistical claim.
   Goal: Use typed action ownership and lexical boundaries for exact semantic call and binding source correlation.
   Acceptance: Reproduce the same-name regex decoy before repair. Exclude matcher literals and unrelated source occurrences; preserve outer-before-inner call order, source privacy ceilings and exact UTF-8/scalar coordinates. Cover escaped regex delimiters/classes, quoted strings, repeated same-name calls and Unicode. Coordinate composite binding RHS ownership under startup .67.2; do not simply skip a hardcoded spelling or rewrite expected evidence.
-  Verification: Original17 GREEN after12 RED/5 controls; inline extension4 RED/17 controls then unchanged21 GREEN; call4/query6 produce31 selected, fatal analysis/format PASS. Original9 complete public/typed/runtime rows match except two corrected regex call/binding source refs44–51→70–81; all excerpt byte slices exact. Named/separate-line slots, identical text, escapes/classes, Unicode/CRLF/order/privacy pass. Closed1.52 narratives retained verbatim with90 preservation controls; broader2.20.2 and array67.2 remain deferred.
-  Regression: Inline header probe caught first prefix guard rejecting valid members. Own normal22023 stopped143/no residue/HEAD unchanged; exact candidate retained. Four controls failed before literal-boundary repair; original17 byte-preserved. Director hard-cap choice recorded for next2.17.1.2; no adoption here.
+  Verification: Exact historical .2.20.1 narrative: docs/knowledge/dart-semantic-call-projection-counterexamples.md.
+  Regression: Exact historical .2.20.1 narrative: docs/knowledge/dart-semantic-call-projection-counterexamples.md.
   Commit: This commit.
 
 - ID: `DART-STARTUP-READING.2.20.2`
@@ -2572,15 +2577,14 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 ## Current Frontier
 
-Product-first PNT under22/24. Inline2.29.1 passes44/selected197 and Perl13 including the existing scoped-policy contrast. Audit2.17.1.1 records66 API observations/42 byte-cap RED controls. Hard-cap decision2.17.1.2 settled; native repairs next; independent call-counter2.18.1 passesnew19/selected38 selected. Provenance2.19.1 passes26/selected64 and original17/neutral0 mismatches. Semantic source2.20.1 passes21/selected31 and original9 exact-field comparison. Next2.17.2 implements the selected contract in Dart, followed by Perl4/Rust5 and existing Julia/Lua owners.
+Product-first PNT under22/24. Inline2.29.1 passes44/selected197 and Perl13 including the existing scoped-policy contrast. Audit2.17.1.1 records66 API observations/42 byte-cap RED controls. Hard-cap decision2.17.1.2 settled; native repairs next; independent call-counter2.18.1 passesnew19/selected38 selected. Provenance2.19.1 passes26/selected64 and original17/neutral0 mismatches. Semantic source2.20.1 passes21/selected31 and original9 exact-field comparison. Dart2.17.2 passes58/direct19/original11; next Perl4/Rust5 and existing Julia/Lua owners.
 Broader2.12.3/2.13.3/2.14.2/2.15.2/2.16.2/2.28.2/2.29.2, mixed2.12.4/source2.13.4 and maintenance stay deferred.
 Entry3.2.3.1 retains its separate director question.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.17.2` | `pending` | Implement the selected hard cap through Dart one-depth and recursive paths. |
-| 2 | `DART-STARTUP-READING.2.17.4` | `pending` | Repair Perl byte accounting including both verified undef bypasses. |
-| 3 | `DART-STARTUP-READING.2.17.5` | `pending` | Port the shared hard-cap target to Rust; Julia/Lua owners follow. |
+| 1 | `DART-STARTUP-READING.2.17.4` | `pending` | Repair Perl byte accounting including both verified undef bypasses. |
+| 2 | `DART-STARTUP-READING.2.17.5` | `pending` | Port the shared hard-cap target to Rust. |
 
 ## Decisions
 

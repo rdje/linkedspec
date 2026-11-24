@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Full product-first PNT under22/24. DART-STARTUP-READING.2.17.1.2 settles the selected hard-cap repair target: logical records charged once, complete fallback rechecked, and terminal code/phase error capped separately at128 JSON bytes. No runtime, machine artifact or admission changes. Perl preflight2/one-depth3 controls reproduce four violations and one fitting control; source92 and target examples govern focused validation. Next Dart2.17.2, then Perl2.17.4/Rust2.17.5 and the existing Julia2.14/Lua2.26 owners; executable/canonical adoption follows the feature repairs.
+Full product-first PNT under22/24. DART-STARTUP-READING.2.17.2 enforces ADR0143 through Dart one-depth and recursive schedulers: one invocation budget, exact record debit, complete fallback recheck and fixed61-byte terminal error when neither fits. Frozen39 new/19 legacy tests move26 RED/32 controls to58 GREEN; direct call-counter19, original11 native rows, fatal analysis and format pass. Other ports and executable/carrier/canonical adoption remain pending; next Perl2.17.4.
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.17.1.2 settles the selected hard-cap repair target: logical records charged once, complete fallback rechecked, and terminal code/phase error capped separately at128 JSON bytes. No runtime, machine artifact or admission changes. Perl preflight2/one-depth3 controls reproduce four violations and one fitting control; source92 and target examples govern focused validation. Next Dart2.17.2, then Perl2.17.4/Rust2.17.5 and the existing Julia2.14/Lua2.26 owners; executable/canonical adoption follows the feature repairs. Normal hooks govern landing.
+DART-STARTUP-READING.2.17.2 enforces ADR0143 through Dart one-depth and recursive schedulers: one invocation budget, exact record debit, complete fallback recheck and fixed61-byte terminal error when neither fits. Frozen39 new/19 legacy tests move26 RED/32 controls to58 GREEN; direct call-counter19, original11 native rows, fatal analysis and format pass. Other ports and executable/carrier/canonical adoption remain pending; next Perl2.17.4. Normal hooks govern landing.
 
 ## Next Action
 
-After clean decision landing, activate DART-STARTUP-READING.2.17.2. Implement hard limits and the fixed terminal error through Dart one-depth/recursive failure paths, with original controls, exact-fit/cumulative/policy/lineage/preflight checks. Other ports and later full adoption remain owned.
+After clean Dart landing, activate DART-STARTUP-READING.2.17.4. Repair Perl one-depth and recursive accounting, including both verified undef bypasses, with frozen RED/GREEN controls; preserve opaque markers and one-depth inert semantics. Other ports and full adoption remain owned.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.17.2 —Hard byte caps/fixed terminal error; frozen58/direct19/original11/analysis/format PASS; other ports and carriers pending.
 - DART-STARTUP-READING.2.17.1.2 —Hard-cap repair target settled; native/carrier implementation pending; Perl preflight/one-depth controls and92-field preservation.
 - DART-STARTUP-READING.2.20.1 —Parsed matcher boundary; expanded21/selected31/original9 exact-field comparison/analysis/format PASS; broader admission deferred.
 - DART-STARTUP-READING.2.19.1 —Original-type validation; unchanged26/selected64/neutral17/source88/analysis/format PASS; broader admission deferred.
@@ -29,7 +30,6 @@ After clean decision landing, activate DART-STARTUP-READING.2.17.2. Implement ha
 - DART-STARTUP-READING.2.14.1 —Safe array/string/typed-source ends; original14/new49/direct8/Perl14/analysis/format/book PASS; wider admission deferred.
 - DART-STARTUP-READING.2.13.2 —Eight scalar-order seams repaired; frozen53/new54/direct54/reviewer/analysis/format/book PASS; wider admission deferred.
 - DART-STARTUP-READING.2.13.1 —Frozen53/original8,31 RED22 controls, actual callbacks4, qualified Perl43/source/input REDs/direct45/book PASS.
-- DART-STARTUP-READING.2.12.2 —Finite arithmetic/text fixed; unchanged61/new64/direct27/analysis/format/book PASS; wider admission deferred.
 
 ## History
 

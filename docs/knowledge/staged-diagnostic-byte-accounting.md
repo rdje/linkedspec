@@ -1,17 +1,18 @@
 ---
 id: staged-diagnostic-byte-accounting
-title: Staged diagnostics have a selected hard-cap repair contract; native repairs remain open
+title: Dart enforces staged diagnostic hard caps; other ports and full adoption remain open
 answers:
   - "what does max_diagnostic_bytes count"
   - "what happens when a staged truncation sentinel cannot fit"
   - "which task owns shared staged diagnostic byte accounting"
   - "does Perl fatal staged preflight enforce the diagnostic byte grant"
   - "does Perl one-depth enrichment enforce max_diagnostic_bytes"
+  - "does Dart enforce diagnostic byte limits in both enrichment entrypoints"
 date: 2026-11-24
-status: repair contract settled; backend implementation and executable/canonical adoption pending
+status: Dart focused repair passing; other ports and executable/canonical adoption pending
 tags: [staged-parsing, diagnostics, budgets, contract, DART-STARTUP-READING]
 evidence: "DART-STARTUP-READING.2.17.1.1: 11 authored cases on Perl/Rust/Dart/Julia/PUC Lua/LuaJIT, 66 observations and42 independent byte-cap RED controls; no runtime repair or new policy adopted."
-reverify: "Current preflight source witness: run tools/probe_staged_diagnostic_preflight.pl with tests/fixtures/staged_diagnostic_byte_cases.json and capability_conformance/staged_ast_enrichment_contract.json, then tools/check_staged_diagnostic_preflight.py --known-pre-repair. Historical six-host audit: tools/probe_staged_diagnostic_bytes.sh at its captured epoch; check RAM headroom. Outputs stay ignored."
+reverify: "Dart: run the three focused tests and DART_DIAGNOSTIC_HARD_CAP_FOCUSED recipe below. Current Perl preflight source witness: run tools/probe_staged_diagnostic_preflight.pl with tests/fixtures/staged_diagnostic_byte_cases.json and capability_conformance/staged_ast_enrichment_contract.json, then tools/check_staged_diagnostic_preflight.py --known-pre-repair. Historical six-host audit: tools/probe_staged_diagnostic_bytes.sh at its captured epoch; check RAM headroom. Outputs stay ignored."
 ---
 
 # Selected repair target and current implementation boundary
@@ -23,11 +24,91 @@ record is `{"code":"staged_diagnostic_limit_exceeded","phase":"execute"}`,
 with a separate 128-byte canonical JSON transport ceiling and no unbounded context.
 It is 61 bytes; standard existing native message shapes fit within 90 bytes.
 
-This decision changes no native runtime, marker format, machine artifact or admission.
-Dart/Perl/Rust/Julia/Lua repairs and later executable/canonical adoption retain their
-owners. Current tiny diagnostic grants remain unreliable until those repairs land.
+The decision itself changed no runtime. Dart2.17.2 now implements it through both
+native scheduler entrypoints with focused checks passing. Perl/Rust/Julia/Lua repairs
+and later executable/canonical adoption retain their owners. Their tiny diagnostic
+grants remain unreliable until those repairs land; do not infer fresh carrier admission.
 The original audit below remains historical; the new Perl preflight control describes
 one additional current failure path, not a fresh six-host/public-carrier result.
+
+## Dart focused implementation — November24
+
+Activation56e4bb3b5e35f276a13b5df976d599273530365c. The new authored
+`dart/test/staged_diagnostic_byte_limits_test.dart` freezes39 controls across
+one-depth and recursive APIs before production changes. Together with19 existing
+contract tests,26 fail and32 controls pass before repair; the unchanged58 pass
+afterward. The original64-byte legacy input remains64; its expectation was changed
+before RED from oversized continuation to the selected terminal error.
+
+A private diagnostic counter is created once per invocation and shared through
+prepared validation, cache/stitch failures, callback settlement and recursive
+preflight. Settlement charges exactly once before policy dispatch; guarded pure
+operations cannot catch and recharge an already-charged policy error. The complete
+fallback is remeasured before exact subtraction. Insufficient allowance throws the
+fixed two-key terminal record without publishing caller-AST changes. No result-node,
+step/call, source authority, marker format or one-depth recursion rule changes.
+
+The39 controls retain the original11 cases through both APIs, plus exact189-byte
+fallback/one-byte-short188, success after zero remainder, failure after zero,
+entry-narrowed sibling charges, prepared stitch collisions, fatal static cycles
+and prior-depth cumulative preflight. One-depth returned markers stay inert.
+Direct call-counter19, selected fatal analysis and nonmutating format pass too.
+These are native focused checks, not full carrier or canonical admission.
+
+Reproduce from `dart/` with the repository-local Dart wrapper:
+
+```sh
+bash ../tools/run_dart_project_data.sh test --concurrency=1 \
+  test/staged_diagnostic_byte_limits_test.dart \
+  test/staged_ast_enrichment_contract_test.dart \
+  test/staged_call_counter_limits_test.dart
+```
+
+The unchanged original producer and three authored inputs remain frozen at RED.
+From the repository root, regenerate its11 native observations locally:
+
+```sh
+bash tools/run_dart_project_data.sh tools/probe_staged_diagnostic_bytes.dart \
+  tests/fixtures/staged_diagnostic_byte_cases.json \
+  capability_conformance/staged_ast_enrichment_contract.json \
+  > .linkedspec-data/dart-diagnostic-byte-original11.jsonl
+```
+
+This independent source oracle checks actual canonical bytes, terminal shape,
+callbacks and exact remaining allowance without trusting the runtime's size claim:
+
+```python
+# DART_DIAGNOSTIC_HARD_CAP_FOCUSED
+import json
+from pathlib import Path
+size = lambda value: len(json.dumps(value, ensure_ascii=False, sort_keys=True,
+    separators=(',', ':')).encode('utf-8'))
+fixture = json.loads(Path('tests/fixtures/staged_diagnostic_byte_cases.json').read_text())
+records = [json.loads(line) for line in Path(
+    '.linkedspec-data/dart-diagnostic-byte-original11.jsonl').read_text().splitlines()]
+assert [r['id'] for r in records] == [r['id'] for r in fixture['cases']]
+terminal = {'code': 'staged_diagnostic_limit_exceeded', 'phase': 'execute'}
+assert size(terminal) == 61 and size(terminal) <= 128
+for row, record in zip(fixture['cases'], records):
+    maximum = row['caller_bytes']
+    if maximum == 0:
+        assert record['callbacks'] == 0 and 'result' not in record
+        assert record['error']['code'] == 'staged_registry_snapshot_invalid'
+    elif maximum < 256 or row.get('entry_bytes', maximum) < 256:
+        assert record['error'] == terminal and 'result' not in record
+        assert record['callbacks'] == (2 if row['mode'] == 'lineage' else 1)
+    else:
+        assert record['callbacks'] == row['markers'] and 'error' not in record
+        diagnostics = record['result']['diagnostics']
+        sizes = list(map(size, diagnostics))
+        assert sizes == ([189] if maximum == 256 else [1671] * row['markers'])
+        remaining = maximum
+        for diagnostic, length in zip(diagnostics, sizes):
+            assert length <= min(row.get('entry_bytes', maximum), remaining)
+            remaining -= length
+        assert record['result']['resources']['remaining_diagnostic_bytes'] == remaining
+print('PASS: original11 Dart native hard-cap observations and independent byte oracle')
+```
 
 # Audit boundary and existing authority
 
@@ -270,3 +351,47 @@ Perl/SDK/Cargo/Julia/Lua installations and their declared dependencies are requi
 no transitive dependency implementation is inspected or claimed owned. The claim was frozen at actual capture659739a55c5e8db2295e138d5306244ed47016df
 under call-counter2.18.1 before its source movement; it preserves that measured epoch.
 Backend repair owners: Dart2.17.2/.3, Perl2.17.4, Rust2.17.5, Julia2.14 and Lua2.26.
+
+## Verbatim closed2.17.1.2 narrative routing
+
+  Verification: ADR0143 fixes target unit/minimum/recheck/terminal128-byte transport and policy override; no runtime/admission change. Perl preflight2/one-depth3 controls pass known-gap mode with four violations/one fit; default target RED1. Source-based one-depth recipe regenerates executed inputs exactly. Native carriers reviewed; source92, book and integrity govern landing. Backend repairs precede executable/canonical adoption.
+
+## Preserve the recent closed repair records
+
+```python
+# DART_DIAGNOSTIC_REPAIR_HEADROOM
+from pathlib import Path
+import re
+import subprocess
+base = subprocess.check_output([
+    'git', 'show', '56e4bb3b5e35f276a13b5df976d599273530365c:docs/tasks/DART-STARTUP-READING.md'
+]).decode()
+current = Path('docs/tasks/DART-STARTUP-READING.md').read_text()
+red = 0
+for suffix, labels, home in [
+    ('2.20.1', ['Verification', 'Regression'], 'docs/knowledge/dart-semantic-call-projection-counterexamples.md'),
+    ('2.17.1.2', ['Verification'], 'docs/knowledge/staged-diagnostic-byte-accounting.md'),
+]:
+    pattern = r'^- ID: `DART-STARTUP-READING\.'+re.escape(suffix)+r'`\n.*?(?=^- ID: |^## |\Z)'
+    old = re.search(pattern, base, re.M|re.S)[0]
+    fields = list(re.finditer(r'^  ('+'|'.join(labels)+r'):[^\n]*(?:\n    [^\n]*)*\n', old, re.M))
+    assert len(fields) == len(labels)
+    payload = Path(home).read_bytes()
+    expected = old
+    for field in fields:
+        original = field[0].encode()
+        assert payload.count(original) == 1
+        assert payload.replace(original, b'CORRUPTED CLOSED FIELD\n', 1).count(original) == 0
+        red += 1
+        expected = expected.replace(field[0], f'  {field[1]}: Exact historical .{suffix} narrative: {home}.\n', 1)
+    assert re.search(pattern, current, re.M|re.S)[0] == expected
+assert red == 3
+for match in re.finditer(r'^- ID: `([^`]+)`\n(.*?)(?=^- ID: |^## |\Z)', base, re.M|re.S):
+    new = re.search(r'^- ID: `'+re.escape(match[1])+r'`\n(.*?)(?=^- ID: |^## |\Z)', current, re.M|re.S)[1]
+    for field in ['Goal', 'Acceptance']:
+        assert re.findall(r'^  '+field+r':.*$', match[2], re.M) == re.findall(r'^  '+field+r':.*$', new, re.M)
+assert subprocess.check_output(['git', 'diff', 'HEAD', '--',
+    'doctrine/readme_stability/routes.jsonl', 'scripts/check_task_tree_partitions.pl',
+    'tools/check_task_narrative.py']) == b''
+print('PASS3 recent closed fields/corruption controls; both nodes otherwise exact; all contracts/limits unchanged')
+```

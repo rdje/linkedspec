@@ -342,18 +342,26 @@ final class StagedAstEnrichmentState {
   }
 }
 
+final class _DiagnosticBudget {
+  _DiagnosticBudget(this.remainingBytes);
+
+  int remainingBytes;
+}
+
 final class _StagedInvocationState {
   _StagedInvocationState({
     required this.remainingSteps,
     required this.totalCalls,
     required this.remainingResultNodes,
-    required this.remainingDiagnosticBytes,
-  });
+    required int remainingDiagnosticBytes,
+  }) : diagnosticBudget = _DiagnosticBudget(remainingDiagnosticBytes);
 
   int remainingSteps;
   int totalCalls;
   int remainingResultNodes;
-  int remainingDiagnosticBytes;
+  final _DiagnosticBudget diagnosticBudget;
+
+  int get remainingDiagnosticBytes => diagnosticBudget.remainingBytes;
 }
 
 final class _StagedContextLiveness {
@@ -1151,6 +1159,9 @@ StagedEnrichmentOutcome enrichStagedCurrentDepth({
   required Object? options,
 }) {
   final parsedOptions = _EnrichmentOptions.parse(options);
+  final diagnosticBudget = _DiagnosticBudget(
+    parsedOptions.callerCeilings.maxDiagnosticBytes,
+  );
   var working = _copyAst(ast);
   final discovered = <_DiscoveredMarker>[];
   _discoverMarkers(working, <Object?>[], discovered);
@@ -1159,19 +1170,31 @@ StagedEnrichmentOutcome enrichStagedCurrentDepth({
       _preparePlan(registry, marker, parsedOptions),
   ]..sort(_comparePlans);
 
-  _validatePreparedDepth(working, plans);
+  _validatePreparedDepth(working, plans, diagnosticBudget);
 
   final diagnostics = <Map<String, Object?>>[];
   for (final plan in plans) {
-    _validateStitchTarget(working, plan);
-    final cached = registry._cachedPlan(plan);
+    _budgetedPlanOperation(
+      diagnosticBudget,
+      plan,
+      () => _validateStitchTarget(working, plan),
+    );
+    final cached = _budgetedPlanOperation(
+      diagnosticBudget,
+      plan,
+      () => registry._cachedPlan(plan),
+    );
     if (cached.resolvedSpecId != plan.resolvedSpecId ||
         cached.topRule != plan.topRule ||
         !_sameStringLists(
           cached.effectiveCapabilities,
           _stringList(plan.effective['capabilities'], 'capabilities'),
         )) {
-      throw StagedAstEnrichmentException.snapshot('plan_cache');
+      throw _budgetedPlanException(
+        diagnosticBudget,
+        plan,
+        StagedAstEnrichmentException.snapshot('plan_cache'),
+      );
     }
     final context = StagedRuntimeContext();
     StagedChildExecution execution;
@@ -1189,7 +1212,11 @@ StagedEnrichmentOutcome enrichStagedCurrentDepth({
           maximum: plan.effective['max_result_nodes']! as int,
           sidecar: plan.sidecar,
         );
-        working = _stitchValue(working, plan, detached);
+        working = _budgetedPlanOperation(
+          diagnosticBudget,
+          plan,
+          () => _stitchValue(working, plan, detached),
+        );
         plan.sidecar['state'] = 'succeeded';
       } on _DetachedResultFailure catch (failure) {
         working = _settleFailure(
@@ -1197,6 +1224,7 @@ StagedEnrichmentOutcome enrichStagedCurrentDepth({
           plan,
           failure.diagnostic,
           diagnostics,
+          diagnosticBudget,
         );
       }
     } else {
@@ -1205,6 +1233,7 @@ StagedEnrichmentOutcome enrichStagedCurrentDepth({
         plan,
         _childFailureDiagnostic(plan.sidecar, execution.value),
         diagnostics,
+        diagnosticBudget,
       );
     }
   }
@@ -1259,12 +1288,12 @@ StagedRecursiveOutcome enrichStagedRecursively({
           activeFrames: queued.activeFrames,
         ),
     ]..sort(_comparePlans);
-    _validatePreparedDepth(working, plans);
+    _validatePreparedDepth(working, plans, invocation.diagnosticBudget);
     for (final plan in plans) {
       final diagnostic = plan.preflightDiagnostic;
       if (diagnostic != null && plan.sidecar['failure_policy'] == 'fail') {
         throw _exceptionFromDiagnostic(
-          _boundedDiagnostic(invocation, plan, diagnostic),
+          _boundedDiagnostic(invocation.diagnosticBudget, plan, diagnostic),
         );
       }
     }
@@ -1602,19 +1631,31 @@ final class _RecursiveDepthOutcome {
   final List<Map<String, Object?>> diagnostics;
 }
 
-void _validatePreparedDepth(Object? ast, List<_PreparedPlan> plans) {
+void _validatePreparedDepth(
+  Object? ast,
+  List<_PreparedPlan> plans,
+  _DiagnosticBudget diagnosticBudget,
+) {
   final seenJobIds = <String, List<Object?>>{};
   for (final plan in plans) {
     final jobId = plan.sidecar['job_id']! as String;
     if (seenJobIds.containsKey(jobId)) {
-      throw StagedAstEnrichmentException._(
-        'staged_duplicate_job_id',
-        'prepare',
-        <String, Object?>{'job_id': jobId, 'parent_ast_path': plan.path},
+      throw _budgetedPlanException(
+        diagnosticBudget,
+        plan,
+        StagedAstEnrichmentException._(
+          'staged_duplicate_job_id',
+          'prepare',
+          <String, Object?>{'job_id': jobId, 'parent_ast_path': plan.path},
+        ),
       );
     }
     seenJobIds[jobId] = plan.path;
-    _validateStitchTarget(ast, plan);
+    _budgetedPlanOperation(
+      diagnosticBudget,
+      plan,
+      () => _validateStitchTarget(ast, plan),
+    );
   }
 
   final targetClaims = <({List<Object?> path, bool append})>[];
@@ -1632,10 +1673,14 @@ void _validatePreparedDepth(Object? ast, List<_PreparedPlan> plans) {
             !_pathIsPrefix(targetPath, queued.path)) {
           continue;
         }
-        throw _stitchError(
+        throw _budgetedPlanException(
+          diagnosticBudget,
           plan,
-          'staged_stitch_target_collision',
-          <String, Object?>{'into': into},
+          _stitchError(
+            plan,
+            'staged_stitch_target_collision',
+            <String, Object?>{'into': into},
+          ),
         );
       }
     }
@@ -1646,10 +1691,14 @@ void _validatePreparedDepth(Object? ast, List<_PreparedPlan> plans) {
           (!append && _pathIsPrefix(targetPath, prior.path)) ||
           (!prior.append && _pathIsPrefix(prior.path, targetPath));
       if (incompatible) {
-        throw _stitchError(
+        throw _budgetedPlanException(
+          diagnosticBudget,
           plan,
-          'staged_stitch_target_collision',
-          <String, Object?>{'into': into},
+          _stitchError(
+            plan,
+            'staged_stitch_target_collision',
+            <String, Object?>{'into': into},
+          ),
         );
       }
     }
@@ -1677,11 +1726,16 @@ _RecursiveDepthOutcome _executeRecursiveDepth(
   _StagedInvocationState invocation,
 ) {
   var working = initial;
+  final diagnosticBudget = invocation.diagnosticBudget;
   final nextDepth = <_QueuedMarker>[];
   final diagnostics = <Map<String, Object?>>[];
 
   for (final plan in plans) {
-    _validateStitchTarget(working, plan);
+    _budgetedPlanOperation(
+      diagnosticBudget,
+      plan,
+      () => _validateStitchTarget(working, plan),
+    );
     Map<String, Object?>? diagnostic = plan.preflightDiagnostic == null
         ? null
         : _copyRecord(plan.preflightDiagnostic!);
@@ -1696,14 +1750,22 @@ _RecursiveDepthOutcome _executeRecursiveDepth(
       );
       diagnostic = admission.diagnostic;
       if (diagnostic == null) {
-        final cached = registry._cachedPlan(plan);
+        final cached = _budgetedPlanOperation(
+          diagnosticBudget,
+          plan,
+          () => registry._cachedPlan(plan),
+        );
         if (cached.resolvedSpecId != plan.resolvedSpecId ||
             cached.topRule != plan.topRule ||
             !_sameStringLists(
               cached.effectiveCapabilities,
               _stringList(plan.effective['capabilities'], 'capabilities'),
             )) {
-          throw StagedAstEnrichmentException.snapshot('plan_cache');
+          throw _budgetedPlanException(
+            diagnosticBudget,
+            plan,
+            StagedAstEnrichmentException.snapshot('plan_cache'),
+          );
         }
         final context = _recursiveRuntimeContext(
           authority,
@@ -1776,8 +1838,9 @@ _RecursiveDepthOutcome _executeRecursiveDepth(
       working = _settleFailure(
         working,
         plan,
-        _boundedDiagnostic(invocation, plan, diagnostic),
+        diagnostic,
         diagnostics,
+        diagnosticBudget,
       );
       continue;
     }
@@ -1787,7 +1850,11 @@ _RecursiveDepthOutcome _executeRecursiveDepth(
       0,
       invocation.remainingResultNodes - result.nodes,
     );
-    final basePath = _resultBasePath(working, plan);
+    final basePath = _budgetedPlanOperation(
+      diagnosticBudget,
+      plan,
+      () => _resultBasePath(working, plan),
+    );
     final frames = <_StageFrame>[
       ...plan.activeFrames,
       _StageFrame(
@@ -1802,7 +1869,11 @@ _RecursiveDepthOutcome _executeRecursiveDepth(
       ),
     ];
     _collectQueuedMarkers(result.value, basePath, frames, nextDepth);
-    working = _stitchValue(working, plan, result.value);
+    working = _budgetedPlanOperation(
+      diagnosticBudget,
+      plan,
+      () => _stitchValue(working, plan, result.value),
+    );
     plan.sidecar['state'] = 'succeeded';
   }
 
@@ -2032,8 +2103,9 @@ Object? _settleFailure(
   _PreparedPlan plan,
   Map<String, Object?> diagnostic,
   List<Map<String, Object?>> diagnostics,
+  _DiagnosticBudget diagnosticBudget,
 ) {
-  final owned = _copyRecord(diagnostic);
+  final owned = _boundedDiagnostic(diagnosticBudget, plan, diagnostic);
   diagnostics.add(owned);
   plan.sidecar['diagnostic'] = _copyRecord(owned);
   switch (plan.sidecar['failure_policy']) {
@@ -2049,13 +2121,21 @@ Object? _settleFailure(
       );
     case 'keep_text':
       plan.sidecar['state'] = 'failed_keep_text';
-      return _materializeMarkerText(working, plan);
+      return _budgetedPlanOperation(
+        diagnosticBudget,
+        plan,
+        () => _materializeMarkerText(working, plan),
+      );
     case 'diagnostic_node':
       plan.sidecar['state'] = 'failed_diagnostic_node';
-      return _stitchValue(working, plan, <String, Object?>{
-        'kind': 'staged_parse_diagnostic',
-        'diagnostic': _copyRecord(owned),
-      });
+      return _budgetedPlanOperation(
+        diagnosticBudget,
+        plan,
+        () => _stitchValue(working, plan, <String, Object?>{
+          'kind': 'staged_parse_diagnostic',
+          'diagnostic': _copyRecord(owned),
+        }),
+      );
     default:
       throw _markerError('staged_failure_policy_invalid', plan.sidecar);
   }
@@ -2178,14 +2258,34 @@ final class _DetachFailure implements Exception {
   final String reason;
 }
 
+// These operations do not charge diagnostics themselves. Failure-policy settlement
+// charges before dispatch and must not be wrapped here (which would charge twice).
+T _budgetedPlanOperation<T>(
+  _DiagnosticBudget budget,
+  _PreparedPlan plan,
+  T Function() operation,
+) {
+  try {
+    return operation();
+  } on StagedAstEnrichmentException catch (error) {
+    throw _budgetedPlanException(budget, plan, error);
+  }
+}
+
+StagedAstEnrichmentException _budgetedPlanException(
+  _DiagnosticBudget budget,
+  _PreparedPlan plan,
+  StagedAstEnrichmentException error,
+) => _exceptionFromDiagnostic(_boundedDiagnostic(budget, plan, error.toJson()));
+
 Map<String, Object?> _boundedDiagnostic(
-  _StagedInvocationState invocation,
+  _DiagnosticBudget budget,
   _PreparedPlan plan,
   Map<String, Object?> diagnostic,
 ) {
   final maximum = math.min(
     plan.effective['max_diagnostic_bytes']! as int,
-    invocation.remainingDiagnosticBytes,
+    budget.remainingBytes,
   );
   var owned = _copyRecord(diagnostic);
   var bytes = utf8.encode(jsonEncode(_canonicalValue(owned))).length;
@@ -2199,10 +2299,16 @@ Map<String, Object?> _boundedDiagnostic(
     };
     bytes = utf8.encode(jsonEncode(_canonicalValue(owned))).length;
   }
-  invocation.remainingDiagnosticBytes = math.max(
-    0,
-    invocation.remainingDiagnosticBytes - bytes,
-  );
+  if (bytes > maximum) {
+    // ADR0143: fixed 61-byte JSON record under a separate 128-byte transport cap.
+    // Do not attach the oversized diagnostic, lineage or caller-controlled data.
+    throw StagedAstEnrichmentException._(
+      'staged_diagnostic_limit_exceeded',
+      'execute',
+      const <String, Object?>{},
+    );
+  }
+  budget.remainingBytes -= bytes;
   return owned;
 }
 
