@@ -17,6 +17,7 @@ import '../semantic/sha256.dart' show sha256Hex;
 const _errorPrefix = 'LINKEDSPEC_STAGED_AST_ENRICHMENT_ERROR:';
 const _markerKind = 'STAGED_PARSE_JOB_MARKER';
 const _sidecarKind = 'staged_parse_job_v2';
+const _maximumSignedCallCount = 0x7fffffffffffffff;
 const _sourceDetails = <String>['none', 'identity', 'span', 'text'];
 const _liveResultKeys = <String>{
   r'$ref',
@@ -1889,20 +1890,22 @@ _dispatchResourceCheck(
       jobRemainingSteps: null,
     );
   }
-  final candidateCalls = invocation.totalCalls + 1;
-  if (candidateCalls > authority.maxCalls) {
+  if (invocation.totalCalls >= authority.maxCalls) {
     return (
       diagnostic: <String, Object?>{
         'code': 'staged_call_limit_exceeded',
         ...base,
-        'calls': candidateCalls,
+        // Keep an unrepresentable attempted count inside the integer domain.
+        'calls': invocation.totalCalls == _maximumSignedCallCount
+            ? invocation.totalCalls
+            : invocation.totalCalls + 1,
         'maximum': authority.maxCalls,
       },
       jobRemainingSteps: null,
     );
   }
   invocation.remainingSteps -= authority.requiredSteps;
-  invocation.totalCalls = candidateCalls;
+  invocation.totalCalls += 1;
   return (
     diagnostic: null,
     jobRemainingSteps: effectiveRemaining - authority.requiredSteps,

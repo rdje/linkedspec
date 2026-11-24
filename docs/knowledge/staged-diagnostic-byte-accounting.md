@@ -162,6 +162,6 @@ isolated marker-node difference. It never calls a zero counter proof of fitting.
 This is deterministic current-checkout evidence with declared source identities,
 not a full historical environment archive, full CI or public-carrier proof. Normal
 Perl/SDK/Cargo/Julia/Lua installations and their declared dependencies are required;
-no transitive dependency implementation is inspected or claimed owned. Before any
-later source movement, freeze this live claim at its actual landed capture commit.
+no transitive dependency implementation is inspected or claimed owned. The claim was frozen at actual capture659739a55c5e8db2295e138d5306244ed47016df
+under call-counter2.18.1 before its source movement; it preserves that measured epoch.
 Backend repair owners: Dart2.17.2/.3, Perl2.17.4, Rust2.17.5, Julia2.14 and Lua2.26.

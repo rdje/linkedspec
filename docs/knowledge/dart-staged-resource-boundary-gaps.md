@@ -1,6 +1,6 @@
 ---
 id: dart-staged-resource-boundary-gaps
-title: Dart staged diagnostics can exceed byte allowances and exhausted call counters can wrap
+title: Dart staged call admission is overflow-safe; diagnostic byte accounting remains open
 answers:
   - "can Dart staged diagnostics exceed max_diagnostic_bytes"
   - "does the staged truncation sentinel fit a tiny byte ceiling"
@@ -10,18 +10,21 @@ answers:
   - "which tasks own staged diagnostic and call-count boundary repairs"
   - "why do existing staged resource tests miss retained byte overruns"
 date: 2026-09-10
-status: confirmed private scheduler gaps; repairs owned by DART-STARTUP-READING.2.17 and .2.18 behind startup gates
+status: call-counter2.18.1 focused repair; byte decision2.17.1.2 and wider call admission2.18.2 pending
 tags: [dart, staged-parsing, diagnostics, budgets, integer-overflow, startup, defect]
 evidence: "Reading .1.26 probes the admitted private recursive API with existing fixture builders. Seven diagnostic controls show three retained-byte overruns and four accepted/rejected controls; four call controls show one signed wrap and three ordinary/boundary controls. All 44 selected runtime tests and staged governance 123 neutral/129 public mutations pass. No repair, other-backend failure or fresh production-carrier defect proof is claimed."
+last_verified: 2026-11-24
+evidence_update: "DART-STARTUP-READING.2.18.1: 19 call/counter controls and19 existing staged tests pass after6 RED/13 controls; selected fatal analysis/format pass. Byte policy remains unchanged; new near-limit carrier admission remains2.18.2-owned."
 reverify:
-  - "Run DART_STAGED_RESOURCE_PROBE, the managed Dart command, and DART_STAGED_RESOURCE_VERIFY below; these assert exact pre-repair behavior."
+  - "cd dart && bash ../tools/run_dart_project_data.sh test --concurrency=1 test/staged_call_counter_limits_test.dart test/staged_ast_enrichment_contract_test.dart"
+  - "Historical pre-repair recipe only: run the blocks below from their original capture692c5363e2dbdde7def2e8b3697aa65fac737858; they intentionally assert the old source and failure. Current call correctness uses the new authored tests above."
   - "bash tools/run_python_project_data.sh tools/check_staged_ast_enrichment_contract.py"
 ---
 
 # Exact staged resource boundary observations
 
 Owner `DART-STARTUP-READING.1.26` activates from clean
-`692c5363e2dbdde7def2e8b3697aa65fac737858`. The executable source remains identical.
+`692c5363e2dbdde7def2e8b3697aa65fac737858`. Source identity was checked at that historical reading boundary; current call admission is repaired below.
 These are private `enrichStagedRecursively` calls with caller-frozen compiled
 callbacks and the existing admitted consumer's logical marker/snapshot builders.
 They do not establish the same failure through authored native, reconstructed,
@@ -201,3 +204,45 @@ maximum-call admission correctly rejects before callbacks. Julia .2.14 owns
 backend repair and coordinates the shared accounting decision with Dart .2.17.1.
 The original Dart observations and .2.18 remain unchanged. Exact Julia replay:
 [[julia-staged-diagnostic-byte-boundaries]].
+
+## Current call-counter repair2.18.1 — November24
+
+Activation659739a55c5e8db2295e138d5306244ed47016df. Dispatch now checks
+`totalCalls >= maxCalls` before incrementing or spending dispatch work. An admitted
+increment therefore has available representable authority. The attempted-call
+field retains ordinary next-count behavior (32 exhausted reports33), saturating
+at9223372036854775807 when the next integer is unrepresentable. It never becomes
+a negative diagnostic count. Cancellation, absolute deadline, step and depth
+checks keep their existing order; no diagnostic-byte rule changes.
+
+The authored dart/test/staged_call_counter_limits_test.dart retains all four
+original seeded-call pairs and adds already-exceeded seeds, siblings, one returned
+child depth, zero/exact/maximum dispatch and callback work, and cancellation/
+deadline/work precedence. It observes actual callback invocations and returned
+AST/resource/diagnostic values. Six cases were RED and13 controls passed before
+the runtime edit. All19 behavior cases then pass; the existing19-test admitted
+staged consumer gives38 selected tests, including its existing ordinary four-route
+seed coverage. Near-limit native/reconstructed/generated/fresh-emitted admission
+is still separate2.18.2; the private boundary tests do not close it.
+
+The first38 behavior tests passed, but fatal analysis returned2 for one expected
+empty list without an explicit type. Adding Object? to that expected list changes
+no input or assertion value. The final38, fatal selected analysis and nonmutating
+format all exit0. No new adjacent arithmetic defect was found in the bounded
+controls: nonnegative dispatch/safe-point costs are compared to the narrowed
+remaining steps before subtraction; exact native-maximum subtraction reaches0.
+This is not an exhaustive resource or platform audit.
+
+The byte-audit claim is frozen at its actual659739 capture before this source
+movement, retaining all31 declared input identities. The new counter guard does
+not repair the separately open byte-cap or marker-node accounting owners.
+Only closed1.50 narrative fields additionally route verbatim to the existing
+emitter card for necessary task capacity; source preservation now checks86 fields.
+
+Current focused commands, from dart/:
+
+```sh
+bash ../tools/run_dart_project_data.sh test --concurrency=1 test/staged_call_counter_limits_test.dart test/staged_ast_enrichment_contract_test.dart
+bash ../tools/run_dart_project_data.sh analyze --fatal-infos --fatal-warnings lib/src/runtime/staged_ast_enrichment.dart test/staged_call_counter_limits_test.dart
+bash ../tools/run_dart_project_data.sh format --output=none --set-exit-if-changed lib/src/runtime/staged_ast_enrichment.dart test/staged_call_counter_limits_test.dart
+```

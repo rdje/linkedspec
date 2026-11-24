@@ -5,7 +5,7 @@
     {
       "name": "staged-diagnostic-byte-accounting-audit",
       "statement": "Eleven authored cases on six installed hosts yield66 private-API observations and42 byte-cap RED controls. Tiny, exhausted, narrowed and lineage-expanded sentinels overrun; fitting and zero-rejection controls remain. No runtime repair or new accounting rule is claimed.",
-      "scope": "Current caller-frozen recursive APIs only: Perl native opaque marker, shared logical markers on Rust/Dart/Julia/PUC Lua/LuaJIT. Canonical compact UTF-8 logical records, separately counted serialized copies/list punctuation and fail exceptions. Original seven inputs preserved. Direct diagnostic authorities, source helpers and declared native build dependencies are identified below; this is not complete historical environment custody, public-carrier admission, total response memory accounting or full CI. Lineage comparison isolates Dart27 versus peer1 marker-node charge under deferred DART-STARTUP-READING.2.30.",
+      "scope": "Historical actual capture 659739a55c5e8db2295e138d5306244ed47016df (native commands ran before landing; exact captured source bytes were verified against that commit). Caller-frozen recursive APIs at that capture only: Perl native opaque marker, shared logical markers on Rust/Dart/Julia/PUC Lua/LuaJIT. Canonical compact UTF-8 logical records, separately counted serialized copies/list punctuation and fail exceptions. Original seven inputs preserved. Direct diagnostic authorities, source helpers and declared native build dependencies are identified below; this is not complete historical environment custody, public-carrier admission, total response memory accounting or full CI. Lineage comparison isolates Dart27 versus peer1 marker-node charge under deferred DART-STARTUP-READING.2.30.",
       "rederive": {
         "status": "checked",
         "command": "bash tools/probe_staged_diagnostic_bytes.sh",
@@ -20,7 +20,7 @@
       },
       "durability": {
         "status": "checked",
-        "mode": "live",
+        "mode": "historical",
         "inputs": [
           {
             "path": "tools/probe_staged_diagnostic_bytes.sh",
@@ -177,7 +177,8 @@
             "sha256": "0ff39a22dd44e03c54fa77c829b272362461711717f146d15fcd1ce55171aad9",
             "role": "input"
           }
-        ]
+        ],
+        "revision": "659739a55c5e8db2295e138d5306244ed47016df"
       }
     }
   ]

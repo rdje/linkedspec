@@ -231,8 +231,9 @@ direct and ordered-derived text.
 Stage depth, total calls, remaining steps, result nodes, diagnostic bytes, cancellation, and absolute deadline are
 shared limits checked at dispatch entry and child safe points. Switching parser identity or advancing depth does
 not reset them. Declaration and dispatch are forbidden inside uncommitted recognition, and staged work cannot
-satisfy the already-completed parent parser's cursor progress. Dart call admission also has a confirmed
-signed-maximum boundary gap, described below.
+satisfy the already-completed parent parser's cursor progress. Dart call admission checks available call authority
+before incrementing, including at the signed maximum; its focused boundary and remaining admission work are
+described below.
 
 Results and diagnostic nodes are finite, acyclic, node-bounded plain data. Parser/registry/source/frame/
 transaction/cancellation/callback/host/path handles cannot cross the boundary. Falsey plain results such as `0`,
@@ -853,8 +854,9 @@ Reading `DART-STARTUP-READING.1.26` reproduced two gaps through the admitted pri
 
 Diagnostic sizes count each canonical compact UTF-8 record before any list-wrapper or
 sidecar-copy overhead. The fallback is measured but not checked again against the ceiling;
-clamping the remaining counter to zero does not make the retained bytes fit. Separately,
-call admission adds one before comparing to the maximum, allowing signed integer wrap.
+clamping the remaining counter to zero does not make the retained bytes fit. At that historical boundary,
+call admission also added one before comparing to the maximum, allowing signed integer wrap.
+The call-counter repair below closes that gap; diagnostic-byte accounting remains open.
 
 Seven controls remain valid: zero diagnostic allowance rejects before callback, fitting
 single/sibling diagnostics stay within 256/4096-byte grants, ordinary 31/32 call admission
@@ -894,6 +896,24 @@ instead of fixing it. The exact recipe is in
 `docs/knowledge/dart-staged-provenance-type-validation-gap.md`. Ordinary typed authored
 construction and malformed host input are distinct: this probe establishes no fresh
 authored-production or other-backend runtime failure.
+
+### Dart call-counter admission
+
+Dart now rejects an exhausted or already-exceeded call allowance before invoking a child
+or incrementing the invocation counter. With `totalCalls = 9223372036854775806` and
+`maxCalls = 9223372036854775807`, exactly one call remains. Starting both at the maximum
+admits zero callbacks and reports `staged_call_limit_exceeded`.
+
+The diagnostic's `calls` field normally describes the attempted next count (for example,
+33 when 32 calls were already spent). At the signed maximum it saturates at that maximum,
+so the error remains representable and the counter never wraps negative. Siblings and
+returned child depths share the same allowance. Cancellation, deadline and work checks
+retain their order, and a denied call spends no dispatch work.
+
+Focused private-API controls and the existing admitted staged consumer pass. Near-limit
+seed behavior across native, reconstructed, generated-plan and fresh emitted carriers
+remains owned by `DART-STARTUP-READING.2.18.2`; no new full admission is inferred. The
+separate diagnostic-byte limitation above remains unresolved.
 
 ## Current private Julia production boundary
 

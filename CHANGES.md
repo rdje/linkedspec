@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-24 — reject exhausted staged calls before incrementing
+
+DART-STARTUP-READING.2.18.1 checks seeded call authority before incrementing or spending dispatch work. The attempted-call diagnostic saturates at the signed maximum; ordinary next-count errors remain unchanged. Original four plus sibling/depth/exceeded/adjacent-work/ordering controls pass19 after6 RED/13 controls; existing19 produce38 selected, with fatal analysis/format PASS. Byte policy is unchanged and its actual659739 audit capture is frozen historically. Near-limit carrier2.18.2 remains deferred; next independent product2.19.1 validates provenance field types.
+
 ## 2026-11-24 — audit shared staged diagnostic byte limits
 
 DART-STARTUP-READING.2.17.1.1 retains11 authored cases across Perl/Rust/Dart/Julia/both Lua hosts:66 observations and42 independently rejected byte-cap controls. Original seven, entry narrowing, copies, all failure policies and lineage are explicit. No runtime or schema changes. The book qualifies the shared gap; Perl/Rust repairs join existing Dart/Julia/Lua owners after decision2.17.1.2. Separate marker-node drift is deferred2.30. Native replay, selected Dart analysis/format and84 source-preservation controls pass.

@@ -711,8 +711,8 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Exact range/digest and full baseline identity; emitter/AST/loader/parser/validator/staged consumers and direct neutral authorities; Knowledge, histories, book, all doctrines and preservation.
   Canonical trigger: `None for this bounded required-reading leaf; no runtime, public contract or infrastructure change. Escalate if focused evidence exposes cross-cutting uncertainty.`
-  Comprehension: Emitter completion executes the accepted eight-case subset with native/oracle comparison, generated metadata/plans, trace evidence, successful fresh-cache offline resolution/analysis/run and cleanup; the ten family fixtures and process helper finish the file. AST checks JSON round trips and mode helpers. Loader consumes exact neutral names/resolution/text plus staged-function execution and structured failure identity, using directories as non-regular surrogates. Parser/validator prove shipped sources and greater-than80 corpus rule files while skipping first-significant-line fn sources; those checks are parsing/validation, not complete runtime corpus proof. Staged prefix freezes current neutral/public status and unchanged legacy function-body v1 execution/failure/v2 rejection, then starts exclusive typed-assignment inspection through291. The old comment describes the original private admission; current public state comes from the contract, not that historical comment.
-  Verification: Physically read emitter530-705/706-866 EOF, AST1-104 EOF, loader1-144/145-268 EOF, parser1-133/134-256 EOF, validator1-244 EOF and staged1-155/156-291. Exact1500 fragments/45895 bytes and digest pass; all115 baseline paths remain identical. All56 tests in six selected files pass, including complete existing emitted and four-route staged consumers; running whole staged consumer grants no unread suffix credit. Native resolution14/9/4, generated-source ten-family/eight-subset governance and staged123/public129 mutation checks pass. No fresh other-backend runtime claim, prior-defect closure or source change. Coverage/preservation, Knowledge/book/memory/histories, diff hygiene and all doctrines govern the focused commit.
+  Comprehension: Exact historical .1.50 narrative: docs/knowledge/dart-generated-source-deferred.md.
+  Verification: Exact historical .1.50 narrative: docs/knowledge/dart-generated-source-deferred.md.
   Commit: `DART-STARTUP-READING.1.50 - complete frontend and emitter consumer reading`
 
 - ID: `DART-STARTUP-READING.1.51`
@@ -2023,6 +2023,7 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 - ID: `DART-STARTUP-READING.2.17.1.2`
   Status: `pending`
   Goal: Settle the accounting and unrepresentable-sentinel rule from the completed audit.
+  Blocker: Director question pending after concrete audit659739; no choice or elapsed-time approval inferred. Independent product repair continues; next2.19.1.
   Dependencies: `.2.17.1.1` and any required missing evidence; preserve parent acceptance.
   Acceptance: State exactly which bytes and copies consume authority and what happens when required context cannot fit. Reconcile exact failure policies and narrowing without unlimited metadata exemptions; involve the director only for a genuine unresolved contract conflict. Own every backend implementation and compatibility consequence. Shared contract/schema adoption and public admission require the appropriate canonical boundary; this decision does not itself assert implementation.
   Verification: `pending`
@@ -2064,22 +2065,27 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.18`
-  Status: `pending`
+  Status: `in_progress`
   Goal: Reject an exhausted staged call allowance before integer increment can wrap.
   Dependencies: Startup .3/.4/.5; reading .1.26; coordinate existing numeric .2.12 without conflating scalar helper behavior with host resource counters.
   Children: `.2.18.1`, `.2.18.2`
   Evidence: docs/knowledge/dart-staged-resource-boundary-gaps.md owns four private recursive controls. Initial totalCalls=maxCalls=9223372036854775807 invokes one extra callback and returns totalCalls=-9223372036854775808. Ordinary 31/32 success, 32/32 denial before callback, and max-minus-one success remain controls. _dispatchResourceCheck adds one before comparison at staged_ast_enrichment.dart:1892, then stores the wrapped value at 1905.
 
 - ID: `DART-STARTUP-READING.2.18.1`
-  Status: `pending`
+  Status: `done`
+  Activation: `659739a55c5e8db2295e138d5306244ed47016df`; normal18158/all11/post-pointer/brief0/clean; exact28 landing and31 claim inputs verified.
+  Verification tier: `focused`
+  Focused checks: Original four call controls; exhausted/exceeded siblings and lineage; adjacent guarded step/cancellation/deadline arithmetic; direct staged consumer, source preservation, analysis/format/book and mandatory integrity.
+  Canonical trigger: Supported-carrier/public admission2.18.2 and final clean push.
+  Claim verification: none: Deterministic call-admission and resource-counter correctness asserted by authored regression tests; no performance or statistical measurement.
   Goal: Make staged call admission and counter updates overflow-safe.
   Dependencies: Startup gates.
   Acceptance: Lock all four intake controls; compare available authority before incrementing, reject exhausted or already-exceeded counts without a child callback, and retain monotone nonnegative totals across siblings and depths. Audit adjacent staged resource arithmetic with bounded independent controls and own any distinct findings; preserve existing cancellation/deadline/step/lineage ordering.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: Original four retained;19 behavior cases GREEN after6 RED/13 controls, existing19 yield38 selected. Fatal selected analysis/format pass after an expected-list type annotation only. Sibling/depth callback counts, exact/maximum step subtraction and cancellation/deadline/work order pass. Source86/claim-epoch/book/integrity govern landing; near-limit carrier2.18.2 remains deferred.
+  Commit: `DART-STARTUP-READING.2.18.1: reject exhausted calls before incrementing`
 
 - ID: `DART-STARTUP-READING.2.18.2`
-  Status: `pending`
+  Status: `deferred`
   Goal: Close staged call-counter safety across host seeds and supported production carriers.
   Dependencies: `.2.18.1`.
   Acceptance: Exercise native, reconstructed, generated-plan and fresh emitted seeds with exact near-limit and exhausted counters; prove denied calls have no effects. Update direct consumers, book and Knowledge, retain startup numeric owners, and run canonical closeout without changing authored numeric semantics.
@@ -2546,13 +2552,14 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 ## Current Frontier
 
-Product-first PNT under22/24. Inline2.29.1 passes44/selected197 and Perl13 including the existing scoped-policy contrast. Audit2.17.1.1 records66 API observations/42 byte-cap RED controls. Next2.17.1.2 settles the accounting and unrepresentable-sentinel rule before backend repairs.
+Product-first PNT under22/24. Inline2.29.1 passes44/selected197 and Perl13 including the existing scoped-policy contrast. Audit2.17.1.1 records66 API observations/42 byte-cap RED controls. Byte decision2.17.1.2 awaits director choice; independent call-counter2.18.1 passesnew19/selected38 selected. Next independent product2.19.1 repairs provenance field-type validation.
 Broader2.12.3/2.13.3/2.14.2/2.15.2/2.16.2/2.28.2/2.29.2, mixed2.12.4/source2.13.4 and maintenance stay deferred.
 Entry3.2.3.1 retains its separate director question.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.17.1.2` | `pending` | Settle the audited accounting and sentinel rule; no implicit policy override. |
+| 1 | `DART-STARTUP-READING.2.19.1` | `pending` | Preserve original17 provenance controls and reject original malformed field types. |
+| 2 | `DART-STARTUP-READING.2.17.1.2` | `pending` | Director choice: hard record cap/terminal resource failure versus separately bounded metadata. |
 
 ## Decisions
 

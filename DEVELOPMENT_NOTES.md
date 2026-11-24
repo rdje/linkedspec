@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-24 — staged calls
+
+2.18.1 guards exhausted calls before incrementing. Proof: docs/knowledge/dart-staged-resource-boundary-gaps.md.
+
 ## 2026-11-24 — separate diagnostic records from their retained copies
 
 Audit2.17.1.1 finds188 bytes under a64-byte grant,375 across siblings, and373 with one ancestor (Perl376). keep_text/node retain2/3 copies; fail throws188. Independent66-case accounting rejects42 byte-cap controls despite saturated counters. Canonical docs/knowledge/staged-diagnostic-byte-accounting.md retains recipes, scopes and two explicit policy options; neither is adopted. Dart marker charging27 versus peer1 is isolated and deferred2.30. Only closed1.47/1.48/1.49 narrative routes verbatim;84 preservation controls retain contracts/caps.
