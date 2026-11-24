@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":26389,"lines":395,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/startup-task-chronology-compaction.md","sha256":"18f6e8bf14bb10760962851d21406f8e986bbe617ab58d0318c919d20432b4de","type":"member"}
 {"bytes":10797,"lines":174,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/startup-task-partition-plan.md","sha256":"80e74171947f5ee4eed9176f827cdf7904054944c8a0618b452bef6a7c34e7b0","type":"member"}
 {"bytes":4733,"lines":68,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/static-named-capture-lowering-and-function-fence.md","sha256":"11c348472b5ead1e2f64e3804ac52af8ccac3be57720c3c4c58fa83a5efa679f","type":"member"}
 {"bytes":11346,"lines":27,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/string-predicate-result-source-guards.md","sha256":"5d08d43b8e3dd72fdbe5f08030cfab9a9909850b484f5f0bf0d1a4ed88b08a53","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":2429,"lines":36,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.0","path":"docs/knowledge/tracked-generated-candidate-inventory.md","sha256":"149aa798c034ccf23d2124e719a52ec332866eb5e88f2b5561690fdca6f29e13","type":"member"}
 {"bytes":1836,"lines":27,"owner":"TYPE-REFERENCE-BOOK.1.2.23.3.76.5","path":"docs/knowledge/type-task-selection-lookup.md","sha256":"e41aeb2fa2a2db382c6fe2cab9d83204e641fe6d45e226e3274d2f151eb0a7fc","type":"member"}
 {"bytes":2899,"lines":41,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/typed-authoring-model-public-no-drift.md","sha256":"b5b374f8060bf88116ce1883a2042cfacf94eaa88fc346929cfce2b29303319e","type":"member"}
-{"bytes":4491,"lines":50,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/typed-lossless-gap-composition.md","sha256":"2c2cb42c2e31e12179a735bb78b35074f2e43b56dd5b96d1947c556d5172dd3a","type":"member"}

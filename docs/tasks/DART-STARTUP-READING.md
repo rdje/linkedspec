@@ -675,8 +675,8 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Exact range/digest and complete baseline identity; selected matching/scalar/Unicode/semantic consumers and direct neutral contracts; Knowledge, history pressure, book, all doctrines and preservation.
   Canonical trigger: `None for this bounded required-reading leaf; no runtime, public contract or infrastructure change. Escalate if focused evidence exposes cross-cutting uncertainty.`
-  Comprehension: Matching asserts astral/code-unit offsets, bounded structural regex forms, entry/local separation and zero progress. Scalar text executes the neutral fixture; self-hosted tests consume all twelve canonical label atoms and execute all Unicode edge forms. Call projection distinguishes private oracle access and typed staged/generated records. Compilation preserves phase-specific outcomes without executing target actions. Public query locks nineteen static digests, twenty-six malformed JSON boundaries and source ceilings; those controls do not close non-JSON rejection .2.21. Observation prefix runs generated direct/traced identity and exit omission, then begins the standalone emitted child source through its trace config; remaining child/harness bytes belong to .1.48.
-  Verification: Physically read matching87-256 EOF, scalar1-26 EOF, Unicode1-60 EOF, call projection1-229 EOF, compilation1-160/161-305 EOF, query1-220/221-470 EOF and observation routes1-240. Exact1500 fragments/50626 bytes and digest pass; all115 baseline paths remain identical. All30 selected tests pass, including the full existing standalone emitted observer test; running that complete test grants no unread suffix credit. Neutral semantic is6 groups/20 exact queries/128 mutations, rollout9/0 and admission6/0; Unicode17 is806 ranges/9 positive/8 negative/2 distinct pairs. Prior .2.8/.2.20/.2.21 and startup .67/.70 remain open. Coverage/preservation, Knowledge/book/memory/histories, diff hygiene and all doctrines govern the focused commit.
+  Comprehension: Exact historical .1.47 narrative: docs/knowledge/dart-runtime-matching-state.md.
+  Verification: Exact historical .1.47 narrative: docs/knowledge/dart-runtime-matching-state.md.
   Commit: `DART-STARTUP-READING.1.47 - read matching and semantic consumer contracts`
 
 - ID: `DART-STARTUP-READING.1.48`
@@ -687,8 +687,8 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Exact range/digest and complete baseline identity; selected observation/source/static consumers and direct neutral semantic contract; Knowledge, histories, book, all doctrines and preservation.
   Canonical trigger: `None for this bounded required-reading leaf; no runtime, public contract or infrastructure change. Escalate if focused evidence exposes cross-cutting uncertainty.`
-  Comprehension: The emitted observer harness requires exit0 for offline pub get, fatal analysis and execution, checks direct/traced result, trace/diagnostic and callback identity, validates exact events/digest/exit omission and removes its owned scratch. Native capture covers direct/loaded/reconstructed/generated-plan/traced entries and Unicode positions. Observed-index derivation locks detached base/results, malformed-event rejection and static selector ownership. Source tests check strict byte/text, scalar/CRLF coordinates, ceilings and deterministic early failures; static tests separate raw foundation diagnostics from normalized oracle evidence and occurrence-specific lifecycle shapes. Admission prefix defines exactly twelve ordered roles, verifies registration/rollout, reads source/compiled/failed/direct and starts loaded/reconstructed runtime; .1.49 owns the remainder.
-  Verification: Physically read observation routes241-462 EOF; observation1-150/151-284 EOF; projection1-155/156-281 EOF; source1-164/165-299 EOF; static1-248 EOF; admission1-166. Exact1500 fragments/48937 bytes and digest pass; all115 baseline paths remain identical. All24 tests from six selected files pass, including existing standalone emitted execution and twelve-role admission; no unread suffix credit is inferred. Neutral semantic passes6 groups/20 exact queries/128 mutations, rollout9/0 and admission6/0. Prior action-wrapped observer .2.8, non-JSON query .2.21 and source-correlation owners remain open. Coverage/preservation, Knowledge/book/memory/histories, diff hygiene and all doctrines govern the focused commit.
+  Comprehension: Exact historical .1.48 narrative: docs/knowledge/dart-semantic-runtime-observation-authority-map.md.
+  Verification: Exact historical .1.48 narrative: docs/knowledge/dart-semantic-runtime-observation-authority-map.md.
   Commit: `DART-STARTUP-READING.1.48 - read semantic observation and source consumers`
 
 - ID: `DART-STARTUP-READING.1.49`
@@ -699,8 +699,8 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Exact range/digest and full baseline identity; admission, smoke, alias and emitter consumers plus semantic/typed-source/generated-source neutral authorities; Knowledge, histories, book, all doctrines and preservation.
   Canonical trigger: `None for this bounded required-reading leaf; no runtime, public contract or infrastructure change. Escalate if focused evidence exposes cross-cutting uncertainty.`
-  Comprehension: Admission completes loaded/reconstructed/generated/traced routes, typed/raw query equality, twenty digests, privacy/budget/error/explanation and non-interference. Its one cached emitted probe uses inherited managed environment, successful offline resolution/run and trace presence; it is distinct from fresh empty PUB_CACHE/fatal-analysis alias and emitter consumers. All seven source-boundary aliases canonicalize with authored arity preserved, retain unknown-name diagnostics and match Unicode normal/reversed captures across native/reconstructed/generated/emitted routes. Emitter prefix verifies deterministic v2 metadata/errors/minimal plan, all ten family policies, early v1 rejection before corrupt lazy payload, selected-root traces and isolated ten-family execution, then starts the eight-case subset setup through529; .1.50 owns the remaining subset/harness/fixtures.
-  Verification: Physically read admission167-380/381-580/581-779 EOF, smoke1-16 EOF, aliases1-176/177-342 EOF and emitter1-180/181-360/361-529. Exact1500 fragments/48927 bytes and digest pass; all115 baseline paths remain identical. All12 tests in four selected files pass, including fresh offline emitted alias/root/family/subset callers and the existing twelve-role admission; running complete emitter grants no unread suffix credit. Semantic6/20/128, typed-source14/0/231 with92+7 helper inventory, and generated-source v1 neutral ten-family/eight-case-subset topology checks pass; neutral ledger checks do not run other backends. Prior .2.8/.2.20/.2.21 and related owners remain open. Coverage/preservation, Knowledge/book/memory/histories, diff hygiene and all doctrines govern the focused commit.
+  Comprehension: Exact historical .1.49 narrative: docs/knowledge/dart-semantic-introspection-admission.md.
+  Verification: Exact historical .1.49 narrative: docs/knowledge/dart-semantic-introspection-admission.md.
   Commit: `DART-STARTUP-READING.1.49 - complete admission and read source-emitter consumers`
 
 - ID: `DART-STARTUP-READING.1.50`
@@ -1991,14 +1991,15 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.17`
-  Status: `pending`
+  Status: `in_progress`
   Goal: Make retained staged diagnostics obey an explicit, enforceable byte-ceiling contract.
   Dependencies: Startup .3/.4/.5; reading .1.26; coordinate ADR0088 and FUTURE-PARITY-BACKLOG.14.7 without changing accepted history.
-  Children: `.2.17.1`, `.2.17.2`, `.2.17.3`
+  Children: `.2.17.1`, `.2.17.2`, `.2.17.3`, `.2.17.4`, `.2.17.5`
   Evidence: docs/knowledge/dart-staged-resource-boundary-gaps.md owns seven private recursive scheduler controls. A 1-byte allowance retains 187 bytes; a 64-byte allowance retains 188 bytes, or 375 across two siblings after remaining capacity reaches zero. Zero is correctly rejected; 256/4096 single and 4096 sibling controls fit. _boundedDiagnostic measures the fallback but returns it without another ceiling decision, saturating the remaining counter at zero. Existing 44 tests and neutral 123/129 governance pass; no cross-backend or fresh production-carrier defect result is claimed.
 
 - ID: `DART-STARTUP-READING.2.17.1`
-  Status: `pending`
+  Status: `in_progress`
+  Children: `.2.17.1.1`, `.2.17.1.2`
   Goal: Reconcile hard diagnostic byte ceilings with the required truncation-sentinel fields.
   Dependencies: Startup gates; preserve exact measured .1.26 intake.
   Acceptance: Define the accounting unit and behavior when the governed sentinel itself cannot fit, including initial tiny positive limits, exhausted cumulative allowance, stage-chain growth, sidecar copies and diagnostic-node policy. Preserve authority narrowing; do not silently exempt unlimited fallback metadata. Audit the reference and other staged backend authorities with exact probes and route separately confirmed gaps before selecting the compatible repair.
@@ -2006,6 +2007,27 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Additional Lua evidence: Lua .1.24 confirms the same 187/188/375-byte retained overruns with complete private recursive results and correct maximum-exact call exhaustion. Lua .2.26 depends on this shared accounting decision and owns backend repair/carrier proof; docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md preserves the independent observations. Original Dart/Julia evidence remains unchanged.
   Verification: `pending`
   Commit: `pending`
+
+- ID: `DART-STARTUP-READING.2.17.1.1`
+  Status: `done`
+  Activation: `c2aacd954bf1072b5428aeb34ba70c1f57744606`; normal4446/all11/post-pointer/brief0/clean; exact21 landing verified.
+  Verification tier: `focused`
+  Focused checks: Original seven diagnostic inputs; bounded admitted-API probes and independent UTF-8/copy/lineage/policy accounting; actual backend coverage and negative oracle controls; source identities, book and mandatory integrity.
+  Canonical trigger: Any shared contract/schema movement, backend/carrier admission and final clean push.
+  Claim verification: `docs/claims/DART-STARTUP-READING.2.17.1.1.json`
+  Goal: Audit staged diagnostic byte accounting and prepare a compatible representation proposal.
+  Acceptance: Preserve the original seven controls. Audit reference and backend authorities with exact API probes; distinguish logical record, retained copies and thrown-error costs, effective entry/caller minima, cumulative exhaustion, three failure policies and lineage growth. Publish only observed routes with independent JSON bytes; disclose missing legs with scheduled owners. Retain producers/inputs and separate evidence from proposed rules. No runtime, schema or accounting-policy adoption.
+  Verification: Six native commands/complete recipe actual0; independent66 observations/42 byte-cap REDs, fitting/zero controls, copies/policies/narrowing/lineage and exact node difference PASS. Original seven retained. Dart fatal analysis/format and source84 preservation controls PASS; book/integrity govern landing. No runtime repair, new accounting rule or public-carrier admission.
+  Commit: `DART-STARTUP-READING.2.17.1.1: audit staged diagnostic byte accounting`
+
+- ID: `DART-STARTUP-READING.2.17.1.2`
+  Status: `pending`
+  Goal: Settle the accounting and unrepresentable-sentinel rule from the completed audit.
+  Dependencies: `.2.17.1.1` and any required missing evidence; preserve parent acceptance.
+  Acceptance: State exactly which bytes and copies consume authority and what happens when required context cannot fit. Reconcile exact failure policies and narrowing without unlimited metadata exemptions; involve the director only for a genuine unresolved contract conflict. Own every backend implementation and compatibility consequence. Shared contract/schema adoption and public admission require the appropriate canonical boundary; this decision does not itself assert implementation.
+  Verification: `pending`
+  Commit: `pending`
+
 
 - ID: `DART-STARTUP-READING.2.17.2`
   Status: `pending`
@@ -2020,6 +2042,24 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Goal: Close staged diagnostic limits through supported carriers and public evidence.
   Dependencies: `.2.17.2` and any separately owned contract/backend corrections from .2.17.1.
   Acceptance: Prove native, reconstructed, generated-plan and fresh emitted routes under narrowing per-entry/caller and shared sibling/depth limits. Strengthen neutral/runtime consumers to check retained bytes, update book and Knowledge with exact scope, and run canonical closeout. Keep progressive startup .37 and ordinary source-detail policy as separate owners.
+  Verification: `pending`
+  Commit: `pending`
+
+- ID: `DART-STARTUP-READING.2.17.4`
+  Status: `pending`
+  Goal: Repair Perl staged diagnostic byte overruns under the selected shared rule.
+  Dependencies: `.2.17.1`; priority P1, after accounting decision.
+  Evidence: .2.17.1.1 native opaque-marker probe reproduces187/188/375-byte tiny/sibling overruns; entry64 retains188; lineage retains376; fail throws188. Full diagnostic1674 differs from logical-marker peers. Recipe/card: docs/knowledge/staged-diagnostic-byte-accounting.md.
+  Acceptance: Preserve native provenance and all policies; enforce selected effective/cumulative limits, retain focused controls, then separately verify supported carriers before public closeout.
+  Verification: `pending`
+  Commit: `pending`
+
+- ID: `DART-STARTUP-READING.2.17.5`
+  Status: `pending`
+  Goal: Repair Rust staged diagnostic byte overruns under the selected shared rule.
+  Dependencies: `.2.17.1`; priority P1, after accounting decision.
+  Evidence: .2.17.1.1 admitted API reproduces original seven diagnostic sizes; entry64 retains188; lineage373; fail throws188. Recipe/card: docs/knowledge/staged-diagnostic-byte-accounting.md.
+  Acceptance: Enforce selected effective/cumulative limits with exact policies, lineage and fitting controls; keep focused implementation separate from supported-carrier/canonical admission.
   Verification: `pending`
   Commit: `pending`
 
@@ -2495,15 +2535,24 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Commit: `pending`
 
 
+- ID: `DART-STARTUP-READING.2.30`
+  Status: `deferred`
+  Goal: Reconcile Dart returned-marker result-node accounting with the admitted peers.
+  Dependencies: Priority P2 after current diagnostic repair; .2.17.1.1 retains the exact lineage witness.
+  Evidence: Identical logical marker with128 initial nodes leaves101 in Dart and127 in Rust/Julia/both Lua hosts. Dart _detachPlain counts every marker field; peers charge a marker atomically. ADR0088's Julia implementation record states atomic counting. No byte-data difference remains after isolating this resource field.
+  Acceptance: Settle the shared marker accounting requirement and repair confirmed drift with low-node boundary controls while preserving deep plain/live-key validation. Do not infer a new current byte blocker or broad carrier result.
+  Verification: `pending`
+  Commit: `pending`
+
 ## Current Frontier
 
-Product-first PNT under22/24. Inline2.29.1 passes44/selected197 and Perl13 including the existing scoped-policy contrast. Next2.17.1 reconciles staged diagnostic byte accounting before its compatible repair.
+Product-first PNT under22/24. Inline2.29.1 passes44/selected197 and Perl13 including the existing scoped-policy contrast. Audit2.17.1.1 records66 API observations/42 byte-cap RED controls. Next2.17.1.2 settles the accounting and unrepresentable-sentinel rule before backend repairs.
 Broader2.12.3/2.13.3/2.14.2/2.15.2/2.16.2/2.28.2/2.29.2, mixed2.12.4/source2.13.4 and maintenance stay deferred.
 Entry3.2.3.1 retains its separate director question.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.17.1` | `pending` | Reconcile hard byte ceilings with mandatory staged diagnostic sentinel fields. |
+| 1 | `DART-STARTUP-READING.2.17.1.2` | `pending` | Settle the audited accounting and sentinel rule; no implicit policy override. |
 
 ## Decisions
 

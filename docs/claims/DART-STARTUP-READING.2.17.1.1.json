@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "owner": "DART-STARTUP-READING.2.17.1.1",
+  "claims": [
+    {
+      "name": "staged-diagnostic-byte-accounting-audit",
+      "statement": "Eleven authored cases on six installed hosts yield66 private-API observations and42 byte-cap RED controls. Tiny, exhausted, narrowed and lineage-expanded sentinels overrun; fitting and zero-rejection controls remain. No runtime repair or new accounting rule is claimed.",
+      "scope": "Current caller-frozen recursive APIs only: Perl native opaque marker, shared logical markers on Rust/Dart/Julia/PUC Lua/LuaJIT. Canonical compact UTF-8 logical records, separately counted serialized copies/list punctuation and fail exceptions. Original seven inputs preserved. Direct diagnostic authorities, source helpers and declared native build dependencies are identified below; this is not complete historical environment custody, public-carrier admission, total response memory accounting or full CI. Lineage comparison isolates Dart27 versus peer1 marker-node charge under deferred DART-STARTUP-READING.2.30.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/probe_staged_diagnostic_bytes.sh",
+        "granularity": "One complete JSONL result or actual typed/native rejection per each of11 retained cases on each of6 hosts; independently measure each diagnostic, effective grant, cumulative debit, serialized copies and thrown record.",
+        "result": "All six native commands, final sequential recipe and independent verifier actual exit0.66 observations,42 independent byte-cap RED controls; original seven and all policy/narrowing/lineage cases checked. Qualified sizes and Perl provenance differences: docs/knowledge/staged-diagnostic-byte-accounting.md. No cap enforcement success inferred from expected RED observations."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "A measured fallback and a remaining counter clamped to zero imply that retained diagnostics fit the effective allowance; keep_text/diagnostic_node/fail have the same representation cost.",
+        "oracle": "tools/check_staged_diagnostic_bytes.py independently encodes compact sorted UTF-8 records, computes minima/debits, traverses separate diagnostic appearances and measures list punctuation/thrown records. Fitting, zero-validation and Unicode/container controls distinguish the hypotheses.",
+        "red_control": "Actual64-byte controls retain188 on every host; siblings188+187 under grants64 then0; entry64 retains188 despite caller4096; lineage373 (Perl376) and fail188 also exceed64.42 native case/host overrun distinctions observed. Independent oracle rejects a2-byte object under1 byte. First full-result comparison rejected Rust lineage versus Dart; field diff/source trace isolates remaining_result_nodes127 versus101, owned2.30."
+      },
+      "durability": {
+        "status": "checked",
+        "mode": "live",
+        "inputs": [
+          {
+            "path": "tools/probe_staged_diagnostic_bytes.sh",
+            "sha256": "a6f2aae0187a30581ef2ba4e869e1ddea08341ba3ef2da7487ddc0fa773b9772",
+            "role": "producer"
+          },
+          {
+            "path": "tools/probe_staged_diagnostic_bytes.pl",
+            "sha256": "2b40b51af0c879c0d3422e1490025fe3e4e7576aff88bd515e5a6a89d659e175",
+            "role": "producer"
+          },
+          {
+            "path": "tools/probe_staged_diagnostic_bytes.dart",
+            "sha256": "44d140d82d35ab1d7c4db67b1c59ae512ee9cabc5c5ccc12c41d0c1c350cc391",
+            "role": "producer"
+          },
+          {
+            "path": "tools/probe_staged_diagnostic_bytes.jl",
+            "sha256": "53d64b7f1377a8525b32dbc23d213bf126122903f798b7eb5e76ee5494cb89d4",
+            "role": "producer"
+          },
+          {
+            "path": "tools/probe_staged_diagnostic_bytes.lua",
+            "sha256": "a8dd050b2d9b87264dbe04983df2f326747164ebc3adc2332ac7ce76d6b3b6fb",
+            "role": "producer"
+          },
+          {
+            "path": "rust/linkedspec-runtime/examples/probe_staged_diagnostic_bytes.rs",
+            "sha256": "88cca7217ee6303ec035a8c0810068ed742cbcd783bed6b90e640e60b2f97639",
+            "role": "producer"
+          },
+          {
+            "path": "tools/check_staged_diagnostic_bytes.py",
+            "sha256": "72ff333d5075edbd260129c79b93bba90799e17da3f6a59c396966f5c0717a84",
+            "role": "producer"
+          },
+          {
+            "path": "tests/fixtures/staged_diagnostic_byte_cases.json",
+            "sha256": "4701d2a5498a03deeb0b114a93db0bd899d484799fa457c5fa1dd9802e546e56",
+            "role": "input"
+          },
+          {
+            "path": "capability_conformance/staged_ast_enrichment_contract.json",
+            "sha256": "578cd031fed01bb8d968a2b536e0d67430317c617a8296edb6c1beb5031bd882",
+            "role": "input"
+          },
+          {
+            "path": "perl/LinkedSpec/StagedASTEnrichment.pm",
+            "sha256": "6a69d39e1d9de7b849ea429e532232d61f112755cf9b87ba2d16e1291e603f53",
+            "role": "input"
+          },
+          {
+            "path": "perl/LinkedSpec/StagedParseJob.pm",
+            "sha256": "c9ecca71a9e4a79c48ca94d3569be2ff4560443363cf594d70269f060daf2407",
+            "role": "input"
+          },
+          {
+            "path": "perl/LinkedSpec/SourceLocation.pm",
+            "sha256": "c494440264af91bb5a1ba196cc5e5e7e92d367e63fe3a249fd5a050fb1d23793",
+            "role": "input"
+          },
+          {
+            "path": "rust/linkedspec-runtime/src/staged_ast_enrichment.rs",
+            "sha256": "123448aa6cd3c5c7d3802b2c4043dbc2fc217b43882087354dd10e189389e245",
+            "role": "input"
+          },
+          {
+            "path": "rust/Cargo.toml",
+            "sha256": "412b4ca6561744edee837a4096961a305de9be391cfbc3e06184ee106d9df7f8",
+            "role": "input"
+          },
+          {
+            "path": "rust/Cargo.lock",
+            "sha256": "f225ab48d91b1c2eb3bec063f961d255d9e97b340d0ce300e749ca58ec155428",
+            "role": "input"
+          },
+          {
+            "path": "rust/linkedspec-runtime/Cargo.toml",
+            "sha256": "84f14febdd52e5f482f99e8c8724025f09e544e586e44a9f27c4afc62ae04c35",
+            "role": "input"
+          },
+          {
+            "path": "dart/lib/src/runtime/staged_ast_enrichment.dart",
+            "sha256": "d1c8de14ec76eacab1f237435e8f6e0c807e5849ed5a4dba10a79af0514d2f48",
+            "role": "input"
+          },
+          {
+            "path": "dart/lib/src/semantic/sha256.dart",
+            "sha256": "dbff7065039118bdf7b6d323a38b8377436742d1a5940aef18a908a863987c70",
+            "role": "input"
+          },
+          {
+            "path": "julia/src/runtime/StagedAstEnrichment.jl",
+            "sha256": "679b231e6db72135ac624cb4cc7aa3298d8b7dcccbe30399069178d68f8cecd3",
+            "role": "input"
+          },
+          {
+            "path": "julia/Project.toml",
+            "sha256": "45bff88352b342d6a3970b3ad2c5cf853a3ff5261034210025d1b8ffc2dd9fa1",
+            "role": "input"
+          },
+          {
+            "path": "julia/Manifest.toml",
+            "sha256": "2b4e4039b6d3bb76dd8bd9844f90f8083747982737572504198abd2cb64e48e4",
+            "role": "input"
+          },
+          {
+            "path": "lua/src/linkedspec/staged_ast_enrichment.lua",
+            "sha256": "28d2eea9da801a4d84054e718110e53611df6bdcea8d62217103d85e711b76ed",
+            "role": "input"
+          },
+          {
+            "path": "lua/src/linkedspec/json.lua",
+            "sha256": "c51bf9a4861f2cde5b96b748a3eff5797109cb6290dbdc04abe0bc836cdb046a",
+            "role": "input"
+          },
+          {
+            "path": "lua/src/linkedspec/sha256.lua",
+            "sha256": "9e102cb81ce541d6765ef9f41a102e22797f2bc23a246f19efa0124ee1e7db8e",
+            "role": "input"
+          },
+          {
+            "path": "tools/run_cargo_local.sh",
+            "sha256": "d96a53c04e84a1af85652844b2d42caeac542c52a392a7f8b95ca35620485011",
+            "role": "input"
+          },
+          {
+            "path": "tools/run_dart_project_data.sh",
+            "sha256": "9841d085e05949a052b40ee535057365a7d6caa1e21a9fa0f1850cbf5866372b",
+            "role": "input"
+          },
+          {
+            "path": "tools/run_julia_project_data.sh",
+            "sha256": "d997ec0617201b98310ac8b915323db9ae5c870cff88eab482de4ac0a0051306",
+            "role": "input"
+          },
+          {
+            "path": "tools/run_lua_project_data.sh",
+            "sha256": "e073a655dae2be873f465fd6b7a0ad6266e8edb1f4faf7c75fc7817cd958b84b",
+            "role": "input"
+          },
+          {
+            "path": "tools/run_python_project_data.sh",
+            "sha256": "0bc03bb8f4ce550397da9fda086215a1d9f6f452ec413605fbcb8976c06af604",
+            "role": "input"
+          },
+          {
+            "path": "tools/project_data_env.sh",
+            "sha256": "a389533fd1e80737091a10eeea08ec807c429f9ce212a42f47a4f02c9b4cef73",
+            "role": "input"
+          },
+          {
+            "path": "tools/build_lua_native.sh",
+            "sha256": "0ff39a22dd44e03c54fa77c829b272362461711717f146d15fcd1ce55171aad9",
+            "role": "input"
+          }
+        ]
+      }
+    }
+  ]
+}

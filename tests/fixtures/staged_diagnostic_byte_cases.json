@@ -1,0 +1,159 @@
+{
+  "options": {
+    "declaring_spec_id": "grammar/main.spec",
+    "caller_capabilities": [
+      "caller-only",
+      "staged-parse-job-v2",
+      "structured-result-v1",
+      "typed-source-location-v1",
+      "xml-v1",
+      "yaml-v1"
+    ],
+    "caller_policy_modes": [
+      "append_child",
+      "diagnostic_node",
+      "fail",
+      "keep_text",
+      "replace_field",
+      "replace_marker",
+      "sibling_field",
+      "trace"
+    ],
+    "caller_ceilings": {
+      "source_detail": "text",
+      "max_steps": 1000,
+      "max_result_nodes": 128,
+      "max_diagnostic_bytes": 4096
+    },
+    "required_source_detail": "span",
+    "required_versions": {
+      "spec_language_version": 2,
+      "helper_contract_version": "actionir-v3",
+      "staged_contract_version": 2
+    }
+  },
+  "recursive": {
+    "cancellation_token": "diagnostic-byte-audit",
+    "deadline": 100,
+    "remaining_steps": 100,
+    "required_steps": 1,
+    "max_depth": 8,
+    "max_calls": 32
+  },
+  "marker": {
+    "kind": "STAGED_PARSE_JOB_MARKER",
+    "version": 2,
+    "sidecar_kind": "staged_parse_job_v2",
+    "effect": "staged_parse_job_declaration",
+    "staged_parse_job_v2": {
+      "kind": "staged_parse_job_v2",
+      "version": 2,
+      "state": "declared",
+      "effect": "staged_parse_job_declaration",
+      "node_kind": "expression",
+      "payload_kind": "embedded_expression",
+      "parser_spec_id": "expr",
+      "top_rule": "Expr",
+      "result_policy": "replace_marker",
+      "failure_policy": "keep_text",
+      "required_capabilities": [
+        "staged-parse-job-v2",
+        "typed-source-location-v1"
+      ],
+      "text": "x",
+      "provenance": {
+        "kind": "direct_span",
+        "source_id": "ascii",
+        "start": 0,
+        "end": 1,
+        "provenance": "capture"
+      },
+      "origin": "contract:parse_job"
+    }
+  },
+  "failure": {
+    "code": "large_child_failure",
+    "detail_character": "x",
+    "detail_length": 1024
+  },
+  "cases": [
+    {
+      "id": "caller_0_markers_1",
+      "caller_bytes": 0,
+      "markers": 1,
+      "failure_policy": "keep_text",
+      "mode": "flat"
+    },
+    {
+      "id": "caller_1_markers_1",
+      "caller_bytes": 1,
+      "markers": 1,
+      "failure_policy": "keep_text",
+      "mode": "flat"
+    },
+    {
+      "id": "caller_64_markers_1",
+      "caller_bytes": 64,
+      "markers": 1,
+      "failure_policy": "keep_text",
+      "mode": "flat"
+    },
+    {
+      "id": "caller_256_markers_1",
+      "caller_bytes": 256,
+      "markers": 1,
+      "failure_policy": "keep_text",
+      "mode": "flat"
+    },
+    {
+      "id": "caller_4096_markers_1",
+      "caller_bytes": 4096,
+      "markers": 1,
+      "failure_policy": "keep_text",
+      "mode": "flat"
+    },
+    {
+      "id": "caller_64_markers_2",
+      "caller_bytes": 64,
+      "markers": 2,
+      "failure_policy": "keep_text",
+      "mode": "flat"
+    },
+    {
+      "id": "caller_4096_markers_2",
+      "caller_bytes": 4096,
+      "markers": 2,
+      "failure_policy": "keep_text",
+      "mode": "flat"
+    },
+    {
+      "id": "entry_narrow_64",
+      "caller_bytes": 4096,
+      "entry_bytes": 64,
+      "markers": 1,
+      "failure_policy": "keep_text",
+      "mode": "flat"
+    },
+    {
+      "id": "diagnostic_node_64",
+      "caller_bytes": 64,
+      "markers": 1,
+      "failure_policy": "diagnostic_node",
+      "mode": "flat"
+    },
+    {
+      "id": "fail_64",
+      "caller_bytes": 64,
+      "markers": 1,
+      "failure_policy": "fail",
+      "mode": "flat"
+    },
+    {
+      "id": "lineage_64",
+      "caller_bytes": 64,
+      "markers": 1,
+      "failure_policy": "keep_text",
+      "mode": "lineage"
+    }
+  ]
+}

@@ -199,9 +199,27 @@ not backend exception text. The complete current inventory is:
 
 Compile-time declaration failures carry the authored origin and bad operand/option. Dispatch failures also carry
 the job id, resolved identity when available, and stage chain. Child failure adds parser/top, path, provenance,
-policy, cache, and nested-diagnostic context. If the shared UTF-8 diagnostic budget is exhausted, only the bounded
-truncation record is retained. The current Dart implementation has a confirmed fallback-size gap;
-see [Known Dart resource boundary limitations](#known-dart-resource-boundary-limitations).
+policy, cache, and nested-diagnostic context. An oversized diagnostic is replaced by the portable
+truncation record, but that replacement can itself exceed the allowance; see the shared limitation below.
+
+### Current diagnostic byte limitation
+
+A focused frozen-callback API audit reproduces the fallback-size gap in Perl, Rust, Dart, Julia,
+PUC Lua and LuaJIT. A 64-byte allowance retains an 188-byte record; two failing siblings retain
+188 + 187 bytes while reporting zero remaining. Narrowing the registry entry to 64 with a 4096-byte
+caller grant still retains 188 bytes. One ancestor expands the record to 373 bytes in the logical-marker
+backends and 376 with Perl's native provenance. A zero allowance rejects before callback execution.
+
+These are canonical compact UTF-8 record sizes. The same 188-byte record appears twice with
+`keep_text` (diagnostic list and sidecar), three times with `diagnostic_node` (also in the AST),
+and as a thrown record with `fail`. Current counters debit one logical record, excluding copies and
+list punctuation. A zero counter therefore does not prove that a diagnostic fits its effective grant.
+The accounting rule and behavior when required context cannot fit remain under
+`DART-STARTUP-READING.2.17.1.2`; the audit does not change runtime behavior or establish fresh
+public-carrier proof. Tiny diagnostic grants must not be treated as a reliable hard record-size cap.
+The authored fixture and `tools/probe_staged_diagnostic_bytes.sh` reproduce the bounded audit;
+all outputs remain ignored local data. The earlier Dart reading is detailed in
+[Known Dart resource boundary limitations](#known-dart-resource-boundary-limitations).
 
 ## Recursion, cancellation, and detachment
 

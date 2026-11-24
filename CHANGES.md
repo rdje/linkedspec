@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-24 — audit shared staged diagnostic byte limits
+
+DART-STARTUP-READING.2.17.1.1 retains11 authored cases across Perl/Rust/Dart/Julia/both Lua hosts:66 observations and42 independently rejected byte-cap controls. Original seven, entry narrowing, copies, all failure policies and lineage are explicit. No runtime or schema changes. The book qualifies the shared gap; Perl/Rust repairs join existing Dart/Julia/Lua owners after decision2.17.1.2. Separate marker-node drift is deferred2.30. Native replay, selected Dart analysis/format and84 source-preservation controls pass.
+
 ## 2026-11-24 — preserve literal inline flags in Dart regex classes
 
 DART-STARTUP-READING.2.29.1 routes inline modifier recognition through the existing compound-class-aware token walker, removing the duplicate scanner and obsolete flag predicate. Literal i/m/s and scoped-looking text inside classes retain their bytes and do not set options. Real modifier grammar, global scoped-flag lifting, explicit option merging and public/schema fields remain unchanged.
