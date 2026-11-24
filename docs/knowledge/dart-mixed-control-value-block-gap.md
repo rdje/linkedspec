@@ -29,8 +29,7 @@ rule to continue. In Dart, a marker-selected value range handles nested marker i
 through the general expression evaluator. That evaluator enters the action
 statement path, which raises the surrounding action's return signal.
 
-The typed AST retains the attached control and its return body. For an attached
-if/else, the adapter constructs a one-statement list, so the sibling else is
+The typed AST retains the attached control and its return body. For an attached if/else, the adapter constructs a one-statement list, so the sibling else is
 unavailable to branch selection; the later else expression simply yields null.
 This is execution drift, separate from the attached-switch body extraction defect
 owned by .2.1. The same defect reproduces after SpecFile JSON reconstruction.
@@ -291,6 +290,7 @@ homes = {
     '1.40': 'docs/knowledge/dart-native-mcp-server-plan.md',
     '1.41': 'docs/knowledge/dart-native-mcp-server-plan.md',
     '1.42': 'docs/knowledge/dart-native-full-pipeline-trace.md',
+    '1.43': 'docs/knowledge/dart-recognition-effect-integration-gap.md',
 }
 red = 0
 for leaf, home in homes.items():
@@ -309,7 +309,7 @@ for leaf, home in homes.items():
         noun = 'findings' if leaf == '1.23' and field[1] == 'Findings' else 'narrative'
         expected = expected.replace(field[0], f'  {field[1]}: Exact historical .{leaf} {noun}: {home}.\n', 1)
     assert re.search(pattern, current, re.M|re.S)[0] == expected
-assert red == 66
+assert red == 69
 for match in re.finditer(r'^- ID: `([^`]+)`\n(.*?)(?=^- ID: |^## |\Z)', base, re.M|re.S):
     new = re.search(r'^- ID: `'+re.escape(match[1])+r'`\n(.*?)(?=^- ID: |^## |\Z)', current, re.M|re.S)[1]
     for field in ['Goal', 'Acceptance']:
@@ -317,7 +317,7 @@ for match in re.finditer(r'^- ID: `([^`]+)`\n(.*?)(?=^- ID: |^## |\Z)', base, re
 assert subprocess.check_output(['git', 'diff', 'HEAD', '--',
     'doctrine/readme_stability/routes.jsonl', 'scripts/check_task_tree_partitions.pl',
     'tools/check_task_narrative.py']) == b''
-print('PASS 22 exact records/66 verbatim fields and corruption controls; original contracts/limits unchanged')
+print('PASS 23 exact records/69 verbatim fields and corruption controls; original contracts/limits unchanged')
 ```
 
 ## Implemented Dart repair and focused proof — November23

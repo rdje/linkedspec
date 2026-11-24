@@ -1,12 +1,14 @@
 # MEMORY
 
-- activation_commit: `2296a4eb7e7b8647aabad9b220af240dfae5ead9` — clean unsupported-receiver activation; derive current HEAD from Git.
-- latest_completed_leaf: `DART-STARTUP-READING.2.15.3.1`; subject `DART-STARTUP-READING.2.15.3.1: reject typed input_slice receivers before effects`.
-- active_work_unit: `DART-STARTUP-READING.2.15.3.1` (done); typed receiver preflight with raw compatibility.
+- activation_commit: `8b72c83ecc88cc67e4f0d0caff6b20830fc264df` — clean regex normalization activation; derive current HEAD from Git.
+- latest_completed_leaf: `DART-STARTUP-READING.2.16.1`; subject `DART-STARTUP-READING.2.16.1: normalize regex lower bounds outside literals`.
+- active_work_unit: `DART-STARTUP-READING.2.16.1` (done); literal-safe lower-bound normalization.
 - run_state: Full PNT, product first under director22/24; continue until paused/stopped or exhausted.
-- next_action: Activate DART-STARTUP-READING.2.16.1 from clean HEAD; read its regex normalization fact/paths and retain six original cases before repair. Broader2.15.2 stays deferred.
+- next_action: Activate DART-STARTUP-READING.2.28 from clean HEAD; retain the public named-capture class witness and prove native/restored behavior before its bounded lexical repair. Broader2.16.2 remains deferred.
 - in_flight_uncommitted: none.
-- local_execution_record: .linkedspec-data/input-slice-receiver-current-jobs.json; receiver focused Perl57/Dart84 actual0; derive landed commit and normal-hook outcome from Git/local record.
+- local_execution_record: .linkedspec-data/dart-quantifier-normalization-current-jobs.json; receiver journal retains completed normal68571/exact24 landing.
+- quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; new80/direct88/Perl6 PASS, original6/book identity retained. Named-class bug2.28 next; wider2.16.2 deferred.
+- receiver_checkpoint: 8b72c83ecc88cc67e4f0d0caff6b20830fc264df; normal68571 actual0/all11/post-pointer/brief0/clean, exact24 landed/worktree hashes and binary diffSHAa40aeea0 verified.
 - receiver_focused: New Perl19/Dart17 GREEN after final11/6 RED; direct57/84, native/restored/actual source/metadata, raw controls, fatal analysis/format PASS. Parent all-backend boundary remains open under2.15.2.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; authored t/eager_diagnostic_operands_perl.t. Typed diagnostic calls reuse existing emit/arity constructors before source fallback.
 - eager_output_focused: Original corrected18 GREEN after14/4; expanded21/direct82 PASS,16 native positives/16 actual fresh modules called twice, source poisoning, binding/cursor/Unicode/clipping/preflight controls. Syntax/exact book/render/scope/memory/histories/57 controls PASS; broader2.15.2 deferred.
@@ -28,7 +30,7 @@
 - correction: Initial40RED had6 stale null-match observer failures; corrected34 draft had2 unvalidated mixed comparison targets. Perl agrees1/0; final32RED/29 controls retains qualified reference2. Perl checker coerces a copy to preserve recorded text String kind. Prior local epochs remain separate/uncredited.
 - decision: DART2.12.4 owns deferred mixed integer/double precision/coercion after2.12.3. Director question pending, no policy selected and no blocker to2.12.2. Entry3.2.3.1 needs its existing separate answer.
 - constructor_checkpoint: 0a9cfa1e7/all11/post-pointer0/promoted HEAD receipt0/brief0/clean; landed39-path hash and36 authored inputs match;3 generated baselines local-preserved/ignored/untracked. Canonical/full Dart3565/CLI66x2/corpus105/factory91-32276/Phase01035/original isolated recovery PASS; optional full matrices unclaimed.
-- gate_prerequisite: Closed1.40/1.41/1.42 fields retained verbatim in existing MCP/trace cards;66 preservation controls retain original contracts/caps after normal task-collection pressure rejection.
+- gate_prerequisite: Closed1.40–1.43 fields retained verbatim in existing MCP/trace/recognition cards;69 preservation controls retain original contracts/caps after mandatory task-pressure repair.
 - quoted_diagnostic_finding: Existing SPEC-LANGUAGE-SELF-CONTAINMENT.1.3.3.0.7.2.2.1 owns quoted input_slice false metadata; P2 deferred under24. Canonical perl-quoted-action-source-ownership card retains the regression.
 - secondary_finding: DART2.27 owns stale Perl-only emitter intro at book actionir-lowering-mental-model.md:11; P3 after product under24, no current blocker.
 - deferred: Broader2.8.2/2.9.2/2.10/54.3/full3.2/51.1 and artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain owners under24. The stale overview callback limitation is explicitly2.10-owned, not activated here.

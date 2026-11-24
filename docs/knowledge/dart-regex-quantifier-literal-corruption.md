@@ -1,18 +1,90 @@
 ---
 id: dart-regex-quantifier-literal-corruption
-title: Dart lower-unbounded regex normalization rewrites escaped literals and character classes
+title: Dart lower-unbounded regex normalization preserves escaped literals and character classes
 answers:
   - "where are the exact Dart startup reading 1.23 findings"
   - why does Dart change literal regex braces comma two into braces zero comma two
   - does Dart regex quantifier normalization respect character classes
   - why does a Dart character class unexpectedly accept zero
   - which task owns Dart regex quantifier literal corruption
-date: 2026-09-09
-status: confirmed-open
+date: 2026-11-24
+status: focused-repaired2.16.1; broader carrier admission2.16.2 deferred
 tags: [dart, regex, normalization, literal, character-class, startup, defect]
-evidence: "DART-STARTUP-READING.1.23; six public alternation/native/SpecFile-JSON and Perl Get/generated-source controls prove three literal corruptions and three agreements; matching.dart 1619 unconditionally replaces {,n}; gated .2.16.1/.2.16.2 own repair."
-reverify: "Run DART_REGEX_LITERAL and DART_REGEX_LITERAL_VERIFY below; assertions pin raw host, normalized bridge and both parser carriers plus Perl source evidence."
+evidence: "DART-STARTUP-READING.2.16.1; unchanged80 tests GREEN after29 RED/51 controls, direct88 and Perl6 PASS, original6/book identity retained. Only lexical lower-bound normalization changes; current source observer checks three named emitted-map roles. Historical1.23 intake remains below; broader2.16.2 is deferred."
+reverify:
+  - "cd dart && bash ../tools/run_dart_project_data.sh test --concurrency=1 test/regex_quantifier_literal_test.dart test/runtime_matching_test.dart"
+  - "bash tools/project_data_run.sh prove -Iperl t/dart_quantifier_literal_reference.t"
+  - "Run the retained DART_QUANTIFIER_INTAKE_AND_BOOK fence below for original source and exact book-example identity."
 ---
+
+# November24 — literal-safe lower bounds, focused proof
+
+DART-STARTUP-READING.2.16.1 replaces the global replacement in matching.dart's
+_normalizeLowerUnboundedQuantifiers with an escape/class-aware scan. Only complete
+unescaped `{,ASCII-digits}` tokens outside classes gain the zero lower bound;
+digit text is copied without numeric conversion. Escape parity, escaped class
+ends, literal brackets and incomplete/non-digit braces retain their context.
+Malformed outside-class quantifiers still reach the existing host error boundary.
+The other normalization passes and all public/schema fields are unchanged.
+
+Authored tests/fixtures/dart_quantifier_literal_cases.json retains the original
+six ids/patterns/inputs exactly, plus18 directed lexical cases and4 invalid forms.
+The new Dart producer has80 tests: each of24 patterns independently exercises the
+public alternation, native parser and actual JSON-restored SpecFile; four public
+error cases, alternative-order/scalar-offset identity and three option/capture
+controls complete the selection. All80 pass unchanged after29 RED/51 controls.
+Eight existing matcher regressions also pass, as do fatal selected analysis and
+nonmutating formatting. No full component/canonical or new plan/emitted/primary
+admission is claimed;2.16.2 retains that deferred work.
+
+Independent Perl regex/Get values agree on all six original cases, with no handler
+errors. The old global source-occurrence assertion expected2 but current public
+Get source has3 distinct roles: dependency_regex_map, dependency_slot_map and
+recognition_regex_map. Public source probe2570 confirms those roles. The corrected
+authored t/dart_quantifier_literal_reference.t checks each named map for the exact
+authored pattern; all6 pass. The initial6 failures were solely that source observer,
+not reference matching defects. No fresh standalone Perl execution is inferred.
+
+Required adjacent inspection also confirms a separate Python-named-capture class
+rewrite defect. Authored tools/probe_dart_regex_literal_context.dart retains the
+actual public producer and three inputs; final rerun58365 is byte-identical to
+initial56590/66168 output. POSIX/possessive literal controls remain healthy, while
+`P` is lost from `^[(?P<word>)]$`. Pending product2.28 owns repair immediately after
+this clean slice. Details and public-only scope: [[dart-regex-dialect-bridge]].
+
+The source/identity fence below reads the committed pre-repair intake recipe,
+compares every original tuple and couples the public book example to the exact
+source exercised by the retained native/restored tests. Generated logs and source
+dumps stay ignored; tests, fixture, producer and concise outcomes are retained.
+
+```python
+# DART_QUANTIFIER_INTAKE_AND_BOOK
+import ast
+import json
+import re
+import subprocess
+from pathlib import Path
+
+old = subprocess.check_output(['git', 'show',
+    '8b72c83ecc88cc67e4f0d0caff6b20830fc264df:docs/knowledge/dart-regex-quantifier-literal-corruption.md'], text=True)
+body = re.search(r"python3 - <<'DART_REGEX_LITERAL'\n(.*?)\nDART_REGEX_LITERAL", old, re.S)[1]
+writer = next(node.value for node in ast.parse(body).body
+    if isinstance(node, ast.Expr) and isinstance(node.value, ast.Call)
+    and 'dart123-regex-cases.json' in ast.unparse(node.value.func))
+original = json.loads(ast.literal_eval(writer.args[0]))
+fixture = json.loads(Path('tests/fixtures/dart_quantifier_literal_cases.json').read_text())
+current = fixture['intake']
+assert [[row['id'], row['pattern'], row['input']] for row in current] == original
+assert [row['matches'] for row in current] == [True, False, False, True, True, True]
+book = Path('docs/linkedspec-book/src/user-model/regex-in-spec.md').read_text()
+section = book.split('## Dart lower-bound shorthand\n', 1)[1].split('## Keep regexes', 1)[0]
+example = re.search(r'^```text\n(.*?)^```', section, re.M|re.S)[1]
+expected = 'Top::\n -> Done { return("hit") }\n\nDone:\n /'+current[0]['pattern']+'/\n'
+assert example == expected
+print('PASS original six source tuples, reference targets and exact public book example')
+```
+
+# Historical September9 intake — literal corruption before repair
 
 # Regex text is changed outside quantifiers
 
@@ -65,7 +137,12 @@ covers the public alternation API, authored native and SpecFile-JSON Dart plus
 Perl regex/Get/source. It does not establish fresh Dart emitted defect behavior
 or another backend's output, and no executable repair is made.
 
-## Exact replay
+## Historical intake recipe
+
+This original recipe asserts the then-current corrupted bridge results and two
+Perl source occurrences. It is retained as historical authored evidence, not a
+current reverify command. This slice does not replay the original emitter epoch;
+use the current producers above for present behavior and three map roles.
 
 ```bash
 bash tools/project_data_run.sh python3 - <<'DART_REGEX_LITERAL'

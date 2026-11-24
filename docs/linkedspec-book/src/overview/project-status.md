@@ -3133,20 +3133,25 @@ compatible and explicitly unready. New Perl19/Dart17 and direct57/84 pass, inclu
 native/restored, actual source/metadata and lazy-control checks. Fatal selected Dart
 analysis and format pass. Parent all-backend acceptance and wider carrier/CI
 registration remain deferred under `.2.15.2`; no fresh standalone execution is
-claimed for this receiver repair. No receiver overload is granted. Next product
-`.2.16.1` addresses regex normalization. See
+claimed for this receiver repair. No receiver overload is granted. See
 [input and cursor helpers](../dsl/source-boundary-helper-reference.md#cursor-and-whole-input-helpers)
 and `docs/knowledge/dart-input-slice-boundary-gaps.md`.
 
-**Known Dart limitation — regex literal normalization:** the adapter changes escaped
-literal `^\{,2}$` to `^\{0,2}$`, rejecting `"{,2}"` and accepting `"{0,2}"`.
-It also changes `^[{,2}]+$` to `^[{0,2}]+$`, unexpectedly accepting `"0"`.
-Perl preserves both literal meanings. Genuine `a{,2}` quantifier support still works,
-so repair must distinguish regex tokens from literal text. Six exact public-alternation,
-native/reconstructed and Perl source-backed controls live in
-`docs/knowledge/dart-regex-quantifier-literal-corruption.md`. New
-`DART-STARTUP-READING.2.16` owns repair; regex-brace scanners and documented dialect
-limits remain separate. No fresh emitted defect result or completed fix is claimed.
+**Dart lower-bound regex normalization — focused repair passing:** `.2.16.1`
+uses escape/class state when translating `{,n}`. Literal `^\{,2}$` now matches
+`{,2}` and rejects `{0,2}`; `^[{,2}]+$` rejects `0`, while actual `a{,2}` support
+remains. The unchanged80 targeted tests pass after29 RED/51 controls; eight
+matcher regressions, fatal selected analysis and format also pass. Six independent
+Perl regex/Get/source cases pass, with all three current emitted-source map roles
+checked directly. Source identity, options, captures, malformed-pattern errors and
+alternative order retain controls. See [regex literals](../user-model/regex-in-spec.md#dart-lower-bound-shorthand).
+
+Wider carrier/canonical admission `.2.16.2` remains deferred. The required adjacent
+inspection found a separate class-literal defect: Python-style named-capture
+rewriting changes `^[(?P<word>)]$` to `^[(?<word>)]$`, losing literal `P`.
+`.2.28` owns the next product repair; no parser/emitted admission for that new
+finding is claimed by the public-facade probe. Existing scoped-flag/possessive
+policies and regex-brace scanner owners remain separate.
 
 **Approved continuity capacity:** the director approved intake `DART-STARTUP-READING.4`.
 Containment `.8` and ADR0110 admit exactly 31 change-history files and a manifest of

@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-24 — preserve literal regex text during Dart lower-bound normalization
+
+DART-STARTUP-READING.2.16.1 replaces unconditional {,n} replacement with escape/class state and ASCII-digit token scanning. Real lower bounds still normalize; escaped braces and class members retain their authored meaning. Source/capture identity, alternative order, Unicode offsets, options and malformed-pattern error boundaries remain intact. Other normalization policies are unchanged.
+
+Unchanged80 tests pass after29 RED/51 controls; direct matcher8, fatal selected analysis and format also pass. Original6 source inputs are retained exactly, with independent Perl6 regex/Get/source controls. The source observer now checks dependency, slot and recognition map roles rather than a stale global occurrence count. Required adjacent inspection owns a separate literal-P loss under next product2.28; the retained public producer's3 results remain identical. Book examples and canonical/live docs are synchronized. Wider2.16.2 and registration of the new Perl reference producer remain deferred; no fresh emitted/primary or full CI is claimed.
+
 ## 2026-11-24 — reject typed input_slice receivers before effects
 
 DART-STARTUP-READING.2.15.3.1 closes the reproduced Dart/Perl receiver defect without adding an overload. Perl returns its existing unsupported-helper marker/undef and unready descriptor; Dart raises its existing unsupported fluent method exception before receiver, operands or preceding chain methods execute. Valid free calls/result chains and raw-Perl concatenation remain compatible. Raw keyword source dependencies stay disclosed even when effects are suppressed.

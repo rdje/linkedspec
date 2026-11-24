@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-24 — normalize quantifier tokens without interpreting literal data
+
+Dart's lower-bound pass now scans escape parity and character-class membership before recognizing complete ASCII {,digits} tokens. It copies digit spelling without integer conversion and leaves malformed/incomplete tokens for the same host boundary. It reuses the matcher's existing digit and code-unit helpers; adjacent POSIX, named-capture, flag and possessive passes are unchanged. Unchanged80/new plus matcher8 pass with the original6 source tuples, independent native/restored tests, public source/capture/options and diagnostic controls.
+
+The old Perl observer expected two quoted pattern occurrences. Current Get source has three actual roles: dependency_regex_map, dependency_slot_map and recognition_regex_map. Captured public source identifies them; the corrected6-case reference test checks each role directly, preserving expected match/value oracles. Those initial source-count failures were observer errors, not reference defects. Required adjacent inspection separately proves global Python-named capture rewriting removes literal P from a class. Product2.28 owns the next bounded repair; the authored3-input public probe is retained and unchanged after this fix. Historical intake assertions remain labeled historical; present reverify uses the new producers and exact book/input identity fence.
+
 ## 2026-11-24 — distinguish typed receiver rejection from raw host concatenation
 
 The Perl AST represents both "x".input_slice(...) and $prefix . input_slice(...) as fluent chains, but the latter receiver is raw_perl. The typed preflight must preserve that distinction: reject the typed form before lowering effects while retaining the explicit raw compatibility path and its dependency disclosure. Keyword arguments also remain two raw source nodes even when an unsupported receiver suppresses evaluation. Dart can use its existing exception earlier without changing its diagnostic schema.

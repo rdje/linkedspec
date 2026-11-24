@@ -45,6 +45,44 @@ Keyword:
 
 On input `foo`, this returns `["foo"]`.
 
+## Dart lower-bound shorthand
+
+Dart's regex bridge supports `{,n}` as “zero through n occurrences”. It translates
+only unescaped quantifier tokens outside character classes. Escaped braces and
+class members retain their literal meaning:
+
+| Pattern | Input | Result |
+| --- | --- | --- |
+| `/^a{,2}$/` | `aa` | match |
+| `/^\{,2}$/` | `{,2}` | match literal text |
+| `/^\{,2}$/` | `{0,2}` | no match |
+| `/^[{,2}]+$/` | `0` | no match |
+| `/^[{,2}]+$/` | `2` | match |
+| `/^[^{,2}]+$/` | `0` | match |
+
+This complete specification returns `"hit"` on input `{,2}`:
+
+```text
+Top::
+ -> Done { return("hit") }
+
+Done:
+ /^\{,2}$/
+```
+
+Escape parity matters: `/^\\{,2}$/` repeats a literal backslash zero through two
+times, because the two backslashes form one escaped atom. Escaped class brackets
+also retain their role; they do not end a class early. Regex options, capture
+numbering and authored alternative identity retain their existing behavior.
+Malformed patterns still use the existing regex error boundary.
+
+This correction has focused public-matcher, native-parser and JSON-restored
+Dart checks, with independent Perl reference cases. Wider generated/emitted and
+primary-carrier admission remains separate. The other bridge policies, including
+scoped-flag lifting and possessive-marker removal, retain their existing limits.
+A separately tracked named-capture rewrite can still alter class text containing
+`(?P<name>`; see the [current implementation status](../overview/project-status.md).
+
 ## Keep regexes at readable boundaries
 
 Prefer a linked graph of small regex responsibilities:

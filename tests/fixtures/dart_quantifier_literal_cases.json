@@ -1,0 +1,209 @@
+{
+  "intake": [
+    {
+      "id": "escaped_literal",
+      "pattern": "^\\{,2}$",
+      "input": "{,2}",
+      "matches": true,
+      "normalized": "^\\{,2}$",
+      "raw_host_matches": true
+    },
+    {
+      "id": "changed_literal",
+      "pattern": "^\\{,2}$",
+      "input": "{0,2}",
+      "matches": false,
+      "normalized": "^\\{,2}$",
+      "raw_host_matches": false
+    },
+    {
+      "id": "class_added_zero",
+      "pattern": "^[{,2}]+$",
+      "input": "0",
+      "matches": false,
+      "normalized": "^[{,2}]+$",
+      "raw_host_matches": false
+    },
+    {
+      "id": "class_original_digit",
+      "pattern": "^[{,2}]+$",
+      "input": "2",
+      "matches": true,
+      "normalized": "^[{,2}]+$",
+      "raw_host_matches": true
+    },
+    {
+      "id": "lower_unbounded",
+      "pattern": "^a{,2}$",
+      "input": "aa",
+      "matches": true,
+      "normalized": "^a{0,2}$",
+      "raw_host_matches": false
+    },
+    {
+      "id": "explicit_literal",
+      "pattern": "^\\{0,2}$",
+      "input": "{0,2}",
+      "matches": true,
+      "normalized": "^\\{0,2}$",
+      "raw_host_matches": true
+    }
+  ],
+  "contexts": [
+    {
+      "id": "odd_backslash_parity",
+      "pattern": "^\\\\\\{,2}$",
+      "input": "\\{,2}",
+      "matches": true,
+      "normalized": "^\\\\\\{,2}$"
+    },
+    {
+      "id": "even_backslash_parity",
+      "pattern": "^\\\\{,2}$",
+      "input": "\\\\",
+      "matches": true,
+      "normalized": "^\\\\{0,2}$"
+    },
+    {
+      "id": "four_backslash_parity",
+      "pattern": "^\\\\\\\\{,2}$",
+      "input": "\\\\",
+      "matches": true,
+      "normalized": "^\\\\\\\\{0,2}$"
+    },
+    {
+      "id": "escaped_class_close",
+      "pattern": "^[\\]{,2}]+$",
+      "input": "0",
+      "matches": false,
+      "normalized": "^[\\]{,2}]+$"
+    },
+    {
+      "id": "escaped_class_close_members",
+      "pattern": "^[\\]{,2}]+$",
+      "input": "]{,2}",
+      "matches": true,
+      "normalized": "^[\\]{,2}]+$"
+    },
+    {
+      "id": "class_backslash",
+      "pattern": "^[\\\\{,2}]+$",
+      "input": "0",
+      "matches": false,
+      "normalized": "^[\\\\{,2}]+$"
+    },
+    {
+      "id": "class_then_quantifier",
+      "pattern": "^[a\\]]{,2}$",
+      "input": "a]",
+      "matches": true,
+      "normalized": "^[a\\]]{0,2}$"
+    },
+    {
+      "id": "literal_open_bracket",
+      "pattern": "^[[]{,2}$",
+      "input": "[[",
+      "matches": true,
+      "normalized": "^[[]{0,2}$"
+    },
+    {
+      "id": "negated_class",
+      "pattern": "^[^{,2}]+$",
+      "input": "0",
+      "matches": true,
+      "normalized": "^[^{,2}]+$"
+    },
+    {
+      "id": "escaped_both_braces",
+      "pattern": "^\\{,2\\}$",
+      "input": "{,2}",
+      "matches": true,
+      "normalized": "^\\{,2\\}$"
+    },
+    {
+      "id": "escaped_delimiter",
+      "pattern": "^a\\/b{,2}$",
+      "input": "a/bb",
+      "matches": true,
+      "normalized": "^a\\/b{0,2}$"
+    },
+    {
+      "id": "adjacent_quantifiers",
+      "pattern": "^a{,2}b{,3}$",
+      "input": "aabbb",
+      "matches": true,
+      "normalized": "^a{0,2}b{0,3}$"
+    },
+    {
+      "id": "zero_upper_bound",
+      "pattern": "^a{,0}X$",
+      "input": "X",
+      "matches": true,
+      "normalized": "^a{0,0}X$"
+    },
+    {
+      "id": "bounded_control",
+      "pattern": "^a{0,2}$",
+      "input": "aa",
+      "matches": true,
+      "normalized": "^a{0,2}$"
+    },
+    {
+      "id": "non_digit_braces",
+      "pattern": "^a{,x}$",
+      "input": "a{,x}",
+      "matches": true,
+      "normalized": "^a{,x}$"
+    },
+    {
+      "id": "missing_close_brace",
+      "pattern": "^a{,2$",
+      "input": "a{,2",
+      "matches": true,
+      "normalized": "^a{,2$"
+    },
+    {
+      "id": "unicode_literal",
+      "pattern": "^🙂[{,2}]+$",
+      "input": "🙂0",
+      "matches": false,
+      "normalized": "^🙂[{,2}]+$"
+    },
+    {
+      "id": "lazy_captures",
+      "pattern": "^(?<head>a{,2}?)(a*)$",
+      "input": "aa",
+      "matches": true,
+      "normalized": "^(?<head>a{0,2}?)(a*)$",
+      "captures": [
+        "",
+        "aa"
+      ],
+      "named": {
+        "head": ""
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "id": "unterminated_class",
+      "pattern": "^[{,2}$",
+      "source": "^[{,2}$"
+    },
+    {
+      "id": "quantifier_without_atom",
+      "pattern": "^{,2}$",
+      "source": "^{0,2}$"
+    },
+    {
+      "id": "repeated_quantifier",
+      "pattern": "^a{,2}{,3}$",
+      "source": "^a{0,2}{0,3}$"
+    },
+    {
+      "id": "terminal_escape",
+      "pattern": "^a{,2}\\",
+      "source": "^a{0,2}\\"
+    }
+  ]
+}

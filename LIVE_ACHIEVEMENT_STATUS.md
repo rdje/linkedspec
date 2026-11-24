@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Full PNT, product first under22/24. Typed receiver child2.15.3.1 is implemented with focused Perl19/Dart17 and direct57/84 passing. Next product2.16.1 repairs literal-corrupting regex normalization; wider carriers and maintenance retain deferred owners.
+Full PNT, product first under22/24. Lower-bound regex2.16.1 is implemented with unchanged80/direct88 and Perl6 passing. Next product2.28 fixes the separately confirmed named-capture class corruption; broader carriers and maintenance retain deferred owners.
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.15.3.1 rejects typed input_slice receivers before receiver/operand/preceding-chain effects through the existing backend rejection APIs. Raw Perl receivers keep compatibility; raw keyword source presence stays disclosed. Final unchanged inputs pass after Perl11/Dart6 RED; fatal selected analysis and format pass. Native/restored/actual-source/descriptor controls are focused proof, not all-backend or fresh standalone admission.
+DART-STARTUP-READING.2.16.1 normalizes only unescaped lower-bound tokens outside classes. All80 targeted tests pass after29 RED/51 controls; matcher8/fatal selected analysis/format and Perl6/source3-role checks pass. Original6 inputs and public/source/capture/options/error controls remain. Public adjacent3 observations are unchanged; named literal-P loss is2.28-owned. Wider2.16.2 is deferred, with no new emitted/primary/canonical admission.
 
 ## Next Action
 
-Activate DART-STARTUP-READING.2.16.1 after clean receiver landing; retain six original regex normalization cases before implementation. Service assessments8-12 and closure6 remain deferred, with no new API/file format adopted.
+Activate DART-STARTUP-READING.2.28 after clean lower-bound landing. Prove the named-capture class witness through native/restored parsers and retain the existing real-capture and lexical boundaries before its bounded repair. Service/closure assessments remain deferred.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.16.1 —Literal-safe lower bounds; unchanged80/direct88/Perl6/source/analysis/format PASS; separate named class repair2.28 next.
 - DART-STARTUP-READING.2.15.3.1 —Typed receiver preflight; new Perl19/Dart17, direct57/84 and analysis/format PASS; raw compatibility preserved.
 - DART-STARTUP-READING.2.15.4 —Typed diagnostic eager operands fixed; new21/direct82/native/fresh/source-authority PASS; receiver2.15.3 next.
 - PARSER-AUTHORING-APIS.7 —Service/AST agenda owned; five assessments deferred, current product frontier retained.
@@ -29,7 +30,6 @@ Activate DART-STARTUP-READING.2.16.1 after clean receiver landing; retain six or
 - DART-STARTUP-READING.2.9.3.3 —Original33/MVP focused-reconciled;183/3 files/native73x2/fresh73x2/guards2/book8 PASS; canonical separate.
 - DART-STARTUP-READING.2.9.3.2.2.2 —Early marker fallback;55/native43x2/fresh43x2/book4/direct1754 and source/arity guards PASS; full33 next.
 - DART-STARTUP-READING.2.9.3.2.2.1 —Explicit closers/eager cases;21/native15x2/fresh15x2/book2, direct36 and corrected factory1647 PASS; early fallback next.
-- DART-STARTUP-READING.2.9.3.2.1 —Typed value switches/scope returns;38/native34/fresh34x2/book2/poison and existing63 direct PASS; ordinary markers next.
 
 ## History
 

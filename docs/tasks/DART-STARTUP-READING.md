@@ -621,9 +621,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Exact scoped bytes/current deltas; recognition, recursive observation and repeated-action result Dart tests; neutral recognition/typed-source/repeated-action contracts; prior evidence preservation, Knowledge, doctrines, histories, mdBook, memory and staged scope/whitespace.
   Canonical trigger: `none` — bounded required reading and documentation; no source, contract or infrastructure changes.
-  Comprehension: Recognition tests separate eight positive match/payload cases, cursor/boundary/mark commit/rollback, invocation-local gap snapshots and exact gap diagnostics; token escape, missing/repeated attempts, cross-owner use, nested checkpoint, reuse, discard and unwind restore/invalidate. Dedicated nodes retain unevaluated static children; effect and progress fixtures call authority methods directly. Native/reconstructed/generated false payloads and a strict offline independently resolved emitted caller pass. Recursive observation tests one non-eager node, five static failures, detached nine-field astral records, fresh invocation IDs, failed/zero-regex/action-edge child semantics, ordinary recursion cutoff, direct/mutual rejection and aborted diagnostic text. Its independently resolved offline emitted caller strictly analyzes one accepted false/astral case, without traced or failure-case emission. Repeated-action prefix binds fifteen unique role names, repetition metadata/eight modes/special cases, loaded/reconstructed/descriptor paths, and a fresh offline emitted caller with paired direct/traced results, two selected-slot trace records and stale-family rejection. That caller has no separate analyze command; remaining role bodies after 333 belong to .1.44.
-  Findings: No new confirmed defect. Direct authority effect tests do not close production integration .2.4. Observation failure assertions inspect diagnostic text, not exception-object identity or every aborted observation record. Accepted emitted examples do not independently cover the complete failure matrix. All source-repair gates remain.
-  Verification: Read recognition 217-919 through EOF in 235/234/234-line outputs, recursive observation 1-464 through EOF in two 232-line outputs, and repeated-action 1-333 in 167/166-line outputs: exact 1,500 fragments / 45,121 baseline-identical bytes and ordered digest. All 22 selected tests pass, including the three emitted consumers. Recognition neutral remains 138/250/58 with 9/9 complete, public 3/26/45 and guide 1/14/18; typed source is 14 complete/0 pending/231 mutations; repeated-action is eight modes/ten special/eight complete/zero pending/54 mutations. No other runtime or full CLI matrix is rerun. Full coverage/preservation, Knowledge/book/memory/histories, whitespace/staged scope and commit-hook doctrines govern the focused commit.
+  Comprehension: Exact historical .1.43 narrative: docs/knowledge/dart-recognition-effect-integration-gap.md.
+  Findings: Exact historical .1.43 narrative: docs/knowledge/dart-recognition-effect-integration-gap.md.
+  Verification: Exact historical .1.43 narrative: docs/knowledge/dart-recognition-effect-integration-gap.md.
   Commit: `DART-STARTUP-READING.1.43 - read recognition and observation consumers`
 
 - ID: `DART-STARTUP-READING.1.44`
@@ -779,7 +779,7 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Status: `pending`
   Goal: Reconcile and retain ownership of every confirmed Dart finding established during the reading.
   Dependencies: Findings from `.1`; implementation additionally requires startup `.3`, `.4` and `.5`.
-  Children: `.2.1`, `.2.2`, `.2.3`, `.2.4`, `.2.5`, `.2.6`, `.2.7`, `.2.8`, `.2.9`, `.2.10`, `.2.11`, `.2.12`, `.2.13`, `.2.14`, `.2.15`, `.2.16`, `.2.17`, `.2.18`, `.2.19`, `.2.20`, `.2.21`, `.2.22`, `.2.23`, `.2.24`, `.2.25`, `.2.26`, `.2.27`; further confirmed findings receive disjoint owners here.
+  Children: `.2.1`, `.2.2`, `.2.3`, `.2.4`, `.2.5`, `.2.6`, `.2.7`, `.2.8`, `.2.9`, `.2.10`, `.2.11`, `.2.12`, `.2.13`, `.2.14`, `.2.15`, `.2.16`, `.2.17`, `.2.18`, `.2.19`, `.2.20`, `.2.21`, `.2.22`, `.2.23`, `.2.24`, `.2.25`, `.2.26`, `.2.27`, `.2.28`; further confirmed findings receive disjoint owners here.
   Acceptance: Cross-reference existing owners for known defects; create disjoint bounded repair children here
     immediately for new confirmed defects, with mechanism, source, reproduction, acceptance and unblock conditions.
     If no new repair is needed, close this intake with an explicit complete reconciliation rather than inventing work.
@@ -1959,22 +1959,31 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   - [x] **LOCKSTEP** — Book/cards/live and57 controls PASS; Knowledge regenerated, scope/memory/histories PASS; normal hooks govern staged integrity.
 
 - ID: `DART-STARTUP-READING.2.16`
-  Status: `pending`
+  Status: `in_progress`
   Goal: Preserve regex literals and character classes during lower-unbounded quantifier normalization.
   Dependencies: Startup gates; reading .1.23; coordinate existing bounded dialect support without conflating regex-brace scanner .2.2/startup .54.
   Children: `.2.16.1`, `.2.16.2`
   Evidence: docs/knowledge/dart-regex-quantifier-literal-corruption.md retains six exact public-alternation/native/SpecFile-JSON and Perl Get/source controls. The global {,n} rewrite changes escaped literal text and adds characters inside classes: three parser-level false negatives/positives with three successful controls. Raw host matching independently confirms literal meaning; the genuine a{,2} bridge control remains necessary.
 
 - ID: `DART-STARTUP-READING.2.16.1`
-  Status: `pending`
+  Status: `done`
+  Activation: `8b72c83ecc88cc67e4f0d0caff6b20830fc264df`; normal68571 actual0/all11/post-pointer/brief0/clean and exact24 landed/worktree identities verified.
+  Verification tier: `focused`
+  Focused checks: Six original public alternation/native/actual JSON-restored cases, independent literal/quantifier/context/capture/option/error oracles and direct matcher regressions; fatal selected analysis, format, book and mandatory integrity checks.
+  Canonical trigger: Deferred carrier/admission .2.16.2 and final clean push.
+  Claim verification: none: Literal-correctness regression and source-backed diagnosis; no performance measurement.
   Goal: Normalize only actual regex lower-unbounded quantifier tokens.
   Dependencies: Startup gates; retain current regex-versus-literal contract.
   Acceptance: Lock all six intake cases and preserve escaped delimiters, escape parity, bracket classes, literal braces, adjacent quantifiers and malformed syntax. Keep actual a{,2} support. Use lexical context rather than an unconditional textual replacement; inspect adjacent rewrite passes for the same mechanism and own any separately confirmed defects. Preserve regex options, capture identity, authored pattern/source and diagnostic boundaries; do not silently broaden general PCRE support or change existing scoped-flag/possessive policy in this repair.
-  Verification: `pending`; three confirmed literal corruptions and three controls, with exact normalized pattern, raw host/reference matching and public parser results; no repair or fresh emitted defect result.
-  Commit: `pending`
+  Verification: Unchanged80 tests move29 RED/51 controls to GREEN; public alternation, native and actual JSON-restored parser cases run independently. Direct matcher8/fatal selected analysis/nonmutating format PASS. Corrected Perl6 regex/Get/source checks PASS across3 actual emitted map roles; old global-count2 observer is disclosed. Original6 source tuples match committed intake exactly. Adjacent3 producer outputs remain identical; named-capture class defect is separately2.28-owned. Broader2.16.2 remains deferred.
+  Integrity prerequisite: Candidate exceeded the unchanged task-collection cap by1159 bytes; closed1.43 fields route verbatim to their existing recognition card. Retained69 controls preserve original contracts/caps.
+  Documentation checks: Original6/book and69 preservation controls, task/scope2027/18, Knowledge1822/12925, histories/memory/whitespace and Perl syntax PASS. mdBook renders actual0 with known managed-wrapper setpgid warning (SESSION.7); no repair activation.
+  Commit: `DART-STARTUP-READING.2.16.1: normalize regex lower bounds outside literals`
 
 - ID: `DART-STARTUP-READING.2.16.2`
-  Status: `pending`
+  Status: `deferred`
+  Priority: Deferred verification under22/24 until eligible product repairs, including2.28, are implemented.
+  Deferred gate: Register t/dart_quantifier_literal_reference.t and retained intake/book identity proof in canonical CI; Dart regex_quantifier_literal_test.dart is ordinarily discovered.
   Goal: Close literal-safe normalization through supported carriers and public evidence.
   Dependencies: `.2.16.1`.
   Acceptance: Prove the repaired literal/quantifier boundary through public alternation, authored native, reconstructed, generated-plan and fresh emitted/primary carriers. Reverify direct regex/helper, source/capture/staged and shipped structural consumers with independent expected matches; update book/KM and run canonical closeout. Preserve scanner .2.2/startup .54 and documented dialect limitations as separate owners.
@@ -2425,15 +2434,25 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Acceptance: Reconcile only this intro with current canonical source contracts/admissions and link their owners; verify the book. Preserve distinctions between implemented emitted routes and broader unverified behavior. Do not activate a wider book audit or backend matrix.
   Commit: `pending`
 
+- ID: `DART-STARTUP-READING.2.28`
+  Status: `pending`
+  Priority: P2 product repair immediately after clean .2.16.1; no current quantifier preemption.
+  Goal: Preserve literal character-class text during Python-style named-capture normalization.
+  Reproduce/impact: Public RuntimeRegexAlternation.compile([r'^[(?P<word>)]$']) rewrites the class to ^[(?<word>)]$ and rejects P, while raw Dart RegExp accepts it. _normalizePythonNamedCaptureSyntax uses a global replacement without class/escape context. Parser consumers can receive false negatives.
+  Acceptance: Reproduce through public/native/restored routes and independent literal oracles; rewrite real (?P<name>...) capture tokens while preserving escaped/class text, capture identity, source and errors. Retain POSIX/possessive controls and existing scoped-flag policy. Broader carriers remain separately deferred until implementation.
+  Evidence: Authored tools/probe_dart_regex_literal_context.dart retains this witness and two healthy adjacent controls; canonical docs/knowledge/dart-regex-dialect-bridge.md. Initial public56590/canonical66168 and final58365 reruns actual0; all3 outputs identical.
+  Commit: `pending`
+
+
 ## Current Frontier
 
-Product-first PNT under22/24. Receiver child2.15.3.1 passes new Perl19/Dart17 and direct57/84 with existing rejection APIs and raw compatibility. Next product2.16.1; original all-backend2.15.3 acceptance remains open.
-Broader2.12.3/2.13.3/2.14.2/2.15.2, mixed2.12.4/source2.13.4 and maintenance stay deferred.
+Product-first PNT under22/24. Lower-bound2.16.1 passes unchanged80/direct88 and Perl6 with source/identity controls. Next product2.28 repairs the separately confirmed named-capture class rewrite after clean landing.
+Broader2.12.3/2.13.3/2.14.2/2.15.2/2.16.2, mixed2.12.4/source2.13.4 and maintenance stay deferred.
 Entry3.2.3.1 retains its separate director question.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.16.1` | `pending` | Repair literal-corrupting regex quantifier normalization after clean receiver landing. |
+| 1 | `DART-STARTUP-READING.2.28` | `pending` | Preserve named-capture-shaped literal class data after clean lower-bound landing. |
 
 ## Decisions
 
@@ -2875,3 +2894,5 @@ Entry3.2.3.1 retains its separate director question.
 - November23: Canonical92786 stopped on three omitted Perl temporary owners; minimum declarations/38-file census/four-population controls/storage oracle PASS. Exact retry required; broad2.9.2 deferred.
 
 - November24: .2.15.3.1 repairs typed Dart/Perl receiver rejection; new19/17 and direct57/84 pass. Parent all-backend acceptance stays open; product2.16.1 follows clean landing.
+
+- November24: .2.16.1 repairs lexical lower-bound normalization; unchanged80/direct88/Perl6 PASS. Adjacent named-capture class defect2.28 is the next product unit; broader2.16.2 stays deferred.
