@@ -1,6 +1,6 @@
 ---
 id: staged-diagnostic-byte-accounting
-title: Dart enforces staged diagnostic hard caps; other ports and full adoption remain open
+title: Dart and Perl enforce staged diagnostic hard caps; other ports and full adoption remain open
 answers:
   - "what does max_diagnostic_bytes count"
   - "what happens when a staged truncation sentinel cannot fit"
@@ -9,10 +9,10 @@ answers:
   - "does Perl one-depth enrichment enforce max_diagnostic_bytes"
   - "does Dart enforce diagnostic byte limits in both enrichment entrypoints"
 date: 2026-11-24
-status: Dart focused repair passing; other ports and executable/canonical adoption pending
+status: Dart and Perl focused repairs passing; other ports and executable/canonical adoption pending
 tags: [staged-parsing, diagnostics, budgets, contract, DART-STARTUP-READING]
 evidence: "DART-STARTUP-READING.2.17.1.1: 11 authored cases on Perl/Rust/Dart/Julia/PUC Lua/LuaJIT, 66 observations and42 independent byte-cap RED controls; no runtime repair or new policy adopted."
-reverify: "Dart: run the three focused tests and DART_DIAGNOSTIC_HARD_CAP_FOCUSED recipe below. Current Perl preflight source witness: run tools/probe_staged_diagnostic_preflight.pl with tests/fixtures/staged_diagnostic_byte_cases.json and capability_conformance/staged_ast_enrichment_contract.json, then tools/check_staged_diagnostic_preflight.py --known-pre-repair. Historical six-host audit: tools/probe_staged_diagnostic_bytes.sh at its captured epoch; check RAM headroom. Outputs stay ignored."
+reverify: "Dart: run the three focused tests and DART_DIAGNOSTIC_HARD_CAP_FOCUSED recipe below. Perl: use the native tests/probes and default target checker in perl-staged-diagnostic-hard-caps. Known-pre-repair mode requires the captured old runtime. Historical six-host audit: tools/probe_staged_diagnostic_bytes.sh at its captured epoch; check RAM headroom. Outputs stay ignored."
 ---
 
 # Selected repair target and current implementation boundary
@@ -25,11 +25,13 @@ with a separate 128-byte canonical JSON transport ceiling and no unbounded conte
 It is 61 bytes; standard existing native message shapes fit within 90 bytes.
 
 The decision itself changed no runtime. Dart2.17.2 now implements it through both
-native scheduler entrypoints with focused checks passing. Perl/Rust/Julia/Lua repairs
-and later executable/canonical adoption retain their owners. Their tiny diagnostic
+native scheduler entrypoints with focused checks passing. Perl2.17.4 now also passes
+focused checks through both APIs and fatal preflight; [[perl-staged-diagnostic-hard-caps]]
+owns its implementation and recipes. Rust/Julia/Lua repairs and later executable/canonical
+adoption retain their owners. Their tiny diagnostic
 grants remain unreliable until those repairs land; do not infer fresh carrier admission.
-The original audit below remains historical; the new Perl preflight control describes
-one additional current failure path, not a fresh six-host/public-carrier result.
+The original audit and Perl bypass controls below remain historical; neither is
+a fresh six-host/public-carrier result after these repairs.
 
 ## Dart focused implementation — November24
 
@@ -323,10 +325,11 @@ bash tools/run_python_project_data.sh tools/check_staged_diagnostic_preflight.py
   --one-depth-output .linkedspec-data/staged-diagnostic-contract/one-depth-original.jsonl
 ```
 
-Known-pre-repair mode checks four violations and one fitting control. Default mode
-is intentionally RED until the Perl repair supplies the exact bounded terminal
-record for tiny preflight and all three one-depth policies. Neither mode claims
-that native repair or later carrier/canonical admission has already passed.
+Known-pre-repair mode checks four violations and one fitting control only at the
+captured old runtime. Default mode was RED before repair; Perl2.17.4 now passes it
+with fresh outputs for tiny preflight and all three one-depth policies. Native
+focused proof is in [[perl-staged-diagnostic-hard-caps]]; full carrier/canonical
+admission remains pending.
 
 ## Reproduce and custody limits
 

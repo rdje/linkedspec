@@ -200,7 +200,7 @@ not backend exception text. The complete current inventory is:
 Compile-time declaration failures carry the authored origin and bad operand/option. Dispatch failures also carry
 the job id, resolved identity when available, and stage chain. Child failure adds parser/top, path, provenance,
 policy, cache, and nested-diagnostic context. An oversized diagnostic is replaced by the portable
-truncation record. Dart now terminates if that complete replacement cannot fit; other backend
+truncation record. Dart and Perl now terminate if that complete replacement cannot fit; other backend
 repairs remain open as described below.
 
 ### Current diagnostic byte limitation
@@ -216,15 +216,16 @@ These are canonical compact UTF-8 record sizes. The same 188-byte record appears
 and as a thrown record with `fail`. Current counters debit one logical record, excluding copies and
 list punctuation. A zero counter therefore does not prove that a diagnostic fits its effective grant.
 The audit itself changes no runtime behavior or public-carrier admission. The selected repair
-contract is below; Dart's native focused repair now passes, while other backend fixes and
+contract is below; Dart and Perl native focused repairs now pass, while other backend fixes and
 executable/canonical adoption are pending. Tiny grants in those backends remain unreliable
-hard caps. Additional Perl controls confirm fatal static-preflight
-and one-depth bypasses; other hosts' one-depth behavior requires their own checks.
+hard caps. Additional historical Perl controls confirmed fatal static-preflight
+and one-depth bypasses; its focused repair now closes both. Other hosts' one-depth behavior
+requires their own checks.
 The authored fixture and `tools/probe_staged_diagnostic_bytes.sh` reproduce the bounded audit;
 all outputs remain ignored local data. The earlier Dart reading is detailed in
 [Known Dart resource boundary limitations](#known-dart-resource-boundary-limitations).
 
-### Selected hard-cap repair contract — Dart focused implementation passing
+### Selected hard-cap repair contract — Dart and Perl focused implementations passing
 
 This budget covers diagnostics from prepared jobs. Input and registry validation retain their
 existing error contract; the separate 128-byte bound below is specifically the terminal
@@ -258,9 +259,9 @@ through both native scheduler entrypoints. Existing fitting diagnostics and mark
 their semantics. One-depth execution continues to leave returned markers inert. Other backend
 repairs, executable-contract adoption and supported-carrier verification remain pending.
 
-For example, a failing Dart child under a64-byte diagnostic grant now terminates with the exact
-61-byte error above under all three failure policies. A189-byte grant accepts the complete189-byte
-fallback;188 bytes does not. A second successful child may still finish after the first failure
+For example, a failing Dart or Perl child under a 64-byte diagnostic grant now terminates with the exact
+61-byte error above under all three failure policies. A 189-byte grant accepts the complete 189-byte
+fallback; 188 bytes does not. A second successful child may still finish after the first failure
 spends that allowance. A second failure must abort if no complete diagnostic fits. Entry ceilings,
 siblings and recursive depths share the caller's remaining allowance without resetting it.
 
@@ -268,6 +269,14 @@ The frozen39 new and19 existing Dart tests pass after26 RED/32 controls; direct 
 the original11 native observations, selected fatal analysis and format pass too. Prepared stitch
 collisions and fatal static-cycle preflight use the same byte boundary. This is focused native
 implementation evidence; it does not establish new emitted-carrier or full canonical admission.
+
+Perl `.2.17.4` passes the same 39 native controls after 25 RED/14 healthy cases, plus the unchanged
+143-test staged compatibility suite. Its one-depth entrypoint receives diagnostic allowance without
+recursive execution authority, so returned markers remain inert and callback arguments stay unchanged.
+Fatal static preflight also receives the remaining invocation allowance: a prior depth's spending cannot
+be bypassed. The original two preflight and three one-depth policy probes now pass their independent
+target checker. The original 11 recursive rows preserve fitting 189-byte fallbacks and 1,674-byte full
+diagnostics. This remains focused native proof; Rust, Julia, Lua and full shared adoption remain open.
 
 ## Recursion, cancellation, and detachment
 

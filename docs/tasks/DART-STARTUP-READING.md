@@ -2057,7 +2057,12 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.17.4`
-  Status: `pending`
+  Status: `done`
+  Activation: `993c28228e3d279f88286114815b638ba426f334`; clean/all11/exact17.
+  Verification tier: `focused`
+  Focused checks: Both native APIs, original11, fit/cumulative/entry/lineage/policies/preflight/stitch/inert controls; direct staged contract/syntax, book and integrity.
+  Canonical trigger: Shared feature2.17.3 after all ports; final clean push.
+  Claim verification: none: Deterministic native resource-contract assertions; no performance/admission claim.
   Goal: Repair Perl staged diagnostic byte overruns under the selected shared rule.
   Dependencies: `.2.17.1`; priority P1, after accounting decision.
   Evidence: .2.17.1.1 native opaque-marker probe reproduces187/188/375-byte tiny/sibling overruns; entry64 retains188; lineage retains376; fail throws188. Full diagnostic1674 differs from logical-marker peers. Recipe/card: docs/knowledge/staged-diagnostic-byte-accounting.md.
@@ -2065,8 +2070,8 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Preflight witness: New admitted-API probe tools/probe_staged_diagnostic_preflight.pl repeats one marker; one callback precedes fatal static-cycle validation. Grants64/4096 return identical546-byte records. _prepare_depth passes undef to _bounded_diagnostic, which returns before effective/cumulative checking.
   One-depth witness: enrich_ast also passes undef into _execute_depth. Three unchanged flat64-byte fixture rows return/throw full1674/1680/1669-byte records across keep_text/diagnostic_node/fail. The same early return bypasses every one-depth byte charge; preserve one-depth inert-marker semantics while repairing it.
   Repair scheduling: P1 after decision2.17.1.2 and Dart2.17.2; cover fatal preflight with shared prior-depth allowance, not only callback failures. Producer/inputs remain authored; outputs ignored.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: Frozen39 move25 RED/14 healthy to GREEN; unchanged legacy143 passes before/after. Original11, preflight2/one-depth3 target oracle, syntax PASS; opaque AST/policies/inert/cumulative controls retained. Book/integrity govern landing; full2.17.3 deferred.
+  Commit: This commit.
 
 - ID: `DART-STARTUP-READING.2.17.5`
   Status: `pending`
@@ -2577,14 +2582,13 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 ## Current Frontier
 
-Product-first PNT under22/24. Inline2.29.1 passes44/selected197 and Perl13 including the existing scoped-policy contrast. Audit2.17.1.1 records66 API observations/42 byte-cap RED controls. Hard-cap decision2.17.1.2 settled; native repairs next; independent call-counter2.18.1 passesnew19/selected38 selected. Provenance2.19.1 passes26/selected64 and original17/neutral0 mismatches. Semantic source2.20.1 passes21/selected31 and original9 exact-field comparison. Dart2.17.2 passes58/direct19/original11; next Perl4/Rust5 and existing Julia/Lua owners.
+Product-first PNT under22/24. Inline2.29.1 passes44/selected197 and Perl13 including the existing scoped-policy contrast. Audit2.17.1.1 records66 API observations/42 byte-cap RED controls. Hard-cap decision2.17.1.2 settled; native repairs next; independent call-counter2.18.1 passesnew19/selected38 selected. Provenance2.19.1 passes26/selected64 and original17/neutral0 mismatches. Semantic source2.20.1 passes21/selected31 and original9 exact-field comparison. Dart2.17.2 passes58/direct19/original11; Perl2.17.4 passes39/direct143/original11/preflight2/one-depth3; next Rust5 and existing Julia/Lua owners.
 Broader2.12.3/2.13.3/2.14.2/2.15.2/2.16.2/2.28.2/2.29.2, mixed2.12.4/source2.13.4 and maintenance stay deferred.
 Entry3.2.3.1 retains its separate director question.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.17.4` | `pending` | Repair Perl byte accounting including both verified undef bypasses. |
-| 2 | `DART-STARTUP-READING.2.17.5` | `pending` | Port the shared hard-cap target to Rust. |
+| 1 | `DART-STARTUP-READING.2.17.5` | `pending` | Port the shared hard-cap target to Rust. |
 
 ## Decisions
 

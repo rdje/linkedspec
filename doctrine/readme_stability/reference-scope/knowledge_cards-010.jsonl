@@ -19,6 +19,7 @@
 {"bytes":6312,"lines":59,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-staged-ast-enrichment-dormant-red.md","sha256":"de52d4c4418c92a67c3cffc85652035286799a8e3f497924d729beb61672f582","type":"member"}
 {"bytes":7582,"lines":74,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-staged-ast-enrichment-marker-provenance.md","sha256":"734c7ff49c4151832b2068a574d42e26be7a2b016c3326a6b168c42760a868ec","type":"member"}
 {"bytes":6346,"lines":69,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-staged-ast-enrichment-recursive-authority.md","sha256":"4c2c8f7576879183f76992fe04866efd566be5d3eb6830dfb725677fdb0a1add","type":"member"}
+{"bytes":6906,"lines":121,"owner":"DART-STARTUP-READING.2.17.4","path":"docs/knowledge/perl-staged-diagnostic-hard-caps.md","sha256":"5a02677fadeed3e4e5427db379cd61a88445d175548d2f6baee8ddae7ce34732","type":"member"}
 {"bytes":17995,"lines":165,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-staged-marker-retired-identity-risk.md","sha256":"75ff9ad2cf164bfc1e85b73118b589e7fb13cbd6826f3d44eb004369d0796279","type":"member"}
 {"bytes":3064,"lines":18,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-string-predicate-source-guards.md","sha256":"854a040955aac53e6136ccf4d6cfbc86dc5776a3731d850320b4cdf427e7d7c0","type":"member"}
 {"bytes":6726,"lines":112,"owner":"DART-STARTUP-READING.2.1.4","path":"docs/knowledge/perl-switch-callable-literal-gap.md","sha256":"8e4796663bf6d5c822045cd7fdb16dfe61b0182edf19317d698e79f5f7a568ae","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":8126,"lines":99,"owner":"DART-STARTUP-READING.2.24.2","path":"docs/knowledge/rule-local-cursor-five-backend-admission.md","sha256":"371bf00ca62761d9fe478f74a0c113f9693a38369b112ad27bdd241020733ea1","type":"member"}
 {"bytes":15145,"lines":184,"owner":"DART-STARTUP-READING.2.24.2","path":"docs/knowledge/rule-local-cursor-neutral-contract.md","sha256":"bbb0d7eedec3e68274a20cc43155c022a94b9575b968505908f9a5a1d75b4a99","type":"member"}
 {"bytes":3105,"lines":47,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rule-local-cursor-ownership-decision.md","sha256":"95f9f9c1eced9004d6255f494766388fbe6190e40b3c60e2702fda89e77aa109","type":"member"}
-{"bytes":5831,"lines":66,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rule-local-cursor-public-no-drift.md","sha256":"c5fd8ae0dc1b9fa540e3d11db0d6f8c09a08d6194546dbc477375878daa1abd8","type":"member"}

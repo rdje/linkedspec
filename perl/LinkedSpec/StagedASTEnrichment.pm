@@ -122,6 +122,9 @@ sub new {
 sub enrich_ast {
  my ($self, $ast, %args) = @_;
  my $common = _validated_enrichment_args(\%args);
+ my $diagnostic_budget = {
+  remaining_diagnostic_bytes => $common->{caller_ceilings}{max_diagnostic_bytes},
+ };
  my $working = _clone_ast($ast);
  my @discovered;
  _discover_current_depth($working, [], \@discovered);
@@ -132,6 +135,7 @@ sub enrich_ast {
   $common,
   1,
   {},
+  $diagnostic_budget,
  );
  my $settled = _execute_depth(
   $self,
@@ -139,6 +143,7 @@ sub enrich_ast {
   $plans,
   undef,
   {},
+  $diagnostic_budget,
  );
  return {
   ast => $working,
@@ -174,6 +179,7 @@ sub enrich_recursively {
    $common,
    $depth,
    \%lineage_by_marker,
+   $invocation,
   );
   my $settled = _execute_depth(
    $self,
@@ -181,6 +187,7 @@ sub enrich_recursively {
    $plans,
    $invocation,
    \%processed_marker,
+   $invocation,
   );
   $processed_marker{refaddr($_->{marker})} = 1 for @$plans;
   @lineage_by_marker{keys %{$settled->{lineage_by_marker}}}
@@ -321,7 +328,8 @@ sub _validated_recursive_invocation {
 }
 
 sub _prepare_depth {
- my ($self, $working, $discovered, $common, $stage_depth, $lineage_by_marker) = @_;
+ my ($self, $working, $discovered, $common, $stage_depth, $lineage_by_marker,
+  $diagnostic_budget) = @_;
  my $state = _state($self);
  my $declaring_spec_id = $common->{declaring_spec_id};
 
@@ -429,7 +437,9 @@ sub _prepare_depth {
 
  @plans = sort { _compare_plans($a, $b) } @plans;
  for my $plan (@plans) {
-  _validate_stitch_target($working, $plan)
+  _budgeted_plan_operation($diagnostic_budget, $plan, sub {
+   _validate_stitch_target($working, $plan)
+  })
  }
  for my $plan (@plans) {
   $plan->{preflight_diagnostic} = _static_chain_diagnostic($plan)
@@ -437,18 +447,20 @@ sub _prepare_depth {
  for my $plan (@plans) {
   next unless defined($plan->{preflight_diagnostic})
    && $plan->{sidecar}{failure_policy} eq 'fail';
-  _throw(%{_bounded_diagnostic(undef, $plan, $plan->{preflight_diagnostic})})
+  _throw(%{_bounded_diagnostic($diagnostic_budget, $plan, $plan->{preflight_diagnostic})})
  }
  return \@plans
 }
 
 sub _execute_depth {
- my ($self, $working, $plans, $invocation, $processed_marker) = @_;
+ my ($self, $working, $plans, $invocation, $processed_marker, $diagnostic_budget) = @_;
  my $state = _state($self);
  my @diagnostics;
  my %lineage_by_marker;
  for my $plan (@$plans) {
-  _validate_stitch_target($working, $plan);
+  _budgeted_plan_operation($diagnostic_budget, $plan, sub {
+   _validate_stitch_target($working, $plan)
+  });
   my $sidecar = $plan->{sidecar};
   my $diagnostic = $plan->{preflight_diagnostic};
   my ($returned, $callback_error);
@@ -458,7 +470,9 @@ sub _execute_depth {
     if defined($invocation);
   }
   unless (defined($diagnostic)) {
-   my $cached = _cached_execution_plan($state, $plan);
+   my $cached = _budgeted_plan_operation($diagnostic_budget, $plan, sub {
+    _cached_execution_plan($state, $plan)
+   });
    my $request = _child_request($plan, $invocation);
    $context = _new_execution_context($invocation, $plan)
     if defined($invocation);
@@ -528,28 +542,34 @@ sub _execute_depth {
     $processed_marker,
     \%lineage_by_marker,
    );
-   _stitch_value($working, $plan, $result);
+   _budgeted_plan_operation($diagnostic_budget, $plan, sub {
+    _stitch_value($working, $plan, $result)
+   });
    $sidecar->{state} = 'succeeded';
    next
   }
 
-  $diagnostic = _bounded_diagnostic($invocation, $plan, $diagnostic);
+  $diagnostic = _bounded_diagnostic($diagnostic_budget, $plan, $diagnostic);
   push @diagnostics, _clone_plain($diagnostic);
   $sidecar->{diagnostic} = _clone_plain($diagnostic);
   if ($sidecar->{failure_policy} eq 'fail') {
    _throw(%$diagnostic)
   } elsif ($sidecar->{failure_policy} eq 'keep_text') {
-   _materialize_marker_text($working, $plan);
+   _budgeted_plan_operation($diagnostic_budget, $plan, sub {
+    _materialize_marker_text($working, $plan)
+   });
    $sidecar->{state} = 'failed_keep_text';
   } elsif ($sidecar->{failure_policy} eq 'diagnostic_node') {
-   _stitch_value(
-    $working,
-    $plan,
-    {
-     kind => 'staged_parse_diagnostic',
-     diagnostic => _clone_plain($diagnostic),
-    },
-   );
+   _budgeted_plan_operation($diagnostic_budget, $plan, sub {
+    _stitch_value(
+     $working,
+     $plan,
+     {
+      kind => 'staged_parse_diagnostic',
+      diagnostic => _clone_plain($diagnostic),
+     },
+    )
+   });
    $sidecar->{state} = 'failed_diagnostic_node';
   } else {
    _internal_error('validated failure policy drifted during execution')
@@ -811,13 +831,29 @@ sub _collect_new_marker_lineage {
  return
 }
 
+# Only wrap operations that have not already charged a diagnostic. In particular,
+# failure-policy throws must not be caught and charged a second time.
+sub _budgeted_plan_operation {
+ my ($budget, $plan, $operation) = @_;
+ my ($result, $error);
+ {
+  local $@;
+  my $ok = eval { $result = $operation->(); 1 };
+  $error = $@ unless $ok;
+ }
+ if (defined $error) {
+  die $error unless is_error($error);
+  _throw(%{_bounded_diagnostic($budget, $plan, {%$error})})
+ }
+ return $result
+}
+
 sub _bounded_diagnostic {
- my ($invocation, $plan, $diagnostic) = @_;
+ my ($budget, $plan, $diagnostic) = @_;
  my $owned = _clone_plain($diagnostic);
- return $owned unless defined $invocation;
  my $maximum = $plan->{sidecar}{effective}{max_diagnostic_bytes};
- $maximum = $invocation->{remaining_diagnostic_bytes}
-  if $invocation->{remaining_diagnostic_bytes} < $maximum;
+ $maximum = $budget->{remaining_diagnostic_bytes}
+  if $budget->{remaining_diagnostic_bytes} < $maximum;
  my $bytes = length($JSON_UTF8->encode($owned));
  if ($bytes > $maximum) {
   $owned = {
@@ -829,9 +865,12 @@ sub _bounded_diagnostic {
   };
   $bytes = length($JSON_UTF8->encode($owned));
  }
- $invocation->{remaining_diagnostic_bytes} -= $bytes;
- $invocation->{remaining_diagnostic_bytes} = 0
-  if $invocation->{remaining_diagnostic_bytes} < 0;
+ if ($bytes > $maximum) {
+  # ADR0143: fixed 61-byte record under a separate 128-byte transport ceiling.
+  # This terminal error carries no caller-controlled diagnostic or lineage.
+  _throw(code => 'staged_diagnostic_limit_exceeded', phase => 'execute')
+ }
+ $budget->{remaining_diagnostic_bytes} -= $bytes;
  return $owned
 }
 

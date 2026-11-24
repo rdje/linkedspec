@@ -3158,9 +3158,10 @@ Dart still lifts scoped flags globally; Perl retains local scope. See
 Broader `.2.16.2`/`.2.28.2`/`.2.29.2` carrier, recurrence and canonical admission
 remain deferred. These focused implementations do not claim fresh standalone
 execution or full CI. Decision2.17.1.2 settles the hard diagnostic cap repair target;
-Dart native implementation now passes focused checks; other ports and later executable adoption remain open.
+Dart and Perl native implementations now pass focused checks; other ports and later executable adoption remain open.
 The counter and provenance repairs below pass focused checks. Semantic source2.20.1 passes21/selected31;
-diagnostic2.17.2 passes58/direct19/original11, with Perl2.17.4 next.
+diagnostic2.17.2 passes58/direct19/original11. Perl2.17.4 passes39/direct143/original11 and preflight2/one-depth3;
+Rust2.17.5 is next.
 
 **Approved continuity capacity:** the director approved intake `DART-STARTUP-READING.4`.
 Containment `.8` and ADR0110 admit exactly 31 change-history files and a manifest of
@@ -3170,7 +3171,7 @@ every earlier record; 22 executions of the actual capacity validator verify the 
 The exact staged canonical gate governs landing. Other root, segment and aggregate ceilings
 remain unchanged; this closed the change-history prerequisite at containment .8.
 
-**Staged diagnostic byte boundaries — Dart focused repair passing:** the historical private six-host audit at
+**Staged diagnostic byte boundaries — Dart and Perl focused repairs passing:** the historical private six-host audit at
 659739a55c5e retains a 188-byte record under a 64-byte grant, and 375 bytes across
 siblings after the counter reaches zero. The audit distinguishes copies, entry
 narrowing, failure policies and lineage; it establishes no fresh public-carrier
@@ -3180,8 +3181,11 @@ The exact61-byte terminal code/phase record has a separate128-byte JSON ceiling.
 the target through one-depth and recursive schedulers: frozen39 new/19 existing move26 RED/32 controls
 to58 GREEN, with direct19/original11/analysis/format passing. Exact-fit, cumulative, entry, lineage,
 all-policy, prepared-stitch and fatal-preflight controls pass; returned one-depth markers stay inert.
-Other native repairs and executable/carrier/canonical adoption remain open. Perl also has confirmed fatal-preflight and
-one-depth bypasses; `.2.17.4` owns them. No other host's one-depth behavior is inferred.
+Perl2.17.4 now closes its one-depth and fatal-preflight bypasses with one shared diagnostic counter:
+frozen39 controls pass after25 RED/14 healthy, alongside unchanged legacy143, original11 native rows,
+and the existing independent preflight2/one-depth3 target checker. Caller ASTs remain unchanged on
+terminal failure and returned one-depth markers stay inert. Other native repairs and
+executable/carrier/canonical adoption remain open. No other host's one-depth behavior is inferred.
 [The staged chapter](../compiler/staged-ast-enrichment.md#current-diagnostic-byte-limitation)
 and `docs/knowledge/staged-diagnostic-byte-accounting.md` retain the scoped evidence.
 

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Full product-first PNT under22/24. DART-STARTUP-READING.2.17.2 enforces ADR0143 through Dart one-depth and recursive schedulers: one invocation budget, exact record debit, complete fallback recheck and fixed61-byte terminal error when neither fits. Frozen39 new/19 legacy tests move26 RED/32 controls to58 GREEN; direct call-counter19, original11 native rows, fatal analysis and format pass. Other ports and executable/carrier/canonical adoption remain pending; next Perl2.17.4.
+Full product-first PNT under22/24. DART-STARTUP-READING.2.17.4 enforces ADR0143 through both Perl entrypoints and fatal preflight. A required diagnostic counter replaces both undef bypasses without enabling one-depth recursion; complete fallback recheck and exact debit precede policy settlement. Frozen 39 controls move 25 RED/14 healthy to GREEN; unchanged legacy143, original11 native rows, preflight2/one-depth3 target oracle and syntax pass. Other ports and executable/carrier/canonical adoption remain pending; next Rust2.17.5.
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.17.2 enforces ADR0143 through Dart one-depth and recursive schedulers: one invocation budget, exact record debit, complete fallback recheck and fixed61-byte terminal error when neither fits. Frozen39 new/19 legacy tests move26 RED/32 controls to58 GREEN; direct call-counter19, original11 native rows, fatal analysis and format pass. Other ports and executable/carrier/canonical adoption remain pending; next Perl2.17.4. Normal hooks govern landing.
+DART-STARTUP-READING.2.17.4 enforces ADR0143 through both Perl entrypoints and fatal preflight. A required diagnostic counter replaces both undef bypasses without enabling one-depth recursion; complete fallback recheck and exact debit precede policy settlement. Frozen 39 controls move 25 RED/14 healthy to GREEN; unchanged legacy143, original11 native rows, preflight2/one-depth3 target oracle and syntax pass. Other ports and executable/carrier/canonical adoption remain pending; next Rust2.17.5. Normal hooks govern landing.
 
 ## Next Action
 
-After clean Dart landing, activate DART-STARTUP-READING.2.17.4. Repair Perl one-depth and recursive accounting, including both verified undef bypasses, with frozen RED/GREEN controls; preserve opaque markers and one-depth inert semantics. Other ports and full adoption remain owned.
+After clean Perl landing, activate DART-STARTUP-READING.2.17.5. Port the selected hard-cap contract to Rust through both native entrypoints, including prepared errors and fatal preflight. Preserve original inputs, observe frozen RED/GREEN, and keep shared canonical adoption deferred until all ports are implemented.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.17.4 —Perl hard caps and both undef bypasses repaired; frozen39/direct143/original11/preflight2/one-depth3/syntax PASS; full adoption pending.
 - DART-STARTUP-READING.2.17.2 —Hard byte caps/fixed terminal error; frozen58/direct19/original11/analysis/format PASS; other ports and carriers pending.
 - DART-STARTUP-READING.2.17.1.2 —Hard-cap repair target settled; native/carrier implementation pending; Perl preflight/one-depth controls and92-field preservation.
 - DART-STARTUP-READING.2.20.1 —Parsed matcher boundary; expanded21/selected31/original9 exact-field comparison/analysis/format PASS; broader admission deferred.
@@ -29,7 +30,6 @@ After clean Dart landing, activate DART-STARTUP-READING.2.17.4. Repair Perl one-
 - DART-STARTUP-READING.2.15.1 —Exact2 preflight; new Dart18/Perl17, direct Perl41/Dart80+cursor1 and syntax/analysis/format PASS; wider admission deferred.
 - DART-STARTUP-READING.2.14.1 —Safe array/string/typed-source ends; original14/new49/direct8/Perl14/analysis/format/book PASS; wider admission deferred.
 - DART-STARTUP-READING.2.13.2 —Eight scalar-order seams repaired; frozen53/new54/direct54/reviewer/analysis/format/book PASS; wider admission deferred.
-- DART-STARTUP-READING.2.13.1 —Frozen53/original8,31 RED22 controls, actual callbacks4, qualified Perl43/source/input REDs/direct45/book PASS.
 
 ## History
 

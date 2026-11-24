@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":7928,"lines":139,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-regex-input-context-drift.md","sha256":"21565aa6009ce8c3f2d4568205eaaf7d5642bf45dc29cbefd88bbff9542113b4","type":"member"}
 {"bytes":3698,"lines":48,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-retired-array-aliases-not-added.md","sha256":"23e7e4ab82ff0b694410ef327ee658a8d05c0314529f5da14246a2fd5dd4def2","type":"member"}
 {"bytes":5262,"lines":79,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-retv-propagation.md","sha256":"733e886fd44c9476b6212aa5299151275728d62718bd1cfdb086388f57550a00","type":"member"}
 {"bytes":5189,"lines":52,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-root-rule-selection-admission.md","sha256":"f49e75dc4988bb07396390dda18e84761c350cd5cd787494d78fd7adf0a089ce","type":"member"}
@@ -118,7 +119,7 @@
 {"bytes":4262,"lines":44,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/staged-ast-enrichment-recurring-gate.md","sha256":"317b1379691b8f783e17c3cf11fa1c62b9cc02d0670e8691aad0a044fc2cdc24","type":"member"}
 {"bytes":2716,"lines":40,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.36","path":"docs/knowledge/staged-closed-task-narrative-headroom.md","sha256":"cc2ff64d476cd43c503dcb37431d25065aab1c5c62f03b854b14181e5820f69c","type":"member"}
 {"bytes":5427,"lines":45,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/staged-consumer-current-projection-lockstep.md","sha256":"c7034874cee3a92d5dbfd598f8b6973a3591c6c32cf444992b14b8448b4d3b80","type":"member"}
-{"bytes":22885,"lines":397,"owner":"DART-STARTUP-READING.2.17.2","path":"docs/knowledge/staged-diagnostic-byte-accounting.md","sha256":"dafbcb4f9ae6d9d03e0c5000d979a4b6aae198523636a36eef484d1a6a1a7597","type":"member"}
+{"bytes":22942,"lines":400,"owner":"DART-STARTUP-READING.2.17.4","path":"docs/knowledge/staged-diagnostic-byte-accounting.md","sha256":"6355f62d97bef99fa6facfeacb4fd36364f6b473ae00b568c35df474ae9b9850","type":"member"}
 {"bytes":5477,"lines":84,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/staged-linked-parsing-architecture.md","sha256":"961e5cdb6fa30ea6aa8fc5bae978eeebdb12759988455846faca76a4e1bb9898","type":"member"}
 {"bytes":3486,"lines":53,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/staged-parse-job-annotation-contract.md","sha256":"cd524d2b1db839467ed5651898c87c22e9f16ec5e05453d2634b4006a507286a","type":"member"}
 {"bytes":4123,"lines":53,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/staged-parser-registry-dispatch-contract.md","sha256":"7c61df97f1e2e036948f56f102f3f8f05c532c32ebd9c15da6f05102a7fe7a34","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":5199,"lines":69,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/staged-target-preparation-gaps.md","sha256":"fc1600cdc6fad658e2a62698dd359d440a54a8a33d2e8a2ca3812b26c93a9414","type":"member"}
 {"bytes":13913,"lines":166,"owner":"DART-STARTUP-READING.2.24.2","path":"docs/knowledge/standalone-lifecycle-block-audit.md","sha256":"b8f98834e87d5184fe8eaa92bdb443c492ed4e3aee1bd418bfd06da7baab6f71","type":"member"}
 {"bytes":17960,"lines":292,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/startup-codebase-reading-inventory.md","sha256":"28c9a78315e9d20747b0de1e2b84618b060f40f2a17911f01201cacf6701b4ae","type":"member"}
-{"bytes":12467,"lines":139,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/startup-public-teaching-checker-blind-spots.md","sha256":"485e63211e64a49e71db9422fc9888a557fd07b14db2c9dc71e2d78ae9ab057f","type":"member"}
