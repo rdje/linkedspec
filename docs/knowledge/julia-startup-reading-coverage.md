@@ -139,3 +139,45 @@ print(json.dumps({'baseline':BASE,'paths':95,'physical_lines':75984,'bytes':2693
 print('PASS exact current Julia baseline identity, independent owned-range reconstruction and every child bound/digest; reading credit stays in child records.')
 JULIA_READING_COVERAGE
 ```
+
+## Verbatim closed3.2 proposal routing — November24
+
+  Proposal: The completed .3.1 audit passes52 committed records/95 sources/122 cards/80 preserved repairs; complete unchanged Julia proof passes12903 assertions,storage22/5,primary CLI and105/105 corpus. Request a one-time reading-only exception accepting the independent committed source/commit audit plus unchanged complete Julia component proof instead of canonical CI/receipt for this exact closeout. No source repair, gate change, defect closure, dormant admission, new capacity or future push/verification waiver is proposed. Alternative: authorize the prerequisite CI build-reuse implementation and dependency-compatible canonical verification before closing reading.
+
+## Diagnostic repair headroom preservation
+
+The native diagnostic repair routes only the closed3.2 proposal above verbatim.
+Its approval, all other closed fields, every Goal/Acceptance and all limits stay unchanged.
+
+```python
+# JULIA_DIAGNOSTIC_REPAIR_HEADROOM
+from pathlib import Path
+import subprocess,re
+base = '40cc6c4e174761404a0aaf58c96ae5ca24fe01da'
+tree = 'docs/tasks/JULIA-STARTUP-READING.md'
+home = 'docs/knowledge/julia-startup-reading-coverage.md'
+git = lambda name: subprocess.check_output(['git','show',base+':'+name]).decode()
+def node(text, identity):
+    start = text.index('- ID: `'+identity+'`')
+    end = text.index('\n- ID:',start+1)
+    return text[start:end]
+old = git(tree)
+closed = node(old,'JULIA-STARTUP-READING.3.2')
+field = next(line for line in closed.splitlines() if line.startswith('  Proposal:'))
+pointer = '  Proposal: Exact historical proposal: docs/knowledge/julia-startup-reading-coverage.md.'
+def verify(tree_text, home_text):
+    assert node(tree_text,'JULIA-STARTUP-READING.3.2') == closed.replace(field,pointer,1)
+    assert home_text.startswith(git(home))
+    assert home_text.splitlines().count(field) == 1
+current,card = Path(tree).read_text(),Path(home).read_text()
+verify(current,card)
+for bad_tree,bad_card in [(current,card.replace(field,field+'!',1)),
+    (current.replace('  Dependencies: .3.1 committed','  Dependencies: changed .3.1 committed',1),card)]:
+    try: verify(bad_tree,bad_card)
+    except AssertionError: pass
+    else: raise AssertionError('changed historical record was accepted')
+for name in [tree,'docs/tasks/DART-STARTUP-READING.md']:
+    fields=lambda text:[line for line in text.splitlines() if re.match(r'  (?:Goal|Acceptance):',line)]
+    assert fields(git(name)) == fields(Path(name).read_text())
+print('PASS closed Julia3.2 proposal/whole-node preservation,2 corruption controls and all original contracts')
+```

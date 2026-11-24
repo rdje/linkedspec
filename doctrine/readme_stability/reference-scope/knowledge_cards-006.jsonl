@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":16252,"lines":268,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-interpreter-helper-reading-and-false-delimiter-gap.md","sha256":"6d5c3647a80728860cae74b98a4d7ee328ad59ffb07dcd76c27e298f88be4a65","type":"member"}
 {"bytes":12853,"lines":208,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-interpreter-json-reading-and-option-table-gap.md","sha256":"bae138f3453017efa8f3d418a0713e3dbcb4658eb21a3222f171ab8ee6064a64","type":"member"}
 {"bytes":3088,"lines":35,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-interpreter-local-variable-ceiling.md","sha256":"dfb429f9476866d2e24de47e10ab378ac9f24aa55701eef80fafa337ad40b53c","type":"member"}
 {"bytes":12765,"lines":204,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-interpreter-prefix-reading-and-iteration-option-gap.md","sha256":"11d508dac997e5653c4f05cbff0d025756371770a6ee32889ed0e814a79d679b","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":19699,"lines":229,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-semantic-query-observation-reading-and-evidence-gaps.md","sha256":"666e040c79cecd4fb4d7d2723ac96d2eb85ba6acec4e8c4d8d5b9bb639c06557","type":"member"}
 {"bytes":6519,"lines":83,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-semantic-query-public-api.md","sha256":"b4626b84c359d060c6e4355c6b1541c05b5a9e3deff119d3db39d5436bbccf26","type":"member"}
 {"bytes":5454,"lines":68,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-semantic-query-traversal.md","sha256":"046aef120cfb419628e418ba94b08fa2aa8ac9b080d3a62fe121a568ec724dce","type":"member"}
-{"bytes":16539,"lines":200,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-semantic-runtime-observation-authority-map.md","sha256":"bf57412177da53a0bb610c26cf3f832c417ec9a9f62e23b8f22288664072f2fb","type":"member"}

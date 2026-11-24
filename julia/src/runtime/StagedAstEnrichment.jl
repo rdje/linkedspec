@@ -74,7 +74,11 @@ mutable struct _StagedInvocationState
     remaining_steps::Int
     total_calls::Int
     remaining_result_nodes::Int
-    remaining_diagnostic_bytes::Int
+end
+
+# Synchronous scheduler authority, independent of callback recursion/resources.
+mutable struct _StagedDiagnosticBudget
+    remaining_bytes::Int
 end
 
 struct _StagedRecursiveAuthority
@@ -1995,17 +1999,19 @@ function _staged_path_is_prefix(prefix, path)
     return all(prefix[index] == path[index] for index in eachindex(prefix))
 end
 
-function _staged_validate_prepared_depth(ast, plans)
+function _staged_validate_prepared_depth(ast, plans, budget::_StagedDiagnosticBudget)
     seen_job_ids = Dict{String,Vector{Any}}()
     for plan in plans
         job_id = String(plan.sidecar["job_id"])
-        haskey(seen_job_ids, job_id) && throw(_staged_enrichment_exception(
-            "staged_duplicate_job_id",
-            "prepare";
-            fields = ["job_id" => job_id, "parent_ast_path" => plan.path],
-        ))
-        seen_job_ids[job_id] = plan.path
-        _staged_validate_stitch_target(ast, plan)
+        _staged_budgeted_operation(budget, plan) do
+            haskey(seen_job_ids, job_id) && throw(_staged_enrichment_exception(
+                "staged_duplicate_job_id",
+                "prepare";
+                fields = ["job_id" => job_id, "parent_ast_path" => plan.path],
+            ))
+            seen_job_ids[job_id] = plan.path
+            _staged_validate_stitch_target(ast, plan)
+        end
     end
 
     claims = NamedTuple[]
@@ -2019,11 +2025,12 @@ function _staged_validate_prepared_depth(ast, plans)
             for queued in plans
                 queued === plan && continue
                 if _staged_path_is_prefix(target_path, queued.path)
-                    throw(_staged_stitch_error(
-                        plan,
-                        "staged_stitch_target_collision";
-                        fields = ["into" => into],
-                    ))
+                    throw(_staged_bounded_exception!(budget, plan,
+                        _staged_stitch_error(
+                            plan,
+                            "staged_stitch_target_collision";
+                            fields = ["into" => into],
+                        )))
                 end
             end
         end
@@ -2034,11 +2041,12 @@ function _staged_validate_prepared_depth(ast, plans)
                 (!append && _staged_path_is_prefix(target_path, prior.path)) ||
                 (!prior.append && _staged_path_is_prefix(prior.path, target_path))
             incompatible || continue
-            throw(_staged_stitch_error(
-                plan,
-                "staged_stitch_target_collision";
-                fields = ["into" => into],
-            ))
+            throw(_staged_bounded_exception!(budget, plan,
+                _staged_stitch_error(
+                    plan,
+                    "staged_stitch_target_collision";
+                    fields = ["into" => into],
+                )))
         end
         push!(claims, (path = target_path, append = append))
     end
@@ -2280,8 +2288,8 @@ function _staged_exception_from_diagnostic(diagnostic)
     )
 end
 
-function _staged_settle_failure!(working, plan, diagnostic, diagnostics)
-    owned = _staged_copy_plain(diagnostic)
+function _staged_settle_failure!(working, plan, diagnostic, diagnostics, budget)
+    owned = _staged_bounded_diagnostic!(budget, plan, diagnostic)
     push!(diagnostics, owned)
     plan.sidecar["diagnostic"] = _staged_copy_plain(owned)
     policy = plan.sidecar["failure_policy"]
@@ -2289,19 +2297,24 @@ function _staged_settle_failure!(working, plan, diagnostic, diagnostics)
         throw(_staged_exception_from_diagnostic(owned))
     elseif policy == "keep_text"
         plan.sidecar["state"] = "failed_keep_text"
-        return _staged_materialize_text(working, plan)
+        return _staged_budgeted_operation(budget, plan) do
+            _staged_materialize_text(working, plan)
+        end
     elseif policy == "diagnostic_node"
         plan.sidecar["state"] = "failed_diagnostic_node"
-        return _staged_stitch_value(
-            working,
-            plan,
-            Dict{String,Any}(
-                "kind" => "staged_parse_diagnostic",
-                "diagnostic" => _staged_copy_plain(owned),
-            ),
-        )
+        return _staged_budgeted_operation(budget, plan) do
+            _staged_stitch_value(
+                working,
+                plan,
+                Dict{String,Any}(
+                    "kind" => "staged_parse_diagnostic",
+                    "diagnostic" => _staged_copy_plain(owned),
+                ),
+            )
+        end
     end
-    throw(_staged_marker_error("staged_failure_policy_invalid", plan.sidecar))
+    throw(_staged_bounded_exception!(budget, plan,
+        _staged_marker_error("staged_failure_policy_invalid", plan.sidecar)))
 end
 
 function _staged_child_request(plan::_StagedPreparedPlan)
@@ -2433,13 +2446,13 @@ function _staged_dispatch_resource_check(
 end
 
 function _staged_bounded_diagnostic!(
-    invocation::_StagedInvocationState,
+    budget::_StagedDiagnosticBudget,
     plan::_StagedPreparedPlan,
     diagnostic,
 )
     maximum = min(
         Int(plan.effective["max_diagnostic_bytes"]),
-        invocation.remaining_diagnostic_bytes,
+        budget.remaining_bytes,
     )
     owned = _staged_copy_plain(diagnostic)
     bytes = ncodeunits(_staged_canonical_json(owned))
@@ -2453,11 +2466,50 @@ function _staged_bounded_diagnostic!(
         )
         bytes = ncodeunits(_staged_canonical_json(owned))
     end
-    invocation.remaining_diagnostic_bytes = max(
-        0,
-        invocation.remaining_diagnostic_bytes - bytes,
-    )
+    bytes <= maximum || throw(_staged_enrichment_exception(
+        "staged_diagnostic_limit_exceeded", "execute",
+    ))
+    budget.remaining_bytes -= bytes
     return owned
+end
+
+function _staged_bounded_exception!(budget, plan, error::StagedAstEnrichmentException)
+    record = to_json(error)
+    # The fixed terminal transport has separate authority; never charge it again.
+    if length(record) == 2 &&
+            get(record, "code", nothing) == "staged_diagnostic_limit_exceeded" &&
+            get(record, "phase", nothing) == "execute"
+        return error
+    end
+    return _staged_exception_from_diagnostic(
+        _staged_bounded_diagnostic!(budget, plan, record),
+    )
+end
+
+# Only wrap operations that have not charged a diagnostic. In particular, policy
+# settlement throws an already-charged record and must stay outside this helper.
+function _staged_budgeted_operation(operation::Function, budget, plan)
+    try
+        return operation()
+    catch error
+        error isa StagedAstEnrichmentException || rethrow()
+        throw(_staged_bounded_exception!(budget, plan, error))
+    end
+end
+
+function _staged_prepared_cached_plan(registry, plan, budget)
+    return _staged_budgeted_operation(budget, plan) do
+        cached = _staged_cached_plan(registry, plan)
+        expected_capabilities = Tuple(
+            String(value) for value in plan.effective["capabilities"]
+        )
+        if cached.resolved_spec_id != plan.resolved_spec_id ||
+                cached.top_rule != plan.top_rule ||
+                cached.effective_capabilities != expected_capabilities
+            throw(_staged_snapshot_exception("plan_cache"))
+        end
+        cached
+    end
 end
 
 function _staged_result_base_path(ast, plan::_StagedPreparedPlan)
@@ -2530,33 +2582,30 @@ function _staged_execute_recursive_depth!(
     plans,
     authority::_StagedRecursiveAuthority,
     invocation::_StagedInvocationState,
+    budget::_StagedDiagnosticBudget,
 )
     next_depth = _StagedQueuedMarker[]
     diagnostics = Dict{String,Any}[]
     for plan in plans
-        _staged_validate_stitch_target(working, plan)
+        _staged_budgeted_operation(budget, plan) do
+            _staged_validate_stitch_target(working, plan)
+        end
         diagnostic = plan.preflight_diagnostic
         detached_result = nothing
         detached_nodes = 0
 
         if diagnostic === nothing
-            dispatch = _staged_dispatch_resource_check(
-                authority,
-                invocation,
-                plan;
-                spend = true,
-            )
+            dispatch = _staged_budgeted_operation(budget, plan) do
+                _staged_dispatch_resource_check(
+                    authority,
+                    invocation,
+                    plan;
+                    spend = true,
+                )
+            end
             diagnostic = dispatch.diagnostic
             if diagnostic === nothing
-                cached = _staged_cached_plan(registry, plan)
-                expected_capabilities = Tuple(
-                    String(value) for value in plan.effective["capabilities"]
-                )
-                if cached.resolved_spec_id != plan.resolved_spec_id ||
-                        cached.top_rule != plan.top_rule ||
-                        cached.effective_capabilities != expected_capabilities
-                    throw(_staged_snapshot_exception("plan_cache"))
-                end
+                cached = _staged_prepared_cached_plan(registry, plan, budget)
                 context = _staged_recursive_runtime_context(
                     authority,
                     invocation,
@@ -2582,12 +2631,14 @@ function _staged_execute_recursive_depth!(
                     _staged_expire_runtime_context!(context)
                 end
                 if execution.succeeded
-                    post = _staged_dispatch_resource_check(
-                        authority,
-                        invocation,
-                        plan;
-                        spend = false,
-                    )
+                    post = _staged_budgeted_operation(budget, plan) do
+                        _staged_dispatch_resource_check(
+                            authority,
+                            invocation,
+                            plan;
+                            spend = false,
+                        )
+                    end
                     diagnostic = post.diagnostic
                     if diagnostic === nothing
                         maximum = min(
@@ -2619,12 +2670,12 @@ function _staged_execute_recursive_depth!(
         end
 
         if diagnostic !== nothing
-            bounded = _staged_bounded_diagnostic!(invocation, plan, diagnostic)
             working = _staged_settle_failure!(
                 working,
                 plan,
-                bounded,
+                diagnostic,
                 diagnostics,
+                budget,
             )
             continue
         end
@@ -2633,7 +2684,9 @@ function _staged_execute_recursive_depth!(
             0,
             invocation.remaining_result_nodes - detached_nodes,
         )
-        base_path = _staged_result_base_path(working, plan)
+        base_path = _staged_budgeted_operation(budget, plan) do
+            _staged_result_base_path(working, plan)
+        end
         child_frames = copy(plan.active_frames)
         push!(child_frames, _StagedStageFrame(
             _staged_copy_plain(plan.active_tuple),
@@ -2642,13 +2695,15 @@ function _staged_execute_recursive_depth!(
             _staged_copy_plain(plan.sidecar["provenance"]),
             String(plan.sidecar["job_id"]),
         ))
-        _staged_collect_queued_markers!(
-            detached_result,
-            base_path,
-            child_frames,
-            next_depth,
-        )
-        working = _staged_stitch_value(working, plan, detached_result)
+        working = _staged_budgeted_operation(budget, plan) do
+            _staged_collect_queued_markers!(
+                detached_result,
+                base_path,
+                child_frames,
+                next_depth,
+            )
+            _staged_stitch_value(working, plan, detached_result)
+        end
         plan.sidecar["state"] = "succeeded"
     end
     return (
@@ -2670,8 +2725,8 @@ function _enrich_staged_recursively(
         min(authority.remaining_steps, parsed_options.caller_ceilings.max_steps),
         authority.total_calls,
         parsed_options.caller_ceilings.max_result_nodes,
-        parsed_options.caller_ceilings.max_diagnostic_bytes,
     )
+    budget = _StagedDiagnosticBudget(parsed_options.caller_ceilings.max_diagnostic_bytes)
     working = _staged_copy_ast(ast)
     discovered = _StagedDiscoveredMarker[]
     _staged_discover_markers!(working, Any[], discovered)
@@ -2693,12 +2748,12 @@ function _enrich_staged_recursively(
             ) for queued in queue
         ]
         sort!(plans; lt = _staged_plan_lt)
-        _staged_validate_prepared_depth(working, plans)
+        _staged_validate_prepared_depth(working, plans, budget)
         for plan in plans
             if plan.sidecar["failure_policy"] == "fail" &&
                     plan.preflight_diagnostic !== nothing
                 bounded = _staged_bounded_diagnostic!(
-                    invocation,
+                    budget,
                     plan,
                     plan.preflight_diagnostic,
                 )
@@ -2711,6 +2766,7 @@ function _enrich_staged_recursively(
             plans,
             authority,
             invocation,
+            budget,
         )
         working = settled.working
         append!(sidecars, Dict{String,Any}[
@@ -2732,7 +2788,7 @@ function _enrich_staged_recursively(
             invocation.remaining_steps,
             invocation.total_calls,
             invocation.remaining_result_nodes,
-            invocation.remaining_diagnostic_bytes,
+            budget.remaining_bytes,
         ),
     )
 end
@@ -2744,6 +2800,7 @@ function _enrich_staged_current_depth(
     options,
 )
     parsed_options = _parse_staged_enrichment_options(options)
+    budget = _StagedDiagnosticBudget(parsed_options.caller_ceilings.max_diagnostic_bytes)
     working = _staged_copy_ast(ast)
     discovered = _StagedDiscoveredMarker[]
     _staged_discover_markers!(working, Any[], discovered)
@@ -2752,20 +2809,14 @@ function _enrich_staged_current_depth(
         for marker in discovered
     ]
     sort!(plans; lt = _staged_plan_lt)
-    _staged_validate_prepared_depth(working, plans)
+    _staged_validate_prepared_depth(working, plans, budget)
 
     diagnostics = Dict{String,Any}[]
     for plan in plans
-        _staged_validate_stitch_target(working, plan)
-        cached = _staged_cached_plan(registry, plan)
-        expected_capabilities = Tuple(
-            String(value) for value in plan.effective["capabilities"]
-        )
-        if cached.resolved_spec_id != plan.resolved_spec_id ||
-                cached.top_rule != plan.top_rule ||
-                cached.effective_capabilities != expected_capabilities
-            throw(_staged_snapshot_exception("plan_cache"))
+        _staged_budgeted_operation(budget, plan) do
+            _staged_validate_stitch_target(working, plan)
         end
+        cached = _staged_prepared_cached_plan(registry, plan, budget)
         context = _StagedRuntimeContext()
         execution = try
             value = cached.compiled_authority(_staged_child_request(plan), context)
@@ -2781,7 +2832,9 @@ function _enrich_staged_current_depth(
         if execution.succeeded
             detached = _staged_detach_result(execution.value, plan)
             if detached.succeeded
-                working = _staged_stitch_value(working, plan, detached.value)
+                working = _staged_budgeted_operation(budget, plan) do
+                    _staged_stitch_value(working, plan, detached.value)
+                end
                 plan.sidecar["state"] = "succeeded"
             else
                 working = _staged_settle_failure!(
@@ -2789,6 +2842,7 @@ function _enrich_staged_current_depth(
                     plan,
                     detached.value,
                     diagnostics,
+                    budget,
                 )
             end
         else
@@ -2797,6 +2851,7 @@ function _enrich_staged_current_depth(
                 plan,
                 _staged_child_failure_diagnostic(plan, execution.value),
                 diagnostics,
+                budget,
             )
         end
     end

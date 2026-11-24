@@ -1,19 +1,26 @@
 ---
 id: julia-staged-diagnostic-byte-boundaries
-title: Julia staged diagnostic fallback can exceed its retained byte allowance
+title: Historical Julia diagnostic overrun and guarded call admission; native repair now passing
 answers:
   - "can Julia staged diagnostics exceed max_diagnostic_bytes"
   - "does Julia staged truncation fit an exhausted diagnostic allowance"
   - "does Julia reject an exhausted staged call counter before incrementing"
   - "which task owns Julia staged diagnostic byte repair"
 date: 2026-09-11
-status: confirmed private diagnostic gap; JULIA-STARTUP-READING.2.14 pending
+status: historical gap reproduced; native2.14.2 repaired, full2.14.3 adoption pending
 tags: [julia, staged-parsing, diagnostics, budgets, startup]
 evidence: "JULIA-STARTUP-READING.1.22; activation7b70255e2986ff4e11c4f0c716adc7de84cafdf0; completes StagedAstEnrichment and StagedParseJobDeclaration, plus UnicodeCaseMapping1-343."
-reverify: "Run the exact managed recipe below; julia-startup-reading-coverage owns independent byte reconstruction."
+reverify: "Current repair: julia-staged-diagnostic-hard-caps. The historical recipe below requires its captured old runtime; julia-startup-reading-coverage owns original reading reconstruction."
 ---
 
 # Staged diagnostic accounting
+
+The following evidence and recipe preserve the September11 pre-repair state.
+Native2.14.2 now enforces ADR0143 through both APIs;
+[[julia-staged-diagnostic-hard-caps]] owns current implementation/replay and the
+prepared cancellation/clock validation repair. Full2.14.3/shared2.17.3 adoption
+remains pending. Historical oversized-success assertions below are not current
+expectations. The original four call-boundary controls pass again unchanged.
 
 The existing [[julia-staged-ast-enrichment-recursive-authority]] owns scheduling.
 Source reading completes target reservation/collision checks, finite acyclic

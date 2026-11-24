@@ -216,8 +216,8 @@ These are canonical compact UTF-8 record sizes. The same 188-byte record appears
 and as a thrown record with `fail`. Current counters debit one logical record, excluding copies and
 list punctuation. A zero counter therefore does not prove that a diagnostic fits its effective grant.
 The audit itself changes no runtime behavior or public-carrier admission. The selected repair
-contract is below; Dart, Perl and Rust native focused repairs now pass, while remaining backend fixes and
-executable/canonical adoption are pending. Tiny grants in those backends remain unreliable
+contract is below; Dart, Perl, Rust and Julia native focused repairs now pass, while Lua and
+executable/canonical adoption are pending. Tiny grants in Lua remain unreliable
 hard caps. Additional historical Perl controls confirmed fatal static-preflight
 and one-depth bypasses; its focused repair now closes both. Other hosts' one-depth behavior
 requires their own checks.
@@ -225,7 +225,7 @@ The authored fixture and `tools/probe_staged_diagnostic_bytes.sh` reproduce the 
 all outputs remain ignored local data. The earlier Dart reading is detailed in
 [Known Dart resource boundary limitations](#known-dart-resource-boundary-limitations).
 
-### Selected hard-cap repair contract — Dart, Perl and Rust focused implementations passing
+### Selected hard-cap repair contract — Dart, Perl, Rust and Julia focused implementations passing
 
 This budget covers diagnostics from prepared jobs. Input and registry validation retain their
 existing error contract; the separate 128-byte bound below is specifically the terminal
@@ -259,7 +259,7 @@ through both native scheduler entrypoints. Existing fitting diagnostics and mark
 their semantics. One-depth execution continues to leave returned markers inert. Other backend
 repairs, executable-contract adoption and supported-carrier verification remain pending.
 
-For example, a failing Dart, Perl or Rust child under a 64-byte diagnostic grant now terminates with the exact
+For example, a failing Dart, Perl, Rust or Julia child under a 64-byte diagnostic grant now terminates with the exact
 61-byte error above under all three failure policies. A 189-byte grant accepts the complete 189-byte
 fallback; 188 bytes does not. A second successful child may still finish after the first failure
 spends that allowance. A second failure must abort if no complete diagnostic fits. Entry ceilings,
@@ -284,7 +284,17 @@ giving one-depth callbacks recursive authority. Prepared stitch errors and fatal
 allowance. The original 64-byte compatibility input is preserved; its old oversized-success expectation
 becomes the selected terminal error. Crate checking, formatting and the original 11 native observations
 pass, including fitting 189-byte fallbacks and 1,671-byte complete diagnostics. The full emitted-carrier
-consumer is separately deferred until feature completion; Julia, Lua and shared adoption remain open.
+consumer is separately deferred until feature completion; Lua and shared adoption remain open.
+
+Julia `.2.14.2` passes 53 frozen cases (390 assertions), nine existing native testsets (255 assertions),
+the original 11-row probe and four unchanged ordinary/maximum call-boundary controls (13 assertions).
+Both entrypoints share diagnostic allowance without making one-depth execution recursive. Accented and
+four-byte text count UTF-8 bytes; growing lineage and prior-depth spending cannot bypass the cap.
+Prepared cancellation/clock probe validation at entry and post safe points also uses the same budget,
+even when its error phase says prepare. A 64-byte grant terminates; a fitting 4096-byte grant preserves
+the original validation record and callback count. The original 64-byte compatibility input is unchanged;
+only its pre-RED oversized-success expectation becomes the terminal error. Full reconstructed/generated/
+emitted carriers, shared vocabulary/runner registration and canonical admission remain later tasks.
 
 ## Recursion, cancellation, and detachment
 

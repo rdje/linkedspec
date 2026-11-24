@@ -2587,11 +2587,7 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 ## Current Frontier
 
-Product-first PNT under22/24. Dart/Perl/Rust native hard caps pass focused checks. Julia/Lua implementations precede full shared2.17.3; other owners remain deferred under24.
-
-| Order | Leaf | Status | Why next |
-| --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.14.1` | `pending` | Record settled ADR0143 before native2.14.2. |
+Dart/Perl/Rust/Julia native hard caps pass focused checks. Lua follows, then shared2.17.3; MEMORY.md owns the next activation. Other owners remain deferred under24.
 
 ## Decisions
 

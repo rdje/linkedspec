@@ -2494,26 +2494,33 @@ Child:: I { marker = parse_job(entry_text(), hash("node_kind", "expression", "pa
 
         diagnostic_options = _julia_staged_enrichment_options()
         diagnostic_options["caller_ceilings"]["max_diagnostic_bytes"] = 64
-        truncated = LinkedSpecJulia._enrich_staged_recursively(
-            _julia_staged_enrichment_registry(
-                (_request, _context) -> LinkedSpecJulia._staged_child_failure(
-                    Dict{String,Any}(
-                        "code" => "child_parse_error",
-                        "detail" => repeat("x", 1024),
+        exhausted = try
+            LinkedSpecJulia._enrich_staged_recursively(
+                _julia_staged_enrichment_registry(
+                    (_request, _context) -> LinkedSpecJulia._staged_child_failure(
+                        Dict{String,Any}(
+                            "code" => "child_parse_error",
+                            "detail" => repeat("x", 1024),
+                        ),
                     ),
                 ),
-            ),
-            Dict{String,Any}(
-                "payload" => _julia_staged_enrichment_marker(
-                    "bad", 0, "replace_marker", nothing, "keep_text",
+                Dict{String,Any}(
+                    "payload" => _julia_staged_enrichment_marker(
+                        "bad", 0, "replace_marker", nothing, "keep_text",
+                    ),
                 ),
-            ),
-            diagnostic_options,
-            _julia_staged_enrichment_recursive_authority(),
-        )
-        @test only(truncated.diagnostics)["code"] ==
-              "staged_diagnostic_truncated"
-        @test truncated.resources.remaining_diagnostic_bytes == 0
+                diagnostic_options,
+                _julia_staged_enrichment_recursive_authority(),
+            )
+        catch error
+            error
+        end
+        @test exhausted isa LinkedSpecJulia.StagedAstEnrichmentException
+        @test exhausted isa LinkedSpecJulia.StagedAstEnrichmentException &&
+              to_json(exhausted) == Dict{String,Any}(
+                  "code" => "staged_diagnostic_limit_exceeded",
+                  "phase" => "execute",
+              )
 
         cancel_checks = Ref(0)
         safe_cancel_authority = _julia_staged_enrichment_recursive_authority(

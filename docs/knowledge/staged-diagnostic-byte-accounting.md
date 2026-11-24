@@ -1,6 +1,6 @@
 ---
 id: staged-diagnostic-byte-accounting
-title: Dart, Perl and Rust enforce staged diagnostic hard caps; remaining ports and full adoption stay open
+title: Dart, Perl, Rust and Julia enforce staged diagnostic hard caps; Lua and full adoption stay open
 answers:
   - "what does max_diagnostic_bytes count"
   - "what happens when a staged truncation sentinel cannot fit"
@@ -9,7 +9,7 @@ answers:
   - "does Perl one-depth enrichment enforce max_diagnostic_bytes"
   - "does Dart enforce diagnostic byte limits in both enrichment entrypoints"
 date: 2026-11-24
-status: Dart, Perl and Rust focused repairs passing; remaining ports and full adoption pending
+status: Dart, Perl, Rust and Julia focused repairs passing; Lua and full adoption pending
 tags: [staged-parsing, diagnostics, budgets, contract, DART-STARTUP-READING]
 evidence: "DART-STARTUP-READING.2.17.1.1: 11 authored cases on Perl/Rust/Dart/Julia/PUC Lua/LuaJIT, 66 observations and42 independent byte-cap RED controls; no runtime repair or new policy adopted."
 reverify: "Dart: run the three focused tests and DART_DIAGNOSTIC_HARD_CAP_FOCUSED recipe below. Perl: use the native tests/probes and default target checker in perl-staged-diagnostic-hard-caps. Known-pre-repair mode requires the captured old runtime. Historical six-host audit: tools/probe_staged_diagnostic_bytes.sh at its captured epoch; check RAM headroom. Outputs stay ignored."
@@ -29,8 +29,10 @@ native scheduler entrypoints with focused checks passing. Perl2.17.4 now also pa
 focused checks through both APIs and fatal preflight; [[perl-staged-diagnostic-hard-caps]]
 owns its implementation and recipes. Rust2.17.5 now passes39 new/2 existing native tests,
 crate check/format and original11; [[rust-staged-diagnostic-hard-caps]] owns that proof.
-Julia/Lua repairs and later executable/canonical adoption retain their owners. Their tiny diagnostic
-grants remain unreliable until those repairs land; do not infer fresh carrier admission.
+Julia2.14.2 now passes frozen53 cases/390 assertions, native9/255, original11 and call13;
+[[julia-staged-diagnostic-hard-caps]] owns both-entrypoint and prepared-probe repair.
+Lua repairs and later executable/canonical adoption retain their owners. Tiny Lua diagnostic
+grants remain unreliable until that repair lands; do not infer fresh carrier admission.
 The original audit and Perl bypass controls below remain historical; neither is
 a fresh six-host/public-carrier result after these repairs.
 

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Full product-first PNT under22/24. DART-STARTUP-READING.2.17.5 enforces ADR0143 through Rust one-depth/recursive settlement and prepared/preflight errors. One synchronous diagnostic counter preserves callback authority and the public resource record; fallback recheck precedes exact debit or fixed terminal failure. Frozen39 plus existing native2 move26 RED/15 healthy to41 GREEN; original11, crate check and format pass. Original64 input and the entire prior consumer are preserved apart from the selected expectation and two focused entrypoints. Full carrier/shared adoption remains deferred; Julia follows the settled shared decision.
+Full product-first PNT under22/24. JULIA-STARTUP-READING.2.14.2 enforces ADR0143 through both native schedulers with one diagnostic counter, complete fallback recheck and fixed terminal failure. Frozen53 cases pass390 assertions after31 RED/22 healthy cases; original native9 pass255, and original11 plus call-boundary13 pass. Prepared cancellation/clock validation now shares the budget. Original64 compatibility input and all other consumer bytes are preserved. Lua and full carrier/shared/canonical adoption remain pending.
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.17.5 enforces ADR0143 through Rust one-depth/recursive settlement and prepared/preflight errors. One synchronous diagnostic counter preserves callback authority and the public resource record; fallback recheck precedes exact debit or fixed terminal failure. Frozen39 plus existing native2 move26 RED/15 healthy to41 GREEN; original11, crate check and format pass. Original64 input and the entire prior consumer are preserved apart from the selected expectation and two focused entrypoints. Full carrier/shared adoption remains deferred; Julia follows the settled shared decision. Normal hooks govern landing.
+JULIA-STARTUP-READING.2.14.2 enforces ADR0143 through both native schedulers with one diagnostic counter, complete fallback recheck and fixed terminal failure. Frozen53 cases pass390 assertions after31 RED/22 healthy cases; original native9 pass255, and original11 plus call-boundary13 pass. Prepared cancellation/clock validation now shares the budget. Original64 compatibility input and all other consumer bytes are preserved. Lua and full carrier/shared/canonical adoption remain pending. Normal hooks govern landing.
 
 ## Next Action
 
-From clean HEAD, continue JULIA-STARTUP-READING.2.14: record that the shared .2.14.1 decision is fulfilled by ADR0143/56e4bb3b, then activate implementation .2.14.2 after checking its startup prerequisites. Preserve native inputs and add frozen one-depth/recursive controls. Lua and full adoption follow.
+From clean HEAD, continue LUA-STARTUP-READING.2.26: align the already committed shared decision under .2.26.1, check real technical prerequisites, then native implementation .2.26.2. Shared executable/carrier/canonical adoption follows the native ports.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.14.2 —Both native hard caps; frozen53/390, native9/255, original11/call13 and full legacy-input preservation PASS; full carriers deferred.
 - DART-STARTUP-READING.2.17.5 —Rust hard caps; frozen39/native2/original11/crate/format and complete prior-consumer input preservation PASS; full carriers deferred.
 - DART-STARTUP-READING.2.17.4 —Perl hard caps and both undef bypasses repaired; frozen39/direct143/original11/preflight2/one-depth3/syntax PASS; full adoption pending.
 - DART-STARTUP-READING.2.17.2 —Hard byte caps/fixed terminal error; frozen58/direct19/original11/analysis/format PASS; other ports and carriers pending.
@@ -29,7 +30,6 @@ From clean HEAD, continue JULIA-STARTUP-READING.2.14: record that the shared .2.
 - DART-STARTUP-READING.2.15.4 —Typed diagnostic eager operands fixed; new21/direct82/native/fresh/source-authority PASS; receiver2.15.3 next.
 - PARSER-AUTHORING-APIS.7 —Service/AST agenda owned; five assessments deferred, current product frontier retained.
 - DART-STARTUP-READING.2.15.1 —Exact2 preflight; new Dart18/Perl17, direct Perl41/Dart80+cursor1 and syntax/analysis/format PASS; wider admission deferred.
-- DART-STARTUP-READING.2.14.1 —Safe array/string/typed-source ends; original14/new49/direct8/Perl14/analysis/format/book PASS; wider admission deferred.
 
 ## History
 

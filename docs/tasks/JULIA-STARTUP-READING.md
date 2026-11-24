@@ -1001,7 +1001,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.52`.
 
 - ID: `JULIA-STARTUP-READING.2`
-  Status: `pending`
+  Status: `in_progress`
   Goal: Preserve disjoint repair ownership for every confirmed Julia finding.
   Dependencies: Findings from .1; source repair additionally requires startup .3/.4/.5.
   Acceptance: Reuse exact existing startup owners when applicable; otherwise add bounded repair children with source mechanism, reproduction, acceptance and unblock conditions. No finding is closed by reading alone.
@@ -1372,7 +1372,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.14`
-  Status: `pending`
+  Status: `in_progress`
   Goal: Enforce retained staged diagnostic byte ceilings including fallback and exhaustion.
   Dependencies: Startup .3/.4/.5; .1.22 diagnostic intake; coordinate Dart .2.17.1 and ADR0088.
   Evidence: StagedAstEnrichment2435-2462 measures a truncation sentinel but returns it without checking whether it fits. Allowances1/64 retain187/188 bytes; two64-byte siblings retain375 after the counter reaches zero. Existing491 assertions omit retained size. Exact51 diagnostic/call assertions live in docs/knowledge/julia-staged-diagnostic-byte-boundaries.md; maximum call exhaustion is a positive Julia control.
@@ -1382,20 +1382,26 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.14.1`
-  Status: `pending`
+  Status: `done`
   Goal: Reconcile Julia diagnostic accounting with the shared tiny-ceiling policy.
   Dependencies: Startup prerequisites; Dart .2.17.1 coordinates the shared contract decision.
   Acceptance: Fix the accounting unit and compatible treatment of required sentinel fields, initial tiny positive limits, exhausted cumulative allowance, lineage growth, sidecar copies and diagnostic-node policy. Preserve exact existing evidence; do not create a conflicting backend policy or silently exempt metadata. Route independently confirmed counterpart failures to owners.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: Fulfilled by shared ownerDART2.17.1.2 at56e4bb3b; ADR0143 covers logical charge, full fallback, tiny/exhausted/lineage/all-policy behavior. Local status is aligned here; no divergent Julia policy.
+  Commit: `56e4bb3b5e35f276a13b5df976d599273530365c` (shared decision; local mirror aligned by native2.14.2).
 
 - ID: `JULIA-STARTUP-READING.2.14.2`
-  Status: `pending`
+  Status: `done`
+  Activation: `40cc6c4e174761404a0aaf58c96ae5ca24fe01da`; clean/all11/exact18.
+  Verification tier: `focused`
+  Focused checks: Both APIs/original11; fit/cumulative/entry/policy/preflight/lineage/non-ASCII; native compatibility, book/integrity.
+  Canonical trigger: Full routes/shared2.17.3/Julia2.14.3 after native ports; final push.
+  Claim verification: none: Deterministic native bounds/compatibility; no performance/admission claim.
   Goal: Repair Julia fallback and cumulative diagnostic retention under the accepted byte contract.
   Dependencies: .2.14.1 and startup prerequisites.
   Acceptance: Add independent RED/GREEN canonical UTF-8 byte measurements for small/exact/large ceilings, multiple siblings/depths, non-ASCII diagnostics and growing chains. Check the chosen fallback before retention; ensure failure/keep_text/diagnostic_node obey the shared contract without exposing partial ASTs or resetting cumulative limits. Preserve guarded maximum-call admission.
-  Verification: `pending`
-  Commit: `pending`
+  Evidence: Prepared cancellation/clock probe validation emits over-cap prepare records (cancelled103 under64). Native entry/post64/4096 controls own repair here.
+  Verification: PASS frozen53/390 after31 RED/22 controls; native9/255, original11/call13, source/book/integrity. Full proof deferred2.14.3. See julia-staged-diagnostic-hard-caps.
+  Commit: This leaf commit.
 
 - ID: `JULIA-STARTUP-READING.2.14.3`
   Status: `pending`
@@ -1627,7 +1633,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Reexecute committed source/reading/repair and component-log audits; preserve all 52 child records,80 pending repair nodes and prior evidence; normal doctrines, Knowledge/memory, both histories, mdBook rendering and all current frontier pointers.
   Canonical trigger: Reading-parent closeout; explicit director approval on 2026-09-12 grants the one-time focused/no-canonical-receipt exception under ADR0117. No later admission, repair, push, policy or dependency-build waiver.
   Acceptance: Reverify the committed .3.1 audit, preserve all repairs and close only Julia .1/.3/startup .3.5; route startup .3.6 Lua. Synchronize task/memory/book, retain incomplete overall startup .3/.4/.5 and all later admission/push requirements. Do not rebuild PGEN/RGX contrary to the director's build-on-update directive.
-  Proposal: The completed .3.1 audit passes52 committed records/95 sources/122 cards/80 preserved repairs; complete unchanged Julia proof passes12903 assertions,storage22/5,primary CLI and105/105 corpus. Request a one-time reading-only exception accepting the independent committed source/commit audit plus unchanged complete Julia component proof instead of canonical CI/receipt for this exact closeout. No source repair, gate change, defect closure, dormant admission, new capacity or future push/verification waiver is proposed. Alternative: authorize the prerequisite CI build-reuse implementation and dependency-compatible canonical verification before closing reading.
+  Proposal: Exact historical proposal: docs/knowledge/julia-startup-reading-coverage.md.
   Commit: `JULIA-STARTUP-READING.3.2 - close verified Julia reading under approved exception`
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.3.2`.
@@ -1805,19 +1811,11 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 
 ## Current Frontier
 
-Current director update, September13: the former RGX/PGEN no-rebuild restriction
-is cancelled. Normal Cargo builds are authorized; startup .80 retains optional
-freshness/performance repair ownership. Earlier dated reading-closeout evidence
-and its separate verification exceptions remain historical.
-
-Integration .2.1 audits the public callable-selector limitation introduced by
-6308ff4e24. Its three retired-syntax references now join the exact public census,
-and its fenced example explicitly says it is invalid. The full example, measured
-outcomes and pending .2.1.1/.2.1.2 runtime repair remain unchanged.
+Product-first PNT under22/24. Shared ADR0143 is settled; native Julia2.14.2 passes focused proof. Lua follows, then full carrier/shared adoption. Normal published Cargo builds remain authorized; other repositories stay read-only.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `BACKEND-INTEGRATION-GUIDES.2.2` | `pending` | Director-authorized integration activity: Rust setup/native consumer passes; add Lispish/deployment, then other guides and final .7. Normal RGX/PGEN builds are authorized. Resume conformance .1.35 afterward. |
+| 1 | `JULIA-STARTUP-READING.2.14.3` | `pending` | Full proof after Lua/shared adoption; see MEMORY.md. |
 
 ## Decisions
 

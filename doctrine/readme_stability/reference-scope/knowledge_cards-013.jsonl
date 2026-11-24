@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":13913,"lines":166,"owner":"DART-STARTUP-READING.2.24.2","path":"docs/knowledge/standalone-lifecycle-block-audit.md","sha256":"b8f98834e87d5184fe8eaa92bdb443c492ed4e3aee1bd418bfd06da7baab6f71","type":"member"}
 {"bytes":17960,"lines":292,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/startup-codebase-reading-inventory.md","sha256":"28c9a78315e9d20747b0de1e2b84618b060f40f2a17911f01201cacf6701b4ae","type":"member"}
 {"bytes":12467,"lines":139,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/startup-public-teaching-checker-blind-spots.md","sha256":"485e63211e64a49e71db9422fc9888a557fd07b14db2c9dc71e2d78ae9ab057f","type":"member"}
 {"bytes":26389,"lines":395,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/startup-task-chronology-compaction.md","sha256":"18f6e8bf14bb10760962851d21406f8e986bbe617ab58d0318c919d20432b4de","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":2519,"lines":35,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/trace-parity-proof-closed.md","sha256":"ea435b5bed05d513bc4d91e1680baae077125f6eb01fa15352fbf9166751a87a","type":"member"}
 {"bytes":1962,"lines":37,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/trace-ruleir-planning-decisions.md","sha256":"ebbdabf6e76a7215fc01d7db39b67c18bfd485d3433920317338f1491f6823ce","type":"member"}
 {"bytes":3927,"lines":64,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/trace-verbosity-and-formatting.md","sha256":"ddd83c81841a7c6b3c89fbb7bfb2045a47771aa546ba4c62dd8015b6a6449210","type":"member"}
-{"bytes":2429,"lines":36,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6.0","path":"docs/knowledge/tracked-generated-candidate-inventory.md","sha256":"149aa798c034ccf23d2124e719a52ec332866eb5e88f2b5561690fdca6f29e13","type":"member"}
