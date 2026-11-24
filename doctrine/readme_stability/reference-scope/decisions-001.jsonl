@@ -1,4 +1,4 @@
-{"member_count":15,"schema_version":1,"surface":"decisions","type":"reference_scope_page"}
+{"member_count":16,"schema_version":1,"surface":"decisions","type":"reference_scope_page"}
 {"bytes":4339,"lines":33,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/decisions/0129-producer-residual-change-history-capacity.md","sha256":"10b565e36721fccc4498dca27b338217549bf0763c860096a4a9d0f56651e5cf","type":"member"}
 {"bytes":3063,"lines":31,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/decisions/0130-finite-engineering-notes-aggregate.md","sha256":"e09b66b9a278977b67bf0edc1bc80368ae1603ae8c191285a57cf206644552b2","type":"member"}
 {"bytes":4425,"lines":34,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/decisions/0131-finite-engineering-notes-member.md","sha256":"91a1dd4978d406dc8df9b64daa7514becda0e9209f138da12f7727a440775829","type":"member"}
@@ -13,4 +13,5 @@
 {"bytes":2730,"lines":46,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.0","path":"docs/decisions/0140-generated-artifacts-out-of-git.md","sha256":"7a2040344590e9a6621aabfa9b344b8528b53c7b80cbb1d9a037b6ba4c7da424","type":"member"}
 {"bytes":7719,"lines":63,"owner":"GENERATED-TASK-INDEX.1.1","path":"docs/decisions/0141-source-driven-task-indexes.md","sha256":"9bf1ce4779f6b907282328c2ae08b7cc318e6ad6768aa03fda294694a03c19fb","type":"member"}
 {"bytes":7699,"lines":130,"owner":"DART-STARTUP-READING.2.25.3","path":"docs/decisions/0142-dart-regex-type-views.md","sha256":"fbb88772ee4d2a59a7d90f62e70cccdd5fd2e74705667370aeb7efee81352870","type":"member"}
-{"bytes":39796,"lines":188,"owner":"DART-STARTUP-READING.2.25.3","path":"docs/decisions/INDEX.md","sha256":"43895a52b018840d6e8bb9a4ef0d45bd442c2489e81c14ff218bb245825e2956","type":"member"}
+{"bytes":6149,"lines":94,"owner":"DART-STARTUP-READING.2.17.1.2","path":"docs/decisions/0143-hard-staged-diagnostic-byte-caps.md","sha256":"33cd1ca567fe5c6039a747921611217ad502c20c6e815eba2f921f8d2ef52c3d","type":"member"}
+{"bytes":40023,"lines":190,"owner":"DART-STARTUP-READING.2.17.1.2","path":"docs/decisions/INDEX.md","sha256":"9c8e30b7acbaa88720741c766592ed9918b5ad7d8a955d452d5f6e201b5c1da2","type":"member"}

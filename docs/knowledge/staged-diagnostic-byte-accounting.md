@@ -1,16 +1,33 @@
 ---
 id: staged-diagnostic-byte-accounting
-title: Shared staged diagnostic byte accounting needs an explicit unrepresentable-sentinel rule
+title: Staged diagnostics have a selected hard-cap repair contract; native repairs remain open
 answers:
   - "what does max_diagnostic_bytes count"
   - "what happens when a staged truncation sentinel cannot fit"
   - "which task owns shared staged diagnostic byte accounting"
+  - "does Perl fatal staged preflight enforce the diagnostic byte grant"
+  - "does Perl one-depth enrichment enforce max_diagnostic_bytes"
 date: 2026-11-24
-status: private-API audit complete; director selects hard cap; formal adoption and runtime repairs pending
+status: repair contract settled; backend implementation and executable/canonical adoption pending
 tags: [staged-parsing, diagnostics, budgets, contract, DART-STARTUP-READING]
 evidence: "DART-STARTUP-READING.2.17.1.1: 11 authored cases on Perl/Rust/Dart/Julia/PUC Lua/LuaJIT, 66 observations and42 independent byte-cap RED controls; no runtime repair or new policy adopted."
-reverify: "bash tools/probe_staged_diagnostic_bytes.sh; check RAM headroom first. Outputs remain ignored under .linkedspec-data/staged-diagnostic-accounting/."
+reverify: "Current preflight source witness: run tools/probe_staged_diagnostic_preflight.pl with tests/fixtures/staged_diagnostic_byte_cases.json and capability_conformance/staged_ast_enrichment_contract.json, then tools/check_staged_diagnostic_preflight.py --known-pre-repair. Historical six-host audit: tools/probe_staged_diagnostic_bytes.sh at its captured epoch; check RAM headroom. Outputs stay ignored."
 ---
+
+# Selected repair target and current implementation boundary
+
+ADR0143 is the canonical target: charge each logical
+canonical UTF-8 diagnostic once; use the effective/cumulative minimum; remeasure
+the complete five-key fallback; abort if neither record fits. The exact terminal
+record is `{"code":"staged_diagnostic_limit_exceeded","phase":"execute"}`,
+with a separate 128-byte canonical JSON transport ceiling and no unbounded context.
+It is 61 bytes; standard existing native message shapes fit within 90 bytes.
+
+This decision changes no native runtime, marker format, machine artifact or admission.
+Dart/Perl/Rust/Julia/Lua repairs and later executable/canonical adoption retain their
+owners. Current tiny diagnostic grants remain unreliable until those repairs land.
+The original audit below remains historical; the new Perl preflight control describes
+one additional current failure path, not a fresh six-host/public-carrier result.
 
 # Audit boundary and existing authority
 
@@ -151,6 +168,84 @@ resource-error transport must be separately bounded. Decision2.17.1.2 now owns
 formal adoption and the remaining accounting/transport details, followed by the
 already-owned backend repairs. This intake does not claim a runtime change.
 Finish the current2.20.1 product repair before activating that work.
+
+## Perl fatal-preflight control — November24
+
+Runtime capture: `300f0e87600e8e2b5a9e6c698e2ebe412ca3ecba`; only this leaf's authored probes/docs differ, with no native runtime edit.
+
+`tools/probe_staged_diagnostic_preflight.pl` uses the admitted opaque marker and
+frozen-registry APIs with the existing authored fixture and contract. A callback
+returns the same source-bound marker; the next depth rejects that exact cycle
+before invoking another callback. At caller grants64 and4096, the current runtime
+returns identical546-byte `staged_cycle` records. Independent compact UTF-8
+encoding rejects the first against64 and accepts the second against4096.
+
+The mechanism is distinct from the fallback recheck: `_prepare_depth` passes
+undef to `_bounded_diagnostic`, which returns before checking any allowance.
+DART-STARTUP-READING.2.17.4 owns this P1 repair after the settled decision and Dart
+implementation, including shared allowance after earlier depths. No other host's
+preflight result is inferred. The historical11-case/six-host audit is unchanged.
+
+Regenerate from the repository root; retain output only in ignored local storage:
+
+```bash
+bash tools/project_data_run.sh perl -Iperl tools/probe_staged_diagnostic_preflight.pl \
+  tests/fixtures/staged_diagnostic_byte_cases.json \
+  capability_conformance/staged_ast_enrichment_contract.json \
+  > .linkedspec-data/staged-diagnostic-preflight-original.jsonl
+```
+
+## Perl one-depth scope — same owned bypass
+
+The documented `enrich_ast` entrypoint passes undef to `_execute_depth`; the same
+early return disables its diagnostic byte accounting. The three original flat64-byte
+fixture rows are unchanged. Current keep_text/diagnostic_node/fail records are
+1674/1680/1669 bytes; the first two return a result and the third throws. Each
+invokes exactly one callback. This is Perl-only evidence, not a six-host recurrence.
+DART-STARTUP-READING.2.17.4 owns both bypasses; each other port must check its own
+one-depth and recursive entrypoints without changing one-depth inert markers.
+
+The following authored adaptation preserves inputs and changes only the API and
+its supported argument set. It creates ignored outputs, not tracked snapshots:
+
+```python
+from pathlib import Path
+import json
+out = Path('.linkedspec-data/staged-diagnostic-contract')
+out.mkdir(exist_ok=True)
+program = Path('tools/probe_staged_diagnostic_bytes.pl').read_text()
+old = '$registry->enrich_recursively('
+assert program.count(old) == 1
+program = program.replace(old, '$registry->enrich_ast(', 1)
+old = '%$options, %$recursive, cancelled => sub { 0 }, clock => sub { 0 },'
+assert program.count(old) == 1
+program = program.replace(old, '%$options,', 1)
+(out / 'one_depth_probe.pl').write_text(program)
+fixture = json.loads(Path('tests/fixtures/staged_diagnostic_byte_cases.json').read_text())
+fixture['cases'] = [row for row in fixture['cases']
+                    if row['caller_bytes'] == 64 and row['markers'] == 1
+                    and row['mode'] == 'flat']
+assert len(fixture['cases']) == 3
+(out / 'one_depth_cases.json').write_text(json.dumps(fixture, indent=2) + '\n')
+```
+
+Run that recipe with the managed Python wrapper, then:
+
+```bash
+bash tools/project_data_run.sh perl -Iperl \
+  .linkedspec-data/staged-diagnostic-contract/one_depth_probe.pl \
+  .linkedspec-data/staged-diagnostic-contract/one_depth_cases.json \
+  capability_conformance/staged_ast_enrichment_contract.json \
+  > .linkedspec-data/staged-diagnostic-contract/one-depth-original.jsonl
+bash tools/run_python_project_data.sh tools/check_staged_diagnostic_preflight.py \
+  .linkedspec-data/staged-diagnostic-preflight-original.jsonl --known-pre-repair \
+  --one-depth-output .linkedspec-data/staged-diagnostic-contract/one-depth-original.jsonl
+```
+
+Known-pre-repair mode checks four violations and one fitting control. Default mode
+is intentionally RED until the Perl repair supplies the exact bounded terminal
+record for tiny preflight and all three one-depth policies. Neither mode claims
+that native repair or later carrier/canonical admission has already passed.
 
 ## Reproduce and custody limits
 

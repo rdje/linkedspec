@@ -137,6 +137,12 @@ exposure, requires the Perl, Rust, Dart, and Julia consumers exactly once in ord
 discovery, rejects the former Dart dormant path, and requires the one stable Lua consumer exactly once per ABI in
 ordinary and canonical proof while denying inline-suite duplication.
 
+## Diagnostic-byte repair target (2026-11-24)
+
+ADR0143 (`docs/decisions/0143-hard-staged-diagnostic-byte-caps.md`) records the
+selected hard-cap accounting and terminal-error repair target. Native implementation
+and executable/canonical adoption remain pending under the existing repair owners.
+
 ## Consequences
 
 - Backend leaves consume one executable oracle rather than using an earlier backend as semantic authority.

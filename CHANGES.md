@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-24 — settle the staged diagnostic hard-cap repair contract
+
+DART-STARTUP-READING.2.17.1.2 settles the selected hard-cap repair target: logical records charged once, complete fallback rechecked, and terminal code/phase error capped separately at128 JSON bytes. No runtime, machine artifact or admission changes. Perl preflight2/one-depth3 controls reproduce four violations and one fitting control; source92 and target examples govern focused validation. Next Dart2.17.2, then Perl2.17.4/Rust2.17.5 and the existing Julia2.14/Lua2.26 owners; executable/canonical adoption follows the feature repairs.
+
 ## 2026-11-24 — separate semantic action call sources from matcher text
 
 Dart semantic source2.20.1 excludes the exact parsed same-line matcher literal and its preceding declaration from typed action call lookup and fails closed on a mismatched literal. Original17 pass after12 RED/5 controls; four inline controls catch and verify a pre-landing guard correction. Expanded21/call/query yield31 selected, with fatal analysis/format. Original9 public/typed/runtime rows differ only in two corrected call/binding references: bytes44–51 become70–81. Array traversal and broader2.20.2 remain deferred; next2.17.1.2 adopts the director-selected hard diagnostic cap.

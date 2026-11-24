@@ -3157,9 +3157,9 @@ Dart still lifts scoped flags globally; Perl retains local scope. See
 
 Broader `.2.16.2`/`.2.28.2`/`.2.29.2` carrier, recurrence and canonical admission
 remain deferred. These focused implementations do not claim fresh standalone
-execution or full CI. The director selected the hard diagnostic cap; formal2.17.1.2 adoption
-and runtime repairs follow this source slice; the counter and provenance repairs below pass focused checks.
-Semantic source2.20.1 now passes21/selected31; next2.17.1.2 formally adopts the selected hard cap.
+execution or full CI. Decision2.17.1.2 settles the hard diagnostic cap repair target;
+native implementation and later executable adoption remain open; the counter and provenance repairs below pass focused checks.
+Semantic source2.20.1 passes21/selected31; next2.17.2 implements the selected hard-cap contract in Dart.
 
 **Approved continuity capacity:** the director approved intake `DART-STARTUP-READING.4`.
 Containment `.8` and ADR0110 admit exactly 31 change-history files and a manifest of
@@ -3173,9 +3173,11 @@ remain unchanged; this closed the change-history prerequisite at containment .8.
 659739a55c5e retains a 188-byte record under a 64-byte grant, and 375 bytes across
 siblings after the counter reaches zero. The audit distinguishes copies, entry
 narrowing, failure policies and lineage; it establishes no fresh public-carrier
-admission. The director selected a hard cap: enrichment terminates when no diagnostic
-fits, including keep_text/diagnostic_node, with separately bounded resource-error
-transport. Formal decision2.17.1.2 adoption and backend repairs remain pending.
+admission. Decision2.17.1.2 now settles the repair target: charge logical diagnostics once,
+remeasure the complete fallback, and terminate when neither fits, including keep_text/diagnostic_node.
+The exact61-byte terminal code/phase record has a separate128-byte JSON ceiling. Native repairs
+and executable/canonical adoption remain open. Perl also has confirmed fatal-preflight and
+one-depth bypasses; `.2.17.4` owns them. No other host's one-depth behavior is inferred.
 [The staged chapter](../compiler/staged-ast-enrichment.md#current-diagnostic-byte-limitation)
 and `docs/knowledge/staged-diagnostic-byte-accounting.md` retain the scoped evidence.
 

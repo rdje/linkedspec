@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Full PNT, product first under22/24. Dart semantic source2.20.1 excludes the exact parsed same-line matcher literal and its preceding declaration from typed action call lookup and fails closed on a mismatched literal. Original17 pass after12 RED/5 controls; four inline controls catch and verify a pre-landing guard correction. Expanded21/call/query yield31 selected, with fatal analysis/format. Original9 public/typed/runtime rows differ only in two corrected call/binding references: bytes44–51 become70–81. Array traversal and broader2.20.2 remain deferred; next2.17.1.2 adopts the director-selected hard diagnostic cap. The hard-cap decision is recorded; formal adoption remains pending.
+Full product-first PNT under22/24. DART-STARTUP-READING.2.17.1.2 settles the selected hard-cap repair target: logical records charged once, complete fallback rechecked, and terminal code/phase error capped separately at128 JSON bytes. No runtime, machine artifact or admission changes. Perl preflight2/one-depth3 controls reproduce four violations and one fitting control; source92 and target examples govern focused validation. Next Dart2.17.2, then Perl2.17.4/Rust2.17.5 and the existing Julia2.14/Lua2.26 owners; executable/canonical adoption follows the feature repairs.
 
 ## Latest Completed Slice
 
-Dart semantic source2.20.1 excludes the exact parsed same-line matcher literal and its preceding declaration from typed action call lookup and fails closed on a mismatched literal. Original17 pass after12 RED/5 controls; four inline controls catch and verify a pre-landing guard correction. Expanded21/call/query yield31 selected, with fatal analysis/format. Original9 public/typed/runtime rows differ only in two corrected call/binding references: bytes44–51 become70–81. Array traversal and broader2.20.2 remain deferred; next2.17.1.2 adopts the director-selected hard diagnostic cap. Normal hooks govern landing.
+DART-STARTUP-READING.2.17.1.2 settles the selected hard-cap repair target: logical records charged once, complete fallback rechecked, and terminal code/phase error capped separately at128 JSON bytes. No runtime, machine artifact or admission changes. Perl preflight2/one-depth3 controls reproduce four violations and one fitting control; source92 and target examples govern focused validation. Next Dart2.17.2, then Perl2.17.4/Rust2.17.5 and the existing Julia2.14/Lua2.26 owners; executable/canonical adoption follows the feature repairs. Normal hooks govern landing.
 
 ## Next Action
 
-After clean semantic source landing, activate DART-STARTUP-READING.2.17.1.2 to formally adopt the director-selected hard cap and bounded resource-error transport. Raw-query2.21.1 remains owned after that policy work.
+After clean decision landing, activate DART-STARTUP-READING.2.17.2. Implement hard limits and the fixed terminal error through Dart one-depth/recursive failure paths, with original controls, exact-fit/cumulative/policy/lineage/preflight checks. Other ports and later full adoption remain owned.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.17.1.2 —Hard-cap repair target settled; native/carrier implementation pending; Perl preflight/one-depth controls and92-field preservation.
 - DART-STARTUP-READING.2.20.1 —Parsed matcher boundary; expanded21/selected31/original9 exact-field comparison/analysis/format PASS; broader admission deferred.
 - DART-STARTUP-READING.2.19.1 —Original-type validation; unchanged26/selected64/neutral17/source88/analysis/format PASS; broader admission deferred.
 - DART-STARTUP-READING.2.18.1 —Overflow-safe call admission;new19/selected38/analysis/format PASS after6 RED/13 controls; near-limit carriers deferred.
@@ -29,7 +30,6 @@ After clean semantic source landing, activate DART-STARTUP-READING.2.17.1.2 to f
 - DART-STARTUP-READING.2.13.2 —Eight scalar-order seams repaired; frozen53/new54/direct54/reviewer/analysis/format/book PASS; wider admission deferred.
 - DART-STARTUP-READING.2.13.1 —Frozen53/original8,31 RED22 controls, actual callbacks4, qualified Perl43/source/input REDs/direct45/book PASS.
 - DART-STARTUP-READING.2.12.2 —Finite arithmetic/text fixed; unchanged61/new64/direct27/analysis/format/book PASS; wider admission deferred.
-- DART-STARTUP-READING.2.12.1 —Contract61/original11,32 RED/29 controls, Perl13/source,2 actual input REDs, neutral1/direct26/book PASS; runtime next.
 
 ## History
 

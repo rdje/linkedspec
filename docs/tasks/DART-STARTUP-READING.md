@@ -747,8 +747,8 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Exact declared ranges and full baseline identity; trace/typed-source/Unicode tests and direct typed-source/Unicode neutral authorities; Knowledge, histories, rendered book, preservation and all doctrines.
   Canonical trigger: `none` — ordinary bounded reading and documentation; no executable, contract, infrastructure or dependency changes.
-  Comprehension: Trace tail registers teardown for managed temporary directories. Typed-source tests exercise three source entries, seven coordinate rows, six direct spans, three ordered-derived cases, detached values, four exact privacy-filtered errors and 92 projection rows plus seven aliases. Three mark/cursor/alias fixtures execute through native/reconstructed/generated-plan routes without an independent emitted module. Casing consumes all twelve neutral fixtures through direct/helper/receiver/array paths. Classifier checks metadata, both endpoints of806 ranges, sentinel denials, fixture membership/distinctness and UTF-16-safe prefix splits. Unicode identity checks artifacts, loaders, in-process CLI, selector diagnostics/traces and a fresh offline package with fatal emitted analysis/exit0 execution; the file CLI covers the supplementary label, while inline CLI covers all labels. Eight negative fixtures reject four roles on two AST trust paths with exact diagnostics; source colon/newline exceptions and adjacent identifier grammars stay explicit. Existing body-fluent suffix loss .2.6 remains outside those passing isolation fixtures. Unicode routes1-70 begins declaration/edge identity and the invalid suffix list.
-  Verification: Physically read trace261-269 EOF, typed-source1-210/211-420 EOF, casing1-58 EOF, classifier1-84 EOF, identity1-208/209-416 EOF, negative isolation1-222/223-443 EOF and routes1-70 in untruncated output. Exact1500 fragments/44020 bytes and pinned digest pass; all115 baseline paths remain identical. All29 tests in seven selected files pass, including fresh-cache emitted Unicode execution; whole routes-test execution adds no unread suffix credit. Neutral typed-source14/0/231, Unicode labels806/9/8/2 and casing1563/1581 mappings,158/464 ranges,12 fixtures pass. Coverage/preservation, Knowledge/book/memory/histories, diff hygiene and all doctrines govern the focused commit. Prior .2.3/.2.6/.2.13 defects remain open; no source or other-backend runtime change.
+  Comprehension: Exact historical .1.53 narrative: docs/knowledge/unicode-rule-label-contract.md.
+  Verification: Exact historical .1.53 narrative: docs/knowledge/unicode-rule-label-contract.md.
   Commit: `DART-STARTUP-READING.1.53 - read typed source and Unicode consumers`
 
 - ID: `DART-STARTUP-READING.1.54`
@@ -2005,8 +2005,8 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Acceptance: Define the accounting unit and behavior when the governed sentinel itself cannot fit, including initial tiny positive limits, exhausted cumulative allowance, stage-chain growth, sidecar copies and diagnostic-node policy. Preserve authority narrowing; do not silently exempt unlimited fallback metadata. Audit the reference and other staged backend authorities with exact probes and route separately confirmed gaps before selecting the compatible repair.
   Additional evidence: Julia .1.22 independently confirms the same187/188/375-byte retained overruns and correct maximum-call rejection. Julia .2.14 depends on this shared accounting decision and owns its backend implementation/carrier proof; docs/knowledge/julia-staged-diagnostic-byte-boundaries.md preserves exact controls. Original Dart measurements and .2.18 call repair remain unchanged.
   Additional Lua evidence: Lua .1.24 confirms the same 187/188/375-byte retained overruns with complete private recursive results and correct maximum-exact call exhaustion. Lua .2.26 depends on this shared accounting decision and owns backend repair/carrier proof; docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md preserves the independent observations. Original Dart/Julia evidence remains unchanged.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: Audit1.1 and target decision1.2 complete. Parent closeout/executable adoption is owned by2.17.3 after native repairs and canonical verification.
+  Commit: `pending` final2.17.3 closeout.
 
 - ID: `DART-STARTUP-READING.2.17.1.1`
   Status: `done`
@@ -2021,13 +2021,18 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Commit: `DART-STARTUP-READING.2.17.1.1: audit staged diagnostic byte accounting`
 
 - ID: `DART-STARTUP-READING.2.17.1.2`
-  Status: `pending`
+  Status: `done`
+  Activation: `300f0e87600e8e2b5a9e6c698e2ebe412ca3ecba`; clean31/all11/exact21.
+  Verification tier: `focused`
+  Focused checks: Audit reconciliation, native error carriers, bounded target examples, book and integrity.
+  Canonical trigger: Executable contract/carrier adoption after backend repairs; final clean push.
+  Claim verification: none: Deterministic bound/source checks and repair decision; no implementation/admission/performance claim.
   Goal: Settle the accounting and unrepresentable-sentinel rule from the completed audit.
-  Decision intake2026-11-24: Director selects hard cap; terminate when no diagnostic fits, even keep_text/diagnostic_node, with separately bounded resource-error transport. Adoption/implementation pending clean current2.20.1 landing; no elapsed-time inference.
+  Decision intake2026-11-24: Director selects hard cap; terminate when no diagnostic fits, even keep_text/diagnostic_node, with separately bounded resource-error transport. Selection recorded at300f0e876; ADR0143 settles the repair target here. Native implementation and executable/canonical adoption remain pending.
   Dependencies: `.2.17.1.1` and any required missing evidence; preserve parent acceptance.
   Acceptance: State exactly which bytes and copies consume authority and what happens when required context cannot fit. Reconcile exact failure policies and narrowing without unlimited metadata exemptions; involve the director only for a genuine unresolved contract conflict. Own every backend implementation and compatibility consequence. Shared contract/schema adoption and public admission require the appropriate canonical boundary; this decision does not itself assert implementation.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: ADR0143 fixes target unit/minimum/recheck/terminal128-byte transport and policy override; no runtime/admission change. Perl preflight2/one-depth3 controls pass known-gap mode with four violations/one fit; default target RED1. Source-based one-depth recipe regenerates executed inputs exactly. Native carriers reviewed; source92, book and integrity govern landing. Backend repairs precede executable/canonical adoption.
+  Commit: This commit.
 
 
 - ID: `DART-STARTUP-READING.2.17.2`
@@ -2052,6 +2057,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Dependencies: `.2.17.1`; priority P1, after accounting decision.
   Evidence: .2.17.1.1 native opaque-marker probe reproduces187/188/375-byte tiny/sibling overruns; entry64 retains188; lineage retains376; fail throws188. Full diagnostic1674 differs from logical-marker peers. Recipe/card: docs/knowledge/staged-diagnostic-byte-accounting.md.
   Acceptance: Preserve native provenance and all policies; enforce selected effective/cumulative limits, retain focused controls, then separately verify supported carriers before public closeout.
+  Preflight witness: New admitted-API probe tools/probe_staged_diagnostic_preflight.pl repeats one marker; one callback precedes fatal static-cycle validation. Grants64/4096 return identical546-byte records. _prepare_depth passes undef to _bounded_diagnostic, which returns before effective/cumulative checking.
+  One-depth witness: enrich_ast also passes undef into _execute_depth. Three unchanged flat64-byte fixture rows return/throw full1674/1680/1669-byte records across keep_text/diagnostic_node/fail. The same early return bypasses every one-depth byte charge; preserve one-depth inert-marker semantics while repairing it.
+  Repair scheduling: P1 after decision2.17.1.2 and Dart2.17.2; cover fatal preflight with shared prior-depth allowance, not only callback failures. Producer/inputs remain authored; outputs ignored.
   Verification: `pending`
   Commit: `pending`
 
@@ -2564,14 +2572,15 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 ## Current Frontier
 
-Product-first PNT under22/24. Inline2.29.1 passes44/selected197 and Perl13 including the existing scoped-policy contrast. Audit2.17.1.1 records66 API observations/42 byte-cap RED controls. Director selects hard cap;2.17.1.2 adoption follows current landing; independent call-counter2.18.1 passesnew19/selected38 selected. Provenance2.19.1 passes26/selected64 and original17/neutral0 mismatches. Semantic source2.20.1 passes21/selected31 and original9 exact-field comparison. Next2.17.1.2 adopts the director-selected hard diagnostic cap.
+Product-first PNT under22/24. Inline2.29.1 passes44/selected197 and Perl13 including the existing scoped-policy contrast. Audit2.17.1.1 records66 API observations/42 byte-cap RED controls. Hard-cap decision2.17.1.2 settled; native repairs next; independent call-counter2.18.1 passesnew19/selected38 selected. Provenance2.19.1 passes26/selected64 and original17/neutral0 mismatches. Semantic source2.20.1 passes21/selected31 and original9 exact-field comparison. Next2.17.2 implements the selected contract in Dart, followed by Perl4/Rust5 and existing Julia/Lua owners.
 Broader2.12.3/2.13.3/2.14.2/2.15.2/2.16.2/2.28.2/2.29.2, mixed2.12.4/source2.13.4 and maintenance stay deferred.
 Entry3.2.3.1 retains its separate director question.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.17.1.2` | `pending` | Adopt the director-selected hard cap and bounded resource-error transport. |
-| 2 | `DART-STARTUP-READING.2.21.1` | `pending` | Admit safe rejection evidence without retaining arbitrary caller objects. |
+| 1 | `DART-STARTUP-READING.2.17.2` | `pending` | Implement the selected hard cap through Dart one-depth and recursive paths. |
+| 2 | `DART-STARTUP-READING.2.17.4` | `pending` | Repair Perl byte accounting including both verified undef bypasses. |
+| 3 | `DART-STARTUP-READING.2.17.5` | `pending` | Port the shared hard-cap target to Rust; Julia/Lua owners follow. |
 
 ## Decisions
 

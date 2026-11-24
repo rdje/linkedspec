@@ -1,21 +1,21 @@
 # MEMORY
 
-- activation_commit: `e5cf92acaa9b62ecf0ac27fbb5711091f893e031` — semantic source repair base; derive HEAD from Git.
-- latest_completed_leaf: `DART-STARTUP-READING.2.20.1`; subject `DART-STARTUP-READING.2.20.1: exclude matcher text from semantic call sources`.
-- active_work_unit: `DART-STARTUP-READING.2.20.1` (completed at intended clean landing); inline regression fixed; byte director choice recorded.
+- activation_commit: `300f0e87600e8e2b5a9e6c698e2ebe412ca3ecba` — clean hard-cap decision activation; derive HEAD from Git.
+- latest_completed_leaf: `DART-STARTUP-READING.2.17.1.2`; subject `DART-STARTUP-READING.2.17.1.2: settle the staged diagnostic hard-cap repair contract`.
+- active_work_unit: `DART-STARTUP-READING.2.17.1.2` (completed at intended clean landing); native implementation and executable adoption remain pending.
 - run_state: Full PNT, product first under22/24; continue until paused/stopped or exhausted.
-- next_action: Activate2.17.1.2 to adopt director-selected hard diagnostic cap and bounded resource-error transport, then backend repairs; raw-query2.21.1 remains pending.
-- in_flight_uncommitted: None at intended clean post-commit handoff; first normal22023 stopped143 before landing and corrected21/selected31 verified.
-- local_execution_record: .linkedspec-data/dart-semantic-call-source-current-jobs.json; normal landing/exact file identities govern completion.
-- latest_checkpoint: e5cf92acaa9b62ecf0ac27fbb5711091f893e031; normal72110 actual0/all11/post-pointer/brief0/clean; exact25/source5/historical instrument/archive slice plus diffSHAba6326b2 verified. No canonical receipt/push.
-- current_home: docs/knowledge/dart-semantic-call-projection-counterexamples.md; matcher source repair passes21/selected31 and exact original9 comparison (only two corrected refs44–51→70–81). Broader2.20.2, array67 and target2.22 remain separate.
+- next_action: Activate Dart2.17.2; implement logical hard cap/remeasured fallback/fixed terminal error across one-depth and recursive paths. Then Perl4/Rust5/Julia2.14/Lua2.26; executable/canonical adoption follows.
+- in_flight_uncommitted: None at intended clean post-commit handoff; decision landing/exact verification govern completion.
+- local_execution_record: .linkedspec-data/staged-diagnostic-contract-current-jobs.json; prior semantic journal completed normal32182/post77831/exact21/source4.
+- latest_checkpoint: 300f0e87600e8e2b5a9e6c698e2ebe412ca3ecba; normal32182 actual0/all11/post-pointer/brief0/clean; post77831 actual0/exact21/source4/original program/diffSHA62e5c82d verified. No canonical receipt/push.
+- current_home: ADR0143 selected repair contract and docs/knowledge/staged-diagnostic-byte-accounting.md. No runtime implementation claimed; historical66/RED42 remains qualified at659739.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
 - other_product_homes: docs/knowledge/dart-large-number-helper-corruption.md; docs/knowledge/dart-helper-unicode-order-gap.md; docs/knowledge/dart-slice-end-overflow.md. Use Knowledge Map if a path/query changed; do not excavate old live chronology.
 - canonical_boundary: Last full receipt is constructor0a9cfa1e7; exact full Dart3565/CLI66x2/corpus105 and prior qualified gates apply to that identity. Later focused commits do not inherit its canonical receipt.
 - deferred_verification: Broader2.8.2/2.9.2/2.10/2.12.3/2.13.3/2.14.2/2.15.2/2.16.2/2.28.2, startup54.3/full3.2/51.1 retain owners until the agreed product implementations are ready.
-- deferred_decisions: Byte2.17.1.2 director selects hard record cap/terminal failure with separately bounded resource-error transport; formal adoption/repairs follow current landing. DART2.12.4 mixed integer/double precision/coercion and Entry3.2.3.1 keep their existing questions; neither blocks current work. Perl noncharacter diagnostics remain2.13.4-owned.
+- deferred_decisions: Byte2.17.1.2 director selects hard record cap/terminal failure with separately bounded resource-error transport; target contract settled; native repairs and later executable/canonical adoption remain pending. DART2.12.4 mixed integer/double precision/coercion and Entry3.2.3.1 keep their existing questions; neither blocks current work. Perl noncharacter diagnostics remain2.13.4-owned.
 - secondary_findings: DART2.30 owns returned-marker charge27 versus peer1, deferred P2 after byte repair. DART2.27 owns stale Perl-only emitter intro; SPEC…7.2.2.1 owns quoted helper metadata. Keep secondary work deferred under24.
 - discussion: PARSER-AUTHORING-APIS.8–.12/closure6 stay deferred. Canonical docs/knowledge/parser-authoring-dbinp-intake.md owns the service/AST agenda; prefer coherent native APIs with no additional mandatory file, optional manifests only after a worked flow proves need.
 - maintenance: Artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain deferred owners. Known managed-wrapper setpgid recurrence remains SESSION.7-owned; it did not prevent the verified final book render.

@@ -204,7 +204,7 @@ truncation record, but that replacement can itself exceed the allowance; see the
 
 ### Current diagnostic byte limitation
 
-A focused frozen-callback API audit reproduces the fallback-size gap in Perl, Rust, Dart, Julia,
+A focused recursive frozen-callback API audit reproduces the fallback-size gap in Perl, Rust, Dart, Julia,
 PUC Lua and LuaJIT. A 64-byte allowance retains an 188-byte record; two failing siblings retain
 188 + 187 bytes while reporting zero remaining. Narrowing the registry entry to 64 with a 4096-byte
 caller grant still retains 188 bytes. One ancestor expands the record to 373 bytes in the logical-marker
@@ -214,14 +214,47 @@ These are canonical compact UTF-8 record sizes. The same 188-byte record appears
 `keep_text` (diagnostic list and sidecar), three times with `diagnostic_node` (also in the AST),
 and as a thrown record with `fail`. Current counters debit one logical record, excluding copies and
 list punctuation. A zero counter therefore does not prove that a diagnostic fits its effective grant.
-The accounting rule and behavior when required context cannot fit remain under
-`DART-STARTUP-READING.2.17.1.2`; the audit does not change runtime behavior or establish fresh
-public-carrier proof. The director selected termination when no diagnostic fits, even under
-`keep_text` or `diagnostic_node`, with separately bounded resource-error transport. Formal
-adoption and backend repairs are pending; current tiny grants remain unreliable hard caps.
+The audit changes no runtime behavior or public-carrier admission. The selected repair
+contract is below; backend fixes and executable/canonical adoption are pending. Current tiny
+grants remain unreliable hard caps. Additional Perl controls confirm fatal static-preflight
+and one-depth bypasses; other hosts' one-depth behavior requires their own checks.
 The authored fixture and `tools/probe_staged_diagnostic_bytes.sh` reproduce the bounded audit;
 all outputs remain ignored local data. The earlier Dart reading is detailed in
 [Known Dart resource boundary limitations](#known-dart-resource-boundary-limitations).
+
+### Selected hard-cap repair contract — implementation pending
+
+This budget covers diagnostics from prepared jobs. Input and registry validation retain their
+existing error contract; the separate 128-byte bound below is specifically the terminal
+diagnostic-budget error record.
+
+`max_diagnostic_bytes` will bound canonical compact UTF-8 JSON bytes of logical diagnostic
+records across one enrichment invocation, whether one-depth or recursive. Each separate
+failure is charged once; presentation copies in sidecars, lists or diagnostic nodes are not
+additional charges. This is a logical-record limit, not a heap or whole-response-size limit.
+
+For each actual diagnostic, use the smaller of the effective entry ceiling and remaining
+invocation allowance. Keep the complete normalized record if it fits. Otherwise build and remeasure the
+complete existing five-key truncation record, including its lineage and job identity. A fitting
+record is charged exactly once. Both sibling and later-depth failures use the remaining allowance;
+preflight has no exemption. No fixed minimum grant or free context is introduced.
+
+If neither record fits, abort before publishing a partial AST/result/sidecar, including under
+`keep_text` and `diagnostic_node`. The selected terminal error record is exactly:
+
+```json
+{"code":"staged_diagnostic_limit_exceeded","phase":"execute"}
+```
+
+That record has a separate 128-byte compact UTF-8 JSON ceiling; it is 61 bytes and contains no
+unbounded child error, lineage, job id or caller text. It is not recursively charged to the exhausted
+diagnostic allowance. A zero initial grant still rejects; a tiny positive grant remains valid for
+successful work. A later success need not fail merely because prior diagnostics spent the allowance.
+
+ADR0143 records this target under `DART-STARTUP-READING.2.17.1.2`. Native backend repairs come next,
+then executable-contract and supported-carrier verification. The terminal code and hard-cap enforcement
+are **not implemented or admitted by this decision**; existing fitting diagnostics and marker formats
+retain their semantics. One-depth execution continues to leave returned markers inert.
 
 ## Recursion, cancellation, and detachment
 
