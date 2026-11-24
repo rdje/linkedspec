@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-24 — preserve parsed matcher ownership during semantic call lookup
+
+Static edge source evidence includes an attached matcher. The call cursor previously searched that whole range by name and could consume matcher text. Repair2.20.1 uses the exact parsed slash literal on the same authored line, validates it after any header/slot prefix, and advances only the private action lookup range. First normal22023 was safely stopped143 with no residue and unchanged HEAD. Source refs still use the original physical string and existing code-unit-to-byte/scalar map; normalized ActionIR spans are not substituted for physical positions. Original17 move12 RED/5 controls to GREEN. Inline4 RED/17 controls expose an overstrict first guard before landing; corrected unchanged21/selected31 and original9 exact-field comparison isolate the two corrected refs. Necessary capacity routing preserves closed1.52 comprehension/verification verbatim, with90 field corruption controls; no limits or original contracts change.
+
 ## 2026-11-24 — separate provenance values from diagnostic labels
 
 Provenance2.19.1 captures each raw field once and requires original strings before source lookup/typed spans. Fallback labels remain diagnostic data, while explicit literal labels still authorize their caller-owned sources. Original17 inputs match exactly; neutral mismatches6→0 and unchanged26/selected64 pass. The canonical provenance card retains the source recipe, scope and RED/GREEN controls. This note requires the normal clean-suffix history rollover; source preservation retains88 verbatim fields without changing contracts/caps.

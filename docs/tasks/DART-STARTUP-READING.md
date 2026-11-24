@@ -735,8 +735,8 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Exact declared ranges and full baseline identity; staged enrichment/registry/lifecycle/trace tests and direct staged/lifecycle neutral authorities and trace API contract reconciliation; Knowledge, histories, rendered book, preservation and all doctrines.
   Canonical trigger: `none` — ordinary bounded reading and documentation; no executable, contract, infrastructure or dependency changes.
-  Comprehension: Staged production admission requires fatal emitted-source analysis and successful execution in the existing package context, comparing native/reconstructed/generated/emitted records for two calls per seed. Helpers expose fresh authority starts, callback/cache/resource counters and identity projections, with no serialized host authority. V1 registry tests cover stable queues, exact cache descriptors, immutable body_ast stitching and resolve/compile/stitch errors; they do not implement v2 scheduling. Lifecycle twins preserve authored source/opening lines, normalized payloads and duplicate order through native/reconstructed/generated-plan execution; emitted source is only checked nonempty, and malformed twins compare exception type/nonempty messages. Legacy plain payloads remain inert. Trace tests cover level aliases, filtering, environment controls, reset/route/mirror, structured events and unchanged parse results with action/blind/cursor/boundary trace detail; the temporary-file helper tail belongs to .1.53.
-  Verification: Physically read staged1792-1991/1992-2191/2192-2399 EOF, registry1-220/221-425 EOF, lifecycle1-207 EOF and trace1-130/131-260 in untruncated output. Exact 1500 fragments / 44374 bytes and digest pass; all 115 baseline paths remain identical. All 38 tests in four selected files pass, including complete existing staged emitted admission and trace consumer; no unread tail credit. Neutral staged123/public129 and lifecycle9/4/6/3 with14 mutations pass. Coverage/preservation, Knowledge/book/memory/histories, diff hygiene and all doctrines govern the focused commit. No fresh other-backend execution or closure of prior defects.
+  Comprehension: Exact historical .1.52 narrative: docs/knowledge/dart-staged-ast-enrichment-carriers-admission.md.
+  Verification: Exact historical .1.52 narrative: docs/knowledge/dart-staged-ast-enrichment-carriers-admission.md.
   Commit: `DART-STARTUP-READING.1.52 - complete staged and lifecycle consumer reading`
 
 - ID: `DART-STARTUP-READING.1.53`
@@ -2023,7 +2023,7 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 - ID: `DART-STARTUP-READING.2.17.1.2`
   Status: `pending`
   Goal: Settle the accounting and unrepresentable-sentinel rule from the completed audit.
-  Blocker: Director question pending after concrete audit659739; no choice or elapsed-time approval inferred. Independent product repair continues; next2.19.1.
+  Decision intake2026-11-24: Director selects hard cap; terminate when no diagnostic fits, even keep_text/diagnostic_node, with separately bounded resource-error transport. Adoption/implementation pending clean current2.20.1 landing; no elapsed-time inference.
   Dependencies: `.2.17.1.1` and any required missing evidence; preserve parent acceptance.
   Acceptance: State exactly which bytes and copies consume authority and what happens when required context cannot fit. Reconcile exact failure policies and narrowing without unlimited metadata exemptions; involve the director only for a genuine unresolved contract conflict. Own every backend implementation and compatibility consequence. Shared contract/schema adoption and public admission require the appropriate canonical boundary; this decision does not itself assert implementation.
   Verification: `pending`
@@ -2124,18 +2124,24 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.20`
-  Status: `pending`
+  Status: `in_progress`
   Goal: Correlate semantic calls and binding sources with typed authored action occurrences instead of same-name regex text.
   Dependencies: startup .3/.4/.5; coordinate SESSION-STARTUP-READING.22/.67 without conflating empty-function or container traversal causes.
   Children: `.2.20.1`, `.2.20.2`.
   Verification: .1.30 public Dart query on /trim(x)/ with value = trim(" x ") reports trim(x) at regex bytes 44-51 as both call and binding source; typed ActionIR identifies trim(" x ") and direct runtime returns "x". The quote-only scanner traverses the whole edge and the name cursor takes the first match. Direct/nested/string/repeated controls retain exact sources; no other-backend or MCP reproduction is claimed.
 
 - ID: `DART-STARTUP-READING.2.20.1`
-  Status: `pending`
+  Status: `done`
+  Activation: `e5cf92acaa9b62ecf0ac27fbb5711091f893e031`; normal72110/all11/post-pointer/brief0/clean; exact25 landing/5 focused inputs/archive source verified.
+  Verification tier: `focused`
+  Focused checks: Original public query/typed/runtime controls and regex decoy; typed action ownership, repeated/nested/literal/Unicode source ranges and privacy; selected semantic/neutral compatibility, book and mandatory integrity.
+  Canonical trigger: Supported-route/MCP/neutral/public closeout2.20.2 and final clean push.
+  Claim verification: none: Deterministic semantic-source correctness assertions over authored sources; no new measured capability/performance/statistical claim.
   Goal: Use typed action ownership and lexical boundaries for exact semantic call and binding source correlation.
   Acceptance: Reproduce the same-name regex decoy before repair. Exclude matcher literals and unrelated source occurrences; preserve outer-before-inner call order, source privacy ceilings and exact UTF-8/scalar coordinates. Cover escaped regex delimiters/classes, quoted strings, repeated same-name calls and Unicode. Coordinate composite binding RHS ownership under startup .67.2; do not simply skip a hardcoded spelling or rewrite expected evidence.
-  Verification: `pending` repair; .1.30 owns the public query/typed ActionIR/runtime control and complete reproducible recipe.
-  Commit: `pending`
+  Verification: Original17 GREEN after12 RED/5 controls; inline extension4 RED/17 controls then unchanged21 GREEN; call4/query6 produce31 selected, fatal analysis/format PASS. Original9 complete public/typed/runtime rows match except two corrected regex call/binding source refs44–51→70–81; all excerpt byte slices exact. Named/separate-line slots, identical text, escapes/classes, Unicode/CRLF/order/privacy pass. Closed1.52 narratives retained verbatim with90 preservation controls; broader2.20.2 and array67.2 remain deferred.
+  Regression: Inline header probe caught first prefix guard rejecting valid members. Own normal22023 stopped143/no residue/HEAD unchanged; exact candidate retained. Four controls failed before literal-boundary repair; original17 byte-preserved. Director hard-cap choice recorded for next2.17.1.2; no adoption here.
+  Commit: This commit.
 
 - ID: `DART-STARTUP-READING.2.20.2`
   Status: `pending`
@@ -2558,14 +2564,14 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 ## Current Frontier
 
-Product-first PNT under22/24. Inline2.29.1 passes44/selected197 and Perl13 including the existing scoped-policy contrast. Audit2.17.1.1 records66 API observations/42 byte-cap RED controls. Byte decision2.17.1.2 awaits director choice; independent call-counter2.18.1 passesnew19/selected38 selected. Provenance2.19.1 passes26/selected64 and original17/neutral0 mismatches. Next independent product2.20.1 repairs semantic source correlation.
+Product-first PNT under22/24. Inline2.29.1 passes44/selected197 and Perl13 including the existing scoped-policy contrast. Audit2.17.1.1 records66 API observations/42 byte-cap RED controls. Director selects hard cap;2.17.1.2 adoption follows current landing; independent call-counter2.18.1 passesnew19/selected38 selected. Provenance2.19.1 passes26/selected64 and original17/neutral0 mismatches. Semantic source2.20.1 passes21/selected31 and original9 exact-field comparison. Next2.17.1.2 adopts the director-selected hard diagnostic cap.
 Broader2.12.3/2.13.3/2.14.2/2.15.2/2.16.2/2.28.2/2.29.2, mixed2.12.4/source2.13.4 and maintenance stay deferred.
 Entry3.2.3.1 retains its separate director question.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.20.1` | `pending` | Reproduce the regex decoy and correlate semantic calls/bindings with typed action occurrences. |
-| 2 | `DART-STARTUP-READING.2.17.1.2` | `pending` | Director choice: hard record cap/terminal resource failure versus separately bounded metadata. |
+| 1 | `DART-STARTUP-READING.2.17.1.2` | `pending` | Adopt the director-selected hard cap and bounded resource-error transport. |
+| 2 | `DART-STARTUP-READING.2.21.1` | `pending` | Admit safe rejection evidence without retaining arbitrary caller objects. |
 
 ## Decisions
 

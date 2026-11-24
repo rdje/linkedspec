@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-24 — separate semantic action call sources from matcher text
+
+Dart semantic source2.20.1 excludes the exact parsed same-line matcher literal and its preceding declaration from typed action call lookup and fails closed on a mismatched literal. Original17 pass after12 RED/5 controls; four inline controls catch and verify a pre-landing guard correction. Expanded21/call/query yield31 selected, with fatal analysis/format. Original9 public/typed/runtime rows differ only in two corrected call/binding references: bytes44–51 become70–81. Array traversal and broader2.20.2 remain deferred; next2.17.1.2 adopts the director-selected hard diagnostic cap.
+
 ## 2026-11-24 — validate original staged provenance field types
 
 DART-STARTUP-READING.2.19.1 captures source_id/provenance values once and validates their original string types before constructing typed positions. Safe diagnostic labels remain separate; valid literal placeholder strings and every ordered-derived segment retain their semantics. Original17 records/source maps/origin are unchanged; independent neutral mismatches move6→0. Unchanged26 pass after14 RED/12 controls; staged19/call19 yield64 selected, with fatal analysis/format. Broader2.19.2 remains deferred; next product2.20.1 fixes semantic source correlation.

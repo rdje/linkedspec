@@ -1,6 +1,6 @@
 ---
 id: dart-semantic-call-projection-counterexamples
-title: Dart semantic queries omit array calls and can attribute action calls to regex text
+title: Dart semantic array omission and repaired matcher call-source correlation
 answers:
   - "does Dart semantic query omit calls inside array expressions"
   - "why does Dart semantic query give an array binding no source"
@@ -9,11 +9,53 @@ answers:
   - "does Dart reuse semantic binding ids after repeated assignments"
   - "which task fixes Dart semantic regex call source correlation"
 date: 2026-09-10
-status: confirmed public Dart query counterexamples; repair pending behind startup prerequisites
+status: matcher source repair focused passing November24; array omission and broader admission remain owned
 tags: [dart, semantic-introspection, calls, source-correlation, arrays, regex, startup-reading]
 evidence: "DART-STARTUP-READING.1.30 reads semantic_call_projection.dart 348-1448 through EOF and semantic_index.dart 1-399 at clean b80acc01545fa62662e3494f040b7b29f8ca4c00; nine public-query/typed-action/runtime controls confirm two defective cases and seven valid/arity-rejection controls. Array repair belongs to SESSION-STARTUP-READING.67.2-.67.4; regex correlation belongs to DART-STARTUP-READING.2.20 and two children."
-reverify: "Run both managed reproduction blocks below; bash tools/run_python_project_data.sh tools/check_semantic_introspection_contract.py; cd dart && bash ../tools/run_dart_project_data.sh test test/semantic_index_call_projection_test.dart test/semantic_index_static_graph_test.dart test/semantic_index_source_foundation_test.dart test/semantic_index_compilation_foundation_test.dart test/semantic_index_query_kernel_test.dart"
+reverify: "cd dart && bash ../tools/run_dart_project_data.sh test test/semantic_call_source_boundary_test.dart test/semantic_index_call_projection_test.dart test/semantic_index_query_kernel_test.dart; historical baseline program and pre-repair assertions below retain the original9 evidence"
 ---
+
+## November24 focused matcher-source repair
+
+DART-STARTUP-READING.2.20.1 uses the parsed same-line regex element's exact
+slash literal to bound each compiled typed action owner's call lookup. It validates
+that literal at the first delimiter in the original member source before excluding
+its prefix. Rule labels/modes and named-slot declarations cannot contain a slash. This covers
+named slots and identical matcher/action call text without searching for a helper
+spelling or assuming that normalized ActionIR offsets equal physical source offsets.
+Function traversal, call preorder, source map conversion and query redaction remain
+with their existing owners. A matcher on a separate line is outside the action
+owner range and needs no exclusion.
+
+`dart/test/semantic_call_source_boundary_test.dart` retains21 authored tests:
+plain/same-name/identical-text matchers, escaped slashes and parentheses, classes,
+Unicode, named and separate-line slots, nested/repeated calls, quoted decoys,
+multiline CRLF and four source ceilings. Independent expected positions derive from
+the authored action body, then check UTF-8 byte slices and scalar line/columns.
+Original17 move12 RED/5 healthy controls to GREEN. A pre-landing inline-header
+probe caught an overstrict initial prefix guard. The invalid normal22023 was
+stopped with actual143 and no owned process residue before HEAD changed. Four
+additional inline controls (ordinary, compact, named-slot spacing, Unicode/mode)
+fail against that guard while the original17 stay GREEN. The corrected parsed
+literal boundary passes unchanged expanded21. Existing call projection4 and
+query kernel6 yield31 selected; the latter retains19 static digests and26 malformed
+boundaries. Selected fatal analysis and nonmutating format pass.
+
+The original9 public-query/typed-action/runtime program below was extracted unchanged
+from clean e5cf92acaa9b62ecf0ac27fbb5711091f893e031 into ignored repository-local
+storage and rerun. Its complete rows match the pre-repair baseline except exactly
+the regex case's call and binding source references: bytes44–51/`trim(x)` become
+bytes70–81/`trim(" x ")`. Every visible excerpt equals its original UTF-8 source
+slice. Runtime results, both arity rejections, nested/repeated/string controls and
+the separate array omission are unchanged. These are deterministic focused checks,
+not fresh MCP/other-backend or canonical admission;2.20.2 owns that recurrence.
+No generated probe output is version controlled.
+
+## Historical pre-repair intake and reproducer
+
+The following observations and verifier describe the original defective baseline.
+Use the current regression test above for the repaired matcher behavior; the array
+omission remains owned by SESSION-STARTUP-READING.67.2–.4.
 
 The public `SemanticIndex.fromSource` / `queryNeutral` route returns compiled, successful,
 diagnostic-free responses for seven cases. Separate typed compilation and runtime execution

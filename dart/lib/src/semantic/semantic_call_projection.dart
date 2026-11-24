@@ -184,6 +184,7 @@ void _extendSemanticCallProjection({
   );
 
   final actionOwners = _semanticActionOwners(
+    sourceText: sourceText,
     parsed: parsed,
     compiled: compiled,
     sourceRefs: sourceRefs,
@@ -949,6 +950,7 @@ void _addSemanticGeneratedPlan({
 }
 
 List<_SemanticActionOwner> _semanticActionOwners({
+  required String sourceText,
   required SpecFile parsed,
   required CompiledSpec compiled,
   required Map<String, Object?> sourceRefs,
@@ -964,7 +966,13 @@ List<_SemanticActionOwner> _semanticActionOwners({
     var actionIndex = 0;
     var blindIndex = 0;
 
-    void addOwner(CompiledActionPayload? payload) {
+    final matchersByLine = <int, String>{
+      for (final element in parsedRule.body)
+        if (element.kind case RegexBodyElementKind(:final pattern))
+          element.line: '/$pattern/',
+    };
+
+    void addOwner(CompiledActionPayload? payload, BodyElement element) {
       final ownerId = 'edge:${_semanticRuleId(label)}:$edgeOrder';
       edgeOrder += 1;
       if (payload == null) {
@@ -976,11 +984,30 @@ List<_SemanticActionOwner> _semanticActionOwners({
           ownerId,
         );
       }
+      var source = _semanticSourceCodeUnitRange(sourceRefs, sourceMap, ownerId);
+      final matcher = matchersByLine[element.line];
+      if (matcher != null) {
+        // The parsed matcher owns the first slash literal in this member.
+        // An inline rule header or named-slot declaration may precede it; neither
+        // can contain '/'. Validate the complete literal rather than searching
+        // for call-shaped text or using normalized action/header offsets.
+        final start = sourceText.indexOf('/', source.start);
+        final end = start + matcher.length;
+        if (start < 0 ||
+            end > source.end ||
+            sourceText.substring(start, end) != matcher) {
+          throw _semanticCallCorrelationError(
+            'Parsed matcher does not match the action owner source prefix',
+            ownerId,
+          );
+        }
+        source = _SemanticSourceRange(end, source.end);
+      }
       owners.add(
         _SemanticActionOwner(
           ownerId: ownerId,
           block: payload.actionAst,
-          source: _semanticSourceCodeUnitRange(sourceRefs, sourceMap, ownerId),
+          source: source,
         ),
       );
     }
@@ -995,7 +1022,10 @@ List<_SemanticActionOwner> _semanticActionOwners({
                 label,
               );
             }
-            addOwner(compiledRule.actionEdges[actionIndex].actionPayload);
+            addOwner(
+              compiledRule.actionEdges[actionIndex].actionPayload,
+              element,
+            );
             actionIndex += 1;
           }
         case BlindEdgeBodyElementKind():
@@ -1005,7 +1035,7 @@ List<_SemanticActionOwner> _semanticActionOwners({
               label,
             );
           }
-          addOwner(compiledRule.blindEdges[blindIndex].actionPayload);
+          addOwner(compiledRule.blindEdges[blindIndex].actionPayload, element);
           blindIndex += 1;
         case BareEdgeBodyElementKind(:final targets):
           for (var index = 0; index < targets.length; index += 1) {
@@ -1016,7 +1046,10 @@ List<_SemanticActionOwner> _semanticActionOwners({
                   label,
                 );
               }
-              addOwner(compiledRule.blindEdges[blindIndex].actionPayload);
+              addOwner(
+                compiledRule.blindEdges[blindIndex].actionPayload,
+                element,
+              );
               blindIndex += 1;
             } else {
               if (actionIndex >= compiledRule.actionEdges.length) {
@@ -1025,7 +1058,10 @@ List<_SemanticActionOwner> _semanticActionOwners({
                   label,
                 );
               }
-              addOwner(compiledRule.actionEdges[actionIndex].actionPayload);
+              addOwner(
+                compiledRule.actionEdges[actionIndex].actionPayload,
+                element,
+              );
               actionIndex += 1;
             }
           }

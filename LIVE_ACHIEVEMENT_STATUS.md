@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Full PNT, product first under22/24. Provenance2.19.1 passes unchanged26/selected64, original17/neutral0 mismatches and analysis/format. Next independent2.20.1 repairs semantic source correlation; byte decision2.17.1.2 remains pending.
+Full PNT, product first under22/24. Dart semantic source2.20.1 excludes the exact parsed same-line matcher literal and its preceding declaration from typed action call lookup and fails closed on a mismatched literal. Original17 pass after12 RED/5 controls; four inline controls catch and verify a pre-landing guard correction. Expanded21/call/query yield31 selected, with fatal analysis/format. Original9 public/typed/runtime rows differ only in two corrected call/binding references: bytes44–51 become70–81. Array traversal and broader2.20.2 remain deferred; next2.17.1.2 adopts the director-selected hard diagnostic cap. The hard-cap decision is recorded; formal adoption remains pending.
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.19.1 validates captured original field types before source lookup/typed spans while retaining safe diagnostic labels and valid literal strings. Fourteen RED/12 controls become26 GREEN; staged19/call19 yield64. Original17 inputs are exact and neutral mismatches6→0. Required notes rollover preserves source records; normal hooks govern landing.
+Dart semantic source2.20.1 excludes the exact parsed same-line matcher literal and its preceding declaration from typed action call lookup and fails closed on a mismatched literal. Original17 pass after12 RED/5 controls; four inline controls catch and verify a pre-landing guard correction. Expanded21/call/query yield31 selected, with fatal analysis/format. Original9 public/typed/runtime rows differ only in two corrected call/binding references: bytes44–51 become70–81. Array traversal and broader2.20.2 remain deferred; next2.17.1.2 adopts the director-selected hard diagnostic cap. Normal hooks govern landing.
 
 ## Next Action
 
-Activate DART-STARTUP-READING.2.20.1 after clean provenance landing. Reproduce the same-name regex decoy and correlate semantic calls/bindings with typed action occurrences. Byte policy and broader2.18.2/2.19.2 remain separate deferred owners.
+After clean semantic source landing, activate DART-STARTUP-READING.2.17.1.2 to formally adopt the director-selected hard cap and bounded resource-error transport. Raw-query2.21.1 remains owned after that policy work.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.20.1 —Parsed matcher boundary; expanded21/selected31/original9 exact-field comparison/analysis/format PASS; broader admission deferred.
 - DART-STARTUP-READING.2.19.1 —Original-type validation; unchanged26/selected64/neutral17/source88/analysis/format PASS; broader admission deferred.
 - DART-STARTUP-READING.2.18.1 —Overflow-safe call admission;new19/selected38/analysis/format PASS after6 RED/13 controls; near-limit carriers deferred.
 - DART-STARTUP-READING.2.17.1.1 —Shared byte audit66/RED42; original seven/copies/policies/lineage/source84 PASS; rule and runtime fixes pending.
@@ -29,7 +30,6 @@ Activate DART-STARTUP-READING.2.20.1 after clean provenance landing. Reproduce t
 - DART-STARTUP-READING.2.13.1 —Frozen53/original8,31 RED22 controls, actual callbacks4, qualified Perl43/source/input REDs/direct45/book PASS.
 - DART-STARTUP-READING.2.12.2 —Finite arithmetic/text fixed; unchanged61/new64/direct27/analysis/format/book PASS; wider admission deferred.
 - DART-STARTUP-READING.2.12.1 —Contract61/original11,32 RED/29 controls, Perl13/source,2 actual input REDs, neutral1/direct26/book PASS; runtime next.
-- DART-STARTUP-READING.2.11.3 —Committed0a9cfa1e7; exact canonical/full Dart3565/CLI66x2/corpus105, normal11/HEAD receipt/brief0/clean PASS.
 
 ## History
 

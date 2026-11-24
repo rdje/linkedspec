@@ -2688,34 +2688,21 @@ with no parser execution involved.
 immutability and serialization recurrence, and a census of public value constructors
 sharing the copy helpers. Existing malformed JSON behavior must remain compatible.
 
-**Known Dart limitations — semantic call traversal and source correlation:** a successful semantic
-query can omit an active call inside an array, or attribute an action call to same-name text in
-its regex matcher. These affect introspection evidence. Separate runtime checks produce the
-expected parsed values.
+**Dart semantic call sources — focused repair passing; array traversal remains limited:**
+`.2.20.1` excludes the exact parsed same-line matcher literal and preceding header from typed action call
+lookup, preserving physical source positions. A matcher `/trim(x)/` followed by
+`value = trim(" x ")` now reports the action RHS, including when matcher and action
+texts are identical. Named slots, escaped delimiters/classes, Unicode, quoted decoys,
+nested/repeated calls, multiline CRLF and privacy ceilings pass21 tests. Original17
+passed after12 RED/5 controls; four inline header/slot/mode controls caught and
+verified a pre-landing guard correction. Existing suites yield31 selected; fatal analysis passes.
 
-```text
-fn unused(value) { return(value) }
-
-Top::
- /trim(x)/ -> Top {
-   value = trim(" x ")
-   return(value)
- }
-```
-
-For this pattern, the projector can cite `trim(x)` inside the matcher as the source of the
-actual `trim(" x ")` call and its binding. In the exact single-line reproduction, the wrong
-range is bytes 44–51, while the typed action RHS is bytes 70–81. With a plain `/x/` matcher
-and RHS `[trim(" x ")]`, the query omits trim and reports no binding source, although the
-typed action contains that call and runtime returns `["x"]`.
-
-Direct and nested trim calls, call-shaped quoted text and four repeated assignments retain
-their expected identities/sources. Zero/two arguments to a one-argument function reject both
-semantic construction and runtime; those controls do not reproduce the earlier Perl/Rust
-false-acceptance response. Existing startup `.67.2-.67.4` owns the array omission.
-`DART-STARTUP-READING.2.20` and its two children own regex source correlation, recurrence and
-supported-carrier/MCP proof. These nine controls use the public Dart query API and separate
-typed/runtime checks; they establish no fresh other-backend, emitted or MCP result.
+The original9 public-query/typed-action/runtime rows change only the regex case's
+call/binding source refs from44–51 to70–81. Both arity rejections and all runtime
+values remain exact. Array RHS `[trim(" x ")]` still omits the nested trim call and
+binding source despite runtime `["x"]`; startup `.67.2-.67.4` owns that separate gap.
+Broader supported-carrier/MCP and other-backend recurrence remain under2.20.2.
+See [semantic query patterns](../public-api/semantic-introspection.md#resolution--inspect-calls-and-targets).
 
 The function shell checks the returned definition's text against scalar spans, reconciles staged
 body metadata and removes declarations while preserving line breaks. The private progressive
@@ -3170,9 +3157,9 @@ Dart still lifts scoped flags globally; Perl retains local scope. See
 
 Broader `.2.16.2`/`.2.28.2`/`.2.29.2` carrier, recurrence and canonical admission
 remain deferred. These focused implementations do not claim fresh standalone
-execution or full CI. Byte decision2.17.1.2 awaits the director after its concrete
-shared audit; the counter and provenance repairs below pass focused checks.
-Next independent product2.20.1 repairs semantic source correlation.
+execution or full CI. The director selected the hard diagnostic cap; formal2.17.1.2 adoption
+and runtime repairs follow this source slice; the counter and provenance repairs below pass focused checks.
+Semantic source2.20.1 now passes21/selected31; next2.17.1.2 formally adopts the selected hard cap.
 
 **Approved continuity capacity:** the director approved intake `DART-STARTUP-READING.4`.
 Containment `.8` and ADR0110 admit exactly 31 change-history files and a manifest of
@@ -3186,8 +3173,9 @@ remain unchanged; this closed the change-history prerequisite at containment .8.
 659739a55c5e retains a 188-byte record under a 64-byte grant, and 375 bytes across
 siblings after the counter reaches zero. The audit distinguishes copies, entry
 narrowing, failure policies and lineage; it establishes no fresh public-carrier
-admission. Decision `DART-STARTUP-READING.2.17.1.2` awaits the director's choice for
-required context that cannot fit. Backend repairs retain separate owners.
+admission. The director selected a hard cap: enrichment terminates when no diagnostic
+fits, including keep_text/diagnostic_node, with separately bounded resource-error
+transport. Formal decision2.17.1.2 adoption and backend repairs remain pending.
 [The staged chapter](../compiler/staged-ast-enrichment.md#current-diagnostic-byte-limitation)
 and `docs/knowledge/staged-diagnostic-byte-accounting.md` retain the scoped evidence.
 

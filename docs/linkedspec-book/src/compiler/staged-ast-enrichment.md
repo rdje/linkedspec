@@ -216,7 +216,9 @@ and as a thrown record with `fail`. Current counters debit one logical record, e
 list punctuation. A zero counter therefore does not prove that a diagnostic fits its effective grant.
 The accounting rule and behavior when required context cannot fit remain under
 `DART-STARTUP-READING.2.17.1.2`; the audit does not change runtime behavior or establish fresh
-public-carrier proof. Tiny diagnostic grants must not be treated as a reliable hard record-size cap.
+public-carrier proof. The director selected termination when no diagnostic fits, even under
+`keep_text` or `diagnostic_node`, with separately bounded resource-error transport. Formal
+adoption and backend repairs are pending; current tiny grants remain unreliable hard caps.
 The authored fixture and `tools/probe_staged_diagnostic_bytes.sh` reproduce the bounded audit;
 all outputs remain ignored local data. The earlier Dart reading is detailed in
 [Known Dart resource boundary limitations](#known-dart-resource-boundary-limitations).

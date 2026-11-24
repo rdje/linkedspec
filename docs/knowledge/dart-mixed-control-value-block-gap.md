@@ -19,8 +19,7 @@ reverify: "cd dart && bash ../tools/run_dart_project_data.sh test test/mixed_val
 
 # Mixed control value-block execution
 
-Current implementation and focused verification are recorded in the November23
-sections below. The following September intake and its assertions are historical.
+Current implementation and focused verification are recorded in the November23 sections below. The following September intake and its assertions are historical.
 
 ## September9 pre-repair intake
 
@@ -299,13 +298,14 @@ homes = {
     '1.49': 'docs/knowledge/dart-semantic-introspection-admission.md',
     '1.50': 'docs/knowledge/dart-generated-source-deferred.md',
     '1.51': 'docs/knowledge/dart-staged-ast-enrichment-carriers-admission.md',
+    '1.52': 'docs/knowledge/dart-staged-ast-enrichment-carriers-admission.md',
 }
 red = 0
 for leaf, home in homes.items():
     pattern = r'^- ID: `DART-STARTUP-READING\.'+re.escape(leaf)+r'`\n(.*?)(?=^- ID: |^## |\Z)'
     old = re.search(pattern, base, re.M|re.S)[0]
     fields = list(re.finditer(r'^  (Comprehension|Findings|Verification):[^\n]*(?:\n    [^\n]*)*\n', old, re.M))
-    assert len(fields) == (2 if leaf in ['1.47', '1.48', '1.49', '1.50', '1.51'] else 3)
+    assert len(fields) == (2 if leaf in ['1.47', '1.48', '1.49', '1.50', '1.51', '1.52'] else 3)
     payload = Path(home).read_bytes()
     expected = old
     for field in fields:
@@ -317,7 +317,7 @@ for leaf, home in homes.items():
         noun = 'findings' if leaf == '1.23' and field[1] == 'Findings' else 'narrative'
         expected = expected.replace(field[0], f'  {field[1]}: Exact historical .{leaf} {noun}: {home}.\n', 1)
     assert re.search(pattern, current, re.M|re.S)[0] == expected
-assert red == 88
+assert red == 90
 for match in re.finditer(r'^- ID: `([^`]+)`\n(.*?)(?=^- ID: |^## |\Z)', base, re.M|re.S):
     new = re.search(r'^- ID: `'+re.escape(match[1])+r'`\n(.*?)(?=^- ID: |^## |\Z)', current, re.M|re.S)[1]
     for field in ['Goal', 'Acceptance']:
@@ -325,7 +325,7 @@ for match in re.finditer(r'^- ID: `([^`]+)`\n(.*?)(?=^- ID: |^## |\Z)', base, re
 assert subprocess.check_output(['git', 'diff', 'HEAD', '--',
     'doctrine/readme_stability/routes.jsonl', 'scripts/check_task_tree_partitions.pl',
     'tools/check_task_narrative.py']) == b''
-print('PASS 31 exact records/88 verbatim fields and corruption controls; original contracts/limits unchanged')
+print('PASS 32 exact records/90 verbatim fields and corruption controls; original contracts/limits unchanged')
 ```
 
 ## Implemented Dart repair and focused proof — November23

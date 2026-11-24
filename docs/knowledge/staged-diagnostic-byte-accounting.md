@@ -6,7 +6,7 @@ answers:
   - "what happens when a staged truncation sentinel cannot fit"
   - "which task owns shared staged diagnostic byte accounting"
 date: 2026-11-24
-status: private-API audit complete; accounting decision and runtime repairs pending
+status: private-API audit complete; director selects hard cap; formal adoption and runtime repairs pending
 tags: [staged-parsing, diagnostics, budgets, contract, DART-STARTUP-READING]
 evidence: "DART-STARTUP-READING.2.17.1.1: 11 authored cases on Perl/Rust/Dart/Julia/PUC Lua/LuaJIT, 66 observations and42 independent byte-cap RED controls; no runtime repair or new policy adopted."
 reverify: "bash tools/probe_staged_diagnostic_bytes.sh; check RAM headroom first. Outputs remain ignored under .linkedspec-data/staged-diagnostic-accounting/."
@@ -141,6 +141,16 @@ shared decision. A fixed minimum alone is insufficient: cumulative siblings can
 exhaust any initial allowance, and lineage changes sentinel size. Deleting required
 fields, silently omitting diagnostics, or raising ceilings does not settle that
 contract. No schema, error code, free-metadata rule or policy override is adopted.
+
+## Director selection — November24; adoption and runtime repair pending
+
+The director explicitly selected “Hard cap; terminate when no diagnostic fits
+(recommended)” in reply to the recorded contract question. Diagnostic-budget
+exhaustion therefore terminates enrichment even under keep_text or diagnostic_node;
+resource-error transport must be separately bounded. Decision2.17.1.2 now owns
+formal adoption and the remaining accounting/transport details, followed by the
+already-owned backend repairs. This intake does not claim a runtime change.
+Finish the current2.20.1 product repair before activating that work.
 
 ## Reproduce and custody limits
 

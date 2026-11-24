@@ -103,6 +103,14 @@ The `calls_and_staging.spec` answer distinguishes the user function `function:no
 relations to inspect resolution without exposing a backend AST, callable, or compiler object. Shape facts state
 only what the portable model knows; `unknown` is preserved instead of guessed.
 
+Dart attributes an action's call and result binding to the action text even when
+the matcher contains identical call-shaped text. For example, within a compiled
+specification, `/trim(x)/ -> Top { value = trim(" x "); return(value) }`
+reports the action's `trim(" x ")` source. A matcher containing `trim(" x ")`
+likewise leaves the call source at the action occurrence. Nested calls remain in outer-before-inner
+order, repeated calls keep distinct positions, and text queries preserve the exact
+authored whitespace and Unicode coordinates under the construction ceiling.
+
 ### Provenance — follow staged and generated artifacts
 
 Ask which inputs and outputs belong to a staged parse job:
