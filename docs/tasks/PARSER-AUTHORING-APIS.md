@@ -166,7 +166,7 @@ Service/AST agenda: docs/knowledge/parser-authoring-dbinp-intake.md (deferred ow
   Commit: `pending`
 
 ## Current Frontier
-None. Intake .7 is complete; DART-STARTUP-READING.2.15.4 is the next product repair. Investigations .1-.4, closure design .6 and service/AST assessments .8-.12 remain deferred; .4 named direction is approved.
+None. Intake .7 is complete; MEMORY.md owns the current product frontier. Investigations .1-.4, closure .6 and service/AST assessments .8-.12 stay deferred; .4 named direction is approved.
 
 ## Decisions
 - `2026-11-24`: Director requests ownership of critical service/AST questions after DBIQNP discussion. .7 captures the agenda; .8-.12 remain deferred under director24. No API, AST schema, capture model, transport or implementation is adopted.

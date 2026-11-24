@@ -569,9 +569,9 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Exact scoped bytes/current deltas; gap/logical-helper/map-leaves Dart contract tests and their neutral checks; prior evidence preservation, Knowledge, doctrines, histories, mdBook, memory and staged scope/whitespace.
   Canonical trigger: `none` — bounded required reading and documentation; no source, contract or infrastructure changes.
-  Comprehension: Gap tests finish failed-minimum, direct-entry and unflagged controls; normalized descriptors retain logical source and separate gap fields without widening legacy edges or v2 plans. Direct/traced generated failures preserve typed causal detail. The exact nine-role admission ledger includes native, reconstruction, descriptor, plan, emission, lifecycle, recursion/rollback, diagnostics and primary routes. The emitted harness creates a fresh local offline package/cache, analyzes ten value and two error modules with fatal diagnostics, executes paired direct/traced calls and verifies trace identity; it is invoked by the separate emitted test and again within the ledger. Logical tests bind seventeen typed truth rows and ten helper cases, value/effect/receiver-lazy fixtures, four invalid arities before effects, normalized/generated/primary routes and an independent analyzed caller containing three value modules plus only the not_many invalid module. Mutation-test prefix uses the zero-regex Top-to-Done scaffold, reconstructs a deliberately corrupt typed receiver while preserving surrounding compiled metadata, and begins the four-valid/fourteen-invalid/five-excluded syntax inventory through 176.
-  Findings: No new confirmed defect. All earlier .2.1-.2.23/startup evidence remains; existing nested callback identity .2.10 and malformed named-selector .2.23 are not closed by these passing fixture routes. Historical logical admission counts are explicitly qualified by the current8/0 neutral result; source changes stay gated.
-  Verification: Physically read gap 719-1588 through EOF in four complete 217/218/218/217-line outputs, logical 1-454 through EOF in two 227-line outputs, and mutation 1-176: exact 1,500 fragments/46,756 baseline-identical bytes and unchanged ordered digest. All 40 selected tests pass. Gap remains 9 complete/0 pending/63 semantic mutations plus public8/15/10/34 and Rust10/Dart10/Julia10/Lua16 admission controls; logical passes 17 truth rows/10 helper/3 effect/8 complete/0 pending/19 public/14 denials/26 mutations; mutation passes 4 valid/14 invalid/5 excluded,10 successes,8 pre-commit failures, six callback/one continuation compositions and 167 base+592 composition mutations. Independent gap/logical emitted analysis and execution are source-backed; the existing full mutation test also passes its emitted caller while unread source remains .1.40. No fresh other-backend or MCP proof is claimed. Exact full coverage, preserved evidence, Knowledge/book/memory/history/doctrines and staged scope/whitespace belong to this focused commit.
+  Comprehension: Exact historical .1.39 narrative: docs/knowledge/inter-match-gap-dart-implementation-plan.md.
+  Findings: Exact historical .1.39 narrative: docs/knowledge/inter-match-gap-dart-implementation-plan.md.
+  Verification: Exact historical .1.39 narrative: docs/knowledge/inter-match-gap-dart-implementation-plan.md.
   Commit: `DART-STARTUP-READING.1.39 - complete gap and logical contract reading`
 
 - ID: `DART-STARTUP-READING.1.40`
@@ -1899,6 +1899,7 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 - ID: `DART-STARTUP-READING.2.15.2`
   Status: `deferred`
   Priority: Deferred carrier/admission verification under22/24 until eligible product repairs are implemented.
+  Deferred gate: Register t/input_slice_arity.t and t/eager_diagnostic_operands_perl.t in canonical CI under this existing deferred owner.
   Goal: Close input_slice arity parity through supported carriers and public evidence.
   Dependencies: `.2.15.1`.
   Acceptance: Exercise the exact signature and rejection boundary on all backends and supported native/reconstructed/generated/emitted/primary carriers, keeping source offsets, valid slice behavior and structured diagnostics intact. Update the helper catalog, book and Knowledge with measured scope; run direct dependents and canonical closeout. Do not infer other backend failures from this Dart/Perl intake.
@@ -1915,13 +1916,26 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.15.4`
-  Status: `pending`
-  Priority: P1 product repair next after2.15.1; current arity work uses admitted rule-call effects.
+  Status: `done`
+  Priority: P1 repaired with focused proof; receiver2.15.3 next.
+  Activation: `97f213473e754ac8597bd0f216b485e7f8c3afc4`; normal51255/all11/post-pointer/brief0/clean and exact18 identities verified.
+  Verification tier: `focused`
+  Focused checks: Public Get/lowering and emitted eager-operand contrasts; direct helper/value-block regressions, syntax/book, preservation/memory/histories and hooks.
+  Canonical trigger: Deferred carrier/admission2.15.2 and final push.
+  Claim verification: none: Authored correctness regressions; no new performance measurement.
   Goal: Preserve eager block operands containing diagnostic output during Perl lowering.
   Dependencies: Source-backed contrast in docs/knowledge/perl-actionir-ast-block-value-lowering.md.
   Acceptance: Repair composed output/eager-block ordering for input_slice and substr without raw brace leakage; retain typed block-local return, once-only effects, helper/source bounds and malformed-call preflight. Prove numeric/assignment/print/introduced-do contrasts through public lowering/Get, then supported emitted execution before broader admission.
-  Verification: Get fails handler compilation for input_slice({print("S");1},{print("W");2}) and matching substr control. Actual lowering embeds rewritten do statements inside raw braces; numeric/assignment blocks lower to do, while an explicitly introduced do reproduces the fallback. No arity repair is inferred from this separate defect.
-  Commit: `pending`
+  Verification: Original18 GREEN after14/4; expanded21/direct82, syntax/exact book/render/scope/memory/histories and57 controls PASS. Source10870 confirms outer do; raw-host-do stays unadmitted. Broader2.15.2 deferred.
+  Commit: `DART-STARTUP-READING.2.15.4: preserve typed diagnostic operands in Perl`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — LinkedSpec::Get/call_spec_handler_subst reproduce valid printed operands failing rule_handler_compile; corrected18 has14 RED/4 controls.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — MethodLowering block/value calls lacked typed diagnostic emission; later host-do source loses its outer block.
+  - [x] **FIX** — Typed print/say/print_each bridge reuses ControlFlow emit/error constructors; argument ASTs and preflight retained.
+  - [x] **ADDRESSED (verified)** — Expanded21 PASS,16 native positives and16 fresh modules called twice; typed source consumed, events/values exact.
+  - [x] **NO REGRESSION** — Direct diagnostic16/arity17/value-if-while28 with new21 PASS82; raw-host-do remains outside admission.
+  - [x] **LOCKSTEP** — Book/cards/live and57 controls PASS; Knowledge regenerated, scope/memory/histories PASS; normal hooks govern staged integrity.
 
 - ID: `DART-STARTUP-READING.2.16`
   Status: `pending`
@@ -2384,14 +2398,13 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 ## Current Frontier
 
-Product-first PNT under22/24. Arity2.15.1 passes new18/17 and direct Perl41/Dart80+cursor1.
-Slice77e7f64c6 is normal-committed/clean-verified. Next P1 eager-output2.15.4, then P2 receiver2.15.3.
+Product-first PNT under22/24. Eager-output2.15.4 passes expanded21/direct82 with native/fresh proof. Next P2 receiver2.15.3; arity2700aaff9/service-intake97f213473 are clean-verified.
 Broader2.12.3/2.13.3/2.14.2/2.15.2, mixed2.12.4/source2.13.4 and maintenance stay deferred.
 Entry3.2.3.1 retains its separate director question.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.15.4` | `pending` | Repair valid eager-output operands through normal Perl lowering. |
+| 1 | `DART-STARTUP-READING.2.15.3` | `pending` | Reconcile unsupported receiver fallback with the function-only contract. |
 
 ## Decisions
 
@@ -2412,7 +2425,9 @@ Entry3.2.3.1 retains its separate director question.
 
 ## Open Questions
 
-- November24 service/AST discussion is preserved in docs/knowledge/parser-authoring-dbinp-intake.md; PARSER-AUTHORING-APIS.8-.12 own deferred assessments. Product2.15.4 remains next.
+- DBIQNP November24: deferred PARSER-AUTHORING-APIS.8 owns the layer/file question. Recommendation: coherent native APIs above existing machinery, no additional mandatory file; optional manifest only for demonstrated bundle/wiring needs after a worked caller flow. No new syntax/API/file format is adopted.
+
+- November24 service/AST discussion is preserved in docs/knowledge/parser-authoring-dbinp-intake.md; PARSER-AUTHORING-APIS.8-.12 own deferred assessments. Product work retains priority.
 
 - `2026-09-11` resolution: .3.2 is decided under the director's explicit delegation and ADR0114. The earlier request below is historical; no closeout answer remains outstanding.
 
@@ -2434,6 +2449,8 @@ Entry3.2.3.1 retains its separate director question.
 - Repair implementation remains gated by required reading and policy adoption; this does not block reading.
 
 ## Verification Log
+
+- November24 .2.15.4: Original corrected18 has14 RED/4 controls then18 GREEN; expanded21/direct82 PASS. Observer/source correction and actual post-repair contrasts live in the canonical Perl AST card.
 
 - November24 .2.15.1: corrected10 arity RED each to Dart18/Perl17 GREEN; focused Perl41/Dart80+cursor1, syntax/analyze/format PASS. Source/sink observer corrections disclosed in the card; wider admission separate.
 
@@ -2566,6 +2583,8 @@ Entry3.2.3.1 retains its separate director question.
 
 ## Commit Log
 
+- `DART-STARTUP-READING.2.15.4: preserve typed diagnostic operands in Perl`.
+
 - November24: `DART-STARTUP-READING.2.15.1: reject malformed input_slice calls before effects`; derive actual commit from Git.
 
 - November23: `DART-STARTUP-READING.2.11.1: freeze hash constructor splice expectations`; identity from Git.
@@ -2693,6 +2712,8 @@ Entry3.2.3.1 retains its separate director question.
 - `DART-STARTUP-READING.1.1 - read Dart entrypoints and initial ActionIR declarations` closes the first exact source-reading child.
 
 ## Changelog
+
+- November24: .2.15.4 repairs typed diagnostic eager operands; receiver2.15.3 next. Extra-layer/file DBIQNP question stays deferred8-owned.
 
 - November24: .2.15.1 restores exact2; eager-output2.15.4 next and receiver2.15.3 owned. DBIQNP AST discussion queued without pivot.
 

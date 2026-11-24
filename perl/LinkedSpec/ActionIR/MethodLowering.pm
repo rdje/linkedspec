@@ -853,6 +853,53 @@ sub _lower_recognition_intrinsic_ast {
  return $prefix.$expression;
 }
 
+sub _lower_ast_diagnostic_output_call {
+ my ($node, $deps) = @_;
+ return undef unless ref($node) eq 'HASH' && ($node->{kind} // '') eq 'call'
+  && !$node->{trailing_block_arg};
+ my $method = $node->{name} // '';
+ return undef unless $method =~ /\A(?:print|say|print_each)\z/;
+ my $args = $node->{args};
+ return undef unless ref($args) eq 'ARRAY';
+ my $label = ref($deps) eq 'HASH' ? $deps->{rule_label} : '';
+ $label = '' if !defined($label) || ref($label);
+ my $iterable = $method eq 'print_each';
+ my $valid_arity = $iterable ? (@$args == 2 || @$args == 3) : @$args >= 1;
+ return LinkedSpec::OwnerDispatch::dispatch_owner_call(
+  __PACKAGE__, 'LinkedSpec::ActionIR::ControlFlow', '_runtime_diagnostic_arity_expr',
+  rule_label=>$label, helper_name=>$method, actual_arity=>scalar(@$args),
+  expected_arity=>$iterable ? '2 or 3 positional arguments' : 'at least 1 positional argument',
+ ) unless $valid_arity;
+
+ my @values;
+ for my $index (0..$#$args) {
+  my $arg = $args->[$index];
+  return undef unless ref($arg) eq 'HASH';
+  my $value;
+  # Retain print_each's existing bare-array projection. Scalar bindings and
+  # function parameters still use the typed value path below.
+  if ($iterable && $index == 0 && ($arg->{kind} // '') eq 'variable'
+      && !length($arg->{sigil} // '') && ($arg->{name} // '') =~ /\A[A-Za-z_][A-Za-z0-9_]*\z/
+      && !_user_function_scalar_value_name($deps, $arg->{name})) {
+   my $kind = ref($deps) eq 'HASH' ? $deps->{bare_symbol_kind} : undef;
+   my $extract = ref($deps) eq 'HASH' ? $deps->{extract_array_symbol_name} : undef;
+   my $binding_kind = ref($kind) eq 'CODE' ? _bind_emission_dependency($kind)->($arg->{name}) : undef;
+   if (($binding_kind // '') ne 'scalar' && ref($extract) eq 'CODE') {
+    my $symbol = _bind_emission_dependency($extract)->($arg->{name});
+    $value = '[@'.$symbol.']' if defined($symbol) && length($symbol);
+   }
+  }
+  $value = _lower_method_value_expr($arg->{source}, $deps, $arg)
+   unless defined($value) && length($value);
+  return undef unless defined($value) && length($value);
+  push @values, $value;
+ }
+ return LinkedSpec::OwnerDispatch::dispatch_owner_call(
+  __PACKAGE__, 'LinkedSpec::ActionIR::ControlFlow', '_runtime_diagnostic_emit_expr',
+  rule_label=>$label, helper_name=>$method, value_exprs=>\@values,
+ );
+}
+
 sub _lower_ast_block_side_effect_statement {
  my ($stmt_or_node, $deps) = @_;
  my $node = ref($stmt_or_node) eq 'HASH' && ($stmt_or_node->{kind} // '') eq 'action_stmt'
@@ -866,6 +913,8 @@ sub _lower_ast_block_side_effect_statement {
  my $kind = $node->{kind} // '';
  return _actionir_ast_unsupported_helper_expr($node->{name})
   if $kind eq 'call' && _parser_state_helper_is_forbidden_in_function($node->{name}, $deps);
+ my $output = _lower_ast_diagnostic_output_call($node, $deps);
+ return $output if defined($output);
  if ($kind eq 'call' && ($node->{name} // '') =~ /\A(?:save_cursor|restore_cursor|rewind_entry_start|rewind_match_start)\z/o) {
   return undef unless ($node->{source_method} // $node->{name}) eq $node->{name}
    && !$node->{trailing_block_arg} && ref($node->{args}) eq 'ARRAY' && !@{$node->{args}};
@@ -5676,6 +5725,8 @@ my $lower_numeric_array_reducer_source_expr = sub {
   if ($kind eq 'call') {
    my $recognition = _lower_recognition_intrinsic_ast($node, $deps, 0);
    return $recognition if defined($recognition);
+   my $output = _lower_ast_diagnostic_output_call($node, $deps);
+   return $output if defined($output);
    my $push_value = _lower_aggregate_push_value_call($node, $deps);
    return $push_value if defined($push_value) && length($push_value);
    # Typed prefixes also feed the existing logical/copy folding paths.

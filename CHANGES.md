@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-24 — preserve typed diagnostic operands in Perl
+
+DART-STARTUP-READING.2.15.4 adds one typed print/say/print_each bridge before source fallback, reusing existing ControlFlow arity/error/emission constructors. Original argument ASTs, once-only order, block-local returns and print_each binding kinds are retained. Valid printed input_slice/substr operands now compile; affected emitted parsers require regeneration. No AST/generated-format or receiver-overload change is made.
+
+Corrected original18 moves14 RED/4 controls to18 GREEN; expanded21/direct82 pass. Sixteen native positive sources and16 independently loaded modules called twice prove values/effects, Unicode, clipping, cursor stability, nested/outer preflight and typed-source authority. Actual post-repair source confirms outer do materialization; the raw-host-do contrast remains unsupported. The first source-equality observer failure is disclosed in the canonical card. Source/card/book/live records and57 verbatim preservation controls retain original contracts/limits. Receiver2.15.3 is next; broader2.15.2 remains deferred.
+
 ## 2026-11-24 — own the deferred parsing-service and AST agenda
 
 PARSER-AUTHORING-APIS.7 preserves the director's DBIQNP discussion and gives lifecycle/results, mixed AST operations, provenance/refinement, operational guarantees and one structured-format workflow bounded deferred owners8-12. The canonical intake and public book separate existing foundations from proposed workflows. No API, AST schema, transport or implementation is adopted. DART2.15.4 remains the next product repair after clean arity2700aaff9.

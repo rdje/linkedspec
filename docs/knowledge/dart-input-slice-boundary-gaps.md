@@ -10,7 +10,7 @@ answers:
   - is zero argument input_slice portable
   - which task owns input_slice arity and typed slice overflow
 date: 2026-11-24
-status: clipping2.14.1 and free arity2.15.1 implemented with focused proof; carrier and composition work open
+status: clipping2.14.1, arity2.15.1 and eager-output2.15.4 focused-repaired; receiver/carrier work open
 tags: [dart, perl, source, slice, overflow, arity, startup, defect]
 evidence: "DART-STARTUP-READING.1.21; nine native/SpecFile-JSON and Perl Get/generated-source comparisons: two overflow failures, six agreements, one zero-argument discrepancy; .2.14 owns safe clipping and .2.15 owns documented arity. November24 .2.15.1 enforces exact2 before effects: Dart18/Perl17 and focused Perl41/Dart80+cursor1 pass; source/sink observer corrections and composition owners are disclosed below."
 reverify:
@@ -53,8 +53,10 @@ An earlier sole source assertion was therefore not a product failure.
 Final focused86659 passes Perl41 and Dart80 plus cursor1, Perl/module/Phase0
 syntax, fatal selected Dart analysis and formatting. Complete Phase0, fresh
 emitted/primary and all-backend/canonical admission2.15.2 are not claimed.
-P1 eager-output2.15.4 is next: post-repair public probes still fail both printed
-input_slice/substr block operands. P2 unsupported receiver2.15.3 follows.
+Eager-output2.15.4 now repairs the printed input_slice/substr operands and typed
+say/print_each composition: expanded21/direct82 pass, including fresh emitted
+reuse and typed-source authority. Current source/limits are in
+[[perl-actionir-ast-block-value-lowering]]. P2 receiver2.15.3 is next.
 Intake epochs below remain historical, including the uncredited unknown-helper
 and premature/sink/source observer attempts; no bulk proof outputs enter Git.
 

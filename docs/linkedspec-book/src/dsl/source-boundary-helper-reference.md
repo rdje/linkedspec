@@ -482,10 +482,27 @@ Examples on input `xabc`:
 Perl also rejects a surplus bare leading token instead of treating it as an
 implicit scope. Result-method chains remain supported; a receiver-shaped
 `value.input_slice(...)` is outside this function signature. Its unsupported
-Perl fallback is under separate repair. Printed eager operand blocks also have
-a confirmed Perl compilation limitation; ordinary numeric and rule-call
-operands retain focused controls. See the [current implementation status](../overview/project-status.md)
-for these separately owned composition repairs and wider carrier scope.
+Perl fallback is under separate repair. See the [current implementation status](../overview/project-status.md)
+for that receiver boundary and wider carrier scope.
+
+Perl eager operands now retain diagnostic output while computing their values.
+For input `xabc`, this specification returns `"ab"` and delivers `"S"`, then `"W"`,
+once each to an installed diagnostic sink:
+
+```text
+Top::
+ -> Done { return(input_slice({print("S");1},{print("W");2})) }
+
+Done:
+ /x/
+```
+
+The same composition works for `substr({print("S");"xabc"},1,2)`, which returns
+`"ab"` after the `"S"` event. `say` and `print_each` also work inside eager blocks.
+Block-local returns remain local, result-method chains still run, and input slicing
+leaves the cursor unchanged. Output stays quiet without a sink. Nested output calls
+retain their own arity checks before evaluating their arguments. Previously emitted
+Perl parsers using these forms must be regenerated with the updated compiler.
 
 Dart now clips an oversized accepted width to the remaining Unicode-scalar input
 before adding the bounded start. With `xabc`, `input_slice(1,9223372036854775807)`

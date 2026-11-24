@@ -2975,6 +2975,14 @@ print_each(matches, "match:<<", ">>\n")
 
 Use `print_each(...)` when debug output should walk an accumulated array. It is the helper-form replacement for raw Perl loops such as `print "...$_..." foreach (@matches)`.
 
+Perl also preserves these diagnostic calls inside eager value blocks. For example,
+`input_slice({print("S");return(1)},{print("W");return(2)})` on `xabc` returns `"ab"`
+and delivers the two events in order. The returns finish their own operand blocks;
+`input_slice` still receives both values. `substr({print("S");"xabc"},1,2)` follows
+the same rule. Typed operands, once-only effects and output arity preflight survive
+native compilation and independently loaded emitted execution. Regenerate affected
+older emitted Perl modules; see [input slicing](source-boundary-helper-reference.md#cursor-and-whole-input-helpers).
+
 ADR `0042` and `capability_conformance/diagnostic_output_contract.json` now ratify the portable target before
 backend repair. Arity is checked before evaluation: `print`/`say` require one or more positional arguments and
 `print_each` requires exactly two or three. A valid call evaluates every argument exactly once from left to right,

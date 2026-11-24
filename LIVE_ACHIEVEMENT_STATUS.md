@@ -2,20 +2,21 @@
 
 ## Current Activity
 
-Full PNT, product first under22/24. Director-requested service/AST intake7 owns five deferred assessments without implementation activation. Arity2700aaff9 is normal-committed/clean-verified after exact24 identities/all11/post-pointer/brief0. Next P1 eager-output DART2.15.4, then P2 receiver2.15.3; broader carriers and maintenance stay deferred.
+Full PNT, product first under22/24. Perl eager-output2.15.4 is implemented with focused21/direct82 passing, including native/fresh execution. Next P2 receiver2.15.3; broader carriers, deferred service/closure assessments and maintenance retain their owners.
 
 ## Latest Completed Slice
 
-PARSER-AUTHORING-APIS.7 preserves the DBIQNP service/AST discussion, critical independent engineering expectations and deferred owners8-12 for lifecycle/results, mixed AST operations, provenance/refinement, guarantees and one structured-format workflow. No API/schema/transport or implementation is adopted. Existing readiness gates retain ownership. Focused documentation checks are recorded in the task.
+DART-STARTUP-READING.2.15.4 preserves typed print/say/print_each operands through existing ControlFlow emitters before source fallback. The corrected original18 moves14 RED/4 controls to18 GREEN; expanded21 and the four-file selection pass82. Sixteen positive sources execute once natively and twice per fresh emitted module. Local returns, source poisoning, binding kinds, Unicode, clipping, cursor stability and arity preflight retain controls. Regenerate affected older emitted Perl modules; broader admission2.15.2 remains deferred.
 
-Arity2700aaff9 passes normal11/post-pointer/brief0/clean and exact24 identities; slice77e7f64c6 and prior focused/canonical checkpoints retain their stated scope.
+Service-intake97f213473 is normal-committed/clean-verified with exact18 identities/all11/post-pointer/brief0; arity2700aaff9 and earlier focused/canonical checkpoints retain their stated scopes.
 
 ## Next Action
 
-Activate P1 DART-STARTUP-READING.2.15.4 from clean HEAD. Current public Get fails printed eager operands on input_slice and substr; repair typed block/output composition before P2 receiver2.15.3. Service/AST and closure assessments remain deferred under24.
+Activate DART-STARTUP-READING.2.15.3 from clean HEAD: resolve the unsupported receiver fallback against the function-only contract and intentional raw compatibility, then implement literal/effect/continuation controls. Deferred assessment8 owns the extra-layer/file question; no new file format or design implementation is adopted.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.15.4 —Typed diagnostic eager operands fixed; new21/direct82/native/fresh/source-authority PASS; receiver2.15.3 next.
 - PARSER-AUTHORING-APIS.7 —Service/AST agenda owned; five assessments deferred, current product frontier retained.
 - DART-STARTUP-READING.2.15.1 —Exact2 preflight; new Dart18/Perl17, direct Perl41/Dart80+cursor1 and syntax/analysis/format PASS; wider admission deferred.
 - DART-STARTUP-READING.2.14.1 —Safe array/string/typed-source ends; original14/new49/direct8/Perl14/analysis/format/book PASS; wider admission deferred.
@@ -31,7 +32,6 @@ Activate P1 DART-STARTUP-READING.2.15.4 from clean HEAD. Current public Get fail
 - DART-STARTUP-READING.2.9.3.2.2.1 —Explicit closers/eager cases;21/native15x2/fresh15x2/book2, direct36 and corrected factory1647 PASS; early fallback next.
 - DART-STARTUP-READING.2.9.3.2.1 —Typed value switches/scope returns;38/native34/fresh34x2/book2/poison and existing63 direct PASS; ordinary markers next.
 - DART-STARTUP-READING.2.9.3.1 —Perl local if/while values; new28/direct63/native22/fresh22x2/book2/guard/reuse/MVP PASS; switches next.
-- DART-STARTUP-READING.2.9.1 —Mixed value/marker/eager repair; focused38/direct79/runtime9/fresh34x2/CLI/book2 PASS; P1 Perl26 next, canonical deferred.
 
 ## History
 

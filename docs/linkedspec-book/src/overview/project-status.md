@@ -3115,11 +3115,19 @@ once-only child-rule sink events. Direct Perl41/Dart80 plus cursor1 and selected
 syntax/analysis/format pass. Broader carrier/all-backend/canonical2.15.2 remains
 deferred; this does not establish every backend's rejection behavior.
 
-Two source-backed composition repairs remain owned: P1 `.2.15.4` addresses
-printed eager operands on Perl input_slice/substr that still fail compilation;
-P2 `.2.15.3` addresses unsupported receiver syntax that can fall into host
+**Perl diagnostic eager operands — focused repair passing:** `.2.15.4` lowers
+typed `print`, `say` and `print_each` operands through the existing runtime emitters
+before source fallback. New21 tests pass; the corrected original18 moved from
+14 failures/4 controls to18 passing. Sixteen positive sources execute natively
+and through fresh emitted modules, with two calls per module. Local returns,
+typed-source poisoning, binding kinds, Unicode, clipping, cursor stability and
+arity-before-effects retain controls. The four-file direct selection passes82.
+Broader canonical2.15.2, including registration of the new regression producers,
+remains deferred. Regenerate affected emitted Perl modules.
+
+Next, P2 `.2.15.3` addresses unsupported receiver syntax that can fall into host
 concatenation. No receiver overload is granted. Valid two-argument slicing and
-result-method chains are distinct from those forms. See
+result-method chains are distinct from that form. See
 [input and cursor helpers](../dsl/source-boundary-helper-reference.md#cursor-and-whole-input-helpers)
 and `docs/knowledge/dart-input-slice-boundary-gaps.md`.
 

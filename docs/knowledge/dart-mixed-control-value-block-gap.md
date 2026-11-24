@@ -289,6 +289,7 @@ homes = {
     '1.36': 'docs/knowledge/dart-generic-final-codeblock-gap.md',
     '1.37': 'docs/knowledge/dart-diagnostic-output-events.md',
     '1.38': 'docs/knowledge/inter-match-gap-dart-implementation-plan.md',
+    '1.39': 'docs/knowledge/inter-match-gap-dart-implementation-plan.md',
 }
 red = 0
 for leaf, home in homes.items():
@@ -307,7 +308,7 @@ for leaf, home in homes.items():
         noun = 'findings' if leaf == '1.23' and field[1] == 'Findings' else 'narrative'
         expected = expected.replace(field[0], f'  {field[1]}: Exact historical .{leaf} {noun}: {home}.\n', 1)
     assert re.search(pattern, current, re.M|re.S)[0] == expected
-assert red == 54
+assert red == 57
 for match in re.finditer(r'^- ID: `([^`]+)`\n(.*?)(?=^- ID: |^## |\Z)', base, re.M|re.S):
     new = re.search(r'^- ID: `'+re.escape(match[1])+r'`\n(.*?)(?=^- ID: |^## |\Z)', current, re.M|re.S)[1]
     for field in ['Goal', 'Acceptance']:
@@ -315,7 +316,7 @@ for match in re.finditer(r'^- ID: `([^`]+)`\n(.*?)(?=^- ID: |^## |\Z)', base, re
 assert subprocess.check_output(['git', 'diff', 'HEAD', '--',
     'doctrine/readme_stability/routes.jsonl', 'scripts/check_task_tree_partitions.pl',
     'tools/check_task_narrative.py']) == b''
-print('PASS eighteen exact records/fifty-four verbatim fields and corruption controls; original contracts/limits unchanged')
+print('PASS nineteen exact records/fifty-seven verbatim fields and corruption controls; original contracts/limits unchanged')
 ```
 
 

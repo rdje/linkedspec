@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-24 — lower diagnostic calls while their operand ASTs remain available
+
+Perl eager blocks lacked a typed diagnostic-call path. Falling back to text let later output rewriting insert a host do expression inside bare braces, after which block materialization failed. MethodLowering::_lower_ast_diagnostic_output_call now preflights print/say/print_each before lowering each original argument node, retains existing print_each array/scalar/function-binding treatment, and delegates to ControlFlow runtime constructors. Both typed block statements and value calls use it; the existing local-return completion channel stays intact.
+
+The initial18 producer failed15, including a healthy assignment source-identity assumption. Public dump73376 shows native binding-presence bookkeeping absent from standalone compatibility source; values remain ab. Removing that assertion and matching missing emitted cases by id yields the correct14 RED/4 controls before runtime edits. Original18 then passes; expanded21 plus diagnostic16/arity17/value-if-while28 pass82. Poisoned source is actually consumed,16 positives execute once natively and twice per fresh module. Public probe10870 confirms the repaired source while raw host-do stays outside admission. Outputs remain ignored/local.
+
+Only necessary closed1.39 fields move verbatim to the existing Dart gap card;57 controls preserve all original contracts and limits. The director's extra-layer/file DBIQNP question is queued under deferred PARSER8: prefer coherent native APIs without another mandatory file, with an optional manifest considered only after a worked flow proves need. Product receiver2.15.3 remains next.
+
 ## 2026-11-24 — assess the caller workflow without activating a service framework
 
 Service/AST intake7 distinguishes a spec's arbitrary authored return value from a universal AST schema, same-kind leaf traversal from mixed semantic-node operations, and inert parse_job metadata from caller-frozen compiled authority. Deferred owners8-12 must settle lifecycle, mutation/ownership, source origins/rebasing and defensible operational guarantees through worked examples and bounded follow-up. One structured-format parse/find/refine/query/rewrite flow is a proposed proving ground; it does not activate the catalog or select closures as a prerequisite. Native semantics and caller/adapter responsibilities remain explicit.

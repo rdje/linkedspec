@@ -2,6 +2,7 @@
 id: perl-actionir-ast-block-value-lowering
 title: Perl block values consume ActionIR AST block/statement nodes
 answers:
+  - "which task registers Perl eager diagnostic operand regressions with canonical CI"
   - "why does Perl print inside an input_slice eager operand fail compilation"
   - "which task owns diagnostic rewriting inside Perl eager block operands"
   - "which original mixed control cases pass on Perl after repair"
@@ -17,11 +18,12 @@ answers:
   - "why did scoped returns in mixed value controls fail"
   - "which task registers the Perl mixed value control tests with canonical CI"
   - "how are block-value side effects lowered in Perl ActionIR"
-date: 2026-11-23
-status: current; supported mixed controls and original33 focused-reconciled; canonical2.9.2 separate
+date: 2026-11-24
+status: mixed controls/original33 and diagnostic eager operands focused-repaired; broader canonical2.9.2/2.15.2 separate
 tags: [actionir, ast, perl-reference, method-lowering, block-values]
 evidence: "PERL-ACTIONIR-AST-MIGRATION.4.3 changed MethodLowering so parsed block_value nodes route through the AST value path before the legacy block splitter. Inside AST block values, non-final side-effect statements lower from action_stmt.expr nodes, block-local return payloads lower from typed return call arguments, and final block expressions lower from typed statement expressions. The existing guarded $__ls_block_done / $__ls_block_value early-return shape and legacy fallback remain stable. Focused t/actionir_ast_parser.t coverage poisons original block text and every AST source field to prove the output comes from typed block/statement fields."
-reverify: "prove -Iperl t/mixed_marker_control_perl.t t/mixed_value_switch_perl.t t/mixed_value_if_while_perl.t t/actionir_ast_parser.t t/deferred_with_contract.t"
+evidence_update_2026_11_24: "DART-STARTUP-READING.2.15.4 adds a typed diagnostic-call bridge. Corrected original18 moves14 RED/4 controls to18 GREEN; expanded21 and direct82 pass, including native values, actual fresh modules called twice and nonvacuous source poisoning. No broad canonical admission is claimed."
+reverify: "bash tools/project_data_run.sh prove -Iperl t/eager_diagnostic_operands_perl.t t/diagnostic_output_perl_contract.t t/input_slice_arity.t t/mixed_value_if_while_perl.t"
 ---
 
 # Perl ActionIR Block-Value AST Lowering
@@ -216,7 +218,7 @@ Formal ancestor closeout, canonical CI registration/admission2.9.2 and broader51
 
 Reference admission64807 rejected the intake card per-file bound before writing scope metadata. Only this new3.3 narrative moved to the existing Perl canonical home; old intake/history/preservation fields and all limits are unchanged.
 
-## New output/operand composition gap — November24
+## Output/operand composition intake — November24, before repair
 
 Owned/scheduled product repair DART-STARTUP-READING.2.15.4 is the P1 successor to free arity2.15.1; P2 receiver2.15.3 follows. Public Get with Top:: -> Done { return(expression) },
 Done: /x/, inputxabc fails handler compilation for both
@@ -251,3 +253,67 @@ separately named child rules for admitted print effects; its new baseline is
 required before any runtime changes. No eager-output repair is claimed.
 
 Post-arity public probe82171 still fails both printed eager operands at handler compilation. Numeric/assignment/do contrasts remain relevant. Current arity proof instead observes child-rule effects through invocation diagnostic_sink; the first call-based observer assumed host stdout and literal descriptor-slot source, and is uncredited until corrected. Final source projection is narrowly verified for the four fixture rule labels. No eager-output fix is implied by the passing arity tests.
+
+## Implemented typed diagnostic operands — November24
+
+`DART-STARTUP-READING.2.15.4` activates from clean `97f213473` after the requested deferred
+service/AST intake. Public Get/lowering first reproduces printed input_slice/substr failures,
+with healthy numeric/assignment blocks. The actual failure is `rule_handler_compile`: a bare
+brace value receives a generated diagnostic `do` expression that the legacy block path cannot lower.
+
+MethodLowering::_lower_ast_diagnostic_output_call now validates existing print/say/print_each
+arity before lowering operands. It passes each original typed argument to the existing value
+lowerer, retains print_each's bare-array versus scalar/function-binding treatment, and reuses
+ControlFlow's runtime diagnostic error/emission constructors. Typed block statements and value
+calls both use that bridge. Their surrounding local-return channel remains unchanged. This
+preserves the outer eager block before compatibility source rewriting can lose its shape.
+Function-name validation remains at UserFunctionRegistry::_validate_function_name: built-in
+helper-name collisions are rejected. No function declaration, AST kind or generated format changes.
+
+Authored `t/eager_diagnostic_operands_perl.t` retains numeric/assignment/substr controls and the
+original printed sources, local returns with skipped tails, result chains, attached control,
+say/print_each, binding kinds, Unicode, maximal width, cursor stability and nested/outer arity
+preflight. Its nonvacuous source-poisoning check requires actual consumption of the typed node.
+Sixteen positive sources run once natively and twice each through independently loaded modules
+in one fresh process; observed values/events are compared with literal authored expectations.
+
+The first18 attempt fails15/18, including one observer-only failure: it incorrectly requires
+standalone source to equal native assignment source. Public source probe73376 exits0 and shows
+native binding-presence bookkeeping absent from the standalone compatibility probe, while both
+return ab. Remove that cross-context assertion; missing modules are matched by id, not shifted
+positions. Corrected18 then has14 failures/4 controls before any runtime edit and18 GREEN after
+the bridge. The expanded21 and direct diagnostic16/arity17/value-if-while28 pass82 collectively.
+The tracked producer is the final expanded21; byte-exact replay of the earlier transient18
+test-file epoch is unavailable. Those18 counts are dated observations, not a retained capsule.
+
+Post-repair public probe10870 confirms values/effects and proper outer do materialization for
+printed operands. The manually authored raw-host-do contrast still fails compilation: this repair
+does not admit arbitrary host statements. Outer malformed slicing still rejects before effects.
+All probe outputs/modules remain ignored and repository-volume local. Regenerate older affected
+emitted Perl modules. Receiver2.15.3 is next; broader2.15.2 and canonical2.9.2 remain deferred.
+The existing deferred2.15.2 also owns explicit canonical CI registration of t/input_slice_arity.t
+and t/eager_diagnostic_operands_perl.t; the current proof invokes both directly.
+
+### Exact public example recipe
+
+Run this retained producer with the repository project-data Perl runner; it compares the exact book fence with the authored regression before invoking Get.
+
+```perl
+# EAGER_DIAGNOSTIC_BOOK_EXAMPLE
+use strict; use warnings; use LinkedSpec ();
+open my $file, '<:encoding(UTF-8)',
+ 'docs/linkedspec-book/src/dsl/source-boundary-helper-reference.md' or die $!;
+my $book = do {local $/; <$file>}; close $file or die $!;
+my ($source) = $book =~ /Perl eager operands now.*?\x60{3}text\n(.*?)\x60{3}/s;
+my $expected = "Top::\n -> Done { return(input_slice({print(\"S\");1},{print(\"W\");2})) }\n\nDone:\n /x/\n";
+die "book source differs from the authored regression" unless defined($source) && $source eq $expected;
+my (%context, @events);
+my $parser = LinkedSpec::Get(\$source, runtime_ctx_ref=>\%context);
+die "book parser did not compile" unless ref($parser) eq 'CODE';
+my $input = 'xabc';
+my $value = $parser->(\$input, {diagnostic_sink=>sub {push @events,$_[0]{message}}});
+die "book value differs" unless defined($value) && !ref($value) && $value eq 'ab';
+die "book effects differ" unless @events == 2 && $events[0] eq 'S' && $events[1] eq 'W';
+die "book parser has an error" if defined($context{last_error});
+print "PASS exact public book source, value and ordered events\n";
+```
