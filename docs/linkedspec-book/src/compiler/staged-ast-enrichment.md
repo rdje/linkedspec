@@ -871,31 +871,37 @@ and host-seed/carrier proof. The exact reproductions are in
 establish a failure in another backend or through fresh native, reconstructed,
 generated-plan or emitted authored execution. No repair is included in this reading slice.
 
-### Known Dart provenance validation limitation
+<a id="known-dart-provenance-validation-limitation"></a>
 
-The private `validateAndMaterializeStagedProvenance` API has a separate original-field
-validation gap, measured during `DART-STARTUP-READING.1.27`. This is an internal staged-runtime
-function; MCP's read-only semantic-index tools do not expose it. For example:
+### Dart provenance field validation
 
-| Caller-supplied detached record | Current Dart result | Neutral validator |
-| --- | --- | --- |
-| input:[1,3) with provenance null | Materializes é🙂 and changes provenance to string `<invalid>`. | Rejects. |
-| source_id null with caller source `<runtime>` = R🙂ST | Selects that source and materializes 🙂S at [1,3). | Rejects. |
-| Explicit string source_id `<runtime>` and provenance `<invalid>` | Preserves those strings and materializes the caller-authorized text. | Accepts. |
+The private `validateAndMaterializeStagedProvenance` API now validates the original
+`source_id` and `provenance` values before constructing typed positions or spans.
+Both must be strings, and provenance must be nonempty. Every ordered-derived segment
+uses the same validation. Exact keys, scalar boundaries, source ownership and span
+ordering retain their existing checks.
 
-The same helper validates derived segments, so they share the malformed-provenance
-acceptance. It chooses diagnostic fallback labels before checking the original types;
-an existing caller source can make the source-id fallback resolve successfully.
-Seventeen private/neutral cases establish six malformed acceptances and eleven agreeing
-controls. Exact-key, empty-label, offset, unknown-source and reversed-span controls still reject.
+For example, with `input = Aé🙂BC` and an explicitly caller-owned source
+`<runtime> = R🙂ST`:
 
-Repair `DART-STARTUP-READING.2.19.1-.2.19.2` owns strict original-field checks and
-neutral/runtime/entrypoint/carrier closeout behind startup gates. The literal strings
-`<runtime>` and `<invalid>` are valid caller data; reserving them would hide the coercion
-instead of fixing it. The exact recipe is in
-`docs/knowledge/dart-staged-provenance-type-validation-gap.md`. Ordinary typed authored
-construction and malformed host input are distinct: this probe establishes no fresh
-authored-production or other-backend runtime failure.
+| Detached record at scalar interval [1,3) | Current result |
+| --- | --- |
+| source_id `input`, provenance null | Rejects with `staged_source_provenance_invalid`. |
+| source_id null, even when `<runtime>` exists | Rejects before a fallback label can select that source. |
+| Explicit string source_id `<runtime>`, provenance `<invalid>` | Accepts those caller-supplied strings and materializes 🙂S. |
+| Ordered valid segments from `input`, then `<runtime>` | Materializes é🙂🙂S in that order. |
+
+Diagnostic-only placeholders remain available in errors; they are not promoted into
+source data. Rejection retains the declaration code, phase, origin and safe source/
+provenance labels. The original 17 input identities agree with the independent neutral
+validator after this fix; all 26 focused cases and the existing staged/call tests pass.
+
+This is internal staged-runtime validation. MCP's read-only semantic-index tools do
+not expose it. The prior six malformed acceptances are retained as historical evidence
+in `docs/knowledge/dart-staged-provenance-type-validation-gap.md`. Ordinary typed authored
+construction and malformed host input remain distinct. Fresh malformed-entrypoint and
+applicable carrier proof is deferred under `DART-STARTUP-READING.2.19.2`; no new other-backend
+runtime proof is inferred.
 
 ### Dart call-counter admission
 

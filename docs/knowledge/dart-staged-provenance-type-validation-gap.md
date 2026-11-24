@@ -1,6 +1,6 @@
 ---
 id: dart-staged-provenance-type-validation-gap
-title: Dart staged provenance validation promotes diagnostic placeholders into data
+title: Dart staged provenance validates original field types before using diagnostic labels
 answers:
   - "does Dart reject non-string staged provenance labels"
   - "can malformed staged source_id select the runtime placeholder source"
@@ -11,18 +11,22 @@ answers:
   - "is validateAndMaterializeStagedProvenance exposed through MCP"
   - "is the staged provenance validator part of deep semantic introspection"
 date: 2026-09-10
-status: confirmed private validator mismatch; repair pending under DART-STARTUP-READING.2.19 behind startup gates
+status: strict private validator2.19.1 implemented with focused proof; entrypoint/admission2.19.2 deferred
 tags: [dart, staged-parsing, provenance, validation, source-authority, startup, defect]
 evidence: "Reading .1.27 compares seventeen private validateAndMaterializeStagedProvenance cases against the existing neutral materialize_provenance evaluator. Six malformed records are accepted by Dart after placeholder coercion; eleven controls agree. All 33 selected tests and Unicode regeneration/12 neutral fixtures pass. No other-backend runtime or fresh authored production-carrier failure is claimed."
+last_verified: 2026-11-24
+evidence_update: "DART-STARTUP-READING.2.19.1 preserves original17 inputs, removes all6 private/neutral mismatches and passes unchanged26 after14 RED/12 controls; selected64/fatal analysis/format pass. This does not close fresh malformed-entrypoint/carrier admission2.19.2."
 reverify:
-  - "Run DART_STAGED_PROVENANCE_PROBE, the managed Dart command, and DART_STAGED_PROVENANCE_VERIFY below; they pin exact pre-repair behavior."
+  - "From repository root: bash tools/run_python_project_data.sh tools/check_staged_provenance_type_cases.py --prepare; then run the current recipe below."
+  - "cd dart && bash ../tools/run_dart_project_data.sh test --concurrency=1 test/staged_provenance_type_validation_test.dart test/staged_ast_enrichment_contract_test.dart test/staged_call_counter_limits_test.dart"
+  - "Historical pre-repair recipe only: the old verification block pins the original source/failure at2b8b4bd7dc29f0915e804b9aaf99c70603daf305. Current strict validation uses the authored fixture, test and current recipe below."
   - "bash tools/run_python_project_data.sh tools/check_staged_ast_enrichment_contract.py"
 ---
 
 # Malformed typed provenance becomes valid-looking data
 
 Owner `DART-STARTUP-READING.1.27` activates from clean
-`2b8b4bd7dc29f0915e804b9aaf99c70603daf305`. The source is unchanged.
+`2b8b4bd7dc29f0915e804b9aaf99c70603daf305`. That reading used the unchanged source at its capture; current strict validation is described below.
 The probe calls the admitted private `validateAndMaterializeStagedProvenance`
 API with detached records and a caller-owned `SourceAuthority`. It compares
 every row with the existing neutral checker function `materialize_provenance`,
@@ -201,3 +205,51 @@ Other task fields, source contracts and historical qualifications are unchanged.
   Comprehension: Final staged-enrichment helpers compare scalar values and ordered string lists, completing that module. staged_parse_job.dart validates exact direct/derived record keys, materializes caller-authorized scalar spans, maps live entry/local match and capture code-unit ranges through SourceAuthority, and returns detached inert v2 marker/sidecar data. Source failures receive stable declaration code/phase/origin. The direct helper incorrectly promotes diagnostic fallback strings before validating original source/provenance types; derived segments reuse it. Generated Unicode 17 data is pinned to its contract/digest and read through lower-map U+A7A0, including dotted-I expansion and deliberate Greek/Latin identity entries. Remaining tables and the evaluator remain .1.28/.1.29 reading.
   Findings: Seventeen private validator cases compared with the existing neutral evaluator establish six malformed acceptances and eleven agreeing controls. Null/integer/object provenance becomes `<invalid>`; null/integer source_id selects an existing `<runtime>` source; derived segments repeat the coercion. Literal placeholder strings remain valid controls. DART-STARTUP-READING.2.19 and two children own strict original-type validation and actual-entrypoint/carrier proof; existing .2.1-.2.18 and startup evidence remains intact. No ordinary authored or other-backend runtime failure is inferred.
   Verification: Read staged enrichment 3307-3321 and staged_parse_job 1-296 through EOF plus Unicode case mapping 1-1189 in complete untruncated outputs: 1,500 fragments / 39,481 baseline-identical bytes with unchanged ordered digest. All 33 selected tests pass, including twelve Unicode fixtures through direct/helper/receiver/array paths and existing staged four-route proof. Unicode regeneration byte-compares the neutral artifact and all five modules and passes twelve neutral fixtures. The durable seventeen-case recipe/independent evaluator check, exact 115-path/169-range/55-child coverage, prior-record retention, doctrines, both histories, Knowledge and rendered-book proof belong to this commit.
+
+## Current original-type repair2.19.1 — November24
+
+Activationcc88321c85e358013515e3c7482f6c37628c056a. _typedDirectSpan now reads
+source_id/provenance values once, keeps safe fallback labels for diagnostics,
+and requires the captured original values to be strings before constructing any
+position/span. Provenance must remain nonempty. The same helper validates every
+ordered-derived segment; literal strings `<runtime>` and `<invalid>` remain valid
+caller data. No source name is reserved to conceal malformed input.
+
+Authored tests/fixtures/staged_provenance_type_cases.json retains the original17
+records, caller-source maps and origin exactly. tools/check_staged_provenance_type_cases.py
+extracts the original authored Dart probe unchanged from actual capturecc88321;
+its current output independently verifies each retained input and alias setting.
+The existing neutral materialize_provenance function checks all26 fixture
+expectations. Before repair the original17 had exactly the six known mismatches;
+after repair it has none, including exact accepted values and declaration errors.
+No historical environment replay is claimed by extracting that instrument.
+
+The expanded26 adds malformed boolean/array/object fields, bad first/second
+derived segments and a valid ordered multisource literal-label case. All26 have
+unchanged input/test identities across RED/GREEN:14 failures/12 healthy controls
+become26 passing. The existing staged19 and recent call-counter19 give64 selected;
+fatal selected analysis and nonmutating format pass. Caller input remains unchanged
+and accepted provenance is detached. This is focused private-API schema proof,
+not new malformed-data proof through every authored or emitted entrypoint.
+
+The source cardinality/offset checks, unknown-source and reversed-span rejection,
+portable declaration code/phase/origin, and diagnostic-only fallback fields retain
+their contracts. Broader neutral/runtime/entrypoint/carrier closure stays2.19.2.
+Lua2.29 remains its separate backend owner. Only necessary closed1.51 narrative
+fields route verbatim to the existing carrier card; preservation now checks88 fields.
+
+Current recipe from the repository root (outputs remain ignored local data):
+
+```sh
+bash tools/run_python_project_data.sh tools/check_staged_provenance_type_cases.py --prepare
+bash tools/run_dart_project_data.sh .linkedspec-data/dart-staged-provenance-types/original17.dart > .linkedspec-data/dart-staged-provenance-types/original17-green.json
+bash tools/run_python_project_data.sh tools/check_staged_provenance_type_cases.py --original-output .linkedspec-data/dart-staged-provenance-types/original17-green.json
+```
+
+From dart/:
+
+```sh
+bash ../tools/run_dart_project_data.sh test --concurrency=1 test/staged_provenance_type_validation_test.dart test/staged_ast_enrichment_contract_test.dart test/staged_call_counter_limits_test.dart
+bash ../tools/run_dart_project_data.sh analyze --fatal-infos --fatal-warnings lib/src/runtime/staged_parse_job.dart test/staged_provenance_type_validation_test.dart
+bash ../tools/run_dart_project_data.sh format --output=none --set-exit-if-changed lib/src/runtime/staged_parse_job.dart test/staged_provenance_type_validation_test.dart
+```

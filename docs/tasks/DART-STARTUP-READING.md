@@ -723,8 +723,8 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Exact range/digest and full baseline identity; staged consumer and direct staged/typed-source neutral authorities; Knowledge, histories, book, all doctrines and preservation.
   Canonical trigger: `None for this bounded required-reading leaf; no runtime, public contract or infrastructure change. Escalate if focused evidence exposes cross-cutting uncertainty.`
-  Comprehension: Typed assignment becomes one inert marker across native/reconstructed/generated/emitted routes; emitted marker caller uses the existing Dart package context and requires fatal analysis/exit0. Eight provenance rows, distinct ordered capture spans and malformed annotation/recognition denials precede frozen registry resolution/cache/authority tests. One-depth callbacks get fresh sibling state and atomic detached policies; conflicts reject before dispatch and plan caching never caches results. Recursive tests pin BFS order, shared token/deadline/steps/cache, inert nested markers, revoked contexts, cycle/nondecrease/depth/call entry guards, callback safe points, result/diagnostic spending and direct/derived diagnostic rebasing. Four-route production admission begins through1791; its emitted execution assertions/helpers belong to .1.52. Existing tiny diagnostic allowance, wrapped call counter and malformed provenance-type defects remain open.
-  Verification: Physically read292-1541 in five250-line windows, then1542-1666/1667-1791 after rereading truncated output without credit. Exact1500 fragments/50285 bytes and pinned digest pass; all115 baseline paths remain identical. All19 staged tests pass, including the complete existing four-route consumer; no unread suffix credit. Neutral staged123/public129 and typed-source14/0/231 pass. Coverage/preservation, Knowledge/book/memory/histories, diff hygiene and all doctrines govern this focused documentation commit. Reconcile the stale parent36/55 rollup to the verified child statuses without rewriting prior child evidence.
+  Comprehension: Exact historical .1.51 narrative: docs/knowledge/dart-staged-ast-enrichment-carriers-admission.md.
+  Verification: Exact historical .1.51 narrative: docs/knowledge/dart-staged-ast-enrichment-carriers-admission.md.
   Commit: `DART-STARTUP-READING.1.51 - read staged enrichment authority consumers`
 
 - ID: `DART-STARTUP-READING.1.52`
@@ -2093,7 +2093,7 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.19`
-  Status: `pending`
+  Status: `in_progress`
   Goal: Reject malformed staged provenance field types before diagnostic placeholders can become source data.
   Dependencies: Startup .3/.4/.5; reading .1.27; preserve existing staged .2.17/.2.18 and Rust startup .74 as separate owners.
   Children: `.2.19.1`, `.2.19.2`
@@ -2102,15 +2102,21 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 
 - ID: `DART-STARTUP-READING.2.19.1`
-  Status: `pending`
+  Status: `done`
+  Activation: `cc88321c85e358013515e3c7482f6c37628c056a`; normal1966/all11/post-pointer/brief0/clean; exact19 landing and4 focused source identities verified.
+  Verification tier: `focused`
+  Focused checks: Original17 private/neutral controls, direct/every-derived-segment malformed field types and valid literal labels; direct staged consumer, analysis/format/source preservation/book and mandatory integrity.
+  Canonical trigger: Neutral/runtime/entrypoint/carrier admission2.19.2 and final clean push.
+  Claim verification: none: Deterministic provenance-schema regression assertions; no new measured capability, performance or statistical claim.
   Goal: Separate staged provenance schema validation from diagnostic fallback labels in Dart.
   Dependencies: Startup gates; .1.27 intake.
   Acceptance: Lock all seventeen exact controls; require original source_id/provenance strings and nonempty provenance before constructing typed positions/spans. Apply identical validation to direct and every ordered-derived segment. Preserve diagnostic code/phase/origin and diagnostic-only placeholders without promoting them to source authority. Retain valid literal `<runtime>`/`<invalid>` strings, exact-key checks, unknown-source rejection, scalar boundaries and reversed-span rejection; never reserve otherwise valid names merely to mask coercion.
-  Verification: `pending`
-  Commit: `pending`
+  Findings: Staged overview still advertised the repaired counter wrap, and renaming the provenance heading broke its existing overview anchor. Updated current focused statuses and preserved the historical anchor; rendered HTML confirms both anchors. Required history rollover retains every prior source row/segment and exact new4918 Git slice.
+  Verification: Exact original17 records/source maps/origin retained; neutral mismatches6 before→0 after. Unchanged26 GREEN after14 RED/12 controls; staged19/call19 yield64 selected. Fatal analysis/format pass. Direct/every-segment types, valid literal labels, exact errors and detached unchanged inputs pass. Source88/book/history/integrity govern landing; broader2.19.2 deferred.
+  Commit: `DART-STARTUP-READING.2.19.1: validate original staged provenance field types`
 
 - ID: `DART-STARTUP-READING.2.19.2`
-  Status: `pending`
+  Status: `deferred`
   Goal: Close malformed staged provenance through the neutral consumer and actual supported entrypoints.
   Dependencies: `.2.19.1`.
   Acceptance: Extend neutral/runtime consumers with type-malformed direct and derived records and exact accepted/rejected twins. Audit declaration, host-validation and returned-marker boundaries; prove the affected routes and explicitly distinguish ordinary typed authored constructors from injectable malformed host data. Exercise applicable native/reconstructed/generated/emitted paths without inventing unsupported inputs or claiming untested backends. Preserve frozen source identity and authority-free marker bytes, update book/Knowledge, and run canonical closeout; route any distinct confirmed gap to its own task.
@@ -2552,13 +2558,13 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 ## Current Frontier
 
-Product-first PNT under22/24. Inline2.29.1 passes44/selected197 and Perl13 including the existing scoped-policy contrast. Audit2.17.1.1 records66 API observations/42 byte-cap RED controls. Byte decision2.17.1.2 awaits director choice; independent call-counter2.18.1 passesnew19/selected38 selected. Next independent product2.19.1 repairs provenance field-type validation.
+Product-first PNT under22/24. Inline2.29.1 passes44/selected197 and Perl13 including the existing scoped-policy contrast. Audit2.17.1.1 records66 API observations/42 byte-cap RED controls. Byte decision2.17.1.2 awaits director choice; independent call-counter2.18.1 passesnew19/selected38 selected. Provenance2.19.1 passes26/selected64 and original17/neutral0 mismatches. Next independent product2.20.1 repairs semantic source correlation.
 Broader2.12.3/2.13.3/2.14.2/2.15.2/2.16.2/2.28.2/2.29.2, mixed2.12.4/source2.13.4 and maintenance stay deferred.
 Entry3.2.3.1 retains its separate director question.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `DART-STARTUP-READING.2.19.1` | `pending` | Preserve original17 provenance controls and reject original malformed field types. |
+| 1 | `DART-STARTUP-READING.2.20.1` | `pending` | Reproduce the regex decoy and correlate semantic calls/bindings with typed action occurrences. |
 | 2 | `DART-STARTUP-READING.2.17.1.2` | `pending` | Director choice: hard record cap/terminal resource failure versus separately bounded metadata. |
 
 ## Decisions

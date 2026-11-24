@@ -1,0 +1,493 @@
+{
+  "origin": "dart127:provenance",
+  "original_count": 17,
+  "cases": [
+    {
+      "id": "valid_direct",
+      "record": {
+        "kind": "direct_span",
+        "source_id": "input",
+        "start": 1,
+        "end": 3,
+        "provenance": "capture"
+      },
+      "sources": {
+        "input": "Aé🙂BC"
+      },
+      "accepted": true,
+      "text": "é🙂"
+    },
+    {
+      "id": "valid_derived",
+      "record": {
+        "kind": "derived_text",
+        "policy": "concatenate_in_order",
+        "segments": [
+          {
+            "kind": "direct_span",
+            "source_id": "input",
+            "start": 1,
+            "end": 3,
+            "provenance": "capture"
+          }
+        ]
+      },
+      "sources": {
+        "input": "Aé🙂BC"
+      },
+      "accepted": true,
+      "text": "é🙂"
+    },
+    {
+      "id": "null_provenance",
+      "record": {
+        "kind": "direct_span",
+        "source_id": "input",
+        "start": 1,
+        "end": 3,
+        "provenance": null
+      },
+      "sources": {
+        "input": "Aé🙂BC"
+      },
+      "accepted": false,
+      "error_source_id": "input",
+      "error_provenance": "<invalid>"
+    },
+    {
+      "id": "numeric_provenance",
+      "record": {
+        "kind": "direct_span",
+        "source_id": "input",
+        "start": 1,
+        "end": 3,
+        "provenance": 7
+      },
+      "sources": {
+        "input": "Aé🙂BC"
+      },
+      "accepted": false,
+      "error_source_id": "input",
+      "error_provenance": "<invalid>"
+    },
+    {
+      "id": "object_provenance",
+      "record": {
+        "kind": "direct_span",
+        "source_id": "input",
+        "start": 1,
+        "end": 3,
+        "provenance": {
+          "kind": "not_text"
+        }
+      },
+      "sources": {
+        "input": "Aé🙂BC"
+      },
+      "accepted": false,
+      "error_source_id": "input",
+      "error_provenance": "<invalid>"
+    },
+    {
+      "id": "null_source_without_alias",
+      "record": {
+        "kind": "direct_span",
+        "source_id": null,
+        "start": 1,
+        "end": 3,
+        "provenance": "capture"
+      },
+      "sources": {
+        "input": "Aé🙂BC"
+      },
+      "accepted": false,
+      "error_source_id": "<runtime>",
+      "error_provenance": "capture"
+    },
+    {
+      "id": "null_source_with_alias",
+      "record": {
+        "kind": "direct_span",
+        "source_id": null,
+        "start": 1,
+        "end": 3,
+        "provenance": "capture"
+      },
+      "sources": {
+        "input": "Aé🙂BC",
+        "<runtime>": "R🙂ST"
+      },
+      "accepted": false,
+      "error_source_id": "<runtime>",
+      "error_provenance": "capture"
+    },
+    {
+      "id": "numeric_source_with_alias",
+      "record": {
+        "kind": "direct_span",
+        "source_id": 7,
+        "start": 1,
+        "end": 3,
+        "provenance": "capture"
+      },
+      "sources": {
+        "input": "Aé🙂BC",
+        "<runtime>": "R🙂ST"
+      },
+      "accepted": false,
+      "error_source_id": "<runtime>",
+      "error_provenance": "capture"
+    },
+    {
+      "id": "derived_null_provenance",
+      "record": {
+        "kind": "derived_text",
+        "policy": "concatenate_in_order",
+        "segments": [
+          {
+            "kind": "direct_span",
+            "source_id": "input",
+            "start": 1,
+            "end": 3,
+            "provenance": null
+          }
+        ]
+      },
+      "sources": {
+        "input": "Aé🙂BC"
+      },
+      "accepted": false,
+      "error_source_id": "input",
+      "error_provenance": "<invalid>"
+    },
+    {
+      "id": "empty_provenance",
+      "record": {
+        "kind": "direct_span",
+        "source_id": "input",
+        "start": 1,
+        "end": 3,
+        "provenance": ""
+      },
+      "sources": {
+        "input": "Aé🙂BC"
+      },
+      "accepted": false,
+      "error_source_id": "input",
+      "error_provenance": ""
+    },
+    {
+      "id": "missing_provenance",
+      "record": {
+        "kind": "direct_span",
+        "source_id": "input",
+        "start": 1,
+        "end": 3
+      },
+      "sources": {
+        "input": "Aé🙂BC"
+      },
+      "accepted": false,
+      "error_source_id": "input",
+      "error_provenance": "<invalid>"
+    },
+    {
+      "id": "extra_key",
+      "record": {
+        "kind": "direct_span",
+        "source_id": "input",
+        "start": 1,
+        "end": 3,
+        "provenance": "capture",
+        "text": "not_authority"
+      },
+      "sources": {
+        "input": "Aé🙂BC"
+      },
+      "accepted": false,
+      "error_source_id": "input",
+      "error_provenance": "capture"
+    },
+    {
+      "id": "string_start",
+      "record": {
+        "kind": "direct_span",
+        "source_id": "input",
+        "start": "1",
+        "end": 3,
+        "provenance": "capture"
+      },
+      "sources": {
+        "input": "Aé🙂BC"
+      },
+      "accepted": false,
+      "error_source_id": "input",
+      "error_provenance": "capture"
+    },
+    {
+      "id": "unknown_source",
+      "record": {
+        "kind": "direct_span",
+        "source_id": "absent",
+        "start": 1,
+        "end": 3,
+        "provenance": "capture"
+      },
+      "sources": {
+        "input": "Aé🙂BC"
+      },
+      "accepted": false,
+      "error_source_id": "absent",
+      "error_provenance": "capture"
+    },
+    {
+      "id": "reversed_span",
+      "record": {
+        "kind": "direct_span",
+        "source_id": "input",
+        "start": 3,
+        "end": 1,
+        "provenance": "capture"
+      },
+      "sources": {
+        "input": "Aé🙂BC"
+      },
+      "accepted": false,
+      "error_source_id": "input",
+      "error_provenance": "capture"
+    },
+    {
+      "id": "empty_derived",
+      "record": {
+        "kind": "derived_text",
+        "policy": "concatenate_in_order",
+        "segments": []
+      },
+      "sources": {
+        "input": "Aé🙂BC"
+      },
+      "accepted": false,
+      "error_source_id": "<derived>",
+      "error_provenance": "derived_text"
+    },
+    {
+      "id": "literal_placeholders",
+      "record": {
+        "kind": "direct_span",
+        "source_id": "<runtime>",
+        "start": 1,
+        "end": 3,
+        "provenance": "<invalid>"
+      },
+      "sources": {
+        "input": "Aé🙂BC",
+        "<runtime>": "R🙂ST"
+      },
+      "accepted": true,
+      "text": "🙂S"
+    },
+    {
+      "id": "boolean_source_with_alias",
+      "record": {
+        "kind": "direct_span",
+        "source_id": false,
+        "start": 1,
+        "end": 3,
+        "provenance": "capture"
+      },
+      "sources": {
+        "input": "Aé🙂BC",
+        "<runtime>": "R🙂ST"
+      },
+      "accepted": false,
+      "error_source_id": "<runtime>",
+      "error_provenance": "capture"
+    },
+    {
+      "id": "array_source_with_alias",
+      "record": {
+        "kind": "direct_span",
+        "source_id": [],
+        "start": 1,
+        "end": 3,
+        "provenance": "capture"
+      },
+      "sources": {
+        "input": "Aé🙂BC",
+        "<runtime>": "R🙂ST"
+      },
+      "accepted": false,
+      "error_source_id": "<runtime>",
+      "error_provenance": "capture"
+    },
+    {
+      "id": "object_source_with_alias",
+      "record": {
+        "kind": "direct_span",
+        "source_id": {
+          "id": "<runtime>"
+        },
+        "start": 1,
+        "end": 3,
+        "provenance": "capture"
+      },
+      "sources": {
+        "input": "Aé🙂BC",
+        "<runtime>": "R🙂ST"
+      },
+      "accepted": false,
+      "error_source_id": "<runtime>",
+      "error_provenance": "capture"
+    },
+    {
+      "id": "boolean_provenance",
+      "record": {
+        "kind": "direct_span",
+        "source_id": "input",
+        "start": 1,
+        "end": 3,
+        "provenance": false
+      },
+      "sources": {
+        "input": "Aé🙂BC"
+      },
+      "accepted": false,
+      "error_source_id": "input",
+      "error_provenance": "<invalid>"
+    },
+    {
+      "id": "array_provenance",
+      "record": {
+        "kind": "direct_span",
+        "source_id": "input",
+        "start": 1,
+        "end": 3,
+        "provenance": []
+      },
+      "sources": {
+        "input": "Aé🙂BC"
+      },
+      "accepted": false,
+      "error_source_id": "input",
+      "error_provenance": "<invalid>"
+    },
+    {
+      "id": "derived_null_source_first",
+      "record": {
+        "kind": "derived_text",
+        "policy": "concatenate_in_order",
+        "segments": [
+          {
+            "kind": "direct_span",
+            "source_id": null,
+            "start": 1,
+            "end": 3,
+            "provenance": "capture"
+          },
+          {
+            "kind": "direct_span",
+            "source_id": "input",
+            "start": 1,
+            "end": 3,
+            "provenance": "capture"
+          }
+        ]
+      },
+      "sources": {
+        "input": "Aé🙂BC",
+        "<runtime>": "R🙂ST"
+      },
+      "accepted": false,
+      "error_source_id": "<runtime>",
+      "error_provenance": "capture"
+    },
+    {
+      "id": "derived_null_source_second",
+      "record": {
+        "kind": "derived_text",
+        "policy": "concatenate_in_order",
+        "segments": [
+          {
+            "kind": "direct_span",
+            "source_id": "input",
+            "start": 1,
+            "end": 3,
+            "provenance": "capture"
+          },
+          {
+            "kind": "direct_span",
+            "source_id": null,
+            "start": 1,
+            "end": 3,
+            "provenance": "capture"
+          }
+        ]
+      },
+      "sources": {
+        "input": "Aé🙂BC",
+        "<runtime>": "R🙂ST"
+      },
+      "accepted": false,
+      "error_source_id": "<runtime>",
+      "error_provenance": "capture"
+    },
+    {
+      "id": "derived_null_provenance_second",
+      "record": {
+        "kind": "derived_text",
+        "policy": "concatenate_in_order",
+        "segments": [
+          {
+            "kind": "direct_span",
+            "source_id": "input",
+            "start": 1,
+            "end": 3,
+            "provenance": "capture"
+          },
+          {
+            "kind": "direct_span",
+            "source_id": "input",
+            "start": 1,
+            "end": 3,
+            "provenance": null
+          }
+        ]
+      },
+      "sources": {
+        "input": "Aé🙂BC"
+      },
+      "accepted": false,
+      "error_source_id": "input",
+      "error_provenance": "<invalid>"
+    },
+    {
+      "id": "ordered_literal_sources",
+      "record": {
+        "kind": "derived_text",
+        "policy": "concatenate_in_order",
+        "segments": [
+          {
+            "kind": "direct_span",
+            "source_id": "input",
+            "start": 1,
+            "end": 3,
+            "provenance": "capture"
+          },
+          {
+            "kind": "direct_span",
+            "source_id": "<runtime>",
+            "start": 1,
+            "end": 3,
+            "provenance": "<invalid>"
+          }
+        ]
+      },
+      "sources": {
+        "input": "Aé🙂BC",
+        "<runtime>": "R🙂ST"
+      },
+      "accepted": true,
+      "text": "é🙂🙂S"
+    }
+  ]
+}

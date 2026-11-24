@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-24 — validate original staged provenance field types
+
+DART-STARTUP-READING.2.19.1 captures source_id/provenance values once and validates their original string types before constructing typed positions. Safe diagnostic labels remain separate; valid literal placeholder strings and every ordered-derived segment retain their semantics. Original17 records/source maps/origin are unchanged; independent neutral mismatches move6→0. Unchanged26 pass after14 RED/12 controls; staged19/call19 yield64 selected, with fatal analysis/format. Broader2.19.2 remains deferred; next product2.20.1 fixes semantic source correlation.
+
 ## 2026-11-24 — reject exhausted staged calls before incrementing
 
 DART-STARTUP-READING.2.18.1 checks seeded call authority before incrementing or spending dispatch work. The attempted-call diagnostic saturates at the signed maximum; ordinary next-count errors remain unchanged. Original four plus sibling/depth/exceeded/adjacent-work/ordering controls pass19 after6 RED/13 controls; existing19 produce38 selected, with fatal analysis/format PASS. Byte policy is unchanged and its actual659739 audit capture is frozen historically. Near-limit carrier2.18.2 remains deferred; next independent product2.19.1 validates provenance field types.

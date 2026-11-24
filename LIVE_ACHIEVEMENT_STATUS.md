@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Full PNT, product first under22/24. Call-counter2.18.1 passesnew19/selected38 selected with analysis/format. Independent provenance2.19.1 is next while byte decision2.17.1.2 awaits the director; broader admission and maintenance remain deferred.
+Full PNT, product first under22/24. Provenance2.19.1 passes unchanged26/selected64, original17/neutral0 mismatches and analysis/format. Next independent2.20.1 repairs semantic source correlation; byte decision2.17.1.2 remains pending.
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.18.1 rejects exhausted/exceeded calls before incrementing and keeps attempted error counts representable. Six RED/13 controls become19 GREEN; existing19 give38 selected. Sibling/depth and adjacent step/ordering controls pass. The byte audit remains at its actual659739 capture; normal hooks govern landing.
+DART-STARTUP-READING.2.19.1 validates captured original field types before source lookup/typed spans while retaining safe diagnostic labels and valid literal strings. Fourteen RED/12 controls become26 GREEN; staged19/call19 yield64. Original17 inputs are exact and neutral mismatches6→0. Required notes rollover preserves source records; normal hooks govern landing.
 
 ## Next Action
 
-Activate DART-STARTUP-READING.2.19.1 after clean call-counter landing. Preserve original17 provenance controls and validate original field types before diagnostic fallback strings. Shared byte rule2.17.1.2 remains pending director choice; broader carrier checks remain deferred.
+Activate DART-STARTUP-READING.2.20.1 after clean provenance landing. Reproduce the same-name regex decoy and correlate semantic calls/bindings with typed action occurrences. Byte policy and broader2.18.2/2.19.2 remain separate deferred owners.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.19.1 —Original-type validation; unchanged26/selected64/neutral17/source88/analysis/format PASS; broader admission deferred.
 - DART-STARTUP-READING.2.18.1 —Overflow-safe call admission;new19/selected38/analysis/format PASS after6 RED/13 controls; near-limit carriers deferred.
 - DART-STARTUP-READING.2.17.1.1 —Shared byte audit66/RED42; original seven/copies/policies/lineage/source84 PASS; rule and runtime fixes pending.
 - DART-STARTUP-READING.2.29.1 —Inline class literals; unchanged44/selected197/Perl13/probe5/analysis/format PASS; wider admission deferred.
@@ -29,7 +30,6 @@ Activate DART-STARTUP-READING.2.19.1 after clean call-counter landing. Preserve 
 - DART-STARTUP-READING.2.12.2 —Finite arithmetic/text fixed; unchanged61/new64/direct27/analysis/format/book PASS; wider admission deferred.
 - DART-STARTUP-READING.2.12.1 —Contract61/original11,32 RED/29 controls, Perl13/source,2 actual input REDs, neutral1/direct26/book PASS; runtime next.
 - DART-STARTUP-READING.2.11.3 —Committed0a9cfa1e7; exact canonical/full Dart3565/CLI66x2/corpus105, normal11/HEAD receipt/brief0/clean PASS.
-- DART-STARTUP-READING.2.11.2 —Copied splice stream; unchanged29/native+SpecFile/selected6 GREEN; full carrier/admission next.
 
 ## History
 

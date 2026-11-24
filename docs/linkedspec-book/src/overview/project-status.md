@@ -209,10 +209,12 @@ conflicting stitch plans reject before callbacks or published partial changes.
 
 Recursive consumers pin breadth-first order, shared resources, cancellation,
 revoked callback contexts and source rebasing across direct and concatenated spans.
-All 19 tests and staged/typed-source neutral checks pass. Existing tiny-diagnostic
-budget, call-counter overflow and malformed-provenance-type defects remain open:
-the normal-limit fixtures do not resolve them. The emitted marker test uses the
-existing Dart package context and requires successful analysis and execution.
+All 19 tests and staged/typed-source neutral checks passed at that reading boundary.
+Its normal-limit fixtures did not resolve the tiny diagnostic-budget, call-counter
+or malformed-provenance-type gaps. Later focused repairs2.18.1/2.19.1 close the
+private counter/type mechanisms; the diagnostic rule and broader admissions remain
+separate owners. The emitted marker test uses the existing Dart package context
+and requires successful analysis and execution.
 
 That leaf reached line 1791, partway through production emitted admission;
 `.1.52` now completes that test and its helpers. Whole-consumer execution grants no
@@ -3168,8 +3170,9 @@ Dart still lifts scoped flags globally; Perl retains local scope. See
 
 Broader `.2.16.2`/`.2.28.2`/`.2.29.2` carrier, recurrence and canonical admission
 remain deferred. These focused implementations do not claim fresh standalone
-execution or full CI. Next product2.17.1 reconciles staged diagnostic byte ceilings
-with mandatory sentinel fields before selecting a compatible repair.
+execution or full CI. Byte decision2.17.1.2 awaits the director after its concrete
+shared audit; the counter and provenance repairs below pass focused checks.
+Next independent product2.20.1 repairs semantic source correlation.
 
 **Approved continuity capacity:** the director approved intake `DART-STARTUP-READING.4`.
 Containment `.8` and ADR0110 admit exactly 31 change-history files and a manifest of
@@ -3179,27 +3182,34 @@ every earlier record; 22 executions of the actual capacity validator verify the 
 The exact staged canonical gate governs landing. Other root, segment and aggregate ceilings
 remain unchanged; this closed the change-history prerequisite at containment .8.
 
-**Known Dart limitation — staged resource boundaries:** a 64-byte diagnostic allowance
-retains a 188-byte truncation record; two failing siblings retain 375 bytes even though
-the remaining counter reaches zero. An exhausted call counter seeded at
-9223372036854775807 admits one more callback and wraps to -9223372036854775808.
-Eleven private recursive scheduler controls include seven valid boundary/ordinary cases;
-these probes do not establish the same failures in other backends or fresh production
-carriers. `DART-STARTUP-READING.2.17` owns diagnostic accounting/enforcement/carrier repair,
-and `.2.18` owns call admission and carrier proof, both behind startup gates.
-[The staged chapter](../compiler/staged-ast-enrichment.md#known-dart-resource-boundary-limitations)
-and `docs/knowledge/dart-staged-resource-boundary-gaps.md` retain the measured cases.
-Passing existing tests does not close either defect.
+**Staged diagnostic byte boundaries — unresolved:** the private six-host audit at
+659739a55c5e retains a 188-byte record under a 64-byte grant, and 375 bytes across
+siblings after the counter reaches zero. The audit distinguishes copies, entry
+narrowing, failure policies and lineage; it establishes no fresh public-carrier
+admission. Decision `DART-STARTUP-READING.2.17.1.2` awaits the director's choice for
+required context that cannot fit. Backend repairs retain separate owners.
+[The staged chapter](../compiler/staged-ast-enrichment.md#current-diagnostic-byte-limitation)
+and `docs/knowledge/staged-diagnostic-byte-accounting.md` retain the scoped evidence.
 
-**Known Dart limitation — staged provenance field types:** the private staged-runtime validator accepts
-null, integer or object provenance by replacing it with string `<invalid>`. A malformed
-source_id can select an existing caller source named `<runtime>`; a derived segment repeats
-the coercion. Seventeen cases compared with the neutral validator show six mismatches and
-eleven agreeing controls, including valid literal placeholder strings. This does not prove
-that an ordinary authored parser constructs malformed records. `DART-STARTUP-READING.2.19`
-owns strict type validation and applicable entrypoint/carrier proof behind startup gates.
-[The staged chapter](../compiler/staged-ast-enrichment.md#known-dart-provenance-validation-limitation)
-and `docs/knowledge/dart-staged-provenance-type-validation-gap.md` preserve the exact evidence.
+**Dart call-counter admission — focused repair passing:** `.2.18.1` rejects
+exhausted/exceeded counts before incrementing or dispatching. Starting both
+counts at 9223372036854775807 invokes zero callbacks; the attempted-call diagnostic
+saturates at the representable maximum. All 19 new cases and 38 selected tests pass
+after 6 RED/13 controls, with fatal analysis/format. Shared sibling/depth allowance
+and step/cancellation/deadline ordering remain intact. Near-limit four-route seed
+admission stays deferred under `.2.18.2`. See
+[call-counter admission](../compiler/staged-ast-enrichment.md#dart-call-counter-admission).
+
+**Dart provenance field types — focused repair passing:** `.2.19.1` requires
+original source_id/provenance strings before typed positions/spans. Safe fallback
+labels remain diagnostic data; explicit literal `<runtime>`/`<invalid>` strings
+remain valid. The exact original 17 inputs now have zero neutral mismatches;
+unchanged 26 cases pass after 14 RED/12 controls, with 64 selected and fatal
+analysis/format passing. Direct and every ordered-derived segment use the guard.
+This is private validator proof; ordinary typed construction, malformed host
+input and fresh carrier injection remain distinct under deferred `.2.19.2`.
+[The staged chapter](../compiler/staged-ast-enrichment.md#dart-provenance-field-validation)
+and `docs/knowledge/dart-staged-provenance-type-validation-gap.md` retain the evidence.
 
 **Approved continuity capacity — engineering history:** the director approved intake
 `DART-STARTUP-READING.5`. Containment .9 and ADR0111 admit one archive slot:

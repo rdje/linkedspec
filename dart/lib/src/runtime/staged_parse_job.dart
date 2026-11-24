@@ -172,12 +172,10 @@ Map<String, Object?> constructStagedParseJobMarker({
 ({Span span, Map<String, Object?> detached, String sourceId, String provenance})
 _typedDirectSpan(SourceAuthority authority, Object? record, String origin) {
   final object = record is Map ? record : const <Object?, Object?>{};
-  final sourceId = object['source_id'] is String
-      ? object['source_id']! as String
-      : '<runtime>';
-  final provenance = object['provenance'] is String
-      ? object['provenance']! as String
-      : '<invalid>';
+  final sourceIdValue = object['source_id'];
+  final provenanceValue = object['provenance'];
+  final sourceId = sourceIdValue is String ? sourceIdValue : '<runtime>';
+  final provenance = provenanceValue is String ? provenanceValue : '<invalid>';
   if (!_hasExactKeys(object, const <String>[
         'kind',
         'source_id',
@@ -186,6 +184,8 @@ _typedDirectSpan(SourceAuthority authority, Object? record, String origin) {
         'provenance',
       ]) ||
       object['kind'] != 'direct_span' ||
+      sourceIdValue is! String ||
+      provenanceValue is! String ||
       provenance.isEmpty ||
       object['start'] is! int ||
       object['end'] is! int) {

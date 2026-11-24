@@ -2,6 +2,7 @@
 id: normal-hook-archive-reference-contracts
 title: Normal-hook restoration preserves archive identity and admits maintained reference scope
 answers:
+  - "are history catalog pages canonical source metadata or generated retrieval indexes"
   - "why are history lifetime totals replaced by archive contracts"
   - "how are canonical reference changes admitted without aggregate cap increases"
   - "where is the TYPE reference task tree after narrative containment"
@@ -108,3 +109,17 @@ than retaining an older total or changing a threshold. Exact readonly routing
 review: `docs/checkpoints/lookup-aliases-2026-11-10/review.py` at this accepted
 lookup source epoch. This describes deterministic projection, not fresh runtime
 or wider evidence admission.
+
+2026-11-24 — History catalog roles under the generated-artifact policy: the
+manifest and its paged representation are canonical archival membership/source
+provenance. Segment rows retain the exact Git commit/blob/path/line slice selected
+when an authored record leaves the hot view; the plain segment alone does not
+retain that source decision. Index pages bind the current canonical row pages,
+not a separate projection over another complete maintained catalogue.
+DocumentHistoryCatalog::read_catalog follows those declared pages, and
+write_catalog takes the prior source rows plus the new archival declaration.
+The November18 policy explicitly retains authoritative source metadata; this
+classification does not exempt generated reports, snapshots or retrieval indexes.
+The necessary2.19.1 rollover preserves all prior rows/segments and binds new4918
+to exact cc88321 DEVELOPMENT_NOTES lines151-235. Regenerated query output and the
+Knowledge Map remain ignored. No historical checkpoint classification is inferred.

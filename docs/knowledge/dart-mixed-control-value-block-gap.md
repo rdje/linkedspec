@@ -298,13 +298,14 @@ homes = {
     '1.48': 'docs/knowledge/dart-semantic-runtime-observation-authority-map.md',
     '1.49': 'docs/knowledge/dart-semantic-introspection-admission.md',
     '1.50': 'docs/knowledge/dart-generated-source-deferred.md',
+    '1.51': 'docs/knowledge/dart-staged-ast-enrichment-carriers-admission.md',
 }
 red = 0
 for leaf, home in homes.items():
     pattern = r'^- ID: `DART-STARTUP-READING\.'+re.escape(leaf)+r'`\n(.*?)(?=^- ID: |^## |\Z)'
     old = re.search(pattern, base, re.M|re.S)[0]
     fields = list(re.finditer(r'^  (Comprehension|Findings|Verification):[^\n]*(?:\n    [^\n]*)*\n', old, re.M))
-    assert len(fields) == (2 if leaf in ['1.47', '1.48', '1.49', '1.50'] else 3)
+    assert len(fields) == (2 if leaf in ['1.47', '1.48', '1.49', '1.50', '1.51'] else 3)
     payload = Path(home).read_bytes()
     expected = old
     for field in fields:
@@ -316,7 +317,7 @@ for leaf, home in homes.items():
         noun = 'findings' if leaf == '1.23' and field[1] == 'Findings' else 'narrative'
         expected = expected.replace(field[0], f'  {field[1]}: Exact historical .{leaf} {noun}: {home}.\n', 1)
     assert re.search(pattern, current, re.M|re.S)[0] == expected
-assert red == 86
+assert red == 88
 for match in re.finditer(r'^- ID: `([^`]+)`\n(.*?)(?=^- ID: |^## |\Z)', base, re.M|re.S):
     new = re.search(r'^- ID: `'+re.escape(match[1])+r'`\n(.*?)(?=^- ID: |^## |\Z)', current, re.M|re.S)[1]
     for field in ['Goal', 'Acceptance']:
@@ -324,7 +325,7 @@ for match in re.finditer(r'^- ID: `([^`]+)`\n(.*?)(?=^- ID: |^## |\Z)', base, re
 assert subprocess.check_output(['git', 'diff', 'HEAD', '--',
     'doctrine/readme_stability/routes.jsonl', 'scripts/check_task_tree_partitions.pl',
     'tools/check_task_narrative.py']) == b''
-print('PASS 30 exact records/86 verbatim fields and corruption controls; original contracts/limits unchanged')
+print('PASS 31 exact records/88 verbatim fields and corruption controls; original contracts/limits unchanged')
 ```
 
 ## Implemented Dart repair and focused proof — November23
@@ -452,8 +453,7 @@ Public return_descriptor on the original function_local_return source (only the
 documented explicit action adapter applied) reports choose as its sole unresolved
 helper, raw_perl_dependency_count0 and language_agnostic_action_ir_ready0. This confirms the existing value-oriented function MVP boundary recorded in
 [[perl-deferred-control-and-metadata-prerequisites]]. The initial26 gaps include
-this unsupported source; its authored expected value stays unchanged as the Dart oracle, not a new portable function-statement requirement. .2.9.3.3 retains the source/diagnostics and a supported value-function counterpart. Closure design
-PARSER-AUTHORING-APIS.6 stays deferred; no lexical capture is adopted.
+this unsupported source; its authored expected value stays unchanged as the Dart oracle, not a new portable function-statement requirement. .2.9.3.3 retains the source/diagnostics and a supported value-function counterpart. Closure design PARSER-AUTHORING-APIS.6 stays deferred; no lexical capture is adopted.
 
 Parent2.9.3 keeps its original Goal/Acceptance and is split for safe commits:
 .3.1 if/while value statements, .3.2 switches/fallback and .3.3 complete focused

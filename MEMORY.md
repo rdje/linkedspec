@@ -1,14 +1,14 @@
 # MEMORY
 
-- activation_commit: `659739a55c5e8db2295e138d5306244ed47016df` — clean call-counter repair activation; derive HEAD from Git.
-- latest_completed_leaf: `DART-STARTUP-READING.2.18.1`; subject `DART-STARTUP-READING.2.18.1: reject exhausted calls before incrementing`.
-- active_work_unit: `DART-STARTUP-READING.2.18.1` (completed); next independent2.19.1, byte decision2.17.1.2 awaits director choice.
+- activation_commit: `cc88321c85e358013515e3c7482f6c37628c056a` — clean provenance-type repair activation; derive HEAD from Git.
+- latest_completed_leaf: `DART-STARTUP-READING.2.19.1`; subject `DART-STARTUP-READING.2.19.1: validate original staged provenance field types`.
+- active_work_unit: `DART-STARTUP-READING.2.19.1` (completed); next independent2.20.1, byte decision2.17.1.2 remains pending.
 - run_state: Full PNT, product first under22/24; continue until paused/stopped or exhausted.
-- next_action: Activate2.19.1 after clean landing; preserve original17 provenance controls and validate original field types before diagnostic fallback coercion. Byte policy stays pending.
-- in_flight_uncommitted: none after call-counter landing; intended clean handoff.
-- local_execution_record: .linkedspec-data/dart-staged-call-counter-current-jobs.json; prior staged diagnostic journal completed normal18158/exact28/31 claim inputs.
-- latest_checkpoint: 659739a55c5e8db2295e138d5306244ed47016df; normal18158 actual0/all11/post-pointer/brief0/clean, exact28 landed/worktree and31 claim identities plus diffSHA5fb8bbe0 verified. No canonical receipt/push.
-- current_home: docs/knowledge/dart-staged-resource-boundary-gaps.md; original four andnew19/selected38 focused call-counter checks pass. Audit source identities are historical at659739; byte policy and marker-node2.30 stay open.
+- next_action: Activate2.20.1 after clean landing; reproduce the regex decoy and use typed action ownership for semantic call/binding source correlation. Keep byte policy pending.
+- in_flight_uncommitted: none after provenance landing; intended clean handoff.
+- local_execution_record: .linkedspec-data/dart-staged-provenance-types-current-jobs.json; prior call-counter journal completed normal1966/exact19/4 source inputs.
+- latest_checkpoint: cc88321c85e358013515e3c7482f6c37628c056a; normal1966 actual0/all11/post-pointer/brief0/clean; exact19 landed/worktree and4 focused inputs plus diffSHA85c8bb83 verified. No canonical receipt/push.
+- current_home: docs/knowledge/dart-staged-provenance-type-validation-gap.md; unchanged26/selected64, original17/neutral0, analysis/format pass. Required notes rollover preserves canonical source provenance; byte/counter wider admission remains deferred.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
