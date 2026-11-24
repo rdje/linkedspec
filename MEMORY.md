@@ -1,13 +1,14 @@
 # MEMORY
 
-- activation_commit: `77e7f64c6420460ddf02909868adac4d654b6a7d` — clean input-slice arity activation; derive current HEAD from Git.
-- latest_completed_leaf: `DART-STARTUP-READING.2.15.1`; subject `DART-STARTUP-READING.2.15.1: reject malformed input_slice calls before effects`.
-- active_work_unit: `DART-STARTUP-READING.2.15.1` (done); next2.15.4 pending.
+- activation_commit: `2700aaff97f6ca14b526a35be733ad525774cc42` — clean parser-service discussion-intake activation; derive current HEAD from Git.
+- latest_completed_leaf: `PARSER-AUTHORING-APIS.7`; subject `PARSER-AUTHORING-APIS.7: own deferred parsing-service and AST agenda`.
+- active_work_unit: `PARSER-AUTHORING-APIS.7` (done); DART-STARTUP-READING.2.15.4 next product.
 - run_state: Full PNT, product first under director22/24; continue until paused/stopped or exhausted.
-- next_action: Activate P1 eager-output2.15.4 from clean HEAD; reproduce the retained input_slice/substr print/do composition failure and repair the minimum typed-lowering boundary. P2 receiver2.15.3 follows.
+- next_action: Activate P1 eager-output DART-STARTUP-READING.2.15.4 from clean HEAD; reproduce retained input_slice/substr print/do failures and repair the minimum typed-lowering boundary. P2 receiver2.15.3 follows.
 - in_flight_uncommitted: none.
-- local_execution_record: .linkedspec-data/dart-input-slice-arity-current-jobs.json; prior journals remain ignored/local.
+- local_execution_record: .linkedspec-data/parser-service-intake-current-jobs.json; arity journal retains actual normal commit completion.
 - arity_home: docs/knowledge/dart-input-slice-boundary-gaps.md; tests/fixtures/input_slice_arity_cases.json, dart/test/input_slice_arity_test.dart and t/input_slice_arity.t are authored producers.
+- arity_checkpoint: 2700aaff97f6ca14b526a35be733ad525774cc42; normal90955 actual0/all11/post-pointer/brief0/clean; exact24 landed/worktree hashes and diffSHA13293042 verified. Focused; no new canonical receipt.
 - arity_focused: Dart18/native+actual JSON and Perl17/Get/source GREEN after corrected8/10 and7/10. Direct86659 Perl41/Dart80+cursor1, syntax/fatal analysis/format PASS; current eager-output failures82171 confirmed. Broader2.15.2 deferred.
 - slice_home: docs/knowledge/dart-slice-end-overflow.md and docs/knowledge/dart-input-slice-boundary-gaps.md; canonical new test dart/test/slice_end_clipping_test.dart retains original6+typed8.
 - slice_checkpoint: 77e7f64c6420460ddf02909868adac4d654b6a7d; normal/all11/post-pointer/brief0/clean; exact22 identities/diffSHA791fc1fb verified. Focused tier, no new canonical receipt.
@@ -24,8 +25,8 @@
 - correction: Initial40RED had6 stale null-match observer failures; corrected34 draft had2 unvalidated mixed comparison targets. Perl agrees1/0; final32RED/29 controls retains qualified reference2. Perl checker coerces a copy to preserve recorded text String kind. Prior local epochs remain separate/uncredited.
 - decision: DART2.12.4 owns deferred mixed integer/double precision/coercion after2.12.3. Director question pending, no policy selected and no blocker to2.12.2. Entry3.2.3.1 needs its existing separate answer.
 - constructor_checkpoint: 0a9cfa1e7/all11/post-pointer0/promoted HEAD receipt0/brief0/clean; landed39-path hash and36 authored inputs match;3 generated baselines local-preserved/ignored/untracked. Canonical/full Dart3565/CLI66x2/corpus105/factory91-32276/Phase01035/original isolated recovery PASS; optional full matrices unclaimed.
-- gate_prerequisite: Exact closed1.36/1.37 fields routed to their existing cards;51 preservation controls; every original Goal/Acceptance and all caps unchanged.
+- gate_prerequisite: Exact closed1.38 fields routed to existing Dart gap card;54 preservation controls; every original Goal/Acceptance and all caps unchanged.
 - deferred: Broader2.8.2/2.9.2/2.10/54.3/full3.2/51.1 and artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain owners under24. The stale overview callback limitation is explicitly2.10-owned, not activated here.
-- discussion: Closure agenda stays deferred under PARSER-AUTHORING-APIS.6. November24 DBIQNP AST-consumption proposal is queued in the active tree Open Questions; no API/implementation approval or pivot.
+- discussion: PARSER-AUTHORING-APIS.7 captures service/AST discussion; .8-.12 and closure .6 stay deferred. Canonical docs/knowledge/parser-authoring-dbinp-intake.md; no API/implementation adoption; critical independent judgment expected.
 - boundaries: Other repositories read-only; RGX/PGEN black boxes. Managed-wrapper setpgid recurrence remains SESSION.7-owned. No history rewrite/push without existing publication prerequisites/authority.
 - cleanup: Last record2026-11-21T05:17:44Z; due secondary work remains deferred while product progress is available. Preserve authored/unique inputs and active outputs; generated outputs stay ignored on this volume.

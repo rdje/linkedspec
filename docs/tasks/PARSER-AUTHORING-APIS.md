@@ -1,17 +1,17 @@
-# PARSER-AUTHORING-APIS: Reusable rules and programmatic parser descriptions
+# PARSER-AUTHORING-APIS: Parser authoring and spec-backed service design
 
 ## Metadata
 - Tree ID: `PARSER-AUTHORING-APIS`
 - Status: `proposed` (design intake; directions parked)
 - Roadmap lane: `Future parser authoring, composition and semantic tooling`
 - Created: `2026-09-08`
-- Last updated: `2026-11-21`
+- Last updated: `2026-11-24`
 - Owner: repo-local workflow; intake `SESSION-STARTUP-READING.3.3.43`
 
 ## Goal
 Investigate reusable rule libraries, parameterized rules, native parser builders and fileless MCP debugging as
 related authoring capabilities atop LinkedSpec's existing infrastructure, preserving full `.spec` support.
-Also assess named arguments and lexical closures separately.
+Also assess named arguments, lexical closures and the spec-backed parsing-service/AST-consumption workflow separately.
 
 ## Non-Goals
 No syntax/API adoption, implementation, MCP capability expansion or change to the current execution frontier.
@@ -23,10 +23,12 @@ produces worked examples and bounded follow-up ownership, and seeks direction on
 Native APIs own semantics; all-backend validation, source identity, diagnostics and observability remain explicit.
 
 ## Task Tree
+Service/AST agenda: docs/knowledge/parser-authoring-dbinp-intake.md (deferred owners8-12 below).
+
 - ID: `PARSER-AUTHORING-APIS`
   Status: `proposed`
   Goal: Assess the linked authoring ideas without activating implementation.
-  Children: `.1`, `.2`, `.3`, `.4`, `.5`, `.6`
+  Children: `.1`, `.2`, `.3`, `.4`, `.5`, `.6`, `.7`, `.8`, `.9`, `.10`, `.11`, `.12`
 - ID: `PARSER-AUTHORING-APIS.1`
   Status: `proposed`
   Goal: Investigate reusable rule libraries and static rule parameterization across specifications.
@@ -116,10 +118,58 @@ Native APIs own semantics; all-backend validation, source identity, diagnostics 
   Acceptance: Record decisions; split agreed implementation. Director24; no activation.
   Commit: `pending`
 
+- ID: `PARSER-AUTHORING-APIS.7`
+  Status: `done`
+  Activation: `2700aaff97f6ca14b526a35be733ad525774cc42`; clean arity handoff verified.
+  Verification tier: `focused`
+  Focused checks: Agenda/links, exact narrative preservation, book, scope/Knowledge, memory/histories and hooks.
+  Canonical trigger: `none` — discussion only; future admission stays gated.
+  Claim verification: none: Authored discussion; no runtime/performance measurement.
+  Goal: Own deferred service/AST assessments without implementation activation.
+  Acceptance: Preserve queued discussion canonically; own five deferred assessments and critical independent judgment; retain DART2.15.4 product priority. Preserve any relocated closed narrative exactly without increasing limits.
+  Verification: Agenda/54 controls, scope/Knowledge, memory/histories/book PASS; no runtime claim.
+  Commit: `PARSER-AUTHORING-APIS.7: own deferred parsing-service and AST agenda`
+
+- ID: `PARSER-AUTHORING-APIS.8`
+  Status: `deferred`
+  Goal: Define the spec-backed parser lifecycle and result contract.
+  Acceptance: Resolve canonical .8 lifecycle/results agenda with worked caller flow and follow-up owners; preserve arbitrary return values.
+  Dependencies: Future activation; .7 records discussion only.
+  Commit: `pending`
+
+- ID: `PARSER-AUTHORING-APIS.9`
+  Status: `deferred`
+  Goal: Assess post-return AST traversal, selection and rewriting.
+  Acceptance: Resolve canonical .9 mixed-AST agenda; separate produced data/grammar indexes and settle ownership/provenance before cost claims.
+  Dependencies: Future activation; coordinate .8/.10, without requiring closures.
+  Commit: `pending`
+
+- ID: `PARSER-AUTHORING-APIS.10`
+  Status: `deferred`
+  Goal: Define provenance-preserving post-parse refinement boundaries.
+  Acceptance: Resolve canonical .10 refinement agenda; retain parse_job/frozen-authority exclusions and explicit source units/rebasing.
+  Dependencies: Future activation; coordinate .8/.9.
+  Commit: `pending`
+
+- ID: `PARSER-AUTHORING-APIS.11`
+  Status: `deferred`
+  Goal: Define defensible operational and compatibility guarantees.
+  Acceptance: Resolve canonical .11 guarantees agenda; map admissions/repairs, separate cooperative/hard bounds and use existing measurement owners.
+  Dependencies: Future activation; coordinate .8 and existing resource/benchmark owners.
+  Commit: `pending`
+
+- ID: `PARSER-AUTHORING-APIS.12`
+  Status: `deferred`
+  Goal: Design one structured-format parse-to-consumption workflow proof.
+  Acceptance: Resolve canonical .12 worked-workflow agenda under existing readiness gates; split implementation/proof and keep the catalog parked.
+  Dependencies: Future activation; .8-.11 decisions and STRUCTURED-TEXT-FORMAT-PROGRAM.1 readiness ownership.
+  Commit: `pending`
+
 ## Current Frontier
-None. Investigations .1-.4 and closure design .6 stay parked; .4 named direction is approved. Current product repairs continue.
+None. Intake .7 is complete; DART-STARTUP-READING.2.15.4 is the next product repair. Investigations .1-.4, closure design .6 and service/AST assessments .8-.12 remain deferred; .4 named direction is approved.
 
 ## Decisions
+- `2026-11-24`: Director requests ownership of critical service/AST questions after DBIQNP discussion. .7 captures the agenda; .8-.12 remain deferred under director24. No API, AST schema, capture model, transport or implementation is adopted.
 - `2026-09-12`: Named function arguments are a DBINP proposal under .4; the engineering recommendation and parameter-name API tradeoff are recorded. The director subsequently approved the recommended first-version direction; defaults remain a separate design step and implementation stays parked. Startup reading continues.
 - `2026-09-08`: Preserve the director's DBINP discussion without adopting syntax or activating another product tree.
 - Related approved-but-parked format/language coverage belongs separately to `STRUCTURED-TEXT-FORMAT-PROGRAM.2.8`/`.12`.
@@ -131,16 +181,19 @@ Concrete syntax, builder API shape, specialization policy and debugger capabilit
 None for current work. These proposed investigations require future activation and bounded design before implementation.
 
 ## Verification Log
+November24 .7 captures discussion only; its node owns focused documentation results.
 Named-argument intake .4 is captured by Lua .1.14 with current callable-contract 3/9/7 proof, synchronized book and normal doctrine checks; this is no proposed-syntax runtime proof.
 
 Intake links ADRs `0013`, `0022`, `0037`, `0054` and `docs/knowledge/parser-authoring-dbinp-intake.md`; no runtime proof claimed.
 
 ## Commit Log
+`PARSER-AUTHORING-APIS.7: own deferred parsing-service and AST agenda`.
 Named-argument direction/approval capture: `LUA-STARTUP-READING.1.14 - read MCP runtime and preserve repair and named-call ownership`; all .4 design/planning children remain unactivated.
 
 Intake is owned by `SESSION-STARTUP-READING.3.3.43`; no investigation leaf is completed.
 
 ## Changelog
+- `2026-11-24`: .7 owns service/AST discussion intake; .8-.12 defer bounded assessments while product repairs continue.
 - `2026-11-21`: .5 owns closure-design intake; .6 deferred.
 - `2026-09-12`: Lua .1.14 captures the director’s named-argument proposal and four unactivated design/planning leaves.
 - `2026-09-08`: Captured reusable libraries/generics, native builders and fileless MCP authoring/debugging as proposed work.

@@ -27,6 +27,7 @@ answers:
   - "does Dart execute inter match gaps natively"
   - "how does Dart restore gap state on recognition rollback"
   - "when are Dart gap accessors available"
+  - "where is the exact closed startup reading 1.38 narrative"
 date: 2026-09-10
 status: Dart admitted across nine roles; historical admission boundaries retained; current recurrence/public language 9 complete/0 pending, with separate outward guards
 tags: [capture, segmentation, dart, parser, lifecycle, transaction, generated-source, emitted-source, admission]
@@ -182,3 +183,13 @@ calls and checks source-aware traces before removing its owned root. It runs onc
 standalone emitted test and again in the admission ledger. All 40 selected gap/logical/
 mutation tests pass, with current gap neutral 9/0/63 and public 8/15/10/34 unchanged.
 No reading tail remains in this consumer; earlier source defects retain separate owners.
+
+## Closed startup reading .1.38 — preserved November24
+
+Exact historical narrative from `2119a1c9bfb41fc7b1765150dd9cd439a1b3db79`; the task node retains its other fields.
+
+  Comprehension: Duplicate-slot tests complete reconstructed state, detached descriptor target/index identities, emitted source markers, direct generated values, ordered/choice and file-routed generated trace roles, primary JSON output, malformed compiled-state rejection across runtime/emitter/plan validation, and ordered cross-target mismatch diagnostics. The emitted-source role checks strings; it does not independently compile that output. Frontend traces assert exact event order, quiet identical JSON and balanced failures with equal error type/text. Registry fixtures retain ordered zero/fixed-arity entries, body jobs and stitched AST, distinguish unknown name from arity mismatch, and reject duplicate names. Function traces assert topic coverage, stack-balanced entry/exit, quiet AST identity and unwrapped projection/resolve diagnostics. Gap tests through 718 cover named/anonymous Unicode declarations, stable selectors under reorder, directive eligibility, source-aware static errors and preserved legacy descriptor shapes; native cases cover prefix/interstitial/tail spans, falsey children, LS preselection, child cursor boundaries, nested isolation, recognition rollback, terminal hooks, unavailable context and cursor regression. The failed-minimum assertion continues in .1.39.
+
+  Findings: No new confirmed defect. All earlier .2.1-.2.23/startup owners remain with their evidence; passing authored selector cases do not close reconstructed null-name .2.23. The historical Dart gap plan is explicitly qualified by current neutral9/0 and recurring-governance authority. CI intake stays committed at eaf4331e; source repairs remain gated.
+
+  Verification: Physically read duplicate-slot 124-477 through EOF in two complete 177-line outputs; all frontend 112 / registry 111 / function-staged 205 lines; gap 1-718 in complete 239/239/240-line outputs. Exact 1,500 fragments / 45,409 bytes and ordered range digest match baseline/current source. All 15 selected tests pass, including existing fifteen-role duplicate and nine-role gap ledgers plus independently analyzed/executed gap emitted modules. Neutral gap reports 8 positive/10 negative fixtures,3 sources,16 transitions,10 segmentation cases,9 diagnostics,9 complete/0 pending/63 semantic mutations, public8/15/10/34 and Rust10/Dart10/Julia10/Lua16 admission mutations; duplicate reports 5 fixtures/2 diagnostics/6 runtimes/7 complete/0 pending/59 mutations. Current gap rollout qualifies the earlier Dart admission narrative; no standalone duplicate emission compilation, new cross-backend or MCP run is claimed. Full coverage, retained evidence, Knowledge/book/memory/history/doctrine and staged-scope checks belong to this focused commit.

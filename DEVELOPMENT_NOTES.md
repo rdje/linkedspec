@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-24 — assess the caller workflow without activating a service framework
+
+Service/AST intake7 distinguishes a spec's arbitrary authored return value from a universal AST schema, same-kind leaf traversal from mixed semantic-node operations, and inert parse_job metadata from caller-frozen compiled authority. Deferred owners8-12 must settle lifecycle, mutation/ownership, source origins/rebasing and defensible operational guarantees through worked examples and bounded follow-up. One structured-format parse/find/refine/query/rewrite flow is a proposed proving ground; it does not activate the catalog or select closures as a prerequisite. Native semantics and caller/adapter responsibilities remain explicit.
+
+Both queued DBIQNP records are preserved verbatim in docs/knowledge/parser-authoring-dbinp-intake.md. Critical, objective independent engineering feedback is an explicit director expectation. Product DART2.15.4 remains next; no secondary assessment is activated. The closed1.38 relocation extends the existing exact-field/corruption fence from51 to54 without changing any original Goal/Acceptance or containment limit.
+
 ## 2026-11-24 — preflight source slicing at typed and legacy boundaries
 
 Dart's renamed _validatePositionalHelperArity adds input_slice's exact2 case after user-function resolution, retaining every existing logical diagnostic field/summary. _callInputSlice now receives two operands; its count conversions and overflow-safe projection stay unchanged. Perl admits input_slice in the value-call table and checks counts/colon-keywords before argument lowering, with a matching legacy backstop. The generic helper-error emitter keeps logical output bytes unchanged. Strict2 removes the old optional-scope loophole; public Get/source independently returned ab for input_slice(unknown_scope,1,2) before repair, although the canonical signature never admitted that overload.

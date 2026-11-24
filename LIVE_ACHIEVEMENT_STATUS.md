@@ -2,20 +2,21 @@
 
 ## Current Activity
 
-Full PNT, product first under22/24. Free input_slice arity2.15.1 passes focused Dart18/Perl17 and direct Perl41/Dart80+cursor1. Slice77e7f64c6 is normal-committed/clean-verified. Next P1 eager-output2.15.4, then P2 receiver2.15.3; broader carriers and maintenance stay deferred.
+Full PNT, product first under22/24. Director-requested service/AST intake7 owns five deferred assessments without implementation activation. Arity2700aaff9 is normal-committed/clean-verified after exact24 identities/all11/post-pointer/brief0. Next P1 eager-output DART2.15.4, then P2 receiver2.15.3; broader carriers and maintenance stay deferred.
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.15.1 enforces two positional arguments before operand effects on Dart and Perl, with typed arity fields and actual sink/source controls. New18/17 pass after corrected8/10 and7/10. Unicode, maximal/end slices, result-method chains and once-only child operands retain controls. Direct Perl41/Dart80+cursor1, syntax/fatal analysis/format pass. No wider carrier/canonical admission is claimed.
+PARSER-AUTHORING-APIS.7 preserves the DBIQNP service/AST discussion, critical independent engineering expectations and deferred owners8-12 for lifecycle/results, mixed AST operations, provenance/refinement, guarantees and one structured-format workflow. No API/schema/transport or implementation is adopted. Existing readiness gates retain ownership. Focused documentation checks are recorded in the task.
 
-Slice77e7f64c6 passes normal11/post-pointer/brief0/clean and exact22 identities; lexical38309220a and numericf4ef92322 retain their focused checkpoints, constructor0a9cfa1e7 its stated canonical proof.
+Arity2700aaff9 passes normal11/post-pointer/brief0/clean and exact24 identities; slice77e7f64c6 and prior focused/canonical checkpoints retain their stated scope.
 
 ## Next Action
 
-Activate P1 DART-STARTUP-READING.2.15.4 only after clean landing. Current public Get still fails printed eager operands on input_slice and substr; repair typed block/output composition before the P2 unsupported receiver defect2.15.3. DBIQNP AST-consumption discussion is queued without an API or implementation commitment.
+Activate P1 DART-STARTUP-READING.2.15.4 from clean HEAD. Current public Get fails printed eager operands on input_slice and substr; repair typed block/output composition before P2 receiver2.15.3. Service/AST and closure assessments remain deferred under24.
 
 ## Recent Completions
 
+- PARSER-AUTHORING-APIS.7 —Service/AST agenda owned; five assessments deferred, current product frontier retained.
 - DART-STARTUP-READING.2.15.1 —Exact2 preflight; new Dart18/Perl17, direct Perl41/Dart80+cursor1 and syntax/analysis/format PASS; wider admission deferred.
 - DART-STARTUP-READING.2.14.1 —Safe array/string/typed-source ends; original14/new49/direct8/Perl14/analysis/format/book PASS; wider admission deferred.
 - DART-STARTUP-READING.2.13.2 —Eight scalar-order seams repaired; frozen53/new54/direct54/reviewer/analysis/format/book PASS; wider admission deferred.
@@ -31,7 +32,6 @@ Activate P1 DART-STARTUP-READING.2.15.4 only after clean landing. Current public
 - DART-STARTUP-READING.2.9.3.2.1 —Typed value switches/scope returns;38/native34/fresh34x2/book2/poison and existing63 direct PASS; ordinary markers next.
 - DART-STARTUP-READING.2.9.3.1 —Perl local if/while values; new28/direct63/native22/fresh22x2/book2/guard/reuse/MVP PASS; switches next.
 - DART-STARTUP-READING.2.9.1 —Mixed value/marker/eager repair; focused38/direct79/runtime9/fresh34x2/CLI/book2 PASS; P1 Perl26 next, canonical deferred.
-- DART-STARTUP-READING.2.8.1 —Observer error/stack passthrough; RED54/54/54, focused202/selected6, fatal5/format/book PASS; parent canonical2.8.2 deferred.
 
 ## History
 

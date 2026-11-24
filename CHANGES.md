@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-24 — own the deferred parsing-service and AST agenda
+
+PARSER-AUTHORING-APIS.7 preserves the director's DBIQNP discussion and gives lifecycle/results, mixed AST operations, provenance/refinement, operational guarantees and one structured-format workflow bounded deferred owners8-12. The canonical intake and public book separate existing foundations from proposed workflows. No API, AST schema, transport or implementation is adopted. DART2.15.4 remains the next product repair after clean arity2700aaff9.
+
+Only necessary closed1.38 narrative moves verbatim to its existing Dart gap card; the preservation fence extends to54 controls with all original contracts and limits unchanged. Focused documentation checks and normal hooks govern landing; no runtime, performance or broad admission proof is claimed.
+
 ## 2026-11-24 — reject malformed input_slice calls before effects
 
 DART-STARTUP-READING.2.15.1 enforces the existing two-positional-argument signature on Dart and Perl. Zero/one/surplus calls and colon-keyword arguments now produce typed helper_arity_mismatch before their operands run. Dart removes its whole-input/suffix fallbacks; Perl replaces raw undefined-helper or compilation fallbacks and rejects the previously tolerated bare leading scope token. Whole input remains input_text(). Valid slicing, count conversion and logical diagnostics retain their contracts.

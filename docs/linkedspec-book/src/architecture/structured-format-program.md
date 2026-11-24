@@ -10,6 +10,21 @@ routine host-language escape hatches, and Perl, Rust, Dart, Julia, and Lua must 
 behavior parity. The broad campaign is not active. Planning it does not make any format currently supported or
 relax an open backend obligation.
 
+## Proposed service and returned-data workflow
+
+The director's further direction is a trustworthy parsing service built from `.spec` files: prepare a parser,
+parse input, use the returned value, and refine source-bound regions when needed. A specification can return
+an AST or another authored value; no universal AST schema is selected. A complete caller experience still
+needs assessment across mixed-container traversal, semantic-node selection, rewriting, provenance and diagnostics.
+The existing leaf helpers and staged child parsing are foundations, not proof of that complete workflow.
+
+For example, a future bounded probe could parse a document, find an embedded expression, refine it with an
+authorized child parser, select a semantic node and produce a changed tree. Source-text regeneration and origin
+validity must be specified separately. Reuse, concurrency, cancellation, resource limits and isolation also need
+explicit contracts and evidence. `PARSER-AUTHORING-APIS.8-.12` own these deferred assessments, detailed in
+`docs/knowledge/parser-authoring-dbinp-intake.md`. No API, transport, schema or implementation is adopted;
+current product repairs and the existing structured-format readiness gates retain priority.
+
 ## Strengthen `.spec` before the campaign
 
 The September 2026 priority is ordinary `.spec` expressiveness. The long-term ambition is parsing power comparable
