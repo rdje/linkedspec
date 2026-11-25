@@ -10,6 +10,7 @@
     "t/conditional_recognition_attempt.t",
     "t/document_history_catalog.t",
     "t/duplicate_regex_slot_identity_perl_contract.t",
+    "t/eager_diagnostic_operands_perl.t",
     "t/generated_source_contract.t",
     "t/knowledge_map_header_lists.t",
     "t/legacy_pathsearch_fallback.t",

@@ -16,7 +16,7 @@ answers:
 date: 2026-11-23
 status: current
 tags: [perl, storage, ssd, temporary-data, trace, cli, migration, PROJECT-DATA-SSD-ROOTING]
-evidence: "DART-STARTUP-READING.2.11.3 registers exactly three omitted mixed-control temporary owners to unblock canonical admission; the current curated source census has 38 files. Earlier migration evidence remains dated: PROJECT-DATA-SSD-ROOTING.2.1 routes the standalone primary matrix and adds tools/test_perl_project_data_storage.sh. The oracle passes from another filesystem across 24 tracked Perl allocators, default/named File::Temp, explicit trace output, and a real CLI child workspace. Sixty-five exact old CLI directories were copied to root-relative retained cache, matched at 17 files/1,590 bytes and canonical SHA-256 2a24e96043cf42b0c5e31d6b77064c64b07e36d6506ff9724d2c361f53ce8f49, exercised, then deleted; old residue is zero."
+evidence: "DART-STARTUP-READING.2.17.3 enrolls the existing eager diagnostic test after canonical inventory rejection; the reviewed source census has39 files. The earlier2.11.3 repair enrolled three mixed-control owners at38 files. Earlier migration evidence remains dated: PROJECT-DATA-SSD-ROOTING.2.1 routes the standalone primary matrix and adds tools/test_perl_project_data_storage.sh. The oracle passes from another filesystem across 24 tracked Perl allocators, default/named File::Temp, explicit trace output, and a real CLI child workspace. Sixty-five exact old CLI directories were copied to root-relative retained cache, matched at 17 files/1,590 bytes and canonical SHA-256 2a24e96043cf42b0c5e31d6b77064c64b07e36d6506ff9724d2c361f53ce8f49, exercised, then deleted; old residue is zero."
 reverify: |
   perl tools/check_project_storage_inventory.pl --kind perl_temporary_owners &&
   bash tools/test_perl_project_data_storage.sh &&
@@ -24,9 +24,17 @@ reverify: |
   perl -MFile::Spec -e '$root = File::Spec->tmpdir; @paths = glob("$root/linkedspec-cli-*"); exit(@paths ? 1 : 0)'
 ---
 
-## Current reviewed population — November23
+## Current reviewed population — November24
 
-The exact source inventory now declares 38 Perl temporary-allocation files.
+Shared diagnostic admission2.17.3 found `t/eager_diagnostic_operands_perl.t`
+missing from the reviewed manifest. Its existing `File::Temp::tempdir` already uses
+`.linkedspec-data/scratch` and automatic cleanup. The minimum repair registers
+that source file, preserving every previous owner and the exact-membership checker.
+The current39-file manifest is authoritative; no allocation behavior changes.
+
+## Historical reviewed population — November23
+
+At that checkpoint the exact source inventory declared38 Perl temporary-allocation files.
 Canonical92786 exposed exactly three omissions: t/mixed_marker_control_perl.t,
 t/mixed_value_if_while_perl.t and t/mixed_value_switch_perl.t. Each already creates
 unique repository-local scratch directories with automatic cleanup. The minimum

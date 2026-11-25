@@ -90,7 +90,7 @@
 {"bytes":19237,"lines":255,"owner":"DART-STARTUP-READING.2.19.1","path":"docs/knowledge/dart-staged-provenance-type-validation-gap.md","sha256":"1b8940751c9518caa2a104d423902eb8575c288034ecef256d0ac6d738461950","type":"member"}
 {"bytes":15824,"lines":248,"owner":"DART-STARTUP-READING.2.18.1","path":"docs/knowledge/dart-staged-resource-boundary-gaps.md","sha256":"38c17ca84bc615ff1d27a74209da83911ae6e4f53be97787689c2eae3b6ea628","type":"member"}
 {"bytes":2294,"lines":35,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-starter-corpus-batch.md","sha256":"abac2dea33decf20759a2b6e73082c2ae043ba8eee8a06affa11294754d1a0f9","type":"member"}
-{"bytes":7303,"lines":121,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-startup-reading-coverage.md","sha256":"38f6710b26c423d37fdf14f9a428e0d3a60499548987badc5e224e6842d25380","type":"member"}
+{"bytes":11152,"lines":166,"owner":"DART-STARTUP-READING.2.17.3","path":"docs/knowledge/dart-startup-reading-coverage.md","sha256":"b306268ac6825003bed48956240c1cd1bcc41bac10d1ac8a6d8b70dc5629478a","type":"member"}
 {"bytes":2786,"lines":33,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-statement-helper-mutation-parity.md","sha256":"5a0ccf138381172752059e97c78ce4a7525f8de7e5d12071938706e3de9f9bc0","type":"member"}
 {"bytes":3139,"lines":18,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-string-predicate-source-guards.md","sha256":"d82227b070cb6545d7461869dbc1bd738f55a6684019529c8ad8210d43380caa","type":"member"}
 {"bytes":6641,"lines":86,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/dart-structural-pcre-parser-smoke-parity.md","sha256":"2111ac8e136d7abc7b18fd43ca7fecea92c23128fd717d2aa203c78bcee2b5f6","type":"member"}

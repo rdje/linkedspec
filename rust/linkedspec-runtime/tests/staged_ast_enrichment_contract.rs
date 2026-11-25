@@ -1459,10 +1459,10 @@ fn final_path_admits_fresh_production_carriers() {
             "recurring_source_groups": 5,
             "recurring_runtime_routes": 6,
             "outward_guard_paths": 10,
-            "diagnostics": 37,
+            "diagnostics": 38,
             "rollout_legs": 9,
             "ownership_rows": 35,
-            "mutations": 123,
+            "mutations": 134,
         })
     );
     assert_eq!(
@@ -1629,6 +1629,7 @@ fn final_path_admits_fresh_production_carriers() {
             "staged_result_node_limit_exceeded",
             "staged_transaction_forbidden",
             "staged_diagnostic_truncated",
+            "staged_diagnostic_limit_exceeded",
         ]
     );
     assert_eq!(

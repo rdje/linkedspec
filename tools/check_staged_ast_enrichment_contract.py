@@ -55,6 +55,37 @@ AUTHORED_SURFACE = {
     ),
 }
 
+DIAGNOSTIC_BYTE_POLICY = {
+    "unit": "canonical_compact_utf8_json_logical_records",
+    "scope": [
+        "one_depth",
+        "recursive"
+    ],
+    "allowance": "min(effective_entry_ceiling,remaining_invocation_bytes)",
+    "charge": "once_per_occurrence_before_failure_policy",
+    "presentation_copies": "uncharged",
+    "fallback_code": "staged_diagnostic_truncated",
+    "fallback_fields": [
+        "code",
+        "phase",
+        "stage_chain",
+        "job_id",
+        "maximum_bytes"
+    ],
+    "remeasure_fallback": True,
+    "terminal_record": {
+        "code": "staged_diagnostic_limit_exceeded",
+        "phase": "execute"
+    },
+    "terminal_transport_max_bytes": 128,
+    "terminal_charged": False,
+    "terminal_overrides_failure_policy": True,
+    "publish_partial_outcome": False,
+    "initial_zero": "reject_before_callback",
+    "success_after_exhaustion": "allowed"
+}
+
+
 POLICY = {
     "authority": (
         "the caller freezes aliases, declaring-spec-relative candidates, ordered search-root candidates, "
@@ -105,6 +136,7 @@ POLICY = {
         "stage depth, total calls, shared steps, result nodes, diagnostic bytes, cancellation, and deadline are "
         "checked at dispatch entry and child safe points without reset or extension"
     ),
+    "diagnostic_bytes": DIAGNOSTIC_BYTE_POLICY,
     "result": (
         "replace_marker, replace_field, sibling_field, and append_child stitch into a detached AST copy; "
         "non-marker policies materialize the original exact text where the marker stood"
@@ -413,6 +445,7 @@ DIAGNOSTIC_CONTEXTS = {
     "staged_result_node_limit_exceeded": ["code", "phase", "stage_chain", "job_id", "nodes", "maximum"],
     "staged_transaction_forbidden": ["code", "phase", "origin", "effect"],
     "staged_diagnostic_truncated": ["code", "phase", "stage_chain", "job_id", "maximum_bytes"],
+    "staged_diagnostic_limit_exceeded": ["code", "phase"],
 }
 
 PUBLIC_NO_DRIFT_PATHS = [
@@ -1773,7 +1806,7 @@ def public_authoring_mutation_checks(document: dict[str, Any]) -> int:
                 )
             )
 
-    require(len(mutations) == 129, "public authoring mutation count drifted")
+    require(len(mutations) == 92 + len(DIAGNOSTIC_CONTEXTS), "public authoring mutation count drifted")
     for name, mutate, expected_reason in mutations:
         candidate_document = copy.deepcopy(document)
         candidate_contract = copy.deepcopy(PUBLIC_AUTHORING_CONTRACT)
@@ -1840,6 +1873,16 @@ def mutation_inventory() -> list[Mutation]:
         ("policy_capabilities", set_value(["policy", "capabilities"], "union"), "policy mismatch"),
         ("policy_cycles", set_value(["policy", "cycles"], "unbounded"), "policy mismatch"),
         ("policy_bounds", set_value(["policy", "bounds"], "backend defaults"), "policy mismatch"),
+        ("diagnostic_byte_unit", set_value(["policy", "diagnostic_bytes", "unit"], 'unicode_scalars'), "policy mismatch"),
+        ("diagnostic_byte_charge", set_value(["policy", "diagnostic_bytes", "charge"], 'once_per_invocation'), "policy mismatch"),
+        ("diagnostic_byte_copies", set_value(["policy", "diagnostic_bytes", "presentation_copies"], 'charged_again'), "policy mismatch"),
+        ("diagnostic_byte_fallback", set_value(["policy", "diagnostic_bytes", "remeasure_fallback"], False), "policy mismatch"),
+        ("diagnostic_byte_terminal", set_value(["policy", "diagnostic_bytes", "terminal_record"], {'code': 'staged_diagnostic_limit_exceeded', 'phase': 'execute', 'job_id': 'free_context'}), "policy mismatch"),
+        ("diagnostic_byte_transport", set_value(["policy", "diagnostic_bytes", "terminal_transport_max_bytes"], 4096), "policy mismatch"),
+        ("diagnostic_byte_terminal_charge", set_value(["policy", "diagnostic_bytes", "terminal_charged"], True), "policy mismatch"),
+        ("diagnostic_byte_policy_override", set_value(["policy", "diagnostic_bytes", "terminal_overrides_failure_policy"], False), "policy mismatch"),
+        ("diagnostic_byte_partial_outcome", set_value(["policy", "diagnostic_bytes", "publish_partial_outcome"], True), "policy mismatch"),
+        ("diagnostic_byte_success_after_zero", set_value(["policy", "diagnostic_bytes", "success_after_exhaustion"], 'reject'), "policy mismatch"),
         ("policy_result", set_value(["policy", "result"], "host mutation"), "policy mismatch"),
         ("policy_failure", set_value(["policy", "failure"], "ignore"), "policy mismatch"),
         ("policy_detachment", set_value(["policy", "detachment"], "references allowed"), "policy mismatch"),
@@ -1902,6 +1945,7 @@ def mutation_inventory() -> list[Mutation]:
         ("outward_token", set_value(["outward_guard", "forbidden_tokens"], []), "outward guard mismatch"),
         ("diagnostic_code", set_value(["diagnostics", 0, "code"], "wrong"), "diagnostic context inventory mismatch"),
         ("diagnostic_context", set_value(["diagnostics", 0, "required_context"], ["code"]), "diagnostic context inventory mismatch"),
+        ("diagnostic_terminal_context", set_value(["diagnostics", 37, "required_context"], ["code", "phase", "job_id"]), "diagnostic context inventory mismatch"),
         ("rollout_neutral", set_value(["rollout", 0, "status"], "pending"), "rollout inventory mismatch"),
         ("rollout_backend", set_value(["rollout", 1, "status"], "pending"), "rollout inventory mismatch"),
         ("rollout_rust", set_value(["rollout", 2, "status"], "pending"), "rollout inventory mismatch"),

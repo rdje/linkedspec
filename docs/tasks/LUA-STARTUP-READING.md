@@ -2051,14 +2051,14 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.26`
-  Status: `in_progress`
+  Status: `done`
   Goal: Make retained Lua staged diagnostics obey the shared byte-ceiling contract.
   Dependencies: Startup .3/.4/.5 and supported-PUC .2.2; coordinate shared accounting DART-STARTUP-READING.2.17.1 and Julia .2.14.
   Evidence: .1.24 independently measures seven private recursive cases: allowance 1 retains 187 bytes; allowance 64 retains 188 for one failure and 375 across two, including a second sentinel with maximum_bytes 0. Zero rejects; 256/4096 controls fit. bounded_diagnostic at lines1790-1806 measures but does not recheck its fallback, then clamps remaining bytes at zero. Existing staged consumers pass 890 per host. Ordinary and maximum-exact exhausted-call controls correctly reject; no Lua call-overflow defect or production-carrier recurrence is inferred.
   Children: `.2.26.1`, `.2.26.2`, `.2.26.3`.
   Acceptance: Enforce retained-byte limits under the shared accounting decision; preserve deterministic diagnostics, parent settlement and authority narrowing. Exact evidence: docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: Native repair and supported carrier proof closed by shared2.17.3; exact canonical receipt required.
+  Commit: Shared DART-STARTUP-READING.2.17.3.
 
 - ID: `LUA-STARTUP-READING.2.26.1`
   Status: `done`
@@ -2084,12 +2084,12 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: This leaf commit.
 
 - ID: `LUA-STARTUP-READING.2.26.3`
-  Status: `pending`
+  Status: `done`
   Goal: Independently verify Lua diagnostic bytes across supported staged carriers.
   Dependencies: .2.26.2 committed cleanly and supported-PUC proof available.
   Acceptance: Measure compact UTF-8 bytes under all failure policies, nesting/stage chains and cumulative exhaustion; include cases where even the fallback cannot fit. Verify native/reconstructed/generated/emitted and recurring consumers, retain guarded maximum-call controls and update book/Knowledge after proof.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: Shared DART2.17.3 owns native/reconstructed/plan/fresh104 per runtime, independent bytes/fresh state/unchanged inputs; canonical receipt required.
+  Commit: Shared DART-STARTUP-READING.2.17.3.
 
 - ID: `LUA-STARTUP-READING.2.27`
   Status: `pending`
@@ -2307,7 +2307,7 @@ All five native hard-cap repairs pass focused checks; shared adoption follows. D
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.26.3` | `pending` | Full proof with shared2.17.3. |
+| 1 | `LUA-STARTUP-READING.2.26.3` | `done` | Shared2.17.3; resume product work from MEMORY.md. |
 
 ## Decisions
 

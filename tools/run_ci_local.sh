@@ -574,6 +574,25 @@ require_tracked_file rust/linkedspec-runtime/tests/staged_ast_enrichment_contrac
 require_tracked_file dart/test/staged_ast_enrichment_contract_test.dart
 require_tracked_file julia/test/staged_ast_enrichment_contract_test.jl
 require_tracked_file lua/test/staged_ast_enrichment_contract_test.lua
+require_tracked_file t/staged_diagnostic_byte_limits_perl.t
+require_tracked_file rust/linkedspec-runtime/tests/staged_diagnostic_byte_limits.rs
+require_tracked_file dart/test/staged_diagnostic_byte_limits_test.dart
+require_tracked_file julia/test/staged_diagnostic_byte_limits_test.jl
+require_tracked_file lua/test/staged_diagnostic_byte_limits_test.lua
+require_tracked_file tools/probe_staged_diagnostic_carriers.sh
+require_tracked_file tools/probe_staged_diagnostic_carriers.pl
+require_tracked_file tools/probe_staged_diagnostic_carriers.lua
+require_tracked_file tools/probe_staged_diagnostic_carriers.jl
+require_tracked_file tools/probe_staged_diagnostic_carriers.dart
+require_tracked_file tools/staged_diagnostic_carrier_dart_support.dart
+require_tracked_file rust/linkedspec-runtime/examples/probe_staged_diagnostic_carriers.rs
+require_tracked_file rust/linkedspec-runtime/examples/support/staged_diagnostic_carriers.rs
+require_tracked_file tools/check_staged_diagnostic_carriers.py
+require_tracked_file tools/check_staged_diagnostic_adoption_sources.py
+require_tracked_file tools/test_staged_diagnostic_carriers.py
+require_tracked_file tools/check_staged_diagnostic_bytes.py
+require_tracked_file tools/test_staged_diagnostic_bytes.py
+require_tracked_file tests/fixtures/staged_diagnostic_carrier_cases.json
 require_tracked_file rust/linkedspec-runtime/tests/progressive_span_dispatch_contract.rs
 require_tracked_file dart/test/progressive_span_dispatch_contract_test.dart
 require_tracked_file julia/test/progressive_span_dispatch_contract_test.jl
@@ -845,26 +864,35 @@ bash tools/run_python_project_data.sh tools/check_typed_source_location_contract
 log "checking backend-neutral progressive span-dispatch contract"
 bash tools/run_python_project_data.sh tools/check_progressive_span_dispatch_contract.py
 
+log "checking hard diagnostic limits through all normal carriers and independent falsifiers"
+bash tools/probe_staged_diagnostic_carriers.sh
+
 log "checking backend-neutral staged-AST enrichment contract"
 bash tools/run_python_project_data.sh tools/check_staged_ast_enrichment_contract.py
 
 log "running exact Perl staged-AST enrichment admission consumer"
 PERL5LIB= prove -Iperl t/staged_ast_enrichment_perl_contract.t
+PERL5LIB= prove -Iperl t/staged_diagnostic_byte_limits_perl.t
 
 log "running exact Rust staged-AST enrichment admission consumer"
 cargo test --manifest-path rust/Cargo.toml -p linkedspec-runtime --test staged_ast_enrichment_contract
+cargo test --manifest-path rust/Cargo.toml -p linkedspec-runtime --test staged_diagnostic_byte_limits
 
 log "running exact Dart staged-AST enrichment admission consumer"
 (cd dart && bash ../tools/run_dart_project_data.sh test --reporter failures-only test/staged_ast_enrichment_contract_test.dart)
+(cd dart && bash ../tools/run_dart_project_data.sh test --reporter failures-only test/staged_diagnostic_byte_limits_test.dart)
 
 log "running exact Julia staged-AST enrichment admission consumer"
 bash tools/run_julia_project_data.sh --project=julia --startup-file=no --history-file=no julia/test/staged_ast_enrichment_contract_test.jl
+bash tools/run_julia_project_data.sh --project=julia --startup-file=no --history-file=no julia/test/staged_diagnostic_byte_limits_test.jl
 
 log "running exact Lua staged-AST enrichment admission consumer on PUC Lua"
 bash tools/run_lua_project_data.sh puc lua/test/staged_ast_enrichment_contract_test.lua
+bash tools/run_lua_project_data.sh puc lua/test/staged_diagnostic_byte_limits_test.lua
 
 log "running exact Lua staged-AST enrichment admission consumer on LuaJIT"
 bash tools/run_lua_project_data.sh luajit lua/test/staged_ast_enrichment_contract_test.lua
+bash tools/run_lua_project_data.sh luajit lua/test/staged_diagnostic_byte_limits_test.lua
 
 log "running exact Perl progressive span-dispatch admission consumer"
 PERL5LIB= prove -Iperl t/progressive_span_dispatch_perl_contract.t

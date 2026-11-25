@@ -1372,14 +1372,14 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.14`
-  Status: `in_progress`
+  Status: `done`
   Goal: Enforce retained staged diagnostic byte ceilings including fallback and exhaustion.
   Dependencies: Startup .3/.4/.5; .1.22 diagnostic intake; coordinate Dart .2.17.1 and ADR0088.
   Evidence: StagedAstEnrichment2435-2462 measures a truncation sentinel but returns it without checking whether it fits. Allowances1/64 retain187/188 bytes; two64-byte siblings retain375 after the counter reaches zero. Existing491 assertions omit retained size. Exact51 diagnostic/call assertions live in docs/knowledge/julia-staged-diagnostic-byte-boundaries.md; maximum call exhaustion is a positive Julia control.
   Children: .2.14.1 shared accounting decision; .2.14.2 implementation; .2.14.3 supported-route/public proof.
   Acceptance: Bound actual retained diagnostics under an explicit accounting unit, preserve caller narrowing and useful governed context, and define behavior when the sentinel cannot fit. Never use a clamped remaining counter as proof of retained size. All source repairs retain startup gates.
-  Verification: `pending` repair; private recursive-host proof only.
-  Commit: `pending`
+  Verification: Native repair and supported carrier proof closed by shared2.17.3; exact canonical receipt required.
+  Commit: Shared DART-STARTUP-READING.2.17.3.
 
 - ID: `JULIA-STARTUP-READING.2.14.1`
   Status: `done`
@@ -1404,12 +1404,12 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Commit: This leaf commit.
 
 - ID: `JULIA-STARTUP-READING.2.14.3`
-  Status: `pending`
+  Status: `done`
   Goal: Close Julia diagnostic budget proof across supported host seeds and carriers.
   Dependencies: .2.14.2 and startup prerequisites.
   Acceptance: Verify native, reconstructed, generated-plan and fresh emitted host seeds with independent retained-byte measurements and unchanged caller AST. Reconcile neutral/reference and existing staged suites, public budget claims and Knowledge; run designated canonical admission/public proof before closure.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: Shared DART2.17.3 owns native/reconstructed/plan/fresh104 per runtime, independent bytes/fresh state/unchanged inputs; canonical receipt required.
+  Commit: Shared DART-STARTUP-READING.2.17.3.
 
 - ID: `JULIA-STARTUP-READING.2.15`
   Status: `pending`
@@ -1815,7 +1815,7 @@ Native Julia2.14.2 and all peer ports pass focused proof; shared adoption follow
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.14.3` | `pending` | Full proof after Lua/shared adoption; see MEMORY.md. |
+| 1 | `JULIA-STARTUP-READING.2.14.3` | `done` | Shared2.17.3; resume product work from MEMORY.md. |
 
 ## Decisions
 

@@ -759,8 +759,8 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Verification tier: `focused`
   Focused checks: Exact declared ranges and full baseline identity; Unicode route/binding/function/write-vivification tests and direct Unicode/binding/variadic/write-vivification neutral authorities; Knowledge, histories, rendered book, preservation and all doctrines.
   Canonical trigger: `none` — ordinary bounded reading and documentation; no executable, contract, infrastructure or dependency changes.
-  Comprehension: Unicode route tail rejects whole malformed declarations/targets and exact programmatic/JSON roles. Uniform binding rejects retired exact selectors even in dead/unused code and caller-constructed generated payloads, retains constructors, detached mutation results, rule-call precedence, pure/mutable split, kind diagnostics, recursive local bindings and empty rule accumulators on native/generated-plan routes. Function parser tests execute the owning spec, normalize wrappers and compose staged bodies; shell tests retain source lines and job identity, reject drift and do not raw-scan absent definition nodes. Variadic tests preserve exact fixed-v1/variadic-v2 records, fresh rest arrays, once-only left-to-right arguments, distinct arity failures and keyword rejection. Their emitted proof decodes/recompiles payload JSON rather than executing a separate module. Write prefix defines neutral literal/effect/diagnostic adapters, constructs an empty-segment malformed carrier and checks five typed AST cases through292; remaining syntax/runtime assertions belong to .1.55.
-  Verification: Physically read Unicode routes71-259 EOF, binding1-165/166-330/331-487 EOF, function parser1-93 EOF, shell1-210 EOF, variadic1-229 EOF and write1-146/147-292 in untruncated output. Exact1500 fragments/44403 bytes and digest pass; all115 baseline paths remain identical. All43 tests in six selected files pass, including the complete existing emitted write-vivification consumer; no unread write suffix credit. Neutral Unicode806/9/8/2, binding11/7/6/8, callable3/9/7 and write5/7/11/16/3/3/8 with105 mutations pass. Coverage/preservation, Knowledge/book/memory/histories, diff hygiene and all doctrines govern the focused commit. No new runtime defect, repair or other-backend execution claim.
+  Comprehension: Exact historical field: docs/knowledge/dart-startup-reading-coverage.md.
+  Verification: Exact historical field: docs/knowledge/dart-startup-reading-coverage.md.
   Commit: `DART-STARTUP-READING.1.54 - read binding and function consumers`
 
 - ID: `DART-STARTUP-READING.1.55`
@@ -1991,7 +1991,7 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.17`
-  Status: `in_progress`
+  Status: `done`
   Goal: Make retained staged diagnostics obey an explicit, enforceable byte-ceiling contract.
   Dependencies: Startup .3/.4/.5; reading .1.26; coordinate ADR0088 and FUTURE-PARITY-BACKLOG.14.7 without changing accepted history.
   Children: `.2.17.1`, `.2.17.2`, `.2.17.3`, `.2.17.4`, `.2.17.5`
@@ -2049,12 +2049,17 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Commit: This commit.
 
 - ID: `DART-STARTUP-READING.2.17.3`
-  Status: `pending`
+  Status: `done`
+  Activation: `b3dca2ae6eccc4eadb0fa4d7c155b50dcf3bc3a2`; clean/all11/exact28; all native ports focused PASS.
+  Verification tier: `canonical`
+  Focused checks: Neutral terminal policy/faults; both APIs; six runtimes/four fresh carriers; byte/source oracles, storage/probes, exact CI-source admission and book/integrity.
+  Canonical trigger: Shared executable/carrier/public adoption and gate registration; exact staged tools/run_ci_local.sh required.
+  Claim verification: `docs/claims/DART-STARTUP-READING.2.17.3.json`
   Goal: Close staged diagnostic limits through supported carriers and public evidence.
   Dependencies: `.2.17.2` and any separately owned contract/backend corrections from .2.17.1.
   Acceptance: Prove native, reconstructed, generated-plan and fresh emitted routes under narrowing per-entry/caller and shared sibling/depth limits. Strengthen neutral/runtime consumers to check retained bytes, update book and Knowledge with exact scope, and run canonical closeout. Keep progressive startup .37 and ordinary source-detail policy as separate owners.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: Native66/carrier624, neutral38/134/public130,17 tests/12 faults/actual4-route regression PASS. Existing Perl143/Rust3/Dart19/Julia491/Lua891 each; source81/isolated replay PASS. Storage/context/source views owned here. Exact canonical receipt required.
+  Commit: This commit.
 
 - ID: `DART-STARTUP-READING.2.17.4`
   Status: `done`
@@ -2587,7 +2592,7 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 ## Current Frontier
 
-All five native hard caps pass focused checks; shared2.17.3 follows. MEMORY.md owns the next activation. Other owners remain deferred under24.
+Shared2.17.3 closes hard-cap adoption; exact canonical receipt governs landing. From clean HEAD activate product2.22.1; MEMORY.md owns the next action. Deferred work stays deferred under24.
 
 ## Decisions
 

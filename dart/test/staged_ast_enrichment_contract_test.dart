@@ -69,10 +69,10 @@ void main() {
       'recurring_source_groups': 5,
       'recurring_runtime_routes': 6,
       'outward_guard_paths': 10,
-      'diagnostics': 37,
+      'diagnostics': 38,
       'rollout_legs': 9,
       'ownership_rows': 35,
-      'mutations': 123,
+      'mutations': 134,
     });
 
     final expectedIds = <String, List<String>>{
@@ -1840,7 +1840,7 @@ Child::
         'complete',
       );
       expect(_object(_list(contract['rollout'])[3])['status'], 'complete');
-      expect(_object(contract['expected_counts'])['mutations'], 123);
+      expect(_object(contract['expected_counts'])['mutations'], 134);
     },
   );
 }

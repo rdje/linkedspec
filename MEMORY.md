@@ -1,25 +1,25 @@
 # MEMORY
 
-- activation_commit: `76284d789b1eaa28d1322e041363b0825036ac21` — clean Lua native diagnostic repair activation; derive HEAD from Git.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.26.2`; subject `LUA-STARTUP-READING.2.26.2: enforce hard staged diagnostic byte caps in Lua`.
-- active_work_unit: `LUA-STARTUP-READING.2.26.2` (completed); next `DART-STARTUP-READING.2.17.3` shared executable/carrier/canonical adoption.
+- activation_commit: `b3dca2ae6eccc4eadb0fa4d7c155b50dcf3bc3a2` — clean shared diagnostic adoption activation; derive HEAD from Git.
+- latest_completed_leaf: `DART-STARTUP-READING.2.17.3`; subject `DART-STARTUP-READING.2.17.3: adopt hard diagnostic caps across production carriers`.
+- active_work_unit: `DART-STARTUP-READING.2.17.3` completed; exact candidate canonical receipt required before landing.
 - run_state: Full PNT, product first under22/24; continue until paused/stopped or exhausted.
-- next_action: From clean HEAD, activate shared2.17.3. All five native implementations pass focused checks; adopt executable vocabulary/consumers/runner registration and supported fresh carriers, then canonical admission. Use explicit local5.4.8 for Lua; broader2.2 remains open.
-- in_flight_uncommitted: none; intended clean post-landing state for this leaf.
-- local_execution_record: .linkedspec-data/lua-diagnostic-byte-limits-current-jobs.json; both-host frozen57/410, native339, original11 and syntax actual0. Normal hooks/post-commit bind landing.
-- latest_checkpoint: Derive HEAD from Git. This Lua leaf preserves original64/all other consumer bytes; controlled local5.4.8/header504-release8 and LuaJIT focused proof PASS. No new canonical receipt/push.
-- current_home: ADR0143, docs/knowledge/staged-diagnostic-byte-accounting.md and docs/knowledge/lua-staged-diagnostic-hard-caps.md. All five native repairs pass focused checks; full adoption pending.
+- next_action: From clean HEAD activate DART-STARTUP-READING.2.22.1, read its canonical regex-arrow/indexed-edge intake and shared selector dependencies, then implement the bounded public source-correlation repair.
+- in_flight_uncommitted: None after this commit; shared proof outputs and emitted programs are ignored/regeneratable.
+- local_execution_record: .linkedspec-data/shared-diagnostic-byte-adoption-current-jobs.json; records actual focused/canonical/commit outcomes and frozen authored source identities.
+- latest_checkpoint: Shared hard caps: all five native ports, original66 and normal624 pass; neutral38/134/public130,17 oracle tests,12 faults and actual4-route runtime regression. Derive committed HEAD from Git; canonical receipt binds exact candidate.
+- current_home: ADR0143 and docs/knowledge/staged-diagnostic-carrier-adoption.md; historical native proofs retain their captured epochs and exact inventory-only migration.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
 - other_product_homes: docs/knowledge/dart-large-number-helper-corruption.md; docs/knowledge/dart-helper-unicode-order-gap.md; docs/knowledge/dart-slice-end-overflow.md. Use Knowledge Map if a path/query changed; do not excavate old live chronology.
-- canonical_boundary: Last full receipt is constructor0a9cfa1e7; exact full Dart3565/CLI66x2/corpus105 and prior qualified gates apply to that identity. Later focused commits do not inherit its canonical receipt.
+- canonical_boundary: Shared2.17.3 requires the exact staged canonical gate; its accepted receipt governs the landed HEAD. Earlier focused/native commits do not inherit a new receipt.
 - deferred_verification: Broader2.8.2/2.9.2/2.10/2.12.3/2.13.3/2.14.2/2.15.2/2.16.2/2.28.2, startup54.3/full3.2/51.1 retain owners until the agreed product implementations are ready.
-- deferred_decisions: Hard caps settled and all five native repairs pass focused checks; executable vocabulary/runner/carrier/canonical adoption remains. Mixed2.12.4 and Entry3.2.3.1 retain nonblocking questions.
+- deferred_decisions: Hard caps settled and native/carrier adoption complete under shared2.17.3; canonical receipt governs landing. Mixed2.12.4 and Entry3.2.3.1 retain nonblocking questions.
 - secondary_findings: DART2.30 owns returned-marker charge27 versus peer1, deferred P2 after byte repair. DART2.27 owns stale Perl-only emitter intro; SPEC…7.2.2.1 owns quoted helper metadata. Keep secondary work deferred under24.
 - discussion: PARSER-AUTHORING-APIS.8–.12/closure6 stay deferred. Canonical docs/knowledge/parser-authoring-dbinp-intake.md owns the service/AST agenda; prefer coherent native APIs with no additional mandatory file, optional manifests only after a worked flow proves need.
 - maintenance: Artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain deferred owners. Known managed-wrapper setpgid recurrence remains SESSION.7-owned; it did not prevent the verified final book render.
 - cleanup: Last record2026-11-21T05:17:44Z; due secondary cleanup remains deferred while product work is available. Preserve authored/unique inputs and active outputs; generated data stays ignored on this repository volume.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
-- session_health: Repeated cwd setup mistakes failed before writes; root edits and Dart commands are now separate. A fresh session is recommended after this repair reaches clean committed handoff; PNT is not paused.
+- session_health: Long context has caused avoidable setup/staging corrections; prefer a fresh session after clean committed handoff. Full PNT remains active until directed otherwise.

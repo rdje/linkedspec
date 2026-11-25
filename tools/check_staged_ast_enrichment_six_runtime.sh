@@ -52,6 +52,9 @@ bash tools/run_lua_project_data.sh puc lua/test/staged_ast_enrichment_contract_t
 log "checking the shared staged-AST enrichment consumer on LuaJIT"
 bash tools/run_lua_project_data.sh luajit lua/test/staged_ast_enrichment_contract_test.lua
 
+log "checking hard diagnostic caps through normal carrier routes and native accounting"
+bash tools/probe_staged_diagnostic_carriers.sh
+
 log "checking typed-source, generated-source, capability, and language-coverage ledgers"
 bash tools/run_python_project_data.sh tools/check_typed_source_location_contract.py
 perl tools/check_generated_source_contract.pl

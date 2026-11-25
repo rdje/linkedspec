@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":3188,"lines":39,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/staged-prototype-function-body-selection.md","sha256":"59201bfb2cc311b21e04bfd14f05bbd73e315ba03b51755a6be51cd1df702584","type":"member"}
 {"bytes":5199,"lines":69,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/staged-target-preparation-gaps.md","sha256":"fc1600cdc6fad658e2a62698dd359d440a54a8a33d2e8a2ca3812b26c93a9414","type":"member"}
 {"bytes":13913,"lines":166,"owner":"DART-STARTUP-READING.2.24.2","path":"docs/knowledge/standalone-lifecycle-block-audit.md","sha256":"b8f98834e87d5184fe8eaa92bdb443c492ed4e3aee1bd418bfd06da7baab6f71","type":"member"}
 {"bytes":17960,"lines":292,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/startup-codebase-reading-inventory.md","sha256":"28c9a78315e9d20747b0de1e2b84618b060f40f2a17911f01201cacf6701b4ae","type":"member"}
@@ -106,8 +107,8 @@
 {"bytes":3795,"lines":46,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/terse-user-function-value-call-execution.md","sha256":"cc8a88ed6b5767bf748a6d971e1ff7ffb921273708c0914c0f72c996492a7a34","type":"member"}
 {"bytes":3682,"lines":38,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/terse-when-otherwise-alias-seams.md","sha256":"07586f525c8d1df85adfe51e0f78271a7e09981f0b65d9f080ccfe50417f47a1","type":"member"}
 {"bytes":1803,"lines":29,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/text-to-ast-backend-doctrine.md","sha256":"d1d926ca9b4c5bfa2422d1562f27cef0e6c0b57f60c136f6e4ee40857685a6ad","type":"member"}
-{"bytes":27215,"lines":402,"owner":"DART-STARTUP-READING.2.11.3","path":"docs/knowledge/three-objective-language-readiness.md","sha256":"d72bc18edc0c96f247b33c9eed280c122a5629ab648143982775b6e76b1df4c6","type":"member"}
-{"bytes":11069,"lines":85,"owner":"TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.0","path":"docs/knowledge/tool-project-data-ssd-storage.md","sha256":"6bb6c017cbf6d6df18cb017f13d1cda7ea6847fff80cdfc5b603ce90b1ce3fbb","type":"member"}
+{"bytes":29500,"lines":436,"owner":"DART-STARTUP-READING.2.17.3","path":"docs/knowledge/three-objective-language-readiness.md","sha256":"307ea996d64e798366bca56e3de88179d60834846a46c60454b5e10964b81a3c","type":"member"}
+{"bytes":11607,"lines":94,"owner":"DART-STARTUP-READING.2.17.3","path":"docs/knowledge/tool-project-data-ssd-storage.md","sha256":"b9457a1ac33e28eef48c5e3fbace6dc0e12fa30fac7f14f413025c54f2298516","type":"member"}
 {"bytes":15320,"lines":108,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/top-rule-is-ordinary-rule-entered-first.md","sha256":"cad47d04617a6b2f5ed747fa107369312b61ee4f644a33ba0a786c3010b84e43","type":"member"}
 {"bytes":6056,"lines":74,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/top-rule-reads-own-match-with-match-family.md","sha256":"9a9e654f58396a79a69f9950ac0063bd4fd0b8207c20a1ff9246ae765a190d5c","type":"member"}
 {"bytes":15167,"lines":161,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/top-rule-recursion-forward-progress-guard.md","sha256":"be10e1b9716f40ba3012728c6f76095e54ba72bfb5b81a448e56f127e762cd6c","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":2037,"lines":28,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/trace-generated-rep-dispatch.md","sha256":"b7ab0e85128bf408a4c50c7dd099c297970a3caeeeb67edf01d36748a230a975","type":"member"}
 {"bytes":3117,"lines":35,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/trace-observability-coverage-audit.md","sha256":"8c35c66579bf300f66e98b5665af06e4c156f2d85b9aec14a14dc794629d9dfc","type":"member"}
 {"bytes":2519,"lines":35,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/trace-parity-proof-closed.md","sha256":"ea435b5bed05d513bc4d91e1680baae077125f6eb01fa15352fbf9166751a87a","type":"member"}
-{"bytes":1962,"lines":37,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/trace-ruleir-planning-decisions.md","sha256":"ebbdabf6e76a7215fc01d7db39b67c18bfd485d3433920317338f1491f6823ce","type":"member"}

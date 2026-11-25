@@ -2,6 +2,8 @@
 id: three-objective-language-readiness
 title: Three bounded probes compose existing primitives while preserving authoring costs and open defects
 answers:
+  - "why did hard diagnostic adoption reject historical staged source inputs"
+  - "how does diagnostic CI admission preserve committed runtime and contract predecessors"
   - "why did constructor admission reject committed mixed control sources"
   - "how does constructor CI admission preserve older historical controls"
   - "what do the three language readiness objectives establish together"
@@ -32,7 +34,7 @@ answers:
   - "how do seven progressive source views preserve historical objective evidence"
   - "why does historical recovery reject the committed Dart compound scanner repair"
   - "how does current Dart alias and storage repair preserve committed historical images"
-date: 2026-11-23
+date: 2026-11-24
 status: bounded evidence reconciliation; exact canonical acceptance governs parent closure
 tags: [language-readiness, recursion, context, lossless, authoring, evidence]
 evidence: "Historical probes retain evidence, authoring costs and open defects; no completeness claim follows."
@@ -400,3 +402,35 @@ Use the existing `reverify` command in this card and
 This proves historical integrity and exact source identities. It supplies no fresh
 historical runtime execution, other-backend admission or whole canonical pass.
 The exact staged canonical gate with the complete Dart component remains required.
+
+## November24 hard diagnostic adoption prerequisites
+
+`DART-STARTUP-READING.2.17.3` owns only source-view changes needed to qualify the
+shared hard-cap feature. Canonical93198 first rejects current CI at the unchanged
+constructor stage. The new outer stage admits the exact test registrations and
+three temporary-owner additions against committedb3dca, then exposes that original
+view. The constructor and earlier runtime functions remain byte-exact.
+
+Two committed source chains are checked separately: five interpreter repairs
+after the constructor checkpoint and three matching literal-normalization repairs
+after the Pattern checkpoint. Every source image, parent and ancestry is checked
+before exposing the original constructor/Pattern bytes. This closes an identity
+boundary; it does not close those repairs' deferred broader runtime verification.
+
+The first isolated retry then rejects the changed neutral staged contract. A
+current-input census bounds this additional view to fourteen staged contract,
+consumer, native implementation and driver sources. It retains the unchanged
+e007 preimages, checks six committed native transitions (Dart call admission plus
+the five hard-cap ports), and pins the authored whole-consumer preservation
+checker. Current runtime proof remains the separate normal-carrier producer.
+
+The focused source-image producer passes every earlier population plus81 new
+denials:16 CI/allocator/support,4 interpreter,4 matching and57 staged-source/support
+controls. It independently checks old preimages and actual current files; no
+historical hash, result, fixture or capture is refreshed. Use the two existing
+reverify commands above. Complete isolated replay64921 exits0: the same134 inputs
+and84,613,241 bytes are restored, deterministic capture agrees, and all22 recovery,
+714 governance and9 runtime-source controls remain. Healthy original-log reads
+and tracked writes remain0. The reader observes246 inputs; its complete input set
+is256, adding only the five authored diagnostic support files to the prior251.
+Exact staged canonical acceptance remains required before landing.

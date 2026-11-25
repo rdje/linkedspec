@@ -1,0 +1,374 @@
+{
+  "version": 1,
+  "owner": "DART-STARTUP-READING.2.17.3",
+  "claims": [
+    {
+      "name": "hard-staged-diagnostic-limits-normal-carriers",
+      "statement": "The original66 native observations and624 real normal-entry carrier observations satisfy ADR0143 hard logical diagnostic limits, failure policy override, cumulative sibling/depth accounting and fresh invocation state.",
+      "scope": "13 authored cases x4 native/reconstructed/generated-plan/independently loaded emitted routes x2 executions x6 runtime routes. Supported PUC5.4.8 with matching headers and LuaJIT; sequential jobs. Canonical compact UTF-8 logical records, not heap/whole-wrapper size or performance. Native structured-error-record proof is separate from actual Rust/Dart parser messages/envelopes. Existing whole-consumer inventory-only changes and original11 inputs are preserved. No closure of default Lua toolchain guards or Dart marker-node charge2.30.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/probe_staged_diagnostic_carriers.sh (supported PUC interpreter/header overrides documented in docs/knowledge/lua-staged-diagnostic-hard-caps.md; CARGO_BUILD_JOBS=1, JULIA_NUM_THREADS=1)",
+        "granularity": "Each emitted row is actual normal execution with callbacks, depth/path/effective grant and either complete outcome or existing error channel. Independent canonical JSON measurements check every retained diagnostic against effective/current remaining allowance and exact cumulative debit; repeat runs reset authority/cache/allowance.",
+        "result": "Complete managed standalone driver21241 actual0 after the two-line entry-context integration in each collector: native66 =42 terminal/6 initial rejection/18 fitting; carrier624 =336 terminal/240 fitting/48 ordinary failure outcomes. Native oracle17 and carrier capture faults12 pass, with the actual four-route Lua regression rejected. Source checker preserves five complete consumers/10 rejected corruptions, original11, historical oracle body and five native implementations. Neutral38 diagnostics/134 mutations/public130 pass. The minimum three-source storage registration repair passes all four source censuses, rejection controls and actual Perl/tool allocation/device/cleanup probes. Canonical admission requires a separate exact staged receipt; this result does not claim that gate has already passed. Historical source-image verification retains every earlier control population and passes81 new source/support denials, independently checking original predecessors and actual current bytes. Complete isolated replay64921 exits0 with the same134 restored inputs/84,613,241 bytes, deterministic capture,22 recovery controls,714 governance denials and9 runtime-source denials. Healthy original-log reads/tracked writes remain0; five authored support additions account exactly for the input set251\u2192256 and observed inputs241\u2192246. Exact canonical receipt remains separately required. Canonical28133 also passes historical recovery, native66/carrier624/falsifiers, neutral38/134/public130 and the original Perl143 plus new39 before exposing a missed Rust explicit diagnostic vector. Appending only the new terminal code preserves all prior37 codes/order; exact whole-consumer preservation/10 controls and all earlier source populations/81 new denials pass. The managed focused complete Rust admission now passes3 tests, including fresh production carriers. The five existing consumer files are additionally bound explicitly here. A new exact canonical receipt remains required. Sequential complete existing consumers additionally pass Dart19, Julia491 and Lua891 assertions per supported interpreter; Perl143 plus new39 already passed in canonical28133."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "A saturated remaining counter or matching fixture totals can hide retained diagnostics that exceed their effective/cumulative grants; wrappers can also be mistaken for native error records.",
+        "oracle": "Independent compact UTF-8 encoding, exact complete fallback/terminal checks, per-occurrence debit, atomic outcome absence, actual envelope/message identity, source preservation and reason-specific corruption controls.",
+        "red_control": "Actual disposable Lua runtime copy reintroduces only the old fallback clamp. The unchanged authored fixture produces eight over64-byte outcomes through all4 normal routes and invokes callback two; the same carrier oracle rejects them. Healthy624 pass. Twelve capture mutations and16 native accounting mutations are rejected for specified reasons. Old default byte oracle rejects valid repaired66 before adoption (17 failures/0 errors in its instrument controls); it is retained byte-exact under known-pre-repair mode and replays captured historical66/42 RED, without claiming a fresh historical toolchain run. Historical source controls reject appended, missing, prior and corrupted current/support bytes across the exact reviewed evolution; the previous constructor/runtime validator bodies remain byte-exact. The original explicit37-code Rust assertion rejects the adopted38-code contract before its carrier tests; the exact single-code inventory insertion makes the complete3-test admission pass, retaining all previous expectations."
+      },
+      "durability": {
+        "status": "checked",
+        "mode": "live",
+        "inputs": [
+          {
+            "path": "rust/linkedspec-runtime/examples/probe_staged_diagnostic_bytes.rs",
+            "sha256": "88cca7217ee6303ec035a8c0810068ed742cbcd783bed6b90e640e60b2f97639",
+            "role": "producer"
+          },
+          {
+            "path": "rust/linkedspec-runtime/examples/probe_staged_diagnostic_carriers.rs",
+            "sha256": "5ac5518171b567497b97e5b75abfa337f0df71a4907e74c2cfc3d67123c9ab4c",
+            "role": "producer"
+          },
+          {
+            "path": "rust/linkedspec-runtime/examples/support/staged_diagnostic_carriers.rs",
+            "sha256": "8e13cbb256e9fa9b186ea17f7c2123ab11b34438d1daf000a88f3aa0e14fff17",
+            "role": "producer"
+          },
+          {
+            "path": "tools/check_staged_ast_enrichment_contract.py",
+            "sha256": "52eaf322b63df6fe95fde6b636232854807443addbdb4a6807a50cd3c2ea967f",
+            "role": "producer"
+          },
+          {
+            "path": "tools/check_staged_diagnostic_adoption_sources.py",
+            "sha256": "d626255c88cbaca8e66bf8915007c7946a46781c1661db327989906c26510eed",
+            "role": "producer"
+          },
+          {
+            "path": "tools/check_staged_diagnostic_bytes.py",
+            "sha256": "a13934de38d3aace6999b817564864db7acc1c885b749a682eb86fce5d1de045",
+            "role": "producer"
+          },
+          {
+            "path": "tools/check_staged_diagnostic_carriers.py",
+            "sha256": "3066a4b54fbcc349fe7a42cb75c1d89bd1b1823a1c890f64b543e18dc8371bbc",
+            "role": "producer"
+          },
+          {
+            "path": "tools/probe_staged_diagnostic_bytes.dart",
+            "sha256": "44d140d82d35ab1d7c4db67b1c59ae512ee9cabc5c5ccc12c41d0c1c350cc391",
+            "role": "producer"
+          },
+          {
+            "path": "tools/probe_staged_diagnostic_bytes.jl",
+            "sha256": "53d64b7f1377a8525b32dbc23d213bf126122903f798b7eb5e76ee5494cb89d4",
+            "role": "producer"
+          },
+          {
+            "path": "tools/probe_staged_diagnostic_bytes.lua",
+            "sha256": "a8dd050b2d9b87264dbe04983df2f326747164ebc3adc2332ac7ce76d6b3b6fb",
+            "role": "producer"
+          },
+          {
+            "path": "tools/probe_staged_diagnostic_bytes.pl",
+            "sha256": "2b40b51af0c879c0d3422e1490025fe3e4e7576aff88bd515e5a6a89d659e175",
+            "role": "producer"
+          },
+          {
+            "path": "tools/probe_staged_diagnostic_bytes.sh",
+            "sha256": "0b8fa82a297c3fd4a26cb0e7c841dfbbf58186f70748901ec4ff3b0e9c385325",
+            "role": "producer"
+          },
+          {
+            "path": "tools/probe_staged_diagnostic_carriers.dart",
+            "sha256": "c5810fcfc054b0fe466d9724cce8cb40c9e2750957302f6009a5db7229616b63",
+            "role": "producer"
+          },
+          {
+            "path": "tools/probe_staged_diagnostic_carriers.jl",
+            "sha256": "326b9be2f9c80032c0f26c01d443de8ff131d9425a6eedcab71ac1e0c082a1f2",
+            "role": "producer"
+          },
+          {
+            "path": "tools/probe_staged_diagnostic_carriers.lua",
+            "sha256": "d67383845744691c8231ddd1bdaf1bdf77319d2a22547d933bfc4859c39b4005",
+            "role": "producer"
+          },
+          {
+            "path": "tools/probe_staged_diagnostic_carriers.pl",
+            "sha256": "198a96f744edf0d1b49aa27fa8faa2529090c1007c233578d01d16c37a7be6f9",
+            "role": "producer"
+          },
+          {
+            "path": "tools/probe_staged_diagnostic_carriers.sh",
+            "sha256": "6636129778d9399dce754191c005bcd342004ffcd6dce168e37d9c6547336bbe",
+            "role": "producer"
+          },
+          {
+            "path": "tools/staged_diagnostic_carrier_dart_support.dart",
+            "sha256": "5c437cb9470de35cde3ff02334b9b158283e2928a102c698f0f2ad8a77b7c975",
+            "role": "producer"
+          },
+          {
+            "path": "tools/test_staged_diagnostic_bytes.py",
+            "sha256": "98d30cf12ff9646a638b9efa77ccf5ee06bb912d0edfb418540366e92c11b036",
+            "role": "producer"
+          },
+          {
+            "path": "tools/test_staged_diagnostic_carriers.py",
+            "sha256": "2cb596920d66bf6c416f2ed30906176c7de89e504385f6fbe3c4b4e80a8e439f",
+            "role": "producer"
+          },
+          {
+            "path": "capability_conformance/staged_ast_enrichment_contract.json",
+            "sha256": "bab19d686c58041f42bb48b22b91c94959c1dd0a433d58e4a0dbc1a7adf25054",
+            "role": "input"
+          },
+          {
+            "path": "tests/fixtures/staged_diagnostic_byte_cases.json",
+            "sha256": "4701d2a5498a03deeb0b114a93db0bd899d484799fa457c5fa1dd9802e546e56",
+            "role": "input"
+          },
+          {
+            "path": "tests/fixtures/staged_diagnostic_carrier_cases.json",
+            "sha256": "c057867b5ca75476ef3ef6cd343b97b770774740acc753a1555b7f1d56852b6b",
+            "role": "input"
+          },
+          {
+            "path": "docs/decisions/0143-hard-staged-diagnostic-byte-caps.md",
+            "sha256": "33cd1ca567fe5c6039a747921611217ad502c20c6e815eba2f921f8d2ef52c3d",
+            "role": "input"
+          },
+          {
+            "path": "docs/linkedspec-book/src/compiler/staged-ast-enrichment.md",
+            "sha256": "5a396d1d27b91924268c784a85535b71cebe499094a6e6af36d5daff074ed373",
+            "role": "input"
+          },
+          {
+            "path": "perl/LinkedSpec/StagedASTEnrichment.pm",
+            "sha256": "03ed0069143f246bde75f766a64fa67cade35f1646efff4df8a1897e1f3e1698",
+            "role": "input"
+          },
+          {
+            "path": "perl/LinkedSpec/StagedASTEnrichmentRuntime.pm",
+            "sha256": "7d01e18c88ef9de45bf9049a2f3607800a4014aba8a1b4e8ad3fbc99cfac27b3",
+            "role": "input"
+          },
+          {
+            "path": "perl/LinkedSpec/StagedParseJob.pm",
+            "sha256": "c9ecca71a9e4a79c48ca94d3569be2ff4560443363cf594d70269f060daf2407",
+            "role": "input"
+          },
+          {
+            "path": "rust/linkedspec-runtime/src/staged_ast_enrichment.rs",
+            "sha256": "8da40553120d0b02d55999d7eb23e7b2413d05c3d4a0344b761349dbf40cfbf1",
+            "role": "input"
+          },
+          {
+            "path": "rust/linkedspec-runtime/src/engine.rs",
+            "sha256": "0fcb7f50cb5a3b97264a311f4ce37953e6ffc20f6d8127bf9a828c359f1d36e5",
+            "role": "input"
+          },
+          {
+            "path": "rust/linkedspec-runtime/src/source_emitter.rs",
+            "sha256": "4cf298eadd4603690d57794d76f8397e5bf026a70ac617377360650e4880b64b",
+            "role": "input"
+          },
+          {
+            "path": "dart/lib/src/runtime/staged_ast_enrichment.dart",
+            "sha256": "9f151b630a285f8ab66edf866c8c429b4048e7e5fcc9c0e5d640bb2eac975ab0",
+            "role": "input"
+          },
+          {
+            "path": "dart/lib/src/runtime/interpreter.dart",
+            "sha256": "95fa497113b45d815a0cf8aea603071729da39bc0bc36d73eb1e484d9bdb24c9",
+            "role": "input"
+          },
+          {
+            "path": "dart/lib/src/source_emitter.dart",
+            "sha256": "62021b13b820cac79d2765a87a46254045ea1b253c84555d43fd7f8b74c81ecc",
+            "role": "input"
+          },
+          {
+            "path": "julia/src/runtime/StagedAstEnrichment.jl",
+            "sha256": "b88e926372623c62fe8c282f114cab3d1f60d5b1e810ea3cffbb2ec0a6c7f09a",
+            "role": "input"
+          },
+          {
+            "path": "lua/src/linkedspec/staged_ast_enrichment.lua",
+            "sha256": "c54ce527c93261cdab6a03653d8cf8196d246147c8256b9995b7886c1dd22cfd",
+            "role": "input"
+          },
+          {
+            "path": "tools/run_ci_local.sh",
+            "sha256": "b6a6a19be0a748963508f0b2dffdc38a783b9f5cb53f7ee46de660385756fcf9",
+            "role": "input"
+          },
+          {
+            "path": "tools/check_staged_ast_enrichment_six_runtime.sh",
+            "sha256": "a63eab61a617ccfeedb2da7b80fe00616e726dccdc7aff9d082eafa8a7555f78",
+            "role": "input"
+          },
+          {
+            "path": "tools/run_lua_local.sh",
+            "sha256": "824c3cf975f75ad6d257b3eac0066b223234ff684e6ba48db74282ea8cf5a8a1",
+            "role": "input"
+          },
+          {
+            "path": "julia/test/runtests.jl",
+            "sha256": "0df3f0023933f000bc233f3aba828b5e5716a090aaf368a63ce933d0086896a0",
+            "role": "input"
+          },
+          {
+            "path": "tools/run_cargo_local.sh",
+            "sha256": "d96a53c04e84a1af85652844b2d42caeac542c52a392a7f8b95ca35620485011",
+            "role": "input"
+          },
+          {
+            "path": "tools/run_dart_project_data.sh",
+            "sha256": "9841d085e05949a052b40ee535057365a7d6caa1e21a9fa0f1850cbf5866372b",
+            "role": "input"
+          },
+          {
+            "path": "tools/run_julia_project_data.sh",
+            "sha256": "d997ec0617201b98310ac8b915323db9ae5c870cff88eab482de4ac0a0051306",
+            "role": "input"
+          },
+          {
+            "path": "tools/run_lua_project_data.sh",
+            "sha256": "e073a655dae2be873f465fd6b7a0ad6266e8edb1f4faf7c75fc7817cd958b84b",
+            "role": "input"
+          },
+          {
+            "path": "tools/run_python_project_data.sh",
+            "sha256": "0bc03bb8f4ce550397da9fda086215a1d9f6f452ec413605fbcb8976c06af604",
+            "role": "input"
+          },
+          {
+            "path": "tools/build_lua_native.sh",
+            "sha256": "0ff39a22dd44e03c54fa77c829b272362461711717f146d15fcd1ce55171aad9",
+            "role": "input"
+          },
+          {
+            "path": "rust/Cargo.toml",
+            "sha256": "412b4ca6561744edee837a4096961a305de9be391cfbc3e06184ee106d9df7f8",
+            "role": "input"
+          },
+          {
+            "path": "rust/Cargo.lock",
+            "sha256": "f225ab48d91b1c2eb3bec063f961d255d9e97b340d0ce300e749ca58ec155428",
+            "role": "input"
+          },
+          {
+            "path": "rust/linkedspec-runtime/Cargo.toml",
+            "sha256": "84f14febdd52e5f482f99e8c8724025f09e544e586e44a9f27c4afc62ae04c35",
+            "role": "input"
+          },
+          {
+            "path": "dart/pubspec.yaml",
+            "sha256": "5a116416db5b997aac698762cf57b4dba299f504ecc4ddf36ce416b75a0923b6",
+            "role": "input"
+          },
+          {
+            "path": "dart/pubspec.lock",
+            "sha256": "601c36466d20513d930c291c44143a801846349fda9ba13a8c6f63b15671a0c0",
+            "role": "input"
+          },
+          {
+            "path": "julia/Project.toml",
+            "sha256": "45bff88352b342d6a3970b3ad2c5cf853a3ff5261034210025d1b8ffc2dd9fa1",
+            "role": "input"
+          },
+          {
+            "path": "doctrine/project_data_storage/perl_temporary_owners.json",
+            "sha256": "f7fd03817e5c7b3ecd7367582273c708f8e1335a4a8d643519ccce198553688a",
+            "role": "input"
+          },
+          {
+            "path": "doctrine/project_data_storage/python_temporary_owners.json",
+            "sha256": "08fa3964e9cdd9218affa3c8d08596433afaab83fab7d5d04fd21b4e621a8e0c",
+            "role": "input"
+          },
+          {
+            "path": "tools/check_project_storage_inventory.pl",
+            "sha256": "cbdecf8840246df65afca4324e03b46421b557d67b3dff74fa73263a3905ab18",
+            "role": "input"
+          },
+          {
+            "path": "tools/test_perl_project_data_storage.sh",
+            "sha256": "c07f4297c7ba237d70021f2e756d42ae27c3cba4f25b7d473b95ca8cd295c1ce",
+            "role": "input"
+          },
+          {
+            "path": "tools/test_tool_project_data_storage.sh",
+            "sha256": "284ebf3ffc3894399274a634323a3ac9b86230d0f9bda3b9cd4f9e12d8e0cf60",
+            "role": "input"
+          },
+          {
+            "path": "t/eager_diagnostic_operands_perl.t",
+            "sha256": "1a1e19ed805887aad8a42203c88d483f84e38ed9b7f55bfeb84dddef6ce1a422",
+            "role": "input"
+          },
+          {
+            "path": "tools/project_data_env.sh",
+            "sha256": "a389533fd1e80737091a10eeea08ec807c429f9ce212a42f47a4f02c9b4cef73",
+            "role": "input"
+          },
+          {
+            "path": "tools/project_data_run.sh",
+            "sha256": "65f2b526b3547e00fa57b11dc9ef3d11e719a4ad5dcc383cb5a87e3104e9b82f",
+            "role": "input"
+          },
+          {
+            "path": "tests/language-readiness/verify_objectives.py",
+            "sha256": "81e7f066b6c663f9d0c655b283536e9bab6e01f915f7e7471bf4558388b769fa",
+            "role": "producer"
+          },
+          {
+            "path": "tools/test_current_objective_images.py",
+            "sha256": "6102638c3abdfed821ee80b593a2a7cb411291021b1ae18d105e1877e6290f26",
+            "role": "producer"
+          },
+          {
+            "path": "tools/historical_objective_images.py",
+            "sha256": "171b9ea37e9e99e28f88ef2ce56302ce5d879b1c1afe22085e040e7f8d2470eb",
+            "role": "input"
+          },
+          {
+            "path": "docs/checkpoints/SPEC-LANGUAGE-SELF-CONTAINMENT.1.3.3.0.4.2.1-proof.py",
+            "sha256": "f8a6baacd0786fc8e6e7d655ff413b794ddb24d7201ef0dde62eae5e349e460b",
+            "role": "producer"
+          },
+          {
+            "path": "t/staged_ast_enrichment_perl_contract.t",
+            "sha256": "70201e71c804152291f6c74b4819ded18983e5d88f965a6567dd2ae18bcd6ba9",
+            "role": "input"
+          },
+          {
+            "path": "rust/linkedspec-runtime/tests/staged_ast_enrichment_contract.rs",
+            "sha256": "5edb64813ad005ff7513c7420cd09121bd46c6c733c82731e4fccef2838114db",
+            "role": "input"
+          },
+          {
+            "path": "dart/test/staged_ast_enrichment_contract_test.dart",
+            "sha256": "04fcde61f9602e7aa7bb59febcaedd31a7f7497cb5a2c302a259844d7bf7cc3d",
+            "role": "input"
+          },
+          {
+            "path": "julia/test/staged_ast_enrichment_contract_test.jl",
+            "sha256": "98eec5986012258015e0e2f0ec5183e7e405363271ea56ab30a8b2a3240dd5eb",
+            "role": "input"
+          },
+          {
+            "path": "lua/test/staged_ast_enrichment_contract_test.lua",
+            "sha256": "dd744cd5a34e0aef778258a4aa373e784f1a40fb6f83ae6ea9f1ee1fc2e0d2b4",
+            "role": "input"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -23,10 +23,10 @@
     "recurring_source_groups": 5,
     "recurring_runtime_routes": 6,
     "outward_guard_paths": 10,
-    "diagnostics": 37,
+    "diagnostics": 38,
     "rollout_legs": 9,
     "ownership_rows": 35,
-    "mutations": 123
+    "mutations": 134
   },
   "authored_surface": {
     "example": "job_marker = parse_job(text_expr, hash(\"node_kind\", \"expression\", \"payload_kind\", \"embedded_expression\", \"spec\", \"expr-v1\", \"top\", \"Expr\", \"result_policy\", \"sibling_field\", \"into\", \"expression_ast\", \"on_error\", \"fail\"))",
@@ -61,6 +61,35 @@
     "capabilities": "effective capabilities and policy modes are intersections and every source-detail or numeric resource ceiling is the stricter minimum; no child may elevate caller authority",
     "cycles": "an exact active-chain parser/top/payload-digest/provenance tuple is a cycle; repeated parser/top over the same provenance lineage must be strictly contained with smaller total scalar extent",
     "bounds": "stage depth, total calls, shared steps, result nodes, diagnostic bytes, cancellation, and deadline are checked at dispatch entry and child safe points without reset or extension",
+    "diagnostic_bytes": {
+      "unit": "canonical_compact_utf8_json_logical_records",
+      "scope": [
+        "one_depth",
+        "recursive"
+      ],
+      "allowance": "min(effective_entry_ceiling,remaining_invocation_bytes)",
+      "charge": "once_per_occurrence_before_failure_policy",
+      "presentation_copies": "uncharged",
+      "fallback_code": "staged_diagnostic_truncated",
+      "fallback_fields": [
+        "code",
+        "phase",
+        "stage_chain",
+        "job_id",
+        "maximum_bytes"
+      ],
+      "remeasure_fallback": true,
+      "terminal_record": {
+        "code": "staged_diagnostic_limit_exceeded",
+        "phase": "execute"
+      },
+      "terminal_transport_max_bytes": 128,
+      "terminal_charged": false,
+      "terminal_overrides_failure_policy": true,
+      "publish_partial_outcome": false,
+      "initial_zero": "reject_before_callback",
+      "success_after_exhaustion": "allowed"
+    },
     "result": "replace_marker, replace_field, sibling_field, and append_child stitch into a detached AST copy; non-marker policies materialize the original exact text where the marker stood",
     "failure": "fail aborts the composed parse; keep_text materializes original text and records a scheduler-sidecar diagnostic; diagnostic_node applies the selected target policy with one detached portable diagnostic node",
     "detachment": "results and diagnostics are finite acyclic node-bounded plain data with no parser, registry, source authority, frame, transaction, cancellation, callback, host, path, or live handle",
@@ -915,7 +944,8 @@
     {"code": "staged_result_not_detached", "required_context": ["code", "phase", "stage_chain", "job_id", "field"]},
     {"code": "staged_result_node_limit_exceeded", "required_context": ["code", "phase", "stage_chain", "job_id", "nodes", "maximum"]},
     {"code": "staged_transaction_forbidden", "required_context": ["code", "phase", "origin", "effect"]},
-    {"code": "staged_diagnostic_truncated", "required_context": ["code", "phase", "stage_chain", "job_id", "maximum_bytes"]}
+    {"code": "staged_diagnostic_truncated", "required_context": ["code", "phase", "stage_chain", "job_id", "maximum_bytes"]},
+    {"code": "staged_diagnostic_limit_exceeded", "required_context": ["code", "phase"]}
   ],
   "rollout": [
     {"order": 1, "leg": "neutral", "owner": "FUTURE-PARITY-BACKLOG.14.7.2", "status": "complete", "paths": ["capability_conformance/staged_ast_enrichment_contract.json", "tools/check_staged_ast_enrichment_contract.py"]},
@@ -1033,6 +1063,16 @@
     "policy_capabilities",
     "policy_cycles",
     "policy_bounds",
+    "diagnostic_byte_unit",
+    "diagnostic_byte_charge",
+    "diagnostic_byte_copies",
+    "diagnostic_byte_fallback",
+    "diagnostic_byte_terminal",
+    "diagnostic_byte_transport",
+    "diagnostic_byte_terminal_charge",
+    "diagnostic_byte_policy_override",
+    "diagnostic_byte_partial_outcome",
+    "diagnostic_byte_success_after_zero",
     "policy_result",
     "policy_failure",
     "policy_detachment",
@@ -1095,6 +1135,7 @@
     "outward_token",
     "diagnostic_code",
     "diagnostic_context",
+    "diagnostic_terminal_context",
     "rollout_neutral",
     "rollout_backend",
     "rollout_rust",

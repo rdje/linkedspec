@@ -41,9 +41,22 @@ def main():
     factory_stage = audit.owned_factory_source_stage()
     constructor_stage = factory_stage.constructor_admission
     runtime_stage = factory_stage.runtime_successor
+    diagnostic_stage = constructor_stage.staged_diagnostic_admission
+    diagnostic_base = 'b3dca2ae6eccc4eadb0fa4d7c155b50dcf3bc3a2'
+    for name in diagnostic_stage.SOURCES:
+        assert diagnostic_stage.read_before(name) == git('show', f'{diagnostic_base}:{name}')
+        assert diagnostic_stage.read(name) == (ROOT / name).read_bytes()
     for name in constructor_stage.SOURCES:
         assert constructor_stage.read_before(name) == git('show', f'6d79b3cbb315075bef57883e5bd37bcc5424aab9:{name}')
-        assert constructor_stage.read(name) == (ROOT / name).read_bytes()
+        assert constructor_stage.read(name) == git('show', f'{diagnostic_base}:{name}')
+    previous_auditor = git('show', f'{diagnostic_base}:tests/language-readiness/verify_objectives.py').decode()
+    current_auditor = (ROOT / 'tests/language-readiness/verify_objectives.py').read_text()
+    for identity in ('owned_constructor_admission_stage', 'owned_dart_runtime_successor_stage'):
+        old_node = next(node for node in ast.parse(previous_auditor).body
+                        if isinstance(node, ast.FunctionDef) and node.name == identity)
+        current_node = next(node for node in ast.parse(current_auditor).body
+                            if isinstance(node, ast.FunctionDef) and node.name == identity)
+        assert ast.get_source_segment(previous_auditor, old_node) == ast.get_source_segment(current_auditor, current_node)
     runtime_name = 'dart/lib/src/runtime/interpreter.dart'
     assert runtime_stage.read_before(runtime_name) == git('show', f'{REVIEW}:{runtime_name}')
     previous_runtime = runtime_stage.before[runtime_name]
@@ -54,10 +67,63 @@ def main():
         assert audit.digest(previous_runtime) == transition['before_sha256']
         previous_runtime = git('show', f'{commit}:{runtime_name}')
         assert audit.digest(previous_runtime) == transition['current_sha256']
-    assert previous_runtime == (ROOT / runtime_name).read_bytes()
-    constructor_controls = audit.falsify_current_source_stage(audit.owned_constructor_admission_stage)
-    runtime_successor_controls = audit.falsify_current_source_stage(audit.owned_dart_runtime_successor_stage)
+    assert previous_runtime == git('show', f'6d79b3cbb315075bef57883e5bd37bcc5424aab9:{runtime_name}')
+    post_constructor = runtime_stage.current_successor
+    assert post_constructor.read_before(runtime_name) == previous_runtime
+    for transition in post_constructor.report()['committed_transitions']:
+        parent, commit = transition['activation_commit'], transition['source_commit']
+        assert git('rev-parse', commit + '^1').decode().strip() == parent
+        assert previous_runtime == git('show', f'{parent}:{runtime_name}')
+        assert audit.digest(previous_runtime) == transition['before_sha256']
+        previous_runtime = git('show', f'{commit}:{runtime_name}')
+        assert audit.digest(previous_runtime) == transition['current_sha256']
+    assert previous_runtime == post_constructor.read(runtime_name) == (ROOT / runtime_name).read_bytes()
+    constructor_controls = audit.falsify_current_source_stage(
+        audit.owned_current_constructor_admission_stage, audit.read_relative)
+    diagnostic_controls = audit.falsify_current_source_stage(audit.owned_staged_diagnostic_admission_stage)
+    assert len(diagnostic_controls) == 16
+    runtime_successor_controls = audit.falsify_current_source_stage(
+        audit.owned_current_dart_runtime_successor_stage, audit.read_relative)
+    post_constructor_controls = audit.falsify_current_source_stage(audit.owned_dart_post_constructor_stage)
+    assert len(post_constructor_controls) == 4
     assert len(constructor_controls) == 11 and len(runtime_successor_controls) == 4
+    matching_stage = factory_stage.matching_successor
+    matching_name = 'dart/lib/src/runtime/matching.dart'
+    previous_matching = git('show', f'{REVIEW}:{matching_name}')
+    assert matching_stage.read_before(matching_name) == previous_matching
+    for transition in matching_stage.report()['committed_transitions']:
+        parent, commit = transition['activation_commit'], transition['source_commit']
+        assert git('rev-parse', commit + '^1').decode().strip() == parent
+        assert previous_matching == git('show', f'{parent}:{matching_name}')
+        assert audit.digest(previous_matching) == transition['before_sha256']
+        previous_matching = git('show', f'{commit}:{matching_name}')
+        assert audit.digest(previous_matching) == transition['current_sha256']
+    assert previous_matching == matching_stage.read(matching_name) == (ROOT / matching_name).read_bytes()
+    matching_controls = audit.falsify_current_source_stage(audit.owned_dart_matching_successor_stage)
+    assert len(matching_controls) == 4
+    diagnostic_sources = factory_stage.diagnostic_sources
+    assert len(diagnostic_sources.SOURCES) == 14 and len(diagnostic_sources.SUPPORT) == 1
+    for name in diagnostic_sources.SOURCES:
+        assert diagnostic_sources.read_before(name) == git('show', f'{REVIEW}:{name}')
+        assert diagnostic_sources.read(name) == (ROOT / name).read_bytes()
+    previous_diagnostics = dict(diagnostic_sources.before)
+    native_transitions = diagnostic_sources.report()['committed_transitions']
+    assert len(native_transitions) == 6
+    changed_native = set()
+    for transition in native_transitions:
+        name = transition['path']
+        parent, commit = transition['activation_commit'], transition['source_commit']
+        assert git('rev-parse', commit + '^1').decode().strip() == parent
+        assert previous_diagnostics[name] == git('show', f'{parent}:{name}')
+        assert audit.digest(previous_diagnostics[name]) == transition['before_sha256']
+        previous_diagnostics[name] = git('show', f'{commit}:{name}')
+        assert audit.digest(previous_diagnostics[name]) == transition['current_sha256']
+        changed_native.add(name)
+    assert len(changed_native) == 5
+    for name in changed_native:
+        assert previous_diagnostics[name] == (ROOT / name).read_bytes()
+    diagnostic_source_controls = audit.falsify_current_source_stage(audit.owned_staged_diagnostic_source_stage)
+    assert len(diagnostic_source_controls) == 57
     images = audit.current_image_admissions(factory_stage.read_before)
     # The scanner successor must retain the actual earlier alias validator.
     scanner_commit = '6fd927d796196589ee5648af0c6f67373e896d48'
@@ -141,7 +207,9 @@ def main():
                                  else '2aeed31ff571025cff1040593015683400caa7c0')
             assert row['prior_revision'] == previous_revision
             assert row['activation_commit'] == REVIEW
-            assert current[name] == git('show', f'{REVIEW}:{name}')
+            assert read(name) == git('show', f'{REVIEW}:{name}')
+            if name != matching_name:
+                assert current[name] == read(name)
             assert audit.digest(git('show', f'{previous_revision}:{name}')) == row['historical_sha256']
     rejected = images.falsify(sources, read)
     assert set(rejected) == set(old), 'existing current-image denial population changed'
@@ -295,6 +363,10 @@ def main():
           f'{len(storage_controls)} storage/{len(numeric_controls)} numeric denials; '
           f'{len(ci_controls)} owned CI denials; '
           f'{len(constructor_controls)} constructor/{len(runtime_successor_controls)} runtime successor denials; '
+          f'{len(diagnostic_controls)} staged diagnostic admission denials; '
+          f'{len(post_constructor_controls)} post-constructor source denials; '
+          f'{len(matching_controls)} literal-normalization source denials; '
+          f'{len(diagnostic_source_controls)} staged contract/native source denials; '
           f'7 progressive views/{len(progressive_controls)} denials; '
           f'1 alias/scanner view/{len(action_controls)} denials plus alias-predecessor rejection; '
           f'1 Dart storage view/{len(dart_storage_controls)} denials; '

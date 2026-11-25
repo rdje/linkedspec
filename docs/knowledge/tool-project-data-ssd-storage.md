@@ -41,6 +41,15 @@ reverify: "bash tools/test_tool_project_data_storage.sh; bash knowledge-map/scri
 
 # Tool project data on repository storage
 
+November24 shared diagnostic admission2.17.3 registers only its two new Python
+temporary owners: `tools/test_staged_diagnostic_bytes.py` and
+`tools/test_staged_diagnostic_carriers.py`. Both use explicit ignored repository-local
+scratch and automatic cleanup. The source census therefore has17 import owners;
+52 shebang entrypoints and16 shell allocator owners are unchanged. Missing-owner
+REDs and the four-population rejection controls own this registration; the manifest
+and source checker remain the authority as populations evolve.
+
+
 Use `bash tools/run_python_project_data.sh tools/<checker>.py [args...]` for a maintained Python checker. The
 wrapper accepts a repository-root-relative nonsymlink script, enters managed scratch, and retains imported bytecode
 under `.linkedspec-data/cache/python-pycache/`. The two Python checkers that regenerate Unicode artifacts also

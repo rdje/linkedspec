@@ -1,8 +1,9 @@
-"""Audit private staged-API JSONL with independent compact UTF-8 accounting.
+"""Check staged diagnostic hard caps with independent compact UTF-8 accounting.
 
-This is a diagnostic instrument, not an assertion that the current byte cap is
-enforced. It asserts the observed overruns as RED controls and fitting cases as
-GREEN controls. No runtime-reported byte size is used. Outputs stay ignored.
+The default checks ADR0143 on the fixed original11 population across six runtimes.
+--known-pre-repair checks captured historical overruns with the unchanged old
+oracle. Neither mode claims fresh production-carrier or whole-response bounds.
+No runtime-reported byte size is trusted. Outputs stay ignored.
 """
 
 import argparse
@@ -32,6 +33,117 @@ def fits(diagnostics, maximum):
 
 
 def check(directory, fixture_path, contract_path):
+    """Check the fixed original11 population against ADR0143 on six runtimes."""
+    fixture = json.loads(fixture_path.read_text())
+    contract = json.loads(contract_path.read_text())
+    cases = fixture["cases"]
+    original = [(0, 1), (1, 1), (64, 1), (256, 1), (4096, 1), (64, 2), (4096, 2)]
+    assert [(row["caller_bytes"], row["markers"]) for row in cases[:7]] == original, "original seven inputs"
+    assert len(cases) == 11 and len({row["id"] for row in cases}) == 11, "original eleven inputs"
+    contexts = {row["code"]: row["required_context"] for row in contract["diagnostics"]}
+    fallback_keys = {"code", "phase", "stage_chain", "job_id", "maximum_bytes"}
+    assert set(contexts["staged_diagnostic_truncated"]) == fallback_keys, "fallback vocabulary"
+    assert contexts["staged_diagnostic_limit_exceeded"] == ["code", "phase"], "terminal vocabulary"
+    policy = contract["policy"]["diagnostic_bytes"]
+    terminal = {"code": "staged_diagnostic_limit_exceeded", "phase": "execute"}
+    assert policy["terminal_record"] == terminal, "terminal policy"
+    assert policy["terminal_transport_max_bytes"] == 128 and size(terminal) == 61, "terminal transport policy"
+    assert policy["remeasure_fallback"] is True and policy["terminal_charged"] is False, "fallback policy"
+    assert policy["terminal_overrides_failure_policy"] is True, "terminal failure policy"
+    assert policy["publish_partial_outcome"] is False, "atomic outcome policy"
+    assert size("é") == 4 and size("é") > len(json.dumps("é", ensure_ascii=False))
+    assert size([{}]) == 4 and size({}) == 2 and fits([{}], 2) and not fits([{}], 1)
+    registry_entry = next(entry for entry in contract["resolution_snapshot"]["entries"]
+                          if entry["resolved_spec_id"] == "registry:expr-v2")
+    registry_cap = registry_entry["ceilings"]["max_diagnostic_bytes"]
+    summaries, observed = [], {}
+    terminals = rejections = fitting = 0
+    for host in ("perl", "rust", "dart", "julia", "lua-puc", "lua-luajit"):
+        records = [json.loads(line) for line in (directory / f"{host}.jsonl").read_text().splitlines()]
+        assert [record["id"] for record in records] == [row["id"] for row in cases], "ordered observation identities"
+        assert all(record["backend"] == host.split("-")[0] for record in records), "backend identities"
+        observed[host] = records
+        for row, record in zip(cases, records):
+            identifier, maximum = row["id"], row["caller_bytes"]
+            if maximum == 0:
+                assert record["callbacks"] == 0 and record["requests"] == [], "zero grant invokes no callback"
+                assert "result" not in record, "zero grant publishes no outcome"
+                if host == "perl":
+                    assert "caller_ceilings max_diagnostic_bytes must be a positive integer" in record["native_error"]
+                    assert "error" not in record
+                else:
+                    error = record["error"]
+                    assert error["code"] == "staged_registry_snapshot_invalid" and error["phase"] == "prepare"
+                    assert error["snapshot_component"] in ("max_diagnostic_bytes", "caller_ceilings")
+                rejections += 1
+                summaries.append({"host": host, "id": identifier, "rejected_before_callback": True})
+                continue
+            entry_cap = row.get("entry_bytes", registry_cap)
+            effective = min(maximum, entry_cap)
+            # This instrument deliberately keeps the frozen original11 population.
+            # Exact189/short188, Unicode and later-zero controls live in native tests.
+            terminal_expected = effective < 256
+            callbacks = 2 if row["mode"] == "lineage" else (1 if terminal_expected else row["markers"])
+            assert record["callbacks"] == callbacks, "callback count"
+            depths = [1, 2] if row["mode"] == "lineage" else [1] * callbacks
+            assert [request["depth"] for request in record["requests"]] == depths, "request depth"
+            if terminal_expected:
+                assert "result" not in record, "terminal publishes no partial outcome"
+                assert record.get("error") == terminal, "exact terminal record"
+                assert "native_error" not in record, "terminal native record"
+                assert size(record["error"]) <= policy["terminal_transport_max_bytes"], "terminal transport cap"
+                terminals += 1
+                summaries.append({"host": host, "id": identifier, "terminal_record_bytes": size(record["error"])})
+                continue
+            assert "error" not in record and "native_error" not in record, "fitting invocation succeeds"
+            result = record["result"]
+            diagnostics = result["diagnostics"]
+            assert len(diagnostics) == row["markers"], "diagnostic count"
+            remaining, sizes, grants = maximum, [], []
+            expected_code = "staged_diagnostic_truncated" if maximum == 256 else "staged_child_failed"
+            expected_bytes = 189 if maximum == 256 else (1674 if host == "perl" else 1671)
+            for diagnostic in diagnostics:
+                grant = min(entry_cap, remaining)
+                if expected_code == "staged_diagnostic_truncated":
+                    assert set(diagnostic) == fallback_keys, "complete fallback context"
+                    assert diagnostic["maximum_bytes"] == grant, "fallback allowance"
+                assert diagnostic["code"] == expected_code and diagnostic["phase"] == "execute", "fitting diagnostic code"
+                count = size(diagnostic)
+                assert count <= grant, "diagnostic byte grant"
+                assert count == expected_bytes, "fitting diagnostic bytes"
+                sizes.append(count)
+                grants.append(grant)
+                remaining -= count
+            assert result["resources"]["remaining_diagnostic_bytes"] == remaining, "exact remaining diagnostic bytes"
+            failed = [sidecar for sidecar in result["sidecars"] if "diagnostic" in sidecar]
+            assert [sidecar["diagnostic"] for sidecar in failed] == diagnostics, "diagnostic sidecar copies"
+            assert all(sidecar["effective"]["max_diagnostic_bytes"] == effective for sidecar in failed), "effective diagnostic allowance"
+            assert all(sidecar["state"] == "failed_" + row["failure_policy"] for sidecar in failed), "failure policy settlement"
+            copies = 3 if row["failure_policy"] == "diagnostic_node" else 2
+            assert all(occurrences(result, diagnostic) == copies for diagnostic in diagnostics), "uncharged presentation copies"
+            if row["failure_policy"] == "diagnostic_node":
+                expected_ast = {"nodes": [{"kind": "staged_parse_diagnostic", "diagnostic": diagnostics[0]}]}
+            else:
+                expected_ast = {"nodes": ["x"] * row["markers"]}
+            assert result["ast"] == expected_ast, "parent settlement"
+            fitting += 1
+            summaries.append({"host": host, "id": identifier, "logical_record_bytes": sizes,
+                              "effective_grants": grants, "remaining_diagnostic_bytes": remaining,
+                              "record_copies": copies})
+    # The fitting flat cases agree completely on the logical-marker hosts.
+    # The old lineage node-charge difference is not retested or hidden by this
+    # target cohort: its tiny grant now terminates before publishing an outcome.
+    for host in ("rust", "julia", "lua-puc", "lua-luajit"):
+        for actual, reference in zip(observed[host][1:], observed["dart"][1:]):
+            assert actual.get("result") == reference.get("result"), (host, actual["id"], "fitting agreement")
+            assert actual.get("error") == reference.get("error"), (host, actual["id"], "terminal agreement")
+    assert (terminals, rejections, fitting) == (42, 6, 18), "complete original11 target population"
+    print(json.dumps({"observations": len(summaries), "terminal_records": terminals,
+                      "initial_rejections": rejections, "fitting_outcomes": fitting,
+                      "rows": summaries}, ensure_ascii=False, indent=2))
+
+
+def check_known_pre_repair(directory, fixture_path, contract_path):
     fixture = json.loads(fixture_path.read_text())
     contract = json.loads(contract_path.read_text())
     cases = fixture["cases"]
@@ -162,5 +274,8 @@ if __name__ == "__main__":
     parser.add_argument("directory", type=Path)
     parser.add_argument("--fixture", type=Path, default=Path("tests/fixtures/staged_diagnostic_byte_cases.json"))
     parser.add_argument("--contract", type=Path, default=Path("capability_conformance/staged_ast_enrichment_contract.json"))
+    parser.add_argument("--known-pre-repair", action="store_true",
+                        help="check captured historical overruns; requires pre-repair producer outputs")
     options = parser.parse_args()
-    check(options.directory, options.fixture, options.contract)
+    checker = check_known_pre_repair if options.known_pre_repair else check
+    checker(options.directory, options.fixture, options.contract)

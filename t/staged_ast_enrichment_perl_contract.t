@@ -382,14 +382,14 @@ is_deeply(
   recurring_source_groups => 5,
   recurring_runtime_routes => 6,
   outward_guard_paths => 10,
-  diagnostics => 37,
+  diagnostics => 38,
   rollout_legs => 9,
   ownership_rows => 35,
-  mutations => 123,
+  mutations => 134,
  },
  'freezes every neutral inventory count',
 );
-is(scalar(@{$contract->{diagnostics}}), 37, 'freezes all thirty-seven diagnostic contracts');
+is(scalar(@{$contract->{diagnostics}}), 38, 'freezes all thirty-eight diagnostic contracts');
 is_deeply(
  [map { $_->{status} } @{$contract->{backend_consumers}}],
  [('complete') x 5],

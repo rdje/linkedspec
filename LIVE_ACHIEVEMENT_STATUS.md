@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Full product-first PNT under22/24. LUA-STARTUP-READING.2.26.2 enforces ADR0143 through both native schedulers, prepared failures and entry/post resource probes. Frozen57 cases pass410 assertions per runtime after31 RED/26 healthy cases; existing native339, original11 and four-file syntax pass on explicit localPUC5.4.8 and LuaJIT. The original64 consumer input and all other bytes are preserved except its selected oracle. All five native repairs now pass focused checks; shared vocabulary/carriers/runner registration and canonical adoption remain pending. Default toolchain guards/full conformance stay2.2-owned.
+Full product-first PNT under22/24. DART-STARTUP-READING.2.17.3 adopts ADR0143 in the neutral contract and all normal carriers: original66 plus624 fresh observations pass, with exact logical UTF-8 accounting, entry/caller narrowing, sibling/depth exhaustion, atomic terminal failure and fresh invocation state. Neutral38/134/public130, frozen17 oracle tests,12 carrier capture faults and an actual four-route Lua clamp regression distinguish the repair. Existing five consumers change only inventory counts; original11 and native implementations remain exact. Native test discovery and canonical/recurring proof are registered. Exact staged canonical receipt governs acceptance; explicitPUC5.4.8/JIT are supported proof hosts, default Lua2.2 and Dart node-charge2.30 remain separate.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.26.2 enforces ADR0143 through both native schedulers, prepared failures and entry/post resource probes. Frozen57 cases pass410 assertions per runtime after31 RED/26 healthy cases; existing native339, original11 and four-file syntax pass on explicit localPUC5.4.8 and LuaJIT. The original64 consumer input and all other bytes are preserved except its selected oracle. All five native repairs now pass focused checks; shared vocabulary/carriers/runner registration and canonical adoption remain pending. Default toolchain guards/full conformance stay2.2-owned. Normal hooks govern landing.
+DART-STARTUP-READING.2.17.3 adopts ADR0143 in the neutral contract and all normal carriers: original66 plus624 fresh observations pass, with exact logical UTF-8 accounting, entry/caller narrowing, sibling/depth exhaustion, atomic terminal failure and fresh invocation state. Neutral38/134/public130, frozen17 oracle tests,12 carrier capture faults and an actual four-route Lua clamp regression distinguish the repair. Existing five consumers change only inventory counts; original11 and native implementations remain exact. Native test discovery and canonical/recurring proof are registered. Exact staged canonical receipt governs acceptance; explicitPUC5.4.8/JIT are supported proof hosts, default Lua2.2 and Dart node-charge2.30 remain separate.
 
 ## Next Action
 
-From clean HEAD, activate DART-STARTUP-READING.2.17.3 for shared executable vocabulary, neutral/runtime consumers, canonical-runner registration and supported fresh carriers. All five native implementations pass focused proof; full adoption and canonical CI remain unverified. Use the explicit local5.4.8 pair for supported Lua proof; default2.2 guards remain open.
+From clean HEAD, activate DART-STARTUP-READING.2.22.1 for valid indexed action-edge sources containing regex arrows. Read its canonical intake and shared selector dependencies before implementation; keep deferred verification and maintenance deferred.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.17.3 —Shared hard caps/normal624/native66; neutral38/134/public130,17 oracle tests,12 faults/actual4-route regression; exact canonical receipt required.
 - LUA-STARTUP-READING.2.26.2 —Both native hard caps; frozen57/410/native339/original11/syntax per explicit5.4.8 and LuaJIT; whole-consumer preservation PASS; full adoption deferred.
 - JULIA-STARTUP-READING.2.14.2 —Both native hard caps; frozen53/390, native9/255, original11/call13 and full legacy-input preservation PASS; full carriers deferred.
 - DART-STARTUP-READING.2.17.5 —Rust hard caps; frozen39/native2/original11/crate/format and complete prior-consumer input preservation PASS; full carriers deferred.
@@ -29,7 +30,6 @@ From clean HEAD, activate DART-STARTUP-READING.2.17.3 for shared executable voca
 - DART-STARTUP-READING.2.16.1 —Literal-safe lower bounds; unchanged80/direct88/Perl6/source/analysis/format PASS; separate named class repair2.28 next.
 - DART-STARTUP-READING.2.15.3.1 —Typed receiver preflight; new Perl19/Dart17, direct57/84 and analysis/format PASS; raw compatibility preserved.
 - DART-STARTUP-READING.2.15.4 —Typed diagnostic eager operands fixed; new21/direct82/native/fresh/source-authority PASS; receiver2.15.3 next.
-- PARSER-AUTHORING-APIS.7 —Service/AST agenda owned; five assessments deferred, current product frontier retained.
 
 ## History
 

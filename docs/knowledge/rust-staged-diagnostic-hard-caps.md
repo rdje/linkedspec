@@ -7,7 +7,7 @@ answers:
   - "how can Rust run focused native staged compatibility without emitted carriers"
   - "how do Rust one-depth and recursive staged outcomes expose their records"
 date: 2026-11-24
-status: focused native repair passing; full carrier and executable/canonical adoption pending
+status: native repair epoch preserved; shared carrier proof in staged-diagnostic-carrier-adoption
 tags: [rust, staged-parsing, diagnostics, resource-budgets]
 evidence: "DART-STARTUP-READING.2.17.5: frozen39 plus existing native2 move26 RED/15 healthy to41 GREEN; crate check, nonmutating format and original11 native rows pass."
 reverify: "Run the focused commands and source oracles below; full emitted-carrier consumer remains separately owned by2.17.3."
@@ -172,3 +172,5 @@ for old, new in [
         raise AssertionError('changed authored input was accepted')
 print('PASS complete original Rust consumer/input preservation and3 corruption controls')
 ```
+
+Shared adoption update (2026-11-24): `docs/knowledge/staged-diagnostic-carrier-adoption.md` owns current neutral38/134/public130, normal624 and oracle/runtime falsification. Native source/oracle recipes above retain their captured commit epochs; current full-consumer source replay also applies the exact inventory-only migration enforced by `tools/check_staged_diagnostic_adoption_sources.py`. Canonical acceptance requires the shared candidate receipt.

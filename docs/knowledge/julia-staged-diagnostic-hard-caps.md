@@ -7,7 +7,7 @@ answers:
   - "how can Julia run native staged compatibility without emitted carriers"
   - "does Julia diagnostic repair preserve the original 64-byte compatibility input"
 date: 2026-11-24
-status: focused native repair passing; supported carriers and executable/canonical adoption pending
+status: native repair epoch preserved; shared carrier proof in staged-diagnostic-carrier-adoption
 tags: [julia, staged-parsing, diagnostics, resource-budgets]
 evidence: "JULIA-STARTUP-READING.2.14.2: frozen53 cases pass390 assertions after31 RED/22 healthy cases; existing native9 pass255 after253 pass/2 fail. Original11 and independent byte oracle pass."
 reverify: "Run the managed native commands and both source oracles below; full carrier/public proof remains Julia2.14.3/shared2.17.3-owned."
@@ -228,3 +228,5 @@ for old, new in [
     assert current.replace(old, new, 1) != expected
 print('PASS entire Julia legacy consumer except selected oracle; 3 corruptions rejected')
 ```
+
+Shared adoption update (2026-11-24): `docs/knowledge/staged-diagnostic-carrier-adoption.md` owns current neutral38/134/public130, normal624 and oracle/runtime falsification. Native source/oracle recipes above retain their captured commit epochs; current full-consumer source replay also applies the exact inventory-only migration enforced by `tools/check_staged_diagnostic_adoption_sources.py`. Canonical acceptance requires the shared candidate receipt.

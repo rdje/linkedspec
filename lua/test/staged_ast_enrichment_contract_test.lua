@@ -418,10 +418,10 @@ for name, expected in pairs({
   recurring_source_groups = 5,
   recurring_runtime_routes = 6,
   outward_guard_paths = 10,
-  diagnostics = 37,
+  diagnostics = 38,
   rollout_legs = 9,
   ownership_rows = 35,
-  mutations = 123,
+  mutations = 134,
 }) do
   check_equal(contract.expected_counts[name], expected, "neutral count " .. name)
 end

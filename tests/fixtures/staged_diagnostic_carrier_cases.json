@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "owner": "DART-STARTUP-READING.2.17.3",
+  "input": "xxx;",
+  "parser_selector": "budget-expr",
+  "declaring_spec_id": "grammar/main.spec",
+  "spec_template": "Top::\n /([^;]+);/ -> Top { left = parse_job(match_group(0), hash(\"node_kind\", \"expression\", \"payload_kind\", \"embedded_expression\", \"spec\", \"budget-expr\", \"top\", \"Expr\", \"result_policy\", \"replace_marker\", \"on_error\", \"@FAILURE_POLICY@\")); right = parse_job(match_group(0), hash(\"node_kind\", \"expression\", \"payload_kind\", \"embedded_expression\", \"spec\", \"budget-expr\", \"top\", \"Expr\", \"result_policy\", \"replace_marker\", \"on_error\", \"@FAILURE_POLICY@\")); return(array(left, right)) }\n",
+  "failure": {"code": "carrier_child_failure", "detail": "x", "repeat": 1024},
+  "runs": 2,
+  "cases": [
+    {"id": "tiny_keep_text", "caller_bytes": 64, "failure_policy": "keep_text", "behavior": "failure", "expected_error": "staged_diagnostic_limit_exceeded", "callbacks": 1},
+    {"id": "tiny_diagnostic_node", "caller_bytes": 64, "failure_policy": "diagnostic_node", "behavior": "failure", "expected_error": "staged_diagnostic_limit_exceeded", "callbacks": 1},
+    {"id": "tiny_fail", "caller_bytes": 64, "failure_policy": "fail", "behavior": "failure", "expected_error": "staged_diagnostic_limit_exceeded", "callbacks": 1},
+    {"id": "entry_narrow64", "caller_bytes": 8192, "entry_bytes": 64, "failure_policy": "diagnostic_node", "behavior": "failure", "expected_error": "staged_diagnostic_limit_exceeded", "callbacks": 1},
+    {"id": "exact189_then_success", "caller_bytes": 189, "failure_policy": "diagnostic_node", "behavior": "right_success", "expected_error": null, "callbacks": 2},
+    {"id": "below188", "caller_bytes": 188, "failure_policy": "diagnostic_node", "behavior": "failure", "expected_error": "staged_diagnostic_limit_exceeded", "callbacks": 1},
+    {"id": "siblings_exhaust189", "caller_bytes": 189, "failure_policy": "diagnostic_node", "behavior": "failure", "expected_error": "staged_diagnostic_limit_exceeded", "callbacks": 2},
+    {"id": "entry_narrow256", "caller_bytes": 8192, "entry_bytes": 256, "failure_policy": "diagnostic_node", "behavior": "failure", "expected_error": null, "callbacks": 2},
+    {"id": "fitting_node", "caller_bytes": 8192, "failure_policy": "diagnostic_node", "behavior": "failure", "expected_error": null, "callbacks": 2},
+    {"id": "fitting_keep_text", "caller_bytes": 8192, "failure_policy": "keep_text", "behavior": "failure", "expected_error": null, "callbacks": 2},
+    {"id": "fitting_fail", "caller_bytes": 8192, "failure_policy": "fail", "behavior": "failure", "expected_error": "staged_child_failed", "callbacks": 1},
+    {"id": "cumulative_depth512", "caller_bytes": 512, "failure_policy": "diagnostic_node", "behavior": "right_marker", "expected_error": "staged_diagnostic_limit_exceeded", "callbacks": 3},
+    {"id": "fitting_depth", "caller_bytes": 8192, "failure_policy": "diagnostic_node", "behavior": "right_marker", "expected_error": null, "callbacks": 3}
+  ]
+}

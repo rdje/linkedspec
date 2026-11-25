@@ -119,3 +119,48 @@ still reproduces every byte once, all bounds/digests and exact baseline identity
 Formal .3 remains pending: it must verify every child commit and satisfy canonical
 milestone proof before the reading parent and startup .3.4 close. Pending repairs
 keep their exact owners; source comprehension does not establish zero defects.
+
+## Verbatim closed1.54 reading fields — shared diagnostic adoption
+
+  Comprehension: Unicode route tail rejects whole malformed declarations/targets and exact programmatic/JSON roles. Uniform binding rejects retired exact selectors even in dead/unused code and caller-constructed generated payloads, retains constructors, detached mutation results, rule-call precedence, pure/mutable split, kind diagnostics, recursive local bindings and empty rule accumulators on native/generated-plan routes. Function parser tests execute the owning spec, normalize wrappers and compose staged bodies; shell tests retain source lines and job identity, reject drift and do not raw-scan absent definition nodes. Variadic tests preserve exact fixed-v1/variadic-v2 records, fresh rest arrays, once-only left-to-right arguments, distinct arity failures and keyword rejection. Their emitted proof decodes/recompiles payload JSON rather than executing a separate module. Write prefix defines neutral literal/effect/diagnostic adapters, constructs an empty-segment malformed carrier and checks five typed AST cases through292; remaining syntax/runtime assertions belong to .1.55.
+
+  Verification: Physically read Unicode routes71-259 EOF, binding1-165/166-330/331-487 EOF, function parser1-93 EOF, shell1-210 EOF, variadic1-229 EOF and write1-146/147-292 in untruncated output. Exact1500 fragments/44403 bytes and digest pass; all115 baseline paths remain identical. All43 tests in six selected files pass, including the complete existing emitted write-vivification consumer; no unread write suffix credit. Neutral Unicode806/9/8/2, binding11/7/6/8, callable3/9/7 and write5/7/11/16/3/3/8 with105 mutations pass. Coverage/preservation, Knowledge/book/memory/histories, diff hygiene and all doctrines govern the focused commit. No new runtime defect, repair or other-backend execution claim.
+
+Only these two closed narrative fields move for required task capacity. Original
+contracts, approvals, scope, digests, other fields and all limits remain exact.
+
+```python
+# SHARED_DIAGNOSTIC_ADOPTION_HEADROOM
+from pathlib import Path
+import re,subprocess
+base='b3dca2ae6eccc4eadb0fa4d7c155b50dcf3bc3a2'
+tree='docs/tasks/DART-STARTUP-READING.md'
+home='docs/knowledge/dart-startup-reading-coverage.md'
+git=lambda name:subprocess.check_output(['git','show',base+':'+name]).decode()
+def node(text,identity):
+    start=text.index('- ID: `'+identity+'`')
+    return text[start:text.index('\n- ID:',start+1)]
+closed=node(git(tree),'DART-STARTUP-READING.1.54')
+fields=[line for line in closed.splitlines() if line.startswith(('  Comprehension:','  Verification:'))]
+assert len(fields)==2
+expected=closed
+for field in fields:
+    expected=expected.replace(field,field.split(':',1)[0]+
+        ': Exact historical field: docs/knowledge/dart-startup-reading-coverage.md.',1)
+def verify(tree_text,home_text):
+    assert node(tree_text,'DART-STARTUP-READING.1.54')==expected
+    assert home_text.startswith(git(home))
+    assert all(home_text.splitlines().count(field)==1 for field in fields)
+current,card=Path(tree).read_text(),Path(home).read_text()
+verify(current,card)
+corruptions=[(current,card.replace(field,field+'!',1)) for field in fields]
+corruptions.append((current.replace('  Activation: `0b06ccdc','  Activation: `0b06ccdd',1),card))
+for bad_tree,bad_card in corruptions:
+    try:verify(bad_tree,bad_card)
+    except AssertionError:pass
+    else:raise AssertionError('changed closed reading record accepted')
+for name in [tree,'docs/tasks/JULIA-STARTUP-READING.md','docs/tasks/LUA-STARTUP-READING.md']:
+    contracts=lambda text:[line for line in text.splitlines() if re.match(r'  (?:Goal|Acceptance):',line)]
+    assert contracts(Path(name).read_text())==contracts(git(name))
+print('PASS exact two closed1.54 fields/whole node,3 corruptions and all original contracts')
+```

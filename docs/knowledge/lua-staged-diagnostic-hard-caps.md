@@ -6,7 +6,7 @@ answers:
   - "how can the Lua native diagnostic repair run on the declared 5.4 runtime"
   - "does a local Lua 5.4 pair close the default toolchain selection defect"
 date: 2026-11-24
-status: focused native repair passing on explicit PUC5.4.8 and LuaJIT; full adoption pending
+status: native repair epoch preserved; shared carrier proof in staged-diagnostic-carrier-adoption
 tags: [lua, staged-parsing, diagnostics, resource-budgets]
 evidence: "LUA-STARTUP-READING.2.26.2: frozen57 cases pass410 assertions per host after31 RED/26 healthy; existing native339 pass after336 pass/2 fail on338. Original11 per host and syntax pass. Full adoption remains pending."
 reverify: "Use the pinned local runtime recipe below and the focused native commands added by this leaf. Full default-toolchain and carrier/canonical proof remain separately owned."
@@ -236,3 +236,5 @@ for old,new in [
     assert old in current and current.replace(old,new,1)!=expected
 print('PASS whole Lua legacy consumer except selected oracle;3 corruptions rejected')
 ```
+
+Shared adoption update (2026-11-24): `docs/knowledge/staged-diagnostic-carrier-adoption.md` owns current neutral38/134/public130, normal624 and oracle/runtime falsification. Native source/oracle recipes above retain their captured commit epochs; current full-consumer source replay also applies the exact inventory-only migration enforced by `tools/check_staged_diagnostic_adoption_sources.py`. Canonical acceptance requires the shared candidate receipt.

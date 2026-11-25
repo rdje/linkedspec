@@ -1,6 +1,6 @@
 ---
 id: staged-diagnostic-byte-accounting
-title: All five native staged schedulers enforce hard diagnostic caps; full adoption stays open
+title: Staged diagnostic byte accounting and historical native repair checkpoints
 answers:
   - "what does max_diagnostic_bytes count"
   - "what happens when a staged truncation sentinel cannot fit"
@@ -9,10 +9,10 @@ answers:
   - "does Perl one-depth enrichment enforce max_diagnostic_bytes"
   - "does Dart enforce diagnostic byte limits in both enrichment entrypoints"
 date: 2026-11-24
-status: all five native repairs pass focused checks; executable/carrier/canonical adoption pending
+status: native repair epoch preserved; shared carrier proof in staged-diagnostic-carrier-adoption
 tags: [staged-parsing, diagnostics, budgets, contract, DART-STARTUP-READING]
 evidence: "DART-STARTUP-READING.2.17.1.1: 11 authored cases on Perl/Rust/Dart/Julia/PUC Lua/LuaJIT, 66 observations and42 independent byte-cap RED controls; no runtime repair or new policy adopted."
-reverify: "Dart: run the three focused tests and DART_DIAGNOSTIC_HARD_CAP_FOCUSED recipe below. Perl: use the native tests/probes and default target checker in perl-staged-diagnostic-hard-caps. Known-pre-repair mode requires the captured old runtime. Historical six-host audit: tools/probe_staged_diagnostic_bytes.sh at its captured epoch; check RAM headroom. Outputs stay ignored."
+reverify: "Dart: run the three focused tests and DART_DIAGNOSTIC_HARD_CAP_FOCUSED recipe below. Perl: use the native tests/probes and default target checker in perl-staged-diagnostic-hard-caps. Known-pre-repair mode requires captured pre-repair outputs. Historical six-host audit: tools/probe_staged_diagnostic_bytes.sh at its captured epoch; check RAM headroom. Outputs stay ignored."
 ---
 
 # Selected repair target and current implementation boundary
@@ -33,9 +33,10 @@ Julia2.14.2 now passes frozen53 cases/390 assertions, native9/255, original11 an
 [[julia-staged-diagnostic-hard-caps]] owns both-entrypoint and prepared-probe repair.
 Lua2.26.2 passes57 frozen cases/410 assertions, native339 and original11 per explicit
 PUC5.4.8 and LuaJIT; [[lua-staged-diagnostic-hard-caps]] owns that proof and controlled
-primary setup. All five native implementations now pass focused checks. Shared executable
-vocabulary, runner registration and supported-carrier/canonical adoption remain open;
-default Lua toolchain guards/full conformance retain2.2. No fresh carrier admission is inferred.
+primary setup. All five native implementations pass focused checks. Shared executable vocabulary,
+runner registration and supported-carrier proof are now owned by [[staged-diagnostic-carrier-adoption]];
+canonical acceptance requires its exact candidate receipt. Default Lua toolchain guards/full conformance
+retain2.2. The native checkpoint evidence alone does not establish fresh carrier admission.
 The original audit and Perl bypass controls below remain historical; neither is
 a fresh six-host/public-carrier result after these repairs.
 
@@ -404,3 +405,5 @@ assert subprocess.check_output(['git', 'diff', 'HEAD', '--',
     'tools/check_task_narrative.py']) == b''
 print('PASS3 recent closed fields/corruption controls; both nodes otherwise exact; all contracts/limits unchanged')
 ```
+
+Shared adoption update (2026-11-24): `docs/knowledge/staged-diagnostic-carrier-adoption.md` owns current neutral38/134/public130, normal624 and oracle/runtime falsification. Native source/oracle recipes above retain their captured commit epochs; current full-consumer source replay also applies the exact inventory-only migration enforced by `tools/check_staged_diagnostic_adoption_sources.py`. Canonical acceptance requires the shared candidate receipt.

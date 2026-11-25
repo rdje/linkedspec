@@ -1091,6 +1091,122 @@ FACTORY_SOURCE_SUPPORT = (
 )
 
 
+def owned_staged_diagnostic_admission_stage(read=None):
+    """Check current diagnostic wiring before exposing the committed CI predecessor."""
+    read = read_relative if read is None else read
+    current_image_admissions(read)
+
+    class DiagnosticStage(_IMAGE_MODULE.SourceBackedCIStage):
+        SOURCES = (
+            'tools/run_ci_local.sh',
+            'doctrine/project_data_storage/perl_temporary_owners.json',
+            'doctrine/project_data_storage/python_temporary_owners.json',
+        )
+        SUPPORT = (
+            'tools/probe_staged_diagnostic_carriers.sh',
+            'tests/fixtures/staged_diagnostic_carrier_cases.json',
+            'tools/check_staged_diagnostic_carriers.py',
+            'tools/test_staged_diagnostic_carriers.py',
+        )
+
+        def report(self):
+            return dict(super().report(), support=self.data['support'],
+                source_stage='owned staged diagnostic CI and allocator registration',
+                scope='Exact wiring only; earlier constructor sources and historical outcomes retained; live runtime proof separate')
+
+    data = dict(version=1, owner='DART-STARTUP-READING.2.17.3',
+        activation_commit='b3dca2ae6eccc4eadb0fa4d7c155b50dcf3bc3a2',
+        sources=[
+            dict(path='tools/run_ci_local.sh',
+                 before_sha256='f50ff9cf0d63da3c17860061142150474f9eeeb3ea59a0f8d64677f020c07131',
+                 current_sha256='b6a6a19be0a748963508f0b2dffdc38a783b9f5cb53f7ee46de660385756fcf9'),
+            dict(path='doctrine/project_data_storage/perl_temporary_owners.json',
+                 before_sha256='354950181e4fe1a44aaeae72819915121e47417c9c7e839f94900d50859ce7fb',
+                 current_sha256='f7fd03817e5c7b3ecd7367582273c708f8e1335a4a8d643519ccce198553688a'),
+            dict(path='doctrine/project_data_storage/python_temporary_owners.json',
+                 before_sha256='79cfe56d61921900bdb3fd2f9b241d3aa075652a0446afcf001ac1c674e3a215',
+                 current_sha256='08fa3964e9cdd9218affa3c8d08596433afaab83fab7d5d04fd21b4e621a8e0c'),
+        ],
+        support=[
+            dict(path='tools/probe_staged_diagnostic_carriers.sh',
+                 sha256='6636129778d9399dce754191c005bcd342004ffcd6dce168e37d9c6547336bbe'),
+            dict(path='tests/fixtures/staged_diagnostic_carrier_cases.json',
+                 sha256='c057867b5ca75476ef3ef6cd343b97b770774740acc753a1555b7f1d56852b6b'),
+            dict(path='tools/check_staged_diagnostic_carriers.py',
+                 sha256='3066a4b54fbcc349fe7a42cb75c1d89bd1b1823a1c890f64b543e18dc8371bbc'),
+            dict(path='tools/test_staged_diagnostic_carriers.py',
+                 sha256='2cb596920d66bf6c416f2ed30906176c7de89e504385f6fbe3c4b4e80a8e439f'),
+        ])
+    raw = json.dumps(data, sort_keys=True).encode()
+    stage = DiagnosticStage(raw, digest(raw), data['owner'],
+                            data['activation_commit'], git, read)
+    expected = stage.before['tools/run_ci_local.sh']
+    registrations = (
+        't/staged_diagnostic_byte_limits_perl.t',
+        'rust/linkedspec-runtime/tests/staged_diagnostic_byte_limits.rs',
+        'dart/test/staged_diagnostic_byte_limits_test.dart',
+        'julia/test/staged_diagnostic_byte_limits_test.jl',
+        'lua/test/staged_diagnostic_byte_limits_test.lua',
+        'tools/probe_staged_diagnostic_carriers.sh',
+        'tools/probe_staged_diagnostic_carriers.pl',
+        'tools/probe_staged_diagnostic_carriers.lua',
+        'tools/probe_staged_diagnostic_carriers.jl',
+        'tools/probe_staged_diagnostic_carriers.dart',
+        'tools/staged_diagnostic_carrier_dart_support.dart',
+        'rust/linkedspec-runtime/examples/probe_staged_diagnostic_carriers.rs',
+        'rust/linkedspec-runtime/examples/support/staged_diagnostic_carriers.rs',
+        'tools/check_staged_diagnostic_carriers.py',
+        'tools/check_staged_diagnostic_adoption_sources.py',
+        'tools/test_staged_diagnostic_carriers.py',
+        'tools/check_staged_diagnostic_bytes.py',
+        'tools/test_staged_diagnostic_bytes.py',
+        'tests/fixtures/staged_diagnostic_carrier_cases.json',
+    )
+    anchor = b'require_tracked_file lua/test/staged_ast_enrichment_contract_test.lua\n'
+    require(expected.count(anchor) == 1, 'diagnostic CI registration anchor')
+    addition = ''.join('require_tracked_file ' + path + '\n' for path in registrations).encode()
+    expected = expected.replace(anchor, anchor + addition, 1)
+    anchor = b'log "checking backend-neutral staged-AST enrichment contract"\n'
+    addition = (b'log "checking hard diagnostic limits through all normal carriers and independent falsifiers"\n'
+                b'bash tools/probe_staged_diagnostic_carriers.sh\n\n')
+    require(expected.count(anchor) == 1, 'diagnostic CI producer anchor')
+    expected = expected.replace(anchor, addition + anchor, 1)
+    commands = (
+        ('PERL5LIB= prove -Iperl t/staged_ast_enrichment_perl_contract.t',
+         'PERL5LIB= prove -Iperl t/staged_diagnostic_byte_limits_perl.t'),
+        ('cargo test --manifest-path rust/Cargo.toml -p linkedspec-runtime --test staged_ast_enrichment_contract',
+         'cargo test --manifest-path rust/Cargo.toml -p linkedspec-runtime --test staged_diagnostic_byte_limits'),
+        ('(cd dart && bash ../tools/run_dart_project_data.sh test --reporter failures-only test/staged_ast_enrichment_contract_test.dart)',
+         '(cd dart && bash ../tools/run_dart_project_data.sh test --reporter failures-only test/staged_diagnostic_byte_limits_test.dart)'),
+        ('bash tools/run_julia_project_data.sh --project=julia --startup-file=no --history-file=no julia/test/staged_ast_enrichment_contract_test.jl',
+         'bash tools/run_julia_project_data.sh --project=julia --startup-file=no --history-file=no julia/test/staged_diagnostic_byte_limits_test.jl'),
+        ('bash tools/run_lua_project_data.sh puc lua/test/staged_ast_enrichment_contract_test.lua',
+         'bash tools/run_lua_project_data.sh puc lua/test/staged_diagnostic_byte_limits_test.lua'),
+        ('bash tools/run_lua_project_data.sh luajit lua/test/staged_ast_enrichment_contract_test.lua',
+         'bash tools/run_lua_project_data.sh luajit lua/test/staged_diagnostic_byte_limits_test.lua'),
+    )
+    for original, added in commands:
+        anchor = (original + '\n').encode()
+        require(expected.count(anchor) == 1, 'diagnostic native CI anchor: ' + original)
+        expected = expected.replace(anchor, anchor + (added + '\n').encode(), 1)
+    require(expected == read('tools/run_ci_local.sh'), 'diagnostic CI exact insertion mismatch')
+    for name, additions in (
+            (DiagnosticStage.SOURCES[1], ('t/eager_diagnostic_operands_perl.t',)),
+            (DiagnosticStage.SOURCES[2], ('tools/test_staged_diagnostic_bytes.py',
+                                         'tools/test_staged_diagnostic_carriers.py'))):
+        _storage_manifest_inverse(read(name), stage.before[name], additions,
+                                  'diagnostic temporary-owner additions: ' + name)
+    return stage
+
+
+def owned_current_constructor_admission_stage(read=None):
+    """Compose current diagnostic admission above the unchanged constructor stage."""
+    diagnostic = owned_staged_diagnostic_admission_stage(read)
+    constructor = owned_constructor_admission_stage(diagnostic.read_before)
+    constructor.staged_diagnostic_admission = diagnostic
+    return constructor
+
+
 def owned_constructor_admission_stage(read=None):
     """Expose the prior CI and owner manifest after checking this exact candidate."""
     read = read_relative if read is None else read
@@ -1142,6 +1258,127 @@ def owned_constructor_admission_stage(read=None):
     return stage
 
 
+def owned_dart_post_constructor_stage(read=None):
+    """Retain five committed interpreter repairs above the constructor checkpoint."""
+    read = read_relative if read is None else read
+    images = current_image_admissions(read)
+    name = DART_SIGNED_SOURCE
+    transitions = (
+        ('DART-STARTUP-READING.2.12.2', '1b47851e4abfcdf9865b23ebc513a619879c6046',
+         'f4ef92322181427a1b3cf068f93e18c5f0e1dad7',
+         'f24ae802cfe8e8b2c386742ae6f3f2709e7d815c419e00acb019f594d5b3617e',
+         '96ff68e119047df0258b1c8ed1c33903ae6329d0cd8c8fab42ed9d808a577b70'),
+        ('DART-STARTUP-READING.2.13.2', '8bf09cc990dff37c40fff28a0be7db3f95b862d3',
+         '38309220affcfbc6b6e726c1d8eac23215482240',
+         '96ff68e119047df0258b1c8ed1c33903ae6329d0cd8c8fab42ed9d808a577b70',
+         '9c9054177a71402699cb3dd0b6530e7eb6ee22e342ebb88dd7860fd1db48dcb6'),
+        ('DART-STARTUP-READING.2.14.1', '38309220affcfbc6b6e726c1d8eac23215482240',
+         '77e7f64c6420460ddf02909868adac4d654b6a7d',
+         '9c9054177a71402699cb3dd0b6530e7eb6ee22e342ebb88dd7860fd1db48dcb6',
+         '5b7a89a7c3bb942797858a562c9e4ab5eb68a03fac397db800c70ea061920f35'),
+        ('DART-STARTUP-READING.2.15.1', '77e7f64c6420460ddf02909868adac4d654b6a7d',
+         '2700aaff97f6ca14b526a35be733ad525774cc42',
+         '5b7a89a7c3bb942797858a562c9e4ab5eb68a03fac397db800c70ea061920f35',
+         'f4a1738b636fc79010d77b14c41153499fa68b3a9633e87c8c13158f5bd4ba00'),
+        ('DART-STARTUP-READING.2.15.3.1', '2296a4eb7e7b8647aabad9b220af240dfae5ead9',
+         '8b72c83ecc88cc67e4f0d0caff6b20830fc264df',
+         'f4a1738b636fc79010d77b14c41153499fa68b3a9633e87c8c13158f5bd4ba00',
+         '95fa497113b45d815a0cf8aea603071729da39bc0bc36d73eb1e484d9bdb24c9'),
+    )
+
+    class RuntimeStage(_IMAGE_MODULE.SourceBackedCIStage):
+        SOURCES, SUPPORT = (name,), ()
+
+        def report(self):
+            return dict(super().report(), committed_transitions=[
+                dict(owner=owner, activation_commit=parent, source_commit=commit,
+                     before_sha256=before, current_sha256=after)
+                for owner, parent, commit, before, after in transitions],
+                source_stage='committed interpreter successors above the constructor image',
+                scope='Source identities only; no historical runtime replay or unrelated defect closure')
+
+    activation = '6d79b3cbb315075bef57883e5bd37bcc5424aab9'
+    current_activation = 'b3dca2ae6eccc4eadb0fa4d7c155b50dcf3bc3a2'
+    data = dict(version=1, owner='DART-STARTUP-READING.2.17.3',
+        activation_commit=activation,
+        sources=[dict(path=name, before_sha256=transitions[0][3],
+                      current_sha256=transitions[-1][4])], support=[])
+    raw = json.dumps(data, sort_keys=True).encode()
+    stage = RuntimeStage(raw, digest(raw), data['owner'], activation, git, read)
+    previous = stage.before[name]
+    for _, parent, commit, before, after in transitions:
+        require(git('rev-parse', commit + '^1').strip() == parent.encode(),
+                'post-constructor runtime parent mismatch')
+        require(git('merge-base', commit, current_activation).strip() == commit.encode(),
+                'post-constructor runtime is outside the activation ancestry')
+        require(images.image(parent, name, before) == previous,
+                'post-constructor runtime predecessor mismatch')
+        previous = images.image(commit, name, after)
+    require(images.image(current_activation, name, transitions[-1][4]) == previous
+            and previous == read(name), 'post-constructor runtime image mismatch')
+    return stage
+
+
+def owned_dart_matching_successor_stage(read=None):
+    """Keep committed literal-normalization repairs above the original Pattern image."""
+    read = read_relative if read is None else read
+    images = current_image_admissions(read)
+    name = 'dart/lib/src/runtime/matching.dart'
+    transitions = (
+        ('DART-STARTUP-READING.2.16.1', '8b72c83ecc88cc67e4f0d0caff6b20830fc264df',
+         '43854712beb2c6991741b13d30c5fb2e8498c772',
+         '9bb2dd6d9bb785b9a8a2b21dbe6473cfd222d4941f258be46104f430a071ed8d',
+         'fba2350d4916556b540e45959fdb125e0502adbd33a905677aa0f645f1172cb7'),
+        ('DART-STARTUP-READING.2.28.1', '43854712beb2c6991741b13d30c5fb2e8498c772',
+         'aaad14ba7f3c4e588ce0de2b5520695cb20d7914',
+         'fba2350d4916556b540e45959fdb125e0502adbd33a905677aa0f645f1172cb7',
+         '4961264c735421dc88f1a00f499b2525dd5efd13d0a906682a593b6641b66f89'),
+        ('DART-STARTUP-READING.2.29.1', 'aaad14ba7f3c4e588ce0de2b5520695cb20d7914',
+         'c2aacd954bf1072b5428aeb34ba70c1f57744606',
+         '4961264c735421dc88f1a00f499b2525dd5efd13d0a906682a593b6641b66f89',
+         'ab42a605f852db41b9709cf710f64c7a7d0621a6851105805dce3be003de95b3'),
+    )
+
+    class MatchingStage(_IMAGE_MODULE.SourceBackedCIStage):
+        SOURCES, SUPPORT = (name,), ()
+
+        def report(self):
+            return dict(super().report(), committed_transitions=[
+                dict(owner=owner, activation_commit=parent, source_commit=commit,
+                     before_sha256=before, current_sha256=after)
+                for owner, parent, commit, before, after in transitions],
+                source_stage='committed literal-normalization successors above the Pattern image',
+                scope='Source identities only; no historical runtime replay or broader regex admission')
+
+    current_activation = 'b3dca2ae6eccc4eadb0fa4d7c155b50dcf3bc3a2'
+    data = dict(version=1, owner='DART-STARTUP-READING.2.17.3',
+        activation_commit=PRODUCT_IMAGE_COMMIT,
+        sources=[dict(path=name, before_sha256=transitions[0][3],
+                      current_sha256=transitions[-1][4])], support=[])
+    raw = json.dumps(data, sort_keys=True).encode()
+    stage = MatchingStage(raw, digest(raw), data['owner'], PRODUCT_IMAGE_COMMIT, git, read)
+    previous = stage.before[name]
+    for _, parent, commit, before, after in transitions:
+        require(git('rev-parse', commit + '^1').strip() == parent.encode(),
+                'matching successor parent mismatch')
+        require(git('merge-base', commit, current_activation).strip() == commit.encode(),
+                'matching successor is outside the activation ancestry')
+        require(images.image(parent, name, before) == previous,
+                'matching successor predecessor mismatch')
+        previous = images.image(commit, name, after)
+    require(images.image(current_activation, name, transitions[-1][4]) == previous
+            and previous == read(name), 'matching successor image mismatch')
+    return stage
+
+
+def owned_current_dart_runtime_successor_stage(read=None):
+    """Expose the unchanged earlier runtime successor stage after current admission."""
+    current = owned_dart_post_constructor_stage(read)
+    previous = owned_dart_runtime_successor_stage(current.read_before)
+    previous.current_successor = current
+    return previous
+
+
 def owned_dart_runtime_successor_stage(read=None):
     """Keep committed observer/control/hash repairs above the old runtime image."""
     read = read_relative if read is None else read
@@ -1189,7 +1426,7 @@ def owned_dart_runtime_successor_stage(read=None):
     return stage
 
 
-def falsify_current_source_stage(stage_factory):
+def falsify_current_source_stage(stage_factory, read_input=None):
     stage = stage_factory()
     rejected = []
     for name in stage.SOURCES:
@@ -1206,7 +1443,7 @@ def falsify_current_source_stage(stage_factory):
                 raise ValueError('current source corruption admitted')
     for name in stage.SOURCES + stage.SUPPORT:
         def corrupt(path):
-            actual = stage.read(path)
+            actual = (stage.read if read_input is None else read_input)(path)
             return actual + b' ' if path == name else actual
         try:
             stage_factory(corrupt)
@@ -1220,12 +1457,127 @@ def falsify_current_source_stage(stage_factory):
     return rejected
 
 
+def owned_staged_diagnostic_source_stage(read=None):
+    """Preserve the historical staged inputs beneath exact hard-cap adoption."""
+    read = read_relative if read is None else read
+    images = current_image_admissions(read)
+    sources = (
+        ('capability_conformance/staged_ast_enrichment_contract.json',
+         '578cd031fed01bb8d968a2b536e0d67430317c617a8296edb6c1beb5031bd882',
+         'bab19d686c58041f42bb48b22b91c94959c1dd0a433d58e4a0dbc1a7adf25054'),
+        ('dart/lib/src/runtime/staged_ast_enrichment.dart',
+         'd1c8de14ec76eacab1f237435e8f6e0c807e5849ed5a4dba10a79af0514d2f48',
+         '9f151b630a285f8ab66edf866c8c429b4048e7e5fcc9c0e5d640bb2eac975ab0'),
+        ('dart/test/staged_ast_enrichment_contract_test.dart',
+         'b790a8b329d2f3b95607f2e26138202151575df5e02e837f998433e8da495f00',
+         '04fcde61f9602e7aa7bb59febcaedd31a7f7497cb5a2c302a259844d7bf7cc3d'),
+        ('julia/src/runtime/StagedAstEnrichment.jl',
+         '679b231e6db72135ac624cb4cc7aa3298d8b7dcccbe30399069178d68f8cecd3',
+         'b88e926372623c62fe8c282f114cab3d1f60d5b1e810ea3cffbb2ec0a6c7f09a'),
+        ('julia/test/staged_ast_enrichment_contract_test.jl',
+         '0caa4731f7507dcedc177598204fba70d6c81a17aef323539dcc3388da140fc0',
+         '98eec5986012258015e0e2f0ec5183e7e405363271ea56ab30a8b2a3240dd5eb'),
+        ('lua/src/linkedspec/staged_ast_enrichment.lua',
+         '28d2eea9da801a4d84054e718110e53611df6bdcea8d62217103d85e711b76ed',
+         'c54ce527c93261cdab6a03653d8cf8196d246147c8256b9995b7886c1dd22cfd'),
+        ('lua/test/staged_ast_enrichment_contract_test.lua',
+         '44dc32b99b50e051fb45fced11f3ede32afcc7d84a1124b90d10883485e03fee',
+         'dd744cd5a34e0aef778258a4aa373e784f1a40fb6f83ae6ea9f1ee1fc2e0d2b4'),
+        ('perl/LinkedSpec/StagedASTEnrichment.pm',
+         '6a69d39e1d9de7b849ea429e532232d61f112755cf9b87ba2d16e1291e603f53',
+         '03ed0069143f246bde75f766a64fa67cade35f1646efff4df8a1897e1f3e1698'),
+        ('rust/linkedspec-runtime/src/staged_ast_enrichment.rs',
+         '123448aa6cd3c5c7d3802b2c4043dbc2fc217b43882087354dd10e189389e245',
+         '8da40553120d0b02d55999d7eb23e7b2413d05c3d4a0344b761349dbf40cfbf1'),
+        ('rust/linkedspec-runtime/tests/staged_ast_enrichment_contract.rs',
+         '9bad6d2f0bbf43ade705b8d1bc2d2bead4058ef6d8222d2448dfd8e9289ace90',
+         '5edb64813ad005ff7513c7420cd09121bd46c6c733c82731e4fccef2838114db'),
+        ('t/staged_ast_enrichment_perl_contract.t',
+         '1d86d958fbe159411b8e744522a58bebea66f299f253e2e013e989ba889360e5',
+         '70201e71c804152291f6c74b4819ded18983e5d88f965a6567dd2ae18bcd6ba9'),
+        ('tools/check_staged_ast_enrichment_contract.py',
+         '0f0d0c2b80ae46a8b2cf48bf29359eb246c5010395a43ae2db4f0472764890b5',
+         '52eaf322b63df6fe95fde6b636232854807443addbdb4a6807a50cd3c2ea967f'),
+        ('tools/check_staged_ast_enrichment_six_runtime.sh',
+         'cc1b2fb80ae1ebb4ffeab9af5de2432f55ad5c3a053d6b42ed6f1fef26fb7ca8',
+         'a63eab61a617ccfeedb2da7b80fe00616e726dccdc7aff9d082eafa8a7555f78'),
+        ('tools/run_lua_local.sh',
+         '4713bb8ff741f4340c625f3fbc348f1449965b0dfac44d75e79379a95b4a9ae7',
+         '824c3cf975f75ad6d257b3eac0066b223234ff684e6ba48db74282ea8cf5a8a1'),
+    )
+    transitions = (
+        ('dart/lib/src/runtime/staged_ast_enrichment.dart', 'DART-STARTUP-READING.2.18.1',
+         '659739a55c5e8db2295e138d5306244ed47016df', 'cc88321c85e358013515e3c7482f6c37628c056a',
+         'd1c8de14ec76eacab1f237435e8f6e0c807e5849ed5a4dba10a79af0514d2f48',
+         '22b071c437c23bc44663aaa507dd2d0c216d8aaf4c5da901c1c8de0b01c3dad9'),
+        ('dart/lib/src/runtime/staged_ast_enrichment.dart', 'DART-STARTUP-READING.2.17.2',
+         '56e4bb3b5e35f276a13b5df976d599273530365c', '993c28228e3d279f88286114815b638ba426f334',
+         '22b071c437c23bc44663aaa507dd2d0c216d8aaf4c5da901c1c8de0b01c3dad9',
+         '9f151b630a285f8ab66edf866c8c429b4048e7e5fcc9c0e5d640bb2eac975ab0'),
+        ('perl/LinkedSpec/StagedASTEnrichment.pm', 'DART-STARTUP-READING.2.17.4',
+         '993c28228e3d279f88286114815b638ba426f334', 'def980ac37a621c8c21560659a17c3b158b6b7aa',
+         '6a69d39e1d9de7b849ea429e532232d61f112755cf9b87ba2d16e1291e603f53',
+         '03ed0069143f246bde75f766a64fa67cade35f1646efff4df8a1897e1f3e1698'),
+        ('rust/linkedspec-runtime/src/staged_ast_enrichment.rs', 'DART-STARTUP-READING.2.17.5',
+         'def980ac37a621c8c21560659a17c3b158b6b7aa', '40cc6c4e174761404a0aaf58c96ae5ca24fe01da',
+         '123448aa6cd3c5c7d3802b2c4043dbc2fc217b43882087354dd10e189389e245',
+         '8da40553120d0b02d55999d7eb23e7b2413d05c3d4a0344b761349dbf40cfbf1'),
+        ('julia/src/runtime/StagedAstEnrichment.jl', 'JULIA-STARTUP-READING.2.14.2',
+         '40cc6c4e174761404a0aaf58c96ae5ca24fe01da', '76284d789b1eaa28d1322e041363b0825036ac21',
+         '679b231e6db72135ac624cb4cc7aa3298d8b7dcccbe30399069178d68f8cecd3',
+         'b88e926372623c62fe8c282f114cab3d1f60d5b1e810ea3cffbb2ec0a6c7f09a'),
+        ('lua/src/linkedspec/staged_ast_enrichment.lua', 'LUA-STARTUP-READING.2.26.2',
+         '76284d789b1eaa28d1322e041363b0825036ac21', 'b3dca2ae6eccc4eadb0fa4d7c155b50dcf3bc3a2',
+         '28d2eea9da801a4d84054e718110e53611df6bdcea8d62217103d85e711b76ed',
+         'c54ce527c93261cdab6a03653d8cf8196d246147c8256b9995b7886c1dd22cfd'),
+    )
+
+    class DiagnosticSourceStage(_IMAGE_MODULE.SourceBackedCIStage):
+        SOURCES = tuple(row[0] for row in sources)
+        SUPPORT = ('tools/check_staged_diagnostic_adoption_sources.py',)
+
+        def report(self):
+            return dict(super().report(), support=self.data['support'],
+                committed_transitions=[
+                    dict(path=name, owner=owner, activation_commit=parent,
+                         source_commit=commit, before_sha256=before, current_sha256=after)
+                    for name, owner, parent, commit, before, after in transitions],
+                source_stage='hard-cap vocabulary, consumers, drivers and committed native repairs',
+                scope='Exact source identities; all historical contract inputs and runtime observations retained; live hard-cap proof separate')
+
+    data = dict(version=1, owner='DART-STARTUP-READING.2.17.3',
+        activation_commit=PRODUCT_IMAGE_COMMIT,
+        sources=[dict(path=name, before_sha256=before, current_sha256=after)
+                 for name, before, after in sources],
+        support=[dict(path='tools/check_staged_diagnostic_adoption_sources.py',
+                      sha256='d626255c88cbaca8e66bf8915007c7946a46781c1661db327989906c26510eed')])
+    raw = json.dumps(data, sort_keys=True).encode()
+    stage = DiagnosticSourceStage(raw, digest(raw), data['owner'], PRODUCT_IMAGE_COMMIT, git, read)
+    previous = dict(stage.before)
+    current_activation = 'b3dca2ae6eccc4eadb0fa4d7c155b50dcf3bc3a2'
+    changed = set()
+    for name, _, parent, commit, before, after in transitions:
+        require(git('rev-parse', commit + '^1').strip() == parent.encode(),
+                'diagnostic runtime successor parent mismatch')
+        require(git('merge-base', commit, current_activation).strip() == commit.encode(),
+                'diagnostic runtime successor is outside the activation ancestry')
+        require(images.image(parent, name, before) == previous[name],
+                'diagnostic runtime successor predecessor mismatch: ' + name)
+        previous[name] = images.image(commit, name, after)
+        changed.add(name)
+    for name in changed:
+        require(previous[name] == read(name), 'diagnostic runtime successor image mismatch: ' + name)
+    return stage
+
+
 def owned_factory_source_stage(read=None):
     """Retain the artifact guard source required by earlier CI support checks."""
     read = read_relative if read is None else read
-    constructor = owned_constructor_admission_stage(read)
-    runtime = owned_dart_runtime_successor_stage(constructor.read_before)
-    read = runtime.read_before
+    constructor = owned_current_constructor_admission_stage(read)
+    runtime = owned_current_dart_runtime_successor_stage(constructor.read_before)
+    matching = owned_dart_matching_successor_stage(runtime.read_before)
+    diagnostics = owned_staged_diagnostic_source_stage(matching.read_before)
+    read = diagnostics.read_before
     current_image_admissions(read)
 
     class FactoryStage(_IMAGE_MODULE.SourceBackedCIStage):
@@ -1246,6 +1598,8 @@ def owned_factory_source_stage(read=None):
     stage = FactoryStage(raw, digest(raw), data['owner'], PRODUCT_IMAGE_COMMIT, git, read)
     stage.constructor_admission = constructor
     stage.runtime_successor = runtime
+    stage.matching_successor = matching
+    stage.diagnostic_sources = diagnostics
     return stage
 
 
@@ -2693,7 +3047,11 @@ def audit_evidence(read=read_relative):
             "rust_observation_source_evolution": observation.report(),
             "factory_source_evolution": factory.report(),
             "constructor_admission_source_evolution": factory.constructor_admission.report(),
+            "staged_diagnostic_admission_source_evolution": factory.constructor_admission.staged_diagnostic_admission.report(),
             "dart_runtime_successor_evolution": factory.runtime_successor.report(),
+            "post_constructor_runtime_evolution": factory.runtime_successor.current_successor.report(),
+            "matching_runtime_successor_evolution": factory.matching_successor.report(),
+            "staged_diagnostic_source_evolution": factory.diagnostic_sources.report(),
             "fixture_source_evolutions": [fixture_evolution],
             "matrices": matrices,
             "limits": "Evidence integrity and independent scalar slicing; runtime execution is historical per-leaf proof. No new capability or objective promotion."}
@@ -3261,8 +3619,12 @@ def falsify(report):
             "owned_dart_storage_source_mutations_rejected": falsify_owned_dart_storage_source(),
             "owned_rust_observation_source_mutations_rejected": falsify_owned_rust_observation_source(),
             "owned_factory_source_mutations_rejected": falsify_owned_factory_source(),
-            "constructor_admission_mutations_rejected": falsify_current_source_stage(owned_constructor_admission_stage),
-            "dart_runtime_successor_mutations_rejected": falsify_current_source_stage(owned_dart_runtime_successor_stage)}
+            "constructor_admission_mutations_rejected": falsify_current_source_stage(owned_current_constructor_admission_stage, read_relative),
+            "staged_diagnostic_admission_mutations_rejected": falsify_current_source_stage(owned_staged_diagnostic_admission_stage),
+            "dart_runtime_successor_mutations_rejected": falsify_current_source_stage(owned_current_dart_runtime_successor_stage, read_relative),
+            "post_constructor_runtime_mutations_rejected": falsify_current_source_stage(owned_dart_post_constructor_stage),
+            "matching_runtime_successor_mutations_rejected": falsify_current_source_stage(owned_dart_matching_successor_stage),
+            "staged_diagnostic_source_mutations_rejected": falsify_current_source_stage(owned_staged_diagnostic_source_stage)}
 
 
 def verify_summary(report, text):

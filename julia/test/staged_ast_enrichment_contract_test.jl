@@ -451,10 +451,10 @@ end
             "recurring_source_groups" => 5,
             "recurring_runtime_routes" => 6,
             "outward_guard_paths" => 10,
-            "diagnostics" => 37,
+            "diagnostics" => 38,
             "rollout_legs" => 9,
             "ownership_rows" => 35,
-            "mutations" => 123,
+            "mutations" => 134,
         )
         expected_ids = Dict(
             "provenance_cases" => [

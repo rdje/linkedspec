@@ -192,18 +192,18 @@ not backend exception text. The complete current inventory is:
   `staged_cache_identity_invalid`.
 - Shared execution authority: `staged_cancelled`, `staged_deadline_exceeded`, `staged_budget_exhausted`,
   `staged_cycle`, `staged_chain_non_decreasing`, `staged_depth_exceeded`, `staged_call_limit_exceeded`, and
-  `staged_child_failed`.
+  `staged_child_failed`, and `staged_diagnostic_limit_exceeded`.
 - Stitching and detachment: `staged_stitch_target_missing`, `staged_stitch_target_collision`,
   `staged_append_target_invalid`, `staged_marker_mismatch`, `staged_result_not_detached`,
   `staged_result_node_limit_exceeded`, `staged_transaction_forbidden`, and `staged_diagnostic_truncated`.
 
 Compile-time declaration failures carry the authored origin and bad operand/option. Dispatch failures also carry
 the job id, resolved identity when available, and stage chain. Child failure adds parser/top, path, provenance,
-policy, cache, and nested-diagnostic context. An oversized diagnostic is replaced by the portable
-truncation record. Dart, Perl and Rust now terminate if that complete replacement cannot fit; remaining backend
-repairs remain open as described below.
+policy, cache, and nested-diagnostic context. An oversized diagnostic is replaced by the complete portable
+truncation record when it fits. All five backends terminate if that replacement cannot fit. The terminal
+`staged_diagnostic_limit_exceeded` record carries only `code` and `phase`, as specified below.
 
-### Current diagnostic byte limitation
+### Historical diagnostic byte limitation
 
 A historical recursive frozen-callback API audit reproduces the fallback-size gap in Perl, Rust, Dart, Julia,
 PUC Lua and LuaJIT. A 64-byte allowance retains an 188-byte record; two failing siblings retain
@@ -213,18 +213,17 @@ backends and 376 with Perl's native provenance. A zero allowance rejects before 
 
 These are canonical compact UTF-8 record sizes. The same 188-byte record appears twice with
 `keep_text` (diagnostic list and sidecar), three times with `diagnostic_node` (also in the AST),
-and as a thrown record with `fail`. Current counters debit one logical record, excluding copies and
+and as a thrown record with `fail`. Those counters debit one logical record, excluding copies and
 list punctuation. A zero counter therefore does not prove that a diagnostic fits its effective grant.
-The audit itself changes no runtime behavior or public-carrier admission. The selected repair
-contract is below; all five native backend repairs now pass focused checks.
-Executable vocabulary, runner registration, supported carriers and canonical adoption remain pending. Additional historical Perl controls confirmed fatal static-preflight
-and one-depth bypasses; its focused repair now closes both. Other hosts' one-depth behavior
-requires their own checks.
-The authored fixture and `tools/probe_staged_diagnostic_bytes.sh` reproduce the bounded audit;
+The audit itself changed no runtime behavior or public-carrier admission. ADR0143 and the repairs
+below close the gap through both native schedulers and normal production carriers. Historical Perl
+controls also confirmed fatal static-preflight and one-depth bypasses, both now repaired.
+The original authored fixture is preserved. `tools/probe_staged_diagnostic_bytes.sh` now verifies the
+repaired behavior; `tools/check_staged_diagnostic_bytes.py --known-pre-repair` checks captured old outputs;
 all outputs remain ignored local data. The earlier Dart reading is detailed in
 [Known Dart resource boundary limitations](#known-dart-resource-boundary-limitations).
 
-### Selected hard-cap repair contract — all five native implementations passing focused checks
+### Hard diagnostic byte limits
 
 This budget covers diagnostics from prepared jobs. Input and registry validation retain their
 existing error contract; the separate 128-byte bound below is specifically the terminal
@@ -253,10 +252,10 @@ unbounded child error, lineage, job id or caller text. It is not recursively cha
 diagnostic allowance. A zero initial grant still rejects; a tiny positive grant remains valid for
 successful work. A later success need not fail merely because prior diagnostics spent the allowance.
 
-ADR0143 records this target under `DART-STARTUP-READING.2.17.1.2`. Dart `.2.17.2` now implements it
-through both native scheduler entrypoints. Existing fitting diagnostics and marker formats retain
-their semantics. One-depth execution continues to leave returned markers inert. Shared
-executable-contract adoption and supported-carrier verification remain pending.
+ADR0143 records this contract. All five backends implement it through both native scheduler
+entrypoints. Existing fitting diagnostics and marker formats retain their semantics. One-depth
+execution continues to leave returned markers inert. The neutral executable contract includes
+the terminal vocabulary and exact accounting policy; normal carrier verification is described below.
 
 For example, a failing child on any of the five native backends under a 64-byte diagnostic grant terminates with the exact
 61-byte error above under all three failure policies. A 189-byte grant accepts the complete 189-byte
@@ -275,15 +274,15 @@ recursive execution authority, so returned markers remain inert and callback arg
 Fatal static preflight also receives the remaining invocation allowance: a prior depth's spending cannot
 be bypassed. The original two preflight and three one-depth policy probes now pass their independent
 target checker. The original 11 recursive rows preserve fitting 189-byte fallbacks and 1,674-byte full
-diagnostics. This remains focused native proof; full shared adoption stays open.
+diagnostics. That checkpoint established native behavior; shared carrier proof is described below.
 
 Rust `.2.17.5` now passes 39 frozen boundary tests and two existing native compatibility helpers after
 26 RED/15 healthy controls. A synchronous diagnostic counter is shared across each invocation without
 giving one-depth callbacks recursive authority. Prepared stitch errors and fatal preflight use the same
 allowance. The original 64-byte compatibility input is preserved; its old oversized-success expectation
 becomes the selected terminal error. Crate checking, formatting and the original 11 native observations
-pass, including fitting 189-byte fallbacks and 1,671-byte complete diagnostics. The full emitted-carrier
-consumer remains separately deferred; shared adoption remains open.
+pass, including fitting 189-byte fallbacks and 1,671-byte complete diagnostics. Shared reconstructed,
+generated-plan and emitted-carrier proof is described below.
 
 Julia `.2.14.2` passes 53 frozen cases (390 assertions), nine existing native testsets (255 assertions),
 the original 11-row probe and four unchanged ordinary/maximum call-boundary controls (13 assertions).
@@ -292,8 +291,8 @@ four-byte text count UTF-8 bytes; growing lineage and prior-depth spending canno
 Prepared cancellation/clock probe validation at entry and post safe points also uses the same budget,
 even when its error phase says prepare. A 64-byte grant terminates; a fitting 4096-byte grant preserves
 the original validation record and callback count. The original 64-byte compatibility input is unchanged;
-only its pre-RED oversized-success expectation becomes the terminal error. Full reconstructed/generated/
-emitted carriers, shared vocabulary/runner registration and canonical admission remain later tasks.
+only its pre-RED oversized-success expectation becomes the terminal error. Shared reconstructed/generated/
+emitted proof and runner registration are described below; canonical acceptance requires the exact receipt.
 
 Lua `.2.26.2` passes 57 frozen native cases (410 assertions) and the selected existing native span
 (339 assertions) on each of explicit PUC5.4.8 and LuaJIT. The original 11-row probes and syntax checks
@@ -303,8 +302,36 @@ entry/post obey the same cap; fitting validation records and callback counts rem
 64-byte compatibility input remains64; only its selected terminal expectation changes. A verified official
 5.4.8 source archive provides ignored repository-local interpreter/headers through existing environment
 overrides. Default runtime/header identity guards and full Lua conformance remain separately open.
-All five native implementations now pass focused proof. Shared executable diagnostic vocabulary,
-canonical-runner registration, fresh supported carriers and canonical admission are the next boundary.
+All five native implementations pass focused proof. Shared adoption adds thirteen cases through
+native, normalized reconstructed, generated-plan and independently loaded emitted routes on each
+of the six runtimes. Two executions reuse the same caller configuration and prove fresh budgets
+and caches. The 624 observations include 336 terminal failures, 240 fitting outcomes and 48 fitting
+ordinary failure-policy errors. Tests independently encode retained records, check exact cumulative
+subtraction, and verify callback counts and the absence of partial terminal results.
+
+The native error record above is the bounded transport. Existing parser-facing error envelopes
+remain host-specific. Rust's engine exposes a fixed code message; Dart's normal engine wraps it in
+`RuntimeInterpreterException`. Their generated routes add source-attributed generated-source error
+envelopes. The carrier oracle checks those actual messages and envelopes; it does not fabricate a
+native record from a string or claim a 128-byte bound on an entire wrapper or debug stack. Dart's
+normal return remains the AST; the existing optional seed `outcomeSink` exposes successful complete
+outcomes for callers needing diagnostics and resource counters.
+
+Run the shared proof with:
+
+```bash
+bash tools/probe_staged_diagnostic_carriers.sh
+```
+
+Use a supported PUC Lua interpreter with matching headers as documented in the Lua integration
+instructions. The proof regenerates all outputs locally, checks the original 66 native observations,
+runs 17 native-oracle tests and twelve carrier-oracle fault controls, then reintroduces the old clamp
+in a disposable Lua module. All four normal routes reproduce the oversized-retention regression and
+the oracle rejects it. Canonical CI and the recurring staged matrix run this producer; public
+acceptance requires the exact candidate's canonical receipt. Generated captures and emitted programs
+are ignored and never committed. Temporary-allocation producers are enrolled in the reviewed storage
+inventories and use repository-local scratch with automatic cleanup. This proof measures logical
+diagnostics, not heap use or throughput.
 
 ## Recursion, cancellation, and detachment
 
@@ -596,9 +623,10 @@ derived concatenate_in_order [
 ]
 ```
 
-It never becomes the false contiguous span `[1,5)`. Oversized child diagnostics become the exact
-`staged_diagnostic_truncated` sentinel under the remaining byte authority; callback results consume the cumulative
-node authority only after detachment succeeds.
+It never becomes the false contiguous span `[1,5)`. Oversized child diagnostics become the complete
+`staged_diagnostic_truncated` record when it fits the remaining byte authority; otherwise enrichment terminates
+with `staged_diagnostic_limit_exceeded`. Callback results consume the cumulative node authority only after
+detachment succeeds.
 
 `LinkedSpec::StagedASTEnrichmentRuntime` binds this authority to top-level parser execution. Its host-only
 `staged_ast_enrichment` invocation option supplies the prepared snapshot, capabilities/policies/ceilings,
@@ -704,7 +732,8 @@ rebase a child-local position, span, or diagnostic. Its context expires as soon 
 Direct positions and spans map back to their original source identity. A derived span crossing source segments
 remains `derived_text` with `concatenate_in_order`; the scheduler never invents a false contiguous source span.
 Portable diagnostics use the same projection and cumulative UTF-8 byte budget. An oversized diagnostic becomes
-the exact `staged_diagnostic_truncated` sentinel.
+the complete `staged_diagnostic_truncated` record when it fits; otherwise enrichment terminates with
+`staged_diagnostic_limit_exceeded`.
 
 Rust now binds this authority through an opaque host-only `StagedAstEnrichmentSeed` carried in
 `ExecutionOptions`. The seed is a recipe, not mutable invocation state. Every top-level call reconstructs a new
@@ -899,8 +928,8 @@ from `ascii:[0,2)` followed by `unicode:[1,3)` becomes:
 
 Dart does not invent one contiguous span across those sources. Retained diagnostics recursively project local
 positions and spans before the shared UTF-8 diagnostic ceiling is charged; overflow becomes the exact portable
-`staged_diagnostic_truncated` sentinel. The fallback record itself can exceed a tiny or exhausted allowance;
-the limitation below qualifies this current behavior.
+`staged_diagnostic_truncated` sentinel when that complete record fits. If it cannot fit, the invocation
+terminates with the fixed resource error above before publishing partial results.
 
 Complete-depth preflight now also reserves cross-plan result targets. Multiple ordered `append_child` jobs may
 share one list. Two replace/sibling jobs may not claim one slot; append and replacement may not claim one slot;
@@ -941,14 +970,14 @@ Diagnostic sizes count each canonical compact UTF-8 record before any list-wrapp
 sidecar-copy overhead. The fallback is measured but not checked again against the ceiling;
 clamping the remaining counter to zero does not make the retained bytes fit. At that historical boundary,
 call admission also added one before comparing to the maximum, allowing signed integer wrap.
-The call-counter repair below closes that gap; Dart's focused diagnostic repair above now enforces
-the selected hard cap. Other ports and supported-carrier/canonical verification remain open.
+The call-counter repair below closes that gap; the diagnostic repairs and shared carrier proof above
+enforce the selected hard cap across all five backends.
 
 Seven controls remain valid: zero diagnostic allowance rejects before callback, fitting
 single/sibling diagnostics stay within 256/4096-byte grants, ordinary 31/32 call admission
 succeeds, ordinary 32/32 exhaustion rejects, and signed-maximum-minus-one admits exactly
-one final call. All 44 selected tests and the neutral 123/129 mutation checks pass for
-their covered cases.
+one final call. At that reading checkpoint, all 44 selected tests and the neutral 123/129 mutation checks
+passed for their covered cases. Current neutral inventory and shared proof are listed below.
 
 Gated repair `DART-STARTUP-READING.2.17.1-.2.17.3` owns compatible sentinel accounting,
 enforcement and supported-carrier/public proof. `.2.18.1-.2.18.2` owns safe call admission
@@ -1005,7 +1034,7 @@ retain their order, and a denied call spends no dispatch work.
 Focused private-API controls and the existing admitted staged consumer pass. Near-limit
 seed behavior across native, reconstructed, generated-plan and fresh emitted carriers
 remains owned by `DART-STARTUP-READING.2.18.2`; no new full admission is inferred. The
-separate diagnostic-byte limitation above remains unresolved.
+separate historical diagnostic-byte limitation is repaired under ADR0143 and the shared proof above.
 
 ## Current private Julia production boundary
 
@@ -1100,8 +1129,9 @@ later spending or source access.
 Source projection uses Unicode-scalar offsets. With direct provenance `[10,14)`, child-local span `[1,3)` becomes
 direct source span `[11,13)`. With ordered segments `[ascii:0,2)` and `[unicode:7,9)`, child-local `[1,3)` crosses
 the boundary and remains `derived_text` with ordered segments `[ascii:1,2)` then `[unicode:7,8)`. Nested portable
-diagnostics receive the same projection. Invalid local ranges do not invent a location; oversized retained
-diagnostics become only the governed `staged_diagnostic_truncated` record.
+diagnostics receive the same projection. Invalid local ranges do not invent a location. Oversized diagnostics
+become the complete `staged_diagnostic_truncated` record when it fits; otherwise enrichment terminates with
+`staged_diagnostic_limit_exceeded`.
 
 Marker-shaped callback results count atomically toward the cumulative result-node allowance so the sidecar does
 not consume the budget meant for parsed AST nodes. Atomic counting is not an authority exemption: the complete
@@ -1140,8 +1170,8 @@ bash tools/run_python_project_data.sh tools/check_staged_ast_enrichment_contract
 ```
 
 The checker reports 4 registry entries; 8 provenance, 8 resolution, 6 authority, 10 cache, 4 queue, 3 isolation,
-4 result-policy, 3 failure-policy, 10 chain, and 5 detachment cases; 37 diagnostics; 5 backend consumers over
-6 runtime routes; 4 carrier requirements; 10 outward guards; 9/9 rollout legs; 35 owners; 123 neutral mutations;
-and 129 reason-checked public-authoring/no-drift mutations. The neutral checker and exact Perl, Rust, Dart, Julia,
+4 result-policy, 3 failure-policy, 10 chain, and 5 detachment cases; 38 diagnostics; 5 backend consumers over
+6 runtime routes; 4 carrier requirements; 10 outward guards; 9/9 rollout legs; 35 owners; 134 neutral mutations;
+and 130 reason-checked public-authoring/no-drift mutations. The neutral checker and exact Perl, Rust, Dart, Julia,
 PUC Lua, and LuaJIT consumers are registered in the recurring driver; receipt-bound canonical CI runs that matrix
 through `LINKEDSPEC_RUN_STAGED_AST_ENRICHMENT_MATRIX=1`.

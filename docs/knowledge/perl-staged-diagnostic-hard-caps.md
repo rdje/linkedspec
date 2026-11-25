@@ -6,7 +6,7 @@ answers:
   - "does Perl fatal staged preflight share prior diagnostic spending"
   - "how can Perl bound diagnostics without making enrich_ast recursive"
 date: 2026-11-24
-status: focused native repair passing; executable/carrier/canonical adoption pending
+status: native repair epoch preserved; shared carrier proof in staged-diagnostic-carrier-adoption
 tags: [perl, staged-parsing, diagnostics, resource-budgets]
 evidence: "DART-STARTUP-READING.2.17.4: frozen39 controls move25 RED/14 healthy to GREEN; unchanged legacy143 passes. Original11 native rows and independent preflight2/one-depth3 oracle pass."
 reverify: "Run the focused tests and original probe recipes below; outputs stay ignored repository-local data."
@@ -119,3 +119,5 @@ for row, record in zip(fixture['cases'], records):
         assert record['result']['resources']['remaining_diagnostic_bytes'] == remaining
 print('PASS original 11 Perl native observations and independent byte oracle')
 ```
+
+Shared adoption update (2026-11-24): `docs/knowledge/staged-diagnostic-carrier-adoption.md` owns current neutral38/134/public130, normal624 and oracle/runtime falsification. Native source/oracle recipes above retain their captured commit epochs; current full-consumer source replay also applies the exact inventory-only migration enforced by `tools/check_staged_diagnostic_adoption_sources.py`. Canonical acceptance requires the shared candidate receipt.

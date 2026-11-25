@@ -16,6 +16,8 @@
     "tools/test_knowledge_map_atomic_output.py",
     "tools/test_knowledge_map_projection.py",
     "tools/test_ram_guard.py",
+    "tools/test_staged_diagnostic_bytes.py",
+    "tools/test_staged_diagnostic_carriers.py",
     "tools/test_task_narrative.py",
     "tools/update_reference_scope.py"
   ]
