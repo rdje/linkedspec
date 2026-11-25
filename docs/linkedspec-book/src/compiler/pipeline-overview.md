@@ -546,9 +546,16 @@ API does not recover the original numeric token spelling.
 Invalid numeric fields in a definition raise `UserFunctionDefinitionException`
 before body staging or compiled artifacts are constructed. Grammar error nodes
 retain `SpecParseException`, including when unusable line metadata requires the
-node-position fallback. The generic typed-AST decoder is a separate API boundary:
-direct native `from_json` calls with an oversized `UInt64` still raise
-`InexactError`; that decoder's range validation remains pending.
+node-position fallback.
+
+At the generic typed-AST boundary, `from_json` requires typed integer fields
+to fit Julia's signed `Int`. For example,
+`from_json(SourceSpan, Dict("line_start" => typemax(UInt64), "line_end" => 1))`
+raises `SpecAstException("line_start must fit in Julia Int")`. The same range
+check applies to optional integer fields and numeric authored edge selectors.
+An optional integer may be missing or null, and a string selector retains its
+spelling. JSON input is checked after decoding, so a number decoded as a float
+receives the field's integer type error.
 
 For supplied Julia definition nodes, offsets count Unicode scalars from zero and
 `end` is exclusive. Projection validates both copied source text and line bounds

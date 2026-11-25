@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-25 — distinguish AST integer range from decoded type
+
+The typed AST decoder validates required and optional integer kinds before range checks and applies the same range check to numeric authored selectors. Existing string and null handling remains; JSON3 can decode a large token as a float, so that value reaches the existing integer type diagnostic. The regression uses a grammar-produced staged SpecFile and compares public results at the typed boundary. The .2.29 source-admission migration unblocked landing; broader carrier admission retains its separate owners.
+
 ## 2026-11-25 — preserve reference admission metadata when retiring the index
 
 The tracked scope pages mixed unique approval inputs with computed retrieval metadata. Retain the former in bounded per-surface TSV sources and derive candidate membership, fingerprints and size bounds at check time. The migration reconciles every predecessor approval and only reassigns paths whose bytes changed for this leaf. The proposal command is read-only. The initial canonical run exposed its obsolete temporary-owner declaration. The live inventory now omits that tool, and the source-image reader verifies exact successor bytes before exposing the historical inventory, scope checker, ignore rules and artifact controls. Focused checks cover predecessor corruption, missing or changed inputs, cross-owner admission and reassignment, unowned growth, bounds and forced additions. Canonical CI also reached stale compiler images for the committed Dart and Julia named-selector fixes. The historical reader verifies the exact 6ee2dc735 and 8033691ac successor bytes and restores the immediate predecessors for replay. Broader selector admission stays with JULIA-STARTUP-READING.2.23.2. The migration closes through canonical CI and regular hooks.

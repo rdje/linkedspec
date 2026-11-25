@@ -1839,13 +1839,25 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.28`
-  Status: `pending`
+  Status: `done`
   Priority: P2; after .2.22.2.
   Goal: Bound generic AST integer conversion.
   Evidence: Ast._ast_int/_ast_optional_int convert UInt64max to Int and throw InexactError; JSON3 float decoding rejects separately. Repro/impact: docs/knowledge/julia-function-projection-metadata-gaps.md.
   Acceptance: Typed SpecAstException before conversion; audit both helpers, preserve representable integers and normal carriers; focused RED/GREEN then broader admission.
-  Verification: 16 RED/59 controls on cee27d9f7; all75 GREEN with 3253 direct-dependent assertions and a rendered book. Restore after .2.29.
-  Commit: pending.
+  Verification tier: `focused`
+  Focused checks: SpecFile decode/execute and selected dependent suites/book.
+  Canonical trigger: none; broader admission deferred.
+  Claim verification: none: Authored correctness assertions.
+  Verification: docs/knowledge/julia-typed-ast-integer-bounds.md.
+  Commit: `JULIA-STARTUP-READING.2.28: bound typed AST integer decoding`.
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — SpecFile RED16.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Ast.jl unchecked Int conversion.
+  - [x] **FIX** — Shared range guard.
+  - [x] **ADDRESSED (verified)** — PASS75.
+  - [x] **NO REGRESSION** — PASS3253.
+  - [x] **LOCKSTEP** — Book/card.
 
 - ID: `JULIA-STARTUP-READING.2.29`
   Status: `done`
@@ -1860,11 +1872,11 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 
 ## Current Frontier
 
-Director approved .2.29. After landing, restore the proven .2.28 sources from the backup in MEMORY.md.
+The AST integer fix is focused-verified. Continue with lifecycle-brace validation.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.28` | `pending` | Restore and land the proven AST fix. |
+| 1 | `JULIA-STARTUP-READING.2.21.3` | `pending` | Reject structurally unbalanced braces while allowing regex literals. |
 
 ## Decisions
 

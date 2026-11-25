@@ -741,7 +741,8 @@ function from_json(::Type{EdgeTarget}, json)
             "unindexed",
         ),
         authored_selector = authored_selector === nothing ? nothing :
-            (authored_selector isa Integer ? Int(authored_selector) : String(authored_selector)),
+            (authored_selector isa Integer ? _ast_bounded_int(authored_selector, "authored_selector") :
+             String(authored_selector)),
     )
 end
 
@@ -826,7 +827,7 @@ function _ast_int(json::AbstractDict, field::AbstractString)
     if !(value isa Integer) || value isa Bool
         throw(SpecAstException("$field must be an integer"))
     end
-    return Int(value)
+    return _ast_bounded_int(value, field)
 end
 
 function _ast_optional_int(json::AbstractDict, field::AbstractString)
@@ -836,6 +837,13 @@ function _ast_optional_int(json::AbstractDict, field::AbstractString)
     end
     if !(value isa Integer) || value isa Bool
         throw(SpecAstException("$field must be an integer when present"))
+    end
+    return _ast_bounded_int(value, field)
+end
+
+function _ast_bounded_int(value::Integer, field::AbstractString)
+    if !(typemin(Int) <= value <= typemax(Int))
+        throw(SpecAstException("$field must fit in Julia Int"))
     end
     return Int(value)
 end

@@ -10,7 +10,7 @@ docs/linkedspec-book/src/architecture/structured-format-program.md	PARSER-AUTHOR
 docs/linkedspec-book/src/compiler/compiled-state-model.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2665d8ae4968dd6fc81fc649b15240adbaf73793bde555f35a65b723bb508312
 docs/linkedspec-book/src/compiler/diagnostics.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c056208de474cdaf6a385f14eb36421068f0bd9c970f7ef1f071a890159f4c24
 docs/linkedspec-book/src/compiler/generated-handlers-and-dispatch.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f67fd31c5927d9d1cfaa41b8454a3a115ed658b4fbf1b27b5e955ec07c658156
-docs/linkedspec-book/src/compiler/pipeline-overview.md	JULIA-STARTUP-READING.2.22.2	1c7aeaaff84992a25011bb89fa9a243af98dfe4ae1fdc0fbf47c52f9c2f1305b
+docs/linkedspec-book/src/compiler/pipeline-overview.md	JULIA-STARTUP-READING.2.28	cc5534afe9b9272b65d0c984798b63a3d8206919397b4aad1637908bd97d51bd
 docs/linkedspec-book/src/compiler/staged-ast-enrichment.md	DART-STARTUP-READING.2.17.3	5a396d1d27b91924268c784a85535b71cebe499094a6e6af36d5daff074ed373
 docs/linkedspec-book/src/development/codegen-inspector.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	a695de68f3aa86242c7aeaba63d0981cdd268ee65fca2c6a17bf5bfef6eff81a
 docs/linkedspec-book/src/development/documentation-workflow.md	JULIA-STARTUP-READING.2.29	85f709bcffae2ffe737e292f9c71b84ad29147331f03c8e9722799ffe40b5551

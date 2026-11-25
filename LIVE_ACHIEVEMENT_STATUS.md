@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-JULIA-STARTUP-READING.2.29 migrates maintained-reference scope to bounded approval sources and guards the former generated destination. The verified Julia integer decoder candidate resumes next.
+JULIA-STARTUP-READING.2.28 bounds required and optional typed AST integers and numeric authored selectors. All 75 focused assertions, 3253 direct-dependent assertions and the book pass.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.29 migrates maintained-reference scope to bounded approval sources and guards the former generated destination. The verified Julia integer decoder candidate resumes next.
+JULIA-STARTUP-READING.2.28 bounds required and optional typed AST integers and numeric authored selectors. All 75 focused assertions, 3253 direct-dependent assertions and the book pass.
 
 ## Next Action
 
-Restore the .2.28 source candidate from the repository-local recovery path in MEMORY.md. Update its reference admissions, rerun focused checks and land the fix.
+Activate JULIA-STARTUP-READING.2.21.3 for lifecycle regex braces.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.28 —Typed AST integer range and exact errors; focused3328/book pass.
 - JULIA-STARTUP-READING.2.29 —Reference-scope source admissions and generated-index removal; Julia2.28 resumes.
 - JULIA-STARTUP-READING.2.22.2 —Exact scalar lines/provenance; frozen692 RED267/425 to GREEN, selected3823/neutral/preservation3/book PASS; broader deferred.
 - JULIA-STARTUP-READING.2.22.1 —Strict integers/versions; corrected1918 RED599/1319 to GREEN, selected3131/neutral/preservation4/book PASS; generic AST2.28 owned, broader deferred.
@@ -29,7 +30,6 @@ Restore the .2.28 source candidate from the repository-local recovery path in ME
 - DART-STARTUP-READING.2.17.2 —Hard byte caps/fixed terminal error; frozen58/direct19/original11/analysis/format PASS; other ports and carriers pending.
 - DART-STARTUP-READING.2.17.1.2 —Hard-cap repair target settled; native/carrier implementation pending; Perl preflight/one-depth controls and92-field preservation.
 - DART-STARTUP-READING.2.20.1 —Parsed matcher boundary; expanded21/selected31/original9 exact-field comparison/analysis/format PASS; broader admission deferred.
-- DART-STARTUP-READING.2.19.1 —Original-type validation; unchanged26/selected64/neutral17/source88/analysis/format PASS; broader admission deferred.
 
 ## History
 
