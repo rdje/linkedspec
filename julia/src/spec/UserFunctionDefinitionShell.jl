@@ -16,6 +16,17 @@ struct _UserFunctionAstSpan
     line_end::Int
 end
 
+struct _UserFunctionSourceIndex
+    text::String
+    chars::Vector{Char}
+    newlines::Vector{Int}
+end
+
+function _UserFunctionSourceIndex(source::String)
+    chars = collect(source)
+    return _UserFunctionSourceIndex(source, chars, findall(==('\n'), chars))
+end
+
 function Base.:(==)(left::_UserFunctionAstSpan, right::_UserFunctionAstSpan)
     return left.start == right.start &&
         left.stop == right.stop &&
@@ -94,6 +105,7 @@ function project_user_function_definition_asts(
     exit_details = "status=error error=unknown"
     functions = FunctionDefinition[]
     spans = _UserFunctionAstSpan[]
+    source_index = nothing
 
     try
         for (index, node) in enumerate(nodes)
@@ -101,7 +113,10 @@ function project_user_function_definition_asts(
             object = _ufd_object(node, "definition node $zero_index")
             node_type = _ufd_string_field(object, "type", "definition node")
             if node_type == "function_definition"
-                projected = _function_from_definition_ast(object, source_text, zero_index)
+                if source_index === nothing
+                    source_index = _UserFunctionSourceIndex(source_text)
+                end
+                projected = _function_from_definition_ast(object, source_index, zero_index)
                 push!(functions, projected.function_definition)
                 push!(spans, projected.source_span)
                 if trace !== nothing
@@ -124,7 +139,7 @@ function project_user_function_definition_asts(
 
         projection = UserFunctionDefinitionProjection(
             functions,
-            _strip_function_definition_spans(source_text, spans),
+            source_index === nothing ? source_text : _strip_function_definition_spans(source_index, spans),
         )
         exit_details = "status=ok functions=$(length(functions))"
         return projection
@@ -177,7 +192,7 @@ function definition_nodes_from_user_function_definition_output(output)
     ))
 end
 
-function _function_from_definition_ast(object::Dict{String,Any}, source::String, index::Int)
+function _function_from_definition_ast(object::Dict{String,Any}, source::_UserFunctionSourceIndex, index::Int)
     _ufd_assert_string_field(object, "kind", "user_function_definition", index)
     version = _ufd_int_field(object, "version", index)
 
@@ -304,12 +319,12 @@ function _function_from_definition_ast(object::Dict{String,Any}, source::String,
     )
 end
 
-function _strip_function_definition_spans(source::String, spans::Vector{_UserFunctionAstSpan})
+function _strip_function_definition_spans(source::_UserFunctionSourceIndex, spans::Vector{_UserFunctionAstSpan})
     if isempty(spans)
-        return source
+        return source.text
     end
 
-    chars = collect(source)
+    chars = source.chars
     char_length = length(chars)
     sorted = sort(spans; by = span -> span.start)
     previous_end = 0
@@ -390,6 +405,28 @@ function _validate_body_payload(
     if _ufd_span_field(object, "source_span", index) != body_span
         throw(UserFunctionDefinitionException(
             "function_definition node $index body_payload source_span does not match body_span",
+        ))
+    end
+    _validate_function_body_provenance(object, body_span, index)
+    return nothing
+end
+
+function _validate_function_body_provenance(object::Dict{String,Any}, body_span::_UserFunctionAstSpan, index::Int)
+    provenance = get(object, "provenance", nothing)
+    if !(provenance isa AbstractVector) || length(provenance) != 1
+        throw(UserFunctionDefinitionException(
+            "function_definition node $index body_payload provenance must contain one source_slice",
+        ))
+    end
+    entry = _ufd_object(only(provenance), "function_definition node $index body_payload provenance")
+    if get(entry, "kind", nothing) != "source_slice"
+        throw(UserFunctionDefinitionException(
+            "function_definition node $index body_payload provenance kind must be source_slice",
+        ))
+    end
+    if _ufd_span_field(entry, "source_span", index) != body_span
+        throw(UserFunctionDefinitionException(
+            "function_definition node $index body_payload provenance source_span does not match body_span",
         ))
     end
     return nothing
@@ -582,7 +619,7 @@ function _normalize_body_parse_job!(job, index::Int, body_span::_UserFunctionAst
     return object
 end
 
-function _validate_span_text(source::String, span::_UserFunctionAstSpan, expected::String, field::String, index::Int)
+function _validate_span_text(source::_UserFunctionSourceIndex, span::_UserFunctionAstSpan, expected::String, field::String, index::Int)
     actual = _char_slice(source, span.start, span.stop)
     if actual === nothing
         throw(UserFunctionDefinitionException(
@@ -592,14 +629,21 @@ function _validate_span_text(source::String, span::_UserFunctionAstSpan, expecte
     if actual != expected
         throw(UserFunctionDefinitionException("function_definition node $index $field does not match its source span"))
     end
+    line_start = searchsortedlast(source.newlines, span.start) + 1
+    line_end = searchsortedlast(source.newlines, span.stop) + 1
+    if span.line_start != line_start || span.line_end != line_end
+        throw(UserFunctionDefinitionException(
+            "function_definition node $index $field line span $(span.line_start)..$(span.line_end) does not match source lines $line_start..$line_end",
+        ))
+    end
     return nothing
 end
 
-function _char_slice(source::String, start::Int, stop::Int)
+function _char_slice(source::_UserFunctionSourceIndex, start::Int, stop::Int)
     if start > stop
         return nothing
     end
-    chars = collect(source)
+    chars = source.chars
     if stop > length(chars)
         return nothing
     end

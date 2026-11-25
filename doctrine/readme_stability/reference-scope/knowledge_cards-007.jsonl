@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":5454,"lines":68,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-semantic-query-traversal.md","sha256":"046aef120cfb419628e418ba94b08fa2aa8ac9b080d3a62fe121a568ec724dce","type":"member"}
 {"bytes":16539,"lines":200,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-semantic-runtime-observation-authority-map.md","sha256":"bf57412177da53a0bb610c26cf3f832c417ec9a9f62e23b8f22288664072f2fb","type":"member"}
 {"bytes":5469,"lines":72,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-semantic-runtime-observation-derivation.md","sha256":"8a0f38af8b83e3d243fc664352bdabc93804db8339af973ef0ace18e90df9d86","type":"member"}
 {"bytes":5692,"lines":74,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-semantic-runtime-observation-direct-capture.md","sha256":"9482f097faa0750edfb3704b3dbafecae1cd30088666a5145d73e14872c5b85c","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":6401,"lines":59,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-actionir-fallback-boundary-audit.md","sha256":"46c878608c9416c683fa2b664bcf3fd469f4d8dc27694fe212c1f2d1e69610b6","type":"member"}
 {"bytes":4993,"lines":69,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-actionir-nested-block-span-loss.md","sha256":"a374733f81c6077d014a8f6b2f153fb8e1a65ca17d77d851f642c7b52d72de79","type":"member"}
 {"bytes":4239,"lines":50,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-actionir-text-to-ast-inventory.md","sha256":"b613ea1adda479793905c43e29ede29fb324a54f3603e32bf065bcba6b6f2ea9","type":"member"}
-{"bytes":2689,"lines":34,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/perl-actionir-user-call-diagnostic-handoff.md","sha256":"552f283a95af4d1dbf973e5d80d862f5a3171ce4e181cfefb83f19dfae32d046","type":"member"}

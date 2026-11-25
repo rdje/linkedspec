@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":8126,"lines":99,"owner":"DART-STARTUP-READING.2.24.2","path":"docs/knowledge/rule-local-cursor-five-backend-admission.md","sha256":"371bf00ca62761d9fe478f74a0c113f9693a38369b112ad27bdd241020733ea1","type":"member"}
 {"bytes":15145,"lines":184,"owner":"DART-STARTUP-READING.2.24.2","path":"docs/knowledge/rule-local-cursor-neutral-contract.md","sha256":"bbb0d7eedec3e68274a20cc43155c022a94b9575b968505908f9a5a1d75b4a99","type":"member"}
 {"bytes":3105,"lines":47,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rule-local-cursor-ownership-decision.md","sha256":"95f9f9c1eced9004d6255f494766388fbe6190e40b3c60e2702fda89e77aa109","type":"member"}
 {"bytes":5831,"lines":66,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rule-local-cursor-public-no-drift.md","sha256":"c5fd8ae0dc1b9fa540e3d11db0d6f8c09a08d6194546dbc477375878daa1abd8","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":2580,"lines":16,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-receiver-string-bridge-guards.md","sha256":"cefc98541a51419d38ec3796c53d56b461869cd17e42f7c6ea740929f78dd4d6","type":"member"}
 {"bytes":4475,"lines":68,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-recognition-token-variable-use-gap.md","sha256":"9029e74870c5704e344c814ab036681b1cc48c5f824b76b607d81cfbfa0ae9ab","type":"member"}
 {"bytes":5747,"lines":66,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-recognition-transaction-dormant-red.md","sha256":"983db7178c1ee7151054575cfcf38e3c51c07c3d2ea5c09fa7b66acfbe947fe0","type":"member"}
-{"bytes":9910,"lines":116,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/rust-recognition-transaction-integration.md","sha256":"f2413ba9a974c15ed4876ecc0b0778b4cab208ba37c2110cee6aba9dee2157fe","type":"member"}

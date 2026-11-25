@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-25 — validate exact Julia function source coordinates
+
+JULIA-STARTUP-READING.2.22.2 validates definition/body lines from exact scalar offsets and requires singleton source_slice body provenance matching the validated body. One private source index also serves stripping. Frozen692 moves267 RED/425 healthy to GREEN; direct3131 gives3823 focused assertions. Unicode/LF/CRLF/CR/empty/EOF, copied-text identity, trace/error/input preservation and both neutral callable contracts pass. Normal test discovery, book and exact closed-node/card/contracts with3 corruption controls are updated. The first commit was superseded143 with unchanged HEAD/no process residue to repair an executable closing label in the retained recipe; complete-fence replay now passes. Broader2.22.3 stays deferred; next product2.28 guards generic AST integer conversion.
+
 ## 2026-11-25 — validate projected Julia numeric metadata
 
 JULIA-STARTUP-READING.2.22.1 excludes booleans and checks integer range before conversion across projection metadata, requires version1 for both function-body sidecars and protects error-node line conversion. Fixed/final-v1 and variadic-v2 retain their contracts. Corrected1918 passes after599 RED/1319 controls against exact c026b preimage with verified restoration; direct1213 gives3131 focused assertions. Neutral contracts, exact narrative/intake/card/contracts and4 corruption controls pass; book renders. Draft oracle/runner setup errors are disclosed in the canonical card. The retained replay recipe persists a verified backup/recovery record before replacement; its normal and injected-failure fixture passes. Generic AST native overflow remains separately owned2.28, P2 after source-coordinate2.22.2; broader2.22.3 is deferred.

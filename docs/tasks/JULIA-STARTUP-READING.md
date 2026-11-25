@@ -704,8 +704,8 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact owned source reconstruction; complete logical/map-leaves/MCP consumers and neutral direct-dependent proof; Knowledge, prior evidence, memory, histories, rendered book and normal doctrines.
   Canonical trigger: `none` — ordinary source reading without production or contract changes.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Logical completion checks all in-process invalid arities and primary failure text, plus three positive/one negative offline emitted modules. Map-leaves consumer proves typed source/AST, stable success/failure rows, atomicity, unrelated effects, guard release, continuation timing, copied aggregates, shadow identity,18 pre-operand rows plus set_key, malformed carriers and actual emitted loading. MCP binding covers clone/schema/canonical JSON; admission prefix owns role/fixture inventories, observed semantic indexes, hostile I/O and raw framing. Admission suffix remains unread.
-  Knowledge: Append exact ranges and current proof to docs/knowledge/julia-logical-helper-execution.md, docs/knowledge/map-leaves-mutation-julia-runtime.md and docs/knowledge/julia-mcp-implementation-admission.md; prior dated evidence is preserved.
+  Comprehension: Verbatim .1.36 field: docs/knowledge/julia-logical-helper-execution.md.
+  Knowledge: Verbatim .1.36 field: docs/knowledge/julia-logical-helper-execution.md.
   Findings: No new confirmed defect or closure. Julia .2.1-.2.25, shared budget .82, book search .41.9 and all prior repairs remain pending; finite MCP handle tests do not cover terminal-LF .2.4.
   Commit: `JULIA-STARTUP-READING.1.36 - read logical mutation and MCP contract consumers`
 
@@ -1679,7 +1679,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Children: .2.22.1 schema scalar/version validation; .2.22.2 source-coordinate validation; .2.22.3 supported-carrier/public proof.
   Lua counterpart intake .1.29: Verbatim in docs/knowledge/julia-function-projection-metadata-gaps.md.
   Acceptance: Strict neutral types and accepted version unions, exact source-bound coordinates and sidecar agreement, stable typed rejection before artifacts, unchanged legitimate fixed/variadic/final-codeblock output. Audit counterparts through existing tools without assuming parity.
-  Verification: Focused .2.22.1 passes; coordinates .2.22.2 and admission .2.22.3 pending.
+  Verification: Focused .2.22.1/.2 pass; admission .2.22.3 deferred.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.22.1`
@@ -1696,18 +1696,24 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Commit: `JULIA-STARTUP-READING.2.22.1: validate projected numeric metadata`.
 
 - ID: `JULIA-STARTUP-READING.2.22.2`
-  Status: `pending`
+  Status: `done`
+  Activation: `ad9a61c0ace5b6b093afa4cb779ac7f6481bdfc7`.
+  Verification tier: `focused`
+  Focused checks: Span/provenance RED/GREEN, Unicode/bounds, trace/copy/direct, book/integrity.
+  Canonical trigger: Deferred2.22.3/final push.
+  Claim verification: none: Authored correctness assertions; no performance claim.
   Goal: Validate projected function line coordinates against their exact authored scalar spans.
   Dependencies: Startup prerequisites and .1.32 committed; coordinate typed-source and staged provenance owners.
   Acceptance: Derive line bounds from source and reject mismatches in definition/body/payload/job; retain scalar offsets, CR/LF and multibyte spelling. Audit source-slice provenance rather than treating mutually equal false metadata as authority. Add multiline/Unicode/empty/overlap and valid boundary twins with typed diagnostics.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: 692 GREEN after267 RED/425; direct3131,neutral,preservation3/book/recipe PASS; broader deferred.
+  Commit: `JULIA-STARTUP-READING.2.22.2: validate exact function source coordinates`.
 
 - ID: `JULIA-STARTUP-READING.2.22.3`
   Status: `pending`
   Goal: Close projected-function metadata recurrence and public teaching across supported carriers.
   Dependencies: .2.22.1/.2.22.2 and startup prerequisites.
   Acceptance: Recur JSON projection, staged execution, compile/descriptor/runtime, supported reconstructed/generated/emitted and semantic routes; retain ordinary source-parser controls and independent counterpart audit. Update public book and run designated canonical proof before closure.
+  Recipe audit: P3 after product set; fix primary bare fence labels; full-fence checks.
   Verification: `pending`
   Commit: `pending`
 
@@ -1841,11 +1847,11 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 
 ## Current Frontier
 
-Numeric/version .2.22.1 focused PASS; next source-coordinate .2.22.2. See MEMORY.md.
+Paused after .2.22.2; resume .2.28 only on director request. See MEMORY.md.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.22.2` | `pending` | Source-derived function coordinates. |
+| 1 | `JULIA-STARTUP-READING.2.28` | `pending` | Typed AST integer bounds. |
 
 ## Decisions
 
@@ -1882,6 +1888,8 @@ Numeric/version .2.22.1 focused PASS; next source-coordinate .2.22.2. See MEMORY
 - Source repairs retain startup prerequisites; those dependencies do not block source reading.
 
 ## Verification Log
+
+- `2026-11-25` .2.22.2:692 GREEN after267/425; direct3131, neutral/preservation3/book PASS.
 
 - `2026-11-25` .2.22.1:1918 GREEN after599/1319; direct1213, neutral, preservation4/book PASS; broader deferred.
 
@@ -1986,6 +1994,8 @@ Numeric/version .2.22.1 focused PASS; next source-coordinate .2.22.2. See MEMORY
 
 ## Commit Log
 
+- `2026-11-25` .2.22.2: validate exact function source coordinates.
+
 - `2026-11-25` .2.22.1: validate projected numeric metadata.
 
 - `JULIA-STARTUP-READING.2.24.1: validate complete function identifiers`.
@@ -2078,6 +2088,8 @@ Numeric/version .2.22.1 focused PASS; next source-coordinate .2.22.2. See MEMORY
 - Decomposition: `SESSION-STARTUP-READING.3.5.0 - freeze exact bounded Julia reading plan`.
 
 ## Changelog
+
+- `2026-11-25`: .2.22.2 exact lines/provenance; next .2.28.
 
 - `2026-11-25`: .2.22.1 numeric/version guards; next .2.22.2; generic AST .2.28 owned.
 

@@ -1,6 +1,6 @@
 ---
 id: julia-function-projection-metadata-gaps
-title: Julia projection enforces numeric metadata; source-coordinate and regex-balance repairs remain
+title: Julia projection enforces numeric and source metadata; admission and regex-balance repairs remain
 answers:
   - can Julia native typed AST integer overflow escape as InexactError
   - does Julia from_json bound integers before Int conversion
@@ -11,9 +11,9 @@ answers:
   - why does a compact Julia lifecycle regex brace fail validation
   - which tasks own Julia function projection metadata and lifecycle balance repairs
 date: 2026-11-25
-status: numeric/version repair focused passing; source-coordinate2.22.2, broader2.22.3 and balance2.21.3 remain pending
+status: numeric/version and source-coordinate repairs focused passing; broader2.22.3 and balance2.21.3 remain pending
 tags: [julia, startup, function-projection, validation, source-spans, regex]
-evidence: "JULIA-STARTUP-READING.1.32 reads UnicodeRuleLabel823-872, UserFunctionDefinitionShell1-810 and Validator1-640. Existing2536 plus selection1 and diagnostic118 assertions pass. Metadata repair .2.22.1-.3 and distinct downstream balance .2.21.3 are pending."
+evidence: "Historical .1.32 intake: UnicodeRuleLabel823-872, UserFunctionDefinitionShell1-810, Validator1-640; existing2536/selection1/diagnostic118 pass. Current numeric/source repairs .2.22.1/.2 pass focused checks; broader .2.22.3 and distinct balance .2.21.3 remain pending."
 reverify:
   - "JULIA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 JULIA_NUM_PRECOMPILE_TASKS=1 bash tools/run_julia_project_data.sh --project=julia -e 'include(\"julia/test/function_projection_numeric_metadata_test.jl\")'"
 ---
@@ -471,3 +471,12 @@ Verbatim from the clean activation; no fresh Lua audit or repair closure:
 The disposable recovery-producer fixture is retained alongside this leaf's
 preservation instrument in `docs/knowledge/inter-match-gap-julia-implementation-plan.md`,
 `JULIA_METADATA_RECOVERY_CHECK`.
+
+## November25 source-coordinate repair
+
+JULIA-STARTUP-READING.2.22.2 derives exact scalar endpoint lines and validates the
+singleton body source-slice provenance. Frozen692 moves267 RED/425 healthy to
+GREEN; direct3131 and neutral contracts pass. Current mechanism, source identities,
+normal discovery and preservation producer:
+[[julia-function-projection-source-coordinates]]. Original intake above remains
+historical; broader2.22.3 and generic-AST2.28 remain separate.

@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":1936,"lines":29,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-gap-slot-record-selection-guard.md","sha256":"eb92d09bcc99eab6eebb26b8cb58c5c40f5868602947feb9b6375f1d39d16db3","type":"member"}
 {"bytes":2025,"lines":31,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-gap-string-result-guards.md","sha256":"8078ebb089682d5c4fae9be2e0fb9e0579bb622c12202d4ff0f1b56694ad58ba","type":"member"}
 {"bytes":4008,"lines":43,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-generated-source-family-plan.md","sha256":"7c3efc51945da8938b306a824e7513b274fb4388ccecd3f340a806fc63b62003","type":"member"}
 {"bytes":7599,"lines":79,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-generated-source-scaffold.md","sha256":"c7932210cbb5c872b8b2665bdff2f98288d15c8856c1d1c16cf82d2950e893c8","type":"member"}
@@ -20,7 +21,7 @@
 {"bytes":3391,"lines":50,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-live-recognition-progress.md","sha256":"99e88650093684cd11362049dfc7730086f555624c19dc29247b88637826b0ad","type":"member"}
 {"bytes":2264,"lines":34,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-local-match-writer-presence-compatibility.md","sha256":"92a699c6e1ec2c93104ea5296c27e08ee9303dc332c5a4ebb241d1655d15b8c5","type":"member"}
 {"bytes":3603,"lines":60,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-local-verification-gate.md","sha256":"4a6e04e60e3f4725fba415e68012f193357aa30fd816a4117e0cef204383dcae","type":"member"}
-{"bytes":5360,"lines":79,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-logical-helper-execution.md","sha256":"81ceb7eb925528d4270fea9f95f289bb955edc9fbb8eb3a994ec8dcc36788796","type":"member"}
+{"bytes":6489,"lines":89,"owner":"JULIA-STARTUP-READING.2.22.2","path":"docs/knowledge/julia-logical-helper-execution.md","sha256":"d1574de590b8bbd3e2633523594d417e2423548c87f3a667b656de3883623d48","type":"member"}
 {"bytes":2900,"lines":16,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-logical-result-source-guards.md","sha256":"a30bf842f3a1b4dfa329cd8256a36e6111f5dc8066e6fe8e407c8b42a124f1db","type":"member"}
 {"bytes":3207,"lines":38,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-lossless-child-carrier-readiness.md","sha256":"025738b3174f412c9d228d4a4a1b53ada688f414ef601a3891bb96fa42d0c377","type":"member"}
 {"bytes":1629,"lines":25,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-marker-switch-chain-selection.md","sha256":"dd8b1d37b03ece0ed7a81b468804a2ae34f2cd1e6a14b584faf408d7efd35b8b","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":8233,"lines":148,"owner":"JULIA-STARTUP-READING.2.14.2","path":"docs/knowledge/julia-staged-diagnostic-byte-boundaries.md","sha256":"653ad04263d03a7906796e9d5be5f5e9ba654c806d8df8a2c7aaae6cf1b13de9","type":"member"}
 {"bytes":12971,"lines":232,"owner":"DART-STARTUP-READING.2.17.3","path":"docs/knowledge/julia-staged-diagnostic-hard-caps.md","sha256":"0ec64dd8f97e5d7716583aef4ef361e102f8e2dc3949b91b4e8784dee5d8fc48","type":"member"}
 {"bytes":4794,"lines":80,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-staged-function-body-registry.md","sha256":"be6f2d47a7f2a543b95a64dcd738ffa346b358011084cae25bad12942c35bbbe","type":"member"}
-{"bytes":3280,"lines":54,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-staged-function-descriptor-shape.md","sha256":"71ee9761850181db1052de5caf70ba0e4712f43cc30b0004502f951f7386b76b","type":"member"}

@@ -550,6 +550,32 @@ node-position fallback. The generic typed-AST decoder is a separate API boundary
 direct native `from_json` calls with an oversized `UInt64` still raise
 `InexactError`; that decoder's range validation remains pending.
 
+For supplied Julia definition nodes, offsets count Unicode scalars from zero and
+`end` is exclusive. Projection validates both copied source text and line bounds
+against the original source. Each endpoint line is one plus the number of LF
+characters before that offset: CRLF advances one line, while a lone CR remains a
+scalar without advancing a line. Emoji and combining characters retain their
+authored spelling and scalar counts. For example:
+
+```text
+# 🙂
+fn normal() {
+ return("é")
+}
+```
+
+The definition starts on line 2. Its body starts just after `{` on line 2 and
+ends just before `}` on line 4; its exclusive endpoint therefore has line 4.
+An empty body has equal start/end offsets and lines, and definitions may end at
+EOF. Stripping preserves scalar length and the original CR/LF characters.
+
+The function body's payload and parse-job spans must equal that independently
+validated body span. Its payload must also contain exactly one `source_slice`
+provenance entry identifying the same span. Equal false line numbers or a span
+pointing to identical text elsewhere are rejected with
+`UserFunctionDefinitionException` before body staging. These checks apply to the
+existing function-definition grammar and preserve caller-owned input objects.
+
 ## Stage 3: validate the source envelope
 
 Before bootstrap parsing, LinkedSpec validates obvious `.spec` source-shape problems through a dedicated validation owner (in the Perl reference backend, `LinkedSpec::Validation` — 1,368 lines, its largest single-purpose validation owner).

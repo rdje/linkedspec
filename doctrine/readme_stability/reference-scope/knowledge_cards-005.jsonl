@@ -1,4 +1,5 @@
 {"member_count":128,"schema_version":1,"surface":"knowledge_cards","type":"reference_scope_page"}
+{"bytes":3280,"lines":54,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-staged-function-descriptor-shape.md","sha256":"71ee9761850181db1052de5caf70ba0e4712f43cc30b0004502f951f7386b76b","type":"member"}
 {"bytes":8192,"lines":149,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-staged-registry-pattern-boundaries.md","sha256":"9cdc4c9544c3386f14aa60b8f80439bb029d230bb968c536af3d88aae29cbe0f","type":"member"}
 {"bytes":4445,"lines":75,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-staged-result-isolation-test-gap.md","sha256":"8a8bc7a2daaba4cb74788aa9e16cf369ba3a49812ff8bcc462190be100c8527f","type":"member"}
 {"bytes":2553,"lines":36,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-starter-corpus-batch.md","sha256":"aa1eae579f47ecab03292cb15ce5f71fcb70ec6f328c0a03399425efa3b3be34","type":"member"}
@@ -126,4 +127,3 @@
 {"bytes":3013,"lines":38,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-helper-regex-split-mutation-preflight.md","sha256":"5dae604624b04e716dcfa431d3129d62dda6c878416b715d256ea6c9e9c059f6","type":"member"}
 {"bytes":4368,"lines":64,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-implicit-blind-iteration-collections.md","sha256":"fa7299fbe3c011e57f07ef6c159497aebdea4b2c4a679a76dad116e99810e391","type":"member"}
 {"bytes":3691,"lines":20,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-index-source-guards.md","sha256":"2b6396c10ce820b142b7752f93ae2dbd8a1e808896a2073eaa8874507ffb3ad3","type":"member"}
-{"bytes":12011,"lines":193,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/lua-interpreter-callable-reading-and-child-false-gap.md","sha256":"98451ee20b89e695e52b7b7f7d9d8f1f8f22b4fa0a77f38b1664b3d52bb3865a","type":"member"}

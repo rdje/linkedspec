@@ -77,3 +77,13 @@ checks pass with no old oracle changes; [[julia-runtime-array-helpers]] owns the
 bounded mechanism. Full context/portable admission remains separate.
 
 Logical free-source/ordinary-prefix guards after Array bridges are separately repaired by Julia65.4: [[julia-logical-result-source-guards]]. Direct rejection/valid false-null-empty with already work; eager producer/typed Bool/truth/arity/scalar_result remain unchanged. Safe Lua/full23.4 separate.
+
+## Closed .1.36 narrative retained for source-coordinate activation
+
+JULIA-STARTUP-READING.2.22.2 routes only these original fields from clean
+ad9a61c0ace5b6b093afa4cb779ac7f6481bdfc7. Original scope, credit, findings and all Goal/Acceptance fields remain unchanged.
+
+```text
+  Comprehension: Logical completion checks all in-process invalid arities and primary failure text, plus three positive/one negative offline emitted modules. Map-leaves consumer proves typed source/AST, stable success/failure rows, atomicity, unrelated effects, guard release, continuation timing, copied aggregates, shadow identity,18 pre-operand rows plus set_key, malformed carriers and actual emitted loading. MCP binding covers clone/schema/canonical JSON; admission prefix owns role/fixture inventories, observed semantic indexes, hostile I/O and raw framing. Admission suffix remains unread.
+  Knowledge: Append exact ranges and current proof to docs/knowledge/julia-logical-helper-execution.md, docs/knowledge/map-leaves-mutation-julia-runtime.md and docs/knowledge/julia-mcp-implementation-admission.md; prior dated evidence is preserved.
+```
