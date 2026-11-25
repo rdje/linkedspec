@@ -81,9 +81,23 @@ Top::
  }
 ```
 
-Julia's native source parser and lifecycle validator retain grouped patterns
-such as `/([})])/`. The action parser still fails to lower this example with an
-unpaired parenthesis in a character class nested inside a group.
+An unpaired parenthesis inside a character class belongs to the pattern.
+The class below matches a digit, `)` or `}`. This action returns `true`:
+
+```text
+Top::
+ I {
+   return(matches("}", /([[:digit:])}])/))
+ }
+```
+
+A slash immediately before an opening parenthesis can also call the division
+helper. In this action, `/(8, 2)` returns `4`:
+
+```text
+Top::
+ I { return(/(8, 2)) }
+```
 
 ## Dart lower-bound shorthand
 

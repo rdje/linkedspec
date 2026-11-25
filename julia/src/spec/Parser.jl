@@ -1327,10 +1327,7 @@ function _regex_group_close(chars::Vector{Char}, position::Int, delimiter::Int)
             position += 2
             continue
         elseif char == '['
-            # A bracket immediately after [ or [^ is a class member.
-            opening = _has_char_at(chars, position + 1, '^') ? position + 1 : position
-            _has_char_at(chars, opening + 1, ']') && (opening += 1)
-            after_class = _skip_delimited_literal(chars, opening, ']')
+            after_class = _regex_class_end(chars, position, delimiter)
             after_class === nothing && return nothing
             position = after_class
             continue
@@ -1339,6 +1336,30 @@ function _regex_group_close(chars::Vector{Char}, position::Int, delimiter::Int)
         elseif char == ')'
             depth -= 1
             depth == 0 && return position
+        end
+        position += 1
+    end
+    return nothing
+end
+
+function _regex_class_end(chars::Vector{Char}, opening::Int, delimiter::Int)
+    position = opening + 1
+    _has_char_at(chars, position, '^') && (position += 1)
+    # A leading bracket is a class member.
+    _has_char_at(chars, position, ']') && (position += 1)
+    while position < delimiter
+        char = chars[position]
+        if char == '\\'
+            position += 2
+            continue
+        elseif char == ']'
+            return position + 1
+        elseif char == '[' && _has_char_at(chars, position + 1, ':')
+            after_name = _skip_delimited_literal(chars, position + 1, ':')
+            if after_name !== nothing && after_name < delimiter && chars[after_name] == ']'
+                position = after_name + 1
+                continue
+            end
         end
         position += 1
     end

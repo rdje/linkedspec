@@ -2212,10 +2212,14 @@ end
 function _action_looks_like_regex_start(text::String, index::Int)
     chars = collect(text)
     next = index + 1 < length(chars) ? chars[index + 2] : '\0'
-    if next == '(' || next == '\0' || isspace(next)
+    if next == '\0' || isspace(next) ||
+        !_action_regex_operand_context(chars, index; newline_delimits = next == '(')
         return false
     end
-    return _action_regex_operand_context(chars, index)
+    next == '(' || return true
+    # A complete grouped regex and a division call both start with /(.
+    following = _skip_regex_literal(chars, index + 1)
+    return following !== nothing && _action_regex_covers(chars, index + 1, following)
 end
 
 function _action_regex_operand_context(chars::Vector{Char}, index::Int; newline_delimits::Bool = false)
@@ -2229,7 +2233,7 @@ function _action_regex_operand_context(chars::Vector{Char}, index::Int; newline_
     if prev_index < 0
         return true
     end
-    return chars[prev_index + 1] in "([{,=:"
+    return chars[prev_index + 1] in "([{,=:;"
 end
 
 function _action_outer_delimiter_is_balanced(text::String, open::Char, close::Char)

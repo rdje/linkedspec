@@ -6,11 +6,13 @@ answers:
   - how does the Julia spec parser preserve multiline regex whitespace
   - can an unfinished action regex consume a following rule
   - why does a grouped regex with a class parenthesis become Julia raw action code
+  - how does Julia distinguish grouped regex from division in action delimiters
 date: 2026-11-25
-status: focused parser and validation repair; action delimiter and carrier admission pending
+status: focused parser, validation and action delimiter repairs; carrier admission pending
 tags: [julia, spec-parser, action, regex, lifecycle]
 reverify:
   - "JULIA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 JULIA_NUM_PRECOMPILE_TASKS=1 bash tools/run_julia_project_data.sh --project=julia julia/test/outer_regex_brace_collection_test.jl"
+  - "JULIA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 JULIA_NUM_PRECOMPILE_TASKS=1 bash tools/run_julia_project_data.sh --project=julia julia/test/grouped_action_regex_test.jl"
 ---
 
 `JULIA-STARTUP-READING.2.21.1` corrects
@@ -64,12 +66,45 @@ For the direct testsets, use the managed selector in
 `JULIA_GROUP32_EXISTING`, selecting only `Action AST parser`, `Spec parser`
 and `Spec validation`, and including the two lifecycle files named above.
 
-## Remaining action delimiter failure
+## Grouped regexes in action delimiter scans
 
-`parse_action_block(raw"""return(matches("}", /([})])/))""")` returns an
-`ActionRawExpr` where a typed call is expected. The public outer source parser
-retains the full block and the lifecycle validator accepts it. The
-`ActionParser._action_looks_like_regex_start` check rules out any slash
-followed by `(`, so the action delimiter scan sees the class member `)`
-as an action delimiter. `JULIA-STARTUP-READING.2.21.4` owns this downstream
-repair. Shared native and carrier admission remains with `.2.21.2`.
+`parse_action_block(raw"""return(matches("}", /([})])/))""")` formerly
+produced `ActionRawExpr`. The public outer parser already retained that
+source and the lifecycle validator accepted it. The action scanner ruled out
+any slash followed by `(`, so it treated the class member `)` as an action
+delimiter.
+
+`JULIA-STARTUP-READING.2.21.4` uses the shared closed-regex check when the
+action scanner sees `/(` in operand position. The same check skips POSIX
+class names so their internal closing brackets cannot end the enclosing
+character class. Nested division, escaped slashes, quoted text, the
+semicolon and newline statement separators and incomplete operands retain
+their respective boundaries. The public braced examples execute through
+native compilation. Compact argument extraction remains with `.2.20.1`
+and multi-carrier admission with `.2.21.2`.
+
+The frozen grouped-action test reports 29 failures and 40 healthy assertions
+on the preimage and passes all 69 on the repair. Selected spec parser,
+validator, Action AST and lifecycle suites contribute 621 direct assertions.
+To replay the old action scanner and grouped-class decision in process:
+
+```bash
+JULIA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 JULIA_NUM_PRECOMPILE_TASKS=1 \
+  bash tools/run_julia_project_data.sh --project=julia --startup-file=no - <<'JL'
+using LinkedSpecJulia
+base = "3da1e2aabf759adc500996a8628668c91ea726f8"
+for (path, names) in (
+    ("julia/src/action/ActionParser.jl", (:_action_regex_operand_context, :_action_looks_like_regex_start)),
+    ("julia/src/spec/Parser.jl", (:_regex_group_close,)),
+)
+    old = read(`git show $base:$path`, String)
+    for name in names
+        declaration = only(node for node in Meta.parseall(old).args
+                           if node isa Expr && node.head == :function &&
+                           node.args[1] isa Expr && node.args[1].args[1] == name)
+        Core.eval(LinkedSpecJulia, declaration)
+    end
+end
+include(joinpath(pwd(), "julia/test/grouped_action_regex_test.jl"))
+JL
+```

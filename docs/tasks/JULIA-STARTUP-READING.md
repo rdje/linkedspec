@@ -1609,13 +1609,25 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Additional evidence: Require validator .2.21.3 and action scanning .2.21.4 before closure.
 
 - ID: `JULIA-STARTUP-READING.2.21.4`
-  Status: `pending`
+  Status: `done`
   Goal: Distinguish grouped regex operands from division in Julia action delimiter scanning.
   Dependencies: .2.21.1 and .2.21.3; coordinate compact extraction .2.20.1.
   Evidence: `return(matches("}", /([})])/))` becomes ActionRawExpr in parse_action_block. The native outer AST and validator retain this operand. ActionParser._action_looks_like_regex_start rejects /(; the delimiter and splitting passes then see the class parenthesis as an action token.
   Acceptance: Recover typed calls and normal execution for grouped regex with unpaired class parentheses; retain division, quote, escape and malformed controls. Cover delimiter and split consumers; route broader proof to .2.21.2.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Grouped operands, parser/lifecycle suites and book.
+  Canonical trigger: none; .2.21.2 owns admission.
+  Claim verification: none: Authored correctness assertions.
+  Verification: docs/knowledge/julia-outer-regex-brace-collection.md.
+  Commit: `JULIA-STARTUP-READING.2.21.4: recognize grouped regex in action scans`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Typed and runtime RED.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Slash-group exclusion.
+  - [x] **FIX** — Shared regex qualification.
+  - [x] **ADDRESSED (verified)** — Grouped regex and POSIX classes.
+  - [x] **NO REGRESSION** — Division, separators and existing suites.
+  - [x] **LOCKSTEP** — Book/card.
 
 - ID: `JULIA-STARTUP-READING.3`
   Status: `done`
@@ -1904,11 +1916,11 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 
 ## Current Frontier
 
-Outer block collection and lifecycle balance are focused-verified. Repair action delimiter scanning next.
+Grouped action delimiters are focused-verified. Repair compact argument extraction next.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.21.4` | `pending` | Preserve grouped regex operands while splitting actions. |
+| 1 | `JULIA-STARTUP-READING.2.20.1` | `pending` | Preserve compact arguments and diagnose malformed endings. |
 
 ## Decisions
 

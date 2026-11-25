@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-25 — share grouped operand recognition with Julia action scans
+
+Delimiter matching and statement splitting now use the shared closed-regex check for an operand starting with slash and opening parenthesis. POSIX class names keep their internal closing brackets inside the containing character class. Grouped regex cases pass typed AST and native runtime assertions while true division, escaped slash, quoted pattern text and incomplete operands retain their boundaries. Frozen 69 passes after 29 RED and 40 healthy checks. Compact extraction .2.20.1 is next.
+
 ## 2026-11-25 — preserve closed regex operands during outer brace collection
 
 Outer collection records where a closed slash operand ends and skips its braces while keeping the original lines. It trims indentation outside a continued regex. Grouped-operand recognition also serves lifecycle validation and treats a class parenthesis as a regex character. Multiline recovery keeps an unfinished operand from taking the slash of a following regex-bearing rule after a possible structural close. Frozen 144 checks pass after 76 RED and 68 healthy checks on the pinned preimage. The separate action splitter still treats an unpaired parenthesis inside a grouped pattern as action syntax. Exact closed .1.17 and .1.18 narrative moves to its respective numeric and input-slice cards.

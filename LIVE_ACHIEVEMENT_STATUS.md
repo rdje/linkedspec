@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-JULIA-STARTUP-READING.2.21.1 preserves closed regex operands in braced actions. All 144 focused assertions, 477 direct assertions and the book pass.
+JULIA-STARTUP-READING.2.21.4 preserves grouped regex operands during action scanning. All 69 focused assertions, 621 direct assertions and the book pass.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.21.1 preserves closed regex operands in braced actions. All 144 focused assertions, 477 direct assertions and the book pass.
+JULIA-STARTUP-READING.2.21.4 preserves grouped regex operands during action scanning. All 69 focused assertions, 621 direct assertions and the book pass.
 
 ## Next Action
 
-Activate JULIA-STARTUP-READING.2.21.4 for grouped regexes in action delimiter scanning.
+Activate JULIA-STARTUP-READING.2.20.1 for compact action arguments and delimiter diagnostics.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.21.4 — Grouped action regexes and POSIX classes. Frozen 69, direct 621 and book pass.
 - JULIA-STARTUP-READING.2.21.1 — Outer brace collection preserves closed regex and multiline whitespace. Frozen 144, direct 477 and book pass.
 - JULIA-STARTUP-READING.2.21.3 —Lifecycle regex-brace validation; 91 focused and direct dependents pass.
 - JULIA-STARTUP-READING.2.28 —Typed AST integer range and exact errors; focused3328/book pass.
@@ -29,7 +30,6 @@ Activate JULIA-STARTUP-READING.2.21.4 for grouped regexes in action delimiter sc
 - JULIA-STARTUP-READING.2.14.2 —Both native hard caps; frozen53/390, native9/255, original11/call13 and full legacy-input preservation PASS; full carriers deferred.
 - DART-STARTUP-READING.2.17.5 —Rust hard caps; frozen39/native2/original11/crate/format and complete prior-consumer input preservation PASS; full carriers deferred.
 - DART-STARTUP-READING.2.17.4 —Perl hard caps and both undef bypasses repaired; frozen39/direct143/original11/preflight2/one-depth3/syntax PASS; full adoption pending.
-- DART-STARTUP-READING.2.17.2 —Hard byte caps/fixed terminal error; frozen58/direct19/original11/analysis/format PASS; other ports and carriers pending.
 
 ## History
 
