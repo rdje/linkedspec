@@ -1,25 +1,25 @@
 # MEMORY
 
-- activation_commit: `8033691ac16eb44a9f05a72e00e0855108c75011` — clean Julia complete-identifier activation; derive HEAD from Git.
-- latest_completed_leaf: `JULIA-STARTUP-READING.2.24.1`; subject `JULIA-STARTUP-READING.2.24.1: validate complete function identifiers`.
-- active_work_unit: `JULIA-STARTUP-READING.2.24.1` complete; next `JULIA-STARTUP-READING.2.22.1` pending activation.
+- activation_commit: `c026b28b50750bec6dc71812ab64ba319de941c3` — clean Julia projected-numeric-metadata activation; derive HEAD from Git.
+- latest_completed_leaf: `JULIA-STARTUP-READING.2.22.1`; subject `JULIA-STARTUP-READING.2.22.1: validate projected numeric metadata`.
+- active_work_unit: `JULIA-STARTUP-READING.2.22.1` completed with focused checks; next `JULIA-STARTUP-READING.2.22.2` pending activation.
 - run_state: Full PNT, product first under22/24; continue until paused/stopped or exhausted.
-- next_action: From clean HEAD activate Julia2.22.1; read canonical schema/version intake and all numeric metadata consumers, then repair strict neutral types.
-- in_flight_uncommitted: None after this commit; no running job. Derive clean HEAD from Git before activating the next leaf.
-- local_execution_record: .linkedspec-data/julia-identifier-current-jobs.json; actual jobs, controls and source identities.
-- latest_checkpoint: Complete-identifier frozen546 GREEN after72 RED/474 controls; direct537 gives1083 PASS. Neutral contracts, exact1.34 routing/full node/cards/contracts plus3 corruption controls and rendered book PASS.
-- current_home: docs/knowledge/julia-null-selector-and-identifier-validation-gaps.md; named2.23.1 and identifier2.24.1 focused passing, broader leaves deferred.
+- next_action: From clean HEAD activate Julia2.22.2; read source-coordinate/provenance requirements and derive span lines from exact authored source.
+- in_flight_uncommitted: None after this commit; no running job. Derive current clean HEAD from Git before activating the next leaf.
+- local_execution_record: .linkedspec-data/julia-metadata-current-jobs.json; actual jobs, controls and source identities.
+- latest_checkpoint: Corrected frozen1918 GREEN after599 RED/1319 controls on exact c026b preimage, restored/verified; direct1213 gives3131 focused PASS. Neutral, exact closed-node/card/intake/contracts plus4 corruption controls and book PASS.
+- current_home: docs/knowledge/julia-function-projection-metadata-gaps.md; numeric2.22.1 focused passing; coordinate2.22.2 and admission2.22.3 remain.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
 - other_product_homes: docs/knowledge/dart-large-number-helper-corruption.md; docs/knowledge/dart-helper-unicode-order-gap.md; docs/knowledge/dart-slice-end-overflow.md. Use Knowledge Map if a path/query changed; do not excavate old live chronology.
 - canonical_boundary: Shared diagnostic proof is historical78091187 with69 inputs retained. Dart numeric0e87/Dart named6ee and this Julia unit are focused; Julia2.23.2 owns runner/source-view successor and broader admission before a new canonical/push boundary.
-- deferred_verification: Julia2.23.2/2.24.2; Dart2.22.2/2.23.2/70.3 and older Dart2.8.2/2.9.2/2.10/2.12.3/2.13.3/2.14.2/2.15.2/2.16.2/2.28.2; startup54.3/full3.2/51.1 retain owners until the product set is ready.
+- deferred_verification: Julia2.22.3/2.23.2/2.24.2; Dart2.22.2/2.23.2/70.3 and older native admission leaves retain owners until the product set is ready; startup54.3/full3.2/51.1 remain.
 - deferred_decisions: Hard caps settled and native/carrier adoption complete under shared2.17.3; canonical receipt governs landing. Mixed2.12.4 and Entry3.2.3.1 retain nonblocking questions.
-- secondary_findings: DART2.30 owns returned-marker charge27 versus peer1, deferred P2 after byte repair. DART2.27 owns stale Perl-only emitter intro; SPEC…7.2.2.1 owns quoted helper metadata. Keep secondary work deferred under24.
+- secondary_findings: Julia2.28 owns native UInt64 generic AST overflow, P2 after2.22.2; current projection now guards its domain. DART2.30 owns node charge27 versus peer1; DART2.27/ SPEC…7.2.2.1 retain their prior secondary owners.
 - discussion: PARSER-AUTHORING-APIS.8–.12/closure6 stay deferred. Canonical docs/knowledge/parser-authoring-dbinp-intake.md owns the service/AST agenda; prefer coherent native APIs with no additional mandatory file, optional manifests only after a worked flow proves need.
 - maintenance: Artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain deferred owners. Known managed-wrapper setpgid recurrence remains SESSION.7-owned; it did not prevent the verified final book render.
 - cleanup: Last record2026-11-21T05:17:44Z; due secondary cleanup remains deferred while product work is available. Preserve authored/unique inputs and active outputs; generated data stays ignored on this repository volume.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
-- session_health: Long context has caused avoidable setup/staging corrections; prefer a fresh session after clean committed handoff. Full PNT remains active until directed otherwise.
+- session_health: Repeated harness setup errors in this unit show context fatigue; prefer fresh context after the clean committed handoff. Exact corrected preimage RED/GREEN and independent suites pass; full PNT remains active.

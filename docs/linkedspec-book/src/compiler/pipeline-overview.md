@@ -526,6 +526,30 @@ identifier. Likewise, `ctx` remains reserved as a parameter; appending a newline
 does not create a usable parameter name. These checks preserve the supplied value
 in the diagnostic rather than silently changing it.
 
+Julia also validates the numeric metadata of supplied definition nodes before
+staging their bodies:
+
+| Record | Required version | Signature |
+| --- | --- | --- |
+| Fixed function definition | `1` | `params` plus integer `arity` |
+| Variadic function definition | `2` | version-1 `callable_signature`, integer `min_arity`, null `max_arity` |
+| Final-codeblock function definition | `1` | `fixed_params`, `codeblock_param`, and `parameter_kinds` |
+| Function-body payload and parse job | `1` in each record | The matching definition's signature |
+
+Version, arity, minimum-arity, and offset/line fields consumed by projection must
+be non-negative integers that fit Julia's `Int`; line bounds must also be positive
+and ordered. For example, supply `"version": 1`, not `true`, `"1"`, `1.5`, or
+`null`. Required versions must be present. Validation uses the supplied object's
+decoded value types; the caller's JSON decoder determines those types, and this
+API does not recover the original numeric token spelling.
+
+Invalid numeric fields in a definition raise `UserFunctionDefinitionException`
+before body staging or compiled artifacts are constructed. Grammar error nodes
+retain `SpecParseException`, including when unusable line metadata requires the
+node-position fallback. The generic typed-AST decoder is a separate API boundary:
+direct native `from_json` calls with an oversized `UInt64` still raise
+`InexactError`; that decoder's range validation remains pending.
+
 ## Stage 3: validate the source envelope
 
 Before bootstrap parsing, LinkedSpec validates obvious `.spec` source-shape problems through a dedicated validation owner (in the Perl reference backend, `LinkedSpec::Validation` — 1,368 lines, its largest single-purpose validation owner).

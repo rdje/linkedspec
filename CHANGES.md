@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-25 — validate projected Julia numeric metadata
+
+JULIA-STARTUP-READING.2.22.1 excludes booleans and checks integer range before conversion across projection metadata, requires version1 for both function-body sidecars and protects error-node line conversion. Fixed/final-v1 and variadic-v2 retain their contracts. Corrected1918 passes after599 RED/1319 controls against exact c026b preimage with verified restoration; direct1213 gives3131 focused assertions. Neutral contracts, exact narrative/intake/card/contracts and4 corruption controls pass; book renders. Draft oracle/runner setup errors are disclosed in the canonical card. The retained replay recipe persists a verified backup/recovery record before replacement; its normal and injected-failure fixture passes. Generic AST native overflow remains separately owned2.28, P2 after source-coordinate2.22.2; broader2.22.3 is deferred.
+
 ## 2026-11-25 — validate complete Julia function identifiers
 
 JULIA-STARTUP-READING.2.24.1 replaces the shared dollar anchor with strict whole-string anchors across nine registry/projection callers. Function and ordinary/variadic/final-codeblock parameters reject newline suffixes before namespace checks, retaining exact values and existing exception types. Frozen546 passes after72 RED/474 controls; direct537 gives1083 focused assertions. Both neutral contracts, exact prior-node/card/contracts with3 corruption controls and rendered book pass. New regression enters normal discovery. Broader2.24.2 stays deferred; next product2.22.1 fixes projected numeric metadata. Normal history rollover retains exact older records without changing limits.

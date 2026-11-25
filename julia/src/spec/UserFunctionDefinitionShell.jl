@@ -359,6 +359,12 @@ function _validate_body_payload(
 )
     object = _ufd_object(payload, "function_definition node $index body_payload")
     _ufd_assert_string_field(object, "kind", "staged_payload", index)
+    version = _ufd_int_field(object, "version", index)
+    if version != 1
+        throw(UserFunctionDefinitionException(
+            "function_definition node $index body_payload has unsupported version $version",
+        ))
+    end
     _ufd_assert_string_field(object, "node_kind", "function_definition", index)
     _ufd_assert_string_field(object, "payload_kind", "function_body", index)
     _validate_function_body_parent_path(object, "body_payload", index)
@@ -402,6 +408,12 @@ function _validate_body_parse_job(
 )
     object = _ufd_object(job, "function_definition node $index body_parse_job")
     _ufd_assert_string_field(object, "kind", "parse_job", index)
+    version = _ufd_int_field(object, "version", index)
+    if version != 1
+        throw(UserFunctionDefinitionException(
+            "function_definition node $index body_parse_job has unsupported version $version",
+        ))
+    end
     _ufd_assert_string_field(object, "node_kind", "function_definition", index)
     _ufd_assert_string_field(object, "payload_kind", "function_body", index)
     _validate_function_body_parent_path(object, "body_parse_job", index)
@@ -751,7 +763,12 @@ end
 
 function _ufd_int_field(object::Dict{String,Any}, field::String, index::Int)
     value = get(object, field, nothing)
-    if value isa Integer && value >= 0
+    if value isa Integer && !(value isa Bool) && value >= 0
+        if value > typemax(Int)
+            throw(UserFunctionDefinitionException(
+                "function_definition node $index field '$field' is outside the supported integer range 0..$(typemax(Int))",
+            ))
+        end
         return Int(value)
     end
     throw(UserFunctionDefinitionException(
@@ -774,7 +791,7 @@ function _function_definition_error(object::Dict{String,Any}, index::Int)
     if span_value isa AbstractDict
         span = _ufd_object(span_value, "source_span")
         line_start = get(span, "line_start", nothing)
-        if line_start isa Integer
+        if line_start isa Integer && !(line_start isa Bool) && 0 <= line_start <= typemax(Int)
             line = Int(line_start)
         end
     end

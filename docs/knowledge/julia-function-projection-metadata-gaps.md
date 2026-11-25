@@ -1,20 +1,74 @@
 ---
 id: julia-function-projection-metadata-gaps
-title: Julia function projection accepts malformed metadata and lifecycle validation counts regex braces
+title: Julia projection enforces numeric metadata; source-coordinate and regex-balance repairs remain
 answers:
+  - can Julia native typed AST integer overflow escape as InexactError
+  - does Julia from_json bound integers before Int conversion
   - can Julia function projection accept boolean version or arity fields
   - does Julia validate projected function payload versions
   - does Julia validate function line spans against source text
   - can caller supplied function nodes retain false line numbers through execution
   - why does a compact Julia lifecycle regex brace fail validation
   - which tasks own Julia function projection metadata and lifecycle balance repairs
-date: 2026-09-11
-status: confirmed native limitations; repairs pending behind startup prerequisites
+date: 2026-11-25
+status: numeric/version repair focused passing; source-coordinate2.22.2, broader2.22.3 and balance2.21.3 remain pending
 tags: [julia, startup, function-projection, validation, source-spans, regex]
 evidence: "JULIA-STARTUP-READING.1.32 reads UnicodeRuleLabel823-872, UserFunctionDefinitionShell1-810 and Validator1-640. Existing2536 plus selection1 and diagnostic118 assertions pass. Metadata repair .2.22.1-.3 and distinct downstream balance .2.21.3 are pending."
 reverify:
-  - "Run both repository-managed bash blocks below; no complete package or canonical gate is required for this reading replay."
+  - "JULIA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 JULIA_NUM_PRECOMPILE_TASKS=1 bash tools/run_julia_project_data.sh --project=julia -e 'include(\"julia/test/function_projection_numeric_metadata_test.jl\")'"
 ---
+
+## November25 focused numeric/version repair
+
+JULIA-STARTUP-READING.2.22.1 checks decoded integer types and representability
+before conversion in `julia/src/spec/UserFunctionDefinitionShell.jl`.
+`_ufd_int_field` excludes booleans, retains existing non-negative-integer errors
+for invalid types/negative values, and gives a typed range error above `typemax(Int)`.
+Its eleven call sites cover outer definition version/arity, both sidecar versions,
+staged arity, four span components and signature version/minimum arity. Both
+function-body sidecars require version1. Fixed/final definitions retain version1;
+variadic definitions retain version2 with a version1 signature and null maximum.
+Error-node line conversion is separately guarded; unusable metadata retains the
+existing node-position `SpecParseException` fallback instead of a host conversion
+error. Valid finite error lines and existing final-codeblock union diagnostics remain.
+
+`julia/test/function_projection_numeric_metadata_test.jl` passes1918 assertions
+unchanged after its corrected oracle fails599 / passes1319 against the exact
+committed preimage `c026b28b50750bec6dc71812ab64ba319de941c3`. The replay wrapper
+restores and hash-checks the candidate source in `finally`; no restoration remains
+pending. Earlier draft counts are superseded: initial setup mistook JSON3's decoded
+Float64 for native UInt64; the draft oracle omitted the parse-error formatter prefix,
+then expected rejection of JSON-decoded integer1 and the wrong final-union message.
+These harness assumptions were corrected and the actual preimage rerun before
+accepting GREEN. No product behavior was weakened to satisfy those expectations.
+
+The final test distinguishes native dictionaries from actual JSON reconstruction,
+compares quiet/traced projection and staged-entry errors, verifies trace decisions
+and unchanged inputs, exercises every interpreted span integer, native UInt64/BigInt
+range failures, the representable upper boundary, and exclusive-null maximum arity.
+Six coherent zero/one-fixed-parameter source families retain ordinary parsing,
+body staging, native/reconstructed compilation and runtime output. Native1.0 is
+rejected; JSON3 currently decodes1.0 to integer1, which is validated as an integer.
+Fractional1.5 remains a decoded floating rejection control. This API consumes
+objects, not raw JSON token spelling.
+
+The function projection now rejects malformed job integers earlier with
+`UserFunctionDefinitionException`; the separate generic AST decoder retains its
+existing `SpecAstException` domain and separately owned overflow limitation below.
+Provenance records and source-derived line/coordinate agreement remain2.22.2-owned;
+this leaf audits and guards fields interpreted by the current projection. Broader
+serialized/generated/emitted/MCP/counterpart admission remains2.22.3, coordinated
+with runner/source-view successor2.23.2. The historical intake/recipes below remain
+unchanged and describe their recorded predecessor, not the repaired current state.
+
+Direct projection27/source-parser7/staged-registry39/descriptor28/frontend-trace28
+pass129 assertions plus selection1. Variadic55/callable482/prior identifier546
+add1083, for1213 directly affected assertions and3131 with the new1918. Both neutral
+contracts and whole-node/card/contract/intake preservation with4 corruption controls pass.
+The generic AST source is byte-identical to activation; no new canonical or broad
+carrier proof is claimed.
+
+## Historical September11 intake
 
 ## Exact reading and comprehension
 
@@ -274,3 +328,146 @@ bash tools/run_python_project_data.sh tools/check_callable_signature_contract.py
 
 Related: [[julia-user-function-definition-projection]], [[julia-frontend-validation]],
 [[julia-unicode-rule-label-preflight]], [[julia-staged-function-body-registry]].
+
+## Original .2.22 parent intake retained at activation
+
+Verbatim from clean c026b28b50750bec6dc71812ab64ba319de941c3:
+
+```text
+  Evidence: UserFunctionDefinitionShell752-759 accepts Bool as Integer; payload validation omits version; span validation checks scalar text and positive line ordering without deriving lines. Native projection/staging/compile/runtime accept true definition version, payload version99 and source/body line99 for a line1 function.
+```
+
+## Owned generic typed-AST integer overflow — .2.28
+
+The .2.22.1 downstream audit confirms a separate native dictionary boundary:
+`from_json(SourceSpan, Dict("line_start" => typemax(UInt64), "line_end" => 1))`
+throws `InexactError` at `_ast_int`; a real grammar-produced `body_parse_job`
+whose `version` is changed to the same UInt64 value does likewise at
+`_ast_optional_int` through `from_json(StagedParseJob, job)`. Both helpers in
+`julia/src/spec/Ast.jl` exclude booleans but convert before checking host range.
+A caller receives a host conversion error instead of `SpecAstException`.
+
+Actual JSON3 reconstruction decodes that oversized integer token as Float64;
+both decoded controls already reject with their existing typed integer diagnostic.
+These observations distinguish native dictionary overflow from decoded JSON type
+rejection; no general claim of lexical integer-token preservation is made.
+
+JULIA-STARTUP-READING.2.28 owns the generic helper audit, range rejection, stable
+typed diagnostics and normal-carrier regression, priority P2 after source-coordinate
+repair2.22.2. The current projection repair checks its own domain before reaching
+these helpers; generic AST behavior remains unchanged here. Reproduce the required
+case with the one-line public call above. For the optional case, obtain the real
+job using `only(parse_user_function_definition_asts(source))["body_parse_job"]`,
+change only `version`, then call `from_json(StagedParseJob, job)`; `source` is
+`fn one(value) { return(value) }\nTop::\n /x/\n`. Use the managed Julia wrapper.
+
+## Focused replay producers
+
+Run the current regression through the front-matter command. The following retained
+producer reruns its corrected oracle against the actual committed preimage and
+restores the current source byte-for-byte, including on a failed test. Run only
+with ownership of this source and one available Julia memory slot; it must not
+race another writer. Outputs stay ignored. The observed predecessor is599 RED /
+1319 passing controls; the identical corrected test then passes1918 on the repair.
+
+```python JULIA_METADATA_PREIMAGE_RED
+from pathlib import Path
+import os, subprocess, hashlib, json
+base="c026b28b50750bec6dc71812ab64ba319de941c3"
+source=Path("julia/src/spec/UserFunctionDefinitionShell.jl")
+candidate=source.read_bytes()
+data=Path(".linkedspec-data")
+backup=data/("julia-metadata-source-"+hashlib.sha256(candidate).hexdigest()+".jl")
+if not backup.exists():
+    with backup.open("xb") as stream:
+        stream.write(candidate); stream.flush(); os.fsync(stream.fileno())
+assert backup.read_bytes()==candidate
+recovery=data/"julia-metadata-replay-recovery.json"
+assert not recovery.exists() or not json.loads(recovery.read_text())["restoration_pending"]
+preimage=subprocess.check_output(["git","show",base+":"+str(source)])
+state={"source":str(source),"backup":str(backup),
+       "candidate_sha256":hashlib.sha256(candidate).hexdigest(),
+       "preimage_sha256":hashlib.sha256(preimage).hexdigest(),"restoration_pending":True}
+def save_recovery():
+    temporary=recovery.with_suffix(".tmp")
+    with temporary.open("w") as stream:
+        json.dump(state,stream,indent=2); stream.flush(); os.fsync(stream.fileno())
+    os.replace(temporary,recovery)
+save_recovery()
+env=os.environ.copy()
+env.update(JULIA_NUM_THREADS="1",OPENBLAS_NUM_THREADS="1",JULIA_NUM_PRECOMPILE_TASKS="1")
+try:
+    assert source.read_bytes()==candidate,"source changed before replay"
+    source.write_bytes(preimage)
+    with open(".linkedspec-data/julia-metadata-replayed-red.log","wb") as output:
+        result=subprocess.run(["bash","tools/run_julia_project_data.sh","--project=julia","-e",
+            'include("julia/test/function_projection_numeric_metadata_test.jl")'],
+            env=env,stdout=output,stderr=subprocess.STDOUT)
+finally:
+    assert source.read_bytes()==preimage,"concurrent source change; preserve it"
+    assert hashlib.sha256(backup.read_bytes()).hexdigest()==state["candidate_sha256"]
+    source.write_bytes(backup.read_bytes())
+    assert source.read_bytes()==candidate
+    state["restoration_pending"]=False
+    save_recovery()
+assert result.returncode==1
+JULIA_METADATA_PREIMAGE_RED
+```
+
+The persisted backup and atomic recovery record precede source replacement. If a
+session dies, inspect `.linkedspec-data/julia-metadata-replay-recovery.json` before
+rerunning: verify the backup hash and the absence of a live replay job, then restore
+when the source matches the recorded preimage. Preserve a different source as an
+intervening edit and resolve that owned conflict. Retain the backup until restoration
+is verified. The first commit attempt was superseded143 with unchanged HEAD and no
+residual owned process groups to bring this retained producer up to the actual run's
+persisted-backup behavior; production source and passing test identities are unchanged.
+
+The direct producer below retains the existing test groups and derives includes
+from the repository root, so it also works from an ignored script directory.
+In the observed execution the first five groups and selection passed, then the
+initial runner's relative includes failed before the last three files. Only those
+unreached files were rerun with the corrected root-derived paths; the earlier
+passing groups were retained. This is focused compatibility, not full CI.
+
+```julia JULIA_METADATA_DIRECT
+using LinkedSpecJulia, JSON3, Test
+const REPO_ROOT=pwd()
+const CORPUS_ROOT=joinpath(REPO_ROOT,"rust","linkedspec-runtime","tests","corpus")
+const DESCRIPTOR_CONTRACT=JSON3.read(read("capability_conformance/outward_descriptor_contract.json",String),Dict{String,Any})
+const selected=Set(["User function definition shell projection","Spec-driven user function definition parser","Staged function-body parser registry","Staged function descriptor shape through runtime","Frontend compiler and staged trace coverage"])
+const seen=Set{String}()
+for expression in Meta.parseall(read("julia/test/runtests.jl",String)).args
+ expression isa Expr || continue
+ if expression.head==:function
+  Core.eval(Main,expression)
+ elseif expression.head==:macrocall && expression.args[1]==Symbol("@testset") && expression.args[3] in selected
+  Core.eval(Main,expression);push!(seen,expression.args[3])
+ end
+end
+@test seen==selected
+include(joinpath(REPO_ROOT,"julia","test","variadic_user_function_contract_test.jl"))
+include(joinpath(REPO_ROOT,"julia","test","callable_codeblock_literal_contract_test.jl"))
+include(joinpath(REPO_ROOT,"julia","test","complete_identifier_validation_test.jl"))
+JULIA_METADATA_DIRECT
+```
+
+Run this producer using one worker through
+`bash tools/run_julia_project_data.sh --project=julia <ignored-script.jl>`, then
+`bash tools/run_python_project_data.sh tools/check_callable_signature_contract.py`
+and `bash tools/run_python_project_data.sh tools/check_callable_codeblock_contract.py`.
+The narrow field/node/card preservation producer is retained in
+`docs/knowledge/inter-match-gap-julia-implementation-plan.md`,
+`JULIA_METADATA_HEADROOM`.
+
+## Original Lua counterpart intake retained for parent capacity
+
+Verbatim from the clean activation; no fresh Lua audit or repair closure:
+
+```text
+  Lua counterpart intake .1.29: LUA-STARTUP-READING.2.31 confirms missing/99/false/null payload versions and mutually false line99 spans survive native staging/compile/runtime. Lua correctly rejects boolean outer version/arity. Coordinate metadata closure without recounting original Julia measurements or claiming fresh Julia execution; exact evidence: docs/knowledge/lua-function-projection-reading-and-boundary-gaps.md.
+```
+
+The disposable recovery-producer fixture is retained alongside this leaf's
+preservation instrument in `docs/knowledge/inter-match-gap-julia-implementation-plan.md`,
+`JULIA_METADATA_RECOVERY_CHECK`.

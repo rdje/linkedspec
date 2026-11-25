@@ -686,9 +686,9 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact owned source reconstruction, complete gap and logical consumers plus neutral direct-dependent proof; Knowledge, prior evidence, memory, histories, rendered book and normal doctrines.
   Canonical trigger: `none` — ordinary source reading without production or contract changes.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Complete gap metadata diagnostics, scalar spans and lifecycle/rollback/terminal controls; detached descriptors and normalized/generated carriers; fresh offline emitted ten-value/two-error matrix with exact trace/cleanup; nine ordered roles execute once. Logical prefix reconstructs emitted payloads, maps typed truth values using an explicit ActionBlock row, preserves diagnostic arity precedence and sets up primary/offline emitted execution. Logical suffix remains unread.
-  Knowledge: Append exact current source and focused evidence to docs/knowledge/inter-match-gap-julia-implementation-plan.md and docs/knowledge/julia-logical-helper-execution.md; preserve all prior dated evidence.
-  Findings: No new confirmed defect or closure. Julia .2.1-.2.25, shared budget .82, book search .41.9 and all prior repairs remain pending.
+  Comprehension: Verbatim .1.35 field: docs/knowledge/inter-match-gap-julia-implementation-plan.md.
+  Knowledge: Verbatim .1.35 field: docs/knowledge/inter-match-gap-julia-implementation-plan.md.
+  Findings: Verbatim .1.35 field: docs/knowledge/inter-match-gap-julia-implementation-plan.md.
   Commit: `JULIA-STARTUP-READING.1.35 - complete gap consumer reading and begin logical helper tests`
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.35`.
@@ -1005,7 +1005,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Goal: Preserve disjoint repair ownership for every confirmed Julia finding.
   Dependencies: Findings from .1; source repair additionally requires startup .3/.4/.5.
   Acceptance: Reuse exact existing startup owners when applicable; otherwise add bounded repair children with source mechanism, reproduction, acceptance and unblock conditions. No finding is closed by reading alone.
-  Children: .2.1 callable-body selector validation; .2.2 attached-switch body/duplicate-default validation; .2.3 recognition-effect integration; .2.4 MCP pattern full matching; .2.5 progressive identity full matching; .2.6 semantic callback action passthrough; .2.7 recognition attempt preflight; .2.8 helper callback recursion identity; .2.9 numeric boundaries; .2.10 safe slice/drop arithmetic; .2.11 input_slice arity; .2.12 selected-slot mode preflight; .2.13 staged pattern validation; .2.14 diagnostic byte retention; .2.15 semantic regex call source; .2.16 mixed slot correlation; .2.17 conditional entry explanation; .2.18 authored edge selector identity; .2.19 unparsed member suffix retention; .2.20 compact argument lexical boundaries; .2.21 outer regex-brace scanning; .2.22 projected function metadata authority; .2.23 null named selectors; .2.24 complete function identifiers; .2.25 diagnostic callable-literal regression coverage; .2.26 actual returned-result isolation coverage; .2.27 progressive parent-state evidence coverage. Nested authority and diagnostic review retain startup .37.1/.37.2. Prior README findings retain startup .41.2/.41.3/.41.7.
+  Children: .2.1 callable-body selector validation; .2.2 attached-switch body/duplicate-default validation; .2.3 recognition-effect integration; .2.4 MCP pattern full matching; .2.5 progressive identity full matching; .2.6 semantic callback action passthrough; .2.7 recognition attempt preflight; .2.8 helper callback recursion identity; .2.9 numeric boundaries; .2.10 safe slice/drop arithmetic; .2.11 input_slice arity; .2.12 selected-slot mode preflight; .2.13 staged pattern validation; .2.14 diagnostic byte retention; .2.15 semantic regex call source; .2.16 mixed slot correlation; .2.17 conditional entry explanation; .2.18 authored edge selector identity; .2.19 unparsed member suffix retention; .2.20 compact argument lexical boundaries; .2.21 outer regex-brace scanning; .2.22 projected function metadata authority; .2.23 null named selectors; .2.24 complete function identifiers; .2.25 diagnostic callable-literal regression coverage; .2.26 actual returned-result isolation coverage; .2.27 progressive parent-state evidence coverage; .2.28 typed-AST integer bounds. Nested authority and diagnostic review retain startup .37.1/.37.2. Prior README findings retain startup .41.2/.41.3/.41.7.
   Verification: `pending` repairs; .1.3 owns the callable-body selector gap, and .1.4 confirms attached-switch projection omission and default replacement. Earlier documentation and helper-arity owners remain intact.
   Commit: `pending`
 
@@ -1672,23 +1672,28 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.22`
-  Status: `pending`
+  Status: `in_progress`
   Goal: Reject malformed projected function metadata before staging or artifact construction.
   Dependencies: Startup .3/.4/.5 and .1.32; retain executable definition grammar and projection boundary.
-  Evidence: UserFunctionDefinitionShell752-759 accepts Bool as Integer; payload validation omits version; span validation checks scalar text and positive line ordering without deriving lines. Native projection/staging/compile/runtime accept true definition version, payload version99 and source/body line99 for a line1 function.
+  Evidence: Original intake: docs/knowledge/julia-function-projection-metadata-gaps.md.
   Children: .2.22.1 schema scalar/version validation; .2.22.2 source-coordinate validation; .2.22.3 supported-carrier/public proof.
-  Lua counterpart intake .1.29: LUA-STARTUP-READING.2.31 confirms missing/99/false/null payload versions and mutually false line99 spans survive native staging/compile/runtime. Lua correctly rejects boolean outer version/arity. Coordinate metadata closure without recounting original Julia measurements or claiming fresh Julia execution; exact evidence: docs/knowledge/lua-function-projection-reading-and-boundary-gaps.md.
+  Lua counterpart intake .1.29: Verbatim in docs/knowledge/julia-function-projection-metadata-gaps.md.
   Acceptance: Strict neutral types and accepted version unions, exact source-bound coordinates and sidecar agreement, stable typed rejection before artifacts, unchanged legitimate fixed/variadic/final-codeblock output. Audit counterparts through existing tools without assuming parity.
-  Verification: `pending` repair; .1.32 records native diagnostic evidence only.
+  Verification: Focused .2.22.1 passes; coordinates .2.22.2 and admission .2.22.3 pending.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.22.1`
-  Status: `pending`
+  Status: `done`
+  Activation: `c026b28b50750bec6dc71812ab64ba319de941c3`.
+  Verification tier: `focused`
+  Focused checks: Numeric/version RED/GREEN; source/projection/staging/JSON and direct suites; preservation/book/integrity.
+  Canonical trigger: Deferred2.22.3/final push.
+  Claim verification: none: Authored correctness assertions.
   Goal: Validate projected function numeric metadata and payload versions with exact neutral types.
   Dependencies: Startup prerequisites and .1.32 committed.
   Acceptance: Reject booleans, unsupported/missing versions and out-of-range integers at the projection boundary; preserve valid zero/one fixed arities, variadic-v2 and final-codeblock-v1. Audit all integer metadata and downstream checks; add RED/GREEN input-immutability and error-type proof without allowing host conversion failures to escape.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: New1918 GREEN after599 RED/1319 controls; direct1213, neutral/preservation/book PASS; broader .2.22.3 deferred.
+  Commit: `JULIA-STARTUP-READING.2.22.1: validate projected numeric metadata`.
 
 - ID: `JULIA-STARTUP-READING.2.22.2`
   Status: `pending`
@@ -1827,13 +1832,20 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Verification: `pending` repair; .1.52 executes184 existing matrix assertions plus12 row controls and2 selection checks. Exact replay and limits: docs/knowledge/julia-progressive-parent-state-test-gap.md.
   Commit: `pending`
 
+- ID: `JULIA-STARTUP-READING.2.28`
+  Status: `pending`
+  Priority: P2; after .2.22.2.
+  Goal: Bound generic AST integer conversion.
+  Evidence: Ast._ast_int/_ast_optional_int convert UInt64max to Int and throw InexactError; JSON3 float decoding rejects separately. Repro/impact: docs/knowledge/julia-function-projection-metadata-gaps.md.
+  Acceptance: Typed SpecAstException before conversion; audit both helpers, preserve representable integers and normal carriers; focused RED/GREEN then broader admission.
+
 ## Current Frontier
 
-Complete identifiers .2.24.1 pass focused proof; .2.24.2 deferred. Next product .2.22.1; see MEMORY.md.
+Numeric/version .2.22.1 focused PASS; next source-coordinate .2.22.2. See MEMORY.md.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.22.1` | `pending` | Strict projected numeric metadata; product first. |
+| 1 | `JULIA-STARTUP-READING.2.22.2` | `pending` | Source-derived function coordinates. |
 
 ## Decisions
 
@@ -1870,6 +1882,8 @@ Complete identifiers .2.24.1 pass focused proof; .2.24.2 deferred. Next product 
 - Source repairs retain startup prerequisites; those dependencies do not block source reading.
 
 ## Verification Log
+
+- `2026-11-25` .2.22.1:1918 GREEN after599/1319; direct1213, neutral, preservation4/book PASS; broader deferred.
 
 - `2026-11-25` .2.24.1: Nine callers; frozen546 GREEN after72 RED/474 controls; direct537, neutral/preservation/book PASS; broad deferred.
 
@@ -1972,6 +1986,8 @@ Complete identifiers .2.24.1 pass focused proof; .2.24.2 deferred. Next product 
 
 ## Commit Log
 
+- `2026-11-25` .2.22.1: validate projected numeric metadata.
+
 - `JULIA-STARTUP-READING.2.24.1: validate complete function identifiers`.
 
 - `2026-09-12` .3.2: `JULIA-STARTUP-READING.3.2 - close verified Julia reading under approved exception`.
@@ -2062,6 +2078,8 @@ Complete identifiers .2.24.1 pass focused proof; .2.24.2 deferred. Next product 
 - Decomposition: `SESSION-STARTUP-READING.3.5.0 - freeze exact bounded Julia reading plan`.
 
 ## Changelog
+
+- `2026-11-25`: .2.22.1 numeric/version guards; next .2.22.2; generic AST .2.28 owned.
 
 - `2026-11-25`: .2.24.1 complete ASCII identifiers; next product .2.22.1.
 
