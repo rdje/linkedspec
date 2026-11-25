@@ -262,6 +262,15 @@ to `unindexed`; numeric and unindexed carriers retain their supplied `index`, in
 historical nonzero indices. Legacy authored provenance is retained unchanged. Newly
 authored specs should use the DSL forms above, which supply canonical selector metadata.
 
+Julia applies the same exact-name requirement to stored selector identities in
+native AST and `from_json(SpecFile, ...)` inputs. JSON null becomes `nothing`, which
+cannot name an anonymous declaration. The existing Julia keyword constructor and
+JSON loader reject booleans and containers before validation. Missing, integer,
+malformed or unknown stored names raise `SpecValidationException` with
+`regex_slot_unknown_name / resolve_selector` and the original source context.
+`compile_spec(spec; validate_source=false)` still requires a real resolved name.
+Julia's legacy numeric/unindexed metadata and positional defaults remain compatible.
+
 > The matched-alternative index is an internal dispatch signal — it selects which
 > edge/branch runs. It is *not* exposed as a capture-reader helper; read matched text and
 > groups with the helpers below.

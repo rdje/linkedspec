@@ -1,6 +1,6 @@
 ---
 id: julia-null-selector-and-identifier-validation-gaps
-title: Julia reconstructed named selectors accept null and identifiers accept terminal LF
+title: Julia named selectors require identities; complete identifier repair remains pending
 answers:
   - can a reconstructed Julia named selector select an anonymous regex slot
   - does Julia reject null named selector provenance
@@ -8,13 +8,66 @@ answers:
   - can a newline bypass Julia reserved function or parameter names
   - which tasks own Julia null selector and full identifier validation
   - does invalid native Julia trace configuration reset a selected file
-date: 2026-09-11
-status: confirmed native limitations; .2.23 and .2.24 repairs pending
+  - can Julia unchecked compilation invent a missing named regex slot
+  - which Julia selector metadata types reject before validation
+date: 2026-11-25
+status: named identity repair focused passing; broader2.23.2 and identifier2.24 remain pending
 tags: [julia, startup, validation, regex-slots, identifiers, trace]
 evidence: "JULIA-STARTUP-READING.1.33 reads Validator641-1047, Trace1-424 and callable_codeblock_literal_contract_test1-669. Existing1201 plus selection1 and diagnostic162 assertions pass; source remains unchanged."
 reverify:
-  - "Run the two repository-managed bash blocks below for diagnostic and existing focused proof."
+  - "JULIA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 bash tools/run_julia_project_data.sh --project=julia -e 'using LinkedSpecJulia, JSON3, Test; const REPO_ROOT=pwd(); include(\"julia/test/named_selector_identity_validation_test.jl\"); include(\"julia/test/inter_match_gap_capture_contract_test.jl\"); include(\"julia/test/duplicate_regex_slot_identity_contract_test.jl\"); include(\"julia/test/root_rule_selection_core_test.jl\")'"
 ---
+
+## November25 focused named-selector repair
+
+JULIA-STARTUP-READING.2.23.1 shares `_resolve_named_regex_slot` between validation
+and compilation. It requires the existing complete Unicode name grammar, excluding
+all-ASCII-digit names, before matching a declaration. An anonymous `nothing` ID
+cannot satisfy a missing name. Missing, malformed or unknown stored names raise
+`SpecValidationException` with the existing `regex_slot_unknown_name / resolve_selector`
+record and exact source ID, owner, line, target and authored value.
+
+The compiler also previously returned slot0 for unresolved names when callers used
+`validate_source=false`. It now uses the same resolver; skipping general source
+validation cannot manufacture a resolved identity. Undefined target rules retain
+the existing compiled structural diagnostic. `validate_compiled_regex_slot_identities`
+is byte-identical to activation6ee2dc735c83bf69f4b388c0d65f80463ab1b8ff. The
+shared helper remains private; no public export or serialized format changes.
+
+`julia/test/named_selector_identity_validation_test.jl` retains the original ten
+selector configurations and adds native/actual-JSON checked/unchecked compilation,
+Unicode composition/case distinctions, non-ASCII digit names, stale named indices
+and omitted metadata. The unchanged643 assertions move26 RED/617 healthy to GREEN643.
+Rejections compare complete portable diagnostics before any matching; accepted
+controls independently check compiled identity, descriptor provenance, matching/
+nonmatching runtime values and unchanged input JSON. Native keyword construction
+and JSON reconstruction retain their existing early rejection of booleans and
+containers; their exception types are distinct from stored-name resolution.
+
+Compatibility remains bounded: numeric/unindexed carriers retain their supplied
+index and authored metadata, including the original numeric-null/unindexed-text
+and historical omitted/nonzero forms. Named identity follows its exact declaration
+even with a stale numeric index. No trimming, case folding or normalization is added.
+These assertions preserve existing Julia carrier behavior, not new malformed DSL syntax.
+
+Direct gap319, duplicate-slot121 and root79 add519 assertions, for1162 total across
+eight selected testsets. Existing valid emitted gap execution is regression evidence;
+new malformed generated/emitted/semantic/MCP and cross-backend coverage remains2.23.2-owned.
+The new test is registered in ordinary `julia/test/runtests.jl`. Its evolution requires
+the earlier shared diagnostic claim to retain its actual78091187 producer epoch:
+all69 recorded source identities match that commit and every other claim field remains
+unchanged. No fresh native66/carrier624, canonical or historical runtime replay is
+claimed here. Before canonical admission,2.23.2 also checks the exact committed
+runner/source-view successor while retaining earlier source-image guards.
+
+The pointer-preservation producer below initially accepted a suffixed field because
+it used substring counts. Its RED corruption control exposed that weakness; exact
+line counts now reject all three field/pointer/retained-credit corruptions. The
+original closed node, old card body and every Goal/Acceptance remain preserved.
+Identifier2.24 retains its separate implementation owner; broad verification stays deferred.
+
+## Historical September11 intake and original recipes
+
 
 ## Exact source reading
 
@@ -270,3 +323,58 @@ bash tools/run_python_project_data.sh tools/check_duplicate_regex_slot_identity_
 Related: [[julia-frontend-validation]], [[julia-trace-controls-sinks]],
 [[dart-null-named-selector-validation-gap]], [[julia-function-projection-metadata-gaps]],
 [[julia-callable-codeblock-literal-state]].
+
+## Closed reading pointer containment — November25
+
+Only .1.33 comprehension/Knowledge and the active .2.23 parent intake are routed
+verbatim from clean 6ee2dc735c83bf69f4b388c0d65f80463ab1b8ff for the current named-selector repair.
+All reading credit, other closed fields, Goal/Acceptance contracts and caps remain unchanged.
+
+```text
+  Comprehension: Validator completes bare/action/blind ownership, grouped blocks, target/slot resolution, shallow regex structure, strict unused rules and ASCII namespace guards. Trace completes immutable config/env builders, filtered levels/scopes/events, file preparation and stdout/route/mirror rendering, separate from canonical primary trace. Callable prefix covers helpers, complete dynamic invocation, cleanup/recursion, fresh emitted roles and contextual metadata/arity controls; contextual declaration suffix and construction source after669 remain unread.
+  Knowledge: docs/knowledge/julia-null-selector-and-identifier-validation-gaps.md preserves exact162 diagnostic and1201 existing assertions plus neutral proof. Validator, trace, callable and Dart-null-selector facts gain dated append-only evidence; no fresh Dart defect run is claimed.
+  Evidence: Validator797/848 and CompiledSpec1689-1712 compare nullable authored_selector to nullable slot_id. A reconstructed named/null selector selects anonymous slot0 or slot1 when declaration order changes, and runtime returns a rather than named head's b.
+```
+
+```bash
+bash tools/project_data_run.sh python3 - <<'JULIA_NAMED_SELECTOR_HEADROOM'
+# JULIA_NAMED_SELECTOR_HEADROOM
+from pathlib import Path
+import re, subprocess
+base='6ee2dc735c83bf69f4b388c0d65f80463ab1b8ff'
+task='docs/tasks/JULIA-STARTUP-READING.md'
+home='docs/knowledge/julia-null-selector-and-identifier-validation-gaps.md'
+def original(path):
+    return subprocess.check_output(['git','show',base+':'+path]).decode()
+def nodes(text):
+    return {m[1]:m[0] for m in re.finditer(r'^- ID: `([^`\n]+)`\n.*?(?=^- ID:|\Z)',text,re.M|re.S)}
+old=original(task); before=nodes(old); closed=before['JULIA-STARTUP-READING.1.33']
+fields=[line for line in closed.splitlines() if line.startswith(('  Comprehension:','  Knowledge:'))]
+assert len(fields)==2
+pointers={field:field.split(':',1)[0]+': Verbatim .1.33 field: '+home+'.' for field in fields}
+parent=next(line for line in before['JULIA-STARTUP-READING.2.23'].splitlines() if line.startswith('  Evidence:'))
+def verify(tree, card):
+    current=nodes(tree); restored=current['JULIA-STARTUP-READING.1.33']
+    for field, pointer in pointers.items():
+        assert restored.count(pointer)==1 and card.splitlines().count(field)==1
+        restored=restored.replace(pointer,field,1)
+    assert restored==closed and card.splitlines().count(parent)==1
+    old_body=original(home).split('\n---\n',1)[1]
+    assert old_body in card
+    for key, node in before.items():
+        contract=lambda text:re.findall(r'^  (?:Goal|Acceptance):.*$',text,re.M)
+        assert key in current and contract(current[key])==contract(node)
+tree=Path(task).read_bytes().decode(); card=Path(home).read_bytes().decode(); verify(tree,card)
+activation=next(line for line in closed.splitlines() if line.startswith('  Activation commit:'))
+controls=[
+    (tree,card.replace(fields[0],fields[0]+'BROKEN',1)),
+    (tree.replace(pointers[fields[1]],pointers[fields[1]]+'BROKEN',1),card),
+    (tree.replace(activation,activation+'BROKEN',1),card),
+]
+for bad_tree,bad_card in controls:
+    try:verify(bad_tree,bad_card)
+    except AssertionError:pass
+    else:raise AssertionError('corruption accepted')
+print('PASS exact .1.33 routing/whole-node/original-card-body/contracts;3 corruption controls')
+JULIA_NAMED_SELECTOR_HEADROOM
+```

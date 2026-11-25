@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-25 — require real Julia named regex identities
+
+JULIA-STARTUP-READING.2.23.1 rejects named/nothing before anonymous-slot lookup and rejects unresolved names even when general source validation is skipped. One private resolver preserves the existing portable diagnostic and exact source context. New643 passes after26 RED/617 controls; direct gap/duplicate/root gives1162 total, with Unicode and historical positional defaults intact. The normal test runner includes the regression. Its evolution preserves the prior shared diagnostic claim at actual78091187 with69 byte identities and all other claim fields unchanged; no fresh carrier/canonical replay is implied. Closed reading text routes verbatim with whole-node/card/contract preservation and3 corruption controls. Broader2.23.2 remains separate; next product2.24.1.
+
 ## 2026-11-25 — reject missing Dart named regex identities
 
 DART-STARTUP-READING.2.23.1 shares guarded named-slot resolution between validation and compilation, including validateSource:false. Null can no longer match an anonymous slot; unresolved names cannot fall back to slot0. Exact existing portable diagnostics retain source/owner/line/target/authored data. Authored50 moves24 RED/26 healthy to GREEN; selected88, neutral gap/identity and analysis/format pass. Exact Unicode identity, historical numeric/unindexed defaults and the compiled structural guard remain intact. Book/Knowledge explain the native/JSON boundary; broader2.23.2 remains deferred. Next confirmed product counterpart: Julia2.23.1.

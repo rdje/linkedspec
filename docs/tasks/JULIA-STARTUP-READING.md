@@ -6,7 +6,7 @@
 - Status: `active` / reading complete; repairs open; selector, switch, recognition, pattern, observer, token, callback, numeric, bounds, arity, matching, staged, diagnostic, static, entry and selector-projection and member-suffix and literal-boundary and projection-metadata and selector/identifier repairs and diagnostic/isolation fixture corrections pending
 - Roadmap lane: `Session required reading / SESSION-STARTUP-READING.3.5`
 - Created: `2026-09-11`
-- Last updated: `2026-10-27`
+- Last updated: `2026-11-25`
 - Owner: repo-local workflow
 - Decomposition owner: `SESSION-STARTUP-READING.3.5.0`
 
@@ -650,8 +650,8 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction; native validator/trace and callable-codeblock consumers, direct-dependent neutral proof and targeted controls as warranted; Knowledge, prior-source/task/history preservation, memory, book and normal doctrines.
   Canonical trigger: `none` — ordinary source-reading evidence; no source, contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Validator completes bare/action/blind ownership, grouped blocks, target/slot resolution, shallow regex structure, strict unused rules and ASCII namespace guards. Trace completes immutable config/env builders, filtered levels/scopes/events, file preparation and stdout/route/mirror rendering, separate from canonical primary trace. Callable prefix covers helpers, complete dynamic invocation, cleanup/recursion, fresh emitted roles and contextual metadata/arity controls; contextual declaration suffix and construction source after669 remain unread.
-  Knowledge: docs/knowledge/julia-null-selector-and-identifier-validation-gaps.md preserves exact162 diagnostic and1201 existing assertions plus neutral proof. Validator, trace, callable and Dart-null-selector facts gain dated append-only evidence; no fresh Dart defect run is claimed.
+  Comprehension: Verbatim .1.33 field: docs/knowledge/julia-null-selector-and-identifier-validation-gaps.md.
+  Knowledge: Verbatim .1.33 field: docs/knowledge/julia-null-selector-and-identifier-validation-gaps.md.
   Findings: New .2.23.1/.2 own null named-selector identity/compatibility audit and supported carriers, coordinated with Dart .2.23. New .2.24.1/.2 own complete function/parameter identifiers and namespace recurrence. Preserve .2.1/.2.8 and all other repairs; native trace invalid config preserves selected file. Initial whole-descriptor Top lookup was a harness KeyError, resolved by inspecting actual keys and using the public rule descriptor; final runtime proof completes.
   Commit: `JULIA-STARTUP-READING.1.33 - complete validator and trace reading and own identity validation gaps`.
 
@@ -1707,22 +1707,35 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.23`
-  Status: `pending`
+  Status: `in_progress`
   Goal: Reject reconstructed null named selectors instead of resolving anonymous regex slots.
   Dependencies: Startup .3/.4/.5 and .1.33; coordinate DART-STARTUP-READING.2.23.
-  Evidence: Validator797/848 and CompiledSpec1689-1712 compare nullable authored_selector to nullable slot_id. A reconstructed named/null selector selects anonymous slot0 or slot1 when declaration order changes, and runtime returns a rather than named head's b.
+  Evidence: Original intake: docs/knowledge/julia-null-selector-and-identifier-validation-gaps.md.
   Children: .2.23.1 named identity and provenance guards; .2.23.2 supported-carrier/public proof.
   Acceptance: Named selection requires an actual valid nonempty name; anonymous absence is never a name. Preserve Unicode identity, order, valid named/numeric/unindexed behavior and deliberate historical defaults; audit all selector-kind/authored/index combinations.
-  Verification: `pending` repair; .1.33 owns native reconstructed evidence.
+  Verification: Focused .1 passes; broader .2 deferred.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.23.1`
-  Status: `pending`
+  Status: `done`
+  Activation: `6ee2dc735c83bf69f4b388c0d65f80463ab1b8ff`.
+  Verification tier: `focused`
+  Focused checks: Native/JSON/unchecked RED/GREEN; direct/neutral/discovery/preservation/book/integrity.
+  Canonical trigger: Deferred2.23.2/final push.
+  Claim verification: none: Authored correctness assertions.
   Goal: Enforce named-selector identity at reconstruction, validation and compilation boundaries.
   Dependencies: Startup prerequisites and .1.33 committed.
   Acceptance: RED/GREEN null-name controls with anonymous slot at different indices and all-named rejection; reject malformed names with typed diagnostics before resolution. Inventory numeric/unindexed provenance defaults separately and preserve accepted compatibility unless explicitly revised.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: GREEN643/selected1162; RED26/617 controls. Commands/limits: docs/knowledge/julia-null-selector-and-identifier-validation-gaps.md.
+  Commit: This commit.
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — validate_spec/compile_spec RED26/617.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Nullable equality/unchecked slot0; card.
+  - [x] **FIX** — Shared name resolver; portable diagnostic.
+  - [x] **ADDRESSED (verified)** — GREEN643; identity/errors.
+  - [x] **NO REGRESSION** — Selected1162/neutral;2.23.2 deferred.
+  - [x] **LOCKSTEP** — Knowledge/book/live/roadmap.
 
 - ID: `JULIA-STARTUP-READING.2.23.2`
   Status: `pending`

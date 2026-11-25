@@ -20,7 +20,7 @@
       },
       "durability": {
         "status": "checked",
-        "mode": "live",
+        "mode": "historical",
         "inputs": [
           {
             "path": "rust/linkedspec-runtime/examples/probe_staged_diagnostic_bytes.rs",
@@ -367,7 +367,8 @@
             "sha256": "dd744cd5a34e0aef778258a4aa373e784f1a40fb6f83ae6ea9f1ee1fc2e0d2b4",
             "role": "input"
           }
-        ]
+        ],
+        "revision": "78091187c15fda7f21b865ec8a03ef8551cc5303"
       }
     }
   ]

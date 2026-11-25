@@ -155,3 +155,14 @@ Focused retry setup first used bare Cargo and was refused during developer-cache
 dependency unpack before tests. The corrected command enters
 `tools/project_data_run.sh`, which routes dependency storage to this repository.
 The failed setup is no product-test result; it must not be reported as one.
+
+## November25 — preserve the diagnostic producer epoch as test discovery evolves
+
+JULIA-STARTUP-READING.2.23.1 adds an ordinary named-selector regression include to
+the Julia runner. The shared2.17.3 claim therefore records its actual historical
+producer78091187c15fda7f21b865ec8a03ef8551cc5303 instead of binding that evolving
+runner as live evidence. All69 source identities match that producer; original
+claims, scopes, re-derive/falsification text and input rows remain unchanged. This
+is source preservation, not fresh native66/carrier624/canonical or historical
+runtime replay. Julia2.23.2 owns the new committed runner/source-view successor
+at broader admission; earlier source images and guards must remain intact.

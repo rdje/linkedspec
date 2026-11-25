@@ -794,21 +794,10 @@ function _check_action_target(
             ),
         ))
     elseif target.selector_kind == "named"
-        slot_index = _regex_slot_index(target_rule, target.authored_selector)
-        if slot_index === nothing
-            throw(_gap_validation_exception(
-                code = "regex_slot_unknown_name",
-                stage = "resolve_selector",
-                message = "rule '$(owner.header.label)' references unknown regex slot '$(target.authored_selector)' in rule '$(target.label)'",
-                spec = spec,
-                rule = owner,
-                line = element.line,
-                fields = Dict{String,Any}(
-                    "target_rule" => target.label,
-                    "authored_selector" => target.authored_selector,
-                ),
-            ))
-        end
+        _resolve_named_regex_slot(
+            target_rule, target.authored_selector;
+            source_id = spec.source_id, owner, line = element.line,
+        )
     elseif target.selector_kind == "numeric"
         regex_count = _regex_count(target_rule)
         if target.index < 0 || target.index >= regex_count
@@ -838,7 +827,36 @@ function _check_action_target(
     return nothing
 end
 
-function _regex_slot_index(rule::Rule, slot_id)
+# Shared by validation and compilation: skipping general source validation must
+# not turn an absent or unresolved name into an anonymous/default slot.
+function _resolve_named_regex_slot(
+    target_rule::Rule,
+    authored_selector;
+    source_id::String,
+    owner::Rule,
+    line::Int,
+)
+    if authored_selector isa AbstractString &&
+            is_rule_label(authored_selector) &&
+            !_is_ascii_digit_only_gap(authored_selector)
+        index = _regex_slot_index(target_rule, authored_selector)
+        index !== nothing && return (; index, slot_id = String(authored_selector))
+    end
+    throw(_portable_validation_exception(
+        code = "regex_slot_unknown_name",
+        stage = "resolve_selector",
+        message = "rule '$(owner.header.label)' references unknown regex slot '$authored_selector' in rule '$(target_rule.header.label)'",
+        fields = Dict{String,Any}(
+            "rule_label" => owner.header.label,
+            "source_id" => source_id,
+            "line" => line,
+            "target_rule" => target_rule.header.label,
+            "authored_selector" => authored_selector,
+        ),
+    ))
+end
+
+function _regex_slot_index(rule::Rule, slot_id::AbstractString)
     index = 0
     for element in rule.body
         kind = element.kind

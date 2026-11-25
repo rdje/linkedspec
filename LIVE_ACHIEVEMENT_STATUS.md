@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Full product-first PNT under22/24. DART-STARTUP-READING.2.23.1 rejects missing/malformed named identities through shared validation/compiler resolution, including unchecked compilation. Original10 configurations and expanded50 pass after24 RED/26 controls; selected88, neutral gap/identity, analysis/format pass. Exact Unicode names, legacy numeric/unindexed defaults and the compiled identity guard remain intact. Broader2.23.2 stays deferred; Julia2.23.1 owns the next confirmed counterpart repair.
+Full product-first PNT under22/24. JULIA-STARTUP-READING.2.23.1 shares guarded named-slot resolution across validation and compilation, including validate_source=false. New643 assertions pass after26 RED/617 controls; selected gap/duplicate/root gives1162 PASS, with exact Unicode identity, portable diagnostics and compatible historical defaults. The normal runner includes the regression; shared diagnostic proof remains at its actual78091187 epoch with69 identities preserved. Broader2.23.2 stays deferred; next product2.24.1 fixes complete identifier matching.
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.23.1 rejects missing/malformed named identities through shared validation/compiler resolution, including unchecked compilation. Original10 configurations and expanded50 pass after24 RED/26 controls; selected88, neutral gap/identity, analysis/format pass. Exact Unicode names, legacy numeric/unindexed defaults and the compiled identity guard remain intact. Broader2.23.2 stays deferred; Julia2.23.1 owns the next confirmed counterpart repair.
+JULIA-STARTUP-READING.2.23.1 shares guarded named-slot resolution across validation and compilation, including validate_source=false. New643 assertions pass after26 RED/617 controls; selected gap/duplicate/root gives1162 PASS, with exact Unicode identity, portable diagnostics and compatible historical defaults. The normal runner includes the regression; shared diagnostic proof remains at its actual78091187 epoch with69 identities preserved. Broader2.23.2 stays deferred; next product2.24.1 fixes complete identifier matching.
 
 ## Next Action
 
-From clean HEAD activate JULIA-STARTUP-READING.2.23.1 for the confirmed named/null counterpart. Read its canonical intake and Julia selector validation/resolution paths, then implement the bounded product repair. Keep broad verification and maintenance deferred.
+From clean HEAD activate JULIA-STARTUP-READING.2.24.1. Read its canonical complete-identifier intake and all shared fixed/rest/final-parameter callers, then implement the bounded whole-string validation repair. Keep broader verification and maintenance deferred.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.23.1 —Private named guard; new643 RED26/617 to GREEN, selected1162/neutral PASS; normal discovery/historical69 preserved; broader2.23.2 deferred.
 - DART-STARTUP-READING.2.23.1 —Shared named identity guard; new50 RED24/healthy26 to GREEN, selected88/neutral/analysis/format PASS; broader2.23.2 deferred.
 - DART-STARTUP-READING.2.22.1 —Typed numeric ownership; final21 RED14/healthy7 to GREEN, selected70/neutral/analysis/format PASS; broader2.22.2 deferred.
 - DART-STARTUP-READING.2.17.3 —Shared hard caps/normal624/native66; neutral38/134/public130,17 oracle tests,12 faults/actual4-route regression; exact canonical receipt required.
@@ -29,7 +30,6 @@ From clean HEAD activate JULIA-STARTUP-READING.2.23.1 for the confirmed named/nu
 - DART-STARTUP-READING.2.17.1.1 —Shared byte audit66/RED42; original seven/copies/policies/lineage/source84 PASS; rule and runtime fixes pending.
 - DART-STARTUP-READING.2.29.1 —Inline class literals; unchanged44/selected197/Perl13/probe5/analysis/format PASS; wider admission deferred.
 - DART-STARTUP-READING.2.28.1 —Compound-aware named literals; original56/expanded65/selected153/Perl19/source/analysis/format PASS; inline2.29 next.
-- DART-STARTUP-READING.2.16.1 —Literal-safe lower bounds; unchanged80/direct88/Perl6/source/analysis/format PASS; separate named class repair2.28 next.
 
 ## History
 

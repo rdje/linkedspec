@@ -1537,7 +1537,10 @@ function _compile_rule(
                 function_registry = function_registry,
             )
             for target in kind.targets
-                resolved_target = _resolve_authored_target(target, source_rules_by_label)
+                resolved_target = _resolve_authored_target(
+                    target, source_rules_by_label;
+                    owner = rule, source_id, line = element.line,
+                )
                 ref = DependencyRef(label = target.label, index = resolved_target.index)
                 push!(dependency_refs, ref)
                 push!(
@@ -1688,23 +1691,21 @@ end
 
 function _resolve_authored_target(
     target::EdgeTarget,
-    source_rules_by_label::Dict{String,Rule},
+    source_rules_by_label::Dict{String,Rule};
+    owner::Rule,
+    source_id::String,
+    line::Int,
 )
     target_rule = get(source_rules_by_label, target.label, nothing)
     if target.selector_kind == "named"
-        index = 0
         if target_rule !== nothing
-            for element in target_rule.body
-                kind = element.kind
-                if !(kind isa RegexBodyElementKind)
-                    continue
-                end
-                if kind.slot_id == target.authored_selector
-                    return (; index, slot_id = kind.slot_id)
-                end
-                index += 1
-            end
+            return _resolve_named_regex_slot(
+                target_rule, target.authored_selector;
+                owner, source_id, line,
+            )
         end
+        # Undefined targets retain the compiled structural-identity diagnostic
+        # when the caller explicitly skips source validation.
         return (; index = 0, slot_id = nothing)
     end
     return (;
