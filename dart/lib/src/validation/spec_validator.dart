@@ -810,21 +810,13 @@ void _checkActionTarget(
         },
       );
     case 'named':
-      final authored = target.authoredSelector;
-      final slotIndex = _regexSlotIndex(targetRule, authored);
-      if (slotIndex == null) {
-        throw _gapDiagnostic(
-          code: 'regex_slot_unknown_name',
-          stage: 'resolve_selector',
-          message:
-              "rule '${owner.header.label}' references unknown regex slot "
-              "'$authored' in rule '${target.label}'",
-          spec: spec,
-          rule: owner,
-          line: element.line,
-          fields: {'target_rule': target.label, 'authored_selector': authored},
-        );
-      }
+      resolveNamedRegexSlot(
+        targetRule: targetRule,
+        authoredSelector: target.authoredSelector,
+        sourceId: spec.sourceId,
+        owner: owner,
+        line: element.line,
+      );
     case 'numeric':
       final regexCount = _regexCount(targetRule);
       if (target.index < 0 || target.index >= regexCount) {
@@ -856,7 +848,40 @@ void _checkActionTarget(
   }
 }
 
-int? _regexSlotIndex(Rule rule, Object? slotId) {
+/// Internal shared resolution for validation and compilation. Not exported by
+/// the public umbrella: skipping source validation still requires a real name.
+({int index, String slotId}) resolveNamedRegexSlot({
+  required Rule targetRule,
+  required Object? authoredSelector,
+  required String sourceId,
+  required Rule owner,
+  required int line,
+}) {
+  if (authoredSelector is String &&
+      isRuleLabel(authoredSelector) &&
+      !_isAsciiDigitOnly(authoredSelector)) {
+    final index = _regexSlotIndex(targetRule, authoredSelector);
+    if (index != null) {
+      return (index: index, slotId: authoredSelector);
+    }
+  }
+  throw _portableDiagnostic(
+    code: 'regex_slot_unknown_name',
+    stage: 'resolve_selector',
+    message:
+        "rule '${owner.header.label}' references unknown regex slot "
+        "'$authoredSelector' in rule '${targetRule.header.label}'",
+    fields: {
+      'rule_label': owner.header.label,
+      'source_id': sourceId,
+      'line': line,
+      'target_rule': targetRule.header.label,
+      'authored_selector': authoredSelector,
+    },
+  );
+}
+
+int? _regexSlotIndex(Rule rule, String slotId) {
   var index = 0;
   for (final element in rule.body) {
     final kind = element.kind;

@@ -2237,20 +2237,33 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.23`
-  Status: `pending`
+  Status: `in_progress`
   Goal: Reject malformed named selector provenance before it can select an anonymous regex slot.
   Dependencies: startup .3/.4/.5; finding from .1.35; coordinate the existing inter-match-gap and duplicate-slot identity contracts.
   Children: `.2.23.1`, `.2.23.2`.
-  Evidence: docs/knowledge/dart-null-named-selector-validation-gap.md retains ten public SpecFile-JSON reconstruction/validation/compiled/runtime controls. Two null named selectors bind the first anonymous declaration at index 0 or 1 and execute /a/; valid head selects /b/. Three valid selectors and three rejecting malformed-name controls bound the failure. Numeric-null and unindexed-text provenance are separately accepted census inputs, not additional wrong-slot claims.
-  Additional evidence: Julia .1.33 independently reproduces the same ten configurations with96 assertions. JULIA-STARTUP-READING.2.23.1/.2 owns its null-name repair and supported-carrier recurrence; existing Dart evidence remains unchanged and no fresh Dart run is claimed. See docs/knowledge/julia-null-selector-and-identifier-validation-gaps.md.
+
+  Evidence: Original Dart/Julia intake retained verbatim in docs/knowledge/dart-null-named-selector-validation-gap.md.
 
 - ID: `DART-STARTUP-READING.2.23.1`
-  Status: `pending`
+  Status: `done`
+  Activation: `0e87d8c0e47bb93c3765323dd5033da23aaa8ce5`.
+  Verification tier: `focused`
+  Focused checks: Selector native/JSON/unchecked RED/GREEN; direct/neutral/analysis/format/book/integrity.
+  Canonical trigger: Deferred2.23.2/final push.
+  Claim verification: none: Authored correctness assertions.
   Goal: Enforce the named selector's required identity at supported reconstructed and native AST boundaries.
   Dependencies: Startup gates and the existing selector syntax/provenance contracts.
   Acceptance: Require a valid nonempty named identity before nullable slot lookup; an anonymous slot must never satisfy a named selector. Preserve valid named/numeric/unindexed selectors, exact Unicode identity, numeric position semantics, authored order and deliberate historical carrier defaults. Lock the two anonymous-slot reorder failures plus all named-only/number/empty and valid controls. Audit selector-kind, authored-selector and index consistency, including numeric-null/unindexed-text intake, before defining additional rejection or normalization behavior; do not silently break legacy reconstructed carriers. Use the existing portable diagnostic convention and retain compiled slot identity checks.
-  Verification: `pending` repair; .1.35 confirms two malformed named acceptances, six valid/rejecting controls and two additional accepted provenance shapes.
-  Commit: `pending`
+  Verification: New50 RED24/26 to GREEN; selected88. Commands/limits: docs/knowledge/dart-null-named-selector-validation-gap.md.
+  Commit: This commit.
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — validateSpec/compileSpec RED24/26.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Nullable equality/unchecked slot0 fallback; card.
+  - [x] **FIX** — Shared name resolver; portable diagnostic.
+  - [x] **ADDRESSED (verified)** — GREEN50; descriptors/runtime/errors.
+  - [x] **NO REGRESSION** — Selected88/neutral/analysis/format;2.23.2 deferred.
+  - [x] **LOCKSTEP** — Knowledge/book/live/roadmap.
 
 - ID: `DART-STARTUP-READING.2.23.2`
   Status: `pending`

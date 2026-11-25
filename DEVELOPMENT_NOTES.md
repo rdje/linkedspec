@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-25 — make name resolution independent of optional source validation
+
+The validator's nullable slot-ID equality accepted named/null as anonymous. The compiler repeated that lookup and also returned slot0 for unresolved names when validateSource:false skipped the validator. One internal resolver now validates the existing Unicode name domain and returns typed index/name identity or the existing portable error. Both callers share exact source context; public exports and compiled structural checks are unchanged. Authored50 covers typed/actual-JSON routes, original10 configurations, malformed identities, Unicode distinctions and compatible omitted/stale provenance;24 RED/26 controls become GREEN, selected88 and both neutral contracts pass. Other carrier/backend admission remains separately owned. Parent intake fields route verbatim to the existing canonical card solely to fit the unchanged task collection cap.
+
 ## 2026-11-25 — use retained target provenance instead of rediscovering selector syntax
 
 The grammar parser already puts a shared numeric selector on every EdgeTarget. Semantic projection discarded that authority and searched whole-member text, selecting regex arrows or the first unbracketed group label. Using selectorKind/index removes that search and preserves explicit0 versus unindexed source forms. The compiled identity guard remains byte-identical; source ranges and the separate call-source scanner are unchanged. The authored21 regression includes original8, delimiter/class/string/repeated/prefix decoys, Unicode and CRLF;14 RED/7 controls become GREEN, with49 direct dependents passing. Full supported-route/other-backend admission remains deferred under22. See docs/knowledge/dart-semantic-indexed-edge-correlation-gaps.md.

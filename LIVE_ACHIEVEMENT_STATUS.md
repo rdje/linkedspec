@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Full product-first PNT under22/24. DART-STARTUP-READING.2.22.1 repairs Dart numeric edge source correlation using parsed target ownership. Original8 forms and expanded21 pass after14 RED/7 controls; direct49 yields70 GREEN, with exact source ranges, runtime values and unchanged identity guard. Shared numeric groups cover the Dart70.1 subset. Broader2.22.2/70.3 remain deferred; next product repair2.23.1. Shared hard diagnostic caps are committed at78091187 with an exact canonical receipt.
+Full product-first PNT under22/24. DART-STARTUP-READING.2.23.1 rejects missing/malformed named identities through shared validation/compiler resolution, including unchecked compilation. Original10 configurations and expanded50 pass after24 RED/26 controls; selected88, neutral gap/identity, analysis/format pass. Exact Unicode names, legacy numeric/unindexed defaults and the compiled identity guard remain intact. Broader2.23.2 stays deferred; Julia2.23.1 owns the next confirmed counterpart repair.
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.22.1 repairs Dart numeric edge source correlation using parsed target ownership. Original8 forms and expanded21 pass after14 RED/7 controls; direct49 yields70 GREEN, with exact source ranges, runtime values and unchanged identity guard. Shared numeric groups cover the Dart70.1 subset. Broader2.22.2/70.3 remain deferred; next product repair2.23.1. Shared hard diagnostic caps are committed at78091187 with an exact canonical receipt.
+DART-STARTUP-READING.2.23.1 rejects missing/malformed named identities through shared validation/compiler resolution, including unchecked compilation. Original10 configurations and expanded50 pass after24 RED/26 controls; selected88, neutral gap/identity, analysis/format pass. Exact Unicode names, legacy numeric/unindexed defaults and the compiled identity guard remain intact. Broader2.23.2 stays deferred; Julia2.23.1 owns the next confirmed counterpart repair.
 
 ## Next Action
 
-From clean HEAD activate DART-STARTUP-READING.2.23.1. Read its canonical null named-selector intake, compiler validation boundary and directly affected tests/book; implement the bounded provenance repair. Keep broader verification and maintenance deferred.
+From clean HEAD activate JULIA-STARTUP-READING.2.23.1 for the confirmed named/null counterpart. Read its canonical intake and Julia selector validation/resolution paths, then implement the bounded product repair. Keep broad verification and maintenance deferred.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.23.1 —Shared named identity guard; new50 RED24/healthy26 to GREEN, selected88/neutral/analysis/format PASS; broader2.23.2 deferred.
 - DART-STARTUP-READING.2.22.1 —Typed numeric ownership; final21 RED14/healthy7 to GREEN, selected70/neutral/analysis/format PASS; broader2.22.2 deferred.
 - DART-STARTUP-READING.2.17.3 —Shared hard caps/normal624/native66; neutral38/134/public130,17 oracle tests,12 faults/actual4-route regression; exact canonical receipt required.
 - LUA-STARTUP-READING.2.26.2 —Both native hard caps; frozen57/410/native339/original11/syntax per explicit5.4.8 and LuaJIT; whole-consumer preservation PASS; full adoption deferred.
@@ -29,7 +30,6 @@ From clean HEAD activate DART-STARTUP-READING.2.23.1. Read its canonical null na
 - DART-STARTUP-READING.2.29.1 —Inline class literals; unchanged44/selected197/Perl13/probe5/analysis/format PASS; wider admission deferred.
 - DART-STARTUP-READING.2.28.1 —Compound-aware named literals; original56/expanded65/selected153/Perl19/source/analysis/format PASS; inline2.29 next.
 - DART-STARTUP-READING.2.16.1 —Literal-safe lower bounds; unchanged80/direct88/Perl6/source/analysis/format PASS; separate named class repair2.28 next.
-- DART-STARTUP-READING.2.15.3.1 —Typed receiver preflight; new Perl19/Dart17, direct57/84 and analysis/format PASS; raw compatibility preserved.
 
 ## History
 

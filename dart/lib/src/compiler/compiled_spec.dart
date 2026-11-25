@@ -1357,6 +1357,9 @@ CompiledRule _compileRule(
           final resolvedTarget = _resolveAuthoredTarget(
             target,
             sourceRulesByLabel,
+            owner: rule,
+            sourceId: sourceId,
+            line: element.line,
           );
           final ref = DependencyRef(
             label: target.label,
@@ -1520,21 +1523,24 @@ CompiledRule _compileRule(
 
 ({int index, String? slotId}) _resolveAuthoredTarget(
   EdgeTarget target,
-  Map<String, Rule> sourceRulesByLabel,
-) {
+  Map<String, Rule> sourceRulesByLabel, {
+  required Rule owner,
+  required String sourceId,
+  required int line,
+}) {
   final targetRule = sourceRulesByLabel[target.label];
   if (target.selectorKind == 'named') {
-    var index = 0;
-    for (final element in targetRule?.body ?? const <BodyElement>[]) {
-      final kind = element.kind;
-      if (kind is! RegexBodyElementKind) {
-        continue;
-      }
-      if (kind.slotId == target.authoredSelector) {
-        return (index: index, slotId: kind.slotId);
-      }
-      index += 1;
+    if (targetRule != null) {
+      return resolveNamedRegexSlot(
+        targetRule: targetRule,
+        authoredSelector: target.authoredSelector,
+        owner: owner,
+        sourceId: sourceId,
+        line: line,
+      );
     }
+    // Undefined targets retain the compiled structural-identity diagnostic when
+    // the caller explicitly skips source validation.
     return (index: 0, slotId: null);
   }
   return (index: target.index, slotId: _slotIdAt(targetRule, target.index));

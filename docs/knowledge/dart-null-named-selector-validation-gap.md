@@ -1,6 +1,6 @@
 ---
 id: dart-null-named-selector-validation-gap
-title: Dart reconstructed null named selectors can resolve anonymous regex declarations
+title: Dart named selector resolution rejects missing identities
 answers:
   - "where is the exact Dart startup reading 1.35 record"
   - "why does Dart accept null as a named regex selector"
@@ -8,12 +8,63 @@ answers:
   - "does Dart selector validation check authored_selector type"
   - "which task owns null named selector validation"
   - "does Dart reject malformed selector provenance in SpecFile JSON"
-date: 2026-09-10
-status: confirmed defect; repair pending behind startup reading and policy gates
+  - "can Dart unchecked compilation invent a missing named regex slot"
+  - "how does Dart preserve historical numeric and unindexed selector defaults"
+date: 2026-11-25
+status: focused native/JSON repair passing; broader carrier and cross-backend admission pending
 tags: [dart, validation, regex-slots, reconstruction, provenance, defect]
 evidence: DART-STARTUP-READING.1.35; spec_validator.dart 771-785/818-830; spec_ast.dart 770-797; compiled_spec.dart 1547-1566/1711-1729; ten public reconstructed controls; DART-STARTUP-READING.2.23
-reverify: "Run both complete repository-rooted reproduction blocks below; they regenerate and independently check the ten controls without a filesystem .spec input."
+reverify: "cd dart && bash ../tools/run_dart_project_data.sh test test/named_selector_identity_validation_test.dart test/spec_validator_test.dart test/inter_match_gap_capture_contract_test.dart test/duplicate_regex_slot_identity_contract_test.dart test/semantic_edge_selector_source_test.dart; original recipes below describe the historical pre-repair baseline"
 ---
+
+## November25 focused name-identity repair
+
+DART-STARTUP-READING.2.23.1 shares `resolveNamedRegexSlot` between source validation
+and compilation. Before any lookup, it requires a string satisfying the existing
+pinned Unicode identifier rule, excluding all-ASCII-digit names. Only a named
+regex declaration with that exact identity can resolve it. Missing/malformed or
+unknown names raise the existing `regex_slot_unknown_name / resolve_selector`
+portable diagnostic with original source ID, owner, line, target and authored
+value. No anonymous null ID can satisfy a missing name. The helper is internal
+to the implementation modules; the public umbrella export remains unchanged.
+
+Compilation with `validateSource: false` previously also fell back to slot0 for
+any unresolved name. It now uses the same resolver and diagnostic: skipping
+general source validation cannot manufacture a resolved name. Undefined target
+rules retain their existing compiled structural-identity diagnostic. The public
+`validateCompiledRegexSlotIdentities` function is byte-identical to activation
+0e87d8c0e47bb93c3765323dd5033da23aaa8ce5.
+
+The authored `dart/test/named_selector_identity_validation_test.dart` locks the
+original ten configurations through native typed AST and actual JSON serialization/
+reconstruction, and adds list/map/boolean values, whitespace, reserved digits,
+case mismatch, exact composed/decomposed Unicode names, non-ASCII digit names,
+stale named indices and historical omitted fields. The unchanged50 tests are
+RED24/healthy26 before repair, GREEN50 afterward. Each rejection checks validation,
+ordinary compilation and compilation without general source validation, with exact
+portable diagnostics. Accepted controls check descriptor provenance, independent
+expected target/slot indices, matching/nonmatching runtime values and unchanged
+input JSON. The native and JSON routes are distinct; no physical `.spec` input
+or generated proof payload is tracked.
+
+Compatibility census preserves existing behavior rather than choosing new carrier
+normalization: numeric and unindexed targets use their supplied index, including
+legacy nonzero indices and omitted selector metadata. Their authored provenance is
+retained, including the original numeric-null/unindexed-text cases. Named targets
+follow exact identity even with a stale numeric index. These are bounded Dart
+carrier compatibility controls, not permission for new malformed DSL syntax or a
+portable promise about all historical schemas.
+
+Selected validator, gap, duplicate-slot and previous numeric-source regressions
+add38 passing tests, for88 total. Fatal selected analysis, nonmutating format,
+neutral gap9/0/63 with public8/15/10/34 and duplicate identity7/0/59 pass. Existing
+valid gap/identity consumer routes remain regression evidence; new malformed
+emitted/generated/MCP, semantic-index and other-backend admission remains2.23.2-owned.
+The separate Julia2.23.1 repair is still pending. No broad verification completion
+or fresh cross-backend parity follows from this focused repair.
+
+## Historical pre-repair intake
+
 
 Reading `DART-STARTUP-READING.1.35` confirms that a reconstructed
 `EdgeTarget` with `selector_kind: named` and `authored_selector: null` passes
@@ -210,4 +261,14 @@ headroom needed by lexical runtime2.13.2; no fresh selector proof is claimed.
   Comprehension: Validation tail keeps quoted brace-depth scanning, bare/action/blind ownership diagnostics, grouped shared-block requirements, directive uniqueness and legacy-marker conflicts, loop/seek/action eligibility, same-line adjacency exclusion, named/numeric/unindexed target resolution, lightweight escaped/class/parenthesis regex checks and authored-edge-only strict-unused analysis. Entry selection and markers grant no strict exemption. Package inputs retain SDK >=3.9.0 <4.0.0, no production dependencies, one direct test development dependency and 47 hosted locked packages. Action parser tests cover value-drop statements, literals and nested access, typed assignments, fluent/trailing contextual blocks, quoted delimiters, structured controls and explicit Raw fallback. Contract tests cover canonical numeric/helper mappings, structural writes, unknown/Raw diagnostics, reserved built-in collisions, gap-family membership and exact-arity user calls before fallback; the helper tail continues in .1.36.
   Findings: Ten public SpecFile-JSON reconstruction/validation/compiled/descriptor/runtime controls confirm two malformed named/null acceptances selecting anonymous /a/ at index 0 or 1. Three valid selectors and three rejecting-name controls bound the defect. Numeric-null and unindexed-text provenance are separately accepted census inputs, not additional wrong-slot claims. Nullable equality in validation and compilation confuses missing names with anonymous slot IDs. New .2.23 plus two repair children own the required name guard, compatible carrier census and recurrence; all earlier Dart/startup owners remain intact.
   Verification: Physically read validator 356-1072 through EOF in three complete 239-line outputs, lock 1-381 through EOF in two outputs, manifest 1-10 and action-parser tests 1-189 through EOF, then action-contract tests 1-203: 1,500 fragments / 44,700 baseline-identical bytes with unchanged ordered digest. All 35 selected tests pass, including existing independently emitted/primary gap and duplicate-slot roles. Neutral gap passes 9/0/63 plus public8/15/10/34; duplicate identity passes 7/0/59. Both complete tracked reproduction blocks replay; independent assertions check every reconstructed selector, diagnostic, resolved descriptor and runtime value. This defect proof does not newly cover authored syntax, emitted/generated, semantic-index/MCP or other backends. Full 115-path/169-range/55-child reconstruction, prior evidence retention, doctrines, both histories, Knowledge and rendered-book proof belong to this commit.
+```
+
+## Active parent intake — preserved November25
+
+These two fields are retained verbatim from clean 0e87d8c0e47bb93c3765323dd5033da23aaa8ce5.
+Only active-parent pointer capacity is released for2.23.1; no contract or cap changes.
+
+```text
+  Evidence: docs/knowledge/dart-null-named-selector-validation-gap.md retains ten public SpecFile-JSON reconstruction/validation/compiled/runtime controls. Two null named selectors bind the first anonymous declaration at index 0 or 1 and execute /a/; valid head selects /b/. Three valid selectors and three rejecting malformed-name controls bound the failure. Numeric-null and unindexed-text provenance are separately accepted census inputs, not additional wrong-slot claims.
+  Additional evidence: Julia .1.33 independently reproduces the same ten configurations with96 assertions. JULIA-STARTUP-READING.2.23.1/.2 owns its null-name repair and supported-carrier recurrence; existing Dart evidence remains unchanged and no fresh Dart run is claimed. See docs/knowledge/julia-null-selector-and-identifier-validation-gaps.md.
 ```

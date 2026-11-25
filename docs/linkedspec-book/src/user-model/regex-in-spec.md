@@ -242,6 +242,26 @@ Named selection survives declaration reorder. Positional selection deliberately 
 inserted before `word`, `Token[word]` follows the name while `Token[0]` continues to mean the first authored slot.
 Duplicate regex text does not merge identities.
 
+For Dart's native AST and `SpecFile.fromJson` inputs, a named selector must contain a
+nonempty string naming an actual declaration. For example, this target fragment
+selects the declaration named `word`:
+
+```json
+{"label":"Token","index":0,"selector_kind":"named","authored_selector":"word"}
+```
+
+A null, number, container, malformed name, or unknown name cannot select an anonymous
+slot. Dart raises `SpecValidationException` with code `regex_slot_unknown_name` and
+stage `resolve_selector`, retaining the source ID, rule, line, target and supplied
+name in its diagnostic. This resolution requirement also applies to
+`compileSpec(spec, validateSource: false)`: that option skips general source validation,
+while a named edge still needs an exact resolved identity.
+
+Existing Dart carrier defaults remain compatible. An omitted `selector_kind` defaults
+to `unindexed`; numeric and unindexed carriers retain their supplied `index`, including
+historical nonzero indices. Legacy authored provenance is retained unchanged. Newly
+authored specs should use the DSL forms above, which supply canonical selector metadata.
+
 > The matched-alternative index is an internal dispatch signal — it selects which
 > edge/branch runs. It is *not* exposed as a capture-reader helper; read matched text and
 > groups with the helpers below.

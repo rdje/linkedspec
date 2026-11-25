@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-25 — reject missing Dart named regex identities
+
+DART-STARTUP-READING.2.23.1 shares guarded named-slot resolution between validation and compilation, including validateSource:false. Null can no longer match an anonymous slot; unresolved names cannot fall back to slot0. Exact existing portable diagnostics retain source/owner/line/target/authored data. Authored50 moves24 RED/26 healthy to GREEN; selected88, neutral gap/identity and analysis/format pass. Exact Unicode identity, historical numeric/unindexed defaults and the compiled structural guard remain intact. Book/Knowledge explain the native/JSON boundary; broader2.23.2 remains deferred. Next confirmed product counterpart: Julia2.23.1.
+
 ## 2026-11-25 — correlate Dart numeric edge selectors from parsed ownership
 
 DART-STARTUP-READING.2.22.1 removes whole-member arrow/name searching from semantic edge projection. Parsed numeric selectors preserve indexed0, regex/quoted decoys and shared groups; the compiled identity guard is unchanged. The final authored21 moves14 RED/7 healthy to GREEN; direct semantic49 gives70 PASS, with parsed/compiled/runtime checks and exact Unicode/CRLF source spans. Selected analysis/format and neutral6/20/128 pass. The book and canonical indexed-edge card explain the behavior. Broader supported-carrier/MCP/other-backend proof stays2.22.2/70.3-owned; no broad CI run or parity claim. Next product2.23.1.
