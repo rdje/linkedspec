@@ -19,6 +19,7 @@ docs/checkpoints/**/__pycache__/
 
 # Verified generated outputs (GENERATED_ARTIFACT_POLICY.md).
 /KNOWLEDGE_MAP.md
+/doctrine/readme_stability/reference-scope/
 # Private-factory observations regenerate from authored Git sources/instruments.
 /docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.4.0-before-native-data.json.gz
 /docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.5.1.2/before-native-data.json.gz

@@ -3,6 +3,14 @@
 - Status: accepted; explicit director approval in the 2026-11-01 session.
 - Scope adoption owner: `TYPE-REFERENCE-BOOK.1.2.20.1.10`
 - Decision owner: LinkedSpec maintainers.
+- Scope migration owner: `JULIA-STARTUP-READING.2.29`
+
+On 2026-11-25 the director authorized moving the generated scope ledger out of
+Git while preserving reference admission and provenance. The migration retains
+the predecessor's accepted path, owner and fingerprint decisions as bounded
+source declarations. Its checker derives membership, content fingerprints,
+line counts and byte counts from the candidate. The historical scope adoption
+boundary and per-document limits still govern the accepted reference set.
 
 The director selected “Adopt the proposed archive/reference contracts (recommended)”.
 This implements the reviewed plan in `docs/checkpoints/document-pressure-restoration/PLAN.md`.
@@ -15,8 +23,8 @@ Historical pages remain readable after catalog replacement. Source byte identiti
 remain gated against Git and retained files. Lifetime archive totals are not current working-set budgets.
 
 Decisions, facts and public references remain directly browsable in their canonical locations.
-Existing per-file ceilings remain. A bounded paged scope ledger admits each exact path and content hash
-under the selected unique task owner; missing, unindexed, stale or reassigned provenance fails.
+Existing per-file ceilings remain. Bounded admission sources record each approved path and content hash
+under the selected unique task owner. Missing, unindexed, stale or reassigned provenance fails.
 Adoption binds all existing inputs to the clean predecessor. Subsequent changed entries require their
 own selected task owner. Removal requires a separately reviewed preservation migration.
 This is explicit admission of maintained scope, not an unconstrained append terminal.

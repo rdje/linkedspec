@@ -39,13 +39,14 @@ def main():
     audit = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(audit)
     factory_stage = audit.owned_factory_source_stage()
+    reference_predecessor = factory_stage.reference_scope_migration.read_before
     constructor_stage = factory_stage.constructor_admission
     runtime_stage = factory_stage.runtime_successor
     diagnostic_stage = constructor_stage.staged_diagnostic_admission
     diagnostic_base = 'b3dca2ae6eccc4eadb0fa4d7c155b50dcf3bc3a2'
     for name in diagnostic_stage.SOURCES:
         assert diagnostic_stage.read_before(name) == git('show', f'{diagnostic_base}:{name}')
-        assert diagnostic_stage.read(name) == (ROOT / name).read_bytes()
+        assert diagnostic_stage.read(name) == reference_predecessor(name)
     for name in constructor_stage.SOURCES:
         assert constructor_stage.read_before(name) == git('show', f'6d79b3cbb315075bef57883e5bd37bcc5424aab9:{name}')
         assert constructor_stage.read(name) == git('show', f'{diagnostic_base}:{name}')
@@ -79,8 +80,9 @@ def main():
         assert audit.digest(previous_runtime) == transition['current_sha256']
     assert previous_runtime == post_constructor.read(runtime_name) == (ROOT / runtime_name).read_bytes()
     constructor_controls = audit.falsify_current_source_stage(
-        audit.owned_current_constructor_admission_stage, audit.read_relative)
-    diagnostic_controls = audit.falsify_current_source_stage(audit.owned_staged_diagnostic_admission_stage)
+        audit.owned_current_constructor_admission_stage, reference_predecessor)
+    diagnostic_controls = audit.falsify_current_source_stage(
+        audit.owned_staged_diagnostic_admission_stage, reference_predecessor)
     assert len(diagnostic_controls) == 16
     runtime_successor_controls = audit.falsify_current_source_stage(
         audit.owned_current_dart_runtime_successor_stage, audit.read_relative)

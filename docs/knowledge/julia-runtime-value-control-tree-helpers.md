@@ -104,3 +104,13 @@ restored callback bindings and persistent unrelated effects. Nonaggregate reduce
 skips both initializer and callback. Attached-switch .2.2 and helper-callback
 identity .2.8 remain open; selected returning branches do not close omitted-body
 coverage. Replay: [[julia-runtime-array-helpers]], .1.43 below.
+
+## Verbatim startup group 1.15 notes
+
+Historical narrative at cee27d9f7, routed from the closed task for capacity.
+
+```text
+  Comprehension: Completes attached-switch selection and marker if/switch depth-aware range selection; value blocks distinguish local return from rule flow and evaluate only selected control bodies. While guards retain the known exact-limit issue. The expression dispatcher copies aggregates, guards every binding write, creates inert staged markers from live source/match authority, dispatches progressive spans under private authority, and handles recognition and observation nodes. RecognizeOnce invokes the child before token lookup/state validation, the new .2.7 defect. Callable values retain cached body AST and detached JSON. Call dispatch prioritizes structural with/if/switch, then registered functions before ordinary helpers; statement-only transforms precede value dispatch. Source/capture/gap helpers delegate typed projections, cursor operations validate boundaries, and explicit child calls share action-edge memoization. Helper-value fallback continues in .1.16.
+  Knowledge: Runtime value/control card owns focused replay and exact comprehension; progressive/staged cards qualify historical authority/effect claims against existing .37/.2.3 repairs. docs/knowledge/julia-recognition-attempt-preflight-gap.md owns exact public token diagnostic and mechanism; recognition integration links it without changing dated admission evidence.
+  Findings: New .2.7/.2.7.1/.2.7.2 own token preflight and static-sequence/carrier proof. Child::AND consumes exactly one character: missing-token calls emit position1 before recognition_token_expected, repeated and post-commit calls emit positions1,2 before attempt_count/token_expected. All four native/generated-plan conveniences agree. Initial default-mode Child consumed both characters, so only the corrected AND control proves second-child matching. Enabled trace, fresh emitted routes and private post-error state remain unmeasured. Existing while/backlog .5, effect .2.3, observer .2.6 and startup .38 retain separate ownership.
+```

@@ -9,8 +9,12 @@ from task_tree_index import immutable_histories
 
 ROOT = Path(__file__).resolve().parent.parent
 INDEX = "doctrine/readme_stability/reference-scope/index.jsonl"
+LEGACY_DIRECTORY = INDEX.rsplit("/", 1)[0] + "/"
+ADMISSIONS = "doctrine/readme_stability/reference-admissions/"
 AUTHORITY = "docs/decisions/0139-approved-archive-reference-contracts.md"
+MIGRATION_OWNER = "JULIA-STARTUP-READING.2.29"
 OWNER = re.compile(r"[A-Z][A-Z0-9-]*(?:\.[0-9]+)+\Z")
+FINGERPRINT = re.compile(r"[0-9a-f]{64}\Z")
 PAGE_ROWS = 128
 FILE_BYTES = 65536
 
@@ -25,7 +29,8 @@ def canonical(value):
 
 
 def path(value):
-    require(isinstance(value, str) and value and "\0" not in value and "\\" not in value,
+    require(isinstance(value, str) and value and "\\" not in value
+            and not any(c in value for c in "\0\t\r\n"),
             "invalid scope path")
     parsed = PurePosixPath(value)
     require(not parsed.is_absolute() and str(parsed) == value
@@ -159,7 +164,11 @@ class Snapshot:
 
     def head(self, name):
         path(name)
-        return self.git("show", "HEAD:" + name, allow_missing=True)
+        return self.git("show", self.base + ":" + name, allow_missing=True)
+
+    def head_paths(self, directory):
+        raw = self.git("ls-tree", "-r", "--name-only", "-z", self.base, "--", directory)
+        return raw.decode().split("\0")[:-1]
 
     def selected_owner(self):
         if self.staged:
@@ -192,6 +201,8 @@ class Snapshot:
             self.batch = None
         require(self.git("ls-files", "--stage", "-z") == self.before,
                 "index changed during maintained-reference verification")
+        require(self.git("rev-parse", "HEAD").decode().strip() == self.base,
+                "HEAD changed during maintained-reference verification")
 
     def abort(self):
         if self.batch:
@@ -223,17 +234,16 @@ def members(snapshot, declared):
         for name in sorted(selected):
             raw = snapshot.read(name)
             require(b"\0" not in raw, "maintained reference is not text: " + name)
-            item = {"type": "member", "path": name, "sha256": hashlib.sha256(raw).hexdigest(),
-                    "bytes": len(raw), "lines": count_lines(raw)}
             bounds = surface["limits"]
-            require(item["bytes"] <= bounds["max_bytes_per_file"] and item["lines"] <= bounds["max_lines_per_file"],
+            require(len(raw) <= bounds["max_bytes_per_file"] and count_lines(raw) <= bounds["max_lines_per_file"],
                     "maintained reference exceeds per-file bound: " + name)
-            result[role, name] = item
+            result[role, name] = hashlib.sha256(raw).hexdigest()
     return result
 
 
-def load(read, index=INDEX):
-    root_rows = lines(read(index))
+def load_legacy(read):
+    """Read the predecessor's accepted scope during the one-way migration."""
+    root_rows = lines(read(INDEX))
     root = root_rows.pop(0)
     keys(root, ("type", "schema_version", "authority", "baseline_commit", "update_owner",
                 "surfaces", "page_count", "member_count"))
@@ -283,92 +293,74 @@ def load(read, index=INDEX):
     return root, entries, page_paths
 
 
+def admission_sources(read, paths):
+    entries = {}
+    files = sorted(name for name in paths if name.startswith(ADMISSIONS))
+    require(0 < len(files) < 512, "admission source count exceeds its bound or is empty")
+    for name in files:
+        shard = re.fullmatch(r"([a-z][a-z0-9_]*)-[0-9]{3}\.tsv", name[len(ADMISSIONS):])
+        require(shard, "invalid reference admission source: " + name)
+        role = shard[1]
+        raw = read(name)
+        require(len(raw) <= FILE_BYTES and raw.endswith(b"\n"), "admission source byte/newline bound: " + name)
+        rows = raw[:-1].decode().split("\n")
+        require(0 < len(rows) <= PAGE_ROWS, "admission source row bound: " + name)
+        previous = ""
+        for row in rows:
+            fields = row.split("\t")
+            require(len(fields) == 3, "admission source requires path, owner and fingerprint: " + name)
+            member, owner, fingerprint = fields
+            key = role, path(member)
+            require(member > previous and key not in entries and OWNER.fullmatch(owner)
+                    and FINGERPRINT.fullmatch(fingerprint), "invalid or duplicate admission: " + member)
+            entries[key] = owner, fingerprint
+            previous = member
+    return entries, len(files)
+
+
 def previous(snapshot):
-    if snapshot.head(INDEX) is None:
-        return None, {}
-    root, entries, _ = load(snapshot.head)
-    return root, entries
+    files = snapshot.head_paths(ADMISSIONS)
+    if files:
+        return admission_sources(snapshot.head, files)[0], False
+    require(snapshot.selected_owner() == MIGRATION_OWNER and snapshot.head(INDEX) is not None,
+            "reference admissions lack an accepted predecessor")
+    _, entries, pages = load_legacy(snapshot.head)
+    require(set(snapshot.head_paths(LEGACY_DIRECTORY)) == {*pages, INDEX},
+            "unexpected predecessor scope store")
+    return {key: (item["owner"], item["sha256"]) for key, item in entries.items()}, True
 
 
 def verify(snapshot):
-    declared = surfaces(snapshot)
-    root, entries, pages = load(snapshot.read)
-    actual = members(snapshot, declared)
-    require(root["surfaces"] == sorted(declared) and set(entries) == set(actual),
-            "maintained reference is missing or unindexed")
-    require(snapshot.owner_exists(root["update_owner"]), "scope update owner is not current and unique")
-    for key, item in entries.items():
-        require({k: v for k, v in item.items() if k != "owner"} == actual[key],
-                "stale maintained-reference scope: " + key[1])
-        require(snapshot.owner_exists(item["owner"]), "scope member owner is not current and unique")
-    expected_paths = set(pages) | {INDEX}
-    present = {p for p in snapshot.paths if p.startswith("doctrine/readme_stability/reference-scope/")}
-    require(present == expected_paths, "unknown or missing reference-scope store member")
-    prior_root, old = previous(snapshot)
-    changed = {key for key in entries if key not in old or entries[key] != old[key]}
+    require(not any(name.startswith(LEGACY_DIRECTORY) for name in snapshot.paths),
+            "generated reference scope must be removed from Git")
+    entries, source_count = admission_sources(snapshot.read, snapshot.paths)
+    actual = members(snapshot, surfaces(snapshot))
+    require(set(entries) == set(actual), "maintained reference is missing or unindexed")
+    old, migration = previous(snapshot)
     require(not (set(old) - set(entries)), "scope retirement requires an explicit preservation migration")
-    if changed:
-        selected = snapshot.selected_owner()
-        require(selected and OWNER.fullmatch(selected) and root["update_owner"] == selected,
-                "changed scope is not owned by the selected leaf")
-        for key in changed:
-            require(entries[key]["owner"] == selected, "changed member has a foreign scope owner")
-            require(key not in old or entries[key]["sha256"] != old[key]["sha256"],
-                    "unchanged reference provenance was reassigned")
-    if prior_root is None:
-        require(root["baseline_commit"] == snapshot.base, "initial scope adoption boundary differs from HEAD")
-        text = snapshot.read(AUTHORITY).decode()
-        tick = chr(96)
-        require(len(re.findall(r"^- Status: accepted(?:[ ;].*)?$", text, re.M)) == 1
-                and f"- Scope adoption owner: {tick}{root['update_owner']}{tick}" in text,
-                "initial maintained scope lacks accepted adoption authority")
-    else:
-        require(root["baseline_commit"] == prior_root["baseline_commit"], "scope adoption boundary changed")
-        if not changed:
-            require(root["update_owner"] == prior_root["update_owner"], "unchanged scope provenance was reassigned")
-    return len(entries), len(pages)
+    changed = [key for key in entries if entries[key] != old.get(key)]
+    selected = snapshot.selected_owner() if changed or migration else None
+    if migration:
+        authority = snapshot.read(AUTHORITY).decode()
+        require(len(re.findall(r"^- Status: accepted(?:[ ;].*)?$", authority, re.M)) == 1
+                and f"- Scope migration owner: `{MIGRATION_OWNER}`" in authority.splitlines(),
+                "reference scope migration lacks accepted authority")
+    for key, (owner, fingerprint) in entries.items():
+        require(fingerprint == actual[key], "stale maintained-reference scope: " + key[1])
+        require(snapshot.owner_exists(owner), "scope member owner is not current and unique: " + key[1])
+    for key in changed:
+        owner, fingerprint = entries[key]
+        require(owner == selected, "changed member has a foreign scope owner: " + key[1])
+        require(key not in old or fingerprint != old[key][1],
+                "unchanged reference provenance was reassigned: " + key[1])
+    return len(entries), source_count
 
 
-def build(snapshot, owner):
+def proposals(snapshot, owner):
     require(OWNER.fullmatch(owner) and owner == snapshot.selected_owner() and snapshot.owner_exists(owner),
             "scope update requires its selected unique owning leaf")
-    declared = surfaces(snapshot)
-    actual = members(snapshot, declared)
-    prior_root, old = previous(snapshot)
+    actual = members(snapshot, surfaces(snapshot))
+    old, _ = previous(snapshot)
     require(not (set(old) - set(actual)), "scope retirement requires an explicit preservation migration")
-    entries = {}
-    for key, item in actual.items():
-        previous_item = old.get(key)
-        entries[key] = dict(item, owner=previous_item["owner"] if previous_item
-                            and previous_item["sha256"] == item["sha256"] else owner)
-    output, descriptors = {}, []
-    for role in sorted(declared):
-        rows = [item for key, item in entries.items() if key[0] == role]
-        groups, group = [], []
-        for row in rows:
-            prospective = group + [row]
-            header = {"type": "reference_scope_page", "schema_version": 1,
-                      "surface": role, "member_count": len(prospective)}
-            if group and (len(prospective) > PAGE_ROWS or len(canonical(header)) +
-                          sum(len(canonical(x)) for x in prospective) > FILE_BYTES):
-                groups.append(group)
-                group = []
-            group.append(row)
-        if group:
-            groups.append(group)
-        for ordinal, page in enumerate(groups):
-            name = f"doctrine/readme_stability/reference-scope/{role}-{ordinal:03d}.jsonl"
-            raw = canonical({"type": "reference_scope_page", "schema_version": 1,
-                             "surface": role, "member_count": len(page)}) + b"".join(canonical(x) for x in page)
-            require(len(raw) <= FILE_BYTES, "scope page cannot fit one member")
-            output[name] = raw
-            descriptors.append({"type": "scope_page", "surface": role, "path": name,
-                                "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw), "members": len(page)})
-    changed = prior_root is None or entries != old
-    root = {"type": "reference_scope_index", "schema_version": 1, "authority": AUTHORITY,
-            "baseline_commit": prior_root["baseline_commit"] if prior_root else snapshot.base,
-            "update_owner": owner if changed else prior_root["update_owner"],
-            "surfaces": sorted(declared), "page_count": len(descriptors), "member_count": len(entries)}
-    output[INDEX] = canonical(root) + b"".join(canonical(row) for row in descriptors)
-    require(len(output[INDEX]) <= FILE_BYTES and len(descriptors) < 512, "scope root exceeds its bound")
-    return output
+    return [(role, member, owner, fingerprint) for (role, member), fingerprint in actual.items()
+            if (role, member) not in old or fingerprint != old[role, member][1]]

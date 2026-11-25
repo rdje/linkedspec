@@ -73,9 +73,8 @@ def main():
             stage('tools/authored_artifact_guard_fixture.py', b'# Authored source fixture\n')
             check(True)
 
-            # These reached factory outputs were previously undeclared. Keep
-            # each exact destination covered even when somebody forces it back
-            # into the index; retain all authored neighbouring inputs.
+            # Re-add previously tracked factory and reference-scope outputs in
+            # an isolated index to verify their destination guards.
             factory_declaration = 'doctrine/generated_artifacts/private_factory_observations.json'
             factory = (ROOT / factory_declaration).read_bytes()
             stage(factory_declaration, factory)
@@ -83,10 +82,14 @@ def main():
             factory_view.mkdir()
             (factory_view / '.gitignore').write_bytes((ROOT / '.gitignore').read_bytes())
             factory_env = dict(env, GIT_DIR=git_dir, GIT_WORK_TREE=str(factory_view))
-            for path in json.loads(factory)['paths']:
+            forced_paths = json.loads(factory)['paths'] + [
+                'doctrine/readme_stability/reference-scope/index.jsonl',
+                'doctrine/readme_stability/reference-scope/nested/page.jsonl',
+            ]
+            for path in forced_paths:
                 target = factory_view / path
                 target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_bytes(b'regeneratable factory observation fixture\n')
+                target.write_bytes(b'regeneratable output fixture\n')
                 subprocess.run(['git', 'check-ignore', '--no-index', '--', path],
                                cwd=factory_view, env=factory_env, check=True, capture_output=True)
                 subprocess.run(['git', 'add', '--force', '--', path], cwd=factory_view,

@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "owner": "JULIA-STARTUP-READING.2.29",
+  "paths": [],
+  "globs": ["doctrine/readme_stability/reference-scope/*"],
+  "snapshot_globs": []
+}

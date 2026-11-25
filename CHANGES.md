@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-25 — retain reference admissions as source
+
+JULIA-STARTUP-READING.2.29 retires the tracked generated reference-scope index. Maintained decisions, facts and book pages retain bounded authored admission rows with approved fingerprints and owners. The checker compares the exact staged candidate with the previous approved source, and the artifact gate rejects forced additions to the former output destination. The verified Julia integer repair resumes after this infrastructure leaf.
+
 ## 2026-11-25 — validate exact Julia function source coordinates
 
 JULIA-STARTUP-READING.2.22.2 validates definition/body lines from exact scalar offsets and requires singleton source_slice body provenance matching the validated body. One private source index also serves stripping. Frozen692 moves267 RED/425 healthy to GREEN; direct3131 gives3823 focused assertions. Unicode/LF/CRLF/CR/empty/EOF, copied-text identity, trace/error/input preservation and both neutral callable contracts pass. Normal test discovery, book and exact closed-node/card/contracts with3 corruption controls are updated. The first commit was superseded143 with unchanged HEAD/no process residue to repair an executable closing label in the retained recipe; complete-fence replay now passes. Broader2.22.3 stays deferred; next product2.28 guards generic AST integer conversion.

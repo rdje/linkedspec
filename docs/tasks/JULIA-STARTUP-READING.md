@@ -326,9 +326,9 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact bounded source/range reconstruction; existing marker/control/function/cursor/progressive/staged/recognition suites; four-route token preflight diagnostic; neutral progressive/staged/recognition checks; source/prior-task/history preservation, Knowledge, memory, rendered book and normal doctrines.
   Canonical trigger: `none` — ordinary reading and defect intake; no source, contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Completes attached-switch selection and marker if/switch depth-aware range selection; value blocks distinguish local return from rule flow and evaluate only selected control bodies. While guards retain the known exact-limit issue. The expression dispatcher copies aggregates, guards every binding write, creates inert staged markers from live source/match authority, dispatches progressive spans under private authority, and handles recognition and observation nodes. RecognizeOnce invokes the child before token lookup/state validation, the new .2.7 defect. Callable values retain cached body AST and detached JSON. Call dispatch prioritizes structural with/if/switch, then registered functions before ordinary helpers; statement-only transforms precede value dispatch. Source/capture/gap helpers delegate typed projections, cursor operations validate boundaries, and explicit child calls share action-edge memoization. Helper-value fallback continues in .1.16.
-  Knowledge: Runtime value/control card owns focused replay and exact comprehension; progressive/staged cards qualify historical authority/effect claims against existing .37/.2.3 repairs. docs/knowledge/julia-recognition-attempt-preflight-gap.md owns exact public token diagnostic and mechanism; recognition integration links it without changing dated admission evidence.
-  Findings: New .2.7/.2.7.1/.2.7.2 own token preflight and static-sequence/carrier proof. Child::AND consumes exactly one character: missing-token calls emit position1 before recognition_token_expected, repeated and post-commit calls emit positions1,2 before attempt_count/token_expected. All four native/generated-plan conveniences agree. Initial default-mode Child consumed both characters, so only the corrected AND control proves second-child matching. Enabled trace, fresh emitted routes and private post-error state remain unmeasured. Existing while/backlog .5, effect .2.3, observer .2.6 and startup .38 retain separate ownership.
+  Comprehension: Verbatim .1.15 field: docs/knowledge/julia-runtime-value-control-tree-helpers.md.
+  Knowledge: Verbatim .1.15 field: docs/knowledge/julia-runtime-value-control-tree-helpers.md.
+  Findings: Verbatim .1.15 field: docs/knowledge/julia-runtime-value-control-tree-helpers.md.
   Commit: `JULIA-STARTUP-READING.1.15 - read control dispatch and own token preflight repair`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.15`.
@@ -1005,7 +1005,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Goal: Preserve disjoint repair ownership for every confirmed Julia finding.
   Dependencies: Findings from .1; source repair additionally requires startup .3/.4/.5.
   Acceptance: Reuse exact existing startup owners when applicable; otherwise add bounded repair children with source mechanism, reproduction, acceptance and unblock conditions. No finding is closed by reading alone.
-  Children: .2.1 callable-body selector validation; .2.2 attached-switch body/duplicate-default validation; .2.3 recognition-effect integration; .2.4 MCP pattern full matching; .2.5 progressive identity full matching; .2.6 semantic callback action passthrough; .2.7 recognition attempt preflight; .2.8 helper callback recursion identity; .2.9 numeric boundaries; .2.10 safe slice/drop arithmetic; .2.11 input_slice arity; .2.12 selected-slot mode preflight; .2.13 staged pattern validation; .2.14 diagnostic byte retention; .2.15 semantic regex call source; .2.16 mixed slot correlation; .2.17 conditional entry explanation; .2.18 authored edge selector identity; .2.19 unparsed member suffix retention; .2.20 compact argument lexical boundaries; .2.21 outer regex-brace scanning; .2.22 projected function metadata authority; .2.23 null named selectors; .2.24 complete function identifiers; .2.25 diagnostic callable-literal regression coverage; .2.26 actual returned-result isolation coverage; .2.27 progressive parent-state evidence coverage; .2.28 typed-AST integer bounds. Nested authority and diagnostic review retain startup .37.1/.37.2. Prior README findings retain startup .41.2/.41.3/.41.7.
+  Children: .2.1 callable-body selector validation; .2.2 attached-switch body/duplicate-default validation; .2.3 recognition-effect integration; .2.4 MCP pattern full matching; .2.5 progressive identity full matching; .2.6 semantic callback action passthrough; .2.7 recognition attempt preflight; .2.8 helper callback recursion identity; .2.9 numeric boundaries; .2.10 safe slice/drop arithmetic; .2.11 input_slice arity; .2.12 selected-slot mode preflight; .2.13 staged pattern validation; .2.14 diagnostic byte retention; .2.15 semantic regex call source; .2.16 mixed slot correlation; .2.17 conditional entry explanation; .2.18 authored edge selector identity; .2.19 unparsed member suffix retention; .2.20 compact argument lexical boundaries; .2.21 outer regex-brace scanning; .2.22 projected function metadata authority; .2.23 null named selectors; .2.24 complete function identifiers; .2.25 diagnostic callable-literal regression coverage; .2.26 actual returned-result isolation coverage; .2.27 progressive parent-state evidence coverage; .2.28 typed-AST integer bounds; .2.29 maintained-reference scope gate blocker. Nested authority and diagnostic review retain startup .37.1/.37.2. Prior README findings retain startup .41.2/.41.3/.41.7.
   Verification: `pending` repairs; .1.3 owns the callable-body selector gap, and .1.4 confirms attached-switch projection omission and default replacement. Earlier documentation and helper-arity owners remain intact.
   Commit: `pending`
 
@@ -1844,14 +1844,27 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Goal: Bound generic AST integer conversion.
   Evidence: Ast._ast_int/_ast_optional_int convert UInt64max to Int and throw InexactError; JSON3 float decoding rejects separately. Repro/impact: docs/knowledge/julia-function-projection-metadata-gaps.md.
   Acceptance: Typed SpecAstException before conversion; audit both helpers, preserve representable integers and normal carriers; focused RED/GREEN then broader admission.
+  Verification: 16 RED/59 controls on cee27d9f7; all75 GREEN with 3253 direct-dependent assertions and a rendered book. Restore after .2.29.
+  Commit: pending.
+
+- ID: `JULIA-STARTUP-READING.2.29`
+  Status: `done`
+  Goal: Unblock .2.28 by preserving maintained-reference admissions while removing the generated scope ledger from current tracking.
+  Acceptance: Preserve prior fingerprints, scope membership and owners under the accepted ADR0139 checks. Retain authored admission inputs, derive any indexes locally, reject forced additions, test staged corruption and pass canonical CI. Existing history work retains its owners.
+  Verification tier: `canonical`
+  Focused checks: Scope controls, staged and forced-add checks, book and integrity.
+  Canonical trigger: scope and artifact gate migration.
+  Claim verification: none: Contract and preservation assertions.
+  Verification: Source preservation, staged corruption, forced adds, history inputs and book pass; canonical receipt required.
+  Commit: `JULIA-STARTUP-READING.2.29: migrate reference-scope admissions`.
 
 ## Current Frontier
 
-Paused after .2.22.2; resume .2.28 only on director request. See MEMORY.md.
+Director approved .2.29. After landing, restore the proven .2.28 sources from the backup in MEMORY.md.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.28` | `pending` | Typed AST integer bounds. |
+| 1 | `JULIA-STARTUP-READING.2.28` | `pending` | Restore and land the proven AST fix. |
 
 ## Decisions
 

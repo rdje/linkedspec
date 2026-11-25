@@ -1,14 +1,13 @@
 # MEMORY
 
-- activation_commit: `ad9a61c0ace5b6b093afa4cb779ac7f6481bdfc7` — clean Julia source-coordinate activation; derive HEAD from Git.
-- latest_completed_leaf: `JULIA-STARTUP-READING.2.22.2`; subject `JULIA-STARTUP-READING.2.22.2: validate exact function source coordinates`.
-- active_work_unit: `JULIA-STARTUP-READING.2.22.2` completed with focused checks; `JULIA-STARTUP-READING.2.28` awaits explicit resume.
-- run_state: Paused at the director-requested clean handoff after2.22.2. Do not activate further work until explicitly resumed.
-- next_action: Await explicit resume; then activate Julia2.28 and bound generic AST integer conversion with typed errors and focused normal-entrypoint controls.
-- in_flight_uncommitted: None after this commit; no running job. Derive current clean HEAD from Git before activating the next leaf.
-- local_execution_record: .linkedspec-data/julia-function-coordinates-current-jobs.json; actual jobs, frozen controls and source identities.
-- latest_checkpoint: Frozen692 GREEN after267 RED/425 healthy on ad9 preimage; direct3131 gives3823 focused PASS. Neutral callable contracts, exact closed-node/card/contracts plus3 corruption controls and book PASS.
-- current_home: docs/knowledge/julia-function-projection-source-coordinates.md; numeric/source2.22.1/.2 focused passing; admission2.22.3 remains.
+- activation_commit: `cee27d9f7bb2ada7c1b015436a9fc10f928cb0e1` — clean predecessor of the reference-scope migration.
+- latest_completed_leaf: `JULIA-STARTUP-READING.2.29`; subject `JULIA-STARTUP-READING.2.29: migrate reference-scope admissions`.
+- active_work_unit: `JULIA-STARTUP-READING.2.29` completed; `.2.28` resumes next.
+- run_state: PNT in progress.
+- next_action: Restore the five verified .2.28 source files from the local recovery path and finish the integer-decoder commit.
+- in_flight_uncommitted: None in the worktree after landing this migration. The uncommitted .2.28 candidate is preserved at the recovery path below.
+- latest_checkpoint: Reference admissions keep approved source fingerprints and owners; `.2.28` retains 75 focused and 3253 direct-dependent assertions.
+- current_home: doctrine/readme_stability/REFERENCE_ADMISSIONS.md; previous Julia metadata/source admission2.22.3 remains open.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
@@ -16,10 +15,11 @@
 - canonical_boundary: Shared diagnostic proof is historical78091187 with69 inputs retained. Dart numeric0e87/Dart named6ee and this Julia unit are focused; Julia2.23.2 owns runner/source-view successor and broader admission before a new canonical/push boundary.
 - deferred_verification: Julia2.22.3/2.23.2/2.24.2; Dart2.22.2/2.23.2/70.3 and older native admission leaves retain owners until the product set is ready; startup54.3/full3.2/51.1 remain.
 - deferred_decisions: Hard caps settled and native/carrier adoption complete under shared2.17.3; canonical receipt governs landing. Mixed2.12.4 and Entry3.2.3.1 retain nonblocking questions.
-- secondary_findings: Julia2.28 owns native UInt64 generic AST overflow, P2 next after2.22.2. DART2.30 owns node charge27 versus peer1; DART2.27/ SPEC…7.2.2.1 retain their prior secondary owners.
+- secondary_findings: DART2.30 owns node charge27 versus peer1; DART2.27/ SPEC…7.2.2.1 retain their prior secondary owners.
 - discussion: PARSER-AUTHORING-APIS.8–.12/closure6 stay deferred. Canonical docs/knowledge/parser-authoring-dbinp-intake.md owns the service/AST agenda; prefer coherent native APIs with no additional mandatory file, optional manifests only after a worked flow proves need.
 - maintenance: Artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain deferred owners. Known managed-wrapper setpgid recurrence remains SESSION.7-owned; it did not prevent the verified final book render.
 - cleanup: Last record2026-11-21T05:17:44Z; due secondary cleanup remains deferred while product work is available. Preserve authored/unique inputs and active outputs; generated data stays ignored on this repository volume.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
 - session_health: Use fresh context before eventual resume. The retained recipe was corrected before landing; source/test/book identities remain verified.
+- local_recovery: .linkedspec-data/julia-spec-ast-integer-in-flight/ holds exactly five source files, verified byte for byte before removal from the worktree.

@@ -1427,7 +1427,7 @@ def owned_dart_runtime_successor_stage(read=None):
 
 
 def falsify_current_source_stage(stage_factory, read_input=None):
-    stage = stage_factory()
+    stage = stage_factory(read_input)
     rejected = []
     for name in stage.SOURCES:
         actual = stage.read(name)
@@ -1570,9 +1570,75 @@ def owned_staged_diagnostic_source_stage(read=None):
     return stage
 
 
+def owned_reference_scope_migration_stage(read=None):
+    """Expose the exact predecessor of the reference-scope source migration."""
+    read = read_relative if read is None else read
+    current_image_admissions(read)
+    images = (
+        ('doctrine/project_data_storage/python_temporary_owners.json',
+         '08fa3964e9cdd9218affa3c8d08596433afaab83fab7d5d04fd21b4e621a8e0c',
+         '247988ac605a52a408164bdc959954a730942075371138567697c46e2b02ced5'),
+        ('tools/reference_scope.py',
+         'c75fa3076ed91594288c6f0c1ad6a4655e7abab5ce91591242f30d9be597a3cd',
+         '5112e47a3e96e51267434daa21377d369f20503f4c785f896cf7f02906bcd8a0'),
+        ('tools/test_generated_artifacts.py',
+         'b29389a0d9523b88cb749668e56986e7a37a2d8e386a36eb8d67f87a4e9ff976',
+         'aff00f6afc9f89f1c93281eec92fc1f2796cd1881481ab6287af9abd885004b9'),
+        ('.gitignore',
+         '771c854482c60b4674e95fefcf09900672d8064d62bc9fbfbe59be527396ed67',
+         '98e895f7d36047c2150deafb48e8c272ec5ee67874eac2b606cc26b667f557c6'),
+    )
+
+    class ReferenceScopeStage(_IMAGE_MODULE.SourceBackedCIStage):
+        SOURCES = tuple(row[0] for row in images)
+        SUPPORT = ()
+
+    owner = 'JULIA-STARTUP-READING.2.29'
+    activation = 'cee27d9f7bb2ada7c1b015436a9fc10f928cb0e1'
+    data = dict(version=1, owner=owner, activation_commit=activation,
+        sources=[dict(path=name, before_sha256=before, current_sha256=current)
+                 for name, before, current in images], support=[])
+    raw = json.dumps(data, sort_keys=True).encode()
+    stage = ReferenceScopeStage(raw, digest(raw), owner, activation, git, read)
+    inventory = images[0][0]
+    _storage_manifest_inverse(stage.before[inventory], read(inventory),
+                              ('tools/update_reference_scope.py',),
+                              'reference scope temporary owner removal')
+    return stage
+
+
 def owned_factory_source_stage(read=None):
     """Retain the artifact guard source required by earlier CI support checks."""
-    read = read_relative if read is None else read
+    scope = owned_reference_scope_migration_stage(read)
+    stage = factory_source_predecessor_stage(named_selector_predecessor(scope.read_before))
+    stage.reference_scope_migration = scope
+    return stage
+
+
+def named_selector_predecessor(read):
+    """Verify committed selector fixes and expose the prior compiler images."""
+    images = current_image_admissions(read)
+    expected = {row['path']: row['current_sha256'] for row in images.report()}
+    transitions = (
+        ('dart/lib/src/compiler/compiled_spec.dart',
+         '0e87d8c0e47bb93c3765323dd5033da23aaa8ce5', '6ee2dc735c83bf69f4b388c0d65f80463ab1b8ff',
+         '3cb7ecb2898e8a9d1cd5feff05ba588d03c078f1f008952f37a125f88b714264'),
+        ('julia/src/compiler/CompiledSpec.jl',
+         '6ee2dc735c83bf69f4b388c0d65f80463ab1b8ff', '8033691ac16eb44a9f05a72e00e0855108c75011',
+         '138bffa238980dacf656ba4cddb07f231fad6b70be78907ee13e5d396a1c704b'),
+    )
+    predecessors = {}
+    for name, parent, commit, fingerprint in transitions:
+        require(git('rev-parse', commit + '^1').strip() == parent.encode(),
+                'named selector successor parent mismatch: ' + name)
+        before = images.image(parent, name, expected[name])
+        after = images.image(commit, name, fingerprint)
+        require(before != after and read(name) == after, 'unreviewed named selector successor: ' + name)
+        predecessors[name] = before
+    return lambda path: predecessors[path] if path in predecessors else read(path)
+
+
+def factory_source_predecessor_stage(read):
     constructor = owned_current_constructor_admission_stage(read)
     runtime = owned_current_dart_runtime_successor_stage(constructor.read_before)
     matching = owned_dart_matching_successor_stage(runtime.read_before)
@@ -1607,7 +1673,7 @@ def falsify_owned_factory_source():
     stage = owned_factory_source_stage()
     rejected = []
     for name in stage.SOURCES:
-        actual = read_relative(name)
+        actual = stage.read(name)
         for label, candidate in (('appended', actual + b' '), ('missing', b''),
                                  ('prior', stage.before[name])):
             try:
@@ -1620,10 +1686,10 @@ def falsify_owned_factory_source():
                 raise ValueError('factory source corruption admitted')
     for name in stage.SOURCES + stage.SUPPORT:
         def corrupt(path):
-            raw = read_relative(path)
+            raw = stage.reference_scope_migration.read_before(path)
             return raw + b' ' if path == name else raw
         try:
-            owned_factory_source_stage(corrupt)
+            factory_source_predecessor_stage(corrupt)
         except ValueError as error:
             kind = 'source' if name in stage.SOURCES else 'support'
             require(str(error) == f'unreviewed artifact CI {kind}: {name}',
@@ -3592,6 +3658,7 @@ def falsify(report):
             else:
                 raise ValueError("numeric support corruption control did not reject")
             support_controls.append(support)
+    scope_predecessor = factory.reference_scope_migration.read_before
     return {"corrupted_inputs_rejected": list(targets), "outside_paths_rejected": 2,
             "governance_mutations_rejected": governance_controls,
             "governance_mutations_by_source": controls_by_source,
@@ -3619,8 +3686,8 @@ def falsify(report):
             "owned_dart_storage_source_mutations_rejected": falsify_owned_dart_storage_source(),
             "owned_rust_observation_source_mutations_rejected": falsify_owned_rust_observation_source(),
             "owned_factory_source_mutations_rejected": falsify_owned_factory_source(),
-            "constructor_admission_mutations_rejected": falsify_current_source_stage(owned_current_constructor_admission_stage, read_relative),
-            "staged_diagnostic_admission_mutations_rejected": falsify_current_source_stage(owned_staged_diagnostic_admission_stage),
+            "constructor_admission_mutations_rejected": falsify_current_source_stage(owned_current_constructor_admission_stage, scope_predecessor),
+            "staged_diagnostic_admission_mutations_rejected": falsify_current_source_stage(owned_staged_diagnostic_admission_stage, scope_predecessor),
             "dart_runtime_successor_mutations_rejected": falsify_current_source_stage(owned_current_dart_runtime_successor_stage, read_relative),
             "post_constructor_runtime_mutations_rejected": falsify_current_source_stage(owned_dart_post_constructor_stage),
             "matching_runtime_successor_mutations_rejected": falsify_current_source_stage(owned_dart_matching_successor_stage),

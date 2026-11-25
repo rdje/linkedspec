@@ -1,0 +1,16 @@
+docs/decisions/0129-producer-residual-change-history-capacity.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	10b565e36721fccc4498dca27b338217549bf0763c860096a4a9d0f56651e5cf
+docs/decisions/0130-finite-engineering-notes-aggregate.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	e09b66b9a278977b67bf0edc1bc80368ae1603ae8c191285a57cf206644552b2
+docs/decisions/0131-finite-engineering-notes-member.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	91a1dd4978d406dc8df9b64daa7514becda0e9209f138da12f7727a440775829
+docs/decisions/0132-finite-change-history-member.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2ef3e64e98670ab797ac182b4c1e1d457cfff63a8b3eba3321445c2f00738064
+docs/decisions/0133-finite-engineering-notes-member.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	e17e8861e83a4b9b6edb843a0e4a7293a23ef71594b34c25a3d6609ddbef6409
+docs/decisions/0134-finite-change-history-member.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	dadaf2ae0ca62987cfb1424d7951d486a0f238103593db51a4fb5280537f02b2
+docs/decisions/0135-finite-engineering-notes-member.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	3e46a57979f73d968049cb69aa9414a3ea4ef8f5d6a314d4c38d2b0089ac205c
+docs/decisions/0136-finite-continuity-capacity.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	8e92fb1a5df3f95e1a3492f55d18c2413f6b9365751676e41bea8d50a04a6a63
+docs/decisions/0137-finite-selection-history-members.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	44f3c5f2b19109be753c5530bdec1bd80f3f9e29d0485a1493eb2ff210078084
+docs/decisions/0138-scalar-null-value-copy.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	91f0303b2a51a2d97dbe68e6bab1c4c8f824509b400cddc3e2a86876ef93364d
+docs/decisions/0139-approved-archive-reference-contracts.md	JULIA-STARTUP-READING.2.29	c961e9f58c46cc5717a586c9b6397080645e9b99f5a550299726c549a00e36a6
+docs/decisions/0140-generated-artifacts-out-of-git.md	TYPE-REFERENCE-BOOK.1.2.23.4.45.1.1.1.0	7a2040344590e9a6621aabfa9b344b8528b53c7b80cbb1d9a037b6ba4c7da424
+docs/decisions/0141-source-driven-task-indexes.md	GENERATED-TASK-INDEX.1.1	9bf1ce4779f6b907282328c2ae08b7cc318e6ad6768aa03fda294694a03c19fb
+docs/decisions/0142-dart-regex-type-views.md	DART-STARTUP-READING.2.25.3	fbb88772ee4d2a59a7d90f62e70cccdd5fd2e74705667370aeb7efee81352870
+docs/decisions/0143-hard-staged-diagnostic-byte-caps.md	DART-STARTUP-READING.2.17.1.2	33cd1ca567fe5c6039a747921611217ad502c20c6e815eba2f921f8d2ef52c3d
+docs/decisions/INDEX.md	DART-STARTUP-READING.2.17.1.2	9c8e30b7acbaa88720741c766592ed9918b5ad7d8a955d452d5f6e201b5c1da2

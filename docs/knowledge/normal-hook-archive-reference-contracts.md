@@ -29,10 +29,13 @@ before replacing the root preserves readers using older roots. The gate retains 
 and compares segment bytes with their declared Git source slices.
 
 Maintained decisions, facts and public references keep their canonical paths and existing per-file bounds.
-The generated paged ledger under `doctrine/readme_stability/reference-scope/` binds every current member
-and hash to a unique task owner. Its checker rejects undeclared membership, stale bytes, symbolic files,
-provenance reassignment and removal without a preservation migration. Update it before staging with
-`bash tools/run_python_project_data.sh tools/update_reference_scope.py --owner <leaf-id>`.
+The bounded source declarations under `doctrine/readme_stability/reference-admissions/` bind each
+member's approved fingerprint to a unique task owner. The checker rejects undeclared membership,
+stale bytes, symbolic files, provenance reassignment and removal without a preservation migration.
+Before staging, review the changed admission rows proposed by
+`bash tools/run_python_project_data.sh tools/update_reference_scope.py --owner <leaf-id>` and apply
+the approved path, owner and fingerprint to the matching surface's source. The historical generated
+ledger was retired from current tracking by `JULIA-STARTUP-READING.2.29`.
 
 The current TYPE graph lives in four semantic parts. Resolve the current owner with
 `perl tools/read_task_tree.pl --tree TYPE-REFERENCE-BOOK --id <stable-id>` and refresh its digest with
