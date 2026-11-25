@@ -2215,6 +2215,10 @@ function _action_looks_like_regex_start(text::String, index::Int)
     if next == '(' || next == '\0' || isspace(next)
         return false
     end
+    return _action_regex_operand_context(chars, index)
+end
+
+function _action_regex_operand_context(chars::Vector{Char}, index::Int)
     prev_index = index - 1
     while prev_index >= 0 && isspace(chars[prev_index + 1])
         prev_index -= 1

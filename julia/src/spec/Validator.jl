@@ -435,29 +435,56 @@ function _check_balanced_lifecycle_blocks(spec::SpecFile)
 end
 
 function _brace_depth_delta(text::AbstractString)
+    source = String(text)
+    chars = collect(source)
     depth = 0
-    quote_delimiter = nothing
-    escaped = false
-    for character in text
-        if quote_delimiter !== nothing
-            if escaped
-                escaped = false
-            elseif character == '\\'
-                escaped = true
-            elseif character == quote_delimiter
-                quote_delimiter = nothing
-            end
-            continue
-        end
+    position = 1
+    while position <= length(chars)
+        character = chars[position]
         if character == '\'' || character == '"'
-            quote_delimiter = character
+            following = _skip_delimited_literal(chars, position, character)
+            following === nothing && break
+            position = following
+            continue
+        elseif character == '/' && _action_regex_operand_context(chars, position - 1)
+            following = _lifecycle_regex_end(source, chars, position)
+            if following !== nothing
+                position = following
+                continue
+            end
         elseif character == '{'
             depth += 1
         elseif character == '}'
             depth -= 1
         end
+        position += 1
     end
     return depth
+end
+
+function _lifecycle_regex_end(source::String, chars::Vector{Char}, position::Int)
+    following = _skip_regex_literal(chars, position)
+    following === nothing && return nothing
+    if _has_char_at(chars, position + 1, '(')
+        # Division also starts with /(. Its call ends at the leading group
+        # when the next character begins another action token.
+        close = _action_find_matching_delimiter(source, position, '(', ')')
+        close === nothing && return nothing
+        delimiter = following - 1
+        while _is_ascii_alpha(Int(chars[delimiter]))
+            delimiter -= 1
+        end
+        after_group = close + 2
+        after_group > delimiter && return nothing
+        if after_group < delimiter
+            next = chars[after_group]
+            literal_close = next in ('}', ']') && after_group + 1 == delimiter
+            if !literal_close && (isspace(next) || next in (',', ';', ')', ']', '}'))
+                return nothing
+            end
+        end
+    end
+    return following
 end
 
 function _portable_validation_exception(; code, stage, message, fields)

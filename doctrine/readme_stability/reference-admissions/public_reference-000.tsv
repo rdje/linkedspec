@@ -51,7 +51,7 @@ docs/linkedspec-book/src/specs-and-corpora/sexpr-document-v1.md	TYPE-REFERENCE-B
 docs/linkedspec-book/src/specs-and-corpora/shipped-specs-and-corpora.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	bd1667dd99133f5c6541eb9d6e127e8c529c05823b1e20829e78674d44ecad13
 docs/linkedspec-book/src/specs-and-corpora/tablegrep-spec-walkthrough.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	dfbe3a28ec0e9edb53d0ccd2af5a36c4bfb5521a258e7a7d1afd22b135edc982
 docs/linkedspec-book/src/user-model/blind-calls-and-parser-orchestration.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0ce7d3a854393ba7c06549b7d31ae2ea490fc1e73bc21030aa71bbfee2b8e223
-docs/linkedspec-book/src/user-model/regex-in-spec.md	JULIA-STARTUP-READING.2.23.1	e2ccde417db195951ed0066ee135e8c1b17b23bf69a1843d2410604164d8e37a
+docs/linkedspec-book/src/user-model/regex-in-spec.md	JULIA-STARTUP-READING.2.21.3	9bd0af0668ccb9697286e5935108345041b266821d81896234b217ed2bff42ed
 docs/linkedspec-book/src/user-model/rule-modes-and-parse-modes.md	DART-STARTUP-READING.2.24.2	e1cfff64f9c1526351c21f2052994a1ce768a51b5141908f1c83d0bde17604ee
 docs/linkedspec-book/src/user-model/runtime-context-and-tracing.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	4705ecabaab5cb159245172adaf409031680f35538408d0fd0a2f9800b685d3f
 docs/linkedspec-book/src/user-model/spec-files-and-rule-paragraphs.md	DART-STARTUP-READING.2.24.2	422c264012c9ed40ae4162f26d570b81402c4cdaf188915da22f8e31129f93f2

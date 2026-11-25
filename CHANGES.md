@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-25 — distinguish Julia lifecycle braces from regex braces
+
+JULIA-STARTUP-READING.2.21.3 skips closed regex operands during lifecycle balance validation. Native compact actions with literal, escaped, class and tested grouped braces retain their source and execute. Reconstructed malformed blocks and explicit/shorthand EOF controls keep typed errors. Outer braced collection and multicarrier admission remain separate leaves.
+
 ## 2026-11-25 — bound Julia typed AST integers
 
 JULIA-STARTUP-READING.2.28 raises field-specific SpecAstException for native decoded integers outside the signed Int range. Required fields, optional values and numeric authored selectors share the guard. Ordinary native/JSON round trips, compile/execute, integer endpoints and existing type errors are covered. The focused regression passes after reproducing host overflow. The compiler chapter explains the decoded-value boundary.

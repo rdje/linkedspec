@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-JULIA-STARTUP-READING.2.28 bounds required and optional typed AST integers and numeric authored selectors. All 75 focused assertions, 3253 direct-dependent assertions and the book pass.
+JULIA-STARTUP-READING.2.21.3 separates structural lifecycle braces from closed regex operands. All 91 focused assertions, selected direct tests and the book pass.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.28 bounds required and optional typed AST integers and numeric authored selectors. All 75 focused assertions, 3253 direct-dependent assertions and the book pass.
+JULIA-STARTUP-READING.2.21.3 separates structural lifecycle braces from closed regex operands. All 91 focused assertions, selected direct tests and the book pass.
 
 ## Next Action
 
-Activate JULIA-STARTUP-READING.2.21.3 for lifecycle regex braces.
+Activate JULIA-STARTUP-READING.2.21.1 for outer lifecycle source collection.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.21.3 —Lifecycle regex-brace validation; 91 focused and direct dependents pass.
 - JULIA-STARTUP-READING.2.28 —Typed AST integer range and exact errors; focused3328/book pass.
 - JULIA-STARTUP-READING.2.29 —Reference-scope source admissions and generated-index removal; Julia2.28 resumes.
 - JULIA-STARTUP-READING.2.22.2 —Exact scalar lines/provenance; frozen692 RED267/425 to GREEN, selected3823/neutral/preservation3/book PASS; broader deferred.
@@ -29,7 +30,6 @@ Activate JULIA-STARTUP-READING.2.21.3 for lifecycle regex braces.
 - DART-STARTUP-READING.2.17.4 —Perl hard caps and both undef bypasses repaired; frozen39/direct143/original11/preflight2/one-depth3/syntax PASS; full adoption pending.
 - DART-STARTUP-READING.2.17.2 —Hard byte caps/fixed terminal error; frozen58/direct19/original11/analysis/format PASS; other ports and carriers pending.
 - DART-STARTUP-READING.2.17.1.2 —Hard-cap repair target settled; native/carrier implementation pending; Perl preflight/one-depth controls and92-field preservation.
-- DART-STARTUP-READING.2.20.1 —Parsed matcher boundary; expanded21/selected31/original9 exact-field comparison/analysis/format PASS; broader admission deferred.
 
 ## History
 

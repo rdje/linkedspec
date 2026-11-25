@@ -91,7 +91,7 @@ docs/knowledge/julia-runtime-rule-interpreter.md	TYPE-REFERENCE-BOOK.1.2.20.1.10
 docs/knowledge/julia-runtime-string-numeric-helpers.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f4a1aeb6711aca0ab9b9379dd6c2b024eceaf2de890eb411a18401101cc41f9f
 docs/knowledge/julia-runtime-structured-diagnostics.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	391747536c2220c9431ed6d80e4244226518e89bb1de11990eb654ec10d700d8
 docs/knowledge/julia-runtime-trace-events.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	88a55a67d688b22486d78c9da2ffd3f31daee2d0ad2a85db2659927713966bb8
-docs/knowledge/julia-runtime-value-control-tree-helpers.md	JULIA-STARTUP-READING.2.29	a3d0d39894e2badf166332819edefd6d4bad9e11deabda11dd2b504a20f4e364
+docs/knowledge/julia-runtime-value-control-tree-helpers.md	JULIA-STARTUP-READING.2.21.3	467a809a864de9265f1fa35c7aaf15e74a64c957a14149ae9ec267af92825520
 docs/knowledge/julia-scoped-parity-no-drift.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6ff1cb4a3f0420241b907b9e27fd0b25e5687b34f85a2fab1307494ce7be5503
 docs/knowledge/julia-selected-slot-mode-validation-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	06821a4bfe422a1c6c10d4128e134b4001faa74f5a4a72a97cfb34cfbe4413b5
 docs/knowledge/julia-semantic-authored-selector-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	a642dfad4bbc27e61fea19f70a71d11658e40151407397c47540ddfbf7de2663

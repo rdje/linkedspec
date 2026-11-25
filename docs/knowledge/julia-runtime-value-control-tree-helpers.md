@@ -114,3 +114,11 @@ Historical narrative at cee27d9f7, routed from the closed task for capacity.
   Knowledge: Runtime value/control card owns focused replay and exact comprehension; progressive/staged cards qualify historical authority/effect claims against existing .37/.2.3 repairs. docs/knowledge/julia-recognition-attempt-preflight-gap.md owns exact public token diagnostic and mechanism; recognition integration links it without changing dated admission evidence.
   Findings: New .2.7/.2.7.1/.2.7.2 own token preflight and static-sequence/carrier proof. Child::AND consumes exactly one character: missing-token calls emit position1 before recognition_token_expected, repeated and post-commit calls emit positions1,2 before attempt_count/token_expected. All four native/generated-plan conveniences agree. Initial default-mode Child consumed both characters, so only the corrected AND control proves second-child matching. Enabled trace, fresh emitted routes and private post-error state remain unmeasured. Existing while/backlog .5, effect .2.3, observer .2.6 and startup .38 retain separate ownership.
 ```
+
+## Verbatim startup group 1.16 notes
+
+Historical comprehension at f1d5dadc9.
+
+```text
+  Comprehension: Completes ordinary helper fallback and bound-codeblock validation, eager ordered/copied arguments, arity/cycle checks, cached body execution and reverse scoped-binding restoration. Helper names incorrectly become callback recursion identities. User functions instead replace all three stores and binding identities, normalize/cache body source and restore caller state in finally. Inline branches remain lazy; with callbacks resolve before scoped value installation. Set/push guard the target before operands/child dispatch; aggregate constructors retain splice behavior. Helper-family sets lead into map_leaves! original-shape traversal with detached frames, atomic publication, guard release and post-commit continuation. Fluent execution handles leading array-end mutation, lazy coalesce, receiver with/tree and helper projections; the tree reduce suffix continues in .1.17.
+```

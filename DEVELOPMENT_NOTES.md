@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-25 — preserve lifecycle brace authority
+
+A quote-only depth scan could reject a valid regex or let a regex brace cancel a structural error. The validator uses the action operand context and slash escape scanner, preserving the division helper boundary for grouped literals. Public native and reconstructed controls distinguish false rejection from false acceptance. The compact quoted-slash rewrite occurs during the header mode split/rejoin and belongs to .2.20.1. Exact closed1.16 comprehension routes verbatim to its runtime card.
+
 ## 2026-11-25 — distinguish AST integer range from decoded type
 
 The typed AST decoder validates required and optional integer kinds before range checks and applies the same range check to numeric authored selectors. Existing string and null handling remains; JSON3 can decode a large token as a float, so that value reaches the existing integer type diagnostic. The regression uses a grammar-produced staged SpecFile and compares public results at the typed boundary. The .2.29 source-admission migration unblocked landing; broader carrier admission retains its separate owners.

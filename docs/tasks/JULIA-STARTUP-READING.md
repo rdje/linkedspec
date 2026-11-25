@@ -344,7 +344,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact bounded source/range reconstruction; existing array/hash/function/tree/callable/contextual/construction/map-mutation suites; native/reconstructed callback identity diagnostic; neutral callable/mutation/write checks; exact probe preservation/cleanup, source/prior-task/history, Knowledge, memory, book and normal doctrines.
   Canonical trigger: `none` — ordinary reading and defect intake; no source, contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Completes ordinary helper fallback and bound-codeblock validation, eager ordered/copied arguments, arity/cycle checks, cached body execution and reverse scoped-binding restoration. Helper names incorrectly become callback recursion identities. User functions instead replace all three stores and binding identities, normalize/cache body source and restore caller state in finally. Inline branches remain lazy; with callbacks resolve before scoped value installation. Set/push guard the target before operands/child dispatch; aggregate constructors retain splice behavior. Helper-family sets lead into map_leaves! original-shape traversal with detached frames, atomic publication, guard release and post-commit continuation. Fluent execution handles leading array-end mutation, lazy coalesce, receiver with/tree and helper projections; the tree reduce suffix continues in .1.17.
+  Comprehension: Verbatim .1.16 field: docs/knowledge/julia-runtime-value-control-tree-helpers.md.
   Knowledge: Dynamic-callable and user-function cards now record exact scope/cache differences and qualify old generic-normalization status. Map-mutation fact reconciles current source and496-assertion proof. docs/knowledge/julia-callback-helper-recursion-identity-gap.md owns exact diagnostic and separate repair.
   Findings: New .2.8/.2.8.1/.2.8.2 own false same-helper recursion and helper-mediated bound callback identity. Four nested anonymous cases reject as with→with/map_leaves→map_leaves; direct cb recursion correctly reports cb→cb while helper-mediated cb reports with→with. Single, sequential and mixed map/reduce controls succeed on native and SpecFile-JSON routes. No unbounded escape, repeated-body count, enabled trace or fresh emitted defect proof. Dart .2.10 and dated Lua identity evidence remain separate.
   Commit: `JULIA-STARTUP-READING.1.16 - read callable execution and own callback identity repair`.
@@ -1556,6 +1556,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 - ID: `JULIA-STARTUP-READING.2.20.1`
   Status: `pending`
   Goal: Repair compact Julia fluent lexical extraction and failed-extraction retention.
+  Finding: Inline header inserts a space before a slash in a quoted argument; see julia-lifecycle-regex-brace-validation.md.
   Dependencies: Startup prerequisites and .1.31 committed.
   Acceptance: Add independent RED/GREEN quoted open/close, escapes, regex delimiters, nested calls, attached conditions and multiline/malformed endings across every caller. Preserve full arguments and exact failures; coordinate .2.19 so forwarded remainders cannot still disappear.
   Verification: `pending`
@@ -1663,13 +1664,25 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.4.1`.
 
 - ID: `JULIA-STARTUP-READING.2.21.3`
-  Status: `pending`
+  Status: `done`
   Goal: Make lifecycle balance validation distinguish regex literals from structural braces.
   Dependencies: Startup .3/.4/.5 and .1.32; coordinate .2.21.1 and shared .54.3.
   Evidence: Compact lifecycle regex-brace input preserves complete ActionIR source, then Validator424/437-460 counts the regex brace as structural; plain regex succeeds. Native tracing identifies balanced_lifecycle_blocks as the failing check.
   Acceptance: Independent RED/GREEN open/close/class/escaped regex, quoted braces, genuine nesting, malformed and EOF controls; preserve traced/untraced rejection identity. Cover each lifecycle and retained source before .2.21.2 recurrence.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Lifecycle regex suite, Action AST, validation, standalone lifecycle and book.
+  Canonical trigger: none; .2.21.2 owns admission.
+  Claim verification: none: Authored correctness assertions.
+  Verification: docs/knowledge/julia-lifecycle-regex-brace-validation.md.
+  Commit: `JULIA-STARTUP-READING.2.21.3: validate lifecycle regex braces`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Public native RED42.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Validator brace scan.
+  - [x] **FIX** — Skip closed regex operands.
+  - [x] **ADDRESSED (verified)** — PASS91.
+  - [x] **NO REGRESSION** — Focused dependents PASS.
+  - [x] **LOCKSTEP** — Book/card.
 
 - ID: `JULIA-STARTUP-READING.2.22`
   Status: `in_progress`
@@ -1872,11 +1885,11 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 
 ## Current Frontier
 
-The AST integer fix is focused-verified. Continue with lifecycle-brace validation.
+Lifecycle balance is focused-verified. Repair outer brace collection next.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.21.3` | `pending` | Reject structurally unbalanced braces while allowing regex literals. |
+| 1 | `JULIA-STARTUP-READING.2.21.1` | `pending` | Preserve regex operands in outer brace collection. |
 
 ## Decisions
 
