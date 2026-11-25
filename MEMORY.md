@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `f1d5dadc9a776d9eb4419988cfdd1790ad99cc14` — clean activation for Julia lifecycle balance.
-- latest_completed_leaf: `JULIA-STARTUP-READING.2.21.3`; subject `JULIA-STARTUP-READING.2.21.3: validate lifecycle regex braces`.
-- active_work_unit: `JULIA-STARTUP-READING.2.21.3` completed with focused checks.
+- activation_commit: `afa6fbc5de0e052ddd72f3d3901bdceac2b9f164` — clean activation for Julia outer block collection.
+- latest_completed_leaf: `JULIA-STARTUP-READING.2.21.1`; subject `JULIA-STARTUP-READING.2.21.1: preserve regex braces in outer blocks`.
+- active_work_unit: `JULIA-STARTUP-READING.2.21.1` completed with focused checks.
 - run_state: PNT in progress.
-- next_action: Activate `JULIA-STARTUP-READING.2.21.1` and preserve regex braces when collecting outer lifecycle blocks.
+- next_action: Activate `JULIA-STARTUP-READING.2.21.4` and distinguish grouped regex operands from division in action delimiter scanning.
 - in_flight_uncommitted: None after landing this slice; no running job.
-- latest_checkpoint: Lifecycle validation91 GREEN after42 RED/49 controls; direct standalone/Action AST/validation pass. Outer braced collection stays .2.21.1-owned.
-- current_home: docs/knowledge/julia-lifecycle-regex-brace-validation.md; .2.20.1 owns the quoted-slash rewrite on compact headers.
+- latest_checkpoint: Outer brace collection144 GREEN after76 RED/68 controls; selected direct477 and book pass. Lifecycle .2.21.3 remains focused-verified.
+- current_home: docs/knowledge/julia-outer-regex-brace-collection.md; .2.20.1 owns the quoted-slash rewrite on compact headers. Broader .2.21.2 stays pending.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
@@ -21,4 +21,4 @@
 - cleanup: Last record2026-11-21T05:17:44Z; due secondary cleanup remains deferred while product work is available. Preserve authored/unique inputs and active outputs; generated data stays ignored on this repository volume.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
-- session_health: Resume from the committed lifecycle frontier; scope migration remains landed.
+- session_health: Resume from the committed outer block frontier; scope migration remains landed.

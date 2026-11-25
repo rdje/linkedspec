@@ -45,7 +45,7 @@ Keyword:
 
 On input `foo`, this returns `["foo"]`.
 
-## Julia compact lifecycle actions
+## Regex literals in Julia lifecycle actions
 
 The Julia validator counts structural braces outside quoted strings and regex
 literals. A brace in a lifecycle action's regex can match input directly:
@@ -58,8 +58,32 @@ This returns `true` on empty input because the init action matches its explicit
 subject `"{"`. The same form accepts an escaped brace such as `/\{/` or a
 grouped repetition such as `/(x{)+/`. Unclosed lifecycle braces still produce
 a validation error.
-Julia's braced source collection has a separate limitation for regex-literal
-braces. The compact example reaches validation with the entire regex intact.
+
+The braced form ends at the structural closing brace. This example returns
+`true` on empty input:
+
+```text
+Top::
+ I {
+   return(matches("}", /[}]/))
+ }
+```
+
+Spaces and line breaks inside a regex operand remain part of the pattern.
+Here the spaces before `}` are members of the character class, so the explicit
+subject matches:
+
+```text
+Top::
+ I {
+   return(matches(" ", /[x
+   }]/))
+ }
+```
+
+Julia's native source parser and lifecycle validator retain grouped patterns
+such as `/([})])/`. The action parser still fails to lower this example with an
+unpaired parenthesis in a character class nested inside a group.
 
 ## Dart lower-bound shorthand
 

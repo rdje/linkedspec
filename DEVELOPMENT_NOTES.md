@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-25 — preserve closed regex operands during outer brace collection
+
+Outer collection records where a closed slash operand ends and skips its braces while keeping the original lines. It trims indentation outside a continued regex. Grouped-operand recognition also serves lifecycle validation and treats a class parenthesis as a regex character. Multiline recovery keeps an unfinished operand from taking the slash of a following regex-bearing rule after a possible structural close. Frozen 144 checks pass after 76 RED and 68 healthy checks on the pinned preimage. The separate action splitter still treats an unpaired parenthesis inside a grouped pattern as action syntax. Exact closed .1.17 and .1.18 narrative moves to its respective numeric and input-slice cards.
+
 ## 2026-11-25 — preserve lifecycle brace authority
 
 A quote-only depth scan could reject a valid regex or let a regex brace cancel a structural error. The validator uses the action operand context and slash escape scanner, preserving the division helper boundary for grouped literals. Public native and reconstructed controls distinguish false rejection from false acceptance. The compact quoted-slash rewrite occurs during the header mode split/rejoin and belongs to .2.20.1. Exact closed1.16 comprehension routes verbatim to its runtime card.

@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-25 — preserve regex braces in Julia outer blocks
+
+JULIA-STARTUP-READING.2.21.1 collects complete braced actions when a closed regex contains braces. It keeps authored block source and multiline regex whitespace, and retains division, following-rule and malformed-input boundaries. Focused parser, validation and execution checks pass. JULIA-STARTUP-READING.2.21.4 owns the separate failure to lower a grouped regex with an unpaired class parenthesis.
+
 ## 2026-11-25 — distinguish Julia lifecycle braces from regex braces
 
 JULIA-STARTUP-READING.2.21.3 skips closed regex operands during lifecycle balance validation. Native compact actions with literal, escaped, class and tested grouped braces retain their source and execute. Reconstructed malformed blocks and explicit/shorthand EOF controls keep typed errors. Outer braced collection and multicarrier admission remain separate leaves.

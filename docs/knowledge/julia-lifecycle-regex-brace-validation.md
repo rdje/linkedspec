@@ -7,7 +7,7 @@ answers:
   - how does Julia lifecycle validation distinguish grouped regex from division
   - why does a slash gain a space in a Julia compact quoted argument on a rule header
 date: 2026-11-25
-status: focused validation repair; outer block collection and broader admission pending
+status: focused validation repair; outer block collection also repaired; broader admission pending
 tags: [julia, lifecycle, regex, validation, source-preservation]
 reverify:
   - "JULIA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 JULIA_NUM_PRECOMPILE_TASKS=1 bash tools/run_julia_project_data.sh --project=julia julia/test/lifecycle_regex_brace_validation_test.jl"
@@ -28,8 +28,10 @@ escaped, class and grouped patterns and confirms that division and quoted
 braces still behave. Reconstructed AST twins distinguish unbalanced source
 from a regex which previously canceled its brace count. Quiet and traced
 calls report the same unmatched side. Ordinary explicit and shorthand EOF
-failures still reject. Native outer parsing of braced regex remains
-`JULIA-STARTUP-READING.2.21.1`-owned. Multicarrier admission remains .2.21.2-owned.
+failures still reject. `JULIA-STARTUP-READING.2.21.1` subsequently corrected
+native outer parsing and shares grouped operand recognition with the validator.
+See `docs/knowledge/julia-outer-regex-brace-collection.md` for that repair and
+the remaining action delimiter failure. Multicarrier admission stays with .2.21.2.
 
 Against the exact preimage of `_brace_depth_delta`, the frozen test reports 42
 failures and 49 healthy assertions. It passes all 91 against the repaired

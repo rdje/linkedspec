@@ -121,3 +121,10 @@ is($text,'1e+20','host scientific width');ok($text !~ /\A[0-9]+\z/,'typed ASCII 
 done_testing();
 PERL_SLICE18_ASSERT
 ```
+
+## Exact JULIA-STARTUP-READING.1.18 task record detail
+
+```text
+  Comprehension: Completes cursor-control tracing, passive-terminal classification and symbolic capture-name lookup. Anonymous/named marks project typed spans and advance only after successful validation; boundary lookahead seeks all usable labels and leaves the earliest boundary unconsumed. Diagnostic helpers enforce arity, wrap sink failures privately and retain exit as a typed outcome. Input slicing clips integer widths safely but leaves arity and float conversion unguarded. Codeblock decoding, binding kind/presence, store copying and non-creating reads remain distinct. Nested writes evaluate segments/RHS, validate selectors, snapshot the current root, build densely in isolation and publish once with precise path/span errors. Truthiness is shared; diagnostic construction continues in .1.19.
+  Findings: New .2.11.1/.2 own zero/one/extra input_slice argument acceptance and ignored extra operand effects. Existing .2.9 owns integral-float conversion failures in input_slice/drop_front. Typed large-Int slicing is correct and does not inherit .2.10 array/string arithmetic. Startup .60.2 explicitly owns Perl scientific-count fallback, whose host substr returns ab and drop guard retains [1,2]; neither becomes the repair oracle without normative review. Dart .2.15 and backlog .5 retain coordinated arity review. No new nested-write failure, repair closure or emitted Julia defect reproduction.
+```

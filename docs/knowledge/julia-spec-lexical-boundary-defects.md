@@ -46,6 +46,10 @@ routes, coordinated with Rust startup `.52.2` and Dart `.2.7`.
 
 ## Regex braces and retained EOF failures
 
+The repair and its current limits are recorded in
+`docs/knowledge/julia-outer-regex-brace-collection.md`. The replay below
+documents the original `.1.31` behavior.
+
 The outer brace scanner at1205–1239 tracks quotes but has no regex state.
 `I { return(matches("}", /}/)) }` therefore ends its outer source at the regex
 brace, leaving partial code `return(matches("}", /` and raw `/)) }`.

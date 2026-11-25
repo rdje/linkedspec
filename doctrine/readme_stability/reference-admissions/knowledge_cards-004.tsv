@@ -12,9 +12,9 @@ docs/knowledge/julia-hash-view-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.76.
 docs/knowledge/julia-helper-regex-flag-normalization.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	4ba709483edd4336fe864451cdac365b35d5e86770ed4baf6295a902ee9fc4ce
 docs/knowledge/julia-implicit-blind-iteration-collections.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	4ff297e4de92da322cee5b67bfd3644ba25935c1bd5c8e4343aac6ff7cea470f
 docs/knowledge/julia-index-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b66a5c6c15684f94597e26a14024a17df686b33a0c7c454fe31fda76c5175d9a
-docs/knowledge/julia-input-slice-arity-and-count-boundaries.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	3e8e8d7a96737b0f7a89f87484f339b4ff941df5155c90eb80dc09657b317ef0
+docs/knowledge/julia-input-slice-arity-and-count-boundaries.md	JULIA-STARTUP-READING.2.21.1	c7b8356902446621b33b9a8a28b66a538a5010953c6498e84baf5bf8c6322a96
 docs/knowledge/julia-key-count-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.75.4	02863e45a7a14621769d9819e0f385b4b37daad18080806e9b6e57b3a24e7561
-docs/knowledge/julia-large-number-and-slice-boundaries.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	697e0725e55b21d1927e7de10c7ec2f6d25cae98edc953ea946dbf158aa1516c
+docs/knowledge/julia-large-number-and-slice-boundaries.md	JULIA-STARTUP-READING.2.21.1	21cb006158a82f4168625f74a6c775f3beb42554195d1e4543c830ab83e98e6f
 docs/knowledge/julia-length-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.75.4	d8e484ca8e070643606e7c151b37ede2b1675b3913dad33dd664d9ff6ef5cd84
 docs/knowledge/julia-lexical-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	54c3835cb1a0a01c8bacc1d7d3bc36f88640a212053d921dc9bfbab4de85a5d9
 docs/knowledge/julia-live-recognition-progress.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	99e88650093684cd11362049dfc7730086f555624c19dc29247b88637826b0ad
@@ -116,7 +116,7 @@ docs/knowledge/julia-shipped-corpus-smoke-split.md	TYPE-REFERENCE-BOOK.1.2.20.1.
 docs/knowledge/julia-source-value-authority-reading.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9b1a24d36ed20597fea9956b2f201981b86d2a55a89e9fb103e3a5dfc2657f1d
 docs/knowledge/julia-sparse-and-independent-intake.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	105ea49ad148eccae7ed540fbbc83b3e6ddcbe14ea39fb991947901010ef2118
 docs/knowledge/julia-spec-driven-function-shell-parser.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d118d7dd7833f4329ad1e46b4a5472a6598876721b1a1904c431138938277ba4
-docs/knowledge/julia-spec-lexical-boundary-defects.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6c5be56e53f778917a8e7031a90bef6a1130c363831a81716909c7f77ca07586
+docs/knowledge/julia-spec-lexical-boundary-defects.md	JULIA-STARTUP-READING.2.21.1	f9e9b6ded437a1d4f1132d4bf2e68ed9d175d1b58b157d3b68f9d448670c8a84
 docs/knowledge/julia-stacked-depot-driver-boundary.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2d4458e4abd7b63073ef924366856581d913034bb338effdfbd80d350cca6e8f
 docs/knowledge/julia-staged-ast-enrichment-carriers-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	dc9baf2be84fc50fcbba2afefb1e4851ab2f6384c1fdbdd7d8bb5a2440fe2a02
 docs/knowledge/julia-staged-ast-enrichment-current-depth-authority.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b355f571a25052a851a85706d148035f3f10bac3777df93a75cba1dd14962185

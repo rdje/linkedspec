@@ -362,9 +362,8 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction; existing scalar-text/numeric/string/array/hash/tree/uniform/mutation suites; native/reconstructed numeric/range diagnostics and Perl Get reference; neutral numeric/uniform checks; source/prior-task/history preservation, Knowledge, memory, book and normal doctrines.
   Canonical trigger: `none` — ordinary reading and defect intake; no source, contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Completes copied tree traversal and callback-name forwarding, lazy coalesce, guarded array-end and hash replacement, bare-target split, statement transforms, structural aggregate splicing and shared pure-helper dispatch. String/regex paths retain strict flags, character indexing, substitution capture expansion and guarded writeback. Numeric adapters reject boolean/aggregate inputs but host integer arithmetic and integral-to-Int conversion introduce boundary defects. Action-edge child dispatch is memoized before execution and conditionally bypasses blind terminals when observation does not require entry; trace-cursor construction continues in .1.18.
   Knowledge: Numeric, aggregate and regex facts reconcile with source; current split(target, source, delimiter) supersedes the older selector example. docs/knowledge/julia-large-number-and-slice-boundaries.md preserves exact paired replay, source mechanisms and remaining carrier/domain limits.
-  Findings: New .2.9.1-.3 own integer-literal overflow, finite integral-float loss and wrapped addition/abs; .2.10.1/.2 own overflow-safe drop_front/slice/substr. Native and SpecFile-JSON agree, while Perl Get preserves tested magnitudes and expected bounded ranges. Startup .55.2 retains decimal/scientific spelling and .60.2 the equivalent-backend census. No arbitrary-precision promise or fresh Julia generated/emitted defect proof.
+  Exact closed detail: docs/knowledge/julia-large-number-and-slice-boundaries.md.
   Commit: `JULIA-STARTUP-READING.1.17 - read helper boundaries and own numeric and range repairs`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.17`.
@@ -380,9 +379,8 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction; existing core/capture/cursor/mark/diagnostic/logical/typed-source/write suites; native/reconstructed slice and Perl Get/host diagnostics; neutral logical/typed/write checks; prior-task/source/history preservation, Knowledge, memory, book and normal doctrines.
   Canonical trigger: `none` — ordinary reading and defect intake; no source, contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Completes cursor-control tracing, passive-terminal classification and symbolic capture-name lookup. Anonymous/named marks project typed spans and advance only after successful validation; boundary lookahead seeks all usable labels and leaves the earliest boundary unconsumed. Diagnostic helpers enforce arity, wrap sink failures privately and retain exit as a typed outcome. Input slicing clips integer widths safely but leaves arity and float conversion unguarded. Codeblock decoding, binding kind/presence, store copying and non-creating reads remain distinct. Nested writes evaluate segments/RHS, validate selectors, snapshot the current root, build densely in isolation and publish once with precise path/span errors. Truthiness is shared; diagnostic construction continues in .1.19.
   Knowledge: Cursor/capture, diagnostic, logical, write-publication and Perl source-slice compatibility homes reconcile with current source. docs/knowledge/julia-input-slice-arity-and-count-boundaries.md records exact positive typed clipping and separate arity/conversion/reference-fallback mechanisms.
-  Findings: New .2.11.1/.2 own zero/one/extra input_slice argument acceptance and ignored extra operand effects. Existing .2.9 owns integral-float conversion failures in input_slice/drop_front. Typed large-Int slicing is correct and does not inherit .2.10 array/string arithmetic. Startup .60.2 explicitly owns Perl scientific-count fallback, whose host substr returns ab and drop guard retains [1,2]; neither becomes the repair oracle without normative review. Dart .2.15 and backlog .5 retain coordinated arity review. No new nested-write failure, repair closure or emitted Julia defect reproduction.
+  Exact closed detail: docs/knowledge/julia-input-slice-arity-and-count-boundaries.md.
   Commit: `JULIA-STARTUP-READING.1.18 - read capture and storage boundaries and own input slice arity`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.18`.
@@ -1575,19 +1573,31 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Goal: Preserve regex-literal braces through Julia outer rule-block collection.
   Dependencies: Startup .3/.4/.5 and .1.31; coordinate shared startup .54.3 and adjacent lifecycle scanners.
   Evidence: Parser1205-1239 has quoted-string state but no regex state. I { return(matches("}", /}/)) } closes outer source at the regex brace, retains raw /)) } and fails compilation; ordinary /x/ executes true. Unterminated explicit/shorthand blocks remain rejected by balance validation.
-  Children: .2.21.1 lexical block scanner repair; .2.21.2 supported-route/public proof; .2.21.3 downstream lifecycle balance repair.
+  Children: .2.21.1 outer collection; .2.21.2 route proof; .2.21.3 validation; .2.21.4 action delimiter scanning.
   Acceptance: Preserve regex braces without confusing division, strings, nesting or malformed delimiters. Keep full source/line evidence and existing EOF rejection; audit downstream balance owners instead of repairing only the first failure.
   Verification: `pending` repair; .1.31 owns native source evidence.
   Commit: `pending`
   Additional evidence: Julia .1.32 isolates compact I.return(matches("{", /{/)) reaching Validator437-460 unchanged; quote-only _brace_depth_delta counts regex braces and rejects. This distinct downstream failure belongs to .2.21.3.
 
 - ID: `JULIA-STARTUP-READING.2.21.1`
-  Status: `pending`
+  Status: `done`
   Goal: Repair Julia outer block lexical brace tracking and audit downstream balance owners.
   Dependencies: Startup prerequisites and .1.31 committed.
   Acceptance: Add independent RED/GREEN ungrouped/grouped/class/escaped regex braces, quoted braces, nested blocks, division and multiline/malformed input. Preserve exact outer bodies and diagnostics; own distinct downstream defects before claiming native repair.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Outer collection, lifecycle balance, standalone lifecycle, native action/spec/validation and book.
+  Canonical trigger: none; .2.21.2 owns admission.
+  Claim verification: none: Authored correctness assertions.
+  Verification: docs/knowledge/julia-outer-regex-brace-collection.md.
+  Commit: `JULIA-STARTUP-READING.2.21.1: preserve regex braces in outer blocks`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Native source and frozen RED/GREEN.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Parser brace scan ignores regex.
+  - [x] **FIX** — Skip closed operands, retain physical source.
+  - [x] **ADDRESSED (verified)** — Focused native parser/validator.
+  - [x] **NO REGRESSION** — Division, EOF, malformed and direct suites.
+  - [x] **LOCKSTEP** — Book/card; distinct action failure .2.21.4.
 
 - ID: `JULIA-STARTUP-READING.2.21.2`
   Status: `pending`
@@ -1596,7 +1606,16 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Acceptance: Recur compiled/runtime, generated/reconstructed, staged, loader/CLI and semantic valid/invalid outcomes; coordinate counterparts, preserve EOF/quote/ordinary-regex controls, update the book and run designated canonical proof before closure.
   Verification: `pending`
   Commit: `pending`
-  Additional evidence: Require .2.21.3 downstream lifecycle validation as well as .2.21.1 before supported-route closure.
+  Additional evidence: Require validator .2.21.3 and action scanning .2.21.4 before closure.
+
+- ID: `JULIA-STARTUP-READING.2.21.4`
+  Status: `pending`
+  Goal: Distinguish grouped regex operands from division in Julia action delimiter scanning.
+  Dependencies: .2.21.1 and .2.21.3; coordinate compact extraction .2.20.1.
+  Evidence: `return(matches("}", /([})])/))` becomes ActionRawExpr in parse_action_block. The native outer AST and validator retain this operand. ActionParser._action_looks_like_regex_start rejects /(; the delimiter and splitting passes then see the class parenthesis as an action token.
+  Acceptance: Recover typed calls and normal execution for grouped regex with unpaired class parentheses; retain division, quote, escape and malformed controls. Cover delimiter and split consumers; route broader proof to .2.21.2.
+  Verification: `pending`
+  Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.3`
   Status: `done`
@@ -1885,11 +1904,11 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 
 ## Current Frontier
 
-Lifecycle balance is focused-verified. Repair outer brace collection next.
+Outer block collection and lifecycle balance are focused-verified. Repair action delimiter scanning next.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.21.1` | `pending` | Preserve regex operands in outer brace collection. |
+| 1 | `JULIA-STARTUP-READING.2.21.4` | `pending` | Preserve grouped regex operands while splitting actions. |
 
 ## Decisions
 

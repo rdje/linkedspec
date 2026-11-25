@@ -61,6 +61,7 @@ end
 struct _ScanResult
     text::String
     depth::Int
+    regex_end::Union{Nothing,Tuple{Int,Int}}
 end
 
 const _REGEX_PATTERN = r"^/([^/\\]*(?:\\.[^/\\]*)*)/"
@@ -965,8 +966,9 @@ function _consume_block_from_rest(lines, cursor::_LineCursor, rest::AbstractStri
     remainder = _after_index(rest, start_brace)
     depth = 1
     content = ""
-    first_scan = _scan_line_for_braces(remainder, depth)
+    first_scan = _scan_line_for_braces(remainder, depth, lines, cursor.index, nothing)
     depth = first_scan.depth
+    regex_end = first_scan.regex_end
     source = "{" * first_scan.text
 
     if depth == 0
@@ -975,14 +977,16 @@ function _consume_block_from_rest(lines, cursor::_LineCursor, rest::AbstractStri
     end
 
     if !isempty(strip(first_scan.text))
-        content = strip(first_scan.text)
+        content = _block_code_line(first_scan.text, false, regex_end, cursor.index)
     end
 
     cursor.index += 1
     while cursor.index <= length(lines) && depth > 0
         line = String(lines[cursor.index])
-        scanned = _scan_line_for_braces(line, depth)
+        starts_in_regex = regex_end !== nothing && regex_end[1] >= cursor.index
+        scanned = _scan_line_for_braces(line, depth, lines, cursor.index, regex_end)
         depth = scanned.depth
+        regex_end = scanned.regex_end
         source *= "\n" * scanned.text
 
         if depth == 0
@@ -991,7 +995,7 @@ function _consume_block_from_rest(lines, cursor::_LineCursor, rest::AbstractStri
                 if !isempty(content)
                     content *= "\n"
                 end
-                content *= strip(without_close)
+                content *= _block_code_line(without_close, starts_in_regex, regex_end, cursor.index)
             end
             cursor.index += 1
             return _ConsumedBlock(strip(content), strip(_drop_prefix(line, scanned.text)), source)
@@ -1000,11 +1004,17 @@ function _consume_block_from_rest(lines, cursor::_LineCursor, rest::AbstractStri
         if !isempty(content)
             content *= "\n"
         end
-        content *= strip(line)
+        content *= _block_code_line(line, starts_in_regex, regex_end, cursor.index)
         cursor.index += 1
     end
 
     return _ConsumedBlock(strip(content), "", source)
+end
+
+function _block_code_line(text::String, starts_in_regex::Bool, regex_end, line_index::Int)
+    ends_in_regex = regex_end !== nothing && regex_end[1] > line_index
+    content = starts_in_regex ? text : lstrip(text)
+    return ends_in_regex ? content : rstrip(content)
 end
 
 function _parse_attached_fluent_when_chain(lines, cursor::_LineCursor, rest::AbstractString)
@@ -1202,12 +1212,16 @@ function _compact_fluent_chain_parentheses_are_complete(text::AbstractString)
     return true
 end
 
-function _scan_line_for_braces(text::AbstractString, initial_depth::Int)
+function _scan_line_for_braces(text::AbstractString, initial_depth::Int, lines, line_index::Int, regex_end)
     depth = initial_depth
     quote_char = nothing
     escaped = false
+    chars = occursin('/', text) ? collect(text) : Char[]
 
-    for index in eachindex(text)
+    for (position, index) in enumerate(eachindex(text))
+        if regex_end !== nothing && (line_index, position) < regex_end
+            continue
+        end
         char = text[index]
         if quote_char !== nothing
             if escaped
@@ -1226,17 +1240,109 @@ function _scan_line_for_braces(text::AbstractString, initial_depth::Int)
 
         if char == '"' || char == '\''
             quote_char = char
+        elseif char == '/' && _action_regex_operand_context(chars, position - 1)
+            regex_end = _block_regex_end(chars, position, lines, line_index)
         elseif char == '{'
             depth += 1
         elseif char == '}'
             depth -= 1
             if depth == 0
-                return _ScanResult(String(text[firstindex(text):index]), depth)
+                return _ScanResult(String(text[firstindex(text):index]), depth, regex_end)
             end
         end
     end
 
-    return _ScanResult(String(text), depth)
+    return _ScanResult(String(text), depth, regex_end)
+end
+
+function _block_regex_end(chars::Vector{Char}, position::Int, lines, line_index::Int)
+    following = _skip_regex_literal(chars, position)
+    if following !== nothing
+        return _action_regex_covers(chars, position, following) ? (line_index, following) : nothing
+    end
+
+    if _has_char_at(chars, position + 1, '(')
+        close = _action_find_matching_delimiter(String(chars), position, '(', ')')
+        if close !== nothing
+            suffix = _skip_char_whitespace(chars, close + 2)
+            if suffix > length(chars) || chars[suffix] in (',', ';', ')', ']', '}')
+                return nothing
+            end
+        end
+    end
+
+    # Extend only a candidate whose closing slash was absent from its first
+    # line. The newline consumes an escape at the end of the previous line.
+    candidate = chars[position:end]
+    previous_line = String(chars)
+    for next_line in (line_index + 1):length(lines)
+        line = lines[next_line]
+        if endswith(rstrip(previous_line), "}")
+            # Do not borrow the opening slash of a following rule to finish
+            # an unterminated operand in a block with a possible close.
+            header = _parse_rule_header_fields(strip(line))
+            if header !== nothing
+                rest = header.rest_raw
+                if isempty(rest) || occursin(_REGEX_PATTERN, rest) || occursin(_NAMED_REGEX_PATTERN, rest)
+                    return nothing
+                end
+            end
+        end
+        push!(candidate, '\n')
+        prefix_length = length(candidate)
+        append!(candidate, line)
+        following = _skip_regex_literal(candidate, prefix_length)
+        if following !== nothing
+            return _action_regex_covers(candidate, 1, following) ? (next_line, following - prefix_length) : nothing
+        end
+        previous_line = line
+    end
+    return nothing
+end
+
+function _action_regex_covers(chars::Vector{Char}, position::Int, following::Int)
+    _has_char_at(chars, position + 1, '(') || return true
+    # Division also starts with /(. A completed call followed by action
+    # punctuation must leave that punctuation visible to the brace scan.
+    delimiter = following - 1
+    while _is_ascii_alpha(Int(chars[delimiter]))
+        delimiter -= 1
+    end
+    close = _regex_group_close(chars, position + 1, delimiter)
+    close === nothing && return false
+    after_group = close + 1
+    after_group == delimiter && return true
+    suffix = _skip_char_whitespace(chars, after_group)
+    any(==('\n'), @view chars[after_group:(suffix - 1)]) && return false
+    suffix == delimiter && return true
+    literal_close = chars[suffix] in ('}', ']') && suffix + 1 == delimiter
+    return literal_close || chars[suffix] ∉ (',', ';', ')', ']', '}')
+end
+
+function _regex_group_close(chars::Vector{Char}, position::Int, delimiter::Int)
+    depth = 0
+    while position < delimiter
+        char = chars[position]
+        if char == '\\'
+            position += 2
+            continue
+        elseif char == '['
+            # A bracket immediately after [ or [^ is a class member.
+            opening = _has_char_at(chars, position + 1, '^') ? position + 1 : position
+            _has_char_at(chars, opening + 1, ']') && (opening += 1)
+            after_class = _skip_delimited_literal(chars, opening, ']')
+            after_class === nothing && return nothing
+            position = after_class
+            continue
+        elseif char == '('
+            depth += 1
+        elseif char == ')'
+            depth -= 1
+            depth == 0 && return position
+        end
+        position += 1
+    end
+    return nothing
 end
 
 function _parse_fluent_chain_with_remainder(text::AbstractString)

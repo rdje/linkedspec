@@ -2218,9 +2218,12 @@ function _action_looks_like_regex_start(text::String, index::Int)
     return _action_regex_operand_context(chars, index)
 end
 
-function _action_regex_operand_context(chars::Vector{Char}, index::Int)
+function _action_regex_operand_context(chars::Vector{Char}, index::Int; newline_delimits::Bool = false)
     prev_index = index - 1
     while prev_index >= 0 && isspace(chars[prev_index + 1])
+        if newline_delimits && chars[prev_index + 1] == '\n'
+            return true
+        end
         prev_index -= 1
     end
     if prev_index < 0

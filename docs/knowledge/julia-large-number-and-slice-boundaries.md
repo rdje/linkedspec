@@ -142,3 +142,10 @@ for my $row (@rows) {
 done_testing();
 PERL_BOUNDARY17
 ```
+
+## Exact JULIA-STARTUP-READING.1.17 task record detail
+
+```text
+  Comprehension: Completes copied tree traversal and callback-name forwarding, lazy coalesce, guarded array-end and hash replacement, bare-target split, statement transforms, structural aggregate splicing and shared pure-helper dispatch. String/regex paths retain strict flags, character indexing, substitution capture expansion and guarded writeback. Numeric adapters reject boolean/aggregate inputs but host integer arithmetic and integral-to-Int conversion introduce boundary defects. Action-edge child dispatch is memoized before execution and conditionally bypasses blind terminals when observation does not require entry; trace-cursor construction continues in .1.18.
+  Findings: New .2.9.1-.3 own integer-literal overflow, finite integral-float loss and wrapped addition/abs; .2.10.1/.2 own overflow-safe drop_front/slice/substr. Native and SpecFile-JSON agree, while Perl Get preserves tested magnitudes and expected bounded ranges. Startup .55.2 retains decimal/scientific spelling and .60.2 the equivalent-backend census. No arbitrary-precision promise or fresh Julia generated/emitted defect proof.
+```

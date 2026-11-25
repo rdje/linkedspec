@@ -435,8 +435,7 @@ function _check_balanced_lifecycle_blocks(spec::SpecFile)
 end
 
 function _brace_depth_delta(text::AbstractString)
-    source = String(text)
-    chars = collect(source)
+    chars = collect(text)
     depth = 0
     position = 1
     while position <= length(chars)
@@ -446,9 +445,9 @@ function _brace_depth_delta(text::AbstractString)
             following === nothing && break
             position = following
             continue
-        elseif character == '/' && _action_regex_operand_context(chars, position - 1)
-            following = _lifecycle_regex_end(source, chars, position)
-            if following !== nothing
+        elseif character == '/' && _action_regex_operand_context(chars, position - 1; newline_delimits = true)
+            following = _skip_regex_literal(chars, position)
+            if following !== nothing && _action_regex_covers(chars, position, following)
                 position = following
                 continue
             end
@@ -460,31 +459,6 @@ function _brace_depth_delta(text::AbstractString)
         position += 1
     end
     return depth
-end
-
-function _lifecycle_regex_end(source::String, chars::Vector{Char}, position::Int)
-    following = _skip_regex_literal(chars, position)
-    following === nothing && return nothing
-    if _has_char_at(chars, position + 1, '(')
-        # Division also starts with /(. Its call ends at the leading group
-        # when the next character begins another action token.
-        close = _action_find_matching_delimiter(source, position, '(', ')')
-        close === nothing && return nothing
-        delimiter = following - 1
-        while _is_ascii_alpha(Int(chars[delimiter]))
-            delimiter -= 1
-        end
-        after_group = close + 2
-        after_group > delimiter && return nothing
-        if after_group < delimiter
-            next = chars[after_group]
-            literal_close = next in ('}', ']') && after_group + 1 == delimiter
-            if !literal_close && (isspace(next) || next in (',', ';', ')', ']', '}'))
-                return nothing
-            end
-        end
-    end
-    return following
 end
 
 function _portable_validation_exception(; code, stage, message, fields)
