@@ -1,22 +1,59 @@
 ---
 id: julia-null-selector-and-identifier-validation-gaps
-title: Julia named selectors require identities; complete identifier repair remains pending
+title: Julia named selectors and function identifiers require complete identities
 answers:
   - can a reconstructed Julia named selector select an anonymous regex slot
   - does Julia reject null named selector provenance
   - do Julia function identifiers reject a terminal newline
   - can a newline bypass Julia reserved function or parameter names
+  - do Julia variadic and final codeblock parameters reject trailing newlines
   - which tasks own Julia null selector and full identifier validation
   - does invalid native Julia trace configuration reset a selected file
   - can Julia unchecked compilation invent a missing named regex slot
   - which Julia selector metadata types reject before validation
 date: 2026-11-25
-status: named identity repair focused passing; broader2.23.2 and identifier2.24 remain pending
+status: named and complete-identifier repairs focused passing; broader2.23.2/2.24.2 remain pending
 tags: [julia, startup, validation, regex-slots, identifiers, trace]
 evidence: "JULIA-STARTUP-READING.1.33 reads Validator641-1047, Trace1-424 and callable_codeblock_literal_contract_test1-669. Existing1201 plus selection1 and diagnostic162 assertions pass; source remains unchanged."
 reverify:
+  - "JULIA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 JULIA_NUM_PRECOMPILE_TASKS=1 bash tools/run_julia_project_data.sh --project=julia -e 'include(\"julia/test/complete_identifier_validation_test.jl\")'"
   - "JULIA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 bash tools/run_julia_project_data.sh --project=julia -e 'using LinkedSpecJulia, JSON3, Test; const REPO_ROOT=pwd(); include(\"julia/test/named_selector_identity_validation_test.jl\"); include(\"julia/test/inter_match_gap_capture_contract_test.jl\"); include(\"julia/test/duplicate_regex_slot_identity_contract_test.jl\"); include(\"julia/test/root_rule_selection_core_test.jl\")'"
 ---
+
+## November25 focused complete-identifier repair
+
+JULIA-STARTUP-READING.2.24.1 changes only `_is_identifier` in
+`julia/src/spec/Validator.jl` from dollar-anchored matching to strict PCRE
+`\A[A-Za-z_][A-Za-z0-9_]*\z`. All nine callers were inspected: three registry
+checks in Validator and six projection checks in
+`julia/src/spec/UserFunctionDefinitionShell.jl`, covering function names, ordinary
+parameters, variadic positional/rest parameters and final-codeblock fixed/callback
+parameters. `_action_is_identifier` is a separate predicate and is unchanged.
+
+The authored `julia/test/complete_identifier_validation_test.jl` is frozen across
+RED/GREEN:72 failed/474 passed before the repair; all546 pass afterward. Six role
+families exercise LF, CRLF, NUL, space, tab and non-ASCII suffixes in actual decoded
+SpecFile JSON and neutral definition nodes. Metadata aliases remain coherent; source
+text/spans are not rewritten to disguise identifier corruption. Rejections compare
+exact exception classes/messages, quiet and traced behavior, rejection trace events,
+unchanged input carriers and default compile validation. Function namespaces cover
+control names, runtime symbols, lifecycle markers, helpers and rule labels; plain
+reserved spellings keep their existing diagnostic, LF spellings reject as identifiers.
+All five parameter roles retain the reserved `ctx` check. No trimming, normalization
+or new namespace restriction is introduced.
+
+Eighteen valid ASCII role/spelling controls start with coherent authored source,
+parse normally, retain exact metadata through actual JSON, compile and execute in
+both native and reconstructed form. Successful trace events remain intact. The
+ordinary runner includes the new test. This proof does not claim general validation
+when callers explicitly use `validate_source=false`, or new malformed generated,
+emitted, semantic/MCP or cross-backend admission;2.24.2 retains that supported-route
+boundary, coordinated with projected metadata2.22 and runner/source views2.23.2.
+Direct variadic55, callable invocation125, final normalization118 and construction239
+assertions add537, for1083 focused assertions passing. Both neutral contracts,
+exact closed-node/card/contract preservation and3 corruption controls pass. The
+book renders; canonical admission and other carrier recurrence remain deferred.
+The historical intake and earlier recipes below remain unchanged.
 
 ## November25 focused named-selector repair
 
@@ -377,4 +414,12 @@ for bad_tree,bad_card in controls:
     else:raise AssertionError('corruption accepted')
 print('PASS exact .1.33 routing/whole-node/original-card-body/contracts;3 corruption controls')
 JULIA_NAMED_SELECTOR_HEADROOM
+```
+
+## Active identifier parent intake — preserved November25
+
+The .2.24 parent evidence is retained verbatim from clean 8033691ac16eb44a9f05a72e00e0855108c75011.
+
+```text
+  Evidence: Validator1002-1004 uses host ^...$ matching; a final LF is accepted by _is_identifier. Reconstructed ordinary LF and return LF function names pass validation, while plain return rejects. Exact reserved-name checks see the untrimmed value and miss it.
 ```

@@ -508,6 +508,24 @@ collisions including numeric word aliases, invalid or duplicate parameters, and 
 extraction stage; the registry is passed forward so the rule action-lowering stage can resolve value-position
 calls.
 
+Julia's projected function names and parameters must match the complete ASCII grammar
+`[A-Za-z_][A-Za-z0-9_]*`. This applies to ordinary parameters, positional and rest
+parameters in variadic signatures, and both fixed and final `codeblock` parameters.
+For example, `parse_item`, `_value2`, and `callback` are valid spellings; `2value`,
+`value `, `value\n`, and `valué` are invalid. Here `\n` denotes a stored newline,
+such as one decoded from JSON. Names are never trimmed or normalized to make them
+valid. This function-name grammar is separate from the Unicode grammar for rule
+labels and named regex slots.
+
+The neutral-definition projection API rejects malformed names with
+`UserFunctionDefinitionException`. Validation and ordinary compilation of a
+reconstructed `SpecFile` reject them with `SpecValidationException`. Complete
+identifier validation precedes the existing namespace checks: `fn return(...)`
+still conflicts with a control name, while a stored `return\n` is an invalid
+identifier. Likewise, `ctx` remains reserved as a parameter; appending a newline
+does not create a usable parameter name. These checks preserve the supplied value
+in the diagnostic rather than silently changing it.
+
 ## Stage 3: validate the source envelope
 
 Before bootstrap parsing, LinkedSpec validates obvious `.spec` source-shape problems through a dedicated validation owner (in the Perl reference backend, `LinkedSpec::Validation` — 1,368 lines, its largest single-purpose validation owner).

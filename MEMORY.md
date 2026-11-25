@@ -1,20 +1,20 @@
 # MEMORY
 
-- activation_commit: `6ee2dc735c83bf69f4b388c0d65f80463ab1b8ff` — clean Julia named-selector activation; derive HEAD from Git.
-- latest_completed_leaf: `JULIA-STARTUP-READING.2.23.1`; subject `JULIA-STARTUP-READING.2.23.1: require named regex identities`.
-- active_work_unit: `JULIA-STARTUP-READING.2.23.1` completed with focused checks; broader Julia2.23.2 remains pending.
+- activation_commit: `8033691ac16eb44a9f05a72e00e0855108c75011` — clean Julia complete-identifier activation; derive HEAD from Git.
+- latest_completed_leaf: `JULIA-STARTUP-READING.2.24.1`; subject `JULIA-STARTUP-READING.2.24.1: validate complete function identifiers`.
+- active_work_unit: `JULIA-STARTUP-READING.2.24.1` complete; next `JULIA-STARTUP-READING.2.22.1` pending activation.
 - run_state: Full PNT, product first under22/24; continue until paused/stopped or exhausted.
-- next_action: From clean HEAD activate JULIA-STARTUP-READING.2.24.1; read complete-identifier intake and every fixed/rest/final-parameter caller, then repair whole-string validation without trimming.
-- in_flight_uncommitted: None after this commit; generated test/consumer/book outputs remain ignored on the repository volume.
-- local_execution_record: .linkedspec-data/julia-named-selector-current-jobs.json; actual jobs, RED/GREEN, source identities and landing state.
-- latest_checkpoint: Julia named643 RED26/617 controls to GREEN; selected1162, neutral gap9/0/63 and duplicate7/0/59 PASS. Original .1.33/card/contracts plus3 corruption controls; shared69 preserved at actual78091187.
-- current_home: docs/knowledge/julia-null-selector-and-identifier-validation-gaps.md; named2.23 and identifier2.24 remain distinct.
+- next_action: From clean HEAD activate Julia2.22.1; read canonical schema/version intake and all numeric metadata consumers, then repair strict neutral types.
+- in_flight_uncommitted: None after this commit; no running job. Derive clean HEAD from Git before activating the next leaf.
+- local_execution_record: .linkedspec-data/julia-identifier-current-jobs.json; actual jobs, controls and source identities.
+- latest_checkpoint: Complete-identifier frozen546 GREEN after72 RED/474 controls; direct537 gives1083 PASS. Neutral contracts, exact1.34 routing/full node/cards/contracts plus3 corruption controls and rendered book PASS.
+- current_home: docs/knowledge/julia-null-selector-and-identifier-validation-gaps.md; named2.23.1 and identifier2.24.1 focused passing, broader leaves deferred.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
 - other_product_homes: docs/knowledge/dart-large-number-helper-corruption.md; docs/knowledge/dart-helper-unicode-order-gap.md; docs/knowledge/dart-slice-end-overflow.md. Use Knowledge Map if a path/query changed; do not excavate old live chronology.
 - canonical_boundary: Shared diagnostic proof is historical78091187 with69 inputs retained. Dart numeric0e87/Dart named6ee and this Julia unit are focused; Julia2.23.2 owns runner/source-view successor and broader admission before a new canonical/push boundary.
-- deferred_verification: Julia2.23.2; Dart2.22.2/2.23.2/70.3 and older Dart2.8.2/2.9.2/2.10/2.12.3/2.13.3/2.14.2/2.15.2/2.16.2/2.28.2; startup54.3/full3.2/51.1 retain owners until the product set is ready.
+- deferred_verification: Julia2.23.2/2.24.2; Dart2.22.2/2.23.2/70.3 and older Dart2.8.2/2.9.2/2.10/2.12.3/2.13.3/2.14.2/2.15.2/2.16.2/2.28.2; startup54.3/full3.2/51.1 retain owners until the product set is ready.
 - deferred_decisions: Hard caps settled and native/carrier adoption complete under shared2.17.3; canonical receipt governs landing. Mixed2.12.4 and Entry3.2.3.1 retain nonblocking questions.
 - secondary_findings: DART2.30 owns returned-marker charge27 versus peer1, deferred P2 after byte repair. DART2.27 owns stale Perl-only emitter intro; SPEC…7.2.2.1 owns quoted helper metadata. Keep secondary work deferred under24.
 - discussion: PARSER-AUTHORING-APIS.8–.12/closure6 stay deferred. Canonical docs/knowledge/parser-authoring-dbinp-intake.md owns the service/AST agenda; prefer coherent native APIs with no additional mandatory file, optional manifests only after a worked flow proves need.

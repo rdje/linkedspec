@@ -98,7 +98,7 @@
 {"bytes":5392,"lines":86,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-compiled-spec-state.md","sha256":"54ca68cf8e74a7c1100d94baf27cf02886629b2379c54675f95c710125f04d21","type":"member"}
 {"bytes":2139,"lines":28,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-constructor-result-guards.md","sha256":"c0b0659226b4eb03b298dcde76f9abac3ebfffc1a2a9146873a8bcf6b74108e1","type":"member"}
 {"bytes":3246,"lines":20,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-contains-source-guards.md","sha256":"c180ae582ca55792dfb6a5a60a4aa2f7e9f4707afed5d5a4b385eccdcba62f51","type":"member"}
-{"bytes":12174,"lines":211,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-contract-consumer-reading.md","sha256":"fe524033ab8d68a50fd258abe54c3922aab074b56ab0c78dd6edbcbb836b60c3","type":"member"}
+{"bytes":16398,"lines":276,"owner":"JULIA-STARTUP-READING.2.24.1","path":"docs/knowledge/julia-contract-consumer-reading.md","sha256":"3f1d6af376baa8146b2dc4c0388587121fa163471dc8f15b1a993887356c4fb7","type":"member"}
 {"bytes":6911,"lines":109,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-controlled-corpus-execution.md","sha256":"6c28f7038b694d6c9a1f51b930feaa83d8a44a9898542971c7aa021bea8ad176","type":"member"}
 {"bytes":3474,"lines":17,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-copied-null-contains.md","sha256":"bbf2855b78bf0470103ff4d739991307a1c2f31d2c6686948635d9b78cb0a520","type":"member"}
 {"bytes":3482,"lines":17,"owner":"TYPE-REFERENCE-BOOK.1.2.20.1.10","path":"docs/knowledge/julia-copied-null-index.md","sha256":"50dc3e82c242cd6e7bc1663b159f13dbbeccd5aa0f5a20cbf2e20840f899e4ef","type":"member"}

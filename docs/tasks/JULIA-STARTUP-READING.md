@@ -668,9 +668,9 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction; named-mark, diagnostic, callable, duplicate-slot and gap consumers with direct-dependent neutral proof; exact governed change-history rollover, Knowledge, prior-source/task/history preservation, memory, book and normal doctrines.
   Canonical trigger: `none` — ordinary source-reading evidence and governed rollover within existing limits; no source, contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Completes contextual failure/constructed callable records, Unicode spans, inert transport and semantic signatures; exact named-mark inventory and native/plan/reconstructed/primary roles; diagnostic event/arity/identity/exit/generated roles; all15 duplicate-slot roles and index failures. Gap prefix covers offline managed emitted-host setup, authored/compiled named/numeric/unindexed identity, reorder and eligibility examples; source after319 remains unread.
+  Comprehension: Verbatim .1.34 field: docs/knowledge/julia-contract-consumer-reading.md.
   Knowledge: docs/knowledge/julia-contract-consumer-reading.md preserves exact ranges,1017 existing/12 actual-literal assertions and213-line history reconstruction. Four prior consumer cards gain dated append-only qualification; named-mark reconstruction is distinguished from actual emitted loading.
-  Findings: .2.25 owns the diagnostic fixture's eager block mislabeled codeblock; actual callable native/generated print behavior is correct and inert. No new runtime defect or repair closure. Prior .2.1/.2.8/.2.23 and all other repairs remain. Required governed history rollover changes no limits or infrastructure. Startup .41.9 additionally owns the newly measured large book search index; successful rendering does not prove search usability.
+  Findings: Verbatim .1.34 field: docs/knowledge/julia-contract-consumer-reading.md.
   Commit: `JULIA-STARTUP-READING.1.34 - read contract consumers and preserve callable diagnostic coverage`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.34`.
@@ -1746,22 +1746,27 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.24`
-  Status: `pending`
+  Status: `in_progress`
   Goal: Validate complete function and parameter identifiers without terminal-newline namespace bypass.
   Dependencies: Startup .3/.4/.5 and .1.33; coordinate projected metadata .2.22.
-  Evidence: Validator1002-1004 uses host ^...$ matching; a final LF is accepted by _is_identifier. Reconstructed ordinary LF and return LF function names pass validation, while plain return rejects. Exact reserved-name checks see the untrimmed value and miss it.
+  Evidence: Original intake: docs/knowledge/julia-null-selector-and-identifier-validation-gaps.md.
   Children: .2.24.1 complete identifier and namespace guards; .2.24.2 supported-route/public proof.
   Acceptance: Require the existing ASCII grammar over the entire string without trimming or normalization; preserve exact valid names and reserved/collision checks. Audit fixed/rest/final parameters and every shared identifier consumer.
-  Verification: `pending` repair; .1.33 owns native validation evidence only.
+  Verification: Focused .2.24.1 passes; supported-route .2.24.2 pending.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.24.1`
-  Status: `pending`
+  Status: `done`
+  Activation: `8033691ac16eb44a9f05a72e00e0855108c75011`.
+  Verification tier: `focused`
+  Focused checks: Projection/registry identifier RED/GREEN; parameter-kind/namespace/trace controls, direct suites/book/integrity.
+  Canonical trigger: Deferred2.24.2/final push.
+  Claim verification: none: Authored correctness assertions.
   Goal: Repair complete identifier matching across function projection and registry validation.
   Dependencies: Startup prerequisites and .1.33 committed.
   Acceptance: RED/GREEN LF/CRLF/NUL/whitespace/Unicode invalid suffix and reserved-name twins for function and all parameter kinds; preserve valid ASCII spellings and exact diagnostics. Validate whole strings before namespace checks without silently changing authored names.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: New546 RED72/474 to GREEN; direct537, neutral, preservation/book PASS. Broader .2.24.2 deferred.
+  Commit: `JULIA-STARTUP-READING.2.24.1: validate complete function identifiers`.
 
 - ID: `JULIA-STARTUP-READING.2.24.2`
   Status: `pending`
@@ -1824,11 +1829,11 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 
 ## Current Frontier
 
-Native Julia2.14.2 and all peer ports pass focused proof; shared adoption follows. Normal published builds remain authorized; other repositories stay read-only. See MEMORY.md.
+Complete identifiers .2.24.1 pass focused proof; .2.24.2 deferred. Next product .2.22.1; see MEMORY.md.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.14.3` | `done` | Shared2.17.3; resume product work from MEMORY.md. |
+| 1 | `JULIA-STARTUP-READING.2.22.1` | `pending` | Strict projected numeric metadata; product first. |
 
 ## Decisions
 
@@ -1865,6 +1870,8 @@ Native Julia2.14.2 and all peer ports pass focused proof; shared adoption follow
 - Source repairs retain startup prerequisites; those dependencies do not block source reading.
 
 ## Verification Log
+
+- `2026-11-25` .2.24.1: Nine callers; frozen546 GREEN after72 RED/474 controls; direct537, neutral/preservation/book PASS; broad deferred.
 
 - `2026-09-12` .3.2: Julia .3.2 closes all 52 reading groups under explicit ADR0117 approval. Audit d62999c12 and its fresh replay verify 95 baseline-identical files (75,984 lines / 2,693,170 bytes), 52 committed scopes and activations, 122 fact cards and 80 pending repair nodes. Recorded component proof passes 12,903 assertions, storage checks for 22 owners and five package trees, primary CLI conformance and 105 corpus fixtures. All repairs and later verification requirements remain open. Lua startup .3.6 decomposition is next; full-codebase reading, formal book reconciliation and policy review remain incomplete.
 
@@ -1965,6 +1972,8 @@ Native Julia2.14.2 and all peer ports pass focused proof; shared adoption follow
 
 ## Commit Log
 
+- `JULIA-STARTUP-READING.2.24.1: validate complete function identifiers`.
+
 - `2026-09-12` .3.2: `JULIA-STARTUP-READING.3.2 - close verified Julia reading under approved exception`.
 
 - `2026-09-12` .3.1: `JULIA-STARTUP-READING.3.1 - audit complete Julia reading and component proof`.
@@ -2053,6 +2062,8 @@ Native Julia2.14.2 and all peer ports pass focused proof; shared adoption follow
 - Decomposition: `SESSION-STARTUP-READING.3.5.0 - freeze exact bounded Julia reading plan`.
 
 ## Changelog
+
+- `2026-11-25`: .2.24.1 complete ASCII identifiers; next product .2.22.1.
 
 - `2026-09-12` .3.2: Explicit ADR0117 approval closes only independently verified Julia reading; all 80 repair nodes remain open. Correct current startup frontier drift and route Lua .3.6 after clean commit.
 

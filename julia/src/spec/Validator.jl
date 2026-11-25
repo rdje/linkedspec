@@ -1016,7 +1016,7 @@ function _check_unused_rules(spec::SpecFile)
 end
 
 function _is_identifier(value::AbstractString)
-    return occursin(r"^[A-Za-z_][A-Za-z0-9_]*$", value)
+    return occursin(r"\A[A-Za-z_][A-Za-z0-9_]*\z", value)
 end
 
 _is_function_keyword(name::AbstractString) = name == "fn" || name == "return"

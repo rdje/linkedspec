@@ -209,3 +209,68 @@ for size,title in sorted([(len(d['body'].encode()),d['breadcrumbs']) for d in do
  print(size,title)
 JULIA_GROUP34_BOOK_SEARCH
 ```
+
+## Closed reading pointer containment — November25
+
+For JULIA-STARTUP-READING.2.24.1 only, these .1.34 fields move verbatim from clean
+8033691ac16eb44a9f05a72e00e0855108c75011. All other reading fields, contracts and limits remain unchanged.
+No .2.25 implementation or fresh reading/runtime credit is claimed.
+
+```text
+  Comprehension: Completes contextual failure/constructed callable records, Unicode spans, inert transport and semantic signatures; exact named-mark inventory and native/plan/reconstructed/primary roles; diagnostic event/arity/identity/exit/generated roles; all15 duplicate-slot roles and index failures. Gap prefix covers offline managed emitted-host setup, authored/compiled named/numeric/unindexed identity, reorder and eligibility examples; source after319 remains unread.
+  Findings: .2.25 owns the diagnostic fixture's eager block mislabeled codeblock; actual callable native/generated print behavior is correct and inert. No new runtime defect or repair closure. Prior .2.1/.2.8/.2.23 and all other repairs remain. Required governed history rollover changes no limits or infrastructure. Startup .41.9 additionally owns the newly measured large book search index; successful rendering does not prove search usability.
+```
+
+## Complete-identifier activation routing preservation
+
+The focused .2.24.1 activation routes only the closed .1.34 comprehension and
+findings fields verbatim above. Its original intake Evidence remains verbatim in
+`docs/knowledge/julia-null-selector-and-identifier-validation-gaps.md`. The
+following narrow producer preserves the original full node, both prior card bodies
+and every original Goal/Acceptance, with three rejected corruption controls.
+
+Run the fenced Python recipe through `tools/run_python_project_data.sh` from a
+repository-local ignored script; it writes no tracked output.
+
+```python JULIA_IDENTIFIER_HEADROOM
+# JULIA_IDENTIFIER_HEADROOM
+from pathlib import Path
+import re, subprocess
+base='8033691ac16eb44a9f05a72e00e0855108c75011'
+task='docs/tasks/JULIA-STARTUP-READING.md'
+home='docs/knowledge/julia-contract-consumer-reading.md'
+intake='docs/knowledge/julia-null-selector-and-identifier-validation-gaps.md'
+def original(path):
+    return subprocess.check_output(['git','show',base+':'+path]).decode()
+def nodes(text):
+    return {m[1]:m[0] for m in re.finditer(r'^- ID: `([^`\n]+)`\n.*?(?=^- ID:|\Z)',text,re.M|re.S)}
+old=original(task); before=nodes(old); closed=before['JULIA-STARTUP-READING.1.34']
+fields=[line for line in closed.splitlines() if line.startswith(('  Comprehension:','  Findings:'))]
+assert len(fields)==2
+pointers={field:field.split(':',1)[0]+': Verbatim .1.34 field: '+home+'.' for field in fields}
+parent=next(line for line in before['JULIA-STARTUP-READING.2.24'].splitlines() if line.startswith('  Evidence:'))
+def verify(tree, card, intake_card):
+    current=nodes(tree); restored=current['JULIA-STARTUP-READING.1.34']
+    for field, pointer in pointers.items():
+        assert restored.count(pointer)==1 and card.splitlines().count(field)==1
+        restored=restored.replace(pointer,field,1)
+    assert restored==closed and intake_card.splitlines().count(parent)==1
+    old_body=original(home).split('\n---\n',1)[1]
+    assert old_body in card
+    assert original(intake).split("\n---\n",1)[1] in intake_card
+    for key, node in before.items():
+        contract=lambda text:re.findall(r'^  (?:Goal|Acceptance):.*$',text,re.M)
+        assert key in current and contract(current[key])==contract(node)
+tree=Path(task).read_bytes().decode(); card=Path(home).read_bytes().decode(); intake_card=Path(intake).read_bytes().decode(); verify(tree,card,intake_card)
+activation=next(line for line in closed.splitlines() if line.startswith('  Activation commit:'))
+controls=[
+    (tree,card.replace(fields[0],fields[0]+'BROKEN',1)),
+    (tree.replace(pointers[fields[1]],pointers[fields[1]]+'BROKEN',1),card),
+    (tree.replace(activation,activation+'BROKEN',1),card),
+]
+for bad_tree,bad_card in controls:
+    try:verify(bad_tree,bad_card,intake_card)
+    except AssertionError:pass
+    else:raise AssertionError('corruption accepted')
+print('PASS exact .1.34 routing/whole-node/original-card-body/contracts;3 corruption controls')
+```
