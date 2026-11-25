@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-25 — retain Julia member remainders at their parser boundary
+
+Both rule-body loops retain a failed next-element parse as raw source. Standalone fluent chains forward their suffix, and the compact method scanner requires a valid boundary before accepting the existing ASCII name. Frozen 137 passes after 86 RED and 51 healthy checks. Direct 894 and the book pass. Exact closed .1.22 comprehension routes to its staged diagnostic card.
+
 ## 2026-11-25 — keep the rule cursor at unfinished Julia compact arguments
 
 All compact callers use the extracted argument status to decide whether to collect another physical line. A probe preserves literal whitespace and advances only after closure. Following siblings and attached conditions derive their position from the actual closing line. Recovery prevents a following rule's quoted parenthesis from completing an unfinished operand. Frozen 87 passes after 61 RED and 26 healthy. The retained replay also reproduces single-line RED62/39. Exact closed .1.21 comprehension routes to its registry card.

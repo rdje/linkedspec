@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-25 — retain unsupported Julia rule-body suffixes
+
+JULIA-STARTUP-READING.2.19.1 sends unrecognized member text to validation with its physical line. Body fluent chains forward following elements and reject incomplete method identities. Focused checks cover default and strict validation, compilation, accepted comments and continued chains. Supported-route admission remains .2.19.2-owned.
+
 ## 2026-11-25 — preserve multiline Julia compact calls
 
 JULIA-STARTUP-READING.2.20.1.2 preserves multiline literal whitespace and closing-line body elements in compact calls and attached conditions. An unfinished call reaches validation at its opening line and keeps the next rule available. Focused checks cover LF, CRLF, following-rule recovery and existing caller forms.

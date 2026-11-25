@@ -551,10 +551,7 @@ function _parse_inline_body(rest::AbstractString, line_number::Int, lines, curso
             allow_bare_edge = isempty(elements),
         )
         if parsed === nothing
-            if isempty(elements) || _starts_with_edge_token(trimmed) ||
-               _is_unsupported_lifecycle_remainder(elements, trimmed)
-                push!(elements, BodyElement(RawBodyElementKind(trimmed), trimmed, line_number))
-            end
+            push!(elements, BodyElement(RawBodyElementKind(trimmed), trimmed, line_number))
             break
         end
         push!(elements, parsed.element)
@@ -652,10 +649,7 @@ function _parse_body_elements(lines, cursor::_LineCursor)
             allow_bare_edge = isempty(elements),
         )
         if parsed === nothing
-            if isempty(elements) || _starts_with_edge_token(trimmed) ||
-               _is_unsupported_lifecycle_remainder(elements, trimmed)
-                push!(elements, BodyElement(RawBodyElementKind(trimmed), trimmed, line_number))
-            end
+            push!(elements, BodyElement(RawBodyElementKind(trimmed), trimmed, line_number))
             break
         end
 
@@ -676,17 +670,6 @@ function _parse_body_elements(lines, cursor::_LineCursor)
     end
 
     return elements
-end
-
-function _is_unsupported_lifecycle_remainder(
-    elements::Vector{BodyElement},
-    remainder::AbstractString,
-)
-    isempty(elements) && return false
-    kind = elements[end].kind
-    return kind isa CodeBlockBodyElementKind &&
-           kind.lifecycle == "I" &&
-           _parse_rule_header_fields(remainder) === nothing
 end
 
 function _parse_single_element(
@@ -886,9 +869,10 @@ function _parse_single_element(
         saved_index = cursor.index
         fluent = _collect_fluent_chain(lines, cursor, trimmed)
         fluent.unfinished && return _malformed_compact_element(trimmed, line_number)
+        isempty(fluent.calls) && return nothing
         return _ParsedElement(
             BodyElement(FluentChainBodyElementKind(calls = fluent.calls), full_match, line_number),
-            "",
+            fluent.remainder,
             cursor.index > saved_index,
         )
     end
@@ -1333,6 +1317,9 @@ function _parse_fluent_chain_with_remainder(text::AbstractString)
         call_start = remaining
         remaining = _drop_prefix(remaining, ".")
         method, remaining = _take_method_name(remaining)
+        if isempty(method) || !_has_fluent_method_boundary(remaining)
+            return _FluentParse(calls, call_start, false)
+        end
         remaining = lstrip(remaining)
 
         if startswith(remaining, "(")
@@ -1349,6 +1336,13 @@ function _parse_fluent_chain_with_remainder(text::AbstractString)
     end
 
     return _FluentParse(calls, remaining, false)
+end
+
+function _has_fluent_method_boundary(text::AbstractString)
+    isempty(text) && return true
+    next = first(text)
+    return isspace(next) || next in ('(', '.', '#', '/', '{', '@') ||
+           _starts_with_edge_token(text) || startswith(text, "-?")
 end
 
 function _take_method_name(text::AbstractString)

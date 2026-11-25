@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-JULIA-STARTUP-READING.2.20.1.2 preserves multiline compact arguments and unfinished call diagnostics. All 87 focused assertions, 791 direct assertions and the book pass.
+JULIA-STARTUP-READING.2.19.1 preserves unsupported rule-body suffixes and complete malformed method names. All 137 focused assertions, 894 direct assertions and the book pass.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.20.1.2 preserves multiline compact arguments and unfinished call diagnostics. All 87 focused assertions, 791 direct assertions and the book pass.
+JULIA-STARTUP-READING.2.19.1 preserves unsupported rule-body suffixes and complete malformed method names. All 137 focused assertions, 894 direct assertions and the book pass.
 
 ## Next Action
 
-Activate JULIA-STARTUP-READING.2.19.1 for ordinary unsupported rule-body suffixes.
+Activate JULIA-STARTUP-READING.2.19.2 for supported-route member suffix verification.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.19.1 — Member suffix retention and whole malformed method diagnostics. Frozen 137, direct 894 and book pass.
 - JULIA-STARTUP-READING.2.20.1.2 — Multiline compact source and unfinished argument recovery. Frozen 87, direct 791 and book pass.
 - JULIA-STARTUP-READING.2.20.1.1 — Single-line compact literal source. Frozen 101, direct 690 and book pass.
 - JULIA-STARTUP-READING.2.21.4 — Grouped action regexes and POSIX classes. Frozen 69, direct 621 and book pass.
@@ -29,7 +30,6 @@ Activate JULIA-STARTUP-READING.2.19.1 for ordinary unsupported rule-body suffixe
 - DART-STARTUP-READING.2.22.1 —Typed numeric ownership; final21 RED14/healthy7 to GREEN, selected70/neutral/analysis/format PASS; broader2.22.2 deferred.
 - DART-STARTUP-READING.2.17.3 —Shared hard caps/normal624/native66; neutral38/134/public130,17 oracle tests,12 faults/actual4-route regression; exact canonical receipt required.
 - LUA-STARTUP-READING.2.26.2 —Both native hard caps; frozen57/410/native339/original11/syntax per explicit5.4.8 and LuaJIT; whole-consumer preservation PASS; full adoption deferred.
-- JULIA-STARTUP-READING.2.14.2 —Both native hard caps; frozen53/390, native9/255, original11/call13 and full legacy-input preservation PASS; full carriers deferred.
 
 ## History
 

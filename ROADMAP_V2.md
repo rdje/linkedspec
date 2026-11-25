@@ -1,6 +1,6 @@
 # ROADMAP V2
 
-November25 unblock: JULIA-STARTUP-READING.2.29 retired the tracked generated scope ledger while preserving reference admissions. Julia typed AST bounds2.28, lifecycle balance2.21.3, outer collection2.21.1, grouped action delimiters2.21.4 and compact arguments2.20.1.1/.2 pass focused checks. Rule-body suffix retention2.19.1 is next.
+November25 unblock: JULIA-STARTUP-READING.2.29 retired the tracked generated scope ledger while preserving reference admissions. Julia AST bounds2.28, lifecycle balance2.21.3, outer collection2.21.1, grouped delimiters2.21.4, compact arguments2.20.1.1/.2 and member suffixes2.19.1 pass focused checks. Supported suffix routes2.19.2 are next.
 
 November25 product frontier: JULIA-STARTUP-READING.2.23.1 shares guarded named-slot resolution across validation and compilation, including validate_source=false. New643 assertions pass after26 RED/617 controls; selected gap/duplicate/root gives1162 PASS, with exact Unicode identity, portable diagnostics and compatible historical defaults. The normal runner includes the regression; shared diagnostic proof remains at its actual78091187 epoch with69 identities preserved. Broader2.23.2 stays deferred; next product2.24.1 fixes complete identifier matching.
 November21 DBIQNP follow-up: PARSER-AUTHORING-APIS.5 owns closure-agenda intake; deferred .6 owns eventual decisions and agreed follow-up. Capture semantics and implementation remain unselected; closure work remains deferred under24.

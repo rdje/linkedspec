@@ -449,7 +449,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction; existing casing/typed/staged consumers and private diagnostic/call controls; neutral Unicode regeneration, typed and staged/public checks; prior-task/source/history preservation, Knowledge, memory, book and normal doctrines.
   Canonical trigger: `none` — ordinary reading and repair intake; no source, contract, data, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Completes duplicate/job/stitch-target reservation, finite acyclic detachment with marker-atomic node counts and deep live-key rejection, all settlement policies, copied child requests, expiring callback contexts and guarded call admission. Recursive execution budgets results/diagnostics, queues only detached returned markers by exact stitch destination and prepares each breadth-first depth; one-depth API remains distinct. Declaration validates exact direct/derived keys, live entry/local participating capture codeunit ranges through typed source authority and detached inert marker construction. Unicode17 metadata and lower mappings through U+042F include dotted-I expansion and identity entries; remaining table/evaluator unread.
+  Exact closed detail: docs/knowledge/julia-staged-diagnostic-byte-boundaries.md.
   Knowledge: docs/knowledge/julia-staged-diagnostic-byte-boundaries.md preserves complete source conclusions, exact focused recipe, eleven resource controls and finite proof limits. Existing recursive/current-depth/marker and Unicode homes receive dated completion/prefix notes; Dart diagnostic policy owner records the separate Julia confirmation.
   Findings: Three private diagnostic-byte overruns now have .2.14 accounting/implementation/carrier owners coordinated with Dart .2.17.1. One-byte ceiling retains187 bytes;64 retains188, or375 across two siblings. Call counters reject both ordinary and maximum exhaustion before callbacks, with valid one-remaining controls. Existing .2.13 and all prior repairs remain open; no fresh malformed production-carrier proof is claimed.
   Commit: `JULIA-STARTUP-READING.1.22 - complete staged reading and own diagnostic byte retention`.
@@ -1524,13 +1524,25 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.19.1`
-  Status: `pending`
+  Status: `done`
   Goal: Repair both Julia inline and body remainder-retention paths.
   Dependencies: Startup prerequisites and .1.30 committed.
   Acceptance: Add independent RED/GREEN regex, action-edge, fluent, lifecycle and block suffix controls; cover inline/body/multiline routes, valid comments and recognized continuations. Unsupported suffixes must survive to exact validation failure without dropping bytes, creating partial successful syntax or changing legitimate lifecycle/header behavior.
   Additional acceptance: Propagate body-fluent helper remainders before repairing the outer loops; reject empty or partial method identities without widening the established method grammar. Cover .Töp(), .öp(), hyphen and unknown-tail controls from .1.31.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Member source, native parser/validator/AST, compact/lifecycle and book.
+  Canonical trigger: none; .2.19.2 owns admission.
+  Claim verification: none: Authored correctness assertions.
+  Verification: docs/knowledge/julia-parser-member-suffix-loss.md.
+  Commit: `JULIA-STARTUP-READING.2.19.1: retain unsupported member suffixes`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Parser and strict validation RED.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Inline/body loops and fluent adapter.
+  - [x] **FIX** — Retain raw suffix and whole malformed method.
+  - [x] **ADDRESSED (verified)** — Original source, lines and typed errors.
+  - [x] **NO REGRESSION** — Valid comments, siblings and continuations.
+  - [x] **LOCKSTEP** — Book/card.
 
 - ID: `JULIA-STARTUP-READING.2.19.2`
   Status: `pending`
@@ -1954,11 +1966,11 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 
 ## Current Frontier
 
-Compact arguments are focused-verified. Repair ordinary member suffix retention next.
+Compact arguments and member suffix retention are focused-verified. Verify supported suffix routes next.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.19.1` | `pending` | Retain unsupported rule-body suffixes. |
+| 1 | `JULIA-STARTUP-READING.2.19.2` | `pending` | Verify supported suffix routes. |
 
 ## Decisions
 

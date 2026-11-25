@@ -1,6 +1,6 @@
 ---
 id: julia-parser-member-suffix-loss
-title: Julia drops unsupported member suffixes before default and strict validation
+title: Julia retains unsupported member suffixes before default and strict validation
 answers:
   - "does Julia silently discard trailing garbage after a rule member"
   - "can malformed Julia member syntax pass strict validation"
@@ -8,13 +8,49 @@ answers:
   - "where do Julia inline and body parsers lose unparsed remainders"
   - "which task repairs Julia complete member consumption"
 date: 2026-09-11
-status: confirmed source-loss defect; repair pending behind startup prerequisites
+status: native source repair focused-verified; supported-route admission pending
 tags: [julia, parser, syntax, validation, source-retention, startup-reading]
 evidence: "JULIA-STARTUP-READING.1.30 at clean d8956a25e912ca998218a66e4c4567f78493a65f reads spec/Ast102-909 and spec/Parser1-692. Julia .2.19.1/.2 owns both parser loops and supported-route/public repair. Exact managed controls and original frontend test selection follow."
-reverify: "Run all three managed blocks below."
+reverify: "JULIA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 JULIA_NUM_PRECOMPILE_TASKS=1 bash tools/run_julia_project_data.sh --project=julia julia/test/member_suffix_retention_test.jl"
 ---
 
-## Unsupported source is discarded before validation
+## November 25 focused native repair
+
+`JULIA-STARTUP-READING.2.19.1` retains an unrecognized non-comment remainder
+as a raw body element in both inline and normal body parsing. Default
+validation, strict validation and compilation report the exact same source
+and line. The body-fluent adapter passes its remainder back to the body
+loop. Method scanning accepts an existing ASCII identifier only at a valid
+boundary, so an unsupported name such as `.Töp()` or `.Top-Rule()`
+remains whole for the error. Recognized following elements, comments and
+continuations keep their ordinary behavior.
+
+The frozen test observes 86 failures and 51 controls on the preimage and
+passes all 137 after the repair. Selected Action AST, spec parser and
+validation, AST JSON, compact arguments, grouped/outer regex and lifecycle
+suites contribute 894 direct assertions. `.2.19.2` owns staged, loader,
+CLI, semantic and generated-carrier admission.
+
+Replay the old decisions without modifying the worktree:
+
+```bash
+JULIA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 JULIA_NUM_PRECOMPILE_TASKS=1 \
+  bash tools/run_julia_project_data.sh --project=julia --startup-file=no - <<'JL'
+using LinkedSpecJulia
+base = "c34591c35cd43eada8cec7296fa9bb5d403acc17"
+old = read(`git show $base:julia/src/spec/Parser.jl`, String)
+nodes = Meta.parseall(old).args
+for name in (:_parse_inline_body, :_parse_body_elements, :_is_unsupported_lifecycle_remainder,
+             :_parse_single_element, :_parse_fluent_chain_with_remainder)
+    declaration = only(node for node in nodes if node isa Expr && node.head == :function &&
+                       node.args[1] isa Expr && node.args[1].args[1] == name)
+    Core.eval(LinkedSpecJulia, declaration)
+end
+include(joinpath(pwd(), "julia/test/member_suffix_retention_test.jl"))
+JL
+```
+
+## Original unsupported source loss before validation
 
 `julia/src/spec/Parser.jl`555–560 and650–655 handle a failed next-element parse.
 They preserve its remainder as `RawBodyElementKind` only when no element has
@@ -46,7 +82,11 @@ staged/generated/reconstructed and counterpart recurrence plus designated
 canonical closure. This mechanism is separate from attached-switch body omission
 under Julia `.2.2` and the previously repaired Lua fluent adapter.
 
-## Exact managed controls
+## Historical managed controls
+
+This replay records the original intake behavior at
+`d8956a25e912ca998218a66e4c4567f78493a65f` and expects the defects that were
+present at that checkpoint. Use the maintained test above on current code.
 
 ```bash
 bash tools/run_julia_project_data.sh --project=julia --startup-file=no --history-file=no - <<'JL'

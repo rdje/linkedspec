@@ -451,6 +451,26 @@ The focused Julia checks cover native parsing and execution for these compact
 forms. Broader verification through generated and restored specs remains
 scheduled separately.
 
+### Unsupported rule-body suffixes
+
+Julia keeps unrecognized text after a valid rule member for validation. For
+example, this rule reports `unrecognized body syntax at line 1: unexpected`:
+
+```text
+Top:: /x/ -> Top { return("ok") } unexpected
+```
+
+A comment at the same position is accepted:
+
+```text
+Top:: /x/ -> Top { return("ok") } # comment
+```
+
+The same check applies after regexes, edge actions, lifecycle blocks and
+dot calls. A multiline member uses the line where its suffix appears.
+Malformed method names such as `.Töp()` and `.Top-Rule()` are reported in
+full. Julia retains the existing ASCII method-name grammar.
+
 ### Regex braces in rule blocks
 
 Perl, Rust and Dart support slash-delimited pattern operands containing braces. The example below keeps each

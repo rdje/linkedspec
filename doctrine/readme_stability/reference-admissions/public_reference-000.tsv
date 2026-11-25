@@ -17,7 +17,7 @@ docs/linkedspec-book/src/development/documentation-workflow.md	JULIA-STARTUP-REA
 docs/linkedspec-book/src/development/local-ci-and-regression.md	JULIA-STARTUP-READING.2.29	f657f0c925649541d60546b8b42af8baa52079556be79f1b4e568109bca02b26
 docs/linkedspec-book/src/development/macos-rust-launch-latency.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	fa7d0935c2f9ee4a3b9f2a0ab30ff1ac9efdbac5b899e362eec7c5e637e162d0
 docs/linkedspec-book/src/development/regression-fixtures.md	DART-STARTUP-READING.2.24.2	e689476e197c2106c6e95f0745e02a395346499f3eafb88b5b6ff5860fb35eaf
-docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md	JULIA-STARTUP-READING.2.20.1.2	e46dc6ac328c69f965c52c66496916c000714be682708b895977039af2119bc6
+docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md	JULIA-STARTUP-READING.2.19.1	499dc00545566b640e7eeb2274d4517fa38735473c0ad9896026826d8e29435b
 docs/linkedspec-book/src/dsl/action-model-and-helper-surface.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f72bd0aafa79c016a81ef37c8bbc24973cd55ae1ac8fa5bb39484af04a1ebfe3
 docs/linkedspec-book/src/dsl/actionir-lowering-mental-model.md	DART-STARTUP-READING.2.24.2	d0cd90527b94e0b9365a7f4919713fb8fe9335fc58d8415e0d55b44189ea8279
 docs/linkedspec-book/src/dsl/capture-marks-and-source-locations.md	DART-STARTUP-READING.2.24.2	ecabc4091b005b92c6a560fea9c69d01ada34e635df1114d761942ea6ca2d876

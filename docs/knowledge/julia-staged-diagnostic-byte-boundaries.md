@@ -146,3 +146,9 @@ bash tools/run_python_project_data.sh tools/check_staged_ast_enrichment_contract
 bash tools/run_python_project_data.sh tools/check_typed_source_location_contract.py
 ```
 
+
+## Exact JULIA-STARTUP-READING.1.22 task record detail
+
+```text
+  Comprehension: Completes duplicate/job/stitch-target reservation, finite acyclic detachment with marker-atomic node counts and deep live-key rejection, all settlement policies, copied child requests, expiring callback contexts and guarded call admission. Recursive execution budgets results/diagnostics, queues only detached returned markers by exact stitch destination and prepares each breadth-first depth; one-depth API remains distinct. Declaration validates exact direct/derived keys, live entry/local participating capture codeunit ranges through typed source authority and detached inert marker construction. Unicode17 metadata and lower mappings through U+042F include dotted-I expansion and identity entries; remaining table/evaluator unread.
+```
