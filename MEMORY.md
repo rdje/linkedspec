@@ -1,20 +1,20 @@
 # MEMORY
 
-- activation_commit: `b3dca2ae6eccc4eadb0fa4d7c155b50dcf3bc3a2` — clean shared diagnostic adoption activation; derive HEAD from Git.
-- latest_completed_leaf: `DART-STARTUP-READING.2.17.3`; subject `DART-STARTUP-READING.2.17.3: adopt hard diagnostic caps across production carriers`.
-- active_work_unit: `DART-STARTUP-READING.2.17.3` completed; exact candidate canonical receipt required before landing.
+- activation_commit: `78091187c15fda7f21b865ec8a03ef8551cc5303` — clean numeric-selector repair activation; derive HEAD from Git.
+- latest_completed_leaf: `DART-STARTUP-READING.2.22.1`; subject `DART-STARTUP-READING.2.22.1: preserve typed numeric edge selector ownership`.
+- active_work_unit: `DART-STARTUP-READING.2.22.1` completed with focused checks; broader2.22.2 remains pending.
 - run_state: Full PNT, product first under22/24; continue until paused/stopped or exhausted.
-- next_action: From clean HEAD activate DART-STARTUP-READING.2.22.1, read its canonical regex-arrow/indexed-edge intake and shared selector dependencies, then implement the bounded public source-correlation repair.
-- in_flight_uncommitted: None after this commit; shared proof outputs and emitted programs are ignored/regeneratable.
-- local_execution_record: .linkedspec-data/shared-diagnostic-byte-adoption-current-jobs.json; records actual focused/canonical/commit outcomes and frozen authored source identities.
-- latest_checkpoint: Shared hard caps: all five native ports, original66 and normal624 pass; neutral38/134/public130,17 oracle tests,12 faults and actual4-route runtime regression. Derive committed HEAD from Git; canonical receipt binds exact candidate.
-- current_home: ADR0143 and docs/knowledge/staged-diagnostic-carrier-adoption.md; historical native proofs retain their captured epochs and exact inventory-only migration.
+- next_action: From clean HEAD activate DART-STARTUP-READING.2.23.1; read the null named-selector canonical intake and compiler validation/tests/book, then repair the bounded provenance defect.
+- in_flight_uncommitted: None after this commit; generated test logs are ignored in repository-local storage.
+- local_execution_record: .linkedspec-data/edge-selector-current-jobs.json; actual RED/GREEN checks, source/test identities and landing state.
+- latest_checkpoint: Numeric selector final21 RED14/healthy7 to GREEN; direct49 gives70 PASS, neutral6/20/128, selected analysis/format. Original8, exact Unicode/CRLF spans, runtime values and unchanged identity guard retained.
+- current_home: docs/knowledge/dart-semantic-indexed-edge-correlation-gaps.md; shared groups stay startup70-owned outside the Dart numeric subset.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
 - other_product_homes: docs/knowledge/dart-large-number-helper-corruption.md; docs/knowledge/dart-helper-unicode-order-gap.md; docs/knowledge/dart-slice-end-overflow.md. Use Knowledge Map if a path/query changed; do not excavate old live chronology.
-- canonical_boundary: Shared2.17.3 requires the exact staged canonical gate; its accepted receipt governs the landed HEAD. Earlier focused/native commits do not inherit a new receipt.
-- deferred_verification: Broader2.8.2/2.9.2/2.10/2.12.3/2.13.3/2.14.2/2.15.2/2.16.2/2.28.2, startup54.3/full3.2/51.1 retain owners until the agreed product implementations are ready.
+- canonical_boundary: Shared diagnostic adoption78091187 has an exact promoted canonical receipt. This ordinary numeric-selector repair uses focused checks; public2.22.2/70.3 and final clean push require their own canonical proof.
+- deferred_verification: Broader2.22.2/70.3 and existing2.8.2/2.9.2/2.10/2.12.3/2.13.3/2.14.2/2.15.2/2.16.2/2.28.2, startup54.3/full3.2/51.1 retain owners until the product repair set is ready.
 - deferred_decisions: Hard caps settled and native/carrier adoption complete under shared2.17.3; canonical receipt governs landing. Mixed2.12.4 and Entry3.2.3.1 retain nonblocking questions.
 - secondary_findings: DART2.30 owns returned-marker charge27 versus peer1, deferred P2 after byte repair. DART2.27 owns stale Perl-only emitter intro; SPEC…7.2.2.1 owns quoted helper metadata. Keep secondary work deferred under24.
 - discussion: PARSER-AUTHORING-APIS.8–.12/closure6 stay deferred. Canonical docs/knowledge/parser-authoring-dbinp-intake.md owns the service/AST agenda; prefer coherent native APIs with no additional mandatory file, optional manifests only after a worked flow proves need.

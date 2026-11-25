@@ -1314,6 +1314,41 @@ one-based Unicode-scalar columns, rejected mid-codepoint ranges, and determinist
 duplicate source text. Record-specific correlation is now performed only after compilation, against descriptor
 order/topology and already accepted source; the general mapper still invents no grammar semantics.
 
+## Dart numeric edge selectors and matcher text
+
+Dart's semantic index takes a numeric action-edge selector from its parsed target.
+Arrow, label or bracket text inside a regex or quoted action string does not select
+a target. For example:
+
+```spec
+Top::
+ /-> Child/ -> Child[1] { return(match_text()) }
+
+Child::
+ /a/
+ /b/
+```
+
+Parsing `-> Child` returns that matched text. A semantic edge query reports
+`source_form: indexed` and target shape `regex_slot`, selecting Child slot1. Its
+source excerpt is the complete authored action member, including the matcher and
+block; source byte offsets refer to the original UTF-8 input. An explicit `[0]`
+remains indexed, while `-> Child` without a selector remains direct, even if its
+matcher contains `-> Child[1]`.
+
+A shared final numeric selector belongs to each target in a group. With ChildLong
+slots `/c/`, `/d/` and Child slots `/a/`, `/b/`, this member expands to two indexed
+edges, each selecting slot1 and retaining the same complete member source:
+
+```spec
+-> ChildLong | Child[1] { return(match_text()) }
+```
+
+The index still rejects a disagreement between authored target identity and compiled
+edge identity. It does not silently substitute a default selector to construct a
+successful query response. These examples describe Dart numeric selectors; the
+other backend and supported-carrier admission tasks retain their own verification.
+
 ## Current private static projections
 
 Perl's `LinkedSpec::SemanticStaticProjection` and Rust's `semantic_index::static_projection` are internal layers

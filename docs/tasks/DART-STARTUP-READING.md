@@ -6,7 +6,7 @@
 - Status: `active` / reading closed under .3.2 / ADR0114; separate repairs/admission remain
 - Roadmap lane: `Session required reading / SESSION-STARTUP-READING.3.4`
 - Created: `2026-09-09`
-- Last updated: `2026-11-24`
+- Last updated: `2026-11-25`
 - Owner: repo-local workflow
 
 ## Goal
@@ -2202,21 +2202,34 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.22`
-  Status: `pending`
+  Status: `in_progress`
   Goal: Preserve valid indexed action-edge identity when a regex contains arrow-like target text.
   Dependencies: startup .3/.4/.5; coordinate .2.20 lexical source correlation and SESSION-STARTUP-READING.70 grouped-selector repair.
   Children: `.2.22.1`, `.2.22.2`.
-  Verification: .1.33 eight public native index/compiled/runtime controls establish two regex-arrow construction failures and two grouped-selector failures owned by startup .70, with four valid controls. All eight sources compile and execute to the exact selected input. The index rejects /-> Child/ and /-> Child[0]/ followed by real -> Child[1], because the static helper selects the first arrow/name substring and returns no explicit selector; its strict compiled identity guard then throws semantic_static_correlation_failed. No other-backend/MCP proof is claimed.
+  Verification: Original intake and current repair: docs/knowledge/dart-semantic-indexed-edge-correlation-gaps.md.
 
 - ID: `DART-STARTUP-READING.2.22.1`
-  Status: `pending`
+  Status: `done`
+  Activation: `78091187c15fda7f21b865ec8a03ef8551cc5303`.
+  Verification tier: `focused`
+  Focused checks: Selector/source and direct semantic tests; neutral/analysis/format/book/integrity.
+  Canonical trigger: Deferred2.22.2/70.3; final push.
+  Claim verification: none: Authored correctness assertions.
   Goal: Correlate explicit edge selectors using authored target identity and lexical occurrence.
   Acceptance: Exclude arrows, labels and brackets inside regex/string literals when locating the actual target selector; prefer retained typed source ownership over whole-member substring searches. Preserve the compiled identity guard, direct/indexed distinctions, exact spans, Unicode labels and no-silent-fallback behavior. Coordinate shared-selector groups with startup .70.1 and call-source lexical handling with .2.20.1; keep these distinct findings and controls.
-  Verification: `pending` repair; .1.33 preserves two regex failures, two grouped failures and four valid public native controls.
-  Commit: `pending`
+  Verification: GREEN21/selected70; RED14/healthy7. Commands/limits: docs/knowledge/dart-semantic-indexed-edge-correlation-gaps.md.
+  Commit: This commit.
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — SemanticIndex.fromSource RED14/healthy7.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — semantic_static_correlation_failed after substring search; card.
+  - [x] **FIX** — Parsed numeric ownership; guard unchanged.
+  - [x] **ADDRESSED (verified)** — GREEN21; exact spans.
+  - [x] **NO REGRESSION** — Direct49/neutral/analysis/format; broad proof deferred22.
+  - [x] **LOCKSTEP** — Knowledge/book/live/roadmap.
 
 - ID: `DART-STARTUP-READING.2.22.2`
   Status: `pending`
+  Priority: Deferred verification under22.
   Goal: Close indexed semantic source-correlation recurrence and public evidence.
   Dependencies: .2.22.1; coordinate startup .70.3.
   Acceptance: Compare parsed/compiled selectors, public source/UTF-8 index construction, typed/raw query facts and exact source ranges; include arrow/label/bracket decoys, escaped delimiters/classes and prefix/repeated targets. Check supported MCP registration/query and other backends before claiming parity; own discrepancies. Preserve runtime results and all eight controls, update book/Knowledge and run canonical proof at public closeout.

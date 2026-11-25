@@ -80,3 +80,13 @@ regex-arrow variants use Dart .2.22. Four constructor failures and four valid
 controls retain exact inputs/runtime results/source evidence. This checkpoint
 reruns no Perl/Rust, emitted/reconstructed or MCP route; earlier evidence
 remains unchanged and repairs stay behind startup gates.
+
+## November25 Dart numeric subset
+
+DART-STARTUP-READING.2.22.1 now uses the parsed numeric selector on every expanded
+Dart target. Both original grouped failures, repeated targets, direct groups and
+separate members pass with exact source spans and independent compiled/runtime
+checks in `dart/test/semantic_edge_selector_source_test.dart`. The activation
+suite is RED14/healthy7 and repaired selected suites GREEN70; the canonical Dart
+indexed-edge card owns the precise scope. This is the coordinated Dart subset of
+startup70.1, not closure of its other backends, grouped grammar70.2 or admission70.3.

@@ -1054,11 +1054,12 @@ _SemanticScannedMember _scanSemanticMember(
             _SemanticScannedEdge(
               ownership: 'action',
               target: target.label,
-              targetIndex: _semanticExplicitTargetIndex(
-                text,
-                target.label,
-                target.index,
-              ),
+              // The parser retains numeric-selector ownership on each target,
+              // including targets expanded from a shared-selector group. A
+              // whole-member search can instead find arrows inside its regex.
+              targetIndex: target.selectorKind == 'numeric'
+                  ? target.index
+                  : null,
             ),
           );
         }
@@ -1214,27 +1215,6 @@ String _semanticLeadingRegexFlags(String text) {
     }
   }
   return '';
-}
-
-int? _semanticExplicitTargetIndex(String text, String label, int expected) {
-  final action = text.indexOf('->');
-  final blind = text.indexOf('=>');
-  final token = action >= 0 ? action : blind;
-  final searchStart = token >= 0 ? token + 2 : 0;
-  final relative = text.indexOf(label, searchStart);
-  if (relative < 0) {
-    return null;
-  }
-  final rest = text.substring(relative + label.length).trimLeft();
-  if (!rest.startsWith('[')) {
-    return null;
-  }
-  final close = rest.indexOf(']');
-  if (close < 0) {
-    return null;
-  }
-  final parsed = int.tryParse(rest.substring(1, close).trim());
-  return parsed == expected ? parsed : null;
 }
 
 void _addSemanticEntryExplanation({

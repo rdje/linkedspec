@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Full product-first PNT under22/24. DART-STARTUP-READING.2.17.3 adopts ADR0143 in the neutral contract and all normal carriers: original66 plus624 fresh observations pass, with exact logical UTF-8 accounting, entry/caller narrowing, sibling/depth exhaustion, atomic terminal failure and fresh invocation state. Neutral38/134/public130, frozen17 oracle tests,12 carrier capture faults and an actual four-route Lua clamp regression distinguish the repair. Existing five consumers change only inventory counts; original11 and native implementations remain exact. Native test discovery and canonical/recurring proof are registered. Exact staged canonical receipt governs acceptance; explicitPUC5.4.8/JIT are supported proof hosts, default Lua2.2 and Dart node-charge2.30 remain separate.
+Full product-first PNT under22/24. DART-STARTUP-READING.2.22.1 repairs Dart numeric edge source correlation using parsed target ownership. Original8 forms and expanded21 pass after14 RED/7 controls; direct49 yields70 GREEN, with exact source ranges, runtime values and unchanged identity guard. Shared numeric groups cover the Dart70.1 subset. Broader2.22.2/70.3 remain deferred; next product repair2.23.1. Shared hard diagnostic caps are committed at78091187 with an exact canonical receipt.
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.17.3 adopts ADR0143 in the neutral contract and all normal carriers: original66 plus624 fresh observations pass, with exact logical UTF-8 accounting, entry/caller narrowing, sibling/depth exhaustion, atomic terminal failure and fresh invocation state. Neutral38/134/public130, frozen17 oracle tests,12 carrier capture faults and an actual four-route Lua clamp regression distinguish the repair. Existing five consumers change only inventory counts; original11 and native implementations remain exact. Native test discovery and canonical/recurring proof are registered. Exact staged canonical receipt governs acceptance; explicitPUC5.4.8/JIT are supported proof hosts, default Lua2.2 and Dart node-charge2.30 remain separate.
+DART-STARTUP-READING.2.22.1 repairs Dart numeric edge source correlation using parsed target ownership. Original8 forms and expanded21 pass after14 RED/7 controls; direct49 yields70 GREEN, with exact source ranges, runtime values and unchanged identity guard. Shared numeric groups cover the Dart70.1 subset. Broader2.22.2/70.3 remain deferred; next product repair2.23.1. Shared hard diagnostic caps are committed at78091187 with an exact canonical receipt.
 
 ## Next Action
 
-From clean HEAD, activate DART-STARTUP-READING.2.22.1 for valid indexed action-edge sources containing regex arrows. Read its canonical intake and shared selector dependencies before implementation; keep deferred verification and maintenance deferred.
+From clean HEAD activate DART-STARTUP-READING.2.23.1. Read its canonical null named-selector intake, compiler validation boundary and directly affected tests/book; implement the bounded provenance repair. Keep broader verification and maintenance deferred.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.22.1 —Typed numeric ownership; final21 RED14/healthy7 to GREEN, selected70/neutral/analysis/format PASS; broader2.22.2 deferred.
 - DART-STARTUP-READING.2.17.3 —Shared hard caps/normal624/native66; neutral38/134/public130,17 oracle tests,12 faults/actual4-route regression; exact canonical receipt required.
 - LUA-STARTUP-READING.2.26.2 —Both native hard caps; frozen57/410/native339/original11/syntax per explicit5.4.8 and LuaJIT; whole-consumer preservation PASS; full adoption deferred.
 - JULIA-STARTUP-READING.2.14.2 —Both native hard caps; frozen53/390, native9/255, original11/call13 and full legacy-input preservation PASS; full carriers deferred.
@@ -29,7 +30,6 @@ From clean HEAD, activate DART-STARTUP-READING.2.22.1 for valid indexed action-e
 - DART-STARTUP-READING.2.28.1 —Compound-aware named literals; original56/expanded65/selected153/Perl19/source/analysis/format PASS; inline2.29 next.
 - DART-STARTUP-READING.2.16.1 —Literal-safe lower bounds; unchanged80/direct88/Perl6/source/analysis/format PASS; separate named class repair2.28 next.
 - DART-STARTUP-READING.2.15.3.1 —Typed receiver preflight; new Perl19/Dart17, direct57/84 and analysis/format PASS; raw compatibility preserved.
-- DART-STARTUP-READING.2.15.4 —Typed diagnostic eager operands fixed; new21/direct82/native/fresh/source-authority PASS; receiver2.15.3 next.
 
 ## History
 

@@ -1,18 +1,58 @@
 ---
 id: dart-semantic-indexed-edge-correlation-gaps
-title: Dart static correlation can reject valid grouped and regex-arrow indexed edges
+title: Dart numeric edge correlation uses typed selector ownership
 answers:
   - "why does Dart semantic index reject a grouped shared selector"
   - "can arrow text inside a regex break Dart semantic index construction"
   - "why does Dart semantic static correlation reject valid indexed edges"
   - "which task owns Dart regex-arrow selector correlation"
   - "does Dart reproduce the grouped semantic source correlation gap"
-date: 2026-09-10
-status: confirmed native index-construction failures; repairs pending behind startup prerequisites
+date: 2026-11-25
+status: focused Dart numeric repair passes; shared groups and supported-carrier admission remain owned
 tags: [dart, semantic-introspection, source-correlation, grouped-edges, regex, selectors, startup-reading]
 evidence: "DART-STARTUP-READING.1.33 reads semantic_static_projection.dart 382-1664, sha256.dart 1-162 and source_emitter.dart 1-55 from clean 802582d27453e1e27c729c50c18bd5d19b3127cf. Eight public native index/compiled/runtime controls establish four construction failures and four successful controls. Existing startup .70 owns grouped selectors; Dart .2.22 and two children own regex-arrow correlation."
-reverify: "Run both complete managed reproduction blocks below; bash tools/run_python_project_data.sh tools/check_semantic_introspection_contract.py; cd dart && bash ../tools/run_dart_project_data.sh test test/semantic_index_static_graph_test.dart test/semantic_index_source_foundation_test.dart test/semantic_index_compilation_foundation_test.dart test/semantic_index_call_projection_test.dart test/semantic_index_query_kernel_test.dart"
+reverify: "cd dart && bash ../tools/run_dart_project_data.sh test test/semantic_edge_selector_source_test.dart test/semantic_index_static_graph_test.dart test/semantic_index_source_foundation_test.dart test/semantic_index_compilation_foundation_test.dart test/semantic_index_call_projection_test.dart test/semantic_index_query_kernel_test.dart test/semantic_call_source_boundary_test.dart; historical recipes below describe the original failing baseline"
 ---
+
+## November25 focused numeric-selector repair
+
+DART-STARTUP-READING.2.22.1 replaces the whole-member substring search with
+`EdgeTarget.selectorKind` and `index`, already retained by the grammar parser.
+Each expanded target owns its numeric selector, including a shared final group
+selector. Unindexed targets retain null source index even when matcher text
+contains a bracketed decoy. Explicit numeric zero remains indexed. No additional
+lexical scanner or compiled-index fallback is needed. The strict
+`_requireSemanticActionEdgeIdentity` function is byte-identical to activation
+78091187; compiled target label, cardinality and resolved index must still agree.
+Member source mapping and the separate repaired call-source scanner are unchanged.
+
+The authored `dart/test/semantic_edge_selector_source_test.dart` retains all eight
+intake forms and adds escaped delimiters/classes, quoted and repeated decoys,
+prefix labels, Unicode labels and multibyte input, repeated group targets,
+direct/index-zero distinctions, separate mixed selectors and multiline CRLF.
+The final unchanged21-test suite is RED14/healthy7 against activation source;
+13 failures are constructor rejection and one is false `direct` provenance for
+explicit index0. The repaired source passes all21. Every ordinary case independently
+asserts parsed metadata, compiled target/index/block, normal runtime value and
+public typed-query edge IDs, source form/target shape and exact original UTF-8
+byte/line/scalar-column slices. The CRLF case checks its complete multiline source.
+The test contains authored expectations, not captured output. Generated logs remain
+ignored in repository-local storage.
+
+Selected static/source/compilation/call/query and prior call-source suites add49
+passing tests, for70 total. Fatal selected analysis, nonmutating format and the
+neutral six-group/twenty-query/128-mutation oracle pass at unchanged rollout9/0
+and admission6/0. Existing query-kernel privacy and exact response digests pass.
+The normal Dart gate discovers this `_test.dart` file without registration changes.
+
+This also repairs the Dart numeric grouped subset coordinated with startup70.1;
+Perl/Rust/Lua implementations, full group admission70.3 and Dart supported-route,
+UTF-8-constructor/raw-query/MCP closeout2.22.2 remain separate. Named-selector
+resolution, malformed provenance and observation/emission are not newly verified.
+No cross-backend parity or broad verification completion is inferred.
+
+## Historical pre-repair intake
+
 
 Eight public native controls separate compiled/runtime behavior from semantic
 index construction. Every source compiles; every runtime value equals the
@@ -136,4 +176,17 @@ This is source preservation for numeric2.12.1 task headroom, with no new runtime
   Comprehension: Static completion normalizes missing-target failures, joins authored rule/member/edge/lifecycle identity to compiled owners, emits canonical graph/source/decision evidence and extends call/staged/generated projection. Action-edge guards require compiled selector agreement; grouped or regex-decoy target substring scanning can lose the authored selector before that guard. Regex slots retain authored self/standalone ownership; lifecycle payload count/marker checks reject mismatched joins. Member ranges track delimiters/quotes/leading regex, while explicit target scanning searches whole-member arrow/name substrings. Typed return shapes retain literals, containers and codeblock signatures; rule shape prefers whole-rule E then known edge shape, wrapping repetition. IDs escape exact UTF-8 bytes before canonical rank/order sorting. Dependency-free SHA-256 pads exact bytes, expands 64 words and masks 32-bit rounds; existing vectors and graph source identity remain selected proof. Emitter prefix defines generated v2/format2, diagnostic callback identity wrapper and begins the semantic counterpart; completion belongs to .1.34.
   Findings: Eight public native compiled/index/runtime controls establish four semantic constructor failures while every source compiles and executes its expected input. Shared-selector groups with both prefix/non-prefix targets extend existing startup .70.1/.70.3; regex-arrow absent/mismatched selector decoys are owned by new .2.22 and two children. Four separate/clean/same-index/direct controls preserve correct query source forms and byte spans. The strict identity guard exposes the earlier source-correlation error; do not weaken it. All earlier .2.1-.2.21/startup findings remain intact. No raw-query, UTF-8-constructor, observed/emitted/reconstructed, other-backend or MCP reproduction is claimed.
   Verification: Physically read semantic_static_projection.dart 382-1664 through EOF in six complete untruncated outputs, sha256.dart 1-162 through EOF, and source_emitter.dart 1-55 in complete outputs: 1,500 fragments / 42,984 baseline-identical bytes with unchanged ordered digest. All 28 selected tests and neutral semantic six-group/twenty-query/128-mutation checks pass at unchanged rollout9/0/admission6/0. Both complete eight-case recipe blocks replay; independent assertions verify compiled target/index/block facts, exact constructor failures, all eight runtime values and successful query source forms/member text/UTF-8 spans. Full 115-path/169-range/55-child reconstruction, prior evidence retention, doctrines, both histories, Knowledge and rendered-book proof belong to this commit.
+```
+
+## Active task-pointer containment
+
+The initial normal commit attempt rejected task-collection growth at the existing
+12,582,912-byte cap. It was superseded with actual143 after that explicit failure;
+its owned process residue census is empty. Only this active leaf's new narrative
+was condensed, and this parent intake field was routed here verbatim from
+78091187. All task Goal/Acceptance fields remain exact; no cap or history changed.
+This correction unblocks the product slice; broader maintenance stays deferred.
+
+```text
+  Verification: .1.33 eight public native index/compiled/runtime controls establish two regex-arrow construction failures and two grouped-selector failures owned by startup .70, with four valid controls. All eight sources compile and execute to the exact selected input. The index rejects /-> Child/ and /-> Child[0]/ followed by real -> Child[1], because the static helper selects the first arrow/name substring and returns no explicit selector; its strict compiled identity guard then throws semantic_static_correlation_failed. No other-backend/MCP proof is claimed.
 ```

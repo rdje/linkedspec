@@ -1,0 +1,303 @@
+import 'dart:convert';
+
+import 'package:linkedspec_dart/linkedspec_dart.dart';
+import 'package:test/test.dart';
+
+const _block = '{ return(match_text()) }';
+const _targets = '''
+
+ChildLong::
+ /c/
+ /d/
+
+Other::
+ /e/
+ /f/
+
+Child::
+ /a/
+ /b/
+
+Étage::
+ /a/
+ /b/
+''';
+
+void main() {
+  // The original eight intake sources, followed by independent lexical twins.
+  final cases =
+      <({String member, String input, List<String> targets, List<int?> slots})>[
+        (
+          member: '-> ChildLong | Child[1]',
+          input: 'b',
+          targets: ['ChildLong', 'Child'],
+          slots: [1, 1],
+        ),
+        (
+          member: '-> Other | Child[1]',
+          input: 'b',
+          targets: ['Other', 'Child'],
+          slots: [1, 1],
+        ),
+        (
+          member: '-> ChildLong[1] $_block\n -> Child[1]',
+          input: 'b',
+          targets: ['ChildLong', 'Child'],
+          slots: [1, 1],
+        ),
+        (member: '/x/ -> Child[1]', input: 'x', targets: ['Child'], slots: [1]),
+        (
+          member: '/-> Child/ -> Child[1]',
+          input: '-> Child',
+          targets: ['Child'],
+          slots: [1],
+        ),
+        (
+          member: '/-> Child[0]/ -> Child[1]',
+          input: '-> Child0',
+          targets: ['Child'],
+          slots: [1],
+        ),
+        (
+          member: '/-> Child[1]/ -> Child[1]',
+          input: '-> Child1',
+          targets: ['Child'],
+          slots: [1],
+        ),
+        (
+          member: '/-> Child/ -> Child',
+          input: '-> Child',
+          targets: ['Child'],
+          slots: [null],
+        ),
+        (
+          member: '/-> Child[1]/ -> Child[0]',
+          input: '-> Child1',
+          targets: ['Child'],
+          slots: [0],
+        ),
+        (
+          member: '/-> Child[1]/ -> Child',
+          input: '-> Child1',
+          targets: ['Child'],
+          slots: [null],
+        ),
+        (
+          member: r'/\/-> Child[0]/ -> Child[1]',
+          input: '/-> Child0',
+          targets: ['Child'],
+          slots: [1],
+        ),
+        (
+          member: r'/[\/]-> Child[0]/ -> Child[1]',
+          input: '/-> Child0',
+          targets: ['Child'],
+          slots: [1],
+        ),
+        (
+          member: '/[{}]-> Child[0]/ -> Child[1]',
+          input: '{-> Child0',
+          targets: ['Child'],
+          slots: [1],
+        ),
+        (
+          member: '/"-> Child[0]"/ -> Child[1]',
+          input: '"-> Child0"',
+          targets: ['Child'],
+          slots: [1],
+        ),
+        (
+          member: '/-> ChildLong[0]/ -> Child[1]',
+          input: '-> ChildLong0',
+          targets: ['Child'],
+          slots: [1],
+        ),
+        (
+          member: '/-> Child[0]-> Child[1]/ -> Child[1]',
+          input: '-> Child0-> Child1',
+          targets: ['Child'],
+          slots: [1],
+        ),
+        (
+          member: '/é🙂-> Étage[0]/ -> Étage[1]',
+          input: 'é🙂-> Étage0',
+          targets: ['Étage'],
+          slots: [1],
+        ),
+        (
+          member: '/-> Child[0]/ -> Child | Child[1]',
+          input: '-> Child0',
+          targets: ['Child', 'Child'],
+          slots: [1, 1],
+        ),
+        (
+          member: '-> Child | Other',
+          input: 'a',
+          targets: ['Child', 'Other'],
+          slots: [null, null],
+        ),
+        (
+          member:
+              '/x/ -> Child[1] { note = "-> Other[0]"; return(match_text()) }\n /y/ -> Child[0]',
+          input: 'y',
+          targets: ['Child', 'Child'],
+          slots: [1, 0],
+        ),
+      ];
+
+  for (final (position, entry) in cases.indexed) {
+    test('authored edge selector $position: ${entry.member}', () {
+      final source = 'Top::\n ${entry.member} $_block\n$_targets';
+      final parsed = parseSpec(source);
+      final compiled = compileSpec(parsed);
+      final expectedSlots = [for (final slot in entry.slots) slot ?? 0];
+      final expectedForms = [
+        for (final slot in entry.slots) slot == null ? 'direct' : 'indexed',
+      ];
+      final authored = parsed.rules.first.body
+          .map((element) => element.kind)
+          .whereType<ActionEdgeBodyElementKind>()
+          .expand((element) => element.targets)
+          .toList();
+      expect(authored.map((target) => target.label), entry.targets);
+      expect(authored.map((target) => target.index), expectedSlots);
+      expect(authored.map((target) => target.selectorKind), [
+        for (final form in expectedForms)
+          form == 'indexed' ? 'numeric' : 'unindexed',
+      ]);
+      final edges = compiled.rulesByLabel['Top']!.actionEdges;
+      expect(edges.map((edge) => edge.targets.single.label), entry.targets);
+      expect(edges.map((edge) => edge.childRegexIndex), expectedSlots);
+      expect(edges.every((edge) => edge.code != null), isTrue);
+      expect(
+        LinkedSpecRuntimeEngine(compiled).parse(entry.input).value,
+        entry.input,
+      );
+
+      final index = SemanticIndex.fromSource(
+        source,
+        options: const SemanticIndexOptions(
+          logicalName: 'edge-selectors.spec',
+          sourceDetailCeiling: SemanticSourceDetail.text,
+        ),
+      );
+      final response = index
+          .query(
+            SemanticQuery(
+              operation: SemanticQueryOperation.list,
+              recordKinds: const ['edge'],
+              source: const SemanticQuerySource(
+                detail: SemanticSourceDetail.text,
+              ),
+            ),
+          )
+          .toJson();
+      expect(response['ok'], isTrue);
+      expect(response['diagnostics'], isEmpty);
+      final records = (response['records']! as List<Object?>)
+          .cast<Map<String, Object?>>()
+          .toList();
+      expect(records.map((record) => record['id']), [
+        for (var i = 0; i < entry.targets.length; i++) 'edge:rule:Top:$i',
+      ]);
+      expect(
+        records.map(
+          (record) => (record['facts']! as Map<String, Object?>)['source_form'],
+        ),
+        expectedForms,
+      );
+      expect(
+        records.map((record) {
+          final facts = record['facts']! as Map<String, Object?>;
+          expect(facts['has_block'], isTrue);
+          return (facts['target_shape']! as Map<String, Object?>)['kind'];
+        }),
+        [
+          for (final form in expectedForms)
+            form == 'indexed' ? 'regex_slot' : 'rule',
+        ],
+      );
+      final members = source
+          .split('\n\n')
+          .first
+          .split('\n')
+          .skip(1)
+          .where((line) => line.trim().isNotEmpty)
+          .map((line) => line.trim())
+          .toList();
+      for (var i = 0; i < records.length; i++) {
+        final member = members.length == 1 ? members.single : members[i];
+        _expectSource(source, records[i], member, source.indexOf(member));
+      }
+    });
+  }
+
+  test(
+    'multiline quoted decoys preserve CRLF and scalar source coordinates',
+    () {
+      const member =
+          '/é🙂-> Étage[0]/ -> Étage[1] {\r\n'
+          ' note = "-> Étage[0] [1]"\r\n'
+          ' return(match_text())\r\n }';
+      final source = 'Top::\r\n $member\r\n$_targets';
+      final index = SemanticIndex.fromSource(
+        source,
+        options: const SemanticIndexOptions(
+          logicalName: 'edge-selectors.spec',
+          sourceDetailCeiling: SemanticSourceDetail.text,
+        ),
+      );
+      final response = index
+          .query(
+            SemanticQuery(
+              operation: SemanticQueryOperation.list,
+              recordKinds: const ['edge'],
+              source: const SemanticQuerySource(
+                detail: SemanticSourceDetail.text,
+              ),
+            ),
+          )
+          .toJson();
+      final edge =
+          (response['records']! as List<Object?>).single
+              as Map<String, Object?>;
+      expect(
+        (edge['facts']! as Map<String, Object?>)['source_form'],
+        'indexed',
+      );
+      _expectSource(source, edge, member, source.indexOf(member));
+    },
+  );
+}
+
+void _expectSource(
+  String source,
+  Map<String, Object?> record,
+  String excerpt,
+  int start,
+) {
+  final ref = record['source']! as Map<String, Object?>;
+  final span = ref['span']! as Map<String, Object?>;
+  expect(ref['logical_name'], 'edge-selectors.spec');
+  expect(ref['excerpt'], excerpt);
+  for (final (key, offset) in [
+    ('start', start),
+    ('end', start + excerpt.length),
+  ]) {
+    final prefix = source.substring(0, offset);
+    expect(span['${key}_byte'], utf8.encode(prefix).length);
+    expect(span['${key}_line'], '\n'.allMatches(prefix).length + 1);
+    expect(
+      span['${key}_column'],
+      prefix.substring(prefix.lastIndexOf('\n') + 1).runes.length + 1,
+    );
+  }
+  expect(
+    utf8.decode(
+      utf8
+          .encode(source)
+          .sublist(span['start_byte']! as int, span['end_byte']! as int),
+    ),
+    excerpt,
+  );
+}
