@@ -93,7 +93,7 @@ docs/knowledge/julia-runtime-structured-diagnostics.md	TYPE-REFERENCE-BOOK.1.2.2
 docs/knowledge/julia-runtime-trace-events.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	88a55a67d688b22486d78c9da2ffd3f31daee2d0ad2a85db2659927713966bb8
 docs/knowledge/julia-runtime-value-control-tree-helpers.md	JULIA-STARTUP-READING.2.21.3	467a809a864de9265f1fa35c7aaf15e74a64c957a14149ae9ec267af92825520
 docs/knowledge/julia-scoped-parity-no-drift.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6ff1cb4a3f0420241b907b9e27fd0b25e5687b34f85a2fab1307494ce7be5503
-docs/knowledge/julia-selected-slot-mode-validation-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	06821a4bfe422a1c6c10d4128e134b4001faa74f5a4a72a97cfb34cfbe4413b5
+docs/knowledge/julia-selected-slot-mode-validation-gap.md	JULIA-STARTUP-READING.2.20.1.1	0af82221b4f492e44a7438799ca145f772c725b99a79d0ba40180ffafd552257
 docs/knowledge/julia-semantic-authored-selector-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	a642dfad4bbc27e61fea19f70a71d11658e40151407397c47540ddfbf7de2663
 docs/knowledge/julia-semantic-call-core-projection.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	1dc4e6f93c3a9ed1ba61248ddfe8657af222d0f6282af7d8863fc12ff8d974f5
 docs/knowledge/julia-semantic-call-staged-projection-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	e0daecfc00719023ca38f41f5461f4a11974feae167e3d7ef396626c6d421f91
@@ -113,10 +113,10 @@ docs/knowledge/julia-semantic-staged-generated-projection.md	TYPE-REFERENCE-BOOK
 docs/knowledge/julia-semantic-static-correlation-gaps.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	29f3f78f38e5ab539acf5d48936b0abf939bc47e5e0902d35b6801fb66287af8
 docs/knowledge/julia-semantic-static-projection-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d2aae7f051fdc8503593086364e54372ff7bd5299ac9c49ac64f5b43fa017486
 docs/knowledge/julia-shipped-corpus-smoke-split.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	1d7f64b43d1354e67fb9757e62e9c01080db1dc2096ae0ffefcccc6f890b80d9
-docs/knowledge/julia-source-value-authority-reading.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9b1a24d36ed20597fea9956b2f201981b86d2a55a89e9fb103e3a5dfc2657f1d
+docs/knowledge/julia-source-value-authority-reading.md	JULIA-STARTUP-READING.2.20.1.1	e110bb7300601c7e35c28651405a326db903eef12d614f28613eeb33b97b8a19
 docs/knowledge/julia-sparse-and-independent-intake.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	105ea49ad148eccae7ed540fbbc83b3e6ddcbe14ea39fb991947901010ef2118
 docs/knowledge/julia-spec-driven-function-shell-parser.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d118d7dd7833f4329ad1e46b4a5472a6598876721b1a1904c431138938277ba4
-docs/knowledge/julia-spec-lexical-boundary-defects.md	JULIA-STARTUP-READING.2.21.1	f9e9b6ded437a1d4f1132d4bf2e68ed9d175d1b58b157d3b68f9d448670c8a84
+docs/knowledge/julia-spec-lexical-boundary-defects.md	JULIA-STARTUP-READING.2.20.1.1	df5fc070f69fa5bea94429c63cb29addbe6a415feb6a09c24e3a7ec1147f6bfd
 docs/knowledge/julia-stacked-depot-driver-boundary.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2d4458e4abd7b63073ef924366856581d913034bb338effdfbd80d350cca6e8f
 docs/knowledge/julia-staged-ast-enrichment-carriers-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	dc9baf2be84fc50fcbba2afefb1e4851ab2f6384c1fdbdd7d8bb5a2440fe2a02
 docs/knowledge/julia-staged-ast-enrichment-current-depth-authority.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b355f571a25052a851a85706d148035f3f10bac3777df93a75cba1dd14962185

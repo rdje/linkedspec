@@ -110,3 +110,9 @@ bash tools/run_python_project_data.sh tools/check_typed_source_location_contract
 bash tools/run_python_project_data.sh tools/check_unicode_rule_label_contract.py
 bash tools/run_python_project_data.sh tools/check_standalone_lifecycle_block_contract.py
 ```
+
+## Exact JULIA-STARTUP-READING.1.20 task record detail
+
+```text
+  Comprehension: Completes transaction commit/rollback/escape/discard, recursive effect fixed point, cursor-only progress and LIFO retirement. Semantic events are immutable scalar values with exact equality/hash; construction defers topology validation to derivation and final identity hashes input bytes. Source authority owns immutable decoded tables, guarded authority ids, exact codeunit/scalar conversion, same-source ordered spans, ordered derived materialization, detached records and92+7 projections. Staged prefix defines registry/cache/resource/context carriers, strict cost/cancel/clock/deadline safe points, copied errors, eager logical seed validation without factory invocation and fresh exact-key factory execution. Resolution/cache/stitching suffixes remain unread.
+```

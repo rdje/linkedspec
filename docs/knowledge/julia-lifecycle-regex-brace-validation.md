@@ -67,6 +67,7 @@ selectors omitted those constants and the final selector ran both groups.
 `return(matches("{ /", /\{\//))`. The equivalent lifecycle action on its own
 line preserves `"{/"`. In `Parser._parse_rule_header_fields`, the mode-token
 scan stops on the slash in the string. `_parse_rule_header` recognizes the
-unknown mode and rejoins that part and the rest with a new space. The public
-AST and the independent header fields expose the rewrite before validation.
-`JULIA-STARTUP-READING.2.20.1` owns the compact lexical source repair.
+unknown mode and formerly rejoined that part and the rest with a new space.
+The public AST and independent header fields exposed the rewrite before
+validation. `JULIA-STARTUP-READING.2.20.1.1` restores the original body rest.
+See `docs/knowledge/julia-compact-argument-source.md` for the executed repair.

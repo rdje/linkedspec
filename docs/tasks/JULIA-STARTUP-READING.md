@@ -396,9 +396,8 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction; existing matching/diagnostic/duplicate-slot/recognition/gap suites; direct matcher invalid-mode diagnostic; neutral recognition/gap checks; prior-task/source/history preservation, Knowledge, memory, book and normal doctrines.
   Canonical trigger: `none` — ordinary reading and defect intake; no source, contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Completes interpreter diagnostic/event/result serialization and all matching code. Native PCRE alternatives preserve authored slots, earliest-position/source-order ties and consume-at-cursor selection. Full/compact/named captures remain distinct; only live regex offsets grant staged capture provenance. UTF-8 offset checks, character/LF projections and immutable register replacement preserve child entry/local separation. Recognition authority prefixes own copied frame marks, monotonic source/invocation/token generations, parent/entry-slot identity, gap candidates/tails and snapshot-backed checkpoint/attempt state. Active misuse restores before invalidation; invalidated-token restoration is an early no-op. Commit and effect/progress suffixes continue in .1.20.
   Knowledge: Matching and private-authority cards now preserve exact complete/prefix coverage, focused replay and historical-count qualifications. docs/knowledge/julia-selected-slot-mode-validation-gap.md owns the new public low-level API diagnostic; source comparison is added to existing startup .38.1 without closing behavioral census.
-  Findings: New .2.12.1/.2 own selected-slot mode preflight: invalid scan/integer7 rejects on x but silently misses on y for pattern x, while ordinary runtime_match rejects both. Four valid seek/consume controls remain correct. This does not reintroduce global parser mode or prove an authored failure. No new transaction failure or source repair; existing effects .2.3, attempt preflight .2.7 and startup .38 remain open.
+  Exact closed detail: docs/knowledge/julia-selected-slot-mode-validation-gap.md.
   Commit: `JULIA-STARTUP-READING.1.19 - complete matching reading and own selected-slot mode validation`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.19`.
@@ -414,9 +413,9 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction; existing recognition/typed-source/semantic-observation direct and generated-emitted/staged consumers; neutral typed/semantic/staged checks; corrected focused harness dependency order; prior-task/source/history preservation, Knowledge, memory, book and normal doctrines.
   Canonical trigger: `none` — ordinary source-reading evidence; no source, public contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Completes transaction commit/rollback/escape/discard, recursive effect fixed point, cursor-only progress and LIFO retirement. Semantic events are immutable scalar values with exact equality/hash; construction defers topology validation to derivation and final identity hashes input bytes. Source authority owns immutable decoded tables, guarded authority ids, exact codeunit/scalar conversion, same-source ordered spans, ordered derived materialization, detached records and92+7 projections. Staged prefix defines registry/cache/resource/context carriers, strict cost/cancel/clock/deadline safe points, copied errors, eager logical seed validation without factory invocation and fresh exact-key factory execution. Resolution/cache/stitching suffixes remain unread.
   Knowledge: Bounded docs/knowledge/julia-source-value-authority-reading.md preserves complete source/observation and authority-prefix comprehension, with a short pointer from the near-capacity typed rollout home. Recognition and staged current-depth facts record their precise source suffix/prefix. Historical counts, decoded-source preconditions and public semantic validation remain distinct.
   Findings: No new runtime defect or completed repair. Existing Julia .2.3 effects, .2.6 callback passthrough, .2.7 attempt preflight and startup .38 invalidation census remain open; passing finite consumers does not close them. Two missing focused-harness dependencies are corrected without changing test or production source.
+  Exact closed detail: docs/knowledge/julia-source-value-authority-reading.md.
   Commit: `JULIA-STARTUP-READING.1.20 - read source authorities and staged execution seeds`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.20`.
@@ -1552,11 +1551,38 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.20.1`
-  Status: `pending`
+  Status: `in_progress`
   Goal: Repair compact Julia fluent lexical extraction and failed-extraction retention.
   Finding: Inline header inserts a space before a slash in a quoted argument; see julia-lifecycle-regex-brace-validation.md.
   Dependencies: Startup prerequisites and .1.31 committed.
+  Children: .2.20.1.1 shared argument scan and exact inline header source; .2.20.1.2 multiline collection and malformed recovery.
   Acceptance: Add independent RED/GREEN quoted open/close, escapes, regex delimiters, nested calls, attached conditions and multiline/malformed endings across every caller. Preserve full arguments and exact failures; coordinate .2.19 so forwarded remainders cannot still disappear.
+  Verification: `pending`
+  Commit: `pending`
+
+- ID: `JULIA-STARTUP-READING.2.20.1.1`
+  Status: `done`
+  Goal: Preserve compact literal arguments on a single line, including inline rule headers.
+  Acceptance: Share delimiter matching across compact callers and retain exact header rest. Verify quotes, escapes, nested groups, regex/division and single-line attached conditions.
+  Verification tier: `focused`
+  Focused checks: Compact argument replay, direct parser and lifecycle suites, book.
+  Canonical trigger: none; .2.20.2 owns admission.
+  Claim verification: none: Authored correctness assertions.
+  Verification: docs/knowledge/julia-compact-argument-source.md.
+  Commit: `JULIA-STARTUP-READING.2.20.1.1: preserve compact argument source`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Native compact RED and braced controls.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Competing delimiters and header rewrite.
+  - [x] **FIX** — Shared scan and exact header source.
+  - [x] **ADDRESSED (verified)** — Same-line callers and conditions.
+  - [x] **NO REGRESSION** — Regex, division and direct suites.
+  - [x] **LOCKSTEP** — Book/card.
+
+- ID: `JULIA-STARTUP-READING.2.20.1.2`
+  Status: `pending`
+  Goal: Preserve multiline argument contents and unfinished calls across compact callers.
+  Acceptance: Retain line ownership, following rules and exact malformed source. Recur lifecycle, edge, body, continuation and attached forms.
   Verification: `pending`
   Commit: `pending`
 
@@ -1916,11 +1942,11 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 
 ## Current Frontier
 
-Grouped action delimiters are focused-verified. Repair compact argument extraction next.
+Single-line compact arguments are focused-verified. Repair multiline and malformed arguments next.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.20.1` | `pending` | Preserve compact arguments and diagnose malformed endings. |
+| 1 | `JULIA-STARTUP-READING.2.20.1.2` | `pending` | Preserve multiline arguments and unfinished calls. |
 
 ## Decisions
 

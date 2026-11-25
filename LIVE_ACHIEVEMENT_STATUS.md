@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-JULIA-STARTUP-READING.2.21.4 preserves grouped regex operands during action scanning. All 69 focused assertions, 621 direct assertions and the book pass.
+JULIA-STARTUP-READING.2.20.1.1 preserves compact arguments on a single line. All 101 focused assertions, 690 direct assertions and the book pass.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.21.4 preserves grouped regex operands during action scanning. All 69 focused assertions, 621 direct assertions and the book pass.
+JULIA-STARTUP-READING.2.20.1.1 preserves compact arguments on a single line. All 101 focused assertions, 690 direct assertions and the book pass.
 
 ## Next Action
 
-Activate JULIA-STARTUP-READING.2.20.1 for compact action arguments and delimiter diagnostics.
+Activate JULIA-STARTUP-READING.2.20.1.2 for multiline compact arguments and malformed recovery.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.20.1.1 — Single-line compact literal source. Frozen 101, direct 690 and book pass.
 - JULIA-STARTUP-READING.2.21.4 — Grouped action regexes and POSIX classes. Frozen 69, direct 621 and book pass.
 - JULIA-STARTUP-READING.2.21.1 — Outer brace collection preserves closed regex and multiline whitespace. Frozen 144, direct 477 and book pass.
 - JULIA-STARTUP-READING.2.21.3 —Lifecycle regex-brace validation; 91 focused and direct dependents pass.
@@ -29,7 +30,6 @@ Activate JULIA-STARTUP-READING.2.20.1 for compact action arguments and delimiter
 - LUA-STARTUP-READING.2.26.2 —Both native hard caps; frozen57/410/native339/original11/syntax per explicit5.4.8 and LuaJIT; whole-consumer preservation PASS; full adoption deferred.
 - JULIA-STARTUP-READING.2.14.2 —Both native hard caps; frozen53/390, native9/255, original11/call13 and full legacy-input preservation PASS; full carriers deferred.
 - DART-STARTUP-READING.2.17.5 —Rust hard caps; frozen39/native2/original11/crate/format and complete prior-consumer input preservation PASS; full carriers deferred.
-- DART-STARTUP-READING.2.17.4 —Perl hard caps and both undef bypasses repaired; frozen39/direct143/original11/preflight2/one-depth3/syntax PASS; full adoption pending.
 
 ## History
 

@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-25 — preserve single-line Julia compact arguments
+
+JULIA-STARTUP-READING.2.20.1.1 shares action delimiter matching across compact argument readers. Literal parentheses, quoted slashes, regexes and division retain their source in same-line calls and conditions. Inline rule headers keep the original body substring. Focused parser and runtime checks pass. Multiline assembly and malformed recovery remain under .2.20.1.2.
+
 ## 2026-11-25 — recognize grouped Julia action regexes
 
 JULIA-STARTUP-READING.2.21.4 retains grouped regexes with literal class parentheses through action parsing and native execution. The scanner shares the existing grouped regex check, recognizes POSIX class names and preserves division and statement boundaries. Focused and direct suites pass. Broader route verification remains .2.21.2-owned.

@@ -34,6 +34,10 @@ measure parsing and compilation only, without claiming runtime helper execution.
 
 ## Compact quoted parentheses
 
+The focused single-line repair is documented in
+`docs/knowledge/julia-compact-argument-source.md`. This section records the
+original `.1.31` behavior.
+
 The completeness scanner at1136–1203 skips quoted/regex literals, but argument
 extraction at1280–1299 counts all parentheses. A failed extraction becomes an
 empty argument list and empty remainder at1257–1258. Thus `I.return("(")`

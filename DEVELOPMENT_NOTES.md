@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-25 — make compact argument scanning consistent
+
+Compact completeness and extraction call the shared action delimiter matcher. Extraction converts scalar positions to Julia string indices before slicing. When header mode parsing falls back to a body, it keeps the exact original substring. This avoids inserting a space before a slash in a quoted subject. The frozen 101 checks pass after 62 RED and 39 healthy on the preimage. Exact closed .1.19 and .1.20 narrative routes to their existing Knowledge cards.
+
 ## 2026-11-25 — share grouped operand recognition with Julia action scans
 
 Delimiter matching and statement splitting now use the shared closed-regex check for an operand starting with slash and opening parenthesis. POSIX class names keep their internal closing brackets inside the containing character class. Grouped regex cases pass typed AST and native runtime assertions while true division, escaped slash, quoted pattern text and incomplete operands retain their boundaries. Frozen 69 passes after 29 RED and 40 healthy checks. Compact extraction .2.20.1 is next.

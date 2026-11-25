@@ -155,6 +155,7 @@ function _parse_rule_header_fields(input::AbstractString)
         label = scan.label,
         is_top,
         mode_raw,
+        body_raw = _substring_from(text, mode_start),
         rest_raw = _substring_from(text, offset),
     )
 end
@@ -459,7 +460,7 @@ function _parse_rule_header(lines, index::Int)
     parsed_mode = _parse_mode_suffix_strict(mode_raw)
 
     if parsed_mode === nothing
-        rest = isempty(rest_raw) ? mode_raw : "$mode_raw $rest_raw"
+        rest = fields.body_raw
         mode = default_rule_mode()
     else
         rest = rest_raw
@@ -1144,7 +1145,8 @@ function _fluent_calls_to_statement_code(calls::Vector{FluentCall})
 end
 
 function _compact_fluent_chain_parentheses_are_complete(text::AbstractString)
-    chars = collect(String(text))
+    source = String(text)
+    chars = collect(source)
     position = _skip_char_whitespace(chars, 1)
     if !_has_char_at(chars, position, '.')
         return true
@@ -1173,37 +1175,12 @@ function _compact_fluent_chain_parentheses_are_complete(text::AbstractString)
         if !_has_char_at(chars, position, '(')
             return true
         end
-        position += 1
-        depth = 1
-        while position <= length(chars)
-            char = chars[position]
-            if char == '"' || char == '\''
-                next_position = _skip_delimited_literal(chars, position, char)
-                if next_position === nothing
-                    return false
-                end
-                position = next_position
-            elseif char == '/'
-                next_position = _skip_regex_literal(chars, position)
-                position = next_position === nothing ? position + 1 : next_position
-            elseif char == '('
-                depth += 1
-                position += 1
-            elseif char == ')'
-                depth -= 1
-                position += 1
-                if depth == 0
-                    break
-                end
-            else
-                position += 1
-            end
-        end
-        if depth != 0
+        close = _action_find_matching_delimiter(source, position - 1, '(', ')')
+        if close === nothing
             return false
         end
 
-        position = _skip_char_whitespace(chars, position)
+        position = _skip_char_whitespace(chars, close + 2)
         if !_has_char_at(chars, position, '.')
             return true
         end
@@ -1409,21 +1386,15 @@ function _extract_paren_content_with_end(text::AbstractString)
         return nothing
     end
 
-    depth = 0
-    for index in eachindex(text)
-        char = text[index]
-        if char == '('
-            depth += 1
-        elseif char == ')'
-            depth -= 1
-            if depth == 0
-                content_start = nextind(text, firstindex(text))
-                content = content_start > prevind(text, index) ? "" : String(text[content_start:prevind(text, index)])
-                return _ParenContent(content, index)
-            end
-        end
-    end
-    return nothing
+    source = String(text)
+    close = _action_find_matching_delimiter(source, 0, '(', ')')
+    close === nothing && return nothing
+    # Action delimiters use zero-based scalar offsets, while source slicing
+    # uses Julia string indices.
+    opening = firstindex(source)
+    closing = nextind(source, opening, close)
+    content = _substring_between(source, nextind(source, opening), closing)
+    return _ParenContent(content, closing)
 end
 
 function _skip_char_whitespace(chars::Vector{Char}, start::Int)

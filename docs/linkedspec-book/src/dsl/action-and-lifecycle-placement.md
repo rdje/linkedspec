@@ -406,6 +406,28 @@ lines. JSON-restored specs, generated plans and independently loaded emitted Dar
 libraries retain the tested values on repeated execution. This focused repair leaves
 broader backend admission and the separate invalid-suffix limitation open.
 
+Julia uses the action delimiter scanner for single-line compact arguments on
+lifecycle, action, blind and bare edges, for body and continuation calls, and
+for attached lifecycle and action conditions. Quotes, escapes and regex
+literals keep their parentheses inside the argument. This inline header
+returns `["(", ")", true, 4]` on empty input:
+
+```text
+Top:: I.return(["(", ")", matches("{/", /\{\//), /(8, 2)])
+```
+
+The slash in the subject stays next to the brace, including when the call is
+written on the rule header. A separate line works the same way:
+
+```text
+Top::
+ I.when(matches(")", /\)/)) { return("yes") }.otherwise { return("no") }
+```
+
+This returns `"yes"` on empty input. The focused Julia checks cover these
+single-line forms. Compact multiline arguments and unfinished-call
+diagnostics remain under separate repair.
+
 ### Regex braces in rule blocks
 
 Perl, Rust and Dart support slash-delimited pattern operands containing braces. The example below keeps each
