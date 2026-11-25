@@ -431,7 +431,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction; existing staged491 consumer and private registry/cache diagnostics; neutral pattern and staged/public checks; prior-task/source/history preservation, Knowledge, memory, book and normal doctrines.
   Canonical trigger: `none` — ordinary source-reading and repair intake; no source, public contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Owns copied finite acyclic data and canonical snapshot hashing with opaque callback normalization; freezes exact callback bindings and immutable logical collections. Pure alias/relative/root/provider selection precedes selected-top job identity; version/top/capability/policy intersections and minimum ceilings narrow authority. Cache retains callback plans under eight-field identity, not child results. Typed path/provenance ordering, bounded active-lineage extents, direct/derived source rebasing, plan preparation/cache and stitch-target preflight are read; settlement/scheduler suffix remains unread.
+  Exact closed detail: docs/knowledge/julia-staged-registry-pattern-boundaries.md.
   Knowledge: Existing staged current-depth/recursive cards retain architecture and dated history. Bounded docs/knowledge/julia-staged-registry-pattern-boundaries.md owns full source-reading conclusions and exact diagnostic replay.
   Findings: New .2.13 owns trailing-LF admission, neutral-valid digit-component rejection and missing nondefault allowed-top validation. Six malformed host snapshots freeze and dispatch; four malformed cache fields hash. This is private registry/current-depth proof, not fresh authored/emitted malformed reproduction. All prior repairs remain open.
   Commit: `JULIA-STARTUP-READING.1.21 - read staged resolution and own registry pattern validation`.
@@ -1557,7 +1557,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Dependencies: Startup prerequisites and .1.31 committed.
   Children: .2.20.1.1 shared argument scan and exact inline header source; .2.20.1.2 multiline collection and malformed recovery.
   Acceptance: Add independent RED/GREEN quoted open/close, escapes, regex delimiters, nested calls, attached conditions and multiline/malformed endings across every caller. Preserve full arguments and exact failures; coordinate .2.19 so forwarded remainders cannot still disappear.
-  Verification: `pending`
+  Verification: Both implementation children pass focused checks; .2.19 coordination and .2.20.2 admission remain.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.20.1.1`
@@ -1580,11 +1580,23 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book/card.
 
 - ID: `JULIA-STARTUP-READING.2.20.1.2`
-  Status: `pending`
+  Status: `done`
   Goal: Preserve multiline argument contents and unfinished calls across compact callers.
   Acceptance: Retain line ownership, following rules and exact malformed source. Recur lifecycle, edge, body, continuation and attached forms.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Multiline compact oracle, direct parser/lifecycle, book.
+  Canonical trigger: none; .2.20.2 owns admission.
+  Claim verification: none: Authored correctness assertions.
+  Verification: docs/knowledge/julia-compact-argument-source.md.
+  Commit: `JULIA-STARTUP-READING.2.20.1.2: preserve multiline compact calls`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Native source and frozen RED.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Trimmed lines and failed-call conversion.
+  - [x] **FIX** — Preserve contents and commit only a closed call.
+  - [x] **ADDRESSED (verified)** — LF/CRLF, caller and diagnostic controls.
+  - [x] **NO REGRESSION** — Following rules and direct suites.
+  - [x] **LOCKSTEP** — Book/card.
 
 - ID: `JULIA-STARTUP-READING.2.20.2`
   Status: `pending`
@@ -1942,11 +1954,11 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 
 ## Current Frontier
 
-Single-line compact arguments are focused-verified. Repair multiline and malformed arguments next.
+Compact arguments are focused-verified. Repair ordinary member suffix retention next.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.20.1.2` | `pending` | Preserve multiline arguments and unfinished calls. |
+| 1 | `JULIA-STARTUP-READING.2.19.1` | `pending` | Retain unsupported rule-body suffixes. |
 
 ## Decisions
 

@@ -36,15 +36,10 @@ struct _AttachedCode
     remainder::String
 end
 
-struct _LifecycleFluentCode
-    code::String
-    remainder::String
-    advanced::Bool
-end
-
 struct _FluentParse
     calls::Vector{FluentCall}
     remainder::String
+    unfinished::Bool
 end
 
 struct _ParenContent
@@ -547,10 +542,11 @@ function _parse_inline_body(rest::AbstractString, line_number::Int, lines, curso
         end
 
         before = trimmed
+        element_cursor = _LineCursor(line_number)
         parsed = _parse_single_element(
             trimmed,
             lines,
-            cursor,
+            element_cursor,
             line_number;
             allow_bare_edge = isempty(elements),
         )
@@ -562,6 +558,10 @@ function _parse_inline_body(rest::AbstractString, line_number::Int, lines, curso
             break
         end
         push!(elements, parsed.element)
+        if parsed.advanced
+            cursor.index = element_cursor.index
+            line_number = cursor.index - 1
+        end
         remaining = parsed.remainder
         if strip(remaining) == before
             break
@@ -617,14 +617,15 @@ function _collect_action_edge_fluent_continuation_lines(lines, cursor::_LineCurs
             break
         end
 
-        parsed = _parse_fluent_chain_with_remainder(trimmed)
+        call_cursor = _LineCursor(cursor.index)
+        parsed = _collect_fluent_chain(lines, call_cursor, trimmed)
         remainder = strip(parsed.remainder)
-        if isempty(parsed.calls) || (!isempty(remainder) && !startswith(remainder, "#"))
+        if parsed.unfinished || isempty(parsed.calls) || (!isempty(remainder) && !startswith(remainder, "#"))
             break
         end
 
         append!(last_kind.fluent_chain, parsed.calls)
-        cursor.index += 1
+        cursor.index = max(cursor.index + 1, call_cursor.index)
     end
     return nothing
 end
@@ -642,10 +643,11 @@ function _parse_body_elements(lines, cursor::_LineCursor)
             break
         end
 
+        element_cursor = _LineCursor(line_number)
         parsed = _parse_single_element(
             trimmed,
             lines,
-            cursor,
+            element_cursor,
             line_number;
             allow_bare_edge = isempty(elements),
         )
@@ -660,6 +662,8 @@ function _parse_body_elements(lines, cursor::_LineCursor)
         push!(elements, parsed.element)
         remaining = parsed.remainder
         if parsed.advanced
+            cursor.index = element_cursor.index
+            line_number = cursor.index - 1
             advanced_past_current_line = true
         end
         if isempty(strip(remaining))
@@ -747,11 +751,12 @@ function _parse_single_element(
             )
         end
 
-        fluent = _parse_fluent_chain_with_remainder(rest)
+        fluent = _collect_fluent_chain(lines, cursor, rest)
+        fluent.unfinished && return _malformed_compact_element(trimmed, line_number)
         return _ParsedElement(
             BodyElement(ActionEdgeBodyElementKind(targets = targets, fluent_chain = fluent.calls), full_match, line_number),
             fluent.remainder,
-            false,
+            cursor.index > saved_index,
         )
     end
 
@@ -772,7 +777,8 @@ function _parse_single_element(
             fluent_chain = FluentCall[]
             remainder = block.remainder
         else
-            fluent = _parse_fluent_chain_with_remainder(rest)
+            fluent = _collect_fluent_chain(lines, cursor, rest)
+            fluent.unfinished && return _malformed_compact_element(trimmed, line_number)
             code = nothing
             fluent_chain = fluent.calls
             remainder = fluent.remainder
@@ -828,13 +834,17 @@ function _parse_single_element(
             )
         end
 
-        fluent = _parse_lifecycle_fluent_chain_statement_code(lines, cursor, rest)
-        if fluent !== nothing
-            return _ParsedElement(
-                BodyElement(CodeBlockBodyElementKind(marker, fluent.code), full_match, line_number),
-                fluent.remainder,
-                fluent.advanced,
-            )
+        if startswith(rest, ".")
+            fluent = _collect_fluent_chain(lines, cursor, rest)
+            fluent.unfinished && return _malformed_compact_element(trimmed, line_number)
+            code = _fluent_calls_to_statement_code(fluent.calls)
+            if code !== nothing
+                return _ParsedElement(
+                    BodyElement(CodeBlockBodyElementKind(marker, code), full_match, line_number),
+                    fluent.remainder,
+                    cursor.index > saved_index,
+                )
+            end
         end
 
         return _ParsedElement(BodyElement(LifecycleMarkerBodyElementKind(marker), full_match, line_number), rest, false)
@@ -873,10 +883,13 @@ function _parse_single_element(
     fluent_match = match(_FLUENT_PATTERN, trimmed)
     if fluent_match !== nothing
         full_match = fluent_match.match
+        saved_index = cursor.index
+        fluent = _collect_fluent_chain(lines, cursor, trimmed)
+        fluent.unfinished && return _malformed_compact_element(trimmed, line_number)
         return _ParsedElement(
-            BodyElement(FluentChainBodyElementKind(calls = _parse_fluent_chain_with_remainder(trimmed).calls), full_match, line_number),
+            BodyElement(FluentChainBodyElementKind(calls = fluent.calls), full_match, line_number),
             "",
-            false,
+            cursor.index > saved_index,
         )
     end
 
@@ -939,7 +952,8 @@ function _parse_bare_edge(trimmed::AbstractString, lines, cursor::_LineCursor, l
     end
 
     if startswith(rest, ".")
-        fluent = _parse_fluent_chain_with_remainder(rest)
+        fluent = _collect_fluent_chain(lines, cursor, rest)
+        fluent.unfinished && return _malformed_compact_element(trimmed, line_number)
         remainder = strip(fluent.remainder)
         if isempty(fluent.calls) || (!isempty(remainder) && !startswith(remainder, "#"))
             return nothing
@@ -951,11 +965,15 @@ function _parse_bare_edge(trimmed::AbstractString, lines, cursor::_LineCursor, l
                 line_number,
             ),
             fluent.remainder,
-            false,
+            cursor.index > saved_index,
         )
     end
 
     return nothing
+end
+
+function _malformed_compact_element(text::AbstractString, line_number::Int)
+    return _ParsedElement(BodyElement(RawBodyElementKind(text), text, line_number), "", false)
 end
 
 function _consume_block_from_rest(lines, cursor::_LineCursor, rest::AbstractString)
@@ -1029,21 +1047,27 @@ function _parse_attached_fluent_when_chain(lines, cursor::_LineCursor, rest::Abs
         return nothing
     end
 
-    condition = _extract_paren_content_with_end(remaining)
-    if condition === nothing
+    condition_cursor = _LineCursor(cursor.index)
+    condition = _collect_fluent_chain(lines, condition_cursor, ".when" * remaining)
+    if condition.unfinished || length(condition.calls) != 1
         return nothing
     end
-    remaining = lstrip(_after_index(remaining, condition.close_index))
+    remaining = lstrip(condition.remainder)
     if !startswith(remaining, "{")
         return nothing
     end
 
+    start_index = cursor.index
+    if condition_cursor.index > start_index
+        cursor.index = condition_cursor.index - 1
+    end
     when_start_index = cursor.index
     when_body = _consume_block_from_rest(lines, cursor, remaining)
     if when_body === nothing
+        cursor.index = start_index
         return nothing
     end
-    code = "when($(strip(condition.content))) { $(strip(when_body.code)) }"
+    code = "when($(strip(only(condition.calls).args))) { $(strip(when_body.code)) }"
     remaining = when_body.remainder
     remaining_origin_index = _block_remainder_origin(when_start_index, cursor.index, remaining)
 
@@ -1071,6 +1095,7 @@ function _parse_attached_fluent_when_chain(lines, cursor::_LineCursor, rest::Abs
         remaining_origin_index = isempty(strip(remaining)) ? cursor.index : _block_remainder_origin(block_origin_index, block_cursor.index, remaining)
     end
 
+    cursor.index = max(cursor.index, condition_cursor.index)
     return _AttachedCode(code, lstrip(remaining))
 end
 
@@ -1110,31 +1135,33 @@ function _strip_keyword(text::AbstractString, keyword::AbstractString)
     return after
 end
 
-function _parse_lifecycle_fluent_chain_statement_code(lines, cursor::_LineCursor, rest::AbstractString)
-    start_index = cursor.index
-    text = lstrip(rest)
-    if !startswith(text, ".")
-        return nothing
-    end
+function _collect_fluent_chain(lines, cursor::_LineCursor, rest::AbstractString)
+    source = String(rest)
+    first = _parse_fluent_chain_with_remainder(source)
+    first.unfinished || return first
 
-    while !_compact_fluent_chain_parentheses_are_complete(text)
-        if cursor.index + 1 > length(lines)
-            return nothing
+    # Probe later lines without advancing the rule cursor. A failed probe
+    # leaves the opening call and any following rule available to the parser.
+    opening_line = lines[cursor.index]
+    source *= _drop_prefix(opening_line, rstrip(opening_line))
+    crossed_rule_header = false
+    for line_index in (cursor.index + 1):length(lines)
+        line = lines[line_index]
+        crossed_rule_header |= _parse_rule_header_fields(strip(line)) !== nothing
+        source *= "\n" * line
+        candidate = _parse_fluent_chain_with_remainder(source)
+        if !candidate.unfinished
+            # A quote left just after an apparent close can belong to the
+            # following rule's quoted argument, whose last ) was borrowed.
+            if crossed_rule_header && !isempty(candidate.remainder) &&
+                candidate.remainder[1] in ('"', '\'')
+                return first
+            end
+            cursor.index = line_index + 1
+            return candidate
         end
-        cursor.index += 1
-        text = "$text\n$(strip(lines[cursor.index]))"
     end
-
-    parsed = _parse_fluent_chain_with_remainder(text)
-    code = _fluent_calls_to_statement_code(parsed.calls)
-    if code === nothing
-        return nothing
-    end
-    advanced = cursor.index > start_index
-    if advanced
-        cursor.index += 1
-    end
-    return _LifecycleFluentCode(code, parsed.remainder, advanced)
+    return first
 end
 
 function _fluent_calls_to_statement_code(calls::Vector{FluentCall})
@@ -1142,51 +1169,6 @@ function _fluent_calls_to_statement_code(calls::Vector{FluentCall})
         return nothing
     end
     return join(["$(strip(call.method))($(strip(call.args)))" for call in calls], "; ")
-end
-
-function _compact_fluent_chain_parentheses_are_complete(text::AbstractString)
-    source = String(text)
-    chars = collect(source)
-    position = _skip_char_whitespace(chars, 1)
-    if !_has_char_at(chars, position, '.')
-        return true
-    end
-
-    while position <= length(chars)
-        position = _skip_char_whitespace(chars, position)
-        if !_has_char_at(chars, position, '.')
-            return true
-        end
-        position += 1
-        position = _skip_char_whitespace(chars, position)
-        method_start = position
-        while position <= length(chars)
-            code = Int(chars[position])
-            if !_is_ascii_alnum(code) && chars[position] != '_'
-                break
-            end
-            position += 1
-        end
-        if position == method_start
-            return true
-        end
-
-        position = _skip_char_whitespace(chars, position)
-        if !_has_char_at(chars, position, '(')
-            return true
-        end
-        close = _action_find_matching_delimiter(source, position - 1, '(', ')')
-        if close === nothing
-            return false
-        end
-
-        position = _skip_char_whitespace(chars, close + 2)
-        if !_has_char_at(chars, position, '.')
-            return true
-        end
-    end
-
-    return true
 end
 
 function _scan_line_for_braces(text::AbstractString, initial_depth::Int, lines, line_index::Int, regex_end)
@@ -1348,6 +1330,7 @@ function _parse_fluent_chain_with_remainder(text::AbstractString)
     remaining = strip(text)
 
     while startswith(remaining, ".")
+        call_start = remaining
         remaining = _drop_prefix(remaining, ".")
         method, remaining = _take_method_name(remaining)
         remaining = lstrip(remaining)
@@ -1358,15 +1341,14 @@ function _parse_fluent_chain_with_remainder(text::AbstractString)
                 remaining = lstrip(_after_index(remaining, paren.close_index))
                 push!(calls, FluentCall(method, paren.content))
             else
-                push!(calls, FluentCall(method, ""))
-                remaining = ""
+                return _FluentParse(calls, call_start, true)
             end
         else
             push!(calls, FluentCall(method, ""))
         end
     end
 
-    return _FluentParse(calls, remaining)
+    return _FluentParse(calls, remaining, false)
 end
 
 function _take_method_name(text::AbstractString)

@@ -147,3 +147,9 @@ PY_READ21
 bash tools/run_python_project_data.sh tools/check_staged_ast_enrichment_contract.py
 ```
 
+
+## Exact JULIA-STARTUP-READING.1.21 task record detail
+
+```text
+  Comprehension: Owns copied finite acyclic data and canonical snapshot hashing with opaque callback normalization; freezes exact callback bindings and immutable logical collections. Pure alias/relative/root/provider selection precedes selected-top job identity; version/top/capability/policy intersections and minimum ceilings narrow authority. Cache retains callback plans under eight-field identity, not child results. Typed path/provenance ordering, bounded active-lineage extents, direct/derived source rebasing, plan preparation/cache and stitch-target preflight are read; settlement/scheduler suffix remains unread.
+```

@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-25 — keep the rule cursor at unfinished Julia compact arguments
+
+All compact callers use the extracted argument status to decide whether to collect another physical line. A probe preserves literal whitespace and advances only after closure. Following siblings and attached conditions derive their position from the actual closing line. Recovery prevents a following rule's quoted parenthesis from completing an unfinished operand. Frozen 87 passes after 61 RED and 26 healthy. The retained replay also reproduces single-line RED62/39. Exact closed .1.21 comprehension routes to its registry card.
+
 ## 2026-11-25 — make compact argument scanning consistent
 
 Compact completeness and extraction call the shared action delimiter matcher. Extraction converts scalar positions to Julia string indices before slicing. When header mode parsing falls back to a body, it keeps the exact original substring. This avoids inserting a space before a slash in a quoted subject. The frozen 101 checks pass after 62 RED and 39 healthy on the preimage. Exact closed .1.19 and .1.20 narrative routes to their existing Knowledge cards.

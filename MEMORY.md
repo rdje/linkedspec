@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `887051d542410580ac2efb02bbdbacc74d1dee34` — clean activation for Julia compact argument source.
-- latest_completed_leaf: `JULIA-STARTUP-READING.2.20.1.1`; subject `JULIA-STARTUP-READING.2.20.1.1: preserve compact argument source`.
-- active_work_unit: `JULIA-STARTUP-READING.2.20.1.1` completed with focused checks.
+- activation_commit: `6905d6a35d49af723a3b9739c090f74ed8905836` — clean activation for Julia multiline compact arguments.
+- latest_completed_leaf: `JULIA-STARTUP-READING.2.20.1.2`; subject `JULIA-STARTUP-READING.2.20.1.2: preserve multiline compact calls`.
+- active_work_unit: `JULIA-STARTUP-READING.2.20.1.2` completed with focused checks.
 - run_state: PNT in progress.
-- next_action: Activate `JULIA-STARTUP-READING.2.20.1.2` for multiline compact arguments and malformed recovery.
+- next_action: Activate `JULIA-STARTUP-READING.2.19.1` to retain ordinary unsupported rule-body suffixes.
 - in_flight_uncommitted: None after landing this slice; no running job.
-- latest_checkpoint: Single-line compact source101 GREEN after62 RED/39 controls; selected690 and book pass. Grouped action delimiters and lifecycle repairs remain focused-verified.
+- latest_checkpoint: Multiline compact87 GREEN after61 RED/26 controls; direct791 and book pass. Single-line101 still passes; pinned single-line RED62/39 reproduced.
 - current_home: docs/knowledge/julia-compact-argument-source.md. Broader compact .2.20.2 and brace .2.21.2 stay pending.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
@@ -21,4 +21,4 @@
 - cleanup: Last record2026-11-21T05:17:44Z; due secondary cleanup remains deferred while product work is available. Preserve authored/unique inputs and active outputs; generated data stays ignored on this repository volume.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
-- session_health: Resume from the committed compact argument frontier; scope migration remains landed.
+- session_health: Resume from the committed multiline compact frontier; scope migration remains landed.

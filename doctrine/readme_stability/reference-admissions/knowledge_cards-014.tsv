@@ -1,4 +1,4 @@
-docs/knowledge/julia-compact-argument-source.md	JULIA-STARTUP-READING.2.20.1.1	d0dbb4da0604bb07f4896bf56c8dd394f9ddca8c1fc4bca20b664d16516a7a65
+docs/knowledge/julia-compact-argument-source.md	JULIA-STARTUP-READING.2.20.1.2	309d41952b982eb5a18703501363fd297f7c20d15e84ab580a6179c6201e4310
 docs/knowledge/julia-lifecycle-regex-brace-validation.md	JULIA-STARTUP-READING.2.20.1.1	39c8e08e70171d7d76275e3612f6e6a5e27e1c5d4539d44f358ba07b522f1b70
 docs/knowledge/julia-outer-regex-brace-collection.md	JULIA-STARTUP-READING.2.21.4	504cad4faa72fbe7fafb67b67664e9e4235d9fd57e5c9d34c54abc718e7306a8
 docs/knowledge/julia-typed-ast-integer-bounds.md	JULIA-STARTUP-READING.2.28	40cdbcad452470b64400b89ad526d612e0e04d51f385937c89ec83afca462cc1

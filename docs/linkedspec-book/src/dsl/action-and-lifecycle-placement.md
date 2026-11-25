@@ -406,7 +406,7 @@ lines. JSON-restored specs, generated plans and independently loaded emitted Dar
 libraries retain the tested values on repeated execution. This focused repair leaves
 broader backend admission and the separate invalid-suffix limitation open.
 
-Julia uses the action delimiter scanner for single-line compact arguments on
+Julia uses the action delimiter scanner for compact arguments on
 lifecycle, action, blind and bare edges, for body and continuation calls, and
 for attached lifecycle and action conditions. Quotes, escapes and regex
 literals keep their parentheses inside the argument. This inline header
@@ -424,9 +424,32 @@ Top::
  I.when(matches(")", /\)/)) { return("yes") }.otherwise { return("no") }
 ```
 
-This returns `"yes"` on empty input. The focused Julia checks cover these
-single-line forms. Compact multiline arguments and unfinished-call
-diagnostics remain under separate repair.
+This returns `"yes"` on empty input.
+
+Multiline calls retain whitespace inside quoted and slash-delimited operands.
+The opening line owns the compact call. A body element after the closing
+parenthesis belongs to the line on which it appears. This example returns
+`"a\n  ("` on input `x`:
+
+```text
+Top::
+ I.return("a
+  (") /x/
+```
+
+An unfinished argument list reaches validation as malformed body syntax at
+the opening line. In the following source, validation reports line 2 and the
+parser still identifies the separate `Next` rule:
+
+```text
+Top::
+ I.return("unfinished
+Next: /x/ I.return(")")
+```
+
+The focused Julia checks cover native parsing and execution for these compact
+forms. Broader verification through generated and restored specs remains
+scheduled separately.
 
 ### Regex braces in rule blocks
 
