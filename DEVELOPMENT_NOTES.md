@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-26 — preserve same-line Lua blocks before named slots
+
+The first equals sign could make a block look like a named slot. A proposed slot with a block opener now yields to real member parsing and retains legacy validation if no member claims it. Frozen6 RED/11 controls become17 PASS on both Lua hosts. Gap392, slot112, the directly affected suites and the executed book pass. Exact .1.27 evidence moves to its Unicode card. The next lexical repair owns unclosed edge braces.
+
 ## 2026-11-26 — separate division from later Lua regex operands
 
 The grouped-slash lookahead checks whether its candidate closer starts a complete operand. It resolves consecutive candidates from their unambiguous end and honors both physical line separators. Frozen8 RED/11 controls become19 PASS on PUC5.4.8 and LuaJIT, with direct and book proof. Exact .1.26 verification moves to its Unicode card. Same-line assignments independently enter named-slot dispatch under .2.24.9.

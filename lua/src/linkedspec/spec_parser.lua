@@ -833,7 +833,12 @@ end
 local function parse_single_element(text, lines, cursor, line_number, allow_bare_edge)
   local regex = parse_regex_element(text, line_number)
   if regex then
-    return regex
+    local slot_id = regex.element.kind.slot_id
+    -- An assignment inside a block can resemble a named slot. Let the
+    -- member parser recognize the block before accepting that candidate.
+    if not slot_id or not slot_id:find("{", 1, true) then
+      return regex
+    end
   end
 
   local action = parse_action_prefix(text)
@@ -1113,7 +1118,7 @@ local function parse_single_element(text, lines, cursor, line_number, allow_bare
       end
     end
   end
-  return nil
+  return regex
 end
 
 local function parse_body_elements(lines, cursor)

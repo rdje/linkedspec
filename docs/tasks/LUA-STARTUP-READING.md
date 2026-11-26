@@ -492,7 +492,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 35947 bytes; ordered range SHA-256 `29933fa8d627a20c344cab6e3c6a3f21827fd84ed2d8056f0b22161e21d64018`.
   Dependencies: .1.26 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Verification: Lua .1.27 reads all Unicode mapping lines 1670-3169 in six complete windows: 1,500 fragments /35,947 bytes; cumulative 27/51, 36,151 fragments /1,357,777 bytes. All 99 Lua sources remain baseline-identical; 47 files are fully read. Every remaining uppercase entry and all fifteen Cased prefix ranges match the neutral contract. Both installed hosts pass 2,964 complete scoped uppercase observations, including 100 expansions. Prior .1.26 proof of 198 fixture assertions and .1.25 generation proof remain source-identical and are not recounted. No new defect is found in this range; all thirty repair roots and earlier failures remain open. Next .1.28 reads the casing suffix and rule-label prefix; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-unicode-upper-completion-reading.md.
+  Exact closed verification: docs/knowledge/lua-unicode-upper-completion-reading.md.
   Commit: `LUA-STARTUP-READING.1.27 - complete uppercase table reading and verify scoped mappings`.
 
 - ID: `LUA-STARTUP-READING.1.28`
@@ -1852,12 +1852,23 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — Book executed and .2.24.9 scheduled.
 
 - ID: `LUA-STARTUP-READING.2.24.9`
-  Status: `pending`
-  Goal: Preserve a same-line block when its first assignment contains a regex or division.
-  Reproduce: `Top:: I { a = /(8, 2); return(a) } /x/` is read as a named regex whose label is `I { a`. The block-opening-line twin runs.
-  Cause: `parse_regex_element` accepts any nonempty text before the first equals sign and runs before block dispatch.
-  Priority: After .2.24.8, before lexical admission. Preserve documented named-slot labels, precedence, line and runtime values.
-  Commit: `pending`
+  Status: `done`
+  Activation commit: `bfa9e1280ad9931ebc8ba16edd1735ea43d6d181`.
+  Goal: Preserve same-line blocks with slash assignments.
+  Verification tier: `focused`
+  Focused checks: Block17, slash19, header14, validator21, outer25, direct374, gap392, slot112 and book per host.
+  Canonical trigger: .2.24.6 or shared parity admission.
+  Claim verification: none: Authored correctness cases.
+  Verification: Preimage6 RED/11 controls become17 PASS on both hosts.
+  Commit: `LUA-STARTUP-READING.2.24.9: preserve same-line blocks before named slots`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Inline assignment read as slot `I { a`.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Regex dispatch accepted a block prefix.
+  - [x] **FIX** — Defer brace-bearing slot candidates to block parsing.
+  - [x] **ADDRESSED (verified)** — Native/restored source and output.
+  - [x] **NO REGRESSION** — Slot names, typed errors and gap checks.
+  - [x] **LOCKSTEP** — Book executed; EOF remains .2.24.1-owned.
 
 - ID: `LUA-STARTUP-READING.2.31`
   Status: `pending`
@@ -2392,11 +2403,11 @@ all member limits and each actual leaf's checks. No unique evidence is discarded
 
 ## Current Frontier
 
-Outer, lifecycle, inline header and division repairs pass focused checks. Default .2.2 remains open.
+Lua regex, header, division and block dispatch repairs pass focused checks. Default .2.2 remains open.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.24.9` | `pending` | Keep same-line blocks out of named-slot dispatch. |
+| 1 | `LUA-STARTUP-READING.2.24.1` | `pending` | Repair unclosed edge blocks. |
 
 ## Decisions
 

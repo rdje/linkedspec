@@ -696,6 +696,14 @@ Commas still separate arguments, including when division and a regex appear
 in the same list. A comma inside a complete grouped pattern such as
 `/(x),abc/` remains literal.
 
+Lua keeps assignments inside a same-line block. Here `a` is an action
+variable, and the rule has a named regex slot `head`. On input `x` it returns
+`4`.
+
+```text
+Top:: I { a = /(8, 2); return(a) } head = /x/
+```
+
 The two shared files return `[true,true,true,true,false,4,"é🦀}"]` and
 `[4,true]` on PUC Lua 5.4.8 and LuaJIT. To run them with LuaJIT:
 

@@ -117,3 +117,9 @@ Knowledge regeneration reports 1,113 facts /8,913 question keys. Memory passes a
 Notes 333 /26,034. The book renders; its 10,114,003-byte search-index warning stays
 startup .41.9-owned. `git diff --check` passes. Normal registered hooks remain
 required for the focused commit; no canonical gate or source repair is claimed.
+
+## Exact closed LUA-STARTUP-READING.1.27 verification
+
+```text
+  Verification: Lua .1.27 reads all Unicode mapping lines 1670-3169 in six complete windows: 1,500 fragments /35,947 bytes; cumulative 27/51, 36,151 fragments /1,357,777 bytes. All 99 Lua sources remain baseline-identical; 47 files are fully read. Every remaining uppercase entry and all fifteen Cased prefix ranges match the neutral contract. Both installed hosts pass 2,964 complete scoped uppercase observations, including 100 expansions. Prior .1.26 proof of 198 fixture assertions and .1.25 generation proof remain source-identical and are not recounted. No new defect is found in this range; all thirty repair roots and earlier failures remain open. Next .1.28 reads the casing suffix and rule-label prefix; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-unicode-upper-completion-reading.md.
+```

@@ -13,7 +13,7 @@ answers:
   - "do Lua parser and loaded engine options reject false"
   - "what did Lua startup reading group 22 cover"
 date: 2026-11-26
-status: Outer regex collection, lifecycle validation, inline header source and division boundaries focused-verified. Other lexical repairs and admission remain open.
+status: Outer regex, lifecycle, inline header, division and named-slot dispatch repairs focused-verified. Other lexical repairs and admission remain open.
 tags: [lua, parser, validator, loader, lexical, startup]
 evidence: "LUA-STARTUP-READING.1.22; clean activation 65bd10925c633f1cee80ab25f03f7afa94d8daf6. Three exact ranges /1,500 fragments /44,459 bytes; eight complete windows. Root99 and standalone109 assertions pass per installed host, 416 total; 88 complete observations agree across hosts. Lua .2.24 owns six bounded lexical repair/proof children, .2.8.11/.12 parser/loaded options and .2.1 stale guidance; startup .54.3 retains shared regex recurrence. All source remains unchanged."
 reverify:
@@ -28,6 +28,7 @@ reverify:
   - "Use the same runtime pair for lua/test/lifecycle_regex_brace_validation_test.lua on both ABIs."
   - "Run lua/test/inline_header_source_test.lua through tools/run_lua_project_data.sh on both ABIs."
   - "Run lua/test/division_regex_action_boundary_test.lua through tools/run_lua_project_data.sh on both ABIs."
+  - "Run lua/test/same_line_block_dispatch_test.lua through tools/run_lua_project_data.sh on both ABIs."
 ---
 
 ## Exact reading
@@ -284,7 +285,7 @@ runtime values, plus the header, validator, outer, direct and numeric controls.
 The book builds and its exact edge example returns `[4,true]` through both CLIs.
 Exact closed Lua .1.26 verification reconstructs from its Unicode card.
 
-## Named-slot dispatch intake (LUA-STARTUP-READING.2.24.9)
+## Named-slot dispatch (LUA-STARTUP-READING.2.24.9)
 
 `Top:: I { a = /(8, 2); return(a) } /x/` is parsed as a named regex with
 slot `I { a` on both hosts. Moving the assignment to the following physical
@@ -292,7 +293,19 @@ line runs and returns `4`. In `parse_single_element`, the named regex matcher
 runs before block dispatch. Its `parse_regex_element` branch takes any
 nonempty prefix before `=` as the slot label and then sees the assignment's
 slash as the pattern opener. Action edges with the same source also lose their
-block. The next leaf owns preserving the block and valid named-slot source.
+block.
+
+A regex candidate whose proposed name contains a block opener now yields
+to normal block dispatch. If no member parser claims it, the candidate
+still reaches the typed invalid-slot validation. Ordinary and Unicode names,
+including names that resemble lifecycle markers, retain their original dispatch.
+
+On PUC Lua 5.4.8 and LuaJIT, the exact preimage fails six of 17 cases. Both
+hosts now pass all 17, including source and value through SpecFile restoration.
+The direct dependents, 392 gap and 112 slot-identity assertions pass per host.
+The exact book example returns `4` through both CLIs, and the book renders.
+Exact closed Lua .1.27 verification reconstructs from its Unicode card.
+Edge EOF and broader lexical admission remain `.2.24.1`- and `.2.24.6`-owned.
 
 ## Exact closed LUA-STARTUP-READING.1.22 detail
 

@@ -10,7 +10,7 @@ docs/knowledge/lua-semantic-static-projection-plan.md	TYPE-REFERENCE-BOOK.1.2.20
 docs/knowledge/lua-sparse-and-independent-intake.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	31f69b6aca1d4f448fff54307d3bc6f55c519c13847d1da26e905e8525350ff3
 docs/knowledge/lua-spec-ast-loader-reading-and-validation-gaps.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0f5fe39647b41416c1234f0a8a1ad40299da3e123eb84cdb7d0a166a4e19f543
 docs/knowledge/lua-spec-defined-function-parser.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	ce698d12ea38537fd3b1e59c4f61b58684575db15047a7d0f3ff5c637b71023c
-docs/knowledge/lua-spec-parser-validator-reading-and-lexical-gaps.md	LUA-STARTUP-READING.2.24.8	d0a7320ad426813ed0a1579dc2f63a6966e95072ea956ff22446d41da643c611
+docs/knowledge/lua-spec-parser-validator-reading-and-lexical-gaps.md	LUA-STARTUP-READING.2.24.9	84aab04ffb1f4d1d923db5e70786ebcbbceab6911ba84741b662cd5cde509c7e
 docs/knowledge/lua-staged-ast-enrichment-carriers-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	e9ed1b80d3c90f4b2f8b88cd8a2078880fb4350ff89415422f7df74f37ddac5e
 docs/knowledge/lua-staged-ast-enrichment-current-depth-authority.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	561399fcd7829ea438f39ca41f8d2621a1f50cb7e96fa10b18c183c9d4a5b9a7
 docs/knowledge/lua-staged-ast-enrichment-dormant-red.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	3d4745af27863d9d7e2908cd266ba17c14fc3b94ffce27ea5cd2635391314942
@@ -41,7 +41,7 @@ docs/knowledge/lua-unicode-lower-completion-reading.md	LUA-STARTUP-READING.2.24.
 docs/knowledge/lua-unicode-rule-label-implementation-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b81555d8c1f5b1fa701dbd0c33ddcfbf8f6a601eadb166dddcda95dfb09e06f7
 docs/knowledge/lua-unicode-rule-label-negative-isolation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c9ced3684b00f83b575fac1ec042264c3ef621468c28d3539565a6ef292b5ce1
 docs/knowledge/lua-unicode-rule-label-preflight.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c7550d3fa6ee81dae85257122c7af05b7fa8e71e1c1ec7dafeaa1630746013c9
-docs/knowledge/lua-unicode-upper-completion-reading.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	8c3254cfc8039552901a734dd4308f8ba00d19a35e4e866909fd9aceed0dce49
+docs/knowledge/lua-unicode-upper-completion-reading.md	LUA-STARTUP-READING.2.24.9	ca880b2a9316620468140b31253ff2254a89ecd86d04a728903e89ef87115906
 docs/knowledge/lua-unicode-write-failure-state-consumer-reading.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	01eeb4456bf8aceb2af779c28ce5d2b341c4de1f17ffcf00eb32f5ccb517cb5a
 docs/knowledge/lua-uniform-binding-runtime.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	cff9d3c6a430b1cb0aaeeb48fbe7f4aef285529a39da2bc0c6a1ccef9bf983bc
 docs/knowledge/lua-unknown-runtime-helper-diagnostic-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	043b65fbaf3bfa096cdc8734af86a9b36925be38b5fc6573bde5cb3e40c9d23f
