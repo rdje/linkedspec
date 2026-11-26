@@ -513,7 +513,7 @@ braced initial (`I`) blocks retain their existing validation-stage diagnostic.
 
 ### Regex braces in rule blocks
 
-Perl, Rust and Dart support slash-delimited pattern operands containing braces. The example below keeps each
+Perl, Rust, Dart and Julia support slash-delimited pattern operands containing braces. The example below keeps each
 `}` in `/}/` inside its surrounding rule block. Escaped slashes, character classes and quantifiers retain
 their original text. These operands work in explicit lifecycle blocks, standalone `{ ... }` entry blocks, action
 blocks, blind-call blocks, bare-edge blocks and nested blocks.
@@ -620,6 +620,37 @@ meaningful spaces after a physical newline are preserved. Missing or extra
 outer block braces still reject with their existing unmatched-brace diagnostic.
 These Dart examples retain their values through SpecFile JSON restoration,
 generated plans and independently loaded emitted libraries on repeated calls.
+
+Julia runs both shared files through its ordinary file command:
+
+```sh
+bash tools/run_julia_project_data.sh --project=julia julia/bin/linkedspec_julia.jl --spec-file examples/regex-brace-blocks.spec --input x
+bash tools/run_julia_project_data.sh --project=julia julia/bin/linkedspec_julia.jl --spec-file examples/compound-slash-braces.spec --input x
+```
+
+The results are `[true,true,true,true,false,4,"é🦀}"]` and `[4,true]`.
+A grouped character class can include a closing parenthesis and a brace.
+This initializer returns `true` on input `x`:
+
+```text
+Top:: I { return(matches("}", /([})])/)) } /x/
+```
+
+The same operand works in standalone, action, blind and bare-edge blocks
+and nested conditions. A multiline pattern preserves internal whitespace
+and CRLF. A following rule member keeps its physical source line. Native,
+staged and JSON-restored specs retain the same source and execute to the
+same values as the generated rule plan and a separately loaded emitted module.
+
+A missing structural close still produces `rule 'Top' has unbalanced braces: 1 unmatched open`:
+
+```text
+Top::
+ I { return(matches("}", /}/))
+```
+
+The file loader and semantic index report this validation error. The CLI
+exits with status `1` and reports `parser compilation failed`.
 
 ## Empty action edges
 

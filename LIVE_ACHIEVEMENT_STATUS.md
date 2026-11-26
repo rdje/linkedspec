@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-JULIA-STARTUP-READING.2.20.2 verifies compact arguments through the supported routes. Regex-brace route verification is next.
+JULIA-STARTUP-READING.2.21.2 verifies regex-brace preservation and rejection across supported Julia routes. The Lua outer parser is next.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.20.2 passes route220, direct368 and the executed book examples. The exact staged receipt governs landing.
+JULIA-STARTUP-READING.2.21.2 passes route329, direct524, shared counterparts and the executed book. The exact staged receipt governs landing.
 
 ## Next Action
 
-Activate JULIA-STARTUP-READING.2.21.2 for supported regex-brace routes.
+Activate LUA-STARTUP-READING.2.24.3 to preserve regex braces during outer block collection.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.21.2 — Regex-brace source, exact diagnostics and supported routes. Route329, direct524 and book pass.
 - JULIA-STARTUP-READING.2.20.2 — Compact source round-trips, execution and exact validation across routes. Route220, direct368 and book pass.
 - SESSION-STARTUP-READING.97 — Rust suffix diagnostics and recognized sibling retention. Selected40, parser32 and executed book pass.
 - JULIA-STARTUP-READING.2.19.2 — Route180, observation30 and source137 pass. Canonical CI receipt promoted at 5867deaba.
@@ -29,7 +30,6 @@ Activate JULIA-STARTUP-READING.2.21.2 for supported regex-brace routes.
 - JULIA-STARTUP-READING.2.22.1 —Strict integers/versions; corrected1918 RED599/1319 to GREEN, selected3131/neutral/preservation4/book PASS; generic AST2.28 owned, broader deferred.
 - JULIA-STARTUP-READING.2.24.1 —Complete ASCII predicate; frozen546 RED72/474 to GREEN, selected1083/neutral/preservation/book PASS; broader2.24.2 deferred.
 - JULIA-STARTUP-READING.2.23.1 —Private named guard; new643 RED26/617 to GREEN, selected1162/neutral PASS; normal discovery/historical69 preserved; broader2.23.2 deferred.
-- DART-STARTUP-READING.2.23.1 —Shared named identity guard; new50 RED24/healthy26 to GREEN, selected88/neutral/analysis/format PASS; broader2.23.2 deferred.
 
 ## History
 

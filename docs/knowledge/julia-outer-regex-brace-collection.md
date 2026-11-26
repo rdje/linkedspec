@@ -7,12 +7,14 @@ answers:
   - can an unfinished action regex consume a following rule
   - why does a grouped regex with a class parenthesis become Julia raw action code
   - how does Julia distinguish grouped regex from division in action delimiters
-date: 2026-11-25
-status: focused parser, validation and action delimiter repairs; carrier admission pending
+  - which Julia routes preserve regex braces, values and structural diagnostics
+date: 2026-11-26
+status: Julia parser, validation, action and supported-route checks verified. Shared backend admission remains .54.3-owned.
 tags: [julia, spec-parser, action, regex, lifecycle]
 reverify:
   - "JULIA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 JULIA_NUM_PRECOMPILE_TASKS=1 bash tools/run_julia_project_data.sh --project=julia julia/test/outer_regex_brace_collection_test.jl"
   - "JULIA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 JULIA_NUM_PRECOMPILE_TASKS=1 bash tools/run_julia_project_data.sh --project=julia julia/test/grouped_action_regex_test.jl"
+  - "JULIA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 JULIA_NUM_PRECOMPILE_TASKS=1 bash tools/run_julia_project_data.sh --project=julia julia/test/regex_brace_route_admission_test.jl"
 ---
 
 `JULIA-STARTUP-READING.2.21.1` corrects
@@ -108,3 +110,27 @@ end
 include(joinpath(pwd(), "julia/test/grouped_action_regex_test.jl"))
 JL
 ```
+
+## Supported Julia routes
+
+`JULIA-STARTUP-READING.2.21.2` adds a normal runner suite. Ten accepted
+fixtures cover the two checked-in shared files, explicit and standalone entry,
+action/blind/bare edges, nested blocks, a CRLF pattern and quoted/ordinary regex
+controls. Native, staged and JSON-restored ASTs retain opening and following
+member lines. The CRLF test also asserts the exact retained multiline operand.
+The native file loader, both CLI source options, generated plan and separately
+loaded emitted module return the expected values. The semantic byte route
+reaches compiled authority and supplies a generated plan.
+
+Four malformed fixtures preserve exact source and diagnostics through the
+three AST carriers. Missing explicit or shorthand closes report one unmatched
+open. A malformed regex leaves the next rule available. An extra close after
+a complete block reports the remaining brace. Both CLI options exit 1 with
+empty stdout. File loading reports a structured validation diagnostic, and the
+semantic text and byte routes stop at validation before plan or execution.
+
+Route329 and direct524 pass. The book's Julia commands and both inline forms
+were executed verbatim and rendered. The shared regex-brace file still returns
+the documented values on Perl, Rust and Dart. The exact canonical receipt
+governs Julia admission. Shared `.54.3` still depends on Lua repairs, starting
+with `LUA-STARTUP-READING.2.24.3`.

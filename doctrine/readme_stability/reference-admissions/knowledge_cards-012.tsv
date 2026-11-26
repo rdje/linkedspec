@@ -82,7 +82,7 @@ docs/knowledge/semantic-introspection-recurring-gate.md	TYPE-REFERENCE-BOOK.1.2.
 docs/knowledge/semantic-introspection-spec-name-authority.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	dd4fcc6f20bdb18ad1b1719049ee15040c211ab2938c1f0df7ae03867b8fd2b6
 docs/knowledge/semantic-introspection-staged-artifact-schema.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2a0364e999c3d42c5cba5a11d00141ece0fe7dca12c77ffa85acd5e50af9f34b
 docs/knowledge/semantic-introspection-static-rule-authority.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f8b0e013d8f4723c58a009678df2cfb6697b630e7a0f0be797795494e378ef83
-docs/knowledge/semantic-query-budget-contract-gaps.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	e6a348876dcfa1199bc709ece95eb602eb18ac04ea4d7064a6fbd4a99396c344
+docs/knowledge/semantic-query-budget-contract-gaps.md	JULIA-STARTUP-READING.2.21.2	a8b950d86e62de195c55bf25871aaeafd5604f5d4693b9dd0208179e76a026a7
 docs/knowledge/semantic-rule-calls-empty-function-gate.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9aeb787ed0c00f1053fae4c59464a3a0557370140efd97433fe7a95817a41041
 docs/knowledge/semantic-source-ceiling-boundary.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	dfd69ee4858798625bc2212c102695b128f4b85c8ccacc8fca112ea3df7ab831
 docs/knowledge/sexpr-document-design.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	e7bac80a9de1cec446fc5494a60e5253f7bb0e62158c3fbae7c6a65534409780

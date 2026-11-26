@@ -1,6 +1,6 @@
 docs/knowledge/julia-compact-argument-source.md	JULIA-STARTUP-READING.2.20.2	bfb8036a426e38402ef60a5ac4184d26c551e2584581e8fa5818d9b47ff7961b
-docs/knowledge/julia-lifecycle-regex-brace-validation.md	JULIA-STARTUP-READING.2.20.1.1	39c8e08e70171d7d76275e3612f6e6a5e27e1c5d4539d44f358ba07b522f1b70
-docs/knowledge/julia-outer-regex-brace-collection.md	JULIA-STARTUP-READING.2.21.4	504cad4faa72fbe7fafb67b67664e9e4235d9fd57e5c9d34c54abc718e7306a8
+docs/knowledge/julia-lifecycle-regex-brace-validation.md	JULIA-STARTUP-READING.2.21.2	fd082297451d4fc5963d6dc55b246edb88f9b8487033c5882ee4e8cfd1c2e1fe
+docs/knowledge/julia-outer-regex-brace-collection.md	JULIA-STARTUP-READING.2.21.2	20bba8e0663dc9cd5b0f8dff058dda036652fcb169f6819a18abe103ffb9a619
 docs/knowledge/julia-typed-ast-integer-bounds.md	JULIA-STARTUP-READING.2.28	40cdbcad452470b64400b89ad526d612e0e04d51f385937c89ec83afca462cc1
 docs/knowledge/trace-parity-proof-closed.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	ea435b5bed05d513bc4d91e1680baae077125f6eb01fa15352fbf9166751a87a
 docs/knowledge/trace-ruleir-planning-decisions.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	ebbdabf6e76a7215fc01d7db39b67c18bfd485d3433920317338f1491f6823ce

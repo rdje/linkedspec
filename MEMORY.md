@@ -1,18 +1,18 @@
 # MEMORY
 
-- activation_commit: `44ece89b61af7146bb2ec977822bda3b19cbecf2` — clean activation for compact route verification.
-- latest_completed_leaf: `JULIA-STARTUP-READING.2.20.2`, subject `JULIA-STARTUP-READING.2.20.2: verify compact argument routes`.
-- active_work_unit: `JULIA-STARTUP-READING.2.20.2` completed with supported-route checks and receipt-bound admission.
+- activation_commit: `6b2d44668ac888c5e658e0e30a6ee4c19059280e` — clean activation for Julia regex-brace route verification.
+- latest_completed_leaf: `JULIA-STARTUP-READING.2.21.2`, subject `JULIA-STARTUP-READING.2.21.2: verify regex-brace routes`.
+- active_work_unit: `JULIA-STARTUP-READING.2.21.2` completed with supported-route checks and receipt-bound admission.
 - run_state: PNT in progress.
-- next_action: Activate `JULIA-STARTUP-READING.2.21.2` for regex-brace verification through the supported Julia routes.
+- next_action: Activate `LUA-STARTUP-READING.2.24.3` and repair outer rule-block collection around regex operands.
 - in_flight_uncommitted: None after landing this slice; no running job.
-- latest_checkpoint: Julia compact route220, direct368 and the executed book examples pass. Restored and generated routes retain argument values. Unfinished input preserves its opening source and stops at validation.
-- current_home: docs/knowledge/julia-compact-argument-source.md and docs/knowledge/julia-lifecycle-regex-brace-validation.md. Julia brace .2.21.2 is the next admission leaf.
+- latest_checkpoint: Julia regex-brace route329, direct524, exact public examples and Perl/Rust/Dart shared-file controls pass. Malformed forms retain exact validation diagnostics.
+- current_home: docs/knowledge/julia-outer-regex-brace-collection.md and docs/knowledge/lua-spec-parser-validator-reading-and-lexical-gaps.md. Lua outer .2.24.3 and lifecycle validation .2.24.4 remain independently owned.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
 - other_product_homes: docs/knowledge/dart-large-number-helper-corruption.md; docs/knowledge/dart-helper-unicode-order-gap.md; docs/knowledge/dart-slice-end-overflow.md. Use Knowledge Map if a path/query changed; do not excavate old live chronology.
-- canonical_boundary: Julia compact .2.20.2 lands with an exact canonical receipt. Julia suffix .2.19.2 receipt passed at 5867deaba. Rust .97 is focused. Shared diagnostic proof retains historical78091187/69 inputs. Broader selector admission stays .2.23.2-owned.
+- canonical_boundary: Julia regex-brace .2.21.2 lands with an exact receipt, compact .2.20.2 receipt passed at 6b2d44668. Shared parity .54.3 still needs Lua. Shared diagnostic proof retains historical78091187/69 inputs. Broader selector admission stays .2.23.2-owned.
 - deferred_verification: Julia2.22.3/2.23.2/2.24.2; Dart2.22.2/2.23.2/70.3 and older native admission leaves retain owners until the product set is ready; startup54.3/full3.2/51.1 remain.
 - deferred_decisions: Hard caps settled and native/carrier adoption complete under shared2.17.3; canonical receipt governs landing. Mixed2.12.4 and Entry3.2.3.1 retain nonblocking questions.
 - secondary_findings: DART2.30 owns node charge27 versus peer1; DART2.27/ SPEC…7.2.2.1 retain their prior secondary owners.
@@ -21,4 +21,4 @@
 - cleanup: Last record2026-11-21T05:17:44Z; due secondary cleanup remains deferred while product work is available. Preserve authored/unique inputs and active outputs; generated data stays ignored on this repository volume.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
-- session_health: Resume from committed Julia compact route admission and the regex-brace verification owner.
+- session_health: Resume from committed Julia regex-brace admission and the Lua outer parser repair owner.

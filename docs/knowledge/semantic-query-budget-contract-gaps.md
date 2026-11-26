@@ -143,3 +143,12 @@ PYTHON
 
 Existing nine-suite replay is the second fence in
 [[julia-semantic-regex-call-source-gap]]. No repeated assertion credit is claimed.
+
+## Exact closed JULIA-STARTUP-READING.1.27 detail
+
+These fields preserve the accepted historical reading and intake.
+
+```text
+  Comprehension: Completes copied logical/entry validation, source-ceiling enforcement, Bool rejection and checked Int conversion, byte lookup and detached diagnostic conversion. Query prefix defines typed immutable requests/responses, separate object/array wrappers, exact raw request shape/order/numeric checks and one detached projection materialization. Kernel covers capabilities/list/get/relations/explain, primary-stream after-id paging, canonical filtered BFS, source redaction and logical emitted costs. Explain only applies record budget to steps; page budget flags the entire remaining stream before page selection, creating the confirmed shared inconsistencies. Final diagnostic/neutral normalization/freezing helpers remain unread.
+  Findings: Shared startup .82.1-.82.4 own budget contract/evaluator/native/transport correction; no assumption of fresh other-backend parity. The matching neutral oracle does not establish correctness. All Julia .2.1-.2.15, startup .22/.67 and prior repairs remain pending.
+```

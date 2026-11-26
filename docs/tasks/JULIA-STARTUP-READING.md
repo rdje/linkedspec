@@ -534,9 +534,8 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction; nine existing semantic suites; six Julia budget controls and full neutral-response comparison; neutral contract; prior-task/source/history preservation, Knowledge, memory, book and normal doctrines.
   Canonical trigger: `none` — ordinary source-reading/defect-intake evidence; no source, normative public contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Completes copied logical/entry validation, source-ceiling enforcement, Bool rejection and checked Int conversion, byte lookup and detached diagnostic conversion. Query prefix defines typed immutable requests/responses, separate object/array wrappers, exact raw request shape/order/numeric checks and one detached projection materialization. Kernel covers capabilities/list/get/relations/explain, primary-stream after-id paging, canonical filtered BFS, source redaction and logical emitted costs. Explain only applies record budget to steps; page budget flags the entire remaining stream before page selection, creating the confirmed shared inconsistencies. Final diagnostic/neutral normalization/freezing helpers remain unread.
+  Exact closed detail: docs/knowledge/semantic-query-budget-contract-gaps.md.
   Knowledge: New docs/knowledge/semantic-query-budget-contract-gaps.md preserves exact six-case table, Julia26 assertions, full neutral equality and causal locations. Existing query kernel/traversal/public and semantic-authority facts gain dated evidence.
-  Findings: Shared startup .82.1-.82.4 own budget contract/evaluator/native/transport correction; no assumption of fresh other-backend parity. The matching neutral oracle does not establish correctness. All Julia .2.1-.2.15, startup .22/.67 and prior repairs remain pending.
   Commit: `JULIA-STARTUP-READING.1.27 - read query policy and own shared budget contract gaps`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.27`.
@@ -1641,14 +1640,14 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book, Knowledge and exact receipt gate.
 
 - ID: `JULIA-STARTUP-READING.2.21`
-  Status: `pending`
+  Status: `done`
   Goal: Preserve regex-literal braces through Julia outer rule-block collection.
   Dependencies: Startup .3/.4/.5 and .1.31; coordinate shared startup .54.3 and adjacent lifecycle scanners.
   Evidence: Parser1205-1239 has quoted-string state but no regex state. I { return(matches("}", /}/)) } closes outer source at the regex brace, retains raw /)) } and fails compilation; ordinary /x/ executes true. Unterminated explicit/shorthand blocks remain rejected by balance validation.
   Children: .2.21.1 outer collection; .2.21.2 route proof; .2.21.3 validation; .2.21.4 action delimiter scanning.
   Acceptance: Preserve regex braces without confusing division, strings, nesting or malformed delimiters. Keep full source/line evidence and existing EOF rejection; audit downstream balance owners instead of repairing only the first failure.
-  Verification: `pending` repair; .1.31 owns native source evidence.
-  Commit: `pending`
+  Verification: All three focused repairs and supported Julia route admission .2.21.2.
+  Commit: closed by .2.21.2.
   Additional evidence: Julia .1.32 isolates compact I.return(matches("{", /{/)) reaching Validator437-460 unchanged; quote-only _brace_depth_delta counts regex braces and rejects. This distinct downstream failure belongs to .2.21.3.
 
 - ID: `JULIA-STARTUP-READING.2.21.1`
@@ -1672,13 +1671,26 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book/card; distinct action failure .2.21.4.
 
 - ID: `JULIA-STARTUP-READING.2.21.2`
-  Status: `pending`
+  Status: `done`
   Goal: Close regex-brace recurrence across supported Julia routes and shared public teaching.
-  Dependencies: .2.21.1, startup prerequisites and shared .54.3 coordination.
-  Acceptance: Recur compiled/runtime, generated/reconstructed, staged, loader/CLI and semantic valid/invalid outcomes; coordinate counterparts, preserve EOF/quote/ordinary-regex controls, update the book and run designated canonical proof before closure.
-  Verification: `pending`
-  Commit: `pending`
-  Additional evidence: Require validator .2.21.3 and action scanning .2.21.4 before closure.
+  Dependencies: .2.21.1/.3/.4 and compact .2.20 admission committed. Shared .54.3 stays independent.
+  Activation: Clean `6b2d44668ac888c5e658e0e30a6ee4c19059280e`.
+  Containment: Route closed .1.27 detail to its existing budget-contract card to fit the task-evidence cap.
+  Acceptance: Recur supported Julia routes with exact source, values and malformed diagnostics.
+  Verification tier: `canonical`
+  Focused checks: Selected329, direct524, shared Perl/Rust/Dart and executed/rendered book.
+  Canonical trigger: Supported-route admission and Julia parent closeout.
+  Claim verification: none: Authored correctness assertions, no population or performance measurement.
+  Verification: `docs/knowledge/julia-outer-regex-brace-collection.md`. Exact staged receipt required.
+  Commit: `JULIA-STARTUP-READING.2.21.2: verify regex-brace routes`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Prior native RED and exact CLI cases.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Outer, validation and action scanner decisions.
+  - [x] **FIX** — All three focused repairs recur through supported routes.
+  - [x] **ADDRESSED (verified)** — Typed diagnostics and source values PASS.
+  - [x] **NO REGRESSION** — Division, quotes, physical lines and EOF controls PASS.
+  - [x] **LOCKSTEP** — Book, card, exact receipt and separate .54.3 parity.
 
 - ID: `JULIA-STARTUP-READING.2.21.4`
   Status: `done`
@@ -1988,11 +2000,11 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 
 ## Current Frontier
 
-Compact arguments and member suffixes have supported-route proof. Rust .97 is committed with focused checks.
+Compact, suffix and regex-brace routes have Julia admission. Shared .54.3 retains its Lua prerequisites.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.21.2` | `pending` | Verify supported regex-brace routes. |
+| 1 | `LUA-STARTUP-READING.2.24.3` | `pending` | Repair the remaining outer-brace parser path. |
 
 ## Decisions
 

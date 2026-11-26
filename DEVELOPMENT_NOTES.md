@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-26 — recur Julia regex-brace outcomes across source carriers
+
+Ten accepted and four malformed fixtures cover the three scanner repairs. Native, staged and JSON-restored ASTs preserve source and physical lines, including the CRLF operand. Runtime, generated plan, fresh emitted module and both CLI source options agree. The malformed cases stop at validation with exact diagnostics. Route329, direct524 and all executed/rendered book examples pass. Perl, Rust and Dart match the shared file. Exact closed Julia .1.27 detail routes to its budget-contract card after byte reconstruction. Lua .2.24.3 starts the remaining outer-parser repair for shared .54.3.
+
 ## 2026-11-26 — recur Julia compact argument outcomes across source carriers
 
 Eight accepted fixtures pass with identical ASTs and values through their supported routes. Two unfinished calls preserve the next rule, keep the opening text and line, and fail before generated plans or execution. Invalid source reaches the same diagnostic through semantic text and bytes and the structured file loader. Valid cases use default validation because strict unused-rule checks require inbound edges independently of argument parsing. Route220, direct368 and the executed book pass. Exact staged canonical verification governs landing.
