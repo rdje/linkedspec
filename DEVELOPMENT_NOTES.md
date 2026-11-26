@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-26 — preserve Lua quoted state and closing-line members
+
+Block capture carries quote state and restores first-line literal whitespace. One member loop tracks physical origin separately from the next unread line for inline and paragraph bodies. Frozen14 RED/2 controls become16 PASS per host, with direct and executed book checks. Exact .1.31/.1.32 verification moves to its cards. Compact indentation loss is independently owned by .2.24.5.2.
+
 ## 2026-11-26 — preserve Lua fluent argument boundaries
 
 The fluent fallback no longer publishes an empty call when parenthesis extraction fails. Argument collection shares the action regex decision and retains compact division ahead of a rule regex. Frozen13 RED/9 controls become22 PASS per host. Direct checks and the executed book pass. Exact closed .1.29/.1.30 proof routes to its cards. .2.24.10 owns unattached fluent disposition, and .2.24.5 owns multiline quotes.

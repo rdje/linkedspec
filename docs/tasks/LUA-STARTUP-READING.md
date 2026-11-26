@@ -548,7 +548,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 54442 bytes; ordered range SHA-256 `3289093b514031c30ff31b742148da9b5276d643fab27c77daccdc0693d101fc`.
   Dependencies: .1.30 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Verification: Lua .1.31 completes diagnostic and duplicate-slot tests and reads gap-capture lines 1-947 in eight complete windows: 1,500 fragments /54,442 bytes; cumulative 31/51, 42,151 fragments /1,557,723 bytes. All 99 Lua sources remain baseline-identical; 56 files are fully read. Both installed hosts pass 832 focused assertions: diagnostic119, duplicate-slot112 and gap-prefix185 each. Neutral duplicate-slot7/0/59 and gap9/0/63 with public8/15/10/34 pass. Gap metadata checks span two source regions, so the prefix does not rerun the earlier full392 proof. Existing .2.1 owns precise private-stage guidance qualification; all thirty-three repair roots and earlier failures remain open. Next .1.32 completes gap tests and reads logical, map-leaves and MCP-binding ranges; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-diagnostic-slot-gap-consumer-reading.md.
+  Exact closed verification: docs/knowledge/lua-diagnostic-slot-gap-consumer-reading.md.
   Commit: `LUA-STARTUP-READING.1.31 - read diagnostic and slot-gap consumers with scoped proof`.
 
 - ID: `LUA-STARTUP-READING.1.32`
@@ -562,7 +562,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 61938 bytes; ordered range SHA-256 `1448f96de3281ed9707eeffa0a30b74e21193179ae801ce6cc9dbaddb0d718e5`.
   Dependencies: .1.31 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Verification: Lua .1.32 completes gap-capture, logical-helper and map-leaves tests and reads the MCP-binding header in ten complete windows: 1,500 fragments /61,938 bytes; cumulative 32/51, 43,651 fragments /1,619,661 bytes. All 99 Lua sources remain baseline-identical; 59 files are fully read. Both installed hosts pass 2,562 assertions: gap392, logical359 and map530 each. Fresh gap proof includes independent emitted children and all nine admitted roles; logical/map emitted modules execute in their current host. Neutral logical8/0/26 and mutation167+592 pass; prior gap governance remains dated and input-identical. No new repair is found; all thirty-three roots and earlier failures remain open. Next .1.33 completes binding and reads MCP admission, dispatch and stdio ranges; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-gap-logical-map-consumer-reading.md.
+  Exact closed verification: docs/knowledge/lua-gap-logical-map-consumer-reading.md.
   Commit: `LUA-STARTUP-READING.1.32 - complete gap logical and map-leaves consumer reading`.
 
 - ID: `LUA-STARTUP-READING.1.33`
@@ -1838,11 +1838,38 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — Exact shared book and remaining .2.24.7 owner.
 
 - ID: `LUA-STARTUP-READING.2.24.5`
-  Status: `pending`
+  Status: `in_progress`
   Goal: Carry quoted-string state across physical lines during block collection.
+  Children: .2.24.5.1 braced quote/source-line repair, .2.24.5.2 compact literal whitespace.
   Dependencies: Parent .2.24 prerequisites.
   Acceptance: Preserve multiline string quotes/escapes and exact newline content instead of resetting scan_quoted state per line. Keep a brace inside the following quoted line as data, recognize the real closing block, and preserve remainder/source line attribution. Retain compact multiline controls and ensure no extra closing brace reaches raw_perl ActionIR.
   Verification: `pending`
+  Commit: `pending`
+
+- ID: `LUA-STARTUP-READING.2.24.5.1`
+  Status: `done`
+  Activation commit: `191ca63c20fc08aeb019b565e4ab064011d6b9b3`.
+  Goal: Preserve multiline block quote bytes and closing-line attribution.
+  Verification tier: `focused`
+  Focused checks: Block-source16, direct lexical, direct374, gap392, slot112 and book per host.
+  Canonical trigger: .2.24.6 or shared parity admission.
+  Claim verification: none: Authored correctness cases.
+  Verification: Exact preimage14 RED/2 controls become16 PASS per host.
+  Commit: `LUA-STARTUP-READING.2.24.5.1: preserve multiline block literals and origins`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Quote bytes and member lines drift.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Quote state resets and cursors conflate.
+  - [x] **FIX** — Carry quote state and use the physical remainder line.
+  - [x] **ADDRESSED (verified)** — Exact values, source and diagnostics.
+  - [x] **NO REGRESSION** — Closed/unclosed, compact and regex controls.
+  - [x] **LOCKSTEP** — Book example and compact whitespace owner.
+
+- ID: `LUA-STARTUP-READING.2.24.5.2`
+  Status: `pending`
+  Goal: Preserve whitespace inside compact multiline literal arguments.
+  Evidence: `I.return("a\n }b") /x/` loses the space on continuation. `lifecycle_fluent_code` trims each appended line.
+  Priority: After .2.24.5.1, before unattached fluent disposition and admission.
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.24.6`
@@ -2451,11 +2478,11 @@ all member limits and each actual leaf's checks. No unique evidence is discarded
 
 ## Current Frontier
 
-Lua source, edge EOF and fluent repairs pass focused checks. Default .2.2 remains open.
+Lua braced literal and closing-line repairs pass focused checks. Default .2.2 remains open.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.24.5` | `pending` | Preserve multiline quotes and the closing line. |
+| 1 | `LUA-STARTUP-READING.2.24.5.2` | `pending` | Preserve compact multiline literal whitespace. |
 
 ## Decisions
 

@@ -181,3 +181,9 @@ existing10,127,656-byte search-index warning remains owned by startup .41.9.
 Whitespace checks pass; normal per-leaf hooks govern landing. An initial scratch
 patch was rejected for a malformed added-line marker before any file changed;
 the corrected saved script generated the reviewed synchronization candidate.
+
+## Exact closed LUA-STARTUP-READING.1.32 verification
+
+```text
+  Verification: Lua .1.32 completes gap-capture, logical-helper and map-leaves tests and reads the MCP-binding header in ten complete windows: 1,500 fragments /61,938 bytes; cumulative 32/51, 43,651 fragments /1,619,661 bytes. All 99 Lua sources remain baseline-identical; 59 files are fully read. Both installed hosts pass 2,562 assertions: gap392, logical359 and map530 each. Fresh gap proof includes independent emitted children and all nine admitted roles; logical/map emitted modules execute in their current host. Neutral logical8/0/26 and mutation167+592 pass; prior gap governance remains dated and input-identical. No new repair is found; all thirty-three roots and earlier failures remain open. Next .1.33 completes binding and reads MCP admission, dispatch and stdio ranges; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-gap-logical-map-consumer-reading.md.
+```

@@ -728,6 +728,19 @@ An unfinished call such as `Top:: I.return(7` raises
 `SpecParseException(line 1): unclosed arguments for fluent .return`.
 An authored `.return()` still has zero arguments.
 
+Lua braced blocks preserve the physical newline and the spaces inside a
+quoted string. On input `x`, this initializer returns `"alpha\n  }beta"`
+in JSON:
+
+```text
+Top:: I { return("alpha
+  }beta") } /x/
+```
+
+The quoted brace belongs to the string. The following rule regex is on line
+2, where the block closes. Diagnostics for later members use their
+physical source lines.
+
 The two shared files return `[true,true,true,true,false,4,"é🦀}"]` and
 `[4,true]` on PUC Lua 5.4.8 and LuaJIT. To run them with LuaJIT:
 

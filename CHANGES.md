@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-26 — preserve Lua multiline block literals and origins
+
+LUA-STARTUP-READING.2.24.5.1 preserves multiline quoted bytes and reads successors at the physical closing line. Both Lua hosts execute the book's braced initializer with its literal indentation.
+
 ## 2026-11-26 — preserve Lua fluent argument boundaries
 
 LUA-STARTUP-READING.2.24.2.1 reports incomplete calls at their opening line. The compact argument reader separates division from adjacent regexes. Both Lua hosts pass the focused checks and the book examples.

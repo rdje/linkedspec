@@ -241,7 +241,6 @@ local function looks_like_header(text)
 end
 
 local function scan_quoted(text, position, quote)
-  position = position + 1
   while position <= #text do
     local byte = text:byte(position)
     if byte == 0x5C then
@@ -298,7 +297,7 @@ local function extract_parentheses(text, open_position)
   while position <= #text do
     local byte = text:byte(position)
     if byte == 0x22 or byte == 0x27 then
-      local next_position = scan_quoted(text, position, byte)
+      local next_position = scan_quoted(text, position + 1, byte)
       if not next_position then
         return nil
       end
@@ -405,20 +404,29 @@ local function closed_block_regex_end(text, position, lines, index)
   return nil
 end
 
-local function scan_braces(text, initial_depth, lines, index, continued_regex)
-  local depth = initial_depth
+local function scan_braces(text, depth, lines, index, previous)
   local position = 1
+  local continued_regex = previous and previous.regex_end
+  local continued_quote = previous and previous.quote
   if continued_regex then
     if continued_regex.line > index then
       return { text = text, depth = depth, regex_end = continued_regex }
     end
     position = continued_regex.position
+  elseif continued_quote then
+    position = scan_quoted(text, position, continued_quote)
+    if not position then
+      return { text = text, depth = depth, quote = continued_quote }
+    end
   end
 
   while position <= #text do
     local byte = text:byte(position)
     if byte == 0x22 or byte == 0x27 then
-      position = scan_quoted(text, position, byte) or (#text + 1)
+      position = scan_quoted(text, position + 1, byte)
+      if not position then
+        return { text = text, depth = depth, quote = byte }
+      end
     elseif byte == 0x2F and lines and action_parser.looks_regex_start(text, position) then
       local end_line, following = closed_block_regex_end(text, position, lines, index)
       if end_line and end_line > index then
@@ -444,17 +452,18 @@ end
 local function read_block(lines, open_line, after_open, scan_regex_operands)
   local content, source = {}, {}
   local depth = 1
-  local regex_end
+  local scanned
   -- A same-line remainder can still be present after a multiline block has
   -- advanced the caller's cursor past the last physical line.
   local last_line = math.max(open_line, #lines)
   for index = open_line, last_line do
     local text = index == open_line and after_open or lines[index]
-    local starts_in_regex = regex_end ~= nil
-    local scanned = scan_braces(text, depth, scan_regex_operands and lines or nil, index, regex_end)
-    depth, regex_end = scanned.depth, scanned.regex_end
-    if index == open_line and regex_end then
-      -- The caller trims its first line. Inside a continued regex, those
+    local starts_in_literal = scanned and (scanned.regex_end or scanned.quote)
+    scanned = scan_braces(text, depth, scan_regex_operands and lines or nil, index, scanned)
+    depth = scanned.depth
+    local ends_in_literal = scanned.regex_end or scanned.quote
+    if index == open_line and ends_in_literal then
+      -- The caller trims its first line. Inside a continued literal, those
       -- trailing bytes are part of the operand and must come back.
       local tail = lines[index]:match("%s+$") or ""
       if tail ~= "" and text:sub(-#tail) ~= tail then
@@ -464,8 +473,8 @@ local function read_block(lines, open_line, after_open, scan_regex_operands)
     source[#source + 1] = scanned.text
 
     local code = depth == 0 and scanned.text:sub(1, -2) or scanned.text
-    if not starts_in_regex then code = ltrim(code) end
-    if not regex_end then code = code:gsub("%s+$", "") end
+    if not starts_in_literal then code = ltrim(code) end
+    if not ends_in_literal then code = code:gsub("%s+$", "") end
     if code ~= "" or (#content > 0 and depth > 0) then
       content[#content + 1] = code
     end
@@ -1121,37 +1130,39 @@ local function parse_single_element(text, lines, cursor, line_number, allow_bare
   return regex
 end
 
-local function parse_body_elements(lines, cursor)
+local function parse_body_elements(lines, cursor, initial_text)
   local elements = {}
   local line_number = cursor.index
-  local remaining = trim(lines[cursor.index])
-  local advanced = false
+  local next_index = line_number + 1
+  local remaining = initial_text or lines[line_number]
+  local member_cursor = { index = line_number }
   while true do
     local text = trim(remaining)
     if text == "" or text:sub(1, 1) == "#" then
       break
     end
-    local parsed = parse_single_element(text, lines, cursor, line_number, #elements == 0)
+    member_cursor.index = line_number
+    local parsed = parse_single_element(text, lines, member_cursor, line_number, #elements == 0)
     if not parsed then
       elements[#elements + 1] = ast.body_element({
         kind = ast.raw_body_kind({ text = text }),
         source = text,
         line = line_number,
       })
-      remaining = ""
       break
     end
     elements[#elements + 1] = parsed.element
     remaining = parsed.remainder
     if parsed.advanced then
-      advanced = true
+      next_index = math.max(next_index, member_cursor.index)
+      line_number = block_remainder_origin(line_number, member_cursor.index, remaining)
     end
-    if trim(remaining) == "" then
+    if not parsed.advanced and trim(remaining) == text then
       break
     end
   end
-  if #elements > 0 and not advanced then
-    cursor.index = cursor.index + 1
+  if #elements > 0 then
+    cursor.index = next_index
   end
   return elements
 end
@@ -1211,34 +1222,6 @@ local function collect_body(lines, start_index)
   return { body = body, next_index = cursor.index }
 end
 
-local function parse_inline_body(rest, line_number, lines, cursor)
-  local elements = {}
-  local remaining = trim(rest)
-  while remaining ~= "" do
-    local text = trim(remaining)
-    if text == "" or text:sub(1, 1) == "#" then
-      break
-    end
-    local before = text
-    local parsed = parse_single_element(text, lines, cursor, line_number, #elements == 0)
-    if not parsed then
-      elements[#elements + 1] = ast.body_element({
-        kind = ast.raw_body_kind({ text = text }),
-        source = text,
-        line = line_number,
-      })
-      remaining = ""
-      break
-    end
-    elements[#elements + 1] = parsed.element
-    remaining = parsed.remainder
-    if trim(remaining) == before then
-      break
-    end
-  end
-  return #elements == 0 and nil or elements
-end
-
 function M.parse_spec(source, options)
   if type(source) ~= "string" then
     parse_fail(1, "source must be a string")
@@ -1274,7 +1257,7 @@ function M.parse_spec(source, options)
           local inline_elements = {}
           if trim(header.rest) ~= "" then
             local inline_cursor = { index = header.line }
-            inline_elements = parse_inline_body(header.rest, header.line, lines, inline_cursor) or {}
+            inline_elements = parse_body_elements(lines, inline_cursor, header.rest)
             if inline_cursor.index > body_start then
               body_start = inline_cursor.index
             end

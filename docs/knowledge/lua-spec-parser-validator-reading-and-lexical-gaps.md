@@ -11,10 +11,11 @@ answers:
   - "why did Lua division swallow a later regex after a semicolon"
   - "why does Lua read a same-line assignment inside an action block as a named regex"
   - "does Lua preserve quoted strings across physical block lines"
+  - "why does a compact Lua fluent drop spaces inside a multiline argument"
   - "do Lua parser and loaded engine options reject false"
   - "what did Lua startup reading group 22 cover"
 date: 2026-11-26
-status: Lua regex, lifecycle, inline source, edge EOF and fluent repairs focused-verified. Multiline quote, unattached-member disposition and admission remain open.
+status: Lua braced literal, line origin, regex, EOF and fluent repairs focused-verified. Compact whitespace, unattached member and admission remain open.
 tags: [lua, parser, validator, loader, lexical, startup]
 evidence: "LUA-STARTUP-READING.1.22; clean activation 65bd10925c633f1cee80ab25f03f7afa94d8daf6. Three exact ranges /1,500 fragments /44,459 bytes; eight complete windows. Root99 and standalone109 assertions pass per installed host, 416 total; 88 complete observations agree across hosts. Lua .2.24 owns six bounded lexical repair/proof children, .2.8.11/.12 parser/loaded options and .2.1 stale guidance; startup .54.3 retains shared regex recurrence. All source remains unchanged."
 reverify:
@@ -32,6 +33,7 @@ reverify:
   - "Run lua/test/same_line_block_dispatch_test.lua through tools/run_lua_project_data.sh on both ABIs."
   - "Run lua/test/unclosed_edge_block_test.lua through tools/run_lua_project_data.sh on both ABIs."
   - "Run lua/test/fluent_argument_boundary_test.lua through tools/run_lua_project_data.sh on both ABIs."
+  - "Run lua/test/multiline_block_source_test.lua through tools/run_lua_project_data.sh on both ABIs."
 ---
 
 ## Exact reading
@@ -357,6 +359,32 @@ null value, as it does when the unattached call is omitted. The lifecycle twin
 unattached source. The public grammar documents attached edge and lifecycle
 fluent placements. `.2.24.10` owns deciding and verifying the disposition of
 the unattached form while preserving recognized action continuations.
+
+## Multiline braced literals (LUA-STARTUP-READING.2.24.5.1)
+
+The brace scanner now carries the open quote and resumes after its actual
+close. Opening-line trailing space, physical line endings and indentation
+inside the literal survive capture. Whitespace outside continued literals
+keeps the existing normalization. The regex continuation uses the same
+line-preservation conditions.
+
+Header and paragraph bodies now share one member loop. The loop tracks the
+line of the current member and the next unread physical line independently.
+A closing-line sibling can open another block, even with the same spelling
+as the preceding opener. Raw suffix diagnostics and accepted siblings use
+the closing line. The opening line remains on the block itself.
+
+The exact preimage fails 14 of 16 cases on both hosts. All 16 pass after the
+repair with direct checks, gap392 and slot112 per host. Source and values survive JSON
+restoration. The exact book example returns `"alpha\n  }beta"` through both
+CLIs and retains the following regex on line 2. The book renders. Closed
+`.1.31` and `.1.32` verification reconstructs from their original cards.
+
+Compact whitespace has a separate owner `.2.24.5.2`. On both hosts,
+`I.return("a\n }b") /x/` lowers to `return("a\n}b")` and returns the string
+without the leading space on line 2. `lifecycle_fluent_code` trims the
+continuation before it calls the argument reader. The braced and compact
+paths need the same literal retention across line breaks.
 
 ## Exact closed LUA-STARTUP-READING.1.22 detail
 
