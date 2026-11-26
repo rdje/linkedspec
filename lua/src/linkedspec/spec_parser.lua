@@ -35,6 +35,18 @@ local function ltrim(value)
   return (value:gsub("^%s+", ""))
 end
 
+local function restore_line_tail(text, authored_line)
+  local tail = authored_line:match("%s+$") or ""
+  if tail ~= "" and text:sub(-#tail) ~= tail then
+    return text .. tail
+  end
+  return text
+end
+
+local function trim_line_indentation(text)
+  return (text:gsub("[ \t\r\v\f]*\n[ \t\r\v\f]*", "\n"))
+end
+
 local function split_lines(source)
   local lines = {}
   local start = 1
@@ -288,30 +300,45 @@ function M.closed_action_regex_end(text, position)
   return nil
 end
 
-local function extract_parentheses(text, open_position)
+local function extract_parentheses(text, open_position, normalize_lines)
   if text:sub(open_position, open_position) ~= "(" then
     return nil
   end
   local depth = 1
   local position = open_position + 1
+  local parts = normalize_lines and {}
+  local fragment_start = position
   while position <= #text do
     local byte = text:byte(position)
-    if byte == 0x22 or byte == 0x27 then
-      local next_position = scan_quoted(text, position + 1, byte)
-      if not next_position then
+    local regex = byte == 0x2F and action_parser.looks_regex_start(text, position)
+    if regex or byte == 0x22 or byte == 0x27 then
+      local literal_start = position
+      if regex then
+        position = scan_regex(text, position)
+      else
+        position = scan_quoted(text, position + 1, byte)
+      end
+      if not position then
         return nil
       end
-      position = next_position
-    elseif byte == 0x2F then
-      position = M.closed_action_regex_end(text, position) or position + 1
+      if parts then
+        parts[#parts + 1] = trim_line_indentation(text:sub(fragment_start, literal_start - 1))
+        parts[#parts + 1] = text:sub(literal_start, position - 1)
+        fragment_start = position
+      end
     elseif byte == 0x28 then
       depth = depth + 1
       position = position + 1
     elseif byte == 0x29 then
       depth = depth - 1
       if depth == 0 then
+        local content = text:sub(fragment_start, position - 1)
+        if parts then
+          parts[#parts + 1] = trim_line_indentation(content)
+          content = table.concat(parts)
+        end
         return {
-          content = text:sub(open_position + 1, position - 1),
+          content = content,
           close_position = position,
         }
       end
@@ -323,7 +350,7 @@ local function extract_parentheses(text, open_position)
   return nil
 end
 
-local function parse_fluent_chain(text, line_number)
+local function parse_fluent_chain(text, line_number, normalize_lines)
   local calls = {}
   local position = skip_spaces(text, 1)
   while text:sub(position, position) == "." do
@@ -337,7 +364,7 @@ local function parse_fluent_chain(text, line_number)
     position = skip_spaces(text, position)
     local args = ""
     if text:sub(position, position) == "(" then
-      local parentheses = extract_parentheses(text, position)
+      local parentheses = extract_parentheses(text, position, normalize_lines)
       if not parentheses then
         local _, preceding_lines = text:sub(1, call_start - 1):gsub("\n", "")
         parse_fail(line_number + preceding_lines, "unclosed arguments for fluent ." .. method)
@@ -366,14 +393,13 @@ local function fluent_parentheses_complete(text)
       return true
     end
     position = skip_spaces(text, position)
-    if text:sub(position, position) ~= "(" then
-      return true
+    if text:sub(position, position) == "(" then
+      local parentheses = extract_parentheses(text, position)
+      if not parentheses then
+        return false
+      end
+      position = skip_spaces(text, parentheses.close_position + 1)
     end
-    local parentheses = extract_parentheses(text, position)
-    if not parentheses then
-      return false
-    end
-    position = skip_spaces(text, parentheses.close_position + 1)
   end
   return true
 end
@@ -465,10 +491,7 @@ local function read_block(lines, open_line, after_open, scan_regex_operands)
     if index == open_line and ends_in_literal then
       -- The caller trims its first line. Inside a continued literal, those
       -- trailing bytes are part of the operand and must come back.
-      local tail = lines[index]:match("%s+$") or ""
-      if tail ~= "" and text:sub(-#tail) ~= tail then
-        scanned.text = scanned.text .. tail
-      end
+      scanned.text = restore_line_tail(scanned.text, lines[index])
     end
     source[#source + 1] = scanned.text
 
@@ -813,11 +836,17 @@ local function lifecycle_fluent_code(lines, cursor, rest)
   if text:sub(1, 1) ~= "." then
     return nil
   end
-  while cursor.index < #lines and not fluent_parentheses_complete(text) do
-    cursor.index = cursor.index + 1
-    text = text .. "\n" .. trim(lines[cursor.index])
+  local complete = fluent_parentheses_complete(text)
+  if not complete and cursor.index < #lines then
+    text = restore_line_tail(text, lines[start_index])
   end
-  local parsed = parse_fluent_chain(text, start_index)
+  while not complete and cursor.index < #lines do
+    cursor.index = cursor.index + 1
+    text = text .. "\n" .. lines[cursor.index]
+    complete = fluent_parentheses_complete(text)
+  end
+  local advanced = cursor.index > start_index
+  local parsed = parse_fluent_chain(text, start_index, advanced)
   if #parsed.calls == 0 then
     return nil
   end
@@ -828,7 +857,6 @@ local function lifecycle_fluent_code(lines, cursor, rest)
     end
     statements[index] = trim(call.method) .. "(" .. trim(call.args) .. ")"
   end
-  local advanced = cursor.index > start_index
   if advanced then
     cursor.index = cursor.index + 1
   end

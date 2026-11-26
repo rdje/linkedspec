@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-26 — preserve compact Lua multiline literal whitespace
+
+The compact collector appends authored continuation lines before parsing. The final scan normalizes around physical line breaks outside quoted and regex operands, preserving numeric argument formatting and literal bytes. Frozen14 RED/2 controls become16 PASS per host with direct and book checks. Exact .1.33 verification moves to its MCP card. Unattached fluent admission is next.
+
 ## 2026-11-26 — preserve Lua quoted state and closing-line members
 
 Block capture carries quote state and restores first-line literal whitespace. One member loop tracks physical origin separately from the next unread line for inline and paragraph bodies. Frozen14 RED/2 controls become16 PASS per host, with direct and executed book checks. Exact .1.31/.1.32 verification moves to its cards. Compact indentation loss is independently owned by .2.24.5.2.

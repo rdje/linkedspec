@@ -15,7 +15,7 @@ answers:
   - "do Lua parser and loaded engine options reject false"
   - "what did Lua startup reading group 22 cover"
 date: 2026-11-26
-status: Lua braced literal, line origin, regex, EOF and fluent repairs focused-verified. Compact whitespace, unattached member and admission remain open.
+status: Lua braced and compact literal, origin, regex, EOF and fluent repairs focused-verified. Unattached member and admission remain open.
 tags: [lua, parser, validator, loader, lexical, startup]
 evidence: "LUA-STARTUP-READING.1.22; clean activation 65bd10925c633f1cee80ab25f03f7afa94d8daf6. Three exact ranges /1,500 fragments /44,459 bytes; eight complete windows. Root99 and standalone109 assertions pass per installed host, 416 total; 88 complete observations agree across hosts. Lua .2.24 owns six bounded lexical repair/proof children, .2.8.11/.12 parser/loaded options and .2.1 stale guidance; startup .54.3 retains shared regex recurrence. All source remains unchanged."
 reverify:
@@ -34,6 +34,7 @@ reverify:
   - "Run lua/test/unclosed_edge_block_test.lua through tools/run_lua_project_data.sh on both ABIs."
   - "Run lua/test/fluent_argument_boundary_test.lua through tools/run_lua_project_data.sh on both ABIs."
   - "Run lua/test/multiline_block_source_test.lua through tools/run_lua_project_data.sh on both ABIs."
+  - "Run lua/test/compact_multiline_literal_test.lua through tools/run_lua_project_data.sh on both ABIs."
 ---
 
 ## Exact reading
@@ -380,11 +381,26 @@ restoration. The exact book example returns `"alpha\n  }beta"` through both
 CLIs and retains the following regex on line 2. The book renders. Closed
 `.1.31` and `.1.32` verification reconstructs from their original cards.
 
-Compact whitespace has a separate owner `.2.24.5.2`. On both hosts,
-`I.return("a\n }b") /x/` lowers to `return("a\n}b")` and returns the string
-without the leading space on line 2. `lifecycle_fluent_code` trims the
-continuation before it calls the argument reader. The braced and compact
-paths need the same literal retention across line breaks.
+## Compact multiline literals (LUA-STARTUP-READING.2.24.5.2)
+
+In the preimage on both hosts, `I.return("a\n }b") /x/` loses the space on
+line 2. `lifecycle_fluent_code` trims continuation lines before lexing the
+argument. An incomplete pattern also exposes its internal parentheses to
+the fluent delimiter scan.
+
+The collector now appends authored continuation lines and restores the
+opening-line tail. It waits for the closing slash of a recognized regex.
+The final argument scan copies complete literals verbatim and normalizes
+ordinary whitespace around physical line breaks. It can finish a later
+multiline call after a bare method. This preserves normal division and
+indentation, including when a partial slash initially looks ambiguous.
+
+The exact preimage fails 14 of 16 cases on both hosts. All 16 now pass on
+PUC Lua 5.4.8 and LuaJIT with the direct lexical and 374 direct assertions.
+Native and JSON-restored source and values match. The exact compact and
+braced book example values agree, and the following regex is on line 2.
+The book renders. Closed `.1.33` verification reconstructs from its MCP card.
+Unattached fluent admission remains `.2.24.10`-owned.
 
 ## Exact closed LUA-STARTUP-READING.1.22 detail
 

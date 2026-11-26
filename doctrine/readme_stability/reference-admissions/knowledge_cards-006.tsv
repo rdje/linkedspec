@@ -13,7 +13,7 @@ docs/knowledge/lua-local-match-writer-presence-compatibility.md	TYPE-REFERENCE-B
 docs/knowledge/lua-logical-helper-execution.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	daeadf581d83c85d2aa00f499e7fdcdd7a02af15ab91686c69284963ce3d2202
 docs/knowledge/lua-logical-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	bf3df5a0cc174fc250c7869e4a9f6f516345d8297baf0f45535fefc192ef5c37
 docs/knowledge/lua-lossless-child-carrier-readiness.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0df90b3e0eedb33bd4af41a211e36434dcabd5a92b8c1c76c41b340c28306540
-docs/knowledge/lua-mcp-consumer-reading.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	602809e15cd121b991238d9e90dd3d5b727a450655317b9ef72d36850816a6fe
+docs/knowledge/lua-mcp-consumer-reading.md	LUA-STARTUP-READING.2.24.5.2	68ea3498865c0d09ef9ca1cf26ac7ed3d99cc45fa26d1e5da347d5d36ac92ff5
 docs/knowledge/lua-mcp-decoded-server.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	64a44a70717184c80b6b2398e9250620d84cc18c01df3dc3239919f9128a9216
 docs/knowledge/lua-mcp-implementation-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	12c454320e480698d7b899478e4930a0faf92ca0cf34529c32124b8d22448581
 docs/knowledge/lua-mcp-runtime-server-reading-and-validation-gaps.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	498e50ba353331fba880de52cd5737c489776cd37f96c7e0fc037f268a83449f

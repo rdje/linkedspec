@@ -169,3 +169,9 @@ Memory remains 60 lines and phase/handoff checks pass. Shared history passes
 Knowledge generation produces 1,119 cards and 8,952 question keys. The book renders
 successfully; its existing search-index warning is 10,129,782 bytes and remains owned
 by startup .41.9. Whitespace checks pass; normal per-leaf hooks govern landing.
+
+## Exact closed LUA-STARTUP-READING.1.33 verification
+
+```text
+  Verification: Lua .1.33 completes MCP binding, admission and dispatch tests and reads stdio lines 1-193 in nine complete windows: 1,500 fragments /63,081 bytes; cumulative 33/51, 45,151 fragments /1,682,742 bytes. All 99 Lua sources remain baseline-identical; 62 files are fully read. Both installed hosts pass 1,368 assertions: binding116, admission281, dispatch216 and stdio-prefix71 each. Generated binding remains byte-fresh at 83,166 bytes; neutral admission passes 5/5 implementations, 6/6 runtimes and 141 mutations with complete rollout. Admission marker checks are distinguished from private pre-emission execution owned by the later stdio range. Existing .2.1 gains precise bundle-size and rollout guidance qualification; all thirty-three repair roots and earlier failures remain open. Next .1.34 completes stdio and reads progressive dispatch, storage, recognition and recursive-observation ranges; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-mcp-consumer-reading.md.
+```

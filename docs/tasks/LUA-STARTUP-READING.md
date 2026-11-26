@@ -576,7 +576,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 63081 bytes; ordered range SHA-256 `0138435828188c9efec0c835dc99756023ac610d54217bca56ee05e8d53e7412`.
   Dependencies: .1.32 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Verification: Lua .1.33 completes MCP binding, admission and dispatch tests and reads stdio lines 1-193 in nine complete windows: 1,500 fragments /63,081 bytes; cumulative 33/51, 45,151 fragments /1,682,742 bytes. All 99 Lua sources remain baseline-identical; 62 files are fully read. Both installed hosts pass 1,368 assertions: binding116, admission281, dispatch216 and stdio-prefix71 each. Generated binding remains byte-fresh at 83,166 bytes; neutral admission passes 5/5 implementations, 6/6 runtimes and 141 mutations with complete rollout. Admission marker checks are distinguished from private pre-emission execution owned by the later stdio range. Existing .2.1 gains precise bundle-size and rollout guidance qualification; all thirty-three repair roots and earlier failures remain open. Next .1.34 completes stdio and reads progressive dispatch, storage, recognition and recursive-observation ranges; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-mcp-consumer-reading.md.
+  Exact closed verification: docs/knowledge/lua-mcp-consumer-reading.md.
   Commit: `LUA-STARTUP-READING.1.33 - read MCP consumers and reconcile exact execution evidence`.
 
 - ID: `LUA-STARTUP-READING.1.34`
@@ -1866,11 +1866,23 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — Book example and compact whitespace owner.
 
 - ID: `LUA-STARTUP-READING.2.24.5.2`
-  Status: `pending`
-  Goal: Preserve whitespace inside compact multiline literal arguments.
-  Evidence: `I.return("a\n }b") /x/` loses the space on continuation. `lifecycle_fluent_code` trims each appended line.
-  Priority: After .2.24.5.1, before unattached fluent disposition and admission.
-  Commit: `pending`
+  Status: `done`
+  Activation commit: `632cabfc6607fb6b158c054d0289b67276ded197`.
+  Goal: Preserve compact multiline literal whitespace.
+  Verification tier: `focused`
+  Focused checks: Compact16, direct lexical, direct374 and book per host.
+  Canonical trigger: .2.24.6 or shared parity admission.
+  Claim verification: none: Authored correctness cases.
+  Verification: Exact preimage14 RED/2 controls become16 PASS per host.
+  Commit: `LUA-STARTUP-READING.2.24.5.2: preserve compact multiline literal whitespace`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Compact continuation loses literal spaces.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Reader trims lines before lexical analysis.
+  - [x] **FIX** — Capture raw continuation and normalize outside literals.
+  - [x] **ADDRESSED (verified)** — Exact values, source and malformed diagnostics.
+  - [x] **NO REGRESSION** — Ordinary indentation and division pass.
+  - [x] **LOCKSTEP** — Compact/braced book examples and next owner.
 
 - ID: `LUA-STARTUP-READING.2.24.6`
   Status: `pending`
@@ -2478,11 +2490,11 @@ all member limits and each actual leaf's checks. No unique evidence is discarded
 
 ## Current Frontier
 
-Lua braced literal and closing-line repairs pass focused checks. Default .2.2 remains open.
+Lua braced and compact literal repairs pass focused checks. Default .2.2 remains open.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.24.5.2` | `pending` | Preserve compact multiline literal whitespace. |
+| 1 | `LUA-STARTUP-READING.2.24.10` | `pending` | Resolve unattached fluent admission. |
 
 ## Decisions
 

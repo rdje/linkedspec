@@ -741,6 +741,17 @@ The quoted brace belongs to the string. The following rule regex is on line
 2, where the block closes. Diagnostics for later members use their
 physical source lines.
 
+The equivalent compact Lua initializer preserves the same string and line
+boundary. This also returns `"alpha\n  }beta"`.
+
+```text
+Top:: I.return("alpha
+  }beta") /x/
+```
+
+Literal whitespace stays significant in multiline regex arguments too.
+Indentation around ordinary arguments is still formatting.
+
 The two shared files return `[true,true,true,true,false,4,"é🦀}"]` and
 `[4,true]` on PUC Lua 5.4.8 and LuaJIT. To run them with LuaJIT:
 

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-LUA-STARTUP-READING.2.24.5.1 preserves braced literals and closing-line origins. Compact literal whitespace is next.
+LUA-STARTUP-READING.2.24.5.2 preserves compact multiline literals. Unattached fluent admission is next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.24.5.1 passes block-source16, direct lexical checks and the executed book on both Lua hosts.
+LUA-STARTUP-READING.2.24.5.2 passes compact16, direct lexical checks and the executed book on both Lua hosts.
 
 ## Next Action
 
-Activate LUA-STARTUP-READING.2.24.5.2 to preserve compact multiline literal whitespace.
+Resolve unattached Lua fluent admission under LUA-STARTUP-READING.2.24.10.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.24.5.2 — Compact multiline literal bytes and ordinary indentation are preserved. Compact16 and book pass.
 - LUA-STARTUP-READING.2.24.5.1 — Braced quotes and subsequent physical lines stay exact. Block-source16 and book pass.
 - LUA-STARTUP-READING.2.24.2.1 — Incomplete calls reject and compact division preserves the following regex. Fluent22 and book pass.
 - LUA-STARTUP-READING.2.24.1.1 — Lua reports unclosed edge and attached handler blocks at their opening line. EOF22 and book pass.
@@ -29,7 +30,6 @@ Activate LUA-STARTUP-READING.2.24.5.2 to preserve compact multiline literal whit
 - JULIA-STARTUP-READING.2.19.1 — Member suffix retention and whole malformed method diagnostics. Frozen 137, direct 894 and book pass.
 - JULIA-STARTUP-READING.2.20.1.2 — Multiline compact source and unfinished argument recovery. Frozen 87, direct 791 and book pass.
 - JULIA-STARTUP-READING.2.20.1.1 — Single-line compact literal source. Frozen 101, direct 690 and book pass.
-- JULIA-STARTUP-READING.2.21.4 — Grouped action regexes and POSIX classes. Frozen 69, direct 621 and book pass.
 
 ## History
 
