@@ -478,7 +478,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 35080 bytes; ordered range SHA-256 `899f29584aa57d08bbafabeb7e7840e98be6710a2beb66c418dcd09fa4274439`.
   Dependencies: .1.25 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Verification: Lua .1.26 reads all Unicode mapping lines 170-1669 in seven complete windows: 1,500 fragments /35,080 bytes; cumulative 26/51, 34,651 fragments /1,321,830 bytes. All 99 Lua sources remain baseline-identical; 47 files are fully read. Every scoped mapping matches the neutral contract: 1,398 lower and 99 upper entries. Both installed hosts pass all 2,994 direct mapping observations and 198 existing Unicode fixture assertions. Twelve generation/proof inputs remain identical to .1.25, preserving its successful regeneration without recounting that run. No new defect is found in this range; all thirty Lua repair roots and earlier failures remain open. Next .1.27 reads Unicode lines 1670-3169; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-unicode-lower-completion-reading.md.
+  Exact closed verification: docs/knowledge/lua-unicode-lower-completion-reading.md.
   Commit: `LUA-STARTUP-READING.1.26 - complete lower-case table reading and verify scoped mappings`.
 
 - ID: `LUA-STARTUP-READING.1.27`
@@ -1716,7 +1716,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Status: `pending`
   Goal: Preserve complete source delimiters and lexical state through outer parsing and validation.
   Dependencies: Startup .3/.4/.5 and supported-PUC .2.2; shared startup .52/.54, Dart .2.7/.2.2 and Julia .2.20/.2.21 remain distinct owners.
-  Acceptance: Decompose EOF blocks .2.24.1, incomplete fluents .2.24.2, outer regex .2.24.3, downstream regex validation .2.24.4, multiline quoted text .2.24.5 and independent carrier proof .2.24.6. Preserve valid compact quotes/spaces, explicit/shorthand EOF rejection, root semantics and typed regex operand policy.
+  Acceptance: Repair EOF .1, fluents .2, outer regex .3, regex validation .4, multiline quotes .5, inline headers .7, division boundaries .8 and named-slot dispatch .9 before independent carrier proof .6. Preserve compact literal bytes, explicit/shorthand EOF rejection, root semantics and typed regex operand policy.
   Verification: .1.22: 26 complete parser/compiler/runtime observations per host isolate three accepted unfinished edge blocks, five argument-erasing unfinished fluent routes, two outer regex truncations, one separate compact regex balance rejection and two multiline quote failures. Source and positive controls live in docs/knowledge/lua-spec-parser-validator-reading-and-lexical-gaps.md.
   Commit: `pending`
 
@@ -1808,7 +1808,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
 - ID: `LUA-STARTUP-READING.2.24.6`
   Status: `pending`
   Goal: Independently verify outer lexical integrity and supported routes.
-  Dependencies: .2.24.1-.2.24.5 committed cleanly.
+  Dependencies: .2.24.1-.2.24.5 and .2.24.7-.2.24.9 committed cleanly.
   Acceptance: Use independent source/AST/diagnostic/value expectations for positive and malformed twins across native/reconstructed/loaded/generated/emitted paths on supported hosts. Verify full source retention and exact line spans, no execution for rejected forms, and genuine EOF errors; preserve the non-regex matches=false control. Update book/Knowledge and shared .54.3 before closing.
   Verification: `pending`
   Commit: `pending`
@@ -1833,10 +1833,30 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — Book example and lexical card updated.
 
 - ID: `LUA-STARTUP-READING.2.24.8`
+  Status: `done`
+  Activation commit: `943a07ebe0dad2829bebaa5262d467755dc28860`.
+  Goal: Separate division calls from later regex operands.
+  Verification tier: `focused`
+  Focused checks: Slash19, header14, validator21, outer25, direct374, scalar arithmetic and book on both hosts.
+  Canonical trigger: .2.24.6 or shared parity admission.
+  Claim verification: none: Authored correctness cases.
+  Verification: Exact preimage8 RED/11 controls become19 PASS per host.
+  Commit: `LUA-STARTUP-READING.2.24.8: separate division from later regex operands`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Semicolon twin collapses to one statement.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Group lookahead borrows a later opener.
+  - [x] **FIX** — Resolve complete operands through action boundaries.
+  - [x] **ADDRESSED (verified)** — Exact AST, source and edge results.
+  - [x] **NO REGRESSION** — Preserve grouped suffixes and direct dependents.
+  - [x] **LOCKSTEP** — Book executed and .2.24.9 scheduled.
+
+- ID: `LUA-STARTUP-READING.2.24.9`
   Status: `pending`
-  Goal: Separate Lua division calls from later regex operands across action separators.
-  Reproduce: `a = /(8, 2); return([a, matches("}", /}/)])` produces one action statement. A newline in place of the semicolon yields two. The grouped lookahead borrows the later regex opener.
-  Priority: Fix before lexical route admission. Keep valid grouped pattern suffixes and exact action code.
+  Goal: Preserve a same-line block when its first assignment contains a regex or division.
+  Reproduce: `Top:: I { a = /(8, 2); return(a) } /x/` is read as a named regex whose label is `I { a`. The block-opening-line twin runs.
+  Cause: `parse_regex_element` accepts any nonempty text before the first equals sign and runs before block dispatch.
+  Priority: After .2.24.8, before lexical admission. Preserve documented named-slot labels, precedence, line and runtime values.
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.31`
@@ -2372,11 +2392,11 @@ all member limits and each actual leaf's checks. No unique evidence is discarded
 
 ## Current Frontier
 
-Outer, lifecycle and inline header repairs pass on both Lua hosts. Default .2.2 remains open.
+Outer, lifecycle, inline header and division repairs pass focused checks. Default .2.2 remains open.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.24.8` | `pending` | Separate division calls from later regexes. |
+| 1 | `LUA-STARTUP-READING.2.24.9` | `pending` | Keep same-line blocks out of named-slot dispatch. |
 
 ## Decisions
 

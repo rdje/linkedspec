@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-26 — separate division from later Lua regex operands
+
+The grouped-slash lookahead checks whether its candidate closer starts a complete operand. It resolves consecutive candidates from their unambiguous end and honors both physical line separators. Frozen8 RED/11 controls become19 PASS on PUC5.4.8 and LuaJIT, with direct and book proof. Exact .1.26 verification moves to its Unicode card. Same-line assignments independently enter named-slot dispatch under .2.24.9.
+
 ## 2026-11-26 — preserve Lua inline header source
 
 The default-mode fallback had rebuilt the inline body with an invented space. It now uses the original substring. Recognized modes consume the same token as before. Header14 passes after preimage6 RED/8 controls on PUC5.4.8 and LuaJIT. Validator21, outer25, direct374 and the executed and rendered book pass. Exact closed .1.25 verification moves to its declaration/trace card with byte reconstruction. Next .2.24.8 owns semicolon-separated division and regex operands.

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-LUA-STARTUP-READING.2.24.7 preserves inline rule body source. Division and regex separation is next.
+LUA-STARTUP-READING.2.24.8 separates division and later regex operands. Same-line block dispatch is next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.24.7 passes header14, validator21, outer25, direct374 and the executed book on both Lua hosts.
+LUA-STARTUP-READING.2.24.8 passes slash19, header14, validator21, outer25, direct374, scalar controls and the executed book on both Lua hosts.
 
 ## Next Action
 
-Activate LUA-STARTUP-READING.2.24.8 to separate Lua division calls from later regex operands.
+Activate LUA-STARTUP-READING.2.24.9 to preserve same-line action blocks when they contain slash assignments.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.24.8 — Lua division preserves independent regex operands and grouped pattern punctuation. Slash19 and book pass.
 - LUA-STARTUP-READING.2.24.7 — Lua inline headers preserve quoted slashes and literal spacing. Header14, direct checks and book pass.
 - LUA-STARTUP-READING.2.24.4.1 — Lua regex-aware lifecycle validation and per-block malformed delimiter rejection. Validator21, direct checks and book pass.
 - LUA-STARTUP-READING.2.24.3.1 — Lua closed-regex collection preserves source and malformed diagnostics. Outer25, direct374 and book pass per host.
@@ -29,7 +30,6 @@ Activate LUA-STARTUP-READING.2.24.8 to separate Lua division calls from later re
 - JULIA-STARTUP-READING.2.21.3 —Lifecycle regex-brace validation; 91 focused and direct dependents pass.
 - JULIA-STARTUP-READING.2.28 —Typed AST integer range and exact errors; focused3328/book pass.
 - JULIA-STARTUP-READING.2.29 —Reference-scope source admissions and generated-index removal; Julia2.28 resumes.
-- JULIA-STARTUP-READING.2.22.2 —Exact scalar lines/provenance; frozen692 RED267/425 to GREEN, selected3823/neutral/preservation3/book PASS; broader deferred.
 
 ## History
 

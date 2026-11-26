@@ -90,24 +90,60 @@ local function skip_space(text, position)
   return position
 end
 
-local function regex_closer_follows_group(text, position)
+local function action_operand_context(text, position)
+  local previous = position - 1
+  while previous >= 1 and text:sub(previous, previous):match("%s") do
+    previous = previous - 1
+  end
+  return previous < 1 or text:sub(previous, previous):match("[%(,%=:!%[%{%?;]") ~= nil
+end
+
+local function line_regex_delimiter(text, position)
   local escaped = false
   for cursor = position + 1, #text do
     local character = text:sub(cursor, cursor)
-    if character == "\n" then return false end
+    if character == "\n" or character == "\r" then return nil end
     if escaped then
       escaped = false
     elseif character == "\\" then
       escaped = true
     elseif character == "/" then
-      local suffix = cursor + 1
-      while text:sub(suffix, suffix):match("[A-Za-z]") do suffix = suffix + 1 end
-      suffix = skip_space(text, suffix)
-      if suffix > #text then return true end
-      return text:sub(suffix, suffix):match("[,%)%]%}%.;]") ~= nil
+      return cursor
     end
   end
-  return false
+  return nil
+end
+
+local function regex_after_flags(text, delimiter)
+  local position = delimiter + 1
+  while text:sub(position, position):match("[A-Za-z]") do position = position + 1 end
+  return position
+end
+
+local function action_expression_boundary(text, position)
+  position = skip_space(text, position)
+  return position > #text or text:sub(position, position):match("[,%)%]%}%.;]") ~= nil
+end
+
+local function starts_later_regex(text, opening)
+  local is_opening = false
+  while action_operand_context(text, opening) do
+    local delimiter = line_regex_delimiter(text, opening)
+    if not delimiter or not action_expression_boundary(text, regex_after_flags(text, delimiter)) then
+      break
+    end
+    -- Each slash which can start its own complete operand cannot also close
+    -- the preceding one. Resolve the chain from its unambiguous end.
+    is_opening = not is_opening
+    opening = delimiter
+  end
+  return is_opening
+end
+
+local function regex_closer_follows_group(text, position)
+  local delimiter = line_regex_delimiter(text, position)
+  return delimiter ~= nil and action_expression_boundary(text, regex_after_flags(text, delimiter))
+    and not starts_later_regex(text, delimiter)
 end
 
 local function looks_slash_symbol_callee(text, position)
@@ -142,10 +178,10 @@ local function looks_slash_symbol_callee(text, position)
       depth = depth - 1
       if depth == 0 then
         local next_position = skip_space(text, cursor + 1)
-        if text:sub(cursor + 1, next_position - 1):find("\n", 1, true) then return true end
+        if text:sub(cursor + 1, next_position - 1):find("[\r\n]") then return true end
         if next_position > #text then return true end
         if regex_closer_follows_group(text, cursor) then return false end
-        return text:sub(next_position, next_position):match("[,%)%]%}%.;]") ~= nil
+        return action_expression_boundary(text, next_position)
       end
     end
   end
@@ -153,15 +189,7 @@ local function looks_slash_symbol_callee(text, position)
 end
 
 local function looks_regex_start(text, position)
-  if looks_slash_symbol_callee(text, position) then return false end
-  local previous = position - 1
-  while previous >= 1 and text:sub(previous, previous):match("%s") do
-    previous = previous - 1
-  end
-  if previous < 1 then
-    return true
-  end
-  return text:sub(previous, previous):match("[%(,%=:!%[%{%?]") ~= nil
+  return action_operand_context(text, position) and not looks_slash_symbol_callee(text, position)
 end
 
 -- The outer rule parser uses the same operand decision as the action scanner.

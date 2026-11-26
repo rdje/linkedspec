@@ -123,3 +123,9 @@ Knowledge regeneration reports 1,112 facts /8,909 question keys. Memory passes a
 Notes 326 /25,301. The book renders; its 10,112,555-byte search-index warning stays
 owned by startup .41.9. `git diff --check` passes. Normal registered commit hooks
 remain required; no canonical gate, dependency build, source repair or push occurs.
+
+## Exact closed LUA-STARTUP-READING.1.26 verification
+
+```text
+  Verification: Lua .1.26 reads all Unicode mapping lines 170-1669 in seven complete windows: 1,500 fragments /35,080 bytes; cumulative 26/51, 34,651 fragments /1,321,830 bytes. All 99 Lua sources remain baseline-identical; 47 files are fully read. Every scoped mapping matches the neutral contract: 1,398 lower and 99 upper entries. Both installed hosts pass all 2,994 direct mapping observations and 198 existing Unicode fixture assertions. Twelve generation/proof inputs remain identical to .1.25, preserving its successful regeneration without recounting that run. No new defect is found in this range; all thirty Lua repair roots and earlier failures remain open. Next .1.27 reads Unicode lines 1670-3169; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-unicode-lower-completion-reading.md.
+```

@@ -25,7 +25,9 @@ six historical terminal_* expected fields now2. No free/adapter/domain change.
 
 Slash after a Hash colon uses complete parenthesized symbol-call recognition;
 valid grouped/class regex AST controls in the named numeric calibration remain
-patterns. The historical July record includes deliberately invalid regex tests;
+patterns. Division before a later regex operand is covered by
+[[lua-spec-parser-validator-reading-and-lexical-gaps]] under
+LUA-STARTUP-READING.2.24.8. The historical July record includes deliberately invalid regex tests;
 current reverify excludes known malformed native paths owned by
 [[lua-native-readme-and-action-ast-reading]] / LUA-STARTUP-READING2.3.
 

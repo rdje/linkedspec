@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-26 — separate Lua division from later regex operands
+
+LUA-STARTUP-READING.2.24.8 preserves action statement and argument boundaries between division and later regexes. Grouped patterns keep their literal commas and semicolons. Both Lua hosts pass the focused checks and execute the book example.
+
 ## 2026-11-26 — preserve Lua inline header source
 
 LUA-STARTUP-READING.2.24.7 keeps authored literal bytes in inline rule bodies. A quoted slash now gives the same value on the header and on the following line. Both Lua hosts pass the focused tests and execute the public book example.

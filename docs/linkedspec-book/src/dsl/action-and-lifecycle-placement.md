@@ -681,6 +681,21 @@ Top:: I.return(matches("{/", /\{\//)) /x/
 Moving the initializer and its following regex to the next line gives the same
 result.
 
+In Lua action code, a semicolon can separate numeric division from a statement
+that uses a regex. This edge returns `[4,true]` on input `xy`.
+
+```text
+Top::
+ /x/ -> Child {
+  a = /(8, 2); return([a, matches("}", /}/)])
+ }
+Child: /y/
+```
+
+Commas still separate arguments, including when division and a regex appear
+in the same list. A comma inside a complete grouped pattern such as
+`/(x),abc/` remains literal.
+
 The two shared files return `[true,true,true,true,false,4,"é🦀}"]` and
 `[4,true]` on PUC Lua 5.4.8 and LuaJIT. To run them with LuaJIT:
 

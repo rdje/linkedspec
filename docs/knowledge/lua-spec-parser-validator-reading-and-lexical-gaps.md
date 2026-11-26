@@ -7,11 +7,13 @@ answers:
   - "does Lua outer block parsing preserve regex braces"
   - "why does Lua compact regex brace code fail lifecycle validation"
   - "does Lua preserve quoted slashes and whitespace in inline rule headers"
+  - "why did Lua division swallow a later regex after a semicolon"
+  - "why does Lua read a same-line assignment inside an action block as a named regex"
   - "does Lua preserve quoted strings across physical block lines"
   - "do Lua parser and loaded engine options reject false"
   - "what did Lua startup reading group 22 cover"
 date: 2026-11-26
-status: Outer regex collection, lifecycle validation and inline header source focused-verified. Other lexical repairs and admission remain open.
+status: Outer regex collection, lifecycle validation, inline header source and division boundaries focused-verified. Other lexical repairs and admission remain open.
 tags: [lua, parser, validator, loader, lexical, startup]
 evidence: "LUA-STARTUP-READING.1.22; clean activation 65bd10925c633f1cee80ab25f03f7afa94d8daf6. Three exact ranges /1,500 fragments /44,459 bytes; eight complete windows. Root99 and standalone109 assertions pass per installed host, 416 total; 88 complete observations agree across hosts. Lua .2.24 owns six bounded lexical repair/proof children, .2.8.11/.12 parser/loaded options and .2.1 stale guidance; startup .54.3 retains shared regex recurrence. All source remains unchanged."
 reverify:
@@ -25,6 +27,7 @@ reverify:
   - "Use the controlled PUC5.4.8 pair in lua-staged-diagnostic-hard-caps.md and run lua/test/outer_regex_brace_collection_test.lua through tools/run_lua_project_data.sh on both ABIs."
   - "Use the same runtime pair for lua/test/lifecycle_regex_brace_validation_test.lua on both ABIs."
   - "Run lua/test/inline_header_source_test.lua through tools/run_lua_project_data.sh on both ABIs."
+  - "Run lua/test/division_regex_action_boundary_test.lua through tools/run_lua_project_data.sh on both ABIs."
 ---
 
 ## Exact reading
@@ -221,11 +224,8 @@ root99 pass on both. The test is reachable from `lua/test/run.lua`. The mdBook
 renders and its exact action example returns `true` on both primary CLI probes.
 Default toolchain selection and whole Lua conformance remain `.2.2`-owned.
 
-The dispatch into an inline header body had a separate source defect, now repaired
-under `.2.24.7` below. `.2.24.8` owns the remaining
-action scanner's division/regex separation. `a = /(8, 2); return([a,
-matches("}", /}/)])` produces one action statement. With a newline after the
-division, it produces two statements and runs correctly in the repaired edge.
+The inline header and action scanner have independent source boundaries. Their
+focused repairs are recorded below under `.2.24.7` and `.2.24.8`.
 
 ## Lifecycle validation (LUA-STARTUP-READING.2.24.4.1)
 
@@ -262,6 +262,37 @@ SpecFile inputs. Validator21, outer25 and direct374 pass per host, and the exact
 book example returns `true` through the primary CLI on both. The book renders.
 Exact closed Lua .1.25 verification reconstructs from its declaration/trace card.
 The shared lexical admission remains open.
+
+## Division and later regex operands (LUA-STARTUP-READING.2.24.8)
+
+`regex_closer_follows_group` previously interpreted the first unescaped slash
+after a balanced group as its closing delimiter if the following byte was valid
+action punctuation. The opener in `a = /(8, 2); return([a, matches("}", /}/)])`
+therefore swallowed the statement separator. The newline twin parsed and ran.
+The same problem affected adjacent arguments and carriage returns.
+
+The action scanner now checks whether the putative closer is itself an operand
+start with a complete delimiter and valid continuation. Consecutive candidate
+slashes are resolved from the first unambiguous boundary so an existing grouped
+pattern can precede several other patterns. The lookahead ends at a physical
+line break, and action context recognizes a semicolon as an operand boundary.
+The outer collector and validator use the same scanner decision.
+
+The exact activation source fails eight of 19 cases on PUC Lua 5.4.8 and LuaJIT.
+Both hosts now pass all 19, including exact parsed operands, edge code and
+runtime values, plus the header, validator, outer, direct and numeric controls.
+The book builds and its exact edge example returns `[4,true]` through both CLIs.
+Exact closed Lua .1.26 verification reconstructs from its Unicode card.
+
+## Named-slot dispatch intake (LUA-STARTUP-READING.2.24.9)
+
+`Top:: I { a = /(8, 2); return(a) } /x/` is parsed as a named regex with
+slot `I { a` on both hosts. Moving the assignment to the following physical
+line runs and returns `4`. In `parse_single_element`, the named regex matcher
+runs before block dispatch. Its `parse_regex_element` branch takes any
+nonempty prefix before `=` as the slot label and then sees the assignment's
+slash as the pattern opener. Action edges with the same source also lose their
+block. The next leaf owns preserving the block and valid named-slot source.
 
 ## Exact closed LUA-STARTUP-READING.1.22 detail
 
