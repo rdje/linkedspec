@@ -167,6 +167,52 @@ run_probe() {
 run_probe puc "$LUA_CMD" "$puc_native"
 if [[ -n "$luajit_native" ]]; then run_probe luajit "$LUAJIT_CMD" "$luajit_native"; fi
 
+reject_puc_pair() {
+ local name=$1
+ local diagnostic=$2
+ local output="$probe_root/$name-output"
+ local log="$probe_root/$name.log"
+ shift 2
+
+ if env "$@" bash "$REPO_ROOT/tools/build_lua_native.sh" puc "$output" >"$log" 2>&1; then
+  fail "native builder accepted $name"
+ fi
+ [[ ! -e "$output" ]] || fail "native builder created an output directory for $name"
+ rg -Fq "$diagnostic" "$log" || fail "native builder did not explain $name"
+}
+
+cat >"$probe_root/wrong-puc" <<'RUNTIME'
+#!/usr/bin/env bash
+printf '%s\n' 'Lua 5.5.1'
+RUNTIME
+chmod +x "$probe_root/wrong-puc"
+reject_puc_pair wrong-runtime 'PUC Lua 5.4.8 runtime is required' \
+ "LINKEDSPEC_LUA_CMD=$probe_root/wrong-puc"
+
+mkdir -p "$probe_root/wrong-version" "$probe_root/wrong headers/include"
+cat >"$probe_root/wrong-version/lua.pc" <<'PACKAGE'
+Name: Lua
+Description: Non-primary version metadata
+Version: 5.5.1
+PACKAGE
+reject_puc_pair wrong-package-version 'pkg-config package lua must report 5.4.8' \
+ "PKG_CONFIG_PATH=$probe_root/wrong-version"
+
+cat >"$probe_root/wrong headers/lua.pc" <<'PACKAGE'
+Name: Lua
+Description: Primary version metadata with different headers
+Version: 5.4.8
+Cflags: -I${pcfiledir}/include
+PACKAGE
+cat >"$probe_root/wrong headers/include/lua.h" <<'HEADER'
+#define LUA_VERSION_NUM 505
+#define LUA_VERSION_RELEASE_NUM 50501
+HEADER
+reject_puc_pair wrong-header-version 'selected lua.h must match PUC Lua 5.4.8' \
+ "PKG_CONFIG_PATH=$probe_root/wrong headers"
+rg -Fq 'PUC Lua 5.4.8 headers are required' "$probe_root/wrong-header-version.log" ||
+ fail 'native builder did not preprocess the selected Lua include directory'
+
 external_root=''
 for candidate in /private/tmp /tmp "${HOME:-}"; do
  [[ -n "$candidate" && -d "$candidate" ]] || continue

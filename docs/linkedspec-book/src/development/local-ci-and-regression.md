@@ -1626,7 +1626,7 @@ native tree on exit. `tools/build_lua_native.sh` is also self-rooted: it compare
 ancestor with the repository device before creation and validates the resolved directory afterward. A caller-
 selected output on another filesystem is rejected without creating the requested path.
 
-The recurring process oracle is:
+Run the recurring process oracle after following the [Lua toolchain setup](../public-api/integration-lua.md#select-a-runtime-and-matching-native-products).
 
 ```console
 $ bash tools/test_lua_project_data_storage.sh
@@ -1635,7 +1635,7 @@ $ bash tools/test_lua_project_data_storage.sh
 It freezes the exact 19 Lua-family allocation owners, requires every Lua owner to read routed `TMPDIR`, rejects
 hard-coded operating-system temporary templates and anonymous `io.tmpfile()`, and builds both three-module ABI sets
 below a managed path containing a space. It checks actual filesystem identity and non-symlink module files, runs a
-real native parse, writes generated-source v2 and trace output, rejects an other-filesystem builder destination,
+real native parse, writes generated-source v2 and trace output, rejects cross-filesystem destinations and PUC version mismatches,
 and proves exact cleanup. The complete `tools/run_lua_local.sh` gate reuses its two ABI builds and runs the oracle
 after the standalone MCP 111 + 210 proofs and both 177-test suites per ABI, primary 66/66 twice, and corpus
 105/105. Three new self-rooted boundaries raise the

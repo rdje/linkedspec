@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-26 — verify the PUC Lua native build pair
+
+The native builder verifies the primary executable, package version and actual `lua.h` macros before writing output. Header checks and module compilation share the Lua flags, including paths containing spaces. Both prepared word consumers pass. The CI chapter links to Lua integration and stays at its line cap. The dated signed-selector claim binds every original input at publication `329cee31c566cfb054557b8a2ebab62bac015db1`. Exact .1.35 verification moves to its card. The optional complete Lua gate follows the native diagnostic repair.
+
+The historical objective audit checks two committed Lua action-parser transitions and the exact staged storage oracle before exposing earlier source views. The isolated producer restores all 134 original inputs, rejects both source mutations, and leaves the original logs and tracked paths untouched.
+
+The process-locality test prepares its selected PUC interpreter and four headers inside the relocated checkout, compares copied bytes and uses a relative `lua.pc`. Both the sandboxed CLI probe and the separate outside-cwd check use the supported pair. This resolves the clean environment's previous independent `lua` lookup.
+
 ## 2026-11-26 — remove consumed Lua parser preimages
 
 Each removed copy can be recovered with `git show <commit>:lua/src/linkedspec/<module>`. The division scanner uses `943a07ebe:lua/src/linkedspec/action_parser.lua`. Block dispatch, braced literals and compact literals use `spec_parser.lua` from `bfa9e1280`, `191ca63c2` and `632cabfc6`. All four were ignored same-volume regular single-link files. The Rust build cache census leaves active toolchain artifacts in place.

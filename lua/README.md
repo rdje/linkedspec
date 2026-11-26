@@ -11,7 +11,7 @@ exact authored source/line provenance on PUC Lua and LuaJIT; duplicate forms exe
 nodes/payloads remain readable and inert. Run both ABI routes with
 `bash tools/check_standalone_lifecycle_block_five_backend.sh` from the repository root.
 
-This directory contains the native Lua backend. PUC Lua 5.4 is the primary
+This directory contains the native Lua backend. PUC Lua 5.4.8 is the primary
 conformance runtime; LuaJIT is a secondary compatibility leg.
 
 Current status: repository-owned module/test/command tree, strict corpus IO and reusable selected execution,
@@ -726,7 +726,7 @@ Run the local gate from the repository root:
 bash tools/run_lua_local.sh
 ```
 
-The gate currently builds separate PUC Lua and LuaJIT PCRE2/filesystem modules below one
+The gate builds separate PUC Lua and LuaJIT PCRE2, filesystem and MCP-system modules below one
 managed repository temporary root and removes them on exit. To load the native
 modules or run a focused repository command, use the targeted wrapper; it owns
 the selected ABI's native directory and module paths for the child:
@@ -738,6 +738,13 @@ bash tools/run_lua_project_data.sh luajit \
   lua/test/rule_local_cursor_descriptor_test.lua
 bash tools/test_lua_project_data_storage.sh
 ```
+
+The PUC builder checks the selected executable, `pkg-config` version and
+the `lua.h` found by the compiler before creating the native output directory.
+All three must identify PUC Lua 5.4.8. Select a matching pair explicitly with
+`LINKEDSPEC_LUA_CMD` and `PKG_CONFIG_PATH` when the system defaults differ.
+The repository-local configuration is in the
+[Lua integration guide](../docs/linkedspec-book/src/public-api/integration-lua.md#select-a-runtime-and-matching-native-products).
 
 The backend has no LuaRocks or global Lua package dependency. Runtime matching
 requires a C compiler, `pkg-config`, PCRE2 headers/library, and Lua development

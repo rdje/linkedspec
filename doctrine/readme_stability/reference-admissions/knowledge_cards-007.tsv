@@ -32,7 +32,7 @@ docs/knowledge/lua-storage-census-failure-status.md	TYPE-REFERENCE-BOOK.1.2.20.1
 docs/knowledge/lua-string-corpus-proof-routing.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d7be1ef70a61310b845c8eb7b9033256f8a44c26f23d8aee561c479d0dfa5d94
 docs/knowledge/lua-string-helper-parity-closeout.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9f65c6846a60abe84a7765e0dd165d7227072bf4e8b73fb7e85e4dfd4220703a
 docs/knowledge/lua-string-predicate-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	36312db753f47c387cf974f8e4347c19d9df6ec9d2d8696ddc6bdaf73c853d1f
-docs/knowledge/lua-toolchain-package-policy.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	09dcfcb61d6091526b0766e4877882481ac5a9ef87eabaf3e27ace0ebcab4dfc
+docs/knowledge/lua-toolchain-package-policy.md	LUA-STARTUP-READING.2.2.1	fffb0491abbdaf59b4b18be2daebe1ccd854266a274496420f527127bdf86118
 docs/knowledge/lua-trace-controls-sinks.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	16173539ecda35cfa160551b18e08609d5a49daf76381694157be1c26be0e3aa
 docs/knowledge/lua-typed-source-compatibility-alias-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b84ab4296e84cb043d1c057812a34f48a5b5f1a28e56b4af5789e26659ab0faa
 docs/knowledge/lua-typed-source-location-dormant-red.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	07760887eecc55d0a08a2163a9063f49e71cf18b2105856330bdd9c3482ac3f8

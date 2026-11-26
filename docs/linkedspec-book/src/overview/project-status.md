@@ -2023,13 +2023,12 @@ Older runtime cards also need their global-mode, missing-container and future-ca
 wording reconciled under .2.1. Current engines reject global cursor overrides;
 nested writes create typed missing containers and explicit callable literals are implemented.
 
-**Known Lua toolchain limitation — primary identity drift:** the declared primary
-is PUC Lua 5.4.8, while the September 12 unversioned runtime and development package
-both resolve to 5.5.1. LuaJIT resolves to 2.1.1788460057. The wrapper and native builder
-select these independently without checking the declared target or an override's
-header compatibility. Current 5.5.1 observations establish no 5.4 conformance and
-do not change the supported target. Lua `.2.2.1` owns explicit selection/identity
-checks and `.2.2.2` the independent supported-runtime proof.
+**Lua primary toolchain identity:** the declared primary is PUC Lua 5.4.8. The
+September 12 unversioned runtime and development package both resolved to
+5.5.1. LuaJIT resolved to 2.1.1788460057. Lua `.2.2.1` verifies the selected
+interpreter, package and native headers before output. The repository-local
+5.4.8 pair passes the build and consumer setup checks. Complete supported-host
+conformance is owned by `.2.2.2`.
 The September 13 observation checks demonstrate a concrete consequence: PUC 5.5
 converts `error(nil,0)` into the string `<no error object>`, while LuaJIT preserves
 nil. A standalone probe reproduces this before LinkedSpec is imported. It matches

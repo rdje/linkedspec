@@ -19,7 +19,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
 ## Non-Goals
 
 - Enumeration, hashes and consumer execution grant no unread-source credit.
-- Source repairs remain behind startup .3/.4/.5; existing findings retain their owners.
+- ADR0123 governs scoped startup for source repairs; existing findings retain their owners.
 - No capacity increase, archive rewrite, source change or parked-feature activation.
 - ADR0117 closes Julia reading only; no Lua milestone exception is inferred.
 
@@ -604,7 +604,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 55021 bytes; ordered range SHA-256 `eba36de062d16494d3302a19f1c53aa03481e8a55d287ef9c69b52f704cc47e8`.
   Dependencies: .1.34 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Verification: Lua .1.35 completes recursive-observation, repeated-action and root-selection admission tests and reads root-core lines 1-204 in eight complete windows: 1,500 fragments /55,021 bytes; cumulative 35/51, 48,151 fragments /1,797,379 bytes. All 99 Lua sources remain baseline-identical; 69 files are fully read. Both installed hosts pass 828 assertions: recursive43, repeated175, root-admission139 and root-core-prefix57 each. Loaded emitted modules execute in the current host; observation binds rejected/aborted records before propagating typed errors. Neutral typed14/0/231, repeated8/0/54 and root7/0/54 pass. Existing .2.1 owns precise public-closeout guidance qualification; all thirty-three repair roots and earlier failures remain open. Next .1.36 completes root core/routes and reads rule-local cursor ranges; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-recursive-repeated-root-consumer-reading.md.
+  Verification: Exact prior field in docs/knowledge/lua-recursive-repeated-root-consumer-reading.md.
   Commit: `LUA-STARTUP-READING.1.35 - read recursive repeated-action and root-selection consumers`.
 
 - ID: `LUA-STARTUP-READING.1.36`
@@ -907,7 +907,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Goal: Restore the declared PUC Lua 5.4 primary proof and make runtime/header identity explicit.
   Evidence: September 12 .1.2 runtime census reports lua and pkg-config lua both 5.5.1, with LuaJIT 2.1.1788460057. The canonical lua-toolchain-package-policy declares PUC 5.4.8. The targeted wrapper selects unversioned lua and the builder independently selects pkg-config lua, with no target-version or header/runtime identity guard. No lua5.4/lua54 command, versioned pkg-config entry or installed Homebrew 5.4 tree was found in the inspected toolchain locations.
   Children: `.2.2.1`, `.2.2.2`
-  Dependencies: Startup .3/.4/.5 before toolchain/gate implementation; preserve the declared 5.4 target unless a separate explicit policy decision changes it.
+  Dependencies: ADR0123 scoped startup and the declared 5.4.8 toolchain policy.
   Acceptance: Establish a repository-local or explicitly documented read-only 5.4 runtime/development pair, bind and validate both identities before building, reject mismatch with precise diagnostics, and rerun required conformance on 5.4 plus LuaJIT. The measured .1.2 PUC process is 5.5.1; earlier unversioned passes did not record a 5.4 runtime identity and cannot establish it. Source reading itself grants no conformance admission.
   Reading .1.17 extension: Installed PUC5.5 fails one native and one generated semantic-observation assertion because error(nil,0) becomes the string <no error object>; LuaJIT passes both. A bare pcall/error probe without importing LinkedSpec reproduces the difference, while false/string/table identity controls agree. Official Lua5.5 manual section2.3 and ldebug.c luaG_errormsg document/implement this host change. Keep the declared5.4 target and restore matching runtime/header proof; do not rewrite the 5.4 nil-error expectations or translate that legitimate string back into nil.
   Reading .1.45 extension: Complete unchanged generated-observation tests again report exactly one of80 failures on installed PUC5.5, exit1: nil callback exact identity expected nil, got <no error object>. LuaJIT passes80/80. Query571 and the completely read/executed native prefix41 pass on both hosts; no fresh full-native or supported5.4 result is claimed. The existing child17 host-level cause applies unchanged; evidence verification preserves the failing exit and diagnostic, without another cause probe or oracle change.
@@ -916,18 +916,31 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.2.1`
-  Status: `pending`
+  Status: `done`
+  Activation: `812fe063ae64c1141a776ec28e01b9d9bdb15962`.
   Goal: Bind the PUC command and native headers to the declared primary version.
   Scope: Lua toolchain preparation/selection and native builder identity checks, repository-local storage and stable command guidance.
-  Dependencies: Parent .2.2 prerequisites; retrieve actual toolchain availability and existing policy before implementation.
-  Acceptance: Select one supported 5.4 runtime/header pair with explicit repository-root-derived configuration, verify identity before compilation, and prove wrong runtime, wrong headers and mismatched selections fail before artifacts. Preserve LuaJIT selection and same-volume storage; no global install or silent policy upgrade.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `canonical`
+  Focused checks: Storage oracle, three mismatches, dual-ABI loading and consumer setup, executed/rendered book.
+  Canonical trigger: Toolchain boundary requires an exact staged CI receipt.
+  Gate repair: Lua parser transitions and staged storage input bind exactly. Isolated recovery134 and both corruptions verified.
+  Locality: Exact relocated PUC pair, sandboxed six-family and outside-cwd probes pass.
+  Claim verification: none: Authored identity and compatibility cases.
+  Verification: Preimage accepted the wrong runtime. Three checks now reject before output. Exact .1.35 field and prior claim inputs retained.
+  Commit: `LUA-STARTUP-READING.2.2.1: verify PUC Lua runtime and header identity`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Builder accepts wrong PUC command.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Interpreter and pkg-config selected independently.
+  - [x] **FIX** — Verify runtime, package and actual C header before output.
+  - [x] **ADDRESSED (verified)** — Storage and three focused rejection cases.
+  - [x] **NO REGRESSION** — Load all three modules on the declared pair and LuaJIT.
+  - [x] **LOCKSTEP** — Execute both toolchain selections and update the book.
 
 - ID: `LUA-STARTUP-READING.2.2.2`
   Status: `pending`
   Goal: Reverify primary Lua conformance and close the runtime-identity gap.
-  Dependencies: .2.2.1 committed cleanly and matching primary runtime/header availability.
+  Dependencies: .2.2.1 clean, matching primary pair and safe malformed-regex diagnostics under .2.3.1.
   Acceptance: Run the complete relevant primary and LuaJIT component proof with explicit version evidence, preserve prior 5.5.1 observations as such, update public claims accurately and satisfy canonical toolchain/admission requirements before parent closeout.
   Reading .1.17 acceptance: Re-run both complete semantic native-observation121 and generated-observation80 consumers on the restored declared5.4 host and LuaJIT, with exact nil/false/string/table error identity controls. Retain the two measured installed5.5 failures as host-incompatibility evidence; an unrelated passing consumer does not close them.
   Verification: `pending`
@@ -2511,11 +2524,11 @@ all member limits and each actual leaf's checks. No unique evidence is discarded
 
 ## Current Frontier
 
-Lua literal and fluent ownership repairs pass focused checks. Carrier admission remains open.
+Lua lexical repairs pass focused checks. The runtime guard requires its exact canonical receipt.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.2.1` | `pending` | Bind the declared PUC runtime and native headers before carrier admission. |
+| 1 | `LUA-STARTUP-READING.2.3.1` | `pending` | Correct native regex diagnostics before complete Lua conformance. |
 
 ## Decisions
 

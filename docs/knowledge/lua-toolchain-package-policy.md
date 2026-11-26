@@ -12,6 +12,7 @@ answers:
   - does the Lua scaffold depend on LPeg
   - how does Lua build its PCRE2 matching adapter
   - where are Lua native artifacts written
+  - how does Lua reject mismatched PUC runtime and native headers
 date: 2026-07-15
 status: current
 tags: [lua, toolchain, package, tests, json, pcre2, lpeg, cache, LUA-BACKEND-PARITY]
@@ -51,6 +52,31 @@ not installed system commands. Manual use goes through `tools/run_lua_project_da
 ABI modules below managed repository scratch, exports `LUA_PATH`/`LUA_CPATH` for the child, and removes the native
 tree on exit. Direct low-level embedding may initialize the common project-data environment and call the guarded
 builder explicitly; no global Lua or native-module write occurs.
+
+`LUA-STARTUP-READING.2.2.1` checks three version sources before creating
+native output. The selected interpreter reports Lua 5.4.8 under `-E -v`, the
+`lua` pkg-config package reports 5.4.8, and the selected compiler validates the
+release macros from the actual `lua.h`. The header check and native compiler
+use the same Lua flags. The runtime and package name for LuaJIT stay separate.
+The configured local PUC pair's preparation and matching exports are in
+[[lua-staged-diagnostic-hard-caps]].
+
+Run `bash tools/test_lua_project_data_storage.sh` with that pair. Its wrong
+runtime, metadata and compiler header controls require an early diagnostic
+and prove absence of their output directories. The wrong-header include
+path contains spaces and the compiler has to reach its version assertion.
+The exact preimage accepted the wrong-runtime control. Current PUC5.4.8
+and LuaJIT load all three modules, and the managed primary CLI refuses the
+installed PUC5.5.1 default. The prepared word consumer passes its setup checks
+on both selected hosts. Deployment verification needs the committed builder
+revision and runs after landing. Canonical verification uses the controlled
+5.4.8 pair. Complete dual-ABI conformance remains separately owned.
+
+The process-locality probe copies the selected executable and four development
+headers byte for byte into its relocated checkout. It provides a relative
+`lua.pc` and passes the matching selections into its clean environment. The
+builder and primary CLI use that same pair. The sandboxed six-family probe
+and separate outside-checkout named-spec proof pass with the configured pair.
 
 Related facts: [[lua-project-data-ssd-storage]], [[lua-runtime-matching-state]], [[lua-backend-full-parity-plan]], [[native-in-memory-backend-contract]],
 [[user-observable-backend-cli-parity-contract]], [[primary-cli-strict-utf8-text-contract]].

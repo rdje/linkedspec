@@ -79,6 +79,39 @@ require_external_executable() {
  printf '%s\n' "$resolved"
 }
 
+relocate_lua_toolchain() {
+ local destination=$1
+ local command_name=${LINKEDSPEC_LUA_CMD:-lua}
+ local executable includedir version header
+
+ executable=$(command -v "$command_name") || fail "required PUC Lua command is unavailable: $command_name"
+ executable=$(realpath "$executable") || fail "cannot resolve PUC Lua command: $executable"
+ case "$executable" in
+  "$REPO_ROOT"/*) require_repo_path 'selected PUC Lua executable' "$executable" ;;
+  *) require_external_executable "$command_name" >/dev/null ;;
+ esac
+ includedir=$(pkg-config --variable=includedir lua) || fail 'cannot resolve the PUC Lua include directory'
+ [[ "$includedir" == /* && -d "$includedir" ]] || fail 'the PUC Lua package must identify an include directory'
+ version=$(pkg-config --modversion lua) || fail 'cannot resolve the PUC Lua package version'
+ [[ "$version" == '5.4.8' ]] || fail "relocated PUC Lua probe requires 5.4.8 headers, got $version"
+
+ mkdir -p -- "$destination/bin" "$destination/include" "$destination/pkgconfig"
+ cp -- "$executable" "$destination/bin/lua"
+ cmp -s "$executable" "$destination/bin/lua" || fail 'relocated PUC Lua executable differs from its input'
+ for header in lua.h luaconf.h lauxlib.h lualib.h; do
+  cp -- "$includedir/$header" "$destination/include/$header"
+  cmp -s "$includedir/$header" "$destination/include/$header" || fail "relocated Lua header differs: $header"
+ done
+ cat >"$destination/pkgconfig/lua.pc" <<'PACKAGE'
+Name: Lua
+Description: PUC Lua headers for the relocated process probe
+Version: 5.4.8
+Cflags: -I${pcfiledir}/../include
+PACKAGE
+ require_repo_path 'relocated PUC Lua executable' "$destination/bin/lua"
+ require_repo_path 'relocated PUC Lua package' "$destination/pkgconfig/lua.pc"
+}
+
 assert_probe_set() {
  local expected='caller-input dart julia lua perl rust tool'
  local actual
@@ -147,7 +180,7 @@ run_relocated_driver() {
 
  bash "$REPO_ROOT/tools/build_lua_native.sh" puc "$lua_native"
  require_repo_path 'relocated Lua native directory' "$lua_native"
- LUA_CPATH="$lua_native/?.so;;" run_primary_probe lua lua "$REPO_ROOT/lua/bin/linkedspec-lua"
+ LUA_CPATH="$lua_native/?.so;;" run_primary_probe lua "$LINKEDSPEC_LUA_CMD" "$REPO_ROOT/lua/bin/linkedspec-lua"
  passed+=(lua)
 
  PYTHONNOUSERSITE=1 bash "$REPO_ROOT/tools/run_python_project_data.sh" \
@@ -173,7 +206,7 @@ fi
 [[ "${LINKEDSPEC_RUN_ACTIVE:-}" == 1 ]] || fail 'process proof is not inside a managed run'
 require_repo_path 'managed run' "$LINKEDSPEC_RUN_DIR"
 
-for command_name in bash perl dart julia lua python3; do
+for command_name in bash perl dart julia python3; do
  require_external_executable "$command_name" >/dev/null
 done
 
@@ -231,6 +264,8 @@ clone_tree "$REPO_ROOT/.linkedspec-data/cache/dart-pub" \
  "$relocated_root/.linkedspec-data/cache/dart-pub"
 clone_tree "$REPO_ROOT/.linkedspec-data/cache/julia-depot" \
  "$relocated_root/.linkedspec-data/cache/julia-depot"
+relocated_lua="$relocated_root/.linkedspec-data/puc-toolchain"
+relocate_lua_toolchain "$relocated_lua"
 require_repo_path 'relocated checkout' "$relocated_root"
 
 profile_path="$relocated_root/project-data-process.sb"
@@ -308,6 +343,7 @@ set +e
   PUB_CACHE="$home_root/.pub-cache" JULIA_DEPOT_PATH="$home_root/.julia:" \
   LINKEDSPEC_DART_HOME="$home_root/.dart-tool" \
   LINKEDSPEC_JULIA_DEPOT_PATH="$home_root/.julia:" \
+  LINKEDSPEC_LUA_CMD="$relocated_lua/bin/lua" PKG_CONFIG_PATH="$relocated_lua/pkgconfig" \
   PYTHONPYCACHEPREFIX="$user_tmp/linkedspec-hostile-pycache" \
   "$relocated_root/tools/test_project_data_process_locality.sh" \
   --relocated-driver "$caller_input" "$system_tmp"

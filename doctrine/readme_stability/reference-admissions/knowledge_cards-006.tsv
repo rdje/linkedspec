@@ -69,7 +69,7 @@ docs/knowledge/lua-recognition-transaction-dormant-red.md	TYPE-REFERENCE-BOOK.1.
 docs/knowledge/lua-recognition-transaction-integration.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	abf470a2cecd09f35e06fbe9dc1634b1bc50afe4ea47aa3d477e85094f591187
 docs/knowledge/lua-recognition-transaction-private-authority.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	4a4985fd088ba4a6bb9dc4122de96150fb6c0f748fcb6323ee62b0403ac4ca93
 docs/knowledge/lua-recursive-observation-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	effa1d441512c9f537bd952b0f7e887db722420ed08b9d91fd57d61b2b0e1190
-docs/knowledge/lua-recursive-repeated-root-consumer-reading.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	006004eab0a03d81251da6d59fe039746cd2f017129c29cbe8900b02a4516e28
+docs/knowledge/lua-recursive-repeated-root-consumer-reading.md	LUA-STARTUP-READING.2.2.1	ea33fb3cf98fc9c226ddf59e2b7e764ffe4681a3b091536e926725abda997207
 docs/knowledge/lua-repeated-and-group-outcomes.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	3796d3243345c04a16d06196f0934510eafa127154ccb582416e45f847317b75
 docs/knowledge/lua-root-cursor-consumer-reading.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0a737ca590f61c8b592f518dc42875fbe7d9c2189ffc6c4caf7854bf6b441498
 docs/knowledge/lua-root-rule-selection-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c2dc4ab99c7b54b82ee71403678691c70afd674125e4823db251ba7380313760

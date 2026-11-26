@@ -80,6 +80,34 @@ pkg-config --exists libpcre2-8 || {
  exit 1
 }
 
+lua_flags_text=$(pkg-config --cflags "$lua_pkg") || fail "cannot read C flags for $lua_pkg"
+# Interpret the escaped spaces that pkg-config emits in include paths.
+# shellcheck disable=SC2162
+IFS=$' \t' read -a lua_flags <<< "$lua_flags_text"
+
+if [[ "$runtime" == puc ]]; then
+ puc_cmd=${LINKEDSPEC_LUA_CMD:-lua}
+ command -v "$puc_cmd" >/dev/null 2>&1 || fail "PUC Lua 5.4.8 runtime is required: $puc_cmd was not found"
+ report=$("$puc_cmd" -E -v 2>&1) || fail "PUC Lua 5.4.8 runtime is required: could not read the version of $puc_cmd"
+ read -r runtime_name runtime_version _ <<< "$report"
+ [[ "$runtime_name $runtime_version" == 'Lua 5.4.8' ]] ||
+  fail "PUC Lua 5.4.8 runtime is required: $puc_cmd reports $runtime_name $runtime_version"
+
+ package_version=$(pkg-config --modversion "$lua_pkg") || fail "cannot read the version of $lua_pkg"
+ [[ "$package_version" == '5.4.8' ]] ||
+  fail "pkg-config package lua must report 5.4.8 for the selected PUC runtime, got $package_version"
+
+ if ! "$CC_CMD" "${compiler_platform_flags[@]}" "${lua_flags[@]}" -x c -fsyntax-only - <<'HEADER'
+#include <lua.h>
+#if LUA_VERSION_NUM != 504 || LUA_VERSION_RELEASE_NUM != 50408
+#error "PUC Lua 5.4.8 headers are required"
+#endif
+HEADER
+ then
+  fail 'selected lua.h must match PUC Lua 5.4.8'
+ fi
+fi
+
 mkdir -p "$output_absolute"
 output=$(cd -P -- "$output_absolute" && pwd -P)
 [[ "$(device_id "$output")" == "$(device_id "$REPO_ROOT")" ]] ||
@@ -91,22 +119,20 @@ fi
 
 # shellcheck disable=SC2046
 "$CC_CMD" "${compiler_platform_flags[@]}" -std=c99 -O2 -fPIC -Wall -Wextra -Werror \
- $(pkg-config --cflags "$lua_pkg" libpcre2-8) \
+ "${lua_flags[@]}" $(pkg-config --cflags libpcre2-8) \
  "${link_flags[@]}" \
  "$REPO_ROOT/lua/native/regex_pcre2.c" \
  $(pkg-config --libs libpcre2-8) \
  -o "$output/linkedspec_regex_pcre2.so"
 
-# shellcheck disable=SC2046
 "$CC_CMD" "${compiler_platform_flags[@]}" -std=c99 -O2 -fPIC -Wall -Wextra -Werror \
- $(pkg-config --cflags "$lua_pkg") \
+ "${lua_flags[@]}" \
  "${link_flags[@]}" \
  "$REPO_ROOT/lua/native/filesystem_native.c" \
  -o "$output/linkedspec_filesystem_native.so"
 
-# shellcheck disable=SC2046
 "$CC_CMD" "${compiler_platform_flags[@]}" -std=c99 -O2 -fPIC -Wall -Wextra -Werror \
- $(pkg-config --cflags "$lua_pkg") \
+ "${lua_flags[@]}" \
  "${link_flags[@]}" \
  "$REPO_ROOT/lua/native/mcp_system.c" \
  -o "$output/linkedspec_mcp_system.so"

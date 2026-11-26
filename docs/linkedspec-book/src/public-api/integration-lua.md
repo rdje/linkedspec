@@ -33,19 +33,37 @@ Standard Lua `debug.getinfo` is needed for this module-relative lookup.
 
 ## Select a runtime and matching native products
 
-The verified host is **macOS arm64**, with these installed identities:
+The setup verifier passes on **macOS arm64** with these toolchain selections.
 
 | Route | Interpreter | Header package | Matching library |
 | --- | --- | --- | --- |
-| PUC Lua | Lua 5.5.1 | `pkg-config lua` 5.5.1 | PCRE2 10.48 |
+| PUC Lua | Lua 5.4.8 | `pkg-config lua` 5.4.8 | PCRE2 10.48 |
 | LuaJIT | LuaJIT 2.1.1788460057 | `pkg-config luajit` 2.1.1788460057 | PCRE2 10.48 |
 
-The repository's declared PUC target remains 5.4; this guide's measured 5.5 route
-does not establish 5.4 conformance or change that target. The existing native
-malformed-regex error formatter can fail on the measured PUC host. These setup
-checks use valid regex fixtures and do not establish invalid-regex handling.
-The target-selection and formatter repairs remain tracked in the
-[backend status](../overview/project-status.md).
+The native builder checks the PUC executable, the `lua` package version and
+the actual `lua.h` selected by the compiler before it creates output. All three
+must identify Lua 5.4.8. A default `lua` reporting 5.5.1 fails with a version
+diagnostic. Earlier PUC setup and deployment measurements used the former 5.5.1
+build route. The current setup uses valid patterns. Native malformed-regex
+handling remains tracked in the [backend status](../overview/project-status.md).
+
+For a matching build and `lua.pc` already prepared in repository-local
+storage, set the following from the LinkedSpec checkout root. The PUC launcher
+and consumer verifiers resolve `lua` from `PATH`.
+
+```sh
+lua_root="$PWD/.linkedspec-data/toolchains/puc-lua-5.4.8"
+puc_bin="$lua_root/lua-5.4.8/src"
+export PATH="$puc_bin:$PATH"
+export LINKEDSPEC_LUA_CMD="$puc_bin/lua"
+export PKG_CONFIG_PATH="$lua_root/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+bash tools/run_lua_project_data.sh puc -e 'local l = require("linkedspec"); print(l.backend_name())'
+```
+
+The command prints `lua` with that pair. The same selections apply to the
+native builder, `tools/run_lua_local.sh`, and local CI. Use
+`includedir=${pcfiledir}/../lua-5.4.8/src` and `Cflags: -I${includedir}` in the
+repository-local `lua.pc` to follow the checkout when it moves.
 
 Initial native preparation needs a C99 compiler, `pkg-config`, the selected Lua
 development headers and PCRE2 development headers/library. The interpreter,
@@ -96,11 +114,10 @@ pkg-config --modversion luajit libpcre2-8
 bash "$LINKEDSPEC_ROOT/tools/build_lua_native.sh" luajit "$APP_ROOT/build/native/luajit"
 ```
 
-Choose either route; building both is useful when your application tests both
-runtimes. The builder selects the `lua` or `luajit` header package independently
-of the executable, so check their identities together. The verifier compares the
-actual interpreter banner with the selected header package on the demonstrated
-routes. A different toolchain needs its own matching build and verification.
+Build both products if your application tests both runtimes. The builder uses
+`lua` for the PUC header package and `luajit` for the LuaJIT package. The setup
+verifier compares the actual interpreter banner with the package and checks the
+native modules from the built directory.
 
 On macOS the default builder invokes the selected developer tree's real `clang`
 and supplies its SDK explicitly. This avoids the Apple compiler-selection shim's

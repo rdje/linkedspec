@@ -1,18 +1,18 @@
 # MEMORY
 
-- activation_commit: `3c18c19368407342be50137c492d7cb1ec0c70ef` — clean activation for scoped artifact cleanup.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.24.11`, subject `LUA-STARTUP-READING.2.24.11: remove consumed Lua parser preimages`.
-- active_work_unit: `LUA-STARTUP-READING.2.24.11` completed after exact source and post-removal checks.
+- activation_commit: `812fe063ae64c1141a776ec28e01b9d9bdb15962` — clean activation for the PUC Lua identity guard.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.2.1`, subject `LUA-STARTUP-READING.2.2.1: verify PUC Lua runtime and header identity`.
+- active_work_unit: `LUA-STARTUP-READING.2.2.1` verifies the declared PUC runtime and build headers. Exact canonical receipt governs this commit.
 - run_state: PNT in progress.
-- next_action: Bind Lua's default command and native headers to the declared PUC5.4 target under `LUA-STARTUP-READING.2.2.1`.
+- next_action: Check the committed Lua deployment consumer on both ABIs, then resume native diagnostics under `LUA-STARTUP-READING.2.3.1`.
 - in_flight_uncommitted: None after landing this slice; no running job.
-- latest_checkpoint: Lua fluent35, whole-token168, Unicode1542 and directly dependent suites pass per host. Exact continued book example returns7, detached CLI exits1.
-- current_home: docs/knowledge/lua-spec-parser-validator-reading-and-lexical-gaps.md and docs/knowledge/lua-staged-diagnostic-hard-caps.md. Default pair guard is .2.2.1; full conformance stays .2.2.2-owned.
+- latest_checkpoint: The PUC builder rejects three toolchain mismatches before output. The repository-local PUC5.4.8 pair and LuaJIT each load three modules. Exact book command prints lua.
+- current_home: docs/knowledge/lua-toolchain-package-policy.md and docs/knowledge/lua-native-readme-and-action-ast-reading.md. Use the controlled pair recipe in lua-staged-diagnostic-hard-caps.md. Full conformance stays .2.2.2-owned.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
 - other_product_homes: docs/knowledge/dart-large-number-helper-corruption.md; docs/knowledge/dart-helper-unicode-order-gap.md; docs/knowledge/dart-slice-end-overflow.md. Use Knowledge Map if a path/query changed; do not excavate old live chronology.
-- canonical_boundary: Julia regex-brace .2.21.2 passed at 7e6d0a859. Lua .2.24.1.1–.5.2 and .2.24.7–.10 are focused. Lua carrier .2.24.6 and shared parity .54.3 remain open. Julia selector admission stays .2.23.2-owned.
+- canonical_boundary: Runtime guard .2.2.1 lands with an exact canonical receipt. Lua lexical repairs, including .2.24.10, are focused. Lua carrier .2.24.6 and shared parity .54.3 remain open. Julia selector admission stays .2.23.2-owned.
 - deferred_verification: Julia2.22.3/2.23.2/2.24.2; Dart2.22.2/2.23.2/70.3 and older native admission leaves retain owners until the product set is ready; startup54.3/full3.2/51.1 remain.
 - deferred_decisions: Hard caps settled and native/carrier adoption complete under shared2.17.3; canonical receipt governs landing. Mixed2.12.4 and Entry3.2.3.1 retain nonblocking questions.
 - secondary_findings: DART2.30 owns node charge27 versus peer1; DART2.27/ SPEC…7.2.2.1 retain their prior secondary owners.
@@ -22,4 +22,4 @@
 - cleanup: 2026-11-26T14:47:17Z, four consumed exact Git preimage copies removed under .2.24.11. Scope and regeneration commands are in the cleanup record and engineering notes.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
-- session_health: Resume from committed Lua fluent ownership and the declared runtime/header guard.
+- session_health: Resume from the committed Lua toolchain guard and the native diagnostic repair.

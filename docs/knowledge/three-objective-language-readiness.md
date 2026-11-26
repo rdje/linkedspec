@@ -434,3 +434,18 @@ and84,613,241 bytes are restored, deterministic capture agrees, and all22 recove
 and tracked writes remain0. The reader observes246 inputs; its complete input set
 is256, adding only the five authored diagnostic support files to the prior251.
 Exact staged canonical acceptance remains required before landing.
+
+## November 26 Lua audit inputs
+
+`LUA-STARTUP-READING.2.2.1` owns the two executable input updates needed by
+canonical verification. The action parser's original live image is the
+`7e6d0a859` checkpoint. Its two committed successors are `870b5ac34` and
+`bfa9e1280`. The audit checks both exact parents and source bodies before
+presenting the earlier image to the existing replay. The staged Lua storage
+oracle uses the same exact preimage check against `812fe063a` and a bound
+candidate digest.
+
+The isolated recovery command restores the original 134 inputs byte for
+byte, rejects a distinct mutation of each Lua input, and makes zero original
+log reads or tracked writes. Historical runtime results retain their dates.
+Lua carrier execution proof remains with `.2.24.6`.

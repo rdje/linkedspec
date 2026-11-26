@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua fluent ownership is focused-verified. Periodic artifact cleanup is complete and the declared PUC runtime and header guard is next.
+The PUC Lua builder verifies the declared runtime and headers. Native regex diagnostics are the next Lua repair.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.24.11 removed four exact Git preimage copies and verified their absence.
+LUA-STARTUP-READING.2.2.1 rejects three PUC mismatches before output. Both ABI module sets and the book command pass.
 
 ## Next Action
 
-Bind the declared PUC runtime and matching build headers under LUA-STARTUP-READING.2.2.1.
+Repair native Lua regex diagnostics under LUA-STARTUP-READING.2.3.1 before complete Lua conformance.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.2.1 — PUC5.4.8 runtime, package and header checks pass with all three rejection cases.
 - LUA-STARTUP-READING.2.24.11 — Four verified local preimages removed and checked absent.
 - LUA-STARTUP-READING.2.24.10 — Continued fluents retain their owners and detached calls fail validation. Fluent35 and book pass.
 - LUA-STARTUP-READING.2.24.5.2 — Compact multiline literal bytes and ordinary indentation are preserved. Compact16 and book pass.
@@ -29,7 +30,6 @@ Bind the declared PUC runtime and matching build headers under LUA-STARTUP-READI
 - JULIA-STARTUP-READING.2.20.2 — Compact source round-trips, execution and exact validation across routes. Route220, direct368 and book pass.
 - SESSION-STARTUP-READING.97 — Rust suffix diagnostics and recognized sibling retention. Selected40, parser32 and executed book pass.
 - JULIA-STARTUP-READING.2.19.2 — Route180, observation30 and source137 pass. Canonical CI receipt promoted at 5867deaba.
-- JULIA-STARTUP-READING.2.19.1 — Member suffix retention and whole malformed method diagnostics. Frozen 137, direct 894 and book pass.
 
 ## History
 
