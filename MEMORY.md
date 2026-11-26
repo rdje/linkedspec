@@ -1,18 +1,18 @@
 # MEMORY
 
-- activation_commit: `3d0bdfb89e6276f4a883def55990c24d55d332b5` — clean activation for Julia suffix route verification.
-- latest_completed_leaf: `JULIA-STARTUP-READING.2.19.2`; subject `JULIA-STARTUP-READING.2.19.2: verify member suffix routes`.
-- active_work_unit: `JULIA-STARTUP-READING.2.19.2` completed with supported-route checks and receipt-bound admission.
+- activation_commit: `5867deabaa049762d8cf16eb8476b7eb3da412f0` — clean activation for Rust suffix repair.
+- latest_completed_leaf: `SESSION-STARTUP-READING.97`, subject `SESSION-STARTUP-READING.97: reject unsupported Rust member suffixes`.
+- active_work_unit: `SESSION-STARTUP-READING.97` completed with focused checks and executed book examples.
 - run_state: PNT in progress.
-- next_action: Activate `SESSION-STARTUP-READING.97` and repair Rust ordinary member suffix loss.
+- next_action: Activate `JULIA-STARTUP-READING.2.20.2` for compact argument verification through the supported Julia routes.
 - in_flight_uncommitted: None after landing this slice; no running job.
-- latest_checkpoint: Julia suffix routes180, original observation30 and source137 pass. Earlier intrinsic action diagnostics retain precedence and Raw source stays visible. Exact staged canonical receipt required.
-- current_home: docs/knowledge/julia-parser-member-suffix-loss.md; docs/knowledge/rust-body-parser-lexical-boundary-defects.md. Rust .97 owns the peer defect. Julia compact .2.20.2 and brace .2.21.2 stay pending.
+- latest_checkpoint: Rust suffix selected40, parser32 and two executed book examples pass. The normal file API reports a typed parse error. The CLI rejects both source options.
+- current_home: docs/knowledge/rust-body-parser-lexical-boundary-defects.md and docs/knowledge/julia-parser-member-suffix-loss.md. Julia compact .2.20.2 and brace .2.21.2 are the remaining route-verification leaves.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
 - other_product_homes: docs/knowledge/dart-large-number-helper-corruption.md; docs/knowledge/dart-helper-unicode-order-gap.md; docs/knowledge/dart-slice-end-overflow.md. Use Knowledge Map if a path/query changed; do not excavate old live chronology.
-- canonical_boundary: Reference-scope migration .2.29 passed canonical CI. Shared diagnostic proof retains historical78091187/69 inputs. Broader selector admission stays .2.23.2-owned.
+- canonical_boundary: Julia suffix .2.19.2 passed canonical CI with the exact committed receipt at 5867deaba. Rust .97 is focused. Shared diagnostic proof retains historical78091187/69 inputs. Broader selector admission stays .2.23.2-owned.
 - deferred_verification: Julia2.22.3/2.23.2/2.24.2; Dart2.22.2/2.23.2/70.3 and older native admission leaves retain owners until the product set is ready; startup54.3/full3.2/51.1 remain.
 - deferred_decisions: Hard caps settled and native/carrier adoption complete under shared2.17.3; canonical receipt governs landing. Mixed2.12.4 and Entry3.2.3.1 retain nonblocking questions.
 - secondary_findings: DART2.30 owns node charge27 versus peer1; DART2.27/ SPEC…7.2.2.1 retain their prior secondary owners.
@@ -21,4 +21,4 @@
 - cleanup: Last record2026-11-21T05:17:44Z; due secondary cleanup remains deferred while product work is available. Preserve authored/unique inputs and active outputs; generated data stays ignored on this repository volume.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
-- session_health: Resume from the committed Julia suffix admission and Rust defect owner.
+- session_health: Resume from the committed Rust repair and Julia compact route verification owner.

@@ -6,6 +6,7 @@ use linkedspec_runtime::spec_loader::{
 use serde_json::Value;
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::process::Command;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 const CONTRACT: &str =
@@ -261,4 +262,64 @@ fn projects_parse_and_validation_failures_as_structured_json() {
             "requested": "Missing"
         })
     );
+}
+
+#[test]
+fn ordinary_member_suffix_fails_before_native_execution() {
+    let scratch = ScratchDirectory::new("rule-member-suffix");
+    let options = SpecLoadOptions::new(&scratch.path);
+    let request = SpecRequest::path("source.spec");
+    let valid = "Top:: /x/ E { return(\"ok\") } # note\n";
+    let invalid = "Top:: /x/ E { return(\"ok\") } @unexpected\n";
+
+    for (source, expected_exit) in [(invalid, 1), (valid, 0)] {
+        fs::write(scratch.path.join(request.requested()), source).expect("write spec fixture");
+        let loaded = load_and_compile_spec(&request, &options);
+        if expected_exit == 1 {
+            let error = loaded.expect_err("unsupported suffix must fail before compilation");
+            assert_eq!(error.stage, SpecPipelineStage::ParseSpec);
+            assert_eq!(error.code, SpecPipelineCode::SpecParseFailed);
+            assert_eq!(
+                error.detail.as_deref(),
+                Some(concat!(
+                    "rule parse after function extraction failed: parse error at line 1: ",
+                    "unsupported rule body remainder: @unexpected"
+                ))
+            );
+        } else {
+            assert_eq!(
+                loaded
+                    .expect("compile comment control")
+                    .into_engine()
+                    .execute_value("x", &ExecutionOptions::new())
+                    .expect("execute comment control"),
+                Value::String("ok".to_string())
+            );
+        }
+
+        for args in [
+            ["--inline-spec", source],
+            ["--spec-file", request.requested()],
+        ] {
+            let output = Command::new(env!("CARGO_BIN_EXE_linkedspec-rust"))
+                .current_dir(&scratch.path)
+                .args(args)
+                .args(["--input", "x"])
+                .output()
+                .expect("run the primary Rust CLI");
+            assert_eq!(output.status.code(), Some(expected_exit), "{source:?}");
+            if expected_exit == 1 {
+                assert!(output.stdout.is_empty(), "invalid source executed");
+                assert!(
+                    String::from_utf8_lossy(&output.stderr).contains("parser compilation failed")
+                );
+            } else {
+                assert!(output.stderr.is_empty(), "{:?}", output.stderr);
+                assert_eq!(
+                    serde_json::from_slice::<Value>(&output.stdout).expect("read CLI result"),
+                    Value::String("ok".to_string())
+                );
+            }
+        }
+    }
 }

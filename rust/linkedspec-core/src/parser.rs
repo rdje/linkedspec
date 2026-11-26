@@ -337,7 +337,7 @@ fn parse_inline_body(
             elements.is_empty(),
         )?
         else {
-            retain_lifecycle_remainder(&mut elements, &trimmed, remaining_origin_i + 1)?;
+            handle_unrecognized_remainder(&mut elements, &trimmed, remaining_origin_i + 1)?;
             break;
         };
         // The remainder can start on a consumed block's closing line, while
@@ -469,7 +469,7 @@ fn parse_body_elements(lines: &SourceLines<'_>, i: &mut usize) -> Result<Vec<Bod
                 break;
             }
         } else {
-            retain_lifecycle_remainder(&mut elements, &trimmed, remaining_origin_i + 1)?;
+            handle_unrecognized_remainder(&mut elements, &trimmed, remaining_origin_i + 1)?;
             break;
         }
     }
@@ -484,9 +484,9 @@ fn parse_body_elements(lines: &SourceLines<'_>, i: &mut usize) -> Result<Vec<Bod
     Ok(elements)
 }
 
-// Retain only the same-line lifecycle-I suffix already governed by validation.
-// Unrelated Raw compatibility keeps its existing owners and behavior.
-fn retain_lifecycle_remainder(
+// Preserve the existing lifecycle-I Raw carrier. Other suffix errors belong to
+// source parsing, where we know this text followed a recognized member.
+fn handle_unrecognized_remainder(
     elements: &mut Vec<BodyElement>,
     remainder: &str,
     line: usize,
@@ -494,27 +494,31 @@ fn retain_lifecycle_remainder(
     let Some(previous) = elements.last() else {
         return Ok(());
     };
-    if matches!(&previous.kind, BodyElementKind::CodeBlock { lifecycle, .. } if lifecycle == "I") {
-        let retained_end_line = previous
-            .line
-            .saturating_add(previous.source.matches('\n').count());
-        // Compact multiline calls retain marker-only source. Reject their
-        // unsupported tail here, where its actual closing-line origin is known,
-        // rather than manufacturing source provenance for later validation.
-        if line > retained_end_line {
-            return Err(LinkedSpecError::Parse {
-                line,
-                message: format!("unsupported lifecycle block remainder: {remainder}"),
-            });
-        }
-        elements.push(BodyElement::new(
-            BodyElementKind::Raw {
-                text: remainder.to_string(),
-            },
-            remainder,
+    if !matches!(&previous.kind, BodyElementKind::CodeBlock { lifecycle, .. } if lifecycle == "I") {
+        return Err(LinkedSpecError::Parse {
             line,
-        ));
+            message: format!("unsupported rule body remainder: {}", remainder.trim_end()),
+        });
     }
+
+    let retained_end_line = previous
+        .line
+        .saturating_add(previous.source.matches('\n').count());
+    // Multiline compact calls retain only the marker as source. Report the
+    // error here while the actual closing line is available.
+    if line > retained_end_line {
+        return Err(LinkedSpecError::Parse {
+            line,
+            message: format!("unsupported lifecycle block remainder: {remainder}"),
+        });
+    }
+    elements.push(BodyElement::new(
+        BodyElementKind::Raw {
+            text: remainder.to_string(),
+        },
+        remainder,
+        line,
+    ));
     Ok(())
 }
 
@@ -760,9 +764,11 @@ fn parse_single_element(
 
     // 9. Fluent chain
     if let Some(caps) = re_fluent.captures(trimmed) {
+        let (calls, remainder) = parse_fluent_chain_with_remainder(trimmed, line_num)?;
+        if calls.is_empty() {
+            return Ok(None);
+        }
         let full_match = caps.get(0).unwrap();
-        let calls = parse_fluent_chain(trimmed, line_num)?;
-        let remainder = String::new(); // fluent chain consumes rest of line
         let elem = BodyElement::new(
             BodyElementKind::FluentChain { calls },
             full_match.as_str(),
@@ -1337,24 +1343,20 @@ fn skip_ascii_ws(bytes: &[u8], mut pos: usize) -> usize {
     pos
 }
 
-/// Parse a fluent chain like `.method(args).method2(more_args)` into FluentCall list.
-fn parse_fluent_chain(text: &str, line: usize) -> Result<Vec<FluentCall>> {
-    parse_fluent_chain_with_remainder(text, line).map(|(calls, _)| calls)
-}
-
 /// Parse a fluent chain and return the unconsumed suffix after the chain.
 fn parse_fluent_chain_with_remainder(text: &str, line: usize) -> Result<(Vec<FluentCall>, String)> {
     let mut calls = Vec::new();
     let mut remaining = text.trim();
 
-    while remaining.starts_with('.') {
-        remaining = &remaining[1..]; // consume '.'
-        // Find method name
-        let name_end = remaining
+    while let Some(after_dot) = remaining.strip_prefix('.') {
+        let name_end = after_dot
             .find(|c: char| !c.is_alphanumeric() && c != '_')
-            .unwrap_or(remaining.len());
-        let method = remaining[..name_end].to_string();
-        remaining = &remaining[name_end..];
+            .unwrap_or(after_dot.len());
+        if name_end == 0 {
+            break;
+        }
+        let method = after_dot[..name_end].to_string();
+        remaining = &after_dot[name_end..];
 
         // Horizontal spacing belongs to a following argument list, not to a
         // parameterless call's unconsumed suffix.

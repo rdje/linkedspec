@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-26 — reject unsupported Rust member suffixes
+
+SESSION-STARTUP-READING.97 reports extra text after ordinary rule members at source parse with its physical line. Standalone fluent chains forward recognized siblings and malformed tails. The native file pipeline and both CLI source options reject the malformed form. The focused suites and executed book examples pass.
+
 ## 2026-11-25 — verify Julia suffix behavior across supported routes
 
 JULIA-STARTUP-READING.2.19.2 verifies source, restored AST, staged, loader, CLI, semantic and generated routes. It preserves the intrinsic error in an initial action when a header-shaped suffix is also malformed. The raw tail stays available for validation. A separate Rust suffix-loss defect is owned by SESSION-STARTUP-READING.97. The exact staged canonical receipt governs this admission.

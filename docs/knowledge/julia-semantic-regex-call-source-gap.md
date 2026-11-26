@@ -155,3 +155,12 @@ include("julia/test/semantic_index_query_public_test.jl")
 '
 bash tools/run_python_project_data.sh tools/check_semantic_introspection_contract.py
 ```
+
+## Exact closed JULIA-STARTUP-READING.1.26 detail
+
+These fields preserve the accepted historical reading and intake.
+
+```text
+  Comprehension: Completes typed action-owner count/contract checks, retained function-body reparse/normalization/equality and conservative fixed-point shapes. Function source uses a unique shell enclosing the exact staged body span. Call-site scanner balances parentheses and skips selected strings/regexes, but its regex-start exclusions cause confirmed wrong ownership. Compilation outcomes retain private parsed/validated/compiled state, native/fallback diagnostics and detached entry/generated-plan metadata; only fatal process exceptions rethrow. SemanticIndex copies strict UTF-8 text/bytes, applies source ceilings, hides ordinary properties, builds immutable byte/scalar/line/column maps and validates exact range boundaries. Options/source-integer/error-freezing suffix remains unread.
+  Findings: New .2.15.1/.2 own grouped/whitespace regex source correlation. Startup .67.2 additionally owns the confirmed null Julia aggregate binding source; array calls themselves are retained. Valid/arity-rejection/repeated-binding controls do not reproduce other specific Perl/Rust/Dart defects. Existing startup .22 and every earlier repair remain pending.
+```

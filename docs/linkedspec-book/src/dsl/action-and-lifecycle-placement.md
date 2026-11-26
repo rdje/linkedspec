@@ -476,9 +476,25 @@ Julia reports the earlier action diagnostic during validation. The parsed
 source still retains the suffix. A valid action followed by a header-shaped
 suffix reports the ordinary unrecognized-body error.
 
-Rust rejects unsupported tails after lifecycle `I`. After an ordinary regex
-member, `Top:: /x/ @unexpected` can currently exit successfully with null.
-Broader Rust suffix retention is tracked separately.
+Rust reports an unsupported suffix following an ordinary rule member as a
+source parse error. The rule parser and file-loading APIs report the physical
+line and the unrecognized text. For example, this source reports
+`parse error at line 1: unsupported rule body remainder: @unexpected`:
+
+```text
+Top:: /x/ E { return("ok") } @unexpected
+```
+
+The primary Rust CLI exits with status `1` and reports `parser compilation failed`.
+Replace the suffix with a comment and the same rule returns `"ok"` for input `x`:
+
+```text
+Top:: /x/ E { return("ok") } # comment
+```
+
+For a multiline member, the error uses the physical closing line. The parser
+accepts supported members and comments after a closing delimiter. Suffixes after
+braced initial (`I`) blocks retain their existing validation-stage diagnostic.
 
 ### Regex braces in rule blocks
 

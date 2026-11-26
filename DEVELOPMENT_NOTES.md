@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-26 — reject Rust source suffixes without changing Raw validation
+
+SESSION-STARTUP-READING.97 shares the source boundary after a recognized member in both parser loops. The existing I-specific Raw and compact error branches remain. The standalone fluent member returns the unused suffix, and a dot without a method name stays in it. The typed error uses the real source or closing line. Five new groups were RED on the preimage. Selected integration40 and parser32 pass, with two exact CLI book examples and the rendered page. Two exact closed Julia .1.26 fields moved to its semantic call-source card after full-node byte reconstruction.
+
 ## 2026-11-25 — preserve earlier action errors during suffix validation
 
 Two recursive-observation fixtures previously reported invalid action target and operand errors. Retaining their header-shaped raw suffix made validation report the later source error first. Checking the preceding initial action on that shape restores the intrinsic diagnostic while leaving the raw node visible and invalid. Julia route180, original observation30 and source137 pass. Perl CLI, Dart28 and Lua166 per ABI are finite counterpart results. Rust exits0 on ordinary regex tails because both loops route through an I-only retainer. Startup .97 owns the next repair. Exact closed .1.22/.1.23/.1.24 detail routes to existing staged and Unicode cards.

@@ -16,17 +16,19 @@ answers:
   - what source provenance do compact Rust lifecycle calls retain
   - why does a quoted closing parenthesis fail in a Rust lifecycle fluent call
   - why does Rust accept an invalid suffix only on a rule header line
+  - how does Rust reject unsupported text after an ordinary rule member
   - why does a regex closing brace truncate Perl lifecycle code
   - why does Rust reject a regex closing brace inside a lifecycle block
   - which tasks own compact fluent header suffix and outer regex brace repairs
-date: 2026-11-20
-status: Prior compact/header and Perl54.1 repairs focused; Rust ordinary54.2.1 and compound54.2.2 implemented; full51.1/parity54.3 remain
+date: 2026-11-26
+status: Compact/header, Rust ordinary suffix97 and brace capture54.2 repairs focused. Full51.1 and parity54.3 remain.
 tags: [rust, perl, parser, lifecycle, fluent, regex, diagnostics, SESSION-STARTUP-READING]
 evidence: "Historical .3.3.9 establishes the September baseline. Current52.1/52.2 authored core/runtime literal, spacing and source-fidelity tests plus the public emitted example pass with actual CLI RED controls. Perl52.5 public capture/normal/emitted recurrence repairs literal boundaries including attached conditions. Full admission remains51.1-owned."
 reverify:
   - "CARGO_BUILD_JOBS=1 bash tools/run_cargo_local.sh test --manifest-path rust/Cargo.toml --locked --offline -j 1 -p linkedspec-core -p linkedspec-runtime --test regex_brace_rule_blocks -- --test-threads=1"
   - "bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/regex_brace_rule_blocks.t t/standalone_lifecycle_block_perl_contract.t t/compact_fluent_literals.t"
   - "CARGO_BUILD_JOBS=1 bash tools/run_cargo_local.sh test --manifest-path rust/Cargo.toml --locked --offline -j 1 -p linkedspec-core -p linkedspec-runtime --test header_lifecycle_remainder -- --test-threads=1"
+  - "CARGO_BUILD_JOBS=1 bash tools/run_cargo_local.sh test --manifest-path rust/Cargo.toml --locked --offline -j 1 -p linkedspec-core -p linkedspec-runtime --test member_suffix_remainder --test spec_loader -- --test-threads=1"
   - "bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/compact_fluent_literals.t t/actionir_ast_parser.t"
   - "bash tools/run_cargo_local.sh test --manifest-path rust/Cargo.toml --locked --offline -j 1 -p linkedspec-core -p linkedspec-runtime --test fluent_argument_literals --test fluent_argument_whitespace --test action_source_fidelity -- --test-threads=1"
   - "CARGO_BUILD_JOBS=1 bash tools/run_cargo_local.sh test --manifest-path rust/Cargo.toml --locked --offline -j 1 -p linkedspec-runtime --test source_emitter emitted_compact_fluent_literal_example_preserves_boundaries -- --exact --test-threads=1"
@@ -102,9 +104,9 @@ Rust compact-call acceptance criteria.
 
 ## Current Rust header-suffix repair
 
-SESSION-STARTUP-READING.53 makes inline header parsing retain the unsupported suffix
+SESSION-STARTUP-READING.53 made inline header parsing retain the unsupported suffix
 already retained by body-line lifecycle parsing. Both paths call one narrow
-`retain_lifecycle_remainder` helper after lifecycle I; other legacy Raw compatibility
+retainer after lifecycle I. Other legacy Raw compatibility
 keeps its previous behavior. Before repair, normal CLI accepts header `@unexpected`
 and returns"ok", while its body-line twin fails compilation. The authored core test
 is RED because the element after the header block is already the following regex,
@@ -136,13 +138,34 @@ example returns"header-tail" through the file CLI and runtime carriers. Full51.1
 remains deferred; emitted source format is unchanged and no new independent emitted
 crate/full-CI proof is claimed for this slice. Outer regex-brace54 stays separate.
 
-November 25 counterpart census under `JULIA-STARTUP-READING.2.19.2` uses
+The November 25 counterpart census under `JULIA-STARTUP-READING.2.19.2` used
 the normal Rust binary from the canonical build. `Top:: /x/ @unexpected`
-and its separate body-line twin both exit 0 with `null`. The corresponding
-tail after an explicit lifecycle I exits 1. The inline and body loops call
-`retain_lifecycle_remainder` after a failed element parse. Its I-only check
-leaves the other unrecognized text behind. `SESSION-STARTUP-READING.97`
-owns the broader source repair. The narrower .53 evidence remains valid.
+and its separate body-line twin both exited 0 with `null`. The corresponding
+tail after an explicit lifecycle I exited 1. The baseline also accepted tails
+after a multiline action, a standalone fluent call and a continued chain.
+
+## Ordinary Rust member suffixes (SESSION-STARTUP-READING.97)
+
+`parse_inline_body` and `parse_body_elements` share
+`handle_unrecognized_remainder`. Once a physical line has produced a recognized
+member, a failed next-element parse yields a typed `LinkedSpecError::Parse`
+with the actual suffix line and text. Leading and trailing whitespace delimits
+the diagnostic text, while internal whitespace and Unicode stay intact. The
+existing I Raw carrier and compact multiline I diagnostic keep their contracts.
+Legacy Raw before a recognized member and AST JSON validation stay compatible.
+
+A standalone fluent chain passes remaining text back to the ordinary member
+loop. The common scanner leaves a dot without a method name in the remainder.
+This also catches an incomplete continuation following an action edge. A valid
+next member or comment is still handled by the ordinary parser. The focused
+core tests exercise both layouts, CRLF, closing-line positions, and same-line
+siblings. The runtime file loader reports `SpecParseFailed` with the exact
+detail. Both CLI source options exit 1 with the existing summary and empty
+stdout for malformed source. The positive twin returns `"ok"` in all three.
+Five authored test groups failed on the preimage. Selected integration suites
+then passed 40 groups, including direct action source, fluent literal/spacing and
+I Raw compatibility. The core parser unit filter passed 32. Both book examples
+were run verbatim with the normal CLI and the public page rendered successfully.
 
 ## Compact calls and header suffixes
 

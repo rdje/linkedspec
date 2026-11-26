@@ -2096,9 +2096,20 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Commit: `pending`
 
 - ID: `SESSION-STARTUP-READING.97`
-  Status: `pending`
-  Goal: Retain unsupported Rust rule-body suffixes after ordinary parsed members.
-  Priority: Next product repair after Julia .2.19.2 admission.
-  Reproduce: Rust CLI accepts `Top:: /x/ @unexpected` and its body-line twin with exit 0 and null. Explicit lifecycle I rejects the tail. `parse_inline_body` and `parse_body_elements` only retain failed suffixes through `retain_lifecycle_remainder`, which handles I.
-  Acceptance: Reject unsupported inline and body tails with exact source/line, preserve comments, valid siblings and .53 lifecycle compatibility, separate source parsing from serialized legacy Raw as needed, and align the book. Scope and focused proof draw on the bounded counterparts in Julia .2.19.2.
-  Commit: `pending`
+  Status: `done`
+  Goal: Reject unsupported Rust source suffixes after ordinary parsed members.
+  Activation: Clean `5867deabaa049762d8cf16eb8476b7eb3da412f0` after Julia .2.19.2.
+  Verification tier: `focused`
+  Focused checks: Core member suffix, parser, file/CLI and direct lifecycle/fluent/source compatibility, format and rendered mdBook.
+  Canonical trigger: Next designated admission or final push. No format or shared contract movement.
+  Claim verification: none: Authored correctness cases, no population or performance measurement.
+  Containment: Closed Julia .1.26 fields route to its existing Knowledge card with exact node reconstruction.
+  Verification: Five groups RED before repair. Selected cargo test 40, parser32 and both exact book cases PASS. Evidence and commands in `docs/knowledge/rust-body-parser-lexical-boundary-defects.md`.
+  Commit: `SESSION-STARTUP-READING.97: reject unsupported Rust member suffixes`
+  Acceptance Checklist
+  - [x] **REPRODUCE / ISSUE** — Primary Rust CLI accepted six malformed sources.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `parser.rs` dropped non-I and standalone fluent tails.
+  - [x] **FIX** — Reject ordinary suffixes at their physical line and preserve .53.
+  - [x] **ADDRESSED (verified)** — Typed exact cases, inline/file CLI and loader PASS.
+  - [x] **NO REGRESSION** — Comments, siblings, legacy Raw and direct suites PASS.
+  - [x] **LOCKSTEP** — Book examples executed and rendered. Julia .2.20.2 resumes next.
