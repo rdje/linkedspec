@@ -280,6 +280,14 @@ local function scan_regex(text, position)
   return scan_regex_payload(text, position + 1)
 end
 
+-- The validator uses the same closed operand test for whole action text.
+function M.closed_action_regex_end(text, position)
+  if action_parser.looks_regex_start(text, position) then
+    return scan_regex(text, position)
+  end
+  return nil
+end
+
 local function extract_parentheses(text, open_position)
   if text:sub(open_position, open_position) ~= "(" then
     return nil

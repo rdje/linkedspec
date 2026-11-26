@@ -229,3 +229,11 @@ baseline files and 24 completed groups. Memory remains 60 lines; Changes 382 lin
 rollover. Knowledge generation contains 1,110 facts /8,896 keys. The book renders with a 10,104,776-byte search index;
 its existing large-index warning remains startup .41.9-owned. Normal commit
 hooks and post-commit activation verification remain mandatory.
+
+## Exact closed LUA-STARTUP-READING.1.24 verification
+
+This field preserves the accepted historical reading outcome.
+
+```text
+  Verification: Lua .1.24 completes staged enrichment and capture provenance and reads the parse-job prefix in nine complete windows: 1,500 fragments /56,196 bytes; cumulative 24/51, 31,651 fragments /1,234,956 bytes. All 99 Lua sources remain baseline-identical; 43 files are fully read. Existing staged consumers pass 890 assertions per installed host, 1,780 total. The 102 boundary observations measure retained diagnostic overruns, bounded marker cycle/null handling, private capture admission and seeded defaults; the sparse-seed host difference remains explicit. New .2.26/.2.27/.2.28 own bounded repair/proof, .2.8.15/.16 own seeded-call defaults and .2.25 retains copy-before-validation scope. Shared Dart .2.17.1 records independent Lua diagnostic confirmation. Neutral staged123/public129 and typed231 mutations pass as governance. All twenty-eight Lua repair roots and earlier failures remain open. Next .1.25 reads declarations, the narrow registry, tracing and Unicode prefix; named arguments and startup/ADR0118 prerequisites remain unchanged.
+```

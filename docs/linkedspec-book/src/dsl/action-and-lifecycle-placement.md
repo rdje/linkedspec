@@ -513,7 +513,7 @@ braced initial (`I`) blocks retain their existing validation-stage diagnostic.
 
 ### Regex braces in rule blocks
 
-Perl, Rust, Dart and Julia support slash-delimited pattern operands containing braces. The example below keeps each
+Perl, Rust, Dart, Julia and Lua support slash-delimited pattern operands containing braces. The example below keeps each
 `}` in `/}/` inside its surrounding rule block. Escaped slashes, character classes and quantifiers retain
 their original text. These operands work in explicit lifecycle blocks, standalone `{ ... }` entry blocks, action
 blocks, blind-call blocks, bare-edge blocks and nested blocks.
@@ -661,9 +661,23 @@ Top::
 Child: /y/
 ```
 
-The outer parser also preserves the pattern in standalone and lifecycle
-blocks. Lifecycle validation and the full shared Lua examples have separate
-remaining work. The action example is covered on PUC Lua 5.4.8 and LuaJIT.
+Lua's lifecycle validator distinguishes regex braces from actual block
+delimiters. This compact initializer returns `true` on empty input:
+
+```text
+Top:: I.return(matches("}", /}/))
+```
+
+Native and JSON-restored specs report the first lifecycle block with unmatched
+structural braces.
+
+The two shared files return `[true,true,true,true,false,4,"é🦀}"]` and
+`[4,true]` on PUC Lua 5.4.8 and LuaJIT. To run them with LuaJIT:
+
+```sh
+bash tools/run_lua_project_data.sh luajit lua/bin/linkedspec-lua --spec-file examples/regex-brace-blocks.spec --input x
+bash tools/run_lua_project_data.sh luajit lua/bin/linkedspec-lua --spec-file examples/compound-slash-braces.spec --input x
+```
 
 ## Empty action edges
 

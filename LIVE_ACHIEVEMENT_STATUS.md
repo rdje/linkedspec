@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-LUA-STARTUP-READING.2.24.3.1 preserves regex braces during outer block collection. The lifecycle validator is next.
+LUA-STARTUP-READING.2.24.4.1 validates structural lifecycle braces around regex operands. Inline header source is next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.24.3.1 passes outer25, direct374 and the executed book on PUC5.4.8 and LuaJIT.
+LUA-STARTUP-READING.2.24.4.1 passes validator21, outer25, direct374 and the executed book on the two Lua hosts.
 
 ## Next Action
 
-Activate LUA-STARTUP-READING.2.24.4 for lifecycle regex-brace validation.
+Activate LUA-STARTUP-READING.2.24.7 for exact Lua inline header source.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.24.4.1 — Lua regex-aware lifecycle validation and per-block malformed delimiter rejection. Validator21, direct checks and book pass.
 - LUA-STARTUP-READING.2.24.3.1 — Lua closed-regex collection preserves source and malformed diagnostics. Outer25, direct374 and book pass per host.
 - JULIA-STARTUP-READING.2.21.2 — Regex-brace source, exact diagnostics and supported routes. Route329, direct524 and book pass.
 - JULIA-STARTUP-READING.2.20.2 — Compact source round-trips, execution and exact validation across routes. Route220, direct368 and book pass.
@@ -29,7 +30,6 @@ Activate LUA-STARTUP-READING.2.24.4 for lifecycle regex-brace validation.
 - JULIA-STARTUP-READING.2.29 —Reference-scope source admissions and generated-index removal; Julia2.28 resumes.
 - JULIA-STARTUP-READING.2.22.2 —Exact scalar lines/provenance; frozen692 RED267/425 to GREEN, selected3823/neutral/preservation3/book PASS; broader deferred.
 - JULIA-STARTUP-READING.2.22.1 —Strict integers/versions; corrected1918 RED599/1319 to GREEN, selected3131/neutral/preservation4/book PASS; generic AST2.28 owned, broader deferred.
-- JULIA-STARTUP-READING.2.24.1 —Complete ASCII predicate; frozen546 RED72/474 to GREEN, selected1083/neutral/preservation/book PASS; broader2.24.2 deferred.
 
 ## History
 

@@ -1,6 +1,7 @@
 local action_call_names = require("linkedspec.action_call_names")
 local ast = require("linkedspec.spec_ast")
 local json = require("linkedspec.json")
+local spec_parser = require("linkedspec.spec_parser")
 local trace = require("linkedspec.trace")
 local trace_support = require("linkedspec.trace_support")
 local unicode_rule_label = require("linkedspec.unicode_rule_label")
@@ -511,12 +512,15 @@ local function check_raw_body_lines(spec)
   end
 end
 
-local function brace_depth_delta(text)
+local function unmatched_braces(text)
   local depth = 0
+  local unmatched_closes = 0
   local quote = nil
   local escaped = false
-  for position = 1, #text do
+  local position = 1
+  while position <= #text do
     local byte = text:byte(position)
+    local next_position = position + 1
     if quote then
       if escaped then
         escaped = false
@@ -527,18 +531,24 @@ local function brace_depth_delta(text)
       end
     elseif byte == 0x27 or byte == 0x22 then
       quote = byte
+    elseif byte == 0x2F then
+      next_position = spec_parser.closed_action_regex_end(text, position) or next_position
     elseif byte == 0x7B then
       depth = depth + 1
     elseif byte == 0x7D then
-      depth = depth - 1
+      if depth == 0 then
+        unmatched_closes = unmatched_closes + 1
+      else
+        depth = depth - 1
+      end
     end
+    position = next_position
   end
-  return depth
+  return unmatched_closes > 0 and -unmatched_closes or depth
 end
 
 local function check_balanced_lifecycle_blocks(spec)
   for _, rule in ipairs(spec.rules) do
-    local depth = 0
     for _, element in ipairs(rule.body) do
       local kind = element.kind
       if ast.node_type(kind) == "CodeBlockBodyElementKind" then
@@ -548,14 +558,14 @@ local function check_balanced_lifecycle_blocks(spec)
           marker_remainder = source:sub(#kind.lifecycle + 1):gsub("^%s+", "")
         end
         local authored_outer_block = source:sub(1, 1) == "{" or marker_remainder:sub(1, 1) == "{"
-        depth = depth + brace_depth_delta(authored_outer_block and source or kind.code)
+        local depth = unmatched_braces(authored_outer_block and source or kind.code)
+        if depth ~= 0 then
+          validation_fail(
+            "rule '" .. rule.header.label .. "' has unbalanced braces: " .. math.abs(depth) ..
+              " unmatched " .. (depth > 0 and "open" or "close")
+          )
+        end
       end
-    end
-    if depth ~= 0 then
-      validation_fail(
-        "rule '" .. rule.header.label .. "' has unbalanced braces: " .. math.abs(depth) ..
-          " unmatched " .. (depth > 0 and "open" or "close")
-      )
     end
   end
 end

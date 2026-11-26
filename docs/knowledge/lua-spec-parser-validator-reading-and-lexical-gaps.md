@@ -10,7 +10,7 @@ answers:
   - "do Lua parser and loaded engine options reject false"
   - "what did Lua startup reading group 22 cover"
 date: 2026-11-26
-status: Outer regex collection focused-verified. Independent lexical and admission repairs remain open.
+status: Outer regex collection and lifecycle validation focused-verified. Independent lexical and admission repairs remain open.
 tags: [lua, parser, validator, loader, lexical, startup]
 evidence: "LUA-STARTUP-READING.1.22; clean activation 65bd10925c633f1cee80ab25f03f7afa94d8daf6. Three exact ranges /1,500 fragments /44,459 bytes; eight complete windows. Root99 and standalone109 assertions pass per installed host, 416 total; 88 complete observations agree across hosts. Lua .2.24 owns six bounded lexical repair/proof children, .2.8.11/.12 parser/loaded options and .2.1 stale guidance; startup .54.3 retains shared regex recurrence. All source remains unchanged."
 reverify:
@@ -22,6 +22,7 @@ reverify:
   - "bash tools/run_python_project_data.sh tools/check_root_rule_selection_contract.py"
   - "bash tools/run_python_project_data.sh tools/check_standalone_lifecycle_block_contract.py"
   - "Use the controlled PUC5.4.8 pair in lua-staged-diagnostic-hard-caps.md and run lua/test/outer_regex_brace_collection_test.lua through tools/run_lua_project_data.sh on both ABIs."
+  - "Use the same runtime pair for lua/test/lifecycle_regex_brace_validation_test.lua on both ABIs."
 ---
 
 ## Exact reading
@@ -206,10 +207,10 @@ multiline block advances the file cursor beyond that line.
 If the regex-aware scan cannot find a structural block close, the existing
 capture supplies the malformed-source record. This preserves the previously
 rejected EOF cases while separate edge and lifecycle EOF repairs are pending.
-The legacy Lua validator still counts regex braces. On PUC5.4.8, a programmatic
-initial block with source `I { return(matches("}", /}/))` falsely validates after
-its final structural close is removed. The direct source parser previously
-reported the leftover `/))`. `.2.24.4` owns the validator correction.
+At the outer-capture preimage the legacy validator counted regex braces. On
+PUC5.4.8, a programmatic initial block with source `I { return(matches("}", /}/))`
+falsely validated after its final structural close was removed. The direct
+source parser reported the leftover `/))`.
 
 The 25 outer cases pass on LuaJIT and the verified repository-local PUC5.4.8
 interpreter/headers. The exact `7e6d0a859` parser and action modules yield 15
@@ -225,6 +226,24 @@ same line as `Top::` changes the subject to `"{ /"`. The separate body line keep
 action scanner's division/regex separation. `a = /(8, 2); return([a,
 matches("}", /}/)])` produces one action statement. With a newline after the
 division, it produces two statements and runs correctly in the repaired edge.
+
+## Lifecycle validation (LUA-STARTUP-READING.2.24.4.1)
+
+The validator skips complete regex operands with the parser's literal scan and
+existing action context. It still selects authored source for outer braces and
+action code for compact lifecycle blocks. Each block has its own brace count.
+A close before an opener remains unmatched. Separate malformed blocks cannot
+cancel each other's errors. The parsed EOF carrier stays stable while edge EOF
+repair `.2.24.1` remains open.
+
+The preimage fails 16 of 21 cases on both hosts. It rejects valid brace operands
+in all seven compact lifecycle kinds and falsely accepts assembled missing and
+extra structural braces. It also accepts a reversed pair and canceling errors
+across two different lifecycle blocks. The repaired validator passes all 21,
+including JSON restoration and trace-enabled calls. Both hosts pass outer25
+and the 374 directly related assertions. The four exact book examples execute
+on the controlled PUC5.4.8 interpreter and headers and on LuaJIT. Independent
+carrier `.2.24.6`, default toolchain `.2.2` and shared `.54.3` admission remain.
 
 ## Exact closed LUA-STARTUP-READING.1.22 detail
 

@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-26 — validate Lua lifecycle regex braces
+
+LUA-STARTUP-READING.2.24.4.1 excludes closed regex operands from lifecycle balance checks and validates each block independently. Genuine missing and extra braces remain errors in programmatic and restored specs. Both shared regex examples execute on PUC Lua 5.4.8 and LuaJIT.
+
 ## 2026-11-26 — preserve regex braces in Lua outer blocks
 
 LUA-STARTUP-READING.2.24.3.1 distinguishes closed regex operands from structural braces during outer block collection. Capture preserves multiline literal whitespace. Existing malformed diagnostics remain stable while the validator repair is pending. Focused tests and the executed edge example pass on PUC Lua 5.4.8 and LuaJIT.

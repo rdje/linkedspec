@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-26 — validate each Lua lifecycle block with regex-aware scanning
+
+The validator shares closed action regex recognition and selects the existing authored or compact code carrier. It counts prefix closes and open depth per element. The prior rule-wide sum could cancel structural errors across elements, and a close could cancel a later open within one element. The exact controls turn16 RED/5 healthy into21 PASS per host. Outer25, direct374 and the executed book pass on PUC5.4.8 and LuaJIT. Exact closed Lua .1.24 verification routes to its Knowledge card. Next .2.24.7 owns inline quoted-slash source.
+
 ## 2026-11-26 — preserve Lua regex source without changing the EOF boundary
 
 Lua outer collection shares the action operand predicate and skips complete regex ranges, including physical continuation lines. It still reads a block on the final closing line after a multiline member. A failed structural close keeps the existing malformed-source path. The quote-only validator falsely accepts a constructed initial block where a regex brace cancels the missing close. .2.24.4 owns that repair. Inline quoted-slash rewriting and the semicolon division scanner have separate .2.24.7 and .2.24.8 owners. Exact preimage15 RED/10 healthy become25 PASS per host. The direct374 and exact book example pass on the controlled PUC5.4.8 pair and LuaJIT. Exact closed .1.22/.1.23 fields are recoverable through their Knowledge cards.

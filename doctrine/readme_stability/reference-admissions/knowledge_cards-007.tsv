@@ -10,14 +10,14 @@ docs/knowledge/lua-semantic-static-projection-plan.md	TYPE-REFERENCE-BOOK.1.2.20
 docs/knowledge/lua-sparse-and-independent-intake.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	31f69b6aca1d4f448fff54307d3bc6f55c519c13847d1da26e905e8525350ff3
 docs/knowledge/lua-spec-ast-loader-reading-and-validation-gaps.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0f5fe39647b41416c1234f0a8a1ad40299da3e123eb84cdb7d0a166a4e19f543
 docs/knowledge/lua-spec-defined-function-parser.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	ce698d12ea38537fd3b1e59c4f61b58684575db15047a7d0f3ff5c637b71023c
-docs/knowledge/lua-spec-parser-validator-reading-and-lexical-gaps.md	LUA-STARTUP-READING.2.24.3.1	c5f3a1b9e5a2ad1e77e7952e9410769660e67af7f266d7b6ce01623f930df838
+docs/knowledge/lua-spec-parser-validator-reading-and-lexical-gaps.md	LUA-STARTUP-READING.2.24.4.1	7b0f4530b302483ced7386086d29e5619e754a34561e1c5f6205453baf4a8991
 docs/knowledge/lua-staged-ast-enrichment-carriers-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	e9ed1b80d3c90f4b2f8b88cd8a2078880fb4350ff89415422f7df74f37ddac5e
 docs/knowledge/lua-staged-ast-enrichment-current-depth-authority.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	561399fcd7829ea438f39ca41f8d2621a1f50cb7e96fa10b18c183c9d4a5b9a7
 docs/knowledge/lua-staged-ast-enrichment-dormant-red.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	3d4745af27863d9d7e2908cd266ba17c14fc3b94ffce27ea5cd2635391314942
 docs/knowledge/lua-staged-ast-enrichment-marker-provenance.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	229e368ec6b6c93dc4b2ed2eb52f208ddcdf23bde6b63b974b3f6d8fb460a768
 docs/knowledge/lua-staged-ast-enrichment-recomposition.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6f2f9d0ebc2c5da672196fbdf060d315908265b2c208c6c74c1c093da1184f07
 docs/knowledge/lua-staged-ast-enrichment-recursive-carriers.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f5a6632d29de4bb617f17599e86a3b97271f5487b74f00dc7ce7614b2a6a0d9c
-docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md	LUA-STARTUP-READING.2.26.2	011247897a818a39e7980260d741ed9765d8805da004b80d7f9620ca5f2ba113
+docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md	LUA-STARTUP-READING.2.24.4.1	a7b67cb07e396d23f7405b394cb6d1205d8e2fc77e92ddf4197e63e5234b2255
 docs/knowledge/lua-staged-declaration-depth-recursion-consumer-reading.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	5f08d614dae0c6c2cfa3af3cdeeb6ecc9f415d5781816f02c8469f59eb9270de
 docs/knowledge/lua-staged-diagnostic-hard-caps.md	DART-STARTUP-READING.2.17.3	2a7fc96c494481543a70e5cbd4452336703e7d0d227a9a14fca53875b1fd3179
 docs/knowledge/lua-staged-function-body-registry.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d215c73d88248d3cc250cb1b73dc3962eca4155b5b01bf98c7027557c597bb55
