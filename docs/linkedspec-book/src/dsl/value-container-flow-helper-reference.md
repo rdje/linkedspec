@@ -2234,10 +2234,11 @@ modules. Initial Number/null/Hash inputs retain empty Arrays and enter immediate
 delimiter and computed pattern-operand errors propagate before consumers. For
 example, `filter_match(["head"],{items="bad";items+=1;"^head"})` still reports the
 binding-kind error; a later `.set_key("k",1).coalesce("masked")` cannot hide it.
-The known native malformed-regex diagnostic defect remains separately owned;
-these safe checks use valid pattern text. Earlier guarded prefixes, source
+This historical helper proof uses valid pattern text. The
+[Lua matching API](../public-api/integration-lua.md#inspect-a-regex-compile-error)
+documents independently verified invalid-pattern diagnostics. Earlier guarded prefixes, source
 snapshots, nested kinds and standalone writeback stay intact. Reload applications
-with the updated Lua SDK; declared PUC5.4 and full native admission remain open.
+with the updated Lua SDK. Full helper admission on the declared hosts remains open.
 
 Perl also supports the existing seven canonical pipelines on valid registered
 function results through guarded consumers, copying, logical continuations and
@@ -2274,8 +2275,9 @@ documented regex operand syntax; computed DSL blocks are not an admitted eager
 Perl `filter_match` pattern contract. Matching payloads alone do not establish
 readiness. Regenerate older emitted Perl modules for these compiler guards.
 This focused Perl repair makes no peer verdict; independent backends and full
-source/context/native admission remain separate. Native Lua malformed-pattern
-handling and declared PUC5.4 admission remain separately qualified.
+source/context/native admission remain separate. The
+[Lua integration guide](../public-api/integration-lua.md#inspect-a-regex-compile-error)
+describes the scope of Lua's matching diagnostic checks.
 
 Perl rejects malformed first pipeline calls on registered-function receivers
 before source/operand effects or later continuations. Missing binary operands or

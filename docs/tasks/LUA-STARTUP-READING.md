@@ -633,7 +633,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 59736 bytes; ordered range SHA-256 `5201d5604cd714055186fb76ae7c3b8f32576b3e0b6c08bcc96d8bed25c87a60`.
   Dependencies: .1.36 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Verification: Lua .1.37 completes cursor-execution, generated-source, normalization and option-removal tests and reads package lines 1-463 in eleven complete windows: 1,500 fragments /59,736 bytes; cumulative 37/51, 51,151 fragments /1,912,415 bytes. All 99 Lua sources remain baseline-identical; 77 files are fully read. Both installed hosts pass 1,136 assertions: execution108, generated106, normalization258 and removal96 each, plus five complete package-prefix groups each. Fresh child processes verify generated-v2 execution and version-before-payload rejection; current generated ledger passes and prior cursor-neutral inputs remain exact. No new repair node or guidance extension; all thirty-three repair roots and earlier failures remain open. Next .1.38 reads package lines 464-1955; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-cursor-completion-package-prefix-reading.md.
+  Verification: Exact original field in `docs/knowledge/lua-cursor-completion-package-prefix-reading.md`.
   Commit: `LUA-STARTUP-READING.1.37 - complete cursor consumers and read package test prefix`.
 
 - ID: `LUA-STARTUP-READING.1.38`
@@ -955,7 +955,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Reading .1.41 extension: Package run.lua5193-5215 includes a direct malformed-pattern compile through the same native formatting path. The entire group is explicitly excluded from both installed-host reading proofs; its regex/input/boundary/mode/foreign-match checks retain this repair owner and must be re-admitted after the native fix and runtime prerequisites. No fresh failure or crash is induced; all other safe complete groups are selected unchanged.
   Reading .1.42 extension: Package groups 6820-6860 (helper matches), 6861-6907 (pure split), and 6908-6977 (statement regex substitution) contain malformed patterns that reach the known native compile path. All three complete groups remain unexecuted on both installed hosts; their otherwise-valid flag/value/mutation cases are not counted as fresh passes. Re-admit the full original groups after the native fix and runtime prerequisites; no new failure is induced.
   Acceptance: Locate the failure with an exact native stack and valid/malformed controls; preserve meaningful offset/provider detail through supported Lua error formatting and high-level typed wrappers; prove malformed caller patterns cannot crash supported runtimes. Keep observed 5.5 behavior distinct from declared 5.4 proof.
-  Verification: `pending`
+  Verification: Supported-host repair and independent checks pass. Component admission under .2.2.2.
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.3.1`
@@ -981,12 +981,17 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — Validate both book example runs and render.
 
 - ID: `LUA-STARTUP-READING.2.3.2`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `b6996a107e0d5a07ced10f3846100300e4472391`
   Goal: Independently verify native regex error safety and close its repair.
   Dependencies: .2.3.1 committed cleanly; .2.2 primary identity available.
   Acceptance: Reproduce the original malformed-pattern cases through raw and public entrypoints without process failure, verify exact useful diagnostics and valid controls on both supported runtimes, preserve scope-qualified 5.5 observations and run the applicable component/admission proof before closeout.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Independent PCRE2 differential, valid match and CLI controls per host, book.
+  Canonical trigger: Complete component admission under .2.2.2.
+  Claim verification: none: Bounded authored correctness cases.
+  Verification: Committed dual-ABI offsets/messages match PCRE2; CLI rejects cleanly.
+  Commit: `LUA-STARTUP-READING.2.3.2: verify supported Lua regex diagnostics`
 
 - ID: `LUA-STARTUP-READING.2.4`
   Status: `pending`
@@ -2537,11 +2542,11 @@ all member limits and each actual leaf's checks. No unique evidence is discarded
 
 ## Current Frontier
 
-Lua native regex diagnostics pass focused checks. The runtime guard has its canonical receipt.
+Lua native regex diagnostics passed independent supported-host checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.3.2` | `pending` | Verify native diagnostics independently. |
+| 1 | `LUA-STARTUP-READING.2.2.2` | `pending` | Verify complete declared-runtime conformance. |
 
 ## Decisions
 
@@ -2568,6 +2573,8 @@ Lua native regex diagnostics pass focused checks. The runtime guard has its cano
 - None for authorized read-only continuation after .3.2. Lua reading is closed under ADR0119; absent full-component/PUC5.4 proof and all failed/excluded checks remain repair obligations. Installed5.5 native/generated nil-error tests remain failed under .2.2; declared5.4 proof remains pending. The baseline public-selector failure is tracked under startup .28.7 and is not a passing gate. The finite ADR0118 allowance and each actual candidate remain checked; startup .80 and all later verification/repair prerequisites retain their owners.
 
 ## Verification Log
+
+- `2026-11-27` .2.3.2: PCRE2 oracle and CLI controls pass on the committed supported hosts.
 
 - `2026-11-26` .2.3.1: LuaJIT preimage RED; dual-ABI diagnostics, direct groups and book pass.
 
@@ -2685,6 +2692,8 @@ Lua native regex diagnostics pass focused checks. The runtime guard has its cano
 
 ## Commit Log
 
+- `2026-11-27` .2.3.2: `LUA-STARTUP-READING.2.3.2: verify supported Lua regex diagnostics`.
+
 - `2026-11-26` .2.3.1: `LUA-STARTUP-READING.2.3.1: preserve native regex compile diagnostics`.
 
 - `2026-09-13` .3.2: `LUA-STARTUP-READING.3.2 - close authorized Lua reading and resume supporting inventory`; activation 21210a8bcfa70f605897a13ddafa8c2fe65078ba; next startup .3.7 after clean proof and empty brief.
@@ -2800,6 +2809,8 @@ Lua native regex diagnostics pass focused checks. The runtime guard has its cano
 - `SESSION-STARTUP-READING.3.6.0 - freeze exact Lua reading ownership and capacity intake` owns creation of this plan.
 
 ## Changelog
+
+- `2026-11-27` .2.3.2: Verify offset, text and ordinary CLI failure on both supported hosts.
 
 - `2026-11-26` .2.3.1: Preserve offset and provider text in Lua compile errors.
 

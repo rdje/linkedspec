@@ -646,8 +646,9 @@ bash tools/run_lua_project_data.sh luajit lua/test/rule_local_cursor_generated_s
 
 Both pass133 assertions and independently load four emitted modules with checked child status, exact output and
 cleanup. The storage census now rejects enumeration errors and passes its controlled and real-root checks.
-The bounded nesting milestone reconciles these routes and their limits through canonical verification. It does
-not establish the separately tracked malformed-regex native error path.
+The bounded nesting milestone reconciles these routes and their limits through canonical verification.
+See the [Lua integration guide](../public-api/integration-lua.md#inspect-a-regex-compile-error)
+for the separate native regex diagnostic checks.
 This example does not open the structured-format campaign or establish arbitrary-depth resource safety.
 
 

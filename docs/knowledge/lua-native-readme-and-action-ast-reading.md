@@ -12,7 +12,7 @@ answers:
   - why does the Lua README diagnostic example produce zero events
   - where is the September twelve Lua crash report retained
 date: 2026-09-12
-status: group two read; native diagnostics repaired and focused proof recorded; independent verification pending
+status: group two read; native diagnostics repaired and independently verified on both supported hosts
 tags: [lua, native, actionir, reading, toolchain, diagnostics, macos]
 evidence: "LUA-STARTUP-READING.1.2 reads 1500 fragments /54,321 bytes from clean af2ca27ed4a9bea0d4141121153240ced9e2eb3b. The README is now fully read; all sources remain baseline-identical. Actual PUC process and pkg-config identity are 5.5.1, while policy requires 5.4.8; .2.2 owns restoration and matching identity enforcement. Samples locate native import waits inside dyld dlopen/mapSegments/fcntl. After import, the exact README diagnostic assertion fails on both measured runtimes; native invalid-pattern formatting loses detail on LuaJIT and crashes PUC 5.5.1. All four probe outcomes are consumed; .2.3/.2.4 own concrete repair and verification."
 reverify:
@@ -214,8 +214,28 @@ The focused dependent groups are `lua/test/run.lua` lines 5091–5215 and
 cover matching dialect, captures, typed input boundaries, `matches`, `split`
 and substitution. Use the matching runtime recipe in
 [[lua-staged-diagnostic-hard-caps]] and run through `tools/run_lua_project_data.sh`.
-The original 5.5.1 event remains historical. Independent regex verification
-is owned by `.2.3.2`, and the complete dual-ABI gate by `.2.2.2`.
+The original 5.5.1 event remains historical. The complete dual-ABI gate is
+owned by `.2.2.2`.
+
+Independent `.2.3.2` verification builds from committed `b6996a107e0d5a07ced10f3846100300e4472391`
+and compares the binding's version with `pcre2test -version`. Both identify
+PCRE2 10.48. The provider gives the offsets and text for the input set:
+
+```sh
+printf '%s\n' '/[/utf' '' '/(/utf' '' '/(?</utf' '' '/é(/utf' '' |
+  bash tools/project_data_run.sh pcre2test -8 -q
+```
+
+For each pattern, catch `linkedspec_regex_pcre2.compile(pattern)` and
+`linkedspec.compile_runtime_regex_alternation({ "z", pattern })` with `pcall`
+on PUC 5.4.8 and LuaJIT through `tools/run_lua_project_data.sh`. Compare the
+raw and public message suffixes to the provider's offset and text. The typed
+error also retains `regex_compile`, alternative `1`, and the original pattern.
+After these failures, both routes capture `é` at bytes `[0, 2)` in `éz`.
+The declared ordinary CLI rejects each invalid pattern in `Top::` with status 1,
+empty stdout and a parser failure on stderr. The corresponding `/x/` control
+returns `"ok"` on input `x`. These are bounded matching and CLI checks on the
+supported hosts. Full conformance and the parent milestone stay under `.2.2.2`.
 
 # README diagnostic example: missing source operation
 

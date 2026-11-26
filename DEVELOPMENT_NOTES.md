@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-27 — verify supported Lua regex diagnostics
+
+The `pcre2test` oracle and both built modules identify PCRE2 10.48. The committed binding and typed matcher match provider offsets and text for the original failure inputs and a UTF-8 case. Named captures recover in the same process. The primary CLI reports status 1 without a value for the invalid source and returns the expected JSON for a valid control. The component admission is separately owned by .2.2.2.
+
 ## 2026-11-26 — preserve Lua regex compile diagnostics
 
 Lua's error formatter receives supported string and integer conversions after C99 `snprintf` formats the full PCRE2 offset. The raw and public tests distinguish six incomplete messages on the LuaJIT preimage and pass all eight checks per supported host after the fix. Eight selected package groups preserve successful matches, captures, matching errors and helper outcomes. The worked integration example exercises a multibyte input. The declared-runtime complete gate follows separately. The committed deployment verifier also passed all 24 checks per host at `7513b04aa`.

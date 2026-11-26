@@ -701,14 +701,11 @@ and runs after moving to a Unicode path, outside its own working directory.
 An installed Julia runtime and writable application data remain required.
 The [Lua integration guide](../public-api/integration-lua.md) supplies exact module
 paths, separate native products for PUC Lua and LuaJIT, and a native word consumer.
-Both current and clean pinned-source applications pass 13 setup checks per installed
-runtime; five selected native loader tests pass per runtime. Repeated calls retain
-native hashes and modification times. The measured PUC 5.5 route does not establish
-the declared 5.4 target or malformed-regex error handling. Lua deployment adds
-opt-in diagnostic events, typed failures and a relocatable source/native bundle.
-Both working and clean pinned applications pass24 deployment checks per runtime;
-the native diagnostic contract passes119 assertions per runtime, with no native
-rebuild. Source and native bytes survive relocation and controlled asset failures.
+Setup and committed deployment pass on PUC 5.4.8 and LuaJIT. Repeated calls retain
+native hashes and modification times. Lua deployment adds opt-in diagnostic events,
+typed failures and a relocatable source/native bundle. Source and native bytes
+survive relocation and controlled asset failures without a rebuild. The earlier
+PUC 5.5 setup, loader and diagnostic assertions belong to their historical host.
 One earlier parallel PUC run's non-JSON stderr was lost by its initial harness.
 Integration `.5.3` captures a separate clean LuaJIT call with correct values/status0
 and a managed Bash process-group warning. A standalone warned invocation has the
@@ -2043,9 +2040,10 @@ and delivers them with the provider message through Lua's error API. Focused
 native and public matching checks pass on PUC 5.4.8 and LuaJIT for distinct
 invalid patterns, including a UTF-8 byte offset. The errors preserve typed
 alternative and pattern fields. Successful Unicode matching and captures remain
-covered. Earlier LuaJIT output lost the provider detail and the unsupported
-PUC 5.5.1 process failed in the old formatter. Lua `.2.3.2` owns the independent
-verification and `.2.2.2` owns complete declared-runtime conformance.
+covered. Independent verification compares the offsets and messages to PCRE2
+and checks the primary CLI rejects invalid patterns cleanly. Earlier LuaJIT
+output lost the provider detail and the unsupported PUC 5.5.1 process failed in
+the old formatter. Lua `.2.2.2` owns complete declared-runtime conformance.
 
 **Known Lua example limitation — diagnostic sink without emission:** the backend
 README reuses an engine whose child only returns `"child"`, then asserts a diagnostic

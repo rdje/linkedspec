@@ -348,6 +348,11 @@ The error identifies alternative `1` in source order and includes
 zero-based. The offset is measured from the start of the pattern. `é` takes
 two UTF-8 bytes.
 
+On both supported hosts, the native binding and matching API report the same
+offsets and messages as PCRE2 for incomplete groups and character classes. The
+primary CLI reports a parser failure on stderr and exits with status `1` for an
+invalid pattern. Use the matching API above for the detailed diagnostic.
+
 ## Package and relocate the application
 
 The launcher `bin/parse-words` derives its application root from its own location,

@@ -189,3 +189,9 @@ Shared history passes 34 mutation controls across three surfaces and 67 segments
 Current Changes is 256 lines /22,508 bytes; Notes is 403 lines /34,088 bytes.
 The book builds successfully; its 10,140,727-byte search-index warning remains
 owned by startup .41.9. The normal nine-doctrine hooks remain the commit boundary.
+
+# Exact closed .1.37 verification field
+
+```text
+  Verification: Lua .1.37 completes cursor-execution, generated-source, normalization and option-removal tests and reads package lines 1-463 in eleven complete windows: 1,500 fragments /59,736 bytes; cumulative 37/51, 51,151 fragments /1,912,415 bytes. All 99 Lua sources remain baseline-identical; 77 files are fully read. Both installed hosts pass 1,136 assertions: execution108, generated106, normalization258 and removal96 each, plus five complete package-prefix groups each. Fresh child processes verify generated-v2 execution and version-before-payload rejection; current generated ledger passes and prior cursor-neutral inputs remain exact. No new repair node or guidance extension; all thirty-three repair roots and earlier failures remain open. Next .1.38 reads package lines 464-1955; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-cursor-completion-package-prefix-reading.md.
+```

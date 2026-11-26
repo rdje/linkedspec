@@ -135,10 +135,9 @@ process exit policy. Use the native diagnostic callback/sink for structured
 events. Interpreter or launcher messages may also appear on stderr; the Lua
 guide documents the currently observed launcher warning.
 
-The measured integration routes use macOS arm64, Perl5.34.1, Rust1.95.0,
-Dart3.13.3, Julia1.12.7, PUC Lua5.5.1 and LuaJIT2.1.1788460057. These are tested
-identities, not a new minimum-version or cross-platform guarantee. In particular,
-the Lua integration proof does not establish the declared PUC5.4 target or the
-known malformed-regex error path. See each guide and
-[project status](../overview/project-status.md) for the qualified evidence and
-remaining grammar, runtime and integration limitations.
+The measured integration routes use macOS arm64, Perl 5.34.1, Rust 1.95.0,
+Dart 3.13.3, Julia 1.12.7, PUC Lua 5.4.8 and LuaJIT 2.1.1788460057.
+The Lua guide covers deployment on both selected hosts and shows how to inspect
+a typed regex compile error. Each guide and the
+[project status](../overview/project-status.md) give the scope of these checks
+and the remaining grammar, runtime and integration limitations.
