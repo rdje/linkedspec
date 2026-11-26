@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-26 — preserve Lua regex source without changing the EOF boundary
+
+Lua outer collection shares the action operand predicate and skips complete regex ranges, including physical continuation lines. It still reads a block on the final closing line after a multiline member. A failed structural close keeps the existing malformed-source path. The quote-only validator falsely accepts a constructed initial block where a regex brace cancels the missing close. .2.24.4 owns that repair. Inline quoted-slash rewriting and the semicolon division scanner have separate .2.24.7 and .2.24.8 owners. Exact preimage15 RED/10 healthy become25 PASS per host. The direct374 and exact book example pass on the controlled PUC5.4.8 pair and LuaJIT. Exact closed .1.22/.1.23 fields are recoverable through their Knowledge cards.
+
 ## 2026-11-26 — recur Julia regex-brace outcomes across source carriers
 
 Ten accepted and four malformed fixtures cover the three scanner repairs. Native, staged and JSON-restored ASTs preserve source and physical lines, including the CRLF operand. Runtime, generated plan, fresh emitted module and both CLI source options agree. The malformed cases stop at validation with exact diagnostics. Route329, direct524 and all executed/rendered book examples pass. Perl, Rust and Dart match the shared file. Exact closed Julia .1.27 detail routes to its budget-contract card after byte reconstruction. Lua .2.24.3 starts the remaining outer-parser repair for shared .54.3.

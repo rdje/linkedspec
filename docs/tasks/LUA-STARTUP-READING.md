@@ -418,9 +418,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Dependencies: .1.21 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
   Physical reading: All eight windows consumed without truncation: loader433–539; parser1–200,201–400,401–600,601–800,801–1000,1001–1250; validator1–143. The three ranges total 1,500 fragments /44,459 bytes. Exact scope, comprehension and replay live in docs/knowledge/lua-spec-parser-validator-reading-and-lexical-gaps.md.
-  Comprehension: Loaded parse/validate/compile composition and copied derived identity; Unicode headers/modes, literal scanners, grouped selectors, body/inline collection, lifecycle shorthand/attached controls and fluent fallback; typed validator errors, runtime reservations and label checks. Supplemental diagnostic validator514–565 reading grants no advance group23 credit.
-  Findings: .2.24 decomposes EOF, fluent, regex collection, regex validation and multiline quote repair plus independent proof; .2.8.11/.12 own parser/loaded options. Shared .54.3 and stale guidance .2.1 retain exact extensions. Valid compact literal/space controls and typed matches rejection remain intact.
-  Verification: Lua .1.22 completes loader and spec parser reading and reads the validator prefix in eight complete windows: 1,500 fragments /44,459 bytes; cumulative 22/51, 28,651 fragments /1,124,280 bytes. All 99 Lua sources remain baseline-identical; 40 files are fully read. Root99 and standalone109 assertions pass per installed host, 416 total. The 88 complete observations locate unfinished edge blocks, argument-erasing fluents, distinct outer/validator regex handling and multiline quote-state loss under .2.24 with six bounded repair/proof children. Parser/loaded-engine false options extend .2.8.11/.12; .2.1 retains stale guidance and shared .54.3 now includes Lua regex recurrence. Neutral root7/0/54 and standalone14 mutations pass as governance. All twenty-four Lua repair roots and earlier failures remain open. Next .1.23 reads the validator suffix and staged AST enrichment prefix; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact preservation, memory, Knowledge, both histories, rendered book and normal hooks govern this reading/evidence commit.
+  Exact closed detail: docs/knowledge/lua-spec-parser-validator-reading-and-lexical-gaps.md.
   Commit: `LUA-STARTUP-READING.1.22 - read source parser and own lexical completeness repairs`
 
 - ID: `LUA-STARTUP-READING.1.23`
@@ -435,7 +433,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Dependencies: .1.22 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
   Comprehension: Exact validator ordering, selector/gap eligibility, function/edge validation and traced strict checks; opaque staged registry snapshots, pure resolution, narrowing authority, finite plain copies and job/cache identities through typed-order prefix. See docs/knowledge/lua-validator-staged-prefix-reading-and-array-gaps.md.
-  Verification: Lua .1.23 completes the validator and reads the staged AST enrichment prefix in eight complete windows: 1,500 fragments /54,480 bytes; cumulative 23/51, 30,151 fragments /1,178,760 bytes. All 99 Lua sources remain baseline-identical; 41 files are fully read. Staged890 and gap392 assertions pass per installed host, 2,564 total. The 52 exact observations confirm false validator options and staged tagged-array member omission through private job identity and parent detachment, with zero callbacks and preserved caller inputs. .2.8.13/.14 own validator options; .2.25 owns complete staged shape validation and independent proof; .2.1 retains dated/current guidance reconciliation. Neutral staged123/public129 and gap63/public34 mutations pass as governance. All twenty-five Lua repair roots and earlier failures remain open. Next .1.24 completes staged enrichment and reads capture provenance and the parse-job prefix; named arguments and startup/ADR0118 prerequisites remain unchanged.
+  Exact closed verification: docs/knowledge/lua-validator-staged-prefix-reading-and-array-gaps.md.
   Preservation: Independent replay preserves 1398 earlier files and 2528 of 2533 old task nodes; exactly five owned old nodes change and five pending repair nodes are added. All 81 prior Known headings remain, with one addition; both history suffixes and parked authoring tree are exact. Coverage reconstructs all 99 Lua sources and 23 completed groups. Memory 60, both history budgets and book render pass; search index 10097626 bytes retains known warning ownership under startup .41.9. Normal hooks remain required for landing.
   Commit: `LUA-STARTUP-READING.1.23 - read validator and staged prefix and own array validation`
 
@@ -1739,17 +1737,40 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.24.3`
-  Status: `pending`
+  Status: `in_progress`
   Goal: Track regex literals while collecting outer source blocks.
   Dependencies: Parent .2.24 prerequisites; coordinate shared startup .54.3.
   Acceptance: Keep braces inside regex literals from closing or nesting a containing handler, preserving escaping, supported flags, authored source and remainders. Cover plain/grouped regexes and all owning block routes without bypassing downstream validation or native regex checks.
-  Verification: `pending`
+  Children: `.2.24.3.1` focused implementation on the verified local pair. Parent prerequisites and .2.24.6 admission remain open.
+  Verification: Focused .2.24.3.1 passes on PUC5.4.8 and LuaJIT.
   Commit: `pending`
+
+- ID: `LUA-STARTUP-READING.2.24.3.1`
+  Status: `done`
+  Goal: Preserve closed regex operands during Lua outer-block collection.
+  Activation: Clean `7e6d0a859f4f64164df532966becd1b0b75d0fd4`.
+  Scope: Use the verified PUC5.4.8 pair and LuaJIT. Lifecycle validation remains .2.24.4-owned.
+  Containment: Exact closed .1.22 and .1.23 fields route to their existing cards.
+  Verification tier: `focused`
+  Focused checks: Outer25, direct374 on each host, CLI and rendered book.
+  Canonical trigger: .2.24.6 and shared parity admission.
+  Claim verification: none: Authored correctness cases.
+  Verification: Exact preimage15 RED/10 healthy per host; production25 PASS. See lexical card.
+  Commit: `LUA-STARTUP-READING.2.24.3.1: preserve regex braces in outer blocks`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Direct Lua parser and CLI probes.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Quote-only `scan_braces`.
+  - [x] **FIX** — Skip closed regex operands and preserve source.
+  - [x] **ADDRESSED (verified)** — PUC5.4.8 and LuaJIT PASS.
+  - [x] **NO REGRESSION** — Direct, division and malformed controls.
+  - [x] **LOCKSTEP** — Book, card and open validator .2.24.4.
 
 - ID: `LUA-STARTUP-READING.2.24.4`
   Status: `pending`
   Goal: Make lifecycle balance validation use correct regex lexical boundaries.
   Dependencies: Parent .2.24 prerequisites; .2.24.3 remains a separate prerequisite for braced-source parity.
+  Current control: Programmatic `I { return(matches("}", /}/))` passes falsely with its true close missing. The quote-only validator counts the regex brace as the structural close.
   Acceptance: Correct quote-only brace_depth_delta so a complete compact regex expression does not report unmatched braces; retain genuine missing/extra outer delimiter rejection and all established lifecycle source choices. Cover quiet/traced compilation and coordinate the shared regex recurrence owner.
   Verification: `pending`
   Commit: `pending`
@@ -1768,6 +1789,20 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Dependencies: .2.24.1-.2.24.5 committed cleanly.
   Acceptance: Use independent source/AST/diagnostic/value expectations for positive and malformed twins across native/reconstructed/loaded/generated/emitted paths on supported hosts. Verify full source retention and exact line spans, no execution for rejected forms, and genuine EOF errors; preserve the non-regex matches=false control. Update book/Knowledge and shared .54.3 before closing.
   Verification: `pending`
+  Commit: `pending`
+
+- ID: `LUA-STARTUP-READING.2.24.7`
+  Status: `pending`
+  Goal: Preserve the exact Lua inline header body before compact argument parsing.
+  Reproduce: `Top:: I.return(matches("{/", /\{\//)) /x/` retains `"{ /"` in its action. The separate body line retains `"{/"`. The unknown-mode fallback joins two header substrings.
+  Priority: Repair after .2.24.4, before .2.24.6 route admission. Preserve valid mode tokens and verify slash-bearing literal values.
+  Commit: `pending`
+
+- ID: `LUA-STARTUP-READING.2.24.8`
+  Status: `pending`
+  Goal: Separate Lua division calls from later regex operands across action separators.
+  Reproduce: `a = /(8, 2); return([a, matches("}", /}/)])` produces one action statement. A newline in place of the semicolon yields two. The grouped lookahead borrows the later regex opener.
+  Priority: Fix before lexical route admission. Keep valid grouped pattern suffixes and exact action code.
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.31`
@@ -2303,11 +2338,11 @@ all member limits and each actual leaf's checks. No unique evidence is discarded
 
 ## Current Frontier
 
-All five native hard-cap repairs pass focused checks; shared adoption follows. Default Lua2.2 guards/full conformance stay open; see MEMORY.md.
+Outer regex source is repaired on the verified local pair. The default Lua2.2 guard and full conformance remain open.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.26.3` | `done` | Shared2.17.3; resume product work from MEMORY.md. |
+| 1 | `LUA-STARTUP-READING.2.24.4` | `pending` | Repair lifecycle regex-brace validation. |
 
 ## Decisions
 

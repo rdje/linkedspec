@@ -1,4 +1,5 @@
 local ast = require("linkedspec.spec_ast")
+local action_parser = require("linkedspec.action_parser")
 local json = require("linkedspec.json")
 local trace = require("linkedspec.trace")
 local trace_support = require("linkedspec.trace_support")
@@ -253,8 +254,7 @@ local function scan_quoted(text, position, quote)
   return nil
 end
 
-local function scan_regex(text, position)
-  position = position + 1
+local function scan_regex_payload(text, position)
   while position <= #text do
     local byte = text:byte(position)
     if byte == 0x5C then
@@ -274,6 +274,10 @@ local function scan_regex(text, position)
     end
   end
   return nil
+end
+
+local function scan_regex(text, position)
+  return scan_regex_payload(text, position + 1)
 end
 
 local function extract_parentheses(text, open_position)
@@ -365,13 +369,52 @@ local function fluent_parentheses_complete(text)
   return true
 end
 
-local function scan_braces(text, initial_depth)
+local function starts_following_rule(text)
+  local header = parse_header_fields(trim(text))
+  if not header then return false end
+  local rest = header.rest_raw
+  if rest == "" then return true end
+  local slash = rest:find("/", 1, true)
+  return slash ~= nil and (slash == 1 or rest:sub(1, slash - 1):match("^=%s*$") ~= nil)
+    and scan_regex(rest, slash) ~= nil
+end
+
+local function closed_block_regex_end(text, position, lines, index)
+  local following = scan_regex(text, position)
+  if following then return index, following end
+
+  local previous = text
+  for next_index = index + 1, #lines do
+    local line = lines[next_index]
+    -- A possibly closed block cannot borrow a following rule's opening slash.
+    if previous:match("}%s*$") and starts_following_rule(line) then return nil end
+    following = scan_regex_payload(line, 1)
+    if following then return next_index, following end
+    previous = line
+  end
+  return nil
+end
+
+local function scan_braces(text, initial_depth, lines, index, continued_regex)
   local depth = initial_depth
   local position = 1
+  if continued_regex then
+    if continued_regex.line > index then
+      return { text = text, depth = depth, regex_end = continued_regex }
+    end
+    position = continued_regex.position
+  end
+
   while position <= #text do
     local byte = text:byte(position)
     if byte == 0x22 or byte == 0x27 then
       position = scan_quoted(text, position, byte) or (#text + 1)
+    elseif byte == 0x2F and lines and action_parser.looks_regex_start(text, position) then
+      local end_line, following = closed_block_regex_end(text, position, lines, index)
+      if end_line and end_line > index then
+        return { text = text, depth = depth, regex_end = { line = end_line, position = following } }
+      end
+      position = following or (position + 1)
     elseif byte == 0x7B then
       depth = depth + 1
       position = position + 1
@@ -388,57 +431,64 @@ local function scan_braces(text, initial_depth)
   return { text = text, depth = depth }
 end
 
+local function read_block(lines, open_line, after_open, scan_regex_operands)
+  local content, source = {}, {}
+  local depth = 1
+  local regex_end
+  -- A same-line remainder can still be present after a multiline block has
+  -- advanced the caller's cursor past the last physical line.
+  local last_line = math.max(open_line, #lines)
+  for index = open_line, last_line do
+    local text = index == open_line and after_open or lines[index]
+    local starts_in_regex = regex_end ~= nil
+    local scanned = scan_braces(text, depth, scan_regex_operands and lines or nil, index, regex_end)
+    depth, regex_end = scanned.depth, scanned.regex_end
+    if index == open_line and regex_end then
+      -- The caller trims its first line. Inside a continued regex, those
+      -- trailing bytes are part of the operand and must come back.
+      local tail = lines[index]:match("%s+$") or ""
+      if tail ~= "" and text:sub(-#tail) ~= tail then
+        scanned.text = scanned.text .. tail
+      end
+    end
+    source[#source + 1] = scanned.text
+
+    local code = depth == 0 and scanned.text:sub(1, -2) or scanned.text
+    if not starts_in_regex then code = ltrim(code) end
+    if not regex_end then code = code:gsub("%s+$", "") end
+    if code ~= "" or (#content > 0 and depth > 0) then
+      content[#content + 1] = code
+    end
+
+    if depth == 0 then
+      local next_index = index > open_line and index + 1 or index
+      return {
+        code = trim(table.concat(content, "\n")),
+        remainder = trim(text:sub(#scanned.text + 1)),
+        source = "{" .. table.concat(source, "\n"),
+      }, next_index, true
+    end
+  end
+  return {
+    code = trim(table.concat(content, "\n")),
+    remainder = "",
+    source = "{" .. table.concat(source, "\n"),
+  }, last_line + 1, false
+end
+
 local function consume_block(lines, cursor, rest)
   local start_brace = rest:find("{", 1, true)
-  if not start_brace then
-    return nil
-  end
-  local after_open = rest:sub(start_brace + 1)
-  local depth = 1
-  local content = ""
-  local scanned = scan_braces(after_open, depth)
-  depth = scanned.depth
-  local source = "{" .. scanned.text
-  if depth == 0 then
-    local block_text = scanned.text:sub(1, -2)
-    return {
-      code = trim(block_text),
-      remainder = trim(after_open:sub(#scanned.text + 1)),
-      source = source,
-    }
-  end
-  if trim(scanned.text) ~= "" then
-    content = trim(scanned.text)
-  end
+  if not start_brace then return nil end
 
-  cursor.index = cursor.index + 1
-  while cursor.index <= #lines and depth > 0 do
-    local line = lines[cursor.index]
-    scanned = scan_braces(line, depth)
-    depth = scanned.depth
-    source = source .. "\n" .. scanned.text
-    if depth == 0 then
-      local before_close = scanned.text:sub(1, -2)
-      if trim(before_close) ~= "" then
-        if content ~= "" then
-          content = content .. "\n"
-        end
-        content = content .. trim(before_close)
-      end
-      cursor.index = cursor.index + 1
-      return {
-        code = trim(content),
-        remainder = trim(line:sub(#scanned.text + 1)),
-        source = source,
-      }
-    end
-    if content ~= "" then
-      content = content .. "\n"
-    end
-    content = content .. trim(line)
-    cursor.index = cursor.index + 1
+  local after_open = rest:sub(start_brace + 1)
+  local block, next_index, closed = read_block(lines, cursor.index, after_open, true)
+  if not closed then
+    -- Keep the established malformed-source carrier while the independent
+    -- lifecycle and edge EOF validation repairs are still pending.
+    block, next_index = read_block(lines, cursor.index, after_open, false)
   end
-  return { code = trim(content), remainder = "", source = source }
+  cursor.index = next_index
+  return block
 end
 
 local function strip_keyword(text, keyword, require_dot)

@@ -652,6 +652,19 @@ Top::
 The file loader and semantic index report this validation error. The CLI
 exits with status `1` and reports `parser compilation failed`.
 
+Lua preserves regex braces in the source of an action edge. This example
+returns `true` on input `xy`:
+
+```text
+Top::
+ /x/ -> Child { return(matches("}", /}/)) }
+Child: /y/
+```
+
+The outer parser also preserves the pattern in standalone and lifecycle
+blocks. Lifecycle validation and the full shared Lua examples have separate
+remaining work. The action example is covered on PUC Lua 5.4.8 and LuaJIT.
+
 ## Empty action edges
 
 An empty action edge is a compact call shape:

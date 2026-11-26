@@ -9,8 +9,8 @@ answers:
   - "does Lua preserve quoted strings across physical block lines"
   - "do Lua parser and loaded engine options reject false"
   - "what did Lua startup reading group 22 cover"
-date: 2026-09-13
-status: confirmed-open repairs; exact reading complete
+date: 2026-11-26
+status: Outer regex collection focused-verified. Independent lexical and admission repairs remain open.
 tags: [lua, parser, validator, loader, lexical, startup]
 evidence: "LUA-STARTUP-READING.1.22; clean activation 65bd10925c633f1cee80ab25f03f7afa94d8daf6. Three exact ranges /1,500 fragments /44,459 bytes; eight complete windows. Root99 and standalone109 assertions pass per installed host, 416 total; 88 complete observations agree across hosts. Lua .2.24 owns six bounded lexical repair/proof children, .2.8.11/.12 parser/loaded options and .2.1 stale guidance; startup .54.3 retains shared regex recurrence. All source remains unchanged."
 reverify:
@@ -21,6 +21,7 @@ reverify:
   - "bash tools/run_lua_project_data.sh luajit lua/test/standalone_lifecycle_block_contract_test.lua"
   - "bash tools/run_python_project_data.sh tools/check_root_rule_selection_contract.py"
   - "bash tools/run_python_project_data.sh tools/check_standalone_lifecycle_block_contract.py"
+  - "Use the controlled PUC5.4.8 pair in lua-staged-diagnostic-hard-caps.md and run lua/test/outer_regex_brace_collection_test.lua through tools/run_lua_project_data.sh on both ABIs."
 ---
 
 ## Exact reading
@@ -190,3 +191,47 @@ change/engineering hot logs are 368/298 lines (25,779/22,348 bytes), without req
 rollover. Memory, both histories, whitespace and rendered book checks pass.
 The existing search-index warning is 10,094,701 bytes and stays startup .41.9-owned.
 Normal doctrine hooks govern this focused landing; no canonical CI or push is claimed.
+
+## Lua outer regex collection (LUA-STARTUP-READING.2.24.3.1)
+
+The outer parser shares the action scanner's slash operand decision and skips
+only closed regex ranges. A continued regex retains its closing line and byte
+offset. Physical whitespace inside the operand stays in the captured code,
+including trailing bytes on the first line. Indentation outside literals retains
+the existing normalization. A possibly closed block cannot take the first slash
+of a following rule to finish an unfinished pattern.
+A block on the final closing line remains executable even when the previous
+multiline block advances the file cursor beyond that line.
+
+If the regex-aware scan cannot find a structural block close, the existing
+capture supplies the malformed-source record. This preserves the previously
+rejected EOF cases while separate edge and lifecycle EOF repairs are pending.
+The legacy Lua validator still counts regex braces. On PUC5.4.8, a programmatic
+initial block with source `I { return(matches("}", /}/))` falsely validates after
+its final structural close is removed. The direct source parser previously
+reported the leftover `/))`. `.2.24.4` owns the validator correction.
+
+The 25 outer cases pass on LuaJIT and the verified repository-local PUC5.4.8
+interpreter/headers. The exact `7e6d0a859` parser and action modules yield 15
+failures and 10 healthy cases on each host. Standalone109, whole-token166 and
+root99 pass on both. The test is reachable from `lua/test/run.lua`. The mdBook
+renders and its exact action example returns `true` on both primary CLI probes.
+Default toolchain selection and whole Lua conformance remain `.2.2`-owned.
+
+Two distinct defects stay in the queue. `.2.24.7` owns a header fallback that
+inserts a space before a quoted slash. `I.return(matches("{/", /\{\//))` on the
+same line as `Top::` changes the subject to `"{ /"`. The separate body line keeps
+`"{/"`. Both observations are independent of this collector. `.2.24.8` owns the
+action scanner's division/regex separation. `a = /(8, 2); return([a,
+matches("}", /}/)])` produces one action statement. With a newline after the
+division, it produces two statements and runs correctly in the repaired edge.
+
+## Exact closed LUA-STARTUP-READING.1.22 detail
+
+These fields preserve the accepted historical reading and intake.
+
+```text
+  Comprehension: Loaded parse/validate/compile composition and copied derived identity; Unicode headers/modes, literal scanners, grouped selectors, body/inline collection, lifecycle shorthand/attached controls and fluent fallback; typed validator errors, runtime reservations and label checks. Supplemental diagnostic validator514–565 reading grants no advance group23 credit.
+  Findings: .2.24 decomposes EOF, fluent, regex collection, regex validation and multiline quote repair plus independent proof; .2.8.11/.12 own parser/loaded options. Shared .54.3 and stale guidance .2.1 retain exact extensions. Valid compact literal/space controls and typed matches rejection remain intact.
+  Verification: Lua .1.22 completes loader and spec parser reading and reads the validator prefix in eight complete windows: 1,500 fragments /44,459 bytes; cumulative 22/51, 28,651 fragments /1,124,280 bytes. All 99 Lua sources remain baseline-identical; 40 files are fully read. Root99 and standalone109 assertions pass per installed host, 416 total. The 88 complete observations locate unfinished edge blocks, argument-erasing fluents, distinct outer/validator regex handling and multiline quote-state loss under .2.24 with six bounded repair/proof children. Parser/loaded-engine false options extend .2.8.11/.12; .2.1 retains stale guidance and shared .54.3 now includes Lua regex recurrence. Neutral root7/0/54 and standalone14 mutations pass as governance. All twenty-four Lua repair roots and earlier failures remain open. Next .1.23 reads the validator suffix and staged AST enrichment prefix; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact preservation, memory, Knowledge, both histories, rendered book and normal hooks govern this reading/evidence commit.
+```

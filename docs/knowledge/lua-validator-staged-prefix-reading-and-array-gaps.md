@@ -166,3 +166,11 @@ Notes 305 lines /23,103 bytes fit existing root budgets without rollover. Knowle
 contains 1,109 facts /8,887 keys. The book renders successfully with a 10,097,626-byte
 search index; the existing large-index warning remains startup .41.9-owned.
 Normal commit doctrines and post-commit activation verification remain mandatory.
+
+## Exact closed LUA-STARTUP-READING.1.23 verification
+
+This field preserves the accepted historical reading outcome.
+
+```text
+  Verification: Lua .1.23 completes the validator and reads the staged AST enrichment prefix in eight complete windows: 1,500 fragments /54,480 bytes; cumulative 23/51, 30,151 fragments /1,178,760 bytes. All 99 Lua sources remain baseline-identical; 41 files are fully read. Staged890 and gap392 assertions pass per installed host, 2,564 total. The 52 exact observations confirm false validator options and staged tagged-array member omission through private job identity and parent detachment, with zero callbacks and preserved caller inputs. .2.8.13/.14 own validator options; .2.25 owns complete staged shape validation and independent proof; .2.1 retains dated/current guidance reconciliation. Neutral staged123/public129 and gap63/public34 mutations pass as governance. All twenty-five Lua repair roots and earlier failures remain open. Next .1.24 completes staged enrichment and reads capture provenance and the parse-job prefix; named arguments and startup/ADR0118 prerequisites remain unchanged.
+```

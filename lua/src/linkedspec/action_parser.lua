@@ -164,6 +164,9 @@ local function looks_regex_start(text, position)
   return text:sub(previous, previous):match("[%(,%=:!%[%{%?]") ~= nil
 end
 
+-- The outer rule parser uses the same operand decision as the action scanner.
+M.looks_regex_start = looks_regex_start
+
 local function scan_state()
   return { quote = nil, escaped = false, regex = false, paren = 0, bracket = 0, brace = 0 }
 end
