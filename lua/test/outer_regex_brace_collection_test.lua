@@ -128,13 +128,21 @@ end)
 for _, fixture in ipairs({
   { "explicit", "Top::\n I", 2 },
   { "standalone", "Top::\n ", 2 },
-  { "action", "Child: /y/\nTop::\n /x/ -> Child", 3 },
-  { "blind", "Child: /y/\nTop::AND\n => Child", 3 },
-  { "bare", "Child: /y/\nTop::AND\n Child", 3 },
+  { "action", "Child: /y/\nTop::\n /x/ -> Child", 3, "action edge" },
+  { "blind", "Child: /y/\nTop::AND\n => Child", 3, "blind edge" },
+  { "bare", "Child: /y/\nTop::AND\n Child", 3, "bare edge" },
 }) do
   check("missing structural close after a regex in " .. fixture[1], function()
-    local spec = parse(fixture[2] .. " { " .. close_brace)
-    assert_rejection(spec, "rule 'Top': unrecognized body syntax at line " .. fixture[3] .. ": /))")
+    local source = fixture[2] .. " { " .. close_brace
+    if fixture[4] then
+      local ok, failure = pcall(parse, source)
+      assert(not ok and ls.is_spec_parse_error(failure), tostring(failure))
+      assert(failure.line == fixture[3] and failure.message == "unclosed " .. fixture[4] .. " block",
+        tostring(failure))
+    else
+      assert_rejection(parse(source),
+        "rule 'Top': unrecognized body syntax at line " .. fixture[3] .. ": /))")
+    end
   end)
 end
 

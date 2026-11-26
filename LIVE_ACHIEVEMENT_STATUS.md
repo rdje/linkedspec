@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-LUA-STARTUP-READING.2.24.9 preserves same-line blocks before named slots. Edge EOF is next.
+LUA-STARTUP-READING.2.24.1.1 rejects incomplete edge and handler blocks. Fluent arguments are next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.24.9 passes block17, direct lexical checks, gap392, slot112 and the executed book on both Lua hosts.
+LUA-STARTUP-READING.2.24.1.1 passes EOF22, direct lexical checks and the executed book on both Lua hosts.
 
 ## Next Action
 
-Reproduce unclosed Lua edge blocks under LUA-STARTUP-READING.2.24.1 before activating a focused repair.
+Reproduce incomplete Lua fluent arguments under LUA-STARTUP-READING.2.24.2 before activating a focused repair.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.24.1.1 — Lua reports unclosed edge and attached handler blocks at their opening line. EOF22 and book pass.
 - LUA-STARTUP-READING.2.24.9 — Same-line blocks retain slash assignments and leave named slots intact. Block17, slot and book checks pass.
 - LUA-STARTUP-READING.2.24.8 — Lua division preserves independent regex operands and grouped pattern punctuation. Slash19 and book pass.
 - LUA-STARTUP-READING.2.24.7 — Lua inline headers preserve quoted slashes and literal spacing. Header14, direct checks and book pass.
@@ -29,7 +30,6 @@ Reproduce unclosed Lua edge blocks under LUA-STARTUP-READING.2.24.1 before activ
 - JULIA-STARTUP-READING.2.21.4 — Grouped action regexes and POSIX classes. Frozen 69, direct 621 and book pass.
 - JULIA-STARTUP-READING.2.21.1 — Outer brace collection preserves closed regex and multiline whitespace. Frozen 144, direct 477 and book pass.
 - JULIA-STARTUP-READING.2.21.3 —Lifecycle regex-brace validation; 91 focused and direct dependents pass.
-- JULIA-STARTUP-READING.2.28 —Typed AST integer range and exact errors; focused3328/book pass.
 
 ## History
 

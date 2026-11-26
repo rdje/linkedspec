@@ -485,15 +485,17 @@ local function read_block(lines, open_line, after_open, scan_regex_operands)
   }, last_line + 1, false
 end
 
-local function consume_block(lines, cursor, rest)
+local function consume_block(lines, cursor, rest, block_kind)
   local start_brace = rest:find("{", 1, true)
   if not start_brace then return nil end
 
   local after_open = rest:sub(start_brace + 1)
   local block, next_index, closed = read_block(lines, cursor.index, after_open, true)
   if not closed then
-    -- Keep the established malformed-source carrier while the independent
-    -- lifecycle and edge EOF validation repairs are still pending.
+    if block_kind then
+      parse_fail(cursor.index, "unclosed " .. block_kind .. " block")
+    end
+    -- Explicit and standalone lifecycle validation still uses authored source.
     block, next_index = read_block(lines, cursor.index, after_open, false)
   end
   cursor.index = next_index
@@ -546,7 +548,7 @@ local function parse_attached_when(lines, cursor, rest)
   end
 
   local when_start = cursor.index
-  local when_body = consume_block(lines, cursor, remaining)
+  local when_body = consume_block(lines, cursor, remaining, "when handler")
   if not when_body then
     return nil
   end
@@ -565,7 +567,7 @@ local function parse_attached_when(lines, cursor, rest)
     end
     local floor_index = cursor.index
     local block_cursor = { index = origin }
-    local otherwise_body = consume_block(lines, block_cursor, after_otherwise)
+    local otherwise_body = consume_block(lines, block_cursor, after_otherwise, "otherwise handler")
     if not otherwise_body then
       break
     end
@@ -857,7 +859,7 @@ local function parse_single_element(text, lines, cursor, line_number, allow_bare
       }
     end
     if action.rest:sub(1, 1) == "{" then
-      local block = consume_block(lines, cursor, action.rest)
+      local block = consume_block(lines, cursor, action.rest, "action edge")
       if not block then
         return nil
       end
@@ -909,7 +911,7 @@ local function parse_single_element(text, lines, cursor, line_number, allow_bare
       local fluent_chain = {}
       local remainder
       if rest:sub(1, 1) == "{" then
-        local block = consume_block(lines, cursor, rest)
+        local block = consume_block(lines, cursor, rest, "blind edge")
         if not block then
           return nil
         end
@@ -1086,7 +1088,7 @@ local function parse_single_element(text, lines, cursor, line_number, allow_bare
           advanced = false,
         }
       elseif bare.rest:sub(1, 1) == "{" then
-        local block = consume_block(lines, cursor, bare.rest)
+        local block = consume_block(lines, cursor, bare.rest, "bare edge")
         if not block then return nil end
         return {
           element = ast.body_element({

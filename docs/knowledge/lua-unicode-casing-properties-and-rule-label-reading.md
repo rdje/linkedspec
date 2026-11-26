@@ -167,3 +167,9 @@ three surfaces /66 segments. Neither current history needs rollover: Changes
 search-index warning remains startup .41.9-owned. `git diff --check` passes.
 Normal registered hooks remain required for this focused commit; no canonical
 gate or pending repair closure is claimed.
+
+## Exact closed LUA-STARTUP-READING.1.28 verification
+
+```text
+  Verification: Lua .1.28 reads every casing suffix and rule-label table line in seven complete windows: 1,500 fragments /34,274 bytes; cumulative 28/51, 37,651 fragments /1,392,051 bytes. All 99 Lua sources remain baseline-identical; 48 files are fully read. All 158 Cased, 464 Case_Ignorable and 806 XID_Continue ranges match neutral data. Both installed hosts pass 16,276 complete valid casing observations, 136 malformed UTF-8 observations and 3,412 classifier assertions; offline rule-label regeneration passes. Prior casing fixtures and generation evidence remain dated and source-identical. No new runtime defect is found; .2.1 gains precise stale-guidance evidence. All thirty repair roots and earlier failures remain open. Next .1.29 reads the classifier suffix and function-definition modules; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-unicode-casing-properties-and-rule-label-reading.md.
+```

@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-26 — reject Lua edge and attached-handler EOF
+
+The regex-aware collector now requires closure before edges drop brace source or attached handlers synthesize a close. Parser errors carry the opening line. The explicit lifecycle validation path stays active. Frozen13 RED/9 controls become22 PASS per host, with direct checks and the executed book. Exact .1.28 verification moves to its Unicode card. Independent route admission stays open.
+
 ## 2026-11-26 — preserve same-line Lua blocks before named slots
 
 The first equals sign could make a block look like a named slot. A proposed slot with a block opener now yields to real member parsing and retains legacy validation if no member claims it. Frozen6 RED/11 controls become17 PASS on both Lua hosts. Gap392, slot112, the directly affected suites and the executed book pass. Exact .1.27 evidence moves to its Unicode card. The next lexical repair owns unclosed edge braces.

@@ -10,7 +10,7 @@ docs/knowledge/lua-semantic-static-projection-plan.md	TYPE-REFERENCE-BOOK.1.2.20
 docs/knowledge/lua-sparse-and-independent-intake.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	31f69b6aca1d4f448fff54307d3bc6f55c519c13847d1da26e905e8525350ff3
 docs/knowledge/lua-spec-ast-loader-reading-and-validation-gaps.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0f5fe39647b41416c1234f0a8a1ad40299da3e123eb84cdb7d0a166a4e19f543
 docs/knowledge/lua-spec-defined-function-parser.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	ce698d12ea38537fd3b1e59c4f61b58684575db15047a7d0f3ff5c637b71023c
-docs/knowledge/lua-spec-parser-validator-reading-and-lexical-gaps.md	LUA-STARTUP-READING.2.24.9	84aab04ffb1f4d1d923db5e70786ebcbbceab6911ba84741b662cd5cde509c7e
+docs/knowledge/lua-spec-parser-validator-reading-and-lexical-gaps.md	LUA-STARTUP-READING.2.24.1.1	8f7b375ca02e4689156514b07bed5fe67a552ca0281a9aac55b953621b50bd52
 docs/knowledge/lua-staged-ast-enrichment-carriers-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	e9ed1b80d3c90f4b2f8b88cd8a2078880fb4350ff89415422f7df74f37ddac5e
 docs/knowledge/lua-staged-ast-enrichment-current-depth-authority.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	561399fcd7829ea438f39ca41f8d2621a1f50cb7e96fa10b18c183c9d4a5b9a7
 docs/knowledge/lua-staged-ast-enrichment-dormant-red.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	3d4745af27863d9d7e2908cd266ba17c14fc3b94ffce27ea5cd2635391314942
@@ -36,7 +36,7 @@ docs/knowledge/lua-toolchain-package-policy.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0
 docs/knowledge/lua-trace-controls-sinks.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	16173539ecda35cfa160551b18e08609d5a49daf76381694157be1c26be0e3aa
 docs/knowledge/lua-typed-source-compatibility-alias-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b84ab4296e84cb043d1c057812a34f48a5b5f1a28e56b4af5789e26659ab0faa
 docs/knowledge/lua-typed-source-location-dormant-red.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	07760887eecc55d0a08a2163a9063f49e71cf18b2105856330bdd9c3482ac3f8
-docs/knowledge/lua-unicode-casing-properties-and-rule-label-reading.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	73a07473e19133768bfb44f6097f7834ae3107961fda95b5ca1d243435aca99d
+docs/knowledge/lua-unicode-casing-properties-and-rule-label-reading.md	LUA-STARTUP-READING.2.24.1.1	d1c8d07773bcadec006b00255af7b346ad6afaf71001ef5626ae6cbad9e27939
 docs/knowledge/lua-unicode-lower-completion-reading.md	LUA-STARTUP-READING.2.24.8	0bcc47aafe11fc843df0a219976d8dbb229c1b8154206067c93f802dbac44118
 docs/knowledge/lua-unicode-rule-label-implementation-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b81555d8c1f5b1fa701dbd0c33ddcfbf8f6a601eadb166dddcda95dfb09e06f7
 docs/knowledge/lua-unicode-rule-label-negative-isolation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c9ced3684b00f83b575fac1ec042264c3ef621468c28d3539565a6ef292b5ce1

@@ -704,6 +704,19 @@ variable, and the rule has a named regex slot `head`. On input `x` it returns
 Top:: I { a = /(8, 2); return(a) } head = /x/
 ```
 
+An unclosed Lua edge or attached handler reports a parse error at the line
+where its block opens. The brace inside the regex below is part of the pattern.
+
+```text
+Done: /x/
+Top::
+ -> Done { return(matches("}", /}/))
+```
+
+The Lua `parse_spec` API reports
+`SpecParseException(line 3): unclosed action edge block`. Adding the final
+structural brace lets the action return `true` on input `x`.
+
 The two shared files return `[true,true,true,true,false,4,"é🦀}"]` and
 `[4,true]` on PUC Lua 5.4.8 and LuaJIT. To run them with LuaJIT:
 

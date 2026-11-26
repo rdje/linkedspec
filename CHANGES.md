@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-26 — reject unclosed Lua edge and handler blocks
+
+LUA-STARTUP-READING.2.24.1.1 reports unclosed edges and attached handlers at their opening line before producing executable code. Both Lua hosts reject the incomplete book example and run its closed twin.
+
 ## 2026-11-26 — preserve Lua same-line blocks before named slots
 
 LUA-STARTUP-READING.2.24.9 preserves slash assignments inside same-line lifecycle and edge blocks. Named slots retain their source and validation. Both Lua hosts execute the book initializer with a same-line assignment and a following named slot.

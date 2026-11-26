@@ -13,7 +13,7 @@ answers:
   - "do Lua parser and loaded engine options reject false"
   - "what did Lua startup reading group 22 cover"
 date: 2026-11-26
-status: Outer regex, lifecycle, inline header, division and named-slot dispatch repairs focused-verified. Other lexical repairs and admission remain open.
+status: Lua regex, lifecycle, inline source and edge EOF repairs focused-verified. Fluent, multiline quote and admission repairs remain open.
 tags: [lua, parser, validator, loader, lexical, startup]
 evidence: "LUA-STARTUP-READING.1.22; clean activation 65bd10925c633f1cee80ab25f03f7afa94d8daf6. Three exact ranges /1,500 fragments /44,459 bytes; eight complete windows. Root99 and standalone109 assertions pass per installed host, 416 total; 88 complete observations agree across hosts. Lua .2.24 owns six bounded lexical repair/proof children, .2.8.11/.12 parser/loaded options and .2.1 stale guidance; startup .54.3 retains shared regex recurrence. All source remains unchanged."
 reverify:
@@ -29,6 +29,7 @@ reverify:
   - "Run lua/test/inline_header_source_test.lua through tools/run_lua_project_data.sh on both ABIs."
   - "Run lua/test/division_regex_action_boundary_test.lua through tools/run_lua_project_data.sh on both ABIs."
   - "Run lua/test/same_line_block_dispatch_test.lua through tools/run_lua_project_data.sh on both ABIs."
+  - "Run lua/test/unclosed_edge_block_test.lua through tools/run_lua_project_data.sh on both ABIs."
 ---
 
 ## Exact reading
@@ -305,7 +306,24 @@ hosts now pass all 17, including source and value through SpecFile restoration.
 The direct dependents, 392 gap and 112 slot-identity assertions pass per host.
 The exact book example returns `4` through both CLIs, and the book renders.
 Exact closed Lua .1.27 verification reconstructs from its Unicode card.
-Edge EOF and broader lexical admission remain `.2.24.1`- and `.2.24.6`-owned.
+Edge EOF and broader lexical admission have separate `.2.24.1` and `.2.24.6` owners.
+
+## Edge and attached handler EOF (LUA-STARTUP-READING.2.24.1.1)
+
+The collector now requires a structural close before returning action, blind,
+bare and attached `when` or `otherwise` blocks. The edge path previously lost
+the opening delimiter while retaining executable code. The attached handler
+path generated a closing brace even when its authored block was unfinished.
+Both cases now raise the typed parse error for the original opening line.
+The regex-aware scan respects literal closing braces. The existing authored
+validation path still handles explicit and standalone lifecycle EOF.
+
+The exact preimage has 13 failures and nine healthy controls on both hosts.
+All 22 cases now pass on PUC Lua 5.4.8 and LuaJIT, with direct dependents.
+The exact book example raises the expected parse error, fails the primary CLI
+with exit status 1, and returns `true` once its structural brace is supplied.
+The book renders. Closed `.1.28` reading verification reconstructs from its
+Unicode card. Full default toolchain and carrier admission remain open.
 
 ## Exact closed LUA-STARTUP-READING.1.22 detail
 

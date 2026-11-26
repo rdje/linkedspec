@@ -506,7 +506,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 34274 bytes; ordered range SHA-256 `360d869362c55c7aebe072514dfa83394f735829b293831bfd946cbb7c1edd93`.
   Dependencies: .1.27 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Verification: Lua .1.28 reads every casing suffix and rule-label table line in seven complete windows: 1,500 fragments /34,274 bytes; cumulative 28/51, 37,651 fragments /1,392,051 bytes. All 99 Lua sources remain baseline-identical; 48 files are fully read. All 158 Cased, 464 Case_Ignorable and 806 XID_Continue ranges match neutral data. Both installed hosts pass 16,276 complete valid casing observations, 136 malformed UTF-8 observations and 3,412 classifier assertions; offline rule-label regeneration passes. Prior casing fixtures and generation evidence remain dated and source-identical. No new runtime defect is found; .2.1 gains precise stale-guidance evidence. All thirty repair roots and earlier failures remain open. Next .1.29 reads the classifier suffix and function-definition modules; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-unicode-casing-properties-and-rule-label-reading.md.
+  Exact closed verification: docs/knowledge/lua-unicode-casing-properties-and-rule-label-reading.md.
   Commit: `LUA-STARTUP-READING.1.28 - complete casing algorithm and rule-label table reading`.
 
 - ID: `LUA-STARTUP-READING.1.29`
@@ -1721,12 +1721,32 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.24.1`
-  Status: `pending`
+  Status: `in_progress`
   Goal: Reject unclosed outer edge blocks before normalized code loses the opening delimiter.
+  Child: .2.24.1.1 implements focused edge and attached-handler rejection.
   Dependencies: Parent .2.24 prerequisites.
   Acceptance: At EOF retain or diagnose incomplete consume_block state for action, blind and bare edges; do not return an apparently complete block with erased delimiter evidence. Preserve closed forms and current explicit/shorthand lifecycle unmatched-open errors; cover same-line/multiline and attached handlers with exact source location.
   Verification: `pending`
   Commit: `pending`
+
+- ID: `LUA-STARTUP-READING.2.24.1.1`
+  Status: `done`
+  Activation commit: `49114da7c165103ecc89c56d3a3a9939532140d0`.
+  Goal: Reject edge and attached-handler EOF before normalization.
+  Verification tier: `focused`
+  Focused checks: EOF22, block17, slash19, header14, validator21, outer25, direct374 and book per host.
+  Canonical trigger: .2.24.6 or shared parity admission.
+  Claim verification: none: Authored correctness cases.
+  Verification: Exact preimage13 RED/9 controls become22 PASS per host.
+  Commit: `LUA-STARTUP-READING.2.24.1.1: reject unclosed edge and handler blocks`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Incomplete edges and handlers validate.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Collector drops open depth before lowering.
+  - [x] **FIX** — Require structural close for edges and attached handlers.
+  - [x] **ADDRESSED (verified)** — Parse error at actual opening line.
+  - [x] **NO REGRESSION** — Closed controls and lifecycle rejection pass.
+  - [x] **LOCKSTEP** — Book diagnostics and remaining admission owner.
 
 - ID: `LUA-STARTUP-READING.2.24.2`
   Status: `pending`
@@ -2403,11 +2423,11 @@ all member limits and each actual leaf's checks. No unique evidence is discarded
 
 ## Current Frontier
 
-Lua regex, header, division and block dispatch repairs pass focused checks. Default .2.2 remains open.
+Lua source and edge EOF repairs pass focused checks. Default .2.2 remains open.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.24.1` | `pending` | Repair unclosed edge blocks. |
+| 1 | `LUA-STARTUP-READING.2.24.2` | `pending` | Reject incomplete fluent arguments. |
 
 ## Decisions
 
