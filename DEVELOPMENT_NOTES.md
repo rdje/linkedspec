@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-26 — recur Julia compact argument outcomes across source carriers
+
+Eight accepted fixtures pass with identical ASTs and values through their supported routes. Two unfinished calls preserve the next rule, keep the opening text and line, and fail before generated plans or execution. Invalid source reaches the same diagnostic through semantic text and bytes and the structured file loader. Valid cases use default validation because strict unused-rule checks require inbound edges independently of argument parsing. Route220, direct368 and the executed book pass. Exact staged canonical verification governs landing.
+
 ## 2026-11-26 — reject Rust source suffixes without changing Raw validation
 
 SESSION-STARTUP-READING.97 shares the source boundary after a recognized member in both parser loops. The existing I-specific Raw and compact error branches remain. The standalone fluent member returns the unused suffix, and a dot without a method name stays in it. The typed error uses the real source or closing line. Five new groups were RED on the preimage. Selected integration40 and parser32 pass, with two exact CLI book examples and the rendered page. Two exact closed Julia .1.26 fields moved to its semantic call-source card after full-node byte reconstruction.

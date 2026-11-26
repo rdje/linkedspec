@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-SESSION-STARTUP-READING.97 repairs Rust ordinary member suffix handling. Julia compact route verification is next.
+JULIA-STARTUP-READING.2.20.2 verifies compact arguments through the supported routes. Regex-brace route verification is next.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.97 rejects malformed suffixes at source parse. Selected40, parser32 and two executed book examples pass.
+JULIA-STARTUP-READING.2.20.2 passes route220, direct368 and the executed book examples. The exact staged receipt governs landing.
 
 ## Next Action
 
-Activate JULIA-STARTUP-READING.2.20.2 for supported compact argument routes.
+Activate JULIA-STARTUP-READING.2.21.2 for supported regex-brace routes.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.20.2 — Compact source round-trips, execution and exact validation across routes. Route220, direct368 and book pass.
 - SESSION-STARTUP-READING.97 — Rust suffix diagnostics and recognized sibling retention. Selected40, parser32 and executed book pass.
 - JULIA-STARTUP-READING.2.19.2 — Route180, observation30 and source137 pass. Canonical CI receipt promoted at 5867deaba.
 - JULIA-STARTUP-READING.2.19.1 — Member suffix retention and whole malformed method diagnostics. Frozen 137, direct 894 and book pass.
@@ -29,7 +30,6 @@ Activate JULIA-STARTUP-READING.2.20.2 for supported compact argument routes.
 - JULIA-STARTUP-READING.2.24.1 —Complete ASCII predicate; frozen546 RED72/474 to GREEN, selected1083/neutral/preservation/book PASS; broader2.24.2 deferred.
 - JULIA-STARTUP-READING.2.23.1 —Private named guard; new643 RED26/617 to GREEN, selected1162/neutral PASS; normal discovery/historical69 preserved; broader2.23.2 deferred.
 - DART-STARTUP-READING.2.23.1 —Shared named identity guard; new50 RED24/healthy26 to GREEN, selected88/neutral/analysis/format PASS; broader2.23.2 deferred.
-- DART-STARTUP-READING.2.22.1 —Typed numeric ownership; final21 RED14/healthy7 to GREEN, selected70/neutral/analysis/format PASS; broader2.22.2 deferred.
 
 ## History
 

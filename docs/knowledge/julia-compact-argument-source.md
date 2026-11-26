@@ -7,12 +7,14 @@ answers:
   - which Julia compact callers preserve quoted parentheses and grouped regexes
   - where is the Julia compact malformed argument recovery tracked
   - how does Julia preserve multiline compact arguments and following rule boundaries
-date: 2026-11-25
-status: compact source and native recovery focused-verified; broader routes pending
+  - which Julia routes retain compact argument source and validation errors
+date: 2026-11-26
+status: Native, staged, restored, generated, file, CLI and semantic routes verified for the selected Julia examples
 tags: [julia, spec-parser, compact-fluent, regex, lifecycle]
 reverify:
   - "JULIA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 JULIA_NUM_PRECOMPILE_TASKS=1 bash tools/run_julia_project_data.sh --project=julia julia/test/compact_argument_source_test.jl"
   - "JULIA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 JULIA_NUM_PRECOMPILE_TASKS=1 bash tools/run_julia_project_data.sh --project=julia julia/test/compact_multiline_recovery_test.jl"
+  - "JULIA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 JULIA_NUM_PRECOMPILE_TASKS=1 bash tools/run_julia_project_data.sh --project=julia julia/test/compact_argument_route_admission_test.jl"
 ---
 
 `JULIA-STARTUP-READING.2.20.1.1` unified the action delimiter scan for
@@ -104,5 +106,25 @@ end
 JL
 ```
 
-`.2.19.1` owns ordinary body-fluent suffix retention. `.2.20.2` owns
-supported-route admission.
+## Supported Julia routes
+
+`JULIA-STARTUP-READING.2.20.2` adds the compact cases to the Julia runner.
+The supported fixtures cover inline slash, quoted parentheses and division,
+CRLF inside a quoted operand, action/blind/bare edges, a continued action,
+a body call and a multiline attached condition. Native, staged and JSON-restored
+ASTs yield the same values. The file API and both CLI source options agree.
+A generated rule plan and emitted code loaded into a separate module execute
+the accepted inputs. Semantic byte inputs retain compiled authority and a plan.
+
+Two unfinished forms retain their opening source and line and preserve the next
+rule even when it contains a quoted closing parenthesis. Default and strict
+validation report the same malformed-body diagnostic. The file API supplies its
+structured validation stage and exact detail. Both CLI source options exit 1
+with empty stdout. Semantic text and byte routes record the validation error
+and stop before creating a plan or execution. Positive checks use default
+validation because the strict unused-rule check separately requires inbound edges.
+
+The 220 route assertions, compact source101, multiline recovery87 and member
+suffix admission180 pass. The rendered public examples use the checked-in
+source verbatim. `.2.19.1` owns ordinary fluent suffix retention. The exact
+canonical receipt governs closing `.2.20.2` and its parents.

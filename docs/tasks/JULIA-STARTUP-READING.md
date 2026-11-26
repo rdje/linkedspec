@@ -1562,24 +1562,24 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book/card and counterpart .97.
 
 - ID: `JULIA-STARTUP-READING.2.20`
-  Status: `pending`
+  Status: `done`
   Goal: Preserve quoted and regex delimiters during compact fluent argument extraction.
   Dependencies: Startup .3/.4/.5 and .1.31; coordinate Rust startup .52.2 and Dart .2.7.
-  Evidence: Parser1280-1299 counts quoted parentheses while the separate completeness scanner skips literals. Parser1257-1258 turns failed extraction into empty arguments/remainder: I.return("(") becomes return() and yields null; I.return(")") truncates and rejects. Braced twins return the literal correctly.
+  Historical evidence: Extraction counted quoted parentheses while completeness skipped literals. Failed extraction could substitute `return()` or truncate the call. Braced controls kept the literal. Exact replay lives in `docs/knowledge/julia-compact-argument-source.md`.
   Children: .2.20.1 lexical extraction repair; .2.20.2 supported-route/public proof.
   Acceptance: Preserve full argument boundaries and malformed text without empty-call substitution; keep legitimate quoted/regex/nested/multiline behavior and exact source diagnostics.
-  Verification: `pending` repair; .1.31 owns native controls.
-  Commit: `pending`
+  Verification: Both focused repairs and supported-route admission .2.20.2.
+  Commit: closed by .2.20.2.
 
 - ID: `JULIA-STARTUP-READING.2.20.1`
-  Status: `in_progress`
+  Status: `done`
   Goal: Repair compact Julia fluent lexical extraction and failed-extraction retention.
   Finding: Inline header inserts a space before a slash in a quoted argument; see julia-lifecycle-regex-brace-validation.md.
   Dependencies: Startup prerequisites and .1.31 committed.
   Children: .2.20.1.1 shared argument scan and exact inline header source; .2.20.1.2 multiline collection and malformed recovery.
   Acceptance: Add independent RED/GREEN quoted open/close, escapes, regex delimiters, nested calls, attached conditions and multiline/malformed endings across every caller. Preserve full arguments and exact failures; coordinate .2.19 so forwarded remainders cannot still disappear.
-  Verification: Both implementation children pass focused checks; .2.19 coordination and .2.20.2 admission remain.
-  Commit: `pending`
+  Verification: Both children pass focused checks with .2.19 suffix coordination. Route admission .2.20.2.
+  Commit: closed by .2.20.2.
 
 - ID: `JULIA-STARTUP-READING.2.20.1.1`
   Status: `done`
@@ -1620,12 +1620,25 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book/card.
 
 - ID: `JULIA-STARTUP-READING.2.20.2`
-  Status: `pending`
+  Status: `done`
   Goal: Close compact lexical recurrence through supported Julia consumers and public examples.
-  Dependencies: .2.20.1 and startup prerequisites.
-  Acceptance: Recur lifecycle/edge/continuation native, staged, generated/reconstructed, loader/CLI and semantic outcomes; coordinate counterpart repairs, update examples and run designated canonical proof before closure.
-  Verification: `pending`
-  Commit: `pending`
+  Dependencies: Both .2.20.1 children, suffix .2.19 admission and Rust .97 committed.
+  Activation: Clean `44ece89b61af7146bb2ec977822bda3b19cbecf2`.
+  Acceptance: Recur lifecycle, edge and continuation routes with exact values and malformed recovery. Preserve Rust .97 counterpart evidence.
+  Verification tier: `canonical`
+  Focused checks: Compact routes220, direct368, executed and rendered public examples.
+  Canonical trigger: Supported-route admission and parent closeout.
+  Claim verification: none: Authored correctness cases, no coverage or performance estimate.
+  Verification: `docs/knowledge/julia-compact-argument-source.md`. Exact staged receipt required.
+  Commit: `JULIA-STARTUP-READING.2.20.2: verify compact argument routes`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Prior compact RED and routed CLI cases.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Extractor and line ownership in `Parser.jl`.
+  - [x] **FIX** — Both source repairs recur through normal and restored routes.
+  - [x] **ADDRESSED (verified)** — All selected outcomes PASS.
+  - [x] **NO REGRESSION** — Direct suites and malformed controls PASS.
+  - [x] **LOCKSTEP** — Book, Knowledge and exact receipt gate.
 
 - ID: `JULIA-STARTUP-READING.2.21`
   Status: `pending`
@@ -1975,11 +1988,11 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 
 ## Current Frontier
 
-Member suffix routes have their admission proof. Rust .97 is the next cross-backend repair.
+Compact arguments and member suffixes have supported-route proof. Rust .97 is committed with focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.20.2` | `pending` | Verify supported compact routes after Rust .97. |
+| 1 | `JULIA-STARTUP-READING.2.21.2` | `pending` | Verify supported regex-brace routes. |
 
 ## Decisions
 

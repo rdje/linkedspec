@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-26 — verify Julia compact arguments through supported routes
+
+JULIA-STARTUP-READING.2.20.2 verifies compact argument source and values through native, staged, restored, generated, file, CLI and semantic routes. Unfinished calls preserve the next rule and keep the original validation diagnostic. The public book adds a continued action-edge example. The exact canonical receipt governs this admission.
+
 ## 2026-11-26 — reject unsupported Rust member suffixes
 
 SESSION-STARTUP-READING.97 reports extra text after ordinary rule members at source parse with its physical line. Standalone fluent chains forward recognized siblings and malformed tails. The native file pipeline and both CLI source options reject the malformed form. The focused suites and executed book examples pass.

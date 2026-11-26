@@ -447,9 +447,24 @@ Top::
 Next: /x/ I.return(")")
 ```
 
-The focused Julia checks cover native parsing and execution for these compact
-forms. Broader verification through generated and restored specs remains
-scheduled separately.
+An action-edge continuation keeps a multiline argument together. This rule
+returns `"é\n  )"` for input `xy`:
+
+```text
+Top::
+ /x/ -> Child
+ .return("é
+  )")
+Child: /y/
+```
+
+Native and staged parsing agree with a JSON-restored `SpecFile` on these
+compact calls. The file loader, both CLI source options, the generated rule
+plan, and a separately loaded emitted Julia module produce the same values.
+The semantic index exposes a compiled plan for accepted source. For unfinished
+source, it records the validation error with the same opening line and text
+reported by the file API. The CLI exits with status `1` and reports
+`parser compilation failed`.
 
 ### Unsupported rule-body suffixes
 

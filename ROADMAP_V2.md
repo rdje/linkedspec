@@ -1,6 +1,6 @@
 # ROADMAP V2
 
-November26 frontier. The reference-scope gate migration under JULIA-STARTUP-READING.2.29 preserves tracked authored admissions. Julia member suffix2.19 closes through supported routes and receipt-bound verification. SESSION-STARTUP-READING.97 repairs Rust ordinary suffix handling with focused parser, file, CLI and book checks. JULIA-STARTUP-READING.2.20.2 verifies compact arguments through supported routes next.
+November26 frontier. Reference-scope migration2.29 preserves authored admissions. Julia suffix2.19 and compact arguments2.20 have supported-route admission. Rust startup .97 fixes ordinary suffixes with focused parser, file, CLI and book checks. JULIA-STARTUP-READING.2.21.2 verifies regex braces through supported routes next.
 
 November25 product frontier: JULIA-STARTUP-READING.2.23.1 shares guarded named-slot resolution across validation and compilation, including validate_source=false. New643 assertions pass after26 RED/617 controls; selected gap/duplicate/root gives1162 PASS, with exact Unicode identity, portable diagnostics and compatible historical defaults. The normal runner includes the regression; shared diagnostic proof remains at its actual78091187 epoch with69 identities preserved. Broader2.23.2 stays deferred; next product2.24.1 fixes complete identifier matching.
 November21 DBIQNP follow-up: PARSER-AUTHORING-APIS.5 owns closure-agenda intake; deferred .6 owns eventual decisions and agreed follow-up. Capture semantics and implementation remain unselected; closure work remains deferred under24.
