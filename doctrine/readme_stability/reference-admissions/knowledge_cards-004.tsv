@@ -40,7 +40,7 @@ docs/knowledge/julia-numeric-comparison-source-guards.md	TYPE-REFERENCE-BOOK.1.2
 docs/knowledge/julia-open-arity-concat-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.80.4	976099f7bb76f7e64d73c0581e18f9318b199bdd153f6670f5137d935e838134
 docs/knowledge/julia-ordinary-repetition-minimum-misses.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	07c64bb427adb34fef3bb4019a2738f91e69103cc009612672d6286d13cd17fc
 docs/knowledge/julia-package-readme-reading.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	cffc90ce92d2c40bc5e6cf07311194b69f15585f9eb84bd09ab2b018b5534fbd
-docs/knowledge/julia-parser-member-suffix-loss.md	JULIA-STARTUP-READING.2.19.1	566718efdfe02233a4226ffc5d96620fc5db63824e9cb08cb7e6e342b3c50abe
+docs/knowledge/julia-parser-member-suffix-loss.md	JULIA-STARTUP-READING.2.19.2	d323993f4aefbc24b5ea46ceceb6b27769569069b0f0d605af800c1182629f56
 docs/knowledge/julia-presence-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0048d94e7d9083c54d88514516350159ebd80e0dad391b7501c69dc892026888
 docs/knowledge/julia-primary-cli-arguments-resolution-loading.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b0d040014759ebcce88d73756af81443714a62f9d46062c93b88f2ca4350c83e
 docs/knowledge/julia-primary-cli-failure-trace-routing.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	1f2d9fcf5e3258057447ed137cd2cacceadea04636c45385f92fd83d2c88cc90
@@ -123,6 +123,6 @@ docs/knowledge/julia-staged-ast-enrichment-current-depth-authority.md	TYPE-REFER
 docs/knowledge/julia-staged-ast-enrichment-dormant-red.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	47aa2d142ebfc8453641bfc812f9f864c77dc3e0fa945c577dd5c10d189d8cff
 docs/knowledge/julia-staged-ast-enrichment-marker-provenance.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	06af1004529acf3a95a2ab532167c1195384dbc1f65cfe962098dea66b9a3839
 docs/knowledge/julia-staged-ast-enrichment-recursive-authority.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c86b335ee36ab3f4bce695c1b96ad4b67949c09e17d8840405baebf0ddf9930c
-docs/knowledge/julia-staged-diagnostic-byte-boundaries.md	JULIA-STARTUP-READING.2.19.1	a98af1032e2d0b89e3274f70bc80d262087a2e6878086f4a72497815b64c6b09
+docs/knowledge/julia-staged-diagnostic-byte-boundaries.md	JULIA-STARTUP-READING.2.19.2	ddc402b999cf623e0084b4f145f865b95a35925919add2b83d3994977ac27a50
 docs/knowledge/julia-staged-diagnostic-hard-caps.md	DART-STARTUP-READING.2.17.3	0ec64dd8f97e5d7716583aef4ef361e102f8e2dc3949b91b4e8784dee5d8fc48
 docs/knowledge/julia-staged-function-body-registry.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	be6f2d47a7f2a543b95a64dcd738ffa346b358011084cae25bad12942c35bbbe

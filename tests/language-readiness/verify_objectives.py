@@ -1610,9 +1610,37 @@ def owned_reference_scope_migration_stage(read=None):
 def owned_factory_source_stage(read=None):
     """Retain the artifact guard source required by earlier CI support checks."""
     scope = owned_reference_scope_migration_stage(read)
-    stage = factory_source_predecessor_stage(named_selector_predecessor(scope.read_before))
+    action_predecessor = julia_action_parser_predecessor(scope.read_before)
+    stage = factory_source_predecessor_stage(named_selector_predecessor(action_predecessor))
     stage.reference_scope_migration = scope
     return stage
+
+
+def julia_action_parser_predecessor(read):
+    """Verify the committed Julia lexical repairs and expose the earlier image."""
+    images = current_image_admissions(read)
+    path = 'julia/src/action/ActionParser.jl'
+    expected = next(row['current_sha256'] for row in images.report() if row['path'] == path)
+    transitions = (
+        ('f1d5dadc9a776d9eb4419988cfdd1790ad99cc14', 'afa6fbc5de0e052ddd72f3d3901bdceac2b9f164',
+         '7ed6a934611b81b64ccf1d40c90a1a8b20c17a5c001acafc2483a2e48d8ab39a'),
+        ('afa6fbc5de0e052ddd72f3d3901bdceac2b9f164', '3da1e2aabf759adc500996a8628668c91ea726f8',
+         'e4528ad4292e6e79860e763184f5807e75c6b6ece61e3da2eb22ec3ee8868c5a'),
+        ('3da1e2aabf759adc500996a8628668c91ea726f8', '887051d542410580ac2efb02bbdbacc74d1dee34',
+         'c692a63201718acdf38bfdfb8b5b3073dbc0ff4135c62d10eedc0ff5ecbd32c9'),
+    )
+    original = images.image(transitions[0][0], path, expected)
+    current = original
+    for parent, commit, fingerprint in transitions:
+        require(git('rev-parse', commit + '^1').strip() == parent.encode(),
+                'Julia action parser successor parent mismatch')
+        require(images.image(parent, path, digest(current)) == current,
+                'Julia action parser successor preimage mismatch')
+        successor = images.image(commit, path, fingerprint)
+        require(successor != current, 'redundant Julia action parser successor')
+        current = successor
+    require(read(path) == current, 'unreviewed Julia action parser successor: ' + path)
+    return lambda name: original if name == path else read(name)
 
 
 def named_selector_predecessor(read):

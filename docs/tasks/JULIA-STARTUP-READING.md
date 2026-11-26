@@ -451,7 +451,6 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
   Exact closed detail: docs/knowledge/julia-staged-diagnostic-byte-boundaries.md.
   Knowledge: docs/knowledge/julia-staged-diagnostic-byte-boundaries.md preserves complete source conclusions, exact focused recipe, eleven resource controls and finite proof limits. Existing recursive/current-depth/marker and Unicode homes receive dated completion/prefix notes; Dart diagnostic policy owner records the separate Julia confirmation.
-  Findings: Three private diagnostic-byte overruns now have .2.14 accounting/implementation/carrier owners coordinated with Dart .2.17.1. One-byte ceiling retains187 bytes;64 retains188, or375 across two siblings. Call counters reject both ordinary and maximum exhaustion before callbacks, with valid one-remaining controls. Existing .2.13 and all prior repairs remain open; no fresh malformed production-carrier proof is claimed.
   Commit: `JULIA-STARTUP-READING.1.22 - complete staged reading and own diagnostic byte retention`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.22`.
@@ -467,9 +466,8 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction and unchanged prior consumer identity; fresh neutral Unicode source-hash/regeneration/fixture proof; prior-task/source/history preservation, Knowledge, memory, book and all normal doctrines.
   Canonical trigger: `none` — ordinary generated-data reading; no source, data, public contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Completes lower mappings through U+1E921, including Cyrillic/Armenian/Georgian/Cherokee/Greek/Coptic, fullwidth and supplementary scalar ranges with retained identity rows. Reads upper table from ASCII through U+03B7, including sharp-s to SS, U+0149 to modifier apostrophe/N, U+01F0 to J/caron and Greek ordered combining expansions. Lower/upper tables are directional data, not inverses or normalization. Remaining upper mappings, properties and contextual evaluator remain unread.
   Knowledge: Existing docs/knowledge/dart-julia-unicode-17-case-mapping.md gains a dated bounded Julia completion/prefix record; prior generator/runtime and Dart evidence remain intact.
-  Findings: No new defect or repair closure. Julia .2.1-.2.14 and all earlier owners remain pending; no fresh authored/generated/emitted or other-backend runtime proof is inferred from regeneration.
+  Exact closed detail: docs/knowledge/dart-julia-unicode-17-case-mapping.md.
   Commit: `JULIA-STARTUP-READING.1.23 - read complete Unicode lower mappings and upper prefix`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.23`.
@@ -485,9 +483,8 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction and retained prior consumer identity; fresh neutral Unicode source-hash/regeneration/fixture proof; prior-task/source/history preservation, Knowledge, memory, book and normal doctrines.
   Canonical trigger: `none` — ordinary generated-data reading; no source, data, public contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Completes upper mappings through U+1E943, including both sigma forms to U+03A3, ordered Greek combining/iota expansions, Latin/Armenian ligatures, fullwidth and supplementary mappings. Reads all158 sorted inclusive cased-property ranges through U+1F189, then case-ignorable ranges through U+0605. Property membership is distinct from changing under upper/lower conversion; contextual evaluator and remaining ignorable ranges remain unread.
   Knowledge: Existing docs/knowledge/dart-julia-unicode-17-case-mapping.md gains a dated Julia upper/property record; earlier runtime/generator/Dart evidence is preserved.
-  Findings: No new defect or repair closure. Julia .2.1-.2.14 and all prior owners remain pending; generated-data proof grants no new runtime or unread evaluator credit.
+  Exact closed detail: docs/knowledge/dart-julia-unicode-17-case-mapping.md.
   Commit: `JULIA-STARTUP-READING.1.24 - complete Unicode upper mappings and read property ranges`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.24`.
@@ -503,9 +500,8 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction; fresh selected casing and six semantic source/outcome/static/call suites; neutral Unicode and semantic contracts; prior-task/source/history preservation, Knowledge, memory, book and normal doctrines.
   Canonical trigger: `none` — ordinary reading evidence; no source, data, public contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Completes464 case-ignorable ranges through U+E01EF and the binary-search/contextual evaluator. Final Sigma reads original code points, skips ignorable characters and requires preceding cased/no following cased character; full mapping expansions preserve order without host casing or normalization. Semantic prefix merges authored definitions; verifies native staged payload/job/signature against typed function ownership; validates retained generated plan identity/order/entry; emits deterministic outer-before-inner calls, occurrence-counted bindings and bounded shapes. User functions precede three governed helpers; child traversal covers aggregates, access/control nodes and mutation continuations, while callable literals remain deferred. Correlation/shape suffix remains unread.
   Knowledge: Append dated evidence to the existing Unicode, Julia call-plan and empty-function guard facts; prior historical and current repair evidence stays intact.
-  Findings: The empty-function early return still precedes rule action traversal, preserving startup .22. No new defect, carrier admission or repair closure is claimed; finite projection tests do not close startup .22/.66/.67 or Julia .2.1-.2.14.
+  Exact closed detail: docs/knowledge/dart-julia-unicode-17-case-mapping.md.
   Commit: `JULIA-STARTUP-READING.1.25 - complete Unicode evaluator and read semantic call projection`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.25`.
@@ -1513,15 +1509,15 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.19`
-  Status: `pending`
+  Status: `done`
   Goal: Preserve and reject unsupported member suffixes instead of silently discarding authored syntax.
   Dependencies: Startup .3/.4/.5 and .1.30 diagnostic intake; coordinate standalone-lifecycle compatibility and .2.2 without conflating different parser mechanisms.
   Evidence: Parser555-560 and650-655 retain an unparsed remainder only for an empty member, arrow token or unsupported I-lifecycle remainder. A valid self edge followed by garbage loses that suffix and passes strict validation; I suffixes remain raw and fail. Both inline and body loops require repair.
   Children: .2.19.1 complete member-consumption repair; .2.19.2 supported-route/public proof.
   Acceptance: Every authored non-comment byte must have a parsed or exact rejected-syntax owner. Preserve valid comments, recognized continuations and deliberate standalone-lifecycle compatibility; retain precise source/line diagnostics and do not weaken strict checks to bless discarded input.
   Additional evidence: .1.31 reads Parser871-878: the body-fluent adapter discards the helper remainder before either body loop can retain it. .Töp() yields method T, .öp() yields an empty method, and hyphen/unknown suffixes compile after loss. The host-word adapter prefix differs from the ASCII method scanner; standalone raw tails still reject.
-  Verification: `pending` repair; .1.30 owns bounded counterexamples and focused frontend recurrence.
-  Commit: `pending`
+  Verification: .2.19.1 focused source repair and .2.19.2 supported Julia route proof with canonical receipt.
+  Commit: `JULIA-STARTUP-READING.2.19.2: verify member suffix routes`
 
 - ID: `JULIA-STARTUP-READING.2.19.1`
   Status: `done`
@@ -1545,12 +1541,26 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book/card.
 
 - ID: `JULIA-STARTUP-READING.2.19.2`
-  Status: `pending`
+  Status: `done`
   Goal: Close malformed-suffix recurrence across Julia public construction and generated routes.
   Dependencies: .2.19.1 and startup prerequisites.
   Acceptance: Recur default/strict validation, ordinary/staged compilation, loader/CLI, semantic construction and supported generated/reconstructed consumers with exact failure/no execution evidence; census counterparts under separate owners, retain valid examples, update the book and run designated canonical proof before closure.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `canonical`
+  Focused checks: Julia route matrix180, recursive observation30, source137, counterpart controls and book.
+  Canonical trigger: Supported-source route admission and .2.19 closeout.
+  Claim verification: none: Authored correctness assertions.
+  Verification: docs/knowledge/julia-parser-member-suffix-loss.md; exact staged receipt required.
+  Outcome: Earlier action error retains precedence for header-shaped initial-action tails; Raw stays visible. Rust non-I suffix loss is owned by startup .97.
+  Admission repair: Pin the three committed Julia ActionParser successors for the historical replay, preserving its original preimage.
+  Commit: `JULIA-STARTUP-READING.2.19.2: verify member suffix routes`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Native route matrix and two compatibility failures.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Raw check preceded the intrinsic action error.
+  - [x] **FIX** — Report the preceding action error and retain Raw.
+  - [x] **ADDRESSED (verified)** — Route matrix and original observation suite.
+  - [x] **NO REGRESSION** — Comments, source paths and emitted controls.
+  - [x] **LOCKSTEP** — Book/card and counterpart .97.
 
 - ID: `JULIA-STARTUP-READING.2.20`
   Status: `pending`
@@ -1966,11 +1976,11 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 
 ## Current Frontier
 
-Compact arguments and member suffix retention are focused-verified. Verify supported suffix routes next.
+Member suffix routes have their admission proof. Rust .97 is the next cross-backend repair.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.19.2` | `pending` | Verify supported suffix routes. |
+| 1 | `JULIA-STARTUP-READING.2.20.2` | `pending` | Verify supported compact routes after Rust .97. |
 
 ## Decisions
 

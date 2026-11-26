@@ -2094,3 +2094,11 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Acceptance: Establish required compatibility for implicit roots, extra roots, duplicate names and cache lifetime from public authority and tests. Select and implement a bounded discovery strategy with explicit ownership of any compatibility decision; preserve the portable SpecLoader contract. Verify cold/warm hits and misses, changing output size, source diagnostics and public teaching. Split and seek a director decision only if an actual compatibility conflict cannot be resolved from authority.
   Verification: pending; .92 uses the unchanged production module in a seven-visit consumer and rejects a checkout-root mutation before traversal. The earlier production-size observation remains in docs/knowledge/phase0-legacy-pathsearch-generated-tree-scan.md.
   Commit: `pending`
+
+- ID: `SESSION-STARTUP-READING.97`
+  Status: `pending`
+  Goal: Retain unsupported Rust rule-body suffixes after ordinary parsed members.
+  Priority: Next product repair after Julia .2.19.2 admission.
+  Reproduce: Rust CLI accepts `Top:: /x/ @unexpected` and its body-line twin with exit 0 and null. Explicit lifecycle I rejects the tail. `parse_inline_body` and `parse_body_elements` only retain failed suffixes through `retain_lifecycle_remainder`, which handles I.
+  Acceptance: Reject unsupported inline and body tails with exact source/line, preserve comments, valid siblings and .53 lifecycle compatibility, separate source parsing from serialized legacy Raw as needed, and align the book. Scope and focused proof draw on the bounded counterparts in Julia .2.19.2.
+  Commit: `pending`

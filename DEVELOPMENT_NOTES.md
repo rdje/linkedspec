@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-25 — preserve earlier action errors during suffix validation
+
+Two recursive-observation fixtures previously reported invalid action target and operand errors. Retaining their header-shaped raw suffix made validation report the later source error first. Checking the preceding initial action on that shape restores the intrinsic diagnostic while leaving the raw node visible and invalid. Julia route180, original observation30 and source137 pass. Perl CLI, Dart28 and Lua166 per ABI are finite counterpart results. Rust exits0 on ordinary regex tails because both loops route through an I-only retainer. Startup .97 owns the next repair. Exact closed .1.22/.1.23/.1.24 detail routes to existing staged and Unicode cards.
+
+The first canonical run stopped at the historical ActionParser image. The source census isolated that one tracked Julia dependency. The historical reader verifies the three exact committed lexical successors and passes its previous input unchanged to the old replay. Current canonical proof remains required for landing.
+
 ## 2026-11-25 — retain Julia member remainders at their parser boundary
 
 Both rule-body loops retain a failed next-element parse as raw source. Standalone fluent chains forward their suffix, and the compact method scanner requires a valid boundary before accepting the existing ASCII name. Frozen 137 passes after 86 RED and 51 healthy checks. Direct 894 and the book pass. Exact closed .1.22 comprehension routes to its staged diagnostic card.

@@ -98,7 +98,7 @@ docs/knowledge/dart-hlink-scalar-held-array-append.md	TYPE-REFERENCE-BOOK.1.2.20
 docs/knowledge/dart-implicit-blind-repetition-collections.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6d315c7ce4538c8df8c64197357959a2cb9996bbf827cc939c08f211e88d15a8
 docs/knowledge/dart-index-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	cb2e53a48bcb42b164e631eab1203450bdf2bee6e6e067970267e05c81e5c71a
 docs/knowledge/dart-input-slice-boundary-gaps.md	DART-STARTUP-READING.2.15.3.1	d4084fde703999b9f2bb15d384b6e500972ac7a3575bf5da59f9a63cc1568d68
-docs/knowledge/dart-julia-unicode-17-case-mapping.md	DART-STARTUP-READING.2.9.3.2.2.2	40b8ad55d9dce56ac5e63eca5da4090a5106a8625d41518a5898622da208a19e
+docs/knowledge/dart-julia-unicode-17-case-mapping.md	JULIA-STARTUP-READING.2.19.2	f1ece25324f58f7b4edec37f02c2bda223860a094934cb03db23161e8face350
 docs/knowledge/dart-key-count-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.75.6.3.1	0cc99aff3481db586cea61d578f8a9f71fa3d5d3afa5f29f66c01c7d39979216
 docs/knowledge/dart-large-number-helper-corruption.md	DART-STARTUP-READING.2.12.2	514e97764acf7bc1ca8b3924d98a0ad2898cf32f65f2914c95e59f1eedf7759d
 docs/knowledge/dart-legacy-structural-accumulator-parity.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b2e604bd2ca7ee5ea97a38880f89feaefcd0738f3ec83bb86b4dc5233bf71f00

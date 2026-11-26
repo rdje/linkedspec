@@ -152,3 +152,9 @@ bash tools/run_python_project_data.sh tools/check_typed_source_location_contract
 ```text
   Comprehension: Completes duplicate/job/stitch-target reservation, finite acyclic detachment with marker-atomic node counts and deep live-key rejection, all settlement policies, copied child requests, expiring callback contexts and guarded call admission. Recursive execution budgets results/diagnostics, queues only detached returned markers by exact stitch destination and prepares each breadth-first depth; one-depth API remains distinct. Declaration validates exact direct/derived keys, live entry/local participating capture codeunit ranges through typed source authority and detached inert marker construction. Unicode17 metadata and lower mappings through U+042F include dotted-I expansion and identity entries; remaining table/evaluator unread.
 ```
+
+## Exact JULIA-STARTUP-READING.1.22 task record detail (additional fields)
+
+```text
+  Findings: Three private diagnostic-byte overruns now have .2.14 accounting/implementation/carrier owners coordinated with Dart .2.17.1. One-byte ceiling retains187 bytes;64 retains188, or375 across two siblings. Call counters reject both ordinary and maximum exhaustion before callbacks, with valid one-remaining controls. Existing .2.13 and all prior repairs remain open; no fresh malformed production-carrier proof is claimed.
+```

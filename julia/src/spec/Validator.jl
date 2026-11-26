@@ -396,13 +396,21 @@ end
 
 function _check_malformed_raw_body_lines(spec::SpecFile)
     for rule in spec.rules
+        preceding_kind = nothing
         for element in rule.body
             kind = element.kind
             if kind isa RawBodyElementKind
+                if preceding_kind isa CodeBlockBodyElementKind && preceding_kind.lifecycle == "I" &&
+                    _parse_rule_header_fields(kind.text) !== nothing
+                    # An intrinsic syntax error in the preceding action keeps
+                    # its diagnostic even when a header-shaped tail is also invalid.
+                    parse_action_block(preceding_kind.code)
+                end
                 throw(SpecValidationException(
                     "rule '$(rule.header.label)': unrecognized body syntax at line $(element.line): $(kind.text)",
                 ))
             end
+            preceding_kind = kind
         end
     end
     return nothing

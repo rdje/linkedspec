@@ -18,7 +18,7 @@ docs/knowledge/rust-bare-variable-newline-consumption.md	TYPE-REFERENCE-BOOK.1.2
 docs/knowledge/rust-blind-fluent-parent-push.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	16f20cc09aa660ca21fb4f6b216599f3a774ab47cd67e11f0d9e3660638067ee
 docs/knowledge/rust-blind-fluent-return-values.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d25b8a6d36da97af4bd90d142f9b18ee072fef29bdf1a89ae8725b487f0fc9e7
 docs/knowledge/rust-blind-postcall-iteration-outcomes.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	75756a3c53ecb2b411d9df34110f73fb7da2fc9443ed61b5337765d9e47a6d34
-docs/knowledge/rust-body-parser-lexical-boundary-defects.md	SESSION-STARTUP-READING.54.2.2	1f537531a7adff75ef7f79498d8323f0e27b90abb05adb84f57d366e9400c1cd
+docs/knowledge/rust-body-parser-lexical-boundary-defects.md	JULIA-STARTUP-READING.2.19.2	9a1b579e2d45dfb13f7bfe969fe3d2cc49eec9870d33ca3863f151f67851d250
 docs/knowledge/rust-build-requirements-documentation-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6d90e2d30957f9651ca0c92342f1ab4de388f6eb188ac905e78bb10ae9499e11
 docs/knowledge/rust-callable-array-transform-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.78.6.2	46ef4a466e06cc77156662f676ecac36fa99d45538ff91bfa4b70fee25dda185
 docs/knowledge/rust-callable-codeblock-dynamic-invocation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f0f6aaec5279a6ef519a96d9c651e2e3eb5e134f3cee8f901943272fdb9ef79d

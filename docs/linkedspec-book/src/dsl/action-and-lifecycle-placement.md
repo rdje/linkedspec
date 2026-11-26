@@ -471,6 +471,15 @@ dot calls. A multiline member uses the line where its suffix appears.
 Malformed method names such as `.Töp()` and `.Top-Rule()` are reported in
 full. Julia retains the existing ASCII method-name grammar.
 
+When an initial action has a syntax error and a header-shaped suffix follows,
+Julia reports the earlier action diagnostic during validation. The parsed
+source still retains the suffix. A valid action followed by a header-shaped
+suffix reports the ordinary unrecognized-body error.
+
+Rust rejects unsupported tails after lifecycle `I`. After an ordinary regex
+member, `Top:: /x/ @unexpected` can currently exit successfully with null.
+Broader Rust suffix retention is tracked separately.
+
 ### Regex braces in rule blocks
 
 Perl, Rust and Dart support slash-delimited pattern operands containing braces. The example below keeps each

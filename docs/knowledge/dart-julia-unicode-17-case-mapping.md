@@ -138,3 +138,24 @@ Other task fields, contracts and historical qualifications remain unchanged.
   Comprehension: The remaining lower table preserves fullwidth/supplementary mappings and deliberate ligature identities, ending at U+1E921. The upper table begins at ASCII and is read through U+A76F. Full mappings include sharp-s to SS, U+0149 to 02BC 004E, ordered Greek base/combining expansions, and shared uppercase targets for both lowercase sigma forms. These fixed sequences are full casing data, not reversible conversion, case folding or normalization. The remaining upper table, contextual property ranges and evaluator belong to .1.29; the previously documented Final Sigma evaluator is not replaced by the ordinary sigma table entry.
   Findings: No new confirmed defect in this generated-data range. All prior Dart .2.1-.2.19 and startup repairs retain their exact evidence and gates. The generator remains the sole author; no Unicode input, generated module, contract or runtime behavior changed.
   Verification: Physically read unicode_case_mapping.dart 1190-2689 in six complete untruncated 250-line outputs: 1,500 fragments / 38,936 baseline-identical bytes with unchanged ordered digest. Fresh managed checking regenerates the neutral artifact and all five backend modules byte-identically and passes twelve independent fixtures, retaining 1563/1581 mappings and 158/464 property ranges. The 33-test Dart execution and seventeen provenance controls remain dated .1.27/dfc57ce1 evidence, with exact source identity retained; no duplicate fresh runtime claim is made. Full 115-path/169-range/55-child reconstruction, prior-record retention, doctrines, both histories, Knowledge and rendered-book proof belong to this commit.
+
+## Exact JULIA-STARTUP-READING.1.23 task record detail (additional fields)
+
+```text
+  Comprehension: Completes lower mappings through U+1E921, including Cyrillic/Armenian/Georgian/Cherokee/Greek/Coptic, fullwidth and supplementary scalar ranges with retained identity rows. Reads upper table from ASCII through U+03B7, including sharp-s to SS, U+0149 to modifier apostrophe/N, U+01F0 to J/caron and Greek ordered combining expansions. Lower/upper tables are directional data, not inverses or normalization. Remaining upper mappings, properties and contextual evaluator remain unread.
+  Findings: No new defect or repair closure. Julia .2.1-.2.14 and all earlier owners remain pending; no fresh authored/generated/emitted or other-backend runtime proof is inferred from regeneration.
+```
+
+## Exact JULIA-STARTUP-READING.1.24 task record detail
+
+```text
+  Comprehension: Completes upper mappings through U+1E943, including both sigma forms to U+03A3, ordered Greek combining/iota expansions, Latin/Armenian ligatures, fullwidth and supplementary mappings. Reads all158 sorted inclusive cased-property ranges through U+1F189, then case-ignorable ranges through U+0605. Property membership is distinct from changing under upper/lower conversion; contextual evaluator and remaining ignorable ranges remain unread.
+  Findings: No new defect or repair closure. Julia .2.1-.2.14 and all prior owners remain pending; generated-data proof grants no new runtime or unread evaluator credit.
+```
+
+## Exact JULIA-STARTUP-READING.1.25 task record detail
+
+```text
+  Comprehension: Completes464 case-ignorable ranges through U+E01EF and the binary-search/contextual evaluator. Final Sigma reads original code points, skips ignorable characters and requires preceding cased/no following cased character; full mapping expansions preserve order without host casing or normalization. Semantic prefix merges authored definitions; verifies native staged payload/job/signature against typed function ownership; validates retained generated plan identity/order/entry; emits deterministic outer-before-inner calls, occurrence-counted bindings and bounded shapes. User functions precede three governed helpers; child traversal covers aggregates, access/control nodes and mutation continuations, while callable literals remain deferred. Correlation/shape suffix remains unread.
+  Findings: The empty-function early return still precedes rule action traversal, preserving startup .22. No new defect, carrier admission or repair closure is claimed; finite projection tests do not close startup .22/.66/.67 or Julia .2.1-.2.14.
+```

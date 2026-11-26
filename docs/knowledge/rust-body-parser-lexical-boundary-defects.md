@@ -136,6 +136,14 @@ example returns"header-tail" through the file CLI and runtime carriers. Full51.1
 remains deferred; emitted source format is unchanged and no new independent emitted
 crate/full-CI proof is claimed for this slice. Outer regex-brace54 stays separate.
 
+November 25 counterpart census under `JULIA-STARTUP-READING.2.19.2` uses
+the normal Rust binary from the canonical build. `Top:: /x/ @unexpected`
+and its separate body-line twin both exit 0 with `null`. The corresponding
+tail after an explicit lifecycle I exits 1. The inline and body loops call
+`retain_lifecycle_remainder` after a failed element parse. Its I-only check
+leaves the other unrecognized text behind. `SESSION-STARTUP-READING.97`
+owns the broader source repair. The narrower .53 evidence remains valid.
+
 ## Compact calls and header suffixes
 
 Before re-running these diagnostics after a source change, build the current CLI with

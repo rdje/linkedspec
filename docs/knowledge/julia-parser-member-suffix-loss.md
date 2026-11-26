@@ -8,10 +8,12 @@ answers:
   - "where do Julia inline and body parsers lose unparsed remainders"
   - "which task repairs Julia complete member consumption"
 date: 2026-09-11
-status: native source repair focused-verified; supported-route admission pending
+status: supported Julia route verification completed on admission candidate
 tags: [julia, parser, syntax, validation, source-retention, startup-reading]
 evidence: "JULIA-STARTUP-READING.1.30 at clean d8956a25e912ca998218a66e4c4567f78493a65f reads spec/Ast102-909 and spec/Parser1-692. Julia .2.19.1/.2 owns both parser loops and supported-route/public repair. Exact managed controls and original frontend test selection follow."
-reverify: "JULIA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 JULIA_NUM_PRECOMPILE_TASKS=1 bash tools/run_julia_project_data.sh --project=julia julia/test/member_suffix_retention_test.jl"
+reverify:
+  - "JULIA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 JULIA_NUM_PRECOMPILE_TASKS=1 bash tools/run_julia_project_data.sh --project=julia julia/test/member_suffix_retention_test.jl"
+  - "JULIA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 JULIA_NUM_PRECOMPILE_TASKS=1 bash tools/run_julia_project_data.sh --project=julia julia/test/member_suffix_route_admission_test.jl"
 ---
 
 ## November 25 focused native repair
@@ -49,6 +51,54 @@ end
 include(joinpath(pwd(), "julia/test/member_suffix_retention_test.jl"))
 JL
 ```
+
+## Supported Julia route verification
+
+`.2.19.2` checks header, lifecycle and malformed compact-method twins
+through ordinary and staged source parsing, SpecFile JSON reconstruction,
+default and strict validation, compilation, loader, CLI and semantic
+construction from both text and bytes. The CLI keeps the established
+generic failure message and emits no success output. The loader and
+semantic diagnostic retain the exact suffix message. Invalid source
+fails before generated-plan preparation or source emission. Valid
+comments and clean twins execute via the plan and separately loaded Julia
+modules. The 180 assertions run through normal test discovery.
+
+The older recursive-observation contract contains two actions with
+intrinsic syntax errors followed by a header-shaped tail. The first source
+repair retained that tail but masked the earlier action errors. In
+`Validator._check_malformed_raw_body_lines`, validation now checks the
+immediately preceding initial action when the retained tail resembles a
+rule header. An intrinsic action error retains its original message and
+kind. The raw tail remains visible, and a valid initial action followed
+by the same tail still yields the exact ordinary raw diagnostic. The
+original recursive-observation consumer passed all 30 assertions after
+the two diagnostic failures, and the focused member source suite retained
+all 137. The exact staged canonical receipt governs this admission.
+
+The first canonical run stopped in the historical objective replay. Its
+ActionParser image predated the committed lifecycle and grouped-regex
+repairs. A source census found only `julia/src/action/ActionParser.jl`
+among the changed Julia paths in that historical population. The replay
+now verifies each committed transition at `afa6fbc5d`, `3da1e2aab` and
+`887051d54`, verifies the current bytes, and supplies its original
+preimage. The historical evidence and its generated-artifact boundaries
+remain intact.
+
+### Counterpart census
+
+The normal Perl CLI rejects `Top:: /x/ @unexpected` with status 1 and
+returns `"ok"` for `Top:: /x/ I.return("ok") # comment`. Dart's
+`test/body_suffix_retention_test.dart` passes all 28 focused cases.
+Lua's `lua/test/body_fluent_whole_token_test.lua` passes 166 assertions
+on each of PUC Lua and LuaJIT. Run the tests with the respective
+`tools/run_dart_project_data.sh` and `tools/run_lua_project_data.sh`
+wrappers.
+
+The Rust primary CLI accepts the malformed Perl input and its body-line
+twin with status 0 and `null`. The tail after an explicit lifecycle I
+already fails. `SESSION-STARTUP-READING.97` owns that broader repair.
+See `docs/knowledge/rust-body-parser-lexical-boundary-defects.md`.
 
 ## Original unsupported source loss before validation
 
