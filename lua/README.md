@@ -1182,6 +1182,11 @@ immutable cursor/capture state; `with_local_match(...)` and `enter_child()` keep
 entry and local matches separate. Invalid patterns, input bytes, offsets, and
 modes are typed runtime-regex failures.
 
+For a compile failure, the error carries `stage = "regex_compile"`, the
+zero-based `alternative_index`, and the original `pattern`. Its message includes
+PCRE2's byte offset and provider text. See the [Lua integration guide](../docs/linkedspec-book/src/public-api/integration-lua.md#inspect-a-regex-compile-error)
+for a caught-error example.
+
 Execute compiled rules directly in the host process:
 
 ```lua

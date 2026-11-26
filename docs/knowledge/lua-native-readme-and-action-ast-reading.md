@@ -8,10 +8,11 @@ answers:
   - where did the September twelve Lua native module load wait occur
   - which task owns the Lua runtime and header version mismatch with policy
   - why can malformed native regex patterns crash PUC Lua 5.5.1
+  - how do Lua regex compile errors preserve the PCRE2 byte offset and message
   - why does the Lua README diagnostic example produce zero events
   - where is the September twelve Lua crash report retained
 date: 2026-09-12
-status: group two read; confirmed defects owned; source repairs remain pending
+status: group two read; native diagnostics repaired and focused proof recorded; independent verification pending
 tags: [lua, native, actionir, reading, toolchain, diagnostics, macos]
 evidence: "LUA-STARTUP-READING.1.2 reads 1500 fragments /54,321 bytes from clean af2ca27ed4a9bea0d4141121153240ced9e2eb3b. The README is now fully read; all sources remain baseline-identical. Actual PUC process and pkg-config identity are 5.5.1, while policy requires 5.4.8; .2.2 owns restoration and matching identity enforcement. Samples locate native import waits inside dyld dlopen/mapSegments/fcntl. After import, the exact README diagnostic assertion fails on both measured runtimes; native invalid-pattern formatting loses detail on LuaJIT and crashes PUC 5.5.1. All four probe outcomes are consumed; .2.3/.2.4 own concrete repair and verification."
 reverify:
@@ -22,6 +23,7 @@ reverify:
   - "bash tools/run_python_project_data.sh tools/check_executable_aggregate_selector_sources.py"
   - "perl tools/check_native_spec_resolution_contract.pl"
   - "bash tools/run_python_project_data.sh tools/check_mcp_implementation_admission.py"
+  - "With the declared Lua pair configured, run bash tools/run_lua_project_data.sh puc lua/test/native_regex_diagnostics_test.lua and repeat for luajit."
 ---
 
 # Exact physical reading
@@ -149,7 +151,7 @@ resolution 14/9/4 cases pass and MCP admission remains 5/5 implementations,
 6/6 runtimes with 141 rejected mutations. The executable observations below identify defects, not passing native-error
 conformance. No fresh complete component or canonical gate is claimed.
 
-# Native malformed-pattern crash: located mechanism
+# Historical invalid-pattern diagnostic failure
 
 The exact probe first compiles `a` and verifies an anchored match ending at byte 1.
 It then calls the raw C binding through `pcall` for `[`, `(` and `(?<`. Both LuaJIT
@@ -189,6 +191,31 @@ process name and project PCRE2 module before deletion. The matching-PID old-repo
 census is zero and no corresponding core dump exists. The retained report is
 8,845 bytes, SHA-256 `517ef658a5041b584eebc92cbe1c165793bab23210a41cf22b07bcf6032c6b9e`.
 No shared diagnostic history was deleted; paths were derived at runtime.
+
+# Native regex error reporting on the supported hosts
+
+Lua `.2.3.1` formats the PCRE2 offset with C99 `snprintf` before calling
+`luaL_error`. The decimal buffer holds a full `PCRE2_SIZE` value. The usual
+branch passes the offset and provider text as strings. The fallback passes
+the provider's integer code and the same formatted offset. Lua's error
+formatter receives only supported conversions.
+
+`lua/test/native_regex_diagnostics_test.lua` uses explicit byte offsets and
+provider messages for distinct invalid patterns, including `é(` at byte 3.
+The LuaJIT preimage loses both fields on the native and public routes, while
+the valid match controls pass. The repaired C source passes on PUC Lua 5.4.8
+and LuaJIT. The public error keeps its type, stage, zero-based alternative
+index and original pattern. Native and public matching still preserve Unicode
+byte spans and captures after errors in the same process. The test is also
+called by the existing typed regex failure group in `lua/test/run.lua`.
+
+The focused dependent groups are `lua/test/run.lua` lines 5091–5215 and
+6818–6975, with the existing prelude (1–44) and final four TAP lines. They
+cover matching dialect, captures, typed input boundaries, `matches`, `split`
+and substitution. Use the matching runtime recipe in
+[[lua-staged-diagnostic-hard-caps]] and run through `tools/run_lua_project_data.sh`.
+The original 5.5.1 event remains historical. Independent regex verification
+is owned by `.2.3.2`, and the complete dual-ABI gate by `.2.2.2`.
 
 # README diagnostic example: missing source operation
 

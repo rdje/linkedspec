@@ -2038,15 +2038,14 @@ The unchanged native and generated observation tests each fail one PUC assertion
 runtime. Their expected nil behavior remains unchanged, and no string-to-nil
 workaround or supported-target upgrade is implied.
 
-**Known Lua native limitation — invalid-regex error formatting:** malformed native
-patterns can lose error detail on LuaJIT and crash the measured PUC 5.5.1 process.
-The binding passes unsupported `%lu` formatting to `luaL_error`; the exact 5.5.1
-formatter then consumes the numeric offset as the following string argument.
-The captured stack confirms `strlen(1)` through the Lua formatter and native compile
-error path. A Lua `pcall` does not contain this memory fault. The unavailable
-declared 5.4.8 runtime has no crash or conformance result from this probe.
-Lua `.2.3.1` owns safe offset/provider formatting and `.2.3.2` independent raw/public
-valid and invalid controls on supported runtimes; the repair is still pending.
+**Lua native regex diagnostics:** the binding formats PCRE2 byte offsets in C
+and delivers them with the provider message through Lua's error API. Focused
+native and public matching checks pass on PUC 5.4.8 and LuaJIT for distinct
+invalid patterns, including a UTF-8 byte offset. The errors preserve typed
+alternative and pattern fields. Successful Unicode matching and captures remain
+covered. Earlier LuaJIT output lost the provider detail and the unsupported
+PUC 5.5.1 process failed in the old formatter. Lua `.2.3.2` owns the independent
+verification and `.2.2.2` owns complete declared-runtime conformance.
 
 **Known Lua example limitation — diagnostic sink without emission:** the backend
 README reuses an engine whose child only returns `"child"`, then asserts a diagnostic
@@ -2056,10 +2055,8 @@ rule `Child` and message `diagnostic` plus a newline, retaining the same parse v
 on both measured runtimes. Lua `.2.4.1` owns a complete executable example and
 `.2.4.2` independent verification; the sink implementation is not implicated.
 
-These three findings were root-caused during reading, with concrete pending repair
-and verification children. They do not grant source changes before startup
-prerequisites. Exact scope, runtime identities, safe example replay and crash-source
-references: `docs/knowledge/lua-native-readme-and-action-ast-reading.md`.
+Exact scope, runtime identities, example replay and original diagnostic evidence
+are recorded in `docs/knowledge/lua-native-readme-and-action-ast-reading.md`.
 Separately sampled native import waits stop in macOS `dlopen/mapSegments/fcntl`;
 startup `.81.1` retains controlled loader diagnosis. A stack location and concurrent
 system-service CPU use do not establish an operating-system cause or remedy.

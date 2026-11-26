@@ -43,9 +43,9 @@ The setup verifier passes on **macOS arm64** with these toolchain selections.
 The native builder checks the PUC executable, the `lua` package version and
 the actual `lua.h` selected by the compiler before it creates output. All three
 must identify Lua 5.4.8. A default `lua` reporting 5.5.1 fails with a version
-diagnostic. Earlier PUC setup and deployment measurements used the former 5.5.1
-build route. The current setup uses valid patterns. Native malformed-regex
-handling remains tracked in the [backend status](../overview/project-status.md).
+diagnostic. The committed deployment verifier passes on the PUC 5.4.8 and
+LuaJIT configurations in the table, including relocation and unchanged native
+products. Earlier PUC measurements used the former 5.5.1 build route.
 
 For a matching build and `lua.pc` already prepared in repository-local
 storage, set the following from the LinkedSpec checkout root. The PUC launcher
@@ -327,7 +327,26 @@ those raw fields explicitly when needed; equal published JSON alone cannot
 establish that every raw field is unchanged. Missing files and invalid UTF-8 remain loader
 failures. A successful null or false value remains a successful JSON value.
 Module loading occurs before the handler and still uses the interpreter's native
-error output. These checks do not exercise the excluded malformed-regex path.
+error output.
+
+### Inspect a regex compile error
+
+Use the matching API directly when your application needs the alternative
+index, pattern and provider diagnostic. Catch the typed error with `pcall`:
+
+```lua
+local linkedspec = require("linkedspec")
+local ok, failure = pcall(linkedspec.compile_runtime_regex_alternation, { "a", "é(" })
+assert(not ok and linkedspec.is_runtime_regex_error(failure))
+assert(failure.stage == "regex_compile" and failure.alternative_index == 1)
+assert(failure.pattern == "é(")
+print(failure.message)
+```
+
+The error identifies alternative `1` in source order and includes
+`PCRE2 compile error at byte 3: missing closing parenthesis`. The index is
+zero-based. The offset is measured from the start of the pattern. `é` takes
+two UTF-8 bytes.
 
 ## Package and relocate the application
 
@@ -375,8 +394,8 @@ The bundle returns `["alpha","Beta"]` and can be moved as a unit. Invoke the
 launcher at its new location and supply the moved grammar path, or an explicit
 caller-relative application grammar. Source/native files may be read-only, but
 the bundle's application data and managed checkout-identity directories must be
-writable. No immutable-bundle, standalone-executable, other-platform or PUC 5.4
-guarantee is implied by these macOS arm64 checks.
+writable. The deployment checks cover the two macOS arm64 toolchains listed
+above.
 
 ## Run the maintained consumer checks
 

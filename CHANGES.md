@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-26 — preserve Lua regex compile diagnostics
+
+LUA-STARTUP-READING.2.3.1 formats the PCRE2 offset in C and passes it to Lua as text with the provider diagnostic. The public matching API keeps its typed error fields. The focused native, public and helper checks pass on PUC Lua 5.4.8 and LuaJIT.
+
 ## 2026-11-26 — verify the PUC Lua native build pair
 
 LUA-STARTUP-READING.2.2.1 checks the PUC Lua 5.4.8 executable, pkg-config metadata and compiler-selected header before creating native output. Each mismatch has its own diagnostic. The existing LuaJIT route builds and loads all three modules.

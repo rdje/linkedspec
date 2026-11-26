@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-The PUC Lua builder verifies the declared runtime and headers. Native regex diagnostics are the next Lua repair.
+Lua native regex errors carry PCRE2 offsets and messages on the supported hosts. Independent verification is next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.2.1 rejects three PUC mismatches before output. Both ABI module sets and the book command pass.
+LUA-STARTUP-READING.2.3.1 repairs native diagnostics. Both supported hosts pass the focused native, public and helper checks and the book example.
 
 ## Next Action
 
-Repair native Lua regex diagnostics under LUA-STARTUP-READING.2.3.1 before complete Lua conformance.
+Verify the committed native regex diagnostics independently under LUA-STARTUP-READING.2.3.2.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.3.1 — Native and public regex compile errors retain byte offsets and PCRE2 messages.
 - LUA-STARTUP-READING.2.2.1 — PUC5.4.8 runtime, package and header checks pass with all three rejection cases.
 - LUA-STARTUP-READING.2.24.11 — Four verified local preimages removed and checked absent.
 - LUA-STARTUP-READING.2.24.10 — Continued fluents retain their owners and detached calls fail validation. Fluent35 and book pass.
@@ -29,7 +30,6 @@ Repair native Lua regex diagnostics under LUA-STARTUP-READING.2.3.1 before compl
 - JULIA-STARTUP-READING.2.21.2 — Regex-brace source, exact diagnostics and supported routes. Route329, direct524 and book pass.
 - JULIA-STARTUP-READING.2.20.2 — Compact source round-trips, execution and exact validation across routes. Route220, direct368 and book pass.
 - SESSION-STARTUP-READING.97 — Rust suffix diagnostics and recognized sibling retention. Selected40, parser32 and executed book pass.
-- JULIA-STARTUP-READING.2.19.2 — Route180, observation30 and source137 pass. Canonical CI receipt promoted at 5867deaba.
 
 ## History
 

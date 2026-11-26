@@ -5195,7 +5195,7 @@ test("runtime matching returns typed dialect input and boundary failures", funct
     linkedspec.compile_runtime_regex_alternation({ "(" })
   end, "regex compile error for alternative 0", "regex_compile", "invalid regex")
   assert_equal(compile_error.alternative_index, 0, "compile alternative")
-
+  dofile("lua/test/native_regex_diagnostics_test.lua")
   local alternation = linkedspec.compile_runtime_regex_alternation({ "." })
   assert_runtime_regex_error(function()
     alternation:seek_match("é", 1)

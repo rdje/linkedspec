@@ -68,9 +68,13 @@ path contains spaces and the compiler has to reach its version assertion.
 The exact preimage accepted the wrong-runtime control. Current PUC5.4.8
 and LuaJIT load all three modules, and the managed primary CLI refuses the
 installed PUC5.5.1 default. The prepared word consumer passes its setup checks
-on both selected hosts. Deployment verification needs the committed builder
-revision and runs after landing. Canonical verification uses the controlled
-5.4.8 pair. Complete dual-ABI conformance remains separately owned.
+on both selected hosts. The committed deployment verifier passes on PUC 5.4.8
+and LuaJIT at `7513b04aabaec975f1b63ae47b9fb6399c1f738a`. Run
+`examples/integration/lua/verify_deployment.py` through the managed Python
+wrapper with prepared native products for each `--runtime`. It checks source
+and native identity, relocation and fixture cleanup with no rebuild. The
+canonical receipt at that revision uses the controlled 5.4.8 pair. Complete
+dual-ABI conformance remains separately owned.
 
 The process-locality probe copies the selected executable and four development
 headers byte for byte into its relocated checkout. It provides a relative

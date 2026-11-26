@@ -2,6 +2,7 @@
 
 #include <limits.h>
 #include <stdint.h>
+#include <stdio.h>
 #include <string.h>
 
 #include <lauxlib.h>
@@ -47,20 +48,23 @@ static int compile_regex(lua_State *state) {
         NULL
     );
     if (code == NULL) {
+        /* Lua's error formatter does not support C length modifiers. */
+        char offset_text[sizeof(error_offset) * CHAR_BIT + 1];
+        snprintf(offset_text, sizeof(offset_text), "%zu", (size_t)error_offset);
         PCRE2_UCHAR error_buffer[256];
         int message_status = pcre2_get_error_message(error_code, error_buffer, sizeof(error_buffer));
         if (message_status < 0) {
             return luaL_error(
                 state,
-                "PCRE2 compile error %d at byte %lu",
+                "PCRE2 compile error %d at byte %s",
                 error_code,
-                (unsigned long)error_offset
+                offset_text
             );
         }
         return luaL_error(
             state,
-            "PCRE2 compile error at byte %lu: %s",
-            (unsigned long)error_offset,
+            "PCRE2 compile error at byte %s: %s",
+            offset_text,
             (const char *)error_buffer
         );
     }

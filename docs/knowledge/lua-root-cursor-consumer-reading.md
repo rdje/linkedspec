@@ -222,3 +222,9 @@ Memory passes at 60 lines. Knowledge passes at 1,122 facts /8,973 questions.
 Current Notes is 396 lines /33,227 bytes. The book builds successfully; its
 10,138,104-byte search-index warning remains owned by startup .41.9. The normal
 nine-doctrine hooks remain the commit admission boundary.
+
+# Exact closed .1.36 verification field
+
+```text
+  Verification: Lua .1.36 completes root-core, root-routes, cursor-admission and cursor-descriptor tests and reads cursor-execution lines 1-327 in ten complete windows: 1,500 fragments /55,300 bytes; cumulative 36/51, 49,651 fragments /1,852,679 bytes. All 99 Lua sources remain baseline-identical; 73 files are fully read. Both installed hosts pass 2,662 assertions: root99, routes106, cursor119, descriptor912 and execution-prefix95 each. Root routes execute current-host emitted modules; cursor admission checks emitted text, and descriptor equivalence accounts for logical source identity. Fresh cursor8/0/60/public30/28 passes; prior root-neutral inputs remain byte-identical. Existing .2.1 owns precise count, identity and stage guidance qualification; all thirty-three repair roots and earlier failures remain open. Next .1.37 completes cursor execution and reads generated/normalization/removal/package ranges; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-root-cursor-consumer-reading.md.
+```

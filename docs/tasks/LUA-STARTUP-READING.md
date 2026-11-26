@@ -619,7 +619,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 55300 bytes; ordered range SHA-256 `c19db68ddab9476cd7c6ef7f976ead22388e5a89daceeadc37bc4ffcb20ff763`.
   Dependencies: .1.35 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Verification: Lua .1.36 completes root-core, root-routes, cursor-admission and cursor-descriptor tests and reads cursor-execution lines 1-327 in ten complete windows: 1,500 fragments /55,300 bytes; cumulative 36/51, 49,651 fragments /1,852,679 bytes. All 99 Lua sources remain baseline-identical; 73 files are fully read. Both installed hosts pass 2,662 assertions: root99, routes106, cursor119, descriptor912 and execution-prefix95 each. Root routes execute current-host emitted modules; cursor admission checks emitted text, and descriptor equivalence accounts for logical source identity. Fresh cursor8/0/60/public30/28 passes; prior root-neutral inputs remain byte-identical. Existing .2.1 owns precise count, identity and stage guidance qualification; all thirty-three repair roots and earlier failures remain open. Next .1.37 completes cursor execution and reads generated/normalization/removal/package ranges; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-root-cursor-consumer-reading.md.
+  Verification: Exact original field in `docs/knowledge/lua-root-cursor-consumer-reading.md`.
   Commit: `LUA-STARTUP-READING.1.36 - read root routes and rule-local cursor consumers`.
 
 - ID: `LUA-STARTUP-READING.1.37`
@@ -959,13 +959,26 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.3.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `7513b04aabaec975f1b63ae47b9fb6399c1f738a`
   Goal: Correct the demonstrated C error-reporting mechanism with source-attributed controls.
   Scope: lua/native/regex_pcre2.c diagnostic branches and directly affected matching/error tests; no regex semantic or global toolchain-policy change.
   Dependencies: Parent .2.3 prerequisites and completed causal diagnosis; matching runtime/header identity.
   Acceptance: Keep a failing control for the actual defective formatter/crash mechanism, preserve byte offsets and provider text for distinct invalid patterns, retain valid match/capture behavior and verify safe Lua errors through native plus public matching paths on declared PUC 5.4 and LuaJIT.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Native/public diagnostics, eight dependent groups and executed/rendered book.
+  Canonical trigger: Complete conformance under .2.2.2.
+  Claim verification: none: Authored correctness cases.
+  Verification: Dual-ABI focused proof in lua-native-readme-and-action-ast-reading.md.
+  Commit: `LUA-STARTUP-READING.2.3.1: preserve native regex compile diagnostics`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — LuaJIT preimage loses six diagnostics.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — compile_regex passes `%lu` to Lua.
+  - [x] **FIX** — Format the full offset in C.
+  - [x] **ADDRESSED (verified)** — Exact offsets and provider text on both hosts.
+  - [x] **NO REGRESSION** — Eight matching and helper groups pass per host.
+  - [x] **LOCKSTEP** — Validate both book example runs and render.
 
 - ID: `LUA-STARTUP-READING.2.3.2`
   Status: `pending`
@@ -2524,11 +2537,11 @@ all member limits and each actual leaf's checks. No unique evidence is discarded
 
 ## Current Frontier
 
-Lua lexical repairs pass focused checks. The runtime guard requires its exact canonical receipt.
+Lua native regex diagnostics pass focused checks. The runtime guard has its canonical receipt.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.3.1` | `pending` | Correct native regex diagnostics before complete Lua conformance. |
+| 1 | `LUA-STARTUP-READING.2.3.2` | `pending` | Verify native diagnostics independently. |
 
 ## Decisions
 
@@ -2555,6 +2568,8 @@ Lua lexical repairs pass focused checks. The runtime guard requires its exact ca
 - None for authorized read-only continuation after .3.2. Lua reading is closed under ADR0119; absent full-component/PUC5.4 proof and all failed/excluded checks remain repair obligations. Installed5.5 native/generated nil-error tests remain failed under .2.2; declared5.4 proof remains pending. The baseline public-selector failure is tracked under startup .28.7 and is not a passing gate. The finite ADR0118 allowance and each actual candidate remain checked; startup .80 and all later verification/repair prerequisites retain their owners.
 
 ## Verification Log
+
+- `2026-11-26` .2.3.1: LuaJIT preimage RED; dual-ABI diagnostics, direct groups and book pass.
 
 - `2026-09-13` .3.2: Lua reading closes under the director-authorized ADR0119 disposition. Both exact .3.1 recipes pass again: 51 unique reading commits/activations, 149 ranges, 99 baseline-identical files, 71,269 fragments /2,732,450 bytes and 51 unchanged comprehension cards. All 35 repair roots/145 pending nodes remain exact. Known PUC5.5 native120/121 and generated79/80 failures, four native-error exclusions, absent full Lua/PUC5.4 proof and startup .28.7 remain explicit. Close only Lua .1/.3/.3.2 and startup .3.6; no canonical CI/receipt or dependency build. The requirement is reuse of compatible unchanged RGX/PGEN products, not a restriction on reading. Next startup .3.7 inventories and bounds remaining supporting ranges; all repairs, later verification, formal book/policy and parked features remain.
 
@@ -2670,6 +2685,8 @@ Lua lexical repairs pass focused checks. The runtime guard requires its exact ca
 
 ## Commit Log
 
+- `2026-11-26` .2.3.1: `LUA-STARTUP-READING.2.3.1: preserve native regex compile diagnostics`.
+
 - `2026-09-13` .3.2: `LUA-STARTUP-READING.3.2 - close authorized Lua reading and resume supporting inventory`; activation 21210a8bcfa70f605897a13ddafa8c2fe65078ba; next startup .3.7 after clean proof and empty brief.
 
 - `2026-09-13` .3.1: `LUA-STARTUP-READING.3.1 - audit Lua reading commits and prepare scoped closeout`; activation 7ead9e003b2cfb1bb356f990d8644e2d8bcad3d4; pending .3.2 disposition after clean proof and empty brief.
@@ -2783,6 +2800,8 @@ Lua lexical repairs pass focused checks. The runtime guard requires its exact ca
 - `SESSION-STARTUP-READING.3.6.0 - freeze exact Lua reading ownership and capacity intake` owns creation of this plan.
 
 ## Changelog
+
+- `2026-11-26` .2.3.1: Preserve offset and provider text in Lua compile errors.
 
 - `2026-09-13` .3.2: Close only independently verified Lua reading containers under current director authorization; retain all defects and advance supporting reading without unnecessary dependency compilation.
 

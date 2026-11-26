@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-26 — preserve Lua regex compile diagnostics
+
+Lua's error formatter receives supported string and integer conversions after C99 `snprintf` formats the full PCRE2 offset. The raw and public tests distinguish six incomplete messages on the LuaJIT preimage and pass all eight checks per supported host after the fix. Eight selected package groups preserve successful matches, captures, matching errors and helper outcomes. The worked integration example exercises a multibyte input. The declared-runtime complete gate follows separately. The committed deployment verifier also passed all 24 checks per host at `7513b04aa`.
+
 ## 2026-11-26 — verify the PUC Lua native build pair
 
 The native builder verifies the primary executable, package version and actual `lua.h` macros before writing output. Header checks and module compilation share the Lua flags, including paths containing spaces. Both prepared word consumers pass. The CI chapter links to Lua integration and stays at its line cap. The dated signed-selector claim binds every original input at publication `329cee31c566cfb054557b8a2ebab62bac015db1`. Exact .1.35 verification moves to its card. The optional complete Lua gate follows the native diagnostic repair.
