@@ -1969,6 +1969,15 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **NO REGRESSION** — Retain typed whole-token raw errors and action values.
   - [x] **LOCKSTEP** — Executed book and preserved broader admission owner.
 
+- ID: `LUA-STARTUP-READING.2.24.11`
+  Status: `done`
+  Goal: Remove four consumed Lua parser preimages after exact Git byte checks.
+  Verification tier: `focused`
+  Focused checks: Exact Git inputs and local residue census.
+  Canonical trigger: Push.
+  Claim verification: none: Regeneratable local copies.
+  Commit: `LUA-STARTUP-READING.2.24.11: remove consumed Lua parser preimages`
+
 - ID: `LUA-STARTUP-READING.2.31`
   Status: `pending`
   Goal: Reject malformed function payload versions and source-inconsistent line metadata before staging and compilation.

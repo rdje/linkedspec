@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-26 — remove consumed Lua parser preimages
+
+Each removed copy can be recovered with `git show <commit>:lua/src/linkedspec/<module>`. The division scanner uses `943a07ebe:lua/src/linkedspec/action_parser.lua`. Block dispatch, braced literals and compact literals use `spec_parser.lua` from `bfa9e1280`, `191ca63c2` and `632cabfc6`. All four were ignored same-volume regular single-link files. The Rust build cache census leaves active toolchain artifacts in place.
+
 ## 2026-11-26 — enforce Lua rule-body fluent ownership
 
 The edge and lifecycle readers share physical continuation collection for header and paragraph members. A following sibling retains the continuation line as its origin. Source validation reports exact raw syntax before an ownerless fluent. Exact preimage12 RED and23 controls become35 PASS per host. The executed book and direct dependent suites pass. Exact .1.34 verification moves to its existing card. Supported-carrier proof remains .2.24.6-owned.

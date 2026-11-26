@@ -1,8 +1,8 @@
 # MEMORY
 
-- activation_commit: `ef5096ae991678ffac326238c0c16e6670b8e03a` — clean activation for Lua rule-body fluent ownership.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.24.10`, subject `LUA-STARTUP-READING.2.24.10: enforce rule body fluent ownership`.
-- active_work_unit: `LUA-STARTUP-READING.2.24.10` completed with focused checks on PUC5.4.8 and LuaJIT.
+- activation_commit: `3c18c19368407342be50137c492d7cb1ec0c70ef` — clean activation for scoped artifact cleanup.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.24.11`, subject `LUA-STARTUP-READING.2.24.11: remove consumed Lua parser preimages`.
+- active_work_unit: `LUA-STARTUP-READING.2.24.11` completed after exact source and post-removal checks.
 - run_state: PNT in progress.
 - next_action: Bind Lua's default command and native headers to the declared PUC5.4 target under `LUA-STARTUP-READING.2.2.1`.
 - in_flight_uncommitted: None after landing this slice; no running job.
@@ -19,7 +19,7 @@
 - discussion: PARSER-AUTHORING-APIS.8–.12/closure6 stay deferred. Canonical docs/knowledge/parser-authoring-dbinp-intake.md owns the service/AST agenda; prefer coherent native APIs with no additional mandatory file, optional manifests only after a worked flow proves need.
 - discussion_intake: November26 DBIQNP for PARSER-AUTHORING-APIS.1/.8–.10. Reuse rule/function libraries and distinguish static rule parameters from invocation values. Director prefers AST-level macro expansion for debugging and general examples. Consider frozen resolved facts, hygienic names, expansion inspection with invocation/definition origins, node construction, optional schemas, structural queries and provenance-preserving inspection. Grammar-expansion and returned ASTs retain distinct schemas. Carry this into the next authorized authoring intake; product work continues.
 - maintenance: Artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain deferred owners. Known managed-wrapper setpgid recurrence remains SESSION.7-owned; it did not prevent the verified final book render.
-- cleanup: Last record2026-11-21T05:17:44Z; due secondary cleanup remains deferred while product work is available. Preserve authored/unique inputs and active outputs; generated data stays ignored on this repository volume.
+- cleanup: 2026-11-26T14:47:17Z, four consumed exact Git preimage copies removed under .2.24.11. Scope and regeneration commands are in the cleanup record and engineering notes.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
 - session_health: Resume from committed Lua fluent ownership and the declared runtime/header guard.

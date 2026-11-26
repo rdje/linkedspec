@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-26 — remove consumed Lua parser preimages
+
+LUA-STARTUP-READING.2.24.11 checked four ignored local preimages against their exact Git inputs, removed those copies and verified their absence.
+
 ## 2026-11-26 — enforce Lua fluent ownership
 
 LUA-STARTUP-READING.2.24.10 collects continued methods with their edges or lifecycle markers. Source validation rejects detached chains at their authored line, while parser inspection and raw-suffix diagnostics retain their typed nodes and text.

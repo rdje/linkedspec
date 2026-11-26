@@ -2,11 +2,11 @@
 
 ## Current Activity
 
-LUA-STARTUP-READING.2.24.10 enforces rule-body fluent ownership. The declared PUC runtime and header guard is next.
+Lua fluent ownership is focused-verified. Periodic artifact cleanup is complete and the declared PUC runtime and header guard is next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.24.10 passes fluent35, whole-token168, Unicode1542 and the executed book per Lua host.
+LUA-STARTUP-READING.2.24.11 removed four exact Git preimage copies and verified their absence.
 
 ## Next Action
 
@@ -14,6 +14,7 @@ Bind the declared PUC runtime and matching build headers under LUA-STARTUP-READI
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.24.11 — Four verified local preimages removed and checked absent.
 - LUA-STARTUP-READING.2.24.10 — Continued fluents retain their owners and detached calls fail validation. Fluent35 and book pass.
 - LUA-STARTUP-READING.2.24.5.2 — Compact multiline literal bytes and ordinary indentation are preserved. Compact16 and book pass.
 - LUA-STARTUP-READING.2.24.5.1 — Braced quotes and subsequent physical lines stay exact. Block-source16 and book pass.
@@ -29,7 +30,6 @@ Bind the declared PUC runtime and matching build headers under LUA-STARTUP-READI
 - SESSION-STARTUP-READING.97 — Rust suffix diagnostics and recognized sibling retention. Selected40, parser32 and executed book pass.
 - JULIA-STARTUP-READING.2.19.2 — Route180, observation30 and source137 pass. Canonical CI receipt promoted at 5867deaba.
 - JULIA-STARTUP-READING.2.19.1 — Member suffix retention and whole malformed method diagnostics. Frozen 137, direct 894 and book pass.
-- JULIA-STARTUP-READING.2.20.1.2 — Multiline compact source and unfinished argument recovery. Frozen 87, direct 791 and book pass.
 
 ## History
 
