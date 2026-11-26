@@ -499,16 +499,27 @@ local function check_function_registry(spec)
   end
 end
 
-local function check_raw_body_lines(spec)
+local function check_body_member_syntax(spec)
+  local detached_rule, detached_element
   for _, rule in ipairs(spec.rules) do
     for _, element in ipairs(rule.body) do
-      if ast.node_type(element.kind) == "RawBodyElementKind" then
+      local kind = ast.node_type(element.kind)
+      if kind == "RawBodyElementKind" then
         validation_fail(
           "rule '" .. rule.header.label .. "': unrecognized body syntax at line " ..
           element.line .. ": " .. element.kind.text
         )
+      elseif kind == "FluentChainBodyElementKind" and not detached_element then
+        -- Keep any raw syntax error ahead of the detached prefix.
+        detached_rule, detached_element = rule.header.label, element
       end
     end
+  end
+  if detached_element then
+    validation_fail(
+      "rule '" .. detached_rule .. "': unattached fluent chain at line " .. detached_element.line ..
+      " requires an edge or lifecycle marker: " .. detached_element.source
+    )
   end
 end
 
@@ -850,7 +861,7 @@ function M.validate_spec(spec, options)
       check_regex_slot_declarations(spec)
       check_duplicate_function_names(spec)
       check_function_registry(spec)
-      check_raw_body_lines(spec)
+      check_body_member_syntax(spec)
       check_balanced_lifecycle_blocks(spec)
       check_and_resolve_selectors(spec)
       check_capture_gaps_directives(spec)

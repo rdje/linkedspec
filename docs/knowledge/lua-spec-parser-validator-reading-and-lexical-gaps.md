@@ -5,6 +5,7 @@ answers:
   - "does Lua reject unclosed action blind and bare edge blocks"
   - "does Lua reject unfinished fluent argument parentheses"
   - "does a standalone unattached rule-body fluent execute in Lua"
+  - "how does Lua attach fluent chains across physical lines"
   - "does Lua outer block parsing preserve regex braces"
   - "why does Lua compact regex brace code fail lifecycle validation"
   - "does Lua preserve quoted slashes and whitespace in inline rule headers"
@@ -15,7 +16,7 @@ answers:
   - "do Lua parser and loaded engine options reject false"
   - "what did Lua startup reading group 22 cover"
 date: 2026-11-26
-status: Lua braced and compact literal, origin, regex, EOF and fluent repairs focused-verified. Unattached member and admission remain open.
+status: Lua braced and compact literals, origins, regex, EOF and fluent ownership focused-verified. Supported-carrier admission remains open.
 tags: [lua, parser, validator, loader, lexical, startup]
 evidence: "LUA-STARTUP-READING.1.22; clean activation 65bd10925c633f1cee80ab25f03f7afa94d8daf6. Three exact ranges /1,500 fragments /44,459 bytes; eight complete windows. Root99 and standalone109 assertions pass per installed host, 416 total; 88 complete observations agree across hosts. Lua .2.24 owns six bounded lexical repair/proof children, .2.8.11/.12 parser/loaded options and .2.1 stale guidance; startup .54.3 retains shared regex recurrence. All source remains unchanged."
 reverify:
@@ -352,14 +353,40 @@ verification reconstructs from their original Knowledge cards.
 
 ## Unattached body fluent intake (LUA-STARTUP-READING.2.24.10)
 
-`Top:: /x/ .return(7)` retains a `FluentChainBodyElementKind` with argument
-`7` in the parsed and compiled body. `compile_rule` records that body node but
-assigns it no action payload. On both Lua hosts, the input `x` matches with a
-null value, as it does when the unattached call is omitted. The lifecycle twin
+Before the repair, `Top:: /x/ .return(7)` retained a
+`FluentChainBodyElementKind` with argument `7` in the parsed and compiled
+body. `compile_rule` recorded that body node without an action payload.
+On both Lua hosts, the input `x` matched with a null value, as with the call
+omitted. The lifecycle twin
 `Top:: I.return(7) /x/` returns `7`. The Perl CLI returns its default `0` for the
 unattached source. The public grammar documents attached edge and lifecycle
-fluent placements. `.2.24.10` owns deciding and verifying the disposition of
-the unattached form while preserving recognized action continuations.
+fluent placements.
+
+The old paragraph collector handled only action edges and could append
+methods to an edge whose explicit block code already took precedence.
+Header edges, blind and bare edges, split lifecycle markers and method
+lines with following members went through the detached body adapter.
+That adapter preserves the AST method but the compiler emits no action.
+
+`.2.24.10` collects the chain while reading the owning unbraced member.
+The same reader handles inline headers, physical continuation lines,
+multiline arguments and the origin of following members. Action and
+lifecycle `.when` handlers can start on a continuation line. Closed
+blocks and intervening comment lines terminate ownership. Perl confirms
+the whitespace join and following-member grammar on action and bare
+examples. Lua blind execution follows its own existing same-line result.
+
+Any remaining detached `FluentChainBodyElementKind` fails normal source
+validation at its own line. The parsed and JSON-restored nodes remain
+inspectable. The first raw syntax error still wins over a detached prefix,
+preserving whole-token rejection. Explicit `validate_source=false` still
+bypasses validation.
+
+The exact preimage fails 12 of 35 authored cases per host. Current PUC5.4.8
+and LuaJIT pass all 35 with native and JSON-restored trees, plus the revised
+whole-token and Unicode checks and the directly dependent parser suites.
+Both book examples return `7` on both CLIs. The detached example exits
+1 with the CLI's existing generic compilation message. The book renders.
 
 ## Multiline braced literals (LUA-STARTUP-READING.2.24.5.1)
 

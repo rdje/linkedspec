@@ -37,3 +37,8 @@ Focused proof also locks `_method9`, chained calls, comments, and recognized lif
 grammar suite: 1,542 assertions pass unchanged on both ABIs. No-change `.10.7.1.4` recomposes the prerequisite and
 closes `.10.7.1`; source/outcome planning `.10.7.2.0` follows.
 See [[lua-unicode-rule-label-negative-isolation]].
+
+November 26, `LUA-STARTUP-READING.2.24.10` keeps the typed ASCII chain for
+inspection and rejects it during source validation when it has no owning
+edge or lifecycle marker. Raw suffixes still take precedence and retain
+their exact previous diagnostics. See [[lua-spec-parser-validator-reading-and-lexical-gaps]].

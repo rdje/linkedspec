@@ -590,7 +590,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 59616 bytes; ordered range SHA-256 `4aaa093775ad1c374ee3383eaa7fed860790bcab924804476f630f69ebb549ee`.
   Dependencies: .1.33 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Verification: Lua .1.34 completes stdio, progressive-span, storage and recognition tests and reads recursive-observation lines 1-142 in ten complete windows: 1,500 fragments /59,616 bytes; cumulative 34/51, 46,651 fragments /1,742,358 bytes. All 99 Lua sources remain baseline-identical; 66 files are fully read. Both installed hosts pass 1,352 assertions: stdio247, progressive178, recognition246 and recursive-lowering5 each. Full stdio executes pre-emission cancellation; storage passes 19 owners and three native modules per ABI with exact cleanup. Neutral progressive9/9/116/public6/12/10/60 and recognition138/250/58 pass. Existing .2.1 owns precise stage/count/module guidance qualification; all thirty-three repair roots and earlier failures remain open. Next .1.35 completes recursive observation and reads repeated-action and root-selection ranges; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-stdio-progressive-recognition-consumer-reading.md.
+  Verification: Exact prior field in docs/knowledge/lua-stdio-progressive-recognition-consumer-reading.md.
   Commit: `LUA-STARTUP-READING.1.34 - read stdio dispatch storage and recognition consumers`.
 
 - ID: `LUA-STARTUP-READING.1.35`
@@ -1950,12 +1950,24 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — Book executed; EOF remains .2.24.1-owned.
 
 - ID: `LUA-STARTUP-READING.2.24.10`
-  Status: `pending`
+  Status: `done`
+  Activation: `ef5096ae991678ffac326238c0c16e6670b8e03a`.
   Goal: Resolve silent acceptance of unattached body fluents.
-  Evidence: `Top:: /x/ .return(7)` retains the call but compiles no payload. Both Lua hosts match with null, as without the call. Perl returns its default 0.
-  Priority: After .2.24.5, before carrier admission. Determine the grammar owner and verify rejection or attachment while preserving captured edge continuations.
-  Knowledge: docs/knowledge/lua-spec-parser-validator-reading-and-lexical-gaps.md.
-  Commit: `pending`
+  Preimage: `Top:: /x/ .return(7)` retains the call but compiles no payload. Both Lua hosts match with null, as without the call. Perl returns its default 0.
+  Verification tier: `focused`
+  Focused checks: Fluent35, whole-token168, Unicode1542, direct lexical and dependent suites, CLI and book per host.
+  Canonical trigger: .2.24.6 supported-carrier and shared parity admission.
+  Claim verification: none: Authored correctness cases.
+  Verification: Exact preimage12 RED/23 controls become35 PASS per host. See lexical card. Closed .1.34 verification routes to its existing card.
+  Commit: `LUA-STARTUP-READING.2.24.10: enforce rule body fluent ownership`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Detached call has no action payload.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Paragraph-only action collector and inert loose node.
+  - [x] **FIX** — Read chains with their owners and reject the remaining detached nodes.
+  - [x] **ADDRESSED (verified)** — Native, restored and CLI tests.
+  - [x] **NO REGRESSION** — Retain typed whole-token raw errors and action values.
+  - [x] **LOCKSTEP** — Executed book and preserved broader admission owner.
 
 - ID: `LUA-STARTUP-READING.2.31`
   Status: `pending`
@@ -2490,11 +2502,11 @@ all member limits and each actual leaf's checks. No unique evidence is discarded
 
 ## Current Frontier
 
-Lua braced and compact literal repairs pass focused checks. Default .2.2 remains open.
+Lua literal and fluent ownership repairs pass focused checks. Carrier admission remains open.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.24.10` | `pending` | Resolve unattached fluent admission. |
+| 1 | `LUA-STARTUP-READING.2.2.1` | `pending` | Bind the declared PUC runtime and native headers before carrier admission. |
 
 ## Decisions
 

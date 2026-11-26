@@ -760,6 +760,33 @@ bash tools/run_lua_project_data.sh luajit lua/bin/linkedspec-lua --spec-file exa
 bash tools/run_lua_project_data.sh luajit lua/bin/linkedspec-lua --spec-file examples/compound-slash-braces.spec --input x
 ```
 
+## Lua fluent continuations
+
+Lua attaches a continued fluent chain to the preceding edge or lifecycle
+marker. This action still belongs to `-> Done` when the edge starts on the
+rule header. On input `x`, the rule returns `7`.
+
+```text
+Done: /x/
+Top:: -> Done
+ .return(7)
+```
+
+A blank line can separate the edge from the next method. A comment on its
+own line, another body member, or a closed action block ends the
+continuation. A continued initializer still runs during rule
+initialization. This rule also returns `7` on input `x`.
+
+```text
+Top:: I
+ .return(7) /x/
+```
+
+In `Top:: /x/ .return(7)`, the method has no edge or marker. Lua's
+`parse_spec` preserves the method and its arguments for inspection.
+`validate_spec` and the default compiler report a `SpecValidationException`
+at line 1, where the detached chain begins.
+
 ## Empty action edges
 
 An empty action edge is a compact call shape:

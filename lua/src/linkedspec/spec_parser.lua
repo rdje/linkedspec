@@ -562,7 +562,22 @@ local function block_remainder_origin(start_index, end_index, remainder)
   return end_index
 end
 
-local function parse_attached_when(lines, cursor, rest)
+local function next_fluent_line(lines, start_index)
+  for index = start_index, #lines do
+    local text = ltrim(lines[index])
+    if text ~= "" then
+      if text:sub(1, 1) == "." then return index, text end
+      return nil
+    end
+  end
+end
+
+local function parse_attached_when(lines, member_cursor, rest)
+  local when_start = member_cursor.index
+  if rest == "" then
+    when_start, rest = next_fluent_line(lines, when_start + 1)
+    if not when_start then return nil end
+  end
   local after_when = strip_keyword(rest, "when", true)
   if not after_when then
     return nil
@@ -580,7 +595,7 @@ local function parse_attached_when(lines, cursor, rest)
     return nil
   end
 
-  local when_start = cursor.index
+  local cursor = { index = when_start }
   local when_body = consume_block(lines, cursor, remaining, "when handler")
   if not when_body then
     return nil
@@ -613,6 +628,10 @@ local function parse_attached_when(lines, cursor, rest)
       origin = block_remainder_origin(origin, block_cursor.index, remaining)
     end
   end
+  if when_start > member_cursor.index then
+    cursor.index = math.max(cursor.index, when_start + 1)
+  end
+  member_cursor.index = cursor.index
   return { code = code, remainder = ltrim(remaining) }
 end
 
@@ -830,23 +849,51 @@ local function parse_lifecycle_prefix(text)
   return nil
 end
 
-local function lifecycle_fluent_code(lines, cursor, rest)
-  local start_index = cursor.index
-  local text = ltrim(rest)
-  if text:sub(1, 1) ~= "." then
-    return nil
-  end
+local function read_fluent_lines(lines, start_index, text)
+  local index = start_index
   local complete = fluent_parentheses_complete(text)
-  if not complete and cursor.index < #lines then
+  if not complete and index < #lines then
     text = restore_line_tail(text, lines[start_index])
   end
-  while not complete and cursor.index < #lines do
-    cursor.index = cursor.index + 1
-    text = text .. "\n" .. lines[cursor.index]
+  while not complete and index < #lines do
+    index = index + 1
+    text = text .. "\n" .. lines[index]
     complete = fluent_parentheses_complete(text)
   end
-  local advanced = cursor.index > start_index
-  local parsed = parse_fluent_chain(text, start_index, advanced)
+  return parse_fluent_chain(text, start_index, index > start_index), index
+end
+
+local function end_of_member(text)
+  return text == "" or text:sub(1, 1) == "#"
+end
+
+local function parse_member_fluents(lines, cursor, rest, whole_line)
+  local calls = {}
+  local last_index = cursor.index
+  local remainder = rest
+  local index, text = last_index, rest
+  while index do
+    if text:sub(1, 1) == "." then
+      local parsed, end_index = read_fluent_lines(lines, index, text)
+      -- Bare edges allow continuations only when the method chain completes the line.
+      if index > cursor.index and (#parsed.calls == 0 or
+          (whole_line and not end_of_member(parsed.remainder))) then
+        break
+      end
+      for _, call in ipairs(parsed.calls) do
+        calls[#calls + 1] = call
+      end
+      last_index, remainder = end_index, parsed.remainder
+    end
+    if not end_of_member(remainder) then break end
+    index, text = next_fluent_line(lines, last_index + 1)
+  end
+  if last_index > cursor.index then cursor.index = last_index + 1 end
+  return { calls = calls, remainder = remainder }
+end
+
+local function lifecycle_fluent_code(lines, cursor, rest)
+  local parsed = parse_member_fluents(lines, cursor, rest)
   if #parsed.calls == 0 then
     return nil
   end
@@ -857,13 +904,9 @@ local function lifecycle_fluent_code(lines, cursor, rest)
     end
     statements[index] = trim(call.method) .. "(" .. trim(call.args) .. ")"
   end
-  if advanced then
-    cursor.index = cursor.index + 1
-  end
   return {
     code = table.concat(statements, "; "),
     remainder = parsed.remainder,
-    advanced = advanced,
   }
 end
 
@@ -908,7 +951,7 @@ local function parse_single_element(text, lines, cursor, line_number, allow_bare
         advanced = cursor.index > saved_index,
       }
     end
-    local fluent = parse_fluent_chain(action.rest, line_number)
+    local fluent = parse_member_fluents(lines, cursor, action.rest)
     return {
       element = ast.body_element({
         kind = ast.action_edge_body_kind({ targets = action.targets, fluent_chain = fluent.calls }),
@@ -916,7 +959,7 @@ local function parse_single_element(text, lines, cursor, line_number, allow_bare
         line = line_number,
       }),
       remainder = fluent.remainder,
-      advanced = false,
+      advanced = cursor.index > saved_index,
     }
   end
 
@@ -953,7 +996,7 @@ local function parse_single_element(text, lines, cursor, line_number, allow_bare
         code = block.code
         remainder = block.remainder
       else
-        local fluent = parse_fluent_chain(rest, line_number)
+        local fluent = parse_member_fluents(lines, cursor, rest)
         fluent_chain = fluent.calls
         remainder = fluent.remainder
       end
@@ -1015,7 +1058,7 @@ local function parse_single_element(text, lines, cursor, line_number, allow_bare
           line = line_number,
         }),
         remainder = fluent.remainder,
-        advanced = fluent.advanced,
+        advanced = cursor.index > saved_index,
       }
     end
     return {
@@ -1112,17 +1155,7 @@ local function parse_single_element(text, lines, cursor, line_number, allow_bare
     local bare = parse_bare_prefix(text)
     if bare then
       local saved_index = cursor.index
-      if bare.rest == "" or bare.rest:sub(1, 1) == "#" then
-        return {
-          element = ast.body_element({
-            kind = ast.bare_edge_body_kind({ targets = bare.targets }),
-            source = bare.full_match,
-            line = line_number,
-          }),
-          remainder = bare.rest,
-          advanced = false,
-        }
-      elseif bare.rest:sub(1, 1) == "{" then
+      if bare.rest:sub(1, 1) == "{" then
         local block = consume_block(lines, cursor, bare.rest, "bare edge")
         if not block then return nil end
         return {
@@ -1134,10 +1167,9 @@ local function parse_single_element(text, lines, cursor, line_number, allow_bare
           remainder = block.remainder,
           advanced = cursor.index > saved_index,
         }
-      elseif bare.rest:sub(1, 1) == "." then
-        local fluent = parse_fluent_chain(bare.rest, line_number)
-        local remainder = trim(fluent.remainder)
-        if #fluent.calls == 0 or (remainder ~= "" and remainder:sub(1, 1) ~= "#") then
+      elseif end_of_member(bare.rest) or bare.rest:sub(1, 1) == "." then
+        local fluent = parse_member_fluents(lines, cursor, bare.rest, true)
+        if not end_of_member(bare.rest) and (#fluent.calls == 0 or not end_of_member(fluent.remainder)) then
           return nil
         end
         return {
@@ -1150,7 +1182,7 @@ local function parse_single_element(text, lines, cursor, line_number, allow_bare
             line = line_number,
           }),
           remainder = fluent.remainder,
-          advanced = false,
+          advanced = cursor.index > saved_index,
         }
       end
     end
@@ -1195,31 +1227,6 @@ local function parse_body_elements(lines, cursor, initial_text)
   return elements
 end
 
-local function collect_action_fluent_lines(lines, cursor, elements)
-  if #elements == 0 then
-    return
-  end
-  local kind = elements[#elements].kind
-  if ast.node_type(kind) ~= "ActionEdgeBodyElementKind" then
-    return
-  end
-  while cursor.index <= #lines do
-    local text = trim(lines[cursor.index])
-    if text == "" or text:sub(1, 1) == "#" or text:sub(1, 1) ~= "." then
-      break
-    end
-    local fluent = parse_fluent_chain(text, cursor.index)
-    local remainder = trim(fluent.remainder)
-    if #fluent.calls == 0 or (remainder ~= "" and remainder:sub(1, 1) ~= "#") then
-      break
-    end
-    for _, call in ipairs(fluent.calls) do
-      kind.fluent_chain[#kind.fluent_chain + 1] = call
-    end
-    cursor.index = cursor.index + 1
-  end
-end
-
 local function collect_body(lines, start_index)
   local body = {}
   local cursor = { index = start_index }
@@ -1232,7 +1239,6 @@ local function collect_body(lines, start_index)
       break
     else
       local elements = parse_body_elements(lines, cursor)
-      collect_action_fluent_lines(lines, cursor, elements)
       if #elements == 0 then
         body[#body + 1] = ast.body_element({
           kind = ast.raw_body_kind({ text = text }),

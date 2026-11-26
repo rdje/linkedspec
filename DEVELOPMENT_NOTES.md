@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-26 — enforce Lua rule-body fluent ownership
+
+The edge and lifecycle readers share physical continuation collection for header and paragraph members. A following sibling retains the continuation line as its origin. Source validation reports exact raw syntax before an ownerless fluent. Exact preimage12 RED and23 controls become35 PASS per host. The executed book and direct dependent suites pass. Exact .1.34 verification moves to its existing card. Supported-carrier proof remains .2.24.6-owned.
+
 ## 2026-11-26 — preserve compact Lua multiline literal whitespace
 
 The compact collector appends authored continuation lines before parsing. The final scan normalizes around physical line breaks outside quoted and regex operands, preserving numeric argument formatting and literal bytes. Frozen14 RED/2 controls become16 PASS per host with direct and book checks. Exact .1.33 verification moves to its MCP card. Unattached fluent admission is next.

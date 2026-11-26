@@ -648,7 +648,9 @@ local body_fluent = linkedspec.parse_spec("Root::\n ._method9()\n")
 check_equal(ast.node_type(body_fluent.rules[1].body[1].kind), "FluentChainBodyElementKind",
   "ASCII body fluent kind")
 check_equal(body_fluent.rules[1].body[1].kind.calls[1].method, "_method9", "ASCII body fluent method")
-check_equal(linkedspec.validate_spec(body_fluent), nil, "ASCII body fluent validates")
+local fluent_ok, fluent_error = pcall(linkedspec.validate_spec, body_fluent)
+check(not fluent_ok and linkedspec.is_spec_validation_error(fluent_error),
+  "ASCII body fluent retains its spelling and requires an owner")
 
 local lifecycle_markers = { "I", "LS", "LE", "LX", "E", "EX", "IT" }
 local lifecycle_lines = { "Root::" }

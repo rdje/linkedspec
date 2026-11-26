@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-LUA-STARTUP-READING.2.24.5.2 preserves compact multiline literals. Unattached fluent admission is next.
+LUA-STARTUP-READING.2.24.10 enforces rule-body fluent ownership. The declared PUC runtime and header guard is next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.24.5.2 passes compact16, direct lexical checks and the executed book on both Lua hosts.
+LUA-STARTUP-READING.2.24.10 passes fluent35, whole-token168, Unicode1542 and the executed book per Lua host.
 
 ## Next Action
 
-Resolve unattached Lua fluent admission under LUA-STARTUP-READING.2.24.10.
+Bind the declared PUC runtime and matching build headers under LUA-STARTUP-READING.2.2.1.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.24.10 — Continued fluents retain their owners and detached calls fail validation. Fluent35 and book pass.
 - LUA-STARTUP-READING.2.24.5.2 — Compact multiline literal bytes and ordinary indentation are preserved. Compact16 and book pass.
 - LUA-STARTUP-READING.2.24.5.1 — Braced quotes and subsequent physical lines stay exact. Block-source16 and book pass.
 - LUA-STARTUP-READING.2.24.2.1 — Incomplete calls reject and compact division preserves the following regex. Fluent22 and book pass.
@@ -29,7 +30,6 @@ Resolve unattached Lua fluent admission under LUA-STARTUP-READING.2.24.10.
 - JULIA-STARTUP-READING.2.19.2 — Route180, observation30 and source137 pass. Canonical CI receipt promoted at 5867deaba.
 - JULIA-STARTUP-READING.2.19.1 — Member suffix retention and whole malformed method diagnostics. Frozen 137, direct 894 and book pass.
 - JULIA-STARTUP-READING.2.20.1.2 — Multiline compact source and unfinished argument recovery. Frozen 87, direct 791 and book pass.
-- JULIA-STARTUP-READING.2.20.1.1 — Single-line compact literal source. Frozen 101, direct 690 and book pass.
 
 ## History
 

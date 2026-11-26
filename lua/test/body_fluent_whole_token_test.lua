@@ -98,6 +98,7 @@ local valid = spec_parser.parse_spec(table.concat({
   " .Top().next(1)",
   " .commented # retained comment",
   " .lifecycle E",
+  " # keep the next fluent detached from E",
   " .regex /x/",
   " .edge -> Child",
   "Child: /x/",
@@ -129,7 +130,14 @@ check_equal(valid.rules[1].body[5].kind.marker, "E", "lifecycle continuation ret
 check_equal(valid.rules[1].body[7].kind.pattern, "x", "regex continuation retained")
 check_equal(valid.rules[1].body[9].kind.targets[1].label, "Child", "edge continuation retained")
 check_equal(node_type(valid.rules[2].body[1].kind), "RegexBodyElementKind", "child regex retained")
-check_equal(spec_validator.validate_spec(valid), nil, "valid fluent and continuation routes validate")
+local detached_ok, detached_error = pcall(spec_validator.validate_spec, valid)
+check_equal(detached_ok, false, "unattached ASCII fluent is rejected during validation")
+check(spec_validator.is_validation_error(detached_error), "detached validation error type")
+if spec_validator.is_validation_error(detached_error) then
+  check_equal(detached_error.message,
+    "rule 'Root': unattached fluent chain at line 2 requires an edge or lifecycle marker: . _method9",
+    "first detached fluent origin")
+end
 
 if #failures > 0 then
   error(table.concat(failures, "\n"), 0)

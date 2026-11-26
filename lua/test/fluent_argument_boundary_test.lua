@@ -77,5 +77,62 @@ check("authored zero-argument call", function()
   ls.validate_spec(spec)
 end)
 
+local function restore(spec)
+  local encoded = ls.json.encode(ls.spec_ast.to_json(spec))
+  return ls.spec_ast.from_json("SpecFile", ls.json.decode(encoded))
+end
+
+local continued = {
+  { "inline action", "Done: /x/\nTop:: -> Done\n .return(7)", "7", 2 },
+  { "paragraph action", rule .. "-> Done\n .return(7)", "7", 3 },
+  { "blind", rule .. "=> Done\n .return(7)", "[7]", 3 },
+  { "bare across blank line", rule .. "Done\n\n .return(7)", "7", 3 },
+  { "split lifecycle", "Top:: I\n .return(7) /x/", "7", 1, "/x/", 2 },
+  { "edge with following directive", rule .. "-> Done\n .return(7) @capture_gaps", "7", 3,
+    "@capture_gaps", 4 },
+  { "continued argument", rule .. "-> Done\n .return(\n 7)", "7", 3 },
+  { "continued handler", rule .. "-> Done\n .when(false) { return(8) } otherwise { return(7) }", "7", 3 },
+}
+
+for _, fixture in ipairs(continued) do
+  check(fixture[1] .. " keeps its owner", function()
+    local spec = ls.parse_spec(fixture[2])
+    for _, candidate in ipairs({ spec, restore(spec) }) do
+      local body = ls.spec_ast.top_rule(candidate).body
+      assert(body[1].line == fixture[4], tostring(body[1].line))
+      assert(#body == (fixture[5] and 2 or 1), "unexpected body members")
+      if fixture[5] then
+        assert(body[2].source == fixture[5] and body[2].line == fixture[6], "following member origin")
+      end
+      local engine = ls.runtime_engine(ls.compile_spec(candidate))
+      local value = ls.json.encode(ls.runtime_parse(engine, "x").value)
+      assert(value == fixture[3], value)
+    end
+  end)
+end
+
+local detached = {
+  { "after regex", "Top:: /x/ .return(7)", 1, ".return" },
+  { "after completed action block", rule .. "-> Done { return(6) }\n .return(7)", 4, ".return" },
+  { "across comment boundary", rule .. "-> Done\n # boundary\n .return(7)", 5, ".return" },
+  { "after next rule begins", rule .. "-> Done\nOther: .return(7)", 4, ".return", "Other" },
+  { "unknown method", "Top:: .example().return(7) /x/", 1, ".example" },
+}
+
+for _, fixture in ipairs(detached) do
+  check(fixture[1] .. " requires an owner", function()
+    local spec = ls.parse_spec(fixture[2])
+    local expected = "rule '" .. (fixture[5] or "Top") .. "': unattached fluent chain at line " ..
+      fixture[3] .. " requires an edge or lifecycle marker: " .. fixture[4]
+    for _, candidate in ipairs({ spec, restore(spec) }) do
+      for _, validate in ipairs({ ls.validate_spec, ls.compile_spec }) do
+        local ok, failure = pcall(validate, candidate)
+        assert(not ok and ls.is_spec_validation_error(failure), "expected typed validation rejection")
+        assert(failure.message == expected, tostring(failure))
+      end
+    end
+  end)
+end
+
 print(("fluent argument boundaries: %d passed, %d failed"):format(passed, failed))
 assert(failed == 0)
