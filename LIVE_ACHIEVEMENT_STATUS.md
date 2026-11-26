@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-LUA-STARTUP-READING.2.24.1.1 rejects incomplete edge and handler blocks. Fluent arguments are next.
+LUA-STARTUP-READING.2.24.2.1 preserves fluent arguments. Multiline block quotes are next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.24.1.1 passes EOF22, direct lexical checks and the executed book on both Lua hosts.
+LUA-STARTUP-READING.2.24.2.1 passes fluent22, direct lexical checks and the executed book on both Lua hosts.
 
 ## Next Action
 
-Reproduce incomplete Lua fluent arguments under LUA-STARTUP-READING.2.24.2 before activating a focused repair.
+Reproduce lost multiline Lua block quotes and closing-line attribution under LUA-STARTUP-READING.2.24.5.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.24.2.1 — Incomplete calls reject and compact division preserves the following regex. Fluent22 and book pass.
 - LUA-STARTUP-READING.2.24.1.1 — Lua reports unclosed edge and attached handler blocks at their opening line. EOF22 and book pass.
 - LUA-STARTUP-READING.2.24.9 — Same-line blocks retain slash assignments and leave named slots intact. Block17, slot and book checks pass.
 - LUA-STARTUP-READING.2.24.8 — Lua division preserves independent regex operands and grouped pattern punctuation. Slash19 and book pass.
@@ -29,7 +30,6 @@ Reproduce incomplete Lua fluent arguments under LUA-STARTUP-READING.2.24.2 befor
 - JULIA-STARTUP-READING.2.20.1.1 — Single-line compact literal source. Frozen 101, direct 690 and book pass.
 - JULIA-STARTUP-READING.2.21.4 — Grouped action regexes and POSIX classes. Frozen 69, direct 621 and book pass.
 - JULIA-STARTUP-READING.2.21.1 — Outer brace collection preserves closed regex and multiline whitespace. Frozen 144, direct 477 and book pass.
-- JULIA-STARTUP-READING.2.21.3 —Lifecycle regex-brace validation; 91 focused and direct dependents pass.
 
 ## History
 

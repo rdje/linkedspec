@@ -520,7 +520,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 50431 bytes; ordered range SHA-256 `fac1b1db4576a3c34b6d471313bf0cfa74770a5aa63795210e589fc69fa3e85f`.
   Dependencies: .1.28 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Verification: Lua .1.29 reads the classifier suffix, full function parser/shell and registry prefix in eight complete windows: 1,500 fragments /50,431 bytes; cumulative 29/51, 39,151 fragments /1,442,482 bytes. All 99 Lua sources remain baseline-identical; 51 files are fully read. Eleven selected tests pass 169 assertions per installed host; 166 complete diagnostic observations match across hosts and both neutral callable checkers pass. New .2.31 owns payload versions and false line metadata; .2.32 owns caller mutation during codeblock projection. Existing .2.8 gains six default-validation children, .2.1 gains exact guidance evidence and Julia .2.22 gains a qualified counterpart link. Prior classifier proof remains dated. All thirty-two repair roots and earlier failures remain open. Next .1.30 reads the registry suffix and focused test sources; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-function-projection-reading-and-boundary-gaps.md.
+  Exact closed verification: docs/knowledge/lua-function-projection-reading-and-boundary-gaps.md.
   Commit: `LUA-STARTUP-READING.1.29 - read function projection and own metadata and caller-copy repairs`.
 
 - ID: `LUA-STARTUP-READING.1.30`
@@ -534,7 +534,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 60799 bytes; ordered range SHA-256 `f3f1e9a54ed0dbb2b52b171dcc5bf01141ae86b6deb0121f91d40d7eac08f093`.
   Dependencies: .1.29 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Verification: Lua .1.30 reads the registry suffix, complete body-fluent/callable tests and diagnostic prefix in eight complete windows: 1,500 fragments /60,799 bytes; cumulative 30/51, 40,651 fragments /1,503,281 bytes. All 99 Lua sources remain baseline-identical; 54 files are fully read. Both installed hosts pass 1,564 focused assertions and match 46 complete graph/default observations. New .2.33 owns nested runtime-array member loss; .2.8.27/.28 own active-name defaults, and existing function-option proof gains its ninth route. Prior neutral callable proof remains dated and input-identical. All thirty-three repair roots and earlier failures remain open. Next .1.31 reads remaining diagnostic and owned duplicate-slot/gap tests; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-invocation-and-callable-consumer-reading.md.
+  Exact closed verification: docs/knowledge/lua-invocation-and-callable-consumer-reading.md.
   Commit: `LUA-STARTUP-READING.1.30 - read invocation consumers and own nested argument-copy repairs`.
 
 - ID: `LUA-STARTUP-READING.1.31`
@@ -1716,7 +1716,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Status: `pending`
   Goal: Preserve complete source delimiters and lexical state through outer parsing and validation.
   Dependencies: Startup .3/.4/.5 and supported-PUC .2.2; shared startup .52/.54, Dart .2.7/.2.2 and Julia .2.20/.2.21 remain distinct owners.
-  Acceptance: Repair EOF .1, fluents .2, outer regex .3, regex validation .4, multiline quotes .5, inline headers .7, division boundaries .8 and named-slot dispatch .9 before independent carrier proof .6. Preserve compact literal bytes, explicit/shorthand EOF rejection, root semantics and typed regex operand policy.
+  Acceptance: Repair EOF .1, fluents .2, outer regex .3, regex validation .4, multiline quotes .5, inline headers .7, division .8, named slots .9 and unattached fluent disposition .10 before carrier proof .6. Preserve literal bytes, explicit/shorthand EOF rejection, root semantics and typed regex operand policy.
   Verification: .1.22: 26 complete parser/compiler/runtime observations per host isolate three accepted unfinished edge blocks, five argument-erasing unfinished fluent routes, two outer regex truncations, one separate compact regex balance rejection and two multiline quote failures. Source and positive controls live in docs/knowledge/lua-spec-parser-validator-reading-and-lexical-gaps.md.
   Commit: `pending`
 
@@ -1749,12 +1749,32 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — Book diagnostics and remaining admission owner.
 
 - ID: `LUA-STARTUP-READING.2.24.2`
-  Status: `pending`
+  Status: `in_progress`
   Goal: Reject incomplete fluent arguments without replacing them with an empty call.
+  Child: .2.24.2.1 repairs argument closure and compact division.
   Dependencies: Parent .2.24 prerequisites.
   Acceptance: Remove parse_fluent_chain failed-extraction success with empty args/remainder; retain invalid source or issue the established typed error before compile/execution. Cover action/blind/bare/body fluents and lifecycle fallback plus continuation lines; preserve balanced quoted/regex parentheses and whitespace handling.
   Verification: `pending`
   Commit: `pending`
+
+- ID: `LUA-STARTUP-READING.2.24.2.1`
+  Status: `done`
+  Activation commit: `560ae2302884986992290e7f4d8dfb33b0c6a860`.
+  Goal: Retain fluent argument boundaries and reject incomplete calls.
+  Verification tier: `focused`
+  Focused checks: Fluent22, EOF22, block17, slash19, header14, validator21, outer25, direct374 and book per host.
+  Canonical trigger: .2.24.6 or shared parity admission.
+  Claim verification: none: Authored correctness cases.
+  Verification: Exact preimage13 RED/9 controls become22 PASS per host.
+  Commit: `LUA-STARTUP-READING.2.24.2.1: preserve fluent argument boundaries`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Incomplete calls silently become empty.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Fluent fallback and unconditional slash skip.
+  - [x] **FIX** — Typed opening-line error and shared operand scan.
+  - [x] **ADDRESSED (verified)** — Confirmed all owners and valid division.
+  - [x] **NO REGRESSION** — Empty call, quoted/regex and direct controls.
+  - [x] **LOCKSTEP** — Executed book and unattached intake .10.
 
 - ID: `LUA-STARTUP-READING.2.24.3`
   Status: `in_progress`
@@ -1828,7 +1848,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
 - ID: `LUA-STARTUP-READING.2.24.6`
   Status: `pending`
   Goal: Independently verify outer lexical integrity and supported routes.
-  Dependencies: .2.24.1-.2.24.5 and .2.24.7-.2.24.9 committed cleanly.
+  Dependencies: .2.24.1-.2.24.5 and .2.24.7-.2.24.10 committed cleanly.
   Acceptance: Use independent source/AST/diagnostic/value expectations for positive and malformed twins across native/reconstructed/loaded/generated/emitted paths on supported hosts. Verify full source retention and exact line spans, no execution for rejected forms, and genuine EOF errors; preserve the non-regex matches=false control. Update book/Knowledge and shared .54.3 before closing.
   Verification: `pending`
   Commit: `pending`
@@ -1889,6 +1909,14 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **ADDRESSED (verified)** — Native/restored source and output.
   - [x] **NO REGRESSION** — Slot names, typed errors and gap checks.
   - [x] **LOCKSTEP** — Book executed; EOF remains .2.24.1-owned.
+
+- ID: `LUA-STARTUP-READING.2.24.10`
+  Status: `pending`
+  Goal: Resolve silent acceptance of unattached body fluents.
+  Evidence: `Top:: /x/ .return(7)` retains the call but compiles no payload. Both Lua hosts match with null, as without the call. Perl returns its default 0.
+  Priority: After .2.24.5, before carrier admission. Determine the grammar owner and verify rejection or attachment while preserving captured edge continuations.
+  Knowledge: docs/knowledge/lua-spec-parser-validator-reading-and-lexical-gaps.md.
+  Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.31`
   Status: `pending`
@@ -2423,11 +2451,11 @@ all member limits and each actual leaf's checks. No unique evidence is discarded
 
 ## Current Frontier
 
-Lua source and edge EOF repairs pass focused checks. Default .2.2 remains open.
+Lua source, edge EOF and fluent repairs pass focused checks. Default .2.2 remains open.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.24.2` | `pending` | Reject incomplete fluent arguments. |
+| 1 | `LUA-STARTUP-READING.2.24.5` | `pending` | Preserve multiline quotes and the closing line. |
 
 ## Decisions
 

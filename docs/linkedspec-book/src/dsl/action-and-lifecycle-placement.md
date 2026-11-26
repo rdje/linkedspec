@@ -717,6 +717,17 @@ The Lua `parse_spec` API reports
 `SpecParseException(line 3): unclosed action edge block`. Adding the final
 structural brace lets the action return `true` on input `x`.
 
+Compact Lua fluents can contain a division call followed by a rule regex.
+This initializer returns `4` on input `x`.
+
+```text
+Top:: I.return(/(8, 2)) /x/
+```
+
+An unfinished call such as `Top:: I.return(7` raises
+`SpecParseException(line 1): unclosed arguments for fluent .return`.
+An authored `.return()` still has zero arguments.
+
 The two shared files return `[true,true,true,true,false,4,"é🦀}"]` and
 `[4,true]` on PUC Lua 5.4.8 and LuaJIT. To run them with LuaJIT:
 

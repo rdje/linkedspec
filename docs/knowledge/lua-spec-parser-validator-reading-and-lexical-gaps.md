@@ -4,6 +4,7 @@ title: Lua outer parser reading locates incomplete delimiters and lost literal s
 answers:
   - "does Lua reject unclosed action blind and bare edge blocks"
   - "does Lua reject unfinished fluent argument parentheses"
+  - "does a standalone unattached rule-body fluent execute in Lua"
   - "does Lua outer block parsing preserve regex braces"
   - "why does Lua compact regex brace code fail lifecycle validation"
   - "does Lua preserve quoted slashes and whitespace in inline rule headers"
@@ -13,7 +14,7 @@ answers:
   - "do Lua parser and loaded engine options reject false"
   - "what did Lua startup reading group 22 cover"
 date: 2026-11-26
-status: Lua regex, lifecycle, inline source and edge EOF repairs focused-verified. Fluent, multiline quote and admission repairs remain open.
+status: Lua regex, lifecycle, inline source, edge EOF and fluent repairs focused-verified. Multiline quote, unattached-member disposition and admission remain open.
 tags: [lua, parser, validator, loader, lexical, startup]
 evidence: "LUA-STARTUP-READING.1.22; clean activation 65bd10925c633f1cee80ab25f03f7afa94d8daf6. Three exact ranges /1,500 fragments /44,459 bytes; eight complete windows. Root99 and standalone109 assertions pass per installed host, 416 total; 88 complete observations agree across hosts. Lua .2.24 owns six bounded lexical repair/proof children, .2.8.11/.12 parser/loaded options and .2.1 stale guidance; startup .54.3 retains shared regex recurrence. All source remains unchanged."
 reverify:
@@ -30,6 +31,7 @@ reverify:
   - "Run lua/test/division_regex_action_boundary_test.lua through tools/run_lua_project_data.sh on both ABIs."
   - "Run lua/test/same_line_block_dispatch_test.lua through tools/run_lua_project_data.sh on both ABIs."
   - "Run lua/test/unclosed_edge_block_test.lua through tools/run_lua_project_data.sh on both ABIs."
+  - "Run lua/test/fluent_argument_boundary_test.lua through tools/run_lua_project_data.sh on both ABIs."
 ---
 
 ## Exact reading
@@ -324,6 +326,37 @@ The exact book example raises the expected parse error, fails the primary CLI
 with exit status 1, and returns `true` once its structural brace is supplied.
 The book renders. Closed `.1.28` reading verification reconstructs from its
 Unicode card. Full default toolchain and carrier admission remain open.
+
+## Fluent argument boundaries (LUA-STARTUP-READING.2.24.2.1)
+
+An incomplete fluent now raises a parse error at the line where its call starts.
+The old failure branch replaced the argument with an empty string and reported
+an empty remainder. Action, blind, bare, lifecycle, body, attached condition
+and later action-continuation calls use the same diagnostic. Lifecycle parsing
+still tries its physical continuation lines before reporting the error.
+
+Fluent parenthesis extraction also uses the shared action regex decision.
+The old unconditional slash scan treated division as the start of a regex
+and could borrow a later rule or argument slash. Both `I.return(/(8, 2)) /x/`
+and the nested division/regex example now produce the expected values.
+Authored empty calls and quoted or regex parentheses keep their syntax.
+
+The exact preimage fails 13 of 22 cases on both hosts. The repaired parser
+passes all 22 on PUC Lua 5.4.8 and LuaJIT, including direct dependents. The
+book's compact division returns `4`, and its malformed twin has the exact API
+diagnostic and primary CLI exit 1. The book renders. Closed `.1.29` and `.1.30`
+verification reconstructs from their original Knowledge cards.
+
+## Unattached body fluent intake (LUA-STARTUP-READING.2.24.10)
+
+`Top:: /x/ .return(7)` retains a `FluentChainBodyElementKind` with argument
+`7` in the parsed and compiled body. `compile_rule` records that body node but
+assigns it no action payload. On both Lua hosts, the input `x` matches with a
+null value, as it does when the unattached call is omitted. The lifecycle twin
+`Top:: I.return(7) /x/` returns `7`. The Perl CLI returns its default `0` for the
+unattached source. The public grammar documents attached edge and lifecycle
+fluent placements. `.2.24.10` owns deciding and verifying the disposition of
+the unattached form while preserving recognized action continuations.
 
 ## Exact closed LUA-STARTUP-READING.1.22 detail
 

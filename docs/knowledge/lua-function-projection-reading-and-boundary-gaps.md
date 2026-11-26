@@ -234,3 +234,9 @@ no rollover is needed. The book renders; its 10,119,946-byte search-index warnin
 remains startup .41.9-owned. `git diff --check` passes. Normal registered hooks
 remain required for this focused commit; no pending repair or canonical boundary
 is represented as complete.
+
+## Exact closed LUA-STARTUP-READING.1.29 verification
+
+```text
+  Verification: Lua .1.29 reads the classifier suffix, full function parser/shell and registry prefix in eight complete windows: 1,500 fragments /50,431 bytes; cumulative 29/51, 39,151 fragments /1,442,482 bytes. All 99 Lua sources remain baseline-identical; 51 files are fully read. Eleven selected tests pass 169 assertions per installed host; 166 complete diagnostic observations match across hosts and both neutral callable checkers pass. New .2.31 owns payload versions and false line metadata; .2.32 owns caller mutation during codeblock projection. Existing .2.8 gains six default-validation children, .2.1 gains exact guidance evidence and Julia .2.22 gains a qualified counterpart link. Prior classifier proof remains dated. All thirty-two repair roots and earlier failures remain open. Next .1.30 reads the registry suffix and focused test sources; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-function-projection-reading-and-boundary-gaps.md.
+```

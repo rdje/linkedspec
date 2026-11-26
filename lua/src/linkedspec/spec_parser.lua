@@ -304,7 +304,7 @@ local function extract_parentheses(text, open_position)
       end
       position = next_position
     elseif byte == 0x2F then
-      position = scan_regex(text, position) or position + 1
+      position = M.closed_action_regex_end(text, position) or position + 1
     elseif byte == 0x28 then
       depth = depth + 1
       position = position + 1
@@ -324,10 +324,11 @@ local function extract_parentheses(text, open_position)
   return nil
 end
 
-local function parse_fluent_chain(text)
+local function parse_fluent_chain(text, line_number)
   local calls = {}
   local position = skip_spaces(text, 1)
   while text:sub(position, position) == "." do
+    local call_start = position
     position = skip_spaces(text, position + 1)
     local method
     method, position = read_word(text, position)
@@ -339,8 +340,8 @@ local function parse_fluent_chain(text)
     if text:sub(position, position) == "(" then
       local parentheses = extract_parentheses(text, position)
       if not parentheses then
-        calls[#calls + 1] = ast.fluent_call({ method = method, args = "" })
-        return { calls = calls, remainder = "" }
+        local _, preceding_lines = text:sub(1, call_start - 1):gsub("\n", "")
+        parse_fail(line_number + preceding_lines, "unclosed arguments for fluent ." .. method)
       end
       args = parentheses.content
       position = skip_spaces(text, parentheses.close_position + 1)
@@ -803,14 +804,11 @@ local function lifecycle_fluent_code(lines, cursor, rest)
   if text:sub(1, 1) ~= "." then
     return nil
   end
-  while not fluent_parentheses_complete(text) do
-    if cursor.index + 1 > #lines then
-      return nil
-    end
+  while cursor.index < #lines and not fluent_parentheses_complete(text) do
     cursor.index = cursor.index + 1
     text = text .. "\n" .. trim(lines[cursor.index])
   end
-  local parsed = parse_fluent_chain(text)
+  local parsed = parse_fluent_chain(text, start_index)
   if #parsed.calls == 0 then
     return nil
   end
@@ -873,7 +871,7 @@ local function parse_single_element(text, lines, cursor, line_number, allow_bare
         advanced = cursor.index > saved_index,
       }
     end
-    local fluent = parse_fluent_chain(action.rest)
+    local fluent = parse_fluent_chain(action.rest, line_number)
     return {
       element = ast.body_element({
         kind = ast.action_edge_body_kind({ targets = action.targets, fluent_chain = fluent.calls }),
@@ -918,7 +916,7 @@ local function parse_single_element(text, lines, cursor, line_number, allow_bare
         code = block.code
         remainder = block.remainder
       else
-        local fluent = parse_fluent_chain(rest)
+        local fluent = parse_fluent_chain(rest, line_number)
         fluent_chain = fluent.calls
         remainder = fluent.remainder
       end
@@ -1045,7 +1043,7 @@ local function parse_single_element(text, lines, cursor, line_number, allow_bare
   end
 
   if text:match("^%.[ \t]*[%w_]+") then
-    local fluent = parse_fluent_chain(text)
+    local fluent = parse_fluent_chain(text, line_number)
     return {
       element = ast.body_element({
         kind = ast.fluent_chain_body_kind({ calls = fluent.calls }),
@@ -1100,7 +1098,7 @@ local function parse_single_element(text, lines, cursor, line_number, allow_bare
           advanced = cursor.index > saved_index,
         }
       elseif bare.rest:sub(1, 1) == "." then
-        local fluent = parse_fluent_chain(bare.rest)
+        local fluent = parse_fluent_chain(bare.rest, line_number)
         local remainder = trim(fluent.remainder)
         if #fluent.calls == 0 or (remainder ~= "" and remainder:sub(1, 1) ~= "#") then
           return nil
@@ -1171,7 +1169,7 @@ local function collect_action_fluent_lines(lines, cursor, elements)
     if text == "" or text:sub(1, 1) == "#" or text:sub(1, 1) ~= "." then
       break
     end
-    local fluent = parse_fluent_chain(text)
+    local fluent = parse_fluent_chain(text, cursor.index)
     local remainder = trim(fluent.remainder)
     if #fluent.calls == 0 or (remainder ~= "" and remainder:sub(1, 1) ~= "#") then
       break

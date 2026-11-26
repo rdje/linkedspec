@@ -3,7 +3,7 @@ docs/knowledge/lua-interpreter-helper-reading-and-false-delimiter-gap.md	TYPE-RE
 docs/knowledge/lua-interpreter-json-reading-and-option-table-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	bae138f3453017efa8f3d418a0713e3dbcb4658eb21a3222f171ab8ee6064a64
 docs/knowledge/lua-interpreter-local-variable-ceiling.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	dfb429f9476866d2e24de47e10ab378ac9f24aa55701eef80fafa337ad40b53c
 docs/knowledge/lua-interpreter-prefix-reading-and-iteration-option-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	11d508dac997e5653c4f05cbff0d025756371770a6ee32889ed0e814a79d679b
-docs/knowledge/lua-invocation-and-callable-consumer-reading.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	71c3ec4aa9c7902e811a4bb1b72a269956f841d128168b407886df232e089eae
+docs/knowledge/lua-invocation-and-callable-consumer-reading.md	LUA-STARTUP-READING.2.24.2.1	9093d323d23c03d52595934dadeb7f359b598a62632984c08084c6c8132d0967
 docs/knowledge/lua-json-matching-reading-and-integer-encoding-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	5c53696003496300395ad7b04d404bed3ae5123bd247ac7eb0fbb2792e3dacbd
 docs/knowledge/lua-key-count-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.75.6.5	ff177bfc4c9794189063d730608a5d4af8aa5f4ea0eae48c62ab247aaaa73752
 docs/knowledge/lua-length-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.75.5	1327c984b36506e8295f865ba865910808863b4a906d6bfe873f42f25430b4e0
