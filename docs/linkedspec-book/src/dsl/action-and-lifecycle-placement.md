@@ -671,6 +671,16 @@ Top:: I.return(matches("}", /}/))
 Native and JSON-restored specs report the first lifecycle block with unmatched
 structural braces.
 
+Lua preserves quoted slashes in an action on the rule header. The subject
+remains `"{/"`, and this initializer returns `true` on input `x`:
+
+```text
+Top:: I.return(matches("{/", /\{\//)) /x/
+```
+
+Moving the initializer and its following regex to the next line gives the same
+result.
+
 The two shared files return `[true,true,true,true,false,4,"é🦀}"]` and
 `[4,true]` on PUC Lua 5.4.8 and LuaJIT. To run them with LuaJIT:
 

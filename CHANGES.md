@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-26 — preserve Lua inline header source
+
+LUA-STARTUP-READING.2.24.7 keeps authored literal bytes in inline rule bodies. A quoted slash now gives the same value on the header and on the following line. Both Lua hosts pass the focused tests and execute the public book example.
+
 ## 2026-11-26 — validate Lua lifecycle regex braces
 
 LUA-STARTUP-READING.2.24.4.1 excludes closed regex operands from lifecycle balance checks and validates each block independently. Genuine missing and extra braces remain errors in programmatic and restored specs. Both shared regex examples execute on PUC Lua 5.4.8 and LuaJIT.

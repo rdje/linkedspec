@@ -1,18 +1,18 @@
 # MEMORY
 
-- activation_commit: `870b5ac348b9a243030248c139cf12c318670c63` — clean activation for Lua lifecycle validation.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.24.4.1`, subject `LUA-STARTUP-READING.2.24.4.1: validate lifecycle regex braces`.
-- active_work_unit: `LUA-STARTUP-READING.2.24.4.1` completed with focused checks on PUC5.4.8 and LuaJIT.
+- activation_commit: `ceddddb4038531540d787453a853a0c4a1a26efb` — clean activation for Lua inline header source.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.24.7`, subject `LUA-STARTUP-READING.2.24.7: preserve inline header source`.
+- active_work_unit: `LUA-STARTUP-READING.2.24.7` completed with focused checks on PUC5.4.8 and LuaJIT.
 - run_state: PNT in progress.
-- next_action: Activate `LUA-STARTUP-READING.2.24.7` and preserve the original inline header body.
+- next_action: Activate `LUA-STARTUP-READING.2.24.8` and separate division calls from later regex operands.
 - in_flight_uncommitted: None after landing this slice; no running job.
-- latest_checkpoint: Lua validator21, outer25, direct374 and the exact book examples pass per host. Programs and restored specs reject genuine structural mismatches.
-- current_home: docs/knowledge/lua-spec-parser-validator-reading-and-lexical-gaps.md and docs/knowledge/lua-staged-diagnostic-hard-caps.md. Header rewrite .2.24.7 and division scanner .2.24.8 are owned. The default pair guard and full conformance remain .2.2-owned.
+- latest_checkpoint: Lua header14, validator21, outer25, direct374 and the exact book example pass per host. Parsed/restored inline source and values match body-line controls.
+- current_home: docs/knowledge/lua-spec-parser-validator-reading-and-lexical-gaps.md and docs/knowledge/lua-staged-diagnostic-hard-caps.md. Division scanner .2.24.8 remains open. The default pair guard and full conformance remain .2.2-owned.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
 - other_product_homes: docs/knowledge/dart-large-number-helper-corruption.md; docs/knowledge/dart-helper-unicode-order-gap.md; docs/knowledge/dart-slice-end-overflow.md. Use Knowledge Map if a path/query changed; do not excavate old live chronology.
-- canonical_boundary: Julia regex-brace .2.21.2 passed at 7e6d0a859. Lua .2.24.3.1 and .2.24.4.1 are focused. Lua carrier .2.24.6 and shared parity .54.3 remain open. Broader Julia selector admission stays .2.23.2-owned.
+- canonical_boundary: Julia regex-brace .2.21.2 passed at 7e6d0a859. Lua .2.24.3.1, .2.24.4.1 and .2.24.7 are focused. Lua carrier .2.24.6 and shared parity .54.3 remain open. Julia selector admission stays .2.23.2-owned.
 - deferred_verification: Julia2.22.3/2.23.2/2.24.2; Dart2.22.2/2.23.2/70.3 and older native admission leaves retain owners until the product set is ready; startup54.3/full3.2/51.1 remain.
 - deferred_decisions: Hard caps settled and native/carrier adoption complete under shared2.17.3; canonical receipt governs landing. Mixed2.12.4 and Entry3.2.3.1 retain nonblocking questions.
 - secondary_findings: DART2.30 owns node charge27 versus peer1; DART2.27/ SPEC…7.2.2.1 retain their prior secondary owners.
@@ -21,4 +21,4 @@
 - cleanup: Last record2026-11-21T05:17:44Z; due secondary cleanup remains deferred while product work is available. Preserve authored/unique inputs and active outputs; generated data stays ignored on this repository volume.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
-- session_health: Resume from committed Lua lifecycle validation and the inline header source owner.
+- session_health: Resume from committed Lua inline header repair and the division scanner owner.

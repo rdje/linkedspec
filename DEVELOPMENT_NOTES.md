@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-26 — preserve Lua inline header source
+
+The default-mode fallback had rebuilt the inline body with an invented space. It now uses the original substring. Recognized modes consume the same token as before. Header14 passes after preimage6 RED/8 controls on PUC5.4.8 and LuaJIT. Validator21, outer25, direct374 and the executed and rendered book pass. Exact closed .1.25 verification moves to its declaration/trace card with byte reconstruction. Next .2.24.8 owns semicolon-separated division and regex operands.
+
 ## 2026-11-26 — validate each Lua lifecycle block with regex-aware scanning
 
 The validator shares closed action regex recognition and selects the existing authored or compact code carrier. It counts prefix closes and open depth per element. The prior rule-wide sum could cancel structural errors across elements, and a close could cancel a later open within one element. The exact controls turn16 RED/5 healthy into21 PASS per host. Outer25, direct374 and the executed book pass on PUC5.4.8 and LuaJIT. Exact closed Lua .1.24 verification routes to its Knowledge card. Next .2.24.7 owns inline quoted-slash source.

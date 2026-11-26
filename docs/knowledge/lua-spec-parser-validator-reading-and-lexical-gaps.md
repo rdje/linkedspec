@@ -6,11 +6,12 @@ answers:
   - "does Lua reject unfinished fluent argument parentheses"
   - "does Lua outer block parsing preserve regex braces"
   - "why does Lua compact regex brace code fail lifecycle validation"
+  - "does Lua preserve quoted slashes and whitespace in inline rule headers"
   - "does Lua preserve quoted strings across physical block lines"
   - "do Lua parser and loaded engine options reject false"
   - "what did Lua startup reading group 22 cover"
 date: 2026-11-26
-status: Outer regex collection and lifecycle validation focused-verified. Independent lexical and admission repairs remain open.
+status: Outer regex collection, lifecycle validation and inline header source focused-verified. Other lexical repairs and admission remain open.
 tags: [lua, parser, validator, loader, lexical, startup]
 evidence: "LUA-STARTUP-READING.1.22; clean activation 65bd10925c633f1cee80ab25f03f7afa94d8daf6. Three exact ranges /1,500 fragments /44,459 bytes; eight complete windows. Root99 and standalone109 assertions pass per installed host, 416 total; 88 complete observations agree across hosts. Lua .2.24 owns six bounded lexical repair/proof children, .2.8.11/.12 parser/loaded options and .2.1 stale guidance; startup .54.3 retains shared regex recurrence. All source remains unchanged."
 reverify:
@@ -23,6 +24,7 @@ reverify:
   - "bash tools/run_python_project_data.sh tools/check_standalone_lifecycle_block_contract.py"
   - "Use the controlled PUC5.4.8 pair in lua-staged-diagnostic-hard-caps.md and run lua/test/outer_regex_brace_collection_test.lua through tools/run_lua_project_data.sh on both ABIs."
   - "Use the same runtime pair for lua/test/lifecycle_regex_brace_validation_test.lua on both ABIs."
+  - "Run lua/test/inline_header_source_test.lua through tools/run_lua_project_data.sh on both ABIs."
 ---
 
 ## Exact reading
@@ -219,10 +221,8 @@ root99 pass on both. The test is reachable from `lua/test/run.lua`. The mdBook
 renders and its exact action example returns `true` on both primary CLI probes.
 Default toolchain selection and whole Lua conformance remain `.2.2`-owned.
 
-Two distinct defects stay in the queue. `.2.24.7` owns a header fallback that
-inserts a space before a quoted slash. `I.return(matches("{/", /\{\//))` on the
-same line as `Top::` changes the subject to `"{ /"`. The separate body line keeps
-`"{/"`. Both observations are independent of this collector. `.2.24.8` owns the
+The dispatch into an inline header body had a separate source defect, now repaired
+under `.2.24.7` below. `.2.24.8` owns the remaining
 action scanner's division/regex separation. `a = /(8, 2); return([a,
 matches("}", /}/)])` produces one action statement. With a newline after the
 division, it produces two statements and runs correctly in the repaired edge.
@@ -244,6 +244,24 @@ including JSON restoration and trace-enabled calls. Both hosts pass outer25
 and the 374 directly related assertions. The four exact book examples execute
 on the controlled PUC5.4.8 interpreter and headers and on LuaJIT. Independent
 carrier `.2.24.6`, default toolchain `.2.2` and shared `.54.3` admission remain.
+
+## Inline header source (LUA-STARTUP-READING.2.24.7)
+
+`parse_header_fields` scans the candidate rule mode until horizontal whitespace
+or the first slash. When `parse_mode` rejected that candidate, `parse_header`
+joined the two slices with a new space. For a slash in an action, that could
+insert a byte or collapse authored spaces inside a literal. The fallback now
+uses the original substring starting at the first byte after header indentation.
+Recognized modes keep their existing token and remainder handling.
+
+On both PUC Lua 5.4.8 and LuaJIT, the clean preimage has six failing and eight
+passing cases. The inline `matches` example returns `false` on the preimage.
+Its separate-body twin returns `true`. All 14 cases now pass on each host,
+including header and action source plus relevant values on native and restored
+SpecFile inputs. Validator21, outer25 and direct374 pass per host, and the exact
+book example returns `true` through the primary CLI on both. The book renders.
+Exact closed Lua .1.25 verification reconstructs from its declaration/trace card.
+The shared lexical admission remains open.
 
 ## Exact closed LUA-STARTUP-READING.1.22 detail
 

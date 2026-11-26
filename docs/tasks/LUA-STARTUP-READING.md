@@ -464,7 +464,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 51794 bytes; ordered range SHA-256 `33b109f98ff932383f2a394953080da8776680afaea6b634f5d6a3d75ca80d81`.
   Dependencies: .1.24 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Verification: Lua .1.25 completes parse-job declarations, the narrow registry and tracing, and reads the Unicode prefix in nine complete windows: 1,500 fragments /51,794 bytes; cumulative 25/51, 33,151 fragments /1,286,750 bytes. All 99 Lua sources remain baseline-identical; 47 files are fully read. Five selected trace/registry tests pass 134 assertions per installed host, 268 total. The 164 complete observations confirm provenance type/segment admission, false options, trace error replacement and formatter cleanup gaps. New .2.29/.2.30 own provenance and trace repairs; .2.8.17-.20 own registry/trace admission and .2.1 retains guidance reconciliation. Dart .2.19 records independent Lua confirmation without new Dart execution. Neutral staged123/public129, typed231 and Unicode17/12 fixtures pass as governance. All thirty Lua repair roots and earlier failures remain open. Next .1.26 reads Unicode lines 170-1669; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-declaration-trace-reading-and-validation-gaps.md.
+  Exact closed verification: docs/knowledge/lua-declaration-trace-reading-and-validation-gaps.md.
   Commit: `LUA-STARTUP-READING.1.25 - read declarations and trace and own validation repairs`.
 
 - ID: `LUA-STARTUP-READING.1.26`
@@ -1814,11 +1814,23 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.24.7`
-  Status: `pending`
-  Goal: Preserve the exact Lua inline header body before compact argument parsing.
-  Reproduce: `Top:: I.return(matches("{/", /\{\//)) /x/` retains `"{ /"` in its action. The separate body line retains `"{/"`. The unknown-mode fallback joins two header substrings.
-  Priority: Repair after .2.24.4, before .2.24.6 route admission. Preserve valid mode tokens and verify slash-bearing literal values.
-  Commit: `pending`
+  Status: `done`
+  Activation commit: `ceddddb4038531540d787453a853a0c4a1a26efb`.
+  Goal: Preserve authored Lua inline header bodies.
+  Verification tier: `focused`
+  Focused checks: Header14, validator21, outer25, direct374 and executed/rendered book on both Lua hosts.
+  Canonical trigger: .2.24.6 or shared parity admission.
+  Claim verification: none: Authored correctness cases.
+  Verification: Preimage6 RED/8 controls become14 PASS per host. Native and restored source and values match.
+  Commit: `LUA-STARTUP-READING.2.24.7: preserve inline header source`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Inline false, body twin true.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Default header fallback joined tokens.
+  - [x] **FIX** — Use original body substring.
+  - [x] **ADDRESSED (verified)** — Quoted slash and spacing exact.
+  - [x] **NO REGRESSION** — Mode, token and lifecycle controls pass.
+  - [x] **LOCKSTEP** — Book example and lexical card updated.
 
 - ID: `LUA-STARTUP-READING.2.24.8`
   Status: `pending`
@@ -2360,11 +2372,11 @@ all member limits and each actual leaf's checks. No unique evidence is discarded
 
 ## Current Frontier
 
-Outer and lifecycle regex repairs pass on the verified local pair. Default Lua2.2 conformance remains open.
+Outer, lifecycle and inline header repairs pass on both Lua hosts. Default .2.2 remains open.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.24.7` | `pending` | Preserve exact inline header source. |
+| 1 | `LUA-STARTUP-READING.2.24.8` | `pending` | Separate division calls from later regexes. |
 
 ## Decisions
 

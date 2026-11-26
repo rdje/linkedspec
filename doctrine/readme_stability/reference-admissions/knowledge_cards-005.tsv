@@ -80,7 +80,7 @@ docs/knowledge/lua-corpus-manifest-io.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	84fcb3f
 docs/knowledge/lua-count-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.73.6.5	2efb85c56e9637418eb090180984c2be9290d46fc3a44b672535321c6346adfd
 docs/knowledge/lua-cursor-completion-package-prefix-reading.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d81bc5671d370c2e3fef4a12fa8dbbfa01109c79aa0c8cfa938387c573d6f013
 docs/knowledge/lua-cursor-rewind-number-results.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c63744e39d58ae2b61378c36b2728cc5331b5cabf75d2e8017d4834652ccd019
-docs/knowledge/lua-declaration-trace-reading-and-validation-gaps.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9ed7572ce365252dbfbbe9006231cda021d9d5e796aaa090ca5626d47f7a68e9
+docs/knowledge/lua-declaration-trace-reading-and-validation-gaps.md	LUA-STARTUP-READING.2.24.7	a1ed3a95442d543c0015892e53f9abdcf31f22c0701eb179c12397ff02ac6745
 docs/knowledge/lua-default-blind-generated-family-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2deb03fe82909eb4cf1bb440afbfdd6a32b120289f641191541021c69d300a18
 docs/knowledge/lua-definedness-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	93ca73687a79ccc18dffaaa4b76a7bfc0758e0118f3aa114fa52c44aa0e34bd9
 docs/knowledge/lua-descriptor-trace-admission-split.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	8ff389db08ce2c24986253a0981e2f819372e421109bead56fad94b336a037e9

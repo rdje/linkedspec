@@ -234,3 +234,9 @@ rollover: Changes 389 lines /27,639 bytes; Notes 319 /24,548. The mdBook renders
 successfully; its 10,110,892-byte search-index warning remains startup .41.9-owned.
 `git diff --check` passes. The normal registered commit hooks remain required;
 this focused reading leaf does not claim canonical CI or a repaired runtime.
+
+## Exact closed LUA-STARTUP-READING.1.25 verification
+
+```text
+  Verification: Lua .1.25 completes parse-job declarations, the narrow registry and tracing, and reads the Unicode prefix in nine complete windows: 1,500 fragments /51,794 bytes; cumulative 25/51, 33,151 fragments /1,286,750 bytes. All 99 Lua sources remain baseline-identical; 47 files are fully read. Five selected trace/registry tests pass 134 assertions per installed host, 268 total. The 164 complete observations confirm provenance type/segment admission, false options, trace error replacement and formatter cleanup gaps. New .2.29/.2.30 own provenance and trace repairs; .2.8.17-.20 own registry/trace admission and .2.1 retains guidance reconciliation. Dart .2.19 records independent Lua confirmation without new Dart execution. Neutral staged123/public129, typed231 and Unicode17/12 fixtures pass as governance. All thirty Lua repair roots and earlier failures remain open. Next .1.26 reads Unicode lines 170-1669; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-declaration-trace-reading-and-validation-gaps.md.
+```

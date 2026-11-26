@@ -205,6 +205,7 @@ local function parse_header_fields(text)
     is_top = is_top,
     mode_raw = mode_raw,
     rest_raw = text:sub(position),
+    body_raw = text:sub(mode_start),
   }
 end
 
@@ -219,7 +220,7 @@ local function parse_header(lines, index)
   local rest
   if mode == nil then
     mode = ast.default_rule_mode()
-    rest = rest_raw == "" and mode_raw or mode_raw .. " " .. rest_raw
+    rest = fields.body_raw
   else
     rest = rest_raw
   end
