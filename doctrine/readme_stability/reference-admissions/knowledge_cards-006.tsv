@@ -40,8 +40,8 @@ docs/knowledge/lua-package-control-numeric-collection-reading.md	TYPE-REFERENCE-
 docs/knowledge/lua-package-function-generated-execution-reading.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	eefbe9845a56126f5c571f9bb3b7582f34a832aae216d62eded7301aceb6d25d
 docs/knowledge/lua-package-generated-runtime-cursor-reading.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0628e6da2e809a3987b959aa8664165893fce1404383466d03262933330e9f39
 docs/knowledge/lua-package-named-capture-scoped-callback-reading.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2b80cd5f36aeae82e488d726091329e85bdcf1dcaa012d93bcb7433af65732c2
-docs/knowledge/lua-package-pipeline-corpus-frontend-reading.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	7a0c3d84e9fdfe2482ab31366cdf738b4f284aa9e757d6a96c40d60e4355fcd5
-docs/knowledge/lua-package-validation-function-registry-reading.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	5e59c4b63c08ea470080e8e382d56205d6750b06538592926a665343da5ca513
+docs/knowledge/lua-package-pipeline-corpus-frontend-reading.md	LUA-STARTUP-READING.2.2.3	79b1f8e00c5cd9f82bd2443708bc0bcc4dce082bd84a4ef21d3d4c1c26c1948c
+docs/knowledge/lua-package-validation-function-registry-reading.md	LUA-STARTUP-READING.2.2.3	5fde827d2ab3701e62a780e59abdd7a992fce4be2c4a1e7860ad3ffdec59a652
 docs/knowledge/lua-parser-authority-reading-and-member-omission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	5291a6a9760de9b62d8c344588e31a770b3c65f849300ac9bd6402c38634b657
 docs/knowledge/lua-presence-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	53ed39a11a67f33425eea606d2977c7d0ecbf0362c3354502d655a3d91d9369a
 docs/knowledge/lua-primary-cli-adapter.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9fdf53115d7e82e9c9f04d2beeaa5d60f5aca331f483a088ca91e8424662d114
@@ -79,7 +79,7 @@ docs/knowledge/lua-root-rule-selection-routes.md	TYPE-REFERENCE-BOOK.1.2.20.1.10
 docs/knowledge/lua-rule-call-selection-guard.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	145b71a45888b9b829525a5858189e5e962e9e1429cbd45dbe9442c9ae3f4b0c
 docs/knowledge/lua-rule-local-cursor-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	694a1ecfce83dcfa23264eb3ca8efc4de27d07317b8c7dd3acb1167a9f706e2a
 docs/knowledge/lua-rule-local-cursor-descriptor.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	3e2f8dba9305869c43160e3786e64610a937eacf04463f556ef350f6ba6e14ae
-docs/knowledge/lua-rule-local-cursor-execution.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	4cda308074f0d7512c07912bd2ecd5ebaa08e014699b3659dbef37da3596114f
+docs/knowledge/lua-rule-local-cursor-execution.md	LUA-STARTUP-READING.2.2.3	8ce7917ddbf121918cca8b2e8164cdf768615ca0ef8d4906df64117a2746c834
 docs/knowledge/lua-rule-local-cursor-normalization.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	91d74b974fbcf60e6f9a568cfd95b5eab95e497ab5889f204ee0c440451ede71
 docs/knowledge/lua-rule-local-cursor-preflight.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d9be574bcf31ebc5eb433772f99db85ed69a619bf018ddbbc951da238bed9cdd
 docs/knowledge/lua-rule-slot-marker-execution.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b00428f07bed815677aefb3cabe82df46ca7377424d9226cd01dd34cc9a129a5

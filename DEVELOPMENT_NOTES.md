@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-27 — correct zero-minimum Lua cursor expectations
+
+The complete Lua component run passed both host-sensitive PUC 5.4.8 observation groups and stopped at the cursor execution consumer. Its blanket consume expectation conflicts with `AND{,3}` permitting zero iterations. Direct Lua and Perl Get produce `[]` on `prefix x` and null for `{1,3}`. The focused correction gives 108 execution and 119 cursor contract assertions per ABI and retains the neutral fixture. The complete gate retries under .2.2.2.
+
 ## 2026-11-27 — verify supported Lua regex diagnostics
 
 The `pcre2test` oracle and both built modules identify PCRE2 10.48. The committed binding and typed matcher match provider offsets and text for the original failure inputs and a UTF-8 case. Named captures recover in the same process. The primary CLI reports status 1 without a value for the invalid source and returns the expected JSON for a valid control. The component admission is separately owned by .2.2.2.

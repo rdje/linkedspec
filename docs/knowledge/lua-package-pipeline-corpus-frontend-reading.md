@@ -186,3 +186,9 @@ segments; no rollover is needed. Explicit memory architecture and diff whitespac
 checks pass. The book builds successfully; its10,144,818-byte search-index warning
 remains under startup .41.9. The generated map has1,124 facts and8,987 question
 keys. These are focused pre-commit observations; normal commit hooks remain required.
+
+# Exact closed .1.38 verification field
+
+```text
+  Verification: Lua .1.38 reads package lines 464-1955 in eight complete windows: 1,492 fragments /65,483 bytes; cumulative 38/51, 52,643 fragments /1,977,898 bytes. All 99 Lua sources remain baseline-identical; 77 files are fully read. Both installed hosts pass 36 complete selected package groups each, 72 total, including all 105 corpus cases through the library and developer runner. Native resolution, trace identity, strict IO, AST roundtrips and frontend parsing pass. Existing .2.1 gains exact stale CLI/status/core-endpoint guidance; no new repair node. All thirty-three repair roots and earlier failures remain open. Next .1.39 reads package lines 1956-3352; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-package-pipeline-corpus-frontend-reading.md.
+```

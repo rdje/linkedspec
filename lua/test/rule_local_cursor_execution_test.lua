@@ -311,6 +311,12 @@ for _, row in ipairs(contract.family_cases) do
         ok and json.encode(result) == json.encode(expected),
         row.id .. " " .. route.name .. " seeks"
       )
+    elseif row.id == "word_and_upper_open_body" or row.id == "word_and_upper_open_top" then
+      check_equal(
+        ok and json.encode(result) or "error: " .. tostring(result),
+        "[]",
+        row.id .. " " .. route.name .. " permits zero consuming iterations"
+      )
     else
       check(
         (ok and result == json.null) or

@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `b6996a107e0d5a07ced10f3846100300e4472391` — clean activation for independent native regex verification.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.3.2`, subject `LUA-STARTUP-READING.2.3.2: verify supported Lua regex diagnostics`.
+- activation_commit: `8d72533de190a2a76c7af1e52c92f2d95fb0405f` — clean activation for the max-only cursor oracle correction.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.2.3`, subject `LUA-STARTUP-READING.2.2.3: correct max-only AND cursor expectations`.
 - active_work_unit: `LUA-STARTUP-READING.2.2.2` verifies complete declared-runtime conformance.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Run the maintained complete Lua component gate with the declared PUC 5.4.8 and LuaJIT pair under `.2.2.2`.
+- next_action: Retry the complete Lua component gate with the declared PUC 5.4.8 and LuaJIT pair under `.2.2.2`.
 - in_flight_uncommitted: None after landing this slice; no running job.
-- latest_checkpoint: Committed native/public errors match PCRE2 offsets and text on both hosts. CLI failure/status and valid matching controls pass. Deployment passed at `7513b04aa`.
+- latest_checkpoint: PUC observation121/generated80 pass. Both max-only cursor fixtures corrected per Perl and book. Execution108 and contract119 pass per host. Regex diagnostics independently pass at `8d72533de`.
 - current_home: docs/knowledge/lua-toolchain-package-policy.md and docs/knowledge/lua-native-readme-and-action-ast-reading.md. Use the controlled pair recipe in lua-staged-diagnostic-hard-caps.md. Full conformance stays .2.2.2-owned.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
@@ -22,4 +22,4 @@
 - cleanup: 2026-11-26T14:47:17Z, four consumed exact Git preimage copies removed under .2.24.11. Scope and regeneration commands are in the cleanup record and engineering notes.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
-- session_health: Resume the declared Lua component gate after independent native diagnostic verification.
+- session_health: Resume the declared Lua component gate after the max-only cursor test correction.

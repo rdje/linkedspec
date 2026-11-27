@@ -591,6 +591,18 @@ UpToTwoPairs:AND{,2}
  /[^,\n]+/ -> UpToTwoPairs[2]
 ```
 
+The implicit minimum of zero affects the result on an anchored miss:
+
+```text
+Top::AND{,3}
+ /x/ -> Top { return("hit") }
+```
+
+On input `prefix x`, the sequence begins at the current cursor and cannot
+consume `x` there. This rule returns `[]` because it permits zero iterations.
+Changing the header to `Top::AND{1,3}` requires a hit and returns null on the
+same input. The selected body form `Top:AND{,3}` follows the same rule.
+
 Use the repeated `AND` family when a whole group needs to recur. Do not model a repeated ordered group as a repeated choice unless each iteration should pick only one alternative.
 
 ## Bare child members derive edge ownership

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua native regex errors carry PCRE2 offsets and text on the supported hosts. Complete conformance is next.
+The Lua cursor fixture agrees with the max-only AND contract. Complete conformance is next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.3.2 independently verifies native and public diagnostics against PCRE2 and checks the CLI on both supported hosts.
+LUA-STARTUP-READING.2.2.3 corrects the four Lua cursor assertions reached by the complete suite. Perl, Lua and the book agree on zero-minimum values.
 
 ## Next Action
 
-Run the maintained complete Lua component gate under LUA-STARTUP-READING.2.2.2.
+Retry the maintained complete Lua component gate under LUA-STARTUP-READING.2.2.2.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.2.3 — Max-only cursor execution and contract checks pass per host.
 - LUA-STARTUP-READING.2.3.2 — Committed diagnostic and CLI checks pass on both hosts.
 - LUA-STARTUP-READING.2.3.1 — Native and public regex compile errors retain byte offsets and PCRE2 messages.
 - LUA-STARTUP-READING.2.2.1 — PUC5.4.8 runtime, package and header checks pass with all three rejection cases.
@@ -29,7 +30,6 @@ Run the maintained complete Lua component gate under LUA-STARTUP-READING.2.2.2.
 - LUA-STARTUP-READING.2.24.4.1 — Lua regex-aware lifecycle validation and per-block malformed delimiter rejection. Validator21, direct checks and book pass.
 - LUA-STARTUP-READING.2.24.3.1 — Lua closed-regex collection preserves source and malformed diagnostics. Outer25, direct374 and book pass per host.
 - JULIA-STARTUP-READING.2.21.2 — Regex-brace source, exact diagnostics and supported routes. Route329, direct524 and book pass.
-- JULIA-STARTUP-READING.2.20.2 — Compact source round-trips, execution and exact validation across routes. Route220, direct368 and book pass.
 
 ## History
 

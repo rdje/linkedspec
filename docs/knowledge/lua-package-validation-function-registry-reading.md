@@ -190,3 +190,9 @@ providing the required Focused checks field. The current leaf now uses the exact
 activation/tier/focused-checks/canonical-trigger schema. Only the record changed;
 the selected native tests were already complete and were not needlessly repeated.
 The commit is retried through the unchanged normal hooks.
+
+# Exact closed .1.39 verification field
+
+```text
+  Verification: Lua .1.39 reads package lines 1956-3352 in eight complete windows: 1,397 fragments /65,503 bytes; cumulative 39/51, 54,040 fragments /2,043,401 bytes. All 99 Lua sources remain baseline-identical; 77 files are fully read. Both installed hosts pass 34 complete selected package groups each, 68 total: source validation, fixed/variadic/final-codeblock records, ActionIR and registry behavior. All 102 rule-only corpus sources validate; exact 250 names and seven named-mark helpers pass. Existing .2.1 gains precise validation/count and nested-copy qualifications; no new repair node. All thirty-three repair roots and earlier failures remain open. Next .1.40 reads package lines 3353-4852; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-package-validation-function-registry-reading.md.
+```

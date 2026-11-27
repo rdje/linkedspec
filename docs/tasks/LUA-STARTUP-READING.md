@@ -647,7 +647,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1492 fragments / 65483 bytes; ordered range SHA-256 `53217793de0f5e01e545e422435ded9aa1f395fd8c3cda097625283c92b324c7`.
   Dependencies: .1.37 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Verification: Lua .1.38 reads package lines 464-1955 in eight complete windows: 1,492 fragments /65,483 bytes; cumulative 38/51, 52,643 fragments /1,977,898 bytes. All 99 Lua sources remain baseline-identical; 77 files are fully read. Both installed hosts pass 36 complete selected package groups each, 72 total, including all 105 corpus cases through the library and developer runner. Native resolution, trace identity, strict IO, AST roundtrips and frontend parsing pass. Existing .2.1 gains exact stale CLI/status/core-endpoint guidance; no new repair node. All thirty-three repair roots and earlier failures remain open. Next .1.39 reads package lines 1956-3352; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-package-pipeline-corpus-frontend-reading.md.
+  Verification: Exact original field in `docs/knowledge/lua-package-pipeline-corpus-frontend-reading.md`.
   Commit: `LUA-STARTUP-READING.1.38 - read package pipeline corpus and frontend tests`.
 
 - ID: `LUA-STARTUP-READING.1.39`
@@ -661,7 +661,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Verification tier: `focused`
   Focused checks: Exact source range and unchanged baseline; 34 complete selected package groups per installed host; source/Knowledge/history preservation, reconstructed reading coverage, book build, explicit memory check and normal doctrines.
   Canonical trigger: Ordinary package-test reading and bounded guidance intake; no production change. Existing runtime limitations remain explicit; final startup closeout and push retain canonical prerequisites.
-  Verification: Lua .1.39 reads package lines 1956-3352 in eight complete windows: 1,397 fragments /65,503 bytes; cumulative 39/51, 54,040 fragments /2,043,401 bytes. All 99 Lua sources remain baseline-identical; 77 files are fully read. Both installed hosts pass 34 complete selected package groups each, 68 total: source validation, fixed/variadic/final-codeblock records, ActionIR and registry behavior. All 102 rule-only corpus sources validate; exact 250 names and seven named-mark helpers pass. Existing .2.1 gains precise validation/count and nested-copy qualifications; no new repair node. All thirty-three repair roots and earlier failures remain open. Next .1.40 reads package lines 3353-4852; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-package-validation-function-registry-reading.md.
+  Verification: Exact original field in `docs/knowledge/lua-package-validation-function-registry-reading.md`.
   Commit: `LUA-STARTUP-READING.1.39 - read package validation function and registry tests`.
 
 - ID: `LUA-STARTUP-READING.1.40`
@@ -906,7 +906,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Status: `pending`
   Goal: Restore the declared PUC Lua 5.4 primary proof and make runtime/header identity explicit.
   Evidence: September 12 .1.2 runtime census reports lua and pkg-config lua both 5.5.1, with LuaJIT 2.1.1788460057. The canonical lua-toolchain-package-policy declares PUC 5.4.8. The targeted wrapper selects unversioned lua and the builder independently selects pkg-config lua, with no target-version or header/runtime identity guard. No lua5.4/lua54 command, versioned pkg-config entry or installed Homebrew 5.4 tree was found in the inspected toolchain locations.
-  Children: `.2.2.1`, `.2.2.2`
+  Children: `.2.2.1`, `.2.2.2`, `.2.2.3`
   Dependencies: ADR0123 scoped startup and the declared 5.4.8 toolchain policy.
   Acceptance: Establish a repository-local or explicitly documented read-only 5.4 runtime/development pair, bind and validate both identities before building, reject mismatch with precise diagnostics, and rerun required conformance on 5.4 plus LuaJIT. The measured .1.2 PUC process is 5.5.1; earlier unversioned passes did not record a 5.4 runtime identity and cannot establish it. Source reading itself grants no conformance admission.
   Reading .1.17 extension: Installed PUC5.5 fails one native and one generated semantic-observation assertion because error(nil,0) becomes the string <no error object>; LuaJIT passes both. A bare pcall/error probe without importing LinkedSpec reproduces the difference, while false/string/table identity controls agree. Official Lua5.5 manual section2.3 and ldebug.c luaG_errormsg document/implement this host change. Keep the declared5.4 target and restore matching runtime/header proof; do not rewrite the 5.4 nil-error expectations or translate that legitimate string back into nil.
@@ -940,11 +940,32 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
 - ID: `LUA-STARTUP-READING.2.2.2`
   Status: `pending`
   Goal: Reverify primary Lua conformance and close the runtime-identity gap.
-  Dependencies: .2.2.1 clean, matching primary pair and safe malformed-regex diagnostics under .2.3.1.
+  Dependencies: .2.2.1 and .2.3.2 clean. .2.2.3 repairs the reached cursor fixture.
   Acceptance: Run the complete relevant primary and LuaJIT component proof with explicit version evidence, preserve prior 5.5.1 observations as such, update public claims accurately and satisfy canonical toolchain/admission requirements before parent closeout.
   Reading .1.17 acceptance: Re-run both complete semantic native-observation121 and generated-observation80 consumers on the restored declared5.4 host and LuaJIT, with exact nil/false/string/table error identity controls. Retain the two measured installed5.5 failures as host-incompatibility evidence; an unrelated passing consumer does not close them.
   Verification: `pending`
   Commit: `pending`
+
+- ID: `LUA-STARTUP-READING.2.2.3`
+  Status: `done`
+  Activation commit: `8d72533de190a2a76c7af1e52c92f2d95fb0405f`
+  Goal: Repair two max-only AND cursor test expectations.
+  Evidence: rule_local_cursor_execution_test.lua fails four live/restored checks on both ABIs. Max-only AND permits zero iterations and returns `[]` on an anchored miss.
+  Acceptance: Preserve all 36 families and positive minima. Both cursor suites pass.
+  Verification tier: `focused`
+  Focused checks: Execution and contract tests on both ABIs; Perl reference and executed/rendered book.
+  Canonical trigger: Complete component admission under .2.2.2.
+  Claim verification: none: Authored value expectations.
+  Verification: Four RED cases; execution108 and contract119 pass per host.
+  Commit: `LUA-STARTUP-READING.2.2.3: correct max-only AND cursor expectations`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Both ABI cursor tests fail the same four rows.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Consume expectation omits zero minimum.
+  - [x] **FIX** — Assert `[]` for the two max-only forms.
+  - [x] **ADDRESSED (verified)** — Both routes agree with Perl and the contract.
+  - [x] **NO REGRESSION** — All 36 families and cursor contract pass.
+  - [x] **LOCKSTEP** — Example and positive-minimum twin pass.
 
 - ID: `LUA-STARTUP-READING.2.3`
   Status: `pending`
@@ -2542,11 +2563,11 @@ all member limits and each actual leaf's checks. No unique evidence is discarded
 
 ## Current Frontier
 
-Lua native regex diagnostics passed independent supported-host checks.
+Lua's max-only AND cursor oracle now agrees with the zero-minimum contract.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.2.2` | `pending` | Verify complete declared-runtime conformance. |
+| 1 | `LUA-STARTUP-READING.2.2.2` | `pending` | Retry the complete Lua component gate. |
 
 ## Decisions
 
@@ -2573,6 +2594,8 @@ Lua native regex diagnostics passed independent supported-host checks.
 - None for authorized read-only continuation after .3.2. Lua reading is closed under ADR0119; absent full-component/PUC5.4 proof and all failed/excluded checks remain repair obligations. Installed5.5 native/generated nil-error tests remain failed under .2.2; declared5.4 proof remains pending. The baseline public-selector failure is tracked under startup .28.7 and is not a passing gate. The finite ADR0118 allowance and each actual candidate remain checked; startup .80 and all later verification/repair prerequisites retain their owners.
 
 ## Verification Log
+
+- `2026-11-27` .2.2.3: Four RED cases become 108/108 per host; Perl and book agree.
 
 - `2026-11-27` .2.3.2: PCRE2 oracle and CLI controls pass on the committed supported hosts.
 
@@ -2692,6 +2715,8 @@ Lua native regex diagnostics passed independent supported-host checks.
 
 ## Commit Log
 
+- `2026-11-27` .2.2.3: `LUA-STARTUP-READING.2.2.3: correct max-only AND cursor expectations`.
+
 - `2026-11-27` .2.3.2: `LUA-STARTUP-READING.2.3.2: verify supported Lua regex diagnostics`.
 
 - `2026-11-26` .2.3.1: `LUA-STARTUP-READING.2.3.1: preserve native regex compile diagnostics`.
@@ -2809,6 +2834,8 @@ Lua native regex diagnostics passed independent supported-host checks.
 - `SESSION-STARTUP-READING.3.6.0 - freeze exact Lua reading ownership and capacity intake` owns creation of this plan.
 
 ## Changelog
+
+- `2026-11-27` .2.2.3: Correct two max-only test expectations without changing runtime behavior.
 
 - `2026-11-27` .2.3.2: Verify offset, text and ordinary CLI failure on both supported hosts.
 

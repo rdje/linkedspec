@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-27 — correct zero-minimum Lua cursor expectations
+
+LUA-STARTUP-READING.2.2.3 expects an empty Array for the anchored miss in the two max-only AND cases. This restores the live and JSON-restored cursor test on both supported Lua hosts. Positive minimum cases keep their existing contract.
+
 ## 2026-11-27 — verify supported Lua regex diagnostics
 
 LUA-STARTUP-READING.2.3.2 compares committed raw and typed matching failures to PCRE2 and verifies ordinary CLI rejection and success on both supported hosts. The mdBook distinguishes these checks and current Lua deployment from older PUC 5.5.1 results.

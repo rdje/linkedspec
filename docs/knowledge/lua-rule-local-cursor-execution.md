@@ -14,6 +14,7 @@ answers:
   - "does Lua still accept an explicit global parse mode"
   - "what tests prove Lua rule local cursor execution"
   - "do PUC Lua and LuaJIT execute rule local cursor identically"
+  - "what does max-only AND return on an anchored miss in Lua"
 date: 2026-07-19
 status: verified and composed-admitted across both Lua ABIs
 tags: [lua, luajit, runtime, cursor, rule-family, trace, generated-source, FUTURE-PARITY-BACKLOG]
@@ -48,6 +49,22 @@ dual-ABI admission `.6` are complete.
 family spellings on live and normalized routes, all eight parent-child mechanisms, both structural replacements,
 loaded execution, recursion, trace attribution, and generated-v2 policy agreement.
 The registered driver executes the same consumer under separately built PUC Lua and LuaJIT native modules.
+
+## Max-only repeated AND
+
+The complete component run at `8d72533de190a2a76c7af1e52c92f2d95fb0405f`
+passes both previously host-sensitive observation groups on PUC 5.4.8 and
+stops at the cursor execution consumer. The original cursor test fails the
+same four cases on PUC Lua and LuaJIT. It expects null or a positive-minimum
+error for every consume row. The contract's two max-only rows, `Top:AND{,3}`
+and `Top::AND{,3}`, allow zero iterations and return `[]` on `prefix x`.
+Direct Lua and `LinkedSpec::Get` calls agree. Their `{1,3}` twins return null.
+
+`LUA-STARTUP-READING.2.2.3` corrects the expected value only for the two
+max-only rows. The live and JSON-restored routes still exercise all 36
+families. The runtime and neutral fixture are unchanged. Use the two
+managed execution commands above and `lua/test/rule_local_cursor_contract_test.lua`
+on both hosts. The next complete component run stays under `.2.2.2`.
 
 Related: [[lua-generated-source-v2-rule-local-cursor]], [[lua-rule-local-cursor-normalization]], [[lua-rule-local-cursor-descriptor]], [[lua-rule-local-cursor-preflight]],
 [[rule-local-cursor-and-bare-edge-contract]], [[rule-local-cursor-neutral-contract]],
