@@ -208,3 +208,9 @@ three surfaces and 67 segments. Explicit memory validation passes at 60 lines.
 The book builds successfully; its existing search-index pressure warning reports
 10,163,332 bytes and remains owned by startup .41.9. Production code, historical
 Knowledge and prior immutable history stay unchanged.
+
+# Exact closed .1.43 verification field
+
+```text
+  Verification: Lua .1.43 reads package lines 7853-9352 in eight complete windows: 1,500 fragments /52,604 bytes; cumulative 43/51, 60,040 fragments /2,283,819 bytes. All 99 Lua sources remain baseline-identical; 77 files are fully read. Both installed hosts pass 28 complete selected package groups each, 56 total: inline/statement/while controls, scalar numeric and logical contracts, selector rejection, uniform bindings, child push and copied collections. Existing .2.1 gains precise direct-write/numeric and historical control-stage qualifications; no new repair node. All thirty-three repair roots, native-error exclusions and earlier failures remain open. Next .1.44 completes the package runner and reads the four owned semantic-test ranges; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-package-control-numeric-collection-reading.md.
+```

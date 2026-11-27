@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `8d72533de190a2a76c7af1e52c92f2d95fb0405f` — clean activation for the max-only cursor oracle correction.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.2.3`, subject `LUA-STARTUP-READING.2.2.3: correct max-only AND cursor expectations`.
-- active_work_unit: `LUA-STARTUP-READING.2.2.2` verifies complete declared-runtime conformance.
+- activation_commit: `9d1935782f1094cf9efb57f8ae6e8c5fc8e7577c` — clean activation for final-only Lua method aliases.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.2.4.1`, subject `LUA-STARTUP-READING.2.2.4.1: enforce final-only Lua method aliases`.
+- active_work_unit: `LUA-STARTUP-READING.2.2.4.2` reconciles minimum-miss package tests.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Retry the complete Lua component gate with the declared PUC 5.4.8 and LuaJIT pair under `.2.2.2`.
+- next_action: Reconcile package groups 95 and 112 with the ordinary repetition minimum-miss contract; run those groups on both hosts.
 - in_flight_uncommitted: None after landing this slice; no running job.
-- latest_checkpoint: PUC observation121/generated80 pass. Both max-only cursor fixtures corrected per Perl and book. Execution108 and contract119 pass per host. Regex diagnostics independently pass at `8d72533de`.
-- current_home: docs/knowledge/lua-toolchain-package-policy.md and docs/knowledge/lua-native-readme-and-action-ast-reading.md. Use the controlled pair recipe in lua-staged-diagnostic-hard-caps.md. Full conformance stays .2.2.2-owned.
+- latest_checkpoint: PUC observation and cursor suites pass. PUC package reaches269 with twelve initial failures; alias group137 now focused green on both hosts. Remaining owners under .2.2.4.
+- current_home: docs/knowledge/lua-declared-runtime-package-failures.md. Use the controlled pair recipe in lua-staged-diagnostic-hard-caps.md. Full conformance stays .2.2.2-owned.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
@@ -22,4 +22,4 @@
 - cleanup: 2026-11-26T14:47:17Z, four consumed exact Git preimage copies removed under .2.24.11. Scope and regeneration commands are in the cleanup record and engineering notes.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
-- session_health: Resume the declared Lua component gate after the max-only cursor test correction.
+- session_health: Resume the next package failure repair before retrying the complete Lua component gate.

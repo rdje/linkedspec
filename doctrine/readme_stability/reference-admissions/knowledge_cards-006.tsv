@@ -36,10 +36,10 @@ docs/knowledge/lua-ordinary-loader-roles.md	TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1
 docs/knowledge/lua-ordinary-repetition-minimum-misses.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9d9ac439cdc15f81dc1caa548638658a3c910343565b959eb912ee31a220175e
 docs/knowledge/lua-outward-function-descriptor-union.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c565f7510e8b74ecd9276e31e8f1db52e818dd428fdb42efe7f09f291e08de47
 docs/knowledge/lua-package-completion-semantic-foundation-reading.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	e31cd1b61d81881c32ca53c0afcaabdfa04879a21d908d665a361210faec2c9f
-docs/knowledge/lua-package-control-numeric-collection-reading.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9a1521a252ed4e8d81a6f940533b9640bc9f274b311a2e55c89a62c1fa6e8c9e
-docs/knowledge/lua-package-function-generated-execution-reading.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	eefbe9845a56126f5c571f9bb3b7582f34a832aae216d62eded7301aceb6d25d
-docs/knowledge/lua-package-generated-runtime-cursor-reading.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0628e6da2e809a3987b959aa8664165893fce1404383466d03262933330e9f39
-docs/knowledge/lua-package-named-capture-scoped-callback-reading.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2b80cd5f36aeae82e488d726091329e85bdcf1dcaa012d93bcb7433af65732c2
+docs/knowledge/lua-package-control-numeric-collection-reading.md	LUA-STARTUP-READING.2.2.4.1	059f61c153164fc6110031ad14547dc9270e9e5532a4bdc5ee3f70f2c813a493
+docs/knowledge/lua-package-function-generated-execution-reading.md	LUA-STARTUP-READING.2.2.4.1	6f8fd19465edeccdb54e9055c43fe130a40d2f47181ce8c1217a63e397073906
+docs/knowledge/lua-package-generated-runtime-cursor-reading.md	LUA-STARTUP-READING.2.2.4.1	d5e85392050e80d86b5713836a70a51a34b950f0e8ac56f2cb2a4eaefbbbf464
+docs/knowledge/lua-package-named-capture-scoped-callback-reading.md	LUA-STARTUP-READING.2.2.4.1	5c754380594864436f9ae1774ae6210c1a0691d8669da0c0762893100a362619
 docs/knowledge/lua-package-pipeline-corpus-frontend-reading.md	LUA-STARTUP-READING.2.2.3	79b1f8e00c5cd9f82bd2443708bc0bcc4dce082bd84a4ef21d3d4c1c26c1948c
 docs/knowledge/lua-package-validation-function-registry-reading.md	LUA-STARTUP-READING.2.2.3	5fde827d2ab3701e62a780e59abdd7a992fce4be2c4a1e7860ad3ffdec59a652
 docs/knowledge/lua-parser-authority-reading-and-member-omission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	5291a6a9760de9b62d8c344588e31a770b3c65f849300ac9bd6402c38634b657

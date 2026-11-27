@@ -188,3 +188,9 @@ segments; no rollover is needed. Explicit memory architecture and diff whitespac
 checks pass. The book builds successfully; its 10,151,318-byte search-index warning
 remains under startup .41.9. The generated map has 1,126 facts and 9,001 question
 keys. These are focused pre-commit observations; normal commit hooks remain required.
+
+# Exact closed .1.40 verification field
+
+```text
+  Verification: Lua .1.40 reads package lines 3353-4852 in eight complete windows: 1,500 fragments /62,438 bytes; cumulative 40/51, 55,540 fragments /2,105,839 bytes. All 99 Lua sources remain baseline-identical; 77 files are fully read. Both installed hosts pass 22 complete selected package groups each, 44 total: staged dispatch, function execution, compiled descriptors and generated modules. Ten generated families match native values in process; fresh valid and malformed-payload children verify exact output, typed failures and cleanup. Existing .2.1 gains precise runtime/generated stage-pointer qualifications; no new repair node. All thirty-three repair roots and earlier failures remain open. Next .1.41 reads package lines 4853-6352; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-package-function-generated-execution-reading.md.
+```

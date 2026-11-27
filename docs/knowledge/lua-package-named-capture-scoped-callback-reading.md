@@ -199,3 +199,9 @@ three surfaces and 67 segments. Explicit memory validation passes at 60 lines.
 The book builds successfully; its existing search-index pressure warning reports
 10,159,559 bytes and remains owned by startup .41.9. Production code, historical
 Knowledge and prior immutable history stay unchanged.
+
+# Exact closed .1.42 verification field
+
+```text
+  Verification: Lua .1.42 reads package lines 6353-7852 in eight complete windows: 1,500 fragments /61,135 bytes; cumulative 42/51, 58,540 fragments /2,231,215 bytes. All 99 Lua sources remain baseline-identical; 77 files are fully read. Both installed hosts pass 17 safe complete selected package groups each, 34 total: boundary/named captures, marker timing, scalar text, child reuse, punctuation aliases and copied scoped/tree callbacks. Three malformed-native-regex groups 6820-6977 stay unexecuted under .2.3; no failure is induced. Existing .2.1 gains exact stage and receiver-kind qualifications; no new repair node. All thirty-three repair roots and earlier failures remain open. Next .1.43 reads package lines 7853-9352; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-package-named-capture-scoped-callback-reading.md.
+```

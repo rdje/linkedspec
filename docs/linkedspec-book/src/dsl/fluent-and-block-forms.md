@@ -252,6 +252,20 @@ The fluent equivalent chains the markers with dots:
 The parenthesized spellings remain valid. Bare control-marker suffixes are established on rule-edge
 and lifecycle fluent chains. Perl, Rust, Dart, Julia, and Lua accept the six standalone aliases `else`, `endif`,
 `default`, `endcase`, `endswitch`, and `next`, plus a generic final zero-argument receiver segment such as `.trim`.
+Write parentheses when another call or an index follows the method. In Lua,
+the action parser enforces this boundary before either form of continuation.
+
+```text
+Top::
+ I {
+   values = ["b", "a"]
+   return([values.sorted().count, values.sorted()[0].uppercase()])
+ }
+```
+
+This returns `[2,"A"]`. The final `.count` uses the short spelling. Both
+`sorted()` calls have parentheses because a call or index follows them.
+
 This narrow surface does not
 change `if(condition)` / `while(condition)` headers or the general parenthesized call grammar. Action-edge
 fluent continuations are portable on the Perl reference and Rust for the edge-scoped child-return

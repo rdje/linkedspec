@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-The Lua cursor fixture agrees with the max-only AND contract. Complete conformance is next.
+The complete Lua component retry exposed twelve PUC package groups. The final-only receiver alias repair passes on both hosts.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.2.3 corrects the four Lua cursor assertions reached by the complete suite. Perl, Lua and the book agree on zero-minimum values.
+LUA-STARTUP-READING.2.2.4.1 enforces final-only aliases and preserves explicitly indexed receivers. Neutral and dependent checks pass on both hosts.
 
 ## Next Action
 
-Retry the maintained complete Lua component gate under LUA-STARTUP-READING.2.2.2.
+Reconcile the two bounded minimum-miss expectations under LUA-STARTUP-READING.2.2.4.2.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.2.4.1 — Final-only alias parser repair; neutral and selection checks pass per host.
 - LUA-STARTUP-READING.2.2.3 — Max-only cursor execution and contract checks pass per host.
 - LUA-STARTUP-READING.2.3.2 — Committed diagnostic and CLI checks pass on both hosts.
 - LUA-STARTUP-READING.2.3.1 — Native and public regex compile errors retain byte offsets and PCRE2 messages.
@@ -29,7 +30,6 @@ Retry the maintained complete Lua component gate under LUA-STARTUP-READING.2.2.2
 - LUA-STARTUP-READING.2.24.7 — Lua inline headers preserve quoted slashes and literal spacing. Header14, direct checks and book pass.
 - LUA-STARTUP-READING.2.24.4.1 — Lua regex-aware lifecycle validation and per-block malformed delimiter rejection. Validator21, direct checks and book pass.
 - LUA-STARTUP-READING.2.24.3.1 — Lua closed-regex collection preserves source and malformed diagnostics. Outer25, direct374 and book pass per host.
-- JULIA-STARTUP-READING.2.21.2 — Regex-brace source, exact diagnostics and supported routes. Route329, direct524 and book pass.
 
 ## History
 

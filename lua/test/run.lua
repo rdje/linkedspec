@@ -7188,7 +7188,7 @@ test("punctuation-light zero-argument contract is exact", function()
     "capability_conformance/punctuation_light_zero_arg_contract.json"
   ))
   assert_equal(contract.contract_id, "linkedspec-punctuation-light-zero-arg-v1", "contract id")
-
+  dofile("lua/test/fluent_receiver_alias_boundary_test.lua")
   local omitted_fields = {
     source = true,
     source_span = true,

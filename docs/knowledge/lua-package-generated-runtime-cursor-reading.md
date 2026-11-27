@@ -200,3 +200,9 @@ three surfaces and 67 segments. Explicit memory validation passes at 60 lines.
 The book builds successfully; its existing search-index pressure warning reports
 10,156,192 bytes and remains owned by startup .41.9. Production code, historical
 Knowledge and prior immutable history stay unchanged.
+
+# Exact closed .1.41 verification field
+
+```text
+  Verification: Lua .1.41 reads package lines 4853-6352 in eight complete windows: 1,500 fragments /64,241 bytes; cumulative 41/51, 57,040 fragments /2,170,080 bytes. All 99 Lua sources remain baseline-identical; 77 files are fully read. Both installed hosts pass 25 safe complete selected package groups each, 50 total: fresh all-family and accepted-eight generated children, compiled/matching/runtime diagnostics, cursor views and anonymous captures. The entire native malformed-regex group 5193-5215 stays unexecuted under existing .2.3; no failure is induced. Existing .2.1 gains exact matching/status/trace qualifications; no new repair node. All thirty-three repair roots and earlier failures remain open. Next .1.42 reads package lines 6353-7852; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-package-generated-runtime-cursor-reading.md.
+```

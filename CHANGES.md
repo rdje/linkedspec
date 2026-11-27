@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-27 — enforce final-only Lua method aliases
+
+LUA-STARTUP-READING.2.2.4.1 rejects a bare method before a later call or postfix index. Final aliases and explicitly parenthesized methods before indexing retain their supported forms. The neutral alias group and computed-selection routes pass on both Lua hosts.
+
 ## 2026-11-27 — correct zero-minimum Lua cursor expectations
 
 LUA-STARTUP-READING.2.2.3 expects an empty Array for the anchored miss in the two max-only AND cases. This restores the live and JSON-restored cursor test on both supported Lua hosts. Positive minimum cases keep their existing contract.

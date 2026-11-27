@@ -1486,7 +1486,8 @@ local function parser(root_source)
         local prefix, prefix_start = trim_offsets(text:sub(1, position - 1), start_byte)
         -- Grouped postfix reconciliation retains its existing owner.
         if prefix:sub(1, 1) ~= "(" then
-          local receiver = parse_call(prefix, prefix_start) or parse_expression(prefix, prefix_start)
+          -- An index continues the expression, so a bare method cannot end its receiver.
+          local receiver = parse_call(prefix, prefix_start) or parse_expression(prefix, prefix_start, true)
           local kind = receiver.kind
           if kind == "call" or kind == "fluent_chain" or kind == "array_literal" or
               kind == "hash_literal" or kind == "block_value" or kind == "value_access" then
@@ -1505,7 +1506,7 @@ local function parser(root_source)
     return nil
   end
 
-  parse_expression = function(source, absolute_start)
+  parse_expression = function(source, absolute_start, followed_by_index)
     local text, start_byte = trim_offsets(source, absolute_start)
     if text == "" then return raw_expr(text, start_byte, "empty_expression") end
     local assignment = parse_assignment(text, start_byte)
@@ -1520,9 +1521,14 @@ local function parser(root_source)
       local reversed_calls = {}
       -- Keep contiguous calls together for existing arity preflight.
       for index = #fluent_segments, 2, -1 do
-        local call = parse_fluent_call(fluent_segments[index], index == #fluent_segments)
+        local segment = fluent_segments[index]
+        local call = parse_fluent_call(segment, index == #fluent_segments and not followed_by_index)
         if not call then
-          receiver_end = fluent_segments[index]["end"]
+          -- Only a postfix index can extend the receiver across a fluent segment.
+          if segment.text:sub(-1) ~= "]" then
+            return raw_expr(text, start_byte, "invalid_fluent_chain")
+          end
+          receiver_end = segment["end"]
           break
         end
         reversed_calls[#reversed_calls + 1] = call
