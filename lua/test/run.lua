@@ -6048,12 +6048,11 @@ end)
 test("runtime input cursor views and explicit controls are Unicode exact", function()
   local source = [[
 Top::AND
- => Value
+ /é/ -> Value { return(call(Value)) }
 
 Value:OR+
- /é/
  /ab🙂/
- -> Value[1] {
+ -> Value[0] {
    after_match = cursor_pos()
    line = cursor_line()
    col = cursor_col()
@@ -6084,6 +6083,7 @@ Value:OR+
    restore_cursor()
    empty_restore = cursor_pos()
    return({
+     "entry_text" : entry_text(),
      "after_match" : after_match,
      "line" : line,
      "col" : col,
@@ -6113,7 +6113,7 @@ Value:OR+
     linkedspec.runtime_engine(linkedspec.compile_spec(linkedspec.parse_spec(source))),
     "é\nab🙂z"
   )
-  local value = result.value[1][1]
+  local value = result.value[1]
   assert_equal(value.after_match, 5, "cursor character position")
   assert_equal(value.line, 2, "cursor line")
   assert_equal(value.col, 4, "cursor column")
@@ -6130,6 +6130,7 @@ Value:OR+
   assert_equal(value.negative_start, "é\na", "negative input slice start clamps to zero")
   assert_equal(value.negative_width, "", "negative input slice width clamps to zero")
   assert_equal(value.past_slice, "", "past-end input slice")
+  assert_equal(value.entry_text, "é", "incoming entry match")
   assert_equal(value.match_start, 2, "local-match rewind")
   assert_equal(value.match_rest, "ab🙂z", "local-match rewind remainder")
   assert_equal(value.entry_start, 0, "entry-match rewind")

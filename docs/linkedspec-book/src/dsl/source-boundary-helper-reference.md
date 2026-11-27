@@ -580,6 +580,29 @@ Prefer the explicit `entry_start_*` names when the surrounding code also talks a
 
 `entry_group(index)` (and the `match_group(index)` counterpart below) index the **captured groups** 0-based: index `0` is the *first* capture group, not the whole match — read the whole match with `entry_text()` / `match_text()`. The numbered list is **compacted**, so a group that did not participate in the match is dropped and shifts the indices after it; prefer named groups (`entry_named(name)` / `match_named(name)`) when a pattern has optional captures. See [Regex in `.spec`](../user-model/regex-in-spec.md#capture-groups).
 
+In Lua, an incoming match and the current local match can have different
+starts. Give the child an explicit incoming match to observe both:
+
+```text
+Top::AND
+ /é/ -> Value { return(call(Value)) }
+
+Value:OR+
+ /ab🙂/ -> Value[0] {
+   save_cursor()
+   rewind_match_start()
+   local_start = cursor_pos()
+   rewind_entry_start()
+   entry_start = cursor_pos()
+   restore_cursor()
+   return([entry_text(), local_start, entry_start])
+ }
+```
+
+On `é\nab🙂z`, PUC Lua and LuaJIT return `[["é",2,0]]`. The child sees `é`
+as its incoming match. Its local match `ab🙂` begins at character 2. Restoring
+the saved cursor leaves it at character 5 after the local match.
+
 ### Perl entry boundaries without an incoming match
 
 Selecting the root rule directly does not give it an entry match. In Perl, `entry_text()` and `entry_len()`

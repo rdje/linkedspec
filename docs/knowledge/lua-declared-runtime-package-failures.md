@@ -99,3 +99,16 @@ the statement gives `["keep",1]` at cursor 8, distinguishing control flow
 from ordinary repetition. Both hosts execute the book's complete example
 and pass the full control/local-store group. `.2.2.4.4` leaves the runtime
 and its authored outgoing slot rules unchanged.
+
+## Unicode entry and local rewind
+
+The original blind entry selects `ab🙂` because only that slot has an outgoing
+action. Both hosts report entry text `ab🙂` and both rewind targets at character
+2, byte 3. The catalog's separate `é` regex is outside that action choice.
+
+`.2.2.4.5` gives `Value` an incoming `é` match from the parent. With the
+child's explicit local match, both hosts report entry text `é`, entry start
+character 0 and local start character 2. The saved cursor restores to the
+same end after the rewinds. The complete original package group still checks
+Unicode input views, nested and absent cursor controls, same-position
+continuation and typed invalid arity.

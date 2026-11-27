@@ -185,3 +185,9 @@ with correct activation and handoff semantics. Knowledge regeneration reports
 1,134 cards /9,058 question keys. The book renders with its existing large-search-
 index warning at 10,182,060 bytes, still owned by startup .41.9. Normal doctrine and
 activation hooks remain required at landing; no full CI or push is claimed here.
+
+# Exact closed .1.48 verification field
+
+```text
+  Verification: Lua .1.48 reads staged-enrichment 241-1740 in eight complete windows: 1,500 fragments /62,275 bytes; cumulative 48/51, 67,540 fragments /2,584,712 bytes. All 99 Lua sources remain baseline-identical; 90 files remain fully read. The unchanged test prefix 1-1728, with its existing IIFE closed at that complete statement boundary, passes 704 assertions per host, 1408 total. This covers declaration/provenance, frozen current-depth policies and recursion through cumulative node limits; later rebasing and fresh production-carrier checks remain unexecuted. Neutral staged proof retains 9/9/123 plus public 6/17/10/129. No new defect or repair node; all 34 repair roots, known runtime failures and native-error exclusions remain open. Next .1.49 completes staged reading and reads lifecycle, typed-source and Unicode-label test ranges; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-staged-declaration-depth-recursion-consumer-reading.md.
+```

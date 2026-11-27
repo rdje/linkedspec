@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `40dd07984fe3bc5dbcc91595cc021105dad0291f` — clean activation for the skip/keep fixture.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.2.4.4`, subject `LUA-STARTUP-READING.2.2.4.4: select the keep edge in the Lua next fixture`.
-- active_work_unit: `LUA-STARTUP-READING.2.2.4.5` owns Unicode entry rewind.
+- activation_commit: `c302c538eb75a9929366e4e402035638f784d6af` — clean activation for the Unicode rewind fixture.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.2.4.5`, subject `LUA-STARTUP-READING.2.2.4.5: give the Lua rewind fixture an incoming match`.
+- active_work_unit: `LUA-STARTUP-READING.2.2.4.6` owns Hash and Array reduce continuations.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Diagnose entry rewind in package group 122 under `.2.2.4.5` using the captured entry origin and typed cursor events.
+- next_action: Compare Hash and Array reduction continuation groups 142 and 143 with the accepted result policy under `.2.2.4.6`.
 - in_flight_uncommitted: None after landing this slice; no running job.
-- latest_checkpoint: PUC observation and cursor suites pass. Package groups95,112,113,115,137 now pass focused checks per host. Seven reached groups remain under .2.2.4.
+- latest_checkpoint: PUC observation and cursor suites pass. Package groups95,112,113,115,122,137 pass focused checks per host. Six reached groups remain under .2.2.4.
 - current_home: docs/knowledge/lua-declared-runtime-package-failures.md. Use the controlled pair recipe in lua-staged-diagnostic-hard-caps.md. Full conformance stays .2.2.2-owned.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.

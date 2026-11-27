@@ -207,3 +207,9 @@ with correct activation and handoff semantics. Knowledge regeneration reports
 index warning at 10,184,873 bytes, still owned by startup .41.9. Whitespace checks
 pass. Normal doctrine and activation hooks remain required at landing; no full CI
 or push is claimed here.
+
+# Exact closed .1.49 verification field
+
+```text
+  Verification: Lua .1.49 reads five exact ranges in eleven complete windows: 1,500 fragments /57,785 bytes; cumulative 49/51, 69,040 fragments /2,642,497 bytes. All 99 Lua sources remain baseline-identical; 94 files are fully read. Full staged 890/lifecycle 109/typed-source 240/classifier 1706 and exact identity prefix 341 pass per installed host, 6,572 assertions total. Staged production runs use fresh state in the current host; the identity prefix independently executes a fresh emitted process and both primary source forms, ending before later selector diagnostics. Lifecycle/typed/Unicode neutral checkers pass; current typed rollout is 14/0/231. Existing .2.1 gains a dated typed-admission guidance qualification; no new repair node. All 34 repair roots, known runtime failures and native-error exclusions remain open. Next .1.50 completes identity and reads Unicode negative/routes plus write-vivification ranges; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-staged-lifecycle-typed-unicode-consumer-reading.md.
+```

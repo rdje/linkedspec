@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-27 — give the Lua rewind fixture an incoming match
+
+The previous blind entry chooses `ab🙂`, the only action-owned candidate. Both rewind starts are byte 3. A caller-owned `é` match gives the child entry at character 0, while the same local match begins at character 2. The full cursor group and rewind183 pass per supported host. The exact book example returns `[["é",2,0]]` and restores character 5, byte 9.
+
 ## 2026-11-27 — select the keep edge in the Lua next fixture
 
 The original trace reaches `skip` at byte 4 and reports no eligible second match. The explicit keep edge lets the action choice continue to 8. Both hosts distinguish the assignment skipped by `next` and `next()` from the twin with the statement removed. The whole control/local-store group, candidate92 and exact shared book example pass on both hosts.

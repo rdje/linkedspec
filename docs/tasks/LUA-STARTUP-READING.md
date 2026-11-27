@@ -788,7 +788,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 62275 bytes; ordered range SHA-256 `e246f1a148b9bc27c539469ffa83a8afa48b7f782caa2934e908bc528c6b03c8`.
   Dependencies: .1.47 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Verification: Lua .1.48 reads staged-enrichment 241-1740 in eight complete windows: 1,500 fragments /62,275 bytes; cumulative 48/51, 67,540 fragments /2,584,712 bytes. All 99 Lua sources remain baseline-identical; 90 files remain fully read. The unchanged test prefix 1-1728, with its existing IIFE closed at that complete statement boundary, passes 704 assertions per host, 1408 total. This covers declaration/provenance, frozen current-depth policies and recursion through cumulative node limits; later rebasing and fresh production-carrier checks remain unexecuted. Neutral staged proof retains 9/9/123 plus public 6/17/10/129. No new defect or repair node; all 34 repair roots, known runtime failures and native-error exclusions remain open. Next .1.49 completes staged reading and reads lifecycle, typed-source and Unicode-label test ranges; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-staged-declaration-depth-recursion-consumer-reading.md.
+  Verification: Exact original field in `docs/knowledge/lua-staged-declaration-depth-recursion-consumer-reading.md`.
   Commit: `LUA-STARTUP-READING.1.48 - read staged declaration depth and recursion tests`.
 
 - ID: `LUA-STARTUP-READING.1.49`
@@ -802,7 +802,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 57785 bytes; ordered range SHA-256 `625df2d24b896f1788c4dffc59193536acfece01368b90ff8a8cf670bf854b7d`.
   Dependencies: .1.48 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Verification: Lua .1.49 reads five exact ranges in eleven complete windows: 1,500 fragments /57,785 bytes; cumulative 49/51, 69,040 fragments /2,642,497 bytes. All 99 Lua sources remain baseline-identical; 94 files are fully read. Full staged 890/lifecycle 109/typed-source 240/classifier 1706 and exact identity prefix 341 pass per installed host, 6,572 assertions total. Staged production runs use fresh state in the current host; the identity prefix independently executes a fresh emitted process and both primary source forms, ending before later selector diagnostics. Lifecycle/typed/Unicode neutral checkers pass; current typed rollout is 14/0/231. Existing .2.1 gains a dated typed-admission guidance qualification; no new repair node. All 34 repair roots, known runtime failures and native-error exclusions remain open. Next .1.50 completes identity and reads Unicode negative/routes plus write-vivification ranges; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-staged-lifecycle-typed-unicode-consumer-reading.md.
+  Verification: Exact original field in `docs/knowledge/lua-staged-lifecycle-typed-unicode-consumer-reading.md`.
   Commit: `LUA-STARTUP-READING.1.49 - read staged completion and source identity consumers`.
 
 - ID: `LUA-STARTUP-READING.1.50`
@@ -1051,8 +1051,23 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — Exact book example and render pass.
 
 - ID: `LUA-STARTUP-READING.2.2.4.5`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `c302c538eb75a9929366e4e402035638f784d6af`
   Goal: Resolve Unicode entry rewind moving to 2 instead of 0 (122).
+  Verification tier: `focused`
+  Focused checks: Entry/local trace, Unicode package group, rewind183 and book per host.
+  Canonical trigger: Component admission under .2.2.2.
+  Claim verification: none: Authored cursor correctness cases.
+  Verification: Original entry/local at 2. Explicit `é` entry at 0 and local at 2. Full group passes.
+  Commit: `LUA-STARTUP-READING.2.2.4.5: give the Lua rewind fixture an incoming match`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Entry rewind targets byte3 on both hosts.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Only the `ab🙂` slot participates in the blind entry.
+  - [x] **FIX** — Give the child an explicit incoming `é` match.
+  - [x] **ADDRESSED (verified)** — Entry and local positions differ as expected.
+  - [x] **NO REGRESSION** — Full Unicode group and rewind183 pass.
+  - [x] **LOCKSTEP** — Execute and render the book's two starts.
 
 - ID: `LUA-STARTUP-READING.2.2.4.6`
   Status: `pending`
@@ -2670,11 +2685,11 @@ all member limits and each actual leaf's checks. No unique evidence is discarded
 
 ## Current Frontier
 
-Lua's next fixture passes focused checks. Seven reached PUC groups remain.
+Lua's Unicode rewind fixture passes. Six reached PUC groups remain.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.2.4.5` | `pending` | Diagnose the Unicode entry rewind. |
+| 1 | `LUA-STARTUP-READING.2.2.4.6` | `pending` | Verify Hash and Array reduce continuations. |
 
 ## Decisions
 
@@ -2701,6 +2716,8 @@ Lua's next fixture passes focused checks. Seven reached PUC groups remain.
 - None for authorized read-only continuation after .3.2. Lua reading is closed under ADR0119; absent full-component/PUC5.4 proof and all failed/excluded checks remain repair obligations. Installed5.5 native/generated nil-error tests remain failed under .2.2; declared5.4 proof remains pending. The baseline public-selector failure is tracked under startup .28.7 and is not a passing gate. The finite ADR0118 allowance and each actual candidate remain checked; startup .80 and all later verification/repair prerequisites retain their owners.
 
 ## Verification Log
+
+- `2026-11-27` .2.2.4.5: Unicode group and rewind183 pass per host. Book returns the two distinct starts.
 
 - `2026-11-27` .2.2.4.4: Control group and candidate92 pass with both next spellings and the removal control.
 
@@ -2830,6 +2847,8 @@ Lua's next fixture passes focused checks. Seven reached PUC groups remain.
 
 ## Commit Log
 
+- `2026-11-27` .2.2.4.5: `LUA-STARTUP-READING.2.2.4.5: give the Lua rewind fixture an incoming match`.
+
 - `2026-11-27` .2.2.4.4: `LUA-STARTUP-READING.2.2.4.4: select the keep edge in the Lua next fixture`.
 
 - `2026-11-27` .2.2.4.3: `LUA-STARTUP-READING.2.2.4.3: anchor the Lua boundary trace fixture`.
@@ -2957,6 +2976,8 @@ Lua's next fixture passes focused checks. Seven reached PUC groups remain.
 - `SESSION-STARTUP-READING.3.6.0 - freeze exact Lua reading ownership and capacity intake` owns creation of this plan.
 
 ## Changelog
+
+- `2026-11-27` .2.2.4.5: Give the Unicode cursor group distinct incoming and local matches.
 
 - `2026-11-27` .2.2.4.4: Exercise next with an eligible keep slot and a skipped statement.
 

@@ -18,12 +18,12 @@ docs/knowledge/lua-staged-ast-enrichment-marker-provenance.md	TYPE-REFERENCE-BOO
 docs/knowledge/lua-staged-ast-enrichment-recomposition.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6f2f9d0ebc2c5da672196fbdf060d315908265b2c208c6c74c1c093da1184f07
 docs/knowledge/lua-staged-ast-enrichment-recursive-carriers.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f5a6632d29de4bb617f17599e86a3b97271f5487b74f00dc7ce7614b2a6a0d9c
 docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md	LUA-STARTUP-READING.2.24.4.1	a7b67cb07e396d23f7405b394cb6d1205d8e2fc77e92ddf4197e63e5234b2255
-docs/knowledge/lua-staged-declaration-depth-recursion-consumer-reading.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	5f08d614dae0c6c2cfa3af3cdeeb6ecc9f415d5781816f02c8469f59eb9270de
+docs/knowledge/lua-staged-declaration-depth-recursion-consumer-reading.md	LUA-STARTUP-READING.2.2.4.5	85763bf2937471def77b567ec294b2b89b6a75df66fbf4b93e1691e98b8c104c
 docs/knowledge/lua-staged-diagnostic-hard-caps.md	DART-STARTUP-READING.2.17.3	2a7fc96c494481543a70e5cbd4452336703e7d0d227a9a14fca53875b1fd3179
 docs/knowledge/lua-staged-function-body-registry.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d215c73d88248d3cc250cb1b73dc3962eca4155b5b01bf98c7027557c597bb55
 docs/knowledge/lua-staged-function-execution-split.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d49d2f2c9f1ea72b0a91a51f54efd7b552acee62cada7ab2638bd25517088e7a
 docs/knowledge/lua-staged-function-runtime-closeout.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6634262f8eac9d50d5b99a06cd7aa2ef125ef4369e51a1c70baabe257b5dd524
-docs/knowledge/lua-staged-lifecycle-typed-unicode-consumer-reading.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b9457323ba4751bb3c2f0b674fa358bc41f518b5b4dc14000c7526371ad568de
+docs/knowledge/lua-staged-lifecycle-typed-unicode-consumer-reading.md	LUA-STARTUP-READING.2.2.4.5	c274ac3c13b342fc09f2ef0f9cfa845250578a7cefbf92ad11b7a0a506cc64de
 docs/knowledge/lua-startup-reading-coverage.md	LUA-STARTUP-READING.2.26.2	841e1982f8a62c126bd58d197b225dac2aac9c8132ab207edf064b39154c7876
 docs/knowledge/lua-statement-regex-mutation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	dc492212e862e16377fa83f3ee56538655debc990ce1a90ba1a8126e563c8dc4
 docs/knowledge/lua-static-completion-sha-emitter-reading-and-conditional-gaps.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b457a3d98fda911114f2090be8b48250fe2e8cf7b9d482994a1e8edd2b6bf2cf
