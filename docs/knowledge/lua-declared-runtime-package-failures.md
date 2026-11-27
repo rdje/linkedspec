@@ -139,3 +139,12 @@ on the copied kind. Both Lua hosts and `LinkedSpec::Get` distinguish
 `missing.copy().count_keys()` from `{}.copy().count_keys()` as `[null,0]`.
 `.2.2.4.8` asserts both values and retains the group's evaluated-once and
 copy-preservation checks.
+
+## Hash count and presence continuations
+
+The Hash views group expected terminal null results for `count_keys().add(1)`
+and `has_key("a").add(1)`. Both Lua hosts return 4 and 2 for the original
+three-key fixture with a stored null at `a`. See
+[[lua-presence-result-source-guards]] for the Number identity and key guards.
+`.2.2.4.9` verifies both Number results and preserves copied views, key order,
+missing keys and wrong-receiver cases.

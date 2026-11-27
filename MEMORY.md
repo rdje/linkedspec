@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `25facebd8011f3cd695f0e2ca11e98f74a8820b9` — clean activation for copy continuation checks.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.2.4.8`, subject `LUA-STARTUP-READING.2.2.4.8: distinguish copied missing and empty values`.
-- active_work_unit: `LUA-STARTUP-READING.2.2.4.9` owns Hash result continuations.
+- activation_commit: `fc70c2e89c1f1586f17676ad5cc3f8019d6dbfe5` — clean activation for Hash Number continuation checks.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.2.4.9`, subject `LUA-STARTUP-READING.2.2.4.9: assert Lua Hash Number continuations`.
+- active_work_unit: `LUA-STARTUP-READING.2.2.4.10` owns join result continuation.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Compare Hash count and membership continuations in group 169 under `.2.2.4.9`.
+- next_action: Verify String continuation after Array join in group 172 under `.2.2.4.10`.
 - in_flight_uncommitted: None after landing this slice; no running job.
-- latest_checkpoint: PUC observations and cursor suites pass. Ten reached groups pass focused checks per host. Two groups remain under .2.2.4.
+- latest_checkpoint: PUC observations and cursor suites pass. Eleven reached groups pass focused checks per host. Join group remains under .2.2.4.
 - current_home: docs/knowledge/lua-declared-runtime-package-failures.md. Use the controlled pair recipe in lua-staged-diagnostic-hard-caps.md. Full conformance stays .2.2.2-owned.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.

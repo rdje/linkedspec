@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua copy continuations distinguish missing and empty values. Two reached package groups remain.
+Lua Hash count and membership results feed Number methods. One reached package group remains.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.2.4.8 verifies the copy group and the missing/empty distinction on both Lua hosts and Perl.
+LUA-STARTUP-READING.2.2.4.9 verifies the Hash views group and Number result methods on both Lua hosts.
 
 ## Next Action
 
-Verify Hash count and membership continuations under LUA-STARTUP-READING.2.2.4.9.
+Verify String continuation after Array join under LUA-STARTUP-READING.2.2.4.10.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.2.4.9 — Hash views, count and membership results pass on both hosts.
 - LUA-STARTUP-READING.2.2.4.8 — Copy group, controls and `[null,0]` example pass.
 - LUA-STARTUP-READING.2.2.4.7 — Aggregate Number group and dependent checks pass on both hosts.
 - LUA-STARTUP-READING.2.2.4.6 — Hash and Array traversal groups and String result example pass per host.
@@ -29,7 +30,6 @@ Verify Hash count and membership continuations under LUA-STARTUP-READING.2.2.4.9
 - LUA-STARTUP-READING.2.24.11 — Four verified local preimages removed and checked absent.
 - LUA-STARTUP-READING.2.24.10 — Continued fluents retain their owners and detached calls fail validation. Fluent35 and book pass.
 - LUA-STARTUP-READING.2.24.5.2 — Compact multiline literal bytes and ordinary indentation are preserved. Compact16 and book pass.
-- LUA-STARTUP-READING.2.24.5.1 — Braced quotes and subsequent physical lines stay exact. Block-source16 and book pass.
 
 ## History
 

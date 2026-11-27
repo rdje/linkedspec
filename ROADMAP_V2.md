@@ -1,6 +1,6 @@
 # ROADMAP V2
 
-November27 frontier. Julia suffix2.19, compact arguments2.20 and regex braces2.21 have supported-route admission. Rust .97 fixes ordinary suffixes. Lua verifies the PUC 5.4.8 pair and diagnostics. Two reached package groups remain under Lua .2.2.4 after the copied missing receiver check. Complete conformance stays .2.2.2-owned. SESSION-STARTUP-READING.54.3 owns shared parity.
+November27 frontier. Julia suffix2.19, compact arguments2.20 and regex braces2.21 have supported-route admission. Rust .97 fixes ordinary suffixes. Lua verifies the PUC 5.4.8 pair and diagnostics. The join result group remains under Lua .2.2.4 after the Hash Number checks. Complete conformance stays .2.2.2-owned. SESSION-STARTUP-READING.54.3 owns shared parity.
 
 November25 product frontier: JULIA-STARTUP-READING.2.23.1 shares guarded named-slot resolution across validation and compilation, including validate_source=false. New643 assertions pass after26 RED/617 controls; selected gap/duplicate/root gives1162 PASS, with exact Unicode identity, portable diagnostics and compatible historical defaults. The normal runner includes the regression; shared diagnostic proof remains at its actual78091187 epoch with69 identities preserved. Broader2.23.2 stays deferred; next product2.24.1 fixes complete identifier matching.
 November21 DBIQNP follow-up: PARSER-AUTHORING-APIS.5 owns closure-agenda intake; deferred .6 owns eventual decisions and agreed follow-up. Capture semantics and implementation remain unselected; closure work remains deferred under24.

@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-27 — assert Lua Hash Number continuations
+
+The two Hash Number assertions now expect 4 after counting three keys and 2 after testing presence of a null-valued key. Both hosts pass the original group and the count and presence guards. The book also validates numeric zero for a missing key before addition with `[4,2,1]`.
+
 ## 2026-11-27 — distinguish copied missing and empty values
 
 The package copy test expected zero from `missing.copy().count_keys()`. ADR0138 preserves null across copy and dispatches on the result kind. Both Lua hosts and Perl Get return `[null,0]` for missing and empty Hash copies, respectively. The full group retains copied values, source evaluation and callable guards. The copy value and arity tests pass per host.

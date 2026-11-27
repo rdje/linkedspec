@@ -9076,8 +9076,8 @@ Top::
      "invalid_keys" : sorted_keys(undef),
      "missing_values" : sorted_values(),
      "invalid_has" : has_key("text", "a"),
-     "terminal_count" : meta.count_keys().add(1),
-     "terminal_has" : meta.has_key("a").add(1),
+     "count_plus_one" : meta.count_keys().add(1),
+     "presence_plus_one" : meta.has_key("a").add(1),
      "meta" : meta
    })
  }
@@ -9100,8 +9100,8 @@ Done::
     invalid_keys = json.array(),
     missing_values = json.array(),
     invalid_has = 0,
-    terminal_count = json.null,
-    terminal_has = json.null,
+    count_plus_one = 4,
+    presence_plus_one = 2,
     meta = json.harray({ a = json.null, b = json.harray({ nested = 9 }), c = 3 }),
   }), "deterministic harray views")
 end)
