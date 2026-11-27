@@ -455,6 +455,14 @@ Reading an uninitialized ordinary working value supplies null: `copy(items)` pre
 
 For a null binding `u`, `u.copy().count_keys()` returns null: the copied result is still null and cannot supply a Hash-only continuation. Direct `count_keys(u)` retains its existing zero result. An explicit Hash fallback, `u.copy().coalesce({}).count_keys()`, returns zero. Empty and filled Hash copies continue normally; copying a missing value does not manufacture an empty Hash.
 
+This complete example shows both copied values.
+
+```text
+Top:: I.return([missing.copy().count_keys(),{}.copy().count_keys()])
+```
+
+The result is `[null,0]` on Perl, PUC Lua 5.4.8 and LuaJIT.
+
 On ordinary Perl, a canonical Count chain also keeps an earlier incompatible-consumer rejection
 through `.copy()` and repeated copies. Copying cannot restart that chain through a default or
 an immediate `with` block. A legitimate null result still permits both operations:

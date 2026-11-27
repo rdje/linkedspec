@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `31aafb33acd00b86ad1e007f95a0878246c64b51` — clean activation for numeric aggregate continuation checks.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.2.4.7`, subject `LUA-STARTUP-READING.2.2.4.7: assert Lua aggregate Number continuations`.
-- active_work_unit: `LUA-STARTUP-READING.2.2.4.8` owns the copied missing receiver.
+- activation_commit: `25facebd8011f3cd695f0e2ca11e98f74a8820b9` — clean activation for copy continuation checks.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.2.4.8`, subject `LUA-STARTUP-READING.2.2.4.8: distinguish copied missing and empty values`.
+- active_work_unit: `LUA-STARTUP-READING.2.2.4.9` owns Hash result continuations.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Compare copied missing versus empty receivers in group 168 under `.2.2.4.8`.
+- next_action: Compare Hash count and membership continuations in group 169 under `.2.2.4.9`.
 - in_flight_uncommitted: None after landing this slice; no running job.
-- latest_checkpoint: PUC observations and cursor suites pass. Nine reached package groups pass focused checks per host. Three groups remain under .2.2.4.
+- latest_checkpoint: PUC observations and cursor suites pass. Ten reached groups pass focused checks per host. Two groups remain under .2.2.4.
 - current_home: docs/knowledge/lua-declared-runtime-package-failures.md. Use the controlled pair recipe in lua-staged-diagnostic-hard-caps.md. Full conformance stays .2.2.2-owned.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
@@ -19,7 +19,7 @@
 - discussion: PARSER-AUTHORING-APIS.8–.12/closure6 stay deferred. Canonical docs/knowledge/parser-authoring-dbinp-intake.md owns the service/AST agenda; prefer coherent native APIs with no additional mandatory file, optional manifests only after a worked flow proves need.
 - discussion_intake: November26 DBIQNP for PARSER-AUTHORING-APIS.1/.8–.10. Reuse rule/function libraries and distinguish static rule parameters from invocation values. Director prefers AST-level macro expansion for debugging and general examples. Consider frozen resolved facts, hygienic names, expansion inspection with invocation/definition origins, node construction, optional schemas, structural queries and provenance-preserving inspection. Grammar-expansion and returned ASTs retain distinct schemas. Carry this into the next authorized authoring intake; product work continues.
 - maintenance: Artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain deferred owners. Known managed-wrapper setpgid recurrence remains SESSION.7-owned; it did not prevent the verified final book render.
-- cleanup: 2026-11-26T14:47:17Z, four consumed exact Git preimage copies removed under .2.24.11. Scope and regeneration commands are in the cleanup record and engineering notes.
+- cleanup: 2026-11-26T14:47:17Z, four exact preimages removed under .2.24.11. Run the due safe artifact cleanup after the reached package defects and before component admission.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
 - session_health: Resume the next package failure repair before retrying the complete Lua component gate.

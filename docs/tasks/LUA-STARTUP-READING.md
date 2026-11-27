@@ -78,7 +78,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Physical reading: Six untruncated windows: 1-160,161-320,321-480,481-640,641-800,801-945; all 945 LF fragments /65,532 bytes. Concatenation SHA-256 ac6176bb87a5c39cc13cbad39a5c4c0a6d2450872e68b0db92993c0d06f136d0; original scope/range digest unchanged.
   Comprehension: Per-rule cursor/repetition and lifecycle ownership; immutable semantic queries versus runtime observation; strict same-process MCP; staged/native/compiled/loaded composition; copied helpers versus mutations; eager logical versus lazy controls; typed dynamic codeblocks; Unicode capture/cursor/AST coordinates; CLI versus corpus execution and exact entry precedence. Canonical reconciliation and window evidence: docs/knowledge/lua-readme-reading-and-status-drift.md.
   Findings: .2.1/.2.1.1/.2.1.2 own the obsolete 176/177 current-failure prose, bounded correction and independent verification; all remain pending behind startup prerequisites. No new runtime defect or full-gate pass is claimed.
-  Verification: Lua .1.1 reads README lines 1–945 completely: 945 fragments /65,532 bytes across six exact windows. Root selection 139 and logical helpers 359 pass per ABI; neutral root 54 / logical 26 mutations pass. Reading is 1/51; .2.1 owns stale present-tense gate guidance with repair and independent-verification children. All 99 Lua files remain baseline-identical; .1.2 is next. ADR0118 capacity, startup prerequisites and all earlier repairs remain. Dated six-window replay and complete current source/range proof pass. Selected proof totals 996 assertions; Knowledge, memory, both histories, candidate pressure and rendered book pass. Preservation verifies 1,372 prior Lua/card/decision/history files, 2,429 unchanged prior task nodes, exactly three new pending repairs, all 50 earlier known-limitation headings, frozen registry/policies and exact history suffixes. Knowledge is 1,087 facts / 8,745 keys; memory is 60 lines; histories are 433/368 lines without required rollover. All normal doctrine hooks govern landing.
+  Verification: Exact original field in `docs/knowledge/lua-readme-reading-and-status-drift.md`.
   Commit: `LUA-STARTUP-READING.1.1 - read Lua README prefix and own stale gate guidance`
 
 - ID: `LUA-STARTUP-READING.1.2`
@@ -1108,8 +1108,23 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — Book and current fact describe the compatible chain.
 
 - ID: `LUA-STARTUP-READING.2.2.4.8`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `25facebd8011f3cd695f0e2ca11e98f74a8820b9`
   Goal: Resolve copied missing receiver count result (168).
+  Verification tier: `focused`
+  Focused checks: Copy package, value and arity tests per host; Perl and book.
+  Canonical trigger: Component admission under .2.2.2.
+  Claim verification: none: Authored copy correctness cases.
+  Verification: Original zero assertion fails. `[null,0]` on Lua and Perl.
+  Commit: `LUA-STARTUP-READING.2.2.4.8: distinguish copied missing and empty values`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Missing copy chain returns null on both ABIs.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Old test assumes a copied Hash from missing.
+  - [x] **FIX** — Assert null and add an empty Hash control.
+  - [x] **ADDRESSED (verified)** — Both hosts and Perl agree on the pair.
+  - [x] **NO REGRESSION** — Full group, value copy and arity pass per host.
+  - [x] **LOCKSTEP** — Execute and render the book distinction.
 
 - ID: `LUA-STARTUP-READING.2.2.4.9`
   Status: `pending`
@@ -2715,11 +2730,11 @@ all member limits and each actual leaf's checks. No unique evidence is discarded
 
 ## Current Frontier
 
-Lua's aggregate Number continuation group passes. Three reached PUC groups remain.
+Lua's copied missing and empty results pass focused checks. Two reached groups remain.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.2.4.8` | `pending` | Verify copied missing receiver behavior. |
+| 1 | `LUA-STARTUP-READING.2.2.4.9` | `pending` | Verify Hash count and membership continuations. |
 
 ## Decisions
 
@@ -2746,6 +2761,8 @@ Lua's aggregate Number continuation group passes. Three reached PUC groups remai
 - None for authorized read-only continuation after .3.2. Lua reading is closed under ADR0119; absent full-component/PUC5.4 proof and all failed/excluded checks remain repair obligations. Installed5.5 native/generated nil-error tests remain failed under .2.2; declared5.4 proof remains pending. The baseline public-selector failure is tracked under startup .28.7 and is not a passing gate. The finite ADR0118 allowance and each actual candidate remain checked; startup .80 and all later verification/repair prerequisites retain their owners.
 
 ## Verification Log
+
+- `2026-11-27` .2.2.4.8: Copy group/value/arity pass per host and Perl agrees with the worked pair.
 
 - `2026-11-27` .2.2.4.7: Aggregate group, Number86 and book pass on both hosts.
 
@@ -2881,6 +2898,8 @@ Lua's aggregate Number continuation group passes. Three reached PUC groups remai
 
 ## Commit Log
 
+- `2026-11-27` .2.2.4.8: `LUA-STARTUP-READING.2.2.4.8: distinguish copied missing and empty values`.
+
 - `2026-11-27` .2.2.4.7: `LUA-STARTUP-READING.2.2.4.7: assert Lua aggregate Number continuations`.
 
 - `2026-11-27` .2.2.4.6: `LUA-STARTUP-READING.2.2.4.6: assert Lua tree reduction continuations`.
@@ -3014,6 +3033,8 @@ Lua's aggregate Number continuation group passes. Three reached PUC groups remai
 - `SESSION-STARTUP-READING.3.6.0 - freeze exact Lua reading ownership and capacity intake` owns creation of this plan.
 
 ## Changelog
+
+- `2026-11-27` .2.2.4.8: Preserve the missing and empty copy distinction in the main suite.
 
 - `2026-11-27` .2.2.4.7: Check Number continuations from Array aggregate results.
 

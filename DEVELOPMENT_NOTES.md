@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-27 — distinguish copied missing and empty values
+
+The package copy test expected zero from `missing.copy().count_keys()`. ADR0138 preserves null across copy and dispatches on the result kind. Both Lua hosts and Perl Get return `[null,0]` for missing and empty Hash copies, respectively. The full group retains copied values, source evaluation and callable guards. The copy value and arity tests pass per host.
+
 ## 2026-11-27 — assert Lua aggregate Number continuations
 
 The aggregate suite still expected null from a Number continuation. Both hosts return 13 in accordance with the targeted reducer contract. The repaired group preserves copied source arrays, invalid arity and empty policies. Number86 passes and the book cases yield `[13,1,null,["12","4"]]` through both CLIs.

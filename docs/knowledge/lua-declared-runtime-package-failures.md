@@ -130,3 +130,12 @@ The aggregate group expected `scores.sum().add(1)` to yield null. Both
 hosts yield 13 from the selected Array per the bounded continuation contract.
 `.2.2.4.7` verifies the Number result, retains the original aggregate controls
 and qualifies historical terminal wording in [[lua-numeric-aggregate-reducers]].
+
+## Copied missing and empty receivers
+
+The old copy group expects a zero count after a missing binding is copied.
+ADR0138 preserves the missing value as null and dispatches continuations
+on the copied kind. Both Lua hosts and `LinkedSpec::Get` distinguish
+`missing.copy().count_keys()` from `{}.copy().count_keys()` as `[null,0]`.
+`.2.2.4.8` asserts both values and retains the group's evaluated-once and
+copy-preservation checks.

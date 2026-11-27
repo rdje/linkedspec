@@ -9019,6 +9019,7 @@ Top::
      "evaluations" : evaluations,
      "missing_copy" : missing.copy(),
      "missing_chain" : missing.copy().count_keys(),
+     "empty_chain" : {}.copy().count_keys(),
      "function_copy_chain" : copy(source).flat_hash().count_keys(),
      "function_missing_copy" : copy()
    })
@@ -9043,7 +9044,8 @@ Done:: /x/
     evaluated_once = 2,
     evaluations = 1,
     missing_copy = json.null,
-    missing_chain = 0,
+    missing_chain = json.null,
+    empty_chain = 0,
     function_copy_chain = 3,
     function_missing_copy = json.null,
   }), "receiver copy")

@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-27 — distinguish copied missing and empty values
+
+LUA-STARTUP-READING.2.2.4.8 expects null from a missing copy's Hash-only chain and zero from an empty Hash copy. The copy group and dependent cases pass on both Lua hosts. Perl agrees on the worked pair.
+
 ## 2026-11-27 — assert Lua aggregate Number continuations
 
 LUA-STARTUP-READING.2.2.4.7 expects `scores.sum().add(1)` to return 13 in the Lua aggregate group. Both hosts pass the original aggregate controls and the compatible result examples.
