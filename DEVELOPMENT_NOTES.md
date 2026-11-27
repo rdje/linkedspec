@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-27 — assert Lua tree reduction continuations
+
+The two package groups still expected reductions to stop a String chain. Their corrected assertions distinguish the trimmed result from its padded accumulator. Both groups and the retained reduction result suite pass per host. The two book descriptions now explain compatible result methods and the String example returns `["kept","kept"]` on both hosts.
+
 ## 2026-11-27 — give the Lua rewind fixture an incoming match
 
 The previous blind entry chooses `ab🙂`, the only action-owned candidate. Both rewind starts are byte 3. A caller-owned `é` match gives the child entry at character 0, while the same local match begins at character 2. The full cursor group and rewind183 pass per supported host. The exact book example returns `[["é",2,0]]` and restores character 5, byte 9.

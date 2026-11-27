@@ -7540,7 +7540,7 @@ return({
   assert_equal(error_failure.status, 86, "with callback failure stays exact")
 end)
 
-test("runtime harray traversal is sorted scoped copied and terminal where required", function()
+test("runtime harray traversal is sorted scoped copied and kind exact", function()
   local source = uniform_binding_action_source([[
 value = "outer-value"
 key = "outer-key"
@@ -7575,7 +7575,7 @@ reduced = source.reduce_leaves([]) {
   acc += cat(key, "@", depth)
   return(acc)
 }
-reduce_continuation_is_null = is_undefined(source.reduce_leaves("") { return(acc) }.trim())
+trimmed_reduction = source.reduce_leaves("  kept  ") { return(acc) }.trim()
 empty = {}
 seed = ["seed"]
 empty_map = empty.map_leaves() { return(exit_now(71)) }
@@ -7590,7 +7590,7 @@ return({
   "seen" : seen,
   "walk_count" : walk_count,
   "reduced" : reduced,
-  "reduce_continuation_is_null" : reduce_continuation_is_null,
+  "trimmed_reduction" : trimmed_reduction,
   "source" : source,
   "outer_value" : value,
   "outer_key" : key,
@@ -7623,7 +7623,7 @@ return({
     seen = json.array({ "a@1", "arr@1", "y@2" }),
     walk_count = 4,
     reduced = json.array({ "a@1", "arr@1", "y@2" }),
-    reduce_continuation_is_null = true,
+    trimmed_reduction = "kept",
     source = json.harray({
       a = "A",
       arr = json.array({ "u", "v" }),
@@ -7716,7 +7716,7 @@ reduced = source.reduce_leaves([]) {
   acc += cat(join_values("/", path), "@", depth)
   return(acc)
 }
-reduce_continuation_is_null = is_undefined(source.reduce_leaves("") { return(acc) }.trim())
+trimmed_reduction = source.reduce_leaves("  kept  ") { return(acc) }.trim()
 empty = []
 seed = ["seed"]
 empty_map = empty.map_leaves() { return(exit_now(81)) }
@@ -7729,7 +7729,7 @@ return({
   "seen" : seen,
   "walk_count" : walk_count,
   "reduced" : reduced,
-  "reduce_continuation_is_null" : reduce_continuation_is_null,
+  "trimmed_reduction" : trimmed_reduction,
   "source" : source,
   "outer_value" : value,
   "outer_index" : index,
@@ -7762,7 +7762,7 @@ return({
     seen = json.array({ "0", "1/0", "1/1", "2" }),
     walk_count = 4,
     reduced = json.array({ "0@1", "1/0@2", "1/1@2", "2@1" }),
-    reduce_continuation_is_null = true,
+    trimmed_reduction = "kept",
     source = json.array({ "A", json.array({ "B", "C" }), json.harray({ h = "H" }), json.array() }),
     outer_value = "outer-value",
     outer_index = "outer-index",

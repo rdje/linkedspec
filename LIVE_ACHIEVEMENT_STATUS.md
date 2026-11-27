@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-The Lua Unicode cursor fixture exercises distinct entry and local matches. Six reached package groups remain.
+Lua Hash and Array reductions feed compatible String methods. Four reached package groups remain.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.2.4.5 verifies distinct Unicode rewinds at characters 0 and 2 across both supported hosts.
+LUA-STARTUP-READING.2.2.4.6 verifies reduction continuations through both traversal groups and the worked example on both hosts.
 
 ## Next Action
 
-Verify Hash and Array reduction continuations under LUA-STARTUP-READING.2.2.4.6.
+Verify numeric reducer continuation under LUA-STARTUP-READING.2.2.4.7.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.2.4.6 — Hash and Array traversal groups and String result example pass per host.
 - LUA-STARTUP-READING.2.2.4.5 — Explicit Unicode entry, two rewind targets and cursor restoration pass.
 - LUA-STARTUP-READING.2.2.4.4 — The keep slot and skipped statement verify on both hosts.
 - LUA-STARTUP-READING.2.2.4.3 — Boundary trace and direct dependents pass per host.
@@ -29,7 +30,6 @@ Verify Hash and Array reduction continuations under LUA-STARTUP-READING.2.2.4.6.
 - LUA-STARTUP-READING.2.24.5.1 — Braced quotes and subsequent physical lines stay exact. Block-source16 and book pass.
 - LUA-STARTUP-READING.2.24.2.1 — Incomplete calls reject and compact division preserves the following regex. Fluent22 and book pass.
 - LUA-STARTUP-READING.2.24.1.1 — Lua reports unclosed edge and attached handler blocks at their opening line. EOF22 and book pass.
-- LUA-STARTUP-READING.2.24.9 — Same-line blocks retain slash assignments and leave named slots intact. Block17, slot and book checks pass.
 
 ## History
 

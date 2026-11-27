@@ -1925,11 +1925,12 @@ During each callback the runtime binds scoped scalars:
 | `acc` | current accumulator, for `reduce_leaves` only. |
 
 The scoped callback bindings are restored after each callback and after traversal completes. Ordinary side effects
-to other working variables remain visible, so `walk_leaves()` is the side-effect traversal form. Calling any of the
-three traversal methods on a non-hash receiver returns `undef` and does not execute the callback. `walk_leaves()`
+to other working variables remain visible, so `walk_leaves()` is the side-effect traversal form. A scalar
+receiver returns `undef` without executing the callback. `walk_leaves()`
 and `map_leaves()` take no parenthesized arguments; `reduce_leaves(initial)` requires exactly one initial
 accumulator argument. `walk_leaves()` and `map_leaves()` return hash values and can continue into later hash
-receiver methods such as `.count_keys()`. `reduce_leaves(...)` returns the accumulator as a terminal value.
+receiver methods such as `.count_keys()`. The reduction returns the final accumulator, which can feed
+methods compatible with its actual kind.
 
 Array-tree traversal uses the same receiver method names on array-valued receivers. An array tree has an array root,
 nested arrays as interior nodes, and scalar or hash leaves. Hash leaves are not traversed recursively. Traversal is
@@ -1937,6 +1938,21 @@ depth-first by zero-based index. Callback blocks get scoped `value`,
 `index`, `path`, `depth`, and reduction-only `acc`. Empty arrays run no callbacks and
 `reduce_leaves(initial)` returns `initial`; scalar receivers return `undef` without callbacks. `walk_leaves()` and
 `map_leaves()` can feed array-family links such as `.count()`.
+
+#### String accumulator example
+
+These two reductions retain their String accumulators and pass them to `.trim()`.
+
+```text
+Top:: I {
+  hash_text = { "a" : "A" }.reduce_leaves("  kept  ") { return(acc) }.trim()
+  array_text = ["A"].reduce_leaves("  kept  ") { return(acc) }.trim()
+  return([hash_text, array_text])
+}
+```
+
+PUC Lua and LuaJIT return `["kept","kept"]`. The callback leaves the
+padding intact in each accumulator. The final `.trim()` removes it.
 
 ```text
 items = ["a", ["b", "c"], { "h" : "H" }];

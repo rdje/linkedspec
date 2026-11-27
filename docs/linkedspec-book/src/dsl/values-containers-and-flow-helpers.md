@@ -884,7 +884,7 @@ return(tree.reduce_leaves(0) {
 });
 ```
 
-Calling one of these traversal methods on a non-hash receiver yields `undef` and does not execute the callback. `walk_leaves()` and `map_leaves()` take no parenthesized arguments; `reduce_leaves(initial)` requires exactly one initial accumulator argument. `walk_leaves()` and `map_leaves()` return hash values and can continue into later hash receiver methods such as `.count_keys()`. `reduce_leaves(...)` returns the accumulator as a terminal value.
+On a scalar receiver, traversal returns `undef` without running the callback. `walk_leaves()` and `map_leaves()` take no parenthesized arguments. `reduce_leaves(initial)` takes one initial accumulator. `walk_leaves()` and `map_leaves()` can feed hash methods such as `.count_keys()`. Compatible methods can continue from the final accumulator returned by `reduce_leaves(...)`. See the [String accumulator example](value-container-flow-helper-reference.md#string-accumulator-example).
 
 The same receiver block methods also work on array trees. Array roots and nested arrays are traversal nodes. Scalar and hash values are leaves, and hash leaves are not traversed recursively. Traversal is depth-first by zero-based index. Callback blocks get scoped `value`, `index`, `path`, `depth`, and reduction-only `acc`.
 

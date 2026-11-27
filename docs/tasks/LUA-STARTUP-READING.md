@@ -816,7 +816,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 61835 bytes; ordered range SHA-256 `9ab4482b49acb20b3434666f2d1cd8001bd7bbb0054e6335ac93178a49d93421`.
   Dependencies: .1.49 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Verification: Lua .1.50 reads four exact ranges in eleven complete windows: 1,500 fragments /61,835 bytes; cumulative 50/51, 70,540 fragments /2,704,332 bytes. All 99 Lua sources remain baseline-identical; 97 files are fully read. Full Unicode identity 359/negative isolation 1542/routes 179 and exact write prefix 408 pass per installed host, 4,976 assertions total; Unicode and write neutral checkers pass. Nineteen individually changed expected_binding fixture records still pass that unchanged prefix on each host (38 surviving mutations), locating a post-failure state-oracle gap in the sixteen structural and three expression-failure loops. New .2.35/.1/.2 own assertion and mutation repairs; no runtime-state defect is inferred. Existing .2.1 gains precise write-admission and coverage qualifications. All 35 repair roots, earlier failures and native-error exclusions remain open. Next .1.51 completes write tests and reads the dormant progressive consumer; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-unicode-write-failure-state-consumer-reading.md.
+  Verification: Exact original field in `docs/knowledge/lua-unicode-write-failure-state-consumer-reading.md`.
   Commit: `LUA-STARTUP-READING.1.50 - read Unicode consumers and track write failure-state gap`.
 
 - ID: `LUA-STARTUP-READING.1.51`
@@ -1070,8 +1070,23 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — Execute and render the book's two starts.
 
 - ID: `LUA-STARTUP-READING.2.2.4.6`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `f3cef43d71d1ea025a2c60b8ce42be436c392ad1`
   Goal: Reconcile reduce result continuations for Hash and Array (142,143).
+  Verification tier: `focused`
+  Focused checks: Both traversal groups, reduction result suite and book per host.
+  Canonical trigger: Component admission under .2.2.2.
+  Claim verification: none: Authored continuation cases.
+  Verification: Two stale terminal assertions replaced with trimmed String values.
+  Commit: `LUA-STARTUP-READING.2.2.4.6: assert Lua tree reduction continuations`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Both hosts fail the two terminal assertions.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Legacy tests assume terminal accumulators.
+  - [x] **FIX** — Require trimmed String results.
+  - [x] **ADDRESSED (verified)** — Both full traversal groups pass.
+  - [x] **NO REGRESSION** — Direct reduction suite passes per host.
+  - [x] **LOCKSTEP** — Correct both book descriptions and execute the example.
 
 - ID: `LUA-STARTUP-READING.2.2.4.7`
   Status: `pending`
@@ -2685,11 +2700,11 @@ all member limits and each actual leaf's checks. No unique evidence is discarded
 
 ## Current Frontier
 
-Lua's Unicode rewind fixture passes. Six reached PUC groups remain.
+Lua's Hash and Array reduction groups pass. Four reached PUC groups remain.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.2.4.6` | `pending` | Verify Hash and Array reduce continuations. |
+| 1 | `LUA-STARTUP-READING.2.2.4.7` | `pending` | Verify numeric reducer result continuation. |
 
 ## Decisions
 
@@ -2716,6 +2731,8 @@ Lua's Unicode rewind fixture passes. Six reached PUC groups remain.
 - None for authorized read-only continuation after .3.2. Lua reading is closed under ADR0119; absent full-component/PUC5.4 proof and all failed/excluded checks remain repair obligations. Installed5.5 native/generated nil-error tests remain failed under .2.2; declared5.4 proof remains pending. The baseline public-selector failure is tracked under startup .28.7 and is not a passing gate. The finite ADR0118 allowance and each actual candidate remain checked; startup .80 and all later verification/repair prerequisites retain their owners.
 
 ## Verification Log
+
+- `2026-11-27` .2.2.4.6: Both traversal groups, reduction result suite and book pass per host.
 
 - `2026-11-27` .2.2.4.5: Unicode group and rewind183 pass per host. Book returns the two distinct starts.
 
@@ -2847,6 +2864,8 @@ Lua's Unicode rewind fixture passes. Six reached PUC groups remain.
 
 ## Commit Log
 
+- `2026-11-27` .2.2.4.6: `LUA-STARTUP-READING.2.2.4.6: assert Lua tree reduction continuations`.
+
 - `2026-11-27` .2.2.4.5: `LUA-STARTUP-READING.2.2.4.5: give the Lua rewind fixture an incoming match`.
 
 - `2026-11-27` .2.2.4.4: `LUA-STARTUP-READING.2.2.4.4: select the keep edge in the Lua next fixture`.
@@ -2976,6 +2995,8 @@ Lua's Unicode rewind fixture passes. Six reached PUC groups remain.
 - `SESSION-STARTUP-READING.3.6.0 - freeze exact Lua reading ownership and capacity intake` owns creation of this plan.
 
 ## Changelog
+
+- `2026-11-27` .2.2.4.6: Verify String reduction continuations in both traversal groups.
 
 - `2026-11-27` .2.2.4.5: Give the Unicode cursor group distinct incoming and local matches.
 

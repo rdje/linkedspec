@@ -112,3 +112,14 @@ character 0 and local start character 2. The saved cursor restores to the
 same end after the rewinds. The complete original package group still checks
 Unicode input views, nested and absent cursor controls, same-position
 continuation and typed invalid arity.
+
+## Hash and Array reduction results
+
+The two traversal groups expect `.trim()` on a String reduction result to
+produce null. Both supported Lua hosts return a String under the accepted
+actual-kind continuation contract. See [[array-tree-traversal-contract]].
+The corrected groups pass a padded String accumulator through the callbacks
+and require `"kept"` from `.trim()`. This distinguishes the method's result
+from the untrimmed seed and preserves the existing traversal, result, copying
+and scope assertions. The direct reduction suite and shared example pass on
+both hosts. `.2.2.4.6` corrects the fixtures and book wording.
