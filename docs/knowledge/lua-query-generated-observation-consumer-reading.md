@@ -203,3 +203,9 @@ notes rollover before extending it. Knowledge regeneration reports 1,131 cards /
 index warning at 10,171,555 bytes, still owned by startup .41.9. Explicit memory
 validation and whitespace checks pass. The normal per-leaf hooks and activation
 check are required at landing; no full CI or push is claimed here.
+
+# Exact closed .1.45 verification field
+
+```text
+  Verification: Lua .1.45 reads three exact ranges in nine complete windows: 1,500 fragments /59,366 bytes; cumulative 45/51, 63,040 fragments /2,401,656 bytes. All 99 Lua sources remain baseline-identical; 83 files are fully read. Query 571 and native-prefix 41 assertions pass per installed host; generated observation passes 80/80 on LuaJIT and remains FAIL 79/80, exit1, on PUC5.5 for the known nil-error identity difference. Total proof is 1,383/1,384, with the failure retained under .2.2. Existing .2.1 gains exact observation-stage/identity qualifications; no new repair node. All thirty-three repair roots and earlier exclusions/failures remain open. Next .1.46 reads the native-observation suffix and four semantic-test ranges, including the required notes rollover; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-query-generated-observation-consumer-reading.md.
+```

@@ -4621,18 +4621,18 @@ test("generated Lua plans classify validate execute and trace all ten structural
   assert_contains(trace_text, "rule=AndBcode family=and_bcode", "portable root family")
   assert_contains(trace_text, "rule=AndBlindA family=default", "portable nested family")
 
-  local failed_ok, failed_error = pcall(
-    linkedspec.execute_generated_parser_v2,
-    compiled,
-    plan,
+  local generated_miss = linkedspec.execute_generated_parser_v2(
+    compiled, plan,
     "a",
     identity,
     { top_rule = "RepBcode" }
   )
-  assert_equal(failed_ok, false, "generated family failure status")
-  assert_equal(linkedspec.is_generated_source_error(failed_error), true, "generated family failure type")
-  assert_equal(failed_error.rule_label, "RepBcode", "generated family failure rule")
-  assert_equal(failed_error.handler_family, "rep_bcode", "generated family failure attribution")
+  assert_equal(generated_miss, json.null, "generated family minimum miss")
+  local native_miss = linkedspec.runtime_parse(
+    linkedspec.runtime_engine(compiled), "a", { top_rule = "RepBcode" }
+  )
+  assert_equal(native_miss.matched, false, "native family minimum miss status")
+  assert_equal(native_miss.value, json.null, "native family minimum miss value")
 end)
 
 test("generated Lua reconstructs and executes the neutral variadic callable fixture", function()
@@ -5392,15 +5392,15 @@ test("runtime interpreter guards bounds recursion zero progress and unsupported 
   local bounded = compiled_test_rule("Top", true, ast.or_bounded_rule_mode({ min = 2, max = 2 }), {
     ast.body_element({ kind = ast.regex_body_kind({ pattern = "a" }), source = "/a/", line = 1 }),
   })
-  local ok, bounded_error = pcall(function()
-    linkedspec.runtime_parse(
-      linkedspec.runtime_engine(linkedspec.compile_spec(ast.spec_file({ rules = { bounded } }))),
-      "a"
-    )
-  end)
-  assert_equal(ok, false, "bounded failure")
-  assert_equal(linkedspec.is_runtime_interpreter_error(bounded_error), true, "bounded typed error")
-  assert_contains(bounded_error.message, "expected at least 2 matches", "bounded detail")
+  local bounded_result = linkedspec.runtime_parse(
+    linkedspec.runtime_engine(linkedspec.compile_spec(
+      ast.spec_file({ rules = { bounded } })
+    )),
+    "a"
+  )
+  assert_equal(bounded_result.matched, false, "bounded minimum miss status")
+  assert_equal(bounded_result.value, json.null, "bounded minimum miss value")
+  assert_equal(bounded_result.cursor_code_unit, 1, "bounded minimum miss retains consumed input")
 
   local recursive = compiled_test_rule("Top", true, ast.rule_mode("Pipe"), {
     ast.body_element({ kind = ast.regex_body_kind({ pattern = "" }), source = "//", line = 1 }),

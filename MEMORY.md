@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `9d1935782f1094cf9efb57f8ae6e8c5fc8e7577c` — clean activation for final-only Lua method aliases.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.2.4.1`, subject `LUA-STARTUP-READING.2.2.4.1: enforce final-only Lua method aliases`.
-- active_work_unit: `LUA-STARTUP-READING.2.2.4.2` reconciles minimum-miss package tests.
+- activation_commit: `2614029b94aa487bb2ab5d88d9457f9a1c5e5f68` — clean activation for the minimum-miss package corrections.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.2.4.2`, subject `LUA-STARTUP-READING.2.2.4.2: assert Lua minimum-miss results`.
+- active_work_unit: `LUA-STARTUP-READING.2.2.4.3` owns the traced boundary-capture failure.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Reconcile package groups 95 and 112 with the ordinary repetition minimum-miss contract; run those groups on both hosts.
+- next_action: Diagnose the boundary-capture result in package group 113 under `.2.2.4.3` using the actual trace and recognized rule boundary.
 - in_flight_uncommitted: None after landing this slice; no running job.
-- latest_checkpoint: PUC observation and cursor suites pass. PUC package reaches269 with twelve initial failures; alias group137 now focused green on both hosts. Remaining owners under .2.2.4.
+- latest_checkpoint: PUC observation and cursor suites pass. Package groups95,112,137 now pass focused verification per host. Nine reached groups remain under .2.2.4.
 - current_home: docs/knowledge/lua-declared-runtime-package-failures.md. Use the controlled pair recipe in lua-staged-diagnostic-hard-caps.md. Full conformance stays .2.2.2-owned.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.

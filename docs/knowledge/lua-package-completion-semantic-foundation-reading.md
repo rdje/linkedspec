@@ -217,3 +217,9 @@ three surfaces and 67 segments. Explicit memory validation passes at 60 lines.
 The book builds successfully; its existing search-index pressure warning reports
 10,167,318 bytes and remains owned by startup .41.9. Production code, historical
 Knowledge and prior immutable history stay unchanged.
+
+# Exact closed .1.44 verification field
+
+```text
+  Verification: Lua .1.44 reads five exact ranges in eight complete windows: 1,500 fragments /58,471 bytes; cumulative 44/51, 61,540 fragments /2,342,290 bytes. All 99 Lua sources remain baseline-identical; 81 files are fully read, including the package runner. Each installed host passes seven package groups with the embedded 392 gap consumer, semantic core 136/staged 97/foundation 122 assertions, and 12 independent SHA-prefix vectors. These are 1,518 counted assertions/vectors plus 14 package groups with overlap explicit; no full-query claim. Existing .2.1 gains precise semantic-stage/count and prior-defect qualifications; no new repair node. All thirty-three repair roots, native-error exclusions and earlier failures remain open. Next .1.45 reads the query-kernel suffix, generated-observation test and native-observation prefix; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-package-completion-semantic-foundation-reading.md.
+```

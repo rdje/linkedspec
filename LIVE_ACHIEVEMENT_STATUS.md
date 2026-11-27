@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-The complete Lua component retry exposed twelve PUC package groups. The final-only receiver alias repair passes on both hosts.
+The alias and minimum-miss Lua package groups pass focused checks. Nine reached package groups remain.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.2.4.1 enforces final-only aliases and preserves explicitly indexed receivers. Neutral and dependent checks pass on both hosts.
+LUA-STARTUP-READING.2.2.4.2 corrects native and generated minimum-miss assertions. Both affected groups and the minimum-miss route suite pass on both hosts.
 
 ## Next Action
 
-Reconcile the two bounded minimum-miss expectations under LUA-STARTUP-READING.2.2.4.2.
+Diagnose the traced boundary-capture result under LUA-STARTUP-READING.2.2.4.3.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.2.4.2 — Native and generated minimum-miss groups pass per host.
 - LUA-STARTUP-READING.2.2.4.1 — Final-only alias parser repair; neutral and selection checks pass per host.
 - LUA-STARTUP-READING.2.2.3 — Max-only cursor execution and contract checks pass per host.
 - LUA-STARTUP-READING.2.3.2 — Committed diagnostic and CLI checks pass on both hosts.
@@ -29,7 +30,6 @@ Reconcile the two bounded minimum-miss expectations under LUA-STARTUP-READING.2.
 - LUA-STARTUP-READING.2.24.8 — Lua division preserves independent regex operands and grouped pattern punctuation. Slash19 and book pass.
 - LUA-STARTUP-READING.2.24.7 — Lua inline headers preserve quoted slashes and literal spacing. Header14, direct checks and book pass.
 - LUA-STARTUP-READING.2.24.4.1 — Lua regex-aware lifecycle validation and per-block malformed delimiter rejection. Validator21, direct checks and book pass.
-- LUA-STARTUP-READING.2.24.3.1 — Lua closed-regex collection preserves source and malformed diagnostics. Outer25, direct374 and book pass per host.
 
 ## History
 

@@ -731,7 +731,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 58471 bytes; ordered range SHA-256 `ccdcfd70b869e38fc3f3ddf8a7511e76855abf5dcff2e05876fade1c099397de`.
   Dependencies: .1.43 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Verification: Lua .1.44 reads five exact ranges in eight complete windows: 1,500 fragments /58,471 bytes; cumulative 44/51, 61,540 fragments /2,342,290 bytes. All 99 Lua sources remain baseline-identical; 81 files are fully read, including the package runner. Each installed host passes seven package groups with the embedded 392 gap consumer, semantic core 136/staged 97/foundation 122 assertions, and 12 independent SHA-prefix vectors. These are 1,518 counted assertions/vectors plus 14 package groups with overlap explicit; no full-query claim. Existing .2.1 gains precise semantic-stage/count and prior-defect qualifications; no new repair node. All thirty-three repair roots, native-error exclusions and earlier failures remain open. Next .1.45 reads the query-kernel suffix, generated-observation test and native-observation prefix; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-package-completion-semantic-foundation-reading.md.
+  Verification: Exact original field in `docs/knowledge/lua-package-completion-semantic-foundation-reading.md`.
   Commit: `LUA-STARTUP-READING.1.44 - finish package reading and read semantic foundation tests`.
 
 - ID: `LUA-STARTUP-READING.1.45`
@@ -745,7 +745,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 59366 bytes; ordered range SHA-256 `368dfb410954a394d22b374c7803e8bd27a15448f42e2d759121efcaf8bfdf5d`.
   Dependencies: .1.44 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Verification: Lua .1.45 reads three exact ranges in nine complete windows: 1,500 fragments /59,366 bytes; cumulative 45/51, 63,040 fragments /2,401,656 bytes. All 99 Lua sources remain baseline-identical; 83 files are fully read. Query 571 and native-prefix 41 assertions pass per installed host; generated observation passes 80/80 on LuaJIT and remains FAIL 79/80, exit1, on PUC5.5 for the known nil-error identity difference. Total proof is 1,383/1,384, with the failure retained under .2.2. Existing .2.1 gains exact observation-stage/identity qualifications; no new repair node. All thirty-three repair roots and earlier exclusions/failures remain open. Next .1.46 reads the native-observation suffix and four semantic-test ranges, including the required notes rollover; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-query-generated-observation-consumer-reading.md.
+  Verification: Exact original field in `docs/knowledge/lua-query-generated-observation-consumer-reading.md`.
   Commit: `LUA-STARTUP-READING.1.45 - read semantic query and generated observation tests`.
 
 - ID: `LUA-STARTUP-READING.1.46`
@@ -994,8 +994,23 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — Execute book example on both hosts and render.
 
 - ID: `LUA-STARTUP-READING.2.2.4.2`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `2614029b94aa487bb2ab5d88d9457f9a1c5e5f68`
   Goal: Reconcile native and generated minimum misses with the accepted contract (95,112).
+  Verification tier: `focused`
+  Focused checks: Both named package groups and minimum-miss routes per host; book.
+  Canonical trigger: Component admission under .2.2.2.
+  Claim verification: none: Authored result expectations.
+  Verification: Original cases return null; two groups and 289 assertions pass per ABI.
+  Commit: `LUA-STARTUP-READING.2.2.4.2: assert Lua minimum-miss results`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Groups 95 and 112 expect exceptions.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Package assertions predate the null result contract.
+  - [x] **FIX** — Check null, match state and consumed cursor.
+  - [x] **ADDRESSED (verified)** — Both exact groups pass per host.
+  - [x] **NO REGRESSION** — Minimum-miss routes pass unchanged.
+  - [x] **LOCKSTEP** — Execute and render the minimum example.
 
 - ID: `LUA-STARTUP-READING.2.2.4.3`
   Status: `pending`
@@ -2625,11 +2640,11 @@ all member limits and each actual leaf's checks. No unique evidence is discarded
 
 ## Current Frontier
 
-Lua's final-only alias repair passes focused checks. Eleven PUC package groups remain to investigate.
+Lua's final-only alias and minimum-miss groups pass focused checks. Nine PUC groups remain.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.2.4.2` | `pending` | Reconcile bounded minimum-miss expectations. |
+| 1 | `LUA-STARTUP-READING.2.2.4.3` | `pending` | Diagnose the traced boundary-capture failure. |
 
 ## Decisions
 
@@ -2656,6 +2671,8 @@ Lua's final-only alias repair passes focused checks. Eleven PUC package groups r
 - None for authorized read-only continuation after .3.2. Lua reading is closed under ADR0119; absent full-component/PUC5.4 proof and all failed/excluded checks remain repair obligations. Installed5.5 native/generated nil-error tests remain failed under .2.2; declared5.4 proof remains pending. The baseline public-selector failure is tracked under startup .28.7 and is not a passing gate. The finite ADR0118 allowance and each actual candidate remain checked; startup .80 and all later verification/repair prerequisites retain their owners.
 
 ## Verification Log
+
+- `2026-11-27` .2.2.4.2: Two exact groups and minimum-miss289 pass per host.
 
 - `2026-11-27` .2.2.4.1: Alias RED/GREEN, neutral group and indexed selection pass on both ABIs.
 
@@ -2779,6 +2796,8 @@ Lua's final-only alias repair passes focused checks. Eleven PUC package groups r
 
 ## Commit Log
 
+- `2026-11-27` .2.2.4.2: `LUA-STARTUP-READING.2.2.4.2: assert Lua minimum-miss results`.
+
 - `2026-11-27` .2.2.4.1: `LUA-STARTUP-READING.2.2.4.1: enforce final-only Lua method aliases`.
 
 - `2026-11-27` .2.2.3: `LUA-STARTUP-READING.2.2.3: correct max-only AND cursor expectations`.
@@ -2900,6 +2919,8 @@ Lua's final-only alias repair passes focused checks. Eleven PUC package groups r
 - `SESSION-STARTUP-READING.3.6.0 - freeze exact Lua reading ownership and capacity intake` owns creation of this plan.
 
 ## Changelog
+
+- `2026-11-27` .2.2.4.2: Check ordinary minimum misses and retained input in the main suite.
 
 - `2026-11-27` .2.2.4.1: Correct the bare-call parser boundary and schedule all reached package failures.
 

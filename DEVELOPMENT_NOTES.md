@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-27 — assert Lua minimum-miss results
+
+Both original inputs return null under the ordinary repetition contract. The native regular-expression fixture consumes one byte, then returns `matched=false` at cursor 1. The generated repeated blind fixture returns null. Update the stale exception assertions, retain the other plan and runtime guard checks, and run the complete two affected groups and 289 minimum assertions on each host.
+
 ## 2026-11-27 — enforce final-only Lua method aliases
 
 The complete component retry passes the cursor fault and reaches all 269 PUC package groups. Twelve first differences have scheduled owners under .2.2.4. The alias failure comes from reparsing a receiver prefix and granting its terminal bare name call status. Require an indexed segment for the fallback and suppress bare methods when an index follows. Four focused cases move from RED to green on both hosts, and the neutral group and computed-selection routes pass. The complete component and canonical admission remain pending.

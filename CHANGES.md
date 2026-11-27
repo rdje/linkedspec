@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-27 — assert Lua minimum-miss results
+
+LUA-STARTUP-READING.2.2.4.2 checks the established null result on minimum misses in the native and generated Lua package groups. Native parsing preserves failure status and the consumed cursor. Both selected groups pass on PUC Lua and LuaJIT.
+
 ## 2026-11-27 — enforce final-only Lua method aliases
 
 LUA-STARTUP-READING.2.2.4.1 rejects a bare method before a later call or postfix index. Final aliases and explicitly parenthesized methods before indexing retain their supported forms. The neutral alias group and computed-selection routes pass on both Lua hosts.

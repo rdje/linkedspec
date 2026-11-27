@@ -509,6 +509,10 @@ HexByte:OR{2}
  /[0-9A-Fa-f]/ -> HexByte
 ```
 
+On input `A`, this rule consumes one digit and falls short of its minimum.
+Lua's native parse result has `matched = false`, `value = null` and a cursor
+at byte 1. The generated Lua parser returns null for the same input.
+
 `OR{N,M}` requires at least `N` and at most `M` successful choice iterations:
 
 ```text

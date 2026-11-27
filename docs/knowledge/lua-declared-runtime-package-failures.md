@@ -57,3 +57,14 @@ preserves the final alias, a contiguous call chain and an indexed receiver.
 The unchanged `computed_selection_test.lua` exercises the resulting native,
 generated-plan and fresh emitted paths. The exact neutral package group is
 `lua/test/run.lua` lines 7186–7274 with its maintained helper definitions.
+
+## Bounded repetition misses
+
+Both original cases produce ordinary results on PUC 5.4.8 and LuaJIT. The
+generated `RepBcode` entry returns null on `a`. The native regex rule that
+requires two `a` hits returns an unmatched null and keeps its cursor at 1.
+These results follow [[lua-ordinary-repetition-minimum-misses]]. The stale
+package assertions expected exceptions. `.2.2.4.2` updates those assertions
+and keeps the plan mutation, recursion, zero-progress and unknown-helper
+checks in their original groups. Run the two complete groups and the maintained
+`lua/test/minimum_miss_routes_test.lua` consumer on both supported hosts.
