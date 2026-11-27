@@ -830,7 +830,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 729 fragments / 28118 bytes; ordered range SHA-256 `e94181f3ffd688eed7f1cbf12b1bca08b3b412ecbcfa110fb12fcf6b8439a8f2`.
   Dependencies: .1.50 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Verification: Lua .1.51 reads the final two exact ranges in five complete windows: 729 fragments /28,118 bytes. Physical Lua source reading reaches 51/51 groups, all 99 baseline-identical files, 71,269 fragments /2,732,450 bytes. Full write 438 and dormant progressive authority 273 pass per installed host, 1,422 ordinary assertions total; write and progressive/public neutral checkers pass. All nineteen wrong expected_binding records individually survive the complete write consumer per host (38 full-suite mutations), extending existing .2.35 coverage evidence without establishing incorrect runtime state. Authority non-discovery is intentional; its healthy nested-budget and disconnected parent-state fixtures do not close earlier integration defects. Existing .2.1 owns dated progressive guidance qualifications. All 35 repair roots, known PUC5.5 failures and native-error exclusions remain open. Next .3 independently audits coverage, comprehension, commits/activations and closeout prerequisites; the reading parent and startup .3.6 remain open pending their canonical proof or a newly explicit scoped exception. Named arguments, supporting-code reading and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-final-source-consumer-reading.md.
+  Verification: Exact original field in `docs/knowledge/lua-final-source-consumer-reading.md`.
   Commit: `LUA-STARTUP-READING.1.51 - finish Lua source reading and verify final consumers`.
 
 - ID: `LUA-STARTUP-READING.2`
@@ -1089,8 +1089,23 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — Correct both book descriptions and execute the example.
 
 - ID: `LUA-STARTUP-READING.2.2.4.7`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `31aafb33acd00b86ad1e007f95a0878246c64b51`
   Goal: Reconcile numeric reducer result continuation (151).
+  Verification tier: `focused`
+  Focused checks: Aggregate group, Number86 and book per host.
+  Canonical trigger: Component admission under .2.2.2.
+  Claim verification: none: Authored numeric result cases.
+  Verification: Former null assertion fails on 13. Full group and book pass per host.
+  Commit: `LUA-STARTUP-READING.2.2.4.7: assert Lua aggregate Number continuations`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Both hosts yield 13 where the group expects null.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Group predates Number continuation.
+  - [x] **FIX** — Assert the sum plus one and preserve aggregate controls.
+  - [x] **ADDRESSED (verified)** — Complete aggregate group passes.
+  - [x] **NO REGRESSION** — Number86 and empty/invalid cases pass.
+  - [x] **LOCKSTEP** — Book and current fact describe the compatible chain.
 
 - ID: `LUA-STARTUP-READING.2.2.4.8`
   Status: `pending`
@@ -2700,11 +2715,11 @@ all member limits and each actual leaf's checks. No unique evidence is discarded
 
 ## Current Frontier
 
-Lua's Hash and Array reduction groups pass. Four reached PUC groups remain.
+Lua's aggregate Number continuation group passes. Three reached PUC groups remain.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.2.4.7` | `pending` | Verify numeric reducer result continuation. |
+| 1 | `LUA-STARTUP-READING.2.2.4.8` | `pending` | Verify copied missing receiver behavior. |
 
 ## Decisions
 
@@ -2731,6 +2746,8 @@ Lua's Hash and Array reduction groups pass. Four reached PUC groups remain.
 - None for authorized read-only continuation after .3.2. Lua reading is closed under ADR0119; absent full-component/PUC5.4 proof and all failed/excluded checks remain repair obligations. Installed5.5 native/generated nil-error tests remain failed under .2.2; declared5.4 proof remains pending. The baseline public-selector failure is tracked under startup .28.7 and is not a passing gate. The finite ADR0118 allowance and each actual candidate remain checked; startup .80 and all later verification/repair prerequisites retain their owners.
 
 ## Verification Log
+
+- `2026-11-27` .2.2.4.7: Aggregate group, Number86 and book pass on both hosts.
 
 - `2026-11-27` .2.2.4.6: Both traversal groups, reduction result suite and book pass per host.
 
@@ -2864,6 +2881,8 @@ Lua's Hash and Array reduction groups pass. Four reached PUC groups remain.
 
 ## Commit Log
 
+- `2026-11-27` .2.2.4.7: `LUA-STARTUP-READING.2.2.4.7: assert Lua aggregate Number continuations`.
+
 - `2026-11-27` .2.2.4.6: `LUA-STARTUP-READING.2.2.4.6: assert Lua tree reduction continuations`.
 
 - `2026-11-27` .2.2.4.5: `LUA-STARTUP-READING.2.2.4.5: give the Lua rewind fixture an incoming match`.
@@ -2995,6 +3014,8 @@ Lua's Hash and Array reduction groups pass. Four reached PUC groups remain.
 - `SESSION-STARTUP-READING.3.6.0 - freeze exact Lua reading ownership and capacity intake` owns creation of this plan.
 
 ## Changelog
+
+- `2026-11-27` .2.2.4.7: Check Number continuations from Array aggregate results.
 
 - `2026-11-27` .2.2.4.6: Verify String reduction continuations in both traversal groups.
 

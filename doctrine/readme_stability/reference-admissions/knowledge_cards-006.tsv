@@ -27,7 +27,7 @@ docs/knowledge/lua-native-spec-loading-split.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	
 docs/knowledge/lua-native-spec-pipeline.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	58c8f7a156ab1072d2cb7a33aac4496d4d16183b04b765eca092eb4f7f187410
 docs/knowledge/lua-native-spec-resolution.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	ddb471f8d44c61b7d16ba6a02d0e90022b4d371a891081e1c08c4e7fecc3f2dc
 docs/knowledge/lua-null-return-and-pure-observation-gaps.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	227165e4274b88005859e58d1126177af1880776bf2b95370427bcee882c79c9
-docs/knowledge/lua-numeric-aggregate-reducers.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	4598aaca951ced28b83d787d532d2d6e3bd5f05271e4796c565b40804f6aed68
+docs/knowledge/lua-numeric-aggregate-reducers.md	LUA-STARTUP-READING.2.2.4.7	f00af719d081e76b9914f65309ba1cba2d134684f0677eeab42be9f77e89ec46
 docs/knowledge/lua-numeric-call-receiver-runtime.md	LUA-STARTUP-READING.2.24.8	ec7b03ce5fd012136289a79966cdcc09cae13321495d87ce84c354db1878949a
 docs/knowledge/lua-numeric-comparison-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	04bebee808e9d2d6154765fd541807186fb4fb64bfe384c91cc9308266af2f04
 docs/knowledge/lua-numeric-helper-preflight.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	ae447ede5fd912d48ef63f968d73c62d918e456d1440ace2758a0e275fd69197

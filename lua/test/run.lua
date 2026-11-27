@@ -8387,7 +8387,7 @@ return({
   assert_json_equal(execute_uniform_binding_source(source), expected, "numeric call and receiver surfaces")
 end)
 
-test("numeric aggregate reducers preserve arrays and terminate receiver chains", function()
+test("numeric aggregate reducers preserve arrays and continue Number results", function()
   local source = uniform_binding_action_source([[
 scores = [1, "2", 5, 4]
 empty = []
@@ -8422,7 +8422,7 @@ return({
   "receiver_min" : scores.min(),
   "receiver_max" : scores.max(),
   "receiver_wrong_arity" : scores.sum(1),
-  "receiver_terminal" : scores.sum().add(1)
+  "sum_plus_one" : scores.sum().add(1)
 })
 ]])
   local expected = json.decode([[
@@ -8436,7 +8436,7 @@ return({
   "invalid_kind": null, "wrong_arity": null, "source_after": [1, "2", 5, 4],
   "receiver_sum": 12, "receiver_avg": 3, "receiver_median": 3,
   "receiver_range": 4, "receiver_min": 1, "receiver_max": 5,
-  "receiver_wrong_arity": null, "receiver_terminal": null
+  "receiver_wrong_arity": null, "sum_plus_one": 13
 }
 ]])
   assert_json_equal(execute_uniform_binding_source(source), expected, "numeric aggregate reducer surfaces")

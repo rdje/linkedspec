@@ -1144,8 +1144,10 @@ the corresponding `num_*` helper, so `score.abs().ceil().add(2)` maps to
 `ne`, `gt`, `ge`, `lt`, `le`) return numeric `1`/`0` or invalid-input `undef`; ordinary results feed compatible scalar or explicit-container continuations, as shown in [Numeric comparisons](#numeric-comparisons). Array reducers are array-consuming: use
 function form such as `num_sum(scores)` / `sum(scores)` or array receiver form such as
 `scores.sum()` / `scores.avg()`. Ordinary Perl/Rust/Dart/Julia/Lua results continue through compatible scalar/number methods: `[2,4,6].sum().add(1)` returns `13`, `[].sum().add(1)` returns `1`, and `[].avg().add(1)` returns null.
-Reducers are not scalar number receiver links; array-only consumers stay invalid until an explicit string-to-array bridge. Lua checks use available PUC5.5.1/LuaJIT; declared5.4/full admission remains open. A number-yielding expression-valued block can be the receiver,
-for example `{ 3.5 }.floor().add(2)`.
+The three reducer examples above pass on PUC Lua 5.4.8 and LuaJIT. Their
+results can feed an array consumer after an explicit bridge such as
+`.cat(",4").split(",")`. Complete Lua package admission remains open.
+A number-yielding block can also be the receiver, as in `{ 3.5 }.floor().add(2)`.
 
 ### Numeric reducers consume array values
 

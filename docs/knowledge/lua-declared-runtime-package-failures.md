@@ -123,3 +123,10 @@ and require `"kept"` from `.trim()`. This distinguishes the method's result
 from the untrimmed seed and preserves the existing traversal, result, copying
 and scope assertions. The direct reduction suite and shared example pass on
 both hosts. `.2.2.4.6` corrects the fixtures and book wording.
+
+## Number methods after an Array reduction
+
+The aggregate group expected `scores.sum().add(1)` to yield null. Both
+hosts yield 13 from the selected Array per the bounded continuation contract.
+`.2.2.4.7` verifies the Number result, retains the original aggregate controls
+and qualifies historical terminal wording in [[lua-numeric-aggregate-reducers]].

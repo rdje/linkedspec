@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `f3cef43d71d1ea025a2c60b8ce42be436c392ad1` — clean activation for tree reduction continuation checks.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.2.4.6`, subject `LUA-STARTUP-READING.2.2.4.6: assert Lua tree reduction continuations`.
-- active_work_unit: `LUA-STARTUP-READING.2.2.4.7` owns numeric reducer continuation.
+- activation_commit: `31aafb33acd00b86ad1e007f95a0878246c64b51` — clean activation for numeric aggregate continuation checks.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.2.4.7`, subject `LUA-STARTUP-READING.2.2.4.7: assert Lua aggregate Number continuations`.
+- active_work_unit: `LUA-STARTUP-READING.2.2.4.8` owns the copied missing receiver.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Compare numeric reducer group 151 to the accepted Number continuation contract under `.2.2.4.7`.
+- next_action: Compare copied missing versus empty receivers in group 168 under `.2.2.4.8`.
 - in_flight_uncommitted: None after landing this slice; no running job.
-- latest_checkpoint: PUC observations and cursor suites pass. Eight reached package groups pass focused checks per host. Four groups remain under .2.2.4.
+- latest_checkpoint: PUC observations and cursor suites pass. Nine reached package groups pass focused checks per host. Three groups remain under .2.2.4.
 - current_home: docs/knowledge/lua-declared-runtime-package-failures.md. Use the controlled pair recipe in lua-staged-diagnostic-hard-caps.md. Full conformance stays .2.2.2-owned.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.

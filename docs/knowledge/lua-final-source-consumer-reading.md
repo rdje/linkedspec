@@ -182,3 +182,9 @@ with correct activation and handoff semantics. Knowledge regeneration reports
 index warning at 10,193,271 bytes, still owned by startup .41.9. Whitespace checks
 pass. Normal doctrine and activation hooks remain required at landing; independent
 reading audit, canonical closeout and all repair prerequisites remain pending.
+
+# Exact closed .1.51 verification field
+
+```text
+  Verification: Lua .1.51 reads the final two exact ranges in five complete windows: 729 fragments /28,118 bytes. Physical Lua source reading reaches 51/51 groups, all 99 baseline-identical files, 71,269 fragments /2,732,450 bytes. Full write 438 and dormant progressive authority 273 pass per installed host, 1,422 ordinary assertions total; write and progressive/public neutral checkers pass. All nineteen wrong expected_binding records individually survive the complete write consumer per host (38 full-suite mutations), extending existing .2.35 coverage evidence without establishing incorrect runtime state. Authority non-discovery is intentional; its healthy nested-budget and disconnected parent-state fixtures do not close earlier integration defects. Existing .2.1 owns dated progressive guidance qualifications. All 35 repair roots, known PUC5.5 failures and native-error exclusions remain open. Next .3 independently audits coverage, comprehension, commits/activations and closeout prerequisites; the reading parent and startup .3.6 remain open pending their canonical proof or a newly explicit scoped exception. Named arguments, supporting-code reading and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-final-source-consumer-reading.md.
+```

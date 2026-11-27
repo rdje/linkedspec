@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-27 — assert Lua aggregate Number continuations
+
+LUA-STARTUP-READING.2.2.4.7 expects `scores.sum().add(1)` to return 13 in the Lua aggregate group. Both hosts pass the original aggregate controls and the compatible result examples.
+
 ## 2026-11-27 — assert Lua tree reduction continuations
 
 LUA-STARTUP-READING.2.2.4.6 checks that Hash and Array reductions pass their String results to `.trim()`. Both Lua hosts pass the traversal groups, reduction suite and worked example.

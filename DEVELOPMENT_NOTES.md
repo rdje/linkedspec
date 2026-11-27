@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-27 — assert Lua aggregate Number continuations
+
+The aggregate suite still expected null from a Number continuation. Both hosts return 13 in accordance with the targeted reducer contract. The repaired group preserves copied source arrays, invalid arity and empty policies. Number86 passes and the book cases yield `[13,1,null,["12","4"]]` through both CLIs.
+
 ## 2026-11-27 — assert Lua tree reduction continuations
 
 The two package groups still expected reductions to stop a String chain. Their corrected assertions distinguish the trimmed result from its padded accumulator. Both groups and the retained reduction result suite pass per host. The two book descriptions now explain compatible result methods and the String example returns `["kept","kept"]` on both hosts.
