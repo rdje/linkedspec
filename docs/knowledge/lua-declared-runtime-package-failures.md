@@ -148,3 +148,13 @@ three-key fixture with a stored null at `a`. See
 [[lua-presence-result-source-guards]] for the Number identity and key guards.
 `.2.2.4.9` verifies both Number results and preserves copied views, key order,
 missing keys and wrong-receiver cases.
+
+## String methods after Array joins
+
+Both supported hosts return `"A"` from `["a"].join_values(",").uppercase()`.
+The old group expected a terminal null. The bounded String result contract in
+[[terse-array-receiver-value-chains]] admits compatible methods after joins.
+`.2.2.4.10` asserts the String result and preserves every existing copied-array,
+pipeline, split and mutation control. The full affected group and the focused
+joined-String tests pass on both hosts. All initially reached package failures
+have focused passing repairs. A fresh complete run remains under `.2.2.2`.

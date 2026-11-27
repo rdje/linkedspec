@@ -2046,10 +2046,10 @@ output lost the provider detail and the unsupported PUC 5.5.1 process failed in
 the old formatter. Lua `.2.2.2` owns complete declared-runtime conformance.
 
 The declared PUC 5.4.8 component run passes the native and generated observation
-checks and the corrected cursor suite. It reaches the package runner and exposes
-several contract mismatches. The final-only receiver alias fix passes focused
-checks on both hosts. Complete package and LuaJIT component verification remain
-open under `.2.2.4` and `.2.2.2`.
+checks and the corrected cursor suite. The package runner exposes several
+contract mismatches. The final-only receiver alias repair and the corrected
+fixtures for every reached group pass focused checks on both Lua hosts.
+Complete package and LuaJIT component verification remain open under `.2.2.2`.
 
 **Known Lua example limitation — diagnostic sink without emission:** the backend
 README reuses an engine whose child only returns `"child"`, then asserts a diagnostic

@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-27 — assert Lua joined String continuations
+
+LUA-STARTUP-READING.2.2.4.10 expects uppercase text after joining an Array. The full affected group, joined String tests and worked example pass on both Lua hosts.
+
 ## 2026-11-27 — assert Lua Hash Number continuations
 
 LUA-STARTUP-READING.2.2.4.9 verifies addition after `count_keys()` and `has_key()` in the Lua Hash views group. Both hosts retain stored-null presence, key order and copied values.

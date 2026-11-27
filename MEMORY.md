@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `fc70c2e89c1f1586f17676ad5cc3f8019d6dbfe5` — clean activation for Hash Number continuation checks.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.2.4.9`, subject `LUA-STARTUP-READING.2.2.4.9: assert Lua Hash Number continuations`.
-- active_work_unit: `LUA-STARTUP-READING.2.2.4.10` owns join result continuation.
+- activation_commit: `0cb81dded922530767eaffd36770408d5ec0141b` — clean activation for joined String checks.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.2.4.10`, subject `LUA-STARTUP-READING.2.2.4.10: assert Lua joined String continuations`.
+- active_work_unit: `LUA-STARTUP-READING.2.24.12` owns the due safe artifact cleanup.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Verify String continuation after Array join in group 172 under `.2.2.4.10`.
+- next_action: Complete the due safe artifact cleanup under `.2.24.12`, then retry maintained Lua component gate under `.2.2.2`.
 - in_flight_uncommitted: None after landing this slice; no running job.
-- latest_checkpoint: PUC observations and cursor suites pass. Eleven reached groups pass focused checks per host. Join group remains under .2.2.4.
+- latest_checkpoint: PUC observations and cursor suites pass. All twelve initially reached package groups now pass focused checks per host. Complete conformance remains pending.
 - current_home: docs/knowledge/lua-declared-runtime-package-failures.md. Use the controlled pair recipe in lua-staged-diagnostic-hard-caps.md. Full conformance stays .2.2.2-owned.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.

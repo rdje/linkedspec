@@ -111,7 +111,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
   Physical reading: Three full scoped ranges in nine untruncated windows; 1,500 fragments /50,175 bytes and frozen range SHA unchanged. Call names and contracts finish; parser suffix remains .1.4-owned. Exact comprehension and self-contained proof live in docs/knowledge/lua-contract-parser-reading-and-string-boundary-gap.md.
   Findings: .2.5/.2.5.1/.2.5.2 own adjacent-string and escaped-terminator acceptance, located at incomplete first/last-delimiter recognition; positive escaping/Unicode controls pass. The slash-delimiter observation agrees with existing public syntax and creates no defect owner. Preserve all earlier repairs and dated inventory evidence.
-  Verification: Lua .1.3 reads three exact ranges in nine windows: 1,500 fragments /50,175 bytes; cumulative 3/51, 3,945 fragments /170,028 bytes. All 99 Lua sources remain baseline-identical. Pure parser/contract controls pass 32 per measured runtime (PUC 5.5.1 and LuaJIT); six malformed-string acceptances per runtime have an exact cause and .2.5 repair/verification ownership. Inventory 250/105+1/126, signature 3/9/7, callable 23 mutations and punctuation 6/4/6 pass. All five Lua repair owners remain pending; no native build, declared 5.4 conformance or full component gate is claimed. Next .1.4; startup prerequisites and ADR0118 remain. Independent reconstruction passes all 99 sources/51 groups/149 ranges; the retained probe equals the executed bytes. Preservation retains 1,374 prior source/card/decision/history files, 2,441 unchanged task nodes, all 54 prior Known headings and exact history suffixes/preambles/query; exactly three pending repair nodes are added. Knowledge is 1,089 facts/8,760 keys; memory 60 lines, histories 447/382 lines and rendered book pass. Normal doctrine hooks enforce resulting-tree pressure at landing.
+  Verification: Exact original field in `docs/knowledge/lua-contract-parser-reading-and-string-boundary-gap.md`.
   Commit: `LUA-STARTUP-READING.1.3 - read action contracts and own complete string boundary repair`
 
 - ID: `LUA-STARTUP-READING.1.4`
@@ -127,7 +127,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
   Physical reading: Both scoped ranges in nine untruncated windows; 1,500 fragments /58,518 bytes and frozen range SHA unchanged. Parser completes; authority suffix remains .1.5-owned. Exact comprehension, source-qualified runtime inspection and self-contained probes are in docs/knowledge/lua-parser-authority-reading-and-member-omission.md.
   Findings: .2.6/.2.6.1/.2.6.2 own harray pair completeness; .2.7/.2.7.1/.2.7.2 own switch static diagnostic accounting. Direct retained-body resolution isolates the latter without mutation. Existing Lua runtime full-body validation distinguishes this from Dart/Julia execution defects. All earlier repairs remain pending.
-  Verification: Lua .1.4 reads two exact ranges in nine windows: 1,500 fragments /58,518 bytes; cumulative 4/51, 5,445 fragments /228,546 bytes. All 99 Lua sources remain baseline-identical. Selected authority 272 plus parser 13 controls pass per measured runtime, 570 total; the facade assertion is explicitly excluded. .2.6 owns lost pairless harray members and .2.7 incomplete switch contract diagnostics; runtime switch source separately validates the complete body. Progressive 116/public 60 and write 105 mutations pass. All seven Lua repair owners remain pending; no declared 5.4 conformance, native build or full gate is claimed. Next .1.5; startup prerequisites and ADR0118 remain. Independent reconstruction passes all 99 sources/51 groups/149 ranges; both retained probe recipes equal the executed bytes. Preservation retains 1,375 prior source/card/decision/history files, 2,444 unchanged task nodes, all 55 prior Known headings and exact history suffixes/preambles/query; exactly six pending repair nodes are added. Knowledge is 1,090 facts/8,767 keys; memory 60 lines, histories 454/389 lines and rendered book pass. Normal doctrine hooks enforce resulting-tree pressure at landing.
+  Verification: Exact original field in `docs/knowledge/lua-parser-authority-reading-and-member-omission.md`.
   Commit: `LUA-STARTUP-READING.1.4 - read parser and authority and own member accounting gaps`
 
 - ID: `LUA-STARTUP-READING.1.5`
@@ -1146,8 +1146,23 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — Run and render `[4,2,1]` example.
 
 - ID: `LUA-STARTUP-READING.2.2.4.10`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `0cb81dded922530767eaffd36770408d5ec0141b`
   Goal: Reconcile join result continuation after copied array transforms (172).
+  Verification tier: `focused`
+  Focused checks: Full array transform group, joined String suite and book per host.
+  Canonical trigger: Component admission under .2.2.2.
+  Claim verification: none: Authored String continuation cases.
+  Verification: Both hosts yield `A`. Entire group and join suite pass.
+  Commit: `LUA-STARTUP-READING.2.2.4.10: assert Lua joined String continuations`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Old terminal assertion fails on `A`.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Group predates joined String continuation.
+  - [x] **FIX** — Check uppercase output and retain copy controls.
+  - [x] **ADDRESSED (verified)** — Whole affected group passes per host.
+  - [x] **NO REGRESSION** — Joined String suite passes.
+  - [x] **LOCKSTEP** — Book String and split bridge example passes.
 
 - ID: `LUA-STARTUP-READING.2.3`
   Status: `pending`
@@ -2212,6 +2227,10 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Claim verification: none: Regeneratable local copies.
   Commit: `LUA-STARTUP-READING.2.24.11: remove consumed Lua parser preimages`
 
+- ID: `LUA-STARTUP-READING.2.24.12`
+  Status: `pending`
+  Goal: Remove safe duplicate local stdout logs and record the daily artifact census.
+
 - ID: `LUA-STARTUP-READING.2.31`
   Status: `pending`
   Goal: Reject malformed function payload versions and source-inconsistent line metadata before staging and compilation.
@@ -2745,11 +2764,11 @@ all member limits and each actual leaf's checks. No unique evidence is discarded
 
 ## Current Frontier
 
-Lua's Hash Number continuations pass focused checks. One reached group remains.
+All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.2.4.10` | `pending` | Verify String continuation after join. |
+| 1 | `LUA-STARTUP-READING.2.24.12` | `pending` | Complete due cleanup before component admission. |
 
 ## Decisions
 
@@ -2776,6 +2795,8 @@ Lua's Hash Number continuations pass focused checks. One reached group remains.
 - None for authorized read-only continuation after .3.2. Lua reading is closed under ADR0119; absent full-component/PUC5.4 proof and all failed/excluded checks remain repair obligations. Installed5.5 native/generated nil-error tests remain failed under .2.2; declared5.4 proof remains pending. The baseline public-selector failure is tracked under startup .28.7 and is not a passing gate. The finite ADR0118 allowance and each actual candidate remain checked; startup .80 and all later verification/repair prerequisites retain their owners.
 
 ## Verification Log
+
+- `2026-11-27` .2.2.4.10: Join group, direct String suite and book pass per host.
 
 - `2026-11-27` .2.2.4.9: Hash group, key-count126, presence and book pass per host.
 
@@ -2915,6 +2936,8 @@ Lua's Hash Number continuations pass focused checks. One reached group remains.
 
 ## Commit Log
 
+- `2026-11-27` .2.2.4.10: `LUA-STARTUP-READING.2.2.4.10: assert Lua joined String continuations`.
+
 - `2026-11-27` .2.2.4.9: `LUA-STARTUP-READING.2.2.4.9: assert Lua Hash Number continuations`.
 
 - `2026-11-27` .2.2.4.8: `LUA-STARTUP-READING.2.2.4.8: distinguish copied missing and empty values`.
@@ -3052,6 +3075,8 @@ Lua's Hash Number continuations pass focused checks. One reached group remains.
 - `SESSION-STARTUP-READING.3.6.0 - freeze exact Lua reading ownership and capacity intake` owns creation of this plan.
 
 ## Changelog
+
+- `2026-11-27` .2.2.4.10: Expect a compatible String continuation after Array join.
 
 - `2026-11-27` .2.2.4.9: Assert Number continuations after Hash count and membership.
 

@@ -9351,7 +9351,7 @@ Top::
      "invalid_filter" : filter_match(["a"], "not-a-regex"),
      "invalid_transform" : trim_each("text"),
      "chain" : [" A ", "", "B"].trim_each().filter_nonempty().lowercase_each().join_values("|"),
-     "terminal_join" : ["a"].join_values(",").uppercase()
+     "uppercase_join" : ["a"].join_values(",").uppercase()
    })
  }
 Done::
@@ -9373,7 +9373,7 @@ Done::
     invalid_filter = json.array(),
     invalid_transform = json.array(),
     chain = "a|b",
-    terminal_join = json.null,
+    uppercase_join = "A",
   }), "copied array transforms")
 end)
 

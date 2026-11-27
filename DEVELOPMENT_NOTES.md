@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-27 — assert Lua joined String continuations
+
+Join returns a String that can feed `.uppercase()` or cross back to an Array through `.split()`. Both hosts return `A` in the original group and `["A:B","B"]` for the book example. Every initially reached package repair now passes its focused checks. Complete component admission follows separately.
+
 ## 2026-11-27 — assert Lua Hash Number continuations
 
 The two Hash Number assertions now expect 4 after counting three keys and 2 after testing presence of a null-valued key. Both hosts pass the original group and the count and presence guards. The book also validates numeric zero for a missing key before addition with `[4,2,1]`.

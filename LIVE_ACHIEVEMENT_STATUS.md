@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua Hash count and membership results feed Number methods. One reached package group remains.
+All twelve reached Lua package groups pass focused checks on both hosts.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.2.4.9 verifies the Hash views group and Number result methods on both Lua hosts.
+LUA-STARTUP-READING.2.2.4.10 verifies String continuation after join and the split bridge.
 
 ## Next Action
 
-Verify String continuation after Array join under LUA-STARTUP-READING.2.2.4.10.
+Complete the due artifact cleanup under LUA-STARTUP-READING.2.24.12, then retry complete conformance under .2.2.2.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.2.4.10 — Array join group and direct String continuation checks pass.
 - LUA-STARTUP-READING.2.2.4.9 — Hash views, count and membership results pass on both hosts.
 - LUA-STARTUP-READING.2.2.4.8 — Copy group, controls and `[null,0]` example pass.
 - LUA-STARTUP-READING.2.2.4.7 — Aggregate Number group and dependent checks pass on both hosts.
@@ -29,7 +30,6 @@ Verify String continuation after Array join under LUA-STARTUP-READING.2.2.4.10.
 - LUA-STARTUP-READING.2.2.1 — PUC5.4.8 runtime, package and header checks pass with all three rejection cases.
 - LUA-STARTUP-READING.2.24.11 — Four verified local preimages removed and checked absent.
 - LUA-STARTUP-READING.2.24.10 — Continued fluents retain their owners and detached calls fail validation. Fluent35 and book pass.
-- LUA-STARTUP-READING.2.24.5.2 — Compact multiline literal bytes and ordinary indentation are preserved. Compact16 and book pass.
 
 ## History
 
