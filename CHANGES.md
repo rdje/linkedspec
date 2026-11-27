@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-27 — verify declared Lua runtime conformance
+
+LUA-STARTUP-READING.2.2.2 verifies the complete Lua gate on PUC 5.4.8 and LuaJIT, including 269 package groups per host, primary CLI checks, the 105-fixture corpus and repository-local storage. The historical audit accepts the exact committed alias-parser repair while preserving the original image and both source corruption controls.
+
 ## 2026-11-27 — clean duplicate local Lua logs
 
 LUA-STARTUP-READING.2.24.12 removes three ignored stdout copies with byte-identical retained outputs and verifies absence. The Rust incremental cache is preserved.

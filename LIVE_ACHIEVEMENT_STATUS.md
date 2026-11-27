@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-All twelve reached Lua package groups pass focused checks on both hosts.
+The complete supported-host Lua gate passes. Lua example and parser defects are next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.24.12 removes three verified local stdout duplicates.
+LUA-STARTUP-READING.2.2.2 verifies the declared Lua runtime component on both ABIs.
 
 ## Next Action
 
-Rerun the complete Lua component suite under LUA-STARTUP-READING.2.2.2.
+Correct the failing diagnostic-sink example under LUA-STARTUP-READING.2.4.1.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.2.2 — Complete Lua package, CLI, corpus and storage checks pass.
 - LUA-STARTUP-READING.2.24.12 — Three verified duplicate logs removed and checked absent.
 - LUA-STARTUP-READING.2.2.4.10 — Array join group and direct String continuation checks pass.
 - LUA-STARTUP-READING.2.2.4.9 — Hash views, count and membership results pass on both hosts.
@@ -29,7 +30,6 @@ Rerun the complete Lua component suite under LUA-STARTUP-READING.2.2.2.
 - LUA-STARTUP-READING.2.3.2 — Committed diagnostic and CLI checks pass on both hosts.
 - LUA-STARTUP-READING.2.3.1 — Native and public regex compile errors retain byte offsets and PCRE2 messages.
 - LUA-STARTUP-READING.2.2.1 — PUC5.4.8 runtime, package and header checks pass with all three rejection cases.
-- LUA-STARTUP-READING.2.24.11 — Four verified local preimages removed and checked absent.
 
 ## History
 

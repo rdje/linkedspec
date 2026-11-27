@@ -1629,6 +1629,8 @@ def lua_audit_predecessor(read):
          '97d9998fbcc42496bb2f5cd2374c79a3ceb63ba870e0e169e7cca488c345bea5'),
         ('943a07ebe0dad2829bebaa5262d467755dc28860', 'bfa9e1280ad9931ebc8ba16edd1735ea43d6d181',
          'e8e3b6198771c60f2571967998fa9a085e28bacaff2661c91d86fa773869887d'),
+        ('9d1935782f1094cf9efb57f8ae6e8c5fc8e7577c', '2614029b94aa487bb2ab5d88d9457f9a1c5e5f68',
+         '8cb45380898e1ed50876daf14c44ad3c81553a46091da4e7c044521b436458df'),
     )
     original = images.image(transitions[0][0], LUA_ACTION_AUDIT_SOURCE,
                             '055835b9c7eefb1ba2773e4c7b3870c2130221358ba856b280184238882819fc')

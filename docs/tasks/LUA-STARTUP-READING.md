@@ -144,7 +144,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Physical reading: Both exact scopes in nine complete untruncated windows; authority finishes and compiled-state suffix remains .1.6-owned. Scope, comprehension, canonical reconciliation and self-contained proof: docs/knowledge/lua-authority-compiled-reading-and-nested-step-gap.md.
   Findings: Existing startup .37.1 now records the Lua zero-parent-step nested callback observation and positive control; no duplicate repair root. Compiled order, copied child regex and descriptor/source snapshots pass. Preserve .2.1-.2.7 and all source prerequisites.
   Communication: Director requests factual local parser/compiler descriptions following a reported UI notice; its platform cause is not established.
-  Verification: Lua .1.5 reads two exact ranges in nine windows: 1,500 fragments /55,335 bytes; cumulative 5/51, 6,945 fragments /283,881 bytes. All 99 Lua sources remain baseline-identical. Selected authority 272 plus 17 valid controls pass per installed runtime, 578 total; the facade assertion is excluded. The zero-parent-step nested callback observation joins existing startup .37.1; the one-step control and compiled snapshots pass. Progressive 116/public60 and selector 0/20 pass. All seven Lua repair roots remain pending; no declared 5.4 conformance, native build or full gate is claimed. Next .1.6; startup prerequisites and ADR0118 remain. Independent reconstruction passes 99 sources/51 groups/149 ranges and exact replay bytes. Preservation retains 1,375 prior source/card/decision/history files, 2,450 unchanged task nodes, all 57 prior Known headings and exact history reconstruction; no new repair node. Required rollover archives 211 lines/12,694 bytes from clean source into segment4978; current root249, notes396, manifest34/19343 and collection35/38 fit. One live-root terminal separator is restored explicitly in reconstruction. Knowledge1091/8773, memory60, histories, diff hygiene and book pass; normal hooks govern landing.
+  Verification: Exact original field in `docs/knowledge/lua-authority-compiled-reading-and-nested-step-gap.md`.
   Commit: `LUA-STARTUP-READING.1.5 - read authority and compiled state and record nested step gap`
 
 - ID: `LUA-STARTUP-READING.1.6`
@@ -160,7 +160,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
   Physical reading: All four exact scopes in ten complete untruncated windows. Compiled state and both corpus modules finish; facade suffix remains .1.7-owned. Full comprehension, canonical qualification and self-contained replay: docs/knowledge/lua-compiled-corpus-facade-reading.md.
   Findings: Extend existing .2.1 and its repair/verification children to the stale corpus-card primary-scaffold sentence; preserve dated evidence and every earlier repair. No runtime defect is inferred.
-  Verification: Lua .1.6 reads four exact ranges in ten windows: 1,500 fragments /58,462 bytes; cumulative 6/51, 8,445 fragments /342,343 bytes. All 99 Lua sources remain baseline-identical. Pure compiled-state controls pass 25 per installed runtime, 50 total; regex-slot59, cursor60 and signature3/9/7 checks pass. Independent census confirms 105 corpus directories and 315 UTF-8 files without Lua corpus execution. Existing .2.1 owns the stale corpus-card primary-scaffold sentence; all seven local repairs and startup .37.1 remain pending. No declared 5.4 conformance, native build or full gate is claimed. Next .1.7; startup prerequisites and ADR0118 remain. Independent all-source/range reconstruction and exact replay bytes pass. Preserve 1,378 prior source/card/decision/history files, 2,448 unchanged task nodes, all 58 Known headings and exact history suffixes/preambles/query; no new node. Knowledge1092/8779, memory60, histories256/403 and rendered book pass; normal hooks enforce resulting-tree pressure at landing.
+  Verification: Exact original field in `docs/knowledge/lua-compiled-corpus-facade-reading.md`.
   Commit: `LUA-STARTUP-READING.1.6 - read compiled state corpus and facade boundaries`
 
 - ID: `LUA-STARTUP-READING.1.7`
@@ -903,7 +903,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.2`
-  Status: `pending`
+  Status: `done`
   Goal: Restore the declared PUC Lua 5.4 primary proof and make runtime/header identity explicit.
   Evidence: September 12 .1.2 runtime census reports lua and pkg-config lua both 5.5.1, with LuaJIT 2.1.1788460057. The canonical lua-toolchain-package-policy declares PUC 5.4.8. The targeted wrapper selects unversioned lua and the builder independently selects pkg-config lua, with no target-version or header/runtime identity guard. No lua5.4/lua54 command, versioned pkg-config entry or installed Homebrew 5.4 tree was found in the inspected toolchain locations.
   Children: `.2.2.1`, `.2.2.2`, `.2.2.3`, `.2.2.4`
@@ -912,8 +912,8 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Reading .1.17 extension: Installed PUC5.5 fails one native and one generated semantic-observation assertion because error(nil,0) becomes the string <no error object>; LuaJIT passes both. A bare pcall/error probe without importing LinkedSpec reproduces the difference, while false/string/table identity controls agree. Official Lua5.5 manual section2.3 and ldebug.c luaG_errormsg document/implement this host change. Keep the declared5.4 target and restore matching runtime/header proof; do not rewrite the 5.4 nil-error expectations or translate that legitimate string back into nil.
   Reading .1.45 extension: Complete unchanged generated-observation tests again report exactly one of80 failures on installed PUC5.5, exit1: nil callback exact identity expected nil, got <no error object>. LuaJIT passes80/80. Query571 and the completely read/executed native prefix41 pass on both hosts; no fresh full-native or supported5.4 result is claimed. The existing child17 host-level cause applies unchanged; evidence verification preserves the failing exit and diagnostic, without another cause probe or oracle change.
   Reading .1.46 extension: The now-completely-read native observation suite freshly repeats PUC5.5 FAIL120/121, exit1, solely nil callback value preserved: expected nil, got <no error object>; LuaJIT passes121/121. Projection269/source382/graph64 pass per host. This retains the child17 cause and declared5.4 target without oracle changes or supported-runtime certification.
-  Verification: `pending`
-  Commit: `pending`
+  Verification: Matching versions enforced by .2.2.1, complete dual-ABI gate by .2.2.2.
+  Commit: `LUA-STARTUP-READING.2.2.2: verify declared Lua runtime conformance`
 
 - ID: `LUA-STARTUP-READING.2.2.1`
   Status: `done`
@@ -938,13 +938,26 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — Execute both toolchain selections and update the book.
 
 - ID: `LUA-STARTUP-READING.2.2.2`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `5e4d37ec5feb27045eadf32655b831c478312c0a`
   Goal: Reverify primary Lua conformance and close the runtime-identity gap.
   Dependencies: .2.2.1, .2.2.3 and .2.3.2 clean; resolve package failures under .2.2.4.
   Acceptance: Run the complete relevant primary and LuaJIT component proof with explicit version evidence, preserve prior 5.5.1 observations as such, update public claims accurately and satisfy canonical toolchain/admission requirements before parent closeout.
   Reading .1.17 acceptance: Re-run both complete semantic native-observation121 and generated-observation80 consumers on the restored declared5.4 host and LuaJIT, with exact nil/false/string/table error identity controls. Retain the two measured installed5.5 failures as host-incompatibility evidence; an unrelated passing consumer does not close them.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `canonical`
+  Focused checks: Complete Lua component, original historical parser and two corruption controls, rendered book.
+  Canonical trigger: Declared runtime and parent admission require an exact staged receipt with the full Lua gate enabled.
+  Claim verification: none: Authored correctness and conformance cases.
+  Verification: PUC5.4.8 and LuaJIT each pass package269, native121 and generated80. Primary CLI66 twice, corpus105 and storage pass. Exact historical transition `2614029b` preserves the earlier replay.
+  Commit: `LUA-STARTUP-READING.2.2.2: verify declared Lua runtime conformance`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Historical audit rejects the unreviewed alias-parser successor.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The exact-image chain stops before `2614029b`.
+  - [x] **FIX** — Bind its parent, commit and source digest.
+  - [x] **ADDRESSED (verified)** — Recover the original parser image.
+  - [x] **NO REGRESSION** — Both source mutation controls still fail.
+  - [x] **LOCKSTEP** — Keep historical and supported-host results tied to their versions.
 
 - ID: `LUA-STARTUP-READING.2.2.3`
   Status: `done`
@@ -968,10 +981,12 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — Example and positive-minimum twin pass.
 
 - ID: `LUA-STARTUP-READING.2.2.4`
-  Status: `in_progress`
+  Status: `done`
   Goal: Resolve the reached PUC package failures before dual-ABI admission.
   Evidence: PUC package failures and reproduction in lua-declared-runtime-package-failures.md.
   Children: `.2.2.4.1` through `.2.2.4.10`
+  Verification: Full package269 passes on both hosts under .2.2.2.
+  Commit: `LUA-STARTUP-READING.2.2.2: verify declared Lua runtime conformance`
 
 - ID: `LUA-STARTUP-READING.2.2.4.1`
   Status: `done`
@@ -1165,7 +1180,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — Book String and split bridge example passes.
 
 - ID: `LUA-STARTUP-READING.2.3`
-  Status: `pending`
+  Status: `done`
   Goal: Repair the located native regex error-formatting crash and lost diagnostics.
   Evidence: .1.2 raw valid-match control succeeds, then LuaJIT loses offset/provider detail for [, ( and (?<; PUC 5.5.1 crashes on [. regex_pcre2.c lines 55/62 pass unsupported %lu to luaL_error. Exact 5.5.1 formatter source leaves its numeric argument unconsumed, so the following %s reads offset 1 as a pointer. The captured stack confirms strlen(1) through luaO_pushvfstring/lua_pushvfstring/luaL_error/compile_regex. No declared 5.4 execution or crash is claimed; full cause and official references are in lua-native-readme-and-action-ast-reading.
   Children: `.2.3.1`, `.2.3.2`
@@ -1173,8 +1188,8 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Reading .1.41 extension: Package run.lua5193-5215 includes a direct malformed-pattern compile through the same native formatting path. The entire group is explicitly excluded from both installed-host reading proofs; its regex/input/boundary/mode/foreign-match checks retain this repair owner and must be re-admitted after the native fix and runtime prerequisites. No fresh failure or crash is induced; all other safe complete groups are selected unchanged.
   Reading .1.42 extension: Package groups 6820-6860 (helper matches), 6861-6907 (pure split), and 6908-6977 (statement regex substitution) contain malformed patterns that reach the known native compile path. All three complete groups remain unexecuted on both installed hosts; their otherwise-valid flag/value/mutation cases are not counted as fresh passes. Re-admit the full original groups after the native fix and runtime prerequisites; no new failure is induced.
   Acceptance: Locate the failure with an exact native stack and valid/malformed controls; preserve meaningful offset/provider detail through supported Lua error formatting and high-level typed wrappers; prove malformed caller patterns cannot crash supported runtimes. Keep observed 5.5 behavior distinct from declared 5.4 proof.
-  Verification: Supported-host repair and independent checks pass. Component admission under .2.2.2.
-  Commit: `pending`
+  Verification: Supported-host repair, independent checks and complete component admission under .2.2.2.
+  Commit: `LUA-STARTUP-READING.2.2.2: verify declared Lua runtime conformance`
 
 - ID: `LUA-STARTUP-READING.2.3.1`
   Status: `done`
@@ -2775,7 +2790,8 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.2.2` | `pending` | Rerun complete Lua component verification. |
+| 1 | `LUA-STARTUP-READING.2.4.1` | `pending` | Fix the known Lua diagnostic example. |
+| 2 | `LUA-STARTUP-READING.2.5.1` | `pending` | Reject malformed ActionIR string literals. |
 
 ## Decisions
 

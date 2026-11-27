@@ -2,12 +2,13 @@
 id: lua-declared-runtime-package-failures
 title: Lua declared-runtime package verification and reached failure owners
 answers:
-  - which Lua package failures block complete declared-runtime conformance
+  - which Lua package failures blocked complete declared-runtime conformance
+  - does the complete Lua gate pass on PUC 5.4.8 and LuaJIT
   - why could Lua accept a nonfinal bare receiver method
 date: 2026-11-27
-status: PUC package failures owned. Final-only aliases have a focused repair.
+status: Complete Lua component gate passes on the declared pair.
 tags: [lua, conformance, actionir, diagnostics]
-evidence: "At 9d1935782f1094cf9efb57f8ae6e8c5fc8e7577c the corrected cursor suites pass and the PUC 5.4.8 package test reaches its final 1..269. Twelve groups report their first assertion failure. The gate stops before its LuaJIT phase. Each group is owned by LUA-STARTUP-READING.2.2.4 and its repair child."
+evidence: "The complete Lua gate passes at 5e4d37ec5feb27045eadf32655b831c478312c0a with PUC 5.4.8 and LuaJIT 2.1.1788460057. The prior 9d1935782f1094cf9efb57f8ae6e8c5fc8e7577c run stopped before LuaJIT after twelve first assertion failures."
 reverify: "Configure the matching Lua pair from lua-staged-diagnostic-hard-caps.md and run bash tools/run_lua_project_data.sh puc lua/test/run.lua for the package, or bash tools/run_lua_local.sh for the component. Use the named test group for focused repair."
 ---
 
@@ -15,8 +16,8 @@ At `9d1935782f1094cf9efb57f8ae6e8c5fc8e7577c`, `tools/run_lua_local.sh`
 passes the PUC 5.4.8 observation, generated-observation and cursor consumers.
 `lua/test/run.lua` reaches its last TAP line on that host and reports the
 following failures. A group's earlier assertions may pass. Later assertions
-in a failed group need fresh execution when repairing it. LuaJIT package and
-complete component results are still pending.
+in a failed group needed fresh execution during repair. This run stopped before
+the LuaJIT phase.
 
 | Group | First observed difference and impact | Repair owner |
 | --- | --- | --- |
@@ -156,5 +157,17 @@ The old group expected a terminal null. The bounded String result contract in
 [[terse-array-receiver-value-chains]] admits compatible methods after joins.
 `.2.2.4.10` asserts the String result and preserves every existing copied-array,
 pipeline, split and mutation control. The full affected group and the focused
-joined-String tests pass on both hosts. All initially reached package failures
-have focused passing repairs. A fresh complete run remains under `.2.2.2`.
+joined-String tests pass on both hosts.
+
+## Complete supported-host gate
+
+At `5e4d37ec5feb27045eadf32655b831c478312c0a`, run
+`bash tools/run_lua_local.sh` with the matching selections in
+[[lua-staged-diagnostic-hard-caps]]. PUC Lua 5.4.8 and LuaJIT 2.1.1788460057
+use matching headers and PCRE2 10.48. Both package phases pass 269 groups,
+including 121 native and 80 generated observation assertions per host.
+The primary CLI passes all 66 cases in each environment. The primary corpus
+runner validates all 105 fixtures and executes them with zero failures.
+Storage verifies 19 owners, three modules on both ABIs, generated output,
+trace routing and 30 legacy-residue checks. This is the complete maintained
+Lua component gate. Carrier and cross-backend parity have separate owners.

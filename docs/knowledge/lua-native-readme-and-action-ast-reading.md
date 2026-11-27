@@ -214,8 +214,8 @@ The focused dependent groups are `lua/test/run.lua` lines 5091–5215 and
 cover matching dialect, captures, typed input boundaries, `matches`, `split`
 and substitution. Use the matching runtime recipe in
 [[lua-staged-diagnostic-hard-caps]] and run through `tools/run_lua_project_data.sh`.
-The original 5.5.1 event remains historical. The complete dual-ABI gate is
-owned by `.2.2.2`.
+The original 5.5.1 event remains historical. The complete dual-ABI gate under
+`.2.2.2` passes the previously excluded matching groups on the declared pair.
 
 Independent `.2.3.2` verification builds from committed `b6996a107e0d5a07ced10f3846100300e4472391`
 and compares the binding's version with `pcre2test -version`. Both identify

@@ -73,8 +73,9 @@ and LuaJIT at `7513b04aabaec975f1b63ae47b9fb6399c1f738a`. Run
 `examples/integration/lua/verify_deployment.py` through the managed Python
 wrapper with prepared native products for each `--runtime`. It checks source
 and native identity, relocation and fixture cleanup with no rebuild. The
-canonical receipt at that revision uses the controlled 5.4.8 pair. Complete
-dual-ABI conformance remains separately owned.
+canonical receipt at that revision uses the controlled 5.4.8 pair.
+`.2.2.2` verifies the complete Lua gate on PUC 5.4.8 and LuaJIT 2.1.1788460057
+with PCRE2 10.48. Replay and scope are in [[lua-declared-runtime-package-failures]].
 
 The process-locality probe copies the selected executable and four development
 headers byte for byte into its relocated checkout. It provides a relative

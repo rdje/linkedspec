@@ -440,8 +440,9 @@ Exact staged canonical acceptance remains required before landing.
 `LUA-STARTUP-READING.2.2.1` owns the two executable input updates needed by
 canonical verification. The action parser's original live image is the
 `7e6d0a859` checkpoint. Its two committed successors are `870b5ac34` and
-`bfa9e1280`. The audit checks both exact parents and source bodies before
-presenting the earlier image to the existing replay. The staged Lua storage
+`bfa9e1280` at that milestone. `.2.2.2` adds the committed final-only alias
+repair `2614029b`. The audit checks each exact parent and source body before
+presenting the original image to the existing replay. The staged Lua storage
 oracle uses the same exact preimage check against `812fe063a` and a bound
 candidate digest.
 

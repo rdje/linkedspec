@@ -47,6 +47,11 @@ diagnostic. The committed deployment verifier passes on the PUC 5.4.8 and
 LuaJIT configurations in the table, including relocation and unchanged native
 products. Earlier PUC measurements used the former 5.5.1 build route.
 
+The complete Lua component gate passes 269 package groups per host, including
+the native and generated observation suites. It also runs the primary CLI in
+its default and POSIX environments, executes 105 corpus fixtures on PUC, and
+checks repository-local storage for both ABIs.
+
 For a matching build and `lua.pc` already prepared in repository-local
 storage, set the following from the LinkedSpec checkout root. The PUC launcher
 and consumer verifiers resolve `lua` from `PATH`.

@@ -2024,16 +2024,15 @@ nested writes create typed missing containers and explicit callable literals are
 September 12 unversioned runtime and development package both resolved to
 5.5.1. LuaJIT resolved to 2.1.1788460057. Lua `.2.2.1` verifies the selected
 interpreter, package and native headers before output. The repository-local
-5.4.8 pair passes the build and consumer setup checks. Complete supported-host
-conformance is owned by `.2.2.2`.
+5.4.8 pair passes the build and consumer setup checks. The supported-host
+component gate passes on that pair and LuaJIT under `.2.2.2`.
 The September 13 observation checks demonstrate a concrete consequence: PUC 5.5
 converts `error(nil,0)` into the string `<no error object>`, while LuaJIT preserves
 nil. A standalone probe reproduces this before LinkedSpec is imported. It matches
 the documented [Lua 5.5 error-object change](https://www.lua.org/manual/5.5/manual.html#2.3).
-The unchanged native and generated observation tests each fail one PUC assertion;
-`.2.2.2` now explicitly requires both complete suites on the restored declared 5.4
-runtime. Their expected nil behavior remains unchanged, and no string-to-nil
-workaround or supported-target upgrade is implied.
+The unchanged native and generated observation tests each failed one PUC 5.5
+assertion. The complete suites pass on PUC 5.4.8 and LuaJIT, including exact
+nil, false, string and table error-object identity.
 
 **Lua native regex diagnostics:** the binding formats PCRE2 byte offsets in C
 and delivers them with the provider message through Lua's error API. Focused
@@ -2043,13 +2042,16 @@ alternative and pattern fields. Successful Unicode matching and captures remain
 covered. Independent verification compares the offsets and messages to PCRE2
 and checks the primary CLI rejects invalid patterns cleanly. Earlier LuaJIT
 output lost the provider detail and the unsupported PUC 5.5.1 process failed in
-the old formatter. Lua `.2.2.2` owns complete declared-runtime conformance.
+the old formatter. The complete supported-host component gate now includes these
+matching groups.
 
-The declared PUC 5.4.8 component run passes the native and generated observation
-checks and the corrected cursor suite. The package runner exposes several
-contract mismatches. The final-only receiver alias repair and the corrected
-fixtures for every reached group pass focused checks on both Lua hosts.
-Complete package and LuaJIT component verification remain open under `.2.2.2`.
+The complete Lua component gate passes all 269 package groups on each host,
+including 121 native and 80 generated observation assertions per host. The
+primary CLI passes 66 cases in each of its default and POSIX environments.
+The primary developer command validates and executes all 105 corpus fixtures.
+The storage probe covers all three native modules on both ABIs, generated
+source and trace output. The supported carrier matrix and shared backend parity
+have their own verification tasks.
 
 **Known Lua example limitation — diagnostic sink without emission:** the backend
 README reuses an engine whose child only returns `"child"`, then asserts a diagnostic
