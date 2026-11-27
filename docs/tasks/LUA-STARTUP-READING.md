@@ -2228,8 +2228,15 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `LUA-STARTUP-READING.2.24.11: remove consumed Lua parser preimages`
 
 - ID: `LUA-STARTUP-READING.2.24.12`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `475f6053bcda9cd181442ca7b35da9eec9e8e9cc`
   Goal: Remove safe duplicate local stdout logs and record the daily artifact census.
+  Verification tier: `focused`
+  Focused checks: Exact bytes, ignore, volume, residue and Rust census.
+  Canonical trigger: Push.
+  Claim verification: none: Local duplicate cleanup.
+  Verification: Three duplicates absent. Matching originals retained.
+  Commit: `LUA-STARTUP-READING.2.24.12: clean duplicate local Lua logs`
 
 - ID: `LUA-STARTUP-READING.2.31`
   Status: `pending`
@@ -2768,7 +2775,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.24.12` | `pending` | Complete due cleanup before component admission. |
+| 1 | `LUA-STARTUP-READING.2.2.2` | `pending` | Rerun complete Lua component verification. |
 
 ## Decisions
 
@@ -2795,6 +2802,8 @@ All initially reached Lua package groups pass focused checks.
 - None for authorized read-only continuation after .3.2. Lua reading is closed under ADR0119; absent full-component/PUC5.4 proof and all failed/excluded checks remain repair obligations. Installed5.5 native/generated nil-error tests remain failed under .2.2; declared5.4 proof remains pending. The baseline public-selector failure is tracked under startup .28.7 and is not a passing gate. The finite ADR0118 allowance and each actual candidate remain checked; startup .80 and all later verification/repair prerequisites retain their owners.
 
 ## Verification Log
+
+- `2026-11-27` .2.24.12: Verify three local duplicates absent.
 
 - `2026-11-27` .2.2.4.10: Join group, direct String suite and book pass per host.
 
@@ -2936,6 +2945,8 @@ All initially reached Lua package groups pass focused checks.
 
 ## Commit Log
 
+- `2026-11-27` .2.24.12: `LUA-STARTUP-READING.2.24.12: clean duplicate local Lua logs`.
+
 - `2026-11-27` .2.2.4.10: `LUA-STARTUP-READING.2.2.4.10: assert Lua joined String continuations`.
 
 - `2026-11-27` .2.2.4.9: `LUA-STARTUP-READING.2.2.4.9: assert Lua Hash Number continuations`.
@@ -3075,6 +3086,8 @@ All initially reached Lua package groups pass focused checks.
 - `SESSION-STARTUP-READING.3.6.0 - freeze exact Lua reading ownership and capacity intake` owns creation of this plan.
 
 ## Changelog
+
+- `2026-11-27` .2.24.12: Remove duplicate stdout logs.
 
 - `2026-11-27` .2.2.4.10: Expect a compatible String continuation after Array join.
 

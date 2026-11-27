@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `0cb81dded922530767eaffd36770408d5ec0141b` — clean activation for joined String checks.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.2.4.10`, subject `LUA-STARTUP-READING.2.2.4.10: assert Lua joined String continuations`.
-- active_work_unit: `LUA-STARTUP-READING.2.24.12` owns the due safe artifact cleanup.
+- activation_commit: `475f6053bcda9cd181442ca7b35da9eec9e8e9cc` — clean activation for local artifact cleanup.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.24.12`, subject `LUA-STARTUP-READING.2.24.12: clean duplicate local Lua logs`.
+- active_work_unit: `LUA-STARTUP-READING.2.2.2` owns complete declared-runtime conformance.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Complete the due safe artifact cleanup under `.2.24.12`, then retry maintained Lua component gate under `.2.2.2`.
+- next_action: Rerun the maintained Lua component gate under `.2.2.2` on PUC 5.4.8 and LuaJIT.
 - in_flight_uncommitted: None after landing this slice; no running job.
 - latest_checkpoint: PUC observations and cursor suites pass. All twelve initially reached package groups now pass focused checks per host. Complete conformance remains pending.
 - current_home: docs/knowledge/lua-declared-runtime-package-failures.md. Use the controlled pair recipe in lua-staged-diagnostic-hard-caps.md. Full conformance stays .2.2.2-owned.
@@ -19,7 +19,7 @@
 - discussion: PARSER-AUTHORING-APIS.8–.12/closure6 stay deferred. Canonical docs/knowledge/parser-authoring-dbinp-intake.md owns the service/AST agenda; prefer coherent native APIs with no additional mandatory file, optional manifests only after a worked flow proves need.
 - discussion_intake: November26 DBIQNP for PARSER-AUTHORING-APIS.1/.8–.10. Reuse rule/function libraries and distinguish static rule parameters from invocation values. Director prefers AST-level macro expansion for debugging and general examples. Consider frozen resolved facts, hygienic names, expansion inspection with invocation/definition origins, node construction, optional schemas, structural queries and provenance-preserving inspection. Grammar-expansion and returned ASTs retain distinct schemas. Carry this into the next authorized authoring intake; product work continues.
 - maintenance: Artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain deferred owners. Known managed-wrapper setpgid recurrence remains SESSION.7-owned; it did not prevent the verified final book render.
-- cleanup: 2026-11-26T14:47:17Z, four exact preimages removed under .2.24.11. Run the due safe artifact cleanup after the reached package defects and before component admission.
+- cleanup: 2026-11-27T17:15:35Z, three duplicate Lua stdout copies removed under .2.24.12. See ARTIFACT_CLEANUP.md and engineering notes.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
 - session_health: Resume the next package failure repair before retrying the complete Lua component gate.

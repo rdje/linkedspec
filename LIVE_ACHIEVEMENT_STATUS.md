@@ -6,14 +6,15 @@ All twelve reached Lua package groups pass focused checks on both hosts.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.2.4.10 verifies String continuation after join and the split bridge.
+LUA-STARTUP-READING.2.24.12 removes three verified local stdout duplicates.
 
 ## Next Action
 
-Complete the due artifact cleanup under LUA-STARTUP-READING.2.24.12, then retry complete conformance under .2.2.2.
+Rerun the complete Lua component suite under LUA-STARTUP-READING.2.2.2.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.24.12 — Three verified duplicate logs removed and checked absent.
 - LUA-STARTUP-READING.2.2.4.10 — Array join group and direct String continuation checks pass.
 - LUA-STARTUP-READING.2.2.4.9 — Hash views, count and membership results pass on both hosts.
 - LUA-STARTUP-READING.2.2.4.8 — Copy group, controls and `[null,0]` example pass.
@@ -29,7 +30,6 @@ Complete the due artifact cleanup under LUA-STARTUP-READING.2.24.12, then retry 
 - LUA-STARTUP-READING.2.3.1 — Native and public regex compile errors retain byte offsets and PCRE2 messages.
 - LUA-STARTUP-READING.2.2.1 — PUC5.4.8 runtime, package and header checks pass with all three rejection cases.
 - LUA-STARTUP-READING.2.24.11 — Four verified local preimages removed and checked absent.
-- LUA-STARTUP-READING.2.24.10 — Continued fluents retain their owners and detached calls fail validation. Fluent35 and book pass.
 
 ## History
 

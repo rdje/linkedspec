@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-27 — clean duplicate local Lua logs
+
+Compare ignored same-volume regular single-link `lua-minimum-guard`, `lua-native-regex-book` and `lua-tree-reduce` stdout pairs in `.linkedspec-data`. Remove the three `-luajit.log` copies after byte and SHA-256 checks, verify absence and retain the identical `-puc.log` bytes. Both supported-host results and their regeneration routes remain recorded in the task and fact cards. The Rust census finds 279 incremental `.bin` cache files, no matching entries in `debug/deps` and no `release` directory. Keep those caches. The cleanup changes no user-visible behavior.
+
 ## 2026-11-27 — assert Lua joined String continuations
 
 Join returns a String that can feed `.uppercase()` or cross back to an Array through `.split()`. Both hosts return `A` in the original group and `["A:B","B"]` for the book example. Every initially reached package repair now passes its focused checks. Complete component admission follows separately.
