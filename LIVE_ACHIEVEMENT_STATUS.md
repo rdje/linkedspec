@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-The alias and minimum-miss Lua package groups pass focused checks. Nine reached package groups remain.
+The alias, minimum-miss and traced boundary groups pass focused checks. Eight reached package groups remain.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.2.4.2 corrects native and generated minimum-miss assertions. Both affected groups and the minimum-miss route suite pass on both hosts.
+LUA-STARTUP-READING.2.2.4.3 gives the trace fixture a parent-owned match. Its boundary and cursor traces pass on both hosts.
 
 ## Next Action
 
-Diagnose the traced boundary-capture result under LUA-STARTUP-READING.2.2.4.3.
+Diagnose the skip/keep fixture under LUA-STARTUP-READING.2.2.4.4.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.2.4.3 — Boundary trace and direct dependents pass per host.
 - LUA-STARTUP-READING.2.2.4.2 — Native and generated minimum-miss groups pass per host.
 - LUA-STARTUP-READING.2.2.4.1 — Final-only alias parser repair; neutral and selection checks pass per host.
 - LUA-STARTUP-READING.2.2.3 — Max-only cursor execution and contract checks pass per host.
@@ -29,7 +30,6 @@ Diagnose the traced boundary-capture result under LUA-STARTUP-READING.2.2.4.3.
 - LUA-STARTUP-READING.2.24.9 — Same-line blocks retain slash assignments and leave named slots intact. Block17, slot and book checks pass.
 - LUA-STARTUP-READING.2.24.8 — Lua division preserves independent regex operands and grouped pattern punctuation. Slash19 and book pass.
 - LUA-STARTUP-READING.2.24.7 — Lua inline headers preserve quoted slashes and literal spacing. Header14, direct checks and book pass.
-- LUA-STARTUP-READING.2.24.4.1 — Lua regex-aware lifecycle validation and per-block malformed delimiter rejection. Validator21, direct checks and book pass.
 
 ## History
 

@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-27 — anchor the Lua boundary trace fixture
+
+The detached `-> Child` selects the child pattern as its authored dependency. The original test misses at slot 1 and never executes its action. An attached parent regex consumes `BEGIN CHILD ` and the existing action captures bytes 12 to 16 before resetting its cursor. The original trace assertions, boundary81 and structural205 pass on both hosts. The interpreter and detached-edge expectations remain intact.
+
 ## 2026-11-27 — assert Lua minimum-miss results
 
 Both original inputs return null under the ordinary repetition contract. The native regular-expression fixture consumes one byte, then returns `matched=false` at cursor 1. The generated repeated blind fixture returns null. Update the stale exception assertions, retain the other plan and runtime guard checks, and run the complete two affected groups and 289 minimum assertions on each host.

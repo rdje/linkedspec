@@ -117,7 +117,7 @@ docs/knowledge/lua-scalar-numeric-runtime.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	10c
 docs/knowledge/lua-semantic-admission-source-alias-consumer-reading.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	1e123a8d347f56b568797b9fbac23e02593a9f3a816a76ef5d66df52d5618f7f
 docs/knowledge/lua-semantic-call-staged-projection-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9092a9148461d53b34d1b724c7fa89ed80a42cebb76dc6e777fe5d41e7026292
 docs/knowledge/lua-semantic-compilation-foundation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	09bdc4ef735af48613ad85eff07b316863d11ce67ba10f26e81430f0ab477780
-docs/knowledge/lua-semantic-foundation-observation-fixture-reading.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	90f7902ee3579f1306a21082d286f0c91e3cedccdd2137cc608f7d70c3bebba8
+docs/knowledge/lua-semantic-foundation-observation-fixture-reading.md	LUA-STARTUP-READING.2.2.4.3	c29dbc7215de1f195244eda2f3176628a853e7fa81fb6901b840e090006ac64c
 docs/knowledge/lua-semantic-introspection-admission-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	18bed073f5b8187105f8fb0e4b493b0d2ae010a9e33f2acb63bfc71e4e54d3dd
 docs/knowledge/lua-semantic-introspection-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b9e2b7cd8a41ff9ba8745f69962d72102e1ea6ceb5a41e12f853cfeb8437f3b8
 docs/knowledge/lua-semantic-introspection-authority-map.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	aadf2e6479f2804395a5adab496cfd70adf84b69d993df5e2c584a07d6142e6a

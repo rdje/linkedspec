@@ -367,6 +367,14 @@ endpoint 1/1, raising both suites to 161/161. Governed `.6.1.4` locks offsets 99
 [HIGH][exit] <- lua_runtime:parse matched=true cursor=12
 ```
 
+Put a caller-owned regex and its edge on the same line to trace a parent
+match. For example, `/BEGIN[ ]*CHILD[ ]*/ -> Child { ... }` consumes the
+prefix of `BEGIN CHILD gap STOP` before the action runs. With a boundary
+rule matching `/STOP/`, `capture_until_boundary(Boundary)` returns `"gap "`
+and records `capture_start=12 boundary=16 length=4 found=1`. In an AND rule
+whose required steps come from detached cross-rule edges, the trace shows
+the selected child regex as the required match.
+
 ```lua
 local config = linkedspec.with_trace_reset_file(linkedspec.with_trace_file(
   linkedspec.trace_config_enabled(linkedspec.TRACE_DEBUG),

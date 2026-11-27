@@ -760,7 +760,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 62032 bytes; ordered range SHA-256 `d9b9711ece56ff8f978153b81464f3d1701cd3a84adf8609e692e46bead50002`.
   Dependencies: .1.45 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Verification: Lua .1.46 reads five exact ranges in eleven complete windows: 1,500 fragments /62,032 bytes; cumulative 46/51, 64,540 fragments /2,463,688 bytes. All 99 Lua sources remain baseline-identical; 87 files are fully read. Projection 269/source 382/graph 64 pass per host; native observation passes 121/121 on LuaJIT and remains PUC5.5 FAIL 120/121 exit1 for known nil identity. Full-suite proof totals 1,671/1,672. Complete static helper prefixes load without behavior assertions. Forty-eight exact observations confirm six table-valued missing-field fixtures and correct actual-absence rejection; new .2.34/.1/.2 owns the test repair. Existing .2.1/.2.2 gain qualifications; all thirty-four repair roots remain open. The required notes rollover preserves exact history. Next .1.47 reads remaining-static, admission, source-alias and staged-test ranges; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-semantic-foundation-observation-fixture-reading.md.
+  Verification: Exact original field in `docs/knowledge/lua-semantic-foundation-observation-fixture-reading.md`.
   Commit: `LUA-STARTUP-READING.1.46 - read semantic foundations and track missing-field fixture gap`.
 
 - ID: `LUA-STARTUP-READING.1.47`
@@ -1013,8 +1013,23 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — Execute and render the minimum example.
 
 - ID: `LUA-STARTUP-READING.2.2.4.3`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `6cd320c2c6d7ff438df5986c8d9dd8f54d240e5a`
   Goal: Resolve missing boundary capture in traced action (113).
+  Verification tier: `focused`
+  Focused checks: Trace group, sparse AND and boundary capture per host; book.
+  Canonical trigger: Component admission under .2.2.2.
+  Claim verification: none: Authored trace fixture expectations.
+  Verification: Original misses slot1 at byte0. Parent fixture captures bytes12–16 on both hosts.
+  Commit: `LUA-STARTUP-READING.2.2.4.3: anchor the Lua boundary trace fixture`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Original body is null on both hosts.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Detached edge requires the child's pattern first.
+  - [x] **FIX** — Attach the child edge to a matching parent regex.
+  - [x] **ADDRESSED (verified)** — Full original trace assertions pass.
+  - [x] **NO REGRESSION** — Boundary81 and structural205 pass per host.
+  - [x] **LOCKSTEP** — Book records the actual multiline action trace.
 
 - ID: `LUA-STARTUP-READING.2.2.4.4`
   Status: `pending`
@@ -2640,11 +2655,11 @@ all member limits and each actual leaf's checks. No unique evidence is discarded
 
 ## Current Frontier
 
-Lua's final-only alias and minimum-miss groups pass focused checks. Nine PUC groups remain.
+Lua's boundary trace fixture passes focused checks. Eight reached PUC groups remain.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.2.4.3` | `pending` | Diagnose the traced boundary-capture failure. |
+| 1 | `LUA-STARTUP-READING.2.2.4.4` | `pending` | Reconcile the skip/keep iteration fixture. |
 
 ## Decisions
 
@@ -2671,6 +2686,8 @@ Lua's final-only alias and minimum-miss groups pass focused checks. Nine PUC gro
 - None for authorized read-only continuation after .3.2. Lua reading is closed under ADR0119; absent full-component/PUC5.4 proof and all failed/excluded checks remain repair obligations. Installed5.5 native/generated nil-error tests remain failed under .2.2; declared5.4 proof remains pending. The baseline public-selector failure is tracked under startup .28.7 and is not a passing gate. The finite ADR0118 allowance and each actual candidate remain checked; startup .80 and all later verification/repair prerequisites retain their owners.
 
 ## Verification Log
+
+- `2026-11-27` .2.2.4.3: Parent-owned trace plus boundary81 and structural205 per host.
 
 - `2026-11-27` .2.2.4.2: Two exact groups and minimum-miss289 pass per host.
 
@@ -2796,6 +2813,8 @@ Lua's final-only alias and minimum-miss groups pass focused checks. Nine PUC gro
 
 ## Commit Log
 
+- `2026-11-27` .2.2.4.3: `LUA-STARTUP-READING.2.2.4.3: anchor the Lua boundary trace fixture`.
+
 - `2026-11-27` .2.2.4.2: `LUA-STARTUP-READING.2.2.4.2: assert Lua minimum-miss results`.
 
 - `2026-11-27` .2.2.4.1: `LUA-STARTUP-READING.2.2.4.1: enforce final-only Lua method aliases`.
@@ -2919,6 +2938,8 @@ Lua's final-only alias and minimum-miss groups pass focused checks. Nine PUC gro
 - `SESSION-STARTUP-READING.3.6.0 - freeze exact Lua reading ownership and capacity intake` owns creation of this plan.
 
 ## Changelog
+
+- `2026-11-27` .2.2.4.3: Restore the trace fixture's action and boundary capture coverage.
 
 - `2026-11-27` .2.2.4.2: Check ordinary minimum misses and retained input in the main suite.
 

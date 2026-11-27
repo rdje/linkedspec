@@ -5451,13 +5451,11 @@ test("runtime trace events expose exact interpreter decisions without changing r
     fail("missing trace event " .. topic .. (details and (" containing " .. details) or ""))
   end
 
+  -- Match the caller's prefix before running its action and dispatching Child.
   local source = [[
 Top::AND
  I { mark_here(init_mark) }
- /BEGIN[ ]*/
- @capture_slice
- @mark(slot_mark)
- -> Child {
+ /BEGIN[ ]*CHILD[ ]*/ -> Child {
    save_cursor()
    body = capture_until_boundary(Boundary)
    restore_cursor()
@@ -5465,6 +5463,8 @@ Top::AND
    rewind_entry_start()
    mark_here(action_mark)
  }
+ @capture_slice
+ @mark(slot_mark)
  E {
    return({
      "body" : body,

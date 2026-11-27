@@ -68,3 +68,20 @@ package assertions expected exceptions. `.2.2.4.2` updates those assertions
 and keeps the plan mutation, recursion, zero-progress and unknown-helper
 checks in their original groups. Run the two complete groups and the maintained
 `lua/test/minimum_miss_routes_test.lua` consumer on both supported hosts.
+
+## Parent match in the boundary trace fixture
+
+The original source gives `Top` a separate `/BEGIN[ ]*/` and a detached
+`-> Child` edge. Both Lua hosts start with required slot 1, the child's regex,
+and miss at cursor 0. Neither the child dispatch nor boundary call runs.
+The `cross_owner` and `cross_distinct_indices` structural tests independently
+require this detached edge behavior. The reference `LinkedSpec::Get` also
+fails to produce a captured value for the original source.
+
+The traced fixture now explicitly attaches the child edge to the parent regex
+`/BEGIN[ ]*CHILD[ ]*/`. The action begins at byte 12, captures `gap ` to byte
+16, and exercises the saved-cursor and rewind controls. Capture and named-mark
+events still fire for the matching slot. The complete existing trace group
+passes on both hosts, including trace/no-trace result equality, miss and
+recursion controls. The structural sequence and boundary capture suites remain
+green. `.2.2.4.3` owns the fixture correction.
