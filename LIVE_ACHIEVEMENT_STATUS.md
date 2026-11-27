@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-The alias, minimum-miss and traced boundary groups pass focused checks. Eight reached package groups remain.
+The Lua next fixture exercises an explicit keep edge and the skipped statement. Seven reached groups remain.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.2.4.3 gives the trace fixture a parent-owned match. Its boundary and cursor traces pass on both hosts.
+LUA-STARTUP-READING.2.2.4.4 verifies the action-choice next example, full control group and candidate checks on both hosts.
 
 ## Next Action
 
-Diagnose the skip/keep fixture under LUA-STARTUP-READING.2.2.4.4.
+Diagnose Unicode entry rewind under LUA-STARTUP-READING.2.2.4.5.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.2.4.4 — The keep slot and skipped statement verify on both hosts.
 - LUA-STARTUP-READING.2.2.4.3 — Boundary trace and direct dependents pass per host.
 - LUA-STARTUP-READING.2.2.4.2 — Native and generated minimum-miss groups pass per host.
 - LUA-STARTUP-READING.2.2.4.1 — Final-only alias parser repair; neutral and selection checks pass per host.
@@ -29,7 +30,6 @@ Diagnose the skip/keep fixture under LUA-STARTUP-READING.2.2.4.4.
 - LUA-STARTUP-READING.2.24.1.1 — Lua reports unclosed edge and attached handler blocks at their opening line. EOF22 and book pass.
 - LUA-STARTUP-READING.2.24.9 — Same-line blocks retain slash assignments and leave named slots intact. Block17, slot and book checks pass.
 - LUA-STARTUP-READING.2.24.8 — Lua division preserves independent regex operands and grouped pattern punctuation. Slash19 and book pass.
-- LUA-STARTUP-READING.2.24.7 — Lua inline headers preserve quoted slashes and literal spacing. Header14, direct checks and book pass.
 
 ## History
 

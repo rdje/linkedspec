@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-27 — select the keep edge in the Lua next fixture
+
+The original trace reaches `skip` at byte 4 and reports no eligible second match. The explicit keep edge lets the action choice continue to 8. Both hosts distinguish the assignment skipped by `next` and `next()` from the twin with the statement removed. The whole control/local-store group, candidate92 and exact shared book example pass on both hosts.
+
 ## 2026-11-27 — anchor the Lua boundary trace fixture
 
 The detached `-> Child` selects the child pattern as its authored dependency. The original test misses at slot 1 and never executes its action. An attached parent regex consumes `BEGIN CHILD ` and the existing action captures bytes 12 to 16 before resetting its cursor. The original trace assertions, boundary81 and structural205 pass on both hosts. The interpreter and detached-edge expectations remain intact.

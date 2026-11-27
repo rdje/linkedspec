@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-27 — select the keep edge in the Lua next fixture
+
+LUA-STARTUP-READING.2.2.4.4 explicitly adds the keep slot to the action choice. Both Lua hosts return `["keep",0]` at cursor 8 and skip the remainder of the first action. Removing `next()` sets the second result to `1`.
+
 ## 2026-11-27 — anchor the Lua boundary trace fixture
 
 LUA-STARTUP-READING.2.2.4.3 attaches the traced action to its parent regex. The complete test captures `gap `, records the boundary and cursor events and preserves traced and untraced result equality on both hosts.

@@ -774,7 +774,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 58749 bytes; ordered range SHA-256 `ebf2c096652b76b88e286946976aeb3e61f90a1be006d0ef23d48225f3dbdecd`.
   Dependencies: .1.46 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Verification: Lua .1.47 reads four exact ranges in ten complete windows: 1,500 fragments /58,749 bytes; cumulative 47/51, 66,040 fragments /2,522,437 bytes. All 99 Lua sources remain baseline-identical; 90 files are fully read. Remaining-static 122/admission 408/source-alias 638 pass per installed host, 2,336 assertions total, with two staged helper loads and no later staged behavior credit. Neutral semantic proof is 6/20/128 with rollout 9/9 and admission 6/6; typed-source proof is 14/0/231. Existing .2.1 gains exact admission-stage and alias-count/typed-source qualifications; no repair node is added. All thirty-four repair roots, known PUC5.5 nil failures, fixture .2.34 and prior exclusions remain open. Next .1.48 reads staged-enrichment 241-1740; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-semantic-admission-source-alias-consumer-reading.md.
+  Verification: Exact original field in `docs/knowledge/lua-semantic-admission-source-alias-consumer-reading.md`.
   Commit: `LUA-STARTUP-READING.1.47 - read semantic admission and source alias consumers`.
 
 - ID: `LUA-STARTUP-READING.1.48`
@@ -970,7 +970,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
 - ID: `LUA-STARTUP-READING.2.2.4`
   Status: `in_progress`
   Goal: Resolve the reached PUC package failures before dual-ABI admission.
-  Evidence: Complete suite at 9d1935782 reaches 269 PUC groups with twelve failures. Exact reproduction and repair owners in lua-declared-runtime-package-failures.md.
+  Evidence: PUC package failures and reproduction in lua-declared-runtime-package-failures.md.
   Children: `.2.2.4.1` through `.2.2.4.10`
 
 - ID: `LUA-STARTUP-READING.2.2.4.1`
@@ -1032,8 +1032,23 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — Book records the actual multiline action trace.
 
 - ID: `LUA-STARTUP-READING.2.2.4.4`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `40dd07984fe3bc5dbcc91595cc021105dad0291f`
   Goal: Resolve the skip/keep mismatch on `next` (115).
+  Verification tier: `focused`
+  Focused checks: Original and explicit edge traces, full control group, candidate92 and book.
+  Canonical trigger: Component admission under .2.2.2.
+  Claim verification: none: Authored control-flow cases.
+  Verification: Old skip/cursor4. Both next spellings give keep/0/cursor8; removing next gives keep/1.
+  Commit: `LUA-STARTUP-READING.2.2.4.4: select the keep edge in the Lua next fixture`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Skip advances to4 with no eligible keep match.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Non-AND candidates come from outgoing edges.
+  - [x] **FIX** — Attach keep and observe the skipped statement.
+  - [x] **ADDRESSED (verified)** — Full control group and no-next twin pass.
+  - [x] **NO REGRESSION** — Candidate92 passes per host.
+  - [x] **LOCKSTEP** — Exact book example and render pass.
 
 - ID: `LUA-STARTUP-READING.2.2.4.5`
   Status: `pending`
@@ -2655,11 +2670,11 @@ all member limits and each actual leaf's checks. No unique evidence is discarded
 
 ## Current Frontier
 
-Lua's boundary trace fixture passes focused checks. Eight reached PUC groups remain.
+Lua's next fixture passes focused checks. Seven reached PUC groups remain.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.2.4.4` | `pending` | Reconcile the skip/keep iteration fixture. |
+| 1 | `LUA-STARTUP-READING.2.2.4.5` | `pending` | Diagnose the Unicode entry rewind. |
 
 ## Decisions
 
@@ -2686,6 +2701,8 @@ Lua's boundary trace fixture passes focused checks. Eight reached PUC groups rem
 - None for authorized read-only continuation after .3.2. Lua reading is closed under ADR0119; absent full-component/PUC5.4 proof and all failed/excluded checks remain repair obligations. Installed5.5 native/generated nil-error tests remain failed under .2.2; declared5.4 proof remains pending. The baseline public-selector failure is tracked under startup .28.7 and is not a passing gate. The finite ADR0118 allowance and each actual candidate remain checked; startup .80 and all later verification/repair prerequisites retain their owners.
 
 ## Verification Log
+
+- `2026-11-27` .2.2.4.4: Control group and candidate92 pass with both next spellings and the removal control.
 
 - `2026-11-27` .2.2.4.3: Parent-owned trace plus boundary81 and structural205 per host.
 
@@ -2813,6 +2830,8 @@ Lua's boundary trace fixture passes focused checks. Eight reached PUC groups rem
 
 ## Commit Log
 
+- `2026-11-27` .2.2.4.4: `LUA-STARTUP-READING.2.2.4.4: select the keep edge in the Lua next fixture`.
+
 - `2026-11-27` .2.2.4.3: `LUA-STARTUP-READING.2.2.4.3: anchor the Lua boundary trace fixture`.
 
 - `2026-11-27` .2.2.4.2: `LUA-STARTUP-READING.2.2.4.2: assert Lua minimum-miss results`.
@@ -2938,6 +2957,8 @@ Lua's boundary trace fixture passes focused checks. Eight reached PUC groups rem
 - `SESSION-STARTUP-READING.3.6.0 - freeze exact Lua reading ownership and capacity intake` owns creation of this plan.
 
 ## Changelog
+
+- `2026-11-27` .2.2.4.4: Exercise next with an eligible keep slot and a skipped statement.
 
 - `2026-11-27` .2.2.4.3: Restore the trace fixture's action and boundary capture coverage.
 

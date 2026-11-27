@@ -114,7 +114,7 @@ docs/knowledge/lua-runtime-switch-statement-controls.md	TYPE-REFERENCE-BOOK.1.2.
 docs/knowledge/lua-runtime-tagged-record-construction.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	16635bdb5391402cb9b270bfb8f74ebbe4021cf0e64a54d00763aa5378038ab2
 docs/knowledge/lua-runtime-trace-events.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b23a25a2cce0a2b1c0ad338a008b19b1e07ed21047b77e2fb3959191581bd4f4
 docs/knowledge/lua-scalar-numeric-runtime.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	10c0720da49fdcd64dd3555440d1bd9941c37fc080ab07b0d6a37263a1df6999
-docs/knowledge/lua-semantic-admission-source-alias-consumer-reading.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	1e123a8d347f56b568797b9fbac23e02593a9f3a816a76ef5d66df52d5618f7f
+docs/knowledge/lua-semantic-admission-source-alias-consumer-reading.md	LUA-STARTUP-READING.2.2.4.4	2332503a0f0dfbb26349654533f4bc16bd79cb06b18425e6e3fc27afb53c62a8
 docs/knowledge/lua-semantic-call-staged-projection-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9092a9148461d53b34d1b724c7fa89ed80a42cebb76dc6e777fe5d41e7026292
 docs/knowledge/lua-semantic-compilation-foundation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	09bdc4ef735af48613ad85eff07b316863d11ce67ba10f26e81430f0ab477780
 docs/knowledge/lua-semantic-foundation-observation-fixture-reading.md	LUA-STARTUP-READING.2.2.4.3	c29dbc7215de1f195244eda2f3176628a853e7fa81fb6901b840e090006ac64c

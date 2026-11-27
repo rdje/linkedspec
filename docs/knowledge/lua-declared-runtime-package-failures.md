@@ -85,3 +85,17 @@ events still fire for the matching slot. The complete existing trace group
 passes on both hosts, including trace/no-trace result equality, miss and
 recursion controls. The structural sequence and boundary capture suites remain
 green. `.2.2.4.3` owns the fixture correction.
+
+## Eligible keep slot in the next fixture
+
+The original source leaves `/keep/` as a catalog declaration while the only
+outgoing action edge is `-> Skip`. Both Lua hosts trace the `skip` match
+through byte 4 and then report no eligible match. See
+[[lua-active-edge-body-candidate-ownership]] for the governing rule.
+
+The fixture explicitly adds `/keep/ -> Top` and tracks the statement after
+`next()`. With `next()` the result is `["keep",0]` at cursor 8. Removing
+the statement gives `["keep",1]` at cursor 8, distinguishing control flow
+from ordinary repetition. Both hosts execute the book's complete example
+and pass the full control/local-store group. `.2.2.4.4` leaves the runtime
+and its authored outgoing slot rules unchanged.

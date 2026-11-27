@@ -162,9 +162,9 @@ Top::
 Input `x` returns `8`. Changing the selector to `"z"` returns the default value
 `9`. Explicit semicolons between these same statements give the same behavior.
 
-### Dart action-choice iterations
+### Action-choice iterations in Dart and Lua
 
-In Dart's Default/OR action-choice execution, authored outgoing edges select
+In Dart and Lua's Default/OR action-choice execution, authored outgoing edges select
 the eligible regex slots. Add an edge for a declaration that should participate
 in that choice. For example:
 
@@ -179,11 +179,11 @@ Skip:
  /skip/
 ```
 
-On `skipkeep`, this returns `["keep",0]` at cursor8. The next statement skips
+On `skipkeep`, this returns `["keep",0]` at cursor 8. The next statement skips
 the rest of that action before the following iteration. Both `next` and
 `next()` support ordinary statement separators. Removing the whole next
-statement instead returns `["keep",1]`. The `/keep/ -> Top` edge explicitly
-admits the keep slot; its catalog declaration alone is not an action candidate.
+statement returns `["keep",1]`. The `/keep/ -> Top` edge explicitly adds the
+keep slot to the action choice.
 
 ## Control-flow expression forms
 
