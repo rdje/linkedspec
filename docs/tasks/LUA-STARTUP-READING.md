@@ -224,7 +224,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
   Physical reading: All 1,500 scoped fragments /51,687 bytes read in ten complete windows. Interpreter reading finishes; the JSON suffix remains .1.11-owned. Exact scope/digests, comprehension, canonical reconciliation and native replay: docs/knowledge/lua-interpreter-json-reading-and-option-table-gap.md.
   Findings: Existing .2.8 gains separately decomposed .2.8.3/.4 for false optional-table normalization across engine/parse/execute/traced aliases. Preserve numeric-field .2.8.1/.2 and every earlier source/repair owner. No new repair root or implementation change.
-  Verification: Lua .1.10 reads the interpreter suffix and JSON prefix in ten complete windows: 1,500 fragments /51,687 bytes; cumulative 10/51, 14,445 fragments /558,251 bytes. All 99 Lua sources remain baseline-identical; interpreter reading is complete. Both installed hosts pass runtime/JSON 68, cursor 108 and observation 43 assertions, 438 total. Five false option-table acceptances per host extend existing .2.8 through separate repair/proof children .2.8.3/.4. Neutral cursor 60 and root 54 mutations pass. All ten local repair roots and startup .37.1/.28.7 remain pending; the earlier public-selector baseline failure stays open. No declared PUC 5.4, full gate or corpus pass is claimed. Next .1.11; startup prerequisites and ADR0118 remain. Independent reconstruction passes all 99 sources/51 groups/149 ranges and the exact native replay payload. Preservation retains 1,382 prior source/card/decision/history files, 2,461 unchanged prior task nodes and all 62 Known headings; exactly two pending option-table repair nodes are added. Knowledge is 1096/8804, memory 60 lines, histories 284/431 (notes warning, no rollover) and rendered book passes. The existing 10,044,276-byte search-index warning retains startup .41.9 ownership; normal doctrine hooks govern landing.
+  Verification: Exact original field in `docs/knowledge/lua-interpreter-json-reading-and-option-table-gap.md`.
   Commit: `LUA-STARTUP-READING.1.10 - finish interpreter reading and own option table validation`
 
 - ID: `LUA-STARTUP-READING.1.11`
@@ -1294,7 +1294,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Status: `pending`
   Goal: Independently verify complete string boundaries and close the parser repair.
   Dependencies: .2.5.1 committed cleanly; .2.2 primary identity available.
-  Canonical prerequisite: Bind .2.5.1 and any later reviewed parser transitions in the historical objective audit without refreshing the original image.
+  Canonical prerequisite: Bind reviewed Lua parser and resolver transitions (.2.5.1/.2.6.1/.2.7.1) in the historical objective audit without refreshing the original images.
   Acceptance: Reexecute the frozen malformed and valid controls through direct ActionIR, compiled specification and supported reconstructed/generated routes. Verify exact diagnostics/spans, preserve current escaping and quote equivalence, update public limitations only after the selected component proof passes.
   Verification: `pending`
   Commit: `pending`
@@ -1350,13 +1350,26 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.7.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `1bd00a100734cbb14de658f46faeaed09673112e`
   Goal: Reconcile switch projection with complete ActionIR contract traversal.
   Scope: action_contracts.lua control_switch traversal, necessary parser projection invariants and focused diagnostic tests.
   Dependencies: Parent .2.7 prerequisites.
   Acceptance: Preserve diagnostics for leading/interleaved/trailing non-branches and every duplicate default, including caller-constructed nodes; valid branch contracts appear once in authored order. Keep existing structural/runtime policy and exact Unicode spans.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Five omitted diagnostics with Unicode spans, valid order and bodyless controls, package12, malformed runtime preflight and worked book per host.
+  Canonical trigger: Independent verification under .2.7.2 and historical source admission under .2.5.2.
+  Claim verification: none: Authored diagnostic and runtime control cases.
+  Verification: All five preimage diagnostic omissions are repaired on PUC5.4.8 and LuaJIT. Valid and runtime checks pass.
+  Commit: `LUA-STARTUP-READING.2.7.1: retain Lua attached switch body diagnostics`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Five exact projection omissions per supported runtime.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `control_switch` prefers projected branches.
+  - [x] **FIX** — Visit authored body once when present.
+  - [x] **ADDRESSED (verified)** — Exact ordered diagnostics and Unicode spans.
+  - [x] **NO REGRESSION** — Valid static, bodyless controls and runtime preflight.
+  - [x] **LOCKSTEP** — Execute and render the diagnostic example.
 
 - ID: `LUA-STARTUP-READING.2.7.2`
   Status: `pending`
@@ -2822,10 +2835,11 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.7.1` | `pending` | Account for the full attached-switch body in static diagnostics. |
+| 1 | `LUA-STARTUP-READING.2.8.1` | `pending` | Reject an explicit false engine iteration limit. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
+| 5 | `LUA-STARTUP-READING.2.7.2` | `pending` | Verify switch diagnostics and preflight across supported carriers after implementation. |
 
 ## Decisions
 

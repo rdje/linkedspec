@@ -2867,6 +2867,7 @@ test("ActionIR final codeblock syntax is generic and structurally equivalent", f
 end)
 
 test("ActionIR parses attached controls and preserves unsupported structure", function()
+  dofile("lua/test/attached_switch_contract_body_test.lua")
   local branches = linkedspec.parse_action_block(
     'if(false) { set(out, "bad") } elseif(true) { set(out, "yes") } else { set(out, "no") }'
   )

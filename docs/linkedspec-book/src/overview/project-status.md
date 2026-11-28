@@ -2082,16 +2082,12 @@ LuaJIT. Empty and nested harrays, eager blocks and helper construction retain
 their behavior. See the [Lua integration guide](../public-api/integration-lua.md#inspect-an-actionir-harray-literal)
 for the diagnostic span. Independent carrier verification remains under `.2.6.2`.
 
-**Known Lua contract limitation — incomplete switch diagnostics:** attached switches
-retain a complete body, but static contract resolution visits the extracted cases
-and final default. A trailing unknown call or a replaced earlier default can therefore
-lose its diagnostic while resolution reports success. Resolving the retained body
-exposes it. Lua runtime validation separately checks every body statement and rejects
-invalid branches/duplicate defaults before evaluating the subject. This reading
-confirms that runtime source boundary without claiming fresh carrier execution.
-Lua `.2.7.1` owns complete static diagnostics and `.2.7.2` independent static/runtime
-verification. Exact evidence and selected authority/parser replay:
-`docs/knowledge/lua-parser-authority-reading-and-member-omission.md`.
+**Lua attached-switch diagnostics:** static contract resolution walks the full
+authored body, including non-branch calls and earlier default bodies. Valid
+branches contribute contracts once in source order. On PUC 5.4.8 and LuaJIT,
+the runtime rejects invalid branches and duplicate defaults before evaluating
+the subject. See the [Lua integration guide](../public-api/integration-lua.md#inspect-static-diagnostics-in-an-attached-switch)
+for a worked example. Independent carrier verification remains under `.2.7.2`.
 
 **Approved Julia evidence capacity:** the director granted Knowledge lines
 72,000→79,000 and decision-record lines12,000→13,000 under ADR0116. The finite

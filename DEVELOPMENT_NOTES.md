@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-28 — retain Lua attached switch body diagnostics
+
+Static traversal now prefers the retained body after resolving the switch arguments. The source-ordered traversal reports unknown calls outside branches and in earlier default bodies. Projections remain the fallback for bodyless caller nodes. PUC 5.4.8 and LuaJIT pass the exact Unicode spans, twelve selected package groups and malformed runtime cases with an `exit_now` subject sentinel. Runtime execution retains its existing structural validation. Independent carriers remain .2.7.2-owned.
+
 ## 2026-11-28 — reject incomplete Lua harray members
 
 The brace classifier retains the first pairless member during classification. When the other members form pairs it reports `harray_member_missing_separator` at the authored span. The historical four omissions and three nested and Unicode rows fail correctly on each host. The native compiler rejects the incomplete source. The valid twin quotes its fixed field names and returns the complete nested value. The package literal group, Hash510, and scoped `with` checks pass on each host. Independent carriers remain .2.6.2-owned.

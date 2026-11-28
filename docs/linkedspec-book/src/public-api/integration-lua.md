@@ -415,6 +415,31 @@ Quote fixed field names because keys are expressions. A nonempty brace
 expression with no top-level pair is an eager block. A colon inside a string
 or nested value stays part of that value.
 
+### Inspect static diagnostics in an attached switch
+
+The contract resolver walks the whole attached body in source order. It
+reports unknown calls in every branch and between branches, even when the
+runtime would reject the switch structure before evaluating its subject.
+
+```lua
+local linkedspec = require("linkedspec")
+local expression = linkedspec.parse_action_expression([[
+switch("ready") {
+ case("ready") { return("go") }
+ missing_trailing()
+}
+]])
+local resolution = linkedspec.resolve_action_expression_contracts(expression)
+assert(not resolution.ok and #resolution.diagnostics == 1)
+local diagnostic = resolution.diagnostics[1]
+assert(diagnostic.code == "unknown_helper")
+assert(diagnostic.source == "missing_trailing()")
+```
+
+The static check includes calls in both default bodies if the source has two.
+Runtime validation rejects the duplicate before running the subject or either
+branch.
+
 ## Package and relocate the application
 
 The launcher `bin/parse-words` derives its application root from its own location,

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua rejects incomplete harray members. Static switch diagnostics are next.
+Lua attached-switch diagnostics cover the entire body. Iteration limits are next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.6.1 verifies harray member diagnostics on both Lua hosts.
+LUA-STARTUP-READING.2.7.1 repairs five attached-switch diagnostic omissions.
 
 ## Next Action
 
-Account for the complete static switch body under LUA-STARTUP-READING.2.7.1.
+Validate explicitly supplied iteration limits under LUA-STARTUP-READING.2.8.1.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.7.1 — Static diagnostics preserve authored branches and malformed runtime preflight passes.
 - LUA-STARTUP-READING.2.6.1 — Seven exact harray member diagnostics pass on both Lua hosts.
 - LUA-STARTUP-READING.2.5.1 — Ten exact quoted-literal errors and valid controls pass per Lua host.
 - LUA-STARTUP-READING.2.4.1 — Diagnostic snippet and its quiet and sink contracts pass per host.
@@ -29,7 +30,6 @@ Account for the complete static switch body under LUA-STARTUP-READING.2.7.1.
 - LUA-STARTUP-READING.2.2.4.3 — Boundary trace and direct dependents pass per host.
 - LUA-STARTUP-READING.2.2.4.2 — Native and generated minimum-miss groups pass per host.
 - LUA-STARTUP-READING.2.2.4.1 — Final-only alias parser repair; neutral and selection checks pass per host.
-- LUA-STARTUP-READING.2.2.3 — Max-only cursor execution and contract checks pass per host.
 
 ## History
 

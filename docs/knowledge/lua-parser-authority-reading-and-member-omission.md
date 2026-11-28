@@ -6,12 +6,13 @@ answers:
   - why could Lua harray literals discard pairless members
   - how does Lua reject a harray member without a key/value separator
   - which task fixes Lua hash literal member completeness
-  - why can Lua switch contract resolution omit an unknown helper
+  - why could Lua switch contract resolution omit an unknown helper
+  - how does Lua resolve static contracts for a complete attached switch body
   - does Lua attached switch runtime validate its complete body
   - how was the private Lua authority tested without a native build
   - which part of Lua progressive authority was read in group four
 date: 2026-09-12
-status: exact group four read; focused harray repair passes; switch resolver repair pending
+status: exact group four read; focused harray and switch resolver repairs pass
 tags: [lua, parser, harray, switch, progressive, authority, reading, diagnostics]
 evidence: "LUA-STARTUP-READING.1.4 reads 1500 fragments /58,518 bytes from clean 344f4503b3601bf3349af6124fe1225af0322aa4. 272 selected existing private-authority assertions plus 13 parser boundary controls pass per measured runtime (PUC 5.5.1 and LuaJIT 2.1.1788460057). Four harray omission and two switch diagnostic omission controls per runtime are confirmed; .2.6/.2.7 own repairs and independent verification. All source bytes remain baseline-identical."
 reverify:
@@ -106,7 +107,7 @@ The compiler rejects a malformed member before execution. The valid twin returns
 `{"key":1,"nested":{"name":"é"}}` on both hosts. `.2.6.2` retains the independent
 carrier proof.
 
-# Confirmed switch diagnostic omission — Lua .2.7
+# Historical switch diagnostic omission
 
 The parser retains the full attached body but also extracts cases and one final
 default. The contract resolver prefers that projection whenever it is nonempty.
@@ -129,6 +130,24 @@ rejection without duplicate valid contracts; .2.7.2 independently checks static 
 runtime boundaries. Existing marker/value/attached behavior remains the reference.
 [[dart-attached-switch-body-omission]] and [[julia-attached-switch-body-omission]]
 retain their separately measured execution defects.
+
+# Corrected attached-switch contract traversal
+
+`.2.7.1` resolves the switch arguments and then uses the retained body when
+present. This visits leading, interleaved and trailing statements and every
+default body in order. The projected cases and default remain the fallback
+for a caller-constructed node without a retained body. Valid branch contracts
+appear once. The direct regression rejects five preimage outcomes, including a
+caller-constructed node with different projections, and preserves Unicode
+source spans for each diagnostic.
+
+Run `bash tools/run_lua_project_data.sh puc lua/test/attached_switch_contract_body_test.lua`
+and repeat with `luajit` using the configured pair in [[lua-staged-diagnostic-hard-caps]].
+The normal package control group includes the regression. The selected attached,
+marker and lazy control groups pass. Invalid body shape and duplicate defaults
+still produce `malformed_statement_control` before an `exit_now` subject can run.
+Runtime execution and parser projections keep their existing implementation.
+Independent carrier verification remains with `.2.7.2`.
 
 # Focused proof and declared-primary qualification
 

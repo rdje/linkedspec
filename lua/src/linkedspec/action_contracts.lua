@@ -579,11 +579,11 @@ local function resolver(function_registry)
       visit_access_segments(expr.segments)
     elseif kind == "control_switch" then
       visit_control(expr)
-      if #expr.cases > 0 or expr.default then
-        for _, case_expr in ipairs(expr.cases) do visit_expr(case_expr) end
-        if expr.default then visit_expr(expr.default) end
-      elseif expr.body then
+      if expr.body then
         visit_block(expr.body)
+      else
+        for _, case_expr in ipairs(expr.cases or {}) do visit_expr(case_expr) end
+        if expr.default then visit_expr(expr.default) end
       end
     elseif kind:sub(1, 8) == "control_" then
       visit_control(expr)
