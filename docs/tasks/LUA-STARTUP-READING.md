@@ -258,7 +258,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Physical reading: Eight complete 8192-byte windows cover bytes 261–65796 once; 65536 bytes /one LF fragment, selected-content SHA-256 02df32c7810984fba47e18c2cdb729bf65a02fd4e24564c91c5118edcc6ce174. An interrupted fourth window was reread fully before credit.
   Comprehension: Canonical frames and backend identities; semantic versus transport success; schemas, artifact digests, lowering-only policy, request limits and corpus lifecycle/input expectations. Exact window hashes, current-versus-dated counts and proof limits: docs/knowledge/lua-generated-mcp-first-byte-range-reading.md.
   Findings: No new runtime repair. Current-summary drift is corrected from an independent completed-node sum; all eleven Lua repairs and startup .37.1/.28.7 remain open.
-  Verification: Lua .1.12 reads generated MCP bytes 261–65796 in eight complete windows: one fragment /65,536 bytes; cumulative 12/51, 15,150 fragments /645,813 bytes. All 99 Lua sources remain baseline-identical. The 83,166-byte generated module is byte-fresh; both installed hosts pass 116 binding assertions each, 232 total. Admission governance rejects 141 mutations. The stale tree aggregate is corrected from completed-node totals. All eleven local repair roots and startup .37.1/.28.7 remain pending; the public-selector failure stays open. No declared PUC 5.4, full server, full gate or corpus pass is claimed. Next .1.13 reads the remaining generated payload bytes; startup prerequisites and ADR0118 remain. Memory, Knowledge, histories, rendered book, preservation and normal doctrine hooks govern landing.
+  Verification: Exact original field in `docs/knowledge/lua-generated-mcp-first-byte-range-reading.md`.
   Commit: `LUA-STARTUP-READING.1.12 - read generated MCP bytes and reconcile binding proof`
 
 - ID: `LUA-STARTUP-READING.1.13`
@@ -275,7 +275,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Physical reading: Three complete windows cover bytes 65797–73988,73989–82180,82181–83164; 17368 bytes /one fragment, selected-content SHA-256 d8abe2d6e689642cc64c6401bc6243142059e1dc5e7917d8f08c76d17f9e64ef. Literal and field terminator complete; final module line remains in .1.14.
   Comprehension: Complete request/response, shape/signature and tool schemas; four native/projected semantic payloads and exact artifact digest map. Canonical reconciliation, independent replay and explicit proof limits: docs/knowledge/lua-generated-mcp-payload-completion-reading.md.
   Findings: No new runtime defect; preserve eleven Lua repair roots and startup .37.1/.28.7.
-  Verification: Lua .1.13 reads generated MCP bytes 65797–83164 in three complete windows: one fragment /17,368 bytes; cumulative 13/51, 15,151 fragments /663,181 bytes. All 99 Lua sources remain baseline-identical. Independent reconciliation matches the canonical bundle, seven artifact digests, three embedded artifact values, 35 frames and four payload digests. Generator comparison and neutral transport validation pass, including 76 rejected mutations. The prior leaf retains the latest 232 native binding assertions; no new native run is counted. All eleven local repair roots and startup .37.1/.28.7 remain pending; the public-selector failure stays open. Next .1.14 reads the final module line, contract runtime, server and wire prefix; startup prerequisites and ADR0118 remain. Memory, Knowledge, histories, rendered book, preservation and normal doctrine hooks govern landing.
+  Verification: Exact original field in `docs/knowledge/lua-generated-mcp-payload-completion-reading.md`.
   Commit: `LUA-STARTUP-READING.1.13 - finish generated MCP payload reading and reconciliation`
 
 - ID: `LUA-STARTUP-READING.1.14`
@@ -1430,19 +1430,32 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.8.3`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `bd6438db24ce8c4780f654d6a2bfb95fd409efbd`
   Goal: Validate supplied public runtime option tables before applying omitted-table defaults.
   Dependencies: Parent .2.8 startup and declared-runtime prerequisites; preserve separately owned iteration-field work .2.8.1/.2.
   Scope: runtime_engine, runtime_parse and runtime_parse_with_trace options normalization in lua/src/linkedspec/interpreter.lua, plus their execute aliases and focused public API guidance.
   Acceptance: Default nil only and reject supplied false with the existing typed table error; preserve nil/empty/valid tables, true/number/string rejection, removed cursor-option diagnostics, caller-table preservation and disabled/active trace semantics. Show the five direct entry-point cases RED/GREEN without changing parse output or iteration behavior.
-  Verification: `pending`; exact five-route comparison is in docs/knowledge/lua-interpreter-json-reading-and-option-table-gap.md.
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Five direct routes, invalid and preserved options, both trace groups, diagnostics119, interpreter syntax and worked book per host.
+  Canonical trigger: Independent adapter proof under .2.8.4 and historical source admission under .2.5.2.
+  Claim verification: none: Authored option correctness cases.
+  Verification: Old false acceptance becomes exact typed table errors on all five routes per supported host.
+  Commit: `LUA-STARTUP-READING.2.8.3: reject false Lua runtime option tables`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Five public routes accept false on both hosts.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Three entry points default supplied false with `or`.
+  - [x] **FIX** — Default each omitted table only when nil.
+  - [x] **ADDRESSED (verified)** — Each direct route emits its established typed error.
+  - [x] **NO REGRESSION** — Valid options, false results, trace copies and cursor diagnostics pass.
+  - [x] **LOCKSTEP** — Execute and render the worked runtime options example.
 
 - ID: `LUA-STARTUP-READING.2.8.4`
   Status: `pending`
   Goal: Independently verify nil-only runtime option-table defaults across supported public callers.
   Dependencies: .2.8.3 committed cleanly.
-  Acceptance: Exercise engine/parse/execute/traced entry points and applicable loaded/generated adapters with independent absent/false/invalid/valid option tables on supported PUC and LuaJIT. Assert unchanged typed diagnostics, input/caller-table preservation and successful result identity. Close parent .2.8 only after all eight children and public/Knowledge evidence agree.
+  Acceptance: Exercise engine/parse/execute/traced entry points and applicable loaded/generated adapters with independent absent/false/invalid/valid option tables on supported PUC and LuaJIT. Assert unchanged typed diagnostics, input/caller-table preservation and successful result identity. Parent closeout requires every child defined under .2.8.
   Verification: `pending`
   Commit: `pending`
 
@@ -2848,12 +2861,13 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.8.3` | `pending` | Validate explicitly supplied runtime option tables. |
+| 1 | `LUA-STARTUP-READING.2.8.5` | `pending` | Validate supplied matching cursors and register options. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
 | 5 | `LUA-STARTUP-READING.2.7.2` | `pending` | Verify switch diagnostics and preflight across supported carriers after implementation. |
 | 6 | `LUA-STARTUP-READING.2.8.2` | `pending` | Independently verify iteration field forwarding after implementation. |
+| 7 | `LUA-STARTUP-READING.2.8.4` | `pending` | Independently verify direct and adapter option tables after implementation. |
 
 ## Decisions
 

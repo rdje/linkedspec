@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-28 — reject false Lua runtime option tables
+
+LUA-STARTUP-READING.2.8.3 validates supplied runtime option tables on five public routes. Omitted and empty tables, false parse values and caller-owned trace options retain their behavior on PUC Lua and LuaJIT.
+
 ## 2026-11-28 — reject false Lua iteration limits
 
 LUA-STARTUP-READING.2.8.1 rejects an explicit false `max_iterations` through the existing typed error. Omitted and positive limits, while cutoffs and rule-local cursor execution pass on both Lua hosts.

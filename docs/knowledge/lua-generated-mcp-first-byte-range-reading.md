@@ -155,3 +155,9 @@ startup .3.6 change), all 63 prior Known headings, both exact history suffixes a
 the live-history query section. Memory is 60 lines; history roots are 298 and
 445 lines, within their 512-line caps. The book renders; its existing search-index
 size warning remains owned by startup .41.9. No archive rollover is required.
+
+# Exact closed .1.12 verification field
+
+```text
+  Verification: Lua .1.12 reads generated MCP bytes 261–65796 in eight complete windows: one fragment /65,536 bytes; cumulative 12/51, 15,150 fragments /645,813 bytes. All 99 Lua sources remain baseline-identical. The 83,166-byte generated module is byte-fresh; both installed hosts pass 116 binding assertions each, 232 total. Admission governance rejects 141 mutations. The stale tree aggregate is corrected from completed-node totals. All eleven local repair roots and startup .37.1/.28.7 remain pending; the public-selector failure stays open. No declared PUC 5.4, full server, full gate or corpus pass is claimed. Next .1.13 reads the remaining generated payload bytes; startup prerequisites and ADR0118 remain. Memory, Knowledge, histories, rendered book, preservation and normal doctrine hooks govern landing.
+```

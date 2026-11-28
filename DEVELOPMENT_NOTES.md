@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-28 — reject false Lua runtime option tables
+
+Engine construction, parse and traced parse substitute defaults only for nil. Execute aliases inherit the same checks. Both runtimes reproduce the five old false acceptances and now return their exact typed table errors. Removed cursor diagnostics, caller option identity, enabled and disabled trace, and the 119 diagnostic sink assertions pass per host. Independent adapter proof remains .2.8.4-owned.
+
 ## 2026-11-28 — reject false Lua iteration limits
 
 The constructor now defaults only a nil limit. The complete existing while group reaches the new regression and fails solely on false with the old source. Both hosts now reject the eight supplied invalid controls, retain 10,000 on omission and preserve positive counts, loop cutoffs and all 108 focused cursor assertions. Independent option forwarding stays .2.8.2-owned.

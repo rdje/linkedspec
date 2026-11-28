@@ -110,8 +110,8 @@ docs/knowledge/lua-gap-early-ls-return-cursor-drift.md	TYPE-REFERENCE-BOOK.1.2.2
 docs/knowledge/lua-gap-logical-map-consumer-reading.md	LUA-STARTUP-READING.2.24.5.1	2d9127666f7a33acf3c789f0e7c2e5e0b12e74651913878d234ce1120b5b5acb
 docs/knowledge/lua-gap-slot-record-selection-guard.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2c7377b5418eb79eb813111bbdee9d63b1fa8bfc9efbd6de6d6fb0462cd59718
 docs/knowledge/lua-gap-string-result-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b6c11f2d526e9822226333a80febd70870469f4555fbbe297876b232b47da8c0
-docs/knowledge/lua-generated-mcp-first-byte-range-reading.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f02e75deba8e6e7d06963d89a5bb0939646231a2c861ab78319a09f2b3041a11
-docs/knowledge/lua-generated-mcp-payload-completion-reading.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d1df96ff4d28f1ee7236bbaf7cb40933c1e7041bdb1eb26f4fa38f8eb81d46a0
+docs/knowledge/lua-generated-mcp-first-byte-range-reading.md	LUA-STARTUP-READING.2.8.3	576afaa9350de4e5e6d5541a7d50169b23a9377400efdd69f682517bb1ea35a3
+docs/knowledge/lua-generated-mcp-payload-completion-reading.md	LUA-STARTUP-READING.2.8.3	d3aa22f917f57152cd8934855fa7c8eb45f7ecf402e7e31591c01280258e6a04
 docs/knowledge/lua-generated-source-accepted-subset.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2a3021af56634e3ba637339bb916929084586db3d04ee10ccce73dec848e665f
 docs/knowledge/lua-generated-source-emitter-core.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	1f0e95b0dfe12fcdb935d805b9781ba25a49964090599532c626591a737fc493
 docs/knowledge/lua-generated-source-family-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b065077853dbd620ca04959ef2373db3fcc270f6dc96ff5971b7d73615e38697

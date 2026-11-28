@@ -459,6 +459,27 @@ assert(not ok and linkedspec.is_runtime_interpreter_error(failure))
 assert(failure.message == "max_iterations must be a positive integer")
 ```
 
+### Supply runtime options
+
+`runtime_engine`, `runtime_parse`, `runtime_execute` and the traced variants
+accept an options table. Omit the argument or use `{}` for defaults. A supplied
+boolean, number or string raises a typed table error. Traced calls copy the
+options before installing their emitter.
+
+```lua
+local linkedspec = require("linkedspec")
+local source = 'Top::\n /x/\n E { return(false) }\n'
+local compiled = linkedspec.compile_spec(linkedspec.parse_spec(source))
+local engine = linkedspec.runtime_engine(compiled)
+
+assert(linkedspec.runtime_parse(engine, "x").value == false)
+assert(linkedspec.runtime_execute(engine, "x", {}).value == false)
+
+local ok, failure = pcall(linkedspec.runtime_execute, engine, "x", false)
+assert(not ok and linkedspec.is_runtime_interpreter_error(failure))
+assert(failure.message == "runtime parse options must be a table")
+```
+
 ## Package and relocate the application
 
 The launcher `bin/parse-words` derives its application root from its own location,

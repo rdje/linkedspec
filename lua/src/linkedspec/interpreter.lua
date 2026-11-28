@@ -162,7 +162,7 @@ end
 
 function M.runtime_engine(compiled, options)
   if compiled_spec.node_type(compiled) ~= "CompiledSpec" then fail("runtime engine expects CompiledSpec") end
-  options = options or {}
+  if options == nil then options = {} end
   if type(options) ~= "table" then fail("runtime engine options must be a table") end
   M.reject_removed_runtime_options(options, options.spec_name, options.spec_path)
   local max_iterations = options.max_iterations
@@ -6768,7 +6768,7 @@ function M.runtime_parse(engine, input, options)
   local observation = require("linkedspec.semantic_observation")
   if M.node_type(engine) ~= "LinkedSpecRuntimeEngine" then fail("runtime_parse expects runtime engine") end
   if type(input) ~= "string" then fail("runtime input must be a string") end
-  options = options or {}
+  if options == nil then options = {} end
   if type(options) ~= "table" then fail("runtime parse options must be a table") end
   M.reject_removed_runtime_options(options, engine.spec_name, engine.spec_path)
   if options.diagnostic_sink ~= nil and type(options.diagnostic_sink) ~= "function" then
@@ -6963,7 +6963,7 @@ function M.runtime_parse_with_trace(engine, input, config, options)
   if not trace.is_trace_config(config) then
     fail("runtime_parse_with_trace expects LinkedSpecTraceConfig")
   end
-  options = options or {}
+  if options == nil then options = {} end
   if type(options) ~= "table" then fail("runtime parse options must be a table") end
   local parse_options = {}
   for key, value in pairs(options) do parse_options[key] = value end

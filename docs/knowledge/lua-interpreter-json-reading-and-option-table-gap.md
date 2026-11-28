@@ -9,7 +9,7 @@ answers:
   - which task owns nil-only Lua runtime option-table defaults
   - which JSON and runtime controls support Lua reading group ten
 date: 2026-09-12
-status: exact group ten read; runtime table validation owned by .2.8.3 and .2.8.4
+status: Focused runtime table verification passes. Exact group ten reading is retained.
 tags: [lua, reading, interpreter, json, options, cursor, observation]
 evidence: "LUA-STARTUP-READING.1.10 reads 1500 fragments /51687 bytes from 7d3fb5427634cbbc5b80214149e37afbf48038b0, completing interpreter.lua and reading json.lua 1-282. Runtime/JSON68, cursor108 and observation43 assertions pass per installed host,438 total. Separate five-route false-options observations extend existing .2.8 with two bounded repair/proof children."
 reverify:
@@ -93,7 +93,7 @@ Canonical retrieval covered [[lua-root-rule-selection-routes]],
 remain dated evidence. The fresh cursor consumer reports 108, not the older
 110-assertion initial execution count or 119-assertion composed admission count.
 
-# Explicit false option tables bypass validation
+# Historical false option-table bypass
 
 | Public entry | Omitted / empty table | true / number 0 / string | false |
 | --- | --- | --- | --- |
@@ -115,6 +115,22 @@ additional option surfaces before expansion. Preserve valid/omitted options,
 caller-table identity, removed-option diagnostics, trace behavior and parse results.
 All ten local repair roots retain startup reading/book/policy and declared-runtime
 prerequisites. No production source changes in this leaf.
+
+# Corrected public runtime option tables
+
+`.2.8.3` substitutes an empty table only for nil at the engine, parse and
+traced parse owners. Execute remains an alias of parse in both forms. PUC Lua
+5.4.8 and LuaJIT reproduce all five acceptances before the change. The same
+cases now reach the existing typed table checks. Omitted and empty tables
+preserve the false result, and active or disabled traced execution keeps the
+caller-provided table and writer intact. The removed cursor-option check
+still reports `parse_mode_override_removed` at `prepare_options`.
+
+Use the pair in [[lua-staged-diagnostic-hard-caps]] and run
+`bash tools/run_lua_project_data.sh puc lua/test/runtime_option_table_boundary_test.lua`
+on both `puc` and `luajit`. The package trace-controls group calls this test.
+The adjacent trace sinks group and the diagnostic output contract pass on
+both hosts. Independent adapter verification remains with `.2.8.4`.
 
 # Focused proof and limits
 

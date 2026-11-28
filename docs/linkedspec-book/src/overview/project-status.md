@@ -1934,13 +1934,12 @@ limit checks pass on PUC 5.4.8 and LuaJIT. The [Lua integration guide](../public
 shows both valid and invalid construction. Independent forwarding verification
 remains under `.2.8.2`.
 
-The separately tracked validation problem affects supplied runtime option tables. Engine,
-parse/execute and traced parse/execute accept `false` as default options while
-rejecting other tested non-table values. An omitted value or `{}` remains valid.
-Lua `.2.8.3` owns nil-only table defaulting and `.2.8.4` independent caller/alias
-verification, separately from the iteration field. Existing typed errors and
-valid parse results must remain unchanged. Exact five-route proof:
-`docs/knowledge/lua-interpreter-json-reading-and-option-table-gap.md`.
+**Lua runtime option tables:** engine, parse, execute and the traced variants
+reject an explicit `false` with their existing typed table errors. Omitted and
+empty tables remain valid. Both Lua hosts preserve false parse values, the
+removed cursor-option diagnostic and caller-owned trace options. The
+[Lua integration guide](../public-api/integration-lua.md#supply-runtime-options)
+shows the boundary. Independent adapter verification remains under `.2.8.4`.
 
 Matching has the same defaulting gap: false seek/consume/required-slot cursors,
 register cursors and register option tables silently become defaults. Other tested

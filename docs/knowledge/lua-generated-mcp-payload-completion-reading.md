@@ -160,3 +160,9 @@ startup .3.6 change), all 63 prior Known headings, both exact history suffixes a
 the live-history query section. The completed-node sum is 13 /15,151 /663,181.
 Memory is 60 lines; history roots are 305 and 452 lines within their caps. The
 book renders with the existing search-index warning owned by startup .41.9.
+
+# Exact closed .1.13 verification field
+
+```text
+  Verification: Lua .1.13 reads generated MCP bytes 65797–83164 in three complete windows: one fragment /17,368 bytes; cumulative 13/51, 15,151 fragments /663,181 bytes. All 99 Lua sources remain baseline-identical. Independent reconciliation matches the canonical bundle, seven artifact digests, three embedded artifact values, 35 frames and four payload digests. Generator comparison and neutral transport validation pass, including 76 rejected mutations. The prior leaf retains the latest 232 native binding assertions; no new native run is counted. All eleven local repair roots and startup .37.1/.28.7 remain pending; the public-selector failure stays open. Next .1.14 reads the final module line, contract runtime, server and wire prefix; startup prerequisites and ADR0118 remain. Memory, Knowledge, histories, rendered book, preservation and normal doctrine hooks govern landing.
+```

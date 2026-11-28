@@ -224,6 +224,7 @@ test("backend status is a fresh structured value", function()
 end)
 
 test("trace controls expose ordered levels immutable config and structured primitives", function()
+  dofile("lua/test/runtime_option_table_boundary_test.lua")
   assert_equal(linkedspec.parse_trace_level("quiet"), linkedspec.TRACE_NONE, "quiet alias")
   assert_equal(linkedspec.parse_trace_level("med"), linkedspec.TRACE_MEDIUM, "medium alias")
   assert_equal(linkedspec.parse_trace_level("verbose"), linkedspec.TRACE_DEBUG, "debug alias")

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua validates explicit iteration limits. Runtime option tables are next.
+Lua validates supplied runtime option tables. Matching defaults are next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.8.1 rejects an explicit false iteration limit.
+LUA-STARTUP-READING.2.8.3 rejects explicit false on all five direct routes.
 
 ## Next Action
 
-Validate supplied direct runtime option tables under LUA-STARTUP-READING.2.8.3.
+Validate matching cursor and register defaults under LUA-STARTUP-READING.2.8.5.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.8.3 — Direct runtime options, trace and diagnostic checks pass per host.
 - LUA-STARTUP-READING.2.8.1 — Explicit false limit rejects and while and cursor checks pass per host.
 - LUA-STARTUP-READING.2.7.1 — Static diagnostics preserve authored branches and malformed runtime preflight passes.
 - LUA-STARTUP-READING.2.6.1 — Seven exact harray member diagnostics pass on both Lua hosts.
@@ -29,7 +30,6 @@ Validate supplied direct runtime option tables under LUA-STARTUP-READING.2.8.3.
 - LUA-STARTUP-READING.2.2.4.5 — Explicit Unicode entry, two rewind targets and cursor restoration pass.
 - LUA-STARTUP-READING.2.2.4.4 — The keep slot and skipped statement verify on both hosts.
 - LUA-STARTUP-READING.2.2.4.3 — Boundary trace and direct dependents pass per host.
-- LUA-STARTUP-READING.2.2.4.2 — Native and generated minimum-miss groups pass per host.
 
 ## History
 

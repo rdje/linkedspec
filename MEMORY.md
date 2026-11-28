@@ -1,19 +1,19 @@
 # MEMORY
 
-- activation_commit: `f6b86aa1cac7f021d4df8f80d562c2c65dc14c9f` — clean activation for explicit iteration limit validation.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.8.1`, subject `LUA-STARTUP-READING.2.8.1: reject false Lua iteration limits`.
-- active_work_unit: `LUA-STARTUP-READING.2.8.3` owns explicit runtime option table validation.
+- activation_commit: `bd6438db24ce8c4780f654d6a2bfb95fd409efbd` — clean activation for direct runtime option table validation.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.8.3`, subject `LUA-STARTUP-READING.2.8.3: reject false Lua runtime option tables`.
+- active_work_unit: `LUA-STARTUP-READING.2.8.5` owns matching cursor and register defaults.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Reproduce false runtime option tables in five direct routes and default only when the table is absent.
+- next_action: Reproduce false cursors and register options through the normal Lua matching API and default only nil.
 - in_flight_uncommitted: None after landing this slice; no running job.
-- latest_checkpoint: Explicit false iteration limits fail with the existing typed error. The while cutoff, cursor108 and exact book pass on both Lua hosts.
-- current_home: docs/knowledge/lua-interpreter-json-reading-and-option-table-gap.md owns the direct tables. The field repair is in lua-interpreter-prefix-reading-and-iteration-option-gap.md. Use the controlled pair in lua-staged-diagnostic-hard-caps.md.
+- latest_checkpoint: All five runtime routes reject false with exact typed table errors. Trace, diagnostics119 and book checks pass per host.
+- current_home: docs/knowledge/lua-json-matching-reading-and-integer-encoding-gap.md owns matching defaults. Direct table repair is in lua-interpreter-json-reading-and-option-table-gap.md. Use the controlled pair in lua-staged-diagnostic-hard-caps.md.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
 - other_product_homes: docs/knowledge/dart-large-number-helper-corruption.md; docs/knowledge/dart-helper-unicode-order-gap.md; docs/knowledge/dart-slice-end-overflow.md. Use Knowledge Map if a path/query changed; do not excavate old live chronology.
 - canonical_boundary: Complete dual-ABI Lua conformance and regex diagnostic admission landed at 1c40f0795 with an exact receipt. Lua carrier .2.24.6 and shared parity .54.3 remain deferred during defect fixes. Julia selector admission stays .2.23.2-owned.
-- deferred_verification: Lua .2.4.2/.2.5.2/.2.6.2/.2.7.2/.2.8.2, with exact historical Lua source transitions under .2.5.2; Julia2.22.3/2.23.2/2.24.2; Dart2.22.2/2.23.2/70.3 and older native admission leaves retain owners until the product set is ready; startup54.3/full3.2/51.1 remain.
+- deferred_verification: Lua .2.4.2/.2.5.2/.2.6.2/.2.7.2/.2.8.2/.2.8.4, with exact historical Lua source transitions under .2.5.2; Julia2.22.3/2.23.2/2.24.2; Dart2.22.2/2.23.2/70.3 and older native admission leaves retain owners until the product set is ready; startup54.3/full3.2/51.1 remain.
 - deferred_decisions: Hard caps settled and native/carrier adoption complete under shared2.17.3; canonical receipt governs landing. Mixed2.12.4 and Entry3.2.3.1 retain nonblocking questions.
 - secondary_findings: DART2.30 owns node charge27 versus peer1; DART2.27/ SPEC…7.2.2.1 retain their prior secondary owners.
 - discussion: PARSER-AUTHORING-APIS.8–.12/closure6 stay deferred. Canonical docs/knowledge/parser-authoring-dbinp-intake.md owns the service/AST agenda; prefer coherent native APIs with no additional mandatory file, optional manifests only after a worked flow proves need.
