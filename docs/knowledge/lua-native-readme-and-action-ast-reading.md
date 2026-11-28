@@ -9,7 +9,8 @@ answers:
   - which task owns the Lua runtime and header version mismatch with policy
   - why can malformed native regex patterns crash PUC Lua 5.5.1
   - how do Lua regex compile errors preserve the PCRE2 byte offset and message
-  - why does the Lua README diagnostic example produce zero events
+  - why did the old Lua README diagnostic example produce zero events
+  - how can an embedded Lua caller verify and capture a diagnostic event
   - where is the September twelve Lua crash report retained
 date: 2026-09-12
 status: group two read; native diagnostics repaired and independently verified on both supported hosts
@@ -246,8 +247,12 @@ measured runtimes the result remains `child`, events is empty and line 1208's
 adding only `say("diagnostic")` before that return yields exactly one event:
 helper_name `say`, rule_label `Child`, message `diagnostic` plus LF; the result is
 unchanged. This identifies a missing documentation precondition, not a broken sink.
-Lua .2.4.1 owns the executable example repair; .2.4.2 independently executes the
-exact corrected documentation on supported runtimes after startup prerequisites.
+The historical recipe below repeats the mismatch on the restored PUC 5.4.8
+pair and LuaJIT 2.1.1788460057 at `1c40f079536fe0c80b5b4fc611bd2401eb508c85`.
+Lua .2.4.1 gives the example its own diagnostic-producing engine. Both parses
+return `child` and the sink receives exactly one event with the fields above.
+The mdBook includes that exact snippet from the README. Independent closeout
+remains with .2.4.2.
 
 The original combined probe is retained at
 `.linkedspec-data/scratch/lua12/readme-native-probe.lua` (SHA-256
@@ -261,7 +266,8 @@ changes; after repair, use the new owning verification instead.
 bash tools/project_data_run.sh python3 - <<'LUA_README_DIAGNOSTIC'
 from pathlib import Path
 import re
-readme=Path('lua/README.md').read_text()
+from subprocess import check_output
+readme=check_output(['git','show','1c40f079536fe0c80b5b4fc611bd2401eb508c85:lua/README.md'],text=True)
 def block_after(marker):
     tail=readme.split(marker,1)[1]
     return re.search(r'```lua\n(.*?)\n```',tail,re.S)[1]
@@ -293,6 +299,34 @@ bash tools/run_lua_project_data.sh luajit .linkedspec-data/scratch/lua12/readme-
 These commands may still encounter the separately measured OS import wait.
 Record executable and pkg-config identities with every replay; an unversioned
 PUC invocation does not establish declared 5.4 conformance.
+
+# Run the corrected Lua README diagnostic example
+
+Select PUC 5.4.8 and LuaJIT with the matching development packages as described
+in [[lua-staged-diagnostic-hard-caps]]. Execute the exact shared snippet and
+check both streams. The first call supplies no sink. The second records the
+event in memory while preserving the same returned value and structural output.
+
+```bash
+bash tools/project_data_run.sh python3 - <<'LUA_DIAGNOSTIC_EXAMPLE'
+from pathlib import Path
+import subprocess
+
+readme = Path("lua/README.md").read_text()
+start = "-- ANCHOR: lua-native-diagnostic-sink\n"
+end = "-- ANCHOR_END: lua-native-diagnostic-sink\n"
+assert readme.count(start) == readme.count(end) == 1
+snippet = readme.split(start, 1)[1].split(end, 1)[0]
+assert snippet.endswith("\n")
+for host in ("puc", "luajit"):
+    run = subprocess.run(
+        ["bash", "tools/run_lua_project_data.sh", host, "-"],
+        input=snippet, text=True, capture_output=True,
+    )
+    assert (run.returncode, run.stdout, run.stderr) == (0, "", ""), (host, run)
+    print(f"{host}: README assertions pass with empty stdout and stderr")
+LUA_DIAGNOSTIC_EXAMPLE
+```
 
 # Exact scope replay
 

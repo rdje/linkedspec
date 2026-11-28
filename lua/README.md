@@ -1210,9 +1210,27 @@ assert(result.output[1] == "child")
 assert(result.cursor_code_unit == 2)
 ```
 
-Diagnostic helpers are opt-in at the embedding boundary:
+Diagnostic helpers are opt-in at the embedding boundary. This engine explicitly
+emits a message and returns a separate parse value.
 
 ```lua
+-- ANCHOR: lua-native-diagnostic-sink
+local linkedspec = require("linkedspec")
+local source = [[
+Top::
+ /a/ -> Child
+ E { return(retv) }
+
+Child:
+ /b/
+ E { say("diagnostic"); return("child") }
+]]
+local compiled = linkedspec.compile_spec(linkedspec.parse_spec(source))
+local engine = linkedspec.runtime_engine(compiled)
+
+local quiet = linkedspec.runtime_parse(engine, "ab")
+assert(quiet.matched and quiet.value == "child" and quiet.output[1] == "child")
+
 local events = {}
 local result = linkedspec.runtime_parse(engine, "ab", {
   diagnostic_sink = function(event)
@@ -1220,8 +1238,14 @@ local result = linkedspec.runtime_parse(engine, "ab", {
   end,
 })
 
--- RuntimeDiagnosticOutputEvent fields are helper_name, rule_label, and message.
-assert(linkedspec.interpreter.node_type(events[1]) == "RuntimeDiagnosticOutputEvent")
+assert(result.matched and result.value == "child" and result.output[1] == "child")
+assert(#events == 1)
+local event = events[1]
+assert(linkedspec.interpreter.node_type(event) == "RuntimeDiagnosticOutputEvent")
+assert(event.helper_name == "say")
+assert(event.rule_label == "Child")
+assert(event.message == "diagnostic\n")
+-- ANCHOR_END: lua-native-diagnostic-sink
 ```
 
 `print(value, ...)` concatenates eager scalar-text values; `say(value, ...)` adds one newline;

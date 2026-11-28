@@ -1,19 +1,19 @@
 # MEMORY
 
-- activation_commit: `5e4d37ec5feb27045eadf32655b831c478312c0a` — clean activation for complete declared-runtime conformance.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.2.2`, subject `LUA-STARTUP-READING.2.2.2: verify declared Lua runtime conformance`.
-- active_work_unit: `LUA-STARTUP-READING.2.4.1` owns the failing diagnostic-sink example.
+- activation_commit: `1c40f079536fe0c80b5b4fc611bd2401eb508c85` — clean activation for the diagnostic example repair.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.4.1`, subject `LUA-STARTUP-READING.2.4.1: fix the executable Lua diagnostic sink example`.
+- active_work_unit: `LUA-STARTUP-READING.2.5.1` owns malformed ActionIR quoted literals.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Reproduce the exact diagnostic README example with the declared pair and make the example emit the event it asserts.
+- next_action: Reproduce malformed ActionIR quoted literals with the declared Lua pair and enforce a complete literal boundary.
 - in_flight_uncommitted: None after landing this slice; no running job.
-- latest_checkpoint: Complete Lua gate passes package269 per ABI, PUC CLI66 twice, corpus105 and dual-ABI storage. Exact historical parser recovery retains both corruption controls.
-- current_home: docs/knowledge/lua-native-readme-and-action-ast-reading.md for the diagnostic example. Use the controlled pair recipe in lua-staged-diagnostic-hard-caps.md. Complete component replay is in lua-declared-runtime-package-failures.md.
+- latest_checkpoint: The diagnostic example passes on both supported hosts with exact event fields and quiet output. Direct diagnostic contract119 passes per host.
+- current_home: docs/knowledge/lua-contract-parser-reading-and-string-boundary-gap.md for the quoted literal defect. The diagnostic example replay is in lua-native-readme-and-action-ast-reading.md. Use the controlled pair in lua-staged-diagnostic-hard-caps.md.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
 - other_product_homes: docs/knowledge/dart-large-number-helper-corruption.md; docs/knowledge/dart-helper-unicode-order-gap.md; docs/knowledge/dart-slice-end-overflow.md. Use Knowledge Map if a path/query changed; do not excavate old live chronology.
-- canonical_boundary: Declared Lua runtime and regex diagnostic component admission under .2.2.2 require the exact canonical receipt. Lua carrier .2.24.6 and shared parity .54.3 remain deferred during defect fixes. Julia selector admission stays .2.23.2-owned.
-- deferred_verification: Julia2.22.3/2.23.2/2.24.2; Dart2.22.2/2.23.2/70.3 and older native admission leaves retain owners until the product set is ready; startup54.3/full3.2/51.1 remain.
+- canonical_boundary: Complete dual-ABI Lua conformance and regex diagnostic admission landed at 1c40f0795 with an exact receipt. Lua carrier .2.24.6 and shared parity .54.3 remain deferred during defect fixes. Julia selector admission stays .2.23.2-owned.
+- deferred_verification: Lua diagnostic example .2.4.2; Julia2.22.3/2.23.2/2.24.2; Dart2.22.2/2.23.2/70.3 and older native admission leaves retain owners until the product set is ready; startup54.3/full3.2/51.1 remain.
 - deferred_decisions: Hard caps settled and native/carrier adoption complete under shared2.17.3; canonical receipt governs landing. Mixed2.12.4 and Entry3.2.3.1 retain nonblocking questions.
 - secondary_findings: DART2.30 owns node charge27 versus peer1; DART2.27/ SPEC…7.2.2.1 retain their prior secondary owners.
 - discussion: PARSER-AUTHORING-APIS.8–.12/closure6 stay deferred. Canonical docs/knowledge/parser-authoring-dbinp-intake.md owns the service/AST agenda; prefer coherent native APIs with no additional mandatory file, optional manifests only after a worked flow proves need.
@@ -22,4 +22,4 @@
 - cleanup: 2026-11-27T17:15:35Z, three duplicate Lua stdout copies removed under .2.24.12. See ARTIFACT_CLEANUP.md and engineering notes.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
-- session_health: Continue the next owned Lua example defect, then the next parser defect.
+- session_health: Continue the Lua parser defects with focused checks.

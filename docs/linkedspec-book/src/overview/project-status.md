@@ -2053,13 +2053,12 @@ The storage probe covers all three native modules on both ABIs, generated
 source and trace output. The supported carrier matrix and shared backend parity
 have their own verification tasks.
 
-**Known Lua example limitation — diagnostic sink without emission:** the backend
-README reuses an engine whose child only returns `"child"`, then asserts a diagnostic
-event exists. That source emits none, so the exact assertion fails. Adding
-`say("diagnostic")` before the return produces one typed event with helper `say`,
-rule `Child` and message `diagnostic` plus a newline, retaining the same parse value
-on both measured runtimes. Lua `.2.4.1` owns a complete executable example and
-`.2.4.2` independent verification; the sink implementation is not implicated.
+**Lua diagnostic sink example:** the [Lua integration guide](../public-api/integration-lua.md#capture-diagnostic-events-and-handle-failures)
+shares a self-contained README example. The child calls `say("diagnostic")` and
+returns `"child"`. Both PUC 5.4.8 and LuaJIT return that value with or without a
+sink. With a sink, the callback receives one typed event with helper `say`, rule
+`Child` and message `diagnostic` followed by a newline. Both calls are quiet on
+stdout and stderr.
 
 Exact scope, runtime identities, example replay and original diagnostic evidence
 are recorded in `docs/knowledge/lua-native-readme-and-action-ast-reading.md`.

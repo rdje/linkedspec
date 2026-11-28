@@ -1237,13 +1237,18 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.4.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `1c40f079536fe0c80b5b4fc611bd2401eb508c85`
   Goal: Add the missing diagnostic emission to the documented native example.
   Scope: lua/README.md native engine and diagnostic example context, corresponding book explanation and exact executable documentation proof.
   Dependencies: Parent .2.4 prerequisites.
   Acceptance: Use an explicit say/print operation in the demonstrated source or provide a complete dedicated engine. Assert exact typed event fields, stable parse value and quiet no-sink behavior; validate the exact documented bytes on both supported runtimes without mutating the runtime to satisfy an incorrect example.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Old example and control, exact corrected snippet and output streams, diagnostic output contract on both hosts, rendered book inclusion.
+  Canonical trigger: Parent admission under .2.4.2 after implementation slices.
+  Claim verification: none: Authored executable documentation and contract assertions.
+  Verification: Old zero-event failure reproduces on PUC5.4.8 and LuaJIT. Corrected snippet captures the exact event and stays quiet. Diagnostic contract119 passes per host.
+  Commit: `LUA-STARTUP-READING.2.4.1: fix the executable Lua diagnostic sink example`
 
 - ID: `LUA-STARTUP-READING.2.4.2`
   Status: `pending`
@@ -2790,8 +2795,8 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.4.1` | `pending` | Fix the known Lua diagnostic example. |
-| 2 | `LUA-STARTUP-READING.2.5.1` | `pending` | Reject malformed ActionIR string literals. |
+| 1 | `LUA-STARTUP-READING.2.5.1` | `pending` | Reject malformed ActionIR string literals. |
+| 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 
 ## Decisions
 

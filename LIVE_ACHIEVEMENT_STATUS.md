@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-The complete supported-host Lua gate passes. Lua example and parser defects are next.
+The Lua diagnostic example is executable. ActionIR quoted-literal repair is next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.2.2 verifies the declared Lua runtime component on both ABIs.
+LUA-STARTUP-READING.2.4.1 fixes the diagnostic example on both supported Lua hosts.
 
 ## Next Action
 
-Correct the failing diagnostic-sink example under LUA-STARTUP-READING.2.4.1.
+Enforce full quoted-literal boundaries under LUA-STARTUP-READING.2.5.1.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.4.1 — Diagnostic snippet and its quiet and sink contracts pass per host.
 - LUA-STARTUP-READING.2.2.2 — Complete Lua package, CLI, corpus and storage checks pass.
 - LUA-STARTUP-READING.2.24.12 — Three verified duplicate logs removed and checked absent.
 - LUA-STARTUP-READING.2.2.4.10 — Array join group and direct String continuation checks pass.
@@ -29,7 +30,6 @@ Correct the failing diagnostic-sink example under LUA-STARTUP-READING.2.4.1.
 - LUA-STARTUP-READING.2.2.3 — Max-only cursor execution and contract checks pass per host.
 - LUA-STARTUP-READING.2.3.2 — Committed diagnostic and CLI checks pass on both hosts.
 - LUA-STARTUP-READING.2.3.1 — Native and public regex compile errors retain byte offsets and PCRE2 messages.
-- LUA-STARTUP-READING.2.2.1 — PUC5.4.8 runtime, package and header checks pass with all three rejection cases.
 
 ## History
 

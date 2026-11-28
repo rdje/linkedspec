@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-28 — fix the executable Lua diagnostic sink example
+
+The old example reused a return-only rule and saw zero events on both supported hosts. The example now constructs a child that calls `say("diagnostic")` before returning `"child"`. Both parses return that value. The sink receives one `RuntimeDiagnosticOutputEvent` with the exact rule label, helper name and newline-terminated message. The exact snippet and the 119-assertion diagnostic contract pass on each host. Independent committed-example verification remains under .2.4.2.
+
 ## 2026-11-27 — verify declared Lua runtime conformance
 
 The controlled PUC 5.4.8 and LuaJIT 2.1.1788460057 pairs pass the native and generated observations and all 269 package groups. PUC 5.5.1 nil-error observations retain their earlier scope. The historical audit follows the exact parent, commit and digest of `2614029b` before recovering its original parser image. Both corruption controls still reject. Carrier and shared parity retain separate verification owners.

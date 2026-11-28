@@ -272,8 +272,18 @@ in memory; the example does not persist an engine across processes.
 
 ## Capture diagnostic events and handle failures
 
-Diagnostic helpers deliver typed events separately from parse values. The example
-enables a per-parse sink only when its first argument is `--diagnostics`.
+Diagnostic helpers deliver typed events separately from parse values. In an
+embedded Lua application, pass `diagnostic_sink` to `runtime_parse` to receive
+events synchronously. The child rule below calls `say` and returns `"child"`.
+Both calls return the same parse value. The call with a sink receives one typed
+event with the helper name, rule label and newline-terminated message.
+
+```lua
+{{#include ../../../../lua/README.md:lua-native-diagnostic-sink}}
+```
+
+The command-line adapter enables a per-parse sink only when its first argument
+is `--diagnostics`.
 For a grammar name equal to that option, put `--` before the grammar argument.
 The sink writes one JSON record per event to stderr; successful values stay on
 stdout. Delivery is synchronous and ordered, including events before a failure.

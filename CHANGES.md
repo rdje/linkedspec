@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-28 — fix the executable Lua diagnostic sink example
+
+LUA-STARTUP-READING.2.4.1 gives the Lua diagnostic example a self-contained engine that emits the event it asserts. The README and mdBook share one snippet. Both Lua hosts preserve the parse result and pass the exact event and quiet-output checks.
+
 ## 2026-11-27 — verify declared Lua runtime conformance
 
 LUA-STARTUP-READING.2.2.2 verifies the complete Lua gate on PUC 5.4.8 and LuaJIT, including 269 package groups per host, primary CLI checks, the 105-fixture corpus and repository-local storage. The historical audit accepts the exact committed alias-parser repair while preserving the original image and both source corruption controls.

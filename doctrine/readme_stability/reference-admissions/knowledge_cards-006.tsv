@@ -21,7 +21,7 @@ docs/knowledge/lua-named-capture-endpoint-origin-compatibility.md	TYPE-REFERENCE
 docs/knowledge/lua-native-backend-scaffold.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b74da2384e79abd4527ccfca4751aea9ac5b3fdd36b364cb6a56f5ad748565f7
 docs/knowledge/lua-native-full-pipeline-trace.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c3994e5715c787dab49c068894cef75e99cec5894115556f332a8f95cada8ab1
 docs/knowledge/lua-native-mcp-server-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f3947ee202714d536d63464bb370bbab8822dc9af8c4d9c0256df9b6f3904352
-docs/knowledge/lua-native-readme-and-action-ast-reading.md	LUA-STARTUP-READING.2.2.2	a0b5dbee912ea801270c3576ee512fd8dd2fcec0e7ce7ddddd2eb0e1bc37a628
+docs/knowledge/lua-native-readme-and-action-ast-reading.md	LUA-STARTUP-READING.2.4.1	16c67b9bc21fa9f62902ca82b9fef2fd864d36088beb1edd3b1c2143d74d83ca
 docs/knowledge/lua-native-spec-loading-closeout.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	234a1aa95bc5bd7bdfa85cf61efb95cdfe0ea72145844eb1836e60ee55cecf28
 docs/knowledge/lua-native-spec-loading-split.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	edb1f82f788aa44056908076613fe41d1facf775a298803db5bd6debc4b0c9e2
 docs/knowledge/lua-native-spec-pipeline.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	58c8f7a156ab1072d2cb7a33aac4496d4d16183b04b765eca092eb4f7f187410
