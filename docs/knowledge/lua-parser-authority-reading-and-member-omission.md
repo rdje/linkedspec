@@ -3,14 +3,15 @@ id: lua-parser-authority-reading-and-member-omission
 title: Lua parser completion distinguishes lost harray members from incomplete switch diagnostics
 answers:
   - what did Lua startup reading group four cover
-  - why can Lua harray literals discard pairless members
+  - why could Lua harray literals discard pairless members
+  - how does Lua reject a harray member without a key/value separator
   - which task fixes Lua hash literal member completeness
   - why can Lua switch contract resolution omit an unknown helper
   - does Lua attached switch runtime validate its complete body
   - how was the private Lua authority tested without a native build
   - which part of Lua progressive authority was read in group four
 date: 2026-09-12
-status: exact group four read; two concrete parser and resolver repairs pending
+status: exact group four read; focused harray repair passes; switch resolver repair pending
 tags: [lua, parser, harray, switch, progressive, authority, reading, diagnostics]
 evidence: "LUA-STARTUP-READING.1.4 reads 1500 fragments /58,518 bytes from clean 344f4503b3601bf3349af6124fe1225af0322aa4. 272 selected existing private-authority assertions plus 13 parser boundary controls pass per measured runtime (PUC 5.5.1 and LuaJIT 2.1.1788460057). Four harray omission and two switch diagnostic omission controls per runtime are confirmed; .2.6/.2.7 own repairs and independent verification. All source bytes remain baseline-identical."
 reverify:
@@ -67,7 +68,7 @@ and create fresh invocation accounting while sharing authorized cancellation ide
 Diagnostic projection copying is separate from the result-detachment boundary in
 the unread suffix. Canonical ownership: [[lua-progressive-span-dispatch-private-authority]].
 
-# Confirmed harray member omission — Lua .2.6
+# Historical harray member omission
 
 The brace classifier in action_parser.lua lines 1516–1538 splits top-level comma
 parts and appends only those containing a separator. Once any pair exists, it
@@ -86,6 +87,24 @@ unknown_helper diagnostic; empty and valid nested harrays remain accepted.
 This is lost authored member accounting, not a proposal for mixed block/harray
 syntax. .2.6.1 owns complete pair recognition with source-attributed errors;
 .2.6.2 owns independent supported-route proof. No native execution result is inferred.
+
+# Corrected harray member boundary
+
+On the declared PUC 5.4.8 pair and LuaJIT, the historical four omissions
+reproduce at `2c74207858f7e80e14cfb0416435a2edef748ebe`. The regression adds
+three nested and Unicode controls that also lost members on both hosts. The
+brace classifier now retains the first part that lacks a top-level pair. When
+the braces contain pairs, such a member raises `harray_member_missing_separator`
+with its exact Unicode scalar span. With no pairs, a nonempty brace expression
+continues to parse as an eager block. Empty and nested harrays, helper
+construction and the retired fat-arrow diagnostic remain covered.
+
+With the pair selected as in [[lua-staged-diagnostic-hard-caps]], run
+`bash tools/run_lua_project_data.sh puc lua/test/harray_literal_member_boundary_test.lua`
+and repeat with `luajit`. The same regression runs in the package literal group.
+The compiler rejects a malformed member before execution. The valid twin returns
+`{"key":1,"nested":{"name":"é"}}` on both hosts. `.2.6.2` retains the independent
+carrier proof.
 
 # Confirmed switch diagnostic omission — Lua .2.7
 

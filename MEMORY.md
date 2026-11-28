@@ -1,19 +1,19 @@
 # MEMORY
 
-- activation_commit: `3c2399293c542c52c321a2af5b4ae106bc03a4ea` — clean activation for complete quoted literal parsing.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.5.1`, subject `LUA-STARTUP-READING.2.5.1: enforce complete Lua ActionIR string literals`.
-- active_work_unit: `LUA-STARTUP-READING.2.6.1` owns incomplete harray member rejection.
+- activation_commit: `2c74207858f7e80e14cfb0416435a2edef748ebe` — clean activation for harray literal completeness.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.6.1`, subject `LUA-STARTUP-READING.2.6.1: reject incomplete Lua harray members`.
+- active_work_unit: `LUA-STARTUP-READING.2.7.1` owns incomplete attached-switch contract diagnostics.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Reproduce incomplete harray member loss on both supported Lua hosts and retain every member or reject the source.
+- next_action: Reproduce missing Lua attached-switch contract diagnostics and account for the full retained body.
 - in_flight_uncommitted: None after landing this slice; no running job.
-- latest_checkpoint: Ten quoted literal diagnostics, native compile/runtime, and focused package, argument, multiline and mutation groups pass on both Lua hosts.
-- current_home: Use the Knowledge Map for the .1.4 harray diagnosis. Quoted literal proof is in lua-contract-parser-reading-and-string-boundary-gap.md. Use the controlled pair in lua-staged-diagnostic-hard-caps.md.
+- latest_checkpoint: Seven harray member errors, strict source spans, normal compile/runtime, package and Hash510 pass on both supported hosts.
+- current_home: docs/knowledge/lua-parser-authority-reading-and-member-omission.md owns the harray and switch diagnostics. Use the controlled pair in lua-staged-diagnostic-hard-caps.md.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
 - other_product_homes: docs/knowledge/dart-large-number-helper-corruption.md; docs/knowledge/dart-helper-unicode-order-gap.md; docs/knowledge/dart-slice-end-overflow.md. Use Knowledge Map if a path/query changed; do not excavate old live chronology.
 - canonical_boundary: Complete dual-ABI Lua conformance and regex diagnostic admission landed at 1c40f0795 with an exact receipt. Lua carrier .2.24.6 and shared parity .54.3 remain deferred during defect fixes. Julia selector admission stays .2.23.2-owned.
-- deferred_verification: Lua diagnostic .2.4.2 and quoted values .2.5.2 (including exact parser transition); Julia2.22.3/2.23.2/2.24.2; Dart2.22.2/2.23.2/70.3 and older native admission leaves retain owners until the product set is ready; startup54.3/full3.2/51.1 remain.
+- deferred_verification: Lua diagnostic .2.4.2, quoted values .2.5.2 (including exact parser transitions) and harray .2.6.2; Julia2.22.3/2.23.2/2.24.2; Dart2.22.2/2.23.2/70.3 and older native admission leaves retain owners until the product set is ready; startup54.3/full3.2/51.1 remain.
 - deferred_decisions: Hard caps settled and native/carrier adoption complete under shared2.17.3; canonical receipt governs landing. Mixed2.12.4 and Entry3.2.3.1 retain nonblocking questions.
 - secondary_findings: DART2.30 owns node charge27 versus peer1; DART2.27/ SPEC…7.2.2.1 retain their prior secondary owners.
 - discussion: PARSER-AUTHORING-APIS.8–.12/closure6 stay deferred. Canonical docs/knowledge/parser-authoring-dbinp-intake.md owns the service/AST agenda; prefer coherent native APIs with no additional mandatory file, optional manifests only after a worked flow proves need.

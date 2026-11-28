@@ -191,3 +191,9 @@ any implementation. Exact coverage, preservation, memory, Knowledge, histories a
 rendering proof govern its ordinary per-leaf commit; later prerequisites remain.
 
 Independent reconstruction passes 99 sources/51 groups/149 ranges and the exact native replay payload. Preserve 1,381 prior source/card/decision/history files, 2,456 unchanged prior task nodes and all 61 prior Known headings; exactly three pending .2.10 nodes are added. Knowledge 1095/8798, memory 60, histories 277/424 (notes warning, no rollover) and rendered book pass. The existing 10,043,366-byte search-index warning retains startup .41.9 ownership; normal doctrine hooks govern landing.
+
+# Exact closed .1.9 verification field
+
+```text
+  Verification: Lua .1.9 reads interpreter 2917–4416 in nine complete windows: 1,500 fragments /58,443 bytes; cumulative 9/51, 12,945 fragments /506,564 bytes. All 99 Lua sources remain baseline-identical. Both installed hosts pass 449 callable assertions plus 26 valid controls, 950 total; separate false whole-child push observations gain .2.10 repair/proof. Neutral callable23 mutations and uniform11/7/6/8 checks pass. Existing .2.1 gains stale explicit-callable guidance correction. All ten local repairs and startup .37.1/.28.7 remain pending; the earlier public-selector baseline failure is still open. No declared PUC 5.4, full gate or corpus pass is claimed. Next .1.10; startup prerequisites and ADR0118 remain. Independent reconstruction passes 99 sources/51 groups/149 ranges and the exact native replay payload. Preserve 1,381 prior source/card/decision/history files, 2,456 unchanged prior task nodes and all 61 prior Known headings; exactly three pending .2.10 nodes are added. Knowledge 1095/8798, memory 60, histories 277/424 (notes warning, no rollover) and rendered book pass. The existing 10,043,366-byte search-index warning retains startup .41.9 ownership; normal doctrine hooks govern landing.
+```

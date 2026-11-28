@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-28 — reject incomplete Lua harray members
+
+LUA-STARTUP-READING.2.6.1 rejects a pairless member in a harray literal and identifies its exact source span. Both Lua hosts pass the formerly silent omissions, complete literal and block controls, and the normal compiler and runtime check.
+
 ## 2026-11-28 — enforce complete Lua ActionIR string literals
 
 LUA-STARTUP-READING.2.5.1 rejects adjacent quoted values and missing unescaped closing quotes with typed, source-attributed errors. Existing escapes and valid strings keep their values. The direct parser, normal compiler, and focused dependent checks pass on both Lua ABIs.

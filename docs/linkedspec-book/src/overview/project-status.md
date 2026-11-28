@@ -2075,13 +2075,12 @@ covered. See the [Lua integration guide](../public-api/integration-lua.md#inspec
 for typed diagnostics. The broader verification of reconstructed and generated
 routes remains under `.2.5.2`.
 
-**Known Lua parser limitation — harray members can disappear:** mixed brace forms
-such as `{ key: 1, unknown_helper() }` are accepted as a one-entry harray. The parser
-retains only comma-separated members containing a key/value separator, so the other
-source has no semantic node or diagnostic. Leading, middle, trailing and scalar
-pairless controls reproduce this. Lua `.2.6.1` owns complete pair recognition and
-`.2.6.2` independent supported-route verification; valid harrays and eager blocks
-retain their existing syntax.
+**Lua harray literal members:** mixed brace forms such as
+`{ key: 1, unknown_helper() }` raise a typed error for the member missing its
+key/value separator. Focused direct and compiled checks pass on PUC 5.4.8 and
+LuaJIT. Empty and nested harrays, eager blocks and helper construction retain
+their behavior. See the [Lua integration guide](../public-api/integration-lua.md#inspect-an-actionir-harray-literal)
+for the diagnostic span. Independent carrier verification remains under `.2.6.2`.
 
 **Known Lua contract limitation — incomplete switch diagnostics:** attached switches
 retain a complete body, but static contract resolution visits the extracted cases

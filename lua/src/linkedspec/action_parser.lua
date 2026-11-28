@@ -1597,11 +1597,10 @@ local function parser(root_source)
         )
       end
       local entries = {}
-      local has_separator = false
+      local missing_pair
       for _, part in ipairs(split_top_level(payload, start_byte + 1, { [","] = true })) do
         local separator = find_top_level_token(part.text, ":") or find_top_level_token(part.text, "=>")
         if separator then
-          has_separator = true
           local length = part.text:sub(separator, separator + 1) == "=>" and 2 or 1
           if length == 2 then return raw_expr(text, start_byte, "hash_literal_use_colon") end
           local key_text, key_start = trim_offsets(part.text:sub(1, separator - 1), part.start)
@@ -1613,9 +1612,18 @@ local function parser(root_source)
             parse_expression(key_text, key_start),
             parse_expression(value_text, value_start)
           )
+        elseif missing_pair == nil then
+          missing_pair = part
         end
       end
-      if payload:match("^%s*$") or has_separator then
+      if #entries > 0 or payload:match("^%s*$") then
+        if missing_pair then
+          action_parse_fail(
+            "harray_member_missing_separator",
+            span(missing_pair.start, missing_pair["end"]),
+            "harray member must contain a ':' between its key and value"
+          )
+        end
         return action_ast.expr("hash_literal", text, span(start_byte, start_byte + #text), { entries = entries })
       end
       return action_ast.expr("block_value", text, span(start_byte, start_byte + #text), {

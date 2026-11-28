@@ -1,4 +1,4 @@
-docs/knowledge/lua-interpreter-callable-reading-and-child-false-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	98451ee20b89e695e52b7b7f7d9d8f1f8f22b4fa0a77f38b1664b3d52bb3865a
+docs/knowledge/lua-interpreter-callable-reading-and-child-false-gap.md	LUA-STARTUP-READING.2.6.1	a4f42274f48b309e88f7ac69ef566257cbf2173306eae3d1cbca46187abf99b9
 docs/knowledge/lua-interpreter-helper-reading-and-false-delimiter-gap.md	LUA-STARTUP-READING.2.5.1	f868506f910fa8af1d8f423c05e6761eb4dd95b3d83f7810774d70fb90daffb3
 docs/knowledge/lua-interpreter-json-reading-and-option-table-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	bae138f3453017efa8f3d418a0713e3dbcb4658eb21a3222f171ab8ee6064a64
 docs/knowledge/lua-interpreter-local-variable-ceiling.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	dfb429f9476866d2e24de47e10ab378ac9f24aa55701eef80fafa337ad40b53c
@@ -42,7 +42,7 @@ docs/knowledge/lua-package-generated-runtime-cursor-reading.md	LUA-STARTUP-READI
 docs/knowledge/lua-package-named-capture-scoped-callback-reading.md	LUA-STARTUP-READING.2.2.4.1	5c754380594864436f9ae1774ae6210c1a0691d8669da0c0762893100a362619
 docs/knowledge/lua-package-pipeline-corpus-frontend-reading.md	LUA-STARTUP-READING.2.2.3	79b1f8e00c5cd9f82bd2443708bc0bcc4dce082bd84a4ef21d3d4c1c26c1948c
 docs/knowledge/lua-package-validation-function-registry-reading.md	LUA-STARTUP-READING.2.2.3	5fde827d2ab3701e62a780e59abdd7a992fce4be2c4a1e7860ad3ffdec59a652
-docs/knowledge/lua-parser-authority-reading-and-member-omission.md	LUA-STARTUP-READING.2.2.4.10	10a191db1dec1bc6152e568b17aac5a1276e5603c1abd116dc764a83f35f1317
+docs/knowledge/lua-parser-authority-reading-and-member-omission.md	LUA-STARTUP-READING.2.6.1	2bc68cd9d55c7b2fb0f155353bda55cbf58a079187ce00f2bee80bdcfdfc2628
 docs/knowledge/lua-presence-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	53ed39a11a67f33425eea606d2977c7d0ecbf0362c3354502d655a3d91d9369a
 docs/knowledge/lua-primary-cli-adapter.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9fdf53115d7e82e9c9f04d2beeaa5d60f5aca331f483a088ca91e8424662d114
 docs/knowledge/lua-primary-cli-no-drift-closeout.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	01cba807c61868cad3693b082d2544137c7ce2f279397a3bc8699e0ac4b21363

@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-28 — reject incomplete Lua harray members
+
+The brace classifier retains the first pairless member during classification. When the other members form pairs it reports `harray_member_missing_separator` at the authored span. The historical four omissions and three nested and Unicode rows fail correctly on each host. The native compiler rejects the incomplete source. The valid twin quotes its fixed field names and returns the complete nested value. The package literal group, Hash510, and scoped `with` checks pass on each host. Independent carriers remain .2.6.2-owned.
+
 ## 2026-11-28 — enforce complete Lua ActionIR string literals
 
 String recognition stops at the first unescaped matching delimiter and reports the exact trailing source. The action scanner retains the opening quote to identify nested unterminated values. Eight old malformed acceptances and two generic raw outcomes become exact typed errors per host. The native compiler rejects adjacent arguments and evaluates explicit `cat("é", "b")` as `"éb"`. Existing package, fluent, multiline and receiver mutation groups pass per host. Independent carriers and the exact historical parser transition remain under .2.5.2.

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua rejects malformed quoted literals. Harray member preservation is next.
+Lua rejects incomplete harray members. Static switch diagnostics are next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.5.1 verifies quoted-literal diagnostics on both Lua hosts.
+LUA-STARTUP-READING.2.6.1 verifies harray member diagnostics on both Lua hosts.
 
 ## Next Action
 
-Reject incomplete harray members under LUA-STARTUP-READING.2.6.1.
+Account for the complete static switch body under LUA-STARTUP-READING.2.7.1.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.6.1 — Seven exact harray member diagnostics pass on both Lua hosts.
 - LUA-STARTUP-READING.2.5.1 — Ten exact quoted-literal errors and valid controls pass per Lua host.
 - LUA-STARTUP-READING.2.4.1 — Diagnostic snippet and its quiet and sink contracts pass per host.
 - LUA-STARTUP-READING.2.2.2 — Complete Lua package, CLI, corpus and storage checks pass.
@@ -29,7 +30,6 @@ Reject incomplete harray members under LUA-STARTUP-READING.2.6.1.
 - LUA-STARTUP-READING.2.2.4.2 — Native and generated minimum-miss groups pass per host.
 - LUA-STARTUP-READING.2.2.4.1 — Final-only alias parser repair; neutral and selection checks pass per host.
 - LUA-STARTUP-READING.2.2.3 — Max-only cursor execution and contract checks pass per host.
-- LUA-STARTUP-READING.2.3.2 — Committed diagnostic and CLI checks pass on both hosts.
 
 ## History
 

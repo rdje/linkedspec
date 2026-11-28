@@ -208,7 +208,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
   Physical reading: All 1500 scoped fragments /58443 bytes read in nine complete windows. Exact range SHA, comprehension, canonical reconciliation and self-contained native replay are in docs/knowledge/lua-interpreter-callable-reading-and-child-false-gap.md. The eager-block loop suffix remains .1.10-owned.
   Findings: .2.10/.2.10.1/.2.10.2 own false whole-child push preservation with bounded repair and independent carrier/cache verification. Existing .2.1 extends stale explicit-callable guidance correction; all earlier source/evidence and prerequisites remain.
-  Verification: Lua .1.9 reads interpreter 2917–4416 in nine complete windows: 1,500 fragments /58,443 bytes; cumulative 9/51, 12,945 fragments /506,564 bytes. All 99 Lua sources remain baseline-identical. Both installed hosts pass 449 callable assertions plus 26 valid controls, 950 total; separate false whole-child push observations gain .2.10 repair/proof. Neutral callable23 mutations and uniform11/7/6/8 checks pass. Existing .2.1 gains stale explicit-callable guidance correction. All ten local repairs and startup .37.1/.28.7 remain pending; the earlier public-selector baseline failure is still open. No declared PUC 5.4, full gate or corpus pass is claimed. Next .1.10; startup prerequisites and ADR0118 remain. Independent reconstruction passes 99 sources/51 groups/149 ranges and the exact native replay payload. Preserve 1,381 prior source/card/decision/history files, 2,456 unchanged prior task nodes and all 61 prior Known headings; exactly three pending .2.10 nodes are added. Knowledge 1095/8798, memory 60, histories 277/424 (notes warning, no rollover) and rendered book pass. The existing 10,043,366-byte search-index warning retains startup .41.9 ownership; normal doctrine hooks govern landing.
+  Verification: Exact original field in `docs/knowledge/lua-interpreter-callable-reading-and-child-false-gap.md`.
   Commit: `LUA-STARTUP-READING.1.9 - read callable dispatch and own false child push repair`
 
 - ID: `LUA-STARTUP-READING.1.10`
@@ -1310,13 +1310,26 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.6.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `2c74207858f7e80e14cfb0416435a2edef748ebe`
   Goal: Enforce complete pair recognition in Lua brace literals.
   Scope: action_parser.lua brace classification and direct parser/contract regression controls.
   Dependencies: Parent .2.6 prerequisites.
   Acceptance: Reject leading, middle and trailing pairless items without dropping source; preserve exact offending spans and valid nested key/value expressions. Exercise malformed helper, scalar and nested members plus empty/valid harray and eager-block controls on both supported runtimes.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Seven exact omissions, valid block/empty/nested/constructor and fat-arrow controls, package10, Hash510, with, live compile/runtime and worked book per host.
+  Canonical trigger: Independent carrier verification under .2.6.2 and exact parser audit admission under .2.5.2.
+  Claim verification: none: Authored correctness and diagnostic cases.
+  Verification: All seven previously silent omissions yield the typed offending-member span on PUC5.4.8 and LuaJIT.
+  Commit: `LUA-STARTUP-READING.2.6.1: reject incomplete Lua harray members`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Seven parser and contract cases lose authored members per host.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Brace classification appends only separated parts.
+  - [x] **FIX** — Retain the first pairless source and reject it in a literal.
+  - [x] **ADDRESSED (verified)** — Exact typed diagnostic and Unicode spans on supported hosts.
+  - [x] **NO REGRESSION** — Empty, nested, eager block, Hash and retired fat-arrow checks pass.
+  - [x] **LOCKSTEP** — Verify normal compile/runtime and execute/render the book.
 
 - ID: `LUA-STARTUP-READING.2.6.2`
   Status: `pending`
@@ -2809,9 +2822,10 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.6.1` | `pending` | Reject harray literals with incomplete members. |
+| 1 | `LUA-STARTUP-READING.2.7.1` | `pending` | Account for the full attached-switch body in static diagnostics. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
+| 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
 
 ## Decisions
 

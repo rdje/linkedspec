@@ -392,6 +392,29 @@ without an unescaped closing quote reports `unterminated_string_literal`.
 Both quote styles decode escaped quotes and backslashes and retain regex
 escapes such as `\s` in string values.
 
+### Inspect an ActionIR harray literal
+
+Every member of a harray literal uses `key: value`. In Lua, a member without a
+top-level colon reports `harray_member_missing_separator`. The source span
+covers the offending member, including any nested expression within it.
+
+```lua
+local linkedspec = require("linkedspec")
+
+local harray = linkedspec.parse_action_expression('{ "key": 1, "nested": { "name": "é" } }')
+assert(harray.kind == "hash_literal" and #harray.entries == 2)
+
+local ok, failure = pcall(linkedspec.parse_action_expression, "{ key: 1, 99 }")
+assert(not ok and linkedspec.is_action_parse_error(failure))
+local diagnostic = linkedspec.action_parse_error_to_json(failure)
+assert(diagnostic.code == "harray_member_missing_separator")
+assert(diagnostic.source_span.start == 10 and diagnostic.source_span["end"] == 12)
+```
+
+Quote fixed field names because keys are expressions. A nonempty brace
+expression with no top-level pair is an eager block. A colon inside a string
+or nested value stays part of that value.
+
 ## Package and relocate the application
 
 The launcher `bin/parse-words` derives its application root from its own location,
