@@ -202,3 +202,9 @@ byte-exact. Knowledge is 1,093 facts /8,785 questions; memory remains 60 lines.
 Histories are 263/410 lines: notes give the expected 80-percent warning without
 required rollover. The rendered book passes; its existing 10,035,813-byte index
 warning stays startup .41.9-owned. Normal doctrines govern candidate landing.
+
+# Exact closed .1.7 verification field
+
+```text
+  Verification: Lua .1.7 reads two exact ranges in ten windows: 1,500 fragments /53,644 bytes; cumulative 7/51, 9,945 fragments /395,987 bytes. All 99 Lua sources remain baseline-identical. Native facade/runtime controls pass 27 per installed host, 54 total; both managed runs and cleanup are consumed. Explicit false max_iterations silently selects 10000; .2.8 owns absence-only defaulting and independent route proof. .2.1 also owns stale runtime-card mode/write/callable guidance. Write 105 and logical 26 mutations pass. All eight local repair roots and startup .37.1 remain pending; no declared PUC 5.4, full gate or corpus pass is claimed. Next .1.8; startup prerequisites and ADR0118 remain. Independent reconstruction passes 99 sources/51 groups/149 ranges and exact runtime replay bytes. Preserve 1,379 prior source/card/decision/history files, 2,447 unchanged task nodes and all 58 prior Known headings; exactly 3 pending .2.8 nodes are added. Knowledge 1093/8785, memory 60, histories 263/410 (notes warning, no rollover) and rendered book pass; normal hooks enforce resulting-tree pressure at landing.
+```

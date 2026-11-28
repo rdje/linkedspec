@@ -2772,6 +2772,7 @@ test("ActionIR blocks use newline and same-line semicolon separators", function(
 end)
 
 test("ActionIR parses literals and all four LinkedSpec value kinds", function()
+  dofile("lua/test/quoted_literal_boundary_test.lua")
   local scalar = linkedspec.parse_action_expression("42.5")
   assert_equal(scalar.kind, "number", "scalar kind")
   assert_equal(scalar.value, 42.5, "decimal value")

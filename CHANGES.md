@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-28 — enforce complete Lua ActionIR string literals
+
+LUA-STARTUP-READING.2.5.1 rejects adjacent quoted values and missing unescaped closing quotes with typed, source-attributed errors. Existing escapes and valid strings keep their values. The direct parser, normal compiler, and focused dependent checks pass on both Lua ABIs.
+
 ## 2026-11-28 — fix the executable Lua diagnostic sink example
 
 LUA-STARTUP-READING.2.4.1 gives the Lua diagnostic example a self-contained engine that emits the event it asserts. The README and mdBook share one snippet. Both Lua hosts preserve the parse result and pass the exact event and quiet-output checks.

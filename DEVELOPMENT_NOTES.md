@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-28 — enforce complete Lua ActionIR string literals
+
+String recognition stops at the first unescaped matching delimiter and reports the exact trailing source. The action scanner retains the opening quote to identify nested unterminated values. Eight old malformed acceptances and two generic raw outcomes become exact typed errors per host. The native compiler rejects adjacent arguments and evaluates explicit `cat("é", "b")` as `"éb"`. Existing package, fluent, multiline and receiver mutation groups pass per host. Independent carriers and the exact historical parser transition remain under .2.5.2.
+
 ## 2026-11-28 — fix the executable Lua diagnostic sink example
 
 The old example reused a return-only rule and saw zero events on both supported hosts. The example now constructs a child that calls `say("diagnostic")` before returning `"child"`. Both parses return that value. The sink receives one `RuntimeDiagnosticOutputEvent` with the exact rule label, helper name and newline-terminated message. The exact snippet and the 119-assertion diagnostic contract pass on each host. Independent committed-example verification remains under .2.4.2.

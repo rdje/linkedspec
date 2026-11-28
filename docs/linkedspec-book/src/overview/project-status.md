@@ -2066,16 +2066,14 @@ Separately sampled native import waits stop in macOS `dlopen/mapSegments/fcntl`;
 startup `.81.1` retains controlled loader diagnosis. A stack location and concurrent
 system-service CPU use do not establish an operating-system cause or remedy.
 
-**Known Lua parser limitation — incomplete quoted-literal validation:** adjacent
-`"a" "b"` or `'a' 'b'` literals are accepted as one string containing their interior
-quote characters. An escaped final quote without an actual closing delimiter is
-also accepted. Calls, arrays and assignments inherit the same incorrect successful
-contract resolution. The literal recognizer checks only its first and last delimiter.
-Lua `.2.5.1` owns complete escape-aware recognition and `.2.5.2` independent supported
-route verification. Valid escaped/opposite quotes, pattern backslashes and Unicode
-spans pass the current focused controls. No implicit string concatenation is admitted.
-Exact evidence and a native-free replay:
-`docs/knowledge/lua-contract-parser-reading-and-string-boundary-gap.md`.
+**Lua quoted ActionIR values:** the parser rejects extra source after a
+quoted value and reports a missing unescaped closing quote. The focused
+cases cover direct expressions, calls, arrays and assignments on PUC 5.4.8
+and LuaJIT. The normal compiler rejects adjacent arguments and explicit
+`cat("é", "b")` returns `"éb"`. Valid escape handling and Unicode spans are
+covered. See the [Lua integration guide](../public-api/integration-lua.md#inspect-a-quoted-actionir-value)
+for typed diagnostics. The broader verification of reconstructed and generated
+routes remains under `.2.5.2`.
 
 **Known Lua parser limitation — harray members can disappear:** mixed brace forms
 such as `{ key: 1, unknown_helper() }` are accepted as a one-entry harray. The parser

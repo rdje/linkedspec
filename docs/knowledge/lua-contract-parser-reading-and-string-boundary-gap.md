@@ -3,14 +3,15 @@ id: lua-contract-parser-reading-and-string-boundary-gap
 title: Lua contract and parser reading locates incomplete quoted-literal acceptance
 answers:
   - what did Lua startup reading group three cover
-  - why does Lua accept adjacent quoted literals as one string
+  - why did Lua accept adjacent quoted literals as one string
+  - how does Lua reject extra source after an ActionIR string literal
   - does Lua reject an escaped final quote without a closing delimiter
   - which task fixes Lua complete string literal boundaries
   - how can Lua parser diagnostics run without building native modules
   - what is the measured Lua current helper inventory in September
   - how does Lua distinguish contextual and inert callable contract traversal
 date: 2026-09-12
-status: exact group three read; quoted-literal repair pending
+status: exact group three read; quoted-literal repair passes focused verification
 tags: [lua, parser, actionir, contracts, strings, reading, diagnostics]
 evidence: "LUA-STARTUP-READING.1.3 reads 1500 fragments /50,175 bytes from clean cbb483fb4633e1cd246002f105cb81ecacb92a19; source baseline remains exact. Pure ActionIR/contract probes pass 32 valid controls on measured PUC 5.5.1 and LuaJIT 2.1.1788460057, and identify three direct plus three nested malformed-string acceptances on each. .2.5/.2.5.1/.2.5.2 own complete literal parsing and independent verification."
 reverify:
@@ -78,7 +79,7 @@ The read access prefix distinguishes literal string keys from evaluated indexes 
 begins typed reserved-root/unclosed-segment diagnostics; its remainder belongs to .1.4.
 [[lua-actionir-ast-parser]] remains the full parser API owner.
 
-# Confirmed complete-string boundary defect
+# Historical complete-string boundary defect
 
 `action_parser.lua` lines 538–543 recognize a string solely by matching its first
 and last delimiter, then unescape the whole interior. They do not check whether an
@@ -123,6 +124,26 @@ confirm the pending defect; they are not counted as correct conformance behavior
 The shared signature checker passes 3 definitions/9 calls/7 invalid definitions;
 callable checker passes 7/11/9/7/4/8 cases and 23 governance mutations; punctuation
 passes 6 standalone/4 receiver/6 invalid forms. No full component/CI gate is claimed.
+
+# Corrected quoted-literal boundary
+
+`.2.5.1` uses the action scanner's escape state to identify the first closing
+delimiter. Trailing source now raises `trailing_string_literal_source` with a
+span covering the remaining expression text. An open quote at the end of the
+scan raises `unterminated_string_literal` from the opening delimiter. Errors use
+the existing `ActionParseException` projection with zero-based, end-exclusive
+Unicode scalar spans. Literal decoding retains the existing unescape function.
+
+On PUC Lua 5.4.8 and LuaJIT, the preimage at `3c2399293c542c52c321a2af5b4ae106bc03a4ea`
+accepts eight malformed inputs and returns generic raw expressions for two
+unclosed containers. The exact ten regression rows now return structured
+errors. The same test keeps direct escape, empty, UTF-8, multiline, regex and
+fluent controls. Run `bash tools/run_lua_project_data.sh puc lua/test/quoted_literal_boundary_test.lua`
+and repeat with `luajit`, using the configured pair in [[lua-staged-diagnostic-hard-caps]].
+The normal package literal group includes the same regression. The focused
+compiler example rejects `return(cat("é" "b"))` and executes
+`return(cat("é", "b"))` as `"éb"`. `.2.5.2` retains independent route coverage
+and exact historical image admission before canonical verification.
 
 # Self-contained pure-module replay
 

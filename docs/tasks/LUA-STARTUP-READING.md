@@ -176,7 +176,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
   Physical reading: Both scoped ranges read in ten full untruncated windows; facade completes and interpreter prefix1416 ends at inline-if validation. Exact scope, comprehension and managed native replay: docs/knowledge/lua-interpreter-prefix-reading-and-iteration-option-gap.md.
   Findings: .2.8/.2.8.1/.2.8.2 own explicit false iteration-option defaulting; matched omitted/positive/other-invalid cases isolate the existing or-default before type validation. .2.1 gains stale canonical runtime guidance; all prior source and repairs remain.
-  Verification: Lua .1.7 reads two exact ranges in ten windows: 1,500 fragments /53,644 bytes; cumulative 7/51, 9,945 fragments /395,987 bytes. All 99 Lua sources remain baseline-identical. Native facade/runtime controls pass 27 per installed host, 54 total; both managed runs and cleanup are consumed. Explicit false max_iterations silently selects 10000; .2.8 owns absence-only defaulting and independent route proof. .2.1 also owns stale runtime-card mode/write/callable guidance. Write 105 and logical 26 mutations pass. All eight local repair roots and startup .37.1 remain pending; no declared PUC 5.4, full gate or corpus pass is claimed. Next .1.8; startup prerequisites and ADR0118 remain. Independent reconstruction passes 99 sources/51 groups/149 ranges and exact runtime replay bytes. Preserve 1,379 prior source/card/decision/history files, 2,447 unchanged task nodes and all 58 prior Known headings; exactly 3 pending .2.8 nodes are added. Knowledge 1093/8785, memory 60, histories 263/410 (notes warning, no rollover) and rendered book pass; normal hooks enforce resulting-tree pressure at landing.
+  Verification: Exact original field in `docs/knowledge/lua-interpreter-prefix-reading-and-iteration-option-gap.md`.
   Commit: `LUA-STARTUP-READING.1.7 - read interpreter prefix and own iteration option validation`
 
 - ID: `LUA-STARTUP-READING.1.8`
@@ -192,7 +192,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
   Physical reading: All 1500 scoped fragments /52134 bytes read in nine complete windows; exact range SHA and full comprehension are recorded in docs/knowledge/lua-interpreter-helper-reading-and-false-delimiter-gap.md. Corrected fixtures distinguish valid false values from documented dynamic harray keys.
   Findings: .2.9/.2.9.1/.2.9.2 own receiver join and mutable split false-delimiter fallback. Startup .28.7/.28.7.1/.28.7.2 own the independently confirmed unchanged-baseline public-selector context/census failure; all implementation remains prerequisite-gated.
-  Verification: Lua .1.8 reads interpreter1417–2916 in nine complete windows: 1,500 fragments /52,134 bytes; cumulative 8/51, 11,445 fragments /448,121 bytes. All 99 Lua sources remain baseline-identical. Corrected native helper controls pass22 per installed host, 44 total; false join/split delimiter differences gain .2.9 repair and independent proof. Named-mark7/3 and mutation-result54/12/9 checks pass. Additional public-selector checking fails on unchanged baseline inputs: 35 references against32 and one misclassified negative example; startup .28.7 owns repair/proof. All nine local repair roots and startup .37.1 remain pending; no declared PUC5.4, full gate or corpus pass is claimed. Next .1.9; startup prerequisites and ADR0118 remain. Independent source/range reconstruction and exact replay bytes pass. Preserve 1,380 prior source/card/decision/history files, 2,452 unchanged prior task nodes and all59 prior Known headings; exactly six pending repair nodes are added. Knowledge1094/8792, memory60, histories270/417 (notes warning, no rollover) and rendered book pass. Normal hooks govern landing.
+  Verification: Exact original field in `docs/knowledge/lua-interpreter-helper-reading-and-false-delimiter-gap.md`.
   Commit: `LUA-STARTUP-READING.1.8 - read interpreter helpers and own false delimiter repair`
 
 - ID: `LUA-STARTUP-READING.1.9`
@@ -1269,18 +1269,32 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.5.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `3c2399293c542c52c321a2af5b4ae106bc03a4ea`
   Goal: Enforce complete quoted-literal recognition at the parser boundary.
   Scope: lua/src/linkedspec/action_parser.lua literal recognition and exact focused parser/contract tests; no new DSL syntax.
   Dependencies: Parent .2.5 prerequisites.
   Acceptance: Turn exact adjacent-literal and escaped-terminator failures into regression controls; reject them in direct expressions, helper arguments, arrays and assignments. Preserve empty strings, escaped delimiters/backslashes, opposite quote characters, regex escape bytes and Unicode spans. Demonstrate valid controls and fail-closed malformed behavior on supported runtimes.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Ten exact malformed rows, valid escapes and Unicode, ten package groups, fluent boundaries, multiline literals, receiver mutation and native compile plus worked book on both hosts.
+  Canonical trigger: Supported-route and historical parser image admission under .2.5.2.
+  Claim verification: none: Authored correctness and diagnostic cases.
+  Verification: Eight erroneous acceptances and two raw outcomes become typed errors per host. Package10, fluent35, multiline16 and mutation530 pass per host.
+  Commit: `LUA-STARTUP-READING.2.5.1: enforce complete Lua ActionIR string literals`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Exact parser and contract observations in the regression.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `parse_literal` only compares outer bytes.
+  - [x] **FIX** — Stop at the first unescaped delimiter and retain unclosed quote origin.
+  - [x] **ADDRESSED (verified)** — Exact typed errors and Unicode spans on both ABIs.
+  - [x] **NO REGRESSION** — Valid literals, compile/runtime twin and focused dependents pass.
+  - [x] **LOCKSTEP** — Run and render the integration example.
 
 - ID: `LUA-STARTUP-READING.2.5.2`
   Status: `pending`
   Goal: Independently verify complete string boundaries and close the parser repair.
   Dependencies: .2.5.1 committed cleanly; .2.2 primary identity available.
+  Canonical prerequisite: Bind .2.5.1 and any later reviewed parser transitions in the historical objective audit without refreshing the original image.
   Acceptance: Reexecute the frozen malformed and valid controls through direct ActionIR, compiled specification and supported reconstructed/generated routes. Verify exact diagnostics/spans, preserve current escaping and quote equivalence, update public limitations only after the selected component proof passes.
   Verification: `pending`
   Commit: `pending`
@@ -2795,8 +2809,9 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.5.1` | `pending` | Reject malformed ActionIR string literals. |
+| 1 | `LUA-STARTUP-READING.2.6.1` | `pending` | Reject harray literals with incomplete members. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
+| 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 
 ## Decisions
 

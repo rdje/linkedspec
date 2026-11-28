@@ -266,3 +266,9 @@ executed replay payloads. Knowledge is 1,094 facts /8,792 keys, memory60 lines,
 histories270/417 lines (notes warning, no rollover) and rendered book passes.
 The existing 10,041,602-byte search-index warning retains startup .41.9 ownership.
 The production public-selector baseline failure above remains explicitly open.
+
+# Exact closed .1.8 verification field
+
+```text
+  Verification: Lua .1.8 reads interpreter1417–2916 in nine complete windows: 1,500 fragments /52,134 bytes; cumulative 8/51, 11,445 fragments /448,121 bytes. All 99 Lua sources remain baseline-identical. Corrected native helper controls pass22 per installed host, 44 total; false join/split delimiter differences gain .2.9 repair and independent proof. Named-mark7/3 and mutation-result54/12/9 checks pass. Additional public-selector checking fails on unchanged baseline inputs: 35 references against32 and one misclassified negative example; startup .28.7 owns repair/proof. All nine local repair roots and startup .37.1 remain pending; no declared PUC5.4, full gate or corpus pass is claimed. Next .1.9; startup prerequisites and ADR0118 remain. Independent source/range reconstruction and exact replay bytes pass. Preserve 1,380 prior source/card/decision/history files, 2,452 unchanged prior task nodes and all59 prior Known headings; exactly six pending repair nodes are added. Knowledge1094/8792, memory60, histories270/417 (notes warning, no rollover) and rendered book pass. Normal hooks govern landing.
+```

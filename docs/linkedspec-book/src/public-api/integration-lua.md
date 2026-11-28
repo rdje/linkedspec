@@ -368,6 +368,30 @@ offsets and messages as PCRE2 for incomplete groups and character classes. The
 primary CLI reports a parser failure on stderr and exits with status `1` for an
 invalid pattern. Use the matching API above for the detailed diagnostic.
 
+### Inspect a quoted ActionIR value
+
+Lua reads each quoted value through its first unescaped matching delimiter.
+Use `cat("é", "b")` to combine two strings in an action. Adjacent quoted
+values produce a typed error. The diagnostic highlights the extra source:
+
+```lua
+local linkedspec = require("linkedspec")
+
+local expression = linkedspec.parse_action_expression('cat("é", "b")')
+assert(linkedspec.resolve_action_expression_contracts(expression).ok)
+
+local ok, failure = pcall(linkedspec.parse_action_expression, 'cat("é" "b")')
+assert(not ok and linkedspec.is_action_parse_error(failure))
+local diagnostic = linkedspec.action_parse_error_to_json(failure)
+assert(diagnostic.code == "trailing_string_literal_source")
+assert(diagnostic.source_span.start == 8 and diagnostic.source_span["end"] == 11)
+```
+
+The span uses zero-based Unicode scalar offsets and excludes its end. A value
+without an unescaped closing quote reports `unterminated_string_literal`.
+Both quote styles decode escaped quotes and backslashes and retain regex
+escapes such as `\s` in string values.
+
 ## Package and relocate the application
 
 The launcher `bin/parse-words` derives its application root from its own location,

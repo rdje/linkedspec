@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-The Lua diagnostic example is executable. ActionIR quoted-literal repair is next.
+Lua rejects malformed quoted literals. Harray member preservation is next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.4.1 fixes the diagnostic example on both supported Lua hosts.
+LUA-STARTUP-READING.2.5.1 verifies quoted-literal diagnostics on both Lua hosts.
 
 ## Next Action
 
-Enforce full quoted-literal boundaries under LUA-STARTUP-READING.2.5.1.
+Reject incomplete harray members under LUA-STARTUP-READING.2.6.1.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.5.1 — Ten exact quoted-literal errors and valid controls pass per Lua host.
 - LUA-STARTUP-READING.2.4.1 — Diagnostic snippet and its quiet and sink contracts pass per host.
 - LUA-STARTUP-READING.2.2.2 — Complete Lua package, CLI, corpus and storage checks pass.
 - LUA-STARTUP-READING.2.24.12 — Three verified duplicate logs removed and checked absent.
@@ -29,7 +30,6 @@ Enforce full quoted-literal boundaries under LUA-STARTUP-READING.2.5.1.
 - LUA-STARTUP-READING.2.2.4.1 — Final-only alias parser repair; neutral and selection checks pass per host.
 - LUA-STARTUP-READING.2.2.3 — Max-only cursor execution and contract checks pass per host.
 - LUA-STARTUP-READING.2.3.2 — Committed diagnostic and CLI checks pass on both hosts.
-- LUA-STARTUP-READING.2.3.1 — Native and public regex compile errors retain byte offsets and PCRE2 messages.
 
 ## History
 

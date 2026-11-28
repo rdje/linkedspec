@@ -269,6 +269,7 @@ local function consume_scan(state, text, position)
       state.escaped = true
     elseif character == state.quote then
       state.quote = nil
+      state.quote_start = nil
     end
     return
   elseif state.regex then
@@ -283,6 +284,7 @@ local function consume_scan(state, text, position)
   end
   if character == '"' or character == "'" then
     state.quote = character
+    state.quote_start = position
   elseif character == "/" and looks_regex_start(text, position) then
     state.regex = true
   elseif character == "(" then
@@ -561,21 +563,37 @@ local function parser(root_source)
 
   local function parse_literal(text, start_byte)
     local end_byte = start_byte + #text
+    local first = text:sub(1, 1)
     if text:match("^-?%d+%.?%d*$") then
       return action_ast.expr("number", text, span(start_byte, end_byte), { value = tonumber(text) })
     elseif text == "undef" then
       return action_ast.expr("undef", text, span(start_byte, end_byte))
     elseif text == "true" or text == "false" then
       return action_ast.expr("boolean", text, span(start_byte, end_byte), { value = text == "true" })
-    elseif #text >= 2 and (text:sub(1, 1) == '"' or text:sub(1, 1) == "'") and text:sub(-1) == text:sub(1, 1) then
-      return action_ast.expr("string", text, span(start_byte, end_byte), {
-        value = unescape_string(text:sub(2, -2)),
-        quote = text:sub(1, 1),
-      })
+    elseif first == '"' or first == "'" then
+      local state = scan_state()
+      consume_scan(state, text, 1)
+      for position = 2, #text do
+        consume_scan(state, text, position)
+        if state.quote == nil then
+          local trailing = skip_space(text, position + 1)
+          if trailing <= #text then
+            action_parse_fail(
+              "trailing_string_literal_source",
+              span(start_byte + trailing - 1, end_byte),
+              "unexpected source after the closing quote of a string literal"
+            )
+          end
+          return action_ast.expr("string", text, span(start_byte, end_byte), {
+            value = unescape_string(text:sub(2, position - 1)),
+            quote = first,
+          })
+        end
+      end
     end
     local pattern
     local flags
-    if text:sub(1, 1) == "/" then
+    if first == "/" then
       local close_position = 2
       local escaped = false
       while close_position <= #text do
@@ -1077,6 +1095,13 @@ local function parser(root_source)
       else
         consume_scan(state, text, position)
       end
+    end
+    if state.quote then
+      action_parse_fail(
+        "unterminated_string_literal",
+        span(start_byte + state.quote_start - 1, start_byte + #text),
+        "string literal is missing its closing quote"
+      )
     end
     local piece, piece_start, piece_end = trim_offsets(text:sub(segment_start), start_byte + segment_start - 1)
     if piece ~= "" then
