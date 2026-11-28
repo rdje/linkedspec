@@ -440,6 +440,25 @@ The static check includes calls in both default bodies if the source has two.
 Runtime validation rejects the duplicate before running the subject or either
 branch.
 
+### Set the runtime iteration limit
+
+`runtime_engine` uses 10,000 when you omit `max_iterations`. Supply a positive
+integer to change the guard for repetitions and attached `while` loops. An
+invalid supplied value raises a typed runtime error during construction.
+
+```lua
+local linkedspec = require("linkedspec")
+local source = 'Top::\n /x/\n E { return("ok") }\n'
+local compiled = linkedspec.compile_spec(linkedspec.parse_spec(source))
+
+local engine = linkedspec.runtime_engine(compiled, { max_iterations = 20 })
+assert(linkedspec.runtime_parse(engine, "x").value == "ok")
+
+local ok, failure = pcall(linkedspec.runtime_engine, compiled, { max_iterations = false })
+assert(not ok and linkedspec.is_runtime_interpreter_error(failure))
+assert(failure.message == "max_iterations must be a positive integer")
+```
+
 ## Package and relocate the application
 
 The launcher `bin/parse-words` derives its application root from its own location,

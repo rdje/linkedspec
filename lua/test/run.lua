@@ -8267,6 +8267,19 @@ return(count)
   assert_equal(bodyless_failure.control_keyword, "while", "bodyless while diagnostic keyword")
   assert_equal(bodyless_failure.reason, "attached while requires a body", "bodyless while diagnostic reason")
   assert_equal(bodyless_failure.rule_label, "Top", "bodyless while diagnostic rule")
+
+  local compiled = linkedspec.compile_spec(linkedspec.parse_spec(source))
+  assert_equal(linkedspec.runtime_engine(compiled).max_iterations, 10000, "omitted iteration limit")
+  assert_equal(linkedspec.runtime_engine(compiled, {}).max_iterations, 10000, "empty iteration options")
+  for _, limit in ipairs({ 1, 2 }) do
+    assert_equal(linkedspec.runtime_engine(compiled, { max_iterations = limit }).max_iterations, limit)
+  end
+  for _, limit in ipairs({ true, 0, -1, 1.5, "2", math.huge, 0 / 0, false }) do
+    local accepted, invalid = pcall(linkedspec.runtime_engine, compiled, { max_iterations = limit })
+    assert_equal(accepted, false, "supplied iteration limit " .. tostring(limit))
+    assert_equal(linkedspec.is_runtime_interpreter_error(invalid), true, "typed iteration option failure")
+    assert_equal(invalid.message, "max_iterations must be a positive integer", "iteration option diagnostic")
+  end
 end)
 
 test("Lua matches the neutral scalar numeric contract exactly", function()

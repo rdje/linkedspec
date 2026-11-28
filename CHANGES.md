@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-28 — reject false Lua iteration limits
+
+LUA-STARTUP-READING.2.8.1 rejects an explicit false `max_iterations` through the existing typed error. Omitted and positive limits, while cutoffs and rule-local cursor execution pass on both Lua hosts.
+
 ## 2026-11-28 — retain Lua attached switch body diagnostics
 
 LUA-STARTUP-READING.2.7.1 resolves the full authored attached-switch body in order. Five previously omitted diagnostics are covered, including duplicate default bodies and a caller-constructed node. Valid contracts appear once and malformed runtime structures still fail before the subject runs.

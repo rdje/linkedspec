@@ -1927,17 +1927,14 @@ classification inside the fence. The constructor guide's later rejected spelling
 and four rejected assignment/set-key/return examples are included in the current census. These documentation checks do not close the
 separately owned Julia runtime defect described below.
 
-**Known Lua option limitation — false iteration setting becomes the default:**
-`runtime_engine(compiled, {max_iterations=false})` silently chooses 10,000.
-Omitted settings also choose 10,000, positive integer values are retained, and
-other tested invalid values reject. Defaulting with Lua's `or` replaces false
-before the positive-integer check. Lua `.2.8.1` owns absence-only defaulting and
-`.2.8.2` independent supported-route verification. The default and iteration
-semantics are unchanged; no long-running failure is inferred. Native controls
-pass on the installed PUC5.5.1 and LuaJIT hosts, without certifying PUC5.4.
-Exact proof: `docs/knowledge/lua-interpreter-prefix-reading-and-iteration-option-gap.md`.
+**Lua runtime iteration limit:** `runtime_engine` now defaults only when
+`max_iterations` is absent. Explicit `false` raises the same typed error as
+other invalid values. The 10,000 default, positive counts and attached `while`
+limit checks pass on PUC 5.4.8 and LuaJIT. The [Lua integration guide](../public-api/integration-lua.md#set-the-runtime-iteration-limit)
+shows both valid and invalid construction. Independent forwarding verification
+remains under `.2.8.2`.
 
-The same validation problem affects supplied runtime option tables. Engine,
+The separately tracked validation problem affects supplied runtime option tables. Engine,
 parse/execute and traced parse/execute accept `false` as default options while
 rejecting other tested non-table values. An omitted value or `{}` remains valid.
 Lua `.2.8.3` owns nil-only table defaulting and `.2.8.4` independent caller/alias

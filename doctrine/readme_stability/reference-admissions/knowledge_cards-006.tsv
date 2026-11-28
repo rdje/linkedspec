@@ -2,9 +2,9 @@ docs/knowledge/lua-interpreter-callable-reading-and-child-false-gap.md	LUA-START
 docs/knowledge/lua-interpreter-helper-reading-and-false-delimiter-gap.md	LUA-STARTUP-READING.2.5.1	f868506f910fa8af1d8f423c05e6761eb4dd95b3d83f7810774d70fb90daffb3
 docs/knowledge/lua-interpreter-json-reading-and-option-table-gap.md	LUA-STARTUP-READING.2.7.1	71b7359ed1295c16c44e5a047a6328b5d50c4e5523d4874430c5ec8b64942420
 docs/knowledge/lua-interpreter-local-variable-ceiling.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	dfb429f9476866d2e24de47e10ab378ac9f24aa55701eef80fafa337ad40b53c
-docs/knowledge/lua-interpreter-prefix-reading-and-iteration-option-gap.md	LUA-STARTUP-READING.2.5.1	dde3967f180580cba41c34bb3529eae8df3dc8122f0a1d798f441bf0a2a95e73
+docs/knowledge/lua-interpreter-prefix-reading-and-iteration-option-gap.md	LUA-STARTUP-READING.2.8.1	eb82003931a9ea09221ab90d1b9460916867342f6cb489247965a6235422f509
 docs/knowledge/lua-invocation-and-callable-consumer-reading.md	LUA-STARTUP-READING.2.24.2.1	9093d323d23c03d52595934dadeb7f359b598a62632984c08084c6c8132d0967
-docs/knowledge/lua-json-matching-reading-and-integer-encoding-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	5c53696003496300395ad7b04d404bed3ae5123bd247ac7eb0fbb2792e3dacbd
+docs/knowledge/lua-json-matching-reading-and-integer-encoding-gap.md	LUA-STARTUP-READING.2.8.1	40af9875ea5f8246c64e5d7eab937bf5f741b5f35e458a85aec9ac20b9c66b7a
 docs/knowledge/lua-key-count-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.75.6.5	ff177bfc4c9794189063d730608a5d4af8aa5f4ea0eae48c62ab247aaaa73752
 docs/knowledge/lua-length-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.75.5	1327c984b36506e8295f865ba865910808863b4a906d6bfe873f42f25430b4e0
 docs/knowledge/lua-lexical-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	67bdb1177d8113c01e6f27c933774a21b840792efe1da373310ce5e06a6dbe86

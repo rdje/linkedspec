@@ -240,7 +240,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
   Physical reading: All 704 scoped fragments /22,026 bytes read in six complete windows. JSON and matching finish; only the six-line generated MCP header is read here. Exact scope/digests, comprehension and both replay payloads: docs/knowledge/lua-json-matching-reading-and-integer-encoding-gap.md.
   Findings: .2.11/.2.11.1/.2.11.2 own PUC represented-integer JSON loss with independent carrier proof; LuaJIT decode precision is qualified separately. Existing .2.8.5/.6 own false matching defaults and parent closeout waits for all six children. One initial fixture escape was corrected before the passing native runs; no source change.
-  Verification: Lua .1.11 reads the JSON suffix, matching module and MCP header in six complete windows: 704 fragments /22,026 bytes; cumulative 11/51, 15,149 fragments /580,277 bytes. All 99 Lua sources remain baseline-identical; JSON and matching reading complete. Both installed hosts pass 60 focused and 112 duplicate-slot assertions, 344 total, plus three PUC integer-format comparisons. .2.11 owns exact represented-integer JSON encoding; .2.8.5/.6 own matching false defaults. Neutral duplicate-slot 59 mutations pass. All eleven local repair roots and startup .37.1/.28.7 remain pending; prior public-selector failure stays open. No declared PUC 5.4, full gate or corpus pass is claimed. Next .1.12; startup prerequisites and ADR0118 remain. Independent reconstruction passes all 99 sources/51 groups/149 ranges and both exact replay payloads. Preservation retains 1,383 prior source/card/decision/history files, 2,462 unchanged prior task nodes and all 62 prior Known headings; exactly five pending repair nodes are added. Knowledge 1097/8810, memory 60, histories 291/438 (notes warning, no rollover) and rendered book pass. The existing 10,047,337-byte search-index warning retains startup .41.9 ownership; normal doctrine hooks govern landing.
+  Verification: Exact original field in `docs/knowledge/lua-json-matching-reading-and-integer-encoding-gap.md`.
   Commit: `LUA-STARTUP-READING.1.11 - read JSON and matching and own integer encoding repair`
 
 - ID: `LUA-STARTUP-READING.1.12`
@@ -1294,7 +1294,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Status: `pending`
   Goal: Independently verify complete string boundaries and close the parser repair.
   Dependencies: .2.5.1 committed cleanly; .2.2 primary identity available.
-  Canonical prerequisite: Bind reviewed Lua parser and resolver transitions (.2.5.1/.2.6.1/.2.7.1) in the historical objective audit without refreshing the original images.
+  Canonical prerequisite: Bind reviewed Lua parser, resolver and interpreter transitions in the historical objective audit without refreshing the original images.
   Acceptance: Reexecute the frozen malformed and valid controls through direct ActionIR, compiled specification and supported reconstructed/generated routes. Verify exact diagnostics/spans, preserve current escaping and quote equivalence, update public limitations only after the selected component proof passes.
   Verification: `pending`
   Commit: `pending`
@@ -1400,13 +1400,26 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.8.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `f6b86aa1cac7f021d4df8f80d562c2c65dc14c9f`
   Goal: Make runtime-engine iteration defaulting depend on absence and validate every supplied value.
   Scope: The existing max_iterations default/validation in lua/src/linkedspec/interpreter.lua; focused API regression and current public guidance.
   Dependencies: Parent .2.8 prerequisites.
   Acceptance: Show false-default RED and typed-rejection GREEN with omitted/positive controls; retain invalid true/zero/negative/fraction/string handling, declared supported-runtime coverage and full interpreter syntax checks. Do not change the default or repetition/while semantics.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Constructor absent, positive and eight invalid controls, interpreter syntax, bounded while, cursor108 and worked book per host.
+  Canonical trigger: Independent construction and forwarding under .2.8.2 and historical source admission under .2.5.2.
+  Claim verification: none: Authored option correctness cases.
+  Verification: False becomes the existing typed invalid-limit error on PUC5.4.8 and LuaJIT. Cutoff and default controls pass.
+  Commit: `LUA-STARTUP-READING.2.8.1: reject false Lua iteration limits`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Both hosts accept false with the old constructor.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `runtime_engine` defaults with `or` before validation.
+  - [x] **FIX** — Default the iteration field only when nil.
+  - [x] **ADDRESSED (verified)** — False reaches the typed positive-integer check.
+  - [x] **NO REGRESSION** — Omitted, positive, while cutoff and repetition controls pass.
+  - [x] **LOCKSTEP** — Execute and render the Lua construction example.
 
 - ID: `LUA-STARTUP-READING.2.8.2`
   Status: `pending`
@@ -2835,11 +2848,12 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.8.1` | `pending` | Reject an explicit false engine iteration limit. |
+| 1 | `LUA-STARTUP-READING.2.8.3` | `pending` | Validate explicitly supplied runtime option tables. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
 | 5 | `LUA-STARTUP-READING.2.7.2` | `pending` | Verify switch diagnostics and preflight across supported carriers after implementation. |
+| 6 | `LUA-STARTUP-READING.2.8.2` | `pending` | Independently verify iteration field forwarding after implementation. |
 
 ## Decisions
 

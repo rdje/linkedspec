@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-28 — reject false Lua iteration limits
+
+The constructor now defaults only a nil limit. The complete existing while group reaches the new regression and fails solely on false with the old source. Both hosts now reject the eight supplied invalid controls, retain 10,000 on omission and preserve positive counts, loop cutoffs and all 108 focused cursor assertions. Independent option forwarding stays .2.8.2-owned.
+
 ## 2026-11-28 — retain Lua attached switch body diagnostics
 
 Static traversal now prefers the retained body after resolving the switch arguments. The source-ordered traversal reports unknown calls outside branches and in earlier default bodies. Projections remain the fallback for bodyless caller nodes. PUC 5.4.8 and LuaJIT pass the exact Unicode spans, twelve selected package groups and malformed runtime cases with an `exit_now` subject sentinel. Runtime execution retains its existing structural validation. Independent carriers remain .2.7.2-owned.

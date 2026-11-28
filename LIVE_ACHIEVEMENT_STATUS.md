@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua attached-switch diagnostics cover the entire body. Iteration limits are next.
+Lua validates explicit iteration limits. Runtime option tables are next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.7.1 repairs five attached-switch diagnostic omissions.
+LUA-STARTUP-READING.2.8.1 rejects an explicit false iteration limit.
 
 ## Next Action
 
-Validate explicitly supplied iteration limits under LUA-STARTUP-READING.2.8.1.
+Validate supplied direct runtime option tables under LUA-STARTUP-READING.2.8.3.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.8.1 — Explicit false limit rejects and while and cursor checks pass per host.
 - LUA-STARTUP-READING.2.7.1 — Static diagnostics preserve authored branches and malformed runtime preflight passes.
 - LUA-STARTUP-READING.2.6.1 — Seven exact harray member diagnostics pass on both Lua hosts.
 - LUA-STARTUP-READING.2.5.1 — Ten exact quoted-literal errors and valid controls pass per Lua host.
@@ -29,7 +30,6 @@ Validate explicitly supplied iteration limits under LUA-STARTUP-READING.2.8.1.
 - LUA-STARTUP-READING.2.2.4.4 — The keep slot and skipped statement verify on both hosts.
 - LUA-STARTUP-READING.2.2.4.3 — Boundary trace and direct dependents pass per host.
 - LUA-STARTUP-READING.2.2.4.2 — Native and generated minimum-miss groups pass per host.
-- LUA-STARTUP-READING.2.2.4.1 — Final-only alias parser repair; neutral and selection checks pass per host.
 
 ## History
 

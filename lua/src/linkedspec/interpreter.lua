@@ -165,7 +165,8 @@ function M.runtime_engine(compiled, options)
   options = options or {}
   if type(options) ~= "table" then fail("runtime engine options must be a table") end
   M.reject_removed_runtime_options(options, options.spec_name, options.spec_path)
-  local max_iterations = options.max_iterations or 10000
+  local max_iterations = options.max_iterations
+  if max_iterations == nil then max_iterations = 10000 end
   if type(max_iterations) ~= "number" or max_iterations % 1 ~= 0 or max_iterations <= 0 then
     fail("max_iterations must be a positive integer")
   end

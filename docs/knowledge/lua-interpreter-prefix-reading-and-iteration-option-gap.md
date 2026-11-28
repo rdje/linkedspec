@@ -1,6 +1,6 @@
 ---
 id: lua-interpreter-prefix-reading-and-iteration-option-gap
-title: Lua interpreter prefix preserves typed values but defaults an explicitly false iteration option
+title: Lua iteration limit validation and interpreter prefix reading
 answers:
   - what did Lua startup reading group seven cover
   - does Lua max_iterations false reject or use the default
@@ -9,7 +9,7 @@ answers:
   - what native checks support Lua interpreter prefix reading
   - how does Lua interpreter setup retain typed diagnostics and local bindings
 date: 2026-09-12
-status: exact group seven read; iteration validation and older guidance repairs pending
+status: Focused iteration field verification passes. Exact group seven reading is retained.
 tags: [lua, reading, interpreter, options, diagnostics, bindings, runtime]
 evidence: "LUA-STARTUP-READING.1.7 reads 1500 fragments /53644 bytes from d337ed89c1dcf50d1326097f00f648a73a556707. Real native-facade controls pass 27 per installed runtime; explicit false max_iterations selects 10000 while other invalid supplied values reject. .2.8 owns bounded repair and independent verification. Write 105 and logical 26 mutations pass."
 reverify:
@@ -93,6 +93,22 @@ Child .2.8.2 independently verifies supported direct/loaded-engine routes, check
 any additional route's actual option contract before expanding and closes only
 with evidence. The default and repetition/while semantics must remain unchanged.
 Startup reading/book/policy and declared-runtime prerequisites still apply.
+
+# Corrected iteration field boundary
+
+`.2.8.1` defaults `max_iterations` only when its value is nil. The existing
+positive integer check now receives every supplied value. On PUC 5.4.8 and
+LuaJIT, the old constructor accepted false. The unchanged validation now
+raises `RuntimeInterpreterException` with `max_iterations must be a positive integer`.
+Omission and an empty options table retain 10,000. Positive options, the
+configured while cutoff and rule-local cursor execution retain their behavior.
+
+Use the matching hosts in [[lua-staged-diagnostic-hard-caps]] and select the
+`runtime attached while controls re-evaluate state and enforce bounded safety`
+group from `lua/test/run.lua`. It consumes all eight invalid controls, including
+false, NaN and infinity, and the successful/default cases. `.2.8.2` retains
+independent engine-construction forwarding verification. Optional tables are
+separately owned by `.2.8.3` and `.2.8.4`.
 
 # Current guidance qualification
 
