@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-29 — validate Lua generated execution options
+
+The generated options copy and execution-failure constructor substitute `{}` only for nil. Emitted source already forwards options through the public execution APIs. Both hosts reproduce the five old false acceptances and now return the exact table errors. The generated module group, diagnostics119 and generated cursor222 pass per host. Independent route proof remains .2.8.10-owned.
+
 ## 2026-11-29 — validate Lua MCP constructor option tables
 
 Both Lua constructors now default only a nil table. Four preimage acceptances across the module and facade become their exact table diagnostics. The 289-assertion decoded suite also checks valid protected values, false fields and existing registry and stdio argument validation. Independent caller proof remains .2.8.8-owned. The scoped census assigns the two private fixture bounds to .2.8.29 after product fixes.

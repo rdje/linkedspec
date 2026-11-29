@@ -4454,6 +4454,7 @@ test("generated Lua source is deterministic and preserves exact effective v1 v2 
 end)
 
 test("generated Lua module executes direct and traced roles in process", function()
+  dofile("lua/test/generated_option_table_boundary_test.lua")
   local contextual = registry_function(
     "apply",
     { "value", "callback" },

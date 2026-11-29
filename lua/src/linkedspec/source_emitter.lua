@@ -247,7 +247,7 @@ function M.generated_source_ordered_regex_slot_identity_lost(source_identity, ru
 end
 
 function M.generated_source_execution_failed(source_identity, detail, options)
-  options = options or {}
+  if options == nil then options = {} end
   require_options(options, "generated execution failure")
   return M.generated_source_error({
     stage = M.EXECUTE_GENERATED_STAGE,
@@ -494,7 +494,7 @@ function M.validate_generated_rule_plan_v2(compiled, plan, source_identity, actu
 end
 
 local function copy_options(options, context)
-  options = options or {}
+  if options == nil then options = {} end
   require_options(options, context)
   local result = {}
   for key, value in pairs(options) do result[key] = value end

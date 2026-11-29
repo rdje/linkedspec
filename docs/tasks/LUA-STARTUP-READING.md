@@ -339,7 +339,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Dependencies: .1.16 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
   Reading checkpoint: All four scopes consumed in twelve untruncated windows: index594–743,744–753; observation1–119; query1–150,151–300,301–450,451–600,601–750,751–900,901–1050,1051–1142; runtime projection1–79. Reading and causal reconciliation are complete; exact passed and failed proof is in docs/knowledge/lua-semantic-query-observation-reading-and-evidence-gaps.md.
-  Verification: Lua .1.17 completes semantic index, observation and query reading and reads the runtime projection prefix in twelve complete windows: 1,500 fragments /53,106 bytes; cumulative17/51,21,151 fragments /868,215 bytes. All99 Lua sources remain baseline-identical;31 files are fully read. Query571 and projection269 pass per host; LuaJIT observation121/generated80 pass. Installed PUC observation120/121 and generated79/80 retain two nil-error failures, root-caused to documented5.5 host coercion under existing .2.2. Fourteen two-host query responses match; twelve agree fully with neutral and two false-to-null evidence differences gain .2.15 ownership. Six shared budget cases gain bounded Lua repair/proof under startup .82.3.1. Neutral6/20/128 passes; no supported dual-host or full-gate pass is claimed. All fifteen Lua roots and startup .37.1/.28.7/.82 remain pending. Named arguments stay approved and parked. Next .1.18 reads the runtime projection suffix and static projection prefix under unchanged startup and ADR0118 prerequisites. Independent preservation, memory, Knowledge, both histories, rendered book and normal hooks govern this reading/evidence commit; the two PUC test failures are not waived or closed.
+  Verification: Exact original field in `docs/knowledge/lua-semantic-query-observation-reading-and-evidence-gaps.md`.
   Commit: `LUA-STARTUP-READING.1.17 - read semantic queries and preserve budget and host failure ownership`
 
 - ID: `LUA-STARTUP-READING.1.18`
@@ -1294,7 +1294,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Status: `pending`
   Goal: Independently verify complete string boundaries and close the parser repair.
   Dependencies: .2.5.1 committed cleanly; .2.2 primary identity available.
-  Canonical prerequisite: Bind reviewed Lua parser, resolver, interpreter and matching transitions in the historical objective audit without refreshing the original images.
+  Canonical prerequisite: Bind reviewed Lua source transitions in the historical objective audit and preserve the original images.
   Acceptance: Reexecute the frozen malformed and valid controls through direct ActionIR, compiled specification and supported reconstructed/generated routes. Verify exact diagnostics/spans, preserve current escaping and quote equivalence, update public limitations only after the selected component proof passes.
   Verification: `pending`
   Commit: `pending`
@@ -1931,12 +1931,25 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.8.9`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `7c626f505d7f9b8a46255f3fd0b96d9ab3aac638`
   Goal: Reject explicitly false generated execution and execution-failure option tables.
   Dependencies: Startup .3/.4/.5; parent .2.8 and supported-PUC .2.2 prerequisites.
   Acceptance: Use absent-only normalization at source_emitter.lua 250/494; preserve established typed errors, nil/empty defaults, valid option fields, direct/traced/emitted parser values and callback-error identity. Census generated aliases before closure; decompose additional surfaces before expansion.
-  Verification: .1.20 records thirty complete option observations per installed host; source remains unchanged.
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Five generated and failure routes, generated module group, diagnostics119, generated cursor222, emitter syntax and worked book per host.
+  Canonical trigger: Independent verification under .2.8.10 and historical source admission under .2.5.2.
+  Claim verification: none: Authored execution and option correctness cases.
+  Verification: All five false options now reach established table errors on PUC5.4.8 and LuaJIT. Valid values and callbacks pass.
+  Commit: `LUA-STARTUP-READING.2.8.9: validate Lua generated execution options`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Five routes accept false on both hosts.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Both emitter option owners use `or` before validation.
+  - [x] **FIX** — Default only nil and preserve callers.
+  - [x] **ADDRESSED (verified)** — Existing table errors now apply to false.
+  - [x] **NO REGRESSION** — Generated values, callback identity and cursor checks pass.
+  - [x] **LOCKSTEP** — Execute and render the emitted-module example.
 
 - ID: `LUA-STARTUP-READING.2.8.10`
   Status: `pending`
@@ -2907,7 +2920,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.8.9` | `pending` | Validate supplied Lua generated execution options. |
+| 1 | `LUA-STARTUP-READING.2.8.11` | `pending` | Validate supplied Lua parser and loaded-engine options. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
@@ -2916,6 +2929,7 @@ All initially reached Lua package groups pass focused checks.
 | 7 | `LUA-STARTUP-READING.2.8.4` | `pending` | Independently verify direct and adapter option tables after implementation. |
 | 8 | `LUA-STARTUP-READING.2.8.6` | `pending` | Independently verify matching and registers after implementation. |
 | 9 | `LUA-STARTUP-READING.2.8.8` | `pending` | Independently verify MCP constructor callers after implementation. |
+| 10 | `LUA-STARTUP-READING.2.8.10` | `pending` | Independently verify generated options after implementation. |
 
 ## Decisions
 

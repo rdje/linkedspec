@@ -1,19 +1,19 @@
 # MEMORY
 
-- activation_commit: `32ebb0e95dd9f88a2525ca635fff20382315bb77` — clean activation for Lua constructor table validation.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.8.7`, subject `LUA-STARTUP-READING.2.8.7: validate Lua MCP constructor option tables`.
-- active_work_unit: `LUA-STARTUP-READING.2.8.9` owns explicit false generated execution options.
+- activation_commit: `7c626f505d7f9b8a46255f3fd0b96d9ab3aac638` — clean activation for generated execution options.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.8.9`, subject `LUA-STARTUP-READING.2.8.9: validate Lua generated execution options`.
+- active_work_unit: `LUA-STARTUP-READING.2.8.11` owns explicit false parser and loaded-engine options.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Reproduce false generated execution options and retain existing typed errors for explicitly supplied values.
+- next_action: Reproduce false parser and loaded-engine options on both Lua hosts and default only omitted values.
 - in_flight_uncommitted: None after landing this slice; no running job.
-- latest_checkpoint: Both MCP option constructors reject false through module and facade. Decoded289 and the book pass on both Lua hosts.
-- current_home: docs/knowledge/lua-emitter-source-location-reading-and-boundary-gaps.md owns generated options. Constructor proof is in lua-mcp-runtime-server-reading-and-validation-gaps.md. Use the controlled pair in lua-staged-diagnostic-hard-caps.md.
+- latest_checkpoint: All five generated option cases reject false. Generated module, diagnostics119, cursor222 and book pass on both Lua hosts.
+- current_home: docs/knowledge/lua-spec-parser-validator-reading-and-lexical-gaps.md owns parser and loaded-engine options. Generated proof is in lua-emitter-source-location-reading-and-boundary-gaps.md. Use the controlled pair in lua-staged-diagnostic-hard-caps.md.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
 - other_product_homes: docs/knowledge/dart-large-number-helper-corruption.md; docs/knowledge/dart-helper-unicode-order-gap.md; docs/knowledge/dart-slice-end-overflow.md. Use Knowledge Map if a path/query changed; do not excavate old live chronology.
 - canonical_boundary: Complete dual-ABI Lua conformance and regex diagnostic admission landed at 1c40f0795 with an exact receipt. Lua carrier .2.24.6 and shared parity .54.3 remain deferred during defect fixes. Julia selector admission stays .2.23.2-owned.
-- deferred_verification: Lua .2.4.2/.2.5.2/.2.6.2/.2.7.2/.2.8.2/.2.8.4/.2.8.6/.2.8.8, with exact historical Lua source transitions under .2.5.2; Julia2.22.3/2.23.2/2.24.2; Dart2.22.2/2.23.2/70.3 and older native admission leaves retain owners until the product set is ready; startup54.3/full3.2/51.1 remain.
+- deferred_verification: Lua .2.4.2/.2.5.2/.2.6.2/.2.7.2/.2.8.2/.2.8.4/.2.8.6/.2.8.8/.2.8.10, with exact historical Lua source transitions under .2.5.2; Julia2.22.3/2.23.2/2.24.2; Dart2.22.2/2.23.2/70.3 and older native admission leaves retain owners until the product set is ready; startup54.3/full3.2/51.1 remain.
 - deferred_decisions: Hard caps settled and native/carrier adoption complete under shared2.17.3; canonical receipt governs landing. Mixed2.12.4 and Entry3.2.3.1 retain nonblocking questions.
 - secondary_findings: Lua .2.8.29 owns two private fixture bounds. DART2.30 owns node charge27 versus peer1; DART2.27/ SPEC…7.2.2.1 retain their prior secondary owners.
 - discussion: PARSER-AUTHORING-APIS.8–.12/closure6 stay deferred. Canonical docs/knowledge/parser-authoring-dbinp-intake.md owns the service/AST agenda; prefer coherent native APIs with no additional mandatory file, optional manifests only after a worked flow proves need.

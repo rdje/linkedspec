@@ -502,6 +502,27 @@ assert(not ok and linkedspec.is_runtime_interpreter_error(failure))
 assert(failure.message == "runtime parse options must be a table")
 ```
 
+### Supply generated execution options
+
+Generated execution accepts an omitted options argument or a table on both
+direct and traced calls. A freshly emitted module uses the same validation.
+
+```lua
+local linkedspec = require("linkedspec")
+local source = 'Top::\n -> Done { return(7) }\nDone::\n /x/\n'
+local compiled = linkedspec.compile_spec(linkedspec.parse_spec(source))
+local load_chunk = loadstring or load
+local generated = assert(load_chunk(linkedspec.emit_lua_source_v2(compiled, "example.spec")))()
+
+assert(generated.execute("x", { top_rule = "Top" }) == 7)
+local ok, message = pcall(generated.execute, "x", false)
+assert(not ok and message == "GeneratedSourceError: generated execution options must be a table")
+```
+
+`generated_source_execution_failed` also accepts omitted options or a table.
+Its optional `rule_label` and `handler_family` fields annotate the typed error
+it constructs.
+
 ## Package and relocate the application
 
 The launcher `bin/parse-words` derives its application root from its own location,

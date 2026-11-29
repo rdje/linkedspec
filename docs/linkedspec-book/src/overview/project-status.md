@@ -1725,6 +1725,13 @@ and optional outer-null normalization remains distinct from nested payload value
 No ordinary-spec runtime loss is established. Exact scope and reproduction:
 `docs/knowledge/lua-spec-ast-loader-reading-and-validation-gaps.md`.
 
+**Lua generated execution options:** direct and traced generated calls and
+freshly emitted modules reject a false options argument. Failure construction
+uses the same omitted-or-table rule. Focused checks cover both supported Lua
+hosts, preserved values and diagnostic callbacks. See the
+[Lua integration guide](../public-api/integration-lua.md#supply-generated-execution-options).
+Independent route verification remains under `.2.8.10`.
+
 **Known Lua generated validation limitation — false contract selects the default:**
 `validate_generated_rule_plan_v2(compiled, plan, identity, false)` accepts the
 current contract after defaulting. Omission and the actual current string are

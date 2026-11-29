@@ -10,7 +10,7 @@ answers:
   - "how does Lua input_slice compare with Perl for a large floating width"
   - "what did Lua startup reading group 20 cover"
 date: 2026-09-13
-status: confirmed-open repairs; exact reading complete
+status: Focused generated option validation passes. Exact reading and other repair owners are retained.
 tags: [lua, source-emitter, source-location, options, numeric, startup]
 evidence: "LUA-STARTUP-READING.1.20; clean activation 028d4158ee753c7a678df2470ba0e07feb0dc730. Four exact ranges /1,500 fragments /54,002 bytes; eight complete reading windows. Typed240 and generated106 assertions pass per installed host, 692 total; 112 complete diagnostic observations and six independent Perl facade/lowering/source controls. All source remains unchanged."
 reverify:
@@ -65,7 +65,7 @@ history stays intact; new evidence qualifies the exact boundaries below.
 
 ## Generated option and contract values
 
-Five operations share false-erasing options: generated direct/traced execution,
+The historical probe found five operations that shared false-erasing options: generated direct/traced execution,
 freshly loaded emitted direct/traced execution, and execution-failure construction.
 For each, omitted options, `{}` and `false` succeed; `true`, zero and text reject
 with their existing table error. Execution returns 7; the failure constructor
@@ -73,6 +73,18 @@ returns a typed generated error. This is thirty complete observations per host.
 `source_emitter.lua`250 and494 default before validating. The third default at377
 belongs to a private failure helper, not an additional demonstrated public route.
 Existing .2.8 gains .2.8.9 implementation and .2.8.10 independent verification.
+
+The supported-host `.2.8.9` repair defaults only nil at the execution options
+copy and failure constructor. On PUC Lua 5.4.8 and LuaJIT, the four execution
+routes and failure construction reproduce the old false acceptance and now
+report the established options-table errors. Omitted, empty and explicit
+valid tables preserve their results and caller fields. The private plan failure
+helper receives internal omission or table values. Loaded module methods forward
+options to the two public execution routes. With the matching host selected,
+run `bash tools/run_lua_project_data.sh puc lua/test/generated_option_table_boundary_test.lua`
+and repeat for `luajit`. The package generated-module group includes this test.
+The diagnostic callback and generated cursor suites pass per host. Independent
+route verification remains `.2.8.10`-owned.
 
 Separately, `validate_generated_rule_plan_v2`409 substitutes the current contract
 when passed false. Omission/current/false validate, true/zero fail string validation,
