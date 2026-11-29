@@ -205,3 +205,15 @@ landing; no canonical gate or push is claimed.
 ```text
   Verification: Lua .1.20 completes emitter and typed-source reading and reads the spec AST prefix in eight complete windows: 1,500 fragments /54,002 bytes; cumulative 20/51, 25,651 fragments /1,025,260 bytes. All 99 Lua sources remain baseline-identical; 37 files are fully read. Typed240 and generated106 assertions pass per installed host, 692 total. The 112 complete observations and six fresh Perl facade/lowering/source controls locate generated false defaults, rejected-coordinate diagnostic serialization and PUC typed-slice overflow. Lua .2.8.9/.10 and .2.13.3/.4 extend existing owners; .2.20/.2.21 add contract and diagnostic repair/proof; shared .60.2 retains floating-count policy. Neutral typed14/0/231 and generated-source governance pass without fresh six-runtime admission. All twenty-one Lua repair roots and prior PUC observation failures remain open. Next .1.21 reads the spec AST suffix and loader prefix; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact preservation, memory, Knowledge, both histories, rendered book and normal hooks govern this reading/evidence commit.
 ```
+
+# Exact closed .1.20 physical reading field
+
+```text
+  Physical reading: Four ranges consumed in eight untruncated windows: emitter166–365,366–565,566–789; source location1–220,221–436; runtime1–170,171–325; spec AST1–115. All 1,500 fragments /54,002 bytes are consumed; exact scope and comprehension live in docs/knowledge/lua-emitter-source-location-reading-and-boundary-gaps.md.
+```
+
+# Exact closed .1.20 findings field
+
+```text
+  Findings: Existing .2.8 and .2.13 gain generated-options and typed-clipping children; new .2.20/.2.21 own explicit contract values and serializable rejected-coordinate errors. Shared startup .60.2 retains large floating-count policy. All repair nodes remain pending behind startup prerequisites.
+```

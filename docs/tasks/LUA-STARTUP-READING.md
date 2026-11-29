@@ -255,7 +255,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Dependencies: .1.11 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
   Continuity correction owner: This leaf corrects the stale Current physical reading aggregate (7/51 at activation despite eleven completed children) from an independent completed-node sum; preserve all historical leaf evidence and verify every current pointer.
-  Physical reading: Eight complete 8192-byte windows cover bytes 261–65796 once; 65536 bytes /one LF fragment, selected-content SHA-256 02df32c7810984fba47e18c2cdb729bf65a02fd4e24564c91c5118edcc6ce174. An interrupted fourth window was reread fully before credit.
+  Physical reading: Exact original field in `docs/knowledge/lua-generated-mcp-first-byte-range-reading.md`.
   Comprehension: Exact original field in `docs/knowledge/lua-generated-mcp-first-byte-range-reading.md`.
   Findings: No new runtime repair. Current-summary drift is corrected from an independent completed-node sum; all eleven Lua repairs and startup .37.1/.28.7 remain open.
   Verification: Exact original field in `docs/knowledge/lua-generated-mcp-first-byte-range-reading.md`.
@@ -272,8 +272,8 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1 fragments / 17368 bytes; ordered range SHA-256 `fdd776f35ec057bfc00cd19ef0a1ede2371bd55093d29f6ae51e6907685f3a5f`.
   Dependencies: .1.12 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Physical reading: Three complete windows cover bytes 65797–73988,73989–82180,82181–83164; 17368 bytes /one fragment, selected-content SHA-256 d8abe2d6e689642cc64c6401bc6243142059e1dc5e7917d8f08c76d17f9e64ef. Literal and field terminator complete; final module line remains in .1.14.
-  Comprehension: Complete request/response, shape/signature and tool schemas; four native/projected semantic payloads and exact artifact digest map. Canonical reconciliation, independent replay and explicit proof limits: docs/knowledge/lua-generated-mcp-payload-completion-reading.md.
+  Physical reading: Exact original field in `docs/knowledge/lua-generated-mcp-payload-completion-reading.md`.
+  Comprehension: Exact original field in `docs/knowledge/lua-generated-mcp-payload-completion-reading.md`.
   Findings: No new runtime defect; preserve eleven Lua repair roots and startup .37.1/.28.7.
   Verification: Exact original field in `docs/knowledge/lua-generated-mcp-payload-completion-reading.md`.
   Commit: `LUA-STARTUP-READING.1.13 - finish generated MCP payload reading and reconciliation`
@@ -290,9 +290,9 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Dependencies: .1.13 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
   DBINP intake owner: Capture the director’s named function-argument discussion and subsequent approval as parked PARSER-AUTHORING-APIS.4 with bounded design follow-ups and explicit compatibility/default decisions. Preserve the active reading frontier; this is no syntax adoption or implementation authorization.
-  Physical reading: Twelve untruncated windows cover all four scopes exactly; 1500 fragments /53162 bytes. Runtime/server and generated module complete; wire 1–232 partial. Exact window coordinates and per-range hashes: docs/knowledge/lua-mcp-runtime-server-reading-and-validation-gaps.md.
-  Comprehension: Generated schema validation/copies, immutable constructor/registry state, native semantic dispatch and explicit policy projection, prepared response cancellation, and wire string/number/container scanning.
-  Findings: New pending .2.8.7/.8 own two false MCP option-table constructors; .2.11 gains measured direct/synthetic semantic copy loss with unchanged request-ID bounds. PARSER-AUTHORING-APIS.4 captures approved parked named-call direction and four unactivated children; all other repairs remain open.
+  Physical reading: Exact original field in `docs/knowledge/lua-mcp-runtime-server-reading-and-validation-gaps.md`.
+  Comprehension: Exact original field in `docs/knowledge/lua-mcp-runtime-server-reading-and-validation-gaps.md`.
+  Findings: Exact original field in `docs/knowledge/lua-mcp-runtime-server-reading-and-validation-gaps.md`.
   Verification: Exact original field in `docs/knowledge/lua-mcp-runtime-server-reading-and-validation-gaps.md`.
   Commit: `LUA-STARTUP-READING.1.14 - read MCP runtime and preserve repair and named-call ownership`
 
@@ -383,9 +383,9 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 54002 bytes; ordered range SHA-256 `3dba5254dfc4c319bfccce1ea072eb313f8e4099934ee5717343d0b79ba60114`.
   Dependencies: .1.19 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Physical reading: Four ranges consumed in eight untruncated windows: emitter166–365,366–565,566–789; source location1–220,221–436; runtime1–170,171–325; spec AST1–115. All 1,500 fragments /54,002 bytes are consumed; exact scope and comprehension live in docs/knowledge/lua-emitter-source-location-reading-and-boundary-gaps.md.
+  Physical reading: Exact original field in `docs/knowledge/lua-emitter-source-location-reading-and-boundary-gaps.md`.
   Comprehension: Generated v2 contract/plan validation and effective-spec emission, private callback carriers, typed Unicode source snapshots/positions/spans/provenance, compatibility nil adapters and strict AST primitive/dense-list boundaries.
-  Findings: Existing .2.8 and .2.13 gain generated-options and typed-clipping children; new .2.20/.2.21 own explicit contract values and serializable rejected-coordinate errors. Shared startup .60.2 retains large floating-count policy. All repair nodes remain pending behind startup prerequisites.
+  Findings: Exact original field in `docs/knowledge/lua-emitter-source-location-reading-and-boundary-gaps.md`.
   Verification: Exact original field in `docs/knowledge/lua-emitter-source-location-reading-and-boundary-gaps.md`.
   Commit: `LUA-STARTUP-READING.1.20 - read emitter and typed sources and own boundary repairs`
 
@@ -1753,24 +1753,38 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.11`
-  Status: `pending`
+  Status: `active` / focused implementation complete; independent .2.11.2 remains
   Goal: Preserve exactly represented PUC Lua integers when JSON encoding selects a decimal representation.
   Evidence: Reading .1.11 confirms PUC5.5.1 decodes 9007199254740993 and signed near-limit integer examples exactly, but json.encode changes them through string.format("%.0f",value). Integer-format controls preserve the original decimal while the floating projection equals the erroneous encoded result. LuaJIT already rounds these inputs at decode; its encode/decode retains that represented number, so this is not a new LuaJIT encoder-loss claim.
   Children: `.2.11.1`, `.2.11.2`
   Dependencies: Startup .3/.4/.5 and .2.2 for declared supported PUC proof.
   Reading .1.14 extension: On PUC5.5.1, runtime.clone_data(9007199254740993) and tool_success_response over a schema-admitted synthetic record.order produce 9007199254740992; text and structured payload agree on the changed number, while caller data remains intact. clone_data roundtrips through json.encode/decode (mcp_contract_runtime.lua 17–23; response use 341–342). LuaJIT already represents the rounded input and its clone preserves it. This is a measured data-copy carrier of the existing encoder defect, not a claim that a native semantic query produced that record order or that request ID bounds changed.
   Acceptance: Preserve the host's already exact integer values without promising arbitrary-precision parsing or inventing recoverable LuaJIT bits. Retain finite floating-point behavior, negative-zero policy, deterministic JSON, Lua5.1-compatible source and exact typed container/Unicode/error semantics.
-  Verification: `pending`; exact native and pure-JSON projection recipes are in docs/knowledge/lua-json-matching-reading-and-integer-encoding-gap.md.
+  Verification: Exact PUC Lua decimals and LuaJIT represented values pass. Replay: docs/knowledge/lua-json-matching-reading-and-integer-encoding-gap.md.
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.11.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `4f309638d21e399669778e82b96013a3ced9cc92`.
   Goal: Encode a represented integer without first rounding it through floating formatting.
-  Scope: Number formatting in lua/src/linkedspec/json.lua and focused codec/value-carrier regression with accurate public limits.
+  Scope: Number formatting in lua/src/linkedspec/json.lua and focused codec/value-carrier regression with accurate public limits. Date the last full Lua book results after new focused groups.
+  Task cap: Route eight exact closed fields to cards.
   Dependencies: Parent .2.11 prerequisites.
   Acceptance: Show positive/negative values beyond2^53 and supported integer limits RED/GREEN; retain small integers, representable integral floats, fractional/exponent values, nonfinite rejection and zero normalization. Keep the LuaJIT fallback loadable and behaviorally unchanged for its represented values.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Exact signed decimal RED/GREEN, direct JSON and MCP clone, typed ActionIR, book example and render.
+  Canonical trigger: None. Stored and response carriers stay .2.11.2-owned.
+  Claim verification: none: Deterministic value and byte-level codec regressions.
+  Verification: Four rounded PUC values turn exact; five represented integers, float controls and detached clone pass. LuaJIT and both book runs pass.
+  Commit: `LUA-STARTUP-READING.2.11.1: preserve represented Lua integers in JSON`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — PUC changes four exact signed decimals.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — JSON encodes integer subtypes through a float format.
+  - [x] **FIX** — Format host integers directly.
+  - [x] **ADDRESSED (verified)** — Signed limits and large magnitudes round-trip exactly.
+  - [x] **NO REGRESSION** — LuaJIT, floats, canonical JSON and typed projection controls pass.
+  - [x] **LOCKSTEP** — Both Lua hosts execute the mdBook example.
 
 - ID: `LUA-STARTUP-READING.2.11.2`
   Status: `pending`
@@ -3053,7 +3067,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.11.1` | `pending` | Preserve represented integers in JSON encoding. |
+| 1 | `LUA-STARTUP-READING.2.12.1` | `pending` | Reject non-finite recognition coordinates and progress operands. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
@@ -3073,6 +3087,7 @@ All initially reached Lua package groups pass focused checks.
 | 18 | `LUA-STARTUP-READING.2.8.26` | `pending` | Independently verify classifier positions and callers after implementation. |
 | 19 | `LUA-STARTUP-READING.2.8.28` | `pending` | Independently verify active-name path admission and recursion. |
 | 20 | `LUA-STARTUP-READING.2.10.2` | `pending` | Independently verify child push across carriers. |
+| 21 | `LUA-STARTUP-READING.2.11.2` | `pending` | Independently verify integer copies across carriers. |
 
 ## Decisions
 

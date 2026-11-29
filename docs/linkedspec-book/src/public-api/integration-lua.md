@@ -47,7 +47,7 @@ diagnostic. The committed deployment verifier passes on the PUC 5.4.8 and
 LuaJIT configurations in the table, including relocation and unchanged native
 products. Earlier PUC measurements used the former 5.5.1 build route.
 
-The complete Lua component gate passes 269 package groups per host, including
+The November 29 canonical run at `f39cdfbc4` passed 269 package groups per host, including
 the native and generated observation suites. It also runs the primary CLI in
 its default and POSIX environments, executes 105 corpus fixtures on PUC, and
 checks repository-local storage for both ABIs.
@@ -269,6 +269,28 @@ contract and [Diagnostics](../compiler/diagnostics.md) for runtime fields.
 Ordinary parsing repeats the interpreter command, without invoking the native
 builder. Each fresh process loads the retained modules and compiles its grammar
 in memory; the example does not persist an engine across processes.
+
+## JSON number precision
+
+`linkedspec.json` writes integers held by PUC Lua 5.4 as exact decimal numbers,
+including values above `2^53`. LuaJIT uses a floating-point representation for
+those values. The same JSON input can therefore decode to a different number on
+LuaJIT, and encoding preserves the number that runtime holds.
+
+```lua
+local json = require("linkedspec").json
+local value = json.decode("9007199254740993")
+local encoded = json.encode(value)
+if math.type then
+  assert(encoded == "9007199254740993") -- PUC Lua 5.4
+else
+  assert(encoded == "9007199254740992") -- LuaJIT
+end
+assert(json.decode(encoded) == value)
+```
+
+For exact interchange with consumers that use double-precision numbers,
+represent identifiers beyond `2^53 - 1` as JSON strings.
 
 ## Capture diagnostic events and handle failures
 

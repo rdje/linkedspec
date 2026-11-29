@@ -90,7 +90,7 @@ docs/knowledge/lua-diagnostic-slot-gap-consumer-reading.md	LUA-STARTUP-READING.2
 docs/knowledge/lua-diagnostics-trace-boundary.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c571601e2462194fa097e53baca6530bb27029d31d6a3cbfcb5d60fe9e51ff01
 docs/knowledge/lua-direct-loader-roles.md	TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.0	d591c8294c1b73e542a274ba1988f6f328fd566893db21018757f75536eac723
 docs/knowledge/lua-duplicate-regex-slot-identity-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b71e1dfea89a88a663fe244c594d030c3459e6736327d1e9f0289c2d78005b71
-docs/knowledge/lua-emitter-source-location-reading-and-boundary-gaps.md	LUA-STARTUP-READING.2.8.13	283861e3945d3426cef07a5e3ef110ac7e2da83b0f131cc066b1f906cf5c2ad1
+docs/knowledge/lua-emitter-source-location-reading-and-boundary-gaps.md	LUA-STARTUP-READING.2.11.1	609b3f6836e91bfd4bc1c5ace8ff88ca375fdfaebd7394758d20449cc60189b5
 docs/knowledge/lua-emptiness-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	1e677f6bc02fc60e7bde9be6e6afad367af4ee24a77c58714eb1f5e373c09f83
 docs/knowledge/lua-exhaustive-runtime-call-audit.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	da3ed18f7d10960a3c45323c934be4bd63248ac670ec80217b51b6dbf678f07e
 docs/knowledge/lua-explicit-callable-codeblock-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d23133a03bb8ac5f07125e46d174e3f322640c45d0ae57923454705bd5ce103f
@@ -110,8 +110,8 @@ docs/knowledge/lua-gap-early-ls-return-cursor-drift.md	TYPE-REFERENCE-BOOK.1.2.2
 docs/knowledge/lua-gap-logical-map-consumer-reading.md	LUA-STARTUP-READING.2.24.5.1	2d9127666f7a33acf3c789f0e7c2e5e0b12e74651913878d234ce1120b5b5acb
 docs/knowledge/lua-gap-slot-record-selection-guard.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2c7377b5418eb79eb813111bbdee9d63b1fa8bfc9efbd6de6d6fb0462cd59718
 docs/knowledge/lua-gap-string-result-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b6c11f2d526e9822226333a80febd70870469f4555fbbe297876b232b47da8c0
-docs/knowledge/lua-generated-mcp-first-byte-range-reading.md	LUA-STARTUP-READING.2.10.1	e613f77cc818527b8f4c781ddaa368d0caa089a1e4dae8546700183a486fb0e9
-docs/knowledge/lua-generated-mcp-payload-completion-reading.md	LUA-STARTUP-READING.2.8.3	d3aa22f917f57152cd8934855fa7c8eb45f7ecf402e7e31591c01280258e6a04
+docs/knowledge/lua-generated-mcp-first-byte-range-reading.md	LUA-STARTUP-READING.2.11.1	d425d99a1fc5ba51491e01a7fb926408416f0ab8dc5d9c761e63bd5708de208f
+docs/knowledge/lua-generated-mcp-payload-completion-reading.md	LUA-STARTUP-READING.2.11.1	e0396c04c25512f80b4a4425453c96e0fce255b9b22f9b5648032626abe119c9
 docs/knowledge/lua-generated-source-accepted-subset.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2a3021af56634e3ba637339bb916929084586db3d04ee10ccce73dec848e665f
 docs/knowledge/lua-generated-source-emitter-core.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	1f0e95b0dfe12fcdb935d805b9781ba25a49964090599532c626591a737fc493
 docs/knowledge/lua-generated-source-family-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b065077853dbd620ca04959ef2373db3fcc270f6dc96ff5971b7d73615e38697

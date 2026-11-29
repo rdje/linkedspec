@@ -580,6 +580,57 @@ test("strict JSON preserves null array and harray identity", function()
   assert_equal(json.encode(value), '{"a":[true,null,{"é":"😀"}],"z":0}', "canonical JSON")
 end)
 
+test("JSON preserves the host's represented integers", function()
+  local exact_integer_host = math.type and math.maxinteger > 2147483647
+  local values = json.array()
+  local expected_decimals = {}
+  for index, row in ipairs({
+    { "9007199254740993", "9007199254740992" },
+    { "-9007199254740993", "-9007199254740992" },
+    { "9223372036854775807", "9223372036854775808" },
+    { "-9223372036854775807", "-9223372036854775808" },
+    { "-9223372036854775808", "-9223372036854775808" },
+  }) do
+    local decimal, rounded = row[1], row[2]
+    local value = json.decode(decimal)
+    if exact_integer_host then
+      assert_equal(math.type(value), "integer", "decoded subtype: " .. decimal)
+      assert_equal(string.format("%d", value), decimal, "decoded decimal: " .. decimal)
+    end
+    values[index] = value
+    expected_decimals[index] = exact_integer_host and decimal or rounded
+  end
+  local nested = json.harray({ values = values, label = "é", missing = json.null })
+  local expected = '{"label":"é","missing":null,"values":[' .. table.concat(expected_decimals, ",") .. ']}'
+  local encoded = json.encode(nested)
+  assert_equal(encoded, expected, "represented integer decimals")
+  local decoded = json.decode(encoded)
+  local copied = require("linkedspec.mcp_contract_runtime").clone_data(nested)
+  for index, value in ipairs(values) do
+    assert_equal(decoded.values[index], value, "round-trip value " .. index)
+    assert_equal(copied.values[index], value, "copied value " .. index)
+    if exact_integer_host then
+      assert_equal(math.type(decoded.values[index]), "integer", "round-trip subtype " .. index)
+    end
+  end
+  assert_equal(copied == nested or copied.values == values, false, "detached number copy")
+
+  for _, row in ipairs({
+    { "17", "17" },
+    { "17.0", "17" },
+    { "-0.0", "0" },
+    { "3.125e-2", "0.03125" },
+    { "1e20", "100000000000000000000" },
+  }) do
+    assert_equal(json.encode(json.decode(row[1])), row[2], "numeric encoding: " .. row[1])
+  end
+  for _, nonfinite in ipairs({ math.huge, -math.huge, 0 / 0 }) do
+    assert_error_contains(function()
+      json.encode(nonfinite)
+    end, "cannot encode a non-finite number", "non-finite number")
+  end
+end)
+
 test("JSON Unicode escapes and strict UTF-8 are exact", function()
   assert_equal(json.decode('"\\uD83D\\uDE00"'), "😀", "surrogate pair")
   assert_error_contains(function()

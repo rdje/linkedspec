@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua preserves false child-rule push values. Exact integer JSON encoding is next.
+Lua preserves represented integers in JSON. Recognition coordinate validation is next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.10.1 preserves false whole-child values in both accumulator forms.
+LUA-STARTUP-READING.2.11.1 preserves exact PUC Lua integer decimals and JSON copy values.
 
 ## Next Action
 
-Reproduce and repair precision loss for represented integers under LUA-STARTUP-READING.2.11.1.
+Reproduce and repair non-finite recognition coordinates under LUA-STARTUP-READING.2.12.1.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.11.1 — Large integer decimals, direct copies and floating controls pass on both Lua hosts.
 - LUA-STARTUP-READING.2.10.1 — Both Lua hosts preserve false child values and pass indexed controls.
 - LUA-STARTUP-READING.2.8.27 — Typed active-name errors and ordered call paths pass on both Lua hosts.
 - LUA-STARTUP-READING.2.8.25 — Prefix validation and offline classifier preparation pass on both Lua hosts.
@@ -29,7 +30,6 @@ Reproduce and repair precision loss for represented integers under LUA-STARTUP-R
 - LUA-STARTUP-READING.2.8.5 — Typed matching errors, cursor and register checks and duplicate slots pass.
 - LUA-STARTUP-READING.2.24.13 — Five regenerated test extracts removed and verified absent.
 - LUA-STARTUP-READING.2.8.3 — Direct runtime options, trace and diagnostic checks pass per host.
-- LUA-STARTUP-READING.2.8.1 — Explicit false limit rejects and while and cursor checks pass per host.
 
 ## History
 

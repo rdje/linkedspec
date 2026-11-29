@@ -426,6 +426,9 @@ local function encode_value(value, active)
     if value == 0 then
       return "0"
     end
+    if math.type and math.type(value) == "integer" then
+      return string.format("%d", value)
+    end
     if value % 1 == 0 then
       return string.format("%.0f", value)
     end

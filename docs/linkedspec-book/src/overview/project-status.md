@@ -1885,21 +1885,13 @@ fixture does not establish an ordinary spec that generates these fields.
 Exact numeric and diagnostic evidence:
 `docs/knowledge/lua-recognition-numeric-semantic-reading-and-copy-gaps.md`.
 
-**Known Lua JSON limitation — exact PUC integers change during encoding:**
-PUC Lua holds `9007199254740993` exactly, but the JSON encoder emits
-`9007199254740992`. Signed near-limit integer cases also change. The integral
-number branch formats through floating point; an integer-specific comparison
-preserves the original decimal. LuaJIT has already rounded those inputs before
-encoding, so its representation limit is a separate boundary.
-Lua `.2.11.1` owns preserving already represented integers and `.2.11.2`
-independent container/carrier proof. This adds no arbitrary-precision promise.
-Exact evidence: `docs/knowledge/lua-json-matching-reading-and-integer-encoding-gap.md`.
-The same encoder affects MCP data copies: a schema-admitted synthetic semantic
-record containing that exact PUC integer is rounded in both copied structured
-content and text. Their agreement therefore does not prove preservation of the
-original value. Request IDs retain their existing bounded domain; this fixture
-does not claim that a native query produced the synthetic record order. The
-existing integer repair owns this additional carrier evidence.
+**Lua JSON preserves represented integers:** PUC Lua 5.4 writes
+`9007199254740993` and tested signed-limit integers exactly. LuaJIT preserves
+the value it can represent at decode time. Focused tests compare the original
+decimal with the serialized result and check nested round trips and direct MCP
+data copies on both hosts. The MCP request ID range remains unchanged.
+Independent carrier verification, including synthetic tool responses, remains
+under `.2.11.2`. See the [Lua JSON example](../public-api/integration-lua.md#json-number-precision).
 
 **Lua child push preserves whole false results:** `push(Child)` and
 `push(Child, items)` append `false` when the child returns it. Lua performs the
@@ -2077,7 +2069,7 @@ output lost the provider detail and the unsupported PUC 5.5.1 process failed in
 the old formatter. The complete supported-host component gate now includes these
 matching groups.
 
-The complete Lua component gate passes all 269 package groups on each host,
+The November 29 canonical run at `f39cdfbc4` passed all 269 package groups on each host,
 including 121 native and 80 generated observation assertions per host. The
 primary CLI passes 66 cases in each of its default and POSIX environments.
 The primary developer command validates and executes all 105 corpus fixtures.

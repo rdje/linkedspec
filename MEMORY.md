@@ -1,19 +1,19 @@
 # MEMORY
 
-- activation_commit: `27dcfec2855994cf79c3d48580ab92357227488f` — clean activation for child push value preservation.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.10.1`, subject `LUA-STARTUP-READING.2.10.1: preserve false child push values`.
-- active_work_unit: `LUA-STARTUP-READING.2.11.1` owns represented integer JSON encoding.
+- activation_commit: `4f309638d21e399669778e82b96013a3ced9cc92` — clean activation for represented integer JSON encoding.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.11.1`, subject `LUA-STARTUP-READING.2.11.1: preserve represented Lua integers in JSON`.
+- active_work_unit: `LUA-STARTUP-READING.2.12.1` owns finite recognition coordinates and progress validation.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Reproduce PUC Lua precision loss during JSON encoding and preserve represented integers without altering LuaJIT's numeric limits.
+- next_action: Reproduce infinite recognition cursor, boundary, mark and progress values and validate the private input domains.
 - in_flight_uncommitted: None after landing this slice; no running job.
-- latest_checkpoint: Both Lua hosts preserve false child values in implicit and explicit pushes. Six selected groups, 26 prior controls and the book example pass per host.
-- current_home: Use the Knowledge Map for lua-json-matching-reading-and-integer-encoding-gap.md and the child push fix in lua-interpreter-callable-reading-and-child-false-gap.md.
+- latest_checkpoint: PUC Lua preserves exact integers in JSON and direct MCP copies. LuaJIT and codec, typed ActionIR and book controls pass.
+- current_home: Use the Knowledge Map for recognition finite-domain intake and the landed integer fix in lua-json-matching-reading-and-integer-encoding-gap.md.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
 - other_product_homes: docs/knowledge/dart-large-number-helper-corruption.md; docs/knowledge/dart-helper-unicode-order-gap.md; docs/knowledge/dart-slice-end-overflow.md. Use Knowledge Map if a path/query changed; do not excavate old live chronology.
 - canonical_boundary: At f39cdfbc4, exact canonical proof passed for classifier regeneration, historical source recovery, 1,035 main tests and dual-ABI Lua. Lua carrier .2.24.6 and shared parity .54.3 remain deferred during defect fixes. Julia selector admission stays .2.23.2-owned.
-- deferred_verification: Lua .2.4.2/.2.5.2/.2.6.2/.2.7.2 and .2.8 even proof leaves through .28, plus delimiter .2.9.2 and child push .2.10.2. Julia2.22.3/2.23.2/2.24.2; Dart2.22.2/2.23.2/70.3 and older native admission leaves retain owners until implementation finishes; startup54.3/full3.2/51.1 remain.
+- deferred_verification: Lua .2.4.2/.2.5.2/.2.6.2/.2.7.2 and .2.8 even proof leaves through .28, plus .2.9.2/.2.10.2/.2.11.2. Julia2.22.3/2.23.2/2.24.2; Dart2.22.2/2.23.2/70.3 and older native admission leaves retain owners until implementation finishes; startup54.3/full3.2/51.1 remain.
 - deferred_decisions: Hard caps settled and native/carrier adoption complete under shared2.17.3; canonical receipt governs landing. Mixed2.12.4 and Entry3.2.3.1 retain nonblocking questions.
 - secondary_findings: Lua .2.8.29 owns two private fixture bounds. DART2.30 owns node charge27 versus peer1; DART2.27/ SPEC…7.2.2.1 retain their prior secondary owners.
 - discussion: PARSER-AUTHORING-APIS.8–.12/closure6 stay deferred. Canonical docs/knowledge/parser-authoring-dbinp-intake.md owns the service/AST agenda; prefer coherent native APIs with no additional mandatory file, optional manifests only after a worked flow proves need.

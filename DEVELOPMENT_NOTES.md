@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-30 — preserve represented Lua integers in JSON
+
+The PUC Lua 5.4.8 encoder rounded four exact signed values in the nested regression through floating formatting. Integer formatting now preserves all five decimals and their represented identity through a JSON round trip and direct MCP clone. LuaJIT passes before and after. Existing float, Unicode, null and strict failures pass, along with the extracted book example. Prior canonical group counts are dated to f39cdfbc4. Independent tool response and stored-carrier replay remains .2.11.2-owned.
+
 ## 2026-11-29 — preserve false child push values
 
 The Lua child push path used `and/or` to select whole or indexed values. False reached scalar indexing and became null. Both supported hosts reproduce `[[null],[null],false]` and now return `[[false],[false],false]`. Five directly related groups and 26 unchanged replay controls also pass per host. Independent carrier and effect replay remains .2.10.2-owned.

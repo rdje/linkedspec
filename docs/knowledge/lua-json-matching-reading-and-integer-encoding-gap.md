@@ -9,11 +9,11 @@ answers:
   - do Lua matching cursors reject explicitly false values
   - which tasks own Lua integer serialization and matching default repairs
 date: 2026-09-12
-status: Focused matching validation passes. Integer repair and independent matching verification remain open.
+status: Focused matching and integer encoding repairs pass; independent carrier verification remains open.
 tags: [lua, reading, json, integer, matching, cursor, validation]
 evidence: "LUA-STARTUP-READING.1.11 reads 704 fragments /22026 bytes from adb79b644aa920d7b39403f140b0010f6c210063. Corrected native probes pass60 per host and unchanged duplicate-slot consumers pass112 per host,344 assertions total. Three PUC integer-format comparisons isolate JSON floating-format loss; LuaJIT's already-rounded input is qualified separately. Matching false defaults extend existing .2.8; .2.11 owns bounded integer repair/proof."
 reverify:
-  - "Run both exact managed replays below; preserve the PUC versus LuaJIT representation distinction."
+  - "Use the represented-integer test group in lua/test/run.lua for current behavior. The replays below document the historical investigation."
   - "bash tools/run_lua_project_data.sh puc lua/test/duplicate_regex_slot_identity_contract_test.lua"
   - "bash tools/run_lua_project_data.sh luajit lua/test/duplicate_regex_slot_identity_contract_test.lua"
   - "bash tools/run_python_project_data.sh tools/check_duplicate_regex_slot_identity_contract.py"
@@ -71,7 +71,19 @@ The first matching card's broad invalid-pattern typed-error claim is bounded by
 already owned native formatter defect .2.3. These probes compile only valid small
 patterns and never repeat the known PUC malformed-pattern failure.
 
-# PUC represented integers lose precision during JSON encoding
+# Current JSON integer encoding
+
+`.2.11.1` formats a PUC Lua integer as an integer, before selecting the
+existing integral or fractional floating format. On PUC Lua 5.4.8, four of five
+large signed values in the new nested fixture change during the baseline
+encoding. The fix preserves their input decimals, represented values and integer
+subtypes, including the signed limits. The direct MCP data copy preserves the
+original nested values and remains detached. LuaJIT passes before and after with
+its represented values. Existing zero, finite float, non-finite failure, strict
+JSON and typed ActionIR projection controls pass. Independent carrier proof
+remains `.2.11.2`-owned.
+
+## September activation observation
 
 | PUC-decoded exact integer | Encoded decimal |
 | --- | --- |

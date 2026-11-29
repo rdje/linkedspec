@@ -123,7 +123,13 @@ test object on both hosts. Zero produces the existing bound error. The two `or`
 expressions erase false before validation, and the callbacks remain unused.
 `.2.8.29` owns a focused repair after product work.
 
-# Existing integer repair gains a measured MCP copy carrier
+# Represented integers in MCP copies
+
+`.2.11.1` passes the direct nested `clone_data` control on PUC Lua 5.4.8 and
+LuaJIT, including the represented large integer. `.2.11.2` owns replay of the
+synthetic semantic tool response and the broader carrier census.
+
+## September activation observation
 
 On installed PUC5.5.1, `runtime.clone_data` changes already represented integer
 9007199254740993 to 9007199254740992. A synthetic graph-list semantic response with
@@ -203,4 +209,22 @@ The book renders; its existing search-index warning remains owned by startup .41
 
 ```text
   Verification: Lua .1.14 reads the generated module ending, contract runtime, decoded server and wire prefix in twelve complete windows: 1,500 fragments /53,162 bytes; cumulative 14/51, 16,651 fragments /716,343 bytes. All 99 Lua sources remain baseline-identical; 21 files are fully read. Both installed hosts pass 216 decoded, 247 stdio and 33 valid boundary controls each, 992 assertions total. MCP constructor false defaults extend .2.8.7/.8; measured integer-copy loss extends .2.11 without widening request IDs. Admission141 and callable3/9/7 checks pass. Named-argument direction is approved and parked under PARSER-AUTHORING-APIS.4 with four unactivated design/planning children. All eleven Lua repair roots and startup .37.1/.28.7 remain pending; next .1.15 under unchanged startup and ADR0118 prerequisites. Memory, Knowledge, histories, rendered book, preservation and normal doctrine hooks govern landing.
+```
+
+# Exact closed .1.14 physical reading field
+
+```text
+  Physical reading: Twelve untruncated windows cover all four scopes exactly; 1500 fragments /53162 bytes. Runtime/server and generated module complete; wire 1–232 partial. Exact window coordinates and per-range hashes: docs/knowledge/lua-mcp-runtime-server-reading-and-validation-gaps.md.
+```
+
+# Exact closed .1.14 comprehension field
+
+```text
+  Comprehension: Generated schema validation/copies, immutable constructor/registry state, native semantic dispatch and explicit policy projection, prepared response cancellation, and wire string/number/container scanning.
+```
+
+# Exact closed .1.14 findings field
+
+```text
+  Findings: New pending .2.8.7/.8 own two false MCP option-table constructors; .2.11 gains measured direct/synthetic semantic copy loss with unchanged request-ID bounds. PARSER-AUTHORING-APIS.4 captures approved parked named-call direction and four unactivated children; all other repairs remain open.
 ```
