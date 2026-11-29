@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-29 — validate Lua staged registry option tables
+
+The registry's shared trace-options reader now defaults only nil. Both Lua hosts reproduce the previous acceptance and pass the exact error and unchanged option controls, the three selected package groups, staged931 and the book example. Independent alias verification remains .2.8.18-owned.
+
 ## 2026-11-29 — validate Lua staged initial call counts
 
 The authority constructor now defaults only nil. False reaches the existing `staged_registry_snapshot_invalid` preparation diagnostic for `total_calls`. Exact cumulative counts for omitted, zero and positive seeds and the exhausted callback check pass in the 931-assertion staged suite on each host. Independent seed carriers remain .2.8.16-owned.

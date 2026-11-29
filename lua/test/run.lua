@@ -3450,13 +3450,37 @@ test("staged parser registry orders dispatches stitches and diagnoses sidecar dr
     "Done:",
     " /[a-z]+/",
   }, "\n")
-  local staged_spec = linkedspec.parse_spec_with_staged_user_function_definition_asts(
-    source,
-    json.array({ definition_node(source, "zero", {}, 'return("zero")') })
-  )
+  local definitions = json.array({ definition_node(source, "zero", {}, 'return("zero")') })
+  local staged_spec = linkedspec.parse_spec_with_staged_user_function_definition_asts(source, definitions)
   assert_equal(#staged_spec.functions, 1, "composed staged function count")
   assert_equal(staged_spec.functions[1].body_ast.kind, "action_block", "composed staged body")
   assert_equal(staged_spec.rules[1].header.label, "Top", "composed staged rules")
+
+  local single = linkedspec.execute_staged_parse_job(earlier.body_parse_job, {})
+  assert_equal(json.encode(single), json.encode(encoded.result), "singular staged body")
+  local stitched = linkedspec.stitch_function_body_parse_jobs(source_spec, {})
+  assert_equal(json.encode(ast.to_json(stitched)), json.encode(ast.to_json(dispatch.spec)), "stitched spec")
+  assert_equal(source_spec.functions[1].body_ast, nil, "stitch source remains unchanged")
+
+  for _, entry in ipairs({
+    { function(options) return linkedspec.execute_staged_parse_jobs({ earlier.body_parse_job }, options) end,
+      "staged parse jobs" },
+    { function(options) return linkedspec.execute_staged_parse_job(earlier.body_parse_job, options) end,
+      "staged parse jobs" },
+    { function(options) return linkedspec.dispatch_function_body_parse_jobs(source_spec, options) end,
+      "function-body dispatch" },
+    { function(options) return linkedspec.stitch_function_body_parse_jobs(source_spec, options) end,
+      "function-body dispatch" },
+    { function(options)
+        return linkedspec.parse_spec_with_staged_user_function_definition_asts(source, definitions, options)
+      end, "staged function definition parse" },
+  }) do
+    local ok, failure = pcall(entry[1], false)
+    local label = entry[2]
+    assert_equal(ok, false, label .. " rejects false options")
+    assert_equal(linkedspec.is_staged_parser_registry_error(failure), true, label .. " error type")
+    assert_equal(failure.message, label .. " options must be a table", label .. " error message")
+  end
 
   local unsupported_json = ast.to_json(later.body_parse_job)
   unsupported_json.parser_spec_id = "missing.spec"

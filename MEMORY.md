@@ -1,19 +1,19 @@
 # MEMORY
 
-- activation_commit: `a915b250f213b79265aefb45857ce9de475c0733` — clean activation for staged initial call counts.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.8.15`, subject `LUA-STARTUP-READING.2.8.15: validate Lua staged initial call counts`.
-- active_work_unit: `LUA-STARTUP-READING.2.8.17` owns explicit false staged registry options.
+- activation_commit: `45e397d25fe13f3cf836a47e9ad79867cdb5e959` — clean activation for staged registry option tables.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.8.17`, subject `LUA-STARTUP-READING.2.8.17: validate Lua staged registry option tables`.
+- active_work_unit: `LUA-STARTUP-READING.2.8.19` owns false trace option tables and level/sink fields.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Reproduce false staged registry options on both Lua hosts and default only omitted values.
+- next_action: Reproduce false trace options and level/sink field acceptance on both Lua hosts.
 - in_flight_uncommitted: None after landing this slice; no running job.
-- latest_checkpoint: Staged false count rejects with the exact snapshot diagnostic. Omitted, positive and exhausted seeds and staged931 pass per host.
-- current_home: Use the Knowledge Map for staged registry option evidence. Seed proof is in lua-staged-completion-reading-and-boundary-gaps.md. Use the controlled pair in lua-staged-diagnostic-hard-caps.md.
+- latest_checkpoint: Five staged registry routes now reject false with exact typed errors. Registry, trace, invocation and staged931 pass per host.
+- current_home: Use the Knowledge Map for trace and staged registry option evidence in lua-declaration-trace-reading-and-validation-gaps.md. Use the controlled pair in lua-staged-diagnostic-hard-caps.md.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
 - other_product_homes: docs/knowledge/dart-large-number-helper-corruption.md; docs/knowledge/dart-helper-unicode-order-gap.md; docs/knowledge/dart-slice-end-overflow.md. Use Knowledge Map if a path/query changed; do not excavate old live chronology.
 - canonical_boundary: Complete dual-ABI Lua conformance and regex diagnostic admission landed at 1c40f0795 with an exact receipt. Lua carrier .2.24.6 and shared parity .54.3 remain deferred during defect fixes. Julia selector admission stays .2.23.2-owned.
-- deferred_verification: Lua .2.4.2/.2.5.2/.2.6.2/.2.7.2 and .2.8 even proof leaves through .16, with exact historical Lua source transitions under .2.5.2; Julia2.22.3/2.23.2/2.24.2; Dart2.22.2/2.23.2/70.3 and older native admission leaves retain owners until the product set is ready; startup54.3/full3.2/51.1 remain.
+- deferred_verification: Lua .2.4.2/.2.5.2/.2.6.2/.2.7.2 and .2.8 even proof leaves through .18, with exact historical Lua source transitions under .2.5.2; Julia2.22.3/2.23.2/2.24.2; Dart2.22.2/2.23.2/70.3 and older native admission leaves retain owners until the product set is ready; startup54.3/full3.2/51.1 remain.
 - deferred_decisions: Hard caps settled and native/carrier adoption complete under shared2.17.3; canonical receipt governs landing. Mixed2.12.4 and Entry3.2.3.1 retain nonblocking questions.
 - secondary_findings: Lua .2.8.29 owns two private fixture bounds. DART2.30 owns node charge27 versus peer1; DART2.27/ SPEC…7.2.2.1 retain their prior secondary owners.
 - discussion: PARSER-AUTHORING-APIS.8–.12/closure6 stay deferred. Canonical docs/knowledge/parser-authoring-dbinp-intake.md owns the service/AST agenda; prefer coherent native APIs with no additional mandatory file, optional manifests only after a worked flow proves need.

@@ -125,8 +125,20 @@ an empty table before validation.
 Nine further controls show false level/sink values become none/stdout through
 config, enabled and with helpers (trace 147/149). Direct level/sink parsers and
 the environment constructor correctly reject false. False `reset_file` and
-`emoji` fields are valid booleans and remain preserved. `.2.8.17/.18` own registry
-admission and proof; `.2.8.19/.20` own trace admission and sink compatibility.
+`emoji` fields are valid booleans and remain preserved. `.2.8.19/.20` own trace
+admission and sink compatibility.
+
+On 2026-11-29, `.2.8.17` changed the narrow registry's shared
+`trace_from_options` to default nil only. At activation, the five registry routes
+still accepted false like an omitted options argument on PUC 5.4.8 and LuaJIT.
+The same inputs now produce `StagedParserRegistryException` with
+`staged parse jobs options must be a table` for plural and singular execution,
+`function-body dispatch options must be a table` for dispatch and stitching, and
+`staged function definition parse options must be a table` for composed parsing.
+The focused package group in `lua/test/run.lua` exercises real body ASTs on all
+five public entry points. Omitted and empty options, the native pipeline trace,
+fixed staged invocation and the direct staged consumer pass on each host.
+Independent alias and carrier verification remains under `.2.8.18`.
 
 # Trace error precedence and scope cleanup
 

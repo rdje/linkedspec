@@ -367,6 +367,22 @@ failure_policy   = fail
 It carries copied exact text plus legacy numeric offset/line span and executes one stable depth. An explicit adapter
 accepts it unchanged. General v2 `parse_job(...)` does not silently emit or upgrade v1 records.
 
+In Lua, `execute_staged_parse_jobs`, `execute_staged_parse_job`,
+`dispatch_function_body_parse_jobs`, `stitch_function_body_parse_jobs` and
+`parse_spec_with_staged_user_function_definition_asts` accept an omitted options
+argument or a table. A supplied `false` raises a `StagedParserRegistryException`
+with the operation's options diagnostic. Use a table with `trace` to observe the
+same parse and stitch operations through a caller-owned trace emitter.
+
+```lua
+local ls = require("linkedspec")
+assert(#ls.execute_staged_parse_jobs({}) == 0)
+assert(#ls.execute_staged_parse_jobs({}, {}) == 0)
+local ok, failure = pcall(ls.execute_staged_parse_jobs, {}, false)
+assert(not ok and ls.is_staged_parser_registry_error(failure))
+assert(failure.message == "staged parse jobs options must be a table")
+```
+
 ## Carrier and rollout boundary
 
 Native, normalized-reconstructed, generated-plan, and independently loaded emitted routes must preserve the same
@@ -395,13 +411,7 @@ bash tools/run_lua_project_data.sh puc lua/test/staged_ast_enrichment_contract_t
 bash tools/run_lua_project_data.sh luajit lua/test/staged_ast_enrichment_contract_test.lua
 ```
 
-Each command exits successfully with the same result:
-
-```text
-Lua staged-AST enrichment contract: 888 assertions passed
-```
-
-Those assertions prove the complete neutral inventory, unchanged function-body-v1 phases and cache/stitch policy,
+The suite covers the complete neutral inventory, unchanged function-body-v1 phases and cache/stitch policy,
 original wrong-top context, the narrow registry's `expr-v1` resolve denial, the complete private marker/provenance
 boundary, caller-frozen current-depth authority, recursive scheduler, and production carriers. The reserved
 assignment has this logical ActionIR shape:

@@ -34,7 +34,7 @@ local function fail(message)
 end
 
 local function trace_from_options(options, label)
-  options = options or {}
+  if options == nil then options = {} end
   if type(options) ~= "table" then fail(label .. " options must be a table") end
   if options.trace ~= nil and not trace.is_trace_emitter(options.trace) then
     fail("trace must be a LinkedSpecTraceEmitter")

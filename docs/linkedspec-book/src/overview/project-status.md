@@ -1610,9 +1610,9 @@ formatter returning false raises the expected formatter-type error without closi
 its scope, leaving the next trace line indented. Quiet and healthy-writer controls
 preserve the original error, and ordinary success returns the same result. Lua
 `.2.30.1-.3` own error precedence, cleanup and nested/public-caller verification.
-Registry and trace constructors also accept false option tables as absent; false
-trace level/sink fields become none/stdout. `.2.8.17-.20` own those admission
-repairs while preserving valid false `reset_file`/`emoji` settings and explicitly
+Trace constructors also accept false option tables as absent, and false trace
+level/sink fields become none/stdout. `.2.8.19/.20` own those admission repairs
+while preserving valid false `reset_file`/`emoji` settings and explicitly
 requested quiet file reset. Exact evidence and replay are in
 `docs/knowledge/lua-declaration-trace-reading-and-validation-gaps.md`.
 
@@ -1987,6 +1987,13 @@ with the existing snapshot error. Omitted, zero and positive counts pass
 focused checks. An exhausted count rejects before dispatch. Each supported
 host passes the staged contract. Independent seed verification remains with
 `.2.8.16`.
+
+**Lua staged registry options:** all five narrow registry entry points reject
+explicit false with the existing typed table error. Focused checks on both Lua
+hosts preserve sorted queues, executable body ASTs, immutable stitching and
+caller-owned traces. The [function-body compatibility example](../compiler/staged-ast-enrichment.md#v1-function-body-compatibility)
+shows the options boundary. Independent route verification remains under
+`.2.8.18`.
 
 Function parser, metadata, projection, shell and registry option arguments also
 accept `false` as default options across eight measured public routes. The optional

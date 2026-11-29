@@ -327,3 +327,9 @@ Related facts: [[lua-startup-reading-coverage]], [[lua-final-source-consumer-rea
 [[lua-native-readme-and-action-ast-reading]],
 [[lua-interpreter-helper-reading-and-false-delimiter-gap]],
 [[rust-ci-pgen-missing-input-rebuilds]].
+
+# Exact closed .3.1 verification field
+
+```text
+  Verification: Lua .3.1 independently verifies all 51 reading commits and first-parent activations, 149 ranges, 99 baseline-identical sources, 71,269 fragments /2,732,450 bytes and 51 exact comprehension/replay cards. All 35 repair roots/145 pending nodes remain byte-exact. Nine retained-result verifiers pass while preserving PUC5.5 native120/121 and generated79/80 failures, four excluded native-error groups and startup .28.7 public-check failure. Current runtime identities and six unchanged dependency drivers confirm the unresolved PUC5.4 and no-build boundaries. Correct the startup current-owner count from 33 to 35 roots. The concrete .3.2 reading-only exception proposal is pending explicit approval; no parent is closed and no repair, gate or dependency is changed. Supporting-code reading, formal book/policy, named arguments and later canonical requirements remain pending. Exact identities, retained outcomes and proposal: docs/knowledge/lua-reading-commit-closeout-audit.md.
+```

@@ -2570,7 +2570,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Verification tier: `focused`
   Focused checks: Independent source/range/commit/card/repair audit; exact retained focused-result and known-failure boundaries; current versus retained CI-driver identity; prior evidence preservation, memory, Knowledge, both bounded histories, book rendering and all normal doctrine hooks.
   Canonical trigger: Documentation-only independent audit and proposal, not milestone closure. .3.2 requires canonical milestone proof or a newly explicit scoped exception; no prior exception or build authorization is extended.
-  Verification: Lua .3.1 independently verifies all 51 reading commits and first-parent activations, 149 ranges, 99 baseline-identical sources, 71,269 fragments /2,732,450 bytes and 51 exact comprehension/replay cards. All 35 repair roots/145 pending nodes remain byte-exact. Nine retained-result verifiers pass while preserving PUC5.5 native120/121 and generated79/80 failures, four excluded native-error groups and startup .28.7 public-check failure. Current runtime identities and six unchanged dependency drivers confirm the unresolved PUC5.4 and no-build boundaries. Correct the startup current-owner count from 33 to 35 roots. The concrete .3.2 reading-only exception proposal is pending explicit approval; no parent is closed and no repair, gate or dependency is changed. Supporting-code reading, formal book/policy, named arguments and later canonical requirements remain pending. Exact identities, retained outcomes and proposal: docs/knowledge/lua-reading-commit-closeout-audit.md.
+  Verification: Exact original field in `docs/knowledge/lua-reading-commit-closeout-audit.md`.
   Candidate verification: Both exact new card recipes pass; preservation retains 1429 prior files and 2586/2588 prior task nodes, with only the .3 container and startup .3.6 current owner changed and exactly two new audit/closeout children. All 92 prior Known headings and historical chronology bytes remain; rendered status matches audit and pending disposition. Knowledge is 1138 facts/9086 keys; memory 60 lines; histories 361/291 lines with no rollover, 68 immutable segments and 34 mutation controls. All 20 resulting pressure surfaces/62 routes/32 mutation classes and diff checks pass. Normal doctrine hooks govern landing.
   Commit: `LUA-STARTUP-READING.3.1 - audit Lua reading commits and prepare scoped closeout`.
 
@@ -2812,12 +2812,25 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.8.17`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `45e397d25fe13f3cf836a47e9ad79867cdb5e959`.
   Goal: Validate optional tables at the five narrow staged-registry entrypoints.
   Dependencies: Startup .3/.4/.5 and supported-PUC .2.2; reading .1.25.
   Acceptance: Use nil-only defaults before typed validation; preserve valid empty options, sorting, body ASTs, immutable stitching and traced behavior.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Registry, fixed staged invocation and native trace groups, staged931 and book example on both hosts.
+  Canonical trigger: Independent route proof remains under .2.8.18.
+  Claim verification: none: Authored options correctness cases.
+  Verification: Five exact typed errors replace false acceptance on both hosts. Omitted and empty options agree with activation.
+  Commit: `LUA-STARTUP-READING.2.8.17: validate Lua staged registry option tables`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Five Lua registry routes accept false on both hosts.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Shared `trace_from_options` defaults false before validation.
+  - [x] **FIX** — Default only nil.
+  - [x] **ADDRESSED (verified)** — Exact typed errors on all five public entry points.
+  - [x] **NO REGRESSION** — Sorting, body ASTs, immutable stitching and tracing pass.
+  - [x] **LOCKSTEP** — Run and render the book example on both hosts.
 
 - ID: `LUA-STARTUP-READING.2.8.18`
   Status: `pending`
@@ -2959,7 +2972,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.8.17` | `pending` | Validate supplied staged registry options. |
+| 1 | `LUA-STARTUP-READING.2.8.19` | `pending` | Validate supplied trace options and fields. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
@@ -2972,6 +2985,7 @@ All initially reached Lua package groups pass focused checks.
 | 11 | `LUA-STARTUP-READING.2.8.12` | `pending` | Independently verify parser and loaded options after implementation. |
 | 12 | `LUA-STARTUP-READING.2.8.14` | `pending` | Independently verify validator and compilation options after implementation. |
 | 13 | `LUA-STARTUP-READING.2.8.16` | `pending` | Independently verify staged seed carriers after implementation. |
+| 14 | `LUA-STARTUP-READING.2.8.18` | `pending` | Independently verify registry routes after implementation. |
 
 ## Decisions
 

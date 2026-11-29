@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-29 — validate Lua staged registry option tables
+
+LUA-STARTUP-READING.2.8.17 rejects false with existing typed table errors at the five staged registry entry points. Both Lua hosts preserve body parsing, sorted queues, immutable stitching and pipeline tracing.
+
 ## 2026-11-29 — validate Lua staged initial call counts
 
 LUA-STARTUP-READING.2.8.15 rejects false initial call counts in the staged recursive authority. Both Lua hosts preserve exact valid counts and reject exhausted seeds before dispatch.
