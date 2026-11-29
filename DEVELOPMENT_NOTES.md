@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-29 — validate Lua trace options and fields
+
+Trace constructors now forward explicit false values to the existing validators. Both hosts reproduce the old file reset caused by an invalid options value and now preserve its bytes. Eight exact typed errors, intentional quiet reset, the selected controls/sinks/native trace groups and the book example pass per host. Independent proof remains .2.8.20-owned.
+
 ## 2026-11-29 — validate Lua staged registry option tables
 
 The registry's shared trace-options reader now defaults only nil. Both Lua hosts reproduce the previous acceptance and pass the exact error and unchanged option controls, the three selected package groups, staged931 and the book example. Independent alias verification remains .2.8.18-owned.

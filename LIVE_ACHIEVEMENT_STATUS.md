@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua validates staged registry option tables. Trace options and fields are next.
+Lua validates trace options and fields. Function frontend option tables are next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.8.17 rejects false options across five staged registry routes.
+LUA-STARTUP-READING.2.8.19 rejects false trace options before file preparation.
 
 ## Next Action
 
-Validate supplied trace options and fields under LUA-STARTUP-READING.2.8.19.
+Validate supplied function frontend and registry options under LUA-STARTUP-READING.2.8.21.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.8.19 — Typed trace errors, file retention, quiet reset and native tracing pass per host.
 - LUA-STARTUP-READING.2.8.17 — Typed registry options, staged execution, stitching and tracing pass per host.
 - LUA-STARTUP-READING.2.8.15 — Typed seed errors, exact cumulative counts and exhaustion pass.
 - LUA-STARTUP-READING.2.8.13 — Validator table, strict, trace and pipeline checks pass per host.
@@ -29,7 +30,6 @@ Validate supplied trace options and fields under LUA-STARTUP-READING.2.8.19.
 - LUA-STARTUP-READING.2.5.1 — Ten exact quoted-literal errors and valid controls pass per Lua host.
 - LUA-STARTUP-READING.2.4.1 — Diagnostic snippet and its quiet and sink contracts pass per host.
 - LUA-STARTUP-READING.2.2.2 — Complete Lua package, CLI, corpus and storage checks pass.
-- LUA-STARTUP-READING.2.24.12 — Three verified duplicate logs removed and checked absent.
 
 ## History
 

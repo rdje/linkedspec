@@ -238,6 +238,29 @@ test("trace controls expose ordered levels immutable config and structured primi
   end, "unsupported trace level 'loud'", "invalid trace level")
 
   local disabled = linkedspec.trace_config_disabled()
+  local level_error = "trace level must be a string, integer, or LinkedSpecTraceLevel"
+  local mode_error = "trace sink mode must be a string or LinkedSpecTraceSinkMode"
+  for _, entry in ipairs({
+    { function() return linkedspec.trace_config(false) end, "trace config options must be a table" },
+    { function() return linkedspec.trace_config({ level = false }) end, level_error },
+    { function() return linkedspec.trace_config({ sink_mode = false }) end, mode_error },
+    { function() return linkedspec.trace_config_enabled(false) end, level_error },
+    { function() return linkedspec.with_trace_level(disabled, false) end, level_error },
+    { function() return linkedspec.with_trace_sink_mode(disabled, false) end, mode_error },
+    { function() return linkedspec.trace_config_from_environment({ LINKEDSPEC_TRACE_LEVEL = false }) end,
+      level_error },
+  }) do
+    local ok, failure = pcall(entry[1])
+    assert_equal(ok, false, entry[2] .. " rejection")
+    assert_equal(linkedspec.is_trace_error(failure), true, "typed trace error")
+    assert_equal(failure.message, entry[2], "trace error message")
+  end
+  local explicit = linkedspec.trace_config({ level = 0, reset_file = false, emoji = false })
+  assert_equal(explicit.level.value, 0, "explicit zero threshold")
+  assert_equal(explicit.sink_mode, linkedspec.TRACE_STDOUT, "omitted sink uses stdout")
+  assert_equal(explicit.reset_file, false, "explicit reset toggle")
+  assert_equal(explicit.emoji, false, "explicit emoji toggle")
+
   local enabled = linkedspec.with_trace_emoji(
     linkedspec.with_trace_level(disabled, linkedspec.TRACE_FULL)
   )
@@ -304,6 +327,12 @@ test("trace sinks and direct runtime entrypoints stay caller-owned and result-ne
       linkedspec.trace_config_enabled(linkedspec.TRACE_DEBUG),
       route_path
     ))
+    local admitted, failure = pcall(linkedspec.trace_emitter, route_config, false)
+    assert_equal(read_file(route_path), "stale\n", "invalid emitter options preserve file")
+    assert_equal(admitted, false, "false emitter options reject")
+    assert_equal(linkedspec.is_trace_error(failure), true, "typed emitter options error")
+    assert_equal(failure.message, "trace emitter options must be a table", "emitter options error message")
+
     local routed_emitter = linkedspec.trace_emitter(route_config, {
       stdout_writer = function(payload) routed_stdout[#routed_stdout + 1] = payload end,
     })
@@ -350,6 +379,15 @@ test("trace sinks and direct runtime entrypoints stay caller-owned and result-ne
     )
     assert_equal(table.concat(quiet_stdout), "", "quiet trace stdout")
     assert_equal(#linkedspec.trace_events(quiet_emitter), 0, "quiet trace events")
+
+    local quiet_path = root .. "/quiet.log"
+    write_file(quiet_path, "stale\n")
+    local quiet_reset = linkedspec.trace_emitter(linkedspec.trace_config({
+      trace_file = quiet_path,
+      reset_file = true,
+    }), {})
+    assert_equal(read_file(quiet_path), "", "requested quiet reset truncates")
+    assert_equal(#linkedspec.trace_events(quiet_reset), 0, "quiet reset has no events")
 
     local direct_stdout = {}
     local direct_emitter = linkedspec.trace_emitter(linkedspec.trace_config_enabled(linkedspec.TRACE_HIGH), {

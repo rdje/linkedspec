@@ -2606,7 +2606,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Verification tier: `focused`
   Focused checks: Frozen Lua scope and Julia growth replay; independent and production-function history models; exact current-plus-reserve metrics; previous source/task/card/decision/history/control preservation; Knowledge, memory, both histories, rendered book and normal doctrines.
   Canonical trigger: `none` — a documentation-only capacity proposal. Implementation changes infrastructure and needs canonical proof or a new explicit exception; no registry or guard change belongs here.
-  Verification: Lua .4.1 proposes eleven finite evidence-limit changes for 51 reading leaves plus six support units. Exact 57-unit reserve and independent/production history models pass; each history needs four rollovers with only two slots available. The proposal preserves all source, evidence, controls and pending repairs. Explicit approval of the exact limits and containment .14-only focused/receipt exception is required before implementation; Lua .4.2 owns the decision. Source reading remains 0/51. Source/range and 52-commit growth replays remain exact. Both actual-function history legs match all 57 modeled records and four rollover boundaries; maximal manifest rows are 576 / 612 bytes. Preservation passes 2426 prior task nodes and 2206 source/card/decision/history/control files, exact history suffixes/question rows, five current decision pointers and all 27 rendered limitations. Eleven proposed scalars match exact objects while the registry remains unchanged. Knowledge generation (1085 facts / 8735 keys), explicit memory, both history checks, book build and diff check pass. All current controls and complete current-plus-57-unit proposed reserves pass; normal doctrine hooks govern landing.
+  Verification: Exact original field in `docs/knowledge/lua-reading-evidence-capacity-proposal.md`.
   Commit: `LUA-STARTUP-READING.4.1 - propose finite Lua evidence capacity and verification boundary`
 
 - ID: `LUA-STARTUP-READING.4.2`
@@ -2841,12 +2841,25 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.8.19`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `ffeefe149f3a4b86438a0e3b6e3bd603b0250f92`.
   Goal: Validate original trace options and level/sink field types before defaults.
   Dependencies: Startup .3/.4/.5 and supported-PUC .2.2; reading .1.25.
   Acceptance: Reject explicitly false table/level/sink values using existing errors. Keep absent defaults, supported numeric thresholds, typed controls and valid false reset_file/emoji fields. Validate before preparing files; preserve explicitly requested quiet reset.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Eight typed false cases, controls/sinks/native trace groups and rendered book example on both hosts.
+  Canonical trigger: Independent route proof remains under .2.8.20.
+  Claim verification: none: Authored options and file-preparation correctness cases.
+  Verification: Both hosts reject false and retain file bytes, numeric zero, booleans and quiet reset.
+  Commit: `LUA-STARTUP-READING.2.8.19: validate Lua trace options and fields`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — False defaults, and invalid reset-enabled emitters truncate the fixture.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Trace options and shared level/mode defaults consume false.
+  - [x] **FIX** — Default only nil at those boundaries.
+  - [x] **ADDRESSED (verified)** — Typed errors and file retention on both hosts.
+  - [x] **NO REGRESSION** — Numeric levels, flags, quiet reset and native trace pass.
+  - [x] **LOCKSTEP** — Trace API example runs on both hosts and the book renders.
 
 - ID: `LUA-STARTUP-READING.2.8.20`
   Status: `pending`
@@ -2972,7 +2985,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.8.19` | `pending` | Validate supplied trace options and fields. |
+| 1 | `LUA-STARTUP-READING.2.8.21` | `pending` | Validate supplied function frontend options. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
@@ -2986,6 +2999,7 @@ All initially reached Lua package groups pass focused checks.
 | 12 | `LUA-STARTUP-READING.2.8.14` | `pending` | Independently verify validator and compilation options after implementation. |
 | 13 | `LUA-STARTUP-READING.2.8.16` | `pending` | Independently verify staged seed carriers after implementation. |
 | 14 | `LUA-STARTUP-READING.2.8.18` | `pending` | Independently verify registry routes after implementation. |
+| 15 | `LUA-STARTUP-READING.2.8.20` | `pending` | Independently verify trace admission and sinks after implementation. |
 
 ## Decisions
 

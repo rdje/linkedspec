@@ -124,9 +124,8 @@ an empty table before validation.
 
 Nine further controls show false level/sink values become none/stdout through
 config, enabled and with helpers (trace 147/149). Direct level/sink parsers and
-the environment constructor correctly reject false. False `reset_file` and
-`emoji` fields are valid booleans and remain preserved. `.2.8.19/.20` own trace
-admission and sink compatibility.
+the environment constructor correctly reject a supplied boolean argument.
+False `reset_file` and `emoji` fields are valid booleans.
 
 On 2026-11-29, `.2.8.17` changed the narrow registry's shared
 `trace_from_options` to default nil only. At activation, the five registry routes
@@ -139,6 +138,17 @@ The focused package group in `lua/test/run.lua` exercises real body ASTs on all
 five public entry points. Omitted and empty options, the native pipeline trace,
 fixed staged invocation and the direct staged consumer pass on each host.
 Independent alias and carrier verification remains under `.2.8.18`.
+
+On 2026-11-29, `.2.8.19` applies trace option and level/sink defaults only to
+nil. The two constructor arguments, two config fields, enabled-level argument,
+two immutable updates and environment level field now reject false with the
+existing typed options/level/sink errors. Both hosts reproduced the former
+default values. At activation, `trace_emitter(config, false)` also truncated
+the test file when `config` requested a reset. It now rejects before file
+preparation and leaves the file contents intact. The controls, sinks and
+complete native trace groups in `lua/test/run.lua` retain omitted defaults,
+numeric zero, boolean toggles, append/route/mirror, explicit quiet reset,
+result identity and ordered events. Independent verification remains `.2.8.20`.
 
 # Trace error precedence and scope cleanup
 

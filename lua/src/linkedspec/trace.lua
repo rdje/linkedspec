@@ -142,11 +142,16 @@ function M.parse_trace_sink_mode(input)
 end
 
 local function trace_config_from_fields(fields)
+  local level = fields.level
+  if level == nil then level = M.TRACE_NONE end
+  local sink_mode = fields.sink_mode
+  if sink_mode == nil then sink_mode = M.TRACE_STDOUT end
+
   local result = setmetatable({}, CONFIG_MT)
   CONFIG_VALUES[result] = {
-    level = M.parse_trace_level(fields.level or M.TRACE_NONE),
+    level = M.parse_trace_level(level),
     trace_file = fields.trace_file,
-    sink_mode = M.parse_trace_sink_mode(fields.sink_mode or M.TRACE_STDOUT),
+    sink_mode = M.parse_trace_sink_mode(sink_mode),
     reset_file = fields.reset_file or false,
     emoji = fields.emoji or false,
   }
@@ -154,7 +159,7 @@ local function trace_config_from_fields(fields)
 end
 
 function M.trace_config(options)
-  options = options or {}
+  if options == nil then options = {} end
   if type(options) ~= "table" then fail("trace config options must be a table") end
   if options.trace_file ~= nil and type(options.trace_file) ~= "string" then
     fail("trace_file must be a string when present")
@@ -341,7 +346,7 @@ end
 
 function M.trace_emitter(config, options)
   if not M.is_trace_config(config) then fail("trace_emitter expects LinkedSpecTraceConfig") end
-  options = options or {}
+  if options == nil then options = {} end
   if type(options) ~= "table" then fail("trace emitter options must be a table") end
   if options.stdout_writer ~= nil and type(options.stdout_writer) ~= "function" then
     fail("stdout_writer must be a function when present")

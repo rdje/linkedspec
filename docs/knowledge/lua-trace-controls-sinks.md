@@ -30,8 +30,11 @@ levels, named aliases, numeric thresholds, immutable typed configs, and
 A caller-owned emitter records typed enter/exit/decision/mark/dump/log events
 and rendered line snapshots. Output may go to stdout, a routed file, or both;
 routed files support reset/truncate at emitter creation and append otherwise.
-Optional emoji follow the event-level bucket. Disabled configuration records
-and writes nothing.
+Optional emoji follow the event-level bucket. Disabled configuration emits
+no events or trace lines. An explicit file reset still takes place at emitter
+creation with a disabled configuration. Supplied invalid emitter options fail
+before any file preparation. See [[lua-declaration-trace-reading-and-validation-gaps]]
+for the validation and focused dual-host checks.
 
 `runtime_parse(...)` and `runtime_execute(...)` accept an emitter in the
 options table as `trace`. `runtime_parse_with_trace(...)` and

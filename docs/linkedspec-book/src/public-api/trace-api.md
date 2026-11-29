@@ -329,9 +329,27 @@ Environment construction recognizes `LINKEDSPEC_TRACE_LEVEL`, falling back to
 `LINKEDSPEC_DUMP_VERBOSITY`, plus `LINKEDSPEC_TRACE_FILE`,
 `LINKEDSPEC_TRACE_MIRROR_STDOUT`, `LINKEDSPEC_TRACE_RESET_FILE`, and
 `LINKEDSPEC_TRACE_EMOJI`. Creating a routed emitter truncates when reset is
-enabled and otherwise appends. Route suppresses stdout; mirror writes identical
-bytes to both destinations. Disabled or absent tracing records and writes
-nothing.
+enabled and opens in append mode otherwise. Route suppresses stdout. Mirror
+writes identical bytes to both destinations. A disabled emitter emits no events
+or trace lines. An explicitly requested file reset runs during emitter setup,
+even at the quiet level.
+
+`trace_config` and `trace_emitter` accept an omitted options argument or a table.
+In a configuration, omit `level` for none and `sink_mode` for stdout. Explicit
+`false` in either field raises a typed error. The level accepts names, integers
+and typed levels. The sink mode accepts names and typed modes. The boolean
+`reset_file` and `emoji` flags accept `false`. A rejected emitter options value
+raises its error before opening the trace file.
+
+```lua
+local ls = require("linkedspec")
+local quiet = ls.trace_config({ level = 0, reset_file = false, emoji = false })
+assert(quiet.level.value == 0 and quiet.sink_mode == ls.TRACE_STDOUT)
+assert(quiet.reset_file == false and quiet.emoji == false)
+local ok, failure = pcall(ls.trace_config, { level = false })
+assert(not ok and ls.is_trace_error(failure))
+assert(failure.message == "trace level must be a string, integer, or LinkedSpecTraceLevel")
+```
 
 The runtime emits balanced high-level `lua_runtime:parse` and
 `lua_runtime:rule` enter/exit events. Debug events cover regex match/no-match,

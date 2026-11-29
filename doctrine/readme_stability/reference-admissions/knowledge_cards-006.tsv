@@ -59,7 +59,7 @@ docs/knowledge/lua-query-generated-observation-consumer-reading.md	LUA-STARTUP-R
 docs/knowledge/lua-raw-error-observation-scope.md	TYPE-REFERENCE-BOOK.1.2.23.4.28	f1f6e3f9b29633199d6ad74a05b9f90be2881e7fc730aa1789c9037f70587f31
 docs/knowledge/lua-reading-commit-closeout-audit.md	LUA-STARTUP-READING.2.8.17	1be10fd03676b8e00c305ef5523b623231e3f55bc2105d8e78e6c340e2455696
 docs/knowledge/lua-reading-evidence-capacity-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	8b8dc415fc24706b140128b851752676a68dbf169840649871d78701692b4b9c
-docs/knowledge/lua-reading-evidence-capacity-proposal.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	8d353b371b219816af3aa64432c7d5233bd369dd76661febeead7b26ab5686d9
+docs/knowledge/lua-reading-evidence-capacity-proposal.md	LUA-STARTUP-READING.2.8.19	6f70533e9261836575c129728982587ff9812bc7e5ac04d2022be8a47276f498
 docs/knowledge/lua-readme-reading-and-status-drift.md	LUA-STARTUP-READING.2.2.4.8	8f360d0f916727c953ee73d49b57b58214cd6b7bbde80132d6d7410653a870e2
 docs/knowledge/lua-receiver-copy-value-preservation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	7e8bbafcdc783eaabb565ce99ebd6ac183250682024e014696187e658438fcb5
 docs/knowledge/lua-receiver-string-bridge-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d7390973550d2ec7af25ed6524b8a87d08cb78f0d91852b51f9d87d0d06eddb3
