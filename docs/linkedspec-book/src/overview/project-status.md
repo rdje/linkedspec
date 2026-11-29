@@ -1982,10 +1982,11 @@ typed table error. On both Lua hosts, omitted and empty tables, boolean
 [Native Spec Loading](../public-api/native-spec-loading.md#lua-api) chapter
 shows the options boundary. Independent caller proof remains under `.2.8.14`.
 
-The staged authority constructor similarly replaces `total_calls=false` with zero.
-Absent, zero and positive seeds retain their intended values; other invalid types
-reject. Lua `.2.8.15/.16` own this constructor boundary. Actual exhausted-call
-admission correctly rejects before incrementing, including at 9,007,199,254,740,991.
+**Lua staged call seeds:** the private constructor rejects `total_calls=false`
+with the existing snapshot error. Omitted, zero and positive counts pass
+focused checks. An exhausted count rejects before dispatch. Each supported
+host passes the staged contract. Independent seed verification remains with
+`.2.8.16`.
 
 Function parser, metadata, projection, shell and registry option arguments also
 accept `false` as default options across eight measured public routes. The optional

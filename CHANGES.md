@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-29 — validate Lua staged initial call counts
+
+LUA-STARTUP-READING.2.8.15 rejects false initial call counts in the staged recursive authority. Both Lua hosts preserve exact valid counts and reject exhausted seeds before dispatch.
+
 ## 2026-11-29 — validate Lua spec validator option tables
 
 LUA-STARTUP-READING.2.8.13 applies validator defaults only to omitted options. Both Lua hosts preserve strict, trace and successful pipeline behavior and reject false with the existing typed table error.

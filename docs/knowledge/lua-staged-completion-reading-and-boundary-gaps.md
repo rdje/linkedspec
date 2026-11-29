@@ -112,10 +112,19 @@ module's exact-integer bound, not the larger native signed integer limit. The
 maximum diagnostic saturates its candidate count without admitting work.
 This positive result does not close the separate Dart/Rust call-count repairs.
 
-The constructor's `config.total_calls or 0` at line 1462 still replaces explicit false
+The historical constructor's `config.total_calls or 0` at line 1462 replaces explicit false
 with zero. Absent/zero/one produce 0/0/1; true/fraction/text reject the total_calls
 snapshot diagnostic. `.2.8.15/.16` own absent-only constructor defaulting and
 independent seed/exhaustion proof. This is distinct from dispatch arithmetic.
+
+`.2.8.15` now defaults only nil. The false seed produces
+`staged_registry_snapshot_invalid` in `prepare` with `snapshot_component`
+equal to `total_calls`. The focused regression verifies exact cumulative
+values for omitted, zero and positive seeds. An exhausted seed rejects
+before the callback, and existing recursive-depth checks pass. Run
+`bash tools/run_lua_project_data.sh puc lua/test/staged_ast_enrichment_contract_test.lua`
+with the configured runtime and repeat for `luajit`. Both hosts pass 931
+assertions. Independent seed and exhaustion proof remains `.2.8.16`-owned.
 
 # Marker traversal and snapshot-copy boundaries
 

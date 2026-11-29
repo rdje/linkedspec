@@ -466,6 +466,12 @@ path, or host handle. Authority stays in a separate private `staged_ast_enrichme
 path runs exactly once per ABI from `tools/run_lua_local.sh` and canonical CI; `lua/test/run.lua` omits it to
 prevent duplicate discovery.
 
+The private Lua recursive authority defaults an omitted initial call count to
+zero. A supplied count must be a nonnegative exact integer. An invalid value
+such as false is rejected during preparation. A seed of one with a one-call
+limit leaves no callback capacity. An omitted seed with that limit allows one
+call. These cases pass on PUC 5.4.8 and LuaJIT.
+
 ### Frozen resolution and plan-only caching
 
 Trusted host code supplies a complete snapshot before authored execution:

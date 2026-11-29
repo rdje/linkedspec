@@ -1477,6 +1477,48 @@ for _, row in ipairs(contract.chain_cases) do
   check_equal(actual.diagnostic, row.diagnostic, "recursive chain " .. row.id .. " diagnostic")
 end
 
+do
+  for _, invalid in ipairs({ true, "count", -1, 0.5, math.huge, 9007199254740992, false }) do
+    local ok, failure = capture(function() return recursive_authority({ total_calls = invalid }) end)
+    check_equal(ok, false, "initial call count " .. tostring(invalid) .. " rejects")
+    if not ok then
+      check_equal(enrichment_error_code(failure), "staged_registry_snapshot_invalid", "seed diagnostic code")
+      local record = staged_ast_enrichment.to_json(failure)
+      check_equal(record.phase, "prepare", "seed diagnostic phase")
+      check_equal(record.snapshot_component, "total_calls", "seed diagnostic component")
+    end
+  end
+
+  local function dispatch(authority)
+    local calls = 0
+    local registry = enrichment_registry(function()
+      calls = calls + 1
+      return staged_ast_enrichment.child_success(json.null)
+    end)
+    local ok, result = capture(function()
+      return staged_ast_enrichment.enrich_recursively(
+        registry,
+        json.harray({ payload = enrichment_marker("x", 0, "replace_marker", nil, "fail") }),
+        enrichment_options(),
+        authority
+      )
+    end)
+    return ok, result, calls
+  end
+
+  for _, entry in ipairs({ { "omitted", { max_calls = 1 }, 1 }, { "zero", { total_calls = 0 }, 1 },
+      { "positive", { total_calls = 1 }, 2 } }) do
+    local ok, result, calls = dispatch(recursive_authority(entry[2]))
+    check(ok, entry[1] .. " initial call count admits work")
+    if ok then check_equal(result.resources.total_calls, entry[3], entry[1] .. " cumulative calls") end
+    check_equal(calls, 1, entry[1] .. " callback count")
+  end
+  local ok, failure, calls = dispatch(recursive_authority({ total_calls = 1, max_calls = 1 }))
+  check_equal(ok, false, "exhausted seed rejects")
+  check_equal(enrichment_error_code(failure), "staged_call_limit_exceeded", "exhausted seed diagnostic")
+  check_equal(calls, 0, "exhausted seed does not run callback")
+end
+
 local recursive_observed = {}
 local recursive_tokens = {}
 local retained_context

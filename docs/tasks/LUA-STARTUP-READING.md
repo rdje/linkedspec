@@ -403,7 +403,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Physical reading: All eight windows consumed without truncation: AST116–315,316–515,516–715,716–915,916–1115,1116–1183; loader1–216,217–432. The two ranges total 1,500 fragments /54,561 bytes. Exact scope, comprehension and replay live in docs/knowledge/lua-spec-ast-loader-reading-and-validation-gaps.md.
   Comprehension: Primitive/node/list construction, callable and staged metadata, all body projections, typed JSON reconstruction and optional normalization; deterministic named/path resolution, strict source loading, request/source trace and exact pipeline error mapping.
   Findings: New .2.22/.2.23 own native false-field defaults and complete typed JSON validation; .2.1 gains stale guidance locations. Startup .7 retains the known child-group warning and its unresolved original PGID; subsequent control and empty listing do not close repair.
-  Verification: Lua .1.21 completes spec AST reading and reads the loader prefix in eight complete windows: 1,500 fragments /54,561 bytes; cumulative 21/51, 27,151 fragments /1,079,821 bytes. All 99 Lua sources remain baseline-identical; 38 files are fully read. Descriptor912 and root-route106 assertions pass per installed host, 2,036 total. The 208 complete observations locate native false-field defaults and typed JSON array/payload validation gaps under new .2.22/.2.23 repair/proof owners; .2.1 retains stale guidance. Startup .7 records the known process-group warning with independent matching-group and empty read-only census controls, without claiming the original group was established. Neutral resolution14/9/4 and cursor8/0/60 pass as governance. All twenty-three Lua repair roots and prior PUC observation failures remain open. Next .1.22 reads the loader suffix, spec parser and validator prefix; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact preservation, memory, Knowledge, both histories, rendered book and normal hooks govern this reading/evidence commit.
+  Verification: Exact original field in `docs/knowledge/lua-spec-ast-loader-reading-and-validation-gaps.md`.
   Commit: `LUA-STARTUP-READING.1.21 - read AST and loader and own validation boundaries`
 
 - ID: `LUA-STARTUP-READING.1.22`
@@ -2674,12 +2674,25 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.8.15`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `a915b250f213b79265aefb45857ce9de475c0733`
   Goal: Validate explicit staged initial-call counts before absent-value defaulting.
   Dependencies: Parent .2.8 startup and supported-PUC prerequisites.
   Acceptance: Default total_calls only when absent; reject false and all invalid supplied counts using the existing staged snapshot error. Preserve exact zero/positive seeds, guarded dispatch admission and counters across recursive depths.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: False and invalid seed cases, exact cumulative counts and exhausted dispatch, staged931 and rendered book per host.
+  Canonical trigger: Independent verification under .2.8.16 and historical source admission under .2.5.2.
+  Claim verification: none: Authored seed correctness cases.
+  Verification: Both Lua hosts reject false with the existing snapshot diagnostic. Exact positive and exhausted cases pass.
+  Commit: `LUA-STARTUP-READING.2.8.15: validate Lua staged initial call counts`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Both hosts accept false as a zero seed.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `recursive_authority` defaults `total_calls` before checking.
+  - [x] **FIX** — Default only nil.
+  - [x] **ADDRESSED (verified)** — Exact typed snapshot error for false.
+  - [x] **NO REGRESSION** — Cumulative counts, callbacks, exhaustion and recursive checks pass.
+  - [x] **LOCKSTEP** — Update and render the worked call-limit examples.
 
 - ID: `LUA-STARTUP-READING.2.8.16`
   Status: `pending`
@@ -2946,7 +2959,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.8.15` | `pending` | Validate a supplied staged initial call count. |
+| 1 | `LUA-STARTUP-READING.2.8.17` | `pending` | Validate supplied staged registry options. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
@@ -2958,6 +2971,7 @@ All initially reached Lua package groups pass focused checks.
 | 10 | `LUA-STARTUP-READING.2.8.10` | `pending` | Independently verify generated options after implementation. |
 | 11 | `LUA-STARTUP-READING.2.8.12` | `pending` | Independently verify parser and loaded options after implementation. |
 | 12 | `LUA-STARTUP-READING.2.8.14` | `pending` | Independently verify validator and compilation options after implementation. |
+| 13 | `LUA-STARTUP-READING.2.8.16` | `pending` | Independently verify staged seed carriers after implementation. |
 
 ## Decisions
 

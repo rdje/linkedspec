@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-29 — validate Lua staged initial call counts
+
+The authority constructor now defaults only nil. False reaches the existing `staged_registry_snapshot_invalid` preparation diagnostic for `total_calls`. Exact cumulative counts for omitted, zero and positive seeds and the exhausted callback check pass in the 931-assertion staged suite on each host. Independent seed carriers remain .2.8.16-owned.
+
 ## 2026-11-29 — validate Lua spec validator option tables
 
 The validator now sends a supplied false option argument through its existing table check. The focused package groups reproduce the old acceptance and now verify the exact typed error. Omitted and empty options, explicit non-strict behavior, field errors, caller trace and native loading pass per host. Independent proof remains .2.8.14-owned.

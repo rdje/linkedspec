@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua validates supplied spec validator options. Staged call seeds are next.
+Lua validates staged call seeds. Staged registry options are next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.8.13 rejects false spec validator options.
+LUA-STARTUP-READING.2.8.15 rejects false staged initial call counts.
 
 ## Next Action
 
-Validate staged initial call counts under LUA-STARTUP-READING.2.8.15.
+Validate supplied staged registry options under LUA-STARTUP-READING.2.8.17.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.8.15 — Typed seed errors, exact cumulative counts and exhaustion pass.
 - LUA-STARTUP-READING.2.8.13 — Validator table, strict, trace and pipeline checks pass per host.
 - LUA-STARTUP-READING.2.8.11 — Parser and loaded options plus the named/path and trace pipeline pass.
 - LUA-STARTUP-READING.2.8.9 — Generated options, diagnostic callbacks and cursor checks pass per host.
@@ -29,7 +30,6 @@ Validate staged initial call counts under LUA-STARTUP-READING.2.8.15.
 - LUA-STARTUP-READING.2.2.2 — Complete Lua package, CLI, corpus and storage checks pass.
 - LUA-STARTUP-READING.2.24.12 — Three verified duplicate logs removed and checked absent.
 - LUA-STARTUP-READING.2.2.4.10 — Array join group and direct String continuation checks pass.
-- LUA-STARTUP-READING.2.2.4.9 — Hash views, count and membership results pass on both hosts.
 
 ## History
 

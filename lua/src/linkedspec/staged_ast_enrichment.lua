@@ -1501,7 +1501,8 @@ function M.recursive_authority(config, cancelled, clock)
   for _, field in ipairs({ "max_depth", "max_calls" }) do
     if not is_integer(config[field]) or config[field] <= 0 then snapshot_error(field) end
   end
-  local total_calls = config.total_calls or 0
+  local total_calls = config.total_calls
+  if total_calls == nil then total_calls = 0 end
   if not is_integer(total_calls) or total_calls < 0 then snapshot_error("total_calls") end
   return new_token("StagedRecursiveAuthority", {
     cancellation_token = copy_plain(config.cancellation_token),
