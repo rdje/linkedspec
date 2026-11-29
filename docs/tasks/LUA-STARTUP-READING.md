@@ -2324,6 +2324,17 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Verification: Three duplicates absent. Matching originals retained.
   Commit: `LUA-STARTUP-READING.2.24.12: clean duplicate local Lua logs`
 
+- ID: `LUA-STARTUP-READING.2.24.13`
+  Status: `done`
+  Activation commit: `51da43ac9be34c70d5d7026a3a9101d3c4a57c76`
+  Goal: Clean consumed, reproducible Lua test extracts and record the daily census.
+  Verification tier: `focused`
+  Focused checks: Exact Git extraction, ignore, volume, references and residue census.
+  Canonical trigger: Push.
+  Claim verification: none: Local disposal of reproducible test extracts.
+  Verification: Five exact extracts removed and absent. Rust cache census retained.
+  Commit: `LUA-STARTUP-READING.2.24.13: clean consumed Lua test extracts`
+
 - ID: `LUA-STARTUP-READING.2.31`
   Status: `pending`
   Goal: Reject malformed function payload versions and source-inconsistent line metadata before staging and compilation.

@@ -1,7 +1,7 @@
 # MEMORY
 
-- activation_commit: `bd6438db24ce8c4780f654d6a2bfb95fd409efbd` — clean activation for direct runtime option table validation.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.8.3`, subject `LUA-STARTUP-READING.2.8.3: reject false Lua runtime option tables`.
+- activation_commit: `51da43ac9be34c70d5d7026a3a9101d3c4a57c76` — clean activation for daily artifact cleanup.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.24.13`, subject `LUA-STARTUP-READING.2.24.13: clean consumed Lua test extracts`.
 - active_work_unit: `LUA-STARTUP-READING.2.8.5` owns matching cursor and register defaults.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
 - next_action: Reproduce false cursors and register options through the normal Lua matching API and default only nil.
@@ -19,7 +19,7 @@
 - discussion: PARSER-AUTHORING-APIS.8–.12/closure6 stay deferred. Canonical docs/knowledge/parser-authoring-dbinp-intake.md owns the service/AST agenda; prefer coherent native APIs with no additional mandatory file, optional manifests only after a worked flow proves need.
 - discussion_intake: November26 DBIQNP for PARSER-AUTHORING-APIS.1/.8–.10. Reuse rule/function libraries and distinguish static rule parameters from invocation values. Director prefers AST-level macro expansion for debugging and general examples. Consider frozen resolved facts, hygienic names, expansion inspection with invocation/definition origins, node construction, optional schemas, structural queries and provenance-preserving inspection. Grammar-expansion and returned ASTs retain distinct schemas. Carry this into the next authorized authoring intake; product work continues.
 - maintenance: Artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain deferred owners. Known managed-wrapper setpgid recurrence remains SESSION.7-owned; it did not prevent the verified final book render.
-- cleanup: 2026-11-27T17:15:35Z, three duplicate Lua stdout copies removed under .2.24.12. See ARTIFACT_CLEANUP.md and engineering notes.
+- cleanup: 2026-11-29T04:49:55Z, five reproducible Lua package extracts removed under .2.24.13. See ARTIFACT_CLEANUP.md and engineering notes.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
 - session_health: Continue the Lua option validation defects with focused checks.

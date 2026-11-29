@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-29 — clean consumed Lua test extracts
+
+LUA-STARTUP-READING.2.24.13 removes five ignored Lua test selections after reproducing their exact bytes from committed test source. The residue check confirms all five are absent.
+
 ## 2026-11-28 — reject false Lua runtime option tables
 
 LUA-STARTUP-READING.2.8.3 validates supplied runtime option tables on five public routes. Omitted and empty tables, false parse values and caller-owned trace options retain their behavior on PUC Lua and LuaJIT.
