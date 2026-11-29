@@ -446,3 +446,9 @@ These fields preserve the accepted historical reading and intake.
   Findings: .2.24 decomposes EOF, fluent, regex collection, regex validation and multiline quote repair plus independent proof; .2.8.11/.12 own parser/loaded options. Shared .54.3 and stale guidance .2.1 retain exact extensions. Valid compact literal/space controls and typed matches rejection remain intact.
   Verification: Lua .1.22 completes loader and spec parser reading and reads the validator prefix in eight complete windows: 1,500 fragments /44,459 bytes; cumulative 22/51, 28,651 fragments /1,124,280 bytes. All 99 Lua sources remain baseline-identical; 40 files are fully read. Root99 and standalone109 assertions pass per installed host, 416 total. The 88 complete observations locate unfinished edge blocks, argument-erasing fluents, distinct outer/validator regex handling and multiline quote-state loss under .2.24 with six bounded repair/proof children. Parser/loaded-engine false options extend .2.8.11/.12; .2.1 retains stale guidance and shared .54.3 now includes Lua regex recurrence. Neutral root7/0/54 and standalone14 mutations pass as governance. All twenty-four Lua repair roots and earlier failures remain open. Next .1.23 reads the validator suffix and staged AST enrichment prefix; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact preservation, memory, Knowledge, both histories, rendered book and normal hooks govern this reading/evidence commit.
 ```
+
+# Exact closed .1.22 physical reading field
+
+```text
+  Physical reading: All eight windows consumed without truncation: loader433–539; parser1–200,201–400,401–600,601–800,801–1000,1001–1250; validator1–143. The three ranges total 1,500 fragments /44,459 bytes. Exact scope, comprehension and replay live in docs/knowledge/lua-spec-parser-validator-reading-and-lexical-gaps.md.
+```

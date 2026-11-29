@@ -9,11 +9,11 @@ answers:
   - what current Lua primary CLI process proof ran during source reading
   - which task owns finite Lua recognition coordinates and progress repair
 date: 2026-09-12
-status: exact group fifteen read; finite private validation repair .2.12 pending
+status: exact group fifteen read; focused private finite validation passes under .2.12.1
 tags: [lua, reading, cli, mcp, recognition, transaction, numeric, validation]
 evidence: "LUA-STARTUP-READING.1.15 reads 1500 fragments /51908 bytes from 400e3db4418e04fe6514f2c34a083648244acaf5. Both installed hosts pass 246 recognition assertions and 30 valid boundary controls each; 552 total. Nine private non-finite observations per host gain .2.12 repair/proof. Default-environment CLI conformance passes 66 cases per host, separately counted. Cumulative reading is 15/51, 18151 fragments and 768251 bytes."
 reverify:
-  - "Run the exact two managed replays below on both hosts."
+  - "Use the current recognition tests on both hosts. The older managed replays retain the historical admission observations."
   - "bash tools/run_lua_project_data.sh puc lua/test/recognition_transaction_contract_test.lua"
   - "bash tools/run_lua_project_data.sh luajit lua/test/recognition_transaction_contract_test.lua"
   - "bash tools/run_python_project_data.sh tools/check_recognition_transaction_contract.py"
@@ -92,7 +92,29 @@ still describes future integration at lines 3–4 despite current adapter consum
 Existing stale-guidance repair .2.1 gains that exact source-comment correction;
 no source comment or older fact card is changed during reading.
 
-# Non-finite private state and progress admission
+# Current private coordinate and progress checks
+
+`.2.12.1` restricts frame cursor, boundary and marks to finite integers.
+The direct mark setter rejects invalid input before mutation. Fixture and
+live repetition progress checks reject non-finite numbers before normalization
+or comparison, including one-shot fixtures. Finite negative private coordinates,
+omitted boundary, existing fixture defaults and neutral progress diagnostics
+continue to pass.
+
+The runtime adapter supplies `ctx.cursor_byte`, the checked capture-start byte
+and the active mark bucket to `frame_state`. Source-level mark operations use
+the position guard before writing the bucket. The private `write_mark` entry
+has test callers. The repetition loop forwards its saved and current byte
+cursors to the checked owner when a progress scope is active. The neutral
+fixture adapter is the direct consumer of `validate_progress`. The malformed
+numbers in this regression enter the private APIs from Lua host code.
+
+Both supported hosts reproduce the same 22 baseline assertion failures and
+pass the complete direct consumer after the fix. The live repetition consumer
+and the neutral recognition contract checks pass. Independent altered-state
+and carrier proof remains `.2.12.2`-owned.
+
+## September activation observation
 
 A normal parser cursor is a byte position: for input "abc", positions run from 0
 through 3. An infinite cursor here means the stored numeric field contains Lua

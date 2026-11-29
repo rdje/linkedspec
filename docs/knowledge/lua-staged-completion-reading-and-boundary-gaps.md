@@ -253,3 +253,9 @@ This field preserves the accepted historical reading outcome.
 ```text
   Verification: Lua .1.24 completes staged enrichment and capture provenance and reads the parse-job prefix in nine complete windows: 1,500 fragments /56,196 bytes; cumulative 24/51, 31,651 fragments /1,234,956 bytes. All 99 Lua sources remain baseline-identical; 43 files are fully read. Existing staged consumers pass 890 assertions per installed host, 1,780 total. The 102 boundary observations measure retained diagnostic overruns, bounded marker cycle/null handling, private capture admission and seeded defaults; the sparse-seed host difference remains explicit. New .2.26/.2.27/.2.28 own bounded repair/proof, .2.8.15/.16 own seeded-call defaults and .2.25 retains copy-before-validation scope. Shared Dart .2.17.1 records independent Lua diagnostic confirmation. Neutral staged123/public129 and typed231 mutations pass as governance. All twenty-eight Lua repair roots and earlier failures remain open. Next .1.25 reads declarations, the narrow registry, tracing and Unicode prefix; named arguments and startup/ADR0118 prerequisites remain unchanged.
 ```
+
+# Exact closed .1.24 preservation field
+
+```text
+  Preservation: Independent replay preserves 1399 previous files and 2532 of 2538 prior task nodes; exactly six owned old nodes change and 14 pending repair nodes are added. All 82 prior Known headings remain, with three additions; both history suffixes and parked authoring tree are exact. Coverage reconstructs all 99 Lua sources and 24 completed groups. Memory 60, both history budgets and book render pass; large search-index warning remains startup .41.9-owned. Normal hooks remain required for landing.
+```

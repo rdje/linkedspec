@@ -181,3 +181,9 @@ This field preserves the accepted historical reading outcome.
 ```text
   Verification: Lua .1.23 completes the validator and reads the staged AST enrichment prefix in eight complete windows: 1,500 fragments /54,480 bytes; cumulative 23/51, 30,151 fragments /1,178,760 bytes. All 99 Lua sources remain baseline-identical; 41 files are fully read. Staged890 and gap392 assertions pass per installed host, 2,564 total. The 52 exact observations confirm false validator options and staged tagged-array member omission through private job identity and parent detachment, with zero callbacks and preserved caller inputs. .2.8.13/.14 own validator options; .2.25 owns complete staged shape validation and independent proof; .2.1 retains dated/current guidance reconciliation. Neutral staged123/public129 and gap63/public34 mutations pass as governance. All twenty-five Lua repair roots and earlier failures remain open. Next .1.24 completes staged enrichment and reads capture provenance and the parse-job prefix; named arguments and startup/ADR0118 prerequisites remain unchanged.
 ```
+
+# Exact closed .1.23 preservation field
+
+```text
+  Preservation: Independent replay preserves 1398 earlier files and 2528 of 2533 old task nodes; exactly five owned old nodes change and five pending repair nodes are added. All 81 prior Known headings remain, with one addition; both history suffixes and parked authoring tree are exact. Coverage reconstructs all 99 Lua sources and 23 completed groups. Memory 60, both history budgets and book render pass; search index 10097626 bytes retains known warning ownership under startup .41.9. Normal hooks remain required for landing.
+```

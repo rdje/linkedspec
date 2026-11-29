@@ -1760,19 +1760,12 @@ retains count-policy and reference-fallback repair; that output is not a newly
 selected portable rule. Exact evidence for these three limitations:
 `docs/knowledge/lua-emitter-source-location-reading-and-boundary-gaps.md`.
 
-**Known Lua recognition limitation — non-finite private positions are accepted:**
-a cursor is a byte offset into input: for `"abc"`, normal positions are `0` through
-`3`. The private transaction helper currently accepts numeric infinity in its
-cursor, boundary and named marks because its integer test also accepts infinity.
-Both installed Lua hosts preserve those invalid values in snapshots, which then
-fail JSON encoding. The mark setter also accepts both infinities, and the private
-progress check accepts an infinite end offset as forward progress.
-Lua `.2.12.1` owns finite validation and `.2.12.2` independent rejection,
-atomicity, serializable snapshots and carrier proof. Finite negative private
-coordinates remain existing controls; a new public bounds policy is not implied.
-The observations use the private helper directly. They do not demonstrate an
-ordinary spec producing infinity or a parser running forever.
-Exact evidence: `docs/knowledge/lua-wire-cli-recognition-reading-and-finite-state-gap.md`.
+**Lua recognition coordinates:** the private frame constructor and mark setter
+reject `NaN` and both infinities. Both progress checks reject either non-finite
+operand before testing for forward movement. Finite snapshots remain
+serializable, and finite one-shot zero-width recognition still succeeds. The
+existing public repetition diagnostics pass on PUC Lua and LuaJIT. Independent
+atomicity, snapshot and carrier verification remains under `.2.12.2`.
 
 **Known Lua semantic limitation — conditional entry explanations:** a two-rule
 spec without functions exposes an entry decision and two explanation steps. A

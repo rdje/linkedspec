@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-30 — reject non-finite Lua recognition positions
+
+Lua's integer check accepted infinities through `math.floor`. The fixture progress adapter also defaulted `NaN` to zero. The repair rejects non-finite numbers before frame construction, mark writes and either progress path. Both hosts pass the private transaction tests, live repetition and the neutral contract. The current adapter census and focused scope are in the recognition Knowledge card. Independent carrier proof remains .2.12.2-owned.
+
 ## 2026-11-30 — preserve represented Lua integers in JSON
 
 The PUC Lua 5.4.8 encoder rounded four exact signed values in the nested regression through floating formatting. Integer formatting now preserves all five decimals and their represented identity through a JSON round trip and direct MCP clone. LuaJIT passes before and after. Existing float, Unicode, null and strict failures pass, along with the extracted book example. Prior canonical group counts are dated to f39cdfbc4. Independent tool response and stored-carrier replay remains .2.11.2-owned.

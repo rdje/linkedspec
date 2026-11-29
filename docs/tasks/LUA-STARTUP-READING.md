@@ -400,8 +400,8 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 54561 bytes; ordered range SHA-256 `e4df52ef54026c29fb3b399c526d674d5b4c3201edbd796791d8cd7cda4be111`.
   Dependencies: .1.20 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Physical reading: All eight windows consumed without truncation: AST116–315,316–515,516–715,716–915,916–1115,1116–1183; loader1–216,217–432. The two ranges total 1,500 fragments /54,561 bytes. Exact scope, comprehension and replay live in docs/knowledge/lua-spec-ast-loader-reading-and-validation-gaps.md.
-  Comprehension: Primitive/node/list construction, callable and staged metadata, all body projections, typed JSON reconstruction and optional normalization; deterministic named/path resolution, strict source loading, request/source trace and exact pipeline error mapping.
+  Physical reading: Exact original field in `docs/knowledge/lua-spec-ast-loader-reading-and-validation-gaps.md`.
+  Comprehension: Exact original field in `docs/knowledge/lua-spec-ast-loader-reading-and-validation-gaps.md`.
   Findings: New .2.22/.2.23 own native false-field defaults and complete typed JSON validation; .2.1 gains stale guidance locations. Startup .7 retains the known child-group warning and its unresolved original PGID; subsequent control and empty listing do not close repair.
   Verification: Exact original field in `docs/knowledge/lua-spec-ast-loader-reading-and-validation-gaps.md`.
   Commit: `LUA-STARTUP-READING.1.21 - read AST and loader and own validation boundaries`
@@ -417,7 +417,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 44459 bytes; ordered range SHA-256 `f110fc4919916a4df56b309d98b4b2be58b619c30100ddb99bcf4887022198c3`.
   Dependencies: .1.21 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Physical reading: All eight windows consumed without truncation: loader433–539; parser1–200,201–400,401–600,601–800,801–1000,1001–1250; validator1–143. The three ranges total 1,500 fragments /44,459 bytes. Exact scope, comprehension and replay live in docs/knowledge/lua-spec-parser-validator-reading-and-lexical-gaps.md.
+  Physical reading: Exact original field in `docs/knowledge/lua-spec-parser-validator-reading-and-lexical-gaps.md`.
   Exact closed detail: docs/knowledge/lua-spec-parser-validator-reading-and-lexical-gaps.md.
   Commit: `LUA-STARTUP-READING.1.22 - read source parser and own lexical completeness repairs`
 
@@ -434,7 +434,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
   Comprehension: Exact validator ordering, selector/gap eligibility, function/edge validation and traced strict checks; opaque staged registry snapshots, pure resolution, narrowing authority, finite plain copies and job/cache identities through typed-order prefix. See docs/knowledge/lua-validator-staged-prefix-reading-and-array-gaps.md.
   Exact closed verification: docs/knowledge/lua-validator-staged-prefix-reading-and-array-gaps.md.
-  Preservation: Independent replay preserves 1398 earlier files and 2528 of 2533 old task nodes; exactly five owned old nodes change and five pending repair nodes are added. All 81 prior Known headings remain, with one addition; both history suffixes and parked authoring tree are exact. Coverage reconstructs all 99 Lua sources and 23 completed groups. Memory 60, both history budgets and book render pass; search index 10097626 bytes retains known warning ownership under startup .41.9. Normal hooks remain required for landing.
+  Preservation: Exact original field in `docs/knowledge/lua-validator-staged-prefix-reading-and-array-gaps.md`.
   Commit: `LUA-STARTUP-READING.1.23 - read validator and staged prefix and own array validation`
 
 - ID: `LUA-STARTUP-READING.1.24`
@@ -450,7 +450,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
   Comprehension: Full-depth target preparation/stitching, finite ordinary and atomic marker detachment, typed provenance rebasing, shared recursive counters/diagnostics, fresh execution seeds, separate one-depth dispatch and weak-key capture storage. Exact evidence and bounded replay: docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md.
   Exact closed verification: docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md.
-  Preservation: Independent replay preserves 1399 previous files and 2532 of 2538 prior task nodes; exactly six owned old nodes change and 14 pending repair nodes are added. All 82 prior Known headings remain, with three additions; both history suffixes and parked authoring tree are exact. Coverage reconstructs all 99 Lua sources and 24 completed groups. Memory 60, both history budgets and book render pass; large search-index warning remains startup .41.9-owned. Normal hooks remain required for landing.
+  Preservation: Exact original field in `docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md`.
   Commit: `LUA-STARTUP-READING.1.24 - finish staged reading and own diagnostic and provenance repairs`
 
 - ID: `LUA-STARTUP-READING.1.25`
@@ -1796,22 +1796,37 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.12`
-  Status: `pending`
+  Status: `active` / focused implementation complete; independent .2.12.2 remains
   Goal: Reject non-finite values at private recognition coordinate and progress validation boundaries.
   Evidence: Reading .1.15 observes positive/negative infinity accepted for frame cursor, boundary and initial mark offsets on both installed hosts; all six resulting snapshots fail JSON encoding. write_mark accepts both infinities and validate_progress accepts an infinite end as forward progress. recognition_transaction.lua is_integer (63–65) checks value==math.floor(value), which is true for infinities. Thirty valid controls per host preserve finite zero/positive/negative integers and reject false/true/string/fraction/NaN frame values. These are private-module observations; no ordinary .spec path or parser nontermination is established.
   Children: `.2.12.1`, `.2.12.2`
   Dependencies: Startup .3/.4/.5 and existing .2.2 supported-PUC proof requirements.
   Acceptance: Preserve private transaction identity, finite coordinate semantics, detached snapshots, rollback/unwind, false payloads and neutral diagnostics while rejecting non-finite coordinate/progress inputs before state or progress acceptance. Do not silently replace an invalid infinite operand with an advancing default. Census applicable private callers and supported carriers before claiming public reachability or broad parity.
-  Verification: `pending`; .1.15 records exact finite/non-finite controls and current admitted consumer results.
+  Verification: Non-finite input and valid recognition controls pass on both Lua hosts. See the .1.15 card.
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.12.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `ecc1c789e91f50c61140b6a3a4e153460a584ab3`.
+  Scope: Private authority, direct and fixture progress guards, and existing recognition tests.
+  Task cap: Route five exact closed fields to cards.
   Goal: Repair finite-number validation for private frame coordinates, marks and progress operands.
   Dependencies: Parent .2.12 prerequisites and current private-call domain census.
   Acceptance: Reject both infinities in frame_state cursor/boundary/marks, write_mark and each progress operand before mutation or acceptance. Retain omitted boundary behavior, finite negative/zero/positive integer storage already accepted by the private model, and established invalid-type errors. Preserve finite one-shot zero-width and required forward-progress behavior. Audit adapter-produced values and decompose any newly required contract or public behavior change before expanding this repair.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Private authority RED/GREEN, neutral contract, live repetition and book render.
+  Canonical trigger: None. Independent carrier matrix stays .2.12.2-owned.
+  Claim verification: none: Deterministic input and progress regression.
+  Verification: Both hosts pass 274 transaction and 234 live repetition assertions after 22 baseline failures. The .1.15 card records the adapter domain.
+  Commit: `LUA-STARTUP-READING.2.12.1: reject non-finite Lua recognition positions`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Private coordinates accept infinity and progress accepts invalid numbers.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Integer floor and progress defaults admit non-finite inputs.
+  - [x] **FIX** — Check finiteness before storage or comparison.
+  - [x] **ADDRESSED (verified)** — Both hosts reject invalid coordinates and either progress operand.
+  - [x] **NO REGRESSION** — Marks, serializable snapshots and live finite diagnostics pass.
+  - [x] **LOCKSTEP** — The book reports the private scope and public regression.
 
 - ID: `LUA-STARTUP-READING.2.12.2`
   Status: `pending`
@@ -3067,7 +3082,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.12.1` | `pending` | Reject non-finite recognition coordinates and progress operands. |
+| 1 | `LUA-STARTUP-READING.2.13.1` | `pending` | Prevent PUC Lua arithmetic wraparound in numeric helpers. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
@@ -3088,6 +3103,7 @@ All initially reached Lua package groups pass focused checks.
 | 19 | `LUA-STARTUP-READING.2.8.28` | `pending` | Independently verify active-name path admission and recursion. |
 | 20 | `LUA-STARTUP-READING.2.10.2` | `pending` | Independently verify child push across carriers. |
 | 21 | `LUA-STARTUP-READING.2.11.2` | `pending` | Independently verify integer copies across carriers. |
+| 22 | `LUA-STARTUP-READING.2.12.2` | `pending` | Independently verify finite recognition across carriers. |
 
 ## Decisions
 

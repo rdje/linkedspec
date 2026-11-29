@@ -60,8 +60,12 @@ local function fail(message)
   error("recognition transaction: " .. message, 0)
 end
 
+local function is_finite_number(value)
+  return type(value) == "number" and value > -math.huge and value < math.huge
+end
+
 local function is_integer(value)
-  return type(value) == "number" and value == math.floor(value)
+  return is_finite_number(value) and value == math.floor(value)
 end
 
 local function token_metatable(node_type)
@@ -614,7 +618,14 @@ function M.classify_effects(authority_value, graph)
   end
 end
 
+local function require_finite_progress_offset(value)
+  if type(value) == "number" and not is_finite_number(value) then
+    fail("progress offsets must be finite")
+  end
+end
+
 local function progress_offset(value)
+  require_finite_progress_offset(value)
   if not is_integer(value) then return 0 end
   return value
 end
@@ -622,6 +633,8 @@ end
 -- Shared by the neutral fixture adapter and actual completed repetitions.
 function M.validate_repetition_progress(authority_value, rule, origin, start_offset, end_offset)
   authority_state(authority_value)
+  require_finite_progress_offset(start_offset)
+  require_finite_progress_offset(end_offset)
   if end_offset > start_offset then return end
   raise_transaction_error(ZERO_PROGRESS_REPETITION_CODE, {
     rule = rule,

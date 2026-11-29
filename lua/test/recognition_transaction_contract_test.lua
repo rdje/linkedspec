@@ -115,6 +115,55 @@ local function frame_state(value, frame)
   })
 end
 
+do
+  local value = authority("input.spec")
+  local finite_state = state(-2, nil, json.harray({ a = -1 }))
+  local frame = transaction.enter_invocation(value, {
+    rule = "Top", origin = "root", state = finite_state,
+  })
+
+  local function expect_input_error(operation, reason, label)
+    local ok, failure = capture(operation)
+    check_equal(ok and "accepted" or failure, "recognition transaction: " .. reason, label)
+  end
+
+  for _, invalid in ipairs({ math.huge, -math.huge, 0 / 0 }) do
+    local label = tostring(invalid)
+    expect_input_error(function()
+      state(invalid, nil, json.harray())
+    end, "frame_state cursor must be an integer", "non-finite cursor " .. label)
+    expect_input_error(function()
+      state(0, invalid, json.harray())
+    end, "frame_state boundary must be an integer or nil", "non-finite boundary " .. label)
+    expect_input_error(function()
+      state(0, nil, json.harray({ a = invalid }))
+    end, "frame_state mark offsets must be integers", "non-finite initial mark " .. label)
+    expect_input_error(function()
+      transaction.write_mark(value, frame, "a", invalid)
+    end, "write_mark offset must be an integer", "non-finite write mark " .. label)
+    check_equal(transaction.read_mark(value, frame, "a"), -1, "rejected mark preserves state " .. label)
+    transaction.set_frame_state(value, frame, finite_state)
+
+    expect_input_error(function()
+      transaction.validate_progress(value, { context = "accepted_repetition_iteration", start = invalid, ["end"] = 1 })
+    end, "progress offsets must be finite", "non-finite fixture start " .. label)
+    expect_input_error(function()
+      transaction.validate_progress(value, { context = "one_shot", start = -1, ["end"] = invalid })
+    end, "progress offsets must be finite", "non-finite one-shot end " .. label)
+    expect_input_error(function()
+      transaction.validate_repetition_progress(value, "Top", "root", invalid, 1)
+    end, "progress offsets must be finite", "non-finite repetition start " .. label)
+    expect_input_error(function()
+      transaction.validate_repetition_progress(value, "Top", "root", -1, invalid)
+    end, "progress offsets must be finite", "non-finite repetition end " .. label)
+  end
+
+  check_same_json(frame_state(value, frame), json.harray({
+    cursor = -2, boundary = json.null, marks = json.harray({ a = -1 }),
+  }), "finite private snapshot is serializable")
+  transaction.leave_invocation(value, frame)
+end
+
 local function diagnostic_fixture(code)
   for _, row in ipairs(contract.diagnostics) do
     if row.code == code then return row end

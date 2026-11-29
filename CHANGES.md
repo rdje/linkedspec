@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-30 — reject non-finite Lua recognition positions
+
+LUA-STARTUP-READING.2.12.1 rejects non-finite frame positions, marks and progress operands before storage or comparison. Private snapshots and live finite repetition diagnostics pass on both Lua hosts.
+
 ## 2026-11-30 — preserve represented Lua integers in JSON
 
 LUA-STARTUP-READING.2.11.1 encodes PUC Lua integers directly as decimal numbers, including the signed limits. LuaJIT keeps its existing floating-point behavior. Codec, copy and book checks pass on both hosts.
