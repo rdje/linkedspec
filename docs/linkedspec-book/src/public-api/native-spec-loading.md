@@ -81,6 +81,19 @@ engine. Both forms copy the caller's supported options; there is no caller-globa
 request attaches its exact requested identity as `spec_name`;
 an exact-path request attaches no logical name; both attach the winning `resolved.path` as `spec_path`.
 
+`parse_spec` and both loaded-engine creation forms accept an options table or
+an omitted options argument. A supplied non-table value raises the relevant
+parser or loader diagnostic. Here `complete` is the loaded spec above.
+
+```lua
+local parsed, failure = pcall(linkedspec.parse_spec, "Top::\n /x/\n", false)
+assert(not parsed and linkedspec.is_spec_parse_error(failure))
+assert(failure.message == "parse options must be a table")
+
+local created, message = pcall(linkedspec.create_loaded_spec_engine, complete, false)
+assert(not created and message == "SpecLoaderError: loaded spec engine options must be a table")
+```
+
 The optional `trace` field in `SpecLoadOptions` is a caller-created `LinkedSpecTraceEmitter`. The same emitter may
 be passed through engine creation and then runtime execution, producing one ordered stream across `lua_io:*`,
 `lua_frontend:*`, `lua_compiler:*`, `lua_staged:*`, and `lua_runtime:*` topics. This covers resolution and content

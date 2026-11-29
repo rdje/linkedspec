@@ -1260,7 +1260,7 @@ function M.parse_spec(source, options)
   if type(source) ~= "string" then
     parse_fail(1, "source must be a string")
   end
-  options = options or {}
+  if options == nil then options = {} end
   if type(options) ~= "table" then parse_fail(1, "parse options must be a table") end
   local source_id = options.source_id == nil and "inline" or options.source_id
   if type(source_id) ~= "string" or source_id == "" then

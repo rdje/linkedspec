@@ -1969,12 +1969,14 @@ table errors. Lua `.2.8.9/.2.8.10` own absent-only defaults and independent rout
 proof, preserving successful parse values and callback identity. Exact evidence:
 `docs/knowledge/lua-emitter-source-location-reading-and-boundary-gaps.md`.
 
-Parser and loaded-engine options have the same false-default problem.
-`parse_spec(source, false)` and both loaded-engine creation forms accept defaults,
-while true, zero and text reject with the existing parse/loader errors. Lua
-`.2.8.11/.2.8.12` own absence-only handling and independent proof, preserving
-source identity, trace validation, caller option copies and successful loaded values.
-The public `validate_spec(spec, false)` similarly accepts defaults; true, zero and
+**Lua parser and loaded-engine options:** `parse_spec` and both loaded engine
+creation forms reject explicit false with existing parser or loader diagnostics.
+Omitted and empty tables preserve caller traces, source IDs, derived names and
+paths, and parse values on both Lua hosts. The [Native Spec Loading](../public-api/native-spec-loading.md#lua-api)
+chapter shows the validation. Independent caller verification remains under
+`.2.8.12`.
+
+The public `validate_spec(spec, false)` still accepts defaults; true, zero and
 text options reject the typed table error. Lua `.2.8.13/.14` own absent-only
 validator defaults and independent proof, preserving strict and trace validation.
 The staged authority constructor similarly replaces `total_calls=false` with zero.

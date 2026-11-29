@@ -354,7 +354,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Dependencies: .1.17 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
   Reading checkpoint: All two ranges consumed in six untruncated windows: runtime projection80–289; static projection1–150,151–450,451–750,751–1050,1051–1290. Reading and causal reconciliation are complete; exact source/runtime observations and proof are in docs/knowledge/lua-semantic-projector-reading-and-source-ownership-gaps.md.
-  Verification: Lua .1.18 reads the runtime projector suffix and static prefix in six complete windows: 1,500 fragments /50,709 bytes; cumulative 18/51, 22,651 fragments /918,924 bytes. All 99 Lua sources remain baseline-identical; 32 files are fully read. Four selected suites pass 591 assertions per installed host, 1,182 total. Ten complete two-host semantic observations locate mixed-slot and regex-call source failures under .2.16/.2.17 and grouped-selector recurrence under shared startup .70. Sixteen native/reconstructed matcher rows per host plus eight reference Get executions locate explicit child-match divergence under .2.18; the initial ten reference cases retain nine agreements and one mismatch. Neutral 6/20/128 passes; prior PUC observation failures remain .2.2-owned. All eighteen Lua repair roots remain open. Next .1.19 reads the static projector suffix, SHA module and emitter prefix; approved named arguments and all startup/ADR0118 prerequisites remain unchanged. Exact preservation, memory, Knowledge, both histories, rendered book and normal hooks govern this reading/evidence commit.
+  Verification: Exact original field in `docs/knowledge/lua-semantic-projector-reading-and-source-ownership-gaps.md`.
   Commit: `LUA-STARTUP-READING.1.18 - read semantic projectors and own source and matcher repairs`
 
 - ID: `LUA-STARTUP-READING.1.19`
@@ -369,7 +369,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Dependencies: .1.18 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
   Reading checkpoint: Three ranges consumed in six untruncated windows: static1291–1590,1591–1890,1891–2190,2191–2438; SHA1–187; emitter1–165. Reading and causal reconciliation are complete; exact observations and proof are in docs/knowledge/lua-static-completion-sha-emitter-reading-and-conditional-gaps.md.
-  Verification: Lua .1.19 completes static projection and SHA reading and reads the emitter prefix in six complete windows: 1,500 fragments /52,334 bytes; cumulative 19/51, 24,151 fragments /971,258 bytes. All 99 Lua sources remain baseline-identical; 34 files are fully read. Source382, staged97 and remaining122 assertions pass per installed host, 1,202 total. Nine complete two-host observations and 18 query schemas retain the shared .22 call gate and .67.2 RHS-source omissions; Lua .2.19 owns conditional entry coverage and its impact/implementation/proof children. Missing-rule and slot-range controls retain distinct diagnostics. Neutral 6/20/128 and generated-source contract checks pass as qualified governance, not fresh runtime admission. All nineteen Lua repair roots and prior PUC observation failures remain open. Next .1.20 reads emitter, source-location and source-runtime ranges plus the spec AST prefix; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact preservation, memory, Knowledge, both histories, rendered book and normal hooks govern this reading/evidence commit.
+  Verification: Exact original field in `docs/knowledge/lua-static-completion-sha-emitter-reading-and-conditional-gaps.md`.
   Commit: `LUA-STARTUP-READING.1.19 - complete static and SHA reading and own conditional entry repair`
 
 - ID: `LUA-STARTUP-READING.1.20`
@@ -2080,12 +2080,25 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.8.11`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `cf9dfea61f7cab5f3417c613b351523c5019c13b`
   Goal: Reject explicitly false parser and loaded-engine option tables.
   Dependencies: Startup .3/.4/.5 and parent .2.8/.2.2 prerequisites.
   Acceptance: Use absent-only option normalization in parse_spec and both loaded engine wrappers; preserve source_id validation, trace identity, loaded-derived spec_name/spec_path and caller option copies. Retain valid omitted/empty and field values, typed parse/loader errors and successful parser behavior.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Three parser/engine routes, named and path identities, pipeline groups3, parser and loader syntax and worked book per host.
+  Canonical trigger: Independent load route verification under .2.8.12 and historical source admission under .2.5.2.
+  Claim verification: none: Authored option correctness cases.
+  Verification: All three false acceptances become established diagnostics on both hosts. Pipeline and caller-owned trace checks pass.
+  Commit: `LUA-STARTUP-READING.2.8.11: validate Lua parser and loaded engine options`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Parser, loaded function and method accept false per host.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Parser and loader defaults erase false before checking.
+  - [x] **FIX** — Default only nil with existing validation.
+  - [x] **ADDRESSED (verified)** — Exact parser and loader diagnostics now apply.
+  - [x] **NO REGRESSION** — Named and path values, derived identities and emitter checks pass.
+  - [x] **LOCKSTEP** — Execute and render the loading guide example.
 
 - ID: `LUA-STARTUP-READING.2.8.12`
   Status: `pending`
@@ -2920,7 +2933,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.8.11` | `pending` | Validate supplied Lua parser and loaded-engine options. |
+| 1 | `LUA-STARTUP-READING.2.8.13` | `pending` | Validate supplied Lua spec validator options. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
@@ -2930,6 +2943,7 @@ All initially reached Lua package groups pass focused checks.
 | 8 | `LUA-STARTUP-READING.2.8.6` | `pending` | Independently verify matching and registers after implementation. |
 | 9 | `LUA-STARTUP-READING.2.8.8` | `pending` | Independently verify MCP constructor callers after implementation. |
 | 10 | `LUA-STARTUP-READING.2.8.10` | `pending` | Independently verify generated options after implementation. |
+| 11 | `LUA-STARTUP-READING.2.8.12` | `pending` | Independently verify parser and loaded options after implementation. |
 
 ## Decisions
 

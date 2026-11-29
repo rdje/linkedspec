@@ -149,13 +149,21 @@ string support; this does not propose new syntax or modify string semantics.
 
 ## Parser and loaded-engine option defaults
 
-parse_spec plus loaded-engine function/method forms accept false options after
+The historical `parse_spec` and loaded-engine function/method forms accepted false options after
 `or {}` at spec_parser1182 and spec_loader489/507. Omitted/empty options pass,
 true/zero/text retain typed parse or loader errors. Parsed rule count remains1 and
 loaded execution remains7 for successful controls. The exact loaded fixture is
 repository-local and contains one zero-regex Top -> Done returning7 plus Done `/x/`.
 Existing .2.8 gains implementation .2.8.11 and independent route proof .2.8.12,
 preserving derived identity and valid option fields.
+
+`.2.8.11` now defaults only nil at the parser and both loaded-engine owners.
+The native pipeline group in `lua/test/run.lua` reproduces three false
+acceptances before the repair on PUC Lua 5.4.8 and LuaJIT. It then checks the
+typed parser error and exact loader message. The same group retains source
+IDs, named and exact-path engine identities, caller options and successful
+loaded function execution. The adjacent typed pipeline and shared-emitter
+groups pass unchanged. Independent caller verification remains `.2.8.12`-owned.
 
 ## Proof scope and exact replay
 

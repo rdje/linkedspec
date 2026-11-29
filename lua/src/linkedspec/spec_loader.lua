@@ -486,7 +486,7 @@ end
 
 local function create_engine(value, options)
   value = require_loaded_compiled(value)
-  options = options or {}
+  if options == nil then options = {} end
   if type(options) ~= "table" then fail("loaded spec engine options must be a table") end
   if options.spec_name ~= nil or options.spec_path ~= nil then
     fail("loaded spec engine identity is derived from the resolved request")
@@ -504,7 +504,7 @@ end
 
 function M.create_engine(value, options)
   value = require_loaded_compiled(value)
-  options = options or {}
+  if options == nil then options = {} end
   if type(options) ~= "table" then fail("loaded spec engine options must be a table") end
   if options.trace ~= nil and not trace.is_trace_emitter(options.trace) then
     fail("trace must be a LinkedSpecTraceEmitter")

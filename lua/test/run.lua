@@ -727,6 +727,38 @@ test("native spec pipeline composes functions and source-identified engines", fu
     local inline = linkedspec.parse_spec_with_staged_user_function_definitions(source)
     local inline_engine = linkedspec.runtime_engine(linkedspec.compile_spec(inline))
     assert_equal(linkedspec.runtime_parse(inline_engine, "x").value, "hit", "inline path unchanged")
+
+    local parser_source = "Top::\n /x/\n"
+    assert_equal(linkedspec.parse_spec(parser_source).source_id, "inline", "omitted parser options")
+    assert_equal(linkedspec.parse_spec(parser_source, {}).source_id, "inline", "empty parser options")
+    local emitter = linkedspec.trace_emitter(linkedspec.trace_config_disabled())
+    local parser_options = { source_id = "demo-options.spec", trace = emitter }
+    assert_equal(linkedspec.parse_spec(parser_source, parser_options).source_id, "demo-options.spec")
+    assert_equal(parser_options.trace, emitter, "parser options retain the caller emitter")
+    assert_equal(path_loaded:create_engine({}).spec_path, path, "empty loaded engine options")
+
+    local routes = {
+      { "parse_spec", function(value) return linkedspec.parse_spec(parser_source, value) end, function(error)
+        return linkedspec.is_spec_parse_error(error) and error.line == 1 and
+          error.message == "parse options must be a table"
+      end },
+      { "loaded method", function(value) return loaded:create_engine(value) end },
+      { "loaded function", function(value) return linkedspec.create_loaded_spec_engine(path_loaded, value) end },
+    }
+    local accepted = {}
+    for _, route in ipairs(routes) do
+      for _, invalid in ipairs({ true, 0, "options", false }) do
+        local ok, failure = pcall(route[2], invalid)
+        if ok then
+          accepted[#accepted + 1] = route[1] .. " accepted " .. tostring(invalid)
+        elseif route[3] then
+          assert_equal(route[3](failure), true, "parser table diagnostic")
+        else
+          assert_equal(failure, "SpecLoaderError: loaded spec engine options must be a table", route[1])
+        end
+      end
+    end
+    assert_equal(#accepted, 0, table.concat(accepted, "\n"))
   end)
 end)
 
