@@ -839,7 +839,7 @@ function M.validate_spec(spec, options)
   if ast.node_type(spec) ~= "SpecFile" then
     validation_fail("validate_spec expects a SpecFile node")
   end
-  options = options or {}
+  if options == nil then options = {} end
   if type(options) ~= "table" then
     validation_fail("validation options must be a table")
   end

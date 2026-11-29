@@ -2066,6 +2066,16 @@ end)
 test("source validator supports strict unused-rule behavior", function()
   local parsed = linkedspec.parse_spec("Top::\n /a/ -> Child\n\nChild:\n /b/")
   assert_equal(linkedspec.validate_spec(parsed), nil, "non-strict validation")
+  assert_equal(linkedspec.validate_spec(parsed, {}), nil, "empty validation options")
+  local lines = {}
+  local emitter = linkedspec.trace_emitter(linkedspec.trace_config_enabled(linkedspec.TRACE_HIGH), {
+    stdout_writer = function(line) lines[#lines + 1] = line end,
+  })
+  local options = { strict_syntax = false, trace = emitter }
+  assert_equal(linkedspec.validate_spec(parsed, options), nil, "explicit non-strict validation")
+  assert_equal(options.strict_syntax, false, "caller strict field is preserved")
+  assert_equal(options.trace, emitter, "caller emitter is preserved")
+  assert_contains(table.concat(lines), "lua_frontend:validate_spec", "validation trace scope")
   assert_validation_error(function()
     linkedspec.validate_spec(parsed, { strict_syntax = true })
   end, "unused rule(s) in strict mode: Top", "strict unused top")
@@ -2074,6 +2084,16 @@ test("source validator supports strict unused-rule behavior", function()
     nil,
     "strict recursive top"
   )
+  for _, invalid in ipairs({ true, 0, "options", false }) do
+    local ok, failure = pcall(linkedspec.validate_spec, parsed, invalid)
+    assert_equal(ok, false, "validation options " .. tostring(invalid))
+    assert_equal(linkedspec.is_spec_validation_error(failure), true, "typed table error")
+    assert_equal(failure.message, "validation options must be a table", "validation options diagnostic")
+  end
+  assert_validation_error(function() linkedspec.validate_spec(parsed, { strict_syntax = 0 }) end,
+    "strict_syntax must be a boolean when present", "invalid strict field")
+  assert_validation_error(function() linkedspec.validate_spec(parsed, { trace = false }) end,
+    "trace must be a LinkedSpecTraceEmitter", "invalid trace field")
 end)
 
 test("source validator locks all 250 helper and control names", function()

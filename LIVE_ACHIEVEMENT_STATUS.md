@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua validates parser and loaded engine options. Spec validator options are next.
+Lua validates supplied spec validator options. Staged call seeds are next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.8.11 validates parser and both loaded engine routes.
+LUA-STARTUP-READING.2.8.13 rejects false spec validator options.
 
 ## Next Action
 
-Validate supplied spec validator options under LUA-STARTUP-READING.2.8.13.
+Validate staged initial call counts under LUA-STARTUP-READING.2.8.15.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.8.13 — Validator table, strict, trace and pipeline checks pass per host.
 - LUA-STARTUP-READING.2.8.11 — Parser and loaded options plus the named/path and trace pipeline pass.
 - LUA-STARTUP-READING.2.8.9 — Generated options, diagnostic callbacks and cursor checks pass per host.
 - LUA-STARTUP-READING.2.8.7 — Constructor and decoded-server option checks pass per host.
@@ -29,7 +30,6 @@ Validate supplied spec validator options under LUA-STARTUP-READING.2.8.13.
 - LUA-STARTUP-READING.2.24.12 — Three verified duplicate logs removed and checked absent.
 - LUA-STARTUP-READING.2.2.4.10 — Array join group and direct String continuation checks pass.
 - LUA-STARTUP-READING.2.2.4.9 — Hash views, count and membership results pass on both hosts.
-- LUA-STARTUP-READING.2.2.4.8 — Copy group, controls and `[null,0]` example pass.
 
 ## History
 

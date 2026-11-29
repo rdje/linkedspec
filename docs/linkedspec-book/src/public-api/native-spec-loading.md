@@ -94,6 +94,19 @@ local created, message = pcall(linkedspec.create_loaded_spec_engine, complete, f
 assert(not created and message == "SpecLoaderError: loaded spec engine options must be a table")
 ```
 
+`validate_spec` also accepts an options table or an omitted argument.
+`strict_syntax` is a boolean field within the table.
+
+```lua
+local linkedspec = require("linkedspec")
+local spec = linkedspec.parse_spec("Top::\n /x/\n")
+assert(linkedspec.validate_spec(spec, { strict_syntax = false }) == nil)
+
+local ok, failure = pcall(linkedspec.validate_spec, spec, false)
+assert(not ok and linkedspec.is_spec_validation_error(failure))
+assert(failure.message == "validation options must be a table")
+```
+
 The optional `trace` field in `SpecLoadOptions` is a caller-created `LinkedSpecTraceEmitter`. The same emitter may
 be passed through engine creation and then runtime execution, producing one ordered stream across `lua_io:*`,
 `lua_frontend:*`, `lua_compiler:*`, `lua_staged:*`, and `lua_runtime:*` topics. This covers resolution and content

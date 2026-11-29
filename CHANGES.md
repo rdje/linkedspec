@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-29 — validate Lua spec validator option tables
+
+LUA-STARTUP-READING.2.8.13 applies validator defaults only to omitted options. Both Lua hosts preserve strict, trace and successful pipeline behavior and reject false with the existing typed table error.
+
 ## 2026-11-29 — validate Lua parser and loaded engine options
 
 LUA-STARTUP-READING.2.8.11 rejects false options at the parser and both loaded engine entry points. Caller options, source IDs, derived names and paths, and normal parse results pass on both Lua hosts.

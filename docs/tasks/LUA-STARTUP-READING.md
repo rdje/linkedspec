@@ -386,7 +386,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Physical reading: Four ranges consumed in eight untruncated windows: emitter166–365,366–565,566–789; source location1–220,221–436; runtime1–170,171–325; spec AST1–115. All 1,500 fragments /54,002 bytes are consumed; exact scope and comprehension live in docs/knowledge/lua-emitter-source-location-reading-and-boundary-gaps.md.
   Comprehension: Generated v2 contract/plan validation and effective-spec emission, private callback carriers, typed Unicode source snapshots/positions/spans/provenance, compatibility nil adapters and strict AST primitive/dense-list boundaries.
   Findings: Existing .2.8 and .2.13 gain generated-options and typed-clipping children; new .2.20/.2.21 own explicit contract values and serializable rejected-coordinate errors. Shared startup .60.2 retains large floating-count policy. All repair nodes remain pending behind startup prerequisites.
-  Verification: Lua .1.20 completes emitter and typed-source reading and reads the spec AST prefix in eight complete windows: 1,500 fragments /54,002 bytes; cumulative 20/51, 25,651 fragments /1,025,260 bytes. All 99 Lua sources remain baseline-identical; 37 files are fully read. Typed240 and generated106 assertions pass per installed host, 692 total. The 112 complete observations and six fresh Perl facade/lowering/source controls locate generated false defaults, rejected-coordinate diagnostic serialization and PUC typed-slice overflow. Lua .2.8.9/.10 and .2.13.3/.4 extend existing owners; .2.20/.2.21 add contract and diagnostic repair/proof; shared .60.2 retains floating-count policy. Neutral typed14/0/231 and generated-source governance pass without fresh six-runtime admission. All twenty-one Lua repair roots and prior PUC observation failures remain open. Next .1.21 reads the spec AST suffix and loader prefix; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact preservation, memory, Knowledge, both histories, rendered book and normal hooks govern this reading/evidence commit.
+  Verification: Exact original field in `docs/knowledge/lua-emitter-source-location-reading-and-boundary-gaps.md`.
   Commit: `LUA-STARTUP-READING.1.20 - read emitter and typed sources and own boundary repairs`
 
 - ID: `LUA-STARTUP-READING.1.21`
@@ -2618,12 +2618,25 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `LIVE-DOCUMENT-PRESSURE-CONTAINMENT.14 - admit approved Lua reading evidence capacity` (approved disposition recorded with admission)
 
 - ID: `LUA-STARTUP-READING.2.8.13`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `a06d8d9b546fb79d0661fb40929ee5255fbf92cb`
   Goal: Validate explicitly supplied validator options before applying absent defaults.
   Dependencies: Parent .2.8 startup and supported-PUC prerequisites.
   Acceptance: Change the validate_spec option default to absent-only; reject false with the existing typed table error and preserve strict_syntax/trace validation, successful nil/table behavior and no caller mutation.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Exact validator table and field cases, caller trace, source and pipeline groups6, syntax and worked book per host.
+  Canonical trigger: Independent proof under .2.8.14 and historical source admission under .2.5.2.
+  Claim verification: none: Authored option correctness cases.
+  Verification: Explicit false becomes the existing typed validation option error. Strict, trace and pipeline controls pass on both hosts.
+  Commit: `LUA-STARTUP-READING.2.8.13: validate Lua spec validator option tables`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Validator accepts explicit false per host.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `validate_spec` defaults with `or` before checking.
+  - [x] **FIX** — Default only nil.
+  - [x] **ADDRESSED (verified)** — Existing typed table error now applies.
+  - [x] **NO REGRESSION** — Strict, caller trace, field and pipeline controls pass.
+  - [x] **LOCKSTEP** — Execute and render the validator options example.
 
 - ID: `LUA-STARTUP-READING.2.8.14`
   Status: `pending`
@@ -2933,7 +2946,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.8.13` | `pending` | Validate supplied Lua spec validator options. |
+| 1 | `LUA-STARTUP-READING.2.8.15` | `pending` | Validate a supplied staged initial call count. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
@@ -2944,6 +2957,7 @@ All initially reached Lua package groups pass focused checks.
 | 9 | `LUA-STARTUP-READING.2.8.8` | `pending` | Independently verify MCP constructor callers after implementation. |
 | 10 | `LUA-STARTUP-READING.2.8.10` | `pending` | Independently verify generated options after implementation. |
 | 11 | `LUA-STARTUP-READING.2.8.12` | `pending` | Independently verify parser and loaded options after implementation. |
+| 12 | `LUA-STARTUP-READING.2.8.14` | `pending` | Independently verify validator and compilation options after implementation. |
 
 ## Decisions
 

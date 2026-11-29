@@ -46,7 +46,7 @@ docs/knowledge/lua-unicode-write-failure-state-consumer-reading.md	LUA-STARTUP-R
 docs/knowledge/lua-uniform-binding-runtime.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	cff9d3c6a430b1cb0aaeeb48fbe7f4aef285529a39da2bc0c6a1ccef9bf983bc
 docs/knowledge/lua-unknown-runtime-helper-diagnostic-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	043b65fbaf3bfa096cdc8734af86a9b36925be38b5fc6573bde5cb3e40c9d23f
 docs/knowledge/lua-user-function-registry.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	df8e6e043a104c3ec6104e87b3727d72a09c67e7863a3c1c02e5152db0cd10e4
-docs/knowledge/lua-validator-staged-prefix-reading-and-array-gaps.md	LUA-STARTUP-READING.2.24.3.1	6da3de4735bc305c16de606c15c96dad5fbe9b575c122aec04ac5db6e434cf02
+docs/knowledge/lua-validator-staged-prefix-reading-and-array-gaps.md	LUA-STARTUP-READING.2.8.13	b176e7b0ee0aaa27673aa1460df494e18345adec75239847ecbe5d42fa4d9abd
 docs/knowledge/lua-variadic-user-function-routing.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	e7cde3d34dc46d859dce81d2dd75646d03ea63f7d48ca122e38301b4146114da
 docs/knowledge/lua-variadic-v2-runtime.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	1db329da698a67f771604465b2f4b6d291a90b25543972954a247190848cdc6b
 docs/knowledge/lua-variadic-v2-signature-state.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	88d085c7938815dd9b8726a11a21066151a6941bbdfac0a15e3e3605f1d087cf

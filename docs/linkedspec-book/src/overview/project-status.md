@@ -1976,9 +1976,12 @@ paths, and parse values on both Lua hosts. The [Native Spec Loading](../public-a
 chapter shows the validation. Independent caller verification remains under
 `.2.8.12`.
 
-The public `validate_spec(spec, false)` still accepts defaults; true, zero and
-text options reject the typed table error. Lua `.2.8.13/.14` own absent-only
-validator defaults and independent proof, preserving strict and trace validation.
+**Lua validator options:** `validate_spec(spec, false)` raises the existing
+typed table error. On both Lua hosts, omitted and empty tables, boolean
+`strict_syntax` and caller-owned trace emitters pass focused checks. The
+[Native Spec Loading](../public-api/native-spec-loading.md#lua-api) chapter
+shows the options boundary. Independent caller proof remains under `.2.8.14`.
+
 The staged authority constructor similarly replaces `total_calls=false` with zero.
 Absent, zero and positive seeds retain their intended values; other invalid types
 reject. Lua `.2.8.15/.16` own this constructor boundary. Actual exhausted-call

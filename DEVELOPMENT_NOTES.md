@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-29 — validate Lua spec validator option tables
+
+The validator now sends a supplied false option argument through its existing table check. The focused package groups reproduce the old acceptance and now verify the exact typed error. Omitted and empty options, explicit non-strict behavior, field errors, caller trace and native loading pass per host. Independent proof remains .2.8.14-owned.
+
 ## 2026-11-29 — validate Lua parser and loaded engine options
 
 The parser and loaded engine owners default only nil. The native pipeline test sees three false acceptances before the change and the established parser or loader error afterward. Named and exact-path fixture paths, source IDs, wrapped failures and the shared caller-owned trace emitter pass on both supported hosts. Independent caller proof remains .2.8.12-owned.

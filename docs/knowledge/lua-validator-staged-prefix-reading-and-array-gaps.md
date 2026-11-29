@@ -10,7 +10,7 @@ answers:
   - "do Lua staged cache capability arrays reject extra keys"
   - "which tasks own Lua validator and staged array admission repairs"
 date: 2026-09-13
-status: exact reading complete; validator and staged host-input repairs remain pending
+status: Focused validator option verification passes. Staged host-input repairs remain open.
 tags: [lua, startup, validation, staged-parsing, arrays, evidence]
 evidence: "LUA-STARTUP-READING.1.23; clean activation 4e2cbd9a2f33b276718a5b7b8186f6a7df894852. Two exact ranges /1500 fragments /54480 bytes in eight complete windows. Staged890 and gap392 assertions pass per installed host, 2564 total; 52 exact observations agree across hosts. .2.25 owns complete staged tagged-array copying; .2.8.13/.14 own validator options; .2.1 retains dated/current guidance reconciliation. All source remains unchanged."
 reverify:
@@ -77,6 +77,13 @@ check. Absent/empty/false options succeed; true/zero/text reject the exact typed
 is called on a fresh parsed `Top:: I { return(7) }` input for each control.
 `.2.8.13` owns absent-only defaulting and `.2.8.14` owns independent validation
 and dependent-carrier proof. Successful validation does not execute that action.
+
+`.2.8.13` now defaults only nil. The package strict validation group reproduces
+the old false acceptance on PUC Lua 5.4.8 and LuaJIT and now verifies the exact
+typed table error. Omitted and empty options pass. Explicit `strict_syntax`
+false and a valid caller-owned emitter remain usable, and malformed fields
+retain their errors. The focused source and native pipeline groups pass per
+host. Independent carrier verification remains with `.2.8.14`.
 
 The staged `plain_table_kind` at line 94 returns a tagged array's declared kind before
 checking `dense_array`. Its `copy_plain` loop at line 133 and `detach_plain` loop at line 1214
