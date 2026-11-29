@@ -298,6 +298,7 @@ capability census after that proof, not before it.
 Lua can now execute the repository-owned function-definition grammar automatically:
 
 ```lua
+local linkedspec = require("linkedspec")
 local source = [[
 fn normalize(value) { return(value.trim()) }
 
@@ -308,8 +309,15 @@ Top::
 local nodes = linkedspec.parse_user_function_definition_asts(source)
 assert(nodes[1].name == "normalize")
 
-local spec = linkedspec.parse_spec_with_staged_user_function_definitions(source)
+local spec = linkedspec.parse_spec_with_staged_user_function_definitions(
+  source, nil, { source_id = "normalize.spec" }
+)
 assert(spec.functions[1].body_ast.kind == "action_block")
+assert(spec.source_id == "normalize.spec")
+
+local ok, failure = pcall(linkedspec.parse_user_function_definition_asts, source, nil, false)
+assert(not ok and linkedspec.is_user_function_definition_parser_error(failure))
+assert(failure.stage == "api" and failure.message == "function definition parse options must be a table")
 ```
 
 The backend resolves `specs/user_function_definition.spec` through one exact module-relative bundled path with an
@@ -322,6 +330,15 @@ and deterministic `actionir-body.spec` dispatcher. There is no fallback or compe
 Parser-spec parse/validation/compile, parser execution, and unsupported output failures are typed
 `UserFunctionDefinitionParserError` values with a `stage` field. Function error nodes remain ordinary typed source
 parse errors, and staged-dispatch errors retain their staged-registry owner.
+
+Omit the options argument or pass a table to the parser constructor, parser
+metadata, automatic node and staged parsers, explicit projection and rule shell,
+registry constructors, and invocation preparation. A supplied `false`, `true`,
+number, or string raises the operation's typed error at its options boundary.
+For the automatic parsers, the options follow the optional parser argument. Pass
+`nil` there to select the bundled parser when supplying options. The composed
+parse uses `source_id` for the resulting spec and accepts a caller-owned
+`trace` emitter.
 
 `load_spec(...)` deliberately remains a text-loading stage and does not execute anything. Callers choose
 `load_and_compile_spec(...)` when they want the complete typed file-to-engine composition. Inline callers continue

@@ -115,6 +115,11 @@ carrier is claimed. No nonfinite-number probe or new numeric policy is involved.
 
 # Confirmed optional active path and invocation options — .2.8
 
+The options argument now rejects false on both supported Lua hosts under
+`.2.8.21`. See [[lua-function-projection-reading-and-boundary-gaps]] for the
+exact parser, projection and registry checks. The active path is still owned by
+`.2.8.27/.28`. The following evidence describes the September activation.
+
 Registry lines 429–430 apply `active_names or {}` and `options or {}` before their
 checks. Both false values become empty defaults. Nil and empty tables are valid;
 true, zero and text reject through the established registry errors. A supplied

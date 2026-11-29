@@ -56,7 +56,7 @@ local function require_parser(value)
 end
 
 local function trace_from_options(options, label)
-  options = options or {}
+  if options == nil then options = {} end
   if type(options) ~= "table" then fail("api", label .. " options must be a table") end
   if options.trace ~= nil and not trace.is_trace_emitter(options.trace) then
     fail("api", "trace must be a LinkedSpecTraceEmitter")
@@ -72,7 +72,7 @@ end
 
 function M.parser_from_spec_source(source, options)
   source = require_string(source, "user-function definition parser spec source")
-  options = options or {}
+  if options == nil then options = {} end
   if type(options) ~= "table" then fail("api", "parser options must be a table") end
   local emitter = trace_from_options(options, "parser")
   return trace_support.run(

@@ -136,12 +136,22 @@ outputs and typed failure ownership must be preserved while protecting caller in
 
 # Confirmed absent-value defaults — .2.8 extensions
 
-Eight public function-related operations accept a whole `false` options value:
+At the September reading, eight public function operations accepted a whole `false` options value:
 parser constructor, parser metadata, automatic node parse, automatic staged parse,
 project, rule shell and registry construction from functions or a spec. Nil and
 empty tables are valid; true, zero and text reject with the established typed
 owners. The causes are `options or {}` at definition parser 59/75, shell 713/764
-and registry 167. `.2.8.21/.22` own this connected function-option surface and proof.
+and registry 167.
+
+On 2026-11-29, `.2.8.21` changed six defaults to admit only nil. The eight
+frontend/registry routes and the invocation route from
+[[lua-invocation-and-callable-consumer-reading]] now reject the false options
+value with the existing parser, projection or registry type. Both supported Lua
+hosts preserve omitted and empty inputs. The focused cases in `lua/test/run.lua`
+also check true, zero and text errors, the one-build parser cache, and a composed
+parse with a caller-owned trace and explicit source ID. Independent callers
+remain `.2.8.22`-owned. The dated September source and observations below remain
+the pre-repair replay.
 
 The optional parser object also maps `false` to the cached parser at parser line
 177, whereas true/zero/text reject `expected UserFunctionDefinitionAstParser`.

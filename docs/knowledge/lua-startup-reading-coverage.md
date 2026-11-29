@@ -230,3 +230,9 @@ for name in [tree,'docs/tasks/JULIA-STARTUP-READING.md','docs/tasks/DART-STARTUP
     assert fields(Path(name).read_text())==fields(git(name))
 print('PASS closed Lua3.2 field/whole-node preservation,2 corruptions and all original contracts')
 ```
+
+# Exact closed .3.2 verification field
+
+```text
+  Verification: Lua reading closes under the director-authorized ADR0119 disposition. Both exact .3.1 recipes pass again: 51 unique reading commits/activations, 149 ranges, 99 baseline-identical files, 71,269 fragments /2,732,450 bytes and 51 unchanged comprehension cards. All 35 repair roots/145 pending nodes remain exact. Known PUC5.5 native120/121 and generated79/80 failures, four native-error exclusions, absent full Lua/PUC5.4 proof and startup .28.7 remain explicit. Close only Lua .1/.3/.3.2 and startup .3.6; no canonical CI/receipt or dependency build. The requirement is reuse of compatible unchanged RGX/PGEN products, not a restriction on reading. Next startup .3.7 inventories and bounds remaining supporting ranges; all repairs, later verification, formal book/policy and parked features remain.
+```

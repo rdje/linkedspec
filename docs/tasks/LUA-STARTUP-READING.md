@@ -76,7 +76,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Dependencies: .4 capacity disposition and startup .3.6.0 commit.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
   Physical reading: Six untruncated windows: 1-160,161-320,321-480,481-640,641-800,801-945; all 945 LF fragments /65,532 bytes. Concatenation SHA-256 ac6176bb87a5c39cc13cbad39a5c4c0a6d2450872e68b0db92993c0d06f136d0; original scope/range digest unchanged.
-  Comprehension: Per-rule cursor/repetition and lifecycle ownership; immutable semantic queries versus runtime observation; strict same-process MCP; staged/native/compiled/loaded composition; copied helpers versus mutations; eager logical versus lazy controls; typed dynamic codeblocks; Unicode capture/cursor/AST coordinates; CLI versus corpus execution and exact entry precedence. Canonical reconciliation and window evidence: docs/knowledge/lua-readme-reading-and-status-drift.md.
+  Comprehension: Exact original field in `docs/knowledge/lua-readme-reading-and-status-drift.md`.
   Findings: .2.1/.2.1.1/.2.1.2 own the obsolete 176/177 current-failure prose, bounded correction and independent verification; all remain pending behind startup prerequisites. No new runtime defect or full-gate pass is claimed.
   Verification: Exact original field in `docs/knowledge/lua-readme-reading-and-status-drift.md`.
   Commit: `LUA-STARTUP-READING.1.1 - read Lua README prefix and own stale gate guidance`
@@ -1528,14 +1528,27 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Acceptance: Reject false with the existing bound messages. Preserve omitted and valid bounds and keep the seam private.
 
 - ID: `LUA-STARTUP-READING.2.8.21`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `e25261a518f9fb32b7d0f76f4110fe5eb9e7d5b4`.
   Goal: Reject false function frontend and registry option tables.
   Scope: The eight recorded parser/metadata/node/staged/project/shell/from-functions/from-spec routes.
   Dependencies: Startup .3/.4/.5 and complete Lua reading; retain .2.2 supported-runtime ownership.
   Reading .1.30 scope extension: include prepare_user_function_invocation as the ninth measured function-option route; its false option becomes an empty table before the existing typed check. Retain the original eight-route .1.29 evidence unchanged.
   Acceptance: Default only nil; reject false/true/number/text with established typed owners before construction or projection; preserve valid trace and source identity.
-  Verification: `pending`; exact intake and replay: docs/knowledge/lua-function-projection-reading-and-boundary-gaps.md.
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Nine option routes, six frontend/registry/pipeline groups and the rendered example on both hosts.
+  Canonical trigger: Independent route proof remains under .2.8.22.
+  Claim verification: none: Authored options correctness cases.
+  Verification: Both hosts reject false, true, zero and text with exact owners. Cache, trace and source identity pass. Proof: docs/knowledge/lua-function-projection-reading-and-boundary-gaps.md.
+  Commit: `LUA-STARTUP-READING.2.8.21: validate Lua function frontend option tables`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Nine direct APIs accept false options.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Parser, shell and registry apply truthy defaults before validation.
+  - [x] **FIX** — Default only nil.
+  - [x] **ADDRESSED (verified)** — Typed errors and parser API stages match.
+  - [x] **NO REGRESSION** — Valid parser, projection, registry, invocation and native trace checks pass.
+  - [x] **LOCKSTEP** — Run and render the automatic function parsing example.
 
 - ID: `LUA-STARTUP-READING.2.8.22`
   Status: `pending`
@@ -2585,7 +2598,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Scope: Reading parent .1, audit/closeout .3, startup .3.6 and supporting-code .3.7 handoff; preserve every runtime/test repair and all remaining startup requirements.
   Dependencies: .3.1 committed; the director has authorized disposition of the committed reading-only proposal. Reuse unchanged compatible dependency products; the build-reuse requirement does not block reading.
   Acceptance: Reverify the committed audit and all source/repair boundaries; close only reading containers after the required disposition. Never report the known PUC5.5 component failures or excluded native regex cases as passing. Normal hooks, memory, book and continuity remain required; no runtime, gate, receipt, capacity or dependency change belongs to this closeout.
-  Verification: Lua reading closes under the director-authorized ADR0119 disposition. Both exact .3.1 recipes pass again: 51 unique reading commits/activations, 149 ranges, 99 baseline-identical files, 71,269 fragments /2,732,450 bytes and 51 unchanged comprehension cards. All 35 repair roots/145 pending nodes remain exact. Known PUC5.5 native120/121 and generated79/80 failures, four native-error exclusions, absent full Lua/PUC5.4 proof and startup .28.7 remain explicit. Close only Lua .1/.3/.3.2 and startup .3.6; no canonical CI/receipt or dependency build. The requirement is reuse of compatible unchanged RGX/PGEN products, not a restriction on reading. Next startup .3.7 inventories and bounds remaining supporting ranges; all repairs, later verification, formal book/policy and parked features remain.
+  Verification: Exact original field in `docs/knowledge/lua-startup-reading-coverage.md`.
   Candidate verification: Exact historical field: docs/knowledge/lua-startup-reading-coverage.md.
   Commit: `LUA-STARTUP-READING.3.2 - close authorized Lua reading and resume supporting inventory`.
 
@@ -2985,7 +2998,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.8.21` | `pending` | Validate supplied function frontend options. |
+| 1 | `LUA-STARTUP-READING.2.8.23` | `pending` | Validate the optional function parser object. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
@@ -3000,6 +3013,7 @@ All initially reached Lua package groups pass focused checks.
 | 13 | `LUA-STARTUP-READING.2.8.16` | `pending` | Independently verify staged seed carriers after implementation. |
 | 14 | `LUA-STARTUP-READING.2.8.18` | `pending` | Independently verify registry routes after implementation. |
 | 15 | `LUA-STARTUP-READING.2.8.20` | `pending` | Independently verify trace admission and sinks after implementation. |
+| 16 | `LUA-STARTUP-READING.2.8.22` | `pending` | Independently verify function option routes after implementation. |
 
 ## Decisions
 

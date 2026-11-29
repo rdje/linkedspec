@@ -164,7 +164,7 @@ end
 
 function M.from_functions(functions, options)
   validate_dense_list(functions, "functions")
-  options = options or {}
+  if options == nil then options = {} end
   if type(options) ~= "table" then fail("function registry options must be a table") end
   if options.trace ~= nil and not trace.is_trace_emitter(options.trace) then
     fail("trace must be a LinkedSpecTraceEmitter")
@@ -427,7 +427,7 @@ function M.prepare_invocation(registry, name, evaluated_values, active_names, op
   validate_registry(registry)
   validate_dense_list(evaluated_values, "evaluated_values")
   active_names = validate_dense_list(active_names or {}, "active_names")
-  options = options or {}
+  if options == nil then options = {} end
   if type(options) ~= "table" then fail("invocation options must be a table") end
   if options.rule_label ~= nil and type(options.rule_label) ~= "string" then
     fail("invocation rule_label must be a string when present")

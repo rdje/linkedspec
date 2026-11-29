@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua validates trace options and fields. Function frontend option tables are next.
+Lua validates function frontend options. The optional parser object is next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.8.19 rejects false trace options before file preparation.
+LUA-STARTUP-READING.2.8.21 rejects false options across nine function routes.
 
 ## Next Action
 
-Validate supplied function frontend and registry options under LUA-STARTUP-READING.2.8.21.
+Validate the optional function parser under LUA-STARTUP-READING.2.8.23.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.8.21 — Typed function options, real staged bodies, cache, trace and source ID pass per host.
 - LUA-STARTUP-READING.2.8.19 — Typed trace errors, file retention, quiet reset and native tracing pass per host.
 - LUA-STARTUP-READING.2.8.17 — Typed registry options, staged execution, stitching and tracing pass per host.
 - LUA-STARTUP-READING.2.8.15 — Typed seed errors, exact cumulative counts and exhaustion pass.
@@ -29,7 +30,6 @@ Validate supplied function frontend and registry options under LUA-STARTUP-READI
 - LUA-STARTUP-READING.2.6.1 — Seven exact harray member diagnostics pass on both Lua hosts.
 - LUA-STARTUP-READING.2.5.1 — Ten exact quoted-literal errors and valid controls pass per Lua host.
 - LUA-STARTUP-READING.2.4.1 — Diagnostic snippet and its quiet and sink contracts pass per host.
-- LUA-STARTUP-READING.2.2.2 — Complete Lua package, CLI, corpus and storage checks pass.
 
 ## History
 

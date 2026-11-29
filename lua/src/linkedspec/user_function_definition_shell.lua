@@ -710,7 +710,7 @@ function M.project(source, definition_nodes, options)
   if type(source) ~= "string" then
     projection_fail("function projection source must be a string")
   end
-  options = options or {}
+  if options == nil then options = {} end
   if type(options) ~= "table" then projection_fail("function projection options must be a table") end
   if options.trace ~= nil and not trace.is_trace_emitter(options.trace) then
     projection_fail("trace must be a LinkedSpecTraceEmitter")
@@ -761,7 +761,7 @@ function M.project(source, definition_nodes, options)
 end
 
 function M.parse_spec_with_asts(source, definition_nodes, options)
-  options = options or {}
+  if options == nil then options = {} end
   if type(options) ~= "table" then projection_fail("function shell options must be a table") end
   if options.trace ~= nil and not trace.is_trace_emitter(options.trace) then
     projection_fail("trace must be a LinkedSpecTraceEmitter")

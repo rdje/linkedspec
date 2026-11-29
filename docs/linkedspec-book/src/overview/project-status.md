@@ -1999,19 +1999,22 @@ quiet reset pass focused checks on both Lua hosts. The
 [Trace API](../public-api/trace-api.md#lua-variant-trace-status) shows these
 settings. Independent trace verification remains under `.2.8.20`.
 
-Function parser, metadata, projection, shell and registry option arguments also
-accept `false` as default options across eight measured public routes. The optional
-parser object accepts `false` as the cached parser. Lua `.2.8.21–.24` own those
-absence-only defaults and direct-consumer proof. Separately, the private rule-label
-prefix scanner treats `position=false` as byte 1; `.2.8.25/.26` own its generator
-and boundary controls. Omitted and empty options remain valid; true, zero and text
-retain their existing invalid-value behavior. These checks do not widen syntax.
+**Lua function frontend options:** parser, metadata, automatic node/staged
+parsers, projection, shell, registry and invocation routes reject explicit false
+with their existing typed errors. Both hosts pass focused checks for valid
+options, one-time bundled parser construction, source identity, caller trace
+and staged bodies. See the [automatic function parsing example](../public-api/native-spec-loading.md#lua-automatic-function-parsing).
+Independent option verification remains under `.2.8.22`.
 
-Invocation adds a ninth function-option route with the same false-default gap.
-Its `active_names=false` argument also becomes an empty path. Other supplied wrong
+The optional parser object accepts `false` as the cached parser. Lua
+`.2.8.23/.24` own its default and direct-consumer proof. Separately, the private rule-label
+prefix scanner treats `position=false` as byte 1; `.2.8.25/.26` own its generator
+and boundary controls.
+
+Invocation's `active_names=false` argument still becomes an empty path. Other supplied wrong
 types reject, an existing `other` name stays in order, and a self-name correctly
-reports `one -> one`. Existing `.2.8.21/.22` include invocation options; new
-`.2.8.27/.28` own active-path admission and recursion controls.
+reports `one -> one`. Lua `.2.8.27/.28` own active-path admission and recursion
+controls.
 
 **Known Lua limitation — nested parser step budget:** when a parent callback has
 consumed its one-step allowance, its nested callback can still run against the

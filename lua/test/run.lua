@@ -2737,7 +2737,15 @@ test("spec-defined function parser automatically composes Unicode function shell
   assert_equal(nodes[2].signature.rest_param, "items", "variadic signature")
   assert_equal(nodes[3].codeblock_param, "callback", "codeblock signature")
 
-  local staged = linkedspec.parse_spec_with_staged_user_function_definitions(source)
+  local emitter = linkedspec.trace_emitter(linkedspec.trace_config_enabled(linkedspec.TRACE_MEDIUM), {
+    stdout_writer = function() end,
+  })
+  local staged = linkedspec.parse_spec_with_staged_user_function_definitions(source, nil, {
+    trace = emitter,
+    source_id = "function-options.spec",
+  })
+  assert_equal(staged.source_id, "function-options.spec", "composed source identity")
+  assert_equal(#linkedspec.trace_events(emitter) > 0, true, "composed caller trace")
   assert_equal(#staged.functions, 3, "automatic composed function count")
   assert_equal(#staged.rules, 1, "automatic composed rule count")
   assert_equal(staged.functions[1].body_ast.kind, "action_block", "fixed body dispatch")
@@ -2749,6 +2757,50 @@ test("spec-defined function parser automatically composes Unicode function shell
     1,
     "composed parse reuses compiled parser"
   )
+
+  local parser_error = linkedspec.is_user_function_definition_parser_error
+  local projection_error = linkedspec.is_user_function_projection_error
+  local registry_error = linkedspec.user_function_registry.is_registry_error
+  local registry = linkedspec.user_function_registry_from_spec(staged, {})
+  local grammar = read_file("specs/user_function_definition.spec")
+  local cases = {
+    { "parser", parser_error, function(options)
+      return linkedspec.user_function_definition_ast_parser_from_spec_source(grammar, options)
+    end },
+    { "parser metadata", parser_error, linkedspec.user_function_definition_parser_metadata },
+    { "function definition parse", parser_error, function(options)
+      return linkedspec.parse_user_function_definition_asts(source, nil, options)
+    end },
+    { "staged function definition parse", parser_error, function(options)
+      return linkedspec.parse_spec_with_staged_user_function_definitions(source, nil, options)
+    end },
+    { "function projection", projection_error, function(options)
+      return linkedspec.project_user_function_definition_asts(source, nodes, options)
+    end },
+    { "function shell", projection_error, function(options)
+      return linkedspec.parse_spec_with_user_function_definition_asts(source, nodes, options)
+    end },
+    { "function registry", registry_error, function(options)
+      return linkedspec.user_function_registry_from_functions(staged.functions, options)
+    end },
+    { "function registry", registry_error, function(options)
+      return linkedspec.user_function_registry_from_spec(staged, options)
+    end },
+    { "invocation", registry_error, function(options)
+      return linkedspec.prepare_user_function_invocation(registry, "pair", { "left", "right" }, nil, options)
+    end },
+  }
+  for _, case in ipairs(cases) do
+    local label, is_error, call = case[1], case[2], case[3]
+    for _, value in ipairs({ false, true, 0, "options" }) do
+      local ok, failure = pcall(call, value)
+      local context = label .. " with " .. tostring(value) .. " options"
+      assert_equal(ok, false, context .. " rejects")
+      assert_equal(is_error(failure), true, context .. " error type")
+      assert_equal(failure.message, label .. " options must be a table", context .. " error text")
+      if is_error == parser_error then assert_equal(failure.stage, "api", context .. " error stage") end
+    end
+  end
 end)
 
 test("spec-defined function parser preserves typed failure ownership", function()
