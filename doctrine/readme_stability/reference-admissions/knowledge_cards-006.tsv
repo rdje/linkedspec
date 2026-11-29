@@ -1,10 +1,10 @@
-docs/knowledge/lua-interpreter-callable-reading-and-child-false-gap.md	LUA-STARTUP-READING.2.6.1	a4f42274f48b309e88f7ac69ef566257cbf2173306eae3d1cbca46187abf99b9
-docs/knowledge/lua-interpreter-helper-reading-and-false-delimiter-gap.md	LUA-STARTUP-READING.2.5.1	f868506f910fa8af1d8f423c05e6761eb4dd95b3d83f7810774d70fb90daffb3
-docs/knowledge/lua-interpreter-json-reading-and-option-table-gap.md	LUA-STARTUP-READING.2.8.3	63d26055973c7d38b081a9123cfd4378321de5557b9eb9e73cc5c760ebef31f1
+docs/knowledge/lua-interpreter-callable-reading-and-child-false-gap.md	LUA-STARTUP-READING.2.10.1	756fd60ab49bd12fd3cbe0c128306f001babfe2532ee1e02d39304555dfec17d
+docs/knowledge/lua-interpreter-helper-reading-and-false-delimiter-gap.md	LUA-STARTUP-READING.2.10.1	e10b2152c0afa300ab89e6161d79c2cee8b0db7cc6bc82cccc3bef56b2d65e41
+docs/knowledge/lua-interpreter-json-reading-and-option-table-gap.md	LUA-STARTUP-READING.2.10.1	abefeaba50509e3ae6538f2359530c85efac8fd9fe3d595f33ea002ececb9942
 docs/knowledge/lua-interpreter-local-variable-ceiling.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	dfb429f9476866d2e24de47e10ab378ac9f24aa55701eef80fafa337ad40b53c
 docs/knowledge/lua-interpreter-prefix-reading-and-iteration-option-gap.md	LUA-STARTUP-READING.2.8.1	eb82003931a9ea09221ab90d1b9460916867342f6cb489247965a6235422f509
 docs/knowledge/lua-invocation-and-callable-consumer-reading.md	LUA-STARTUP-READING.2.8.27	d6013079f590f97acc09daf3138f282d5365a30a6e2cfa832beea35e5cef8fdf
-docs/knowledge/lua-json-matching-reading-and-integer-encoding-gap.md	LUA-STARTUP-READING.2.8.5	f84d590e417227ccdbb9949bbb30a3999600e3b263cf1f89fc362bad84101a65
+docs/knowledge/lua-json-matching-reading-and-integer-encoding-gap.md	LUA-STARTUP-READING.2.10.1	161627fab2a7df8319989571e3bbff9ede2d3d46756104a3cae81c0e11479dcc
 docs/knowledge/lua-key-count-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.75.6.5	ff177bfc4c9794189063d730608a5d4af8aa5f4ea0eae48c62ab247aaaa73752
 docs/knowledge/lua-length-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.75.5	1327c984b36506e8295f865ba865910808863b4a906d6bfe873f42f25430b4e0
 docs/knowledge/lua-lexical-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	67bdb1177d8113c01e6f27c933774a21b840792efe1da373310ce5e06a6dbe86

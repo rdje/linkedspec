@@ -277,3 +277,9 @@ Independent reconstruction passes all 99 sources/51 groups/149 ranges and both e
 ```text
   Verification: Lua .1.11 reads the JSON suffix, matching module and MCP header in six complete windows: 704 fragments /22,026 bytes; cumulative 11/51, 15,149 fragments /580,277 bytes. All 99 Lua sources remain baseline-identical; JSON and matching reading complete. Both installed hosts pass 60 focused and 112 duplicate-slot assertions, 344 total, plus three PUC integer-format comparisons. .2.11 owns exact represented-integer JSON encoding; .2.8.5/.6 own matching false defaults. Neutral duplicate-slot 59 mutations pass. All eleven local repair roots and startup .37.1/.28.7 remain pending; prior public-selector failure stays open. No declared PUC 5.4, full gate or corpus pass is claimed. Next .1.12; startup prerequisites and ADR0118 remain. Independent reconstruction passes all 99 sources/51 groups/149 ranges and both exact replay payloads. Preservation retains 1,383 prior source/card/decision/history files, 2,462 unchanged prior task nodes and all 62 prior Known headings; exactly five pending repair nodes are added. Knowledge 1097/8810, memory 60, histories 291/438 (notes warning, no rollover) and rendered book pass. The existing 10,047,337-byte search-index warning retains startup .41.9 ownership; normal doctrine hooks govern landing.
 ```
+
+# Exact closed .1.11 findings field
+
+```text
+  Findings: .2.11/.2.11.1/.2.11.2 own PUC represented-integer JSON loss with independent carrier proof; LuaJIT decode precision is qualified separately. Existing .2.8.5/.6 own false matching defaults and parent closeout waits for all six children. One initial fixture escape was corrected before the passing native runs; no source change.
+```

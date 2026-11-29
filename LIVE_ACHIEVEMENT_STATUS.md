@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua validates active names for function invocation. Child-rule push value preservation is next.
+Lua preserves false child-rule push values. Exact integer JSON encoding is next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.8.27 rejects false active names and preserves ordered recursion paths.
+LUA-STARTUP-READING.2.10.1 preserves false whole-child values in both accumulator forms.
 
 ## Next Action
 
-Reproduce and repair false whole-child push values under LUA-STARTUP-READING.2.10.1.
+Reproduce and repair precision loss for represented integers under LUA-STARTUP-READING.2.11.1.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.10.1 — Both Lua hosts preserve false child values and pass indexed controls.
 - LUA-STARTUP-READING.2.8.27 — Typed active-name errors and ordered call paths pass on both Lua hosts.
 - LUA-STARTUP-READING.2.8.25 — Prefix validation and offline classifier preparation pass on both Lua hosts.
 - LUA-STARTUP-READING.2.8.23 — Typed parser errors, cache and both body parsing routes pass per host.
@@ -29,7 +30,6 @@ Reproduce and repair false whole-child push values under LUA-STARTUP-READING.2.1
 - LUA-STARTUP-READING.2.24.13 — Five regenerated test extracts removed and verified absent.
 - LUA-STARTUP-READING.2.8.3 — Direct runtime options, trace and diagnostic checks pass per host.
 - LUA-STARTUP-READING.2.8.1 — Explicit false limit rejects and while and cursor checks pass per host.
-- LUA-STARTUP-READING.2.7.1 — Static diagnostics preserve authored branches and malformed runtime preflight passes.
 
 ## History
 

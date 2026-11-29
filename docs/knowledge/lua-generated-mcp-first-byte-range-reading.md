@@ -161,3 +161,9 @@ size warning remains owned by startup .41.9. No archive rollover is required.
 ```text
   Verification: Lua .1.12 reads generated MCP bytes 261–65796 in eight complete windows: one fragment /65,536 bytes; cumulative 12/51, 15,150 fragments /645,813 bytes. All 99 Lua sources remain baseline-identical. The 83,166-byte generated module is byte-fresh; both installed hosts pass 116 binding assertions each, 232 total. Admission governance rejects 141 mutations. The stale tree aggregate is corrected from completed-node totals. All eleven local repair roots and startup .37.1/.28.7 remain pending; the public-selector failure stays open. No declared PUC 5.4, full server, full gate or corpus pass is claimed. Next .1.13 reads the remaining generated payload bytes; startup prerequisites and ADR0118 remain. Memory, Knowledge, histories, rendered book, preservation and normal doctrine hooks govern landing.
 ```
+
+# Exact closed .1.12 comprehension field
+
+```text
+  Comprehension: Canonical frames and backend identities; semantic versus transport success; schemas, artifact digests, lowering-only policy, request limits and corpus lifecycle/input expectations. Exact window hashes, current-versus-dated counts and proof limits: docs/knowledge/lua-generated-mcp-first-byte-range-reading.md.
+```

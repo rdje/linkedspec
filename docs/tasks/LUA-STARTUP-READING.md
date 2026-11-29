@@ -190,7 +190,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 52134 bytes; ordered range SHA-256 `7ddf7c6ea7587c413f14adc04d4a6c36b2d1f0ad2bea9ca73b656a3f9627b00f`.
   Dependencies: .1.7 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Physical reading: All 1500 scoped fragments /52134 bytes read in nine complete windows; exact range SHA and full comprehension are recorded in docs/knowledge/lua-interpreter-helper-reading-and-false-delimiter-gap.md. Corrected fixtures distinguish valid false values from documented dynamic harray keys.
+  Physical reading: Exact original field in `docs/knowledge/lua-interpreter-helper-reading-and-false-delimiter-gap.md`.
   Findings: .2.9/.2.9.1/.2.9.2 own receiver join and mutable split false-delimiter fallback. Startup .28.7/.28.7.1/.28.7.2 own the independently confirmed unchanged-baseline public-selector context/census failure; all implementation remains prerequisite-gated.
   Verification: Exact original field in `docs/knowledge/lua-interpreter-helper-reading-and-false-delimiter-gap.md`.
   Commit: `LUA-STARTUP-READING.1.8 - read interpreter helpers and own false delimiter repair`
@@ -206,8 +206,8 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 58443 bytes; ordered range SHA-256 `6a6df80d62f8e687d41b08451bdeb320506faff6325cf7a746f51e043074a016`.
   Dependencies: .1.8 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Physical reading: All 1500 scoped fragments /58443 bytes read in nine complete windows. Exact range SHA, comprehension, canonical reconciliation and self-contained native replay are in docs/knowledge/lua-interpreter-callable-reading-and-child-false-gap.md. The eager-block loop suffix remains .1.10-owned.
-  Findings: .2.10/.2.10.1/.2.10.2 own false whole-child push preservation with bounded repair and independent carrier/cache verification. Existing .2.1 extends stale explicit-callable guidance correction; all earlier source/evidence and prerequisites remain.
+  Physical reading: Exact original field in `docs/knowledge/lua-interpreter-callable-reading-and-child-false-gap.md`.
+  Findings: Exact original field in `docs/knowledge/lua-interpreter-callable-reading-and-child-false-gap.md`.
   Verification: Exact original field in `docs/knowledge/lua-interpreter-callable-reading-and-child-false-gap.md`.
   Commit: `LUA-STARTUP-READING.1.9 - read callable dispatch and own false child push repair`
 
@@ -222,7 +222,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 51687 bytes; ordered range SHA-256 `451384fb9c5e48d276ef26a2682c263a60745e846baf82f36ed688d7f3fc0922`.
   Dependencies: .1.9 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Physical reading: All 1,500 scoped fragments /51,687 bytes read in ten complete windows. Interpreter reading finishes; the JSON suffix remains .1.11-owned. Exact scope/digests, comprehension, canonical reconciliation and native replay: docs/knowledge/lua-interpreter-json-reading-and-option-table-gap.md.
+  Physical reading: Exact original field in `docs/knowledge/lua-interpreter-json-reading-and-option-table-gap.md`.
   Findings: Existing .2.8 gains separately decomposed .2.8.3/.4 for false optional-table normalization across engine/parse/execute/traced aliases. Preserve numeric-field .2.8.1/.2 and every earlier source/repair owner. No new repair root or implementation change.
   Verification: Exact original field in `docs/knowledge/lua-interpreter-json-reading-and-option-table-gap.md`.
   Commit: `LUA-STARTUP-READING.1.10 - finish interpreter reading and own option table validation`
@@ -239,7 +239,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Dependencies: .1.10 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
   Physical reading: All 704 scoped fragments /22,026 bytes read in six complete windows. JSON and matching finish; only the six-line generated MCP header is read here. Exact scope/digests, comprehension and both replay payloads: docs/knowledge/lua-json-matching-reading-and-integer-encoding-gap.md.
-  Findings: .2.11/.2.11.1/.2.11.2 own PUC represented-integer JSON loss with independent carrier proof; LuaJIT decode precision is qualified separately. Existing .2.8.5/.6 own false matching defaults and parent closeout waits for all six children. One initial fixture escape was corrected before the passing native runs; no source change.
+  Findings: Exact original field in `docs/knowledge/lua-json-matching-reading-and-integer-encoding-gap.md`.
   Verification: Exact original field in `docs/knowledge/lua-json-matching-reading-and-integer-encoding-gap.md`.
   Commit: `LUA-STARTUP-READING.1.11 - read JSON and matching and own integer encoding repair`
 
@@ -256,7 +256,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
   Continuity correction owner: This leaf corrects the stale Current physical reading aggregate (7/51 at activation despite eleven completed children) from an independent completed-node sum; preserve all historical leaf evidence and verify every current pointer.
   Physical reading: Eight complete 8192-byte windows cover bytes 261–65796 once; 65536 bytes /one LF fragment, selected-content SHA-256 02df32c7810984fba47e18c2cdb729bf65a02fd4e24564c91c5118edcc6ce174. An interrupted fourth window was reread fully before credit.
-  Comprehension: Canonical frames and backend identities; semantic versus transport success; schemas, artifact digests, lowering-only policy, request limits and corpus lifecycle/input expectations. Exact window hashes, current-versus-dated counts and proof limits: docs/knowledge/lua-generated-mcp-first-byte-range-reading.md.
+  Comprehension: Exact original field in `docs/knowledge/lua-generated-mcp-first-byte-range-reading.md`.
   Findings: No new runtime repair. Current-summary drift is corrected from an independent completed-node sum; all eleven Lua repairs and startup .37.1/.28.7 remain open.
   Verification: Exact original field in `docs/knowledge/lua-generated-mcp-first-byte-range-reading.md`.
   Commit: `LUA-STARTUP-READING.1.12 - read generated MCP bytes and reconcile binding proof`
@@ -1713,22 +1713,36 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.10`
-  Status: `pending`
+  Status: `active` / focused implementation complete; independent .2.10.2 remains
   Goal: Preserve a false whole child result in implicit and explicit child-rule push forms.
   Evidence: Reading .1.9 confirms push(Child) and push(Child,items) append null when Child returns false on both installed hosts. Direct call, ordinary push(items,call(Child)) and indexed child false values preserve false; true/zero/empty-string/array/harray/null whole results agree. Interpreter 3245 uses child_index == nil and child.value or read_index(...), so a legitimate false whole result incorrectly enters scalar indexing and becomes null at read_index 620-630.
   Children: `.2.10.1`, `.2.10.2`
   Dependencies: Startup .3/.4/.5 and declared PUC identity .2.2 for supported-host proof.
   Acceptance: Branch on index presence independently from child value, preserving whole false/null and indexed behavior, cached edge dispatch, once-only child execution and detached accumulator results. Keep delimiter .2.9 and iteration-option .2.8 repairs distinct.
-  Verification: `pending`; exact native replay and controls are in docs/knowledge/lua-interpreter-callable-reading-and-child-false-gap.md.
+  Verification: Native repair passes on both supported hosts. Exact replay and controls: docs/knowledge/lua-interpreter-callable-reading-and-child-false-gap.md.
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.10.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `27dcfec2855994cf79c3d48580ab92357227488f`.
   Goal: Correct whole-result child push selection with explicit optional-index handling.
+  Task cap: Route six exact closed fields to cards.
   Dependencies: Parent .2.10 prerequisites.
   Acceptance: Show implicit and explicit false child forms RED/GREEN with matched indexed/nonfalse/null cases. Retain static compiled-rule precedence, target-kind diagnostics and exact output-copy behavior; document the repaired values and relevant scope without changing the separate mutation-result contract.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Native RED/GREEN and six selected groups per host. Exact prior probe, book example and render.
+  Canonical trigger: None. Broad carrier and effect replay stays .2.10.2-owned.
+  Claim verification: none: Deterministic child value and append compatibility checks.
+  Verification: Both hosts change [[null],[null],false] to [[false],[false],false]; 26 prior controls pass per host. See the parent card.
+  Commit: `LUA-STARTUP-READING.2.10.1: preserve false child push values`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Both whole-value forms append null for false.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Child push enters indexing for a false value.
+  - [x] **FIX** — Select by index presence.
+  - [x] **ADDRESSED (verified)** — Both forms append Boolean false.
+  - [x] **NO REGRESSION** — Existing precedence, index, snapshot and diagnostic controls pass.
+  - [x] **LOCKSTEP** — The mdBook example executes on both hosts.
 
 - ID: `LUA-STARTUP-READING.2.10.2`
   Status: `pending`
@@ -3039,7 +3053,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.10.1` | `pending` | Preserve false whole results in child-rule push. |
+| 1 | `LUA-STARTUP-READING.2.11.1` | `pending` | Preserve represented integers in JSON encoding. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
@@ -3058,6 +3072,7 @@ All initially reached Lua package groups pass focused checks.
 | 17 | `LUA-STARTUP-READING.2.8.24` | `pending` | Independently verify parser admission and caching after implementation. |
 | 18 | `LUA-STARTUP-READING.2.8.26` | `pending` | Independently verify classifier positions and callers after implementation. |
 | 19 | `LUA-STARTUP-READING.2.8.28` | `pending` | Independently verify active-name path admission and recursion. |
+| 20 | `LUA-STARTUP-READING.2.10.2` | `pending` | Independently verify child push across carriers. |
 
 ## Decisions
 

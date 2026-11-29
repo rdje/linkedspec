@@ -8879,6 +8879,25 @@ Other: /z/
   }), "child push forms")
 end)
 
+test("runtime child push preserves whole false results", function()
+  local result = execute_uniform_binding_source([[
+Top::
+ I { explicit = [] }
+ /x/
+ E {
+   push(Child)
+   push(Child, explicit)
+   return([Top, explicit, retv])
+ }
+
+Child:
+ /x/
+ E { return(false) }
+]], "x")
+  assert_json_equal(result, json.array({ json.array({ false }), json.array({ false }), false }),
+    "whole false child result")
+end)
+
 test("runtime fluent child push fills implicit and explicit accumulators", function()
   local implicit = execute_uniform_binding_source([[
 top::

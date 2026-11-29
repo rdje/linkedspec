@@ -338,6 +338,26 @@ child_text = trim(capture_slice())
 if(is_nonempty(child_text)) { push(children, child_text) }
 ```
 
+With either whole-result form, a child that returns `false` appends the Boolean
+value. On Lua, the following spec returns `[[false],[false],false]` for input
+`x`. The first two values are the implicit and explicit accumulators. `retv`
+holds the most recent child result.
+
+```text
+Top::
+ I { explicit = [] }
+ /x/
+ E {
+   push(Child)
+   push(Child, explicit)
+   return([Top, explicit, retv])
+ }
+
+Child:
+ /x/
+ E { return(false) }
+```
+
 Most helpers do not guess the current rule array. They can still read or mutate it when you name it explicitly, for example `Parent`, `push(Parent, value)`, or `return(hash("children", copy(Parent)))`.
 ## Assignment
 

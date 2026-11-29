@@ -1901,16 +1901,12 @@ original value. Request IDs retain their existing bounded domain; this fixture
 does not claim that a native query produced the synthetic record order. The
 existing integer repair owns this additional carrier evidence.
 
-**Known Lua child-push limitation — whole false becomes null:**
-when `Child` returns `false`, `push(Child)` and `push(Child,items)` append
-`null`. Direct `call(Child)`, ordinary `push(items,call(Child))` and indexed child
-pushes preserve false. Tested whole true, zero, empty string, array, harray and
-null results also preserve their values. The whole/indexed selection incorrectly
-uses the child value's truthiness; scalar indexing then produces null.
-Lua `.2.10.1` owns the selection repair and `.2.10.2` independent carrier and
-cached-edge proof. Both installed hosts reproduce the defect; the separate
-callable consumer passes 449 assertions per host. Exact evidence:
-`docs/knowledge/lua-interpreter-callable-reading-and-child-false-gap.md`.
+**Lua child push preserves whole false results:** `push(Child)` and
+`push(Child, items)` append `false` when the child returns it. Lua performs the
+element lookup only when an index is supplied. The native regression passes on
+both Lua hosts with direct call and indexed controls. See the
+[child push example](../dsl/values-containers-and-flow-helpers.md#per-rule-default-accumulator).
+Independent carrier and cached-edge proof remains under `.2.10.2`.
 
 **Known Lua helper limitation — false delimiter differs by route:**
 `join_values(false,["a","b"])` returns `"a0b"`, but

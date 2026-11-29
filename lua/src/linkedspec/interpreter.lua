@@ -3370,7 +3370,8 @@ local function evaluate_call(engine, expr, ctx, accumulator, edge_state)
         local child = edge_state and first_name == edge_state.target.label and
           dispatch_edge_child(engine, edge_state, ctx) or execute_rule(engine, first_name, 0, ctx)
         ctx.retv = copy_value(child.value)
-        local value = child_index == nil and child.value or read_index(child.value, child_index)
+        local value = child.value
+        if child_index ~= nil then value = read_index(value, child_index) end
         return append_array_binding(ctx, output_target, value)
       end
     end

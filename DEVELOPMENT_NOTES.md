@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-29 — preserve false child push values
+
+The Lua child push path used `and/or` to select whole or indexed values. False reached scalar indexing and became null. Both supported hosts reproduce `[[null],[null],false]` and now return `[[false],[false],false]`. Five directly related groups and 26 unchanged replay controls also pass per host. Independent carrier and effect replay remains .2.10.2-owned.
+
 ## 2026-11-29 — validate invocation active names
 
 The Lua registry default previously consumed false before checking list shape. Both hosts reproduce that acceptance and now pass four selected frame and interpreter groups plus the exact book example. Omitted or empty lists, detached ordered paths and recursion diagnostics remain supported. Independent replay stays .2.8.28-owned.

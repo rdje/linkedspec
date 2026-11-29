@@ -25,11 +25,11 @@ docs/linkedspec-book/src/dsl/declaration-helper-reference.md	TYPE-REFERENCE-BOOK
 docs/linkedspec-book/src/dsl/fluent-and-block-forms.md	LUA-STARTUP-READING.2.2.4.4	616502ed4ba05b8b2816a57d9cfbadeefa98c71417528fbbcbbeaef3e0548d68
 docs/linkedspec-book/src/dsl/source-boundary-helper-reference.md	LUA-STARTUP-READING.2.2.4.5	e1455aba422487e9ea94771e86856a021ac812d75317987d5bac8e0616e1c8ec
 docs/linkedspec-book/src/dsl/value-container-flow-helper-reference.md	LUA-STARTUP-READING.2.2.4.9	f4c00482915a62e0e83b657ab9f78356d245f6eae47dd5fd8770902f9ada0f5c
-docs/linkedspec-book/src/dsl/values-containers-and-flow-helpers.md	LUA-STARTUP-READING.2.2.4.10	5ef6724502d240a60b872febce795ae05de24e658b2e188560f23d043f91e298
+docs/linkedspec-book/src/dsl/values-containers-and-flow-helpers.md	LUA-STARTUP-READING.2.10.1	4132811dd9df8ba11457151e9900dcd1de2db21747fe1651d90ce23ddb2b1d7b
 docs/linkedspec-book/src/index.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0a129e808fb3fb6b21787091bc31a081d060c1ac0edc44f9645171a0ef254b23
 docs/linkedspec-book/src/overview/design-rationale.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	7f6cdde29a314bfbe0cbf740f2b9f8478848f5b7e9138ac2fd768468587e10f6
 docs/linkedspec-book/src/overview/documentation-layers.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	575cf2ce303ca06292dd7a734ccf9f5f709f45ecd1b974c0d7663915bfc2b1ee
-docs/linkedspec-book/src/overview/project-status.md	LUA-STARTUP-READING.2.8.27	b20c88a206bb949ddeab944d8a48f60b767dfe5f26139511dd0d4db252998b51
+docs/linkedspec-book/src/overview/project-status.md	LUA-STARTUP-READING.2.10.1	b663fd34eaa4dc1f5937ce97f5a36b1ba264b0b984024b587fd6fdc578fd808a
 docs/linkedspec-book/src/overview/what-is-linkedspec.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	70d72dc417a0cf43bb2e14cdd8719f2c3dbad354fd2d7d9bbf25633e0d911fe1
 docs/linkedspec-book/src/public-api/descriptor-introspection.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	1e957803415adaba23b15a32f2388a9d71a041716689e8045fa799b852d7cae0
 docs/linkedspec-book/src/public-api/get-and-get-parser.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2a635657ca19e3602f1fff742564589468d1b3479ff5813aeed87295c0a58464

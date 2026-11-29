@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-29 — preserve false child push values
+
+LUA-STARTUP-READING.2.10.1 appends a child's whole value in both accumulator forms when the index is omitted. On both Lua hosts a returned `false` remains Boolean and indexed lookups pass their existing controls.
+
 ## 2026-11-29 — validate invocation active names
 
 LUA-STARTUP-READING.2.8.27 rejects false `active_names` with the typed dense-list diagnostic. Both Lua hosts preserve ordered call paths and recursion errors.
