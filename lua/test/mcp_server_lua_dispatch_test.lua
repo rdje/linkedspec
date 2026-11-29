@@ -474,6 +474,41 @@ do
   check_equal(primary:find("mcp_server", 1, true), nil, "primary CLI has no MCP bootstrap")
 end
 
+do
+  for _, entry in ipairs({
+    { "MCP deployment policy", mcp.deployment_policy, linkedspec.mcp_deployment_policy },
+    { "MCP registration", mcp.registration_options, linkedspec.mcp_registration_options },
+  }) do
+    local label = entry[1]
+    for index = 2, 3 do
+      local constructor = entry[index]
+      local route = label .. (index == 2 and " module" or " facade")
+      check_equal(getmetatable(constructor()), "protected", route .. " omitted options")
+      check_equal(getmetatable(constructor({})), "protected", route .. " empty options")
+      for _, invalid in ipairs({ true, 0, "options", json.null, setmetatable({}, {}), false }) do
+        local ok, failure = pcall(constructor, invalid)
+        check_equal(ok, false, route .. " rejects " .. tostring(invalid))
+        if not ok then
+          check_equal(failure, label .. " options must be a plain table", route .. " diagnostic")
+        end
+      end
+    end
+  end
+  for _, field in ipairs({ "page_max", "source_detail_ceiling", "budget_maxima" }) do
+    check(not pcall(linkedspec.mcp_deployment_policy, { [field] = false }), "false " .. field .. " rejects")
+  end
+  for _, field in ipairs({ "lifetime_ms", "policy" }) do
+    check(not pcall(linkedspec.mcp_registration_options, { [field] = false }), "false " .. field .. " rejects")
+  end
+
+  local server = linkedspec.mcp_server()
+  expect_mcp_error(function() server:register_index(graph_index, "options-check", false) end,
+    "linkedspec_mcp_invalid_registration", "false registration value")
+  expect_mcp_error(function() server:serve_stdio({}, {}, "options-check", false) end,
+    "linkedspec_mcp_invalid_stdio", "false stdio options")
+  server:shutdown()
+end
+
 if #failures > 0 then
   io.stderr:write("Lua MCP decoded-server failures:\n")
   for index = 1, #failures do io.stderr:write(" - " .. failures[index] .. "\n") end

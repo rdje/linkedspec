@@ -139,7 +139,7 @@ local POLICY_MT = {
 }
 
 function M.deployment_policy(options)
-  options = options or {}
+  if options == nil then options = {} end
   local copied = plain_options(options, {
     source_detail_ceiling = true, page_max = true, budget_maxima = true,
   }, "MCP deployment policy")
@@ -177,7 +177,7 @@ local REGISTRATION_MT = {
 }
 
 function M.registration_options(options)
-  options = options or {}
+  if options == nil then options = {} end
   local copied = plain_options(options, { lifetime_ms = true, policy = true },
     "MCP registration")
   if copied.lifetime_ms ~= nil and not finite_integer(copied.lifetime_ms) then

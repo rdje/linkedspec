@@ -324,7 +324,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Dependencies: .1.15 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
   Reading checkpoint: All five scopes consumed in twelve untruncated windows: adapter 142–291,292–441,442–501; scoped binding 1–102; scalar 1–150,151–192; outcome 1–150,151–253; semantic index 1–150,151–300,301–450,451–593. Reading and focused proof are complete; exact evidence and replay are in docs/knowledge/lua-recognition-numeric-semantic-reading-and-copy-gaps.md.
-  Verification: Lua .1.16 completes recognition adapter, scoped binding, scalar numeric and compilation outcome reading and reads the semantic index prefix in twelve complete windows: 1,500 fragments /46,858 bytes; cumulative 16/51, 19,651 fragments /815,109 bytes. All 99 Lua sources remain baseline-identical; 28 files are fully read. Both installed hosts pass source382, outcome122, scoped26 and boundary10 assertions each, 1,080 total. Nine native/reconstructed numeric cases per host and nine fresh Perl Get/lowering cases locate PUC arithmetic overflow under .2.13; isolated diagnostic null-to-object copies gain .2.14 repair/proof. Neutral numeric55/18 and semantic6/20/128 checks pass without fresh six-runtime admission. All fourteen Lua repair roots and startup .37.1/.28.7 remain pending. Named arguments remain approved and parked under PARSER-AUTHORING-APIS.4. Next .1.17 reads the semantic index suffix, observation, query and runtime projection prefix under unchanged startup and ADR0118 prerequisites. Independent preservation, memory, Knowledge, both histories, rendered book and normal hooks govern landing.
+  Verification: Exact original field in `docs/knowledge/lua-recognition-numeric-semantic-reading-and-copy-gaps.md`.
   Commit: `LUA-STARTUP-READING.1.16 - read numeric and semantic modules and own value preservation repairs`
 
 - ID: `LUA-STARTUP-READING.1.17`
@@ -1388,6 +1388,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Reading .1.10 extension: Native engine/parse/execute/traced-parse/traced-execute all accept false options while nil/empty tables pass and true/zero/string reject typed table errors. Three options or {} owners replace false before validation; the execution aliases inherit that behavior. Keep this additional surface decomposed under .2.8.3/.4, independently from the numeric field.
   Reading .1.11 extension: Matching seek/consume/required-slot, register cursor construction and cursor setter accept false as zero; false register options become defaults. Other invalid cursors/options reject typed errors, and false capture_start_byte correctly rejects. Keep matching normalization isolated in new .2.8.5/.6; retain existing clamping and capture clearing semantics.
   Reading .1.14 extension: deployment_policy(false) and registration_options(false) accept protected default objects on both installed hosts; nil/empty tables pass, other invalid table values and explicitly false named fields reject. mcp_server.lua 142/180 use options or {} before plain-table validation. Existing serve_stdio and register_index have explicit nil-only option handling and remain compatibility controls; do not infer a policy elevation or wire parsing failure.
+  Test-only child: `.2.8.29` owns the private MCP fixture bounds.
   Reading .1.20 extension: Five direct/traced/emitted/failure-constructor operations accept false options after defaulting; nil/empty tables pass and true/zero/text reject. source_emitter.lua 250/494 normalize before validation. Thirty observations per installed host retain existing successful values and diagnostics. Exact replay: docs/knowledge/lua-emitter-source-location-reading-and-boundary-gaps.md.
   Reading .1.22 extension: parse_spec and loaded-engine function/method forms accept false options; absent/empty pass, true/zero/text reject established typed errors. spec_parser.lua1182 and spec_loader.lua489/507 use or defaults before validation. Eighteen complete observations per host retain parsed rule count and loaded result7.
   Reading .1.23 extension: validate_spec accepts false options as an empty table on both installed hosts; absent/empty succeed and true/zero/text reject the typed validation error. spec_validator.lua823 replaces false before the table check. Six complete observations per host; .2.8.13/.14 own this direct facade boundary.
@@ -1490,12 +1491,25 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.8.7`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `32ebb0e95dd9f88a2525ca635fff20382315bb77`
   Goal: Reject explicitly false MCP deployment-policy and registration constructor option tables.
   Dependencies: Startup .3/.4/.5; retain .2.2 supported-PUC prerequisites and the other .2.8 surfaces.
   Acceptance: Replace false-erasing defaults at mcp_server.lua 142/180 with absent-only handling, retaining established plain-table diagnostics, immutable object identities, valid field values and nil/empty defaults. Preserve correct false-field rejection and register_index/serve_stdio option validation. Inspect the separate package-private test dependency defaults as a documented scope census; decompose additional required changes before expanding this repair.
-  Verification: `pending`; .1.14 records two constructor observations and 33 valid controls per installed host.
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Public and module constructors, false fields, existing registered and stdio options, decoded289 and executed/rendered book per host.
+  Canonical trigger: Independent constructor verification under .2.8.8.
+  Claim verification: none: Authored option correctness cases.
+  Verification: Four public/module false acceptances become existing errors per host. Focused census assigns two private numeric defaults to .2.8.29.
+  Commit: `LUA-STARTUP-READING.2.8.7: validate Lua MCP constructor option tables`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Both constructors accept false through the facade and module.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Both `or` defaults run before `plain_options`.
+  - [x] **FIX** — Default nil only.
+  - [x] **ADDRESSED (verified)** — Four routes reach the existing table diagnostics.
+  - [x] **NO REGRESSION** — Valid identities, field checks and related entry points pass.
+  - [x] **LOCKSTEP** — Execute the constructor example and render the book.
 
 - ID: `LUA-STARTUP-READING.2.8.8`
   Status: `pending`
@@ -1504,6 +1518,14 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Acceptance: Exercise root facade and module constructors with absent, false, other invalid and valid option tables on supported PUC and LuaJIT; distinguish invalid whole tables from false fields. Retain registry/stdio typed option boundaries, caller data and existing policy/capability behavior. Run relevant decoded/stdio consumers and synchronize public/Knowledge evidence before closing these children and parent .2.8.
   Verification: `pending`
   Commit: `pending`
+
+- ID: `LUA-STARTUP-READING.2.8.29`
+  Status: `pending`
+  Goal: Validate both numeric bounds supplied to the private MCP test constructor.
+  Evidence: On both supported hosts, `_server_for_testing` accepts false `maximum_handles` and `handle_attempts` and rejects zero. The `or` defaults erase false before the range checks.
+  Impact: The fixture constructor can accept an invalid bound and silently test with its default.
+  Priority: Test infrastructure after product repairs unless needed for verification.
+  Acceptance: Reject false with the existing bound messages. Preserve omitted and valid bounds and keep the seam private.
 
 - ID: `LUA-STARTUP-READING.2.8.21`
   Status: `pending`
@@ -2885,7 +2907,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.8.7` | `pending` | Validate supplied Lua MCP constructor options. |
+| 1 | `LUA-STARTUP-READING.2.8.9` | `pending` | Validate supplied Lua generated execution options. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
@@ -2893,6 +2915,7 @@ All initially reached Lua package groups pass focused checks.
 | 6 | `LUA-STARTUP-READING.2.8.2` | `pending` | Independently verify iteration field forwarding after implementation. |
 | 7 | `LUA-STARTUP-READING.2.8.4` | `pending` | Independently verify direct and adapter option tables after implementation. |
 | 8 | `LUA-STARTUP-READING.2.8.6` | `pending` | Independently verify matching and registers after implementation. |
+| 9 | `LUA-STARTUP-READING.2.8.8` | `pending` | Independently verify MCP constructor callers after implementation. |
 
 ## Decisions
 

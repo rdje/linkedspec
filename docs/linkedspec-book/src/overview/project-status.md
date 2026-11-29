@@ -1948,11 +1948,11 @@ clamping, Unicode boundaries, capture clearing and register identity. See the
 [Lua integration guide](../public-api/integration-lua.md#supply-a-matching-cursor)
 for examples. Independent verification remains under `.2.8.6`.
 
-MCP deployment-policy and registration-option constructors also accept a whole
-`false` options argument as defaults. Omitted/empty tables are valid; other tested
-invalid tables and false individual fields reject. Lua `.2.8.7/.2.8.8` own these
-two constructor repairs and independent proof, preserving existing registry/stdio
-validation. This is an option-validation gap; no policy elevation is established.
+**Lua MCP constructor options:** deployment policy and registration options
+require a plain table when supplied. On both Lua hosts, an explicit `false`
+raises the established table error and omissions retain the defaults. Existing
+registry and stdio option checks also pass. See [Using Lua decoded MCP dispatch and strict stdio](../public-api/semantic-introspection.md#using-lua-decoded-mcp-dispatch-and-strict-stdio)
+for constructor examples. Independent verification remains under `.2.8.8`.
 Exact MCP evidence: `docs/knowledge/lua-mcp-runtime-server-reading-and-validation-gaps.md`.
 
 Generated direct/traced execution, freshly loaded emitted direct/traced execution,

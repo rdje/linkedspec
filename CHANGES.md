@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-29 — validate Lua MCP constructor option tables
+
+LUA-STARTUP-READING.2.8.7 rejects explicit false in deployment-policy and registration-options constructors on both Lua hosts. Omitted and valid tables, field checks and the existing decoded-server contract pass.
+
 ## 2026-11-29 — reject false Lua matching defaults
 
 LUA-STARTUP-READING.2.8.5 rejects false cursors and register options through existing typed errors. Both Lua hosts preserve numeric clamping, Unicode boundaries and register state.

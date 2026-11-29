@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-29 — validate Lua MCP constructor option tables
+
+Both Lua constructors now default only a nil table. Four preimage acceptances across the module and facade become their exact table diagnostics. The 289-assertion decoded suite also checks valid protected values, false fields and existing registry and stdio argument validation. Independent caller proof remains .2.8.8-owned. The scoped census assigns the two private fixture bounds to .2.8.29 after product fixes.
+
 ## 2026-11-29 — reject false Lua matching defaults
 
 Matching and register cursor defaults now apply only to nil. Register construction also rejects a false options table. Six old false acceptances reproduce per host and become exact typed errors. Choice and required-slot behavior, Unicode, zero-width presence, clamping, capture clearing and child register identity pass. The package matching groups and duplicate-slot112 pass per host. Independent proof remains .2.8.6-owned.

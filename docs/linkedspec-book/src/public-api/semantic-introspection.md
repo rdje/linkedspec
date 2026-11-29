@@ -4129,6 +4129,17 @@ server:revoke_handle(handle)
 server:shutdown()
 ```
 
+`mcp_deployment_policy` and `mcp_registration_options` accept a plain Lua table
+or an omitted argument. A supplied boolean raises an options-table error.
+
+```lua
+local linkedspec = require("linkedspec")
+local policy = linkedspec.mcp_deployment_policy({ page_max = 20 })
+assert(linkedspec.mcp_registration_options({ policy = policy }).policy == policy)
+local ok, message = pcall(linkedspec.mcp_registration_options, false)
+assert(not ok and message == "MCP registration options must be a plain table")
+```
+
 For untrusted bytes, strict-wire leaf `.10.9.6.2` lets a host register its indexes first and lend the server its
 streams:
 

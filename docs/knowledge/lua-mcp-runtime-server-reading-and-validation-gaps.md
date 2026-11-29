@@ -9,7 +9,7 @@ answers:
   - where is the approved named user-function argument direction recorded
   - did the named argument discussion change the active startup reading frontier
 date: 2026-09-12
-status: exact group fourteen read; existing repairs extended; named-argument direction approved and parked
+status: Focused MCP option validation passes. Group fourteen reading and the parked named-argument direction are retained.
 tags: [lua, reading, mcp, validation, json, integer, dbinp]
 evidence: "LUA-STARTUP-READING.1.14 reads 1500 fragments /53162 bytes from 722674ef9d199876153832f3db258bd39ef7ac88. Both installed hosts pass 216 decoded-server, 247 stdio and 33 valid boundary assertions each, 992 total. Two false constructor defaults extend .2.8.7/.8; PUC integer-copy loss extends .2.11. Named-argument direction is approved but parked under PARSER-AUTHORING-APIS.4 with four design/planning children."
 reverify:
@@ -91,7 +91,7 @@ and [[lua-variadic-v2-signature-state]] ground the separate DBINP discussion.
 An attempted lua-mcp-strict-stdio.md lookup found no file; Knowledge retrieval
 returned the actual existing homes above. No missing-card or runtime claim follows.
 
-# Existing option repair gains MCP constructor children
+# Historical MCP constructor false-default bypass
 
 Both installed hosts accept deployment_policy(false) and registration_options(false)
 as protected default objects. Omitted and empty tables are valid; true, zero, string
@@ -105,6 +105,23 @@ under existing .2.8. The correct nil-only register_index and serve_stdio boundar
 remain compatibility controls. The package-private test dependency defaults require
 a separately qualified census if repair scope reaches them. This observation does
 not establish a policy elevation, malformed wire acceptance or parser failure.
+
+# Corrected MCP constructor options
+
+`.2.8.7` defaults the table only when it is nil. On PUC Lua 5.4.8 and LuaJIT,
+the public facade and module constructors now report their established
+plain-table errors for explicit false. The test also covers omitted and empty
+tables, protected identities, invalid fields and established registry and stdio
+argument checks. Run `bash tools/run_lua_project_data.sh puc lua/test/mcp_server_lua_dispatch_test.lua`
+and repeat with `luajit` using [[lua-staged-diagnostic-hard-caps]]. All 289
+assertions pass per host. Independent caller verification remains with `.2.8.8`.
+
+The scoped test-only census finds two other defaults in `_server_for_testing`.
+With dummy entropy and clock callbacks that fail if called, set either
+`maximum_handles` or `handle_attempts` to false. Construction returns a protected
+test object on both hosts. Zero produces the existing bound error. The two `or`
+expressions erase false before validation, and the callbacks remain unused.
+`.2.8.29` owns a focused repair after product work.
 
 # Existing integer repair gains a measured MCP copy carrier
 
