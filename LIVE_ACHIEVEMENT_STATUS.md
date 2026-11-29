@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua validates function frontend options. The optional parser object is next.
+Lua validates the optional function parser. The rule-label prefix position is next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.8.21 rejects false options across nine function routes.
+LUA-STARTUP-READING.2.8.23 rejects false parser objects before the cache lookup.
 
 ## Next Action
 
-Validate the optional function parser under LUA-STARTUP-READING.2.8.23.
+Validate the rule-label prefix position under LUA-STARTUP-READING.2.8.25.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.8.23 — Typed parser errors, cache and both body parsing routes pass per host.
 - LUA-STARTUP-READING.2.8.21 — Typed function options, real staged bodies, cache, trace and source ID pass per host.
 - LUA-STARTUP-READING.2.8.19 — Typed trace errors, file retention, quiet reset and native tracing pass per host.
 - LUA-STARTUP-READING.2.8.17 — Typed registry options, staged execution, stitching and tracing pass per host.
@@ -29,7 +30,6 @@ Validate the optional function parser under LUA-STARTUP-READING.2.8.23.
 - LUA-STARTUP-READING.2.7.1 — Static diagnostics preserve authored branches and malformed runtime preflight passes.
 - LUA-STARTUP-READING.2.6.1 — Seven exact harray member diagnostics pass on both Lua hosts.
 - LUA-STARTUP-READING.2.5.1 — Ten exact quoted-literal errors and valid controls pass per Lua host.
-- LUA-STARTUP-READING.2.4.1 — Diagnostic snippet and its quiet and sink contracts pass per host.
 
 ## History
 

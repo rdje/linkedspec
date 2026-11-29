@@ -2804,6 +2804,35 @@ test("spec-defined function parser automatically composes Unicode function shell
 end)
 
 test("spec-defined function parser preserves typed failure ownership", function()
+  local source = 'fn one(value) { return(value) }\nTop:: I.return(one("ok"))\n'
+  local emitter = linkedspec.trace_emitter(linkedspec.trace_config_enabled(linkedspec.TRACE_MEDIUM), {
+    stdout_writer = function() end,
+  })
+  local options = { trace = emitter }
+  for _, operation in ipairs({
+    linkedspec.parse_user_function_definition_asts,
+    linkedspec.parse_spec_with_staged_user_function_definitions,
+  }) do
+    for _, parser in ipairs({ false, true, 0, "parser", {} }) do
+      local ok, failure = pcall(operation, source, parser, options)
+      assert_equal(ok, false, "supplied " .. type(parser) .. " parser rejects")
+      assert_equal(linkedspec.is_user_function_definition_parser_error(failure), true, "parser error type")
+      assert_equal(failure.stage, "api", "parser error stage")
+      assert_equal(failure.message, "expected UserFunctionDefinitionAstParser", "parser error message")
+    end
+  end
+
+  local supplied = linkedspec.user_function_definition_ast_parser_from_spec_source(
+    read_file("specs/user_function_definition.spec")
+  )
+  local nodes = linkedspec.parse_user_function_definition_asts(source, supplied, options)
+  assert_equal(nodes[1].name, "one", "supplied parser returns definition")
+  local staged = linkedspec.parse_spec_with_staged_user_function_definitions(source, supplied, options)
+  assert_equal(staged.functions[1].body_ast.kind, "action_block", "supplied parser stages the body")
+  for _, event in ipairs(linkedspec.trace_events(emitter)) do
+    assert_equal(event.topic == "lua_frontend:function_parser_spec:cache", false, "no bundled cache lookup")
+  end
+
   local parse_ok, parse_error = pcall(
     linkedspec.user_function_definition_ast_parser_from_spec_source,
     "fn invalid() { return(undef) }\nTop::\n /x/\n"

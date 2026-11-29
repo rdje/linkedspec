@@ -174,7 +174,8 @@ end
 function M.parse_user_function_definition_asts(source, parser, options)
   source = require_string(source, "user-function source")
   local emitter = trace_from_options(options, "function definition parse")
-  parser = require_parser(parser or default_user_function_definition_parser(emitter))
+  if parser == nil then parser = default_user_function_definition_parser(emitter) end
+  parser = require_parser(parser)
   return trace_support.run(
     emitter,
     "lua_frontend:function_parser_execute",

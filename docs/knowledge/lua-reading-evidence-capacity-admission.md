@@ -325,3 +325,9 @@ retained its older aggregate task limits while this admission changed only the
 registry. The routing-function threshold proof above does not establish agreement
 of that second guard. `SUPPORTING-SOURCE-READING.2.6` owns correction; the original
 approval, evidence and scoped verification exception remain unchanged.
+
+# Exact closed .4.2 verification field
+
+```text
+  Verification: The director explicitly answered Granted on 2026-09-12 to all eleven proposed controls and the .14-only focused/canonical-receipt exception including before-reading execution. ADR0118 records acceptance in the .14 admission commit; all .4.1 proposal evidence remains exact. Explicit ADR0118 approval admits exactly eleven finite Lua evidence controls and the .14-only focused/receipt exception. The complete actual-plus-57-unit reserve fits; independent and production history models agree on four rollovers per collection. Actual routing functions pass 125 threshold and 54 authorization cases. Previous source, cards, decisions, task evidence and immutable history remain exact. Lua .4/.4.2 close; source reading remains 0/51 and .1.1 follows the clean commit. Later verification and startup repair prerequisites remain unchanged.
+```

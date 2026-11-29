@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-29 — validate the optional Lua function parser
+
+The automatic node parser selects the bundled parser only for nil. Both routes return the existing typed API error for wrong types. Cold probes show zero lookup after rejection and one miss followed by a hit on omitted arguments. Both Lua hosts pass four selected groups and the book example. Independent verification remains .2.8.24-owned.
+
 ## 2026-11-29 — validate Lua function frontend option tables
 
 Six nil-only defaults cover nine parser, projection, shell, registry and invocation APIs. The previous false acceptance is reproduced on both hosts. The fix preserves exact typed errors for all four invalid input kinds, omitted and empty controls, the bundled parser cache and caller trace and source ID. Six selected package groups and the book example pass per host. Independent proof remains .2.8.22-owned.

@@ -153,10 +153,16 @@ parse with a caller-owned trace and explicit source ID. Independent callers
 remain `.2.8.22`-owned. The dated September source and observations below remain
 the pre-repair replay.
 
-The optional parser object also maps `false` to the cached parser at parser line
-177, whereas true/zero/text reject `expected UserFunctionDefinitionAstParser`.
-`.2.8.23/.24` own absent-only parser selection and cache/consumer controls.
-The private rule-label scanner similarly maps `position=false` to byte 1 at
+The historical optional parser default at line 177 maps `false` to the cached
+parser. In `.2.8.23`, both Lua hosts reproduced that cache decision for
+automatic node parsing and staged composition. Default selection now happens
+only for nil. False reaches the existing `expected UserFunctionDefinitionAstParser`
+error with stage `api`. Fresh-process probes show no cache lookup for invalid
+values, then one miss and one hit for two omitted-parser calls. The focused
+package tests retain accepted typed parsers and their parsed/staged body ASTs.
+Independent verification stays with `.2.8.24`.
+
+The private rule-label scanner maps `position=false` to byte 1 at
 classifier line 905: `take_rule_label_prefix("Top!", false)` returns `Top, 4`,
 just like omission or 1. True/zero/text follow the existing nil-label invalid-
 position convention. `.2.8.25/.26` own the generated classifier and its generator.

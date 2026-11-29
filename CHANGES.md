@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-29 — validate the optional Lua function parser
+
+LUA-STARTUP-READING.2.8.23 rejects false parser arguments before consulting the bundled cache. Both Lua hosts keep one-time bundled construction and accept typed supplied parsers through direct and staged parsing.
+
 ## 2026-11-29 — validate Lua function frontend option tables
 
 LUA-STARTUP-READING.2.8.21 rejects false options with existing typed errors on nine function routes. Both Lua hosts preserve one-time parser construction, source identity, caller tracing, staged bodies and invocation frames.

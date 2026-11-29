@@ -318,6 +318,11 @@ assert(spec.source_id == "normalize.spec")
 local ok, failure = pcall(linkedspec.parse_user_function_definition_asts, source, nil, false)
 assert(not ok and linkedspec.is_user_function_definition_parser_error(failure))
 assert(failure.stage == "api" and failure.message == "function definition parse options must be a table")
+
+local parser_ok, parser_failure = pcall(linkedspec.parse_user_function_definition_asts, source, false)
+assert(not parser_ok and linkedspec.is_user_function_definition_parser_error(parser_failure))
+assert(parser_failure.stage == "api")
+assert(parser_failure.message == "expected UserFunctionDefinitionAstParser")
 ```
 
 The backend resolves `specs/user_function_definition.spec` through one exact module-relative bundled path with an
@@ -336,9 +341,11 @@ metadata, automatic node and staged parsers, explicit projection and rule shell,
 registry constructors, and invocation preparation. A supplied `false`, `true`,
 number, or string raises the operation's typed error at its options boundary.
 For the automatic parsers, the options follow the optional parser argument. Pass
-`nil` there to select the bundled parser when supplying options. The composed
-parse uses `source_id` for the resulting spec and accepts a caller-owned
-`trace` emitter.
+`nil` there to select the bundled parser when supplying options. A parser made by
+`user_function_definition_ast_parser_from_spec_source(grammar_source)` can be
+passed explicitly. An invalid supplied parser such as `false` raises the typed
+`api` error before the bundled parser is consulted. The composed parse uses
+`source_id` for the resulting spec and accepts a caller-owned `trace` emitter.
 
 `load_spec(...)` deliberately remains a text-loading stage and does not execute anything. Callers choose
 `load_and_compile_spec(...)` when they want the complete typed file-to-engine composition. Inline callers continue

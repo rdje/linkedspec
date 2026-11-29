@@ -2006,10 +2006,15 @@ options, one-time bundled parser construction, source identity, caller trace
 and staged bodies. See the [automatic function parsing example](../public-api/native-spec-loading.md#lua-automatic-function-parsing).
 Independent option verification remains under `.2.8.22`.
 
-The optional parser object accepts `false` as the cached parser. Lua
-`.2.8.23/.24` own its default and direct-consumer proof. Separately, the private rule-label
-prefix scanner treats `position=false` as byte 1; `.2.8.25/.26` own its generator
-and boundary controls.
+**Lua optional function parser:** automatic node parsing and staged composition
+reject a supplied `false` parser before checking the bundled cache. Omitting
+the parser builds the bundled grammar once and reuses it. A supplied typed
+parser still projects function nodes and stages their bodies. Both hosts pass
+focused checks and the [parser argument example](../public-api/native-spec-loading.md#lua-automatic-function-parsing).
+Independent cache and caller verification remains under `.2.8.24`.
+
+The private rule-label prefix scanner treats `position=false` as byte 1.
+`.2.8.25/.26` own its generator and boundary controls.
 
 Invocation's `active_names=false` argument still becomes an empty path. Other supplied wrong
 types reject, an existing `other` name stays in order, and a self-name correctly
