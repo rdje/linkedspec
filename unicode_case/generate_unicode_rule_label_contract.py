@@ -8,6 +8,7 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import Iterable
 
 
@@ -556,7 +557,7 @@ function M.is_rule_label(label)
 end
 
 function M.take_rule_label_prefix(text, position)
-  position = position or 1
+  if position == nil then position = 1 end
   if type(text) ~= "string" or type(position) ~= "number" or
       position ~= floor(position) or position < 1 or position > #text then
     return nil, position
@@ -597,6 +598,14 @@ def render_self_hosted_regex_artifact(
         f"# data-sha256: {data_sha256}\n"
         f"{regex_class}\n"
     )
+
+
+def write_lua_module(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=".unicode-rule-label-", dir=path.parent) as scratch:
+        temporary = Path(scratch) / path.name
+        temporary.write_text(text, encoding="utf-8")
+        temporary.replace(path)
 
 
 def main() -> None:
@@ -642,17 +651,22 @@ def main() -> None:
         type=Path,
         default=root / "lua" / "src" / "linkedspec" / "unicode_rule_label.lua",
     )
+    parser.add_argument("--lua-only", action="store_true", help="generate only the Lua module")
     args = parser.parse_args()
     contract = build_contract(args.upstream)
     ranges = [
         (int(start, 16), int(end, 16)) for start, end in contract["xid_continue_ranges"]
     ]
+    lua_text = render_lua_module(ranges, str(contract["data_sha256"]))
+    if args.lua_only:
+        write_lua_module(args.lua_output, lua_text)
+        return
+
     contract_text = json.dumps(contract, ensure_ascii=True, indent=2, sort_keys=False) + "\n"
     perl_text = render_perl_module(ranges, str(contract["data_sha256"]))
     rust_text = render_rust_module(ranges, str(contract["data_sha256"]))
     dart_text = render_dart_module(ranges, str(contract["data_sha256"]))
     julia_text = render_julia_module(ranges, str(contract["data_sha256"]))
-    lua_text = render_lua_module(ranges, str(contract["data_sha256"]))
     self_hosted_regex_text = render_self_hosted_regex_artifact(
         ranges, str(contract["data_sha256"])
     )
@@ -661,14 +675,13 @@ def main() -> None:
     args.rust_output.parent.mkdir(parents=True, exist_ok=True)
     args.dart_output.parent.mkdir(parents=True, exist_ok=True)
     args.julia_output.parent.mkdir(parents=True, exist_ok=True)
-    args.lua_output.parent.mkdir(parents=True, exist_ok=True)
     args.self_hosted_regex_output.parent.mkdir(parents=True, exist_ok=True)
     args.contract_output.write_text(contract_text, encoding="utf-8")
     args.perl_output.write_text(perl_text, encoding="utf-8")
     args.rust_output.write_text(rust_text, encoding="utf-8")
     args.dart_output.write_text(dart_text, encoding="utf-8")
     args.julia_output.write_text(julia_text, encoding="utf-8")
-    args.lua_output.write_text(lua_text, encoding="utf-8")
+    write_lua_module(args.lua_output, lua_text)
     args.self_hosted_regex_output.write_text(self_hosted_regex_text, encoding="utf-8")
 
 

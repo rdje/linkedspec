@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua validates the optional function parser. The rule-label prefix position is next.
+Lua validates prefix positions and generates the classifier during preparation. Invocation active-name validation is next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.8.23 rejects false parser objects before the cache lookup.
+LUA-STARTUP-READING.2.8.25 rejects false positions and keeps generated classifier bytes local.
 
 ## Next Action
 
-Validate the rule-label prefix position under LUA-STARTUP-READING.2.8.25.
+Validate active names under LUA-STARTUP-READING.2.8.27.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.8.25 — Prefix validation and offline classifier preparation pass on both Lua hosts.
 - LUA-STARTUP-READING.2.8.23 — Typed parser errors, cache and both body parsing routes pass per host.
 - LUA-STARTUP-READING.2.8.21 — Typed function options, real staged bodies, cache, trace and source ID pass per host.
 - LUA-STARTUP-READING.2.8.19 — Typed trace errors, file retention, quiet reset and native tracing pass per host.
@@ -29,7 +30,6 @@ Validate the rule-label prefix position under LUA-STARTUP-READING.2.8.25.
 - LUA-STARTUP-READING.2.8.1 — Explicit false limit rejects and while and cursor checks pass per host.
 - LUA-STARTUP-READING.2.7.1 — Static diagnostics preserve authored branches and malformed runtime preflight passes.
 - LUA-STARTUP-READING.2.6.1 — Seven exact harray member diagnostics pass on both Lua hosts.
-- LUA-STARTUP-READING.2.5.1 — Ten exact quoted-literal errors and valid controls pass per Lua host.
 
 ## History
 

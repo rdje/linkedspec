@@ -140,6 +140,14 @@ unclosed containers. The exact ten regression rows now return structured
 errors. The same test keeps direct escape, empty, UTF-8, multiline, regex and
 fluent controls. Run `bash tools/run_lua_project_data.sh puc lua/test/quoted_literal_boundary_test.lua`
 and repeat with `luajit`, using the configured pair in [[lua-staged-diagnostic-hard-caps]].
+
+The full Lua gate at `.2.8.25` exposed a mixed-boundary regression. The fluent
+splitter declines the postfix in `"x".𐐀Rule()` and `"x".?`. The literal
+recognizer then misclassified it as extra string source. The correction sends
+these single-dot postfixes to the established `unsupported_expression`
+fallback. Adjacent quotes and `"a".. "b"` raise the typed trailing-source
+diagnostic. The focused quoted-value, computed-selection and Unicode
+negative-isolation consumers cover these boundaries on PUC Lua 5.4.8 and LuaJIT.
 The normal package literal group includes the same regression. The focused
 compiler example rejects `return(cat("é" "b"))` and executes
 `return(cat("é", "b"))` as `"éb"`. `.2.5.2` retains independent route coverage

@@ -1570,9 +1570,42 @@ def owned_staged_diagnostic_source_stage(read=None):
     return stage
 
 
+def owned_lua_classifier_migration_stage(read=None):
+    """Preserve historical CI inputs beneath the Lua classifier migration."""
+    read = read_relative if read is None else read
+    if _IMAGE_MODULE is None:
+        current_image_admissions(read)
+    sources = (
+        ('.gitignore',
+         '98e895f7d36047c2150deafb48e8c272ec5ee67874eac2b606cc26b667f557c6',
+         'fd77ca473b22222c81ad157a6cca4dc080df166b051696b5ed5d01cc59457461'),
+        ('lua/src/linkedspec/action_parser.lua',
+         '74f4671960a2d3877509705b30d367bc607aed6390654228a58137a73abf3171',
+         'efb1f0afca5153d62aa7e5a8ef778f02e4e41482f02ca13a074e810efaa5e118'),
+        ('tools/check_staged_diagnostic_adoption_sources.py',
+         'd626255c88cbaca8e66bf8915007c7946a46781c1661db327989906c26510eed',
+         '611873e2263ee696b64ae7874e69d4b241910b9b024a9450b95148289a0a4611'),
+        ('tools/run_ci_local.sh',
+         'b6a6a19be0a748963508f0b2dffdc38a783b9f5cb53f7ee46de660385756fcf9',
+         'ab8d689001b7c3768c3d68404ee83fc52c6ca79c4b6799d67cff8f8381a08f0a'),
+    )
+
+    class LuaClassifierStage(_IMAGE_MODULE.SourceBackedCIStage):
+        SOURCES = tuple(row[0] for row in sources)
+        SUPPORT = ()
+
+    owner = 'LUA-STARTUP-READING.2.8.25'
+    activation = '32e5a1095beaffdb803c27096aa210a7df0657c1'
+    data = dict(version=1, owner=owner, activation_commit=activation, support=[],
+        sources=[dict(path=name, before_sha256=before, current_sha256=current)
+                 for name, before, current in sources])
+    raw = json.dumps(data, sort_keys=True).encode()
+    return LuaClassifierStage(raw, digest(raw), owner, activation, git, read)
+
+
 def owned_reference_scope_migration_stage(read=None):
     """Expose the exact predecessor of the reference-scope source migration."""
-    read = read_relative if read is None else read
+    read = owned_lua_classifier_migration_stage(read).read_before
     current_image_admissions(read)
     images = (
         ('doctrine/project_data_storage/python_temporary_owners.json',
@@ -1612,39 +1645,74 @@ def owned_factory_source_stage(read=None):
     scope = owned_reference_scope_migration_stage(read)
     lua_predecessor = lua_audit_predecessor(scope.read_before)
     action_predecessor = julia_action_parser_predecessor(lua_predecessor)
-    stage = factory_source_predecessor_stage(named_selector_predecessor(action_predecessor))
+    factory_input = named_selector_predecessor(action_predecessor)
+    stage = factory_source_predecessor_stage(factory_input)
     stage.reference_scope_migration = scope
+    stage.factory_input = factory_input
     return stage
 
 
-LUA_ACTION_AUDIT_SOURCE = 'lua/src/linkedspec/action_parser.lua'
 LUA_STORAGE_AUDIT_SOURCE = 'tools/test_lua_project_data_storage.sh'
-
-
-def lua_audit_predecessor(read):
-    """Keep the Lua audit inputs at their previously admitted source views."""
-    images = current_image_admissions(read)
-    transitions = (
+LUA_AUDIT_TRANSITIONS = (
+    ('lua/src/linkedspec/action_parser.lua',
+     '055835b9c7eefb1ba2773e4c7b3870c2130221358ba856b280184238882819fc', (
         ('7e6d0a859f4f64164df532966becd1b0b75d0fd4', '870b5ac348b9a243030248c139cf12c318670c63',
          '97d9998fbcc42496bb2f5cd2374c79a3ceb63ba870e0e169e7cca488c345bea5'),
         ('943a07ebe0dad2829bebaa5262d467755dc28860', 'bfa9e1280ad9931ebc8ba16edd1735ea43d6d181',
          'e8e3b6198771c60f2571967998fa9a085e28bacaff2661c91d86fa773869887d'),
         ('9d1935782f1094cf9efb57f8ae6e8c5fc8e7577c', '2614029b94aa487bb2ab5d88d9457f9a1c5e5f68',
          '8cb45380898e1ed50876daf14c44ad3c81553a46091da4e7c044521b436458df'),
-    )
-    original = images.image(transitions[0][0], LUA_ACTION_AUDIT_SOURCE,
-                            '055835b9c7eefb1ba2773e4c7b3870c2130221358ba856b280184238882819fc')
-    current = original
-    for parent, commit, fingerprint in transitions:
-        require(git('rev-parse', commit + '^1').strip() == parent.encode(),
-                'Lua action parser successor parent mismatch')
-        require(images.image(parent, LUA_ACTION_AUDIT_SOURCE, digest(current)) == current,
-                'Lua action parser successor preimage mismatch')
-        successor = images.image(commit, LUA_ACTION_AUDIT_SOURCE, fingerprint)
-        require(successor != current, 'redundant Lua action parser successor')
-        current = successor
-    require(read(LUA_ACTION_AUDIT_SOURCE) == current,
-            'unreviewed Lua action parser successor: ' + LUA_ACTION_AUDIT_SOURCE)
+        ('3c2399293c542c52c321a2af5b4ae106bc03a4ea', '2c74207858f7e80e14cfb0416435a2edef748ebe',
+         '054155fbbd323d34df5e1469dc3921f9de56aae49f899ec2ff8e60bdcc3b163f'),
+        ('2c74207858f7e80e14cfb0416435a2edef748ebe', '1bd00a100734cbb14de658f46faeaed09673112e',
+         '74f4671960a2d3877509705b30d367bc607aed6390654228a58137a73abf3171'),
+    )),
+    ('lua/src/linkedspec/action_contracts.lua',
+     'b4187bb6d1381a25789afc6e4b6642137cd1e5d05d3838d7882e28cc4d0b9c66', (
+        ('1bd00a100734cbb14de658f46faeaed09673112e', 'f6b86aa1cac7f021d4df8f80d562c2c65dc14c9f',
+         '25b4f8f95b8cbb0e56d7d7597e6f0c7909440c89fe5adabc634fcb3e5905efac'),
+    )),
+    ('lua/src/linkedspec/interpreter.lua',
+     'ecd3ef1ee80120d06aab980ef8cbca44bb6d57972f945b3263ab09392dc51098', (
+        ('f6b86aa1cac7f021d4df8f80d562c2c65dc14c9f', 'bd6438db24ce8c4780f654d6a2bfb95fd409efbd',
+         '8759bb7b77a47ef606f5f94c44bc627436149b4841d89fa3c655e795a48ffb41'),
+        ('bd6438db24ce8c4780f654d6a2bfb95fd409efbd', '51da43ac9be34c70d5d7026a3a9101d3c4a57c76',
+         '0b45548d1b51e8112f1bf266456fcc94fd90c62ea5df5918588cfa0022c75a61'),
+    )),
+    ('lua/src/linkedspec/source_emitter.lua',
+     'b20dde552b13c5cb3ae3b118dc11df72849628aa61a92db986da4d7cefd0c79a', (
+        ('7c626f505d7f9b8a46255f3fd0b96d9ab3aac638', 'cf9dfea61f7cab5f3417c613b351523c5019c13b',
+         '20062b8c70c96d5ce40753a9fac74000125a82157fda5a1a4d1a54a379492fc0'),
+    )),
+    ('lua/src/linkedspec/staged_ast_enrichment.lua',
+     'c54ce527c93261cdab6a03653d8cf8196d246147c8256b9995b7886c1dd22cfd', (
+        ('a915b250f213b79265aefb45857ce9de475c0733', '45e397d25fe13f3cf836a47e9ad79867cdb5e959',
+         'd8777d0663cfd1a36548d5ea416f3fd94ca60bb9e096b09a4a0f7ad6e1b5416d'),
+    )),
+    ('lua/test/staged_ast_enrichment_contract_test.lua',
+     'dd744cd5a34e0aef778258a4aa373e784f1a40fb6f83ae6ea9f1ee1fc2e0d2b4', (
+        ('a915b250f213b79265aefb45857ce9de475c0733', '45e397d25fe13f3cf836a47e9ad79867cdb5e959',
+         '34a1c2342c7acfe0608a2eb471e25195333fb74531a4928dc55970ad96f072e2'),
+    )),
+)
+
+
+def lua_audit_predecessor(read):
+    """Keep the Lua audit inputs at their previously admitted source views."""
+    images = current_image_admissions(read)
+    predecessors = {}
+    for name, before, transitions in LUA_AUDIT_TRANSITIONS:
+        current = images.image(transitions[0][0], name, before)
+        predecessors[name] = current
+        for parent, commit, fingerprint in transitions:
+            require(git('rev-parse', commit + '^1').strip() == parent.encode(),
+                    'Lua successor parent mismatch: ' + name)
+            require(images.image(parent, name, digest(current)) == current,
+                    'Lua successor preimage mismatch: ' + name)
+            successor = images.image(commit, name, fingerprint)
+            require(successor != current, 'redundant Lua successor: ' + name)
+            current = successor
+        require(read(name) == current, 'unreviewed Lua successor: ' + name)
 
     class LuaStorageStage(_IMAGE_MODULE.SourceBackedCIStage):
         SOURCES = (LUA_STORAGE_AUDIT_SOURCE,)
@@ -1658,16 +1726,15 @@ def lua_audit_predecessor(read):
         current_sha256='781617c67f9dc623d71297299fc7a5bccc0e10f8cead42734c515eabdee8c0f8')])
     raw = json.dumps(data, sort_keys=True).encode()
     storage = LuaStorageStage(raw, digest(raw), owner, activation, git, read)
-    return lambda name: original if name == LUA_ACTION_AUDIT_SOURCE else storage.read_before(name)
+    return lambda name: predecessors[name] if name in predecessors else storage.read_before(name)
 
 
 def falsify_lua_audit_predecessor():
     read = owned_reference_scope_migration_stage().read_before
     rejected = []
-    for target, message in (
-        (LUA_ACTION_AUDIT_SOURCE, 'unreviewed Lua action parser successor: '),
-        (LUA_STORAGE_AUDIT_SOURCE, 'unreviewed artifact CI source: '),
-    ):
+    targets = [(name, 'unreviewed Lua successor: ') for name, _, _ in LUA_AUDIT_TRANSITIONS]
+    targets.append((LUA_STORAGE_AUDIT_SOURCE, 'unreviewed artifact CI source: '))
+    for target, message in targets:
         def corrupted(name):
             raw = read(name)
             return raw + b' ' if name == target else raw
@@ -1779,7 +1846,7 @@ def falsify_owned_factory_source():
                 raise ValueError('factory source corruption admitted')
     for name in stage.SOURCES + stage.SUPPORT:
         def corrupt(path):
-            raw = stage.reference_scope_migration.read_before(path)
+            raw = stage.factory_input(path)
             return raw + b' ' if path == name else raw
         try:
             factory_source_predecessor_stage(corrupt)
@@ -3752,6 +3819,7 @@ def falsify(report):
                 raise ValueError("numeric support corruption control did not reject")
             support_controls.append(support)
     scope_predecessor = factory.reference_scope_migration.read_before
+    lua_predecessor = lua_audit_predecessor(scope_predecessor)
     return {"corrupted_inputs_rejected": list(targets), "outside_paths_rejected": 2,
             "governance_mutations_rejected": governance_controls,
             "governance_mutations_by_source": controls_by_source,
@@ -3780,12 +3848,13 @@ def falsify(report):
             "owned_rust_observation_source_mutations_rejected": falsify_owned_rust_observation_source(),
             "owned_factory_source_mutations_rejected": falsify_owned_factory_source(),
             "lua_audit_source_mutations_rejected": falsify_lua_audit_predecessor(),
+            "lua_classifier_migration_mutations_rejected": falsify_current_source_stage(owned_lua_classifier_migration_stage),
             "constructor_admission_mutations_rejected": falsify_current_source_stage(owned_current_constructor_admission_stage, scope_predecessor),
             "staged_diagnostic_admission_mutations_rejected": falsify_current_source_stage(owned_staged_diagnostic_admission_stage, scope_predecessor),
             "dart_runtime_successor_mutations_rejected": falsify_current_source_stage(owned_current_dart_runtime_successor_stage, read_relative),
             "post_constructor_runtime_mutations_rejected": falsify_current_source_stage(owned_dart_post_constructor_stage),
             "matching_runtime_successor_mutations_rejected": falsify_current_source_stage(owned_dart_matching_successor_stage),
-            "staged_diagnostic_source_mutations_rejected": falsify_current_source_stage(owned_staged_diagnostic_source_stage)}
+            "staged_diagnostic_source_mutations_rejected": falsify_current_source_stage(owned_staged_diagnostic_source_stage, lua_predecessor)}
 
 
 def verify_summary(report, text):

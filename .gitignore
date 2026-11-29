@@ -19,6 +19,8 @@ docs/checkpoints/**/__pycache__/
 
 # Verified generated outputs (GENERATED_ARTIFACT_POLICY.md).
 /KNOWLEDGE_MAP.md
+/lua/src/linkedspec/unicode_rule_label.lua
+/lua/src/linkedspec/.unicode-rule-label-*/
 /doctrine/readme_stability/reference-scope/
 # Private-factory observations regenerate from authored Git sources/instruments.
 /docs/checkpoints/PERL-PRIVATE-FACTORY-CAPTURE.4.0-before-native-data.json.gz

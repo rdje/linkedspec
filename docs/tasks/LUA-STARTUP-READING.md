@@ -61,7 +61,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Dependencies: Startup .3.6.0 committed; .4 capacity disposition; clean activation for every child.
   Children: `.1.1-.1.51`
   Acceptance: Every child records complete physical coverage, comprehension, Knowledge reconciliation, actionable findings and focused proof before committing.
-  Verification: Lua reading closes under the director-authorized ADR0119 disposition. Both exact .3.1 recipes pass again: 51 unique reading commits/activations, 149 ranges, 99 baseline-identical files, 71,269 fragments /2,732,450 bytes and 51 unchanged comprehension cards. All 35 repair roots/145 pending nodes remain exact. Known PUC5.5 native120/121 and generated79/80 failures, four native-error exclusions, absent full Lua/PUC5.4 proof and startup .28.7 remain explicit. Close only Lua .1/.3/.3.2 and startup .3.6; no canonical CI/receipt or dependency build. The requirement is reuse of compatible unchanged RGX/PGEN products, not a restriction on reading. Next startup .3.7 inventories and bounds remaining supporting ranges; all repairs, later verification, formal book/policy and parked features remain.
+  Verification: Exact original field in `docs/knowledge/lua-startup-reading-coverage.md` under the .3.2 verification heading.
   Commit: `LUA-STARTUP-READING.3.2 - close authorized Lua reading and resume supporting inventory` (reading container)
 
 - ID: `LUA-STARTUP-READING.1.1`
@@ -1592,13 +1592,28 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.8.25`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `32e5a1095beaffdb803c27096aa210a7df0657c1`.
   Goal: Reject false at the private rule-label prefix position boundary.
-  Scope: Generated Lua take_rule_label_prefix and the owning Unicode generator.
+  Scope: Lua prefix validation and its verified generated classifier. Untrack this output, regenerate at its existing module path during native preparation, and update the exact CI dependency. Other generated Unicode outputs remain under the deferred .45.3 audit.
+  Gate blockers: Register the .2.8.3 cursor probe, admit exact .2.8.15 seed changes and carry the matching producer into the relocation fixture.
+  Lua suite blocker: Restore the .2.5.1 fallback for unsupported single-dot postfixes after a quoted receiver and retain literal diagnostics.
   Dependencies: Startup .3/.4/.5 and complete Lua reading; preserve the current rule-label grammar and generated-source contract.
   Acceptance: Default only nil; false follows the existing invalid-position result convention; preserve valid byte and Unicode boundaries.
-  Verification: `pending`; exact intake and replay: docs/knowledge/lua-function-projection-reading-and-boundary-gaps.md.
-  Commit: `pending`
+  Verification tier: `canonical`
+  Focused checks: Preimage byte reproduction, exact generator edit, absent-path build, classifier1716/routes179 per host, Unicode contract, artifact index controls, historical source identities and book.
+  Canonical trigger: Change build preparation, generated-artifact enforcement and canonical CI inputs. Exact staged receipt required.
+  Claim verification: none: Authored scanner, source identity and build correctness checks.
+  Verification: Both hosts reject false positions and regenerate the ignored classifier. Exact Git transitions preserve historical inputs. After restoring the fluent fallback, `bash tools/run_lua_local.sh` passes 269 groups per host, primary CLI in both environments, corpus and storage. Independent proof stays .2.8.26-owned.
+  Commit: `LUA-STARTUP-READING.2.8.25: validate Lua prefix positions and regenerate the classifier`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — False starts at byte one on both hosts.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Lua Unicode generator's prefix default consumes false.
+  - [x] **FIX** — Default only nil, generate the module offline and untrack the output.
+  - [x] **ADDRESSED (verified)** — False returns nil and false; normal build recreates the ignored file.
+  - [x] **NO REGRESSION** — Both classifiers and native label routes pass, and earlier source views remain exact.
+  - [x] **LOCKSTEP** — Lua setup, rule-label behavior and canonical inputs agree.
 
 - ID: `LUA-STARTUP-READING.2.8.26`
   Status: `pending`
@@ -2582,7 +2597,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Goal: Independently close Lua reading and route the remaining supporting-code lanes.
   Dependencies: All .1 reading children committed and every finding repair-owned.
   Acceptance: Audit exact coverage/current deltas, comprehension, unique commits and first-parent activations. Preserve all repairs and satisfy canonical milestone proof or a newly explicit scoped exception before closing .1/startup .3.6.
-  Verification: Lua reading closes under the director-authorized ADR0119 disposition. Both exact .3.1 recipes pass again: 51 unique reading commits/activations, 149 ranges, 99 baseline-identical files, 71,269 fragments /2,732,450 bytes and 51 unchanged comprehension cards. All 35 repair roots/145 pending nodes remain exact. Known PUC5.5 native120/121 and generated79/80 failures, four native-error exclusions, absent full Lua/PUC5.4 proof and startup .28.7 remain explicit. Close only Lua .1/.3/.3.2 and startup .3.6; no canonical CI/receipt or dependency build. The requirement is reuse of compatible unchanged RGX/PGEN products, not a restriction on reading. Next startup .3.7 inventories and bounds remaining supporting ranges; all repairs, later verification, formal book/policy and parked features remain.
+  Verification: Exact original field in `docs/knowledge/lua-startup-reading-coverage.md` under the .3.2 verification heading.
   Commit: `LUA-STARTUP-READING.3.2 - close authorized Lua reading and resume supporting inventory` (reading container)
   Children: `.3.1`, `.3.2`
 
@@ -2597,7 +2612,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Focused checks: Independent source/range/commit/card/repair audit; exact retained focused-result and known-failure boundaries; current versus retained CI-driver identity; prior evidence preservation, memory, Knowledge, both bounded histories, book rendering and all normal doctrine hooks.
   Canonical trigger: Documentation-only independent audit and proposal, not milestone closure. .3.2 requires canonical milestone proof or a newly explicit scoped exception; no prior exception or build authorization is extended.
   Verification: Exact original field in `docs/knowledge/lua-reading-commit-closeout-audit.md`.
-  Candidate verification: Both exact new card recipes pass; preservation retains 1429 prior files and 2586/2588 prior task nodes, with only the .3 container and startup .3.6 current owner changed and exactly two new audit/closeout children. All 92 prior Known headings and historical chronology bytes remain; rendered status matches audit and pending disposition. Knowledge is 1138 facts/9086 keys; memory 60 lines; histories 361/291 lines with no rollover, 68 immutable segments and 34 mutation controls. All 20 resulting pressure surfaces/62 routes/32 mutation classes and diff checks pass. Normal doctrine hooks govern landing.
+  Candidate verification: Exact original field in `docs/knowledge/lua-reading-commit-closeout-audit.md` under the .3.1 candidate verification heading.
   Commit: `LUA-STARTUP-READING.3.1 - audit Lua reading commits and prepare scoped closeout`.
 
 - ID: `LUA-STARTUP-READING.3.2`
@@ -2620,7 +2635,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Goal: Resolve coherent Lua reading evidence capacity before activating source-reading children.
   Children: `.4.1`, `.4.2`
   Acceptance: Preserve readable unique evidence and existing controls; measure the complete activity, record any exact proposal and authority, and verify an approved implementation before source reading needs that allowance.
-  Verification: Explicit ADR0118 approval admits exactly eleven finite Lua evidence controls and the .14-only focused/receipt exception. The complete actual-plus-57-unit reserve fits; independent and production history models agree on four rollovers per collection. Actual routing functions pass 125 threshold and 54 authorization cases. Previous source, cards, decisions, task evidence and immutable history remain exact. Lua .4/.4.2 close; source reading remains 0/51 and .1.1 follows the clean commit. Later verification and startup repair prerequisites remain unchanged.
+  Verification: Exact original field in `docs/knowledge/lua-reading-evidence-capacity-admission.md`.
   Commit: `LIVE-DOCUMENT-PRESSURE-CONTAINMENT.14 - admit approved Lua reading evidence capacity` (Lua capacity container)
 
 - ID: `LUA-STARTUP-READING.4.1`
@@ -3011,7 +3026,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.8.25` | `pending` | Validate the private rule-label prefix position. |
+| 1 | `LUA-STARTUP-READING.2.8.27` | `pending` | Validate the invocation active-name path. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
@@ -3028,6 +3043,7 @@ All initially reached Lua package groups pass focused checks.
 | 15 | `LUA-STARTUP-READING.2.8.20` | `pending` | Independently verify trace admission and sinks after implementation. |
 | 16 | `LUA-STARTUP-READING.2.8.22` | `pending` | Independently verify function option routes after implementation. |
 | 17 | `LUA-STARTUP-READING.2.8.24` | `pending` | Independently verify parser admission and caching after implementation. |
+| 18 | `LUA-STARTUP-READING.2.8.26` | `pending` | Independently verify classifier positions and callers after implementation. |
 
 ## Decisions
 

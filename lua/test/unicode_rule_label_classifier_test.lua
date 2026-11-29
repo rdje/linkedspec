@@ -70,6 +70,15 @@ local no_label = unicode_rule_label.take_rule_label_prefix("😀Top", 1)
 check_equal(no_label, nil, "invalid leading scalar")
 check_equal(unicode_rule_label.take_rule_label_prefix("", 1), nil, "empty prefix")
 
+local default_label, default_end = unicode_rule_label.take_rule_label_prefix("Töp!")
+check_equal(default_label, "Töp", "omitted prefix position starts at byte one")
+check_equal(default_end, 5, "prefix end uses bytes after Unicode scalars")
+for _, position in ipairs({ false, true, 0, "1" }) do
+  local label, returned_position = unicode_rule_label.take_rule_label_prefix("Töp!", position)
+  check_equal(label, nil, "invalid position rejects prefix")
+  check_equal(returned_position, position, "invalid position is returned unchanged")
+end
+
 local malformed = {
   { "continuation start", string.char(0x80) },
   { "truncated two-byte", string.char(0xC2) },

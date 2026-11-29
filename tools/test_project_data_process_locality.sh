@@ -140,6 +140,7 @@ run_relocated_driver() {
  local -a passed=()
  local dart_config="$REPO_ROOT/dart/.dart_tool/package_config.json"
  local lua_native="$TMPDIR/lua-native"
+ local lua_classifier="$REPO_ROOT/lua/src/linkedspec/unicode_rule_label.lua"
  local writable_julia_depot=${JULIA_DEPOT_PATH%%:*}
 
  [[ "$PWD" == "$outside_cwd" ]] || fail 'driver did not start from the requested outside cwd'
@@ -178,7 +179,10 @@ run_relocated_driver() {
   --startup-file=no --history-file=no "$REPO_ROOT/julia/bin/linkedspec_julia.jl"
  passed+=(julia)
 
+ [[ ! -e "$lua_classifier" && ! -L "$lua_classifier" ]] ||
+  fail 'relocated Lua classifier must be regenerated'
  bash "$REPO_ROOT/tools/build_lua_native.sh" puc "$lua_native"
+ require_repo_path 'relocated Lua rule-label classifier' "$lua_classifier"
  require_repo_path 'relocated Lua native directory' "$lua_native"
  LUA_CPATH="$lua_native/?.so;;" run_primary_probe lua "$LINKEDSPEC_LUA_CMD" "$REPO_ROOT/lua/bin/linkedspec-lua"
  passed+=(lua)
@@ -239,9 +243,11 @@ relocated_root="$TMPDIR/relocated checkout"
 mkdir -p -- "$relocated_root"
 git -C "$REPO_ROOT" archive HEAD | tar -xf - -C "$relocated_root"
 for relative in lua/native/mcp_system.c tools/build_lua_native.sh tools/project_data_env.sh \
- tools/run_dart_project_data.sh tools/test_project_data_process_locality.sh; do
+ tools/run_dart_project_data.sh tools/test_project_data_process_locality.sh \
+ unicode_case/generate_unicode_rule_label_contract.py; do
  cp -- "$REPO_ROOT/$relative" "$relocated_root/$relative"
 done
+rm -f -- "$relocated_root/lua/src/linkedspec/unicode_rule_label.lua"
 chmod +x "$relocated_root/tools/test_project_data_process_locality.sh"
 chmod +x "$relocated_root/tools/run_dart_project_data.sh"
 

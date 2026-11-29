@@ -57,8 +57,8 @@ docs/knowledge/lua-pure-split-bridge.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	67b43679
 docs/knowledge/lua-push-snapshot-result-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	5b0300638a70d141f61a5b54f54d0f0f789231d81f43a0f91bc3596bc995b04a
 docs/knowledge/lua-query-generated-observation-consumer-reading.md	LUA-STARTUP-READING.2.2.4.2	53af18a91c8c865c3b8d4be7d51167634e74bf657db4663135cb4be3f35db1bd
 docs/knowledge/lua-raw-error-observation-scope.md	TYPE-REFERENCE-BOOK.1.2.23.4.28	f1f6e3f9b29633199d6ad74a05b9f90be2881e7fc730aa1789c9037f70587f31
-docs/knowledge/lua-reading-commit-closeout-audit.md	LUA-STARTUP-READING.2.8.17	1be10fd03676b8e00c305ef5523b623231e3f55bc2105d8e78e6c340e2455696
-docs/knowledge/lua-reading-evidence-capacity-admission.md	LUA-STARTUP-READING.2.8.23	345eafe3773f92a69b3a34d181dbe33a43bcc6138ecaf9b3e4b056fb5ed2f2a7
+docs/knowledge/lua-reading-commit-closeout-audit.md	LUA-STARTUP-READING.2.8.25	0e6e798ecda8a035bc7f0ed43ac82d74539a455480f89f3268ba3cec46b437dc
+docs/knowledge/lua-reading-evidence-capacity-admission.md	LUA-STARTUP-READING.2.8.25	64e2451b6992eb75b0c3bf83d53736e0a4739abfc8324c99861abfbfa4b6ee99
 docs/knowledge/lua-reading-evidence-capacity-proposal.md	LUA-STARTUP-READING.2.8.19	6f70533e9261836575c129728982587ff9812bc7e5ac04d2022be8a47276f498
 docs/knowledge/lua-readme-reading-and-status-drift.md	LUA-STARTUP-READING.2.8.21	904fc07e4be370cda2aad767279ec5b549710c03f85d92dbe6a0bb84d36564bb
 docs/knowledge/lua-receiver-copy-value-preservation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	7e8bbafcdc783eaabb565ce99ebd6ac183250682024e014696187e658438fcb5

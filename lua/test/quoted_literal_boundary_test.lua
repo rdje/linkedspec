@@ -4,6 +4,7 @@ local malformed = {
   { [=["a" "b"]=], "trailing_string_literal_source", 4, 7 },
   { [=['a' 'b']=], "trailing_string_literal_source", 4, 7 },
   { [=[  "é" "b"  ]=], "trailing_string_literal_source", 6, 9 },
+  { [=["a".. "b"]=], "trailing_string_literal_source", 3, 9 },
   { [=[cat("a" "b")]=], "trailing_string_literal_source", 8, 11 },
   { [=[['a' 'b']]=], "trailing_string_literal_source", 5, 8 },
   { [=[value = "a" "b"]=], "trailing_string_literal_source", 12, 15 },
@@ -55,6 +56,10 @@ assert(unicode.source_span.start == 2 and unicode.source_span["end"] == 6)
 local chain = linkedspec.parse_action_expression([=["a\"b".uppercase()]=])
 assert(chain.kind == "fluent_chain" and chain.receiver.value == 'a"b')
 assert(chain.calls[1].method == "uppercase")
+for _, source in ipairs({ [=["x".𐐀Rule()]=], [=["x".?]=] }) do
+  local unsupported = linkedspec.parse_action_expression(source)
+  assert(unsupported.kind == "raw_perl" and unsupported.reason == "unsupported_expression", source)
+end
 local pattern = linkedspec.parse_action_expression([=[cat(/["']/i, "")]=])
 assert(pattern.kind == "call" and pattern.args[1].value.pattern == [=[["']]=])
 

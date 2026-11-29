@@ -578,6 +578,10 @@ local function parser(root_source)
         if state.quote == nil then
           local trailing = skip_space(text, position + 1)
           if trailing <= #text then
+            -- Preserve the expression fallback when the fluent scanner declines a single-dot postfix.
+            if text:sub(trailing, trailing) == "." and text:sub(trailing + 1, trailing + 1) ~= "." then
+              return nil
+            end
             action_parse_fail(
               "trailing_string_literal_source",
               span(start_byte + trailing - 1, end_byte),

@@ -1,10 +1,11 @@
 # ARCHITECTURE STATE
 
-Current cursor inventory, November21: the authored Dart case-option regression
-joins the existing Dart group. The current ledger is
-80 migration files / 8 complete + 0 pending / 60 mutations. This is one source
-inventory addition; runtime admission and earlier dated evidence are unchanged.
-The October1 inventory record below retains its historical count.
+Current cursor inventory, November29. The Lua option-table regression joins
+the existing Lua group because it checks the retired cursor override. The
+ledger is 81 migration files / 8 complete + 0 pending / 60 mutations.
+
+On November21, the authored Dart case-option regression joined the existing
+Dart group, bringing the inventory to 80 files.
 
 Current cursor inventory, October1: self-containment `.1.1.5` registers the reviewed
 architecture page and capability checker under their existing public/neutral groups. The ledger is now

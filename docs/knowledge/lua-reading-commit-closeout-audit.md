@@ -333,3 +333,9 @@ Related facts: [[lua-startup-reading-coverage]], [[lua-final-source-consumer-rea
 ```text
   Verification: Lua .3.1 independently verifies all 51 reading commits and first-parent activations, 149 ranges, 99 baseline-identical sources, 71,269 fragments /2,732,450 bytes and 51 exact comprehension/replay cards. All 35 repair roots/145 pending nodes remain byte-exact. Nine retained-result verifiers pass while preserving PUC5.5 native120/121 and generated79/80 failures, four excluded native-error groups and startup .28.7 public-check failure. Current runtime identities and six unchanged dependency drivers confirm the unresolved PUC5.4 and no-build boundaries. Correct the startup current-owner count from 33 to 35 roots. The concrete .3.2 reading-only exception proposal is pending explicit approval; no parent is closed and no repair, gate or dependency is changed. Supporting-code reading, formal book/policy, named arguments and later canonical requirements remain pending. Exact identities, retained outcomes and proposal: docs/knowledge/lua-reading-commit-closeout-audit.md.
 ```
+
+# Exact closed .3.1 candidate verification field
+
+```text
+  Candidate verification: Both exact new card recipes pass; preservation retains 1429 prior files and 2586/2588 prior task nodes, with only the .3 container and startup .3.6 current owner changed and exactly two new audit/closeout children. All 92 prior Known headings and historical chronology bytes remain; rendered status matches audit and pending disposition. Knowledge is 1138 facts/9086 keys; memory 60 lines; histories 361/291 lines with no rollover, 68 immutable segments and 34 mutation controls. All 20 resulting pressure surfaces/62 routes/32 mutation classes and diff checks pass. Normal doctrine hooks govern landing.
+```

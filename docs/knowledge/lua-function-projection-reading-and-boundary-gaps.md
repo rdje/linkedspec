@@ -162,11 +162,15 @@ values, then one miss and one hit for two omitted-parser calls. The focused
 package tests retain accepted typed parsers and their parsed/staged body ASTs.
 Independent verification stays with `.2.8.24`.
 
-The private rule-label scanner maps `position=false` to byte 1 at
-classifier line 905: `take_rule_label_prefix("Top!", false)` returns `Top, 4`,
-just like omission or 1. True/zero/text follow the existing nil-label invalid-
-position convention. `.2.8.25/.26` own the generated classifier and its generator.
-This is a private byte-position API; it is not a new function-name grammar rule.
+The historical private prefix scanner maps `position=false` to byte 1.
+`.2.8.25` reproduced that on both hosts before making the generator default only
+nil. `take_rule_label_prefix("Töp!", false)` now returns nil and false.
+Omission returns `Töp, 5`, where 5 is the next byte offset. Both focused
+classifier and native route tests preserve the rule-label grammar. The original
+tracked module was byte-identical to offline regeneration. Lua native
+preparation now generates the repaired module locally. Its range table and other
+scanner bytes match the original. See [[lua-unicode-rule-label-implementation-plan]].
+Independent classifier and route proof remains under `.2.8.26`.
 
 The 59 complete observations per host retain route, case, exact result or typed
 error; the default parser build count remains 1. Valid default behavior and the

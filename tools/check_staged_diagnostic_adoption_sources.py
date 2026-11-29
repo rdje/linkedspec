@@ -7,6 +7,12 @@ from pathlib import Path
 import subprocess
 
 BASE = 'b3dca2ae6eccc4eadb0fa4d7c155b50dcf3bc3a2'
+LUA_SEED_PARENT = 'a915b250f213b79265aefb45857ce9de475c0733'
+LUA_SEED_COMMIT = '45e397d25fe13f3cf836a47e9ad79867cdb5e959'
+LUA_SEED_PATHS = (
+    'lua/src/linkedspec/staged_ast_enrichment.lua',
+    'lua/test/staged_ast_enrichment_contract_test.lua',
+)
 MIGRATIONS = {
     't/staged_ast_enrichment_perl_contract.t': [
         ('diagnostics => 37,', 'diagnostics => 38,'), ('mutations => 123,', 'mutations => 134,'),
@@ -25,8 +31,19 @@ MIGRATIONS = {
 }
 
 
-def baseline(path):
-    return subprocess.check_output(['git', 'show', BASE + ':' + path]).decode()
+def baseline(path, revision=BASE):
+    return subprocess.check_output(['git', 'show', revision + ':' + path]).decode()
+
+
+def lua_seed_successor(path, previous):
+    if path not in LUA_SEED_PATHS:
+        return previous
+    parent = subprocess.check_output(['git', 'rev-parse', LUA_SEED_COMMIT + '^1']).decode().strip()
+    assert parent == LUA_SEED_PARENT, 'Lua seed commit parent changed'
+    assert baseline(path, parent) == previous, path + ': diagnostic adoption preimage changed'
+    successor = baseline(path, LUA_SEED_COMMIT)
+    assert successor != previous, path + ': empty Lua seed transition'
+    return successor
 
 
 def expected_consumer(path):
@@ -34,7 +51,7 @@ def expected_consumer(path):
     for old, new in MIGRATIONS[path]:
         assert value.count(old) == 1, path + ': inventory migration anchor'
         value = value.replace(old, new)
-    return value
+    return lua_seed_successor(path, value)
 
 
 def verify_consumer(path, value):
@@ -72,15 +89,19 @@ def main():
     index = expected['mutation_ids'].index('diagnostic_context') + 1
     expected['mutation_ids'].insert(index, 'diagnostic_terminal_context')
     assert new == expected, 'original neutral inputs or contracts changed'
-    unchanged = ['tests/fixtures/staged_diagnostic_byte_cases.json',
-                 'perl/LinkedSpec/StagedASTEnrichment.pm',
-                 'rust/linkedspec-runtime/src/staged_ast_enrichment.rs',
-                 'dart/lib/src/runtime/staged_ast_enrichment.dart',
-                 'julia/src/runtime/StagedAstEnrichment.jl',
-                 'lua/src/linkedspec/staged_ast_enrichment.lua']
-    for path in unchanged:
-        assert Path(path).read_text() == baseline(path), path + ': shared adoption changed native implementation/input'
-    print(f'PASS: five whole consumers preserve every input except exact inventory migration; {controls} corruptions rejected; historical oracle, original11 and five native implementations preserved; neutral delta exact.')
+    native_inputs = [
+        'tests/fixtures/staged_diagnostic_byte_cases.json',
+        'perl/LinkedSpec/StagedASTEnrichment.pm',
+        'rust/linkedspec-runtime/src/staged_ast_enrichment.rs',
+        'dart/lib/src/runtime/staged_ast_enrichment.dart',
+        'julia/src/runtime/StagedAstEnrichment.jl',
+        LUA_SEED_PATHS[0],
+    ]
+    for path in native_inputs:
+        expected = lua_seed_successor(path, baseline(path))
+        assert Path(path).read_text() == expected, path + ': unreviewed diagnostic implementation/input change'
+    print(f'PASS: five whole consumers, exact inventory and Lua seed transitions, {controls} corruption rejections, '
+          'historical oracle and original fixture, and exact neutral delta.')
 
 
 if __name__ == '__main__':

@@ -1,6 +1,6 @@
 # ROADMAP V2
 
-November29 frontier. Julia suffix2.19, compact arguments2.20 and regex braces2.21 have supported-route admission. Rust .97 fixes ordinary suffixes. Lua .2.2.2 verifies the complete component on PUC 5.4.8 and LuaJIT. The diagnostic example, parser repairs and supplied option fixes through .2.8.23 pass focused checks. Rule-label prefix position validation is next. Independent carrier verification retains its task owners.
+November29 frontier. Julia suffix2.19, compact arguments2.20 and regex braces2.21 have supported-route admission. Rust .97 fixes ordinary suffixes. Lua .2.2.2 verifies the complete component on PUC 5.4.8 and LuaJIT. Lua .2.8.25 repairs prefix positions and makes the classifier an offline build output. Invocation active-path validation is next. Independent carrier verification retains its task owners.
 
 November25 product frontier: JULIA-STARTUP-READING.2.23.1 shares guarded named-slot resolution across validation and compilation, including validate_source=false. New643 assertions pass after26 RED/617 controls; selected gap/duplicate/root gives1162 PASS, with exact Unicode identity, portable diagnostics and compatible historical defaults. The normal runner includes the regression; shared diagnostic proof remains at its actual78091187 epoch with69 identities preserved. Broader2.23.2 stays deferred; next product2.24.1 fixes complete identifier matching.
 November21 DBIQNP follow-up: PARSER-AUTHORING-APIS.5 owns closure-agenda intake; deferred .6 owns eventual decisions and agreed follow-up. Capture semantics and implementation remain unselected; closure work remains deferred under24.
@@ -44,7 +44,7 @@ The full-reading audit is separately deferred. Ordinary fixes use targeted readi
 CI evidence intake `SESSION-STARTUP-READING.80.0` records eleven visible Rust test-build stages / 78m02s and a separate newer-OS pre-main observation. Pending `.80.1-.4` own public RGX build observations, upstream reports and LinkedSpec-owned target retention; the September13 director update cancels the build-on-update-only/no-rebuild requirement and authorizes normal Cargo builds. `.81.1-.2` own current-OS causal diagnosis/remediation; all implementation gates remain. Canonical capacity commit `bef5dafd` passes nine doctrines, required consumers, CLI 66x2 and Phase0 1032/1032 (1163s for Phase0 only; 25 optional skips). Containment `.11` closes under that explicit one-time focused exception at ad64f76f; Dart reading closes under .3.2 / ADR0114; Julia reading is closed at 52/52 under ADR0117; Lua reading closes all 51 children under ADR0119; startup .3.7.0 owns 21 supporting groups, with SUPPORTING-SOURCE-READING.1.1 next; the original CI intake is committed at eaf4331e and the former build-on-update directive is preserved as superseded history.
 
 
-Rule-local cursor rollout is closed at 80 files / 8 complete + 0 pending / 60 mutations, with
+Rule-local cursor rollout is closed at 81 files / 8 complete + 0 pending / 60 mutations, with
 selected 5x2x5 recurring and public proof.
 Duplicate-slot rollout is closed at 7 complete / 0 pending; recurring proof remains
 `tools/check_duplicate_regex_slot_identity_five_backend.sh`.

@@ -24,10 +24,10 @@ JULIA_PATH = ROOT / "julia" / "src" / "spec" / "UnicodeRuleLabel.jl"
 JULIA_MODULE_PATH = ROOT / "julia" / "src" / "LinkedSpecJulia.jl"
 JULIA_PARSER_PATH = ROOT / "julia" / "src" / "spec" / "Parser.jl"
 JULIA_VALIDATION_PATH = ROOT / "julia" / "src" / "spec" / "Validator.jl"
-LUA_PATH = ROOT / "lua" / "src" / "linkedspec" / "unicode_rule_label.lua"
 LUA_INIT_PATH = ROOT / "lua" / "src" / "linkedspec" / "init.lua"
 LUA_PARSER_PATH = ROOT / "lua" / "src" / "linkedspec" / "spec_parser.lua"
 LUA_VALIDATION_PATH = ROOT / "lua" / "src" / "linkedspec" / "spec_validator.lua"
+LUA_BUILDER_PATH = ROOT / "tools" / "build_lua_native.sh"
 SELF_HOSTED_REGEX_PATH = ROOT / "unicode_case" / "unicode_rule_label_regex_class.txt"
 SELF_HOSTED_GRAMMAR_PATH = ROOT / "specs" / "spec.spec"
 SELF_HOSTED_CLI_MANIFEST_PATH = (
@@ -166,10 +166,10 @@ def main() -> None:
         JULIA_MODULE_PATH,
         JULIA_PARSER_PATH,
         JULIA_VALIDATION_PATH,
-        LUA_PATH,
         LUA_INIT_PATH,
         LUA_PARSER_PATH,
         LUA_VALIDATION_PATH,
+        LUA_BUILDER_PATH,
         SELF_HOSTED_REGEX_PATH,
         SELF_HOSTED_GRAMMAR_PATH,
         SELF_HOSTED_CLI_MANIFEST_PATH,
@@ -208,6 +208,7 @@ def main() -> None:
         generated_dart = Path(temp) / "unicode_rule_label.dart"
         generated_julia = Path(temp) / "UnicodeRuleLabel.jl"
         generated_lua = Path(temp) / "unicode_rule_label.lua"
+        standalone_lua = Path(temp) / "standalone" / "unicode_rule_label.lua"
         generated_self_hosted_regex = Path(temp) / "unicode_rule_label_regex_class.txt"
         subprocess.run(
             [
@@ -241,8 +242,14 @@ def main() -> None:
             fail("Dart classifier differs from deterministic regeneration")
         if generated_julia.read_bytes() != JULIA_PATH.read_bytes():
             fail("Julia classifier differs from deterministic regeneration")
-        if generated_lua.read_bytes() != LUA_PATH.read_bytes():
-            fail("Lua classifier differs from deterministic regeneration")
+        subprocess.run(
+            [sys.executable, str(GENERATOR), "--lua-only", "--lua-output", str(standalone_lua)],
+            cwd=ROOT,
+            check=True,
+        )
+        if generated_lua.read_bytes() != standalone_lua.read_bytes():
+            fail("standalone Lua preparation differs from shared Unicode regeneration")
+        lua_text = standalone_lua.read_text(encoding="utf-8")
         if generated_self_hosted_regex.read_bytes() != SELF_HOSTED_REGEX_PATH.read_bytes():
             fail("self-hosted regex class differs from deterministic regeneration")
 
@@ -355,7 +362,6 @@ def main() -> None:
         if marker not in julia_text:
             fail(f"Julia classifier/scanner topology marker missing: {marker}")
 
-    lua_text = LUA_PATH.read_text(encoding="utf-8")
     lua_ranges = [
         (int(start, 16), int(end, 16))
         for start, end in re.findall(
@@ -377,6 +383,7 @@ def main() -> None:
         "function M.is_rule_label_codepoint(codepoint)",
         "function M.is_rule_label(label)",
         "function M.take_rule_label_prefix(text, position)",
+        "if position == nil then position = 1 end",
     ):
         if marker not in lua_text:
             fail(f"Lua classifier/scanner topology marker missing: {marker}")
@@ -946,7 +953,13 @@ def main() -> None:
         if lua_test_driver.count(marker) != 2:
             fail(f"Lua dual-ABI test registration missing or duplicated: {marker}")
 
+    if "unicode_case/generate_unicode_rule_label_contract.py --lua-only" not in LUA_BUILDER_PATH.read_text(
+        encoding="utf-8"
+    ):
+        fail("Lua native preparation does not regenerate the classifier")
     ci_text = CI_PATH.read_text(encoding="utf-8")
+    if "require_tracked_file lua/src/linkedspec/unicode_rule_label.lua" in ci_text:
+        fail("canonical CI requires the generated Lua classifier in Git")
     for marker in (
         "require_tracked_file capability_conformance/unicode_rule_label_contract.json",
         "require_tracked_file tools/check_unicode_rule_label_contract.py",
@@ -967,7 +980,9 @@ def main() -> None:
         "require_tracked_file julia/test/unicode_rule_label_routes_test.jl",
         "require_tracked_file julia/test/unicode_rule_label_identity_routes_test.jl",
         "require_tracked_file julia/test/unicode_rule_label_negative_isolation_test.jl",
-        "require_tracked_file lua/src/linkedspec/unicode_rule_label.lua",
+        "require_tracked_file tools/build_lua_native.sh",
+        "require_tracked_file unicode_case/upstream/17.0.0/DerivedCoreProperties.txt.gz",
+        "require_tracked_file unicode_case/upstream/17.0.0/LICENSE.txt.gz",
         "require_tracked_file lua/test/unicode_rule_label_classifier_test.lua",
         "require_tracked_file lua/test/unicode_rule_label_routes_test.lua",
         "require_tracked_file lua/test/unicode_rule_label_identity_routes_test.lua",

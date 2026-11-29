@@ -17,7 +17,7 @@ docs/knowledge/lua-staged-ast-enrichment-dormant-red.md	TYPE-REFERENCE-BOOK.1.2.
 docs/knowledge/lua-staged-ast-enrichment-marker-provenance.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	229e368ec6b6c93dc4b2ed2eb52f208ddcdf23bde6b63b974b3f6d8fb460a768
 docs/knowledge/lua-staged-ast-enrichment-recomposition.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6f2f9d0ebc2c5da672196fbdf060d315908265b2c208c6c74c1c093da1184f07
 docs/knowledge/lua-staged-ast-enrichment-recursive-carriers.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f5a6632d29de4bb617f17599e86a3b97271f5487b74f00dc7ce7614b2a6a0d9c
-docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md	LUA-STARTUP-READING.2.8.15	a1ff63684a8ea48c99148b8462f327a6bf457332771a1edc2099007e6fb7a1cb
+docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md	LUA-STARTUP-READING.2.8.25	99164a16cfa14fe18e92caa3aa9c0f983a6b014d6fc846e7ba3c716aa98395f9
 docs/knowledge/lua-staged-declaration-depth-recursion-consumer-reading.md	LUA-STARTUP-READING.2.2.4.5	85763bf2937471def77b567ec294b2b89b6a75df66fbf4b93e1691e98b8c104c
 docs/knowledge/lua-staged-diagnostic-hard-caps.md	DART-STARTUP-READING.2.17.3	2a7fc96c494481543a70e5cbd4452336703e7d0d227a9a14fca53875b1fd3179
 docs/knowledge/lua-staged-function-body-registry.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d215c73d88248d3cc250cb1b73dc3962eca4155b5b01bf98c7027557c597bb55
@@ -38,7 +38,7 @@ docs/knowledge/lua-typed-source-compatibility-alias-gap.md	TYPE-REFERENCE-BOOK.1
 docs/knowledge/lua-typed-source-location-dormant-red.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	07760887eecc55d0a08a2163a9063f49e71cf18b2105856330bdd9c3482ac3f8
 docs/knowledge/lua-unicode-casing-properties-and-rule-label-reading.md	LUA-STARTUP-READING.2.24.1.1	d1c8d07773bcadec006b00255af7b346ad6afaf71001ef5626ae6cbad9e27939
 docs/knowledge/lua-unicode-lower-completion-reading.md	LUA-STARTUP-READING.2.24.8	0bcc47aafe11fc843df0a219976d8dbb229c1b8154206067c93f802dbac44118
-docs/knowledge/lua-unicode-rule-label-implementation-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b81555d8c1f5b1fa701dbd0c33ddcfbf8f6a601eadb166dddcda95dfb09e06f7
+docs/knowledge/lua-unicode-rule-label-implementation-plan.md	LUA-STARTUP-READING.2.8.25	04f0686408cab0adc5111e35443d08d9b77429de2c26a79d3150ba83878b87f9
 docs/knowledge/lua-unicode-rule-label-negative-isolation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c9ced3684b00f83b575fac1ec042264c3ef621468c28d3539565a6ef292b5ce1
 docs/knowledge/lua-unicode-rule-label-preflight.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c7550d3fa6ee81dae85257122c7af05b7fa8e71e1c1ec7dafeaa1630746013c9
 docs/knowledge/lua-unicode-upper-completion-reading.md	LUA-STARTUP-READING.2.24.9	ca880b2a9316620468140b31253ff2254a89ecd86d04a728903e89ef87115906

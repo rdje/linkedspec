@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "owner": "LUA-STARTUP-READING.2.8.25",
+  "paths": ["lua/src/linkedspec/unicode_rule_label.lua"],
+  "globs": ["lua/src/linkedspec/.unicode-rule-label-*/*"],
+  "snapshot_globs": []
+}

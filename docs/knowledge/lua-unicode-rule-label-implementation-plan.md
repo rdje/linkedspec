@@ -24,8 +24,12 @@ reverify: "bash tools/run_python_project_data.sh tools/check_unicode_rule_label_
 
 # Lua Unicode rule-label implementation
 
-The generated internal artifact is `lua/src/linkedspec/unicode_rule_label.lua`, emitted by
-`unicode_case/generate_unicode_rule_label_contract.py --lua-output` from the unchanged Unicode 17 neutral owner.
+The generated internal artifact is `lua/src/linkedspec/unicode_rule_label.lua`.
+Under `LUA-STARTUP-READING.2.8.25`, native preparation regenerates the ignored
+file with `bash tools/run_python_project_data.sh unicode_case/generate_unicode_rule_label_contract.py --lua-only`
+from the pinned Unicode 17 inputs. The source gate checks the authored producer
+and input records. Both generation modes produce the same module, and the Lua
+build can recreate it when the file is absent.
 It contains contract/version/data-hash/range-count constants, all 806 maximally merged endpoint pairs, a strict
 UTF-8 decoder, integer-scalar binary-search membership, nonempty complete-label validation, and longest-prefix
 scanning from a one-based byte position. Its implementation uses Lua-5.1-compatible byte/arithmetic operations and

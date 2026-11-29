@@ -41,6 +41,13 @@ python3 unicode_case/generate_unicode_rule_label_contract.py
 bash tools/run_python_project_data.sh tools/check_unicode_rule_label_contract.py
 ```
 
+For Lua preparation, generate only the ignored classifier at its existing load
+path. The native Lua builder runs the same offline command:
+
+```bash
+bash tools/run_python_project_data.sh unicode_case/generate_unicode_rule_label_contract.py --lua-only
+```
+
 Label identity remains the exact case- and normalization-sensitive scalar sequence; this generator performs no
 normalization or case mapping. The same run writes an internal Dart range-table classifier/validator/prefix
 scanner at `dart/lib/src/parser/unicode_rule_label.dart`. The scanner iterates Unicode scalars and converts accepted

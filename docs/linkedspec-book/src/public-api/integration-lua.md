@@ -407,12 +407,16 @@ assert(not ok and linkedspec.is_action_parse_error(failure))
 local diagnostic = linkedspec.action_parse_error_to_json(failure)
 assert(diagnostic.code == "trailing_string_literal_source")
 assert(diagnostic.source_span.start == 8 and diagnostic.source_span["end"] == 11)
+
+local unsupported = linkedspec.parse_action_expression('"x".𐐀Rule()')
+assert(unsupported.kind == "raw_perl" and unsupported.reason == "unsupported_expression")
 ```
 
 The span uses zero-based Unicode scalar offsets and excludes its end. A value
 without an unescaped closing quote reports `unterminated_string_literal`.
 Both quote styles decode escaped quotes and backslashes and retain regex
-escapes such as `\s` in string values.
+escapes such as `\s` in string values. An unsupported single-dot postfix after
+a quoted receiver retains the unsupported-expression result.
 
 ### Inspect an ActionIR harray literal
 

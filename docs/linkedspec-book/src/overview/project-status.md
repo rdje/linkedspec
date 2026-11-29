@@ -2013,8 +2013,12 @@ parser still projects function nodes and stages their bodies. Both hosts pass
 focused checks and the [parser argument example](../public-api/native-spec-loading.md#lua-automatic-function-parsing).
 Independent cache and caller verification remains under `.2.8.24`.
 
-The private rule-label prefix scanner treats `position=false` as byte 1.
-`.2.8.25/.26` own its generator and boundary controls.
+**Lua rule-label prefix positions:** the private scanner uses byte one for an
+omitted position and rejects false with the same empty-prefix result as other
+invalid positions. Lua preparation regenerates the ignored classifier offline.
+The [Lua command setup](../public-api/native-spec-loading.md#lua-primary-parser-command)
+shows how to generate it. The focused classifier and normal label routes pass on
+both Lua hosts. Independent verification remains under `.2.8.26`.
 
 Invocation's `active_names=false` argument still becomes an empty path. Other supplied wrong
 types reject, an existing `other` name stays in order, and a self-name correctly
@@ -2095,9 +2099,10 @@ Separately sampled native import waits stop in macOS `dlopen/mapSegments/fcntl`;
 startup `.81.1` retains controlled loader diagnosis. A stack location and concurrent
 system-service CPU use do not establish an operating-system cause or remedy.
 
-**Lua quoted ActionIR values:** the parser rejects extra source after a
-quoted value and reports a missing unescaped closing quote. The focused
-cases cover direct expressions, calls, arrays and assignments on PUC 5.4.8
+**Lua quoted ActionIR values:** the parser rejects extra literal source after a
+quoted value and reports a missing unescaped closing quote. An unsupported
+single-dot postfix keeps its fluent fallback. The focused cases cover direct
+expressions, calls, arrays and assignments on PUC 5.4.8
 and LuaJIT. The normal compiler rejects adjacent arguments and explicit
 `cat("é", "b")` returns `"éb"`. Valid escape handling and Unicode spans are
 covered. See the [Lua integration guide](../public-api/integration-lua.md#inspect-a-quoted-actionir-value)
@@ -3910,7 +3915,7 @@ entered. Complete Julia is 3,428, shared primary is 65/65 twice, corpus is 105/1
 67/5+3/44 at Julia admission. Lua/LuaJIT public-option removal and composed cursor admission are implemented. The
 cursor consumer passes 119/119 per ABI at its 69/6+2/49 admission boundary. Recurring cursor admission and public
 no-drift now compose Perl, Rust, Dart, Julia, PUC Lua, LuaJIT, selected 5x2x5 primary cases, support ledgers, and
-the current public surface at 80 migration files / 8 complete + 0 pending / 60 rejected mutations, including the Rust
+the current public surface at 81 migration files / 8 complete + 0 pending / 60 rejected mutations, including the Rust
 guide and common integration entry. Run
 `bash tools/check_rule_local_cursor_five_backend.sh` for the exact recurring proof. A separate shared-source root consumer
 executes its exact 15 roles on each ABI: topology RED 3/3x2 becomes 139/139x2, package 177/177x2, primary

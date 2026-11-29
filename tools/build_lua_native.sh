@@ -112,6 +112,12 @@ mkdir -p "$output_absolute"
 output=$(cd -P -- "$output_absolute" && pwd -P)
 [[ "$(device_id "$output")" == "$(device_id "$REPO_ROOT")" ]] ||
  fail "native output crossed the repository filesystem after creation: $output"
+lua_module_dir=$(cd -P -- "$REPO_ROOT/lua/src/linkedspec" && pwd -P)
+[[ "$(device_id "$lua_module_dir")" == "$(device_id "$REPO_ROOT")" ]] ||
+ fail 'Lua classifier output must use the repository filesystem'
+bash "$REPO_ROOT/tools/run_python_project_data.sh" \
+ unicode_case/generate_unicode_rule_label_contract.py --lua-only
+
 link_flags=(-shared)
 if [ "$(uname -s)" = Darwin ]; then
  link_flags=(-bundle -undefined dynamic_lookup)

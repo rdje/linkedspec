@@ -185,6 +185,15 @@ the targeted wrapper also enables direct `require("linkedspec")` embedding.
 Native PCRE2 and filesystem modules are not installed globally, so every direct
 command needs the wrapper-owned `LUA_CPATH`. The guarded builder rejects output
 on another filesystem before creating it. There is no LuaRocks installation dependency.
+The preparation step runs Python 3 to regenerate the Lua rule-label module
+offline from the pinned Unicode inputs. The module stays at
+`lua/src/linkedspec/unicode_rule_label.lua` as ignored local output. To prepare
+that module alone, run:
+
+```bash
+bash tools/run_python_project_data.sh unicode_case/generate_unicode_rule_label_contract.py --lua-only
+```
+
 Cursor policy is derived from each entered rule family. The retired `--parse-mode`
 flag is absent from help and returns its targeted usage migration error if supplied.
 

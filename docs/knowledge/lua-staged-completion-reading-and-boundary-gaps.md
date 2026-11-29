@@ -126,6 +126,13 @@ before the callback, and existing recursive-depth checks pass. Run
 with the configured runtime and repeat for `luajit`. Both hosts pass 931
 assertions. Independent seed and exhaustion proof remains `.2.8.16`-owned.
 
+`.2.8.25` also updates the diagnostic-adoption source guard. It verifies the
+original whole consumer and native implementation as the first-parent preimages
+of commit `45e397d25`, then compares both live files with their exact committed
+successors. The earlier diagnostic oracle and its fixtures keep their original
+expected bytes. Run
+`bash tools/run_python_project_data.sh tools/check_staged_diagnostic_adoption_sources.py`.
+
 # Marker traversal and snapshot-copy boundaries
 
 The marker-specific `reject_live_keys` at line 1187 recurses before the ordinary walk's

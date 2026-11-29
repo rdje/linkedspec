@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-29 — validate Lua prefix positions and regenerate the classifier
+
+LUA-STARTUP-READING.2.8.25 rejects false prefix positions with the existing nil-label result. Native preparation regenerates the ignored classifier at its existing load path from the pinned Unicode sources. The canonical gate verifies the migration and the prior source images.
+
 ## 2026-11-29 — validate the optional Lua function parser
 
 LUA-STARTUP-READING.2.8.23 rejects false parser arguments before consulting the bundled cache. Both Lua hosts keep one-time bundled construction and accept typed supplied parsers through direct and staged parsing.

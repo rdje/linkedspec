@@ -28,6 +28,14 @@ evidence_update_2026_09_06_harness: "SESSION-STARTUP-READING.3.2.21 canonical CI
 reverify: "bash -n tools/test_project_data_process_locality.sh tools/run_dart_project_data.sh tools/build_lua_native.sh && bash tools/test_project_data_process_locality.sh && bash scripts/check_project_data_storage_locality.sh"
 ---
 
+On November 29, `LUA-STARTUP-READING.2.8.25` found a mismatch in the relocation
+fixture. The candidate builder received the previous generator from the archive
+and its `--lua-only` call failed. The fixture now carries the candidate
+generator with the builder and removes the previous generated Lua module from
+its disposable checkout. The isolated driver requires an initially absent
+module and verifies the regenerated file's repository path and device before
+running the Lua command.
+
 `tools/test_project_data_process_locality.sh` is the recurring process-level complement to the structural
 `PROJECT-DATA-STORAGE` doctrine. It archives the current committed tree into a path containing a space below the
 managed repository scratch root, overlays the current oracle/helper sources for pre-commit verification, clone-

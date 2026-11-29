@@ -59,7 +59,7 @@ The full-reading audit is separately deferred. Ordinary fixes use targeted readi
 CI evidence intake `SESSION-STARTUP-READING.80.0` records eleven visible Rust test-build stages / 78m02s and a separate newer-OS pre-main observation. Pending `.80.1-.4` own public RGX build observations, upstream reports and LinkedSpec-owned target retention; the September13 director update cancels the build-on-update-only/no-rebuild requirement and authorizes normal Cargo builds. `.81.1-.2` own current-OS causal diagnosis/remediation; all implementation gates remain. Canonical capacity commit `bef5dafd` passes nine doctrines, required consumers, CLI 66x2 and Phase0 1032/1032 (1163s for Phase0 only; 25 optional skips). Containment `.11` closes under that explicit one-time focused exception at ad64f76f; Dart reading closes under .3.2 / ADR0114; Julia has completed52/52 reading groups; containment .13 is committed at30723f0f0 under ADR0116 and .3.2 closes reading under explicit ADR0117 approval; Lua .1.2 source reading is next; the original CI intake is committed at eaf4331e and the former build-on-update directive is preserved as superseded history.
 
 
-Rule-local cursor rollout is closed at 80 files / 8 complete + 0 pending / 60 mutations; recurring backend proof
+Rule-local cursor rollout is closed at 81 files / 8 complete + 0 pending / 60 mutations; recurring backend proof
 remains `tools/check_rule_local_cursor_five_backend.sh`.
 Duplicate-slot rollout is closed at 7 complete / 0 pending; recurring proof remains
 `tools/check_duplicate_regex_slot_identity_five_backend.sh`.

@@ -266,18 +266,18 @@ PUBLIC_CONTRACT = {
         ),
         public_document(
             "ROADMAP.md",
-            "Rule-local cursor rollout is closed at 80 files / 8 complete + 0 pending / 60 mutations",
+            "Rule-local cursor rollout is closed at 81 files / 8 complete + 0 pending / 60 mutations",
             "tools/check_rule_local_cursor_five_backend.sh",
         ),
         public_document(
             "ROADMAP_V2.md",
-            "Rule-local cursor rollout is closed at 80 files / 8 complete + 0 pending / 60 mutations",
+            "Rule-local cursor rollout is closed at 81 files / 8 complete + 0 pending / 60 mutations",
             "selected 5x2x5 recurring and public proof",
         ),
         public_document(
             "ARCHITECTURE_STATE.md",
             "rule-local cursor public no-drift refresh",
-            "80 migration files / 8 complete + 0 pending / 60 mutations",
+            "81 migration files / 8 complete + 0 pending / 60 mutations",
         ),
         public_document(
             "docs/decisions/0067-live-achievement-status-history.md",
@@ -302,12 +302,12 @@ PUBLIC_CONTRACT = {
         public_document(
             "docs/knowledge/rule-local-cursor-five-backend-admission.md",
             "recurring and public admission complete; rollout 8 complete / 0 pending",
-            "80 migration files / 8 complete + 0 pending / 60 mutations",
+            "81 migration files / 8 complete + 0 pending / 60 mutations",
         ),
         public_document(
             "docs/knowledge/rule-local-cursor-neutral-contract.md",
             "backend, recurring, and public rollout admitted at 8 complete / 0 pending",
-            "80 migration files / 8 complete + 0 pending / 60 mutations",
+            "81 migration files / 8 complete + 0 pending / 60 mutations",
         ),
         public_document(
             "docs/knowledge/rule-local-cursor-public-no-drift.md",
@@ -320,7 +320,7 @@ PUBLIC_CONTRACT = {
         ),
         public_document(
             "docs/linkedspec-book/src/appendix/backend-handoff.md",
-            "80 migration",
+            "81 migration",
             "8 complete / 0 pending, and 60 rejected mutations",
         ),
         public_document(
@@ -340,7 +340,7 @@ PUBLIC_CONTRACT = {
         ),
         public_document(
             "docs/linkedspec-book/src/overview/project-status.md",
-            "80 migration files / 8 complete + 0 pending / 60 rejected mutations",
+            "81 migration files / 8 complete + 0 pending / 60 rejected mutations",
             "tools/check_rule_local_cursor_five_backend.sh",
         ),
         public_document(
@@ -365,7 +365,7 @@ PUBLIC_CONTRACT = {
         ),
         public_document(
             "docs/linkedspec-book/src/user-model/rule-modes-and-parse-modes.md",
-            "80 migration files, 8 complete / 0 pending",
+            "81 migration files, 8 complete / 0 pending",
             "60 rejected mutations",
         ),
         public_document(
@@ -375,7 +375,7 @@ PUBLIC_CONTRACT = {
         ),
         public_document(
             "docs/linkedspec-book/src/user-model/spec-files-and-rule-paragraphs.md",
-            "Cursor public no-drift is separately closed at 80 migration files, 8 complete / 0 pending",
+            "Cursor public no-drift is separately closed at 81 migration files, 8 complete / 0 pending",
             "authored family, not a caller option",
         ),
         public_document(

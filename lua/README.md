@@ -727,7 +727,9 @@ bash tools/run_lua_local.sh
 ```
 
 The gate builds separate PUC Lua and LuaJIT PCRE2, filesystem and MCP-system modules below one
-managed repository temporary root and removes them on exit. To load the native
+managed repository temporary root and removes them on exit. Build preparation
+uses Python 3 to regenerate the ignored Lua rule-label classifier from the
+repository's pinned Unicode data. To load the native
 modules or run a focused repository command, use the targeted wrapper; it owns
 the selected ABI's native directory and module paths for the child:
 
