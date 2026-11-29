@@ -293,7 +293,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Physical reading: Twelve untruncated windows cover all four scopes exactly; 1500 fragments /53162 bytes. Runtime/server and generated module complete; wire 1–232 partial. Exact window coordinates and per-range hashes: docs/knowledge/lua-mcp-runtime-server-reading-and-validation-gaps.md.
   Comprehension: Generated schema validation/copies, immutable constructor/registry state, native semantic dispatch and explicit policy projection, prepared response cancellation, and wire string/number/container scanning.
   Findings: New pending .2.8.7/.8 own two false MCP option-table constructors; .2.11 gains measured direct/synthetic semantic copy loss with unchanged request-ID bounds. PARSER-AUTHORING-APIS.4 captures approved parked named-call direction and four unactivated children; all other repairs remain open.
-  Verification: Lua .1.14 reads the generated module ending, contract runtime, decoded server and wire prefix in twelve complete windows: 1,500 fragments /53,162 bytes; cumulative 14/51, 16,651 fragments /716,343 bytes. All 99 Lua sources remain baseline-identical; 21 files are fully read. Both installed hosts pass 216 decoded, 247 stdio and 33 valid boundary controls each, 992 assertions total. MCP constructor false defaults extend .2.8.7/.8; measured integer-copy loss extends .2.11 without widening request IDs. Admission141 and callable3/9/7 checks pass. Named-argument direction is approved and parked under PARSER-AUTHORING-APIS.4 with four unactivated design/planning children. All eleven Lua repair roots and startup .37.1/.28.7 remain pending; next .1.15 under unchanged startup and ADR0118 prerequisites. Memory, Knowledge, histories, rendered book, preservation and normal doctrine hooks govern landing.
+  Verification: Exact original field in `docs/knowledge/lua-mcp-runtime-server-reading-and-validation-gaps.md`.
   Commit: `LUA-STARTUP-READING.1.14 - read MCP runtime and preserve repair and named-call ownership`
 
 - ID: `LUA-STARTUP-READING.1.15`
@@ -309,7 +309,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
   History ownership: This leaf owns the expected engineering-notes rollover after its new record: preserve the clean activation suffix, exact prior archive bytes and manifest rows, stay within ADR0118 and verify reconstruction before committing.
   Reading checkpoint: All four scopes consumed in eleven complete windows: wire 233–382,383–511; CLI 1–150,151–300,301–381; transaction 1–150,151–300,301–450,451–600,601–699; adapter 1–141. Reading is complete; exact reconciliation and executed replay are in docs/knowledge/lua-wire-cli-recognition-reading-and-finite-state-gap.md.
-  Verification: Lua .1.15 completes wire, primary CLI and recognition transaction reading and reads the runtime adapter prefix in eleven complete windows: 1,500 fragments /51,908 bytes; cumulative 15/51, 18,151 fragments /768,251 bytes. All 99 Lua sources remain baseline-identical; 24 files are fully read. Both installed hosts pass 246 recognition assertions and 30 valid boundary controls each, 552 assertions total; default-environment CLI conformance separately passes 66 cases per host. Nine private non-finite observations per host gain .2.12 repair/proof ownership; stale transaction integration commentary extends .2.1. Neutral recognition validation passes 138 ActionIR rows, 250 calls and 58 mutations with existing governance checks. All twelve Lua repair roots and startup .37.1/.28.7 remain pending. Named-argument direction remains approved and parked under PARSER-AUTHORING-APIS.4. Next .1.16 reads the adapter suffix, scoped binding, scalar numeric, compilation outcome and semantic index prefix under unchanged startup and ADR0118 prerequisites. Required engineering-notes rollover and independent preservation are recorded in the fact card; memory, Knowledge, history pressure, rendered book and normal hooks govern landing.
+  Verification: Exact original field in `docs/knowledge/lua-wire-cli-recognition-reading-and-finite-state-gap.md`.
   Commit: `LUA-STARTUP-READING.1.15 - read wire CLI and transactions and own finite state repair`
 
 - ID: `LUA-STARTUP-READING.1.16`
@@ -1294,7 +1294,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Status: `pending`
   Goal: Independently verify complete string boundaries and close the parser repair.
   Dependencies: .2.5.1 committed cleanly; .2.2 primary identity available.
-  Canonical prerequisite: Bind reviewed Lua parser, resolver and interpreter transitions in the historical objective audit without refreshing the original images.
+  Canonical prerequisite: Bind reviewed Lua parser, resolver, interpreter and matching transitions in the historical objective audit without refreshing the original images.
   Acceptance: Reexecute the frozen malformed and valid controls through direct ActionIR, compiled specification and supported reconstructed/generated routes. Verify exact diagnostics/spans, preserve current escaping and quote equivalence, update public limitations only after the selected component proof passes.
   Verification: `pending`
   Commit: `pending`
@@ -1460,13 +1460,26 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.8.5`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `e29e0082ab12099fc7d07da4c24118c45cc78107`
   Goal: Validate supplied matching cursors and register option tables before defaulting.
   Dependencies: Parent .2.8 startup/identity prerequisites; preserve the separate numeric-field and public-runtime table repairs.
   Scope: seek_match, consume_match, match_runtime_regex_slot and runtime_match_registers defaults in lua/src/linkedspec/matching.lua, inherited runtime/alternation aliases and with_cursor_byte.
   Acceptance: Default only nil; reject false using existing typed offset/table errors. Preserve omitted/zero/valid numeric cursors, negative/end clamping, Unicode boundary rejection, independent seek/consume policy, explicit null capture clearing, child/local register identity and caller inputs. Show all six observed false routes RED/GREEN without exercising the separately broken native invalid-pattern formatter.
-  Verification: `pending`; exact matching controls are in docs/knowledge/lua-json-matching-reading-and-integer-encoding-gap.md.
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Six false defaults, cursor and register controls, matching syntax, matching groups3, duplicate slots112 and worked book per host.
+  Canonical trigger: Independent matching proof under .2.8.6 and historical source admission under .2.5.2.
+  Claim verification: none: Authored cursor and options correctness cases.
+  Verification: All six old false acceptances produce the existing typed errors. Unicode, clamping and register behavior pass on both hosts.
+  Commit: `LUA-STARTUP-READING.2.8.5: reject false Lua matching defaults`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Six false cursors or tables bypass validation per host.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Matching and registers default explicitly supplied false with `or`.
+  - [x] **FIX** — Default only nil before existing validation.
+  - [x] **ADDRESSED (verified)** — All six routes return their existing typed errors.
+  - [x] **NO REGRESSION** — Cursor, capture, register, Unicode and duplicate slots pass.
+  - [x] **LOCKSTEP** — Execute and render the matching cursor example.
 
 - ID: `LUA-STARTUP-READING.2.8.6`
   Status: `pending`
@@ -2872,13 +2885,14 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.8.5` | `pending` | Validate supplied matching cursors and register options. |
+| 1 | `LUA-STARTUP-READING.2.8.7` | `pending` | Validate supplied Lua MCP constructor options. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
 | 5 | `LUA-STARTUP-READING.2.7.2` | `pending` | Verify switch diagnostics and preflight across supported carriers after implementation. |
 | 6 | `LUA-STARTUP-READING.2.8.2` | `pending` | Independently verify iteration field forwarding after implementation. |
 | 7 | `LUA-STARTUP-READING.2.8.4` | `pending` | Independently verify direct and adapter option tables after implementation. |
+| 8 | `LUA-STARTUP-READING.2.8.6` | `pending` | Independently verify matching and registers after implementation. |
 
 ## Decisions
 

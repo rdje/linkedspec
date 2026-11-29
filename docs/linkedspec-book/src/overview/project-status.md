@@ -1941,11 +1941,12 @@ removed cursor-option diagnostic and caller-owned trace options. The
 [Lua integration guide](../public-api/integration-lua.md#supply-runtime-options)
 shows the boundary. Independent adapter verification remains under `.2.8.4`.
 
-Matching has the same defaulting gap: false seek/consume/required-slot cursors,
-register cursors and register option tables silently become defaults. Other tested
-invalid values reject, and false capture-start positions already reject correctly.
-Lua `.2.8.5/.2.8.6` own matching correction and independent proof, preserving
-numeric clamping, Unicode boundaries, capture clearing and register identity.
+**Lua matching defaults:** seek, consume, required-slot matching and register
+construction and updates reject explicitly false cursors. Register construction
+also rejects a false options table. Both supported hosts preserve numeric
+clamping, Unicode boundaries, capture clearing and register identity. See the
+[Lua integration guide](../public-api/integration-lua.md#supply-a-matching-cursor)
+for examples. Independent verification remains under `.2.8.6`.
 
 MCP deployment-policy and registration-option constructors also accept a whole
 `false` options argument as defaults. Omitted/empty tables are valid; other tested

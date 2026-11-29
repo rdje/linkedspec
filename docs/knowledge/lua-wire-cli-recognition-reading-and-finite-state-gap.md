@@ -202,3 +202,9 @@ Both history pressure checks and rendered mdBook pass. The existing large search
 index warning remains owned by startup .41.9; it does not imply a new runtime
 defect. Knowledge generation passes with 1,101 facts /8,830 question keys; explicit memory
 validation passes at 60 lines. All normal hooks remain required.
+
+# Exact closed .1.15 verification field
+
+```text
+  Verification: Lua .1.15 completes wire, primary CLI and recognition transaction reading and reads the runtime adapter prefix in eleven complete windows: 1,500 fragments /51,908 bytes; cumulative 15/51, 18,151 fragments /768,251 bytes. All 99 Lua sources remain baseline-identical; 24 files are fully read. Both installed hosts pass 246 recognition assertions and 30 valid boundary controls each, 552 assertions total; default-environment CLI conformance separately passes 66 cases per host. Nine private non-finite observations per host gain .2.12 repair/proof ownership; stale transaction integration commentary extends .2.1. Neutral recognition validation passes 138 ActionIR rows, 250 calls and 58 mutations with existing governance checks. All twelve Lua repair roots and startup .37.1/.28.7 remain pending. Named-argument direction remains approved and parked under PARSER-AUTHORING-APIS.4. Next .1.16 reads the adapter suffix, scoped binding, scalar numeric, compilation outcome and semantic index prefix under unchanged startup and ADR0118 prerequisites. Required engineering-notes rollover and independent preservation are recorded in the fact card; memory, Knowledge, history pressure, rendered book and normal hooks govern landing.
+```

@@ -181,3 +181,9 @@ nodes change only within the reading, repair-extension and proposal-parent scope
 new nodes are two pending MCP repair/proof children and five proposed named-call
 parent/design nodes. Memory remains 60 lines; history roots are 312 and 459 lines.
 The book renders; its existing search-index warning remains owned by startup .41.9.
+
+# Exact closed .1.14 verification field
+
+```text
+  Verification: Lua .1.14 reads the generated module ending, contract runtime, decoded server and wire prefix in twelve complete windows: 1,500 fragments /53,162 bytes; cumulative 14/51, 16,651 fragments /716,343 bytes. All 99 Lua sources remain baseline-identical; 21 files are fully read. Both installed hosts pass 216 decoded, 247 stdio and 33 valid boundary controls each, 992 assertions total. MCP constructor false defaults extend .2.8.7/.8; measured integer-copy loss extends .2.11 without widening request IDs. Admission141 and callable3/9/7 checks pass. Named-argument direction is approved and parked under PARSER-AUTHORING-APIS.4 with four unactivated design/planning children. All eleven Lua repair roots and startup .37.1/.28.7 remain pending; next .1.15 under unchanged startup and ADR0118 prerequisites. Memory, Knowledge, histories, rendered book, preservation and normal doctrine hooks govern landing.
+```

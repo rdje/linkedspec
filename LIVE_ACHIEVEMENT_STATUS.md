@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua validates supplied runtime option tables. Matching defaults are next.
+Lua validates matching cursors and register defaults. MCP constructors are next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.24.13 removes five verified disposable Lua test extracts.
+LUA-STARTUP-READING.2.8.5 rejects six false matching defaults per host.
 
 ## Next Action
 
-Validate matching cursor and register defaults under LUA-STARTUP-READING.2.8.5.
+Validate Lua MCP constructor options under LUA-STARTUP-READING.2.8.7.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.8.5 — Typed matching errors, cursor and register checks and duplicate slots pass.
 - LUA-STARTUP-READING.2.24.13 — Five regenerated test extracts removed and verified absent.
 - LUA-STARTUP-READING.2.8.3 — Direct runtime options, trace and diagnostic checks pass per host.
 - LUA-STARTUP-READING.2.8.1 — Explicit false limit rejects and while and cursor checks pass per host.
@@ -29,7 +30,6 @@ Validate matching cursor and register defaults under LUA-STARTUP-READING.2.8.5.
 - LUA-STARTUP-READING.2.2.4.7 — Aggregate Number group and dependent checks pass on both hosts.
 - LUA-STARTUP-READING.2.2.4.6 — Hash and Array traversal groups and String result example pass per host.
 - LUA-STARTUP-READING.2.2.4.5 — Explicit Unicode entry, two rewind targets and cursor restoration pass.
-- LUA-STARTUP-READING.2.2.4.4 — The keep slot and skipped statement verify on both hosts.
 
 ## History
 

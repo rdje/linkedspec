@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-29 — reject false Lua matching defaults
+
+Matching and register cursor defaults now apply only to nil. Register construction also rejects a false options table. Six old false acceptances reproduce per host and become exact typed errors. Choice and required-slot behavior, Unicode, zero-width presence, clamping, capture clearing and child register identity pass. The package matching groups and duplicate-slot112 pass per host. Independent proof remains .2.8.6-owned.
+
 ## 2026-11-29 — clean consumed Lua test extracts
 
 The five `.linkedspec-data/lua-*-package-selection.lua` files each match a selection of `lua/test/run.lua` from the owning commit. Reconstruct the common first 44 lines, selected groups and final four lines using `git show <commit>:lua/test/run.lua`. `2c7420785` and `1bd00a100` select the ten ActionIR groups up to registered-function resolution. `f6b86aa1c` adds the uniform-binding helpers and the inline value and statement switch groups. `bd6438db2` selects those helpers and the attached while group. `51da43ac9` uses the full prelude before the first test and the two trace groups. Each file is ignored, single-link and on the repository volume. The files have no tracked references and all five are verified absent. The Rust release directory is absent, debug dependency files contain no `.bin` or `.log`, and the existing 279 incremental cache files are preserved.

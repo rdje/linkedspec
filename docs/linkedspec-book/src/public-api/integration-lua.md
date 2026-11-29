@@ -368,6 +368,28 @@ offsets and messages as PCRE2 for incomplete groups and character classes. The
 primary CLI reports a parser failure on stderr and exits with status `1` for an
 invalid pattern. Use the matching API above for the detailed diagnostic.
 
+### Supply a matching cursor
+
+Omit the cursor to start at byte zero. A supplied cursor must be an integer.
+The matcher clamps negative and past-end offsets to the input bounds and
+rejects offsets inside a UTF-8 character. Register construction uses an options
+table whose optional `cursor_byte` follows the same rule.
+
+```lua
+local linkedspec = require("linkedspec")
+local alternation = linkedspec.compile_runtime_regex_alternation({ "a" })
+local input = "éa"
+assert(alternation:seek_match(input).byte_start == 2)
+assert(alternation:consume_match(input, 2).byte_start == 2)
+
+local ok, failure = pcall(linkedspec.seek_match, alternation, input, false)
+assert(not ok and linkedspec.is_runtime_regex_error(failure))
+assert(failure.stage == "regex_offset" and failure.message == "byte offset must be an integer")
+
+local registers = linkedspec.runtime_match_registers(input, { cursor_byte = 2 })
+assert(registers.cursor_byte == 2 and registers:cursor_char_offset() == 1)
+```
+
 ### Inspect a quoted ActionIR value
 
 Lua reads each quoted value through its first unescaped matching delimiter.

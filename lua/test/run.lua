@@ -5126,6 +5126,7 @@ test("native PCRE2 adapter covers the governed regex dialect", function()
 end)
 
 test("runtime alternation preserves seek consume and source-order identity", function()
+  dofile("lua/test/matching_option_boundary_test.lua")
   local alternation = linkedspec.compile_runtime_regex_alternation({ "b.", "a." })
   local seek = alternation:match("zzab", 0, "seek")
   assert_equal(seek.alternative_index, 1, "earliest alternative")

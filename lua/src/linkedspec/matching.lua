@@ -100,6 +100,11 @@ local function checked_byte_offset(input, offset)
   return offset
 end
 
+local function checked_cursor_offset(input, cursor)
+  if cursor == nil then cursor = 0 end
+  return checked_byte_offset(input, cursor)
+end
+
 local function utf8_width(input, index)
   local first = input:byte(index)
   if first <= 0x7F then return 1 end
@@ -251,7 +256,7 @@ end
 function M.seek_match(alternation, input, byte_cursor)
   validate_alternation(alternation)
   input = validate_utf8(input, "regex input")
-  local cursor = checked_byte_offset(input, byte_cursor or 0)
+  local cursor = checked_cursor_offset(input, byte_cursor)
   local best = nil
   for _, alternative in ipairs(alternation.alternatives) do
     local candidate = native_match(alternative, input, cursor, false)
@@ -269,7 +274,7 @@ end
 function M.consume_match(alternation, input, byte_cursor)
   validate_alternation(alternation)
   input = validate_utf8(input, "regex input")
-  local cursor = checked_byte_offset(input, byte_cursor or 0)
+  local cursor = checked_cursor_offset(input, byte_cursor)
   for _, alternative in ipairs(alternation.alternatives) do
     local candidate = native_match(alternative, input, cursor, true)
     if candidate then return candidate end
@@ -293,7 +298,7 @@ function M.match_runtime_regex_slot(alternation, alternative_index, input, byte_
     })
   end
   input = validate_utf8(input, "regex input")
-  local cursor = checked_byte_offset(input, byte_cursor or 0)
+  local cursor = checked_cursor_offset(input, byte_cursor)
   local mode = normalize_mode(parse_mode)
   return native_match(alternation.alternatives[alternative_index + 1], input, cursor, mode == "consume")
 end
@@ -368,9 +373,9 @@ end
 
 function M.runtime_match_registers(input, options)
   input = validate_utf8(input, "register input")
-  options = options or {}
+  if options == nil then options = {} end
   if type(options) ~= "table" then fail("register options must be a table") end
-  local cursor = checked_byte_offset(input, options.cursor_byte or 0)
+  local cursor = checked_cursor_offset(input, options.cursor_byte)
   local capture_start
   if options.capture_start_byte == json.null then
     capture_start = nil

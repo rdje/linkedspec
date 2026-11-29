@@ -9,7 +9,7 @@ answers:
   - do Lua matching cursors reject explicitly false values
   - which tasks own Lua integer serialization and matching default repairs
 date: 2026-09-12
-status: exact group eleven read; integer repair .2.11 and matching validation .2.8.5/.6 pending
+status: Focused matching validation passes. Integer repair and independent matching verification remain open.
 tags: [lua, reading, json, integer, matching, cursor, validation]
 evidence: "LUA-STARTUP-READING.1.11 reads 704 fragments /22026 bytes from adb79b644aa920d7b39403f140b0010f6c210063. Corrected native probes pass60 per host and unchanged duplicate-slot consumers pass112 per host,344 assertions total. Three PUC integer-format comparisons isolate JSON floating-format loss; LuaJIT's already-rounded input is qualified separately. Matching false defaults extend existing .2.8; .2.11 owns bounded integer repair/proof."
 reverify:
@@ -98,7 +98,7 @@ affected public/stored carrier census. The repair does not promise arbitrary
 precision or recovering bits already lost during LuaJIT decode. Declared PUC
 proof remains gated by .2.2; no unexecuted PUC 5.4 result is inferred.
 
-# Matching false defaults skip explicit validation
+# Historical matching false-default bypass
 
 Seek, consume, required-slot matching, register cursor construction and the
 register cursor setter all accept false as zero. False register option tables
@@ -112,6 +112,21 @@ and cursor defaults at 371/373. The setter inherits register construction. Exist
 .2.8.6. Keep negative/end clamping, Unicode boundaries, explicit null capture
 clearing, choice/required-slot identity and child-register behavior unchanged.
 Parent closeout now waits for all six configuration-validation children.
+
+# Corrected matching cursor and register defaults
+
+`.2.8.5` sends supplied cursor values through the shared byte offset validator
+and supplies zero only when a cursor is nil. Register construction supplies
+an empty options table only for nil. Both PUC Lua 5.4.8 and LuaJIT reproduce
+six false acceptances before the change and reject them with the existing typed
+offset and table errors afterward. Numeric clamping, UTF-8 boundaries, slot
+and choice selection, null capture clearing and register identity pass.
+
+Use the pair in [[lua-staged-diagnostic-hard-caps]] and run
+`bash tools/run_lua_project_data.sh puc lua/test/matching_option_boundary_test.lua`
+on both `puc` and `luajit`. The normal package alternation group invokes the
+same regression. The adjacent Unicode and register groups and the 112-assertion
+duplicate-slot consumer pass per host. Independent coverage is `.2.8.6`.
 
 # Focused proof and resolved fixture error
 

@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-29 — reject false Lua matching defaults
+
+LUA-STARTUP-READING.2.8.5 rejects false cursors and register options through existing typed errors. Both Lua hosts preserve numeric clamping, Unicode boundaries and register state.
+
 ## 2026-11-29 — clean consumed Lua test extracts
 
 LUA-STARTUP-READING.2.24.13 removes five ignored Lua test selections after reproducing their exact bytes from committed test source. The residue check confirms all five are absent.
