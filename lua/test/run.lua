@@ -3718,6 +3718,34 @@ end)
 test("user function invocation frames diagnose arity unknown calls and recursion", function()
   local first = registry_function("first", { "value" }, 0)
   local registry = linkedspec.user_function_registry_from_functions({ first })
+  local arguments = { "ready" }
+  local omitted = linkedspec.prepare_user_function_invocation(registry, "first", arguments)
+  local empty = linkedspec.prepare_user_function_invocation(registry, "first", arguments, {})
+  assert_equal(table.concat(omitted.active_path, ","), "first", "omitted active names")
+  assert_equal(table.concat(empty.active_path, ","), "first", "empty active names")
+  local callers = { "outer", "inner" }
+  local nested = linkedspec.prepare_user_function_invocation(registry, "first", arguments, callers)
+  assert_equal(table.concat(nested.active_path, ","), "outer,inner,first", "ordered active names")
+  assert_equal(nested.variables.value, "ready", "prepared argument")
+  nested.active_path[1] = "changed"
+  assert_equal(table.concat(callers, ","), "outer,inner", "caller active names isolated")
+
+  for _, active_names in ipairs({ false, true, 0, "first" }) do
+    local diagnostic = assert_registry_error(function()
+      linkedspec.prepare_user_function_invocation(registry, "first", arguments, active_names)
+    end, "active_names must be a dense list", nil, "active name type " .. tostring(active_names))
+    assert_equal(diagnostic.message, "active_names must be a dense list", "active names diagnostic")
+  end
+  assert_registry_error(function()
+    linkedspec.prepare_user_function_invocation(registry, "first", arguments, { [2] = "inner" })
+  end, "active_names must not be sparse", nil, "sparse active names")
+  assert_registry_error(function()
+    linkedspec.prepare_user_function_invocation(registry, "first", arguments, { name = "inner" })
+  end, "active_names must use one-based integer indexes", nil, "keyed active names")
+  assert_registry_error(function()
+    linkedspec.prepare_user_function_invocation(registry, "first", arguments, { false })
+  end, "active_names must contain only strings", nil, "invalid active name")
+
   assert_registry_error(function()
     linkedspec.prepare_user_function_invocation(registry, "first", {})
   end, "expects arity 1, got 0", "user_function_arity_mismatch", "frame arity")
@@ -3736,6 +3764,7 @@ test("user function invocation frames diagnose arity unknown calls and recursion
   assert_equal(recursion.stage, "user_function_call", "recursion stage")
   assert_equal(recursion.summary, "Lua user function recursion failed", "recursion summary")
   assert_equal(recursion.rule_label, "Top", "recursion rule")
+  assert_equal(recursion.cycle, "first -> second -> first", "recursion cycle")
   assert_equal(recursion.handler_source_label, "lua_runtime:function:first", "recursion handler source")
 end)
 

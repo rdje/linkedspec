@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua validates prefix positions and generates the classifier during preparation. Invocation active-name validation is next.
+Lua validates active names for function invocation. Child-rule push value preservation is next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.8.25 rejects false positions and keeps generated classifier bytes local.
+LUA-STARTUP-READING.2.8.27 rejects false active names and preserves ordered recursion paths.
 
 ## Next Action
 
-Validate active names under LUA-STARTUP-READING.2.8.27.
+Reproduce and repair false whole-child push values under LUA-STARTUP-READING.2.10.1.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.8.27 — Typed active-name errors and ordered call paths pass on both Lua hosts.
 - LUA-STARTUP-READING.2.8.25 — Prefix validation and offline classifier preparation pass on both Lua hosts.
 - LUA-STARTUP-READING.2.8.23 — Typed parser errors, cache and both body parsing routes pass per host.
 - LUA-STARTUP-READING.2.8.21 — Typed function options, real staged bodies, cache, trace and source ID pass per host.
@@ -29,7 +30,6 @@ Validate active names under LUA-STARTUP-READING.2.8.27.
 - LUA-STARTUP-READING.2.8.3 — Direct runtime options, trace and diagnostic checks pass per host.
 - LUA-STARTUP-READING.2.8.1 — Explicit false limit rejects and while and cursor checks pass per host.
 - LUA-STARTUP-READING.2.7.1 — Static diagnostics preserve authored branches and malformed runtime preflight passes.
-- LUA-STARTUP-READING.2.6.1 — Seven exact harray member diagnostics pass on both Lua hosts.
 
 ## History
 

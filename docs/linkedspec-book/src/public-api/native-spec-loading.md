@@ -366,6 +366,31 @@ planning `.6.1.0` measured offsets 0-39 and 99-104 at 45/46 on both ABIs; typed 
 closes unchanged offset 20 and both windows at 46/46. Reusable corpus execution `.6.1.2` is complete before
 permanent windows `.6.1.3-.4`; both windows are now admitted and parent `.6.1` is closed.
 
+## Lua invocation active names
+
+The fourth argument, `active_names`, is a dense list of function names in call
+order. Omission or an explicit `{}` starts a fresh path. Each invocation frame
+copies the supplied names and appends its callee. A supplied `false` raises a
+`UserFunctionRegistryException` with the message `active_names must be a dense
+list`.
+
+```lua
+local linkedspec = require("linkedspec")
+local spec = linkedspec.parse_spec_with_staged_user_function_definitions([[
+fn echo(value) { return(value) }
+Top:: I.return("ok")
+]])
+local registry = linkedspec.user_function_registry_from_spec(spec)
+local callers = { "outer", "inner" }
+local frame = linkedspec.prepare_user_function_invocation(registry, "echo", { "ok" }, callers)
+assert(table.concat(frame.active_path, " -> ") == "outer -> inner -> echo")
+assert(frame.variables.value == "ok" and #callers == 2)
+
+local accepted, invalid = pcall(linkedspec.prepare_user_function_invocation, registry, "echo", { "ok" }, false)
+assert(not accepted and linkedspec.user_function_registry.is_registry_error(invalid))
+assert(invalid.message == "active_names must be a dense list")
+```
+
 ## Lua library corpus execution
 
 `execute_corpus_fixtures(root[, options])` is the in-process corpus boundary. It first applies the complete strict

@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-29 — validate invocation active names
+
+The Lua registry default previously consumed false before checking list shape. Both hosts reproduce that acceptance and now pass four selected frame and interpreter groups plus the exact book example. Omitted or empty lists, detached ordered paths and recursion diagnostics remain supported. Independent replay stays .2.8.28-owned.
+
 ## 2026-11-29 — validate Lua prefix positions and regenerate the classifier
 
 Offline regeneration reproduced the tracked classifier byte for byte at activation. The repaired Lua module differs only in the nil-only default. Both hosts pass the classifier and native route tests after build regeneration from an absent path. The index guards the output and its atomic publication scratch. The retry fixes register the retirement probe, preserve the diagnostic source images and copy the matching generator into the relocated fixture. The full Lua gate also exposed the quoted receiver regression for unsupported method prefixes. The fix preserves the fluent fallback and the typed literal errors. Other generated Unicode outputs remain under the deferred artifact audit.

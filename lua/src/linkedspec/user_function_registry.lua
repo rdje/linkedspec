@@ -426,7 +426,8 @@ end
 function M.prepare_invocation(registry, name, evaluated_values, active_names, options)
   validate_registry(registry)
   validate_dense_list(evaluated_values, "evaluated_values")
-  active_names = validate_dense_list(active_names or {}, "active_names")
+  if active_names == nil then active_names = {} end
+  validate_dense_list(active_names, "active_names")
   if options == nil then options = {} end
   if type(options) ~= "table" then fail("invocation options must be a table") end
   if options.rule_label ~= nil and type(options.rule_label) ~= "string" then

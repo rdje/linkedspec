@@ -2020,10 +2020,13 @@ The [Lua command setup](../public-api/native-spec-loading.md#lua-primary-parser-
 shows how to generate it. The focused classifier and normal label routes pass on
 both Lua hosts. Independent verification remains under `.2.8.26`.
 
-Invocation's `active_names=false` argument still becomes an empty path. Other supplied wrong
-types reject, an existing `other` name stays in order, and a self-name correctly
-reports `one -> one`. Lua `.2.8.27/.28` own active-path admission and recursion
-controls.
+**Lua invocation active names:** omitted and empty lists start a fresh path.
+Explicit `false` raises the existing dense-list error. Valid callers retain their
+order, and recursion still identifies the cycle and originating rule. Both Lua
+hosts pass focused checks for frame construction and interpreter calls. See the
+[Lua invocation example](../public-api/native-spec-loading.md#lua-invocation-active-names)
+for the argument shape.
+Independent verification remains under `.2.8.28`.
 
 **Known Lua limitation — nested parser step budget:** when a parent callback has
 consumed its one-step allowance, its nested callback can still run against the

@@ -69,7 +69,7 @@ docs/knowledge/lua-complete-named-mark-parity.md	TYPE-REFERENCE-BOOK.1.2.20.1.10
 docs/knowledge/lua-constructor-result-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9755424f9a0cdedbad9043efafa6d4904b6a26f4ef5913e7da500154ea8708de
 docs/knowledge/lua-contains-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0e4213f89727795c0ccc1908326a1845d818d5ddad45528893e68bff10b55dc1
 docs/knowledge/lua-contextual-user-function-codeblock-runtime.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	25d0c0393f8620cae0c026e84e286d46822ce43d66e650c6811f0c5acd16306a
-docs/knowledge/lua-contract-parser-reading-and-string-boundary-gap.md	LUA-STARTUP-READING.2.8.25	53ce66237adbd39ed639551d526ccf969031bd6e95fdf1f17c565547f291bbab
+docs/knowledge/lua-contract-parser-reading-and-string-boundary-gap.md	LUA-STARTUP-READING.2.8.27	a1fa7580a6d97726dda8eba3bbe84951e3b3b5331e22cd9d1eab39c5961540c8
 docs/knowledge/lua-controlled-corpus-admission-split.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	5d002cde913267ee410980aef07a88c2fd34e9828c82da5fbec695e04965f57b
 docs/knowledge/lua-controlled-corpus-execution.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	58a5f76ff080db90504e7421db719ba8ba0f57fd0884f632694f3e10b38aa1e9
 docs/knowledge/lua-copied-null-contains.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	163ed8a650c4e20817c4c8e386ea83aedf0904232c89a8a937e7fbba80ed00a9

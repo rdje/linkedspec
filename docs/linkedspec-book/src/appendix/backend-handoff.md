@@ -1776,6 +1776,7 @@ cross this boundary. Unknown names, arity drift, ambiguous/cyclic values, and
 recursion are typed failures; recursion reports stable rule and handler-source
 identity. Function-body execution and staged dispatch remain later layers. The
 dual-runtime gate now passes 50/50 on PUC Lua and 50/50 on LuaJIT.
+See [Lua invocation active names](../public-api/native-spec-loading.md#lua-invocation-active-names).
 
 Lua's compiler layer is now data-complete before matching. `compile_spec(spec)`
 validates and snapshots the typed source by default, then produces ordered

@@ -10,10 +10,10 @@ answers:
   - "what callable and body fluent proof ran during Lua reading child 30"
   - "which diagnostic output test prefix was executed during Lua reading child 30"
 date: 2026-09-13
-status: exact scoped reading complete; nested argument-copy and active-path repairs pending
+status: exact scoped reading complete; active-path repair focused-checked; nested argument-copy repair pending
 tags: [lua, invocation, arrays, callable, diagnostics, startup, evidence]
 evidence: "LUA-STARTUP-READING.1.30 activates from 4a5feb8ff5a65a82b10a2db8d4dc67f3fdb1a474. All 1500 fragments /60799 bytes are read in eight complete windows. Both installed hosts pass 1564 focused assertions and agree on 46 complete graph/default observations. New .2.33 owns lost nested tagged-array members; .2.8.27/.28 own active-name defaults and existing options gain invocation. No source repair or full gate."
-reverify: "Run LUA_INVOCATION_READING_30 and the managed commands below; malformed acceptances are intake evidence, not passing repair criteria."
+reverify: "For current active names use the selected invocation tests below. LUA_INVOCATION_READING_30 replays the September intake."
 ---
 
 # Exact reading and comprehension
@@ -113,12 +113,24 @@ malformed host-supplied runtime data at the public pre-execution boundary; no va
 source-authored sparse array, invocation-body execution or emitted malformed-input
 carrier is claimed. No nonfinite-number probe or new numeric policy is involved.
 
-# Confirmed optional active path and invocation options — .2.8
+# Current active name and invocation options — .2.8
 
-The options argument now rejects false on both supported Lua hosts under
-`.2.8.21`. See [[lua-function-projection-reading-and-boundary-gaps]] for the
-exact parser, projection and registry checks. The active path is still owned by
-`.2.8.27/.28`. The following evidence describes the September activation.
+The options argument rejects false under `.2.8.21`. See
+[[lua-function-projection-reading-and-boundary-gaps]] for the parser, projection
+and registry routes. `.2.8.27` independently defaults the active-name list only
+for nil. A supplied false raises `UserFunctionRegistryException` with the exact
+message `active_names must be a dense list`. The frame copies the list and
+appends the callee. Its recursion error retains the ordered cycle, rule and
+handler-source identity.
+
+Before `.2.8.27`, the existing invocation diagnostics group in `lua/test/run.lua`
+reproduces the false acceptance on PUC Lua 5.4.8 and LuaJIT. With the fix, that
+group covers omitted and empty lists, ordered detached paths, wrong types,
+sparse/keyed lists, invalid members, and recursion. The selected four-kind frame
+and both staged runtime call groups pass on both hosts. The book example runs
+directly against the same prepared package. Independent replay remains `.2.8.28`.
+
+## September activation observation
 
 Registry lines 429–430 apply `active_names or {}` and `options or {}` before their
 checks. Both false values become empty defaults. Nil and empty tables are valid;

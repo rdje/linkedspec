@@ -93,7 +93,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Dependencies: .1.1 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
   Physical reading: Exact original field in `docs/knowledge/lua-native-readme-and-action-ast-reading.md`.
-  Findings: .2.1 extends existing stale guidance ownership; .2.2 owns primary identity, .2.3 native error formatting and .2.4 the missing diagnostic operation. Startup .81.1 retains the related OS loader observation. Exact cause, measured runtime scope, public limitations and replay live in the new Knowledge card.
+  Findings: Exact original field in `docs/knowledge/lua-native-readme-and-action-ast-reading.md`.
   Diagnostic outcomes: Original PUC exits 139 with SIGSEGV at strlen(1) through luaO_pushvfstring/luaL_error/compile_regex; both LuaJIT probes exit 0 with lost offset/provider detail; duplicate host PUC is cancelled with exit 143. All results and cleanup are consumed. Exact OS crash report copy/verify/use/delete passes with zero matching-PID old-report residue.
   Verification: Exact original field in `docs/knowledge/lua-native-readme-and-action-ast-reading.md`.
   Commit: `LUA-STARTUP-READING.1.2 - read native and AST sources and own confirmed Lua defects`
@@ -109,8 +109,8 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 50175 bytes; ordered range SHA-256 `ba94240ececbe936a8f99a4bdc0651f87cf7aaad1e2eb9a348fa6a2e98166f40`.
   Dependencies: .1.2 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Physical reading: Three full scoped ranges in nine untruncated windows; 1,500 fragments /50,175 bytes and frozen range SHA unchanged. Call names and contracts finish; parser suffix remains .1.4-owned. Exact comprehension and self-contained proof live in docs/knowledge/lua-contract-parser-reading-and-string-boundary-gap.md.
-  Findings: .2.5/.2.5.1/.2.5.2 own adjacent-string and escaped-terminator acceptance, located at incomplete first/last-delimiter recognition; positive escaping/Unicode controls pass. The slash-delimiter observation agrees with existing public syntax and creates no defect owner. Preserve all earlier repairs and dated inventory evidence.
+  Physical reading: Exact original field in `docs/knowledge/lua-contract-parser-reading-and-string-boundary-gap.md`.
+  Findings: Exact original field in `docs/knowledge/lua-contract-parser-reading-and-string-boundary-gap.md`.
   Verification: Exact original field in `docs/knowledge/lua-contract-parser-reading-and-string-boundary-gap.md`.
   Commit: `LUA-STARTUP-READING.1.3 - read action contracts and own complete string boundary repair`
 
@@ -125,8 +125,8 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 58518 bytes; ordered range SHA-256 `b48fca781d6ab629076a66a214be4b0e1fb9b56f8142477a0e224bf0b5e3fbc4`.
   Dependencies: .1.3 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Physical reading: Both scoped ranges in nine untruncated windows; 1,500 fragments /58,518 bytes and frozen range SHA unchanged. Parser completes; authority suffix remains .1.5-owned. Exact comprehension, source-qualified runtime inspection and self-contained probes are in docs/knowledge/lua-parser-authority-reading-and-member-omission.md.
-  Findings: .2.6/.2.6.1/.2.6.2 own harray pair completeness; .2.7/.2.7.1/.2.7.2 own switch static diagnostic accounting. Direct retained-body resolution isolates the latter without mutation. Existing Lua runtime full-body validation distinguishes this from Dart/Julia execution defects. All earlier repairs remain pending.
+  Physical reading: Exact original field in `docs/knowledge/lua-parser-authority-reading-and-member-omission.md`.
+  Findings: Exact original field in `docs/knowledge/lua-parser-authority-reading-and-member-omission.md`.
   Verification: Exact original field in `docs/knowledge/lua-parser-authority-reading-and-member-omission.md`.
   Commit: `LUA-STARTUP-READING.1.4 - read parser and authority and own member accounting gaps`
 
@@ -1625,13 +1625,26 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.8.27`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `f39cdfbc4f0a96bfb32cdb089d52c9d9c7ea145b`.
   Goal: Reject false invocation active-name lists before defaulting.
-  Scope: prepare_invocation active_names admission and direct caller contract.
+  Scope: prepare_invocation active_names admission and direct caller contract. Route five exact closed reading fields to their cards to respect the task cap.
   Dependencies: Startup .3/.4/.5 and complete Lua reading; retain .2.2 supported-runtime ownership.
   Acceptance: Only omission selects an empty path; false and other wrong types reject as dense-list errors; genuine paths and recursion diagnostics remain unchanged.
-  Verification: `pending`; exact intake and replay: docs/knowledge/lua-invocation-and-callable-consumer-reading.md.
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Same selected invocation and staged runtime tests before/after on both ABIs, extracted book example and mdBook.
+  Canonical trigger: None. Independent replay stays .2.8.28-owned.
+  Claim verification: none: Deterministic registry argument and recursion checks.
+  Verification: False was accepted on both ABIs because the truthy default ran before dense-list validation. Nil-only defaulting gives the exact typed list error, retains ordered detached paths and recursion identity, and passes the four selected groups and book example on PUC Lua 5.4.8 and LuaJIT. See docs/knowledge/lua-invocation-and-callable-consumer-reading.md.
+  Commit: `LUA-STARTUP-READING.2.8.27: validate invocation active names`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — False was accepted on both Lua hosts.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — prepare_invocation defaulted false before validation.
+  - [x] **FIX** — Default only nil.
+  - [x] **ADDRESSED (verified)** — Both hosts raise the exact existing list error.
+  - [x] **NO REGRESSION** — Ordered paths, copies, arity, and recursion remain correct.
+  - [x] **LOCKSTEP** — Registry, roadmap and executable book example agree.
 
 - ID: `LUA-STARTUP-READING.2.8.28`
   Status: `pending`
@@ -3026,7 +3039,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.8.27` | `pending` | Validate the invocation active-name path. |
+| 1 | `LUA-STARTUP-READING.2.10.1` | `pending` | Preserve false whole results in child-rule push. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
@@ -3044,6 +3057,7 @@ All initially reached Lua package groups pass focused checks.
 | 16 | `LUA-STARTUP-READING.2.8.22` | `pending` | Independently verify function option routes after implementation. |
 | 17 | `LUA-STARTUP-READING.2.8.24` | `pending` | Independently verify parser admission and caching after implementation. |
 | 18 | `LUA-STARTUP-READING.2.8.26` | `pending` | Independently verify classifier positions and callers after implementation. |
+| 19 | `LUA-STARTUP-READING.2.8.28` | `pending` | Independently verify active-name path admission and recursion. |
 
 ## Decisions
 

@@ -3,7 +3,7 @@ docs/knowledge/lua-interpreter-helper-reading-and-false-delimiter-gap.md	LUA-STA
 docs/knowledge/lua-interpreter-json-reading-and-option-table-gap.md	LUA-STARTUP-READING.2.8.3	63d26055973c7d38b081a9123cfd4378321de5557b9eb9e73cc5c760ebef31f1
 docs/knowledge/lua-interpreter-local-variable-ceiling.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	dfb429f9476866d2e24de47e10ab378ac9f24aa55701eef80fafa337ad40b53c
 docs/knowledge/lua-interpreter-prefix-reading-and-iteration-option-gap.md	LUA-STARTUP-READING.2.8.1	eb82003931a9ea09221ab90d1b9460916867342f6cb489247965a6235422f509
-docs/knowledge/lua-invocation-and-callable-consumer-reading.md	LUA-STARTUP-READING.2.8.21	76eb3ea4d288623cc84015177397e07e65ea11bc3946572e6ce55e75894f2a43
+docs/knowledge/lua-invocation-and-callable-consumer-reading.md	LUA-STARTUP-READING.2.8.27	d6013079f590f97acc09daf3138f282d5365a30a6e2cfa832beea35e5cef8fdf
 docs/knowledge/lua-json-matching-reading-and-integer-encoding-gap.md	LUA-STARTUP-READING.2.8.5	f84d590e417227ccdbb9949bbb30a3999600e3b263cf1f89fc362bad84101a65
 docs/knowledge/lua-key-count-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.75.6.5	ff177bfc4c9794189063d730608a5d4af8aa5f4ea0eae48c62ab247aaaa73752
 docs/knowledge/lua-length-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.75.5	1327c984b36506e8295f865ba865910808863b4a906d6bfe873f42f25430b4e0
@@ -21,7 +21,7 @@ docs/knowledge/lua-named-capture-endpoint-origin-compatibility.md	TYPE-REFERENCE
 docs/knowledge/lua-native-backend-scaffold.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b74da2384e79abd4527ccfca4751aea9ac5b3fdd36b364cb6a56f5ad748565f7
 docs/knowledge/lua-native-full-pipeline-trace.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c3994e5715c787dab49c068894cef75e99cec5894115556f332a8f95cada8ab1
 docs/knowledge/lua-native-mcp-server-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f3947ee202714d536d63464bb370bbab8822dc9af8c4d9c0256df9b6f3904352
-docs/knowledge/lua-native-readme-and-action-ast-reading.md	LUA-STARTUP-READING.2.8.23	c7c1a0201feaa3498c5007ca78ceb98c75aa0bd0291efe9fa48f1c7ee7025684
+docs/knowledge/lua-native-readme-and-action-ast-reading.md	LUA-STARTUP-READING.2.8.27	022dc0c6cd6438892a4589adc1bab90474b6001577574aa276481a9dcf21b410
 docs/knowledge/lua-native-spec-loading-closeout.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	234a1aa95bc5bd7bdfa85cf61efb95cdfe0ea72145844eb1836e60ee55cecf28
 docs/knowledge/lua-native-spec-loading-split.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	edb1f82f788aa44056908076613fe41d1facf775a298803db5bd6debc4b0c9e2
 docs/knowledge/lua-native-spec-pipeline.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	58c8f7a156ab1072d2cb7a33aac4496d4d16183b04b765eca092eb4f7f187410
@@ -42,7 +42,7 @@ docs/knowledge/lua-package-generated-runtime-cursor-reading.md	LUA-STARTUP-READI
 docs/knowledge/lua-package-named-capture-scoped-callback-reading.md	LUA-STARTUP-READING.2.2.4.1	5c754380594864436f9ae1774ae6210c1a0691d8669da0c0762893100a362619
 docs/knowledge/lua-package-pipeline-corpus-frontend-reading.md	LUA-STARTUP-READING.2.2.3	79b1f8e00c5cd9f82bd2443708bc0bcc4dce082bd84a4ef21d3d4c1c26c1948c
 docs/knowledge/lua-package-validation-function-registry-reading.md	LUA-STARTUP-READING.2.2.3	5fde827d2ab3701e62a780e59abdd7a992fce4be2c4a1e7860ad3ffdec59a652
-docs/knowledge/lua-parser-authority-reading-and-member-omission.md	LUA-STARTUP-READING.2.7.1	16f42a14b7c9d123c0d9259e76f8df18189fcf62e28b12f615cbf90b4b1471e1
+docs/knowledge/lua-parser-authority-reading-and-member-omission.md	LUA-STARTUP-READING.2.8.27	5ec01de9107811118493381226969172dc2daac2fc8cd9673f793bb312d1b2b5
 docs/knowledge/lua-presence-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	53ed39a11a67f33425eea606d2977c7d0ecbf0362c3354502d655a3d91d9369a
 docs/knowledge/lua-primary-cli-adapter.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9fdf53115d7e82e9c9f04d2beeaa5d60f5aca331f483a088ca91e8424662d114
 docs/knowledge/lua-primary-cli-no-drift-closeout.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	01cba807c61868cad3693b082d2544137c7ce2f279397a3bc8699e0ac4b21363
