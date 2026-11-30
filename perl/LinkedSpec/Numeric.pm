@@ -144,7 +144,10 @@ sub evaluate {
  } elsif ($helper eq 'num_ceil') {
   $result = POSIX::ceil($numbers[0]);
  } elsif ($helper eq 'num_round') {
-  $result = $numbers[0] >= 0 ? POSIX::floor($numbers[0] + 0.5) : POSIX::ceil($numbers[0] - 0.5);
+  $result = int($numbers[0]);
+  my $fraction = $numbers[0] - $result;
+  ++$result if $fraction >= 0.5;
+  --$result if $fraction <= -0.5;
  } elsif ($helper eq 'num_min') {
   $result = $numbers[0];
   foreach my $number (@numbers[1 .. $#numbers]) {

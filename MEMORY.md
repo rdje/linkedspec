@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `340b7e44a08aa5aae2d17bdbd4475f96f6605abf` — clean activation for Lua exact quotient and remainder.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.13.1.4`, subject `LUA-STARTUP-READING.2.13.1.4: preserve Lua quotients and divisor-signed remainders`.
-- active_work_unit: `LUA-STARTUP-READING.2.13.5.1` owns Perl near-half rounding through `LinkedSpec::Numeric` and normal Get.
+- activation_commit: `6da365c1aa251be1632abf520c7bda90a1f275ea` — clean activation for Perl rounding.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.13.5.1`, subject `LUA-STARTUP-READING.2.13.5.1: preserve Perl rounding at half boundaries`.
+- active_work_unit: `LUA-STARTUP-READING.2.13.5.2` owns Perl divisor-signed remainder for wide numbers.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Repair the Perl near-half result without discarding represented integers. Exercise the helper, normal Get and the book example.
+- next_action: Repair Perl wide modulo on represented integers, including signed divisors, then verify the direct helper and normal Get.
 - in_flight_uncommitted: None after landing this slice; no running job.
-- latest_checkpoint: Both Lua hosts pass large quotient and signed remainder checks and the book. Lua arithmetic implementation is focused-checked. Independent carrier verification remains .2.13.2-owned.
+- latest_checkpoint: Perl preserves near-half and held integer rounding through the direct helper, Get and the book. Lua arithmetic carrier proof remains .2.13.2-owned.
 - current_home: Use lua-recognition-numeric-semantic-reading-and-copy-gaps.md through the Knowledge Map for numeric arithmetic and Lua/Perl replay.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.

@@ -12,7 +12,7 @@ answers:
   - which task owns Lua semantic diagnostic null preservation
   - which current Lua semantic foundation and scoped binding checks passed
 date: 2026-09-12
-status: Lua numeric helpers focused-checked; independent carrier, Perl reference and diagnostic copy repairs remain open
+status: Lua numeric helpers and Perl rounding focused-checked; independent carrier, Perl remainder and diagnostic copy remain open
 tags: [lua, reading, numeric, recognition, semantic, diagnostics, null, validation]
 evidence: "LUA-STARTUP-READING.1.16 reads 1500 fragments /46858 bytes from 1c74ad498b0e1448d43739e4c7cabf496a646ea9. Source382, outcome122, scoped26 and boundary10 controls pass per host, 1080 assertions total. Native/reconstructed numeric observations and isolated diagnostic-copy observations have separate repair ownership. Nine Perl Get/lowering cases and neutral numeric55/18 plus semantic6/20/128 checks pass. Cumulative16/51,19651 fragments/815109 bytes."
 reverify:
@@ -147,7 +147,11 @@ by `.2.13.1.2`. `.2.13.1.3` owns products and `.2.13.1.4` owns quotient and rema
 For `num_round("0.49999999999999994")` and its negative, both Lua hosts and Perl
 previously return `1` and `-1`. The intermediate addition of `0.5` rounds to
 `1` before the floor. The exact fractions are below the tie and should round to
-zero. The Lua tests now return zero. Perl ownership is `.2.13.5.1`.
+zero. The Lua tests now return zero. Perl `.2.13.5.1` also rounds from the
+fractional part, preserving the held integer part and separating tie admission
+from any adjustment. Direct `LinkedSpec::Numeric` and normal Get now return
+zero for both signs and retain `9007199254740993` on 64-bit Perl. Exact ties,
+ordinary receiver cases, neutral scalar semantics and the book example pass.
 Perl also returns `0` for `num_mod(9223372036854775807,3)` and the `-3` form.
 The exact divisor-signed results are `1` and `-2`. The current quotient loses
 low bits before multiplication. `.2.13.5.2` owns that repair. LuaJIT's input for

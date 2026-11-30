@@ -98,6 +98,25 @@ for `num_eq(9223372036854775807,9223372036854775808.0)` and `0` for the correspo
 `num_lt`. These qualified reference observations are preserved; the separate
 precision/coercion decision remains pending.
 
+### Perl rounding
+
+Perl's `num_round` rounds exact halves away from zero. A represented value just
+below half rounds to the nearest integer, and an already represented integer
+keeps its exact value. On the supported 64-bit Perl, this spec returns
+`[0,0,1,-2,9007199254740993]` for input `x`.
+
+```text
+Top::
+ /x/ -> Done {
+   return([
+     num_round("0.49999999999999994"), round("-0.49999999999999994"),
+     num_round(0.5), num_round(-1.5), num_round(9007199254740993)
+   ])
+ }
+Done:
+ /x/
+```
+
 ### Lua absolute value and rounding
 
 `num_abs` returns the positive magnitude of the smallest PUC Lua integer,

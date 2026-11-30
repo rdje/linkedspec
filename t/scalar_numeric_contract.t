@@ -47,6 +47,44 @@ like(
  'independently loadable generated source declares its numeric dependency',
 );
 
+subtest 'Perl rounds from the represented fraction' => sub {
+ my @cases = (
+  ['0.49999999999999994', 0], ['-0.49999999999999994', 0],
+  ['0.5', 1], ['-0.5', -1], ['1.5', 2], ['-1.5', -2],
+  ['0.5000000000000001', 1], ['-0.5000000000000001', -1],
+  ['-0.0', 0], [' 0.5', undef], [JSON::PP::true, undef],
+ );
+ foreach my $case (@cases) {
+  my ($value, $expected) = @$case;
+  my $result = LinkedSpec::Numeric::evaluate('num_round', $value);
+  is($json->encode($result), $json->encode($expected), "round($value)");
+ }
+
+ my $large = '9007199254740993';
+ my $represented = 0 + $large;
+ my $expected_integer = $json->encode($represented);
+ is(
+  $json->encode(LinkedSpec::Numeric::evaluate('num_round', $large)),
+  $expected_integer,
+  'round keeps the represented large integer',
+ );
+
+ my $source = <<'SPEC';
+Top::
+ /x/ -> Done {
+   return([
+     num_round("0.49999999999999994"), round("-0.49999999999999994"),
+     num_round(0.5), num_round(-1.5), num_round(9007199254740993)
+   ])
+ }
+Done:
+ /x/
+SPEC
+ my $parse = LinkedSpec::Get(\$source);
+ my $input = 'x';
+ is($json->encode($parse->(\$input)), "[0,0,1,-2,$expected_integer]", 'public rounding values');
+};
+
 subtest 'scalar numeric calls and receivers compose inside deferred codeblocks' => sub {
     my @cases;
     foreach my $name (qw(cases effects stability receiver-invalid terminals pipelines sort-kinds count-first registered-pipelines)) {

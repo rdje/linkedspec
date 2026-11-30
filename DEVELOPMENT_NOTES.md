@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-30 — preserve Perl rounding at half boundaries
+
+Perl now separates the whole part and fraction before testing the half threshold. The final authored Get example reproduces the old near-half and large-integer failures with the exact original module preloaded in an isolated process. The first example used a direct default E block and reproduced the existing omission owned by SESSION-STARTUP-READING.27. The corrected example uses an explicit action edge and passes, along with the direct and receiver regressions.
+
 ## 2026-11-30 — preserve Lua quotients and divisor-signed remainders
 
 The prior floor-of-floating-quotient formula could lose low bits or wrap before the remainder was derived. Native signed integer modulo, exact decimal-chunk division for lossy mixed cases, and sign-adjusted fmod preserve both Lua hosts' represented operands. Large exact PUC quotients use the same decimal division. Independent exact controls and both book runs pass. Lua carrier proof is separate. The confirmed Perl rounding and remainder defects are next.

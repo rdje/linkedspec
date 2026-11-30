@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua preserves large quotients and signed remainders. Perl rounding is next.
+Perl preserves rounding at half boundaries. Wide remainder is next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.13.1.4 preserves exact whole-number quotients and divisor-signed remainders.
+LUA-STARTUP-READING.2.13.5.1 preserves exact half thresholds and represented integers in Perl.
 
 ## Next Action
 
-Repair Perl near-half rounding under LUA-STARTUP-READING.2.13.5.1.
+Repair Perl wide signed remainders under LUA-STARTUP-READING.2.13.5.2.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.13.5.1 — Perl rounding passes through normal Get, the direct helper and the book.
 - LUA-STARTUP-READING.2.13.1.4 — Large quotients and signed remainders pass on both Lua hosts.
 - LUA-STARTUP-READING.2.13.1.3 — Signed products, zero and non-finite controls pass on both Lua hosts.
 - LUA-STARTUP-READING.2.13.1.2 — Signed sums, ranges and means pass on both Lua hosts.
@@ -29,7 +30,6 @@ Repair Perl near-half rounding under LUA-STARTUP-READING.2.13.5.1.
 - LUA-STARTUP-READING.2.8.17 — Typed registry options, staged execution, stitching and tracing pass per host.
 - LUA-STARTUP-READING.2.8.15 — Typed seed errors, exact cumulative counts and exhaustion pass.
 - LUA-STARTUP-READING.2.8.13 — Validator table, strict, trace and pipeline checks pass per host.
-- LUA-STARTUP-READING.2.8.11 — Parser and loaded options plus the named/path and trace pipeline pass.
 
 ## History
 

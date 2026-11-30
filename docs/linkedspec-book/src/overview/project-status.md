@@ -1869,8 +1869,13 @@ See the [Lua product example](../dsl/values-containers-and-flow-helpers.md#lua-p
 operands. Both Lua hosts preserve the divisor's sign for a nonzero remainder and
 operate on the values they represent. See the
 [Lua division example](../dsl/values-containers-and-flow-helpers.md#lua-quotients-and-remainders).
-Independent carrier verification remains under `.2.13.2`. Perl near-half
-rounding and wide remainder repairs are scheduled under `.2.13.5`.
+Independent carrier verification remains under `.2.13.2`.
+
+**Perl rounding:** `num_round` preserves exact integer values and rounds using
+the represented fractional part. Both signs of a value just below the half
+magnitude round to zero, and exact ties keep their away-from-zero behavior.
+See the [Perl rounding example](../dsl/values-containers-and-flow-helpers.md#perl-rounding).
+Perl wide remainder repair remains scheduled under `.2.13.5.2`.
 
 **Known Lua semantic limitation — copied diagnostic null becomes an object:**
 a synthetic recognized diagnostic field `{"item":null,"flag":false}` becomes

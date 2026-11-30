@@ -2168,10 +2168,28 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Children: `.2.13.5.1`, `.2.13.5.2`.
 
 - ID: `LUA-STARTUP-READING.2.13.5.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `6da365c1aa251be1632abf520c7bda90a1f275ea`.
+  Scope: Perl `LinkedSpec::Numeric` rounding, normal Get and direct regression.
+  Task cap: Route two exact verification log rows to the coverage card.
+  Fixture correction: Use an action edge after confirming default E omission under SESSION-STARTUP-READING.27.
   Goal: Correct Perl round near a half and preserve represented integers.
   Evidence: Perl Get returns 1 and -1 for `num_round("0.49999999999999994")` and its negative. ADR0029 requires zero. `LinkedSpec::Numeric` adds/subtracts 0.5 before rounding, crossing the tie.
   Acceptance: Demonstrate exact threshold comparisons on the normal Get and helper routes and preserve exact half/invalid controls.
+  Verification tier: `focused`
+  Focused checks: Isolated exact preimage RED, selected scalar and receiver GREEN, neutral55, book example/render.
+  Canonical trigger: None. Numeric evaluation only.
+  Claim verification: none: Deterministic rounding and return-value controls.
+  Verification: Old module fails both near-half signs, exact integer and Get. New module passes all focused checks and the book.
+  Commit: `LUA-STARTUP-READING.2.13.5.1: preserve Perl rounding at half boundaries`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Near-half and large integer rounding fail through the helper and Get.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Adding or subtracting a half first rounds the intermediate.
+  - [x] **FIX** — Test the represented fraction.
+  - [x] **ADDRESSED (verified)** — Both signs and exact integer cases pass.
+  - [x] **NO REGRESSION** — Existing exact ties, invalid, neutral and receiver cases pass.
+  - [x] **LOCKSTEP** — The corrected book example runs through Get.
 
 - ID: `LUA-STARTUP-READING.2.13.5.2`
   Status: `pending`
@@ -3189,7 +3207,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.13.5.1` | `pending` | Repair the confirmed Perl near-half rounding defect. |
+| 1 | `LUA-STARTUP-READING.2.13.5.2` | `pending` | Preserve wide divisor-signed remainders in Perl. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
@@ -3290,9 +3308,9 @@ All initially reached Lua package groups pass focused checks.
 
 - `2026-09-13` .1.42: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-13` .1.41: Lua .1.41 reads package lines 4853-6352 in eight complete windows: 1,500 fragments /64,241 bytes; cumulative 41/51, 57,040 fragments /2,170,080 bytes. All 99 Lua sources remain baseline-identical; 77 files are fully read. Both installed hosts pass 25 safe complete selected package groups each, 50 total: fresh all-family and accepted-eight generated children, compiled/matching/runtime diagnostics, cursor views and anonymous captures. The entire native malformed-regex group 5193-5215 stays unexecuted under existing .2.3; no failure is induced. Existing .2.1 gains exact matching/status/trace qualifications; no new repair node. All thirty-three repair roots and earlier failures remain open. Next .1.42 reads package lines 6353-7852; named arguments and startup/ADR0118 prerequisites remain unchanged.
+- `2026-09-13` .1.41: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-13` .1.40: Lua .1.40 reads package lines 3353-4852 in eight complete windows: 1,500 fragments /62,438 bytes; cumulative 40/51, 55,540 fragments /2,105,839 bytes. All 99 Lua sources remain baseline-identical; 77 files are fully read. Both installed hosts pass 22 complete selected package groups each, 44 total: staged dispatch, function execution, compiled descriptors and generated modules. Ten generated families match native values in process; fresh valid and malformed-payload children verify exact output, typed failures and cleanup. Existing .2.1 gains precise runtime/generated stage-pointer qualifications; no new repair node. All thirty-three repair roots and earlier failures remain open. Next .1.41 reads package lines 4853-6352; named arguments and startup/ADR0118 prerequisites remain unchanged.
+- `2026-09-13` .1.40: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
 - `2026-09-13` .1.39: Lua .1.39 reads package lines 1956-3352 in eight complete windows: 1,397 fragments /65,503 bytes; cumulative 39/51, 54,040 fragments /2,043,401 bytes. All 99 Lua sources remain baseline-identical; 77 files are fully read. Both installed hosts pass 34 complete selected package groups each, 68 total: source validation, fixed/variadic/final-codeblock records, ActionIR and registry behavior. All 102 rule-only corpus sources validate; exact 250 names and seven named-mark helpers pass. Existing .2.1 gains precise validation/count and nested-copy qualifications; no new repair node. All thirty-three repair roots and earlier failures remain open. Next .1.40 reads package lines 3353-4852; named arguments and startup/ADR0118 prerequisites remain unchanged.
 
