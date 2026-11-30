@@ -2146,12 +2146,27 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.13.3`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `a5deda512723ad7d9a46d68ecf21c1bdf00594db`.
+  Scope: Lua typed source-slice adapter and focused input cursor regression.
+  Task cap: Route exact original verification log rows to the coverage card.
   Goal: Clip typed input-slice widths before potentially overflowing endpoint arithmetic.
   Dependencies: Startup .3/.4/.5; parent .2.13, supported-PUC .2.2 and shared count policy .60.2.
   Acceptance: Bound nonnegative width to remaining source length before addition, preserving Unicode scalar positions, empty/end spans and established invalid-input handling. Independently verify max-integer behavior; do not copy Perl floating substr fallback or widen numeric-string acceptance. Coordinate Dart .2.14 and Julia count handling.
-  Verification: .1.20 retains twelve native/reconstructed rows per host and six fresh Perl facade/lowering/source controls.
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Input cursor and typed source-location suites plus book example on both Lua hosts.
+  Canonical trigger: None. Independent carrier proof remains .2.13.4-owned.
+  Claim verification: none: Deterministic typed slice boundaries.
+  Verification: Old PUC5.4.8 returns null at four nonzero starts, on each targeted route. Both Lua hosts now agree on all focused wide, Unicode and invalid controls. Historical .1.20 retained separately.
+  Commit: `LUA-STARTUP-READING.2.13.3: clip wide Lua input-slice widths before adding`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Public Lua input cursor regression returns null at four nonzero starts.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Typed source adapter adds start and width before bounding to length.
+  - [x] **FIX** — Clip to remaining scalars, then calculate the end.
+  - [x] **ADDRESSED (verified)** — Native, plan and fresh-source focused outputs agree on both hosts.
+  - [x] **NO REGRESSION** — Empty, Unicode, zero, negative, textual and invalid controls and typed-location suites pass.
+  - [x] **LOCKSTEP** — Book reference and executable example show the verified clipping behavior.
 
 - ID: `LUA-STARTUP-READING.2.13.4`
   Status: `pending`
@@ -3224,7 +3239,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.13.3` | `pending` | Clip typed input-slice widths before adding to a Lua scalar position. |
+| 1 | `LUA-STARTUP-READING.2.14.1` | `pending` | Preserve typed null at both Lua semantic diagnostic copy boundaries. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
@@ -3333,9 +3348,9 @@ All initially reached Lua package groups pass focused checks.
 
 - `2026-09-13` .1.38: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-13` .1.37: Lua .1.37 completes cursor-execution, generated-source, normalization and option-removal tests and reads package lines 1-463 in eleven complete windows: 1,500 fragments /59,736 bytes; cumulative 37/51, 51,151 fragments /1,912,415 bytes. All 99 Lua sources remain baseline-identical; 77 files are fully read. Both installed hosts pass 1,136 assertions: execution108, generated106, normalization258 and removal96 each, plus five complete package-prefix groups each. Fresh child processes verify generated-v2 execution and version-before-payload rejection; current generated ledger passes and prior cursor-neutral inputs remain exact. No new repair node or guidance extension; all thirty-three repair roots and earlier failures remain open. Next .1.38 reads package lines 464-1955; named arguments and startup/ADR0118 prerequisites remain unchanged.
+- `2026-09-13` .1.37: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-13` .1.36: Lua .1.36 completes root-core, root-routes, cursor-admission and cursor-descriptor tests and reads cursor-execution lines 1-327 in ten complete windows: 1,500 fragments /55,300 bytes; cumulative 36/51, 49,651 fragments /1,852,679 bytes. All 99 Lua sources remain baseline-identical; 73 files are fully read. Both installed hosts pass 2,662 assertions: root99, routes106, cursor119, descriptor912 and execution-prefix95 each. Root routes execute current-host emitted modules; cursor admission checks emitted text, and descriptor equivalence accounts for logical source identity. Fresh cursor8/0/60/public30/28 passes; prior root-neutral inputs remain byte-identical. Existing .2.1 owns precise count, identity and stage guidance qualification; all thirty-three repair roots and earlier failures remain open. Next .1.37 completes cursor execution and reads generated/normalization/removal/package ranges; named arguments and startup/ADR0118 prerequisites remain unchanged.
+- `2026-09-13` .1.36: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
 - `2026-09-13` .1.35: Lua .1.35 completes recursive-observation, repeated-action and root-selection admission tests and reads root-core lines 1-204 in eight complete windows: 1,500 fragments /55,021 bytes; cumulative 35/51, 48,151 fragments /1,797,379 bytes. All 99 Lua sources remain baseline-identical; 69 files are fully read. Both installed hosts pass 828 assertions: recursive43, repeated175, root-admission139 and root-core-prefix57 each. Loaded emitted modules execute in the current host; observation binds rejected/aborted records before propagating typed errors. Neutral typed14/0/231, repeated8/0/54 and root7/0/54 pass. Existing .2.1 owns precise public-closeout guidance qualification; all thirty-three repair roots and earlier failures remain open. Next .1.36 completes root core/routes and reads rule-local cursor ranges; named arguments and startup/ADR0118 prerequisites remain unchanged.
 

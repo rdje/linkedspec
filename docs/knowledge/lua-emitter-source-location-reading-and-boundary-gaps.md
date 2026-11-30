@@ -7,16 +7,19 @@ answers:
   - "can rejected Lua source positions produce non serializable diagnostics"
   - "does Lua accept infinity as a typed Position"
   - "why does Lua input_slice return null for a maximum integer width"
+  - "how does Lua clip a maximum input_slice width in scalar coordinates"
   - "how does Lua input_slice compare with Perl for a large floating width"
   - "what did Lua startup reading group 20 cover"
 date: 2026-09-13
-status: Focused generated option validation passes. Exact reading and other repair owners are retained.
+status: Focused generated option validation and wide Lua input-slice clipping pass. Independent proof and other repairs retain their owners.
 tags: [lua, source-emitter, source-location, options, numeric, startup]
 evidence: "LUA-STARTUP-READING.1.20; clean activation 028d4158ee753c7a678df2470ba0e07feb0dc730. Four exact ranges /1,500 fragments /54,002 bytes; eight complete reading windows. Typed240 and generated106 assertions pass per installed host, 692 total; 112 complete diagnostic observations and six independent Perl facade/lowering/source controls. All source remains unchanged."
 reverify:
   - "Run the exact managed replay below; its expected defects describe observations, not desired behavior."
   - "bash tools/run_lua_project_data.sh puc lua/test/typed_source_location_contract_test.lua"
   - "bash tools/run_lua_project_data.sh luajit lua/test/typed_source_location_contract_test.lua"
+  - "bash tools/run_lua_project_data.sh puc lua/test/input_cursor_results_test.lua"
+  - "bash tools/run_lua_project_data.sh luajit lua/test/input_cursor_results_test.lua"
   - "bash tools/run_lua_project_data.sh puc lua/test/rule_local_cursor_generated_source_test.lua"
   - "bash tools/run_lua_project_data.sh luajit lua/test/rule_local_cursor_generated_source_test.lua"
   - "bash tools/run_python_project_data.sh tools/check_typed_source_location_contract.py"
@@ -141,6 +144,16 @@ spelling bypasses Perl's typed integer guard and enters host substr, returning a
 fact and repair ownership. Neither this reference fallback nor Lua's floating result
 is a newly selected cross-backend count policy. Capturing generated reference source
 is not an independent execution of an emitted reference artifact.
+
+The focused `.2.13.3` repair computes the available scalar width as
+`length - start` and limits the requested width before adding it to `start`.
+On supported PUC Lua 5.4.8 the exact old code returns null for the new
+`x🙂éZ` fixture's maximum widths at positions 1, 3, 4 and 7. The repaired
+native, plan and fresh-source routes return the corresponding full suffix,
+single-scalar suffix and empty strings. LuaJIT agrees. The same focused
+fixture preserves zero width, negative clamping, integral string handling,
+invalid operands and the large floating width. Both typed-location suites pass.
+Independent carrier verification remains `.2.13.4`-owned.
 
 ## Proof scope and capture hygiene
 

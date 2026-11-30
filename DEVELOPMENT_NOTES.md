@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-30 — clip wide Lua input slices
+
+PUC Lua 5.4.8 returned null for a maximum integer width at positions 1, 3, 4 and 7 because the typed adapter added the width before clipping. Limit the width to the remaining scalar length before adding it. Both Lua hosts pass selected native, plan and fresh-source input-cursor checks, the typed-location suite and the book example. Independent carrier proof stays under .2.13.4.
+
 ## 2026-11-30 — preserve wide Perl remainders
 
 The floor of a floating quotient lost low bits for wide whole inputs. Perl now uses native divisor-signed modulo when both operands fit and core Math::BigInt on the exact represented operands otherwise. Local rounding settings keep the operation exact. The isolated preimage fails seven assertions. The selected scalar and receiver controls, neutral contract, independent 19-case integer oracle and book example pass.

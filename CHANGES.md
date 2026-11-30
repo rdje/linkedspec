@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-30 — clip wide Lua input slices
+
+LUA-STARTUP-READING.2.13.3 clips `input_slice` widths before calculating the end. Both Lua hosts return the available Unicode suffix or the empty string at end. Focused input-cursor, typed-location and book checks pass.
+
 ## 2026-11-30 — preserve wide Perl remainders
 
 LUA-STARTUP-READING.2.13.5.2 keeps the divisor's sign and exact native integer results for `num_mod`, including whole operands wider than the native integer range. Focused Get, helper and book checks pass.

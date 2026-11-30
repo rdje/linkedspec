@@ -312,7 +312,8 @@ function AdapterMethods:source_slice(start_offset, width, rule_label, projection
   local length = self:source_length()
   if length == nil then return nil end
   local start = math.min(start_offset, length)
-  local finish = math.min(start + width, length)
+  local clipped_width = math.min(width, length - start)
+  local finish = start + clipped_width
   local span = self:span_from_scalars(start, finish, rule_label, projection)
   if span == nil then return nil end
   return compatible(function()

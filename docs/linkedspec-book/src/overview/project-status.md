@@ -1747,17 +1747,17 @@ Lua `.2.21.1/.2.21.2` own finite input validation and independent diagnostic pro
 No infinite Position is created, and ordinary-spec or MCP propagation has not
 been demonstrated. This differs from the private recognition-state issue below.
 
-**Known Lua input-slice limitation — integer width can overflow before clipping:**
-on `xabc`, `input_slice(1,9223372036854775807)` returns null on installed PUC Lua
-in both native and reconstructed execution. LuaJIT and the reference return `abc`.
-Starting at 3 similarly loses `c`; starting at 4 loses the valid empty suffix.
-The adapter adds the start and width before clipping, so PUC integer arithmetic
-wraps the endpoint negative. Lua `.2.13.3/.2.13.4` own safe clipping and supported
-carrier proof, coordinated with the existing Dart typed-slice repair.
-A floating width of `100000000000000000000.0` returns `abc` on both Lua hosts but
-`ab` on Perl through its already known host fallback. Shared startup `.60.2`
-retains count-policy and reference-fallback repair; that output is not a newly
-selected portable rule. Exact evidence for these three limitations:
+**Lua input-slice clipping:** both Lua hosts clip the width before calculating
+the endpoint. On `xabc`, a maximum integer width from positions 1, 3 and 4
+returns `"abc"`, `"c"` and `""`. Focused input-cursor and typed-location checks
+pass, including Unicode scalar boundaries. Independent carrier verification
+remains under `.2.13.4`. See the
+[Lua input-slice examples](../dsl/values-containers-and-flow-helpers.md#lua-input-slice-clipping).
+
+The historical floating-width case `input_slice(1,100000000000000000000.0)` on
+`xabc` returns `"abc"` on both Lua hosts and `"ab"` through Perl's host fallback.
+Shared startup `.60.2` owns the count-policy and reference-fallback repair.
+The historical comparison is in
 `docs/knowledge/lua-emitter-source-location-reading-and-boundary-gaps.md`.
 
 **Lua recognition coordinates:** the private frame constructor and mark setter

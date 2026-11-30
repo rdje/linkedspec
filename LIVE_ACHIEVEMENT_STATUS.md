@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Perl preserves wide remainders. Lua input-slice clipping is next.
+Lua clips wide input slices. Semantic diagnostic null preservation is next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.13.5.2 preserves exact native integer and divisor-signed remainders in Perl.
+LUA-STARTUP-READING.2.13.3 clips wide input-slice widths before adding them to a Unicode scalar offset.
 
 ## Next Action
 
-Clip the width of typed Lua input slices under LUA-STARTUP-READING.2.13.3.
+Preserve typed null during Lua semantic diagnostic copying under LUA-STARTUP-READING.2.14.1.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.13.3 — Both Lua hosts pass focused wide input-slice and typed-location checks.
 - LUA-STARTUP-READING.2.13.5.2 — Perl wide remainders pass through normal Get, the direct helper and the book.
 - LUA-STARTUP-READING.2.13.5.1 — Perl rounding passes through normal Get, the direct helper and the book.
 - LUA-STARTUP-READING.2.13.1.4 — Large quotients and signed remainders pass on both Lua hosts.
@@ -29,7 +30,6 @@ Clip the width of typed Lua input slices under LUA-STARTUP-READING.2.13.3.
 - LUA-STARTUP-READING.2.8.21 — Typed function options, real staged bodies, cache, trace and source ID pass per host.
 - LUA-STARTUP-READING.2.8.19 — Typed trace errors, file retention, quiet reset and native tracing pass per host.
 - LUA-STARTUP-READING.2.8.17 — Typed registry options, staged execution, stitching and tracing pass per host.
-- LUA-STARTUP-READING.2.8.15 — Typed seed errors, exact cumulative counts and exhaustion pass.
 
 ## History
 

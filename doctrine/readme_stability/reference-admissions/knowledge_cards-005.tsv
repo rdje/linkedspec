@@ -90,7 +90,7 @@ docs/knowledge/lua-diagnostic-slot-gap-consumer-reading.md	LUA-STARTUP-READING.2
 docs/knowledge/lua-diagnostics-trace-boundary.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c571601e2462194fa097e53baca6530bb27029d31d6a3cbfcb5d60fe9e51ff01
 docs/knowledge/lua-direct-loader-roles.md	TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.0	d591c8294c1b73e542a274ba1988f6f328fd566893db21018757f75536eac723
 docs/knowledge/lua-duplicate-regex-slot-identity-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b71e1dfea89a88a663fe244c594d030c3459e6736327d1e9f0289c2d78005b71
-docs/knowledge/lua-emitter-source-location-reading-and-boundary-gaps.md	LUA-STARTUP-READING.2.11.1	609b3f6836e91bfd4bc1c5ace8ff88ca375fdfaebd7394758d20449cc60189b5
+docs/knowledge/lua-emitter-source-location-reading-and-boundary-gaps.md	LUA-STARTUP-READING.2.13.3	05867a3f9f03c136ea29f3a61966e216d5ad7e981b4173259d6b3e59e2dbe986
 docs/knowledge/lua-emptiness-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	1e677f6bc02fc60e7bde9be6e6afad367af4ee24a77c58714eb1f5e373c09f83
 docs/knowledge/lua-exhaustive-runtime-call-audit.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	da3ed18f7d10960a3c45323c934be4bd63248ac670ec80217b51b6dbf678f07e
 docs/knowledge/lua-explicit-callable-codeblock-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d23133a03bb8ac5f07125e46d174e3f322640c45d0ae57923454705bd5ce103f

@@ -254,6 +254,32 @@ The maximum-scalar Perl reference case returns the expected sort but emits sourc
 validation diagnostics for U+FFFF/U+10FFFF. That source boundary has a separate
 repair owner; no clean file/transport admission is claimed for those characters.
 
+### Lua input-slice clipping
+
+`input_slice` uses zero-based Unicode scalar offsets into the whole input.
+Lua clips the start to the end of input and clips the width to the available
+length. A zero width or a start at or beyond the end returns the empty string.
+
+| Expression on `x🙂éZ` | Result on PUC Lua and LuaJIT |
+| --- | --- |
+| `input_slice(1,9223372036854775807)` | `"🙂éZ"` |
+| `input_slice(3,9223372036854775807)` | `"Z"` |
+| `input_slice(4,9223372036854775807)` | `""` |
+| `input_slice(7,9223372036854775807)` | `""` |
+| `input_slice(1,1)` | `"🙂"` |
+| `input_slice(1,"2.0")` | `undef` |
+
+This spec returns `["🙂éZ","","🙂"]` for input `x🙂éZ`.
+
+```text
+Top::
+ -> Done {
+   return([input_slice(1,9223372036854775807), input_slice(4,9223372036854775807), input_slice(1,1)])
+ }
+Done:
+ /x/
+```
+
 ### Current Dart slice clipping
 
 Dart array `slice`, character `substr` and whole-input `input_slice` clip an

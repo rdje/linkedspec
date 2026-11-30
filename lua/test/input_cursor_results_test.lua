@@ -41,6 +41,20 @@ local function check_action(label,action,expected)
   check_selection(label,source,"name=Alpha",expected)
 end
 check_selection("unchanged frozen target",fixture("spec"),"name=Alpha",fixture("json"))
+check_selection("clip wide input slices in scalar coordinates", [=[
+Top::
+ -> Done {
+   return([
+     input_slice(0,9223372036854775807), input_slice(1,9223372036854775807),
+     input_slice(3,9223372036854775807), input_slice(4,9223372036854775807),
+     input_slice(7,9223372036854775807), input_slice(1,100000000000000000000.0),
+     input_slice(1,1), input_slice(1,0), input_slice(-1,2), input_slice(1,-1),
+     input_slice(1,"2"), input_slice(1,"2.0"), input_slice(1,true)
+   ])
+ }
+Done:
+ /x/
+]=], "x🙂éZ", '["x🙂éZ","🙂éZ","Z","","","🙂éZ","🙂","","x🙂","","🙂é",null,null]')
 check_action("with actual kinds and outer scope",[=[
  order="";value="outer";
  a=input_text().with() {return(value)}.take({order=cat(order,"A");1});
