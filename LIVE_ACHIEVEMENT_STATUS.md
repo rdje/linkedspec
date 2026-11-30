@@ -6,7 +6,7 @@ Lua preserves typed null in semantic diagnostic copies. Rejected query evidence 
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.14.1 preserves typed diagnostic null across compilation and projection.
+LUA-STARTUP-READING.2.24.14 removes seven reproducible local test copies.
 
 ## Next Action
 
@@ -14,6 +14,7 @@ Preserve false values in rejected Lua semantic query evidence under LUA-STARTUP-
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.24.14 — Seven reproducible local test copies removed and confirmed absent.
 - LUA-STARTUP-READING.2.14.1 — Both Lua hosts pass focused diagnostic null and detachment checks.
 - LUA-STARTUP-READING.2.13.3 — Both Lua hosts pass focused wide input-slice and typed-location checks.
 - LUA-STARTUP-READING.2.13.5.2 — Perl wide remainders pass through normal Get, the direct helper and the book.
@@ -29,7 +30,6 @@ Preserve false values in rejected Lua semantic query evidence under LUA-STARTUP-
 - LUA-STARTUP-READING.2.8.25 — Prefix validation and offline classifier preparation pass on both Lua hosts.
 - LUA-STARTUP-READING.2.8.23 — Typed parser errors, cache and both body parsing routes pass per host.
 - LUA-STARTUP-READING.2.8.21 — Typed function options, real staged bodies, cache, trace and source ID pass per host.
-- LUA-STARTUP-READING.2.8.19 — Typed trace errors, file retention, quiet reset and native tracing pass per host.
 
 ## History
 

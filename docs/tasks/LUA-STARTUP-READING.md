@@ -2666,6 +2666,17 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Verification: Five exact extracts removed and absent. Rust cache census retained.
   Commit: `LUA-STARTUP-READING.2.24.13: clean consumed Lua test extracts`
 
+- ID: `LUA-STARTUP-READING.2.24.14`
+  Status: `done`
+  Activation commit: `b3fc80fc5ccdfd1be213a12b14d2c31eede15470`
+  Goal: Remove seven reproducible local test copies.
+  Verification tier: `focused`
+  Focused checks: Exact source, ignore, volume, references and residue.
+  Canonical trigger: Push.
+  Claim verification: none: Local disposal of reproducible copies.
+  Verification: Six book extracts and one Perl preimage absent. Rust caches retained.
+  Commit: `LUA-STARTUP-READING.2.24.14: clean consumed test copies`
+
 - ID: `LUA-STARTUP-READING.2.31`
   Status: `pending`
   Goal: Reject malformed function payload versions and source-inconsistent line metadata before staging and compilation.
