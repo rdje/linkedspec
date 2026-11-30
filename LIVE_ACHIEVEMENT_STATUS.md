@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua resolves indexed relations to published slots. Authored action-call sources are next.
+Lua preserves authored action-call source. Explicit child-slot match ownership is next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.16.4 resolves Lua indexed edges to the actual retained slot.
+LUA-STARTUP-READING.2.17.1 preserves Lua action call and binding source.
 
 ## Next Action
 
-Correlate Lua action calls and bindings to their authored source under LUA-STARTUP-READING.2.17.1.
+Restore explicit Lua child-slot match ownership under LUA-STARTUP-READING.2.18.1.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.17.1 — Both Lua hosts pass exact public call and binding source checks.
 - LUA-STARTUP-READING.2.16.4 — Both Lua hosts pass focused indexed target and public record lookup checks.
 - LUA-STARTUP-READING.2.16.3 — Both Lua hosts pass focused same-line slot and source checks.
 - LUA-STARTUP-READING.2.16.1 — Both Lua hosts pass focused mixed-slot order, source and query checks.
@@ -29,7 +30,6 @@ Correlate Lua action calls and bindings to their authored source under LUA-START
 - LUA-STARTUP-READING.2.13.1.1 — Both Lua hosts pass absolute-value and near-half rounding checks.
 - LUA-STARTUP-READING.2.12.1 — Non-finite rejection and live repetition controls pass on both Lua hosts.
 - LUA-STARTUP-READING.2.11.1 — Large integer decimals, direct copies and floating controls pass on both Lua hosts.
-- LUA-STARTUP-READING.2.10.1 — Both Lua hosts preserve false child values and pass indexed controls.
 
 ## History
 

@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-30 — preserve authored Lua call and binding source
+
+LUA-STARTUP-READING.2.17.1 preserves exact call and binding excerpts when a matcher or regex literal contains the same call-like text. Both Lua hosts pass the focused semantic and book checks.
+
 ## 2026-11-30 — resolve Lua indexed regex relations
 
 LUA-STARTUP-READING.2.16.4 links indexed edges to the actual retained regex records. Both Lua hosts pass focused duplicate, forward and backward target, public lookup and rule dispatch checks.

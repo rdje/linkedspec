@@ -1816,12 +1816,12 @@ target even when that target inherits the shared selector. Separate explicitly
 indexed members succeed. Shared startup `.70.1/.70.3` owns this Lua recurrence
 alongside the earlier backend evidence.
 
-**Known Lua semantic limitation — call source can point into a matcher:** when an
-action assigns `value = trim(" x ")`, a preceding `/(trim(x))/`,
-`/(?:trim(x))/` or `/ trim(x)/` matcher can supply the reported call and binding
-source `trim(x)`. Execution returns x, but the semantic source identifies the
-wrong occurrence. The plain `/trim(x)/` control reports the actual action source.
-Lua `.2.17.1/.2` own lexical/typed occurrence repair and exact source-span proof.
+**Lua action calls and bindings cite their authored source.** Both Lua hosts
+report the exact `trim(" x ")` excerpt after grouped, noncapturing or
+space-prefixed matchers. Focused checks cover nested calls, repeated names,
+quoted text, trailing comments and regex literals in function bodies.
+Independent carrier verification remains under `.2.17.2`.
+[Lua call and binding example](../public-api/semantic-introspection.md#lua-action-call-and-binding-source).
 
 **Known Lua runtime limitation — same-line parent matcher overrides child slot:**
 with Child slots `/a/` and `/b/`, this source currently matches x in Lua:

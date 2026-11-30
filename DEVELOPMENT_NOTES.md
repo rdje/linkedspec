@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-30 — preserve authored Lua call and binding source
+
+The projector skips parsed matcher byte ranges and uses the action parser's regex decision. Both hosts reproduce 22 exact source failures before the fix and pass grouped, spaced, nested and literal controls after it. The nested fixture uses a supported trailing spec comment. Focused call, staged/generated, graph and book checks pass. The four retained self-edge runtime cases return x before and after the fix. Independent carrier proof remains under .2.17.2.
+
 ## 2026-11-30 — resolve Lua indexed regex relations
 
 The projector maps compiled selectors to retained slot IDs before emitting relations. Both hosts reproduce ten preimage failures covering the wrong duplicate, missing target and unprojected parent. Both hosts pass focused static and public query checks, runtime projection and the book example. Exact compiled and native runtime observations match the preimage.

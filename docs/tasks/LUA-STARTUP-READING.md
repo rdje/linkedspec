@@ -2128,22 +2128,37 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — Book links the relation to an exact public slot excerpt.
 
 - ID: `LUA-STARTUP-READING.2.17`
-  Status: `pending`
+  Status: `active` / focused implementation complete; independent .2.17.2 remains
   Goal: Prevent regex matcher text from becoming an action call or binding's semantic source.
   Evidence: Reading .1.18 runs plain, grouped, noncapturing and whitespace-prefixed trim(x) matchers with an action assigning trim(" x "). All four execute x and query successfully on both hosts. The latter three call/binding records cite trim(x) inside the matcher, while typed RHS and independent authored byte ranges identify trim(" x "). regex_start rejects slash followed by an opening parenthesis or whitespace; scan_call_sites then indexes matcher calls and take_call_site consumes the wrong matching name.
   Children: `.2.17.1`, `.2.17.2`
   Dependencies: Startup .3/.4/.5 and .2.2 supported-PUC proof; keep shared grouped edges .70 and Julia .2.15 distinct.
   Acceptance: Correlate typed calls and RHS bindings to their exact authored action occurrences, preserving nested call order, valid regex syntax, comments, strings and Unicode source ceilings without executing target code during construction.
-  Verification: `pending` repair; .1.18 independently verifies all four complete two-host query responses and typed/RHS byte evidence.
+  Verification: Focused .2.17.1 passes, and independent .2.17.2 remains. Historical .1.18 responses and source retained.
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.17.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `bfbfaf8704a2540e0097ce1e2dd395d8a3556760`.
+  Scope: Exclude authored regex tokens from action-call and binding source correlation.
+  Task cap: Route exact original verification log rows to the coverage card.
   Goal: Repair lexical boundaries used by semantic action-call source matching.
   Dependencies: Parent .2.17 prerequisites and typed/source occurrence census.
   Acceptance: Freeze exact failing and control source spans independently; handle grouped, noncapturing and whitespace-prefixed regexes plus nested calls, quoted/comment decoys and repeated helper names. Preserve source ownership rather than skipping an arbitrary first call or weakening correlation failures.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Public call-core exact sources, staged/generated call projection, static graph, native comparison and book on both hosts.
+  Canonical trigger: None. Independent carrier proof remains .2.17.2-owned.
+  Claim verification: none: Deterministic source range and call order controls.
+  Verification: Both preimages fail 22 exact source checks. Both current hosts pass 188 call-core, 97 staged/generated and 207 static assertions, native comparison and book.
+  Commit: `LUA-STARTUP-READING.2.17.1: preserve authored Lua call and binding source`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Public call and binding lookups cite matcher text or a regex literal in place of the authored call.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The projector's scanner guesses regex boundaries and treats first matching text as the typed occurrence.
+  - [x] **FIX** — Skip exact parsed matcher ranges and reuse the action parser's regex decision.
+  - [x] **ADDRESSED (verified)** — Public excerpts and byte starts match the authored call and nested binding on both hosts.
+  - [x] **NO REGRESSION** — Repeated calls, quoted and trailing comment controls, staged records, static graph and native execution pass.
+  - [x] **LOCKSTEP** — The book example retrieves the exact public call and binding source.
 
 - ID: `LUA-STARTUP-READING.2.17.2`
   Status: `pending`
@@ -3347,7 +3362,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.17.1` | `pending` | Correlate Lua action calls and bindings to their authored members. |
+| 1 | `LUA-STARTUP-READING.2.18.1` | `pending` | Restore explicit child-slot match ownership in Lua. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
@@ -3484,9 +3499,9 @@ All initially reached Lua package groups pass focused checks.
 
 - `2026-09-13` .1.24: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-13` .1.23: Lua .1.23 completes the validator and reads the staged AST enrichment prefix in eight complete windows: 1,500 fragments /54,480 bytes; cumulative 23/51, 30,151 fragments /1,178,760 bytes. All 99 Lua sources remain baseline-identical; 41 files are fully read. Staged890 and gap392 assertions pass per installed host, 2,564 total. The 52 exact observations confirm false validator options and staged tagged-array member omission through private job identity and parent detachment, with zero callbacks and preserved caller inputs. .2.8.13/.14 own validator options; .2.25 owns complete staged shape validation and independent proof; .2.1 retains dated/current guidance reconciliation. Neutral staged123/public129 and gap63/public34 mutations pass as governance. All twenty-five Lua repair roots and earlier failures remain open. Next .1.24 completes staged enrichment and reads capture provenance and the parse-job prefix; named arguments and startup/ADR0118 prerequisites remain unchanged.
+- `2026-09-13` .1.23: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-13` .1.22: Lua .1.22 completes loader and spec parser reading and reads the validator prefix in eight complete windows: 1,500 fragments /44,459 bytes; cumulative 22/51, 28,651 fragments /1,124,280 bytes. All 99 Lua sources remain baseline-identical; 40 files are fully read. Root99 and standalone109 assertions pass per installed host, 416 total. The 88 complete observations locate unfinished edge blocks, argument-erasing fluents, distinct outer/validator regex handling and multiline quote-state loss under .2.24 with six bounded repair/proof children. Parser/loaded-engine false options extend .2.8.11/.12; .2.1 retains stale guidance and shared .54.3 now includes Lua regex recurrence. Neutral root7/0/54 and standalone14 mutations pass as governance. All twenty-four Lua repair roots and earlier failures remain open. Next .1.23 reads the validator suffix and staged AST enrichment prefix; named arguments and startup/ADR0118 prerequisites remain unchanged.
+- `2026-09-13` .1.22: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
 - `2026-09-13` .1.21: Lua .1.21 completes spec AST reading and reads the loader prefix in eight complete windows: 1,500 fragments /54,561 bytes; cumulative 21/51, 27,151 fragments /1,079,821 bytes. All 99 Lua sources remain baseline-identical; 38 files are fully read. Descriptor912 and root-route106 assertions pass per installed host, 2,036 total. The 208 complete observations locate native false-field defaults and typed JSON array/payload validation gaps under new .2.22/.2.23 repair/proof owners; .2.1 retains stale guidance. Startup .7 records the known process-group warning with independent matching-group and empty read-only census controls, without claiming the original group was established. Neutral resolution14/9/4 and cursor8/0/60 pass as governance. All twenty-three Lua repair roots and prior PUC observation failures remain open. Next .1.22 reads the loader suffix, spec parser and validator prefix; named arguments and startup/ADR0118 prerequisites remain unchanged.
 

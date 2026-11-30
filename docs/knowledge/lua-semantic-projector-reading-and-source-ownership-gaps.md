@@ -13,7 +13,7 @@ answers:
   - why do Lua and Perl disagree on same-line action match ownership
   - which evidence distinguishes Lua semantic projection from runtime match parity
 date: 2026-09-13
-status: mixed and same-line slots and indexed relations focused-checked; independent carrier and other source ownership repairs remain open
+status: regex slots, indexed relations and call-source boundaries focused-checked; independent carrier and runtime ownership repairs remain open
 tags: [lua, reading, semantic, source-correlation, regex, action-edges, runtime, verification]
 evidence: "LUA-STARTUP-READING.1.18 from cdf15066d507d5bced806dbee5139aeab203e270 reads 1,500 fragments /50,709 bytes. Four selected suites pass 591 assertions per installed host. Ten full semantic observations agree across hosts: three construction failures, three wrong-source cases, four successful controls. An additional 16 native/reconstructed matcher rows per host and eight reference Get executions locate same-line match ownership divergence. .2.16/.2.17/.2.18 and shared startup .70 own repairs."
 reverify:
@@ -172,6 +172,16 @@ rejects a slash followed by an opening parenthesis or whitespace, so
 `scan_call_sites`1124 indexes matcher text as calls. `take_call_site`1178 consumes
 the first matching name; its source is also copied into the RHS binding. Lua
 `.2.17.1/.2` own lexical/typed occurrence repair and exact public/carrier proof.
+
+`.2.17.1` excludes exact parsed matcher token ranges from the action occurrence
+scan. Both the occurrence scanner and its parenthesis matcher use the action
+parser's operator-versus-regex decision. Public call and binding lookups
+preserve exact UTF-8 source for plain, grouped, noncapturing, spaced and
+same-line matchers. The nested fixture covers repeated calls, a quoted decoy
+and a supported trailing spec comment. Grouped and spaced regex literals in
+function bodies also used to steal the call source, and now preserve the
+authored call. Both Lua hosts pass focused call-core, staged/generated and
+static graph checks and the book example. Independent `.2.17.2` proof remains.
 
 ## Reference discrepancy: explicit child match ownership
 

@@ -389,6 +389,7 @@ local function scan_member(source, range, elements, header, line_start, fail)
   local result = {
     range = range,
     regexes = {},
+    regex_stops = {},
     edges = {},
     lifecycle = nil,
     lifecycle_has_payload = false,
@@ -428,21 +429,25 @@ local function scan_member(source, range, elements, header, line_start, fail)
       result.lifecycle = kind.marker
     end
   end
-  if #result.regexes == 1 then
-    local occurrence = result.regexes[1]
-    occurrence.range = range
-    occurrence.flags = leading_regex_flags(text)
-  else
-    for _, occurrence in ipairs(result.regexes) do
-      local element = occurrence.element
-      local columns = regex_source_ranges[element]
-      if columns == nil then
-        correlation_fail(fail, "Authored regex occurrence has no source range", header.label)
-      end
-      occurrence.range = { start = line_start + columns.start, stop = line_start + columns.stop }
-      if source_slice(source, occurrence.range) ~= element.source then
+  for _, occurrence in ipairs(result.regexes) do
+    local element = occurrence.element
+    local columns = regex_source_ranges[element]
+    local token_range
+    if columns ~= nil then
+      token_range = { start = line_start + columns.start, stop = line_start + columns.stop }
+      if source_slice(source, token_range) ~= element.source then
         correlation_fail(fail, "Authored regex occurrence source differs", header.label)
       end
+      result.regex_stops[token_range.start] = token_range.stop
+    end
+    if #result.regexes == 1 then
+      occurrence.range = range
+      occurrence.flags = leading_regex_flags(text)
+    else
+      if token_range == nil then
+        correlation_fail(fail, "Authored regex occurrence has no source range", header.label)
+      end
+      occurrence.range = token_range
       occurrence.flags = ""
     end
   end
@@ -1100,18 +1105,6 @@ local function identifier_continue(byte)
   return identifier_start(byte) or (byte ~= nil and byte >= 0x30 and byte <= 0x39)
 end
 
-local function regex_start(source, index, start, stop)
-  local next_index = index + 1
-  local next_byte = source:byte(next_index + 1)
-  if next_index >= stop or next_byte == 0x28 or is_whitespace(next_byte) then return false end
-  local previous = index - 1
-  while previous >= start and is_whitespace(source:byte(previous + 1)) do previous = previous - 1 end
-  if previous < start then return true end
-  local previous_byte = source:byte(previous + 1)
-  return previous_byte == 0x28 or previous_byte == 0x5B or previous_byte == 0x7B or
-    previous_byte == 0x2C or previous_byte == 0x3D or previous_byte == 0x3A
-end
-
 local function line_comment_start(source, index, stop)
   local byte = source:byte(index + 1)
   local next_byte = index + 1 < stop and source:byte(index + 2) or nil
@@ -1124,13 +1117,13 @@ local function skip_line_comment(source, index, stop)
   return newline == nil and stop or math.min(stop, newline)
 end
 
-local function matching_parenthesis(source, open, stop)
+local function matching_parenthesis(source, open, range, text)
   local depth = 0
   local quote_byte = nil
   local in_regex = false
   local escaped = false
   local index = open
-  while index < stop do
+  while index < range.stop do
     local byte = source:byte(index + 1)
     if quote_byte ~= nil or in_regex then
       if escaped then
@@ -1142,11 +1135,11 @@ local function matching_parenthesis(source, open, stop)
       elseif in_regex and byte == 0x2F then
         in_regex = false
       end
-    elseif line_comment_start(source, index, stop) then
-      index = skip_line_comment(source, index, stop) - 1
+    elseif line_comment_start(source, index, range.stop) then
+      index = skip_line_comment(source, index, range.stop) - 1
     elseif byte == 0x22 or byte == 0x27 then
       quote_byte = byte
-    elseif byte == 0x2F and regex_start(source, index, open, stop) then
+    elseif byte == 0x2F and action_parser.looks_regex_start(text, index - range.start + 1) then
       in_regex = true
     elseif byte == 0x28 then
       depth = depth + 1
@@ -1160,15 +1153,20 @@ local function matching_parenthesis(source, open, stop)
   return nil
 end
 
-local function scan_call_sites(source, range, context)
+local function scan_call_sites(source, range, context, regex_stops)
   local sites = {}
+  local text = source_slice(source, range)
+  regex_stops = regex_stops or {}
   local index = range.start
   local quote_byte = nil
   local in_regex = false
   local escaped = false
   while index < range.stop do
     local byte = source:byte(index + 1)
-    if quote_byte ~= nil or in_regex then
+    local regex_stop = regex_stops[index]
+    if regex_stop ~= nil then
+      index = regex_stop
+    elseif quote_byte ~= nil or in_regex then
       if escaped then
         escaped = false
       elseif byte == 0x5C then
@@ -1184,7 +1182,7 @@ local function scan_call_sites(source, range, context)
     elseif byte == 0x22 or byte == 0x27 then
       quote_byte = byte
       index = index + 1
-    elseif byte == 0x2F and regex_start(source, index, range.start, range.stop) then
+    elseif byte == 0x2F and action_parser.looks_regex_start(text, index - range.start + 1) then
       in_regex = true
       index = index + 1
     elseif not identifier_start(byte) then
@@ -1198,7 +1196,7 @@ local function scan_call_sites(source, range, context)
       local name_stop = index
       while index < range.stop and is_whitespace(source:byte(index + 1)) do index = index + 1 end
       if index < range.stop and source:byte(index + 1) == 0x28 then
-        local stop = matching_parenthesis(source, index, range.stop)
+        local stop = matching_parenthesis(source, index, range, text)
         local name = source:sub(name_start + 1, name_stop)
         if stop == nil then
           call_fail(context, "Authored call has no balanced closing parenthesis", name)
@@ -1268,6 +1266,7 @@ local function call_action_owners(scans_by_label, compiled, context)
             rule_label = label,
             block = payload.action_ast,
             source = member.range,
+            regex_stops = member.regex_stops,
           }
         end
       end
@@ -1975,7 +1974,7 @@ local function extend_call_core(context, scans_by_label, source_refs, records, r
       end
     else
       for _, owner in ipairs(owners_by_rule[item.name] or {}) do
-        local cursor = scan_call_sites(context.source, owner.source, context)
+        local cursor = scan_call_sites(context.source, owner.source, context, owner.regex_stops)
         local local_order = { value = 0 }
         local variables = {}
         for _, statement in ipairs(owner.block.statements) do

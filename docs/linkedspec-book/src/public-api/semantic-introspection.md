@@ -2887,6 +2887,41 @@ seconds + reference primary 66x2 + Phase 0 1,031/1,031 in 648 seconds pass. No p
 observation/format/ledger file changes. Parent `.10.7.4` is composition-closed and behavior-free immutable-query
 authority audit `.10.7.5.0` follows.
 
+#### Lua action call and binding source
+
+Lua takes call and binding source from the authored action. A grouped or
+space-prefixed matcher can contain the same text as a call name. The index
+uses the parsed matcher boundaries and preserves the action's byte range.
+
+```lua
+local linkedspec = require("linkedspec")
+local source = [[
+fn hold(arg) { return(arg) }
+
+Top::
+ /(trim(x))/ -> Done { value = trim(" x "); return(value) }
+Done::
+ /x/
+]]
+local index = linkedspec.semantic_index(source, {
+  logical_name = "action-source.spec",
+  source_detail_ceiling = "text",
+})
+local request = linkedspec.semantic_query_request("get", {
+  subjects = {"call:edge:rule:Top:0:0", "binding:edge:rule:Top:0:value:0"},
+  source = {detail = "text"},
+})
+local response = linkedspec.semantic_query_to_json(index:query(request))
+assert(response.ok and #response.records == 2)
+for _, record in ipairs(response.records) do
+  assert(record.source.excerpt == 'trim(" x ")')
+end
+```
+
+Nested calls retain their authored order and individual spans. Regex literals
+inside an action or a function use the same lexical boundaries as the action
+parser.
+
 #### Lua immutable-query authority plan
 
 Behavior-free `.10.7.5.0` freezes the outward query boundary before implementation. All 20 neutral requests are

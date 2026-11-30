@@ -329,6 +329,48 @@ for _, item in ipairs(regex_projection.records) do
   check(item.name ~= "ghost", "quoted ghost call is absent")
 end
 
+do
+  local function check_source(index, id, source, expected, label)
+    local request = linkedspec.semantic_query_request("get", {
+      subjects = {id},
+      source = {detail = "text"},
+    })
+    local result = linkedspec.semantic_query_to_json(index:query(request))
+    check_equal(result.ok, true, label .. " public record resolves")
+    check_equal(#result.records, 1, label .. " one public record")
+    if result.records[1] then
+      local reference = result.records[1].source
+      check_equal(reference.excerpt, expected, label .. " exact source excerpt")
+      check_equal(reference.span.start_byte, assert(source:find(expected, 1, true)) - 1,
+        label .. " exact source start")
+    end
+  end
+
+  for _, matcher in ipairs({"/trim(x)/", "/(trim(x))/", "/(?:trim(x))/", "/ trim(x)/"}) do
+    local rhs = 'trim(" x ")'
+    local authored = "fn hold(arg) { return(arg) }\n\nTop::\n " .. matcher
+      .. " -> Done { value = " .. rhs .. "; return(value) }\nDone::\n /x/\n"
+    local index = call_index(authored, "matcher-source.spec")
+    check_source(index, "call:edge:rule:Top:0:0", authored, rhs, matcher .. " call")
+    check_source(index, "binding:edge:rule:Top:0:value:0", authored, rhs, matcher .. " binding")
+  end
+
+  local nested = 'trim(trim(" x "))'
+  local authored = "fn hold(arg) { return(arg) }\n\nTop::\n head = /é/ /(trim(x))/ -> Done {\n"
+    .. '  note = "trim(quoted())"\n  value = ' .. nested
+    .. "\n  return(value)\n } # trim(comment())\nDone::\n /x/\n"
+  local index = call_index(authored, "mixed-retained-matchers.spec")
+  check_source(index, "call:edge:rule:Top:0:0", authored, nested, "nested outer call")
+  check_source(index, "call:edge:rule:Top:0:1", authored, 'trim(" x ")', "nested inner call")
+  check_source(index, "binding:edge:rule:Top:0:value:0", authored, nested, "nested binding")
+
+  for _, pattern in ipairs({"/(trim(fake()))/i", "/ trim(fake())/i"}) do
+    local decorated = regex_source:gsub("/trim%(fake%(%)%)/i", function() return pattern end, 1)
+    local index = call_index(decorated, "regex-literal-source.spec")
+    check_source(index, "call:function:normalize:0", decorated, "trim(value)", "action regex " .. pattern)
+  end
+end
+
 local variadic_source = [[fn gather(prefix, ...items) { return(items) }
 
 Top::
