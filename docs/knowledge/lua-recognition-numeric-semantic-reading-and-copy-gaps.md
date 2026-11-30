@@ -5,12 +5,14 @@ answers:
   - what did Lua startup reading group sixteen cover
   - can PUC Lua numeric addition wrap negative or multiplication become zero
   - why can Lua num_abs return a negative value
+  - does Lua round numbers just below a half correctly
+  - which task repairs Perl near-half rounding and wide modulo
   - does Lua semantic diagnostic copying preserve typed null
   - which task owns Lua scalar and reducer integer overflow repair
   - which task owns Lua semantic diagnostic null preservation
   - which current Lua semantic foundation and scoped binding checks passed
 date: 2026-09-12
-status: exact group sixteen read; numeric .2.13 and diagnostic copy .2.14 repairs pending
+status: exact group sixteen read; Lua unary arithmetic fixed; wider arithmetic and diagnostic copy remain open
 tags: [lua, reading, numeric, recognition, semantic, diagnostics, null, validation]
 evidence: "LUA-STARTUP-READING.1.16 reads 1500 fragments /46858 bytes from 1c74ad498b0e1448d43739e4c7cabf496a646ea9. Source382, outcome122, scoped26 and boundary10 controls pass per host, 1080 assertions total. Native/reconstructed numeric observations and isolated diagnostic-copy observations have separate repair ownership. Nine Perl Get/lowering cases and neutral numeric55/18 plus semantic6/20/128 checks pass. Cumulative16/51,19651 fragments/815109 bytes."
 reverify:
@@ -96,7 +98,32 @@ Knowledge retrieval preceded diagnosis: [[lua-recognition-transaction-integratio
 foundation evidence remains dated; current source count is 382. Toolbox targeted
 Lua, neutral numeric/semantic and Perl Get/lowering entrypoints guided diagnosis.
 
-# PUC integer arithmetic changes sign or magnitude
+# Lua absolute value, rounding and follow-up arithmetic
+
+`.2.13.1.1` promotes the PUC Lua minimum integer to a float before absolute
+value. Its positive magnitude is exactly representable. Rounding separates the
+whole part and fraction, so a held integer retains its subtype and a fraction
+just inside a half cannot round across the tie during the helper's calculation.
+The supported hosts preserve exact half-away behavior and reject invalid inputs.
+
+Fresh Perl Get and Lua public probes use the same zero-regex `Top` action edge to
+the `/x/` `Done` rule on input `x`. The source expression is placed in
+`return(...)`. In this probe, PUC Lua 5.4.8 reproduces the documented signed
+overflow and also returns `-1` for the full signed range and for the mean and
+median of two maximum integers. Those reducer cases and cancellation are owned
+by `.2.13.1.2`. `.2.13.1.3` owns products and `.2.13.1.4` owns quotient and remainder.
+
+For `num_round("0.49999999999999994")` and its negative, both Lua hosts and Perl
+previously return `1` and `-1`. The intermediate addition of `0.5` rounds to
+`1` before the floor. The exact fractions are below the tie and should round to
+zero. The Lua tests now return zero. Perl ownership is `.2.13.5.1`.
+Perl also returns `0` for `num_mod(9223372036854775807,3)` and the `-3` form.
+The exact divisor-signed results are `1` and `-2`. The current quotient loses
+low bits before multiplication. `.2.13.5.2` owns that repair. LuaJIT's input for
+these same expressions is represented as `2^63`, whose remainders are `2` and
+`-1`. Its current zero results are part of `.2.13.1.4`.
+
+## September activation observation
 
 Each expression below runs through native and SpecFile-JSON-reconstructed Lua
 parsers. The source is a zero-regex `Top` action edge to `/x/` rule `Done`, on `x`.

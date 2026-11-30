@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-30 — preserve Lua absolute value and rounding
+
+LUA-STARTUP-READING.2.13.1.1 preserves the positive magnitude of PUC Lua's smallest integer and rounds from the represented fraction. Both hosts pass the unary regression, scalar contract and mdBook example.
+
 ## 2026-11-30 — reject non-finite Lua recognition positions
 
 LUA-STARTUP-READING.2.12.1 rejects non-finite frame positions, marks and progress operands before storage or comparison. Private snapshots and live finite repetition diagnostics pass on both Lua hosts.

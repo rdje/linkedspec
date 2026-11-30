@@ -98,6 +98,19 @@ for `num_eq(9223372036854775807,9223372036854775808.0)` and `0` for the correspo
 `num_lt`. These qualified reference observations are preserved; the separate
 precision/coercion decision remains pending.
 
+### Lua absolute value and rounding
+
+`num_abs` returns the positive magnitude of the smallest PUC Lua integer,
+`-2^63`, using a finite floating-point result. `num_round` leaves a represented
+integer intact and rounds exact halves away from zero. Both supported Lua hosts
+return `[9223372036854775808,0,-2]` for this spec on input `x`.
+
+```text
+Top::
+ /x/
+ E { return([num_abs(-9223372036854775808), num_round("0.49999999999999994"), num_round(-1.5)]) }
+```
+
 ### Current Dart lexical ordering
 
 Dart lexical helpers now compare valid strings in Unicode scalar order. The

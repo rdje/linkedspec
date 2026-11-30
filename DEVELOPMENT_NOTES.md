@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-30 — preserve Lua absolute value and rounding
+
+The PUC absolute-value helper now promotes only the minimum integer when its positive magnitude needs a float. `math.modf` preserves held integers and prevents a fraction just below half from crossing the tie before rounding. Both hosts reproduce the old output and pass with the fix. Separate Lua leaves own sums, products and quotient/remainder. Fresh Perl Get reproduces the near-half and wide remainder defects now scheduled under .2.13.5.
+
 ## 2026-11-30 — reject non-finite Lua recognition positions
 
 Lua's integer check accepted infinities through `math.floor`. The fixture progress adapter also defaulted `NaN` to zero. The repair rejects non-finite numbers before frame construction, mark writes and either progress path. Both hosts pass the private transaction tests, live repetition and the neutral contract. The current adapter census and focused scope are in the recognition Knowledge card. Independent carrier proof remains .2.12.2-owned.

@@ -1837,10 +1837,10 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.13`
-  Status: `pending`
+  Status: `active`
   Goal: Prevent silent PUC integer overflow in scalar numeric helpers, reducers and typed input slicing.
   Evidence: Reading .1.16 observes native and SpecFile-reconstructed num_add(max-int,1) and num_sum([max-int,1]) return min-int; num_abs(min-int) remains negative; num_mul(2^62,4) returns zero; num_sub(min-int,1) returns max-int. Installed LuaJIT retains floating magnitudes/signs for those inputs instead of the PUC wraparound. Direct 1e20, adding zero to 1e20, small addition and invalid division controls behave as expected. Existing JSON integer repair .2.11 separately owns max-int decimal serialization.
-  Children: `.2.13.1`, `.2.13.2` own scalar/reducer policy; `.2.13.3`, `.2.13.4` own bounded typed-source clipping.
+  Children: `.2.13.1`, `.2.13.2` own scalar/reducer policy; `.2.13.3`, `.2.13.4` own clipping; `.2.13.5` tracks reference defects found here.
   Dependencies: Startup .3/.4/.5 and .2.2 declared-PUC proof; preserve ADR0029 and existing startup .20/.55, Dart .2.12 and Julia .2.9 numeric owners.
   Reading .1.20 extension: On xabc, native/reconstructed input_slice(start,9223372036854775807) returns null for start1/3/4 on installed PUC, while LuaJIT and fresh Perl Get return abc/c/empty. source_location_runtime.lua 316 adds start+width before clipping, so PUC wraps to a negative endpoint and the compatibility adapter returns nil. Start0, small width and finite floating controls distinguish this from JSON .2.11. Shared startup .60.2 separately retains Perl floating-count fallback differences; coordinate Dart .2.14 and Julia .2.9 without merging their distinct causes.
   Acceptance: Root-cause each observed native arithmetic operation, independently compare the reference engine, preserve finite sign/magnitude within the agreed numeric contract and reject invalid/non-finite operations. Census subtraction, multiplication, absolute value, reducers, modulo and rounding before closing; fixture parity does not prove all magnitude boundaries. No arbitrary-precision policy or text-spelling change is inferred.
@@ -1848,12 +1848,50 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.13.1`
-  Status: `pending`
+  Status: `active`
   Goal: Repair host integer overflow through one coherent scalar/reducer numeric policy.
   Dependencies: Parent .2.13 prerequisites and independent reference/domain evidence.
   Acceptance: Preserve valid results and typed invalid-to-null behavior across scalar and reducer callers, prevent wrapping into the wrong sign or zero, and handle intermediate overflow before finite-result normalization. Preserve LuaJIT representation limits separately from PUC integer operations; do not silently discard representable finite magnitude or widen numeric-string syntax.
+  Children: `.2.13.1.1` unary absolute/round; `.2.13.1.2` integer sums, difference, ranges and means; `.2.13.1.3` products; `.2.13.1.4` quotient and remainder.
   Verification: `pending`
   Commit: `pending`
+
+- ID: `LUA-STARTUP-READING.2.13.1.1`
+  Status: `done`
+  Activation commit: `de3f03c1ff6a73da58bceb1c2ae57622680743fa`.
+  Goal: Preserve absolute value at the minimum integer and round by actual distance from the nearest integer.
+  Acceptance: Preserve both signs near half, exact halves, exact held integers, finite wide results and ordinary invalid-value behavior on both Lua hosts.
+  Scope: Unary Lua repair, arithmetic decomposition and reference defect intake.
+  Task cap: Route four exact verification log rows to the coverage card.
+  Verification tier: `focused`
+  Focused checks: Dual-ABI public RED/GREEN, neutral55, aliases and book example/render.
+  Canonical trigger: None. Shared arithmetic admission stays .2.13.2-owned.
+  Claim verification: none: Authored numeric and representation checks.
+  Verification: PUC minimum magnitude and exact integer round pass; both hosts round just below half to zero and pass exact ties. Perl findings have separate owners.
+  Commit: `LUA-STARTUP-READING.2.13.1.1: preserve Lua absolute value and rounding`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Wrong minimum magnitude and near-half rounding reproduced.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Native absolute value wraps; pre-round adjustment crosses ties.
+  - [x] **FIX** — Promote minimum magnitude and round from the fraction.
+  - [x] **ADDRESSED (verified)** — Both public Lua runs pass.
+  - [x] **NO REGRESSION** — Neutral and alias controls agree.
+  - [x] **LOCKSTEP** — Both Lua hosts execute the book example.
+
+- ID: `LUA-STARTUP-READING.2.13.1.2`
+  Status: `pending`
+  Goal: Preserve finite sums, subtraction, range, and average/median across signed boundaries.
+  Acceptance: Keep exact in-range results, including after cancellation and in all-integer means; project wider results to finite host numbers.
+
+- ID: `LUA-STARTUP-READING.2.13.1.3`
+  Status: `pending`
+  Goal: Preserve products across the signed range and non-finite-result boundary.
+  Acceptance: Preserve exact in-range integers, signs, finite wide magnitudes and valid zero products without wrapping.
+
+- ID: `LUA-STARTUP-READING.2.13.1.4`
+  Status: `pending`
+  Goal: Preserve exact representable integer quotients and divisor-signed remainders.
+  Acceptance: Include maximum integer divided by one, signed divisors of three, and LuaJIT's represented `2^63`; retain fractional/zero restrictions and the decimal grammar.
 
 - ID: `LUA-STARTUP-READING.2.13.2`
   Status: `pending`
@@ -2071,6 +2109,24 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Acceptance: Cover zero/interior/end/outside starts, zero/small/max-integer and agreed floating widths, Unicode input and invalid values on declared PUC/LuaJIT through native/reconstructed/generated/emitted routes. Compare independent scalar expectations and reference behavior, preserving separately owned count-policy discrepancies and book/Knowledge limits.
   Verification: `pending`
   Commit: `pending`
+
+- ID: `LUA-STARTUP-READING.2.13.5`
+  Status: `pending`
+  Goal: Repair Perl numeric defects confirmed through Get during Lua arithmetic intake.
+  Schedule: After the focused Lua numeric implementation and before shared admission.
+  Children: `.2.13.5.1`, `.2.13.5.2`.
+
+- ID: `LUA-STARTUP-READING.2.13.5.1`
+  Status: `pending`
+  Goal: Correct Perl round near a half and preserve represented integers.
+  Evidence: Perl Get returns 1 and -1 for `num_round("0.49999999999999994")` and its negative. ADR0029 requires zero. `LinkedSpec::Numeric` adds/subtracts 0.5 before rounding, crossing the tie.
+  Acceptance: Demonstrate exact threshold comparisons on the normal Get and helper routes and preserve exact half/invalid controls.
+
+- ID: `LUA-STARTUP-READING.2.13.5.2`
+  Status: `pending`
+  Goal: Correct Perl divisor-signed remainder beyond floating quotient precision.
+  Evidence: Get returns zero for `num_mod(9223372036854775807,3)` and the `-3` variant. Exact remainders are 1 and -2; the quotient used in the floor remainder is rounded.
+  Acceptance: Preserve exact represented operands and divisor sign, and verify valid/invalid behavior through Get.
 
 - ID: `LUA-STARTUP-READING.2.20`
   Status: `pending`
@@ -3082,7 +3138,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.13.1` | `pending` | Prevent PUC Lua arithmetic wraparound in numeric helpers. |
+| 1 | `LUA-STARTUP-READING.2.13.1.2` | `pending` | Preserve exact sums and related reducers. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
@@ -3163,13 +3219,13 @@ All initially reached Lua package groups pass focused checks.
 
 - `2026-09-13` .3.1: Lua .3.1 independently verifies all 51 reading commits and first-parent activations, 149 ranges, 99 baseline-identical sources, 71,269 fragments /2,732,450 bytes and 51 exact comprehension/replay cards. All 35 repair roots/145 pending nodes remain byte-exact. Nine retained-result verifiers pass while preserving PUC5.5 native120/121 and generated79/80 failures, four excluded native-error groups and startup .28.7 public-check failure. Current runtime identities and six unchanged dependency drivers confirm the unresolved PUC5.4 and no-build boundaries. Correct the startup current-owner count from 33 to 35 roots. The concrete .3.2 reading-only exception proposal is pending explicit approval; no parent is closed and no repair, gate or dependency is changed. Supporting-code reading, formal book/policy, named arguments and later canonical requirements remain pending.
 
-- `2026-09-13` .1.51: Lua .1.51 reads the final two exact ranges in five complete windows: 729 fragments /28,118 bytes. Physical Lua source reading reaches 51/51 groups, all 99 baseline-identical files, 71,269 fragments /2,732,450 bytes. Full write 438 and dormant progressive authority 273 pass per installed host, 1,422 ordinary assertions total; write and progressive/public neutral checkers pass. All nineteen wrong expected_binding records individually survive the complete write consumer per host (38 full-suite mutations), extending existing .2.35 coverage evidence without establishing incorrect runtime state. Authority non-discovery is intentional; its healthy nested-budget and disconnected parent-state fixtures do not close earlier integration defects. Existing .2.1 owns dated progressive guidance qualifications. All 35 repair roots, known PUC5.5 failures and native-error exclusions remain open. Next .3 independently audits coverage, comprehension, commits/activations and closeout prerequisites; the reading parent and startup .3.6 remain open pending their canonical proof or a newly explicit scoped exception. Named arguments, supporting-code reading and startup/ADR0118 prerequisites remain unchanged.
+- `2026-09-13` .1.51: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-13` .1.50: Lua .1.50 reads four exact ranges in eleven complete windows: 1,500 fragments /61,835 bytes; cumulative 50/51, 70,540 fragments /2,704,332 bytes. All 99 Lua sources remain baseline-identical; 97 files are fully read. Full Unicode identity 359/negative isolation 1542/routes 179 and exact write prefix 408 pass per installed host, 4,976 assertions total; Unicode and write neutral checkers pass. Nineteen individually changed expected_binding fixture records still pass that unchanged prefix on each host (38 surviving mutations), locating a post-failure state-oracle gap in the sixteen structural and three expression-failure loops. New .2.35/.1/.2 own assertion and mutation repairs; no runtime-state defect is inferred. Existing .2.1 gains precise write-admission and coverage qualifications. All 35 repair roots, earlier failures and native-error exclusions remain open. Next .1.51 completes write tests and reads the dormant progressive consumer; named arguments and startup/ADR0118 prerequisites remain unchanged.
+- `2026-09-13` .1.50: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-13` .1.49: Lua .1.49 reads five exact ranges in eleven complete windows: 1,500 fragments /57,785 bytes; cumulative 49/51, 69,040 fragments /2,642,497 bytes. All 99 Lua sources remain baseline-identical; 94 files are fully read. Full staged 890/lifecycle 109/typed-source 240/classifier 1706 and exact identity prefix 341 pass per installed host, 6,572 assertions total. Staged production runs use fresh state in the current host; the identity prefix independently executes a fresh emitted process and both primary source forms, ending before later selector diagnostics. Lifecycle/typed/Unicode neutral checkers pass; current typed rollout is 14/0/231. Existing .2.1 gains a dated typed-admission guidance qualification; no new repair node. All 34 repair roots, known runtime failures and native-error exclusions remain open. Next .1.50 completes identity and reads Unicode negative/routes plus write-vivification ranges; named arguments and startup/ADR0118 prerequisites remain unchanged.
+- `2026-09-13` .1.49: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-13` .1.48: Lua .1.48 reads staged-enrichment 241-1740 in eight complete windows: 1,500 fragments /62,275 bytes; cumulative 48/51, 67,540 fragments /2,584,712 bytes. All 99 Lua sources remain baseline-identical; 90 files remain fully read. The unchanged test prefix 1-1728, with its existing IIFE closed at that complete statement boundary, passes 704 assertions per host, 1408 total. This covers declaration/provenance, frozen current-depth policies and recursion through cumulative node limits; later rebasing and fresh production-carrier checks remain unexecuted. Neutral staged proof retains 9/9/123 plus public 6/17/10/129. No new defect or repair node; all 34 repair roots, known runtime failures and native-error exclusions remain open. Next .1.49 completes staged reading and reads lifecycle, typed-source and Unicode-label test ranges; named arguments and startup/ADR0118 prerequisites remain unchanged.
+- `2026-09-13` .1.48: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
 - `2026-09-13` .1.47: Lua .1.47 reads four exact ranges in ten complete windows: 1,500 fragments /58,749 bytes; cumulative 47/51, 66,040 fragments /2,522,437 bytes. All 99 Lua sources remain baseline-identical; 90 files are fully read. Remaining-static 122/admission 408/source-alias 638 pass per installed host, 2,336 assertions total, with two staged helper loads and no later staged behavior credit. Neutral semantic proof is 6/20/128 with rollout 9/9 and admission 6/6; typed-source proof is 14/0/231. Existing .2.1 gains exact admission-stage and alias-count/typed-source qualifications; no repair node is added. All thirty-four repair roots, known PUC5.5 nil failures, fixture .2.34 and prior exclusions remain open. Next .1.48 reads staged-enrichment 241-1740; named arguments and startup/ADR0118 prerequisites remain unchanged.
 

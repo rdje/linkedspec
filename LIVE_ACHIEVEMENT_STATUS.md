@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua rejects non-finite recognition coordinates. Arithmetic overflow is next.
+Lua preserves unary arithmetic at rounding and signed-integer boundaries. Sums and related reducers are next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.12.1 rejects invalid frame positions, marks and progress operands.
+LUA-STARTUP-READING.2.13.1.1 preserves minimum-integer magnitude and exact rounding.
 
 ## Next Action
 
-Reproduce PUC Lua arithmetic wraparound under LUA-STARTUP-READING.2.13.1.
+Repair Lua sums, subtraction and related reducers under LUA-STARTUP-READING.2.13.1.2.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.13.1.1 — Both Lua hosts pass absolute-value and near-half rounding checks.
 - LUA-STARTUP-READING.2.12.1 — Non-finite rejection and live repetition controls pass on both Lua hosts.
 - LUA-STARTUP-READING.2.11.1 — Large integer decimals, direct copies and floating controls pass on both Lua hosts.
 - LUA-STARTUP-READING.2.10.1 — Both Lua hosts preserve false child values and pass indexed controls.
@@ -29,7 +30,6 @@ Reproduce PUC Lua arithmetic wraparound under LUA-STARTUP-READING.2.13.1.
 - LUA-STARTUP-READING.2.8.9 — Generated options, diagnostic callbacks and cursor checks pass per host.
 - LUA-STARTUP-READING.2.8.7 — Constructor and decoded-server option checks pass per host.
 - LUA-STARTUP-READING.2.8.5 — Typed matching errors, cursor and register checks and duplicate slots pass.
-- LUA-STARTUP-READING.2.24.13 — Five regenerated test extracts removed and verified absent.
 
 ## History
 

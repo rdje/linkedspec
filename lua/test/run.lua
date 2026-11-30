@@ -8569,6 +8569,29 @@ test("Lua matches the neutral scalar numeric contract exactly", function()
   assert_json_equal(actual, contract.expected, "all scalar numeric cases")
 end)
 
+test("runtime absolute value and rounding preserve represented numbers", function()
+  local values = execute_uniform_binding_source([[
+Top::
+ -> Done {
+   return([
+     num_abs(-9223372036854775808), num_round(9007199254740993),
+     num_round("0.49999999999999994"), num_round("-0.49999999999999994"),
+     num_round(0.5), num_round(-0.5), num_round(1.5), num_round(-1.5),
+     num_abs(-7), num_abs(-0.0), num_round(true), num_abs(" 7")
+   ])
+ }
+Done:
+ /x/
+]], "x")
+  assert_json_equal(values, json.array({
+    9223372036854775808.0, json.decode("9007199254740993"),
+    0, 0, 1, -1, 2, -2, 7, 0, json.null, json.null,
+  }), "absolute value and rounding")
+  if math.type then
+    assert_equal(math.type(values[2]), "integer", "round preserves integer subtype")
+  end
+end)
+
 test("runtime logical helpers are eager boolean values over typed truthiness", function()
   local source = uniform_binding_action_source([[
 seen = []

@@ -1850,22 +1850,28 @@ full-response, detachment and transport proof. This differs from the diagnostic
 null-to-object copying limitation below.
 Exact evidence: `docs/knowledge/lua-semantic-query-observation-reading-and-evidence-gaps.md`.
 
-**Known Lua numeric limitation — PUC integer arithmetic can wrap:** the installed
-PUC host returns the wrong sign or magnitude at some integer boundaries. Examples
-agree across native and reconstructed Lua parsers:
+**Lua absolute value and rounding:** both Lua hosts now round numbers immediately
+below a half toward the nearest integer. PUC Lua also preserves exact held
+integers when rounding and returns the positive magnitude of its minimum integer.
+See the [Lua numeric example](../dsl/values-containers-and-flow-helpers.md#lua-absolute-value-and-rounding).
+
+**Known Lua numeric limitation — PUC integer arithmetic can wrap:** addition,
+subtraction, multiplication and reducers still have signed-boundary cases.
+Native and reconstructed Lua parsers showed these results during the audit:
 
 | Expression | Observed PUC result | Expected sign or magnitude |
 | --- | --- | --- |
 | `num_add(9223372036854775807,1)` | `-9223372036854775808` | positive, near 2^63 |
-| `num_abs(-9223372036854775808)` | `-9223372036854775808` | positive, near 2^63 |
 | `num_mul(4611686018427387904,4)` | `0` | positive, near 2^64 |
 
 Subtraction and array summation also wrap in measured boundary cases. The wrong
 value exists before JSON encoding: native integer arithmetic runs before the
 finite-result check. LuaJIT and the Perl reference retain the tested signs and
 magnitudes, with floating precision limits; no arbitrary-precision promise follows.
-Lua `.2.13.1` owns correction and `.2.13.2` independent scalar/reducer/carrier proof.
-The observations use installed PUC5.5.1; declared PUC5.4 verification remains `.2.2`.
+The focused audit reproduces the remaining wraparound on PUC Lua 5.4.8. Lua
+`.2.13.1` owns the remaining implementation and `.2.13.2` independent proof.
+Fresh Perl reference checks also reproduce near-half rounding and wide remainder
+errors. Their repair is scheduled under `.2.13.5`.
 
 **Known Lua semantic limitation — copied diagnostic null becomes an object:**
 a synthetic recognized diagnostic field `{"item":null,"flag":false}` becomes

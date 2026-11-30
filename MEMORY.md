@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `ecc1c789e91f50c61140b6a3a4e153460a584ab3` — clean activation for finite recognition coordinate validation.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.12.1`, subject `LUA-STARTUP-READING.2.12.1: reject non-finite Lua recognition positions`.
-- active_work_unit: `LUA-STARTUP-READING.2.13.1` owns exactness and overflow in Lua numeric helpers and reducers.
+- activation_commit: `de3f03c1ff6a73da58bceb1c2ae57622680743fa` — clean activation for Lua unary arithmetic.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.13.1.1`, subject `LUA-STARTUP-READING.2.13.1.1: preserve Lua absolute value and rounding`.
+- active_work_unit: `LUA-STARTUP-READING.2.13.1.2` owns Lua exact sums, subtraction, range and mean/median.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Reproduce signed PUC Lua wraparound through normal numeric helpers and compare the contract and reference results before fixing it.
+- next_action: Repair sums and related reducers with exact intermediate integer arithmetic and focused public checks, using the recorded PUC/LuaJIT/Perl observations.
 - in_flight_uncommitted: None after landing this slice; no running job.
-- latest_checkpoint: Private non-finite recognition operands reject on both Lua hosts. Transaction, live progress, neutral contract and book checks pass.
-- current_home: Use the Knowledge Map for Lua numeric overflow and the landed repair in lua-wire-cli-recognition-reading-and-finite-state-gap.md.
+- latest_checkpoint: Both Lua hosts pass minimum-integer absolute value and near-half rounding. Wider arithmetic remains split; fresh Perl Get defects are scheduled under .2.13.5.
+- current_home: Use lua-recognition-numeric-semantic-reading-and-copy-gaps.md through the Knowledge Map for numeric arithmetic and Lua/Perl replay.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

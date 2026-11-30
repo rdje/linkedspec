@@ -160,13 +160,22 @@ function M.evaluate(name, args)
     end
     result = values[1] - math.floor(values[1] / values[2]) * values[2]
   elseif name == "num_abs" then
-    result = math.abs(values[1])
+    local value = values[1]
+    -- The magnitude of the minimum integer fits a Lua float.
+    if value == math.mininteger then value = value + 0.0 end
+    result = math.abs(value)
   elseif name == "num_floor" then
     result = math.floor(values[1])
   elseif name == "num_ceil" then
     result = math.ceil(values[1])
   elseif name == "num_round" then
-    result = values[1] >= 0 and math.floor(values[1] + 0.5) or math.ceil(values[1] - 0.5)
+    local whole, fraction = math.modf(values[1])
+    result = whole
+    if fraction >= 0.5 then
+      result = whole + 1
+    elseif fraction <= -0.5 then
+      result = whole - 1
+    end
   elseif name == "num_min" then
     result = values[1]
     for index = 2, #values do result = math.min(result, values[index]) end
