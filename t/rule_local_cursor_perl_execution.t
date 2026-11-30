@@ -439,4 +439,46 @@ subtest 'header-rest bare members preserve the body edge and source line' => sub
  }
 };
 
+subtest 'self-hosted grammar retains header-rest bare edges' => sub {
+ open my $grammar_file, '<:encoding(UTF-8)', "$Bin/../specs/spec.spec" or die $!;
+ my $grammar = do { local $/; <$grammar_file> };
+ close $grammar_file or die $!;
+ my $parser = LinkedSpec::Get(\$grammar);
+ ok(ref($parser) eq 'CODE', 'authored grammar compiles') or return;
+
+ my $tail = "\r\nChild:\r\n /a/\r\n second=/b/\r\nOther: /c/\r\n";
+ my @members = (
+  ['Child', {target => 'Child', index => undef}],
+  ['Child[1]', {target => 'Child', index => '1'}],
+  ['Child { return(match_text()) }', {targets => 'Child', code => '{ return(match_text()) }'}],
+  ['Child[1] { return(match_text()) }', {targets => 'Child[1]', code => '{ return(match_text()) }'}],
+  ['Child.return(match_text())', {target => 'Child', index => undef, fluent => '.return(match_text())'}],
+  ['Child[second].return(match_text())', {target => 'Child', index => 'second', fluent => '.return(match_text())'}],
+  ['Child[1] | Other { return(match_text()) }',
+   {targets => 'Child[1] | Other', code => '{ return(match_text()) }'}],
+ );
+ for my $case (@members) {
+  my ($member, $fields) = @$case;
+  my $expected = {type => 'bare_edge', source_form => 'bare', %$fields};
+  for my $separator ("\t", "\r\n\t") {
+   my $source = "Top::$separator$member$tail";
+   my $paragraphs = $parser->(\$source);
+   is_deeply($paragraphs->[0][1], $expected, "$member retains the same authored fields for " .
+    ($separator eq "\t" ? 'header' : 'body'));
+  }
+  my $source_after_regex = "Top:: /x/ $member$tail";
+  my $paragraphs_after_regex = $parser->(\$source_after_regex);
+  is_deeply([map { $_->{type} } @{$paragraphs_after_regex->[0]}], ['rule', 'regex'],
+   "$member after a regex cannot start a bare edge");
+ }
+
+ my $source_on_later_line = "Top:: /x/\r\n Child[1] { return(match_text()) }$tail";
+ my $later_paragraphs = $parser->(\$source_on_later_line);
+ is_deeply([map { $_->{type} } @{$later_paragraphs->[0]}], ['rule', 'regex', 'bare_edge'],
+  'a later body line starts its own bare member');
+ my $lifecycle = "Top:: I { return(\"entry\") }$tail";
+ my $lifecycle_paragraphs = $parser->(\$lifecycle);
+ is($lifecycle_paragraphs->[0][1]{type}, 'lifecycle', 'lifecycle placement keeps its grammar owner');
+};
+
 done_testing;

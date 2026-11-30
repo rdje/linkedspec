@@ -84,3 +84,21 @@ and generated-plan execution. Focused20 and package502 pass; storage25/47,
 primary CLI66 twice and corpus105 pass independently. The complete gate still
 fails at the existing formatter/SDK owners; see
 [[dart-component-gate-sdk-compatibility]]. No general PCRE or SDK migration claim.
+
+## Header-rest bare edges on 2026-11-30
+
+`SESSION-STARTUP-READING.57.6.2` adds the exact cursor-or-line spelling
+used by the authored grammar's bare plain, block and fluent forms.
+Without structural dispatch these expressions reached Dart RegExp and
+all four selected grammar corpus cases failed with Invalid escape.
+The bounded matcher admits the inline alternative at the search cursor
+and discovers later physical lines in seek mode. It retains the inline
+marker, named selector, target and attached code or fluent text. The
+canonical grammar uses the marker to distinguish the first header
+member from a same-line continuation.
+
+Dart's test reads the actual shipped patterns, checks seek and consume,
+validates later-line position, Unicode targets, reserved lifecycle
+names and named captures, and executes the diagnostic parser for both
+placements and the earlier-member boundary. All 13 selected Dart tests
+and the four regenerated self-hosted corpus cases pass.

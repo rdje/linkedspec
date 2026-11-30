@@ -1,7 +1,7 @@
 USER_GUIDE.md	DART-STARTUP-READING.2.1.4	e624add6dc2e915157c597485d4627b110a2972fc6868e6b6e71ce609cdcd5ed
 dart/README.md	DART-STARTUP-READING.2.6	9a92d7a396a9d80da57770e8cb053060581b80fcb80d2a8b203c85e2c1b826ce
 docs/linkedspec-book/src/SUMMARY.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c03d98fa7402249761b77e240abcd7a8f634566088f6ea49640d1019f6736a6c
-docs/linkedspec-book/src/appendix/backend-handoff.md	LUA-STARTUP-READING.2.8.27	3c5c34115898aa038b1e59212bece5bd1fd67c48d905daf06c40b4dc83e45377
+docs/linkedspec-book/src/appendix/backend-handoff.md	SESSION-STARTUP-READING.57.6.2	bf9723ce901fb90e8747048d2d89ad61116a88f8a509c6d66455ee5435c8ab7b
 docs/linkedspec-book/src/appendix/formal-grammar.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	4978c9250cdcf67c961889c9b279c07d0e687d08840706c5c4d4d3d538dc0755
 docs/linkedspec-book/src/appendix/helper-contract-catalog.md	TYPE-REFERENCE-BOOK.1.2.23.3.80.5	521e031cfc79e0fd0dd6b717d6ec10f3001be7b95dec07f532bb6ddb69b89f20
 docs/linkedspec-book/src/appendix/runtime-semantics.md	TYPE-REFERENCE-BOOK.1.2.23.4.28	83c58b939ff8f33fc4cc5f891790f161edf022f0f2d0b6ba49335685c5129907
@@ -10,7 +10,7 @@ docs/linkedspec-book/src/architecture/structured-format-program.md	LUA-STARTUP-R
 docs/linkedspec-book/src/compiler/compiled-state-model.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2665d8ae4968dd6fc81fc649b15240adbaf73793bde555f35a65b723bb508312
 docs/linkedspec-book/src/compiler/diagnostics.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c056208de474cdaf6a385f14eb36421068f0bd9c970f7ef1f071a890159f4c24
 docs/linkedspec-book/src/compiler/generated-handlers-and-dispatch.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f67fd31c5927d9d1cfaa41b8454a3a115ed658b4fbf1b27b5e955ec07c658156
-docs/linkedspec-book/src/compiler/pipeline-overview.md	SESSION-STARTUP-READING.57.6.1	8d65f0c18498ba38b8e6faf75a7d9206bcc4c936359416180ab070ad9c7be1df
+docs/linkedspec-book/src/compiler/pipeline-overview.md	SESSION-STARTUP-READING.57.6.2	1d135e7cbd5a23a4ebad2e57841129a559990bde38e5ffee47bbbe758eb74524
 docs/linkedspec-book/src/compiler/staged-ast-enrichment.md	LUA-STARTUP-READING.2.8.17	9892291f7fbe5c0e4eda98df4e8eb710c6724a16238f43a99cf69589479a9c4b
 docs/linkedspec-book/src/development/codegen-inspector.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	a695de68f3aa86242c7aeaba63d0981cdd268ee65fca2c6a17bf5bfef6eff81a
 docs/linkedspec-book/src/development/documentation-workflow.md	JULIA-STARTUP-READING.2.29	85f709bcffae2ffe737e292f9c71b84ad29147331f03c8e9722799ffe40b5551

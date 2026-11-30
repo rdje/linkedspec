@@ -3,7 +3,7 @@
 #
 # Purpose
 #   Generate a *language-neutral* test corpus (ADR 0006 §Phase 8.6) under
-#   `rust/linkedspec-runtime/tests/corpus/`. The Perl reference is the behavioral
+#   `.linkedspec-data/oracle-corpus/`. The Perl reference is the behavioral
 #   oracle: for each (spec, input) case this tool builds and runs the reference
 #   parser, then records its result as canonical JSON. A backend's fixture-runner
 #   asserts it reproduces the same value (modulo each backend's documented
@@ -11,11 +11,11 @@
 #
 # Corpus entry layout (one directory per case; matches the book's
 # `appendix/backend-handoff.md` corpus contract):
-#   rust/linkedspec-runtime/tests/corpus/<case>/
+#   <output directory>/<case>/
 #     input.spec    — the .spec source (copied verbatim from specs/<spec>.spec)
 #     input.txt     — the exact input bytes fed to the parser
 #     expected.json — canonical JSON of the reference (Perl) top-rule value
-#   rust/linkedspec-runtime/tests/corpus/manifest.json
+#   <output directory>/manifest.json
 #     format/case_count/cases — the intended fixture set consumed by the Rust
 #     runner's drift guard
 #
@@ -36,8 +36,9 @@
 #   stay inside one Perl opcode and defer safe signals.
 #
 # Usage
-#   perl tools/gen_oracle_corpus.pl            # regenerate all cases
-#   ORACLE_TIMEOUT=30 perl tools/gen_oracle_corpus.pl
+#   bash tools/project_data_run.sh perl tools/gen_oracle_corpus.pl
+#   bash tools/project_data_run.sh perl tools/gen_oracle_corpus.pl --self-hosted
+#   ORACLE_TIMEOUT=30 bash tools/project_data_run.sh perl tools/gen_oracle_corpus.pl
 #
 # Determinism
 #   JSON::PP->canonical(1) sorts object keys, so regenerating an unchanged case
@@ -57,7 +58,11 @@ use Time::HiRes ();
 
 my $REPO    = File::Spec->rel2abs( File::Spec->catdir( $Bin, File::Spec->updir ) );
 my $SPECDIR = File::Spec->catdir( $REPO, 'specs' );
-my $CORPUS  = File::Spec->catdir( $REPO, qw(rust linkedspec-runtime tests corpus) );
+my $self_hosted_only = @ARGV == 1 && $ARGV[0] eq '--self-hosted';
+die "usage: perl tools/gen_oracle_corpus.pl [--self-hosted]\n" if @ARGV && !$self_hosted_only;
+my $CORPUS = File::Spec->catdir(
+    $REPO, '.linkedspec-data', 'oracle-corpus', $self_hosted_only ? 'self-hosted' : 'full',
+);
 my $TIMEOUT = $ENV{ORACLE_TIMEOUT} // 15;
 
 # Corpus cases. Each is a hashref:
@@ -1247,6 +1252,7 @@ my $written = 0;
 my @case_names;
 my %seen_case;
 for my $case (@CASES) {
+    next if $self_hosted_only && ($case->{spec} // '') ne 'spec';
     my $name  = $case->{case};
     my $input = $case->{input};
     die "duplicate oracle corpus case '$name'\n" if $seen_case{$name}++;

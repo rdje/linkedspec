@@ -60,6 +60,102 @@ void main() {
   });
 
   test(
+    'current bare edge tokens are bounded by the cursor or a line start',
+    () {
+      final cases = [
+        (
+          rule: 'bare_edge_plain',
+          source: 'Ié[second]',
+          reserved: 'I',
+          fields: {'target': 'Ié', 'selector': 'second'},
+        ),
+        (
+          rule: 'bare_edge_block',
+          source: 'Child[second] | Other[0] { return("}") }',
+          reserved: 'I { return("entry") }',
+          fields: {
+            'targets': 'Child[second] | Other[0]',
+            'blkBE': '{ return("}") }',
+          },
+        ),
+        (
+          rule: 'bare_edge_fluent',
+          source: 'Child[second].return(match_text())',
+          reserved: 'I.return("entry")',
+          fields: {
+            'target': 'Child',
+            'selector': 'second',
+            'chain': '.return(match_text())',
+          },
+        ),
+      ];
+      for (final item in cases) {
+        final pattern = parsed
+            .findRule(item.rule)!
+            .body
+            .map((element) => element.kind)
+            .whereType<RegexBodyElementKind>()
+            .single
+            .pattern;
+        final matcher = RuntimeRegexAlternation.compile([pattern]);
+        const header = 'Top::';
+        final direct = '$header\t${item.source}';
+        for (final mode in LinkedSpecParseMode.values) {
+          final match = matcher.match(direct, header.length, parseMode: mode)!;
+          expect(match.codeUnitStart, header.length);
+          expect(match.text, '\t${item.source}');
+          expect(match.namedCapture('inline_bare'), '');
+          for (final field in item.fields.entries) {
+            expect(match.namedCapture(field.key), field.value);
+          }
+        }
+        expect(matcher.seekMatch('$header ?', header.length), isNull);
+        expect(
+          matcher.seekMatch('$header ? ${item.source}', header.length),
+          isNull,
+        );
+        expect(
+          matcher.consumeMatch('$header ${item.reserved}', header.length),
+          isNull,
+        );
+
+        final laterLine = '$header ? \r\n \t${item.source}\r\n';
+        final match = matcher.seekMatch(laterLine, header.length)!;
+        expect(match.codeUnitStart, header.length + 5);
+        expect(match.namedCapture('inline_bare'), isNull);
+        for (final field in item.fields.entries) {
+          expect(match.namedCapture(field.key), field.value);
+        }
+      }
+    },
+  );
+
+  test(
+    'the authored parser retains bare edges only at legal member starts',
+    () {
+      final engine = LinkedSpecRuntimeEngine(compileSpec(parsed));
+      const rules = '\nChild:\n /a/\n second=/b/\n';
+      const member = 'Child[second].return(match_text())';
+      const expected = {
+        'type': 'bare_edge',
+        'source_form': 'bare',
+        'target': 'Child',
+        'index': 'second',
+        'fluent': '.return(match_text())',
+      };
+      for (final prefix in ['Top:: ', 'Top::\n ', 'Top:: /x/\n ']) {
+        final paragraphs = engine.execute('$prefix$member$rules').value as List;
+        expect((paragraphs.first as List).last, expected);
+      }
+      final earlier = engine.execute('Top:: /x/ $member$rules').value as List;
+      expect((earlier.first as List).map((record) => record['type']), [
+        'rule',
+        'regex',
+      ]);
+    },
+  );
+
+  test(
     'current grammar retains exact same-line ASTs through Dart carriers',
     () {
       final manifest =

@@ -491,12 +491,12 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **NO REGRESSION** — Earlier bodies, malformed tails, numeric and named blind rejection, and lifecycle/descriptor neighbors pass.
   - [x] **LOCKSTEP** — The book exercises the two spellings and documents the separate Perl header-rest defect.
 - ID: `SESSION-STARTUP-READING.57.6`
-  Status: `active`
+  Status: `active` / both implementations focused-verified, canonical parent closeout deferred
   Goal: Preserve Perl header-rest bare members as rule edges.
   Dependencies: Clean .57.5; ADR 0044 line-level grammar and accepted Lua header-rest control.
   Children: `.57.6.1`, `.57.6.2`.
   Acceptance: Treat the first bare member after a rule label consistently with its own-body-line spelling. Distinguish a header from an earlier member, preserve lifecycle priority, and verify plain, numeric/named, attached/fluent, grouped, AND rejection and explicit twins. Reconcile production bootstrap and authored self-hosted grammar. Preserve original source positions and recovery for incomplete members.
-  Verification: Native .57.6.1 passes. The original native parser dropped six header edges or mistook their blocks for ICODE. Direct authored grammar replay still drops three header variants; .57.6.2 remains next.
+  Verification: Native .57.6.1 and authored .57.6.2 both pass their focused checks. Close the parent at the designated verification milestone; shared selector closure .57.4 remains open.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.57.6.1`
   Status: `done`
@@ -518,12 +518,25 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **NO REGRESSION** — Explicit, lifecycle, prior-member, malformed, CRLF and AND diagnostic controls pass.
   - [x] **LOCKSTEP** — The book teaches the working primary route and the remaining diagnostic grammar boundary.
 - ID: `SESSION-STARTUP-READING.57.6.2`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `0f77d0dc1ed8fb72cd5462b7709593f9fa8af61d`.
   Goal: Reconcile the existing header-rest contract in the authored self-hosted diagnostic parser.
   Dependencies: Clean .57.6.1 and canonical spec source.
   Acceptance: Verify self-hosted paragraph results against typed native evidence and preserve regex, lifecycle and earlier-member boundaries. Keep source declared once and obey the artifact policy for exact-copy corpus inputs. Verify the agreed diagnostic carrier directly before closing the parent.
-  Verification: Pending. Direct Get of `specs/spec.spec` emits no bare edge for header-rest plain Child, numeric block or named fluent syntax. Their body twins emit the matching typed rows. The primary bootstrap now retains the header edges.
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Authored grammar through Perl, direct Lua and Dart; four regenerated comparison cases on every installed backend; Unicode source link freshness, staged artifact mutations, Dart analysis/format and book render.
+  Canonical trigger: Deferred parent closeout. Direct producer routing and staged source-link coverage use the existing artifact rule.
+  Claim verification: none: Deterministic authored outputs, fixture bytes and indexed source-link contracts.
+  Verification: Preimage Perl omits three header variants, and the cursor syntax initially fails all four cases on Dart. Current Perl execution passes 88 including 24 diagnostic assertions, readiness 1.0000 and no blockers. Both Lua hosts pass 12 direct cases; Dart passes 13 tests and selected analysis/format. Four recipe outputs agree with tracked inputs and expected bytes and execute on Perl, Rust, Julia, Dart and both Lua hosts. Unicode gate and 31 staged artifact checks pass.
+  Commit: `SESSION-STARTUP-READING.57.6.2: retain bare edges in the self-hosted grammar`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — The direct authored parser drops the header-rest edge.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Its bare rules require a physical line start. Dart's existing structural matcher initially falls through on the new cursor spelling.
+  - [x] **FIX** — Use dual anchors, typed match fields and the paragraph's first-member guard, and extend Dart's bounded grammar matcher.
+  - [x] **ADDRESSED (verified)** — Direct parser cases retain identical header and body records and reject inline bare ownership after earlier members.
+  - [x] **NO REGRESSION** — Lifecycle/physical lines, named/grouped fields, Unicode checks and the four commonly consumed fixtures pass. Corpus links retain a single canonical source.
+  - [x] **LOCKSTEP** — The book documents both parser routes, Dart's bounded matchers and ignored regeneration.
 - ID: `SESSION-STARTUP-READING.58`
   Status: `pending`
   Goal: Enforce the active receiver-write guard on final value-block assignments in Rust.

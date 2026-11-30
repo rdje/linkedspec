@@ -620,9 +620,9 @@ passes complete Dart and canonical signoff and closes the prerequisite without a
 ledger. Source/static/calls/query/runtime/admission subsequently complete through `.10.5.6`; Julia has since
 inherited and closed the same pinned-label prerequisite plus its source/outcome foundation, while Lua remains later.
 
-Dart's current 105/105 corpus result includes four byte-identical current `specs/spec.spec` inputs. Shared
-`.10.5.0.1.2` regenerated them verbatim, enforces byte/hash freshness, and composes current-grammar execution across
-all five backends under both command environments.
+Dart's 105/105 corpus result includes four self-hosted fixtures. Shared `.10.5.0.1.2` verified their
+byte identity on five backends under both command environments. These fixtures now link to the
+[canonical grammar source](../compiler/pipeline-overview.md#stage-4-bootstrap-parse).
 
 The backend contract is implementation-language neutral. The same `.spec` source,
 AST payloads, parse-job metadata, descriptors, diagnostics, and parser entry semantics

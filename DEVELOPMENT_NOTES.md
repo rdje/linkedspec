@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-30 — retain bare edges in the self-hosted grammar
+
+The authored regexes distinguish line-start and inline matches. The paragraph guard limits inline ownership to the first member and names the emitted fields to avoid optional capture shifts. The portable comparison keeps readiness at 1.0000. Dart fixes four cursor-escape failures through its existing bounded structural matcher. All six runtime legs pass the four comparison fixtures. The generator writes ignored data and four Git links retain the inputs. The staged artifact guard rejects restored copies or a different link target.
+
 ## 2026-11-30 — preserve Perl bare edges after rule headers
 
 Normal Get still consumes the hardcoded bootstrap result, so reusing its existing bare member handlers is required to restore production dispatch. A narrow consume match runs at the post-header cursor with lifecycle precedence. The fixed control keeps native line and selector provenance without changing source bytes. The clean preimage fails 19 checks. Current Perl execution passes 87, descriptor/lifecycle pass 38, and the mdBook examples agree across Perl and both Lua hosts. Direct spec.spec diagnostics still omit header-rest bare members and have repair owner .57.6.2.

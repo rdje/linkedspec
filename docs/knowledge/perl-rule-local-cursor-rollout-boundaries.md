@@ -142,3 +142,12 @@ suffix exercise separate paths. The primary fix reuses the intended
 grammar to restore normal Perl Get. The existing self-hosted diagnostic
 still anchors bare members at physical line starts and is owned by
 `.57.6.2`.
+
+The authored grammar now recognizes both placements under `.57.6.2`.
+Each bare matcher has a physical-line branch and a cursor-anchored
+branch. Its named inline capture identifies the latter. The paragraph
+dispatch accepts that branch only while the header is the sole retained
+member. Named target, selector, block and fluent captures keep the
+diagnostic fields independent of unmatched positional captures. The
+numeric comparison uses the portable helper so the grammar keeps its
+language-agnostic readiness.

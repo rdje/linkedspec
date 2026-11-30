@@ -73,6 +73,15 @@ def main():
             stage('tools/authored_artifact_guard_fixture.py', b'# Authored source fixture\n')
             check(True)
 
+            grammar = 'rust/linkedspec-runtime/tests/corpus/spec_spec_minimal_rule/input.spec'
+            target = os.path.relpath(ROOT / 'specs/spec.spec', (ROOT / grammar).parent)
+            stage(grammar, (ROOT / 'specs/spec.spec').read_bytes())
+            check(False, 'use a source link to specs/spec.spec')
+            stage(grammar, b'../input.spec', mode='120000')
+            check(False, 'use a source link to specs/spec.spec')
+            stage(grammar, target.encode(), mode='120000')
+            check(True)
+
             # Re-add previously tracked factory and reference-scope outputs in
             # an isolated index to verify their destination guards.
             factory_declaration = 'doctrine/generated_artifacts/private_factory_observations.json'

@@ -646,6 +646,8 @@ const _specStandaloneLifecycleBlockPattern =
     r'''(?m:^[ \t]*(?<blkSLB>\{(?:[^{}"']++|"(?:\\.|[^"])*+"|'(?:\\.|[^'])*+'|(?&blkSLB))*+\})[ \t]*(?=\r?$))''';
 const _specStandaloneLifecycleMemberPattern =
     r'''(?:\G\s*|(?m:^[ \t]*))(?<blkSLB>\{(?:[^{}"']++|"(?:\\.|[^"])*+"|'(?:\\.|[^'])*+'|(?&blkSLB))*+\})''';
+const _specBareHeaderPrefix =
+    r'(?m:(?:^|(?<inline_bare>\G)(?![ \t]*(?:I|LS|LE|LX|E|EX|IT)(?!\w)))[ \t]*';
 
 enum _StructuralRegexKind {
   squareBrackets,
@@ -658,6 +660,7 @@ enum _StructuralRegexKind {
   specBlindFluent,
   specBareBlock,
   specBareFluent,
+  specBarePlain,
   specLifecycleLineBlock,
   specStandaloneLifecycleBlock,
   specStandaloneLifecycleMember,
@@ -694,11 +697,23 @@ enum _StructuralRegexKind {
     if (pattern.startsWith(r'=>[ \t]*(') && pattern.contains('(?<chBF>')) {
       return _StructuralRegexKind.specBlindFluent;
     }
-    if (pattern.startsWith(r'(?m:^[ \t]*(') && pattern.contains('(?<blkBE>')) {
+    final legacyBare = pattern.startsWith(r'(?m:^[ \t]*(');
+    if ((legacyBare ||
+            pattern.startsWith('${_specBareHeaderPrefix}(?<targets>')) &&
+        pattern.contains('(?<blkBE>')) {
       return _StructuralRegexKind.specBareBlock;
     }
-    if (pattern.startsWith(r'(?m:^[ \t]*(') && pattern.contains('(?<blkBEF>')) {
+    final headerBareTarget = pattern.startsWith(
+      '${_specBareHeaderPrefix}(?<target>',
+    );
+    if ((legacyBare || headerBareTarget) && pattern.contains('(?<blkBEF>')) {
       return _StructuralRegexKind.specBareFluent;
+    }
+    if (headerBareTarget &&
+        pattern.endsWith(
+          r')[ \t]*(?:\[[ \t]*(?<selector>[^\]\s]+)[ \t]*\][ \t]*)?[ \t]*(?=\r?$))',
+        )) {
+      return _StructuralRegexKind.specBarePlain;
     }
     if (pattern == _specLifecycleLineBlockPattern) {
       return _StructuralRegexKind.specLifecycleLineBlock;
@@ -756,18 +771,31 @@ RegExp? _compileSpecStructuralPrefix(
         unicode: unicode,
       );
     case _StructuralRegexKind.specBareBlock:
-      final label = _specRuleLabelAtom(pattern, r'(?m:^[ \t]*(');
+      final header = pattern.startsWith(_specBareHeaderPrefix);
+      final label = _specRuleLabelAtom(
+        pattern,
+        header ? '${_specBareHeaderPrefix}(?<targets>' : r'(?m:^[ \t]*(',
+      );
+      final start = header ? '' : '^';
+      final selector = header ? r'[^\]\s]+' : r'\d+';
       return RegExp(
-        '^[ \\t]*($label(?:[ \\t]*\\[[ \\t]*\\d+[ \\t]*\\])?'
-        '(?:[ \\t]*\\|[ \\t]*$label(?:[ \\t]*\\[[ \\t]*\\d+[ \\t]*\\])?)*)[ \\t]*',
+        '$start[ \\t]*($label(?:[ \\t]*\\[[ \\t]*$selector[ \\t]*\\])?'
+        '(?:[ \\t]*\\|[ \\t]*$label(?:[ \\t]*\\[[ \\t]*$selector[ \\t]*\\])?)*)[ \\t]*',
         caseSensitive: caseSensitive,
         multiLine: true,
         unicode: unicode,
       );
     case _StructuralRegexKind.specBareFluent:
-      final label = _specRuleLabelAtom(pattern, r'(?m:^[ \t]*(');
+    case _StructuralRegexKind.specBarePlain:
+      final header = pattern.startsWith(_specBareHeaderPrefix);
+      final label = _specRuleLabelAtom(
+        pattern,
+        header ? '${_specBareHeaderPrefix}(?<target>' : r'(?m:^[ \t]*(',
+      );
+      final start = header ? '' : '^';
+      final selector = header ? r'[^\]\s]+' : r'\d+';
       return RegExp(
-        '^[ \\t]*($label)[ \\t]*(?:\\[[ \\t]*(\\d+)[ \\t]*\\][ \\t]*)?',
+        '$start[ \\t]*($label)[ \\t]*(?:\\[[ \\t]*($selector)[ \\t]*\\][ \\t]*)?',
         caseSensitive: caseSensitive,
         multiLine: true,
         unicode: unicode,
@@ -837,7 +865,8 @@ final class _StructuralRegExp implements Pattern {
   }) : _isCaseSensitive = isCaseSensitive,
        _isMultiLine = isMultiLine,
        _isUnicode = isUnicode,
-       _isDotAll = isDotAll {
+       _isDotAll = isDotAll,
+       _hasBareHeader = pattern.startsWith(_specBareHeaderPrefix) {
     _specPrefix = _compileSpecStructuralPrefix(
       pattern,
       kind,
@@ -854,8 +883,11 @@ final class _StructuralRegExp implements Pattern {
   final bool _isMultiLine;
   final bool _isUnicode;
   final bool _isDotAll;
+  final bool _hasBareHeader;
   late final RegExp? _specPrefix;
   static final _cursorWhitespacePrefix = RegExp(r'\s*');
+  static final _bareTargetSeparator = RegExp(r'[ \t\[|]');
+  static const _lifecycleMarkers = {'I', 'LS', 'LE', 'LX', 'E', 'EX', 'IT'};
 
   bool get isCaseSensitive => _isCaseSensitive;
 
@@ -948,8 +980,21 @@ final class _StructuralRegExp implements Pattern {
         blockName: 'blkBF',
         chainName: 'chBF',
       ),
-      _StructuralRegexKind.specBareBlock => _matchSpecBareBlock(input, start),
-      _StructuralRegexKind.specBareFluent => _matchSpecBareFluent(input, start),
+      _StructuralRegexKind.specBareBlock => _matchSpecBareBlock(
+        input,
+        start,
+        cursorAnchor,
+      ),
+      _StructuralRegexKind.specBareFluent => _matchSpecBareFluent(
+        input,
+        start,
+        cursorAnchor,
+      ),
+      _StructuralRegexKind.specBarePlain => _matchSpecBarePlain(
+        input,
+        start,
+        cursorAnchor,
+      ),
       _StructuralRegexKind.specLifecycleLineBlock => _matchSpecBlock(
         input,
         start,
@@ -1068,11 +1113,45 @@ final class _StructuralRegExp implements Pattern {
     );
   }
 
-  _StructuralRegExpMatch? _matchSpecBareBlock(String input, int start) {
+  ({Match prefix, bool inline})? _matchSpecBarePrefix(
+    String input,
+    int start,
+    int? cursorAnchor,
+  ) {
+    final inline =
+        _hasBareHeader &&
+        start != 0 &&
+        !_hasCodeUnit(input, start - 1, _lineFeed);
+    // Seeking may discover another physical line, but only the original
+    // search cursor supplies the inline alternative.
+    if (inline && cursorAnchor != null && cursorAnchor != start) {
+      return null;
+    }
     final prefix = _specPrefix!.matchAsPrefix(input, start);
     if (prefix == null) {
       return null;
     }
+    if (inline) {
+      final target = prefix.group(1)!.split(_bareTargetSeparator).first;
+      if (_lifecycleMarkers.contains(
+        _isCaseSensitive ? target : target.toUpperCase(),
+      )) {
+        return null;
+      }
+    }
+    return (prefix: prefix, inline: inline);
+  }
+
+  _StructuralRegExpMatch? _matchSpecBareBlock(
+    String input,
+    int start,
+    int? cursorAnchor,
+  ) {
+    final match = _matchSpecBarePrefix(input, start, cursorAnchor);
+    if (match == null) {
+      return null;
+    }
+    final prefix = match.prefix;
     final blockStart = prefix.end;
     final blockEnd = _parseBalancedCodeBlock(input, blockStart);
     if (blockEnd == null) {
@@ -1083,20 +1162,35 @@ final class _StructuralRegExp implements Pattern {
       return null;
     }
     final block = input.substring(blockStart, blockEnd);
+    final targets = prefix.group(1)!;
     return _match(
       input,
       start,
       end,
-      [input.substring(start, end), prefix.group(1), block],
-      named: {'blkBE': block},
+      [
+        input.substring(start, end),
+        if (_hasBareHeader) match.inline ? '' : null,
+        targets,
+        block,
+      ],
+      named: {
+        if (match.inline) 'inline_bare': '',
+        if (_hasBareHeader) 'targets': targets,
+        'blkBE': block,
+      },
     );
   }
 
-  _StructuralRegExpMatch? _matchSpecBareFluent(String input, int start) {
-    final prefix = _specPrefix!.matchAsPrefix(input, start);
-    if (prefix == null) {
+  _StructuralRegExpMatch? _matchSpecBareFluent(
+    String input,
+    int start,
+    int? cursorAnchor,
+  ) {
+    final match = _matchSpecBarePrefix(input, start, cursorAnchor);
+    if (match == null) {
       return null;
     }
+    final prefix = match.prefix;
     final chainStart = prefix.end;
     final chainEnd = _parseFluentChain(input, chainStart);
     if (chainEnd == null) {
@@ -1118,18 +1212,55 @@ final class _StructuralRegExp implements Pattern {
       return null;
     }
     final chain = input.substring(chainStart, chainEnd);
+    final target = prefix.group(1)!;
+    final selector = prefix.group(2);
     return _match(
       input,
       start,
       end,
       [
         input.substring(start, end),
-        prefix.group(1),
-        prefix.group(2),
+        if (_hasBareHeader) match.inline ? '' : null,
+        target,
+        selector,
         chain,
         block,
       ],
-      named: {if (block != null) 'blkBEF': block},
+      named: {
+        if (match.inline) 'inline_bare': '',
+        if (_hasBareHeader) 'target': target,
+        if (_hasBareHeader && selector != null) 'selector': selector,
+        if (_hasBareHeader) 'chain': chain,
+        if (block != null) 'blkBEF': block,
+      },
+    );
+  }
+
+  _StructuralRegExpMatch? _matchSpecBarePlain(
+    String input,
+    int start,
+    int? cursorAnchor,
+  ) {
+    final match = _matchSpecBarePrefix(input, start, cursorAnchor);
+    if (match == null) {
+      return null;
+    }
+    final end = _physicalLineMatchEnd(input, match.prefix.end);
+    if (end == null) {
+      return null;
+    }
+    final target = match.prefix.group(1)!;
+    final selector = match.prefix.group(2);
+    return _match(
+      input,
+      start,
+      end,
+      [input.substring(start, end), match.inline ? '' : null, target, selector],
+      named: {
+        if (match.inline) 'inline_bare': '',
+        'target': target,
+        if (selector != null) 'selector': selector,
+      },
     );
   }
 

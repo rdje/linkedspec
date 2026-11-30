@@ -9,9 +9,13 @@ This is a destination guard; review must also identify undeclared generators.
 import fnmatch
 import json
 import os
+import posixpath
 import subprocess
 import sys
 from pathlib import Path, PureWindowsPath
+
+GRAMMAR_CORPUS_INPUT = 'rust/linkedspec-runtime/tests/corpus/spec_spec_*/input.spec'
+GRAMMAR_SOURCE = 'specs/spec.spec'
 
 
 def generated_reason(path, config):
@@ -108,7 +112,14 @@ def check(root):
                 raise ValueError('declaration must be a direct source member: ' + path)
             configs.append((path, declaration(root, path, entries[path], owned=True)))
     violations = []
-    for path in entries:
+    for path, (mode, blob) in entries.items():
+        if fnmatch.fnmatchcase(path, GRAMMAR_CORPUS_INPUT):
+            target = posixpath.relpath(GRAMMAR_SOURCE, posixpath.dirname(path)).encode()
+            if (mode != '120000' or int(git(root, 'cat-file', '-s', blob)) != len(target)
+                    or git(root, 'cat-file', 'blob', blob) != target
+                    or entries.get(GRAMMAR_SOURCE, ('',))[0] not in ('100644', '100755')):
+                violations.append((path, f'use a source link to {GRAMMAR_SOURCE}'))
+                continue
         for source, config in configs:
             reason = generated_reason(path, config)
             if reason:

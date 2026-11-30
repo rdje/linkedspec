@@ -119,3 +119,21 @@ reproductions; `SUPPORTING-SOURCE-READING.2.1-.2.5` own verified repair. The dir
 agrees to retain this grammar as a tested self-description. Its permanent-owner
 policy remains a requirement; current completeness/equivalence is not established.
 Primary Perl typed functions remain registered through the dedicated grammar.
+
+## Header-rest bare members on 2026-11-30
+
+`SESSION-STARTUP-READING.57.6.2` aligns the authored diagnostic grammar
+with the primary Perl header-first contract. Body lines use their physical
+anchor. Inline candidates use the scanner cursor and are retained only
+while the paragraph contains its header alone. Both placements emit
+the same bare-edge record with named target, selector and action fields.
+The existing grammar keeps its language-agnostic readiness at 1.0000.
+
+The four governed self-hosted corpus inputs now link to the one canonical
+source through relative Git links. The old regular inputs were exact copies
+of the same Git blob. The index gate rejects a regular file at these fixture
+paths and validates the exact relative destination. Generate fresh local
+reference results with
+`ORACLE_TIMEOUT=120 bash tools/project_data_run.sh perl tools/gen_oracle_corpus.pl --self-hosted`.
+The generated corpus goes to `.linkedspec-data/oracle-corpus/self-hosted`.
+The unrelated grammar and archival corpus follow-up remains separately owned.

@@ -620,10 +620,25 @@ This stage is still special because LinkedSpec uses a bootstrap grammar to parse
 
 **Dual-path parse**: LinkedSpec also runs a second parse through the self-hosted `spec.spec` grammar as a diagnostic side channel. `BootstrapSpec::run_bootstrap_parse()` executes both the hardcoded bootstrap parser (always the primary output for format compatibility) and the `spec.spec`-generated parser, enabling cross-check comparisons via `tools/cross_check_spec_parsers.pl`. A recursion guard prevents infinite loops when `spec.spec` tries to parse itself. The self-hosted parser reproduces the bootstrap oracle's paragraph grouping across the shipped specifications.
 
-The primary Perl parse retains a bare edge immediately after a rule header.
-The self-hosted diagnostic grammar still recognizes its bare-edge patterns
-at physical line starts. The diagnostic alignment is tracked under
-`SESSION-STARTUP-READING.57.6.2`.
+Both the primary Perl parse and the self-hosted diagnostic grammar retain a
+bare edge immediately after a rule header. They also recognize the start of
+a new body line. The diagnostic tree preserves target, selector and attached
+code or fluent text for both placements. See
+[bare child members](../user-model/rule-modes-and-parse-modes.md#bare-child-members-derive-edge-ownership).
+
+The four self-hosted corpus inputs link to the canonical `specs/spec.spec`.
+The Unicode gate checks their resolved bytes, and the artifact gate
+checks the links in Git's index. Dart uses bounded matchers for the
+grammar's cursor-anchored bare-edge tokens and retains their named fields.
+Run the comparison generator to refresh the four fixtures.
+
+```bash
+ORACLE_TIMEOUT=120 bash tools/project_data_run.sh perl tools/gen_oracle_corpus.pl --self-hosted
+```
+
+The comparison corpus goes to `.linkedspec-data/oracle-corpus/self-hosted`.
+The default generator writes the full corpus under
+`.linkedspec-data/oracle-corpus/full`.
 
 Top-level `fn name(args) { ... }` function definitions are active in `spec.spec`, and the Perl reference records
 them through a temporary pre-bootstrap registry bridge before this parse stage. The bridge removes function

@@ -112,7 +112,7 @@ docs/knowledge/spec-output-return-shape-contract.md	TYPE-REFERENCE-BOOK.1.2.20.1
 docs/knowledge/spec-reference-closed-task-narrative-headroom.md	TYPE-REFERENCE-BOOK.1.2.23.4.27	d2ee21c4e261d0f9f051cfee8ad67b862b507458a24e5b8b9f2d635f96e8542e
 docs/knowledge/spec-regex-feature-contract.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	4c1b8d0e984119f88e31592f53313e8c11dd506475122549a9fa80af14c8bfad
 docs/knowledge/spec-rule-mode-semantics-map.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d6f068858022ddb38e405a3338f4a5dae046ade43a675715906e030f7f6bd200
-docs/knowledge/spec-spec-self-hosted-grammar.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	727c710695b3a82d1544f2ecef49d3da958d94a01ed95d996b97880adc8074d6
+docs/knowledge/spec-spec-self-hosted-grammar.md	SESSION-STARTUP-READING.57.6.2	a0b429f73e111cb34b3277339df0e7b4a1ca2b42b66ac770fcbeafff0fe89300
 docs/knowledge/spec-top-rule-no-regex-two-rule-minimum.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	e569ab56048c6d7e4a8b44f56e4a61904964df3c63e47dcc1ddaa023d533e220
 docs/knowledge/specentry-and-bcode-unbound-inputs.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	387291427b703c2c49fd521bc2658f63291975053c5bb77abe1ecf5973150cb4
 docs/knowledge/specentry-backend-portability-ceiling.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	ea4df84a1081bccd8a557cf2a62eea0113959c5e0c1c21ea497abd59b60120ff
