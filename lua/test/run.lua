@@ -8592,6 +8592,48 @@ Done:
   end
 end)
 
+test("runtime sums and means preserve signed numeric boundaries", function()
+  local values = execute_uniform_binding_source([[
+Top::
+ -> Done {
+   return([
+     num_add(9223372036854775807,1), num_sub(-9223372036854775808,1),
+     num_add(9223372036854775807,1,-1),
+     num_sum([9223372036854775807,9223372036854775807,-9223372036854775808]),
+     num_sum([9223372036854775807,1]),
+     num_avg([9223372036854775807,9223372036854775807]),
+     num_median([-9223372036854775808,-9223372036854775808]),
+     num_range([-9223372036854775808,9223372036854775807]),
+     num_avg([-9223372036854775808,9223372036854775807]),
+     num_median([-9223372036854775808,9223372036854775807]),
+     num_avg([9223372036854775807]),
+     num_avg([18014398509481987,0]), num_median([-18014398509481987,0]),
+     num_sum([]), num_avg([]), num_sum([false])
+   ])
+ }
+Done:
+ /x/
+]], "x")
+  local wide = 9223372036854775808.0
+  local maximum = json.decode("9223372036854775807")
+  assert_json_equal(values, json.array({
+    wide, -wide, maximum, json.decode("9223372036854775806"), wide,
+    maximum, -wide, 18446744073709551616.0,
+    math.type and -0.5 or 0, math.type and -0.5 or 0, maximum,
+    9007199254740994.0, -9007199254740994.0, 0, json.null, json.null,
+  }), "signed sums and means")
+  if math.type then
+    assert_equal(math.type(values[1]), "float", "wide sum projects to a float")
+    assert_equal(math.type(values[3]), "integer", "cancellation retains the exact integer")
+    assert_equal(math.type(values[6]), "integer", "exact maximum mean")
+  end
+  local extreme = json.array({ 1e308, 1e308, 1e308 })
+  assert_equal(scalar_numeric.evaluate_reducer("num_avg", { extreme }), 1e308, "finite large average")
+  local pair = json.array({ 1e308, 1e308 })
+  assert_equal(scalar_numeric.evaluate_reducer("num_median", { pair }), 1e308, "finite large median")
+  assert_equal(scalar_numeric.evaluate_reducer("num_sum", { pair }), json.null, "non-finite sum")
+end)
+
 test("runtime logical helpers are eager boolean values over typed truthiness", function()
   local source = uniform_binding_action_source([[
 seen = []

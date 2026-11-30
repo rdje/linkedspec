@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-30 — preserve Lua sums and means across signed boundaries
+
+Native additions that fit stay on the existing path. All-integer overflow falls back to exact decimal chunks and a single projection. Mean and even median divide the exact sum before conversion, preserving cancellation, maximum integer and nearby fractional decisions. Both hosts pass the public RED/GREEN and book examples. Independently derived exact integer and rational boundary cases pass on PUC Lua. Product and quotient/remainder implementation remain separately owned.
+
 ## 2026-11-30 — preserve Lua absolute value and rounding
 
 The PUC absolute-value helper now promotes only the minimum integer when its positive magnitude needs a float. `math.modf` preserves held integers and prevents a fraction just below half from crossing the tie before rounding. Both hosts reproduce the old output and pass with the fix. Separate Lua leaves own sums, products and quotient/remainder. Fresh Perl Get reproduces the near-half and wide remainder defects now scheduled under .2.13.5.

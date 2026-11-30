@@ -111,6 +111,30 @@ Top::
  E { return([num_abs(-9223372036854775808), num_round("0.49999999999999994"), num_round(-1.5)]) }
 ```
 
+### Lua sums, differences and means
+
+PUC Lua preserves exact integer addition, subtraction, sums and ranges across an
+intermediate overflow. The final result stays an integer when it fits and uses a
+finite floating-point value for a wider magnitude. An integer-only average or
+even median uses its exact sum before converting the result. Both Lua hosts can
+also compute a finite mean when the sum of the floating operands overflows.
+
+For input `x`, PUC Lua returns `[9223372036854775808,9223372036854775807,-0.5]`.
+LuaJIT uses its own represented operands and returns
+`[9223372036854775808,9223372036854775808,0]`.
+
+```text
+Top::
+ /x/
+ E {
+   return([
+     num_add(9223372036854775807,1),
+     num_add(9223372036854775807,1,-1),
+     num_avg([-9223372036854775808,9223372036854775807])
+   ])
+ }
+```
+
 ### Current Dart lexical ordering
 
 Dart lexical helpers now compare valid strings in Unicode scalar order. The

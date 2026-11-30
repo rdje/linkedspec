@@ -24,7 +24,7 @@ docs/knowledge/lua-staged-function-body-registry.md	TYPE-REFERENCE-BOOK.1.2.20.1
 docs/knowledge/lua-staged-function-execution-split.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d49d2f2c9f1ea72b0a91a51f54efd7b552acee62cada7ab2638bd25517088e7a
 docs/knowledge/lua-staged-function-runtime-closeout.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6634262f8eac9d50d5b99a06cd7aa2ef125ef4369e51a1c70baabe257b5dd524
 docs/knowledge/lua-staged-lifecycle-typed-unicode-consumer-reading.md	LUA-STARTUP-READING.2.2.4.5	c274ac3c13b342fc09f2ef0f9cfa845250578a7cefbf92ad11b7a0a506cc64de
-docs/knowledge/lua-startup-reading-coverage.md	LUA-STARTUP-READING.2.13.1.1	038e6efa0e91c634ed85d4b76bc5d315e4e681e4f062c391540647dd25b9e3cb
+docs/knowledge/lua-startup-reading-coverage.md	LUA-STARTUP-READING.2.13.1.2	639641d4d261c1f715e7a7dee89db832f9b0458dddd80d769eec9e183569ebec
 docs/knowledge/lua-statement-regex-mutation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	dc492212e862e16377fa83f3ee56538655debc990ce1a90ba1a8126e563c8dc4
 docs/knowledge/lua-static-completion-sha-emitter-reading-and-conditional-gaps.md	LUA-STARTUP-READING.2.8.11	135716befabdd68dad96d1738c99ec8bdd8729f30721e73d9c3021dcde5afa00
 docs/knowledge/lua-stdio-progressive-recognition-consumer-reading.md	LUA-STARTUP-READING.2.24.10	e920f449fa33581cce1b7dcb91711e4977b551f8f8bf061bb61f8dc445620e98

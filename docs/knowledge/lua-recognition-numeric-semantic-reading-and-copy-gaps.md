@@ -12,7 +12,7 @@ answers:
   - which task owns Lua semantic diagnostic null preservation
   - which current Lua semantic foundation and scoped binding checks passed
 date: 2026-09-12
-status: exact group sixteen read; Lua unary arithmetic fixed; wider arithmetic and diagnostic copy remain open
+status: Lua unary arithmetic, sums, differences and means focused-checked; products, quotient/remainder and diagnostic copy remain open
 tags: [lua, reading, numeric, recognition, semantic, diagnostics, null, validation]
 evidence: "LUA-STARTUP-READING.1.16 reads 1500 fragments /46858 bytes from 1c74ad498b0e1448d43739e4c7cabf496a646ea9. Source382, outcome122, scoped26 and boundary10 controls pass per host, 1080 assertions total. Native/reconstructed numeric observations and isolated diagnostic-copy observations have separate repair ownership. Nine Perl Get/lowering cases and neutral numeric55/18 plus semantic6/20/128 checks pass. Cumulative16/51,19651 fragments/815109 bytes."
 reverify:
@@ -105,6 +105,19 @@ value. Its positive magnitude is exactly representable. Rounding separates the
 whole part and fraction, so a held integer retains its subtype and a fraction
 just inside a half cannot round across the tie during the helper's calculation.
 The supported hosts preserve exact half-away behavior and reject invalid inputs.
+
+`.2.13.1.2` keeps all-integer additions exact when a partial sum exceeds the
+native signed range. Additions that fit stay on the native path. The fallback
+combines separate magnitudes in four-digit decimal chunks, subtracts them and
+projects once. The same mechanism handles wide subtraction and ranges. Mean and
+even median divide the exact integer magnitude before its single host number
+conversion, keeping signed-limit integers and cancellation. For example,
+`num_avg([18014398509481987,0])` rounds the exact half to `9007199254740994`.
+Adding a fraction to an already rounded quotient produced `9007199254740992`
+in the initial candidate. The floating mean fallback scales terms when their
+native sum is non-finite. A sum whose own result is non-finite still returns null.
+The public sums fixture, unary and reducer controls, neutral scalar contract and
+book example pass on both hosts. Product and remainder owners remain separate.
 
 Fresh Perl Get and Lua public probes use the same zero-regex `Top` action edge to
 the `/x/` `Done` rule on input `x`. The source expression is placed in

@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `de3f03c1ff6a73da58bceb1c2ae57622680743fa` — clean activation for Lua unary arithmetic.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.13.1.1`, subject `LUA-STARTUP-READING.2.13.1.1: preserve Lua absolute value and rounding`.
-- active_work_unit: `LUA-STARTUP-READING.2.13.1.2` owns Lua exact sums, subtraction, range and mean/median.
+- activation_commit: `458e52ce31c24eef725daa5c2620d93fe863d8f1` — clean activation for Lua signed sums and means.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.13.1.2`, subject `LUA-STARTUP-READING.2.13.1.2: preserve Lua sums and means across signed boundaries`.
+- active_work_unit: `LUA-STARTUP-READING.2.13.1.3` owns Lua multiplication across signed limits.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Repair sums and related reducers with exact intermediate integer arithmetic and focused public checks, using the recorded PUC/LuaJIT/Perl observations.
+- next_action: Repair PUC Lua product wraparound with exact intermediates and one projection, then verify signed, finite and zero controls on both hosts.
 - in_flight_uncommitted: None after landing this slice; no running job.
-- latest_checkpoint: Both Lua hosts pass minimum-integer absolute value and near-half rounding. Wider arithmetic remains split; fresh Perl Get defects are scheduled under .2.13.5.
+- latest_checkpoint: Both Lua hosts pass signed sums, ranges, means and the book example. Exact PUC validation covers cancellation and rounding. Quotient/remainder and the confirmed Perl defects stay separately scheduled.
 - current_home: Use lua-recognition-numeric-semantic-reading-and-copy-gaps.md through the Knowledge Map for numeric arithmetic and Lua/Perl replay.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.

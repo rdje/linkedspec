@@ -1855,23 +1855,17 @@ below a half toward the nearest integer. PUC Lua also preserves exact held
 integers when rounding and returns the positive magnitude of its minimum integer.
 See the [Lua numeric example](../dsl/values-containers-and-flow-helpers.md#lua-absolute-value-and-rounding).
 
-**Known Lua numeric limitation — PUC integer arithmetic can wrap:** addition,
-subtraction, multiplication and reducers still have signed-boundary cases.
-Native and reconstructed Lua parsers showed these results during the audit:
+**Lua sums and means:** PUC Lua now preserves the signed magnitude of sums,
+differences and ranges. Integer-only means also preserve cancellation and exact
+large integer results. Both Lua hosts pass a finite large-mean control and the
+[Lua sums example](../dsl/values-containers-and-flow-helpers.md#lua-sums-differences-and-means).
+Independent verification remains under `.2.13.2`.
 
-| Expression | Observed PUC result | Expected sign or magnitude |
-| --- | --- | --- |
-| `num_add(9223372036854775807,1)` | `-9223372036854775808` | positive, near 2^63 |
-| `num_mul(4611686018427387904,4)` | `0` | positive, near 2^64 |
-
-Subtraction and array summation also wrap in measured boundary cases. The wrong
-value exists before JSON encoding: native integer arithmetic runs before the
-finite-result check. LuaJIT and the Perl reference retain the tested signs and
-magnitudes, with floating precision limits; no arbitrary-precision promise follows.
-The focused audit reproduces the remaining wraparound on PUC Lua 5.4.8. Lua
-`.2.13.1` owns the remaining implementation and `.2.13.2` independent proof.
-Fresh Perl reference checks also reproduce near-half rounding and wide remainder
-errors. Their repair is scheduled under `.2.13.5`.
+**Known Lua numeric limitations — products, quotients and remainders:** PUC Lua
+5.4.8 still returns `0` for `num_mul(4611686018427387904,4)`. Product repair is
+scheduled under `.2.13.1.3`. Large integer quotients and divisor-signed remainders
+remain under `.2.13.1.4`. Perl near-half rounding and wide remainder repairs are
+scheduled under `.2.13.5`.
 
 **Known Lua semantic limitation — copied diagnostic null becomes an object:**
 a synthetic recognized diagnostic field `{"item":null,"flag":false}` becomes

@@ -97,6 +97,141 @@ local function numeric_args(args)
   return values
 end
 
+local function is_host_integer(value)
+  return math.type and math.type(value) == "integer"
+end
+
+local function all_host_integers(values)
+  if not math.type then return false end
+  for _, value in ipairs(values) do
+    if not is_host_integer(value) then return false end
+  end
+  return true
+end
+
+local CHUNK_WIDTH = 4
+local CHUNK_BASE = 10000
+
+local function add_magnitude(chunks, value)
+  -- Reading digits avoids negating the minimum signed integer.
+  local decimal = string.format("%d", value)
+  local first = value < 0 and 2 or 1
+  local last, index, carry = #decimal, 1, 0
+  while last >= first or carry > 0 do
+    local digit = 0
+    if last >= first then
+      digit = tonumber(decimal:sub(math.max(first, last - CHUNK_WIDTH + 1), last))
+      last = last - CHUNK_WIDTH
+    end
+    local sum = (chunks[index] or 0) + digit + carry
+    chunks[index] = sum % CHUNK_BASE
+    carry = math.floor(sum / CHUNK_BASE)
+    index = index + 1
+  end
+end
+
+local function compare_magnitudes(left, right)
+  if #left ~= #right then return #left - #right end
+  for index = #left, 1, -1 do
+    if left[index] ~= right[index] then return left[index] - right[index] end
+  end
+  return 0
+end
+
+local function exact_sum(values, subtract_last)
+  local positive, negative = {}, {}
+  for index, value in ipairs(values) do
+    local is_negative = value < 0
+    if subtract_last and index == #values then is_negative = not is_negative end
+    add_magnitude(is_negative and negative or positive, value)
+  end
+  local is_negative = compare_magnitudes(positive, negative) < 0
+  local larger, smaller = positive, negative
+  if is_negative then larger, smaller = negative, positive end
+  local borrow = 0
+  for index, digit in ipairs(larger) do
+    local difference = digit - (smaller[index] or 0) - borrow
+    borrow = difference < 0 and 1 or 0
+    larger[index] = difference + borrow * CHUNK_BASE
+  end
+  return larger, is_negative
+end
+
+local function integer_text(chunks, is_negative)
+  local sign = is_negative and "-" or ""
+  local last = #chunks
+  while last > 0 and chunks[last] == 0 do last = last - 1 end
+  if last == 0 then return sign .. "0" end
+  local decimal = { sign, string.format("%d", chunks[last]) }
+  for index = last - 1, 1, -1 do
+    decimal[#decimal + 1] = string.format("%04d", chunks[index])
+  end
+  return table.concat(decimal)
+end
+
+local function sum_values(values)
+  local total = 0
+  for _, value in ipairs(values) do
+    if is_host_integer(total) and is_host_integer(value) and
+        ((value > 0 and total > math.maxinteger - value) or
+         (value < 0 and total < math.mininteger - value)) then
+      if all_host_integers(values) then return tonumber(integer_text(exact_sum(values))) end
+      total = total + 0.0
+    end
+    total = total + value
+  end
+  return total
+end
+
+local function subtract_values(left, right)
+  if is_host_integer(left) and is_host_integer(right) and
+      ((right > 0 and left < math.mininteger + right) or
+       (right < 0 and left > math.maxinteger + right)) then
+    return tonumber(integer_text(exact_sum({ left, right }, true)))
+  end
+  return left - right
+end
+
+local function divide_chunk(remainder, chunk, divisor)
+  local dividend = remainder * CHUNK_BASE + chunk
+  local next_remainder = math.fmod(dividend, divisor)
+  return (dividend - next_remainder) / divisor, next_remainder
+end
+
+local function mean(values)
+  local count = #values
+  if count == 1 then return values[1] end
+  if all_host_integers(values) then
+    local chunks, is_negative = exact_sum(values)
+    local remainder = 0.0
+    for index = #chunks, 1, -1 do
+      chunks[index], remainder = divide_chunk(remainder, chunks[index], count)
+    end
+    local whole = integer_text(chunks, is_negative)
+    if remainder == 0 then return tonumber(whole) end
+
+    -- Convert the rational mean once. Forty-eight fractional digits distinguish
+    -- binary64 rounding boundaries for a divisor bounded by a Lua array length.
+    local decimal = { whole, "." }
+    for _ = 1, 12 do
+      local chunk
+      chunk, remainder = divide_chunk(remainder, 0, count)
+      decimal[#decimal + 1] = string.format("%04d", chunk)
+      if remainder == 0 then break end
+    end
+    return tonumber(table.concat(decimal))
+  end
+
+  local total = sum_values(values)
+  if is_finite(total) then return total / count end
+  -- Bounded terms keep an overflowing floating sum from hiding a finite mean.
+  local scale = 0
+  for _, value in ipairs(values) do scale = math.max(scale, math.abs(value + 0.0)) end
+  total = 0.0
+  for _, value in ipairs(values) do total = total + value / scale end
+  return (total / count) * scale
+end
+
 function M.supports(name)
   return SUPPORTED[name] == true
 end
@@ -118,18 +253,16 @@ function M.evaluate_reducer(name, args)
   if values == nil then return json.null end
   if #values == 0 then return name == "num_sum" and 0 or json.null end
 
-  local total = 0
-  for _, value in ipairs(values) do total = total + value end
-  if name == "num_sum" then return normalize(total) end
-  if name == "num_avg" then return normalize(total / #values) end
+  if name == "num_sum" then return normalize(sum_values(values)) end
+  if name == "num_avg" then return normalize(mean(values)) end
 
   table.sort(values)
   if name == "num_median" then
     local middle = math.floor(#values / 2) + 1
     if #values % 2 == 1 then return normalize(values[middle]) end
-    return normalize((values[middle - 1] + values[middle]) / 2)
+    return normalize(mean({ values[middle - 1], values[middle] }))
   end
-  if name == "num_range" then return normalize(values[#values] - values[1]) end
+  if name == "num_range" then return normalize(subtract_values(values[#values], values[1])) end
   if name == "num_min" then return normalize(values[1]) end
   return normalize(values[#values])
 end
@@ -144,13 +277,12 @@ function M.evaluate(name, args)
 
   local result
   if name == "num_add" then
-    result = 0
-    for _, value in ipairs(values) do result = result + value end
+    result = sum_values(values)
   elseif name == "num_mul" then
     result = 1
     for _, value in ipairs(values) do result = result * value end
   elseif name == "num_sub" then
-    result = values[1] - values[2]
+    result = subtract_values(values[1], values[2])
   elseif name == "num_div" then
     if values[2] == 0 then return json.null end
     result = values[1] / values[2]
