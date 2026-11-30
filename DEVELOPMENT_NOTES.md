@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-30 — preserve wide Perl remainders
+
+The floor of a floating quotient lost low bits for wide whole inputs. Perl now uses native divisor-signed modulo when both operands fit and core Math::BigInt on the exact represented operands otherwise. Local rounding settings keep the operation exact. The isolated preimage fails seven assertions. The selected scalar and receiver controls, neutral contract, independent 19-case integer oracle and book example pass.
+
 ## 2026-11-30 — preserve Perl rounding at half boundaries
 
 Perl now separates the whole part and fraction before testing the half threshold. The final authored Get example reproduces the old near-half and large-integer failures with the exact original module preloaded in an isolated process. The first example used a direct default E block and reproduced the existing omission owned by SESSION-STARTUP-READING.27. The corrected example uses an explicit action edge and passes, along with the direct and receiver regressions.

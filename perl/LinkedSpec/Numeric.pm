@@ -111,6 +111,22 @@ sub _normalized {
  return $value
 }
 
+sub _integer_remainder {
+ my ($dividend, $divisor) = @_;
+ my $dividend_is_native = B::svref_2object(\$dividend)->FLAGS & B::SVf_IOK();
+ my $divisor_is_native = B::svref_2object(\$divisor)->FLAGS & B::SVf_IOK();
+ return $dividend % $divisor if $dividend_is_native && $divisor_is_native;
+
+ # Keep every digit of each represented whole operand before taking the remainder.
+ require Math::BigInt;
+ no warnings 'once';
+ local $Math::BigInt::accuracy;
+ local $Math::BigInt::precision;
+ my $exact_dividend = $dividend_is_native ? "$dividend" : sprintf('%.0f', $dividend);
+ my $exact_divisor = $divisor_is_native ? "$divisor" : sprintf('%.0f', $divisor);
+ return 0 + Math::BigInt->new($exact_dividend)->bmod($exact_divisor)->bstr()
+}
+
 sub evaluate {
  my ($helper, @args) = @_;
  return undef unless arity_is_valid($helper, scalar(@args));
@@ -135,8 +151,9 @@ sub evaluate {
   return undef if $numbers[1] == 0;
   $result = $numbers[0] / $numbers[1];
  } elsif ($helper eq 'num_mod') {
-  return undef if $numbers[1] == 0 || $numbers[0] != int($numbers[0]) || $numbers[1] != int($numbers[1]);
-  $result = $numbers[0] - POSIX::floor($numbers[0] / $numbers[1]) * $numbers[1];
+  my ($dividend, $divisor) = map { int($_) } @numbers;
+  return undef if $divisor == 0 || $numbers[0] != $dividend || $numbers[1] != $divisor;
+  $result = _integer_remainder($dividend, $divisor);
  } elsif ($helper eq 'num_abs') {
   $result = abs($numbers[0]);
  } elsif ($helper eq 'num_floor') {

@@ -117,6 +117,29 @@ Done:
  /x/
 ```
 
+### Perl remainders
+
+`num_mod` accepts whole operands and gives a nonzero remainder the divisor's
+sign. Perl computes the remainder before converting it to the runtime's
+number representation. An exact result within the native integer range keeps
+all its digits, including when an operand exceeds that range. Dividing by zero
+and passing a fractional operand both return `undef`.
+
+On 64-bit Perl, this spec returns `[1,-2,7766279631452241930,null,null]` for input `x`.
+
+```text
+Top::
+ /x/ -> Done {
+   return([
+     num_mod(9223372036854775807,3), mod(9223372036854775807,-3),
+     num_mod("100000000000000000000",9223372036854775807),
+     num_mod(7,0), num_mod(4,2.25)
+   ])
+ }
+Done:
+ /x/
+```
+
 ### Lua absolute value and rounding
 
 `num_abs` returns the positive magnitude of the smallest PUC Lua integer,

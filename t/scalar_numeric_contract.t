@@ -3,9 +3,11 @@ use strict;
 use warnings;
 use Test::More;
 
+use Config qw(%Config);
 use File::Basename qw(dirname);
 use File::Spec;
 use JSON::PP ();
+use Math::BigInt ();
 
 BEGIN {
  my $repo_root = File::Spec->rel2abs(File::Spec->catdir(dirname(__FILE__), '..'));
@@ -83,6 +85,61 @@ SPEC
  my $parse = LinkedSpec::Get(\$source);
  my $input = 'x';
  is($json->encode($parse->(\$input)), "[0,0,1,-2,$expected_integer]", 'public rounding values');
+};
+
+subtest 'Perl remainder preserves the represented operands' => sub {
+ my @cases = (
+  [7, 3, 1], [-7, 3, 2], [7, -3, -2], [-7, -3, -1],
+  ['-0.0', '3.0', 0], ['7.0', '3.0', 1],
+  ['1267650600228229401496703205376', 3, 1],
+  ['1267650600228229401496703205376', -3, -2],
+  [1.25, 2, undef], [2, '2.25', undef], [7, 0, undef],
+  [' 7', 3, undef], [JSON::PP::true, 3, undef],
+ );
+ foreach my $case (@cases) {
+  my ($left, $right, $expected) = @$case;
+  my $result = LinkedSpec::Numeric::evaluate('num_mod', $left, $right);
+  is($json->encode($result), $json->encode($expected), "mod($left, $right)");
+ }
+
+ SKIP: {
+  skip 'wide native operands require 64-bit Perl integers', 6 if $Config{ivsize} < 8;
+  my $maximum_signed = '9223372036854775807';
+  my $maximum_unsigned = '18446744073709551615';
+  my $wide = '100000000000000000000';
+  my @wide_cases = (
+   [$maximum_signed, 3, 1], [$maximum_signed, -3, -2],
+   ['-9223372036854775808', $maximum_unsigned, 9223372036854775807],
+   [$maximum_unsigned, $wide, 18446744073709551615],
+   ['-18446744073709551616.0', $maximum_signed, 9223372036854775805],
+  );
+  foreach my $case (@wide_cases) {
+   my ($left, $right, $expected) = @$case;
+   my $result = LinkedSpec::Numeric::evaluate('num_mod', $left, $right);
+   is($json->encode($result), $json->encode($expected), "wide mod($left, $right)");
+  }
+
+  my $source = <<'SPEC';
+Top::
+ /x/ -> Done {
+   return([
+     num_mod(9223372036854775807,3), mod(9223372036854775807,-3),
+     num_mod("100000000000000000000",9223372036854775807),
+     num_mod(7,0), num_mod(4,2.25)
+   ])
+ }
+Done:
+ /x/
+SPEC
+  my $parse = LinkedSpec::Get(\$source);
+  my $input = 'x';
+  local $Math::BigInt::accuracy = 3;
+  is(
+   $json->encode($parse->(\$input)),
+   '[1,-2,7766279631452241930,null,null]',
+   'public remainder results are exact within the native integer range',
+  );
+ }
 };
 
 subtest 'scalar numeric calls and receivers compose inside deferred codeblocks' => sub {

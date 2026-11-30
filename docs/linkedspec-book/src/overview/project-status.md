@@ -1875,7 +1875,11 @@ Independent carrier verification remains under `.2.13.2`.
 the represented fractional part. Both signs of a value just below the half
 magnitude round to zero, and exact ties keep their away-from-zero behavior.
 See the [Perl rounding example](../dsl/values-containers-and-flow-helpers.md#perl-rounding).
-Perl wide remainder repair remains scheduled under `.2.13.5.2`.
+
+**Perl remainders:** `num_mod` uses whole operands and gives a nonzero result
+the divisor's sign. Large operands preserve exact native integer results.
+Focused direct and Get checks pass, including a whole operand wider than Perl's
+native integer range. See the [Perl remainder example](../dsl/values-containers-and-flow-helpers.md#perl-remainders).
 
 **Known Lua semantic limitation — copied diagnostic null becomes an object:**
 a synthetic recognized diagnostic field `{"item":null,"flag":false}` becomes

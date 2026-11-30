@@ -2162,7 +2162,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.13.5`
-  Status: `pending`
+  Status: `done` / both focused Perl numeric repairs pass
   Goal: Repair Perl numeric defects confirmed through Get during Lua arithmetic intake.
   Schedule: After the focused Lua numeric implementation and before shared admission.
   Children: `.2.13.5.1`, `.2.13.5.2`.
@@ -2192,10 +2192,27 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — The corrected book example runs through Get.
 
 - ID: `LUA-STARTUP-READING.2.13.5.2`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `9efaa358f270d14d872f25a3dbd6c4345975c502`.
+  Scope: Perl `LinkedSpec::Numeric` remainder, normal Get, and direct regression.
+  Task cap: Route two exact verification log rows to the coverage card.
   Goal: Correct Perl divisor-signed remainder beyond floating quotient precision.
   Evidence: Get returns zero for `num_mod(9223372036854775807,3)` and the `-3` variant. Exact remainders are 1 and -2; the quotient used in the floor remainder is rounded.
   Acceptance: Preserve exact represented operands and divisor sign, and verify valid/invalid behavior through Get.
+  Verification tier: `focused`
+  Focused checks: Exact preimage RED, selected scalar and receiver GREEN, neutral55, independent integer oracle, book example/render.
+  Canonical trigger: None. Numeric evaluation only.
+  Claim verification: none: Deterministic remainder and return-value controls.
+  Verification: Exact old module fails seven new assertions including Get. All new checks and preserved controls pass after repair.
+  Commit: `LUA-STARTUP-READING.2.13.5.2: preserve wide divisor-signed Perl remainders`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Direct helper and Get report zero or lose low bits for wide modulo.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — LinkedSpec::Numeric floors a rounded floating quotient before multiplying.
+  - [x] **FIX** — Use native integer modulo or exact divisor-signed remainder with core Math::BigInt.
+  - [x] **ADDRESSED (verified)** — All seven RED assertions pass, and the independent exact oracle agrees.
+  - [x] **NO REGRESSION** — Existing signed, zero, fractional, neutral55 and receiver controls pass.
+  - [x] **LOCKSTEP** — The book example matches the authored normal Get fixture and renders.
 
 - ID: `LUA-STARTUP-READING.2.20`
   Status: `pending`
@@ -3207,7 +3224,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.13.5.2` | `pending` | Preserve wide divisor-signed remainders in Perl. |
+| 1 | `LUA-STARTUP-READING.2.13.3` | `pending` | Clip typed input-slice widths before adding to a Lua scalar position. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
@@ -3312,9 +3329,9 @@ All initially reached Lua package groups pass focused checks.
 
 - `2026-09-13` .1.40: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-13` .1.39: Lua .1.39 reads package lines 1956-3352 in eight complete windows: 1,397 fragments /65,503 bytes; cumulative 39/51, 54,040 fragments /2,043,401 bytes. All 99 Lua sources remain baseline-identical; 77 files are fully read. Both installed hosts pass 34 complete selected package groups each, 68 total: source validation, fixed/variadic/final-codeblock records, ActionIR and registry behavior. All 102 rule-only corpus sources validate; exact 250 names and seven named-mark helpers pass. Existing .2.1 gains precise validation/count and nested-copy qualifications; no new repair node. All thirty-three repair roots and earlier failures remain open. Next .1.40 reads package lines 3353-4852; named arguments and startup/ADR0118 prerequisites remain unchanged.
+- `2026-09-13` .1.39: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-13` .1.38: Lua .1.38 reads package lines 464-1955 in eight complete windows: 1,492 fragments /65,483 bytes; cumulative 38/51, 52,643 fragments /1,977,898 bytes. All 99 Lua sources remain baseline-identical; 77 files are fully read. Both installed hosts pass 36 complete selected package groups each, 72 total, including all 105 corpus cases through the library and developer runner. Native resolution, trace identity, strict IO, AST roundtrips and frontend parsing pass. Existing .2.1 gains exact stale CLI/status/core-endpoint guidance; no new repair node. All thirty-three repair roots and earlier failures remain open. Next .1.39 reads package lines 1956-3352; named arguments and startup/ADR0118 prerequisites remain unchanged.
+- `2026-09-13` .1.38: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
 - `2026-09-13` .1.37: Lua .1.37 completes cursor-execution, generated-source, normalization and option-removal tests and reads package lines 1-463 in eleven complete windows: 1,500 fragments /59,736 bytes; cumulative 37/51, 51,151 fragments /1,912,415 bytes. All 99 Lua sources remain baseline-identical; 77 files are fully read. Both installed hosts pass 1,136 assertions: execution108, generated106, normalization258 and removal96 each, plus five complete package-prefix groups each. Fresh child processes verify generated-v2 execution and version-before-payload rejection; current generated ledger passes and prior cursor-neutral inputs remain exact. No new repair node or guidance extension; all thirty-three repair roots and earlier failures remain open. Next .1.38 reads package lines 464-1955; named arguments and startup/ADR0118 prerequisites remain unchanged.
 

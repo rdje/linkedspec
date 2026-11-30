@@ -7,12 +7,13 @@ answers:
   - why can Lua num_abs return a negative value
   - does Lua round numbers just below a half correctly
   - which task repairs Perl near-half rounding and wide modulo
+  - how does Perl preserve wide divisor-signed remainders
   - does Lua semantic diagnostic copying preserve typed null
   - which task owns Lua scalar and reducer integer overflow repair
   - which task owns Lua semantic diagnostic null preservation
   - which current Lua semantic foundation and scoped binding checks passed
 date: 2026-09-12
-status: Lua numeric helpers and Perl rounding focused-checked; independent carrier, Perl remainder and diagnostic copy remain open
+status: Lua numeric helpers and Perl rounding and remainder focused-checked; independent carrier and diagnostic copy remain open
 tags: [lua, reading, numeric, recognition, semantic, diagnostics, null, validation]
 evidence: "LUA-STARTUP-READING.1.16 reads 1500 fragments /46858 bytes from 1c74ad498b0e1448d43739e4c7cabf496a646ea9. Source382, outcome122, scoped26 and boundary10 controls pass per host, 1080 assertions total. Native/reconstructed numeric observations and isolated diagnostic-copy observations have separate repair ownership. Nine Perl Get/lowering cases and neutral numeric55/18 plus semantic6/20/128 checks pass. Cumulative16/51,19651 fragments/815109 bytes."
 reverify:
@@ -152,11 +153,19 @@ fractional part, preserving the held integer part and separating tie admission
 from any adjustment. Direct `LinkedSpec::Numeric` and normal Get now return
 zero for both signs and retain `9007199254740993` on 64-bit Perl. Exact ties,
 ordinary receiver cases, neutral scalar semantics and the book example pass.
-Perl also returns `0` for `num_mod(9223372036854775807,3)` and the `-3` form.
-The exact divisor-signed results are `1` and `-2`. The current quotient loses
-low bits before multiplication. `.2.13.5.2` owns that repair. LuaJIT's input for
-these same expressions is represented as `2^63`, whose remainders are `2` and
-`-1`. The pre-repair zero results are reproduced in `.2.13.1.4`.
+
+Perl previously returned `0` for `num_mod(9223372036854775807,3)` and the `-3`
+form because the floating quotient lost low bits before multiplication.
+`.2.13.5.2` validates whole operands and uses native divisor-signed modulo when
+both operands fit. The wider path converts each represented operand to its
+exact decimal integer, computes the signed remainder with core `Math::BigInt`
+with rounding settings localized, then converts the result to a Perl number.
+Math::BigInt is loaded only on that path. The public example returns
+`[1,-2,7766279631452241930,null,null]` with the two signed divisors, a wide
+dividend, zero divisor and fractional divisor. An isolated preimage fails the
+same seven new assertions. The neutral contract, receiver checks and an
+independent exact-integer oracle for the installed 64-bit Perl pass.
+LuaJIT represents the first input as `2^63`, yielding `2` and `-1`.
 
 ## September activation observation
 
