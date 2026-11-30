@@ -8,6 +8,7 @@ use Test::More;
 
 use lib "$Bin/../perl";
 use LinkedSpec;
+use LinkedSpec::BootstrapSpec ();
 
 my $contract_path = "$Bin/../capability_conformance/rule_local_cursor_contract.json";
 open my $contract_fh, '<', $contract_path or die "cannot open $contract_path: $!";
@@ -379,6 +380,61 @@ subtest 'indexed bare action bodies retain the written target slot' => sub {
   'first=/x/ Child[1] { return(match_text()) }',
  ) {
   my $source = "Top::\n $member$child";
+  ok(!defined(LinkedSpec::Get(\$source)), "$member is rejected");
+ }
+};
+
+subtest 'header-rest bare members preserve the body edge and source line' => sub {
+ my $rules = "\r\nChild:\r\n /a/\r\n second=/b/\r\nOther: /c/\r\n";
+ for my $case (
+  ['', 'Child', 'a', undef],
+  ['', 'Child { return(match_text()) }', 'a', 'a'],
+  ['', 'Child.return(match_text())', 'a', 'a'],
+  ['', 'Child[1]', 'b', undef],
+  ['', 'Child[1] { return(match_text()) }', 'b', 'b'],
+  ['', 'Child[second].return(match_text())', 'b', 'b'],
+  ['OR', 'Child[1] | Other { return(match_text()) }', 'cb', ['c', 'b']],
+ ) {
+  my ($mode, $member, $input, $expected) = @$case;
+  my $header = "# source position control\r\nTop::$mode\t$member$rules";
+  my $body = "# source position control\r\nTop::$mode\r\n\t$member$rules";
+  my ($header_parser, $header_value) = run_live($header, $input);
+  my ($body_parser, $body_value) = run_live($body, $input);
+  ok(ref($header_parser) eq 'CODE' && ref($body_parser) eq 'CODE', "$member compiles at both legal starts");
+  is_deeply($header_value, $expected, "$member executes from the header");
+  is_deeply($body_value, $expected, "$member agrees with the body form");
+
+  my ($ok, $parsed) = LinkedSpec::BootstrapSpec::run_bootstrap_parse(\$header);
+  my $entry = $ok && $parsed->[0][1];
+  is($entry && $entry->[0], 'BARE_EDGE', "$member retains its typed owner");
+  if ($entry && $entry->[0] eq 'BARE_EDGE') {
+   my $targets = $entry->[1]{targets};
+   is_deeply([map { $_->{line} } @$targets], [(2) x @$targets],
+    "$member retains the header's physical line for each target");
+  }
+ }
+
+ for my $member ('I { return("setup") }', 'I.return("setup")') {
+  my $source = "Top:: $member$rules";
+  my (undef, $result) = run_live($source, 'b');
+  is($result, 'setup', "$member retains lifecycle priority");
+ }
+
+ my $explicit = "Top:: -> Child[1] { return(match_text()) }$rules";
+ my (undef, $explicit_result) = run_live($explicit, 'b');
+ is($explicit_result, 'b', 'explicit header edge keeps its target');
+
+ for my $member ('Child[1]', 'Child[second].return(match_text())') {
+  my $source = "Top::AND $member$rules";
+  my %context;
+  ok(!defined(LinkedSpec::Get(\$source, runtime_ctx_ref => \%context)), "$member cannot select a blind slot");
+  is($context{last_error}{code}, 'bare_edge_index_requires_action', "$member keeps the AND ownership error");
+ }
+
+ for my $member ('/x/ Child[1] { return(match_text()) }',
+  'Child[1] { return(match_text()) } extra',
+  'Child[second] { return(match_text())') {
+  my $source = "Top:: $member$rules";
   ok(!defined(LinkedSpec::Get(\$source)), "$member is rejected");
  }
 };

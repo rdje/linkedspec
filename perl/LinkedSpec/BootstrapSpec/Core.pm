@@ -668,18 +668,29 @@ sub _build_entry_label_rule {
   tags => { start_token => 1 },
   re=> [qr/\w+[ \t]*::?[ \t]*(?:(?:&|\||\+|\*|\?|OR(?:\+|[ \t]*\{[^}]+\})?|AND(?:\+|[ \t]*\{[^}]+\})?)|(?!(?:OR|AND)\b))/o],
   handler=> sub {
-   my ($info, undef, undef, $dispatch_state) = @_;
+   my ($info, $rule_descriptors, $string, $dispatch_state) = @_;
    my $parsed = _parse_entry_label_token($$info{match}, $ctx);
    return undef unless ref($parsed) eq 'HASH';
 
    $dispatch_state->{current_rule_label} = $parsed->{label};
-   return [
+   my $entry = [
     "ELABEL$parsed->{target}",
     $parsed->{label},
     $parsed->{node_type},
     $parsed->{rep_min},
     $parsed->{rep_max},
-   ]
+   ];
+
+   # Only this cursor is eligible for a bare member on the header line.
+   my $header_end = pos($$string);
+   my $member = _linkedre_or($string, $dispatch_state->{header_bare_re}, 'consume');
+   unless ($member) {
+    pos($$string) = $header_end;
+    return $entry;
+   }
+   my $handler = $dispatch_state->{header_bare_handlers}[$member->{index}];
+   my $bare = $handler->($member, $rule_descriptors, $string, $dispatch_state);
+   return $bare ? [$entry, $bare] : undef
   },
  }
 }
@@ -1108,10 +1119,12 @@ sub _bare_edge_targets_from_text {
 }
 
 sub _build_bare_edge_block_rule {
+ my $member_re = qr/[ \t]*(?<TARGETS>\w+[ \t]*(?:\[[ \t]*[^\]\s]+[ \t]*\][ \t]*)?(?:[ \t]*\|[ \t]*\w+[ \t]*(?:\[[ \t]*[^\]\s]+[ \t]*\][ \t]*)?)*)[ \t]*\{/o;
  return {
   id => 'BARE_EDGE_BLOCK',
   tags => { start_token => 1 },
-  re => [qr/(?m:^[ \t]*(?<TARGETS>\w+[ \t]*(?:\[[ \t]*[^\]\s]+[ \t]*\][ \t]*)?(?:[ \t]*\|[ \t]*\w+[ \t]*(?:\[[ \t]*[^\]\s]+[ \t]*\][ \t]*)?)*)[ \t]*\{)/o],
+  re => [qr/^$member_re/m],
+  header_bare_re => $member_re,
   handler => sub {
    my ($info, undef, $string, $dispatch_state) = @_;
    my $start = pos($$string) - length($info->{match});
@@ -1146,10 +1159,12 @@ sub _build_bare_edge_block_rule {
 }
 
 sub _build_bare_edge_fluent_rule {
+ my $member_re = qr/[ \t]*(?<TARGET>\w+)[ \t]*(?:\[[ \t]*(?<SELECTOR>[^\]\s]+)[ \t]*\][ \t]*)?(?<CHAIN>\s*\.\s*\w+)/o;
  return {
   id => 'BARE_EDGE_FLUENT',
   tags => { start_token => 1 },
-  re => [qr/(?m:^[ \t]*(?<TARGET>\w+)[ \t]*(?:\[[ \t]*(?<SELECTOR>[^\]\s]+)[ \t]*\][ \t]*)?(?<CHAIN>\s*\.\s*\w+))/o],
+  re => [qr/^$member_re/m],
+  header_bare_re => $member_re,
   handler => sub {
    my ($info, undef, $string, $dispatch_state) = @_;
    return undef unless _capture_method_call_chain($info, $string, 1);
@@ -1177,10 +1192,12 @@ sub _build_bare_edge_fluent_rule {
 }
 
 sub _build_bare_edge_plain_rule {
+ my $member_re = qr/[ \t]*(?<TARGET>\w+)[ \t]*(?:\[[ \t]*(?<SELECTOR>[^\]\s]+)[ \t]*\][ \t]*)?[ \t]*(?=\r?$)/mo;
  return {
   id => 'BARE_EDGE_PLAIN',
   tags => { start_token => 1 },
-  re => [qr/(?m:^[ \t]*(?<TARGET>\w+)[ \t]*(?:\[[ \t]*(?<SELECTOR>[^\]\s]+)[ \t]*\][ \t]*)?[ \t]*(?=\r?$))/o],
+  re => [qr/^$member_re/m],
+  header_bare_re => $member_re,
   handler => sub {
    my ($info, undef, $string, $dispatch_state) = @_;
    my ($target, $authored_selector) = @{$$info{match_hash}}{qw/TARGET SELECTOR/};
@@ -1273,6 +1290,8 @@ sub _build_bootstrap_dispatch_metadata {
 
  my @start_token_res;
  my @start_rule_dispatch;
+ my @header_bare_res;
+ my @header_bare_handlers;
  for my $idx (0 .. $#$rule_descriptors) {
   my $rule = $rule_descriptors->[$idx];
   next unless ref($rule) eq 'HASH';
@@ -1280,6 +1299,10 @@ sub _build_bootstrap_dispatch_metadata {
   next unless exists $rule->{re} && ref($rule->{re}) eq 'ARRAY' && @{$rule->{re}};
   push @start_token_res, $rule->{re}[0];
   push @start_rule_dispatch, $idx;
+  if (my $member_re = $rule->{header_bare_re}) {
+   push @header_bare_res, qr/(?![ \t]*(?:I|LS|LE|LX|E|EX|IT)(?!\w))$member_re/;
+   push @header_bare_handlers, $rule->{handler};
+  }
  }
 
  die "(LinkedSpec.pm) -E- Bootstrap start-token registry is empty"
@@ -1295,6 +1318,8 @@ sub _build_bootstrap_dispatch_metadata {
  my $dispatch_state = {
   start_token_re      => _linkedre_ored_re(@start_token_res),
   start_rule_dispatch => \@start_rule_dispatch,
+  header_bare_re      => _linkedre_ored_re(@header_bare_res),
+  header_bare_handlers => \@header_bare_handlers,
   brace_scanner_re    => _linkedre_ored_re(@brace_scanner_res),
   current_rule_label  => undef,
  };

@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-30 — preserve Perl bare edges after rule headers
+
+Normal Get still consumes the hardcoded bootstrap result, so reusing its existing bare member handlers is required to restore production dispatch. A narrow consume match runs at the post-header cursor with lifecycle precedence. The fixed control keeps native line and selector provenance without changing source bytes. The clean preimage fails 19 checks. Current Perl execution passes 87, descriptor/lifecycle pass 38, and the mdBook examples agree across Perl and both Lua hosts. Direct spec.spec diagnostics still omit header-rest bare members and have repair owner .57.6.2.
+
 ## 2026-11-30 — admit Perl indexed bare action bodies
 
 Perl paragraph validation now recognizes the compact indexed prefix on a physical body line. RuleIR rejects any retained bare blind selector before lowering and reports its authored name or numeric index. The separate preimages fail 20 and six assertions, and the focused execution and descriptor/lifecycle suites pass. Bootstrap gives header-rest twins no edge, so .57.6 owns that remaining parser defect. The book now states both outcomes.

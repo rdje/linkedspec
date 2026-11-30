@@ -10,7 +10,7 @@ docs/linkedspec-book/src/architecture/structured-format-program.md	LUA-STARTUP-R
 docs/linkedspec-book/src/compiler/compiled-state-model.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2665d8ae4968dd6fc81fc649b15240adbaf73793bde555f35a65b723bb508312
 docs/linkedspec-book/src/compiler/diagnostics.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c056208de474cdaf6a385f14eb36421068f0bd9c970f7ef1f071a890159f4c24
 docs/linkedspec-book/src/compiler/generated-handlers-and-dispatch.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f67fd31c5927d9d1cfaa41b8454a3a115ed658b4fbf1b27b5e955ec07c658156
-docs/linkedspec-book/src/compiler/pipeline-overview.md	JULIA-STARTUP-READING.2.28	cc5534afe9b9272b65d0c984798b63a3d8206919397b4aad1637908bd97d51bd
+docs/linkedspec-book/src/compiler/pipeline-overview.md	SESSION-STARTUP-READING.57.6.1	8d65f0c18498ba38b8e6faf75a7d9206bcc4c936359416180ab070ad9c7be1df
 docs/linkedspec-book/src/compiler/staged-ast-enrichment.md	LUA-STARTUP-READING.2.8.17	9892291f7fbe5c0e4eda98df4e8eb710c6724a16238f43a99cf69589479a9c4b
 docs/linkedspec-book/src/development/codegen-inspector.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	a695de68f3aa86242c7aeaba63d0981cdd268ee65fca2c6a17bf5bfef6eff81a
 docs/linkedspec-book/src/development/documentation-workflow.md	JULIA-STARTUP-READING.2.29	85f709bcffae2ffe737e292f9c71b84ad29147331f03c8e9722799ffe40b5551
@@ -52,7 +52,7 @@ docs/linkedspec-book/src/specs-and-corpora/shipped-specs-and-corpora.md	TYPE-REF
 docs/linkedspec-book/src/specs-and-corpora/tablegrep-spec-walkthrough.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	dfbe3a28ec0e9edb53d0ccd2af5a36c4bfb5521a258e7a7d1afd22b135edc982
 docs/linkedspec-book/src/user-model/blind-calls-and-parser-orchestration.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0ce7d3a854393ba7c06549b7d31ae2ea490fc1e73bc21030aa71bbfee2b8e223
 docs/linkedspec-book/src/user-model/regex-in-spec.md	JULIA-STARTUP-READING.2.21.4	7150d94d93e433ba05d2b1eec8efda26ba835760918076470385c5b95788d250
-docs/linkedspec-book/src/user-model/rule-modes-and-parse-modes.md	SESSION-STARTUP-READING.57.5	b5fb35167f05b5d2620aa217f0ea8b28c4574999399d8f98a6427de828845697
+docs/linkedspec-book/src/user-model/rule-modes-and-parse-modes.md	SESSION-STARTUP-READING.57.6.1	46556ae12c4b37e40097f8a6ceab7107a24fdef31b59921885f7cd01f943637f
 docs/linkedspec-book/src/user-model/runtime-context-and-tracing.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	4705ecabaab5cb159245172adaf409031680f35538408d0fd0a2f9800b685d3f
 docs/linkedspec-book/src/user-model/spec-files-and-rule-paragraphs.md	LUA-STARTUP-READING.2.8.25	731a2b49eb2c69219702b97e0e9d90fa7d0379487021681a5aa0c9aa392d7f18
 docs/linkedspec-book/src/user-model/worked-spec-walkthrough.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	564008087999530f5087c497f7ea035b29368dd7ea337589335a9bd3cf8e6eea

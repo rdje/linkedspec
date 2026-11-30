@@ -123,3 +123,22 @@ emit `ICODE`. The three bare-member matchers in `BootstrapSpec/Core.pm`
 anchor at physical line start. Header matches leave the initial member to
 generic inline handlers. The body admission check is applied at an actual
 body-line start so the change cannot introduce silent header dispatch.
+
+## Primary Perl header-rest bare members on 2026-11-30
+
+`.57.6.1` applies the existing bare member matchers at the cursor directly
+after the parsed header. The compiled consume matcher shares each body's
+pattern and handler. The handler keeps the original source buffer and
+emits its typed edge after the header node, including line and selector
+provenance. A missing match restores that cursor for ordinary token
+dispatch. Reserved lifecycle names keep their established handlers.
+After other members on the same line, use explicit edge syntax.
+
+The focused consumer checks the seven header and body pairs, including
+numeric/named, plain, block, fluent and grouped forms. Its CRLF and tab
+sources assert each target's exact physical line. Explicit and lifecycle
+twins, the AND indexed diagnostic, malformed blocks and an earlier-regex
+suffix exercise separate paths. The primary fix reuses the intended
+grammar to restore normal Perl Get. The existing self-hosted diagnostic
+still anchors bare members at physical line starts and is owned by
+`.57.6.2`.

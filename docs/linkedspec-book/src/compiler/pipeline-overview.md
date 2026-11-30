@@ -618,7 +618,12 @@ The bootstrap parser reads the `.spec` source and produces parsed rule entries.
 
 This stage is still special because LinkedSpec uses a bootstrap grammar to parse the language that defines LinkedSpec parsers. That bootstrap layer is owned separately from the main compiler state model.
 
-**Dual-path parse**: LinkedSpec also runs a second parse through the self-hosted `spec.spec` grammar as a diagnostic side channel. `BootstrapSpec::run_bootstrap_parse()` executes both the hardcoded bootstrap parser (always the primary output for format compatibility) and the `spec.spec`-generated parser, enabling cross-check comparisons via `tools/cross_check_spec_parsers.pl`. A recursion guard prevents infinite loops when `spec.spec` tries to parse itself. The self-hosted `spec.spec` is a faithful description of the format the bootstrap recognizes — it reproduces the bootstrap oracle's paragraph grouping across all shipped specs — so the two paths agree on structure even though the hardcoded bootstrap remains the primary parser.
+**Dual-path parse**: LinkedSpec also runs a second parse through the self-hosted `spec.spec` grammar as a diagnostic side channel. `BootstrapSpec::run_bootstrap_parse()` executes both the hardcoded bootstrap parser (always the primary output for format compatibility) and the `spec.spec`-generated parser, enabling cross-check comparisons via `tools/cross_check_spec_parsers.pl`. A recursion guard prevents infinite loops when `spec.spec` tries to parse itself. The self-hosted parser reproduces the bootstrap oracle's paragraph grouping across the shipped specifications.
+
+The primary Perl parse retains a bare edge immediately after a rule header.
+The self-hosted diagnostic grammar still recognizes its bare-edge patterns
+at physical line starts. The diagnostic alignment is tracked under
+`SESSION-STARTUP-READING.57.6.2`.
 
 Top-level `fn name(args) { ... }` function definitions are active in `spec.spec`, and the Perl reference records
 them through a temporary pre-bootstrap registry bridge before this parse stage. The bridge removes function

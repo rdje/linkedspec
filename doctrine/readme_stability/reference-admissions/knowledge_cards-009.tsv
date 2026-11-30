@@ -120,7 +120,7 @@ docs/knowledge/perl-root-rule-selection-core.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	
 docs/knowledge/perl-root-rule-selection-preflight.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	85d11f271e9898e74935228525aae057229fa1c00680d4598571a252e4d313a7
 docs/knowledge/perl-root-rule-selection-routes.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	5d469af97c131d5db43d98efdc6a37b50c523f64c6e0a7223b137528c7f62602
 docs/knowledge/perl-root-source-anchors.md	TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.2.1.2.1	5b7c2a3e83efcb9b03cdaef7bd90a394bf690d5740f896578d4bf8877b0d394f
-docs/knowledge/perl-rule-local-cursor-rollout-boundaries.md	SESSION-STARTUP-READING.57.5	39de8e0f0f5d8a9bc0fb986b92eaf7c2d9fbe2b9148d99cfb4e522b953fe9ac8
+docs/knowledge/perl-rule-local-cursor-rollout-boundaries.md	SESSION-STARTUP-READING.57.6.1	827d472375ffbc4c665dd17574ec3ca7ff55ea1fe88cad57873a052ee26ca00b
 docs/knowledge/perl-rust-unicode-17-case-mapping.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	38608af6dbe85076916ea8d2454d0d2d86a3b06cba8599784f3553999d49a6aa
 docs/knowledge/perl-same-line-regex-slot-metadata.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0ac5ce81f9c376ca03cf87349ed2d0d1853b52421bf4c72ea6858a44a20331c9
 docs/knowledge/perl-scalar-bound-receiver-copy.md	TYPE-REFERENCE-BOOK.1.2.23.4.18.3	e4eaa28a52e83735bdd477ceb6969168c50935ac761bc68bbbcfafabf0a0c76c

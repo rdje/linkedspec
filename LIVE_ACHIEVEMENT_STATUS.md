@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Perl accepts indexed bare actions on their own line. Header-rest execution is next.
+Primary Perl accepts bare edges after rule headers. The diagnostic grammar is next.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.57.5 admits Perl indexed bare action bodies.
+SESSION-STARTUP-READING.57.6.1 preserves Perl bare edges after rule headers.
 
 ## Next Action
 
-Preserve Perl header-rest bare members under SESSION-STARTUP-READING.57.6.
+Align self-hosted header-rest bare edges under SESSION-STARTUP-READING.57.6.2.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.57.6.1 — Header and body bare targets agree in native Perl with exact physical lines.
 - SESSION-STARTUP-READING.57.5 — Perl admits indexed action bodies and retains exact bare blind selector diagnostics.
 - LUA-STARTUP-READING.2.18.1 — Both Lua hosts match the written child slot and preserve local sparse AND structure.
 - LUA-STARTUP-READING.2.17.1 — Both Lua hosts pass exact public call and binding source checks.
@@ -29,7 +30,6 @@ Preserve Perl header-rest bare members under SESSION-STARTUP-READING.57.6.
 - LUA-STARTUP-READING.2.13.1.4 — Large quotients and signed remainders pass on both Lua hosts.
 - LUA-STARTUP-READING.2.13.1.3 — Signed products, zero and non-finite controls pass on both Lua hosts.
 - LUA-STARTUP-READING.2.13.1.2 — Signed sums, ranges and means pass on both Lua hosts.
-- LUA-STARTUP-READING.2.13.1.1 — Both Lua hosts pass absolute-value and near-half rounding checks.
 
 ## History
 

@@ -491,11 +491,38 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **NO REGRESSION** — Earlier bodies, malformed tails, numeric and named blind rejection, and lifecycle/descriptor neighbors pass.
   - [x] **LOCKSTEP** — The book exercises the two spellings and documents the separate Perl header-rest defect.
 - ID: `SESSION-STARTUP-READING.57.6`
-  Status: `pending`
+  Status: `active`
   Goal: Preserve Perl header-rest bare members as rule edges.
   Dependencies: Clean .57.5; ADR 0044 line-level grammar and accepted Lua header-rest control.
+  Children: `.57.6.1`, `.57.6.2`.
   Acceptance: Treat the first bare member after a rule label consistently with its own-body-line spelling. Distinguish a header from an earlier member, preserve lifecycle priority, and verify plain, numeric/named, attached/fluent, grouped, AND rejection and explicit twins. Reconcile production bootstrap and authored self-hosted grammar. Preserve original source positions and recovery for incomplete members.
-  Verification: Pending. All six body controls emit BARE_EDGE. The six header twins emit no edge; the two braced forms instead emit ICODE. Bootstrap bare matchers are anchored to a physical line start, whereas generic inline handlers can consume the remaining header. Prioritize next because native parsing can silently alter dispatch.
+  Verification: Native .57.6.1 passes. The original native parser dropped six header edges or mistook their blocks for ICODE. Direct authored grammar replay still drops three header variants; .57.6.2 remains next.
+  Commit: `pending`
+- ID: `SESSION-STARTUP-READING.57.6.1`
+  Status: `done`
+  Activation commit: `9324d099bec0fccd356540f46079c5661a683983`.
+  Goal: Preserve header-rest bare dispatch in normal Perl Get.
+  Acceptance: Reuse body bare-member patterns and typed handlers at the exact post-header cursor. Preserve physical line/source offsets, selector identity, lifecycle precedence, prior-member boundary, and malformed input behavior. Verify plain, block, fluent, grouped, AND rejection and explicit controls and update the book.
+  Verification tier: `focused`
+  Focused checks: Managed Perl Get and typed bootstrap output, preimage bootstrap swap, descriptor and standalone lifecycle consumers, actual book and Lua control.
+  Canonical trigger: None. Existing header-first grammar, primary dispatcher only. Diagnostic grammar .57.6.2 remains separate.
+  Claim verification: none: Deterministic authored values and physical line controls.
+  Verification: Clean bootstrap preimage fails 19 checks. The current execution suite passes 87 tests with 45 new subtest checks; descriptor and lifecycle pass 38. Both Lua hosts and Perl return the four exact book results. The direct authored grammar still drops the three header variants.
+  Commit: `SESSION-STARTUP-READING.57.6.1: preserve Perl bare edges after rule headers`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — A bare member immediately after a rule header loses the edge or turns the block into lifecycle code.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Bootstrap bare matchers require a physical line start and general dispatch seeks past the header-rest token.
+  - [x] **FIX** — Consume at the immediate post-header cursor using the shared bare patterns and handlers.
+  - [x] **ADDRESSED (verified)** — Header and body pairs execute alike and retain the actual physical line.
+  - [x] **NO REGRESSION** — Explicit, lifecycle, prior-member, malformed, CRLF and AND diagnostic controls pass.
+  - [x] **LOCKSTEP** — The book teaches the working primary route and the remaining diagnostic grammar boundary.
+- ID: `SESSION-STARTUP-READING.57.6.2`
+  Status: `pending`
+  Goal: Reconcile the existing header-rest contract in the authored self-hosted diagnostic parser.
+  Dependencies: Clean .57.6.1 and canonical spec source.
+  Acceptance: Verify self-hosted paragraph results against typed native evidence and preserve regex, lifecycle and earlier-member boundaries. Keep source declared once and obey the artifact policy for exact-copy corpus inputs. Verify the agreed diagnostic carrier directly before closing the parent.
+  Verification: Pending. Direct Get of `specs/spec.spec` emits no bare edge for header-rest plain Child, numeric block or named fluent syntax. Their body twins emit the matching typed rows. The primary bootstrap now retains the header edges.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.58`
   Status: `pending`

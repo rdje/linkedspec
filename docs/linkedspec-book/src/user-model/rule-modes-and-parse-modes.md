@@ -665,9 +665,18 @@ Child:
 Input `b` returns `"b"` and input `a` returns `null`.
 `Child[second].return(match_text())` produces the same results.
 
-Lua also recognizes `Top:: Child` as a bare candidate. With Perl, place the
-bare edge on its own line or write the explicit edge in the header, such as
-`Top:: -> Child`. Use an explicit edge after another member on the same line.
+Perl and Lua also recognize a bare edge as the first member after the rule
+header. This example uses a named selector and a fluent action.
+
+```spec
+Top:: Child[second].return(match_text())
+Child:
+ /a/
+ second=/b/
+```
+
+Input `b` returns `"b"` and input `a` returns `null`. Use an explicit
+edge after another member on the same line.
 Lifecycle markers have lexical priority. If a rule is
 named `I`, a bare `I` remains the lifecycle marker, while `=> I` explicitly calls the rule. Forward-declared bare
 targets are valid because resolution happens after the complete rule-label set is known.

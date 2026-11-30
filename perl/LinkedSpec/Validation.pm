@@ -1234,10 +1234,10 @@ my $regex_depth = 0;
 }
 
 sub _looks_like_supported_rule_paragraph_member_line {
- my ($line, $at_body_line_start) = @_;
+ my ($line, $at_member_start) = @_;
  return 0 unless defined $line;
- # The bootstrap grammar recognizes attached indexed bare members at physical line start.
- return 1 if $at_body_line_start && $line =~ /^\s*\w+\s*\[\s*[^\]\s]+\s*\]\s*[.{]/o;
+ # Attached indexed bare edges may begin a body line or the header's first member.
+ return 1 if $at_member_start && $line =~ /^\s*\w+\s*\[\s*[^\]\s]+\s*\]\s*[.{]/o;
  while (1) {
   return 1 if $line =~ /^\s*$/o;
   return 1 if $line =~ /^\s*#/o;
@@ -1445,7 +1445,7 @@ sub _validate_rule_header_rhs_start {
   my $position = $line_position // index($$spec_content, $line);
   return _report_bare_group_without_block($spec_content, $position, $option, $rule_label, $targets);
  }
- return 1 if _looks_like_supported_rule_paragraph_member_line($remaining);
+ return 1 if _looks_like_supported_rule_paragraph_member_line($remaining, $remaining eq $trimmed_rhs);
 
  my $position = $line_position // index($$spec_content, $line);
  _report_dsl_validation_failure($spec_content, $position,

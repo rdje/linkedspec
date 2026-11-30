@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-30 — preserve Perl bare edges after rule headers
+
+SESSION-STARTUP-READING.57.6.1 preserves the first bare member after a rule header in the primary Perl parser, with its selector and physical line intact.
+
 ## 2026-11-30 — admit Perl indexed bare action bodies
 
 SESSION-STARTUP-READING.57.5 lets numeric and named bare actions on their own line carry a block or fluent continuation and select the written slot. AND keeps its action-ownership diagnostic.

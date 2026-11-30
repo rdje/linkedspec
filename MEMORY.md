@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `00cac4c3b0caaa97a0e537682b67df66a2a7eabf` — clean activation for Perl indexed bare actions.
-- latest_completed_leaf: `SESSION-STARTUP-READING.57.5`, subject `SESSION-STARTUP-READING.57.5: admit Perl indexed bare action bodies`.
-- active_work_unit: `SESSION-STARTUP-READING.57.6` owns header-rest bare member dispatch in Perl.
+- activation_commit: `9324d099bec0fccd356540f46079c5661a683983` — clean activation for Perl header-rest bare members.
+- latest_completed_leaf: `SESSION-STARTUP-READING.57.6.1`, subject `SESSION-STARTUP-READING.57.6.1: preserve Perl bare edges after rule headers`.
+- active_work_unit: `SESSION-STARTUP-READING.57.6.2` owns the self-hosted bare member diagnostic grammar.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Reconcile header-rest bare edge grammar with the bootstrap member anchor. Compare typed normalization, source positions and explicit twins through normal Get before selecting the fix.
+- next_action: Repair the authored self-hosted diagnostic parser for bare header-rest members. Check existing corpus source freshness and artifact obligations before editing the grammar.
 - in_flight_uncommitted: None after landing this slice; no running job.
-- latest_checkpoint: Perl indexed bodies match their explicit target and AND emits the typed ownership error. Header-rest bare targets remain under .57.6.
-- current_home: Use perl-rule-local-cursor-rollout-boundaries.md and .57.6. Return to Lua .2.19.1 after the Perl header repair is clean.
+- latest_checkpoint: Perl native header and body members preserve the same target with their original physical lines. The authored diagnostic variant still loses the edge.
+- current_home: Use perl-rule-local-cursor-rollout-boundaries.md and .57.6.2. Resume Lua .2.19.1 when the active Perl slice is clean.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
