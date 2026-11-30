@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua preserves signed products and validated zeros. Quotient and remainder are next.
+Lua preserves large quotients and signed remainders. Perl rounding is next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.13.1.3 preserves wide integer products and valid zeros.
+LUA-STARTUP-READING.2.13.1.4 preserves exact whole-number quotients and divisor-signed remainders.
 
 ## Next Action
 
-Repair Lua quotient and remainder under LUA-STARTUP-READING.2.13.1.4.
+Repair Perl near-half rounding under LUA-STARTUP-READING.2.13.5.1.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.13.1.4 — Large quotients and signed remainders pass on both Lua hosts.
 - LUA-STARTUP-READING.2.13.1.3 — Signed products, zero and non-finite controls pass on both Lua hosts.
 - LUA-STARTUP-READING.2.13.1.2 — Signed sums, ranges and means pass on both Lua hosts.
 - LUA-STARTUP-READING.2.13.1.1 — Both Lua hosts pass absolute-value and near-half rounding checks.
@@ -29,7 +30,6 @@ Repair Lua quotient and remainder under LUA-STARTUP-READING.2.13.1.4.
 - LUA-STARTUP-READING.2.8.15 — Typed seed errors, exact cumulative counts and exhaustion pass.
 - LUA-STARTUP-READING.2.8.13 — Validator table, strict, trace and pipeline checks pass per host.
 - LUA-STARTUP-READING.2.8.11 — Parser and loaded options plus the named/path and trace pipeline pass.
-- LUA-STARTUP-READING.2.8.9 — Generated options, diagnostic callbacks and cursor checks pass per host.
 
 ## History
 

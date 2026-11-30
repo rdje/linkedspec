@@ -1848,12 +1848,12 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.13.1`
-  Status: `active`
+  Status: `active` / focused implementation complete; independent .2.13.2 remains
   Goal: Repair host integer overflow through one coherent scalar/reducer numeric policy.
   Dependencies: Parent .2.13 prerequisites and independent reference/domain evidence.
   Acceptance: Preserve valid results and typed invalid-to-null behavior across scalar and reducer callers, prevent wrapping into the wrong sign or zero, and handle intermediate overflow before finite-result normalization. Preserve LuaJIT representation limits separately from PUC integer operations; do not silently discard representable finite magnitude or widen numeric-string syntax.
   Children: `.2.13.1.1` unary absolute/round; `.2.13.1.2` integer sums, difference, ranges and means; `.2.13.1.3` products; `.2.13.1.4` quotient and remainder.
-  Verification: `pending`
+  Verification: Four scoped implementations pass focused checks on PUC Lua and LuaJIT. Independent carrier proof remains .2.13.2-owned.
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.13.1.1`
@@ -1923,9 +1923,26 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — The mdBook example executes on both hosts.
 
 - ID: `LUA-STARTUP-READING.2.13.1.4`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `340b7e44a08aa5aae2d17bdbd4475f96f6605abf`.
+  Scope: Whole-number precision in Lua division and modulo, including mixed host numeric representations.
+  Task cap: Route two exact verification log rows to the coverage card.
   Goal: Preserve exact representable integer quotients and divisor-signed remainders.
   Acceptance: Include maximum integer divided by one, signed divisors of three, and LuaJIT's represented `2^63`; retain fractional/zero restrictions and the decimal grammar.
+  Verification tier: `focused`
+  Focused checks: Dual-ABI public RED/GREEN, earlier direct groups, neutral55, exact oracle and mdBook example/render.
+  Canonical trigger: None. Independent arithmetic proof remains .2.13.2-owned.
+  Claim verification: none: Deterministic exact quotient and remainder cases.
+  Verification: Large signed quotients, mixed magnitudes, signed remainders and invalid inputs pass. Existing fractional division stays on the host path.
+  Commit: `LUA-STARTUP-READING.2.13.1.4: preserve Lua quotients and divisor-signed remainders`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Both hosts lose represented remainder bits; PUC also rounds exact quotients.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Floating conversion lost operands before division and remainder.
+  - [x] **FIX** — Use exact whole-part division or a sign-adjusted represented remainder.
+  - [x] **ADDRESSED (verified)** — Public and exact independent cases pass.
+  - [x] **NO REGRESSION** — Neutral, aliases, product and additive groups pass.
+  - [x] **LOCKSTEP** — The book example passes on both hosts.
 
 - ID: `LUA-STARTUP-READING.2.13.2`
   Status: `pending`
@@ -3172,7 +3189,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.13.1.4` | `pending` | Preserve exact quotients and divisor-signed remainders. |
+| 1 | `LUA-STARTUP-READING.2.13.5.1` | `pending` | Repair the confirmed Perl near-half rounding defect. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
@@ -3269,9 +3286,9 @@ All initially reached Lua package groups pass focused checks.
 
 - `2026-09-13` .1.44: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-13` .1.43: Lua .1.43 reads package lines 7853-9352 in eight complete windows: 1,500 fragments /52,604 bytes; cumulative 43/51, 60,040 fragments /2,283,819 bytes. All 99 Lua sources remain baseline-identical; 77 files are fully read. Both installed hosts pass 28 complete selected package groups each, 56 total: inline/statement/while controls, scalar numeric and logical contracts, selector rejection, uniform bindings, child push and copied collections. Existing .2.1 gains precise direct-write/numeric and historical control-stage qualifications; no new repair node. All thirty-three repair roots, native-error exclusions and earlier failures remain open. Next .1.44 completes the package runner and reads the four owned semantic-test ranges; named arguments and startup/ADR0118 prerequisites remain unchanged.
+- `2026-09-13` .1.43: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-13` .1.42: Lua .1.42 reads package lines 6353-7852 in eight complete windows: 1,500 fragments /61,135 bytes; cumulative 42/51, 58,540 fragments /2,231,215 bytes. All 99 Lua sources remain baseline-identical; 77 files are fully read. Both installed hosts pass 17 safe complete selected package groups each, 34 total: boundary/named captures, marker timing, scalar text, child reuse, punctuation aliases and copied scoped/tree callbacks. Three malformed-native-regex groups 6820-6977 stay unexecuted under .2.3; no failure is induced. Existing .2.1 gains exact stage and receiver-kind qualifications; no new repair node. All thirty-three repair roots and earlier failures remain open. Next .1.43 reads package lines 7853-9352; named arguments and startup/ADR0118 prerequisites remain unchanged.
+- `2026-09-13` .1.42: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
 - `2026-09-13` .1.41: Lua .1.41 reads package lines 4853-6352 in eight complete windows: 1,500 fragments /64,241 bytes; cumulative 41/51, 57,040 fragments /2,170,080 bytes. All 99 Lua sources remain baseline-identical; 77 files are fully read. Both installed hosts pass 25 safe complete selected package groups each, 50 total: fresh all-family and accepted-eight generated children, compiled/matching/runtime diagnostics, cursor views and anonymous captures. The entire native malformed-regex group 5193-5215 stays unexecuted under existing .2.3; no failure is induced. Existing .2.1 gains exact matching/status/trace qualifications; no new repair node. All thirty-three repair roots and earlier failures remain open. Next .1.42 reads package lines 6353-7852; named arguments and startup/ADR0118 prerequisites remain unchanged.
 

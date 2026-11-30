@@ -1865,8 +1865,11 @@ Independent verification remains under `.2.13.2`.
 product. Both hosts preserve a valid zero operand and reject non-finite results.
 See the [Lua product example](../dsl/values-containers-and-flow-helpers.md#lua-products).
 
-**Known Lua numeric limitations — quotients and remainders:** exact large integer
-quotients and divisor-signed remainders remain under `.2.13.1.4`. Perl near-half
+**Lua quotients and remainders:** PUC Lua preserves large exact quotients of whole
+operands. Both Lua hosts preserve the divisor's sign for a nonzero remainder and
+operate on the values they represent. See the
+[Lua division example](../dsl/values-containers-and-flow-helpers.md#lua-quotients-and-remainders).
+Independent carrier verification remains under `.2.13.2`. Perl near-half
 rounding and wide remainder repairs are scheduled under `.2.13.5`.
 
 **Known Lua semantic limitation — copied diagnostic null becomes an object:**

@@ -8667,6 +8667,39 @@ Done:
   assert_equal(scalar_numeric.evaluate("num_mul", { 1e308, 1e308, 0.0 }), 0, "zero in floating product")
 end)
 
+test("runtime division and remainder preserve represented integers", function()
+  local values = execute_uniform_binding_source([[
+Top::
+ -> Done {
+   return([
+     num_div(9223372036854775807,1), num_div(-9223372036854775807,1),
+     num_div(9223372036854775806,2), num_div(-9223372036854775808,-1),
+     num_mod(9223372036854775807,3), num_mod(9223372036854775807,-3),
+     num_mod(-9223372036854775807,3), num_mod(-9223372036854775808,-1),
+     num_mod(100000000000000000000,-3), num_mod(18446744073709551616.0,9223372036854775807),
+     num_mod(9223372036854775807,9223372036854775808.0),
+     num_mod(9223372036854775807,-18446744073709551616.0),
+     num_div(5,2), num_div(7,0), num_mod(1.5,3), num_mod(7,0),
+     num_mod("+8",3), num_mod(-0.0,-3)
+   ])
+ }
+Done:
+ /x/
+]], "x")
+  local wide = 9223372036854775808.0
+  local maximum = json.decode("9223372036854775807")
+  assert_json_equal(values, json.array({
+    maximum, -maximum, json.decode("4611686018427387903"), wide,
+    math.type and 1 or 2, math.type and -2 or -1, math.type and 2 or 1, 0,
+    -2, math.type and 2 or 0, math.type and maximum or 0, -wide,
+    2.5, json.null, json.null, json.null, json.null, 0,
+  }), "large division and divisor-signed remainder")
+  if math.type then
+    assert_equal(math.type(values[1]), "integer", "large exact quotient subtype")
+    assert_equal(math.type(values[11]), "integer", "large exact remainder subtype")
+  end
+end)
+
 test("runtime logical helpers are eager boolean values over typed truthiness", function()
   local source = uniform_binding_action_source([[
 seen = []

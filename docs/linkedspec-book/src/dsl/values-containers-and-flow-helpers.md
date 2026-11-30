@@ -151,6 +151,28 @@ Top::
  E { return([num_mul(4611686018427387904,4), num_mul(4611686018427387904,2,-1), num_mul(99,0)]) }
 ```
 
+### Lua quotients and remainders
+
+When division of whole operands produces an exact integer, PUC Lua can retain
+that integer even if a floating conversion of an operand would lose bits.
+`num_mod` uses the divisor's sign for nonzero remainders. Both runtimes return
+`undef` for a zero divisor, and modulo also requires whole operands.
+
+For input `x`, PUC Lua returns `[9223372036854775807,1,-2]`. LuaJIT represents
+the literal as `2^63` and returns `[9223372036854775808,2,-1]`.
+
+```text
+Top::
+ /x/
+ E {
+   return([
+     num_div(9223372036854775807,1),
+     num_mod(9223372036854775807,3),
+     num_mod(9223372036854775807,-3)
+   ])
+ }
+```
+
 ### Current Dart lexical ordering
 
 Dart lexical helpers now compare valid strings in Unicode scalar order. The

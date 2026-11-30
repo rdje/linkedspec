@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-30 — preserve Lua quotients and divisor-signed remainders
+
+LUA-STARTUP-READING.2.13.1.4 preserves large exact whole-number quotients in PUC Lua and computes signed remainders on the values each Lua runtime represents. The focused public, neutral and book checks pass.
+
 ## 2026-11-30 — preserve Lua products across signed boundaries
 
 LUA-STARTUP-READING.2.13.1.3 preserves wide PUC Lua integer products and returns zero for any fully validated product containing zero. Both Lua hosts pass the focused product regression and mdBook example.

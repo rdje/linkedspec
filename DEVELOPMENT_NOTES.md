@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-30 — preserve Lua quotients and divisor-signed remainders
+
+The prior floor-of-floating-quotient formula could lose low bits or wrap before the remainder was derived. Native signed integer modulo, exact decimal-chunk division for lossy mixed cases, and sign-adjusted fmod preserve both Lua hosts' represented operands. Large exact PUC quotients use the same decimal division. Independent exact controls and both book runs pass. Lua carrier proof is separate. The confirmed Perl rounding and remainder defects are next.
+
 ## 2026-11-30 — preserve Lua products across signed boundaries
 
 Products near the signed limit use the existing decimal chunks with one final projection for all-integer inputs. The minimum signed integer remains exact when a later sign brings the result into range. Both hosts preserve a validated zero even after factors whose product would exceed binary64. Public regressions, the independent exact-integer cases, neutral contract and book example pass. Quotient and remainder remain separately owned.

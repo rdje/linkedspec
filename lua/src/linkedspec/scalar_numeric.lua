@@ -115,7 +115,7 @@ local MAX_PRODUCT_CHUNKS = math.ceil(309 / CHUNK_WIDTH)
 
 local function add_magnitude(chunks, value)
   -- Reading digits avoids negating the minimum signed integer.
-  local decimal = string.format("%d", value)
+  local decimal = string.format(is_host_integer(value) and "%d" or "%.0f", value)
   local first = value < 0 and 2 or 1
   local last, index, carry = #decimal, 1, 0
   while last >= first or carry > 0 do
@@ -139,6 +139,16 @@ local function compare_magnitudes(left, right)
   return 0
 end
 
+local function subtract_magnitude(larger, smaller)
+  local borrow = 0
+  for index, digit in ipairs(larger) do
+    local difference = digit - (smaller[index] or 0) - borrow
+    borrow = difference < 0 and 1 or 0
+    larger[index] = difference + borrow * CHUNK_BASE
+  end
+  while larger[#larger] == 0 do larger[#larger] = nil end
+end
+
 local function exact_sum(values, subtract_last)
   local positive, negative = {}, {}
   for index, value in ipairs(values) do
@@ -149,12 +159,7 @@ local function exact_sum(values, subtract_last)
   local is_negative = compare_magnitudes(positive, negative) < 0
   local larger, smaller = positive, negative
   if is_negative then larger, smaller = negative, positive end
-  local borrow = 0
-  for index, digit in ipairs(larger) do
-    local difference = digit - (smaller[index] or 0) - borrow
-    borrow = difference < 0 and 1 or 0
-    larger[index] = difference + borrow * CHUNK_BASE
-  end
+  subtract_magnitude(larger, smaller)
   return larger, is_negative
 end
 
@@ -241,6 +246,69 @@ local function multiply_values(values)
     end
   end
   return product
+end
+
+local function divide_magnitudes(left, right)
+  local dividend, divisor = {}, {}
+  add_magnitude(dividend, left)
+  add_magnitude(divisor, right)
+  local quotient, remainder = {}, {}
+  for index = #dividend, 1, -1 do
+    if #remainder > 0 or dividend[index] ~= 0 then
+      table.insert(remainder, 1, dividend[index])
+    end
+    local digit = 0
+    if compare_magnitudes(remainder, divisor) >= 0 then
+      local low, high = 1, CHUNK_BASE - 1
+      while low < high do
+        local middle = math.floor((low + high + 1) / 2)
+        local trial = multiply_magnitudes(divisor, { middle })
+        if compare_magnitudes(remainder, trial) < 0 then
+          high = middle - 1
+        else
+          low = middle
+        end
+      end
+      digit = low
+      subtract_magnitude(remainder, multiply_magnitudes(divisor, { digit }))
+    end
+    quotient[index] = digit
+  end
+  return quotient, remainder, divisor
+end
+
+local function loses_bits_in_float(left, right)
+  return left + 0.0 ~= left or right + 0.0 ~= right
+end
+
+local function divide_values(left, right)
+  if loses_bits_in_float(left, right) and left == math.floor(left) and right == math.floor(right) then
+    local quotient, remainder = divide_magnitudes(left, right)
+    if #remainder == 0 then
+      return tonumber(integer_text(quotient, (left < 0) ~= (right < 0)))
+    end
+  end
+  return left / right
+end
+
+local function remainder_values(left, right)
+  if math.tointeger then
+    local left_integer, right_integer = math.tointeger(left), math.tointeger(right)
+    if left_integer and right_integer then return left_integer % right_integer end
+  end
+
+  if loses_bits_in_float(left, right) then
+    local _, remainder, divisor = divide_magnitudes(left, right)
+    if #remainder > 0 and (left < 0) ~= (right < 0) then
+      subtract_magnitude(divisor, remainder)
+      remainder = divisor
+    end
+    return tonumber(integer_text(remainder, right < 0))
+  end
+
+  local remainder = math.fmod(left, right)
+  if remainder ~= 0 and (remainder < 0) ~= (right < 0) then remainder = remainder + right end
+  return remainder
 end
 
 local function divide_chunk(remainder, chunk, divisor)
@@ -335,12 +403,12 @@ function M.evaluate(name, args)
     result = subtract_values(values[1], values[2])
   elseif name == "num_div" then
     if values[2] == 0 then return json.null end
-    result = values[1] / values[2]
+    result = divide_values(values[1], values[2])
   elseif name == "num_mod" then
     if values[2] == 0 or values[1] ~= math.floor(values[1]) or values[2] ~= math.floor(values[2]) then
       return json.null
     end
-    result = values[1] - math.floor(values[1] / values[2]) * values[2]
+    result = remainder_values(values[1], values[2])
   elseif name == "num_abs" then
     local value = values[1]
     -- The magnitude of the minimum integer fits a Lua float.

@@ -12,7 +12,7 @@ answers:
   - which task owns Lua semantic diagnostic null preservation
   - which current Lua semantic foundation and scoped binding checks passed
 date: 2026-09-12
-status: Lua unary arithmetic, sums, differences, means and products focused-checked; quotient/remainder and diagnostic copy remain open
+status: Lua numeric helpers focused-checked; independent carrier, Perl reference and diagnostic copy repairs remain open
 tags: [lua, reading, numeric, recognition, semantic, diagnostics, null, validation]
 evidence: "LUA-STARTUP-READING.1.16 reads 1500 fragments /46858 bytes from 1c74ad498b0e1448d43739e4c7cabf496a646ea9. Source382, outcome122, scoped26 and boundary10 controls pass per host, 1080 assertions total. Native/reconstructed numeric observations and isolated diagnostic-copy observations have separate repair ownership. Nine Perl Get/lowering cases and neutral numeric55/18 plus semantic6/20/128 checks pass. Cumulative16/51,19651 fragments/815109 bytes."
 reverify:
@@ -126,9 +126,18 @@ sign, so `2^62 * 2 * -1` remains the minimum integer and `2^62 * 4` becomes
 the finite float `2^64`. A zero may appear anywhere after all arguments pass
 validation, including a product whose earlier operands would exceed the
 floating range. Both hosts pass exact signed, wide finite, invalid and
-non-finite controls. Quotient and remainder remain `.2.13.1.4`-owned.
+non-finite controls.
 
-Fresh Perl Get and Lua public probes use the same zero-regex `Top` action edge to
+`.2.13.1.4` retains exact whole-number quotients when converting an operand
+would lose bits. Lua modulo uses native signed integers when both operands
+fit, exact decimal-chunk division when a mixed operand would lose bits, and
+`math.fmod` with divisor-sign adjustment for represented floats. PUC Lua's
+maximum integer modulo `3` and `-3` yields `1` and `-2`. LuaJIT's represented
+`2^63` yields `2` and `-1`. The public regression exercises mixed values beyond
+signed range, invalid inputs and normalized zero. Fractional division keeps
+the existing host-number precision. Independent carrier proof remains `.2.13.2`.
+
+The pre-repair Perl Get and Lua public probes use the same zero-regex `Top` action edge to
 the `/x/` `Done` rule on input `x`. The source expression is placed in
 `return(...)`. In this probe, PUC Lua 5.4.8 reproduces the documented signed
 overflow and also returns `-1` for the full signed range and for the mean and
@@ -143,7 +152,7 @@ Perl also returns `0` for `num_mod(9223372036854775807,3)` and the `-3` form.
 The exact divisor-signed results are `1` and `-2`. The current quotient loses
 low bits before multiplication. `.2.13.5.2` owns that repair. LuaJIT's input for
 these same expressions is represented as `2^63`, whose remainders are `2` and
-`-1`. Its current zero results are part of `.2.13.1.4`.
+`-1`. The pre-repair zero results are reproduced in `.2.13.1.4`.
 
 ## September activation observation
 
