@@ -129,9 +129,11 @@ sub create {
   source_bytes => $source_bytes,
  );
  my $runtime_ctx = {};
+ my $entry_selection;
  my %compile_options = (
   return_descriptor => 1,
   runtime_ctx_ref => $runtime_ctx,
+  _entry_selection_ref => \$entry_selection,
  );
  $compile_options{top_rule} = $top_rule if defined $top_rule;
  my $descriptor = LinkedSpec::OwnerDispatch::dispatch_owner_call(
@@ -145,6 +147,15 @@ sub create {
  my $compilation_error = ref($runtime_ctx->{last_error}) eq 'HASH'
   ? _clone_plain_data($runtime_ctx->{last_error})
   : undef;
+ if ($state_name eq 'compiled' && $entry_selection && !$entry_selection->{ok}) {
+  $state_name = 'failed_compilation';
+  $compilation_error = {
+   code => $entry_selection->{code},
+   stage => $entry_selection->{stage},
+   summary => 'Entry rule selection failed',
+   entry_rule => $entry_selection->{entry_rule},
+  };
+ }
  if ($state_name eq 'failed_compilation' && ref($compilation_error) ne 'HASH') {
   $compilation_error = {
    code => 'semantic_index_compilation_failed',
@@ -167,7 +178,7 @@ sub create {
   logical_name => $logical_name,
   content_digest => $content_digest,
   snapshot => $snapshot,
-  descriptor => $state_name eq 'compiled' ? $descriptor : undef,
+  descriptor => $descriptor,
   compilation_error => $compilation_error,
   selected_top_rule => $runtime_ctx->{top_rule},
   requested_top_rule => $top_rule,

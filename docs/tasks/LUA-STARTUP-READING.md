@@ -94,7 +94,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
   Physical reading: Exact original field in `docs/knowledge/lua-native-readme-and-action-ast-reading.md`.
   Findings: Exact original field in `docs/knowledge/lua-native-readme-and-action-ast-reading.md`.
-  Diagnostic outcomes: Original PUC exits 139 with SIGSEGV at strlen(1) through luaO_pushvfstring/luaL_error/compile_regex; both LuaJIT probes exit 0 with lost offset/provider detail; duplicate host PUC is cancelled with exit 143. All results and cleanup are consumed. Exact OS crash report copy/verify/use/delete passes with zero matching-PID old-report residue.
+  Diagnostic outcomes: Exact original field in `docs/knowledge/lua-startup-reading-coverage.md`.
   Verification: Exact original field in `docs/knowledge/lua-native-readme-and-action-ast-reading.md`.
   Commit: `LUA-STARTUP-READING.1.2 - read native and AST sources and own confirmed Lua defects`
 
@@ -141,7 +141,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 55335 bytes; ordered range SHA-256 `ac55758901370f425dfde54ee7124efb90a4c5472ec551136883b38c61d3dfc7`.
   Dependencies: .1.4 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Physical reading: Both exact scopes in nine complete untruncated windows; authority finishes and compiled-state suffix remains .1.6-owned. Scope, comprehension, canonical reconciliation and self-contained proof: docs/knowledge/lua-authority-compiled-reading-and-nested-step-gap.md.
+  Physical reading: Exact original field in `docs/knowledge/lua-startup-reading-coverage.md`.
   Findings: Existing startup .37.1 now records the Lua zero-parent-step nested callback observation and positive control; no duplicate repair root. Compiled order, copied child regex and descriptor/source snapshots pass. Preserve .2.1-.2.7 and all source prerequisites.
   Communication: Director requests factual local parser/compiler descriptions following a reported UI notice; its platform cause is not established.
   Verification: Exact original field in `docs/knowledge/lua-authority-compiled-reading-and-nested-step-gap.md`.
@@ -158,7 +158,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 58462 bytes; ordered range SHA-256 `682b3852a6e7ad6504ca42236a8b84f91d5eeb38d472836d4831100c5b661347`.
   Dependencies: .1.5 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Physical reading: All four exact scopes in ten complete untruncated windows. Compiled state and both corpus modules finish; facade suffix remains .1.7-owned. Full comprehension, canonical qualification and self-contained replay: docs/knowledge/lua-compiled-corpus-facade-reading.md.
+  Physical reading: Exact original field in `docs/knowledge/lua-startup-reading-coverage.md`.
   Findings: Extend existing .2.1 and its repair/verification children to the stale corpus-card primary-scaffold sentence; preserve dated evidence and every earlier repair. No runtime defect is inferred.
   Verification: Exact original field in `docs/knowledge/lua-compiled-corpus-facade-reading.md`.
   Commit: `LUA-STARTUP-READING.1.6 - read compiled state corpus and facade boundaries`
@@ -174,7 +174,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 53644 bytes; ordered range SHA-256 `9617f765df2d7cbefd92c6990395f31b66134368269fd0df84395d9d08685dbe`.
   Dependencies: .1.6 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Physical reading: Both scoped ranges read in ten full untruncated windows; facade completes and interpreter prefix1416 ends at inline-if validation. Exact scope, comprehension and managed native replay: docs/knowledge/lua-interpreter-prefix-reading-and-iteration-option-gap.md.
+  Physical reading: Exact original field in `docs/knowledge/lua-startup-reading-coverage.md`.
   Findings: .2.8/.2.8.1/.2.8.2 own explicit false iteration-option defaulting; matched omitted/positive/other-invalid cases isolate the existing or-default before type validation. .2.1 gains stale canonical runtime guidance; all prior source and repairs remain.
   Verification: Exact original field in `docs/knowledge/lua-interpreter-prefix-reading-and-iteration-option-gap.md`.
   Commit: `LUA-STARTUP-READING.1.7 - read interpreter prefix and own iteration option validation`
@@ -238,7 +238,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 704 fragments / 22026 bytes; ordered range SHA-256 `493407d9e0e434460bfe168384c2086a5cce4e67003aaea21a222c5aa28b1073`.
   Dependencies: .1.10 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Physical reading: All 704 scoped fragments /22,026 bytes read in six complete windows. JSON and matching finish; only the six-line generated MCP header is read here. Exact scope/digests, comprehension and both replay payloads: docs/knowledge/lua-json-matching-reading-and-integer-encoding-gap.md.
+  Physical reading: Exact original field in `docs/knowledge/lua-startup-reading-coverage.md`.
   Findings: Exact original field in `docs/knowledge/lua-json-matching-reading-and-integer-encoding-gap.md`.
   Verification: Exact original field in `docs/knowledge/lua-json-matching-reading-and-integer-encoding-gap.md`.
   Commit: `LUA-STARTUP-READING.1.11 - read JSON and matching and own integer encoding repair`
@@ -289,7 +289,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 53162 bytes; ordered range SHA-256 `d157ca1471a6078386594be0911d4d5e2d56fe29ead9d692ecf0053fec58ed67`.
   Dependencies: .1.13 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  DBINP intake owner: Capture the director’s named function-argument discussion and subsequent approval as parked PARSER-AUTHORING-APIS.4 with bounded design follow-ups and explicit compatibility/default decisions. Preserve the active reading frontier; this is no syntax adoption or implementation authorization.
+  DBINP intake owner: Exact original field in `docs/knowledge/lua-startup-reading-coverage.md`.
   Physical reading: Exact original field in `docs/knowledge/lua-mcp-runtime-server-reading-and-validation-gaps.md`.
   Comprehension: Exact original field in `docs/knowledge/lua-mcp-runtime-server-reading-and-validation-gaps.md`.
   Findings: Exact original field in `docs/knowledge/lua-mcp-runtime-server-reading-and-validation-gaps.md`.
@@ -308,7 +308,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Dependencies: .1.14 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
   History ownership: This leaf owns the expected engineering-notes rollover after its new record: preserve the clean activation suffix, exact prior archive bytes and manifest rows, stay within ADR0118 and verify reconstruction before committing.
-  Reading checkpoint: All four scopes consumed in eleven complete windows: wire 233–382,383–511; CLI 1–150,151–300,301–381; transaction 1–150,151–300,301–450,451–600,601–699; adapter 1–141. Reading is complete; exact reconciliation and executed replay are in docs/knowledge/lua-wire-cli-recognition-reading-and-finite-state-gap.md.
+  Reading checkpoint: Exact original field in `docs/knowledge/lua-startup-reading-coverage.md`.
   Verification: Exact original field in `docs/knowledge/lua-wire-cli-recognition-reading-and-finite-state-gap.md`.
   Commit: `LUA-STARTUP-READING.1.15 - read wire CLI and transactions and own finite state repair`
 
@@ -323,7 +323,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 46858 bytes; ordered range SHA-256 `96a35519ffd3e49916b79e25a81b9e376cc3090aee62bc5a63293d947ad7a0d3`.
   Dependencies: .1.15 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Reading checkpoint: All five scopes consumed in twelve untruncated windows: adapter 142–291,292–441,442–501; scoped binding 1–102; scalar 1–150,151–192; outcome 1–150,151–253; semantic index 1–150,151–300,301–450,451–593. Reading and focused proof are complete; exact evidence and replay are in docs/knowledge/lua-recognition-numeric-semantic-reading-and-copy-gaps.md.
+  Reading checkpoint: Exact original field in `docs/knowledge/lua-startup-reading-coverage.md`.
   Verification: Exact original field in `docs/knowledge/lua-recognition-numeric-semantic-reading-and-copy-gaps.md`.
   Commit: `LUA-STARTUP-READING.1.16 - read numeric and semantic modules and own value preservation repairs`
 
@@ -338,7 +338,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 53106 bytes; ordered range SHA-256 `5148785e3cf31a218ea26f11df0d3e783be1e4524eb8c8138fa0c4e01fd31ef5`.
   Dependencies: .1.16 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Reading checkpoint: All four scopes consumed in twelve untruncated windows: index594–743,744–753; observation1–119; query1–150,151–300,301–450,451–600,601–750,751–900,901–1050,1051–1142; runtime projection1–79. Reading and causal reconciliation are complete; exact passed and failed proof is in docs/knowledge/lua-semantic-query-observation-reading-and-evidence-gaps.md.
+  Reading checkpoint: Exact original field in `docs/knowledge/lua-startup-reading-coverage.md`.
   Verification: Exact original field in `docs/knowledge/lua-semantic-query-observation-reading-and-evidence-gaps.md`.
   Commit: `LUA-STARTUP-READING.1.17 - read semantic queries and preserve budget and host failure ownership`
 
@@ -432,7 +432,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 54480 bytes; ordered range SHA-256 `56ec303aa8c4a6d47f54d40eef4a977642127eb0da7cfc4d74b4e03b23dccccb`.
   Dependencies: .1.22 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Comprehension: Exact validator ordering, selector/gap eligibility, function/edge validation and traced strict checks; opaque staged registry snapshots, pure resolution, narrowing authority, finite plain copies and job/cache identities through typed-order prefix. See docs/knowledge/lua-validator-staged-prefix-reading-and-array-gaps.md.
+  Comprehension: Exact original field in `docs/knowledge/lua-startup-reading-coverage.md`.
   Exact closed verification: docs/knowledge/lua-validator-staged-prefix-reading-and-array-gaps.md.
   Preservation: Exact original field in `docs/knowledge/lua-validator-staged-prefix-reading-and-array-gaps.md`.
   Commit: `LUA-STARTUP-READING.1.23 - read validator and staged prefix and own array validation`
@@ -448,7 +448,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 56196 bytes; ordered range SHA-256 `38f96a914d93193a8d3ebc02f24a4d806a12e36450859cc822bcec446daf5b82`.
   Dependencies: .1.23 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Comprehension: Full-depth target preparation/stitching, finite ordinary and atomic marker detachment, typed provenance rebasing, shared recursive counters/diagnostics, fresh execution seeds, separate one-depth dispatch and weak-key capture storage. Exact evidence and bounded replay: docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md.
+  Comprehension: Exact original field in `docs/knowledge/lua-startup-reading-coverage.md`.
   Exact closed verification: docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md.
   Preservation: Exact original field in `docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md`.
   Commit: `LUA-STARTUP-READING.1.24 - finish staged reading and own diagnostic and provenance repairs`
@@ -2269,12 +2269,49 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.19.4`
-  Status: `pending`
+  Status: `active`
   Goal: Align counterpart entry explanations and admit the additional shared query cases.
   Dependencies: .2.19.2 clean and Julia .2.17.1 coordination; schedule after the Lua implementation with other shared semantic defects.
-  Acceptance: Check single-rule and function-bearing inputs through Perl, Rust and Dart public explain. Their source gates currently use rule count plus call or function presence. Use Julia's separate repair owner, split distinct backend changes, and compare exact decisions, source ceilings, failed selection and twenty prior digests before shared admission.
-  Verification: Pending. Source census finds the gates in Perl SemanticStaticProjection, Rust static_projection, Dart semantic_static_projection and Julia SemanticStaticProjection. The Julia reproduction remains owned by .2.17; this leaf owns shared alignment and the other counterpart repairs.
+  Children: .1 Perl failed selection; .2 Perl success; .3 Rust; .4 Dart; .5 shared admission. Julia .2.17.1 remains separate.
+  Acceptance: Match decisions, source ceilings, failed selection and twenty prior digests before shared admission.
   Commit: `pending`
+
+- ID: `LUA-STARTUP-READING.2.19.4.1`
+  Status: `done`
+  Activation commit: `9387387d4acb80f2caaaa7059151beca2b96d929`.
+  Goal: Tell the truth when a Perl semantic index cannot resolve an explicit selector.
+  Evidence: Single:/x/ with top_rule Missing reports compiled and rule:Missing. Descriptor mode returns before invocation reports the resolver error.
+  Acceptance: Preserve descriptor/invocation behavior; project failed selection, empty entry facts, real rule headers and truthful diagnostic without execution.
+  Verification tier: `focused`
+  Focused checks: Perl semantic query, foundation, static, admission, root core/routes, syntax and book.
+  Canonical trigger: None; selection diagnostic repair within existing contracts.
+  Claim verification: none: Deterministic public selection and redaction checks.
+  Verification: Both ceilings reproduce the phantom entry. Six direct Perl suites, all twenty digests and the book example pass.
+  Commit: `LUA-STARTUP-READING.2.19.4.1: report unknown Perl semantic selectors`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Missing selector reports a phantom rule.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Descriptor mode returns before the invocation diagnostic.
+  - [x] **FIX** — Copy the resolver outcome into semantic construction.
+  - [x] **ADDRESSED (verified)** — Public snapshots report the actual failure.
+  - [x] **NO REGRESSION** — Parser routes, privacy and twenty digests pass.
+  - [x] **LOCKSTEP** — Book shows the failed semantic query.
+
+- ID: `LUA-STARTUP-READING.2.19.4.2`
+  Status: `pending`
+  Acceptance: After .1, repair Perl success coverage and preserve prior digests and call explanations. Public probes reproduce seven missing success shapes at text and none.
+
+- ID: `LUA-STARTUP-READING.2.19.4.3`
+  Status: `pending`
+  Acceptance: Reproduce and repair Rust success coverage with unchanged failure and digests.
+
+- ID: `LUA-STARTUP-READING.2.19.4.4`
+  Status: `pending`
+  Acceptance: Reproduce and repair Dart success coverage with unchanged failure and digests.
+
+- ID: `LUA-STARTUP-READING.2.19.4.5`
+  Status: `pending`
+  Acceptance: Admit the shared queries after .1–.4 and Julia .2.17.1, preserving all prior digests.
 
 - ID: `LUA-STARTUP-READING.2.8.9`
   Status: `done`
@@ -3410,7 +3447,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.19.4` | `pending` | Repair counterpart entry explanations before shared admission. |
+| 1 | `LUA-STARTUP-READING.2.19.4.2` | `pending` | Explain every successful Perl entry selection. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
@@ -3458,6 +3495,8 @@ All initially reached Lua package groups pass focused checks.
 - None for authorized read-only continuation after .3.2. Lua reading is closed under ADR0119; absent full-component/PUC5.4 proof and all failed/excluded checks remain repair obligations. Installed5.5 native/generated nil-error tests remain failed under .2.2; declared5.4 proof remains pending. The baseline public-selector failure is tracked under startup .28.7 and is not a passing gate. The finite ADR0118 allowance and each actual candidate remain checked; startup .80 and all later verification/repair prerequisites retain their owners.
 
 ## Verification Log
+
+- `2026-11-30` .2.19.4.1: Perl failure, privacy, route controls and twenty prior digests pass.
 
 - `2026-11-30` .2.19.2: Both hosts pass explain, exact fixtures and twenty digests.
 
@@ -3607,6 +3646,8 @@ All initially reached Lua package groups pass focused checks.
 
 ## Commit Log
 
+- `2026-11-30` .2.19.4.1: `LUA-STARTUP-READING.2.19.4.1: report unknown Perl semantic selectors`.
+
 - `2026-11-30` .2.19.2: `LUA-STARTUP-READING.2.19.2: explain every successful Lua entry selection`.
 
 - `2026-11-30` .2.19.1: `LUA-STARTUP-READING.2.19.1: bound Lua entry explanation coverage`.
@@ -3754,6 +3795,8 @@ All initially reached Lua package groups pass focused checks.
 - `SESSION-STARTUP-READING.3.6.0 - freeze exact Lua reading ownership and capacity intake` owns creation of this plan.
 
 ## Changelog
+
+- `2026-11-30` .2.19.4.1: Report a failed snapshot for an unknown Perl selector.
 
 - `2026-11-30` .2.19.2: Explain every successful Lua entry.
 

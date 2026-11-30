@@ -1799,6 +1799,9 @@ RULE_PROGRESS
  }
 
  if ($return_descriptor) {
+  # Semantic construction needs the resolver outcome without invoking a parser.
+  my $entry_selection_ref = $option->{_entry_selection_ref};
+  $$entry_selection_ref = { %$entry_selection } if ref($entry_selection_ref) eq 'SCALAR';
   _trace_log_output(DUMP_LOW, "Descriptor-return mode", "Returning generated parser descriptor hash");
   _trace_exit($trace_scope, { status => 'ok', stage => 'return_descriptor', return_descriptor => 1, rule_count => $rule_count }, DUMP_LOW);
   return $final_descriptor;

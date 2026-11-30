@@ -1264,6 +1264,37 @@ for my $rule (@{$answer->{records}}) {
 Queries never compile, execute, read a path, enable trace, or mutate the request. Invalid requests are returned as
 portable response diagnostics rather than host exceptions.
 
+An unknown Perl `top_rule` gives a failed semantic snapshot. The index retains
+the declared rules and an `entry_rule_not_found` diagnostic. Both entry facts
+are null, and the diagnostic has no source span because the selector came from
+the caller. At `none` detail, the diagnostic keeps its code, stage and selector
+field and withholds its message.
+
+```perl
+use LinkedSpec;
+use JSON::PP ();
+
+my $source = "Top::\n /x/\n";
+my $index = LinkedSpec::semantic_index(\$source,
+  logical_name => "example.spec", source_detail_ceiling => "text",
+  top_rule => "Missing",
+);
+my $answer = $index->query({
+  contract => "linkedspec-semantic-query-v1",
+  operation => "list",
+  subjects => [], record_kinds => ["spec", "diagnostic"], relation_kinds => [],
+  direction => "outgoing",
+  page => {after_id => undef, limit => 100},
+  budget => {max_records => 1000, max_relations => 2000, max_depth => 4},
+  source => {detail => "text", include_content_digest => JSON::PP::false},
+});
+die "unexpected snapshot" unless $answer->{ok}
+  && $answer->{snapshot}{state} eq "failed_compilation"
+  && !$answer->{snapshot}{has_execution};
+die "unexpected entry" if defined $answer->{records}[0]{facts}{entry_rule_id};
+die "unexpected diagnostic" unless $answer->{records}[1]{facts}{code} eq "entry_rule_not_found";
+```
+
 Capture runtime facts during a normal parser invocation, then derive a separate immutable index:
 
 ```perl

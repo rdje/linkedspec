@@ -10,6 +10,8 @@ answers:
   - "where does Perl report an unknown explicit entry rule"
   - "what code and stage identify a missing Perl top_rule"
   - "what does the Perl descriptor publish for root selection"
+  - "why did an unknown Perl semantic selector create a compiled snapshot"
+  - "how does Perl semantic introspection report a missing top_rule"
   - "does root selection affect Perl strict unused rules"
   - "which Perl root-selection routes are implemented"
 date: 2026-07-18
@@ -44,3 +46,28 @@ consume the same resolver. The composed Perl reference is admitted; Rust and lat
 Related: [[root-rule-selection-precedence]], [[perl-root-rule-selection-preflight]],
 [[perl-root-rule-selection-routes]], [[perl-root-rule-selection-admission]], and
 [[top-rule-is-ordinary-rule-entered-first]].
+
+## November 30 semantic selector failure
+
+The compiler resolves the selector before returning a descriptor. An unknown
+explicit label remains in the runtime context for ordinary parser attribution.
+Until `LUA-STARTUP-READING.2.19.4.1`, the semantic constructor inferred success
+from the descriptor alone. A `Single:` spec queried with `top_rule => 'Missing'`
+reported `compiled` and a phantom `rule:Missing` entry.
+
+The descriptor branch now copies its resolver outcome into an internal caller
+slot requested by `SemanticIndex`. The semantic constructor retains the
+resolver code, stage and requested label and reports `failed_compilation`.
+The public projection contains the authored rule headers, null entry facts,
+no execution, and a source-less `entry_rule_not_found` diagnostic at
+`select_entry_rule`. Caller text supplies the selector, so no dependency
+decision or explanation is emitted for this diagnostic. The ordinary
+descriptor and parser invocation continue to follow the root-selection
+contract above. General failed-dependency projection remains owned by
+`SESSION-STARTUP-READING.23`.
+
+Replay `t/semantic_index_perl_query.t` and `t/root_rule_selection_perl_core.t`
+through the repository-managed Perl wrapper. The new public regression uses a
+function-bearing two-rule spec at text and none ceilings. The preimage returned
+a compiled snapshot at both ceilings. The existing static response digests
+check unchanged selection, privacy and source behavior independently.

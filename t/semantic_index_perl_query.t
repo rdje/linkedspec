@@ -100,6 +100,59 @@ subtest 'all nineteen static canonical query responses match exact v1 digests' =
  }
 };
 
+subtest 'unknown explicit selector yields a failed static snapshot' => sub {
+ my $source = "First::\n /x/\nfn echo(value) { return(value) }\nSecond:\n /y/\n";
+ my ($list_case) = grep { $_->{id} eq 'graph_list_rules' } @{$contract->{query_cases}};
+ my ($explain_case) = grep { $_->{id} eq 'graph_explain_entry' } @{$contract->{query_cases}};
+ foreach my $ceiling (qw(text none)) {
+  my $index = LinkedSpec::semantic_index(
+   \$source, logical_name => 'unknown-entry.spec', source_detail_ceiling => $ceiling,
+   top_rule => 'Missing',
+  );
+  my $request = clone_plain($list_case->{request});
+  $request->{record_kinds} = [];
+  $request->{source}{detail} = $ceiling;
+  my $answer = $index->query($request);
+  ok($answer->{ok}, "$ceiling: failed outcome can be queried");
+  is($answer->{snapshot}{state}, 'failed_compilation', "$ceiling: selector did not resolve");
+  ok(!$answer->{snapshot}{has_execution}, "$ceiling: static outcome does not execute");
+  is_deeply([map { $_->{id} } @{$answer->{records}}], [
+   'spec:0', 'source:0', 'rule:First', 'rule:Second', 'diagnostic:compile:0',
+  ], "$ceiling: only the source, declared rules and selection diagnostic are retained");
+  my %records = map { $_->{id} => $_ } @{$answer->{records}};
+  is_deeply($records{'spec:0'}{facts}, {
+   definition_order => ['rule:First', 'rule:Second'], compiled_rule_order => [],
+   entry_rule_id => undef, entry_selection_basis => undef,
+  }, "$ceiling: no entry identity or basis is fabricated");
+  my $diagnostic = $records{'diagnostic:compile:0'} || {};
+  is_deeply($diagnostic->{facts}, {
+   code => 'entry_rule_not_found', stage => 'select_entry_rule', severity => 'error',
+   message => $ceiling eq 'text' ? 'Entry rule selection failed' : undef,
+   fields => {entry_rule => 'Missing'},
+  }, "$ceiling: diagnostic reports the rejected selector");
+  is_deeply($diagnostic->{redactions}, $ceiling eq 'text' ? [] : ['/facts/message'],
+   "$ceiling: diagnostic message obeys source policy");
+  is($diagnostic->{source}, undef, "$ceiling: selector comes from the caller");
+  my $related = $index->query({ %$request, operation => 'relations', subjects => ['spec:0'] });
+  is_deeply([map { [$_->{kind}, $_->{from_id}, $_->{to_id}] } @{$related->{relations}}], [
+   ['contains', 'spec:0', 'source:0'], ['contains', 'spec:0', 'diagnostic:compile:0'],
+  ], "$ceiling: no authored dependency or decision is fabricated");
+  foreach my $rule (qw(First Second)) {
+   my $evidence = $records{"rule:$rule"}{source};
+   if ($ceiling eq 'text') {
+    is($evidence->{excerpt}, $rule eq 'First' ? 'First::' : 'Second:', "$rule has its authored header");
+   } else {
+    is($evidence, undef, "$rule header obeys the source ceiling");
+   }
+  }
+  my $explain = clone_plain($explain_case->{request});
+  $explain->{subjects} = ['spec:0'];
+  $explain->{source}{detail} = $ceiling;
+  my $explanation = $index->query($explain);
+  is($explanation->{diagnostics}[0]{fields}{reason}, 'not_explainable', "$ceiling: no entry explanation");
+ }
+};
+
 subtest 'capabilities is the canonical capabilities operation and returns isolated data' => sub {
  my ($case) = grep { $_->{id} eq 'capabilities' } @{$contract->{query_cases}};
  my $native = $graph_index->capabilities;

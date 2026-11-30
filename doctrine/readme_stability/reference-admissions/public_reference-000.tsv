@@ -41,7 +41,7 @@ docs/linkedspec-book/src/public-api/integration-rust.md	TYPE-REFERENCE-BOOK.1.2.
 docs/linkedspec-book/src/public-api/integration.md	LUA-STARTUP-READING.2.3.2	b707048024addf7702807fcc36d20c9d074ce1e25802c188c534a01e3e11fe2f
 docs/linkedspec-book/src/public-api/native-spec-loading.md	LUA-STARTUP-READING.2.8.27	b78786f2190dcf988bdcfdbaff890de2c2181a85f3fc1ee20cd2497ac91df647
 docs/linkedspec-book/src/public-api/plugin-registry.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	fe00a325064037455df8ffcdc611d5838df9001c5783a350c7900b1ab62ccff9
-docs/linkedspec-book/src/public-api/semantic-introspection.md	LUA-STARTUP-READING.2.19.2	c6873176b4052accb219c8617d2c965c688d361ee8f08aceae96654d43c136e5
+docs/linkedspec-book/src/public-api/semantic-introspection.md	LUA-STARTUP-READING.2.19.4.1	4c2df9f5ecc768095c7dd4bc684188b6345069834936726e06afd11c946c4683
 docs/linkedspec-book/src/public-api/trace-api.md	LUA-STARTUP-READING.2.8.19	8773d419c656a4e55756702fc23bc5b23002af16b089bfab635059cb2bd19bd7
 docs/linkedspec-book/src/specs-and-corpora/ebnf-spec-walkthrough.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	e74d2266f2c28d1a5425a94c60718548eb26cc83ed700fe4478cd23593ab1868
 docs/linkedspec-book/src/specs-and-corpora/lispish-spec-walkthrough.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	06cc2056aaddd80631878f99b75922c062f3e441562eed9233592cbae60d3c55

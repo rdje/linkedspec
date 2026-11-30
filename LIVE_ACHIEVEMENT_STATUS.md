@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua explains every successful entry selection on PUC Lua and LuaJIT. Counterpart repair is next.
+Perl semantic construction now reports a failed snapshot when the entry selector is unknown.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.19.2 restores entry explanations for single-rule and function-bearing specs.
+LUA-STARTUP-READING.2.19.4.1 retains the true diagnostic and declared headers for an unknown Perl selector.
 
 ## Next Action
 
-Reproduce and repair counterpart omissions under LUA-STARTUP-READING.2.19.4.
+Restore Perl explanations for successful selection under LUA-STARTUP-READING.2.19.4.2.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.19.4.1 — Perl reports the unresolved selector at both source ceilings and retains the ordinary parser behavior.
 - LUA-STARTUP-READING.2.19.2 — Both Lua hosts explain ten success shapes at both ceilings and preserve twenty frozen query digests.
 - LUA-STARTUP-READING.2.19.1 — Both Lua hosts reproduce missing steps and twenty frozen hashes agree in the proposed model.
 - SESSION-STARTUP-READING.57.6.2 — Header and body diagnostics agree. Four fresh corpus cases pass on six runtime legs.
@@ -29,7 +30,6 @@ Reproduce and repair counterpart omissions under LUA-STARTUP-READING.2.19.4.
 - LUA-STARTUP-READING.2.14.1 — Both Lua hosts pass focused diagnostic null and detachment checks.
 - LUA-STARTUP-READING.2.13.3 — Both Lua hosts pass focused wide input-slice and typed-location checks.
 - LUA-STARTUP-READING.2.13.5.2 — Perl wide remainders pass through normal Get, the direct helper and the book.
-- LUA-STARTUP-READING.2.13.5.1 — Perl rounding passes through normal Get, the direct helper and the book.
 
 ## History
 
