@@ -8,7 +8,9 @@ use JSON::PP ();
 use Test::More;
 
 use lib "$Bin/../perl";
+use lib "$Bin/lib";
 use LinkedSpec;
+use LinkedSpecTest::SemanticEntry qw(with_entry_explanation);
 
 my $JSON = JSON::PP->new->canonical(1)->utf8(1);
 
@@ -63,6 +65,7 @@ sub capture_index {
 
 my $model_path = "$Bin/../capability_conformance/semantic_introspection_model.json";
 my $model = read_json($model_path);
+my $schema = read_json("$Bin/../capability_conformance/semantic_introspection_contract.json")->{schema};
 my %expected = map { $_->{id} => $_ } @{$model->{snapshots}};
 
 subtest 'graph static records and relations deep-equal the corrected neutral oracle' => sub {
@@ -92,7 +95,7 @@ subtest 'Unicode privacy projections are exact at full and limited construction 
    ceiling => $ceiling,
   );
   my $actual = materialize_sources($index->_static_projection);
-  my $wanted = materialize_sources($expected{$snapshot_id});
+  my $wanted = materialize_sources(with_entry_explanation($model, $expected{$snapshot_id}, $schema));
   delete $wanted->{id};
   delete $wanted->{fixture};
   is_deeply($actual, $wanted, "$snapshot_id retains exact UTF-8 id, span, pattern, ceiling, and source identity");
@@ -107,7 +110,8 @@ subtest 'runtime fixture static half preserves self-indexed slot identity before
   ceiling => 'text',
  );
  my $actual = materialize_sources($index->_static_projection);
- my $wanted = clone_plain($expected{runtime});
+ my $wanted = with_entry_explanation($model, $expected{runtime}, $schema);
+ $wanted->{snapshot} = { %{$wanted->{snapshot}} };
  my @records = grep { $_->{kind} ne 'execution' && $_->{kind} ne 'event' } @{$wanted->{records}};
  my %retained = map { $_->{id} => 1 } @records;
  my @relations = grep { $retained{$_->{from_id}} && $retained{$_->{to_id}} } @{$wanted->{relations}};

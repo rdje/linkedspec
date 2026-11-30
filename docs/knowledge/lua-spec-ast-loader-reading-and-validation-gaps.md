@@ -199,3 +199,9 @@ no full CI or push is claimed.
 ```text
   Comprehension: Primitive/node/list construction, callable and staged metadata, all body projections, typed JSON reconstruction and optional normalization; deterministic named/path resolution, strict source loading, request/source trace and exact pipeline error mapping.
 ```
+
+# Exact closed .1.21 findings field
+
+```text
+  Findings: New .2.22/.2.23 own native false-field defaults and complete typed JSON validation; .2.1 gains stale guidance locations. Startup .7 retains the known child-group warning and its unresolved original PGID; subsequent control and empty listing do not close repair.
+```

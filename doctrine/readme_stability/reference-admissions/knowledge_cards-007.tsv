@@ -8,7 +8,7 @@ docs/knowledge/lua-semantic-source-outcome-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.
 docs/knowledge/lua-semantic-staged-generated-projection.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	ed7568cbe6cf802769053822d20e01d31097f419c53fed7cf6b390c72785f9fc
 docs/knowledge/lua-semantic-static-projection-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d7497835c4ef40826435a1602496a465dfca48c69cf196b3c14f07a34c8aa6d3
 docs/knowledge/lua-sparse-and-independent-intake.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	31f69b6aca1d4f448fff54307d3bc6f55c519c13847d1da26e905e8525350ff3
-docs/knowledge/lua-spec-ast-loader-reading-and-validation-gaps.md	LUA-STARTUP-READING.2.12.1	311cf22dc81d11c93feb0377651a21fffdb75499a3414734726cf4882fff62ef
+docs/knowledge/lua-spec-ast-loader-reading-and-validation-gaps.md	LUA-STARTUP-READING.2.19.4.2	2e7f96ed0173d8fab3521ee3773137e268a556b8278afab22d2a58e017abee36
 docs/knowledge/lua-spec-defined-function-parser.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	ce698d12ea38537fd3b1e59c4f61b58684575db15047a7d0f3ff5c637b71023c
 docs/knowledge/lua-spec-parser-validator-reading-and-lexical-gaps.md	LUA-STARTUP-READING.2.12.1	b33cd016948438327cc1c1fa286fcaf9d16dece0f9d7fafbcfd578ca2ae64d94
 docs/knowledge/lua-staged-ast-enrichment-carriers-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	e9ed1b80d3c90f4b2f8b88cd8a2078880fb4350ff89415422f7df74f37ddac5e
@@ -26,7 +26,7 @@ docs/knowledge/lua-staged-function-runtime-closeout.md	TYPE-REFERENCE-BOOK.1.2.2
 docs/knowledge/lua-staged-lifecycle-typed-unicode-consumer-reading.md	LUA-STARTUP-READING.2.2.4.5	c274ac3c13b342fc09f2ef0f9cfa845250578a7cefbf92ad11b7a0a506cc64de
 docs/knowledge/lua-startup-reading-coverage.md	LUA-STARTUP-READING.2.19.4.1	7750d55603f1ed0f1cf436886ac3e27c80eaadc335e3216415f2157a38dac895
 docs/knowledge/lua-statement-regex-mutation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	dc492212e862e16377fa83f3ee56538655debc990ce1a90ba1a8126e563c8dc4
-docs/knowledge/lua-static-completion-sha-emitter-reading-and-conditional-gaps.md	LUA-STARTUP-READING.2.19.2	0e2b76ddb299ce5693646bf266df0fd6266d9fd338472e7c861cf99310629f52
+docs/knowledge/lua-static-completion-sha-emitter-reading-and-conditional-gaps.md	LUA-STARTUP-READING.2.19.4.2	9d46f762cce2c6d06698a03030d92888d1b8e81691fe46376bb1623e05165972
 docs/knowledge/lua-stdio-progressive-recognition-consumer-reading.md	LUA-STARTUP-READING.2.24.10	e920f449fa33581cce1b7dcb91711e4977b551f8f8bf061bb61f8dc445620e98
 docs/knowledge/lua-storage-census-failure-status.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	124c2fb7e59e4a2826a0d760c8245eda3838b870512e374338e2b0525353fe93
 docs/knowledge/lua-string-corpus-proof-routing.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d7be1ef70a61310b845c8eb7b9033256f8a44c26f23d8aee561c479d0dfa5d94

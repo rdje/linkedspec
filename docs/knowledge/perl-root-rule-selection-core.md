@@ -12,6 +12,7 @@ answers:
   - "what does the Perl descriptor publish for root selection"
   - "why did an unknown Perl semantic selector create a compiled snapshot"
   - "how does Perl semantic introspection report a missing top_rule"
+  - "can Perl explain successful entry selection for a single rule or a spec with functions"
   - "does root selection affect Perl strict unused rules"
   - "which Perl root-selection routes are implemented"
 date: 2026-07-18
@@ -71,3 +72,15 @@ through the repository-managed Perl wrapper. The new public regression uses a
 function-bearing two-rule spec at text and none ceilings. The preimage returned
 a compiled snapshot at both ceilings. The existing static response digests
 check unchanged selection, privacy and source behavior independently.
+
+## November 30 semantic entry explanations
+
+`LUA-STARTUP-READING.2.19.4.2` uses the captured resolver result for the entry
+identity and selection basis in the Perl semantic graph. The projector emits
+its existing entry decision and two ordered steps for each selected rule, with
+that rule's authored header as evidence. An unused or called function has no
+effect on entry explainability. At `none`, the header and summaries are
+redacted. The call, runtime-static and privacy fixture comparisons extend the
+authored graph example and compare full projections against the neutral order.
+The native admission consumer preserves the twenty frozen response digests.
+`SESSION-STARTUP-READING.43` owns exact header boundaries for inline members.

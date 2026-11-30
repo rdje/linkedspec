@@ -173,3 +173,9 @@ size warning remains owned by startup .41.9. No archive rollover is required.
 ```text
   Physical reading: Eight complete 8192-byte windows cover bytes 261–65796 once; 65536 bytes /one LF fragment, selected-content SHA-256 02df32c7810984fba47e18c2cdb729bf65a02fd4e24564c91c5118edcc6ce174. An interrupted fourth window was reread fully before credit.
 ```
+
+# Exact closed .1.12 continuity correction owner field
+
+```text
+  Continuity correction owner: This leaf corrects the stale Current physical reading aggregate (7/51 at activation despite eleven completed children) from an independent completed-node sum; preserve all historical leaf evidence and verify every current pointer.
+```

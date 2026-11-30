@@ -27,6 +27,11 @@ my @RELATION_KINDS = qw(
 );
 my %RECORD_RANK = map { $RECORD_KINDS[$_] => $_ } 0 .. $#RECORD_KINDS;
 my %RELATION_RANK = map { $RELATION_KINDS[$_] => $_ } 0 .. $#RELATION_KINDS;
+my %ENTRY_BASIS = (
+ first_authored_marker => 'first_marker',
+ first_authored_rule => 'first_rule',
+ explicit_selector => 'explicit_selector',
+);
 
 sub build {
  my (%args) = @_;
@@ -82,11 +87,9 @@ sub _build_compiled {
   : @definition_order;
  my %definition_index = map { $definition_order[$_] => $_ } 0 .. $#definition_order;
  my %rule_ids = map { $_ => _rule_id($_) } @definition_order;
- my $selected_rule = $args{selected_top_rule};
- $selected_rule = $compiled_order[0] unless defined($selected_rule) && length($selected_rule);
- my $entry_basis = defined($args{requested_top_rule}) && length($args{requested_top_rule})
-  ? 'explicit_selector'
-  : (_first_marker(\@definition_order, $args{scan}) ? 'first_marker' : 'first_rule');
+ my $entry_selection = $args{entry_selection};
+ my $selected_rule = $entry_selection->{entry_rule};
+ my $entry_basis = $ENTRY_BASIS{$entry_selection->{basis}};
 
  my %components;
  foreach my $label (@definition_order) {
@@ -283,12 +286,7 @@ sub _build_compiled {
   }
  }
 
- # A multi-rule selection has a non-trivial choice worth retaining as ordered
- # evidence. Single-rule selection remains fully represented by the spec facts.
- if (!@{$call_projection->{records}}
-  && @definition_order > 1
-  && defined($selected_rule)
-  && exists($rule_ids{$selected_rule})) {
+ if (defined($selected_rule) && exists($rule_ids{$selected_rule})) {
   _add_entry_explanation(
    records => \@records,
    relations => \@relations,
@@ -298,7 +296,6 @@ sub _build_compiled {
    selected_rule_id => $rule_ids{$selected_rule},
    selected_header => $components{$selected_rule}{header},
    basis => $entry_basis,
-   explicit => defined($args{requested_top_rule}) && length($args{requested_top_rule}) ? 1 : 0,
   );
  }
 
@@ -517,6 +514,7 @@ sub _compiled_components {
 sub _add_entry_explanation {
  my (%args) = @_;
  my $decision_id = 'decision:entry:spec:0';
+ my $explicit = $args{basis} eq 'explicit_selector';
  my $source = _register_source(
   $args{source_refs},
   "source_ref:$decision_id",
@@ -541,8 +539,8 @@ sub _add_entry_explanation {
   order => 0,
   source => $source,
   facts => {
-   rule_code => $args{explicit} ? 'entry_explicit_selector' : 'entry_explicit_selector_absent',
-   summary => $args{explicit}
+   rule_code => $explicit ? 'entry_explicit_selector' : 'entry_explicit_selector_absent',
+   summary => $explicit
     ? "The caller selected $args{selected_rule}."
     : 'No caller selector was supplied.',
    input_ids => ['spec:0'],
@@ -854,15 +852,6 @@ sub _find_target_member {
    && defined($member->{edge}{target})
    && defined($target)
    && $member->{edge}{target} eq $target;
- }
- return undef
-}
-
-sub _first_marker {
- my ($definition_order, $scan) = @_;
- foreach my $label (@$definition_order) {
-  my $section = $scan->{by_label}{$label};
-  return $label if ref($section) eq 'HASH' && $section->{is_marker};
  }
  return undef
 }

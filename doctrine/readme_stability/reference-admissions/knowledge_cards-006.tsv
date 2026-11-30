@@ -1,6 +1,6 @@
 docs/knowledge/lua-interpreter-callable-reading-and-child-false-gap.md	LUA-STARTUP-READING.2.10.1	756fd60ab49bd12fd3cbe0c128306f001babfe2532ee1e02d39304555dfec17d
-docs/knowledge/lua-interpreter-helper-reading-and-false-delimiter-gap.md	LUA-STARTUP-READING.2.10.1	e10b2152c0afa300ab89e6161d79c2cee8b0db7cc6bc82cccc3bef56b2d65e41
-docs/knowledge/lua-interpreter-json-reading-and-option-table-gap.md	LUA-STARTUP-READING.2.10.1	abefeaba50509e3ae6538f2359530c85efac8fd9fe3d595f33ea002ececb9942
+docs/knowledge/lua-interpreter-helper-reading-and-false-delimiter-gap.md	LUA-STARTUP-READING.2.19.4.2	2bedb1f86f6500c33ad359168b2d3e00f5e412c7b8cf7a4801eafd5f478de548
+docs/knowledge/lua-interpreter-json-reading-and-option-table-gap.md	LUA-STARTUP-READING.2.19.4.2	0eb8a28cb0ee9b783222280992559e03f4aca83ce017a165b1a21018ad091018
 docs/knowledge/lua-interpreter-local-variable-ceiling.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	dfb429f9476866d2e24de47e10ab378ac9f24aa55701eef80fafa337ad40b53c
 docs/knowledge/lua-interpreter-prefix-reading-and-iteration-option-gap.md	LUA-STARTUP-READING.2.8.1	eb82003931a9ea09221ab90d1b9460916867342f6cb489247965a6235422f509
 docs/knowledge/lua-invocation-and-callable-consumer-reading.md	LUA-STARTUP-READING.2.8.27	d6013079f590f97acc09daf3138f282d5365a30a6e2cfa832beea35e5cef8fdf

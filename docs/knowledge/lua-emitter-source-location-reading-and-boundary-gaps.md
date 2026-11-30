@@ -230,3 +230,9 @@ landing; no canonical gate or push is claimed.
 ```text
   Findings: Existing .2.8 and .2.13 gain generated-options and typed-clipping children; new .2.20/.2.21 own explicit contract values and serializable rejected-coordinate errors. Shared startup .60.2 retains large floating-count policy. All repair nodes remain pending behind startup prerequisites.
 ```
+
+# Exact closed .1.20 comprehension field
+
+```text
+  Comprehension: Generated v2 contract/plan validation and effective-spec emission, private callback carriers, typed Unicode source snapshots/positions/spans/provenance, compatibility nil adapters and strict AST primitive/dense-list boundaries.
+```

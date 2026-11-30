@@ -164,9 +164,9 @@ shapes at both ceilings before the fix and passes with exact header, redaction,
 selected basis and order on managed PUC 5.4.8 and LuaJIT. The unchanged native
 admission consumer checks all twenty response digests on both hosts. Broader
 native/generated/transport proof remains
-`.2.19.3`-owned. Counterpart source gates remain in all four peer
-implementations, with Julia's existing .2.17 repair and shared
-`.2.19.4` coordinating the additional shared query cases.
+`.2.19.3`-owned. Perl now uses the compiler's selected entry under `.2.19.4.2`.
+The counterpart plan still covers Rust, Dart and Julia, with Julia's existing
+`.2.17` repair and `.2.19.4.5` coordinating shared query admission.
 
 ## Proof scope and exact replay
 

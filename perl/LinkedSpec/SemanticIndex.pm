@@ -180,8 +180,7 @@ sub create {
   snapshot => $snapshot,
   descriptor => $descriptor,
   compilation_error => $compilation_error,
-  selected_top_rule => $runtime_ctx->{top_rule},
-  requested_top_rule => $top_rule,
+  entry_selection => $entry_selection,
  );
 
  my $token = 0;

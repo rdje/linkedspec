@@ -1264,6 +1264,36 @@ for my $rule (@{$answer->{records}}) {
 Queries never compile, execute, read a path, enable trace, or mutate the request. Invalid requests are returned as
 portable response diagnostics rather than host exceptions.
 
+Perl explains each successful entry selection, including single-rule specs and
+specs with user-defined functions. Query `explain` for `spec:0` to see the
+selected rule and two ordered steps. The first step records the selection
+basis, and the second identifies the selected rule. Text detail cites the
+selected rule's source span. At `none`, the source and step summaries are
+withheld.
+
+```perl
+use LinkedSpec;
+use JSON::PP ();
+
+my $source = "Only:\n /x/\n";
+my $index = LinkedSpec::semantic_index(\$source,
+  logical_name => "only.spec", source_detail_ceiling => "text",
+);
+my $answer = $index->query({
+  contract => "linkedspec-semantic-query-v1",
+  operation => "explain",
+  subjects => ["spec:0"], record_kinds => [], relation_kinds => [],
+  direction => "outgoing",
+  page => {after_id => undef, limit => 100},
+  budget => {max_records => 1000, max_relations => 2000, max_depth => 4},
+  source => {detail => "text", include_content_digest => JSON::PP::false},
+});
+die "entry explanation unavailable" unless $answer->{ok} && !$answer->{snapshot}{has_execution};
+die "unexpected entry" unless $answer->{records}[0]{facts}{outcome} eq "rule:Only";
+die "unexpected basis" unless $answer->{records}[1]{facts}{output_fact}{value} eq "first_rule";
+die "unexpected header" unless $answer->{records}[2]{source}{excerpt} eq "Only:";
+```
+
 An unknown Perl `top_rule` gives a failed semantic snapshot. The index retains
 the declared rules and an `entry_rule_not_found` diagnostic. Both entry facts
 are null, and the diagnostic has no source span because the selector came from

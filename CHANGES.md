@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-30 — explain every successful Perl entry selection
+
+LUA-STARTUP-READING.2.19.4.2 emits entry explanations even in single-rule and function-bearing specs. Full static and call projections, four direct Perl suites, twenty frozen responses and the book example pass.
+
 ## 2026-11-30 — report unknown Perl semantic selectors
 
 LUA-STARTUP-READING.2.19.4.1 preserves the compiler's entry resolver result during semantic construction. An unknown `top_rule` yields a failed snapshot with the authored rule headers, null entry facts and a selection diagnostic.

@@ -278,3 +278,9 @@ The production public-selector baseline failure above remains explicitly open.
 ```text
   Physical reading: All 1500 scoped fragments /52134 bytes read in nine complete windows; exact range SHA and full comprehension are recorded in docs/knowledge/lua-interpreter-helper-reading-and-false-delimiter-gap.md. Corrected fixtures distinguish valid false values from documented dynamic harray keys.
 ```
+
+# Exact closed .1.8 findings field
+
+```text
+  Findings: .2.9/.2.9.1/.2.9.2 own receiver join and mutable split false-delimiter fallback. Startup .28.7/.28.7.1/.28.7.2 own the independently confirmed unchanged-baseline public-selector context/census failure; all implementation remains prerequisite-gated.
+```

@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-30 — explain every successful Perl entry selection
+
+Perl semantic projection uses the resolver result already captured during descriptor construction. It maps the three native bases to the neutral facts and gives each selected rule its decision and two steps. The regression fails on seven shapes at both source ceilings before the repair. Tests adapt the authored graph example to each selected rule and compare the full fixture. All twenty frozen responses remain exact.
+
 ## 2026-11-30 — report unknown Perl semantic selectors
 
 The Perl compiler determines entry selection before returning a descriptor. Ordinary Get reports an unknown selector at invocation. A private result slot lets SemanticIndex capture the same outcome during descriptor construction and project the failure at `select_entry_rule`, with declared headers preserved and the diagnostic message redacted at `none`. The public regression detects the old success snapshot at both ceilings. General dependency-failure diagnostics stay under startup .23.

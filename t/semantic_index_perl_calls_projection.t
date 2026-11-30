@@ -8,9 +8,11 @@ use JSON::PP ();
 use Test::More;
 
 use lib "$Bin/../perl";
+use lib "$Bin/lib";
 use LinkedSpec;
 use LinkedSpec::Compiler ();
 use LinkedSpec::GeneratedSource ();
+use LinkedSpecTest::SemanticEntry qw(with_entry_explanation);
 
 my $JSON = JSON::PP->new->canonical(1)->utf8(1);
 
@@ -64,6 +66,7 @@ sub capture_index {
 }
 
 my $model = read_json("$Bin/../capability_conformance/semantic_introspection_model.json");
+my $schema = read_json("$Bin/../capability_conformance/semantic_introspection_contract.json")->{schema};
 my ($expected) = grep { $_->{id} eq 'calls' } @{$model->{snapshots}};
 my $source = read_bytes("$Bin/../capability_conformance/semantic_introspection/calls_and_staging.spec");
 my ($index, $stdout, $stderr) = capture_index(
@@ -75,10 +78,10 @@ subtest 'calls, bindings, shapes, staging, and generated plan deep-equal the cor
  is($stdout, '', 'construction writes no stdout');
  is($stderr, '', 'construction writes no stderr');
  my $actual = materialize_sources($index->_static_projection);
- my $wanted = materialize_sources($expected);
+ my $wanted = materialize_sources(with_entry_explanation($model, $expected, $schema));
  delete $wanted->{id};
  delete $wanted->{fixture};
- is_deeply($actual, $wanted, 'all 22 records and 25 relations are exact');
+ is_deeply($actual, $wanted, 'all 25 records and 27 relations are exact');
 };
 
 subtest 'typed traversal preserves source preorder and resolution precedence' => sub {
