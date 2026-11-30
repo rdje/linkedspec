@@ -396,12 +396,12 @@ function _build_compiled_semantic_static_projection(
         order = 0,
         source = nothing,
     ))
-    if isempty(parsed.functions) && length(compiled.compiled_rule_order) > 1 && entry !== nothing
+    if entry !== nothing
         _semantic_static_add_entry_explanation!(
             records,
             relations,
             entry,
-            get(record_sources, _semantic_static_rule_id(entry.label), nothing),
+            get(record_sources, entry_rule_id, nothing),
         )
     end
 

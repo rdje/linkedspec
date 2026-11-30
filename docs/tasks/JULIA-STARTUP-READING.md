@@ -1366,7 +1366,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Status: `done`
   Goal: Enforce retained staged diagnostic byte ceilings including fallback and exhaustion.
   Dependencies: Startup .3/.4/.5; .1.22 diagnostic intake; coordinate Dart .2.17.1 and ADR0088.
-  Evidence: StagedAstEnrichment2435-2462 measures a truncation sentinel but returns it without checking whether it fits. Allowances1/64 retain187/188 bytes; two64-byte siblings retain375 after the counter reaches zero. Existing491 assertions omit retained size. Exact51 diagnostic/call assertions live in docs/knowledge/julia-staged-diagnostic-byte-boundaries.md; maximum call exhaustion is a positive Julia control.
+  Evidence: Exact original field in `docs/knowledge/julia-staged-diagnostic-byte-boundaries.md`.
   Children: .2.14.1 shared accounting decision; .2.14.2 implementation; .2.14.3 supported-route/public proof.
   Acceptance: Bound actual retained diagnostics under an explicit accounting unit, preserve caller narrowing and useful governed context, and define behavior when the sentinel cannot fit. Never use a clamped remaining counter as proof of retained size. All source repairs retain startup gates.
   Verification: Native repair and supported carrier proof closed by shared2.17.3; exact canonical receipt required.
@@ -1455,22 +1455,35 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.17`
-  Status: `pending`
+  Status: `active`
   Goal: Make semantic entry-explanation availability independent of unrelated function and rule-count gates.
   Dependencies: Startup .3/.4/.5 and .1.28 diagnostic intake; coordinate startup .22 without conflating reverse guards.
   Evidence: SemanticStaticProjection399 gates entry explanation on an empty function list and more than one compiled rule. A two-rule source exposes an entry decision; prepending an unused function removes it. A single-rule source also has no entry decision despite retaining a selected entry.
   Children: .2.17.1 contract-impact audit and implementation; .2.17.2 supported-route/public proof.
   Acceptance: Preserve selected entry authority and exact truthful explanation for the agreed supported surface; audit frozen model/hash impact before removing fixture-shaped conditions. Document any deliberate contract boundary explicitly instead of leaving unrelated source shape to decide explainability.
-  Verification: `pending` repair/contract reconciliation; no silent model expansion is authorized by the intake.
+  Verification: Focused implementation passes under .2.17.1; independent .2.17.2 remains.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.17.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `a866f1a51bb240c6806cd1a67089e7e5f181e12b`.
   Goal: Audit and repair conditional Julia entry-explanation projection.
   Dependencies: Startup prerequisites and .1.28 committed.
   Acceptance: Freeze one-rule/multi-rule/unused-function/interleaved-function and explicit/default/marker selector expectations from real entry authority. Own any neutral model/hash migration separately before implementation; add independent RED/GREEN list/explain evidence and retain function-call/staged projection without adding fabricated decisions.
-  Verification: Pending. The common expectation in Lua .2.19.1 requires entry evidence for every successful selection. Its neutral query comparison preserves all twenty prior hashes. Coordinate with shared Lua .2.19.4 for admission.
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Public list/explain, full affected static and call fixtures, native admission and rendered book example.
+  Canonical trigger: None; existing contracts. Lua .2.19.4.5 owns new shared cases.
+  Claim verification: none: Deterministic projection and query checks.
+  Verification: Fourteen omitted responses at preimage. Seven focused suites pass 1,643 assertions, with the twenty frozen responses and book intact.
+  Commit: `JULIA-STARTUP-READING.2.17.1: explain every successful Julia entry selection`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Successful selections lack explanations.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Rule and function counts suppress static evidence.
+  - [x] **FIX** — Use the retained entry and selected rule source.
+  - [x] **ADDRESSED (verified)** — All ten success shapes pass at both ceilings.
+  - [x] **NO REGRESSION** — Native admission, failure, privacy and exact fixtures pass.
+  - [x] **LOCKSTEP** — Book example and Knowledge match Julia.
 
 - ID: `JULIA-STARTUP-READING.2.17.2`
   Status: `pending`
@@ -1510,7 +1523,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Status: `done`
   Goal: Preserve and reject unsupported member suffixes instead of silently discarding authored syntax.
   Dependencies: Startup .3/.4/.5 and .1.30 diagnostic intake; coordinate standalone-lifecycle compatibility and .2.2 without conflating different parser mechanisms.
-  Evidence: Parser555-560 and650-655 retain an unparsed remainder only for an empty member, arrow token or unsupported I-lifecycle remainder. A valid self edge followed by garbage loses that suffix and passes strict validation; I suffixes remain raw and fail. Both inline and body loops require repair.
+  Evidence: Exact original field in `docs/knowledge/julia-parser-member-suffix-loss.md`.
   Children: .2.19.1 complete member-consumption repair; .2.19.2 supported-route/public proof.
   Acceptance: Every authored non-comment byte must have a parsed or exact rejected-syntax owner. Preserve valid comments, recognized continuations and deliberate standalone-lifecycle compatibility; retain precise source/line diagnostics and do not weaken strict checks to bless discarded input.
   Additional evidence: .1.31 reads Parser871-878: the body-fluent adapter discards the helper remainder before either body loop can retain it. .Töp() yields method T, .öp() yields an empty method, and hyphen/unknown suffixes compile after loss. The host-word adapter prefix differs from the ASCII method scanner; standalone raw tails still reject.
@@ -1643,7 +1656,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Status: `done`
   Goal: Preserve regex-literal braces through Julia outer rule-block collection.
   Dependencies: Startup .3/.4/.5 and .1.31; coordinate shared startup .54.3 and adjacent lifecycle scanners.
-  Evidence: Parser1205-1239 has quoted-string state but no regex state. I { return(matches("}", /}/)) } closes outer source at the regex brace, retains raw /)) } and fails compilation; ordinary /x/ executes true. Unterminated explicit/shorthand blocks remain rejected by balance validation.
+  Evidence: Exact original field in `docs/knowledge/julia-spec-lexical-boundary-defects.md`.
   Children: .2.21.1 outer collection; .2.21.2 route proof; .2.21.3 validation; .2.21.4 action delimiter scanning.
   Acceptance: Preserve regex braces without confusing division, strings, nesting or malformed delimiters. Keep full source/line evidence and existing EOF rejection; audit downstream balance owners instead of repairing only the first failure.
   Verification: All three focused repairs and supported Julia route admission .2.21.2.
@@ -1696,7 +1709,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Status: `done`
   Goal: Distinguish grouped regex operands from division in Julia action delimiter scanning.
   Dependencies: .2.21.1 and .2.21.3; coordinate compact extraction .2.20.1.
-  Evidence: `return(matches("}", /([})])/))` becomes ActionRawExpr in parse_action_block. The native outer AST and validator retain this operand. ActionParser._action_looks_like_regex_start rejects /(; the delimiter and splitting passes then see the class parenthesis as an action token.
+  Evidence: Exact original field in `docs/knowledge/julia-outer-regex-brace-collection.md`.
   Acceptance: Recover typed calls and normal execution for grouped regex with unpaired class parentheses; retain division, quote, escape and malformed controls. Cover delimiter and split consumers; route broader proof to .2.21.2.
   Verification tier: `focused`
   Focused checks: Grouped operands, parser/lifecycle suites and book.
@@ -1931,7 +1944,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Evidence: The .1.37 normal hook rejects Knowledge aggregate72065/72000 lines; clean .1.36 was71997. Routing68 lines of new reading-checkpoint detail to this owning task and retaining three fact-card pointers permits exact72000-line landing without changing controls.
   Acceptance: Measure all Knowledge/decision/task/map controls and the remaining15 reading children plus bounded closeout/capacity work. Prove existing evidence and question retrieval survive; assess lawful deduplication/routing first. If more capacity is required, prepare exact old/new limit objects, finite forecast and required director decision before infrastructure implementation. Do not infer a verification exception from ADR0115; make any proposed exception explicit. Resume .1.38 only after verified capacity disposition.
   Children: .5.1 owns the concrete finite proposal; containment .13 implements only after the required director decision.
-  Verification: Director approval Granted covers both exact limits and the .13-only focused exception. ADR0116 / containment .13 implement the two-scalar transition with production threshold/authorization, preservation and full reserve proof. No runtime or reading completion is implied; .1.38 resumes after the clean implementation boundary.
+  Verification: Exact original field in `docs/knowledge/julia-evidence-capacity-admission.md`.
   Commit: `LIVE-DOCUMENT-PRESSURE-CONTAINMENT.13 - admit approved Julia evidence capacity`
 
 - ID: `JULIA-STARTUP-READING.5.1`
@@ -2000,11 +2013,11 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 
 ## Current Frontier
 
-Compact, suffix and regex-brace routes have Julia admission. Shared .54.3 retains its Lua prerequisites.
+Julia entry coverage has focused verification. Independent carrier verification remains .2.17.2-owned.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.24.3` | `pending` | Repair the remaining outer-brace parser path. |
+| 1 | `LUA-STARTUP-READING.2.19.4.5` | `pending` | Admit shared entry explanation cases. |
 
 ## Decisions
 
@@ -2041,6 +2054,8 @@ Compact, suffix and regex-brace routes have Julia admission. Shared .54.3 retain
 - Source repairs retain startup prerequisites; those dependencies do not block source reading.
 
 ## Verification Log
+
+- `2026-11-30` .2.17.1: Julia 1,643 focused assertions retain twenty existing digests.
 
 - `2026-11-25` .2.22.2:692 GREEN after267/425; direct3131, neutral/preservation3/book PASS.
 
@@ -2147,6 +2162,8 @@ Compact, suffix and regex-brace routes have Julia admission. Shared .54.3 retain
 
 ## Commit Log
 
+- `2026-11-30` .2.17.1: `JULIA-STARTUP-READING.2.17.1: explain every successful Julia entry selection`.
+
 - `2026-11-25` .2.22.2: validate exact function source coordinates.
 
 - `2026-11-25` .2.22.1: validate projected numeric metadata.
@@ -2241,6 +2258,8 @@ Compact, suffix and regex-brace routes have Julia admission. Shared .54.3 retain
 - Decomposition: `SESSION-STARTUP-READING.3.5.0 - freeze exact bounded Julia reading plan`.
 
 ## Changelog
+
+- `2026-11-30` .2.17.1: Explain every successful Julia entry.
 
 - `2026-11-25`: .2.22.2 exact lines/provenance; next .2.28.
 

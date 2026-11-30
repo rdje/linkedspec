@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `dfa28daa62becb153bcc8f659dd235a8f45c4f71` — clean activation for Dart successful entry explanations.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.19.4.4`, subject `LUA-STARTUP-READING.2.19.4.4: explain every successful Dart entry selection`.
-- active_work_unit: `JULIA-STARTUP-READING.2.17.1` owns Julia successful entry explanations.
+- activation_commit: `a866f1a51bb240c6806cd1a67089e7e5f181e12b` — clean activation for Julia successful entry explanations.
+- latest_completed_leaf: `JULIA-STARTUP-READING.2.17.1`, subject `JULIA-STARTUP-READING.2.17.1: explain every successful Julia entry selection`.
+- active_work_unit: `LUA-STARTUP-READING.2.19.4.5` owns shared entry explanation admission.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Restore Julia entry explanation coverage from its compiled selection and header. Preserve failed selection and the twenty frozen responses before shared admission.
+- next_action: Admit shared entry query cases across all six runtime legs, preserve the twenty frozen responses and bind canonical verification to the candidate.
 - in_flight_uncommitted: None after landing this slice; no running job.
-- latest_checkpoint: Dart, Rust, Perl and both Lua hosts explain all ten success shapes. Dart focused tests, analyzer and book pass with all twenty frozen responses.
-- current_home: Use lua-static-completion-sha-emitter-reading-and-conditional-gaps.md for the common contract and julia-semantic-static-correlation-gaps.md for Julia intake.
+- latest_checkpoint: All six runtimes explain the ten success shapes at both ceilings in focused checks. Julia passes 1,643 focused assertions and its book example.
+- current_home: Use lua-static-completion-sha-emitter-reading-and-conditional-gaps.md for the common contract and julia-semantic-static-correlation-gaps.md for Julia proof.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

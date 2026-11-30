@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-30 — explain every successful Julia entry selection
+
+JULIA-STARTUP-READING.2.17.1 emits the entry decision and two steps for every successful Julia selection. Focused tests cover typed and neutral queries, privacy, failed selection, complete projections and all twenty frozen responses.
+
 ## 2026-11-30 — explain every successful Dart entry selection
 
 LUA-STARTUP-READING.2.19.4.4 emits the Dart entry decision and two steps for every successful selection. Thirty-nine focused tests, twenty frozen responses and the runnable book example pass.

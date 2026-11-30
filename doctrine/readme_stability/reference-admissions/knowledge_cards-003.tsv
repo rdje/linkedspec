@@ -114,7 +114,7 @@ docs/knowledge/julia-diagnostics-trace-boundary.md	TYPE-REFERENCE-BOOK.1.2.20.1.
 docs/knowledge/julia-direct-loader-roles.md	TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.0	d2f92146d81c474d82238397985231461b414659bb665043c61c16a8b210864f
 docs/knowledge/julia-duplicate-regex-slot-identity-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	37139984b9752d41e712279f3e9e6a6dd942070ebe2831ae3bccc6450a65fa4d
 docs/knowledge/julia-emptiness-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	a201ae4d1d4ffa96d01f91bb13c58a70e352516564d6be600eaef651f74350da
-docs/knowledge/julia-evidence-capacity-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	21228d39884bb19823499153f634c0ebaacad0b274c3de4cbd2860609efb7a15
+docs/knowledge/julia-evidence-capacity-admission.md	JULIA-STARTUP-READING.2.17.1	e22e64758de8677e0bf98335b19441ec1bce750d9929a3e1d2027354f269c3ae
 docs/knowledge/julia-exit-now-control.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	4c81ba305c9db5a5721f6d5085b09c40cd5dae2dd3aea3c96f381f50fe6dbc30
 docs/knowledge/julia-facade-action-model-reading.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	7c530e269154293ac11b56a5c0079c0bc2478c5b1f3a57890bb9eb9cb84cb772
 docs/knowledge/julia-free-default-result-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	1624de156ed879999fb1a8b42d3eaafc7b29961bff6e12657353f004cbc826d2

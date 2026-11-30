@@ -2221,6 +2221,32 @@ by `semantic_query_neutral`, and both enter one validator/evaluator. Each reques
 detached static projection; its detached snapshot also supplies rejected envelopes before valid requests enter the
 kernel. `semantic_capabilities(index)` is the canonical capabilities request through that same seam.
 
+Julia explains each successful entry selection, including single-rule specs
+and specs with user-defined functions. The decision names the selected rule.
+Two ordered steps expose the selection basis and rule ID. Text detail shows
+the selected rule source, and `none` withholds the source and step summaries.
+An unknown selector produces a failed snapshot.
+
+```julia
+using LinkedSpecJulia
+
+index = semantic_index(
+    "Only:\n /x/\n";
+    logical_name = "only.spec",
+    source_detail_ceiling = SemanticSourceTextDetail,
+)
+request = SemanticQuery(
+    SemanticQueryExplainOperation;
+    subjects = ("spec:0",),
+    source = SemanticQuerySource(; detail = SemanticSourceTextDetail),
+)
+answer = to_json(semantic_query(index, request))
+@assert answer["ok"] && !answer["snapshot"]["has_execution"]
+@assert answer["records"][1]["facts"]["outcome"] == "rule:Only"
+@assert answer["records"][2]["facts"]["output_fact"]["value"] == "first_rule"
+@assert answer["records"][3]["source"]["excerpt"] == "Only:"
+```
+
 The raw-neutral input may be an ordinary `Dict` or a direct `JSON3.Object`. It must have exactly the v1 top-level,
 page, budget, and source keys. Wrong contracts, containers, fields, enum values, subject/filter types and
 duplicates, kind ranks/order, direction, cursor, page/budget values, source policy, digest type/detail policy,

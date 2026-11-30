@@ -1,3 +1,7 @@
+if !isdefined(@__MODULE__, :_semantic_entry_add_fixture!)
+    include("semantic_entry_fixture.jl")
+end
+
 const SEMANTIC_STATIC_REMAINING_ROOT = normpath(
     joinpath(@__DIR__, "..", "..", "capability_conformance", "semantic_introspection"),
 )
@@ -31,6 +35,9 @@ function _semantic_static_remaining_expected(snapshot_id::String)
         candidate["id"] == snapshot_id
     )
     result = JSON3.read(JSON3.write(snapshot), Dict{String,Any})
+    if snapshot_id in ("privacy", "privacy_limited", "runtime")
+        _semantic_entry_add_fixture!(result, SEMANTIC_STATIC_REMAINING_MODEL)
+    end
     delete!(result, "id")
     delete!(result, "fixture")
     return result
@@ -107,8 +114,8 @@ end
                 _semantic_static_remaining_expected(snapshot_id),
             )
             @test actual == wanted
-            @test length(actual["records"]) == 4
-            @test length(actual["relations"]) == 3
+            @test length(actual["records"]) == 7
+            @test length(actual["relations"]) == 5
             @test actual["snapshot"]["source_detail_ceiling"] == expected_ceiling
             @test actual["snapshot"]["content_digest_available"] == digest_available
             @test length(raw["source_refs"]) == 2
@@ -134,8 +141,8 @@ end
             _semantic_static_remaining_runtime_expected(),
         )
         @test actual == wanted
-        @test length(actual["records"]) == 7
-        @test length(actual["relations"]) == 8
+        @test length(actual["records"]) == 10
+        @test length(actual["relations"]) == 10
         @test actual["snapshot"]["has_execution"] == false
         @test !any(record["kind"] in ("execution", "event") for record in actual["records"])
         @test !any(relation["kind"] == "observed_as" for relation in actual["relations"])

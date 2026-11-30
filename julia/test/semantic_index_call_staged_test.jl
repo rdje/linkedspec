@@ -6,6 +6,7 @@ function _semantic_call_staged_expected()
         candidate["id"] == "calls"
     )
     result = JSON3.read(JSON3.write(snapshot), Dict{String,Any})
+    _semantic_entry_add_fixture!(result, SEMANTIC_CALL_CORE_MODEL)
     delete!(result, "id")
     delete!(result, "fixture")
     return result
@@ -57,15 +58,15 @@ function _semantic_call_staged_error(callback)
 end
 
 @testset "Semantic index staged and generated call provenance" begin
-    @testset "exact complete 22/25 target" begin
+    @testset "exact complete 25/27 target" begin
         projection = LinkedSpecJulia._semantic_static_projection_for_testing(
             _semantic_call_core_index(),
         )
         actual = _semantic_call_core_materialize(projection)
         wanted = _semantic_call_core_materialize(_semantic_call_staged_expected())
 
-        @test length(projection["records"]) == 22
-        @test length(projection["relations"]) == 25
+        @test length(projection["records"]) == 25
+        @test length(projection["relations"]) == 27
         @test length(projection["source_refs"]) == 10
         @test actual == wanted
 

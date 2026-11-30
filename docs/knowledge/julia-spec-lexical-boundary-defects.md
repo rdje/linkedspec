@@ -150,3 +150,9 @@ three regex cases; trace identifies balanced_lifecycle_blocks. New .2.21.3 owns
 that repair, and .2.21.2 now requires it alongside outer scanner .2.21.1. Exact39
 assertions and five comparisons, including genuine EOF rejection, live in
 [[julia-function-projection-metadata-gaps]]. Prior outer-parser evidence remains.
+
+# Exact closed .2.21 evidence field
+
+```text
+  Evidence: Parser1205-1239 has quoted-string state but no regex state. I { return(matches("}", /}/)) } closes outer source at the regex brace, retains raw /)) } and fails compilation; ordinary /x/ executes true. Unterminated explicit/shorthand blocks remain rejected by balance validation.
+```

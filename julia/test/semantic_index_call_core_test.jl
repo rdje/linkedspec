@@ -1,5 +1,9 @@
 # FUTURE-PARITY-BACKLOG.10.6.4.1 — exact private typed call core.
 
+if !isdefined(@__MODULE__, :_semantic_entry_add_fixture!)
+    include("semantic_entry_fixture.jl")
+end
+
 const SEMANTIC_CALL_CORE_ROOT = normpath(
     joinpath(@__DIR__, "..", "..", "capability_conformance", "semantic_introspection"),
 )
@@ -34,6 +38,7 @@ function _semantic_call_core_expected()
         candidate["id"] == "calls"
     )
     result = JSON3.read(JSON3.write(snapshot), Dict{String,Any})
+    _semantic_entry_add_fixture!(result, SEMANTIC_CALL_CORE_MODEL)
     delete!(result, "id")
     delete!(result, "fixture")
     result["records"] = [
@@ -112,7 +117,7 @@ function _semantic_call_core_plain(value)
 end
 
 @testset "Semantic index private typed call core" begin
-    @testset "exact non-staged 18/16 target" begin
+    @testset "exact non-staged 21/18 target" begin
         projection = LinkedSpecJulia._semantic_static_projection_for_testing(
             _semantic_call_core_index(),
         )
@@ -120,8 +125,8 @@ end
         actual = _semantic_call_core_materialize(core)
         wanted = _semantic_call_core_materialize(_semantic_call_core_expected())
 
-        @test length(core["records"]) == 18
-        @test length(core["relations"]) == 16
+        @test length(core["records"]) == 21
+        @test length(core["relations"]) == 18
         @test length(core["source_refs"]) == 10
         @test length(projection["records"]) - length(core["records"]) == 4
         @test length(projection["relations"]) - length(core["relations"]) == 9
@@ -208,7 +213,7 @@ end
         @test count(
             relation -> relation["kind"] == "explained_by",
             projection["relations"],
-        ) == 2
+        ) == 4
     end
 
     @testset "authored ordering and Unicode scalar evidence" begin

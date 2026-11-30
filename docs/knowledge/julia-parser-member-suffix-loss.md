@@ -257,3 +257,9 @@ Existing .2.19/.2.19.1 now explicitly own both boundaries and empty/partial iden
 rejection. The prior54 assertions remain unchanged. Fresh18-case116-assertion
 proof, separate compact/regex owners and correct EOF rejection are preserved in
 [[julia-spec-lexical-boundary-defects]].
+
+# Exact closed .2.19 evidence field
+
+```text
+  Evidence: Parser555-560 and650-655 retain an unparsed remainder only for an empty member, arrow token or unsupported I-lifecycle remainder. A valid self edge followed by garbage loses that suffix and passes strict validation; I suffixes remain raw and fail. Both inline and body loops require repair.
+```

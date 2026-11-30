@@ -134,3 +134,9 @@ were executed verbatim and rendered. The shared regex-brace file still returns
 the documented values on Perl, Rust and Dart. The exact canonical receipt
 governs Julia admission. Shared `.54.3` still depends on Lua repairs, starting
 with `LUA-STARTUP-READING.2.24.3`.
+
+# Exact closed .2.21.4 evidence field
+
+```text
+  Evidence: `return(matches("}", /([})])/))` becomes ActionRawExpr in parse_action_block. The native outer AST and validator retain this operand. ActionParser._action_looks_like_regex_start rejects /(; the delimiter and splitting passes then see the class parenthesis as an action token.
+```

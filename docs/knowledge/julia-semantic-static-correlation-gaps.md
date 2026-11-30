@@ -34,7 +34,7 @@ Repair `.2.16.1` must reconcile actual typed ownership/index semantics, not dele
 compiler evidence or change expected ordering to bless the current rejection.
 `.2.16.2` owns supported carriers, transport, counterpart census and public proof.
 
-## Conditional entry explanations
+## Conditional entry explanations at the reading checkpoint
 
 All three entry controls retain selected entry Top and compile/execute normally.
 A two-rule source with no functions exposes an entry decision and two explanation
@@ -48,6 +48,20 @@ This is separate from the opposite function-empty call-projection guard under
 startup `.22`. Repair `.2.17.1` owns a frozen-model/hash impact audit and exact
 supported-entry expectations before implementation; `.2.17.2` owns carrier/public
 proof. Intake does not silently expand the neutral model or change fixture hashes.
+
+### November 30 repair
+
+Julia `.2.17.1` projects the existing entry decision and steps for every chosen
+entry. The new public regression observes seven omitted success shapes at both
+source ceilings before the fix. The list query retains the selected label and
+basis in every case. After the fix, the typed and neutral explain requests
+agree on the decision, ordered steps, header span and redactions. Unknown
+selectors retain their failed outcome.
+
+The full call, runtime-static and both privacy fixture comparisons adapt the
+authored graph entry example and use neutral kind ranks. All twenty frozen
+responses stay exact. Independent transport and carrier proof remains
+`.2.17.2`-owned, and Lua `.2.19.4.5` owns shared admission.
 
 ## Positive failure controls and proof limits
 

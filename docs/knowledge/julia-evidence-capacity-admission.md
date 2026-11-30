@@ -180,3 +180,9 @@ for my $id(qw(knowledge_cards decisions)) {
 die 'execution count' unless $thresholds==20 && $authorizations==24;
 print "PASS $thresholds actual threshold and $authorizations actual authorization executions; detached inputs only.\n";
 ```
+
+# Exact closed .5 verification field
+
+```text
+  Verification: Director approval Granted covers both exact limits and the .13-only focused exception. ADR0116 / containment .13 implement the two-scalar transition with production threshold/authorization, preservation and full reserve proof. No runtime or reading completion is implied; .1.38 resumes after the clean implementation boundary.
+```

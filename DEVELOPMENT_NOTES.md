@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-30 — explain every successful Julia entry selection
+
+Julia entry evidence now comes from the compiled selection regardless of rule or function count. The new list and explain matrix confirms seven omitted success shapes at text and none before the change. After the repair, the complete grouped suites pass 1,643 focused assertions, including all twenty frozen responses. Shared query admission and independent carrier proof retain their owners.
+
 ## 2026-11-30 — explain every successful Dart entry selection
 
 The Dart static projector now uses the selected entry without checking rule or function counts. The full fixture expectations adapt the authored graph entry rows. The isolation test validates exact entry fact pointers under `output_fact.path` and still rejects host path keys. Public typed and neutral queries explain all ten successful shapes at both ceilings while preserving failure and all twenty digests.

@@ -126,6 +126,112 @@ function _semantic_query_public_invalid_cases()
 end
 
 @testset "Semantic index public typed and raw-neutral query" begin
+    @testset "entry evidence for every successful selection" begin
+        single = "Single:\n /x/\n"
+        marked = "Marked::\n /y/\n"
+        plain = "First:\n /x/\nSecond:\n /y/\n"
+        markers = "First:\n /x/\n$(marked)Later::\n /z/\n"
+        function_source = "fn echo(value) { return(value) }\n"
+        call = "Marked::\n /y/ -> Marked { return(echo(match_text())) }\n"
+        cases = (
+            ("single marker", marked, "Marked::", "first_marker", nothing),
+            ("single markerless", single, "Single:", "first_rule", nothing),
+            ("single explicit", single, "Single:", "explicit_selector", "Single"),
+            ("single unused function", function_source * marked, "Marked::", "first_marker", nothing),
+            ("single called function", function_source * call, "Marked::", "first_marker", nothing),
+            ("multiple markers", markers, "Marked::", "first_marker", nothing),
+            ("multiple markerless", plain, "First:", "first_rule", nothing),
+            ("multiple explicit", markers, "Later::", "explicit_selector", "Later"),
+            ("multiple unused function", function_source * markers, "Marked::", "first_marker", nothing),
+            ("interleaved called function", "First::\n /x/\n" * function_source * call,
+                "Marked::", "explicit_selector", "Marked"),
+        )
+        resolution_step = Dict(
+            "first_marker" => "entry_first_marker",
+            "first_rule" => "entry_first_rule",
+            "explicit_selector" => "entry_explicit_rule",
+        )
+        decision_id = "decision:entry:spec:0"
+        step_ids = ["explanation:$(decision_id):0", "explanation:$(decision_id):1"]
+        for (detail, ceiling) in (("text", SemanticSourceTextDetail), ("none", SemanticSourceNoneDetail))
+            for (name, source, header, basis, selector) in cases
+                @testset "$name ($detail)" begin
+                    index = semantic_index(
+                        source;
+                        logical_name = "entry-coverage.spec",
+                        source_detail_ceiling = ceiling,
+                        entry_rule = selector,
+                    )
+                    selected_id = "rule:$(first(split(header, ':')))"
+                    listing = semantic_query(index, SemanticQuery(SemanticQueryListOperation;
+                        record_kinds = ("spec",)))
+                    spec_facts = to_json(only(listing.records))["facts"]
+                    @test spec_facts["entry_rule_id"] == selected_id
+                    @test spec_facts["entry_selection_basis"] == basis
+
+                    raw = _semantic_query_public_request("graph_explain_entry")
+                    raw["subjects"] = ["spec:0"]
+                    raw["source"]["detail"] = detail
+                    typed = semantic_query(index, _semantic_query_kernel_request(raw))
+                    @test typed == semantic_query_neutral(index, raw)
+                    answer = to_json(typed)
+                    @test answer["snapshot"]["state"] == "compiled"
+                    @test !answer["snapshot"]["has_execution"]
+                    @test answer["ok"]
+                    if answer["ok"]
+                        decision, first_step, second_step = answer["records"]
+                        @test [record["id"] for record in answer["records"]] == [decision_id; step_ids]
+                        @test decision["facts"]["outcome"] == selected_id
+                        @test first_step["facts"]["rule_code"] == (selector === nothing ?
+                            "entry_explicit_selector_absent" : "entry_explicit_selector")
+                        @test second_step["facts"]["rule_code"] == resolution_step[basis]
+                        @test first_step["facts"]["output_fact"] == Dict(
+                            "record_id" => "spec:0", "path" => "/facts/entry_selection_basis", "value" => basis,
+                        )
+                        @test second_step["facts"]["output_fact"] == Dict(
+                            "record_id" => "spec:0", "path" => "/facts/entry_rule_id", "value" => selected_id,
+                        )
+                        @test length(answer["relations"]) == 2
+                        evidence = decision["source"]
+                        for (ordinal, (step, relation)) in enumerate(zip((first_step, second_step), answer["relations"]))
+                            @test step["order"] == ordinal - 1
+                            @test (relation["kind"], relation["from_id"], relation["to_id"], relation["order"]) ==
+                                  ("explained_by", decision_id, step_ids[ordinal], ordinal - 1)
+                            @test relation["evidence_ids"] == [selected_id]
+                            @test relation["source"] == evidence == step["source"]
+                            if detail == "none"
+                                @test step["facts"]["summary"] === nothing
+                                @test step["redactions"] == ["/facts/summary"]
+                            end
+                        end
+                        if detail == "text"
+                            authored = findfirst(header, source)
+                            @test evidence["excerpt"] == header
+                            @test (evidence["span"]["start_byte"], evidence["span"]["end_byte"]) ==
+                                  (first(authored) - 1, last(authored))
+                        else
+                            @test evidence === nothing
+                        end
+                    end
+                end
+            end
+            @testset "unknown selector ($detail)" begin
+                index = semantic_index(single; logical_name = "entry-coverage.spec",
+                    source_detail_ceiling = ceiling, entry_rule = "Missing")
+                raw = _semantic_query_public_request("graph_explain_entry")
+                raw["subjects"] = ["spec:0"]
+                raw["source"]["detail"] = detail
+                answer = to_json(semantic_query_neutral(index, raw))
+                @test answer["snapshot"]["state"] == "failed_compilation"
+                @test !answer["snapshot"]["has_execution"]
+                @test !answer["ok"]
+                @test isempty(answer["records"])
+                @test isempty(answer["relations"])
+                @test only(answer["diagnostics"])["fields"]["reason"] == "not_explainable"
+            end
+        end
+    end
+
     @testset "nineteen exact typed and neutral response hashes" begin
         static_cases = [
             query_case for query_case in _SEMANTIC_QUERY_KERNEL_CONTRACT["query_cases"] if

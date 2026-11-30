@@ -165,8 +165,8 @@ selected basis and order on managed PUC 5.4.8 and LuaJIT. The unchanged native
 admission consumer checks all twenty response digests on both hosts. Broader
 native/generated/transport proof remains
 `.2.19.3`-owned. Perl, Rust and Dart now use the compiler's selected entry
-under `.2.19.4.2` through `.2.19.4.4`. Julia's `.2.17` repair precedes shared
-query admission under `.2.19.4.5`.
+under `.2.19.4.2` through `.2.19.4.4`, and Julia does so under `.2.17.1`.
+Shared query admission remains `.2.19.4.5`-owned.
 
 ## Proof scope and exact replay
 

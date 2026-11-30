@@ -2230,13 +2230,12 @@ slots against an unfiltered compiled-pattern prefix. Reversing those members
 succeeds in the measured control. Julia `.2.16.1/.2` own implementation and
 supported-route/public proof.
 
-**Known Julia limitation — conditional entry explanations:** a two-rule source
-can explain its entry selection, while adding an unused function removes that
-decision. A single-rule source also returns `not_explainable` despite retaining
-the selected entry. Julia `.2.17.1/.2` own contract-impact review and repair.
-The missing-rule and out-of-range-slot controls preserve distinct truthful
-failure diagnostics; these do not close the separate Perl failure repair.
-Exact sources and causal proof: `docs/knowledge/julia-semantic-static-correlation-gaps.md`.
+**Julia entry explanations:** Julia returns the selected rule and two ordered
+steps for every successful entry selection. This includes single-rule specs
+and specs with user-defined functions. The selected rule supplies the source
+evidence under the requested detail. Unknown selectors still fail. Julia
+`.2.17.2` owns independent carrier verification, and Lua `.2.19.4.5` owns
+shared query admission.
 
 **Known shared limitation — semantic query budgets:** Julia, both installed Lua
 hosts and the neutral evaluator can return two explanation relations with
