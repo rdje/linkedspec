@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `f294a2104839f036e48a2c73d023e9c08d597775` — clean activation for Lua mixed-slot correlation.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.16.1`, subject `LUA-STARTUP-READING.2.16.1: correlate mixed Lua regex slots with compiled occurrences`.
-- active_work_unit: `LUA-STARTUP-READING.2.16.3` owns Lua same-line structural regex-slot retention and source ranges.
+- activation_commit: `bcc20d9a9cb971fb5ab19ad59877d14db0d0de59` — clean activation for Lua same-line slots.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.16.3`, subject `LUA-STARTUP-READING.2.16.3: retain same-line Lua regex slot occurrences`.
+- active_work_unit: `LUA-STARTUP-READING.2.16.4` owns indexed Lua relation target resolution.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Preserve distinct same-line structural regex occurrences and the source range of each, using compiled matcher ownership to identify the attached parent.
+- next_action: Map compiled regex selectors to their retained semantic record IDs and check the public list, relations and get routes.
 - in_flight_uncommitted: None after landing this slice; no running job.
-- latest_checkpoint: Mixed Lua slots pass focused static graph and query checks on both hosts. Same-line slot omission is verified and scheduled before independent .2.16.2 proof.
-- current_home: Use lua-semantic-projector-reading-and-source-ownership-gaps.md through the Knowledge Map for the two same-line reproductions.
+- latest_checkpoint: Both Lua hosts pass focused same-line slot and exact source checks. The indexed relation defect is verified and scheduled before independent .2.16.2 proof.
+- current_home: Use lua-semantic-projector-reading-and-source-ownership-gaps.md through the Knowledge Map for compiled and retained selector identities.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

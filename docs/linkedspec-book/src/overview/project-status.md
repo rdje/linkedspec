@@ -1797,10 +1797,15 @@ Exact nine-case public query, typed/runtime and diagnostic proof:
 Both Lua hosts pass focused parent-first, slot-first, duplicate and self-indexed
 checks. Independent carrier verification remains under `.2.16.2`.
 
-**Known Lua same-line slot gap.** Two standalone regexes on one physical line
-compile as separate occurrences, but the semantic index reports only the first.
-When the second occurrence attaches to another rule, the index omits both.
-`.2.16.3` owns the correction to occurrence-level source projection.
+**Lua reports same-line structural slots.** Two standalone regexes on one line
+produce separate semantic records and exact excerpts. A standalone sibling
+beside a cross-rule parent matcher stays visible. Both hosts pass focused
+duplicate, named Unicode, inline header and action-literal controls.
+
+**Known Lua indexed-edge relation gap.** If a rule begins with a parent matcher
+and its next matcher is a structural slot, an edge selecting the latter can
+refer to a missing semantic record. The compiled selector resolves the correct
+matcher. `.2.16.4` owns the semantic relation's target resolution.
 
 **Known Lua semantic limitation — grouped selectors:** both
 `-> ChildLong | Child[1] { return(match_text()) }` and the same form with Other

@@ -2646,6 +2646,24 @@ assert(top_slots[1].facts.pattern == "b")
 assert(top_slots[1].source.excerpt == "/b/")
 ```
 
+Each structural regex on a physical line has its own source excerpt. A line
+can also contain a parent matcher attached to an edge. For `/b/ /a/ -> Child`,
+the semantic index reports `/b/` as a structural slot. A member with one regex
+uses the full authored member as its source.
+
+```lua
+local same_line = linkedspec.semantic_index("Top:: /b/ /c/\n", {
+  logical_name = "same-line-slots.spec",
+  source_detail_ceiling = "text",
+})
+local records = linkedspec.semantic_query_to_json(same_line:query(request)).records
+assert(#records == 2)
+assert(records[1].source.excerpt == "/b/")
+assert(records[2].source.excerpt == "/c/")
+assert(records[1].source.span.start_column == 7)
+assert(records[2].source.span.start_column == 11)
+```
+
 Repeated lifecycle markers are occurrence identities, not a marker-keyed map. Two authored `E` blocks correlate
 sequentially to two compiled payloads and become `...:E:0` and `...:E:1`, preserving order, source, and separately
 inferred return shape. Shape inference is conservative and reads typed ActionIR literals only; it never samples

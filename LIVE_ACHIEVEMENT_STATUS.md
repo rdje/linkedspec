@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua correlates mixed regex slots. Same-line structural occurrences are next.
+Lua reports distinct same-line regex slots. Indexed relation targeting is next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.16.1 correlates retained Lua slots against their actual compiled rows.
+LUA-STARTUP-READING.2.16.3 reports same-line structural regex occurrences with exact source.
 
 ## Next Action
 
-Retain distinct Lua regex slots on the same physical line under LUA-STARTUP-READING.2.16.3.
+Resolve indexed Lua relations to the retained slot record under LUA-STARTUP-READING.2.16.4.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.16.3 — Both Lua hosts pass focused same-line slot and source checks.
 - LUA-STARTUP-READING.2.16.1 — Both Lua hosts pass focused mixed-slot order, source and query checks.
 - LUA-STARTUP-READING.2.15.1 — Both Lua hosts pass focused raw query evidence and book checks.
 - LUA-STARTUP-READING.2.24.14 — Seven reproducible local test copies removed and confirmed absent.
@@ -29,7 +30,6 @@ Retain distinct Lua regex slots on the same physical line under LUA-STARTUP-READ
 - LUA-STARTUP-READING.2.11.1 — Large integer decimals, direct copies and floating controls pass on both Lua hosts.
 - LUA-STARTUP-READING.2.10.1 — Both Lua hosts preserve false child values and pass indexed controls.
 - LUA-STARTUP-READING.2.8.27 — Typed active-name errors and ordered call paths pass on both Lua hosts.
-- LUA-STARTUP-READING.2.8.25 — Prefix validation and offline classifier preparation pass on both Lua hosts.
 
 ## History
 

@@ -1,6 +1,7 @@
 local ast = require("linkedspec.spec_ast")
 local action_parser = require("linkedspec.action_parser")
 local json = require("linkedspec.json")
+local regex_source_ranges = require("linkedspec.regex_source_ranges")
 local trace = require("linkedspec.trace")
 local trace_support = require("linkedspec.trace_support")
 local unicode_rule_label = require("linkedspec.unicode_rule_label")
@@ -635,7 +636,7 @@ local function parse_attached_when(lines, member_cursor, rest)
   return { code = code, remainder = ltrim(remaining) }
 end
 
-local function parse_regex_element(text, line_number)
+local function parse_regex_element(text, line_number, source_line)
   local regex_position = 1
   local slot_id = nil
   if text:sub(1, 1) ~= "/" then
@@ -658,15 +659,23 @@ local function parse_regex_element(text, line_number)
     return nil
   end
   local full_match = text:sub(1, slash_position)
-  return {
-    element = ast.body_element({
-      kind = ast.regex_body_kind({
-        pattern = text:sub(regex_position + 1, slash_position - 1),
-        slot_id = slot_id,
-      }),
-      source = full_match,
-      line = line_number,
+  local element = ast.body_element({
+    kind = ast.regex_body_kind({
+      pattern = text:sub(regex_position + 1, slash_position - 1),
+      slot_id = slot_id,
     }),
+    source = full_match,
+    line = line_number,
+  })
+  if source_line ~= nil then
+    local trimmed_line = source_line:gsub("%s+$", "")
+    local start = #trimmed_line - #text
+    if start >= 0 and trimmed_line:sub(start + 1) == text then
+      regex_source_ranges[element] = { start = start, stop = start + slash_position }
+    end
+  end
+  return {
+    element = element,
     remainder = text:sub(slash_position + 1),
     advanced = false,
   }
@@ -911,7 +920,7 @@ local function lifecycle_fluent_code(lines, cursor, rest)
 end
 
 local function parse_single_element(text, lines, cursor, line_number, allow_bare_edge)
-  local regex = parse_regex_element(text, line_number)
+  local regex = parse_regex_element(text, line_number, lines[line_number])
   if regex then
     local slot_id = regex.element.kind.slot_id
     -- An assignment inside a block can resemble a named slot. Let the

@@ -10,6 +10,7 @@ local action_ast = require("linkedspec.action_ast")
 local action_contracts = require("linkedspec.action_contracts")
 local action_parser = require("linkedspec.action_parser")
 local json = require("linkedspec.json")
+local regex_source_ranges = require("linkedspec.regex_source_ranges")
 local spec_ast = require("linkedspec.spec_ast")
 
 local M = {}
@@ -383,13 +384,11 @@ local function explicit_target_index(text, label, expected)
   end
 end
 
-local function scan_member(source, range, elements, mode)
+local function scan_member(source, range, elements, header, line_start, fail)
   local text = source_slice(source, range)
   local result = {
     range = range,
-    first_regex = nil,
-    regex_count = 0,
-    regex_flags = "",
+    regexes = {},
     edges = {},
     lifecycle = nil,
     lifecycle_has_payload = false,
@@ -398,11 +397,7 @@ local function scan_member(source, range, elements, mode)
     local kind = element.kind
     local node_type = spec_ast.node_type(kind)
     if node_type == "RegexBodyElementKind" then
-      result.regex_count = result.regex_count + 1
-      if result.first_regex == nil then
-        result.first_regex = element
-        result.regex_flags = leading_regex_flags(text)
-      end
+      result.regexes[#result.regexes + 1] = { element = element }
     elseif node_type == "ActionEdgeBodyElementKind" then
       for _, target in ipairs(kind.targets) do
         result.edges[#result.edges + 1] = {
@@ -420,9 +415,9 @@ local function scan_member(source, range, elements, mode)
     elseif node_type == "BareEdgeBodyElementKind" then
       for _, target in ipairs(kind.targets) do
         result.edges[#result.edges + 1] = {
-          ownership = spec_ast.rule_mode_is_and(mode) and "blind" or "action",
+          ownership = spec_ast.rule_mode_is_and(header.mode) and "blind" or "action",
           target = target.label,
-          target_index = spec_ast.rule_mode_is_and(mode) and nil or
+          target_index = spec_ast.rule_mode_is_and(header.mode) and nil or
             explicit_target_index(text, target.label, target.index or 0),
         }
       end
@@ -431,6 +426,24 @@ local function scan_member(source, range, elements, mode)
       result.lifecycle_has_payload = true
     elseif node_type == "LifecycleMarkerBodyElementKind" then
       result.lifecycle = kind.marker
+    end
+  end
+  if #result.regexes == 1 then
+    local occurrence = result.regexes[1]
+    occurrence.range = range
+    occurrence.flags = leading_regex_flags(text)
+  else
+    for _, occurrence in ipairs(result.regexes) do
+      local element = occurrence.element
+      local columns = regex_source_ranges[element]
+      if columns == nil then
+        correlation_fail(fail, "Authored regex occurrence has no source range", header.label)
+      end
+      occurrence.range = { start = line_start + columns.start, stop = line_start + columns.stop }
+      if source_slice(source, occurrence.range) ~= element.source then
+        correlation_fail(fail, "Authored regex occurrence source differs", header.label)
+      end
+      occurrence.flags = ""
     end
   end
   return result
@@ -455,7 +468,9 @@ local function scan_rules(source, parsed, fail)
         source,
         member_range(source, lines, line, fail),
         grouped[line],
-        rule.header.mode
+        rule.header,
+        lines[line].start,
+        fail
       )
     end
     result[#result + 1] = {
@@ -502,6 +517,7 @@ local function project_edges(scan, compiled, fail)
         ownership = "action",
         target = source_edge.target,
         target_index = source_edge.target_index,
+        parent_regex_index = edge.has_parent_regex and edge.regex_index or nil,
         has_block = edge.code ~= nil,
         value_shape = action_block_shape(edge.action_payload and edge.action_payload.action_ast),
       }
@@ -527,17 +543,29 @@ local function project_edges(scan, compiled, fail)
   return result
 end
 
-local function project_regex_slots(scan, compiled, fail)
+local function project_regex_slots(scan, compiled, edges, fail)
+  local retain_parent = {}
+  for _, edge in ipairs(edges) do
+    local index = edge.parent_regex_index
+    if index ~= nil then
+      retain_parent[index] = retain_parent[index] == true or
+        (edge.target == compiled.label and edge.target_index ~= nil)
+    end
+  end
+
   local result = {}
   local regex_index = 0
   for _, member in ipairs(scan.members) do
-    local authored = member.first_regex
-    if authored ~= nil then
-      local retained = #member.edges == 0
-      for _, edge in ipairs(member.edges) do
-        if edge.target == compiled.label and edge.target_index ~= nil then retained = true end
+    for _, occurrence in ipairs(member.regexes) do
+      local retained = retain_parent[regex_index] ~= false
+      if #member.regexes == 1 then
+        retained = #member.edges == 0
+        for _, edge in ipairs(member.edges) do
+          if edge.target == compiled.label and edge.target_index ~= nil then retained = true end
+        end
       end
       if retained then
+        local authored = occurrence.element
         local slot = compiled.regex_slots[regex_index + 1]
         if slot == nil or slot.regex_index ~= regex_index or slot.line ~= authored.line or
             slot.slot_id ~= authored.kind.slot_id or
@@ -546,11 +574,10 @@ local function project_regex_slots(scan, compiled, fail)
             slot = #result,
           })
         end
-        result[#result + 1] = member
+        result[#result + 1] = occurrence
       end
+      regex_index = regex_index + 1
     end
-    -- The compiler counts every occurrence, including parent matchers.
-    regex_index = regex_index + member.regex_count
   end
   return result
 end
@@ -2040,7 +2067,7 @@ local function build_compiled(context)
     local rule_source = register_source(source_refs, id, scan.header, context)
     record_sources[id] = rule_source
     local edges = project_edges(scan, compiled_rule, context.fail)
-    local slots = project_regex_slots(scan, compiled_rule, context.fail)
+    local slots = project_regex_slots(scan, compiled_rule, edges, context.fail)
     local lifecycles = project_lifecycles(scan, compiled_rule, context.fail)
     local repetition = neutral_repetition(parsed_rule.header.mode)
     local rep_min, rep_max = neutral_bounds(parsed_rule.header.mode)
@@ -2078,8 +2105,8 @@ local function build_compiled(context)
         slot_source,
         json.harray({
           authored_index = slot_order,
-          pattern = slot.first_regex.kind.pattern,
-          flags = slot.regex_flags,
+          pattern = slot.element.kind.pattern,
+          flags = slot.flags,
           combined_owner_ids = json.array({ id }),
           target_shape = value_shape("regex_slot"),
         })

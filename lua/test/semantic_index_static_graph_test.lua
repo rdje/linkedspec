@@ -139,8 +139,9 @@ check_equal(slots[2].facts.pattern, "a", "second duplicate pattern")
 local function check_mixed_regex_slots()
   local parent = "/a/ -> Child { return(match_text()) }"
   local self_indexed = "/b/ -> Top[0] { return(match_text()) }"
-  local function top_slots(label, members)
-    local source = "Top::\n " .. table.concat(members, "\n ") .. "\nChild::\n /a/\n"
+  local function top_slots(label, members, inline)
+    local header = inline and "Top:: " or "Top::\n "
+    local source = header .. table.concat(members, "\n ") .. "\nChild::\n /a/\n"
     local ok, index = pcall(linkedspec.semantic_index, source, options("mixed.spec", "text"))
     check(ok, label .. " semantic index constructs: " .. tostring(index))
     if not ok then return nil, source end
@@ -185,6 +186,34 @@ local function check_mixed_regex_slots()
   if later then
     local last = later[#later]
     check(last ~= nil and last.source.excerpt == "/d/", "later structural slot keeps its own source")
+  end
+
+  local decoy = '/b/ I { return("/c/") } '
+  for _, example in ipairs({
+    {"same-line siblings", "/b/ /c/", {{"/b/", 2}, {"/c/", 6}}},
+    {"same-line parent", "/b/ " .. parent, {{"/b/", 2}}},
+    {"same-line named Unicode", "first = /é/ /é/", {{"first = /é/", 2}, {"/é/", 14}}},
+    {"adjacent named slot", "/b/second=/c/", {{"/b/", 2}, {"second=/c/", 5}}},
+    {"same-line action decoy", decoy .. "/c/", {{"/b/", 2}, {"/c/", #decoy + 2}}},
+    {"same-line self-indexed", "/b/ /b/ -> Top[1] { return(match_text()) }", {{"/b/", 2}, {"/b/", 6}}},
+    {"same-line header", "/b/ /c/", {{"/b/", 7}, {"/c/", 11}}, true},
+  }) do
+    local label, records, source = example[1], top_slots(example[1], {example[2]}, example[4])
+    if records then
+      check_equal(#records, #example[3], label .. " structural slot count")
+      for position, expected_slot in ipairs(example[3]) do
+        local record = records[position]
+        if record then
+          check_equal(record.id, "regex:rule:Top:" .. (position - 1), label .. " stable id")
+          check_equal(record.source.excerpt, expected_slot[1], label .. " exact token")
+          local span = record.source.span
+          check_equal(span.start_line, example[4] and 1 or 2, label .. " authored line")
+          check_equal(span.start_column, expected_slot[2], label .. " authored column")
+          check_equal(source:sub(span.start_byte + 1, span.end_byte), expected_slot[1],
+            label .. " source byte range")
+        end
+      end
+    end
   end
 end
 

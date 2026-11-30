@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-30 — retain same-line Lua regex slots
+
+LUA-STARTUP-READING.2.16.3 reports each structural regex on the same line with its exact source bytes. Both Lua hosts pass the focused graph, query and duplicate-slot checks.
+
 ## 2026-11-30 — correlate mixed Lua regex slots
 
 LUA-STARTUP-READING.2.16.1 keeps structural regex records attached to their compiled occurrences when a rule also has parent matchers. Both Lua hosts pass the focused static graph, query and book checks.
