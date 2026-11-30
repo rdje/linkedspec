@@ -9,6 +9,7 @@ answers:
   - "are Dart semantic query responses clone safe"
   - "can Dart semantic query compile execute trace or read paths"
   - "is Dart runtime semantic observation implemented"
+  - "can Dart explain a single-rule or function-bearing spec entry selection"
 date: 2026-07-22
 status: current exact public typed/raw-neutral static and observed-query API; Dart is admitted
 tags: [dart, semantic-introspection, query, capabilities, validation, immutability, privacy]
@@ -45,3 +46,18 @@ Admission `.10.5.6` composes both static and observed query paths without adding
 Related facts: [[dart-semantic-query-authority-map]], [[dart-semantic-query-record-kernel]],
 [[dart-semantic-query-traversal-kernel]], [[dart-semantic-introspection-authority-map]],
 [[dart-semantic-introspection-admission]], [[semantic-introspection-neutral-contract]].
+
+## November 30 entry explanation coverage
+
+`LUA-STARTUP-READING.2.19.4.4` preserves the Dart entry decision and its two
+ordered steps whenever the compiled result has a selected entry. The old
+projector omitted seven of ten successful shapes at both text and none. It
+conditioned entry evidence on the rule count and a function-free spec.
+The public regression preserves typed/raw identity, the selected rule's header
+span and redaction, and a failed selection without entry evidence.
+
+The static and call fixture tests adapt the authored graph entry rows to each
+selected rule. They compare full projections with the same neutral kind and
+relation order. All twenty existing native response digests remain exact.
+The detached-data test now recognizes the two entry fact pointers under
+`output_fact.path` and continues to reject host path keys.

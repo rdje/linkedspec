@@ -8,6 +8,168 @@ import 'package:linkedspec_dart/src/semantic/sha256.dart';
 import 'package:test/test.dart';
 
 void main() {
+  group('entry evidence', () {
+    const single = 'Single:\n /x/\n';
+    const marked = 'Marked::\n /y/\n';
+    const plain = 'First:\n /x/\nSecond:\n /y/\n';
+    const markers = 'First:\n /x/\n${marked}Later::\n /z/\n';
+    const function = 'fn echo(value) { return(value) }\n';
+    const call = 'Marked::\n /y/ -> Marked { return(echo(match_text())) }\n';
+    const cases = [
+      ('single marker', marked, 'Marked::', 'first_marker', null),
+      ('single markerless', single, 'Single:', 'first_rule', null),
+      ('single explicit', single, 'Single:', 'explicit_selector', 'Single'),
+      (
+        'single unused function',
+        '$function$marked',
+        'Marked::',
+        'first_marker',
+        null,
+      ),
+      (
+        'single called function',
+        '$function$call',
+        'Marked::',
+        'first_marker',
+        null,
+      ),
+      ('multiple markers', markers, 'Marked::', 'first_marker', null),
+      ('multiple markerless', plain, 'First:', 'first_rule', null),
+      ('multiple explicit', markers, 'Later::', 'explicit_selector', 'Later'),
+      (
+        'multiple unused function',
+        '$function$markers',
+        'Marked::',
+        'first_marker',
+        null,
+      ),
+      (
+        'interleaved called function',
+        'First::\n /x/\n$function$call',
+        'Marked::',
+        'explicit_selector',
+        'Marked',
+      ),
+    ];
+    const decisionId = 'decision:entry:spec:0';
+    const stepIds = [
+      'explanation:decision:entry:spec:0:0',
+      'explanation:decision:entry:spec:0:1',
+    ];
+    for (final detail in [
+      SemanticSourceDetail.text,
+      SemanticSourceDetail.none,
+    ]) {
+      for (final (name, source, header, basis, selector) in cases) {
+        test('$name (${detail.wireName})', () {
+          final index = SemanticIndex.fromSource(
+            source,
+            options: SemanticIndexOptions(
+              logicalName: 'entry-coverage.spec',
+              sourceDetailCeiling: detail,
+              entryRule: selector,
+            ),
+          );
+          final request = SemanticQuery(
+            operation: SemanticQueryOperation.explain,
+            subjects: const ['spec:0'],
+            source: SemanticQuerySource(detail: detail),
+          );
+          final answer = index.query(request);
+          expect(answer, index.queryNeutral(request.toJson()));
+          expect(answer.snapshot.state, SemanticSnapshotState.compiled);
+          expect(answer.snapshot.hasExecution, isFalse);
+          expect(
+            answer.ok,
+            isTrue,
+            reason: 'successful selection can be explained',
+          );
+          expect(answer.records.map((record) => record.id), [
+            decisionId,
+            ...stepIds,
+          ]);
+          final decision = answer.records.first;
+          final steps = answer.records.skip(1).toList();
+          final ruleId = 'rule:${header.split(':').first}';
+          expect(decision.facts['outcome'], ruleId);
+          expect(steps.map((step) => step.facts['rule_code']), [
+            selector == null
+                ? 'entry_explicit_selector_absent'
+                : 'entry_explicit_selector',
+            switch (basis) {
+              'first_marker' => 'entry_first_marker',
+              'first_rule' => 'entry_first_rule',
+              _ => 'entry_explicit_rule',
+            },
+          ]);
+          expect(steps.map((step) => step.facts['output_fact']), [
+            {
+              'record_id': 'spec:0',
+              'path': '/facts/entry_selection_basis',
+              'value': basis,
+            },
+            {
+              'record_id': 'spec:0',
+              'path': '/facts/entry_rule_id',
+              'value': ruleId,
+            },
+          ]);
+          expect(answer.relations, hasLength(2));
+          for (var ordinal = 0; ordinal < steps.length; ordinal++) {
+            final step = steps[ordinal];
+            final link = answer.relations[ordinal];
+            expect(step.order, ordinal);
+            expect(
+              (link.kind, link.fromId, link.toId, link.order),
+              ('explained_by', decisionId, stepIds[ordinal], ordinal),
+            );
+            expect(link.evidenceIds, [ruleId]);
+            expect(link.source, decision.source);
+            expect(step.source, decision.source);
+            if (detail == SemanticSourceDetail.none) {
+              expect(step.facts['summary'], isNull);
+              expect(step.redactions, ['/facts/summary']);
+            }
+          }
+          if (detail == SemanticSourceDetail.text) {
+            final evidence = decision.source!;
+            final start = source.indexOf(header);
+            expect(evidence.excerpt, header);
+            expect(
+              (evidence.span!.startByte, evidence.span!.endByte),
+              (start, start + header.length),
+            );
+          } else {
+            expect(decision.source, isNull);
+          }
+        });
+      }
+      test('unknown selector (${detail.wireName})', () {
+        final index = SemanticIndex.fromSource(
+          single,
+          options: SemanticIndexOptions(
+            logicalName: 'entry-coverage.spec',
+            sourceDetailCeiling: detail,
+            entryRule: 'Missing',
+          ),
+        );
+        final answer = index.query(
+          SemanticQuery(
+            operation: SemanticQueryOperation.explain,
+            subjects: const ['spec:0'],
+            source: SemanticQuerySource(detail: detail),
+          ),
+        );
+        expect(answer.snapshot.state, SemanticSnapshotState.failedCompilation);
+        expect(answer.snapshot.hasExecution, isFalse);
+        expect(answer.ok, isFalse);
+        expect(answer.records, isEmpty);
+        expect(answer.relations, isEmpty);
+        expect(answer.diagnostics.single.fields['reason'], 'not_explainable');
+      });
+    }
+  });
+
   test('public typed and neutral paths match all nineteen static digests', () {
     final queryCases = (_contract['query_cases']! as List<Object?>)
         .cast<Map<String, Object?>>()

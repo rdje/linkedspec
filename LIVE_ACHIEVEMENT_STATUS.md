@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Rust, Perl and Lua explain every successful entry selection. Dart coverage is next.
+Dart, Rust, Perl and Lua explain every successful entry selection. Julia coverage is next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.19.4.3 restores successful Rust entry explanations from the compiler's selection.
+LUA-STARTUP-READING.2.19.4.4 restores successful Dart entry explanations from the compiler's selection.
 
 ## Next Action
 
-Restore Dart entry explanation coverage under LUA-STARTUP-READING.2.19.4.4.
+Restore Julia entry explanation coverage under JULIA-STARTUP-READING.2.17.1.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.19.4.4 — Dart explains ten success shapes at both ceilings and preserves twenty frozen responses.
 - LUA-STARTUP-READING.2.19.4.3 — Rust explains ten success shapes at both ceilings and preserves twenty frozen responses.
 - LUA-STARTUP-READING.2.19.4.2 — Perl explains successful selections at both ceilings and preserves twenty frozen responses.
 - LUA-STARTUP-READING.2.19.4.1 — Perl reports the unresolved selector at both source ceilings and retains the ordinary parser behavior.
@@ -29,7 +30,6 @@ Restore Dart entry explanation coverage under LUA-STARTUP-READING.2.19.4.4.
 - LUA-STARTUP-READING.2.16.1 — Both Lua hosts pass focused mixed-slot order, source and query checks.
 - LUA-STARTUP-READING.2.15.1 — Both Lua hosts pass focused raw query evidence and book checks.
 - LUA-STARTUP-READING.2.24.14 — Seven reproducible local test copies removed and confirmed absent.
-- LUA-STARTUP-READING.2.14.1 — Both Lua hosts pass focused diagnostic null and detachment checks.
 
 ## History
 

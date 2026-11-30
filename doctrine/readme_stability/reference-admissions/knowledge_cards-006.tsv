@@ -3,7 +3,7 @@ docs/knowledge/lua-interpreter-helper-reading-and-false-delimiter-gap.md	LUA-STA
 docs/knowledge/lua-interpreter-json-reading-and-option-table-gap.md	LUA-STARTUP-READING.2.19.4.2	0eb8a28cb0ee9b783222280992559e03f4aca83ce017a165b1a21018ad091018
 docs/knowledge/lua-interpreter-local-variable-ceiling.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	dfb429f9476866d2e24de47e10ab378ac9f24aa55701eef80fafa337ad40b53c
 docs/knowledge/lua-interpreter-prefix-reading-and-iteration-option-gap.md	LUA-STARTUP-READING.2.8.1	eb82003931a9ea09221ab90d1b9460916867342f6cb489247965a6235422f509
-docs/knowledge/lua-invocation-and-callable-consumer-reading.md	LUA-STARTUP-READING.2.8.27	d6013079f590f97acc09daf3138f282d5365a30a6e2cfa832beea35e5cef8fdf
+docs/knowledge/lua-invocation-and-callable-consumer-reading.md	LUA-STARTUP-READING.2.19.4.4	980069f132e9a828859c5749a6dc508e4d5440c6c23244354c1054dec75e7b5e
 docs/knowledge/lua-json-matching-reading-and-integer-encoding-gap.md	LUA-STARTUP-READING.2.11.1	e77aab8d6d95867d32805b85fa066f3c19ce1e0502436fd813f1cd1c95a18cdc
 docs/knowledge/lua-key-count-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.75.6.5	ff177bfc4c9794189063d730608a5d4af8aa5f4ea0eae48c62ab247aaaa73752
 docs/knowledge/lua-length-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.75.5	1327c984b36506e8295f865ba865910808863b4a906d6bfe873f42f25430b4e0
@@ -121,7 +121,7 @@ docs/knowledge/lua-semantic-foundation-observation-fixture-reading.md	LUA-STARTU
 docs/knowledge/lua-semantic-introspection-admission-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	18bed073f5b8187105f8fb0e4b493b0d2ae010a9e33f2acb63bfc71e4e54d3dd
 docs/knowledge/lua-semantic-introspection-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b9e2b7cd8a41ff9ba8745f69962d72102e1ea6ceb5a41e12f853cfeb8437f3b8
 docs/knowledge/lua-semantic-introspection-authority-map.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	aadf2e6479f2804395a5adab496cfd70adf84b69d993df5e2c584a07d6142e6a
-docs/knowledge/lua-semantic-projector-reading-and-source-ownership-gaps.md	LUA-STARTUP-READING.2.19.2	2a2527f0bcca846e70eb650234262e392d6b4ef0f91329c9e18d85ba8a7ce604
+docs/knowledge/lua-semantic-projector-reading-and-source-ownership-gaps.md	LUA-STARTUP-READING.2.19.4.4	0a8b45953633bfa4f4e60346a36bb3f889fa102037310e004adeb7ee2a13f955
 docs/knowledge/lua-semantic-query-authority-map.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0d96ab874c6a28e21b75244ff8f217e9604e1cdb6faf5d8914644cbfc1ee2a20
 docs/knowledge/lua-semantic-query-kernel.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	cddc4bd9abc0b58bbb211b9b4bd2f30a2a23d8c65976728281fd0f5777b83f50
 docs/knowledge/lua-semantic-query-observation-reading-and-evidence-gaps.md	LUA-STARTUP-READING.2.15.1	d61e5291098d54a1933a3406fe585f3f4316bdb61dcd39b1603e8f9eb86f9649

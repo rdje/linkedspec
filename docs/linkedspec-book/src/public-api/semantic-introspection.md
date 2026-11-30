@@ -765,8 +765,9 @@ semantic rollout or native-admission promotion. Calls/bindings/staged/generated 
 `.10.5.3`; capabilities/query are public through `.10.5.4.3`, while typed runtime observations and backend
 admission remain later work.
 
-The Dart calls projection is now exact. The complete neutral target has 22 records and 25 relations;
-`.10.5.3.1` deep-equals the 18-record / 16-relation subset left after deliberately excluding the three staged
+The Dart calls projection has 25 records and 27 relations, including the entry
+decision and its two ordered steps. The original neutral target had 22 records
+and 25 relations. `.10.5.3.1` matched the 18-record / 16-relation subset left after excluding the three staged
 artifacts, one generated artifact, and every relation touching them. The private projector emits functions,
 helpers, calls, bindings, reads/writes, resolution evidence, decisions, explanations, and conservative shapes from
 the ordered user-function registry, typed function/edge ActionIR, resolved contracts, existing static ids, and the
@@ -816,12 +817,13 @@ format, caller source identity, compiled rule order, and families. Only the sele
 source, construct a generated parser, or execute the target specification. A staged parse job is therefore never
 misclassified as generated code.
 
-The exact calls fixture now deep-equals all 22 records and 25 relations without filtering. An additional proof
+At `.10.5.3.2`, the calls fixture matched all 22 records and 25 relations in
+the original neutral target. An additional proof
 locks the three distinct staging roles, every relation direction above, the selected generated handler identity,
 fresh detached clones, public omission, and recursive denial of body/AST/ActionIR/generated-source/path/execution/
 trace leakage. Documentation-only `.10.5.3.3` recomposes 22 calls/static/source/outcome tests on the final code,
-reruns complete Dart/public/canonical signoff, and closes the parent. Dart still exposes no semantic query or
-runtime observation surface, and rollout/admission remain unchanged.
+reruns complete Dart/public/canonical signoff, and closes the parent. At that
+checkpoint, Dart query and runtime observation were still pending.
 
 Behavior-free query audit `.10.5.4.0` now fixes the Dart adapter boundary before that API is exposed. The evaluator
 may consume only a fresh detached clone of the private normalized snapshot, source-reference table, records, and
@@ -894,6 +896,38 @@ JSON-like values must receive portable diagnostics rather than becoming Dart con
 return the same `SemanticQueryResponse` shape and enter the same validator/evaluator. Capabilities and response
 aggregates are immutable; `toJson()` returns fresh detached data, so caller mutation cannot alter the index or a
 later response.
+
+Dart explains every successful entry selection, including single-rule specs
+and specs with user-defined functions. The decision identifies the selected
+rule, and its two ordered steps give the selection basis and selected rule ID.
+Text detail exposes the selected rule's source. At `none`, the source and step
+summaries are withheld. An unknown selector produces a failed snapshot.
+
+```dart
+import 'package:linkedspec_dart/linkedspec_dart.dart';
+
+void main() {
+  final index = SemanticIndex.fromSource(
+    'Only:\n /x/\n',
+    options: const SemanticIndexOptions(
+      logicalName: 'only.spec',
+      sourceDetailCeiling: SemanticSourceDetail.text,
+    ),
+  );
+  final answer = index.query(SemanticQuery(
+    operation: SemanticQueryOperation.explain,
+    subjects: const ['spec:0'],
+    source: const SemanticQuerySource(detail: SemanticSourceDetail.text),
+  ));
+  if (!answer.ok || answer.snapshot.hasExecution ||
+      answer.records[0].facts['outcome'] != 'rule:Only' ||
+      answer.records[1].facts['rule_code'] != 'entry_explicit_selector_absent' ||
+      answer.records[2].facts['rule_code'] != 'entry_first_rule' ||
+      answer.records[2].source?.excerpt != 'Only:') {
+    throw StateError('Unexpected entry explanation');
+  }
+}
+```
 
 The raw path validates the exact contract and object keys; array types/order/duplicates; operation combinations;
 record/relation kinds; direction; page cursor/limit; record/relation/depth budgets; source policy/digest request and
@@ -1487,7 +1521,8 @@ Done:
  /x/
 ```
 
-The private Perl and Rust projections now each match all 22 neutral records and 25 relations for this source.
+The private Perl and Rust projections each have 25 records and 27 relations for this source.
+The entry decision, its two steps and their relations extend the original 22-record, 25-relation fixture.
 Definition order is `function:normalize`, `rule:Top`, `rule:Done`. Typed ActionIR traversal records `trim` in the function body,
 then outer `normalize`, nested `match_text`, and the later `return` in the action block. The assignment creates a
 mutable action binding; `normalize` writes it, and `return` reads it. Exact registered function resolution carries

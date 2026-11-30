@@ -6,6 +6,8 @@ import 'dart:io';
 import 'package:linkedspec_dart/src/semantic/semantic_index.dart';
 import 'package:test/test.dart';
 
+import 'semantic_entry_fixture.dart';
+
 void main() {
   test('compiled graph projection deep-equals the neutral oracle', () {
     expect(
@@ -192,12 +194,15 @@ Map<String, Object?> _expected(String id) {
       (snapshot) => snapshot['id'] == id,
     ),
   );
+  if (id == 'privacy' || id == 'privacy_limited' || id == 'runtime') {
+    addExpectedEntryExplanation(wanted, _model);
+  }
   wanted.remove('id');
   wanted.remove('fixture');
   return wanted;
 }
 
-void _expectPlainProjection(Object? value) {
+void _expectPlainProjection(Object? value, {bool outputFact = false}) {
   const forbiddenKeys = {
     'path',
     'source_text',
@@ -215,8 +220,18 @@ void _expectPlainProjection(Object? value) {
     case Map<Object?, Object?>():
       for (final entry in value.entries) {
         expect(entry.key, isA<String>());
-        expect(forbiddenKeys, isNot(contains(entry.key)), reason: '$entry');
-        _expectPlainProjection(entry.value);
+        if (outputFact && entry.key == 'path') {
+          expect(
+            entry.value,
+            isIn(['/facts/entry_selection_basis', '/facts/entry_rule_id']),
+          );
+        } else {
+          expect(forbiddenKeys, isNot(contains(entry.key)), reason: '$entry');
+        }
+        _expectPlainProjection(
+          entry.value,
+          outputFact: entry.key == 'output_fact',
+        );
       }
     case List<Object?>():
       for (final item in value) {

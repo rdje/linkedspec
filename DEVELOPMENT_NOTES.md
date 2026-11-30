@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-30 — explain every successful Dart entry selection
+
+The Dart static projector now uses the selected entry without checking rule or function counts. The full fixture expectations adapt the authored graph entry rows. The isolation test validates exact entry fact pointers under `output_fact.path` and still rejects host path keys. Public typed and neutral queries explain all ten successful shapes at both ceilings while preserving failure and all twenty digests.
+
 ## 2026-11-30 — explain every successful Rust entry selection
 
 The Rust static projector now uses the compiled selection and header regardless of rule or function count. The public matrix reproduces fourteen omissions before the fix. Complete static comparisons retain the neutral order with exactly the authored entry rows added. Seven query tests, nine static tests and the composed admission pass with the twenty existing digests intact.

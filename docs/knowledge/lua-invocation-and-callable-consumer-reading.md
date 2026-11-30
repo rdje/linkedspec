@@ -226,3 +226,9 @@ repair, full gate or supported-runtime certification is represented as complete.
 ```text
   Verification: Lua .1.30 reads the registry suffix, complete body-fluent/callable tests and diagnostic prefix in eight complete windows: 1,500 fragments /60,799 bytes; cumulative 30/51, 40,651 fragments /1,503,281 bytes. All 99 Lua sources remain baseline-identical; 54 files are fully read. Both installed hosts pass 1,564 focused assertions and match 46 complete graph/default observations. New .2.33 owns nested runtime-array member loss; .2.8.27/.28 own active-name defaults, and existing function-option proof gains its ninth route. Prior neutral callable proof remains dated and input-identical. All thirty-three repair roots and earlier failures remain open. Next .1.31 reads remaining diagnostic and owned duplicate-slot/gap tests; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-invocation-and-callable-consumer-reading.md.
 ```
+
+# Exact closed .2.8.27 verification field
+
+```text
+  Verification: False was accepted on both ABIs because the truthy default ran before dense-list validation. Nil-only defaulting gives the exact typed list error, retains ordered detached paths and recursion identity, and passes the four selected groups and book example on PUC Lua 5.4.8 and LuaJIT. See docs/knowledge/lua-invocation-and-callable-consumer-reading.md.
+```

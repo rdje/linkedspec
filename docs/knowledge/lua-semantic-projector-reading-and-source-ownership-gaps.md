@@ -352,3 +352,33 @@ these document checks closes a source/runtime repair or the earlier failed tests
 ```text
   Reading checkpoint: All two ranges consumed in six untruncated windows: runtime projection80–289; static projection1–150,151–450,451–750,751–1050,1051–1290. Reading and causal reconciliation are complete; exact source/runtime observations and proof are in docs/knowledge/lua-semantic-projector-reading-and-source-ownership-gaps.md.
 ```
+
+# Exact closed .2.16.3 evidence field
+
+```text
+  Evidence: Both Lua hosts compile `/b/ /c/` into two Top rows but the index reports only b. With `/b/ /a/ -> Child { return(match_text()) }` it reports no Top slot, although b precedes the attached a. The source scan retains one regex per member and applies edge classification to the whole line.
+```
+
+# Exact closed .2.16.3 verification field
+
+```text
+  Verification: Both preimages fail 20 assertions. Both current hosts pass 183 static, 604 query and 112 duplicate-slot assertions, native and compiler comparison, staged and book source checks.
+```
+
+# Exact closed .2.16.4 evidence field
+
+```text
+  Evidence: Top compiles a cross-rule /m/ parent followed by structural /b/. Other selects Top[1], which compiles to b. Public relations return regex:rule:Top:1 while the sole Top record is regex:rule:Top:0. Public get rejects the relation target as unknown_subject. Both hosts reproduce this before and after .2.16.3.
+```
+
+# Exact closed .2.16.4 verification field
+
+```text
+  Verification: Both preimages fail ten assertions. Both current hosts pass 207 static, 604 query and 269 runtime projection assertions; exact native results and book pass.
+```
+
+# Exact closed .2.18.1 verification field
+
+```text
+  Verification: 48 exact inputs agree with Perl after 35 value mismatches at the preimage. Both hosts pass 136 active-edge checks, 235 ordered structure, 112 duplicate slot and 207 static assertions. Both hosts and Perl pass seven exact book inputs.
+```

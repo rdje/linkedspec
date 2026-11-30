@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-30 — explain every successful Dart entry selection
+
+LUA-STARTUP-READING.2.19.4.4 emits the Dart entry decision and two steps for every successful selection. Thirty-nine focused tests, twenty frozen responses and the runnable book example pass.
+
 ## 2026-11-30 — explain every successful Rust entry selection
 
 LUA-STARTUP-READING.2.19.4.3 emits the entry decision and two ordered steps for every successful Rust selection. Typed and neutral queries match, all twenty frozen responses remain exact, and the unknown selector retains its failed outcome.

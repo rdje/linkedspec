@@ -164,9 +164,9 @@ shapes at both ceilings before the fix and passes with exact header, redaction,
 selected basis and order on managed PUC 5.4.8 and LuaJIT. The unchanged native
 admission consumer checks all twenty response digests on both hosts. Broader
 native/generated/transport proof remains
-`.2.19.3`-owned. Perl and Rust now use the compiler's selected entry under
-`.2.19.4.2` and `.2.19.4.3`. Dart and Julia coverage remain pending. Julia's
-existing `.2.17` repair precedes shared query admission under `.2.19.4.5`.
+`.2.19.3`-owned. Perl, Rust and Dart now use the compiler's selected entry
+under `.2.19.4.2` through `.2.19.4.4`. Julia's `.2.17` repair precedes shared
+query admission under `.2.19.4.5`.
 
 ## Proof scope and exact replay
 
@@ -237,4 +237,10 @@ not close source/runtime repairs or the earlier failed observation tests.
 
 ```text
   Reading checkpoint: Three ranges consumed in six untruncated windows: static1291–1590,1591–1890,1891–2190,2191–2438; SHA1–187; emitter1–165. Reading and causal reconciliation are complete; exact observations and proof are in docs/knowledge/lua-static-completion-sha-emitter-reading-and-conditional-gaps.md.
+```
+
+# Exact closed .2.19.1 verification field
+
+```text
+  Verification: Both hosts agree on 22 cases. Seven of ten compiled shapes omit the decision at both ceilings, with three multi-rule controls and one failed selection. Adding 3 records and 2 relations to each of calls, runtime, privacy and privacy_limited in an isolated oracle comparison preserves all twenty existing response digests.
 ```

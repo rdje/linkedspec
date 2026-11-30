@@ -780,15 +780,13 @@ _SemanticStaticProjection _buildCompiledStaticProjection({
       source: null,
     ),
   );
-  if (parsed.functions.isEmpty && compiled.compiledRuleOrder.length > 1) {
-    if (entry case final selected?) {
-      _addSemanticEntryExplanation(
-        records: records,
-        relations: relations,
-        selected: selected,
-        source: recordSources[_semanticRuleId(selected.label)],
-      );
-    }
+  if (entry case final selected?) {
+    _addSemanticEntryExplanation(
+      records: records,
+      relations: relations,
+      selected: selected,
+      source: recordSources[entryRuleId],
+    );
   }
   _extendSemanticCallProjection(
     sourceText: sourceText,

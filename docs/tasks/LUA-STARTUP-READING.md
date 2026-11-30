@@ -1604,7 +1604,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Focused checks: Preimage byte reproduction, exact generator edit, absent-path build, classifier1716/routes179 per host, Unicode contract, artifact index controls, historical source identities and book.
   Canonical trigger: Change build preparation, generated-artifact enforcement and canonical CI inputs. Exact staged receipt required.
   Claim verification: none: Authored scanner, source identity and build correctness checks.
-  Verification: Both hosts reject false positions and regenerate the ignored classifier. Exact Git transitions preserve historical inputs. After restoring the fluent fallback, `bash tools/run_lua_local.sh` passes 269 groups per host, primary CLI in both environments, corpus and storage. Independent proof stays .2.8.26-owned.
+  Verification: Exact original field in `docs/knowledge/lua-unicode-rule-label-implementation-plan.md`.
   Commit: `LUA-STARTUP-READING.2.8.25: validate Lua prefix positions and regenerate the classifier`
 
   TOOLBOX Acceptance Checklist:
@@ -1635,7 +1635,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Focused checks: Same selected invocation and staged runtime tests before/after on both ABIs, extracted book example and mdBook.
   Canonical trigger: None. Independent replay stays .2.8.28-owned.
   Claim verification: none: Deterministic registry argument and recursion checks.
-  Verification: False was accepted on both ABIs because the truthy default ran before dense-list validation. Nil-only defaulting gives the exact typed list error, retains ordered detached paths and recursion identity, and passes the four selected groups and book example on PUC Lua 5.4.8 and LuaJIT. See docs/knowledge/lua-invocation-and-callable-consumer-reading.md.
+  Verification: Exact original field in `docs/knowledge/lua-invocation-and-callable-consumer-reading.md`.
   Commit: `LUA-STARTUP-READING.2.8.27: validate invocation active names`
 
   TOOLBOX Acceptance Checklist:
@@ -2084,14 +2084,14 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   History: Exact engineering notes segment 4916 and canonical provenance.
   Goal: Retain distinct regex slots authored on the same physical line.
   Dependencies: .2.16.1 committed cleanly.
-  Evidence: Both Lua hosts compile `/b/ /c/` into two Top rows but the index reports only b. With `/b/ /a/ -> Child { return(match_text()) }` it reports no Top slot, although b precedes the attached a. The source scan retains one regex per member and applies edge classification to the whole line.
+  Evidence: Exact original field in `docs/knowledge/lua-semantic-projector-reading-and-source-ownership-gaps.md`.
   Acceptance: Project each structural occurrence with its actual authored source range, including same-line siblings before a parent matcher. Preserve compiled order, duplicate identities and the existing single-occurrence source rules.
   Schedule: Next product slice after .2.16.1, before independent .2.16.2 proof.
   Verification tier: `focused`
   Focused checks: Public static graph, query kernel, duplicate regex identity, exact preimage comparison, staged source and book on both hosts.
   Canonical trigger: None. Independent carrier verification remains .2.16.2-owned.
   Claim verification: none: Deterministic source and slot controls.
-  Verification: Both preimages fail 20 assertions. Both current hosts pass 183 static, 604 query and 112 duplicate-slot assertions, native and compiler comparison, staged and book source checks.
+  Verification: Exact original field in `docs/knowledge/lua-semantic-projector-reading-and-source-ownership-gaps.md`.
   Commit: `LUA-STARTUP-READING.2.16.3: retain same-line Lua regex slot occurrences`
 
   TOOLBOX Acceptance Checklist:
@@ -2109,14 +2109,14 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Task cap: Route exact original verification log rows to the coverage card.
   Goal: Resolve indexed Lua edges to the retained semantic regex record.
   Dependencies: .2.16.3 committed cleanly.
-  Evidence: Top compiles a cross-rule /m/ parent followed by structural /b/. Other selects Top[1], which compiles to b. Public relations return regex:rule:Top:1 while the sole Top record is regex:rule:Top:0. Public get rejects the relation target as unknown_subject. Both hosts reproduce this before and after .2.16.3.
+  Evidence: Exact original field in `docs/knowledge/lua-semantic-projector-reading-and-source-ownership-gaps.md`.
   Acceptance: Translate a compiled target to its actual retained record. Publish the relation only for a retained target, per the neutral endpoint invariant. Preserve structural IDs, duplicates, native edges and retained self-indexed controls.
   Schedule: Next product slice after .2.16.3.
   Verification tier: `focused`
   Focused checks: Static graph and public queries, runtime projection, exact native comparison and book on both hosts.
   Canonical trigger: None. Independent carrier proof remains .2.16.2-owned.
   Claim verification: none: Deterministic record identity and relation controls.
-  Verification: Both preimages fail ten assertions. Both current hosts pass 207 static, 604 query and 269 runtime projection assertions; exact native results and book pass.
+  Verification: Exact original field in `docs/knowledge/lua-semantic-projector-reading-and-source-ownership-gaps.md`.
   Commit: `LUA-STARTUP-READING.2.16.4: resolve indexed Lua edges to retained regex records`
 
   TOOLBOX Acceptance Checklist:
@@ -2188,7 +2188,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Focused checks: Native and reconstructed Perl Get comparison; active-edge, sparse AND, duplicate slot, static graph and rendered book.
   Canonical trigger: None. Independent supported-carrier proof remains .2.18.2-owned.
   Claim verification: none: Deterministic matcher values, ordered slot identity and source controls.
-  Verification: 48 exact inputs agree with Perl after 35 value mismatches at the preimage. Both hosts pass 136 active-edge checks, 235 ordered structure, 112 duplicate slot and 207 static assertions. Both hosts and Perl pass seven exact book inputs.
+  Verification: Exact original field in `docs/knowledge/lua-semantic-projector-reading-and-source-ownership-gaps.md`.
   Commit: `LUA-STARTUP-READING.2.18.1: honor explicit Lua action target slots`
 
   TOOLBOX Acceptance Checklist:
@@ -2228,7 +2228,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Focused checks: Managed PUC 5.4.8 and LuaJIT public selection/explain at text and none; unchanged neutral evaluator replay with the proposed additional records; book render.
   Canonical trigger: None; behavior and shared fixture contracts are unchanged by this expectation slice.
   Claim verification: none: Deterministic query and model shape controls.
-  Verification: Both hosts agree on 22 cases. Seven of ten compiled shapes omit the decision at both ceilings, with three multi-rule controls and one failed selection. Adding 3 records and 2 relations to each of calls, runtime, privacy and privacy_limited in an isolated oracle comparison preserves all twenty existing response digests.
+  Verification: Exact original field in `docs/knowledge/lua-static-completion-sha-emitter-reading-and-conditional-gaps.md`.
   Commit: `LUA-STARTUP-READING.2.19.1: bound Lua entry explanation coverage`
 
   TOOLBOX Acceptance Checklist:
@@ -2336,8 +2336,23 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — The rendered book example runs successfully.
 
 - ID: `LUA-STARTUP-READING.2.19.4.4`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `dfa28daa62becb153bcc8f659dd235a8f45c4f71`.
   Acceptance: Reproduce and repair Dart success coverage with unchanged failure and digests.
+  Verification tier: `focused`
+  Focused checks: Dart query, static, call and admission suites, analyzer, format and executed book example.
+  Canonical trigger: None; existing decision and query contracts.
+  Claim verification: none: Deterministic coverage and privacy checks.
+  Verification: Fourteen failures before repair. Dart 39 tests, twenty frozen responses, analyze, format and the book pass.
+  Commit: `LUA-STARTUP-READING.2.19.4.4: explain every successful Dart entry selection`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Explain omits successful Dart selections.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Rule and function counts gate projection.
+  - [x] **FIX** — Use the existing selected entry and source.
+  - [x] **ADDRESSED (verified)** — Ten success shapes pass at both ceilings.
+  - [x] **NO REGRESSION** — Failure, host isolation, full fixtures and digests pass.
+  - [x] **LOCKSTEP** — The rendered book example runs.
 
 - ID: `LUA-STARTUP-READING.2.19.4.5`
   Status: `pending`
@@ -3477,7 +3492,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.19.4.4` | `pending` | Restore Dart entry explanation coverage. |
+| 1 | `LUA-STARTUP-READING.2.19.4.5` | `pending` | Admit shared entry queries after Julia .2.17.1. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
@@ -3525,6 +3540,8 @@ All initially reached Lua package groups pass focused checks.
 - None for authorized read-only continuation after .3.2. Lua reading is closed under ADR0119; absent full-component/PUC5.4 proof and all failed/excluded checks remain repair obligations. Installed5.5 native/generated nil-error tests remain failed under .2.2; declared5.4 proof remains pending. The baseline public-selector failure is tracked under startup .28.7 and is not a passing gate. The finite ADR0118 allowance and each actual candidate remain checked; startup .80 and all later verification/repair prerequisites retain their owners.
 
 ## Verification Log
+
+- `2026-11-30` .2.19.4.4: Dart39, twenty digests and the book pass after fourteen omissions.
 
 - `2026-11-30` .2.19.4.3: Rust query, static, admission and book pass after fourteen omissions.
 
@@ -3680,6 +3697,8 @@ All initially reached Lua package groups pass focused checks.
 
 ## Commit Log
 
+- `2026-11-30` .2.19.4.4: `LUA-STARTUP-READING.2.19.4.4: explain every successful Dart entry selection`.
+
 - `2026-11-30` .2.19.4.3: `LUA-STARTUP-READING.2.19.4.3: explain every successful Rust entry selection`.
 
 - `2026-11-30` .2.19.4.2: `LUA-STARTUP-READING.2.19.4.2: explain every successful Perl entry selection`.
@@ -3833,6 +3852,8 @@ All initially reached Lua package groups pass focused checks.
 - `SESSION-STARTUP-READING.3.6.0 - freeze exact Lua reading ownership and capacity intake` owns creation of this plan.
 
 ## Changelog
+
+- `2026-11-30` .2.19.4.4: Explain every successful Dart entry.
 
 - `2026-11-30` .2.19.4.3: Explain every successful Rust entry.
 

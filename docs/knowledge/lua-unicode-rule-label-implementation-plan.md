@@ -94,3 +94,9 @@ primary, host-denial, and adjacent-grammar boundary at 1,542 assertions per ABI.
 recomposes every committed owner unchanged and closes `.10.7.1`. Source/outcome planning `.10.7.2.0` follows. See
 [[lua-body-fluent-suffix-loss]] and
 [[lua-unicode-rule-label-negative-isolation]].
+
+# Exact closed .2.8.25 verification field
+
+```text
+  Verification: Both hosts reject false positions and regenerate the ignored classifier. Exact Git transitions preserve historical inputs. After restoring the fluent fallback, `bash tools/run_lua_local.sh` passes 269 groups per host, primary CLI in both environments, corpus and storage. Independent proof stays .2.8.26-owned.
+```

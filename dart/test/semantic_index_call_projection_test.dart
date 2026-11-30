@@ -6,6 +6,8 @@ import 'dart:io';
 import 'package:linkedspec_dart/src/semantic/semantic_index.dart';
 import 'package:test/test.dart';
 
+import 'semantic_entry_fixture.dart';
+
 void main() {
   test(
     'calls staging and generated projection deep-equals the neutral target',
@@ -167,6 +169,7 @@ Map<String, Object?> _callsExpected() {
       (snapshot) => snapshot['id'] == 'calls',
     ),
   );
+  addExpectedEntryExplanation(wanted, _model);
   wanted.remove('id');
   wanted.remove('fixture');
   return wanted;
