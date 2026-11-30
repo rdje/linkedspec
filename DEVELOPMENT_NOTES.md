@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-30 — bound Lua entry explanation coverage
+
+Both Lua hosts retain successful selectors while omitting explanation for seven of ten compiled shapes under text and none. Four full fixture projections would add precisely three records and two relations. The neutral evaluator preserves all twenty frozen outputs and hashes with those records present. The native repair can retain complete fixtures with explicit added expectations and no fixture reblessing. .2.19.2 owns implementation and .2.19.4 coordinates the peer gates.
+
 ## 2026-11-30 — retain bare edges in the self-hosted grammar
 
 The authored regexes distinguish line-start and inline matches. The paragraph guard limits inline ownership to the first member and names the emitted fields to avoid optional capture shifts. The portable comparison keeps readiness at 1.0000. Dart fixes four cursor-escape failures through its existing bounded structural matcher. All six runtime legs pass the four comparison fixtures. The generator writes ignored data and four Git links retain the inputs. The staged artifact guard rejects restored copies or a different link target.

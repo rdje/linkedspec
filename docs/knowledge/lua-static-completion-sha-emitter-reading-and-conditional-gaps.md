@@ -129,6 +129,40 @@ regex_slot_index_out_of_range /resolve_selector without inventing a missing rule
 or decision. These controls do not close the separate shared failure census or
 prove every internal diagnostic normalization case.
 
+### Successful entry coverage on 2026-11-30
+
+On managed PUC 5.4.8 and LuaJIT, the public entry accessor agrees across
+22 observations covering 11 shapes at text and none source ceilings.
+The seven missing explanations include a single marker, a single
+markerless rule, a single explicit selection, a single rule with either
+an unused or called function, multiple rules with an unused function,
+and interleaved functions with an explicit selection. The three
+multi-rule controls cover first marker, first rule and explicit selection.
+An unknown entry label produces failed compilation and no selection.
+All observations have `has_execution=false`.
+
+`.2.19.1` requires every successful selection to retain
+`decision:entry:spec:0`, its two ordered explanation steps and both
+`explained_by` relations. The selected rule supplies the outcome and
+exact header source. The first step writes `/facts/entry_selection_basis`;
+the second writes `/facts/entry_rule_id`. The existing source policy
+redacts excerpts and step summaries at the none ceiling. A failed
+selection contributes no entry evidence.
+
+In an isolated neutral-model comparison, add the authored graph entry
+records and relations to calls, runtime, privacy and privacy_limited.
+Substitute each existing selected rule's ID, name and source reference,
+including Unicode rule IDs from the privacy fixtures. Replay
+`validate_query_cases` in `tools/check_semantic_introspection_contract.py`
+against the original and augmented models. All 20 frozen responses and
+response hashes agree. The four complete fixture projections gain
+exactly 3 records and 2 relations each. `.2.19.2` will verify those
+specific additions while retaining the exact baseline model and query
+fixtures. Broader native/generated/transport proof remains
+`.2.19.3`-owned. Counterpart source gates remain in all four peer
+implementations, with Julia's existing .2.17 repair and shared
+`.2.19.4` coordinating the additional shared query cases.
+
 ## Proof scope and exact replay
 
 Three unchanged consumers pass per installed host: source382, staged/generated97,

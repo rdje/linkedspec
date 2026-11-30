@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `0f77d0dc1ed8fb72cd5462b7709593f9fa8af61d` — clean activation for the authored diagnostic grammar.
-- latest_completed_leaf: `SESSION-STARTUP-READING.57.6.2`, subject `SESSION-STARTUP-READING.57.6.2: retain bare edges in the self-hosted grammar`.
-- active_work_unit: `LUA-STARTUP-READING.2.19.1` owns entry-explanation contract and impact before the Lua repair.
+- activation_commit: `7186055aa77af3dd78ef0b014495b75755738d25` — clean activation for Lua entry explanation scope.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.19.1`, subject `LUA-STARTUP-READING.2.19.1: bound Lua entry explanation coverage`.
+- active_work_unit: `LUA-STARTUP-READING.2.19.2` owns Lua entry explanation implementation.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Reconcile Lua entry explanations across a single rule, multiple rules and used or unused functions. Check shared frozen expectations and Julia coverage before changing source.
+- next_action: Emit the existing decision and ordered steps for every successful selected entry, preserve failure and source policy, and verify exact added projections with all twenty frozen queries.
 - in_flight_uncommitted: None after landing this slice; no running job.
-- latest_checkpoint: Header-rest bare edges pass native and diagnostic focused checks. Four fresh corpus cases pass on all six runtime legs and preserve expected bytes.
-- current_home: Use the Knowledge Map and Lua .2.19.1 for entry explanation. Established bare grammar proof lives in spec-spec-self-hosted-grammar.md.
+- latest_checkpoint: Both Lua hosts reproduce seven omitted success shapes, and an isolated model comparison preserves every frozen query hash. The native implementation is next.
+- current_home: Use lua-static-completion-sha-emitter-reading-and-conditional-gaps.md for the Lua entry expectation and scope. Independent counterpart proof remains .2.19.4-owned.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

@@ -1469,7 +1469,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Goal: Audit and repair conditional Julia entry-explanation projection.
   Dependencies: Startup prerequisites and .1.28 committed.
   Acceptance: Freeze one-rule/multi-rule/unused-function/interleaved-function and explicit/default/marker selector expectations from real entry authority. Own any neutral model/hash migration separately before implementation; add independent RED/GREEN list/explain evidence and retain function-call/staged projection without adding fabricated decisions.
-  Verification: `pending`
+  Verification: Pending. The common expectation in Lua .2.19.1 requires entry evidence for every successful selection. Its neutral query comparison preserves all twenty prior hashes. Coordinate with shared Lua .2.19.4 for admission.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.17.2`

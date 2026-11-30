@@ -2208,28 +2208,42 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.19`
-  Status: `pending`
+  Status: `active` / bounded expectation established; Lua implementation next
   Goal: Make Lua entry-explanation coverage independent of unrelated function and rule counts.
   Evidence: Reading .1.19 on both installed hosts retains selected entry Top and normal execution for single-rule, two-rule and two-rule-plus-unused-function sources. Only the function-free two-rule query returns an entry decision and two explanation steps; the others return semantic_query_invalid/not_explainable. semantic_static_projection.lua conditionally calls add_entry_explanation only when parsed.functions is empty and compiled rule count exceeds one.
-  Children: `.2.19.1` coordinated expectations/impact; `.2.19.2` implementation; `.2.19.3` independent proof.
+  Children: `.2.19.1` coordinated expectations/impact; `.2.19.2` implementation; `.2.19.3` independent proof; `.2.19.4` shared counterpart coverage.
   Dependencies: Startup .3/.4/.5 and .2.2 supported-PUC proof; coordinate Julia .2.17.1 and shared startup .22 without merging their separate omissions.
   Acceptance: Explicitly resolve entry-evidence coverage and frozen-model/hash implications, then retain truthful selection basis, selected rule and deterministic explanation records across the agreed supported cases. No current limitation is silently ratified or fixture silently refreshed.
-  Verification: `pending` repair; .1.19 retains three exact entry controls within nine complete two-host observations.
+  Verification: .2.19.1 verifies the omission and neutral query impact. .2.19.2 implements the agreed successful-selection coverage.
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.19.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `7186055aa77af3dd78ef0b014495b75755738d25`.
   Goal: Bound entry-explanation expectations and shared frozen-model impact before source repair.
   Dependencies: Parent .2.19 prerequisites; retrieve Julia .2.17.1's coverage decision and current neutral authorities.
   Acceptance: Enumerate single/multiple rules, unused/used functions, explicit selector, first marker and first authored rule; independently define expected decision/source/step topology and affected models, hashes, queries and carriers. Preserve existing evidence and coordinate one coherent contract disposition before implementation.
-  Verification: `pending`
-  Commit: `pending`
+  Decision: Retain a decision and two ordered steps for every successful selected entry. Use the existing selected rule, basis and authored header reference. A failed selection supplies no entry decision. Preserve the twenty frozen queries and model/hash inputs. In the Lua implementation compare complete projections to targeted authored entry additions for the four affected fixture profiles; admit the new shared queries only after counterpart coverage.
+  Verification tier: `focused`
+  Focused checks: Managed PUC 5.4.8 and LuaJIT public selection/explain at text and none; unchanged neutral evaluator replay with the proposed additional records; book render.
+  Canonical trigger: None; behavior and shared fixture contracts are unchanged by this expectation slice.
+  Claim verification: none: Deterministic query and model shape controls.
+  Verification: Both hosts agree on 22 cases. Seven of ten compiled shapes omit the decision at both ceilings, with three multi-rule controls and one failed selection. Adding 3 records and 2 relations to each of calls, runtime, privacy and privacy_limited in an isolated oracle comparison preserves all twenty existing response digests.
+  Commit: `LUA-STARTUP-READING.2.19.1: bound Lua entry explanation coverage`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — The selected entry exists while public explain returns `not_explainable`.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The Lua static projector conditions entry evidence on multiple rules and no functions.
+  - [x] **FIX** — Specify the existing entry records for each successful selection and schedule production implementation under .2.19.2.
+  - [x] **ADDRESSED (verified)** — Both hosts and the neutral evaluator distinguish the omitted records from the retained selector authority.
+  - [x] **NO REGRESSION** — Preserve failed selection, source policy and all twenty frozen query responses in the proposed expectation.
+  - [x] **LOCKSTEP** — The book records the current omission and precise upcoming repair.
 
 - ID: `LUA-STARTUP-READING.2.19.2`
   Status: `pending`
   Goal: Implement the agreed Lua entry-explanation coverage without incidental registry gates.
   Dependencies: .2.19.1 committed cleanly and any shared expectation prerequisite completed.
-  Acceptance: Produce the agreed deterministic evidence from retained entry/source authority; preserve compile-failure behavior, source ceilings and canonical ordering. Keep helper-only call projection under startup .22 separate and split any broader contract migration before editing.
+  Acceptance: Emit the three existing entry records and two relations on every successful selection, using the retained selection and header evidence. Preserve failure, privacy and canonical order. Compare full affected Lua fixtures against explicit added expectations and keep the twenty shared query digests exact. Keep helper-only projection under startup .22 separate.
   Verification: `pending`
   Commit: `pending`
 
@@ -2239,6 +2253,14 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Dependencies: .2.19.2 committed cleanly.
   Acceptance: Compare full list/explain responses and typed/raw parity across agreed entry cases on supported PUC and LuaJIT; verify privacy/no-execution and applicable MCP/reconstructed/generated carriers, update book/Knowledge and satisfy required canonical closeout before closing.
   Verification: `pending`
+  Commit: `pending`
+
+- ID: `LUA-STARTUP-READING.2.19.4`
+  Status: `pending`
+  Goal: Align counterpart entry explanations and admit the additional shared query cases.
+  Dependencies: .2.19.2 clean and Julia .2.17.1 coordination; schedule after the Lua implementation with other shared semantic defects.
+  Acceptance: Check single-rule and function-bearing inputs through Perl, Rust and Dart public explain. Their source gates currently use rule count plus call or function presence. Use Julia's separate repair owner, split distinct backend changes, and compare exact decisions, source ceilings, failed selection and twenty prior digests before shared admission.
+  Verification: Pending. Source census finds the gates in Perl SemanticStaticProjection, Rust static_projection, Dart semantic_static_projection and Julia SemanticStaticProjection. The Julia reproduction remains owned by .2.17; this leaf owns shared alignment and the other counterpart repairs.
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.8.9`
@@ -3375,7 +3397,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.19.1` | `pending` | Bound the Lua entry-explanation defect across rule counts and function presence. |
+| 1 | `LUA-STARTUP-READING.2.19.2` | `pending` | Retain Lua entry explanations for every successful selection. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
@@ -3423,6 +3445,8 @@ All initially reached Lua package groups pass focused checks.
 - None for authorized read-only continuation after .3.2. Lua reading is closed under ADR0119; absent full-component/PUC5.4 proof and all failed/excluded checks remain repair obligations. Installed5.5 native/generated nil-error tests remain failed under .2.2; declared5.4 proof remains pending. The baseline public-selector failure is tracked under startup .28.7 and is not a passing gate. The finite ADR0118 allowance and each actual candidate remain checked; startup .80 and all later verification/repair prerequisites retain their owners.
 
 ## Verification Log
+
+- `2026-11-30` .2.19.1: Both hosts agree on 22 observations. Adding the missing evidence preserves twenty frozen query hashes.
 
 - `2026-11-30` .2.18.1: Both Lua hosts agree with Perl on 48 inputs after 35 preimage value failures. Both pass native, direct-dependent and seven book cases.
 
@@ -3544,19 +3568,19 @@ All initially reached Lua package groups pass focused checks.
 
 - `2026-09-12` .1.9: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-12` .1.8: Lua .1.8 reads interpreter1417–2916 in nine complete windows: 1,500 fragments /52,134 bytes; cumulative 8/51, 11,445 fragments /448,121 bytes. All 99 Lua sources remain baseline-identical. Corrected native helper controls pass22 per installed host, 44 total; false join/split delimiter differences gain .2.9 repair and independent proof. Named-mark7/3 and mutation-result54/12/9 checks pass. Additional public-selector checking fails on unchanged baseline inputs: 35 references against32 and one misclassified negative example; startup .28.7 owns repair/proof. All nine local repair roots and startup .37.1 remain pending; no declared PUC5.4, full gate or corpus pass is claimed. Next .1.9; startup prerequisites and ADR0118 remain.
+- `2026-09-12` .1.8: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-12` .1.7: Lua .1.7 reads two exact ranges in ten windows: 1,500 fragments /53,644 bytes; cumulative 7/51, 9,945 fragments /395,987 bytes. All 99 Lua sources remain baseline-identical. Native facade/runtime controls pass 27 per installed host, 54 total; both managed runs and cleanup are consumed. Explicit false max_iterations silently selects 10000; .2.8 owns absence-only defaulting and independent route proof. .2.1 also owns stale runtime-card mode/write/callable guidance. Write 105 and logical 26 mutations pass. All eight local repair roots and startup .37.1 remain pending; no declared PUC 5.4, full gate or corpus pass is claimed. Next .1.8; startup prerequisites and ADR0118 remain.
+- `2026-09-12` .1.7: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-12` .1.6: Lua .1.6 reads four exact ranges in ten windows: 1,500 fragments /58,462 bytes; cumulative 6/51, 8,445 fragments /342,343 bytes. All 99 Lua sources remain baseline-identical. Pure compiled-state controls pass 25 per installed runtime, 50 total; regex-slot59, cursor60 and signature3/9/7 checks pass. Independent census confirms 105 corpus directories and 315 UTF-8 files without Lua corpus execution. Existing .2.1 owns the stale corpus-card primary-scaffold sentence; all seven local repairs and startup .37.1 remain pending. No declared 5.4 conformance, native build or full gate is claimed. Next .1.7; startup prerequisites and ADR0118 remain.
+- `2026-09-12` .1.6: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-12` .1.5: Lua .1.5 reads two exact ranges in nine windows: 1,500 fragments /55,335 bytes; cumulative 5/51, 6,945 fragments /283,881 bytes. All 99 Lua sources remain baseline-identical. Selected authority 272 plus 17 valid controls pass per installed runtime, 578 total; the facade assertion is excluded. The zero-parent-step nested callback observation joins existing startup .37.1; the one-step control and compiled snapshots pass. Progressive 116/public60 and selector 0/20 pass. All seven Lua repair roots remain pending; no declared 5.4 conformance, native build or full gate is claimed. Next .1.6; startup prerequisites and ADR0118 remain.
+- `2026-09-12` .1.5: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-12` .1.4: Lua .1.4 reads two exact ranges in nine windows: 1,500 fragments /58,518 bytes; cumulative 4/51, 5,445 fragments /228,546 bytes. All 99 Lua sources remain baseline-identical. Selected authority 272 plus parser 13 controls pass per measured runtime, 570 total; the facade assertion is explicitly excluded. .2.6 owns lost pairless harray members and .2.7 incomplete switch contract diagnostics; runtime switch source separately validates the complete body. Progressive 116/public 60 and write 105 mutations pass. All seven Lua repair owners remain pending; no declared 5.4 conformance, native build or full gate is claimed. Next .1.5; startup prerequisites and ADR0118 remain.
+- `2026-09-12` .1.4: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-12` .1.3: Lua .1.3 reads three exact ranges in nine windows: 1,500 fragments /50,175 bytes; cumulative 3/51, 3,945 fragments /170,028 bytes. All 99 Lua sources remain baseline-identical. Pure parser/contract controls pass 32 per measured runtime (PUC 5.5.1 and LuaJIT); six malformed-string acceptances per runtime have an exact cause and .2.5 repair/verification ownership. Inventory 250/105+1/126, signature 3/9/7, callable 23 mutations and punctuation 6/4/6 pass. All five Lua repair owners remain pending; no native build, declared 5.4 conformance or full component gate is claimed. Next .1.4; startup prerequisites and ADR0118 remain.
+- `2026-09-12` .1.3: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-12` .1.2: Lua .1.2 reads eight exact ranges in thirteen windows: 1,500 fragments /54,321 bytes; cumulative 2/51, 2,445 fragments /119,853 bytes. All 99 Lua sources remain baseline-identical. Selector 0/20, native resolution 14/9/4 and MCP 141 pass. Exact README diagnostic failure and positive control reproduce on measured PUC 5.5.1 and LuaJIT; unsupported native error formatting loses LuaJIT detail and crashes PUC 5.5.1 with a source-attributed stack. .2.2-.2.4 own primary identity, native error safety and executable teaching; .2.1 retains stale guidance and startup .81.1 owns loader diagnosis. All probes are consumed; no declared 5.4 conformance or repair completion is claimed. Next .1.3; startup prerequisites and ADR0118 remain.
+- `2026-09-12` .1.2: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
 - `2026-09-12` .1.1: Lua .1.1 reads README lines 1–945 completely: 945 fragments /65,532 bytes across six exact windows. Root selection 139 and logical helpers 359 pass per ABI; neutral root 54 / logical 26 mutations pass. Reading is 1/51; .2.1 owns stale present-tense gate guidance with repair and independent-verification children. All 99 Lua files remain baseline-identical; .1.2 is next. ADR0118 capacity, startup prerequisites and all earlier repairs remain.
 
@@ -3567,6 +3591,8 @@ All initially reached Lua package groups pass focused checks.
 - `2026-09-12`: Startup .3.6.0 independently verifies the frozen range plan before landing; detailed proof is retained in its startup node and the linked Knowledge card. No Lua source comprehension or new runtime gate result is claimed.
 
 ## Commit Log
+
+- `2026-11-30` .2.19.1: `LUA-STARTUP-READING.2.19.1: bound Lua entry explanation coverage`.
 
 - `2026-11-30` .2.18.1: `LUA-STARTUP-READING.2.18.1: honor explicit Lua action target slots`.
 

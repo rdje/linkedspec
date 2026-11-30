@@ -1771,8 +1771,13 @@ atomicity, snapshot and carrier verification remains under `.2.12.2`.
 spec without functions exposes an entry decision and two explanation steps. A
 single-rule spec, or the same two-rule spec with an unused function, returns
 `not_explainable` for `explain(spec:0)` despite retaining its selected entry rule.
-Lua `.2.19.1-.3` own coordinated expectation/model review, implementation and
-independent proof, alongside Julia's separately owned entry-coverage repair.
+Both supported Lua hosts reproduce the omission in seven of ten compiled
+inputs. Multi-rule controls expose the correct first marker, first rule
+and explicit selection. The planned repair supplies the existing decision
+and two steps whenever entry selection succeeds. The focused neutral
+comparison preserves all twenty frozen query responses. Native repair
+and independent carrier proof remain under Lua `.2.19.2/.3`, with shared
+counterpart coverage under `.2.19.4`.
 
 **Known Lua semantic limitations — call visibility and binding source:** a rule
 assigning `value = trim(" x ")` and returning value executes to x, but exposes no

@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-30 — bound Lua entry explanation coverage
+
+LUA-STARTUP-READING.2.19.1 verifies the entry explanation gap on both Lua hosts and establishes the existing decision shape for every successful selection. All twenty frozen query hashes agree in the proposed model comparison.
+
 ## 2026-11-30 — retain bare edges in the self-hosted grammar
 
 SESSION-STARTUP-READING.57.6.2 preserves the same bare-edge diagnostic fields after a header and on a body line. Dart accepts the exact canonical cursor patterns. The four self-hosted corpus fixtures reference the canonical source.
