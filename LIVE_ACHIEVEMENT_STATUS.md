@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua entry explanation coverage is specified and ready for implementation.
+Lua explains every successful entry selection on PUC Lua and LuaJIT. Counterpart repair is next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.19.1 bounds Lua entry explanation coverage.
+LUA-STARTUP-READING.2.19.2 restores entry explanations for single-rule and function-bearing specs.
 
 ## Next Action
 
-Implement Lua entry explanation for every successful selection under LUA-STARTUP-READING.2.19.2.
+Reproduce and repair counterpart omissions under LUA-STARTUP-READING.2.19.4.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.19.2 — Both Lua hosts explain ten success shapes at both ceilings and preserve twenty frozen query digests.
 - LUA-STARTUP-READING.2.19.1 — Both Lua hosts reproduce missing steps and twenty frozen hashes agree in the proposed model.
 - SESSION-STARTUP-READING.57.6.2 — Header and body diagnostics agree. Four fresh corpus cases pass on six runtime legs.
 - SESSION-STARTUP-READING.57.6.1 — Header and body bare targets agree in native Perl with exact physical lines.
@@ -29,7 +30,6 @@ Implement Lua entry explanation for every successful selection under LUA-STARTUP
 - LUA-STARTUP-READING.2.13.3 — Both Lua hosts pass focused wide input-slice and typed-location checks.
 - LUA-STARTUP-READING.2.13.5.2 — Perl wide remainders pass through normal Get, the direct helper and the book.
 - LUA-STARTUP-READING.2.13.5.1 — Perl rounding passes through normal Get, the direct helper and the book.
-- LUA-STARTUP-READING.2.13.1.4 — Large quotients and signed remainders pass on both Lua hosts.
 
 ## History
 

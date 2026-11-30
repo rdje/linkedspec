@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `7186055aa77af3dd78ef0b014495b75755738d25` — clean activation for Lua entry explanation scope.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.19.1`, subject `LUA-STARTUP-READING.2.19.1: bound Lua entry explanation coverage`.
-- active_work_unit: `LUA-STARTUP-READING.2.19.2` owns Lua entry explanation implementation.
+- activation_commit: `e2aa03d981c9f1727f6a5f5535df4c1635855387` — clean activation for Lua entry explanation implementation.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.19.2`, subject `LUA-STARTUP-READING.2.19.2: explain every successful Lua entry selection`.
+- active_work_unit: `LUA-STARTUP-READING.2.19.4` owns counterpart entry explanations and shared admission.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Emit the existing decision and ordered steps for every successful selected entry, preserve failure and source policy, and verify exact added projections with all twenty frozen queries.
+- next_action: Reproduce counterpart omissions through native explain and split the first bounded production repair, coordinating Julia .2.17.1.
 - in_flight_uncommitted: None after landing this slice; no running job.
-- latest_checkpoint: Both Lua hosts reproduce seven omitted success shapes, and an isolated model comparison preserves every frozen query hash. The native implementation is next.
-- current_home: Use lua-static-completion-sha-emitter-reading-and-conditional-gaps.md for the Lua entry expectation and scope. Independent counterpart proof remains .2.19.4-owned.
+- latest_checkpoint: Both Lua hosts explain all ten successful shapes at text and none, preserve failed selection and twenty frozen response digests, and pass the book example.
+- current_home: Use lua-static-completion-sha-emitter-reading-and-conditional-gaps.md for the repaired Lua entry expectation and counterpart scope. Independent Lua carrier proof remains .2.19.3-owned.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

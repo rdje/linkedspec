@@ -10,7 +10,7 @@ answers:
   - what did Lua SHA and emitter prefix reading verify
   - does Lua distinguish missing-rule and out-of-range-slot semantic diagnostics
 date: 2026-09-13
-status: group nineteen read; conditional entry repair and shared call/source repairs pending
+status: Lua entry explanations repaired with focused proof; independent and shared repairs pending
 tags: [lua, reading, semantic, bindings, entry-selection, source, sha256, generated-source]
 evidence: "LUA-STARTUP-READING.1.19 from 1d569ea18c7256d6d0b4493e57373a84df86879d reads 1,500 fragments /52,334 bytes. Source382, staged97 and remaining122 assertions pass on both installed hosts, 1,202 total. Nine complete observations per host and 18 query schemas retain call/binding/entry omissions plus distinct failure controls. Lua .2.19 and shared startup .22/.67.2 own repairs."
 reverify:
@@ -131,7 +131,7 @@ prove every internal diagnostic normalization case.
 
 ### Successful entry coverage on 2026-11-30
 
-On managed PUC 5.4.8 and LuaJIT, the public entry accessor agrees across
+Before `.2.19.2`, the public entry accessor agreed across
 22 observations covering 11 shapes at text and none source ceilings.
 The seven missing explanations include a single marker, a single
 markerless rule, a single explicit selection, a single rule with either
@@ -139,7 +139,7 @@ an unused or called function, multiple rules with an unused function,
 and interleaved functions with an explicit selection. The three
 multi-rule controls cover first marker, first rule and explicit selection.
 An unknown entry label produces failed compilation and no selection.
-All observations have `has_execution=false`.
+All observations had `has_execution=false`.
 
 `.2.19.1` requires every successful selection to retain
 `decision:entry:spec:0`, its two ordered explanation steps and both
@@ -156,9 +156,14 @@ including Unicode rule IDs from the privacy fixtures. Replay
 `validate_query_cases` in `tools/check_semantic_introspection_contract.py`
 against the original and augmented models. All 20 frozen responses and
 response hashes agree. The four complete fixture projections gain
-exactly 3 records and 2 relations each. `.2.19.2` will verify those
-specific additions while retaining the exact baseline model and query
-fixtures. Broader native/generated/transport proof remains
+exactly 3 records and 2 relations each. `.2.19.2` now emits those rows whenever
+the compiled outcome has a selected entry. The complete fixture assertions
+transfer the authored graph entry rows to the existing selected header and use
+the neutral kind ranks. The public graph regression fails on seven success
+shapes at both ceilings before the fix and passes with exact header, redaction,
+selected basis and order on managed PUC 5.4.8 and LuaJIT. The unchanged native
+admission consumer checks all twenty response digests on both hosts. Broader
+native/generated/transport proof remains
 `.2.19.3`-owned. Counterpart source gates remain in all four peer
 implementations, with Julia's existing .2.17 repair and shared
 `.2.19.4` coordinating the additional shared query cases.
@@ -226,4 +231,10 @@ not close source/runtime repairs or the earlier failed observation tests.
 
 ```text
   Verification: Lua .1.19 completes static projection and SHA reading and reads the emitter prefix in six complete windows: 1,500 fragments /52,334 bytes; cumulative 19/51, 24,151 fragments /971,258 bytes. All 99 Lua sources remain baseline-identical; 34 files are fully read. Source382, staged97 and remaining122 assertions pass per installed host, 1,202 total. Nine complete two-host observations and 18 query schemas retain the shared .22 call gate and .67.2 RHS-source omissions; Lua .2.19 owns conditional entry coverage and its impact/implementation/proof children. Missing-rule and slot-range controls retain distinct diagnostics. Neutral 6/20/128 and generated-source contract checks pass as qualified governance, not fresh runtime admission. All nineteen Lua repair roots and prior PUC observation failures remain open. Next .1.20 reads emitter, source-location and source-runtime ranges plus the spec AST prefix; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact preservation, memory, Knowledge, both histories, rendered book and normal hooks govern this reading/evidence commit.
+```
+
+# Exact closed .1.19 reading checkpoint field
+
+```text
+  Reading checkpoint: Three ranges consumed in six untruncated windows: static1291–1590,1591–1890,1891–2190,2191–2438; SHA1–187; emitter1–165. Reading and causal reconciliation are complete; exact observations and proof are in docs/knowledge/lua-static-completion-sha-emitter-reading-and-conditional-gaps.md.
 ```

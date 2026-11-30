@@ -3022,6 +3022,30 @@ local neutral_response = index:query_neutral(raw)
 local capabilities = index:capabilities()
 ```
 
+Lua can explain entry selection for any successfully selected rule, including
+a single rule and a spec with helper functions. The decision names the selected
+rule. Two ordered steps show whether the caller supplied a selector and how the
+first marker, first rule, or explicit selector resolved. Text detail shows the
+selected rule header. At `none`, the header and step summaries are withheld.
+
+```lua
+local linkedspec = require("linkedspec")
+local index = linkedspec.semantic_index("Only:\n /x/\n", {
+  logical_name = "only.spec",
+  source_detail_ceiling = "text",
+})
+local request = linkedspec.semantic_query_request("explain", {
+  subjects = { "spec:0" },
+  source = { detail = "text" },
+})
+local answer = index:query(request):to_json()
+assert(answer.ok and answer.snapshot.has_execution == false)
+assert(answer.records[1].facts.outcome == "rule:Only")
+assert(answer.records[1].source.excerpt == "Only:")
+assert(answer.records[2].facts.output_fact.value == "first_rule")
+assert(answer.records[3].facts.rule_code == "entry_first_rule")
+```
+
 Typed construction accepts ordinary option/list tables because their roles are known, copies them immediately,
 and returns a protected request. `query` accepts only that type. The raw entry instead requires exact JSON kinds:
 `json.harray` for every object, `json.array` for sequences, and `json.null` for null. Direct `json.decode` output is

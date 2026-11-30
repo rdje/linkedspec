@@ -23,6 +23,7 @@ end
 local linkedspec = require("linkedspec")
 local json = linkedspec.json
 local semantic_index_module = require("linkedspec.semantic_index")
+local with_entry_expectations = require("lua.test.semantic_entry_fixture")
 
 local function options(logical_name)
   return {
@@ -43,7 +44,7 @@ local function snapshot_by_id(model, snapshot_id)
 end
 
 local function expected_core(model)
-  local result = detached(snapshot_by_id(model, "calls"))
+  local result = with_entry_expectations(model, detached(snapshot_by_id(model, "calls")))
   result.id = nil
   result.fixture = nil
   local records = json.array()
@@ -182,8 +183,8 @@ local projection = core_subset(full_projection)
 local actual = materialize_sources(projection)
 local expected = materialize_sources(expected_core(model))
 
-check_equal(#projection.records, 18, "typed core record count")
-check_equal(#projection.relations, 16, "typed core relation count")
+check_equal(#projection.records, 21, "typed core record count")
+check_equal(#projection.relations, 18, "typed core relation count")
 check_equal(count_keys(projection.source_refs), 10, "typed core source-ref count")
 check_equal(json.encode(actual), json.encode(expected), "typed core governed deep equality")
 check_equal(#records_of_kind(projection, "staged_artifact"), 0, "staged records absent")
@@ -252,7 +253,7 @@ for _, id in ipairs({
 }) do
   check(relations[id], "relation present " .. id)
 end
-check_equal(count_relations(projection, "explained_by"), 2, "call explanation relation count")
+check_equal(count_relations(projection, "explained_by"), 4, "call and entry explanation relation count")
 
 local unicode_source = [[Top::
  /x/ -> Done {

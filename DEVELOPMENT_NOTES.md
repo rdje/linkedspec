@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-30 — explain every successful Lua entry selection
+
+The Lua projector now uses the compiled selection and its authored header without additional rule or function counts. The new public check fails on seven shapes before the change at both text and none. Full call, runtime and privacy fixtures combine the existing authored graph entry rows with each selected header and canonical order. Both Lua hosts pass the direct suites, the twenty frozen response digests and the rendered book example. Counterpart implementation stays .2.19.4-owned and independent Lua carrier proof stays .2.19.3-owned.
+
 ## 2026-11-30 — bound Lua entry explanation coverage
 
 Both Lua hosts retain successful selectors while omitting explanation for seven of ten compiled shapes under text and none. Four full fixture projections would add precisely three records and two relations. The neutral evaluator preserves all twenty frozen outputs and hashes with those records present. The native repair can retain complete fixtures with explicit added expectations and no fixture reblessing. .2.19.2 owns implementation and .2.19.4 coordinates the peer gates.

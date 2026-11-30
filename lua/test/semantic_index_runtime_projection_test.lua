@@ -6,6 +6,7 @@ local observation = require("linkedspec.semantic_observation")
 local semantic_index_module = require("linkedspec.semantic_index")
 local sha256 = require("linkedspec.sha256")
 local static_projection = require("linkedspec.semantic_static_projection")
+local with_entry_expectations = require("lua.test.semantic_entry_fixture")
 
 local assertions = 0
 local failures = {}
@@ -102,7 +103,7 @@ local function expected_snapshot(model, id)
       local result = json.decode(json.encode(snapshot))
       result.id = nil
       result.fixture = nil
-      return result
+      return with_entry_expectations(model, result)
     end
   end
   error("missing semantic model snapshot " .. id, 0)

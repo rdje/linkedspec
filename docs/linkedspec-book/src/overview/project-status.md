@@ -1767,17 +1767,12 @@ serializable, and finite one-shot zero-width recognition still succeeds. The
 existing public repetition diagnostics pass on PUC Lua and LuaJIT. Independent
 atomicity, snapshot and carrier verification remains under `.2.12.2`.
 
-**Known Lua semantic limitation — conditional entry explanations:** a two-rule
-spec without functions exposes an entry decision and two explanation steps. A
-single-rule spec, or the same two-rule spec with an unused function, returns
-`not_explainable` for `explain(spec:0)` despite retaining its selected entry rule.
-Both supported Lua hosts reproduce the omission in seven of ten compiled
-inputs. Multi-rule controls expose the correct first marker, first rule
-and explicit selection. The planned repair supplies the existing decision
-and two steps whenever entry selection succeeds. The focused neutral
-comparison preserves all twenty frozen query responses. Native repair
-and independent carrier proof remain under Lua `.2.19.2/.3`, with shared
-counterpart coverage under `.2.19.4`.
+**Lua entry explanations:** `explain(spec:0)` returns the selected rule and two
+ordered steps for every successful selection, including single-rule specs and
+specs with functions. The selected rule header supplies source evidence at the
+permitted detail. Unknown selectors still fail compilation. Focused checks on
+PUC Lua and LuaJIT preserve all twenty frozen query responses. Independent Lua
+carrier proof and counterpart alignment remain under `.2.19.3` and `.2.19.4`.
 
 **Known Lua semantic limitations — call visibility and binding source:** a rule
 assigning `value = trim(" x ")` and returning value executes to x, but exposes no

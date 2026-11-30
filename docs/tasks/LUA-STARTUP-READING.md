@@ -353,7 +353,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 50709 bytes; ordered range SHA-256 `996883ed5d7c8cbbf051fb6672c848c2bd7836f49d44713495cea70f80a89844`.
   Dependencies: .1.17 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Reading checkpoint: All two ranges consumed in six untruncated windows: runtime projection80–289; static projection1–150,151–450,451–750,751–1050,1051–1290. Reading and causal reconciliation are complete; exact source/runtime observations and proof are in docs/knowledge/lua-semantic-projector-reading-and-source-ownership-gaps.md.
+  Reading checkpoint: Exact original field in `docs/knowledge/lua-semantic-projector-reading-and-source-ownership-gaps.md`.
   Verification: Exact original field in `docs/knowledge/lua-semantic-projector-reading-and-source-ownership-gaps.md`.
   Commit: `LUA-STARTUP-READING.1.18 - read semantic projectors and own source and matcher repairs`
 
@@ -368,7 +368,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Baseline evidence: 1500 fragments / 52334 bytes; ordered range SHA-256 `69bb5c76b2bc703c39db1e27a4083c1f5658e33583d6abc9177d81ce668cda0c`.
   Dependencies: .1.18 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
-  Reading checkpoint: Three ranges consumed in six untruncated windows: static1291–1590,1591–1890,1891–2190,2191–2438; SHA1–187; emitter1–165. Reading and causal reconciliation are complete; exact observations and proof are in docs/knowledge/lua-static-completion-sha-emitter-reading-and-conditional-gaps.md.
+  Reading checkpoint: Exact original field in `docs/knowledge/lua-static-completion-sha-emitter-reading-and-conditional-gaps.md`.
   Verification: Exact original field in `docs/knowledge/lua-static-completion-sha-emitter-reading-and-conditional-gaps.md`.
   Commit: `LUA-STARTUP-READING.1.19 - complete static and SHA reading and own conditional entry repair`
 
@@ -2240,12 +2240,25 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — The book records the current omission and precise upcoming repair.
 
 - ID: `LUA-STARTUP-READING.2.19.2`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `e2aa03d981c9f1727f6a5f5535df4c1635855387`.
   Goal: Implement the agreed Lua entry-explanation coverage without incidental registry gates.
   Dependencies: .2.19.1 committed cleanly and any shared expectation prerequisite completed.
   Acceptance: Emit the three existing entry records and two relations on every successful selection, using the retained selection and header evidence. Preserve failure, privacy and canonical order. Compare full affected Lua fixtures against explicit added expectations and keep the twenty shared query digests exact. Keep helper-only projection under startup .22 separate.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Dual-ABI public explain RED/GREEN, full affected projections, twenty frozen native responses, neutral contract and book.
+  Canonical trigger: None; existing record and query contracts.
+  Claim verification: none: Deterministic regression assertions.
+  Verification: Seven RED shapes at both ceilings. All seven direct suites, twenty digests and the book example pass on both hosts.
+  Commit: `LUA-STARTUP-READING.2.19.2: explain every successful Lua entry selection`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Explain omits successful selections.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Static projection gates on rule and function counts.
+  - [x] **FIX** — Use the selected entry and its header.
+  - [x] **ADDRESSED (verified)** — Both Lua hosts pass all authored shapes.
+  - [x] **NO REGRESSION** — Failure, privacy and prior digests pass.
+  - [x] **LOCKSTEP** — Book and Knowledge match Lua behavior.
 
 - ID: `LUA-STARTUP-READING.2.19.3`
   Status: `pending`
@@ -3397,7 +3410,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.19.2` | `pending` | Retain Lua entry explanations for every successful selection. |
+| 1 | `LUA-STARTUP-READING.2.19.4` | `pending` | Repair counterpart entry explanations before shared admission. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
@@ -3445,6 +3458,8 @@ All initially reached Lua package groups pass focused checks.
 - None for authorized read-only continuation after .3.2. Lua reading is closed under ADR0119; absent full-component/PUC5.4 proof and all failed/excluded checks remain repair obligations. Installed5.5 native/generated nil-error tests remain failed under .2.2; declared5.4 proof remains pending. The baseline public-selector failure is tracked under startup .28.7 and is not a passing gate. The finite ADR0118 allowance and each actual candidate remain checked; startup .80 and all later verification/repair prerequisites retain their owners.
 
 ## Verification Log
+
+- `2026-11-30` .2.19.2: Both hosts pass explain, exact fixtures and twenty digests.
 
 - `2026-11-30` .2.19.1: Both hosts agree on 22 observations. Adding the missing evidence preserves twenty frozen query hashes.
 
@@ -3582,7 +3597,7 @@ All initially reached Lua package groups pass focused checks.
 
 - `2026-09-12` .1.2: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-12` .1.1: Lua .1.1 reads README lines 1–945 completely: 945 fragments /65,532 bytes across six exact windows. Root selection 139 and logical helpers 359 pass per ABI; neutral root 54 / logical 26 mutations pass. Reading is 1/51; .2.1 owns stale present-tense gate guidance with repair and independent-verification children. All 99 Lua files remain baseline-identical; .1.2 is next. ADR0118 capacity, startup prerequisites and all earlier repairs remain.
+- `2026-09-12` .1.1: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
 - `2026-09-12` .4.2: Explicit ADR0118 approval admits exactly eleven finite Lua evidence controls and the .14-only focused/receipt exception. The complete actual-plus-57-unit reserve fits; independent and production history models agree on four rollovers per collection. Actual routing functions pass 125 threshold and 54 authorization cases. Previous source, cards, decisions, task evidence and immutable history remain exact. Lua .4/.4.2 close; source reading remains 0/51 and .1.1 follows the clean commit. Later verification and startup repair prerequisites remain unchanged.
 
@@ -3591,6 +3606,8 @@ All initially reached Lua package groups pass focused checks.
 - `2026-09-12`: Startup .3.6.0 independently verifies the frozen range plan before landing; detailed proof is retained in its startup node and the linked Knowledge card. No Lua source comprehension or new runtime gate result is claimed.
 
 ## Commit Log
+
+- `2026-11-30` .2.19.2: `LUA-STARTUP-READING.2.19.2: explain every successful Lua entry selection`.
 
 - `2026-11-30` .2.19.1: `LUA-STARTUP-READING.2.19.1: bound Lua entry explanation coverage`.
 
@@ -3737,6 +3754,8 @@ All initially reached Lua package groups pass focused checks.
 - `SESSION-STARTUP-READING.3.6.0 - freeze exact Lua reading ownership and capacity intake` owns creation of this plan.
 
 ## Changelog
+
+- `2026-11-30` .2.19.2: Explain every successful Lua entry.
 
 - `2026-11-27` .2.24.12: Remove duplicate stdout logs.
 

@@ -2225,8 +2225,8 @@ local function build_compiled(context)
 
   relations[#relations + 1] = relation("contains", SPEC_ID, SOURCE_ID, 0, nil)
   extend_call_core(context, scans_by_label, source_refs, records, relations)
-  if #parsed.functions == 0 and #compiled.compiled_rule_order > 1 and selected ~= nil then
-    add_entry_explanation(records, relations, selected, record_sources[rule_id(selected.label)])
+  if selected ~= nil then
+    add_entry_explanation(records, relations, selected, record_sources[selected_rule_id])
   end
   canonicalize(records, relations)
   local snapshot = json.harray({

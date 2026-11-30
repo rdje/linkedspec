@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-30 — explain every successful Lua entry selection
+
+LUA-STARTUP-READING.2.19.2 emits the existing entry decision and two steps even for a single rule or a spec with functions. Both Lua hosts pass public selection, failed-selection, privacy, full projection and book checks with all twenty frozen response digests intact.
+
 ## 2026-11-30 — bound Lua entry explanation coverage
 
 LUA-STARTUP-READING.2.19.1 verifies the entry explanation gap on both Lua hosts and establishes the existing decision shape for every successful selection. All twenty frozen query hashes agree in the proposed model comparison.

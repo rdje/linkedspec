@@ -333,6 +333,109 @@ check_equal(default_rule.facts.is_repetition, false, "Default neutral repetition
 check_equal(default_rule.facts.rep_min, json.null, "Default neutral minimum")
 check_equal(default_rule.facts.rep_max, json.null, "Default neutral maximum")
 
+local two_rules = "First:\n /x/\nSecond:\n /y/\n"
+local first_marker = "First:\n /x/\nMarked::\n /y/\nLater::\n /z/\n"
+local fn = "fn echo(value) { return(value) }\n"
+local single = "Single:\n /x/\n"
+local marked = "Marked::\n /y/\n"
+local called = "Marked::\n /y/ -> Marked { return(echo(match_text())) }\n"
+local cases = {
+  { "single marker", marked, "Marked::", "first_marker" },
+  { "single markerless", single, "Single:", "first_rule" },
+  { "single explicit", single, "Single:", "explicit_selector", "Single" },
+  { "single unused function", fn .. marked, "Marked::", "first_marker" },
+  { "single called function", fn .. called, "Marked::", "first_marker" },
+  { "multiple markers", first_marker, "Marked::", "first_marker" },
+  { "multiple markerless", two_rules, "First:", "first_rule" },
+  { "multiple explicit", first_marker, "Later::", "explicit_selector", "Later" },
+  { "multiple unused function", fn .. first_marker, "Marked::", "first_marker" },
+  { "multiple interleaved function", "First::\n /x/\n" .. fn .. called,
+    "Marked::", "explicit_selector", "Marked" },
+  { "missing entry", single, nil, nil, "Missing" },
+}
+local selection_bases = {
+  first_marker = "first_authored_marker",
+  first_rule = "first_authored_rule",
+  explicit_selector = "explicit_selector",
+}
+local selection_steps = {
+  first_marker = "entry_first_marker",
+  first_rule = "entry_first_rule",
+  explicit_selector = "entry_explicit_rule",
+}
+local decision_id = "decision:entry:spec:0"
+for _, case in ipairs(cases) do
+  local label, source, header, basis, selector = case[1], case[2], case[3], case[4], case[5]
+  for _, ceiling in ipairs({ "text", "none" }) do
+    local context = label .. " (" .. ceiling .. ") "
+    local index = linkedspec.semantic_index(source, options("entry-coverage.spec", ceiling, selector))
+    local selected = index:entry_selection()
+    local answer = index:query(linkedspec.semantic_query_request("explain", {
+      subjects = { "spec:0" }, source = { detail = ceiling },
+    })):to_json()
+    check_equal(answer.snapshot.has_execution, false, context .. "static snapshot")
+    if header == nil then
+      check_equal(selected, nil, context .. "no selection")
+      check_equal(answer.snapshot.state, "failed_compilation", context .. "failed selection")
+      check_equal(answer.ok, false, context .. "no entry explanation")
+      check_equal(#answer.records, 0, context .. "no entry records")
+      check_equal(#answer.relations, 0, context .. "no entry relations")
+      check_equal(answer.diagnostics[1].fields.reason, "not_explainable", context .. "reason")
+    else
+      local rule = header:match("^[^:]+")
+      local rule_id = "rule:" .. rule
+      check_equal(selected.label, rule, context .. "entry label")
+      check_equal(selected.basis, selection_bases[basis], context .. "selection basis")
+      check_equal(answer.snapshot.state, "compiled", context .. "successful selection")
+      check_equal(answer.ok, true, context .. "entry explain succeeds")
+      check_equal(#answer.records, 3, context .. "entry record count")
+      check_equal(#answer.relations, 2, context .. "entry relation count")
+      if answer.ok then
+        local decision, first, second = answer.records[1], answer.records[2], answer.records[3]
+        check_equal(decision.id, decision_id, context .. "decision id")
+        check_equal(decision.owner_id, "spec:0", context .. "decision owner")
+        check_equal(decision.facts.outcome, rule_id, context .. "decision outcome")
+        check_equal(first.facts.rule_code,
+          selector and "entry_explicit_selector" or "entry_explicit_selector_absent",
+          context .. "selector step")
+        check_equal(second.facts.rule_code, selection_steps[basis], context .. "resolution step")
+        check_equal(json.encode(first.facts.output_fact), json.encode(json.harray({
+          record_id = "spec:0", path = "/facts/entry_selection_basis", value = basis,
+        })), context .. "basis fact")
+        check_equal(json.encode(second.facts.output_fact), json.encode(json.harray({
+          record_id = "spec:0", path = "/facts/entry_rule_id", value = rule_id,
+        })), context .. "rule fact")
+        for ordinal, step in ipairs({ first, second }) do
+          local step_id = "explanation:" .. decision_id .. ":" .. (ordinal - 1)
+          local edge = answer.relations[ordinal]
+          check_equal(step.id, step_id, context .. "step id")
+          check_equal(step.order, ordinal - 1, context .. "step order")
+          check_equal(edge.kind, "explained_by", context .. "relation kind")
+          check_equal(edge.from_id, decision_id, context .. "relation source id")
+          check_equal(edge.to_id, step_id, context .. "relation target id")
+          check_equal(edge.order, ordinal - 1, context .. "relation order")
+          check_equal(json.encode(edge.evidence_ids), json.encode(json.array({ rule_id })),
+            context .. "relation evidence")
+          check_equal(json.encode(edge.source), json.encode(decision.source), context .. "relation source")
+          check_equal(json.encode(step.source), json.encode(decision.source), context .. "step source")
+          if ceiling == "none" then
+            check_equal(step.facts.summary, json.null, context .. "summary withheld")
+            check_equal(step.redactions[1], "/facts/summary", context .. "redaction identifies summary")
+          end
+        end
+        if ceiling == "none" then
+          check_equal(decision.source, json.null, context .. "header withheld")
+        else
+          local start_byte, end_byte = source:find(header, 1, true)
+          check_equal(decision.source.excerpt, header, context .. "authored header")
+          check_equal(decision.source.span.start_byte, start_byte - 1, context .. "header start")
+          check_equal(decision.source.span.end_byte, end_byte, context .. "header end")
+        end
+      end
+    end
+  end
+end
+
 local implementation = read_file("lua/src/linkedspec/semantic_static_projection.lua")
 for _, forbidden in ipairs({
   'require("linkedspec.spec_parser")',

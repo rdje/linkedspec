@@ -26,6 +26,7 @@ local semantic_index_module = require("linkedspec.semantic_index")
 local outcome_builder = require("linkedspec.semantic_compilation_outcome")
 local projector = require("linkedspec.semantic_static_projection")
 local spec_ast = require("linkedspec.spec_ast")
+local with_entry_expectations = require("lua.test.semantic_entry_fixture")
 
 local fixture_root = "capability_conformance/semantic_introspection/"
 local source = read_file(fixture_root .. "calls_and_staging.spec")
@@ -41,7 +42,7 @@ local function expected_complete()
       local result = detached(snapshot)
       result.id = nil
       result.fixture = nil
-      return result
+      return with_entry_expectations(model, result)
     end
   end
   error("missing calls semantic snapshot", 0)
@@ -185,8 +186,8 @@ local options = {
 local index = linkedspec.semantic_index(source, options)
 local projection = semantic_index_module._static_projection_for_testing(index)
 
-check_equal(#projection.records, 22, "complete record count")
-check_equal(#projection.relations, 25, "complete relation count")
+check_equal(#projection.records, 25, "complete record count")
+check_equal(#projection.relations, 27, "complete relation count")
 check_equal(count_keys(projection.source_refs), 10, "complete source-ref count")
 check_equal(json.encode(materialize_sources(projection)),
   json.encode(materialize_sources(expected_complete())), "complete governed deep equality")
