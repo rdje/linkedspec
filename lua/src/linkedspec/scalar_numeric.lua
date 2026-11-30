@@ -111,6 +111,7 @@ end
 
 local CHUNK_WIDTH = 4
 local CHUNK_BASE = 10000
+local MAX_PRODUCT_CHUNKS = math.ceil(309 / CHUNK_WIDTH)
 
 local function add_magnitude(chunks, value)
   -- Reading digits avoids negating the minimum signed integer.
@@ -190,6 +191,56 @@ local function subtract_values(left, right)
     return tonumber(integer_text(exact_sum({ left, right }, true)))
   end
   return left - right
+end
+
+local function multiply_magnitudes(left, right)
+  local product = {}
+  for right_index, right_chunk in ipairs(right) do
+    local carry = 0
+    for left_index, left_chunk in ipairs(left) do
+      local index = left_index + right_index - 1
+      local total = (product[index] or 0) + left_chunk * right_chunk + carry
+      product[index] = total % CHUNK_BASE
+      carry = math.floor(total / CHUNK_BASE)
+    end
+    if carry > 0 then product[#left + right_index] = carry end
+  end
+  return product
+end
+
+local function exact_product(values)
+  local magnitude = { 1 }
+  local is_negative = false
+  for _, value in ipairs(values) do
+    if value < 0 then is_negative = not is_negative end
+    local factor = {}
+    add_magnitude(factor, value)
+    magnitude = multiply_magnitudes(magnitude, factor)
+    -- Later nonzero integer factors cannot shrink a product beyond binary64.
+    if #magnitude > MAX_PRODUCT_CHUNKS then return math.huge end
+  end
+  return tonumber(integer_text(magnitude, is_negative))
+end
+
+local function multiply_values(values)
+  for _, value in ipairs(values) do
+    if value == 0 then return 0 end
+  end
+
+  local product = 1
+  for _, value in ipairs(values) do
+    -- The half-range margin makes the floating check conservative near the limit.
+    if is_host_integer(product) and is_host_integer(value) and
+        math.abs(product * (value + 0.0)) >= math.maxinteger / 2 then
+      product = exact_product({ product, value })
+      if not is_host_integer(product) and all_host_integers(values) then
+        return exact_product(values)
+      end
+    else
+      product = product * value
+    end
+  end
+  return product
 end
 
 local function divide_chunk(remainder, chunk, divisor)
@@ -279,8 +330,7 @@ function M.evaluate(name, args)
   if name == "num_add" then
     result = sum_values(values)
   elseif name == "num_mul" then
-    result = 1
-    for _, value in ipairs(values) do result = result * value end
+    result = multiply_values(values)
   elseif name == "num_sub" then
     result = subtract_values(values[1], values[2])
   elseif name == "num_div" then

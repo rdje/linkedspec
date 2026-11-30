@@ -1901,9 +1901,26 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — The mdBook example executes on both hosts.
 
 - ID: `LUA-STARTUP-READING.2.13.1.3`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `5c4a436971e9de4c6123a92c7021b4cc0b6a1f2c`.
+  Scope: Lua integer product fallback and validated zero/non-finite result behavior.
+  Task cap: Route two exact verification log rows to the coverage card.
   Goal: Preserve products across the signed range and non-finite-result boundary.
   Acceptance: Preserve exact in-range integers, signs, finite wide magnitudes and valid zero products without wrapping.
+  Verification tier: `focused`
+  Focused checks: Public dual-ABI RED/GREEN, neutral55, exact product oracle and book example/render.
+  Canonical trigger: None. Broader arithmetic proof stays .2.13.2-owned.
+  Claim verification: none: Deterministic represented product and validity cases.
+  Verification: Both hosts retain sign and zero. PUC uses exact products at signed and floating limits. Public and mdBook examples pass.
+  Commit: `LUA-STARTUP-READING.2.13.1.3: preserve Lua products across signed boundaries`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — PUC wraps and LuaJIT loses a zero after non-finite multiplication.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The product loop relied on signed or floating host intermediates.
+  - [x] **FIX** — Check zero after argument validation and multiply wide integer factors exactly.
+  - [x] **ADDRESSED (verified)** — Signed, finite, invalid and zero cases pass on both hosts.
+  - [x] **NO REGRESSION** — Neutral, unary and additive checks pass.
+  - [x] **LOCKSTEP** — The mdBook example executes on both hosts.
 
 - ID: `LUA-STARTUP-READING.2.13.1.4`
   Status: `pending`
@@ -3155,7 +3172,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.13.1.3` | `pending` | Preserve Lua products across signed limits. |
+| 1 | `LUA-STARTUP-READING.2.13.1.4` | `pending` | Preserve exact quotients and divisor-signed remainders. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
@@ -3248,9 +3265,9 @@ All initially reached Lua package groups pass focused checks.
 
 - `2026-09-13` .1.46: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-13` .1.45: Lua .1.45 reads three exact ranges in nine complete windows: 1,500 fragments /59,366 bytes; cumulative 45/51, 63,040 fragments /2,401,656 bytes. All 99 Lua sources remain baseline-identical; 83 files are fully read. Query 571 and native-prefix 41 assertions pass per installed host; generated observation passes 80/80 on LuaJIT and remains FAIL 79/80, exit1, on PUC5.5 for the known nil-error identity difference. Total proof is 1,383/1,384, with the failure retained under .2.2. Existing .2.1 gains exact observation-stage/identity qualifications; no new repair node. All thirty-three repair roots and earlier exclusions/failures remain open. Next .1.46 reads the native-observation suffix and four semantic-test ranges, including the required notes rollover; named arguments and startup/ADR0118 prerequisites remain unchanged.
+- `2026-09-13` .1.45: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-13` .1.44: Lua .1.44 reads five exact ranges in eight complete windows: 1,500 fragments /58,471 bytes; cumulative 44/51, 61,540 fragments /2,342,290 bytes. All 99 Lua sources remain baseline-identical; 81 files are fully read, including the package runner. Each installed host passes seven package groups with the embedded 392 gap consumer, semantic core 136/staged 97/foundation 122 assertions, and 12 independent SHA-prefix vectors. These are 1,518 counted assertions/vectors plus 14 package groups with overlap explicit; no full-query claim. Existing .2.1 gains precise semantic-stage/count and prior-defect qualifications; no new repair node. All thirty-three repair roots, native-error exclusions and earlier failures remain open. Next .1.45 reads the query-kernel suffix, generated-observation test and native-observation prefix; named arguments and startup/ADR0118 prerequisites remain unchanged.
+- `2026-09-13` .1.44: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
 - `2026-09-13` .1.43: Lua .1.43 reads package lines 7853-9352 in eight complete windows: 1,500 fragments /52,604 bytes; cumulative 43/51, 60,040 fragments /2,283,819 bytes. All 99 Lua sources remain baseline-identical; 77 files are fully read. Both installed hosts pass 28 complete selected package groups each, 56 total: inline/statement/while controls, scalar numeric and logical contracts, selector rejection, uniform bindings, child push and copied collections. Existing .2.1 gains precise direct-write/numeric and historical control-stage qualifications; no new repair node. All thirty-three repair roots, native-error exclusions and earlier failures remain open. Next .1.44 completes the package runner and reads the four owned semantic-test ranges; named arguments and startup/ADR0118 prerequisites remain unchanged.
 

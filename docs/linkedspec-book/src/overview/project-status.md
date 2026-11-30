@@ -1861,11 +1861,13 @@ large integer results. Both Lua hosts pass a finite large-mean control and the
 [Lua sums example](../dsl/values-containers-and-flow-helpers.md#lua-sums-differences-and-means).
 Independent verification remains under `.2.13.2`.
 
-**Known Lua numeric limitations — products, quotients and remainders:** PUC Lua
-5.4.8 still returns `0` for `num_mul(4611686018427387904,4)`. Product repair is
-scheduled under `.2.13.1.3`. Large integer quotients and divisor-signed remainders
-remain under `.2.13.1.4`. Perl near-half rounding and wide remainder repairs are
-scheduled under `.2.13.5`.
+**Lua products:** PUC Lua now retains the sign and magnitude of a wide integer
+product. Both hosts preserve a valid zero operand and reject non-finite results.
+See the [Lua product example](../dsl/values-containers-and-flow-helpers.md#lua-products).
+
+**Known Lua numeric limitations — quotients and remainders:** exact large integer
+quotients and divisor-signed remainders remain under `.2.13.1.4`. Perl near-half
+rounding and wide remainder repairs are scheduled under `.2.13.5`.
 
 **Known Lua semantic limitation — copied diagnostic null becomes an object:**
 a synthetic recognized diagnostic field `{"item":null,"flag":false}` becomes

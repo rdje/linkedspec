@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-30 — preserve Lua products across signed boundaries
+
+Products near the signed limit use the existing decimal chunks with one final projection for all-integer inputs. The minimum signed integer remains exact when a later sign brings the result into range. Both hosts preserve a validated zero even after factors whose product would exceed binary64. Public regressions, the independent exact-integer cases, neutral contract and book example pass. Quotient and remainder remain separately owned.
+
 ## 2026-11-30 — preserve Lua sums and means across signed boundaries
 
 Native additions that fit stay on the existing path. All-integer overflow falls back to exact decimal chunks and a single projection. Mean and even median divide the exact sum before conversion, preserving cancellation, maximum integer and nearby fractional decisions. Both hosts pass the public RED/GREEN and book examples. Independently derived exact integer and rational boundary cases pass on PUC Lua. Product and quotient/remainder implementation remain separately owned.

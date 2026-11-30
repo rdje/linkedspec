@@ -135,6 +135,22 @@ Top::
  }
 ```
 
+### Lua products
+
+PUC Lua keeps an all-integer product exact until it selects the result's host
+number. A final signed integer stays exact. A wider finite magnitude becomes a
+floating-point value. Both Lua runtimes return zero when a validated operand
+is zero and return `undef` for a product outside the finite range.
+
+For input `x`, this spec returns `[18446744073709551616,-9223372036854775808,0]`
+on both hosts.
+
+```text
+Top::
+ /x/
+ E { return([num_mul(4611686018427387904,4), num_mul(4611686018427387904,2,-1), num_mul(99,0)]) }
+```
+
 ### Current Dart lexical ordering
 
 Dart lexical helpers now compare valid strings in Unicode scalar order. The

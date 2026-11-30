@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-30 — preserve Lua products across signed boundaries
+
+LUA-STARTUP-READING.2.13.1.3 preserves wide PUC Lua integer products and returns zero for any fully validated product containing zero. Both Lua hosts pass the focused product regression and mdBook example.
+
 ## 2026-11-30 — preserve Lua sums and means across signed boundaries
 
 LUA-STARTUP-READING.2.13.1.2 preserves signed sums, differences, ranges and exact integer means. Both Lua hosts preserve a finite mean when its floating sum overflows. Public and book examples pass.

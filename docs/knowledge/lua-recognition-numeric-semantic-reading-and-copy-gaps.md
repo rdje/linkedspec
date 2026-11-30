@@ -12,7 +12,7 @@ answers:
   - which task owns Lua semantic diagnostic null preservation
   - which current Lua semantic foundation and scoped binding checks passed
 date: 2026-09-12
-status: Lua unary arithmetic, sums, differences and means focused-checked; products, quotient/remainder and diagnostic copy remain open
+status: Lua unary arithmetic, sums, differences, means and products focused-checked; quotient/remainder and diagnostic copy remain open
 tags: [lua, reading, numeric, recognition, semantic, diagnostics, null, validation]
 evidence: "LUA-STARTUP-READING.1.16 reads 1500 fragments /46858 bytes from 1c74ad498b0e1448d43739e4c7cabf496a646ea9. Source382, outcome122, scoped26 and boundary10 controls pass per host, 1080 assertions total. Native/reconstructed numeric observations and isolated diagnostic-copy observations have separate repair ownership. Nine Perl Get/lowering cases and neutral numeric55/18 plus semantic6/20/128 checks pass. Cumulative16/51,19651 fragments/815109 bytes."
 reverify:
@@ -117,7 +117,16 @@ Adding a fraction to an already rounded quotient produced `9007199254740992`
 in the initial candidate. The floating mean fallback scales terms when their
 native sum is non-finite. A sum whose own result is non-finite still returns null.
 The public sums fixture, unary and reducer controls, neutral scalar contract and
-book example pass on both hosts. Product and remainder owners remain separate.
+book example pass on both hosts.
+
+`.2.13.1.3` keeps the native multiplication path for products comfortably
+inside the host integer range. Near the signed limit it multiplies exact
+decimal chunks. All-integer products project once after applying the final
+sign, so `2^62 * 2 * -1` remains the minimum integer and `2^62 * 4` becomes
+the finite float `2^64`. A zero may appear anywhere after all arguments pass
+validation, including a product whose earlier operands would exceed the
+floating range. Both hosts pass exact signed, wide finite, invalid and
+non-finite controls. Quotient and remainder remain `.2.13.1.4`-owned.
 
 Fresh Perl Get and Lua public probes use the same zero-regex `Top` action edge to
 the `/x/` `Done` rule on input `x`. The source expression is placed in

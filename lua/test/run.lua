@@ -8634,6 +8634,39 @@ Done:
   assert_equal(scalar_numeric.evaluate_reducer("num_sum", { pair }), json.null, "non-finite sum")
 end)
 
+test("runtime products preserve represented numeric boundaries", function()
+  local values = execute_uniform_binding_source([[
+Top::
+ -> Done {
+   return([
+     num_mul(4611686018427387904,4), num_mul(-9223372036854775808,-1),
+     num_mul(4611686018427387904,2,-1), num_mul(9223372036854775807,-1),
+     num_mul(-4611686018427387904,4), num_mul(9223372036854775807,1,0.5),
+     num_mul(7,-2,3), num_mul(7,0), num_mul(0,true), num_mul(1)
+   ])
+ }
+Done:
+ /x/
+]], "x")
+  local wide = 9223372036854775808.0
+  local maximum = json.decode("9223372036854775807")
+  assert_json_equal(values, json.array({
+    18446744073709551616.0, wide, -wide, -maximum,
+    -18446744073709551616.0, 4611686018427387904.0, -42, 0, json.null, json.null,
+  }), "signed products")
+  if math.type then
+    assert_equal(math.type(values[1]), "float", "wide product projects to float")
+    assert_equal(math.type(values[3]), "integer", "final signed product fits")
+  end
+
+  local huge_integer_product = {}
+  for index = 1, 20 do huge_integer_product[index] = maximum end
+  assert_equal(scalar_numeric.evaluate("num_mul", huge_integer_product), json.null, "non-finite product")
+  huge_integer_product[#huge_integer_product + 1] = 0
+  assert_equal(scalar_numeric.evaluate("num_mul", huge_integer_product), 0, "zero in huge product")
+  assert_equal(scalar_numeric.evaluate("num_mul", { 1e308, 1e308, 0.0 }), 0, "zero in floating product")
+end)
+
 test("runtime logical helpers are eager boolean values over typed truthiness", function()
   local source = uniform_binding_action_source([[
 seen = []
