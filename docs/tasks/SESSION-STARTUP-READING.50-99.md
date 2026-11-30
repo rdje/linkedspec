@@ -418,9 +418,9 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.57`
   Status: `pending`
-  Goal: Reject discarded named and malformed selectors on AND bare edges.
+  Goal: Preserve valid bare action selectors and reject forbidden bare blind selectors.
   Dependencies: prerequisite .3/.4/.5; coordinate rule-local cursor and inter-match gap authored-slot authority.
-  Children: `.57.1`, `.57.2`, `.57.3`, `.57.4`
+  Children: `.57.1`, `.57.2`, `.57.3`, `.57.4`, `.57.5`
   Acceptance: Blind ownership must not silently discard authored selector syntax. Preserve unselected bare
     calls and valid explicit action selectors; keep this defect separate from existing Perl return-path .27.
 - ID: `SESSION-STARTUP-READING.57.1`
@@ -463,11 +463,18 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
 - ID: `SESSION-STARTUP-READING.57.4`
   Status: `pending`
   Goal: Close selector-rejection public teaching and supported backend/carrier recurrence.
-  Dependencies: .57.2, .57.3.
+  Dependencies: .57.2, .57.3, .57.5.
   Acceptance: Audit remaining backends, own/fix additional gaps, verify complete supported reconstructed/
     generated/emitted routes, document explicit action selector examples and forbidden blind forms, and
     run canonical public/cross-backend closeout without renewing broader parity from narrow fixtures.
   Verification: `pending`
+  Commit: `pending`
+- ID: `SESSION-STARTUP-READING.57.5`
+  Status: `pending`
+  Goal: Admit compact single-target indexed bare actions in Perl.
+  Dependencies: ADR 0044 and clean Lua .2.18.1 checkpoint; keep .57.3 blind normalization separate.
+  Acceptance: In Default/OR, `Child[1] { return(match_text()) }` selects the same slot as the explicit edge. Reproduce with normal Get and distinguish paragraph admission from typed lowering. Cover named and numeric selectors, bare attached blocks and fluent continuations, forbidden AND index, and malformed tail controls. Preserve source selector identity; update the book after focused verification.
+  Verification: Pending; fresh Get rejects the compact numeric action before normalization. `Validation.pm`'s single-member guard permits bracketed labels at end of line and for groups but misses the attached single-target form. Lua selects b. Schedule immediately after Lua .2.18.1.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.58`
   Status: `pending`
@@ -1054,6 +1061,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     selector controls without silently adopting new syntax or accepting only the first target.
   Verification: `pending` repair — .3.3.33 per-target-index controls yield one blockless Rust edge versus
     two Perl edges. Rust scans a final group selector only, then drops the unrecognized action remainder.
+  Lua recurrence: .2.18.1 verifies Perl consumes `/x/ -> Child[1] | Other[0] { return(match_text()) }` as two edges. Lua rejects the member because it parses all labels before one shared selector. Preserve the separate default/shared-selector controls when repairing.
   Commit: `pending`
 
 - ID: `SESSION-STARTUP-READING.70.3`

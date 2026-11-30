@@ -17,8 +17,11 @@ reverify: "bash tools/run_lua_project_data.sh puc lua/test/sparse_and_structural
 interpreter.lua and_required_steps builds one private execution-only list per
 invocation. Edge-only reversed/duplicate/cross dependencies keep authored action
 occurrences, even when several refer to one immutable physical pattern. Increasing
-local sparse references and parent/mixed/no-edge cases retain every structural
+local sparse references and rules without action edges retain every structural
 regex slot, including edgeless delimiters. Full entry/boundary catalogs stay intact.
+As of Lua `.2.18.1`, a same-line parent declaration does not change that choice.
+Cross-rule, reordered and repeated selectors use written dependency order even
+when they share a line with a regex declaration.
 
 regex_once sequences the list even with only one catalog pattern; accept_match
 executes only the selected action occurrence. Logical target/index drives ordered

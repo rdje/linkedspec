@@ -17,7 +17,7 @@ docs/linkedspec-book/src/development/documentation-workflow.md	JULIA-STARTUP-REA
 docs/linkedspec-book/src/development/local-ci-and-regression.md	LUA-STARTUP-READING.2.2.1	bd48933a9b11c976a7a3e04bff79797d82164a33d0627799f5b9dc9703faccab
 docs/linkedspec-book/src/development/macos-rust-launch-latency.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	fa7d0935c2f9ee4a3b9f2a0ab30ff1ac9efdbac5b899e362eec7c5e637e162d0
 docs/linkedspec-book/src/development/regression-fixtures.md	DART-STARTUP-READING.2.24.2	e689476e197c2106c6e95f0745e02a395346499f3eafb88b5b6ff5860fb35eaf
-docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md	LUA-STARTUP-READING.2.24.10	58e22d22813bd97c22d6566b08e5699f50ad7f232d6d1a3f2698b9174bae9f98
+docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md	LUA-STARTUP-READING.2.18.1	729dee68ec0496f5713f3ef9ca7783e32de16976233a77fa0eb9f681add78905
 docs/linkedspec-book/src/dsl/action-model-and-helper-surface.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f72bd0aafa79c016a81ef37c8bbc24973cd55ae1ac8fa5bb39484af04a1ebfe3
 docs/linkedspec-book/src/dsl/actionir-lowering-mental-model.md	DART-STARTUP-READING.2.24.2	d0cd90527b94e0b9365a7f4919713fb8fe9335fc58d8415e0d55b44189ea8279
 docs/linkedspec-book/src/dsl/capture-marks-and-source-locations.md	DART-STARTUP-READING.2.24.2	ecabc4091b005b92c6a560fea9c69d01ada34e635df1114d761942ea6ca2d876
@@ -29,7 +29,7 @@ docs/linkedspec-book/src/dsl/values-containers-and-flow-helpers.md	LUA-STARTUP-R
 docs/linkedspec-book/src/index.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0a129e808fb3fb6b21787091bc31a081d060c1ac0edc44f9645171a0ef254b23
 docs/linkedspec-book/src/overview/design-rationale.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	7f6cdde29a314bfbe0cbf740f2b9f8478848f5b7e9138ac2fd768468587e10f6
 docs/linkedspec-book/src/overview/documentation-layers.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	575cf2ce303ca06292dd7a734ccf9f5f709f45ecd1b974c0d7663915bfc2b1ee
-docs/linkedspec-book/src/overview/project-status.md	LUA-STARTUP-READING.2.17.1	fef82f3efc47d8a255fb33e86717c31eb7cb034271940514c19a5227d08ec96e
+docs/linkedspec-book/src/overview/project-status.md	LUA-STARTUP-READING.2.18.1	fe77e775c9a028daa2aa8396e970bec70eb0cfe46e9794156f3d94d4359e0090
 docs/linkedspec-book/src/overview/what-is-linkedspec.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	70d72dc417a0cf43bb2e14cdd8719f2c3dbad354fd2d7d9bbf25633e0d911fe1
 docs/linkedspec-book/src/public-api/descriptor-introspection.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	1e957803415adaba23b15a32f2388a9d71a041716689e8045fa799b852d7cae0
 docs/linkedspec-book/src/public-api/get-and-get-parser.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2a635657ca19e3602f1fff742564589468d1b3479ff5813aeed87295c0a58464

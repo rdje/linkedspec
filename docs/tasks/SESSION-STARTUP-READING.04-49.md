@@ -435,6 +435,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
     own-regex prohibition from the existing Perl failure; ask the director if normative intent remains unresolved.
     Define the required handler/return cases and bounded implementation children before changing behavior.
   Verification: `pending` — the existing lifecycle drift card records the debt; `.31` reverified it. Julia .1.7 adds the no-edge Child:AND E-only case: generated source has no authored E write/return; exact reference controls live in docs/knowledge/julia-recognition-effect-integration-gap.md.
+  Additional Perl AND case: Lua .2.18.1 observes `Top[1],Top[0]` selected in order on `ba`. The emitted `and_acode_seq` preserves both pushes but skips `E { return(copy(hits)) }` and returns its empty collection. Include the explicit reversed dependency shape alongside the existing no-edge cases.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.27.2`
   Status: `pending`

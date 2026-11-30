@@ -83,6 +83,60 @@ check_value("cross_target", [[Top::
 First: /a/
 Second: /a/
 ]], "a", '"second"')
+local explicit_child = [[Top::
+ /x/ -> Child[1] {return(match_text())}
+Child:
+ /a/
+ second=/b/
+]]
+check_value("explicit_child_misses_parent_text", explicit_child, "x", "null")
+check_value("explicit_child_matches_selected_text", explicit_child, "xb", '"b"')
+check_value("explicit_named_child_matches_selected_text",
+  (explicit_child:gsub("Child%[1%]", "Child[second]")), "b", '"b"')
+local repeated_child = [[Top::OR
+ /x/ -> Child[1] {return(match_text())}
+ /y/ -> Child[0] {return(match_text())}
+Child:
+ /a/
+ /b/
+]]
+check_value("explicit_repeated_child_order", repeated_child, "aba", '["a","b","a"]')
+local distinct_children = [[Top::OR
+ /x/ -> Child[1] {return(match_text())}
+ /y/ -> Other[0] {return(match_text())}
+Child:
+ /a/
+ /b/
+Other: /c/
+]]
+check_value("explicit_distinct_child_order", distinct_children, "cb", '["c","b"]')
+local grouped_children = [[Top::OR
+ /x/ -> Child | Other {return(match_text())}
+Child: /a/
+Other: /c/
+]]
+check_value("grouped_explicit_children_are_independent", grouped_children, "ca", '["c","a"]')
+check_value("grouped_explicit_children_miss_parent_text", grouped_children, "x", "null")
+check_value("explicit_self_uses_written_slot", [[Top::
+ /a/
+ /b/ -> Top[0] {return(match_text())}
+]], "ab", '"a"')
+local explicit_compiled = l.compile_spec(l.parse_spec(explicit_child))
+local explicit_top = explicit_compiled:rule("Top")
+verify(explicit_top.regex_patterns[1] == "x", "authored parent matcher is retained")
+verify(explicit_top.regex_patterns[explicit_top.action_edges[1].regex_index + 1] == "b",
+  "outgoing edge uses the selected dependency pattern")
+local explicit_slots = {}
+local explicit_result = l.runtime_parse(l.runtime_engine(explicit_compiled), "xb", {
+  semantic_observation_sink = function(event)
+    local record = l.runtime_semantic_observation_event_to_json(event)
+    if record.event_kind == "regex_slot_selected" then explicit_slots[#explicit_slots + 1] = record end
+  end,
+})
+verify(explicit_result.cursor_code_unit == 2, "cursor follows the selected child match")
+verify(#explicit_slots == 1 and explicit_slots[1].target_rule == "Child" and
+  explicit_slots[1].regex_index == 1 and explicit_slots[1].position == 2,
+  "semantic event records the selected child identity and position")
 check_value("no_eligible", [[Top::
  /./
  @capture_gaps

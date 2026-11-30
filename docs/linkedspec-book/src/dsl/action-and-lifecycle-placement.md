@@ -48,6 +48,42 @@ slot 2 declared by `Document`, even when the enclosing rule is `Top`; a regex li
 the edge does not trigger its block. Compact same-rule examples below place declarations and edges in
 one paragraph, but their edges still resolve by explicit rule name and zero-based slot index.
 
+## Explicit action match selection
+
+Lua uses the target's matcher even when the edge shares a line with a matcher
+declared by the enclosing rule.
+
+```spec
+Top::
+ /x/ -> Child[second] { return(match_text()) }
+Child:
+ /a/
+ second=/b/
+```
+
+Input `xb` returns `"b"` at cursor position 2, and input `x` returns `null`.
+`Child[1]` selects the same slot. The declaration `/x/` remains a slot of
+`Top` and can be selected by an edge that explicitly targets it.
+
+For an AND rule with cross-rule destinations, the written edges form the sequence.
+
+```spec
+Top::AND
+ /H/
+ /x/ -> Child[1] { cursor_pos() }
+ /K/
+ /y/ -> Other[0] { return([match_text(), cursor_pos()]) }
+Child:
+ /a/
+ /b/
+Other: /c/
+```
+
+Input `bc` returns `["c", 2]`, while `HxKy` and `cb` return `null`.
+An AND rule whose actions select increasing, distinct slots of the same rule
+still consumes its complete local regex sequence, including structural slots
+that have no action block.
+
 ## Rule paragraph members
 
 A rule paragraph can contain several kinds of members:

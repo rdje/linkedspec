@@ -2169,22 +2169,35 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.18`
-  Status: `pending`
+  Status: `active` / focused implementation complete; independent .2.18.2 remains
   Goal: Restore explicit child-slot match ownership when an action edge follows a same-line parent regex.
   Evidence: Reading .1.18 reference Get returns null for /-> Child/ -> Child[1] on input -> Child, while Lua returns that parent text. The reference descriptor retains authored parent regex but dependency matcher b for Child[1]; generated handler uses that dependency map. Lua compiled_spec.lua records has_parent_regex and bypasses child-pattern resolution, while matching.lua compiles the retained parent pattern. This conflicts with the locked spec-edge-syntax-contract; descriptor identity alone does not establish runtime parity.
   Children: `.2.18.1`, `.2.18.2`
   Dependencies: Startup .3/.4/.5 and .2.2 supported-PUC proof; coordinate .2.16 semantic slots and shared .70 selectors without merging their distinct causes.
   Acceptance: Preserve the written target/index as match authority for explicit action edges, with positive direct/self-target controls and exact native/generated observation identities. Keep the reference contract and root-cause every affected carrier before claiming parity.
-  Verification: `pending` repair; bounded paired input and native/reconstructed/reference controls belong to .1.18 evidence.
+  Verification: Focused .2.18.1 passes supported native, reconstructed and direct-dependent controls. Independent .2.18.2 remains.
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.18.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `ab42666177628fcdafb43460e331d99c9ce9caa1`.
   Goal: Repair same-line action matcher selection from explicit target-slot authority.
   Dependencies: Parent .2.18 prerequisites and compiler/runtime/descriptor ownership census.
   Acceptance: Freeze independent reference RED/GREEN cases with differing parent and child patterns, multiple explicit targets/indices, target-only and self-target controls. Reconcile effective runtime patterns and ordered slot identities without deleting authored regex evidence or silently changing grouped/bare/blind contracts; split any additional backend repair before editing.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Native and reconstructed Perl Get comparison; active-edge, sparse AND, duplicate slot, static graph and rendered book.
+  Canonical trigger: None. Independent supported-carrier proof remains .2.18.2-owned.
+  Claim verification: none: Deterministic matcher values, ordered slot identity and source controls.
+  Verification: 48 exact inputs agree with Perl after 35 value mismatches at the preimage. Both hosts pass 136 active-edge checks, 235 ordered structure, 112 duplicate slot and 207 static assertions. Both hosts and Perl pass seven exact book inputs.
+  Commit: `LUA-STARTUP-READING.2.18.1: honor explicit Lua action target slots`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Same-line Lua action can match parent text instead of its written child or self slot.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Compiled edge resolution skips its dependency when a same-line regex is present, and AND treats adjacency as structural authority.
+  - [x] **FIX** — Resolve authored target slots, preserve the parent ordinal for source, and choose the ordered plan from dependency identities.
+  - [x] **ADDRESSED (verified)** — Both supported Lua hosts agree with fresh Perl value cases and record exact selected slots.
+  - [x] **NO REGRESSION** — Target-only, admitted grouped, self, blind, bare, local structural and public source controls pass. Follow-up grammar and Perl lifecycle controls retain separate owners.
+  - [x] **LOCKSTEP** — Exact named and numeric selector examples and a cross-rule AND example pass in the book.
 
 - ID: `LUA-STARTUP-READING.2.18.2`
   Status: `pending`
@@ -3362,7 +3375,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.18.1` | `pending` | Restore explicit child-slot match ownership in Lua. |
+| 1 | `LUA-STARTUP-READING.2.19.1` | `pending` | Bound the Lua entry-explanation defect after the Perl .57.5 selector repair. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
@@ -3410,6 +3423,8 @@ All initially reached Lua package groups pass focused checks.
 - None for authorized read-only continuation after .3.2. Lua reading is closed under ADR0119; absent full-component/PUC5.4 proof and all failed/excluded checks remain repair obligations. Installed5.5 native/generated nil-error tests remain failed under .2.2; declared5.4 proof remains pending. The baseline public-selector failure is tracked under startup .28.7 and is not a passing gate. The finite ADR0118 allowance and each actual candidate remain checked; startup .80 and all later verification/repair prerequisites retain their owners.
 
 ## Verification Log
+
+- `2026-11-30` .2.18.1: Both Lua hosts agree with Perl on 48 inputs after 35 preimage value failures. Both pass native, direct-dependent and seven book cases.
 
 - `2026-11-27` .2.24.12: Verify three local duplicates absent.
 
@@ -3503,13 +3518,13 @@ All initially reached Lua package groups pass focused checks.
 
 - `2026-09-13` .1.22: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-13` .1.21: Lua .1.21 completes spec AST reading and reads the loader prefix in eight complete windows: 1,500 fragments /54,561 bytes; cumulative 21/51, 27,151 fragments /1,079,821 bytes. All 99 Lua sources remain baseline-identical; 38 files are fully read. Descriptor912 and root-route106 assertions pass per installed host, 2,036 total. The 208 complete observations locate native false-field defaults and typed JSON array/payload validation gaps under new .2.22/.2.23 repair/proof owners; .2.1 retains stale guidance. Startup .7 records the known process-group warning with independent matching-group and empty read-only census controls, without claiming the original group was established. Neutral resolution14/9/4 and cursor8/0/60 pass as governance. All twenty-three Lua repair roots and prior PUC observation failures remain open. Next .1.22 reads the loader suffix, spec parser and validator prefix; named arguments and startup/ADR0118 prerequisites remain unchanged.
+- `2026-09-13` .1.21: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-13` .1.20: Lua .1.20 completes emitter and typed-source reading and reads the spec AST prefix in eight complete windows: 1,500 fragments /54,002 bytes; cumulative 20/51, 25,651 fragments /1,025,260 bytes. All 99 Lua sources remain baseline-identical; 37 files are fully read. Typed240 and generated106 assertions pass per installed host, 692 total. The 112 complete observations and six fresh Perl facade/lowering/source controls locate generated false defaults, rejected-coordinate diagnostic serialization and PUC typed-slice overflow. Lua .2.8.9/.10 and .2.13.3/.4 extend existing owners; .2.20/.2.21 add contract and diagnostic repair/proof; shared .60.2 retains floating-count policy. Neutral typed14/0/231 and generated-source governance pass without fresh six-runtime admission. All twenty-one Lua repair roots and prior PUC observation failures remain open. Next .1.21 reads the spec AST suffix and loader prefix; named arguments and startup/ADR0118 prerequisites remain unchanged.
+- `2026-09-13` .1.20: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-13` .1.19: Lua .1.19 completes static projection and SHA reading and reads the emitter prefix in six complete windows: 1,500 fragments /52,334 bytes; cumulative 19/51, 24,151 fragments /971,258 bytes. All 99 Lua sources remain baseline-identical; 34 files are fully read. Source382, staged97 and remaining122 assertions pass per installed host, 1,202 total. Nine complete two-host observations and 18 query schemas retain the shared .22 call gate and .67.2 RHS-source omissions; Lua .2.19 owns conditional entry coverage and its impact/implementation/proof children. Missing-rule and slot-range controls retain distinct diagnostics. Neutral 6/20/128 and generated-source contract checks pass as qualified governance, not fresh runtime admission. All nineteen Lua repair roots and prior PUC observation failures remain open. Next .1.20 reads emitter, source-location and source-runtime ranges plus the spec AST prefix; named arguments and startup/ADR0118 prerequisites remain unchanged.
+- `2026-09-13` .1.19: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-13` .1.18: Lua .1.18 reads the runtime projector suffix and static prefix in six complete windows: 1,500 fragments /50,709 bytes; cumulative 18/51, 22,651 fragments /918,924 bytes. All 99 Lua sources remain baseline-identical; 32 files are fully read. Four selected suites pass 591 assertions per installed host, 1,182 total. Ten complete two-host semantic observations locate mixed-slot and regex-call source failures under .2.16/.2.17 and grouped-selector recurrence under shared startup .70. Sixteen native/reconstructed matcher rows per host plus eight reference Get executions locate explicit child-match divergence under .2.18; the initial ten reference cases retain nine agreements and one mismatch. Neutral 6/20/128 passes; prior PUC observation failures remain .2.2-owned. All eighteen Lua repair roots remain open. Next .1.19 reads the static projector suffix, SHA module and emitter prefix; approved named arguments and all startup/ADR0118 prerequisites remain unchanged.
+- `2026-09-13` .1.18: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
 - `2026-09-13` .1.17: Lua .1.17 completes semantic index, observation and query reading and reads the runtime projection prefix in twelve complete windows: 1,500 fragments /53,106 bytes; cumulative17/51,21,151 fragments /868,215 bytes. All99 Lua sources remain baseline-identical;31 files are fully read. Query571 and projection269 pass per host; LuaJIT observation121/generated80 pass. Installed PUC observation120/121 and generated79/80 retain two nil-error failures, root-caused to documented5.5 host coercion under existing .2.2. Fourteen two-host query responses match; twelve agree fully with neutral and two false-to-null evidence differences gain .2.15 ownership. Six shared budget cases gain bounded Lua repair/proof under startup .82.3.1. Neutral6/20/128 passes; no supported dual-host or full-gate pass is claimed. All fifteen Lua roots and startup .37.1/.28.7/.82 remain pending. Named arguments stay approved and parked. Next .1.18 reads the runtime projection suffix and static projection prefix under unchanged startup and ADR0118 prerequisites.
 
@@ -3552,6 +3567,8 @@ All initially reached Lua package groups pass focused checks.
 - `2026-09-12`: Startup .3.6.0 independently verifies the frozen range plan before landing; detailed proof is retained in its startup node and the linked Knowledge card. No Lua source comprehension or new runtime gate result is claimed.
 
 ## Commit Log
+
+- `2026-11-30` .2.18.1: `LUA-STARTUP-READING.2.18.1: honor explicit Lua action target slots`.
 
 - `2026-11-27` .2.24.12: `LUA-STARTUP-READING.2.24.12: clean duplicate local Lua logs`.
 

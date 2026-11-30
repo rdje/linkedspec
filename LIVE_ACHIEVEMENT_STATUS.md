@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua preserves authored action-call source. Explicit child-slot match ownership is next.
+Lua follows explicit action target slots. Perl compact indexed bare action validation is next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.17.1 preserves Lua action call and binding source.
+LUA-STARTUP-READING.2.18.1 honors explicit Lua action target slots.
 
 ## Next Action
 
-Restore explicit Lua child-slot match ownership under LUA-STARTUP-READING.2.18.1.
+Repair Perl compact indexed bare actions under SESSION-STARTUP-READING.57.5.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.18.1 — Both Lua hosts match the written child slot and preserve local sparse AND structure.
 - LUA-STARTUP-READING.2.17.1 — Both Lua hosts pass exact public call and binding source checks.
 - LUA-STARTUP-READING.2.16.4 — Both Lua hosts pass focused indexed target and public record lookup checks.
 - LUA-STARTUP-READING.2.16.3 — Both Lua hosts pass focused same-line slot and source checks.
@@ -29,7 +30,6 @@ Restore explicit Lua child-slot match ownership under LUA-STARTUP-READING.2.18.1
 - LUA-STARTUP-READING.2.13.1.2 — Signed sums, ranges and means pass on both Lua hosts.
 - LUA-STARTUP-READING.2.13.1.1 — Both Lua hosts pass absolute-value and near-half rounding checks.
 - LUA-STARTUP-READING.2.12.1 — Non-finite rejection and live repetition controls pass on both Lua hosts.
-- LUA-STARTUP-READING.2.11.1 — Large integer decimals, direct copies and floating controls pass on both Lua hosts.
 
 ## History
 

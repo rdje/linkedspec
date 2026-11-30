@@ -226,6 +226,42 @@ source correlation, runtime match selection and shared grouped selector evidence
 remain separate. No backend contract change, reference repair, current Rust/Dart/
 Julia recurrence, emitted execution or MCP result is inferred here.
 
+### Lua explicit-slot repair on 2026-11-30
+
+`.2.18.1` resolves every action matcher against authored target patterns.
+The original rule owns its regex catalog prefix and each action stores its
+authored parent ordinal separately for source correlation. Cross-rule
+alternatives append the target patterns, while self-edges index the local
+catalog. Ordered execution uses the exact written occurrences for cross-rule,
+reversed or repeated references. Increasing local actions retain the complete
+structural sequence, as described in [[perl-sparse-and-structural-slots]].
+
+Fresh Perl Get discriminates 35 preimage value mismatches among 48 inputs.
+The identical sources and inputs agree on both managed Lua hosts through
+native and AST-reconstructed execution after the repair. The PUC and LuaJIT
+observations agree on value, match state, cursor and slot identity. The focused
+consumers report 136 outgoing-edge checks (35 failures per host before the fix),
+235 structural assertions, 112 duplicate-slot assertions and 207 static
+assertions per host. Tests include regex-arrow text, named and numeric
+selectors, independent grouped targets, target-only and blind controls, bare
+Lua preservation, and self-edges targeting a different slot. A separate
+structural observation proves `Child#1@1,Other#0@2` for ordered input `bc`.
+
+Three controls retain separate ownership. The compact explicit group
+`/x/ -> Child[1] | Other[0] { return(match_text()) }` is consumed by Perl
+as two edges but rejected by Lua because its parser scans the group before a
+single trailing selector. `SESSION-STARTUP-READING.70.2` owns this grammar.
+The compact bare member `Child[1] { return(match_text()) }` executes in Lua
+while Perl rejects it before normalization. Perl's paragraph member guard
+accepts a bracketed single label only when the line ends at the selector.
+`SESSION-STARTUP-READING.57.5` owns that admission problem. Finally the
+non-increasing local AND probe with `E { return(copy(hits)) }` shows another
+Perl finalization shape for `SESSION-STARTUP-READING.27.1`. Its emitted
+`and_acode_seq` executes dependencies `Top[1],Top[0]` but omits the authored E
+return and yields its empty collection on `ba`. Lua observes the same order
+with its own lifecycle result. The 48-case value comparison excludes those
+three separate controls. Independent supported-carrier proof remains `.2.18.2`.
+
 ## Proof scope and exact replay
 
 Four unchanged selected consumers pass on each installed host: static graph64,

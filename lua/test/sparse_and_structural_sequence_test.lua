@@ -67,6 +67,12 @@ for _,row in ipairs(rows) do
           end
           check(#selected==1 and selected[1]=='rule_label=Value selection_role=ordered_required target_rule=Part regex_index=1',row.name..' logical dependency identity')
           check(table.concat(semantic_slots,',')=='Part#1@3',row.name..' semantic logical identity and position')
+        elseif row.name=='explicit_cross_rule_sequence' and item.input=='bc' then
+          check(table.concat(semantic_slots,',')=='Child#1@1,Other#0@2',
+            row.name..' uses only the written dependency identities in order')
+        elseif row.name=='explicit_sparse_local_sequence' and item.input=='Hxb' then
+          check(table.concat(semantic_slots,',')=='Top#0@1,Top#1@2,Top#2@3',
+            row.name..' retains unselected local structural slots')
         end
         end
     end

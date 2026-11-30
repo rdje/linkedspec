@@ -6040,33 +6040,21 @@ end
 -- Authored dependency occurrences and complete structural catalogs have
 -- different owners. Keep this execution-only plan out of compiled/source state.
 function M.and_required_steps(rule)
-  local edge_only = #rule.action_edges > 0
+  local previous = -1
   for _, edge in ipairs(rule.action_edges) do
-    if edge.has_parent_regex or #edge.targets ~= 1 then edge_only = false; break end
-  end
-  if edge_only then
-    local increasing_local = true
-    local previous = -1
-    for _, edge in ipairs(rule.action_edges) do
-      local index = edge.child_regex_index
-      if edge.targets[1].label ~= rule.label or index <= previous or
-          index < 0 or index >= #rule.regex_patterns then
-        increasing_local = false
-        break
-      end
-      previous = index
-    end
-    if not increasing_local then
+    local target = edge.targets[1]
+    if target.label ~= rule.label or target.index <= previous then
       local steps = {}
-      for _, edge in ipairs(rule.action_edges) do
-        steps[#steps + 1] = { regex_index = edge.regex_index, action = edge }
+      for _, action in ipairs(rule.action_edges) do
+        steps[#steps + 1] = { regex_index = action.regex_index, action = action }
       end
       return steps
     end
+    previous = target.index
   end
   local steps = {}
-  for index = 0, #rule.regex_patterns - 1 do
-    steps[#steps + 1] = { regex_index = index }
+  for _, slot in ipairs(rule.regex_slots) do
+    steps[#steps + 1] = { regex_index = slot.regex_index }
   end
   return steps
 end

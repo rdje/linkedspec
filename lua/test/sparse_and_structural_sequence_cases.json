@@ -350,9 +350,13 @@
     "cases": [
       {
         "input": "ab",
+        "expected": []
+      },
+      {
+        "input": "ba",
         "expected": [
-          "A",
-          "B"
+          "B",
+          "A"
         ]
       }
     ]
@@ -363,10 +367,46 @@
     "cases": [
       {
         "input": "H",
-        "expected": "PARENT"
+        "expected": null
       },
       {
         "input": "cat",
+        "expected": "PARENT"
+      }
+    ]
+  },
+  {
+    "name": "explicit_cross_rule_sequence",
+    "source": "Top::AND\n /H/\n /x/ -> Child[1] {cursor_pos()}\n /K/\n /y/ -> Other[0] {return([match_text(),cursor_pos()])}\nChild:\n /a/\n /b/\nOther: /c/\n",
+    "cases": [
+      {
+        "input": "bc",
+        "expected": ["c", 2]
+      },
+      {
+        "input": "cb",
+        "expected": null
+      },
+      {
+        "input": "HxKy",
+        "expected": null
+      },
+      {
+        "input": "HbKc",
+        "expected": null
+      }
+    ]
+  },
+  {
+    "name": "explicit_sparse_local_sequence",
+    "source": "Top::AND\n /H/\n /x/ -> Top[2] {return([match_text(),cursor_pos()])}\n /b/\n",
+    "cases": [
+      {
+        "input": "Hxb",
+        "expected": ["b", 3]
+      },
+      {
+        "input": "Hb",
         "expected": null
       }
     ]

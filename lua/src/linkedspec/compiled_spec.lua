@@ -237,7 +237,7 @@ local function compile_rule(rule, registry, rules_by_label, source_id)
       }, CAPTURE_GAPS_MT)
     elseif node_type == "ActionEdgeBodyElementKind" then
       local has_parent_regex = last_regex_line == element.line and #regex_patterns > 0
-      local regex_index = has_parent_regex and (#regex_patterns - 1) or 0
+      local parent_regex_index = has_parent_regex and (#regex_patterns - 1) or nil
       local payload = optional_action_payload("action_edge", element, kind.code, kind.fluent_chain, registry)
       for _, target in ipairs(kind.targets) do
         local ref = dependency_ref(target.label, target.index)
@@ -246,7 +246,7 @@ local function compile_rule(rule, registry, rules_by_label, source_id)
           line = element.line,
           source = element.source,
           targets = { ref },
-          regex_index = regex_index,
+          parent_regex_index = parent_regex_index,
           child_regex_index = target.index,
           selector_kind = target.selector_kind,
           authored_selector = target.authored_selector,
@@ -288,7 +288,7 @@ local function compile_rule(rule, registry, rules_by_label, source_id)
         end
       else
         local has_parent_regex = last_regex_line == element.line and #regex_patterns > 0
-        local regex_index = has_parent_regex and (#regex_patterns - 1) or 0
+        local parent_regex_index = has_parent_regex and (#regex_patterns - 1) or nil
         for _, target in ipairs(kind.targets) do
           local child_regex_index = target.index or 0
           local ref = dependency_ref(target.label, child_regex_index)
@@ -297,7 +297,7 @@ local function compile_rule(rule, registry, rules_by_label, source_id)
             line = element.line,
             source = element.source,
             targets = { ref },
-            regex_index = regex_index,
+            parent_regex_index = parent_regex_index,
             child_regex_index = child_regex_index,
             selector_kind = target.selector_kind,
             authored_selector = target.authored_selector,
@@ -361,6 +361,7 @@ local function copy_action_edge(edge, regex_index)
     source = edge.source,
     targets = copy_list(edge.targets),
     regex_index = regex_index,
+    parent_regex_index = edge.parent_regex_index,
     child_regex_index = edge.child_regex_index,
     selector_kind = edge.selector_kind,
     authored_selector = edge.authored_selector,
@@ -407,44 +408,41 @@ end
 
 local function resolve_action_edge_dependency_regexes(order, rules_by_label)
   local resolved = {}
-  for label, rule in pairs(rules_by_label) do resolved[label] = rule end
   for _, label in ipairs(order) do
-    local rule = resolved[label]
+    local rule = rules_by_label[label]
     local patterns = copy_list(rule.regex_patterns)
     local action_edges = {}
     for _, edge in ipairs(rule.action_edges) do
-      if edge.has_parent_regex then
-        action_edges[#action_edges + 1] = edge
-      else
-        local target = edge.targets[1]
-        if target.label == label then
-          if target.index < 0 or target.index >= #patterns then
-            fail(
-              "rule '" .. label .. "' references its own regex slot " .. target.index ..
-                ", but the rule has " .. #patterns .. " parent regex slot(s)",
-              { rule_label = label, target_label = target.label, regex_index = target.index }
-            )
-          end
-          action_edges[#action_edges + 1] = copy_action_edge(edge, target.index)
-        else
-          local child = resolved[target.label] or rules_by_label[target.label]
-          if not child then
-            fail(
-              "rule '" .. label .. "' references undefined rule '" .. target.label .. "'",
-              { rule_label = label, target_label = target.label }
-            )
-          end
-          if target.index < 0 or target.index >= #child.regex_patterns then
-            fail(
-              "rule '" .. label .. "' references rule '" .. target.label .. "' regex slot " .. target.index ..
-                ", but that rule has " .. #child.regex_patterns .. " regex slot(s)",
-              { rule_label = label, target_label = target.label, regex_index = target.index }
-            )
-          end
-          local regex_index = #patterns
-          patterns[#patterns + 1] = child.regex_patterns[target.index + 1]
-          action_edges[#action_edges + 1] = copy_action_edge(edge, regex_index)
+      local target = edge.targets[1]
+      if target.label == label then
+        if target.index < 0 or target.index >= #rule.regex_patterns then
+          fail(
+            "rule '" .. label .. "' references its own regex slot " .. target.index ..
+              ", but the rule has " .. #rule.regex_patterns .. " parent regex slot(s)",
+            { rule_label = label, target_label = target.label, regex_index = target.index }
+          )
         end
+        action_edges[#action_edges + 1] = copy_action_edge(edge, target.index)
+      else
+        local child = rules_by_label[target.label]
+        if not child then
+          fail(
+            "rule '" .. label .. "' references undefined rule '" .. target.label .. "'",
+            { rule_label = label, target_label = target.label }
+          )
+        end
+        if target.index < 0 or target.index >= #child.regex_patterns then
+          fail(
+            "rule '" .. label .. "' references rule '" .. target.label .. "' regex slot " .. target.index ..
+              ", but that rule has " .. #child.regex_patterns .. " regex slot(s)",
+            { rule_label = label, target_label = target.label, regex_index = target.index }
+          )
+        end
+        -- Authored slots keep their original indices. A cross-rule edge adds
+        -- an executable alternative that points to the child's authored slot.
+        local regex_index = #patterns
+        patterns[#patterns + 1] = child.regex_patterns[target.index + 1]
+        action_edges[#action_edges + 1] = copy_action_edge(edge, regex_index)
       end
     end
     resolved[label] = copy_compiled_rule(rule, patterns, action_edges)

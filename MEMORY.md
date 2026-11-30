@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `bfbfaf8704a2540e0097ce1e2dd395d8a3556760` — clean activation for Lua action source.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.17.1`, subject `LUA-STARTUP-READING.2.17.1: preserve authored Lua call and binding source`.
-- active_work_unit: `LUA-STARTUP-READING.2.18.1` owns explicit child-slot match ownership in Lua.
+- activation_commit: `ab42666177628fcdafb43460e331d99c9ce9caa1` — clean activation for explicit Lua action slots.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.18.1`, subject `LUA-STARTUP-READING.2.18.1: honor explicit Lua action target slots`.
+- active_work_unit: `SESSION-STARTUP-READING.57.5` owns compact indexed bare actions in Perl.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Restore explicit child-slot match authority for same-line action edges. Confirm the compiled/runtime contract and reference Get before changing the matcher.
+- next_action: Reproduce compact indexed bare action admission through normal Perl Get and isolate the paragraph guard from RuleIR lowering. Repair and verify named/numeric selectors with their explicit twins.
 - in_flight_uncommitted: None after landing this slice; no running job.
-- latest_checkpoint: Both Lua hosts preserve action call and binding source in focused checks. Independent carrier proof remains .2.17.2-owned.
-- current_home: Use lua-semantic-projector-reading-and-source-ownership-gaps.md through the Knowledge Map for explicit child match ownership.
+- latest_checkpoint: Both Lua hosts match the written explicit slots in focused checks. Independent supported-carrier proof remains .2.18.2-owned.
+- current_home: Use lua-semantic-projector-reading-and-source-ownership-gaps.md for the Lua fix and the newly owned Perl guard discrepancy. Then return to Lua .2.19.1 when clean.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

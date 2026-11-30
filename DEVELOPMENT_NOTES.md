@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-30 — honor explicit Lua action target slots
+
+Lua resolves matchers from authored target slots and retains a separate parent ordinal for source correlation. Cross-rule, reversed and repeated AND dependencies execute in written order, while increasing local actions retain the structural sequence. The 48-input Perl comparison distinguishes 35 preimage value failures. Both hosts pass direct-dependent tests and the book. Independent carrier proof stays with .2.18.2. Perl compact indexed bare actions fail early validation and have repair owner SESSION-STARTUP-READING.57.5.
+
 ## 2026-11-30 — preserve authored Lua call and binding source
 
 The projector skips parsed matcher byte ranges and uses the action parser's regex decision. Both hosts reproduce 22 exact source failures before the fix and pass grouped, spaced, nested and literal controls after it. The nested fixture uses a supported trailing spec comment. Focused call, staged/generated, graph and book checks pass. The four retained self-edge runtime cases return x before and after the fix. Independent carrier proof remains under .2.17.2.

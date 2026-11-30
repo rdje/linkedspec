@@ -522,7 +522,7 @@ local function project_edges(scan, compiled, fail)
         ownership = "action",
         target = source_edge.target,
         target_index = source_edge.target_index,
-        parent_regex_index = edge.has_parent_regex and edge.regex_index or nil,
+        parent_regex_index = edge.parent_regex_index,
         has_block = edge.code ~= nil,
         value_shape = action_block_shape(edge.action_payload and edge.action_payload.action_ast),
       }

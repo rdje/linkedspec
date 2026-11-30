@@ -1823,8 +1823,8 @@ quoted text, trailing comments and regex literals in function bodies.
 Independent carrier verification remains under `.2.17.2`.
 [Lua call and binding example](../public-api/semantic-introspection.md#lua-action-call-and-binding-source).
 
-**Known Lua runtime limitation — same-line parent matcher overrides child slot:**
-with Child slots `/a/` and `/b/`, this source currently matches x in Lua:
+**Lua explicit matches follow the written child slot.** With Child slots
+`/a/` and `/b/`, this source returns `"b"` on input `b` and `null` on input `x`:
 
 ```spec
 Top::
@@ -1834,18 +1834,12 @@ Child::
  /b/
 ```
 
-The written `Child[1]` owns the selected match under the existing explicit-edge
-contract. The reference therefore returns b on input b and null on input x. Lua
-instead returns x on input x and null on input b, on both native and reconstructed
-routes. Removing the parent `/x/` gives the agreeing target-only control;
-`/x/ -> Top[0]` also agrees as a self-target control. Lua retains the correct child
-pattern in descriptor dependency metadata but uses the parent pattern at runtime.
-Lua `.2.18.1/.2` own compiler/runtime reconciliation and supported-carrier proof,
-coordinated with the separately owned semantic slot repair.
-
-Exact source ranges, complete queries, reference descriptor/generated handler and
-all four limitation replays:
-`docs/knowledge/lua-semantic-projector-reading-and-source-ownership-gaps.md`.
+Both Lua hosts agree with fresh Perl reference runs in focused Default, OR and AND
+cases. AND rules with cross-rule or reordered dependencies follow the written
+edge sequence. Increasing local sparse AND actions still consume all structural
+slots in order. The Lua compiler retains the authored `/x/` and its original slot
+for source queries. Independent supported-carrier verification remains under
+`.2.18.2`. See [explicit action match selection](../dsl/action-and-lifecycle-placement.md#explicit-action-match-selection).
 
 **Rejected Lua query evidence preserves false.** Both Lua hosts keep
 `requested=false` for an unsupported contract and `page.after_id=false` for
