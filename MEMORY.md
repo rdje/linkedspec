@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `b3fc80fc5ccdfd1be213a12b14d2c31eede15470` — clean activation for the daily local cleanup.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.24.14`, subject `LUA-STARTUP-READING.2.24.14: clean consumed test copies`.
-- active_work_unit: `LUA-STARTUP-READING.2.15.1` owns false-value preservation in rejected Lua semantic query evidence.
+- activation_commit: `f68add0b67fff9945e147c7c35a9072082e4ca30` — clean activation for Lua rejected-query evidence.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.15.1`, subject `LUA-STARTUP-READING.2.15.1: keep false in rejected Lua query evidence`.
+- active_work_unit: `LUA-STARTUP-READING.2.16.1` owns mixed structural regex-slot correlation in Lua.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Preserve false when recording rejected Lua query values and verify typed evidence through query_neutral.
+- next_action: Correlate mixed structural regex slots against their compiled owners, preserving exact authored order and source spans.
 - in_flight_uncommitted: None after landing this slice; no running job.
-- latest_checkpoint: Both Lua hosts pass focused diagnostic null and detachment checks. Independent projection and producer-domain proof remains .2.14.2-owned.
-- current_home: Use the Knowledge Map for Lua raw semantic query false evidence and the .2.15 frontier.
+- latest_checkpoint: Both Lua hosts pass focused rejected-query evidence checks and the book example. Independent response and transport proof stays .2.15.2-owned.
+- current_home: Use the Knowledge Map for mixed Lua regex slots and the .2.16 frontier.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

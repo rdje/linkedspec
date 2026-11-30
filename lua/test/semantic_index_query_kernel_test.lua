@@ -447,6 +447,39 @@ for _, boundary_case in ipairs(raw_boundaries) do
   check_equal(response.cost.relations_examined, 0, label .. " zero relation cost")
 end
 
+do
+  local cyclic = json.array()
+  cyclic[1] = cyclic
+  local called = false
+  local callback = function() called = true end
+  local nested = json.array({ false, json.null })
+  for _, example in ipairs({
+    { "false", false, false }, { "true", true, true }, { "zero", 0, 0 },
+    { "null", json.null, json.null }, { "nested", nested, nested },
+    { "cyclic", cyclic, json.null }, { "function", callback, json.null },
+  }) do
+    local label, value, expected = example[1], example[2], example[3]
+    local raw = raw_request("graph_list_rules")
+    raw.contract = value
+    local response = raw_boundary_index:query_neutral(raw)
+    check_equal(response.ok, false, label .. " contract rejected")
+    check_equal(response.diagnostics[1].code, "semantic_query_contract_unsupported",
+      label .. " contract diagnostic")
+    check_equal(json.encode(response.diagnostics[1].fields.requested), json.encode(expected),
+      label .. " contract evidence")
+    check_equal(response.cost.records_examined, 0, label .. " contract zero record cost")
+  end
+  check_equal(called, false, "unsupported evidence callback was not called")
+
+  local raw = raw_request("graph_list_rules")
+  raw.page.after_id = false
+  local response = raw_boundary_index:query_neutral(raw)
+  check_equal(response.ok, false, "false cursor rejected")
+  check_equal(response.diagnostics[1].fields.reason, "after_id", "false cursor diagnostic")
+  check_equal(response.page.after_id, false, "false cursor evidence")
+  check_equal(response.cost.records_examined, 0, "false cursor zero record cost")
+end
+
 for _, triple in ipairs({
   { "page", "limit", "page_limit" },
   { "budget", "max_records", "max_records" },

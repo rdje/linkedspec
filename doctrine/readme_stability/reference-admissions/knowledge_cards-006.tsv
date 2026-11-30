@@ -124,5 +124,5 @@ docs/knowledge/lua-semantic-introspection-authority-map.md	TYPE-REFERENCE-BOOK.1
 docs/knowledge/lua-semantic-projector-reading-and-source-ownership-gaps.md	LUA-STARTUP-READING.2.8.11	b0a463ed03479aa532b644cc9c800017bd27e1f61ebdc8f8898fccc91c7e63c4
 docs/knowledge/lua-semantic-query-authority-map.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0d96ab874c6a28e21b75244ff8f217e9604e1cdb6faf5d8914644cbfc1ee2a20
 docs/knowledge/lua-semantic-query-kernel.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	cddc4bd9abc0b58bbb211b9b4bd2f30a2a23d8c65976728281fd0f5777b83f50
-docs/knowledge/lua-semantic-query-observation-reading-and-evidence-gaps.md	LUA-STARTUP-READING.2.8.9	a7ad55fa5d0a916c352ce2346aea32f8a82c4a44d87bff0ff33dfd409689b8a0
+docs/knowledge/lua-semantic-query-observation-reading-and-evidence-gaps.md	LUA-STARTUP-READING.2.15.1	d61e5291098d54a1933a3406fe585f3f4316bdb61dcd39b1603e8f9eb86f9649
 docs/knowledge/lua-semantic-query-public-api.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b4626b84c359d060c6e4355c6b1541c05b5a9e3deff119d3db39d5436bbccf26

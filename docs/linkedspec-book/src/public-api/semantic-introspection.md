@@ -2920,6 +2920,26 @@ therefore admissible; a plain `{}` is ambiguous and rejected rather than guessed
 duplicates, operation combinations, pages, budgets, source policies, subjects, and cursors are validated before a
 typed request exists.
 
+Rejected raw queries preserve a supplied Boolean `false` in the response
+evidence. An unsupported contract reports it in `diagnostics[1].fields.requested`.
+A rejected cursor reports it in `page.after_id`. Both responses record zero
+query cost. Evidence that cannot be represented as JSON is reported as null.
+
+```lua
+raw.contract = false
+local contract_failure = linkedspec.semantic_query_to_json(index:query_neutral(raw))
+assert(contract_failure.ok == false)
+assert(contract_failure.diagnostics[1].code == "semantic_query_contract_unsupported")
+assert(contract_failure.diagnostics[1].fields.requested == false)
+
+raw.contract = "linkedspec-semantic-query-v1"
+raw.page.after_id = false
+local cursor_failure = linkedspec.semantic_query_to_json(index:query_neutral(raw))
+assert(cursor_failure.ok == false)
+assert(cursor_failure.diagnostics[1].fields.reason == "after_id")
+assert(cursor_failure.page.after_id == false)
+```
+
 Neutral integer validation is identical on PUC Lua and LuaJIT: a finite `number`, equal to `math.floor(value)`,
 inside the governed range, with Booleans rejected first and no dependence on PUC-only `math.type`. Numeric cursor
 text uses a portable decimal/exponent plus non-finite-word grammar rather than ABI-dependent `tonumber`; `0x10`

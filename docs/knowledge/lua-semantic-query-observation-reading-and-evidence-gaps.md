@@ -10,7 +10,7 @@ answers:
   - does Lua 5.5 error nil preserve the same value as LuaJIT
   - which semantic observation results actually passed during Lua startup reading
 date: 2026-09-13
-status: group seventeen read; query evidence repair pending; two installed-PUC host incompatibilities retained
+status: rejected false query evidence focused-checked; independent response and transport proof remains open
 tags: [lua, reading, semantic, query, observation, budgets, diagnostics, runtime, verification]
 evidence: "LUA-STARTUP-READING.1.17 reads1500 fragments/53106 bytes from dce95cec24f66a2badf0746edf1b701f78ae15f8. Query571 and projection269 pass per host; LuaJIT observation121/generated80 pass. Installed PUC observation120/121 and generated79/80 retain one nil-error failure each. Fourteen two-host query responses match;12 agree fully with neutral,2 differ only by false-to-null evidence. .2.15 owns query evidence; shared .82.3.1 owns Lua budgets; existing .2.2 owns documented 5.5 nil-error incompatibility."
 reverify:
@@ -108,6 +108,16 @@ full-response, detachment, invalid-input and applicable transport proof. Query
 operations remain rejected with zero costs; this is an evidence-preservation bug,
 not acceptance of an invalid contract or cursor. Compilation diagnostic null-to-
 object copying stays separately owned by .2.14.
+
+`.2.15.1` returns the copied evidence whenever the protected copy succeeds.
+The two call paths are the unsupported-contract diagnostic's `requested` field
+and the rejected response's raw pagination `after_id`. Both supported hosts
+reproduce the two original failures and now preserve scalar false through
+public `query_neutral` and its JSON projection. The focused checks cover true,
+zero, typed null, nested evidence, cyclic and function values, and retain
+request rejection and zero cost. Run `lua/test/semantic_index_query_kernel_test.lua`
+through the project Lua wrapper on each host. Independent response comparison
+and transport proof remain `.2.15.2`-owned.
 
 # Shared query budget evidence now includes Lua
 

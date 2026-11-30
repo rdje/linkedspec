@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua preserves typed null in semantic diagnostic copies. Rejected query evidence is next.
+Lua preserves rejected-query evidence. Mixed regex-slot ownership is next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.24.14 removes seven reproducible local test copies.
+LUA-STARTUP-READING.2.15.1 keeps false in rejected contract and cursor evidence.
 
 ## Next Action
 
-Preserve false values in rejected Lua semantic query evidence under LUA-STARTUP-READING.2.15.1.
+Correlate mixed Lua regex slots to their compiled owners under LUA-STARTUP-READING.2.16.1.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.15.1 — Both Lua hosts pass focused raw query evidence and book checks.
 - LUA-STARTUP-READING.2.24.14 — Seven reproducible local test copies removed and confirmed absent.
 - LUA-STARTUP-READING.2.14.1 — Both Lua hosts pass focused diagnostic null and detachment checks.
 - LUA-STARTUP-READING.2.13.3 — Both Lua hosts pass focused wide input-slice and typed-location checks.
@@ -29,7 +30,6 @@ Preserve false values in rejected Lua semantic query evidence under LUA-STARTUP-
 - LUA-STARTUP-READING.2.8.27 — Typed active-name errors and ordered call paths pass on both Lua hosts.
 - LUA-STARTUP-READING.2.8.25 — Prefix validation and offline classifier preparation pass on both Lua hosts.
 - LUA-STARTUP-READING.2.8.23 — Typed parser errors, cache and both body parsing routes pass per host.
-- LUA-STARTUP-READING.2.8.21 — Typed function options, real staged bodies, cache, trace and source ID pass per host.
 
 ## History
 

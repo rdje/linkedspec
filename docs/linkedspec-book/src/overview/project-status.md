@@ -1839,16 +1839,12 @@ Exact source ranges, complete queries, reference descriptor/generated handler an
 all four limitation replays:
 `docs/knowledge/lua-semantic-projector-reading-and-source-ownership-gaps.md`.
 
-**Known Lua query limitation — rejected false evidence becomes null:** a raw
-query with `contract=false` is rejected, but its diagnostic reports
-`requested=null`. A rejected `page.after_id=false` similarly echoes
-`page.after_id=null`. Both installed hosts retain true, zero, typed null and
-nested `[false,null]` controls. The evidence-copy wrapper treats a successful
-scalar false copy as failure; request rejection and zero-cost accounting remain
-correct. Lua `.2.15.1/.2` own explicit success/value handling and independent
-full-response, detachment and transport proof. This differs from the diagnostic
-null-to-object copying limitation below.
-Exact evidence: `docs/knowledge/lua-semantic-query-observation-reading-and-evidence-gaps.md`.
+**Rejected Lua query evidence preserves false.** Both Lua hosts keep
+`requested=false` for an unsupported contract and `page.after_id=false` for
+a rejected cursor. The focused checks cover request rejection, zero query cost,
+valid JSON evidence and null fallback for evidence that cannot be copied.
+Independent response and transport proof remains under `.2.15.2`.
+[Lua raw query examples](../public-api/semantic-introspection.md#lua-public-typed-and-raw-neutral-static-query-api).
 
 **Lua absolute value and rounding:** both Lua hosts now round numbers immediately
 below a half toward the nearest integer. PUC Lua also preserves exact held

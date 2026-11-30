@@ -844,7 +844,8 @@ end
 
 local function neutral_evidence(value)
   local ok, copied = pcall(copy_neutral_evidence, value)
-  return ok and copied or json.null
+  if ok then return copied end
+  return json.null
 end
 
 local function neutral_after_id(value)

@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-30 — keep false in rejected Lua query evidence
+
+LUA-STARTUP-READING.2.15.1 preserves a supplied Boolean false in the diagnostic or cursor portion of a rejected raw query. Both Lua hosts pass focused evidence, rejection and zero-cost checks.
+
 ## 2026-11-30 — clean consumed test copies
 
 LUA-STARTUP-READING.2.24.14 removes six reproducible book examples and one Perl module preimage from local test storage. All seven paths are confirmed absent.

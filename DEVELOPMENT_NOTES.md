@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-30 — keep false in rejected Lua query evidence
+
+The protected evidence copy now branches on success before returning its value. Two focused assertions reproduce the old false loss on each host. The query kernel passes on both hosts with cyclic and nonportable fallback controls. The book example verifies both serialized false fields and zero cost. Independent transport proof remains under .2.15.2.
+
 ## 2026-11-30 — clean consumed test copies
 
 The six `book*.spec` copies match fenced examples in the mdBook's values, containers and flow helpers chapter. Recover the seventh file with `git show 9efaa358f:perl/LinkedSpec/Numeric.pm`. All seven local copies were ignored, single-link files on the repository volume with no tracked references. The residue check passed. Rust release is absent, debug dependencies have no matching logs or binaries, and all 279 incremental cache files were retained.

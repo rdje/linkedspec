@@ -2005,12 +2005,27 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.15.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `f68add0b67fff9945e147c7c35a9072082e4ca30`.
+  Scope: Raw-neutral query rejection evidence and focused contract and cursor regression.
+  Task cap: Route exact original verification log rows to the coverage card.
   Goal: Correct the query evidence success/value distinction.
   Dependencies: Parent .2.15 prerequisites and caller census.
   Acceptance: Preserve false for rejected contract and cursor evidence using explicit copy-success branching; retain true, zero, null and nested controls, safe fallback on invalid host/cyclic evidence and existing request-validation ordering. No query operation or budget policy change belongs here.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Public query kernel and serialized book example on both Lua hosts.
+  Canonical trigger: None. Independent response and transport proof remains .2.15.2-owned.
+  Claim verification: none: Deterministic typed evidence and rejection controls.
+  Verification: Both preimages fail the contract and cursor false checks. Current query kernel 604 assertions and the book example pass per host.
+  Commit: `LUA-STARTUP-READING.2.15.1: keep false in rejected Lua query evidence`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Both Lua hosts lose false in rejected contract and cursor evidence.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The protected evidence copy branches on both result success and value truthiness.
+  - [x] **FIX** — Return every successful copy and use null only on copy failure.
+  - [x] **ADDRESSED (verified)** — Both rejected values remain false across the public query and JSON output.
+  - [x] **NO REGRESSION** — Boolean, zero, null, nested, cyclic, function, rejection and cost controls pass.
+  - [x] **LOCKSTEP** — The public book example verifies both false fields.
 
 - ID: `LUA-STARTUP-READING.2.15.2`
   Status: `pending`
@@ -3266,7 +3281,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.15.1` | `pending` | Preserve false when projecting rejected Lua semantic query values. |
+| 1 | `LUA-STARTUP-READING.2.16.1` | `pending` | Correlate mixed regex slots with their compiled owners. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
@@ -3383,9 +3398,9 @@ All initially reached Lua package groups pass focused checks.
 
 - `2026-09-13` .1.34: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-13` .1.33: Lua .1.33 completes MCP binding, admission and dispatch tests and reads stdio lines 1-193 in nine complete windows: 1,500 fragments /63,081 bytes; cumulative 33/51, 45,151 fragments /1,682,742 bytes. All 99 Lua sources remain baseline-identical; 62 files are fully read. Both installed hosts pass 1,368 assertions: binding116, admission281, dispatch216 and stdio-prefix71 each. Generated binding remains byte-fresh at 83,166 bytes; neutral admission passes 5/5 implementations, 6/6 runtimes and 141 mutations with complete rollout. Admission marker checks are distinguished from private pre-emission execution owned by the later stdio range. Existing .2.1 gains precise bundle-size and rollout guidance qualification; all thirty-three repair roots and earlier failures remain open. Next .1.34 completes stdio and reads progressive dispatch, storage, recognition and recursive-observation ranges; named arguments and startup/ADR0118 prerequisites remain unchanged.
+- `2026-09-13` .1.33: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-13` .1.32: Lua .1.32 completes gap-capture, logical-helper and map-leaves tests and reads the MCP-binding header in ten complete windows: 1,500 fragments /61,938 bytes; cumulative 32/51, 43,651 fragments /1,619,661 bytes. All 99 Lua sources remain baseline-identical; 59 files are fully read. Both installed hosts pass 2,562 assertions: gap392, logical359 and map530 each. Fresh gap proof includes independent emitted children and all nine admitted roles; logical/map emitted modules execute in their current host. Neutral logical8/0/26 and mutation167+592 pass; prior gap governance remains dated and input-identical. No new repair is found; all thirty-three roots and earlier failures remain open. Next .1.33 completes binding and reads MCP admission, dispatch and stdio ranges; named arguments and startup/ADR0118 prerequisites remain unchanged.
+- `2026-09-13` .1.32: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
 - `2026-09-13` .1.31: Lua .1.31 completes diagnostic and duplicate-slot tests and reads gap-capture lines 1-947 in eight complete windows: 1,500 fragments /54,442 bytes; cumulative 31/51, 42,151 fragments /1,557,723 bytes. All 99 Lua sources remain baseline-identical; 56 files are fully read. Both installed hosts pass 832 focused assertions: diagnostic119, duplicate-slot112 and gap-prefix185 each. Neutral duplicate-slot7/0/59 and gap9/0/63 with public8/15/10/34 pass. Gap metadata checks span two source regions, so the prefix does not rerun the earlier full392 proof. Existing .2.1 owns precise private-stage guidance qualification; all thirty-three repair roots and earlier failures remain open. Next .1.32 completes gap tests and reads logical, map-leaves and MCP-binding ranges; named arguments and startup/ADR0118 prerequisites remain unchanged.
 
