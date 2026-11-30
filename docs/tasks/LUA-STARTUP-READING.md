@@ -1963,12 +1963,28 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.14.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `9a186a4a85f245c50ee79f57f18c962ad2c64a6e`.
+  Scope: Preserve typed null in both diagnostic copiers and verify the exact independent seams.
+  Task cap: Route exact original verification log rows to the coverage card.
+  History: Required CHANGES rollover adds exact canonical segment 4922 and preserves all earlier source declarations.
   Goal: Repair both semantic diagnostic copy helpers without changing portable data meaning.
   Dependencies: Parent .2.14 prerequisites and typed-field domain census.
   Acceptance: Handle json.null before generic table copying, preserve recursive array/harray/null/false structure and caller isolation, and retain deterministic fields and recognized-versus-unrecognized error behavior. Split any newly required public schema or nonportable-domain change before broadening scope.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Independent seam regressions within semantic compilation foundation, source foundation and book example on both Lua hosts.
+  Canonical trigger: None. Independent producer and carrier proof remains .2.14.2-owned.
+  Claim verification: none: Deterministic typed data and detachment controls.
+  Verification: Both preimages fail four typed copy assertions. Both current hosts pass 130 compilation and 382 source checks plus the book example.
+  Commit: `LUA-STARTUP-READING.2.14.1: preserve typed null in semantic diagnostic copies`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Both Lua diagnostic copy routes turn the synthetic typed null into an empty object.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Outcome and index helpers treat json.null as a generic harray.
+  - [x] **FIX** — Treat the existing null sentinel as atomic before copying tables.
+  - [x] **ADDRESSED (verified)** — Both independent copy seams and both accessor projections retain null on both hosts.
+  - [x] **NO REGRESSION** — Scalar and nested false, array and object kinds, caller isolation and native diagnostics pass.
+  - [x] **LOCKSTEP** — The public book describes typed diagnostic copies and the verified example.
 
 - ID: `LUA-STARTUP-READING.2.14.2`
   Status: `pending`
@@ -3239,7 +3255,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.14.1` | `pending` | Preserve typed null at both Lua semantic diagnostic copy boundaries. |
+| 1 | `LUA-STARTUP-READING.2.15.1` | `pending` | Preserve false when projecting rejected Lua semantic query values. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
@@ -3352,9 +3368,9 @@ All initially reached Lua package groups pass focused checks.
 
 - `2026-09-13` .1.36: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-13` .1.35: Lua .1.35 completes recursive-observation, repeated-action and root-selection admission tests and reads root-core lines 1-204 in eight complete windows: 1,500 fragments /55,021 bytes; cumulative 35/51, 48,151 fragments /1,797,379 bytes. All 99 Lua sources remain baseline-identical; 69 files are fully read. Both installed hosts pass 828 assertions: recursive43, repeated175, root-admission139 and root-core-prefix57 each. Loaded emitted modules execute in the current host; observation binds rejected/aborted records before propagating typed errors. Neutral typed14/0/231, repeated8/0/54 and root7/0/54 pass. Existing .2.1 owns precise public-closeout guidance qualification; all thirty-three repair roots and earlier failures remain open. Next .1.36 completes root core/routes and reads rule-local cursor ranges; named arguments and startup/ADR0118 prerequisites remain unchanged.
+- `2026-09-13` .1.35: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-13` .1.34: Lua .1.34 completes stdio, progressive-span, storage and recognition tests and reads recursive-observation lines 1-142 in ten complete windows: 1,500 fragments /59,616 bytes; cumulative 34/51, 46,651 fragments /1,742,358 bytes. All 99 Lua sources remain baseline-identical; 66 files are fully read. Both installed hosts pass 1,352 assertions: stdio247, progressive178, recognition246 and recursive-lowering5 each. Full stdio executes pre-emission cancellation; storage passes 19 owners and three native modules per ABI with exact cleanup. Neutral progressive9/9/116/public6/12/10/60 and recognition138/250/58 pass. Existing .2.1 owns precise stage/count/module guidance qualification; all thirty-three repair roots and earlier failures remain open. Next .1.35 completes recursive observation and reads repeated-action and root-selection ranges; named arguments and startup/ADR0118 prerequisites remain unchanged.
+- `2026-09-13` .1.34: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
 - `2026-09-13` .1.33: Lua .1.33 completes MCP binding, admission and dispatch tests and reads stdio lines 1-193 in nine complete windows: 1,500 fragments /63,081 bytes; cumulative 33/51, 45,151 fragments /1,682,742 bytes. All 99 Lua sources remain baseline-identical; 62 files are fully read. Both installed hosts pass 1,368 assertions: binding116, admission281, dispatch216 and stdio-prefix71 each. Generated binding remains byte-fresh at 83,166 bytes; neutral admission passes 5/5 implementations, 6/6 runtimes and 141 mutations with complete rollout. Admission marker checks are distinguished from private pre-emission execution owned by the later stdio range. Existing .2.1 gains precise bundle-size and rollout guidance qualification; all thirty-three repair roots and earlier failures remain open. Next .1.34 completes stdio and reads progressive dispatch, storage, recognition and recursive-observation ranges; named arguments and startup/ADR0118 prerequisites remain unchanged.
 

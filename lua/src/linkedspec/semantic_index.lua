@@ -39,6 +39,7 @@ local function immutable_newindex()
 end
 
 local function copy_json_value(value, active)
+  if value == json.null then return value end
   local value_type = type(value)
   if value == nil or value_type == "boolean" or value_type == "number" or value_type == "string" then
     return value

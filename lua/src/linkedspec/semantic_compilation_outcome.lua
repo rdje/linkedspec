@@ -16,6 +16,7 @@ local user_function_definition_parser = require("linkedspec.user_function_defini
 local M = {}
 
 local function copy_json_value(value, active)
+  if value == json.null then return value end
   local value_type = type(value)
   if value == nil or value_type == "boolean" or value_type == "number" or value_type == "string" then
     return value

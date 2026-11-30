@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua clips wide input slices. Semantic diagnostic null preservation is next.
+Lua preserves typed null in semantic diagnostic copies. Rejected query evidence is next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.13.3 clips wide input-slice widths before adding them to a Unicode scalar offset.
+LUA-STARTUP-READING.2.14.1 preserves typed diagnostic null across compilation and projection.
 
 ## Next Action
 
-Preserve typed null during Lua semantic diagnostic copying under LUA-STARTUP-READING.2.14.1.
+Preserve false values in rejected Lua semantic query evidence under LUA-STARTUP-READING.2.15.1.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.14.1 — Both Lua hosts pass focused diagnostic null and detachment checks.
 - LUA-STARTUP-READING.2.13.3 — Both Lua hosts pass focused wide input-slice and typed-location checks.
 - LUA-STARTUP-READING.2.13.5.2 — Perl wide remainders pass through normal Get, the direct helper and the book.
 - LUA-STARTUP-READING.2.13.5.1 — Perl rounding passes through normal Get, the direct helper and the book.
@@ -29,7 +30,6 @@ Preserve typed null during Lua semantic diagnostic copying under LUA-STARTUP-REA
 - LUA-STARTUP-READING.2.8.23 — Typed parser errors, cache and both body parsing routes pass per host.
 - LUA-STARTUP-READING.2.8.21 — Typed function options, real staged bodies, cache, trace and source ID pass per host.
 - LUA-STARTUP-READING.2.8.19 — Typed trace errors, file retention, quiet reset and native tracing pass per host.
-- LUA-STARTUP-READING.2.8.17 — Typed registry options, staged execution, stitching and tracing pass per host.
 
 ## History
 

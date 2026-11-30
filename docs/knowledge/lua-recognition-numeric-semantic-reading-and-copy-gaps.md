@@ -13,7 +13,7 @@ answers:
   - which task owns Lua semantic diagnostic null preservation
   - which current Lua semantic foundation and scoped binding checks passed
 date: 2026-09-12
-status: Lua numeric helpers and Perl rounding and remainder focused-checked; independent carrier and diagnostic copy remain open
+status: Numeric helpers and Lua diagnostic null preservation focused-checked; independent carrier and diagnostic projection proof remain open
 tags: [lua, reading, numeric, recognition, semantic, diagnostics, null, validation]
 evidence: "LUA-STARTUP-READING.1.16 reads 1500 fragments /46858 bytes from 1c74ad498b0e1448d43739e4c7cabf496a646ea9. Source382, outcome122, scoped26 and boundary10 controls pass per host, 1080 assertions total. Native/reconstructed numeric observations and isolated diagnostic-copy observations have separate repair ownership. Nine Perl Get/lowering cases and neutral numeric55/18 plus semantic6/20/128 checks pass. Cumulative16/51,19651 fragments/815109 bytes."
 reverify:
@@ -229,6 +229,16 @@ into that detached failed outcome to isolate the index helper independently.
 No production file is changed. This does not establish that an ordinary source
 currently generates those nullable validator fields; `.2.14.1/.2` own correction,
 producer-domain census, detachment and supported semantic/MCP carrier proof.
+
+The `.2.14.1` repair recognizes the typed null sentinel before table copying at
+both boundaries. The outcome copies validated native diagnostic fields. The
+index helper supplies detached `fields` and `to_json().fields` for compilation
+diagnostics and also serves the corresponding index-error projections.
+The focused fixture copies scalar and nested null, false, and distinct empty
+arrays and objects on both supported hosts. Its four preimage failures isolate
+the outcome, index accessor, index JSON and detached reread. The focused
+compilation and source-foundation tests preserve native and unrecognized
+diagnostic controls. Broader producer and carrier proof remains `.2.14.2`-owned.
 
 # Focused proof and limits
 

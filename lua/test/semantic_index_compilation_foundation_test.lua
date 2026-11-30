@@ -210,6 +210,54 @@ local detached_diagnostic_json = diagnostic:to_json()
 detached_diagnostic_json.fields.target = "Mutated again"
 check_equal(failed:compilation_diagnostic().fields.target, "Missing", "diagnostic JSON detached")
 
+local function check_typed_diagnostic_copies()
+  local validator = require("linkedspec.spec_validator")
+  local staged_parser = require("linkedspec.user_function_definition_parser")
+  local outcome_builder = require("linkedspec.semantic_compilation_outcome")
+  local source = "Top::\n /x/\n"
+  local diagnostic_options = options("typed-fields.spec", "identity")
+  local parsed = linkedspec.parse_spec(source)
+  local field_json = '{"absent":null,"flag":false,"items":[null,false,[],{}],"object":{"member":null}}'
+  local caller_fields = json.decode(field_json)
+  local expected = json.decode(field_json)
+  local valid, failure = pcall(validator.regex_slot_identity_invalid, "Top", "Child", 1, "typed fields")
+  assert(not valid and validator.is_validation_error(failure), "expected a recognized diagnostic")
+  failure.fields = caller_fields
+
+  local original_parse = staged_parser.parse_spec_with_staged_user_function_definitions
+  local original_validate = validator.validate_spec
+  staged_parser.parse_spec_with_staged_user_function_definitions = function() return parsed end
+  validator.validate_spec = function() error(failure, 0) end
+  local built_ok, outcome = pcall(outcome_builder.build, source, diagnostic_options)
+  validator.validate_spec = original_validate
+  staged_parser.parse_spec_with_staged_user_function_definitions = original_parse
+  assert(built_ok, tostring(outcome))
+  check_equal(outcome.diagnostic.code, failure.code, "recognized outcome diagnostic code")
+  check_equal(outcome.diagnostic.stage, failure.stage, "recognized outcome diagnostic stage")
+  check_same_json(outcome.diagnostic.fields, expected, "outcome preserves typed fields")
+  outcome.diagnostic.fields.object.member = "mutated outcome"
+  check_same_json(caller_fields, expected, "outcome detaches caller fields")
+
+  -- Inject the typed fields at the separate index-copy boundary.
+  outcome.diagnostic.fields = caller_fields
+  local original_build = outcome_builder.build
+  outcome_builder.build = function() return outcome end
+  local index_ok, index = pcall(linkedspec.semantic_index, source, diagnostic_options)
+  outcome_builder.build = original_build
+  assert(index_ok, tostring(index))
+  local copied = index:compilation_diagnostic()
+  local fields = copied.fields
+  local record = copied:to_json()
+  check_same_json(fields, expected, "index fields preserve typed values")
+  check_same_json(record.fields, expected, "index JSON preserves typed values")
+  fields.items[1] = "mutated fields"
+  record.fields.object.member = "mutated JSON"
+  check_same_json(copied.fields, expected, "index copies detach nested collections")
+  check_same_json(caller_fields, expected, "index copies leave caller fields intact")
+end
+
+check_typed_diagnostic_copies()
+
 local parse_failure = linkedspec.semantic_index(
   "Top:::\n /x/\n",
   options("parse-failure.spec", "identity")

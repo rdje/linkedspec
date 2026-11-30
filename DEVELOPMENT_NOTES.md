@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-30 — preserve typed null in Lua diagnostics
+
+Both Lua semantic diagnostic copiers now recognize the null sentinel before copying tables. Each preimage fails four assertions in the isolated outcome and index checks. The focused compilation and source foundation suites, detached field checks and book example pass on both hosts. Independent projection and producer proof remains under .2.14.2.
+
 ## 2026-11-30 — clip wide Lua input slices
 
 PUC Lua 5.4.8 returned null for a maximum integer width at positions 1, 3, 4 and 7 because the typed adapter added the width before clipping. Limit the width to the remaining scalar length before adding it. Both Lua hosts pass selected native, plan and fresh-source input-cursor checks, the typed-location suite and the book example. Independent carrier proof stays under .2.13.4.

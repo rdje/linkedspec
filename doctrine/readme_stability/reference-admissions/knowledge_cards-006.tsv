@@ -63,7 +63,7 @@ docs/knowledge/lua-reading-evidence-capacity-proposal.md	LUA-STARTUP-READING.2.8
 docs/knowledge/lua-readme-reading-and-status-drift.md	LUA-STARTUP-READING.2.8.21	904fc07e4be370cda2aad767279ec5b549710c03f85d92dbe6a0bb84d36564bb
 docs/knowledge/lua-receiver-copy-value-preservation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	7e8bbafcdc783eaabb565ce99ebd6ac183250682024e014696187e658438fcb5
 docs/knowledge/lua-receiver-string-bridge-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d7390973550d2ec7af25ed6524b8a87d08cb78f0d91852b51f9d87d0d06eddb3
-docs/knowledge/lua-recognition-numeric-semantic-reading-and-copy-gaps.md	LUA-STARTUP-READING.2.13.5.2	1195c1879f413bcdefe5ae67323f75c0f3c88eb427f3b5b4a2079e7c37a72ac9
+docs/knowledge/lua-recognition-numeric-semantic-reading-and-copy-gaps.md	LUA-STARTUP-READING.2.14.1	7da7da1c28449b9406902b97b1004de75bb5ffed7a627fee773ee667822a345a
 docs/knowledge/lua-recognition-transaction-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c81df69433dbb4ab504cb25d597c3a1870504cac39e9c289a78614d116a32e6f
 docs/knowledge/lua-recognition-transaction-dormant-red.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	77a602fd9b317792c8ee1a2d590af736e03608e193b7ae13e451d2b95cac8740
 docs/knowledge/lua-recognition-transaction-integration.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	abf470a2cecd09f35e06fbe9dc1634b1bc50afe4ea47aa3d477e85094f591187

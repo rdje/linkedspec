@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `a5deda512723ad7d9a46d68ecf21c1bdf00594db` — clean activation for Lua input-slice clipping.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.13.3`, subject `LUA-STARTUP-READING.2.13.3: clip wide Lua input-slice widths before adding`.
-- active_work_unit: `LUA-STARTUP-READING.2.14.1` owns typed null preservation during Lua semantic diagnostic copying.
+- activation_commit: `9a186a4a85f245c50ee79f57f18c962ad2c64a6e` — clean activation for Lua diagnostic copies.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.14.1`, subject `LUA-STARTUP-READING.2.14.1: preserve typed null in semantic diagnostic copies`.
+- active_work_unit: `LUA-STARTUP-READING.2.15.1` owns false-value preservation in rejected Lua semantic query evidence.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Preserve typed null at both Lua semantic diagnostic copy boundaries and verify recognition, serialization and isolation using the focused semantic tests.
+- next_action: Preserve false when recording rejected Lua query values and verify typed evidence through query_neutral.
 - in_flight_uncommitted: None after landing this slice; no running job.
-- latest_checkpoint: Both Lua hosts pass focused input-slice, typed-location and book checks. Independent arithmetic and slice proof remains .2.13.2/.2.13.4-owned.
-- current_home: Use lua-recognition-numeric-semantic-reading-and-copy-gaps.md through the Knowledge Map for the two independent null copy seams.
+- latest_checkpoint: Both Lua hosts pass focused diagnostic null and detachment checks. Independent projection and producer-domain proof remains .2.14.2-owned.
+- current_home: Use the Knowledge Map for Lua raw semantic query false evidence and the .2.15 frontier.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

@@ -1881,15 +1881,12 @@ the divisor's sign. Large operands preserve exact native integer results.
 Focused direct and Get checks pass, including a whole operand wider than Perl's
 native integer range. See the [Perl remainder example](../dsl/values-containers-and-flow-helpers.md#perl-remainders).
 
-**Known Lua semantic limitation — copied diagnostic null becomes an object:**
-a synthetic recognized diagnostic field `{"item":null,"flag":false}` becomes
-`{"item":{},"flag":false}`. The compilation-outcome copier and the independently
-isolated semantic-index copier both lose the typed null, including inside arrays
-and objects. The caller's original fields remain intact; accessor and JSON output
-agree on the changed copy. Lua `.2.14.1/.2` own preserving null, independent
-projection proof and a census of actual diagnostic producers. The synthetic
-fixture does not establish an ordinary spec that generates these fields.
-Exact numeric and diagnostic evidence:
+**Lua semantic diagnostic copies preserve typed null.** The compilation outcome,
+`fields` accessor and JSON projection keep null at the top level and inside
+arrays and objects. Both Lua hosts pass the focused detachment checks in a fixture
+that supplies a recognized diagnostic with typed fields. Independent projection
+proof and a census of diagnostic producers remain under `.2.14.2`. Exact
+numeric and diagnostic evidence is recorded in
 `docs/knowledge/lua-recognition-numeric-semantic-reading-and-copy-gaps.md`.
 
 **Lua JSON preserves represented integers:** PUC Lua 5.4 writes

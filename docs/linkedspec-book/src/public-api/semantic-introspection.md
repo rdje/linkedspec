@@ -2528,6 +2528,16 @@ preserved exactly. Recognized parser, compiler, or generated-plan errors use det
 Constructor/map policy failures remain immutable `SemanticIndexError` values. The `none` ceiling also denies
 generated-plan identity.
 
+When a compilation diagnostic has typed nullable fields, Lua exposes
+`linkedspec.json.null` at those positions. The `fields` accessor and the
+`to_json().fields` record each return detached collections. JSON encoding
+preserves typed null, false, and the distinction between arrays and objects.
+For example, a diagnostic supplied with these fields retains this JSON shape.
+
+```json
+{"absent":null,"flag":false,"items":[null,false,[],{}],"object":{"member":null}}
+```
+
 ```lua
 local failed = linkedspec.semantic_index(
   "Top:\n Missing\n",
