@@ -259,3 +259,9 @@ This field preserves the accepted historical reading outcome.
 ```text
   Preservation: Independent replay preserves 1399 previous files and 2532 of 2538 prior task nodes; exactly six owned old nodes change and 14 pending repair nodes are added. All 82 prior Known headings remain, with three additions; both history suffixes and parked authoring tree are exact. Coverage reconstructs all 99 Lua sources and 24 completed groups. Memory 60, both history budgets and book render pass; large search-index warning remains startup .41.9-owned. Normal hooks remain required for landing.
 ```
+
+# Exact closed .2.26 evidence field
+
+```text
+  Evidence: .1.24 independently measures seven private recursive cases: allowance 1 retains 187 bytes; allowance 64 retains 188 for one failure and 375 across two, including a second sentinel with maximum_bytes 0. Zero rejects; 256/4096 controls fit. bounded_diagnostic at lines1790-1806 measures but does not recheck its fallback, then clamps remaining bytes at zero. Existing staged consumers pass 890 per host. Ordinary and maximum-exact exhausted-call controls correctly reject; no Lua call-overflow defect or production-carrier recurrence is inferred.
+```

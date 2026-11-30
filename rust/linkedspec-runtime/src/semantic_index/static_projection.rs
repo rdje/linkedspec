@@ -448,10 +448,7 @@ fn build_compiled(
         projection: &mut projection,
     })?;
 
-    if parsed.functions.is_empty()
-        && compiled.rules.len() > 1
-        && let Some(selection) = entry_selection
-    {
+    if let Some(selection) = entry_selection {
         add_entry_explanation(&mut projection, &record_sources, selection, &compiled.rules);
     }
 
@@ -1450,6 +1447,8 @@ mod tests {
 
     const MODEL: &str =
         include_str!("../../../../capability_conformance/semantic_introspection_model.json");
+    const CONTRACT: &str =
+        include_str!("../../../../capability_conformance/semantic_introspection_contract.json");
     const GRAPH: &[u8] =
         include_bytes!("../../../../capability_conformance/semantic_introspection/graph.spec");
     const PRIVACY: &[u8] =
@@ -1477,6 +1476,15 @@ mod tests {
             .find(|snapshot| snapshot["id"] == id)
             .expect("expected snapshot")
             .clone();
+        if matches!(id, "calls" | "runtime" | "privacy" | "privacy_limited") {
+            let graph = model["snapshots"]
+                .as_array()
+                .expect("snapshot array")
+                .iter()
+                .find(|snapshot| snapshot["id"] == "graph")
+                .expect("authored entry example");
+            add_expected_entry_explanation(&mut snapshot, graph);
+        }
         snapshot
             .as_object_mut()
             .expect("snapshot object")
@@ -1486,6 +1494,88 @@ mod tests {
             .expect("snapshot object")
             .remove("fixture");
         snapshot
+    }
+
+    fn kind_rank(kinds: &Value, kind: &Value) -> usize {
+        kinds
+            .as_array()
+            .expect("ordered kinds")
+            .iter()
+            .position(|candidate| candidate == kind)
+            .expect("known kind")
+    }
+
+    fn add_expected_entry_explanation(snapshot: &mut Value, graph: &Value) {
+        let contract: Value = serde_json::from_str(CONTRACT).expect("parse neutral contract");
+        let schema = &contract["schema"];
+        let records = snapshot["records"].as_array_mut().expect("fixture records");
+        let spec = records
+            .iter()
+            .find(|row| row["id"] == "spec:0")
+            .expect("fixture spec");
+        assert_eq!(spec["facts"]["entry_selection_basis"], "first_marker");
+        let selected = records
+            .iter()
+            .find(|row| row["id"] == spec["facts"]["entry_rule_id"])
+            .expect("selected fixture rule");
+        let entry_id = selected["id"].clone();
+        let entry_source = selected["source"].clone();
+        let entry_name = selected["name"]
+            .as_str()
+            .expect("selected rule name")
+            .to_owned();
+        let decision = "decision:entry:spec:0";
+        for row in graph["records"].as_array().expect("graph records") {
+            if row["id"] != decision && row["owner_id"] != decision {
+                continue;
+            }
+            let mut item = row.clone();
+            item["source"] = entry_source.clone();
+            if item["id"] == decision {
+                item["facts"]["outcome"] = entry_id.clone();
+            } else if item["facts"]["rule_code"] == "entry_first_marker" {
+                item["facts"]["summary"] = json!(format!(
+                    "The first authored entry marker selects {entry_name}."
+                ));
+                item["facts"]["input_ids"] = json!([entry_id]);
+                item["facts"]["output_fact"]["value"] = entry_id.clone();
+            }
+            records.push(item);
+        }
+        records.sort_by(|a, b| {
+            kind_rank(&schema["record_kinds"], &a["kind"])
+                .cmp(&kind_rank(&schema["record_kinds"], &b["kind"]))
+                .then_with(|| a["order"].as_u64().cmp(&b["order"].as_u64()))
+                .then_with(|| a["id"].as_str().cmp(&b["id"].as_str()))
+        });
+        let ranks: BTreeMap<_, _> = records
+            .iter()
+            .enumerate()
+            .map(|(rank, row)| (row["id"].as_str().expect("record id").to_owned(), rank))
+            .collect();
+        let relations = snapshot["relations"]
+            .as_array_mut()
+            .expect("fixture relations");
+        for row in graph["relations"].as_array().expect("graph relations") {
+            if row["from_id"] == decision {
+                let mut item = row.clone();
+                item["source"] = entry_source.clone();
+                item["evidence_ids"] = json!([entry_id]);
+                relations.push(item);
+            }
+        }
+        relations.sort_by(|a, b| {
+            let key = |row: &Value| {
+                (
+                    ranks[row["from_id"].as_str().expect("source id")],
+                    kind_rank(&schema["relation_kinds"], &row["kind"]),
+                    ranks[row["to_id"].as_str().expect("target id")],
+                )
+            };
+            key(a)
+                .cmp(&key(b))
+                .then_with(|| a["id"].as_str().cmp(&b["id"].as_str()))
+        });
     }
 
     fn materialize_sources(mut projection: Value) -> Value {

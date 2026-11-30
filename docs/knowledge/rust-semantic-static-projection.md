@@ -9,6 +9,7 @@ answers:
   - "how are Rust semantic source references correlated"
   - "does Rust semantic static projection leak CompiledSpec or paths"
   - "what proves Rust graph privacy failed and runtime-static semantics"
+  - "can Rust explain entry selection for a single rule or a spec with functions"
 date: 2026-09-07
 status: current private static foundation consumed through admitted public static/runtime query
 tags: [rust, semantic-introspection, records, relations, source-map, diagnostics, privacy, immutability]
@@ -79,3 +80,16 @@ byte/scalar map. Shapes use explicit non-default repetition, first known E retur
 array element shapes. Records sort by kind/order/id; relations by source-record rank, kind, target rank and id.
 Nine current internal tests cover graph/privacy/failure/runtime-static/calls, typed order, Unicode/interleaved
 source and clone isolation; they were read, not freshly run. The earlier five-test milestone remains historical.
+
+## November 30 entry explanation coverage
+
+`LUA-STARTUP-READING.2.19.4.3` removes the rule-count and function-registry
+conditions in `build_compiled`. The existing ordered decision and steps now
+use the selected rule and header for every successful compiled outcome. Before
+the change, seven of ten success shapes lacked entry evidence at both text and
+none. An unknown selector keeps its failed snapshot. The public regression
+also checks native and raw-neutral identity, header spans and source redaction.
+
+The four affected fixture profiles compare complete projections after adapting
+the authored graph entry example to the selected rule and neutral kind order.
+The native admission suite preserves all twenty frozen response digests.

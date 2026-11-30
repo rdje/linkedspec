@@ -86,3 +86,9 @@ and separate outside-checkout named-spec proof pass with the configured pair.
 Related facts: [[lua-project-data-ssd-storage]], [[lua-runtime-matching-state]], [[lua-backend-full-parity-plan]], [[native-in-memory-backend-contract]],
 [[user-observable-backend-cli-parity-contract]], [[primary-cli-strict-utf8-text-contract]].
 See also [[lua-primary-cli-no-drift-closeout]].
+
+# Exact closed .2.2 evidence field
+
+```text
+  Evidence: September 12 .1.2 runtime census reports lua and pkg-config lua both 5.5.1, with LuaJIT 2.1.1788460057. The canonical lua-toolchain-package-policy declares PUC 5.4.8. The targeted wrapper selects unversioned lua and the builder independently selects pkg-config lua, with no target-version or header/runtime identity guard. No lua5.4/lua54 command, versioned pkg-config entry or installed Homebrew 5.4 tree was found in the inspected toolchain locations.
+```

@@ -1086,8 +1086,9 @@ the source digest. The custom debug representation redacts logical identity at `
 
 Construction parses and compiles the source but never invokes the resulting target parser or target lifecycle and
 action code. It does not itself capture runtime observations or enable trace. The opaque index now retains exact private
-static v1 records/relations, normalized failure evidence, and the 22-record/25-relation call/binding/staged/
-generated target. Public queries can now select and redact those normalized records, but no projection accessor or
+static v1 records and relations, normalized failure evidence, and call, binding, staged and generated facts.
+The call fixture has 25 records and 27 relations, including the entry decision and its two steps.
+Public queries can select and redact those normalized records, but no projection accessor or
 host compiler object is exposed. Runtime observation is supplied only by a completed typed caller-owned event
 sequence. Composed admission exercises those existing owners without adding a second projection or evaluator. The
 global rollout and native-admission ledgers are now 3/9 and 2/6.
@@ -1121,6 +1122,34 @@ assert_eq!(
         .map(|source| source.logical_name.as_str()),
     Some("example.spec"),
 );
+# Ok::<(), Box<dyn std::error::Error>>(())
+```
+
+Rust explains every successful entry selection, including single-rule specs
+and specs with user-defined functions. The entry decision names the selected
+rule. Two ordered steps record its selection basis and identity. The selected
+rule supplies the source span. Detail `none` withholds the source and step
+summaries. An unknown selector yields a failed snapshot.
+
+```rust
+use linkedspec_runtime::semantic_index::{
+    SemanticIndex, SemanticIndexOptions, SemanticQuery, SemanticQueryOperation,
+    SemanticSourceDetail,
+};
+
+let index = SemanticIndex::from_source(
+    "Only:\n /x/\n",
+    SemanticIndexOptions::new("only.spec", SemanticSourceDetail::Text),
+)?;
+let mut request = SemanticQuery::new(SemanticQueryOperation::Explain);
+request.subjects = vec!["spec:0".into()];
+request.source.detail = SemanticSourceDetail::Text;
+let answer = index.query(&request);
+assert!(answer.ok && !answer.snapshot.has_execution);
+assert_eq!(answer.records[0].facts["outcome"], "rule:Only");
+assert_eq!(answer.records[1].facts["output_fact"]["value"], "first_rule");
+let header = answer.records[2].source.as_ref().and_then(|source| source.excerpt.as_deref());
+assert_eq!(header, Some("Only:"));
 # Ok::<(), Box<dyn std::error::Error>>(())
 ```
 

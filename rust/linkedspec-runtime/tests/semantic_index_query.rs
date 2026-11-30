@@ -1,5 +1,6 @@
 use linkedspec_runtime::semantic_index::{
-    SemanticIndex, SemanticIndexOptions, SemanticQuery, SemanticSourceDetail,
+    SemanticIndex, SemanticIndexOptions, SemanticQuery, SemanticQueryOperation,
+    SemanticSnapshotState, SemanticSourceDetail,
 };
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
@@ -48,6 +49,218 @@ fn canonical_digest<T: serde::Serialize>(value: &T) -> String {
 
 fn contract() -> Value {
     serde_json::from_str(CONTRACT).expect("semantic contract parses")
+}
+
+#[test]
+fn every_successful_entry_selection_has_ordered_evidence() {
+    let single = "Single:\n /x/\n";
+    let marked = "Marked::\n /y/\n";
+    let plain = "First:\n /x/\nSecond:\n /y/\n";
+    let markers = format!("First:\n /x/\n{marked}Later::\n /z/\n");
+    let function = "fn echo(value) { return(value) }\n";
+    let call = "Marked::\n /y/ -> Marked { return(echo(match_text())) }\n";
+    let cases = [
+        (
+            "single marker",
+            marked.into(),
+            "Marked::",
+            "first_marker",
+            None,
+        ),
+        (
+            "single markerless",
+            single.into(),
+            "Single:",
+            "first_rule",
+            None,
+        ),
+        (
+            "single explicit",
+            single.into(),
+            "Single:",
+            "explicit_selector",
+            Some("Single"),
+        ),
+        (
+            "single unused function",
+            format!("{function}{marked}"),
+            "Marked::",
+            "first_marker",
+            None,
+        ),
+        (
+            "single called function",
+            format!("{function}{call}"),
+            "Marked::",
+            "first_marker",
+            None,
+        ),
+        (
+            "multiple markers",
+            markers.clone(),
+            "Marked::",
+            "first_marker",
+            None,
+        ),
+        (
+            "multiple markerless",
+            plain.into(),
+            "First:",
+            "first_rule",
+            None,
+        ),
+        (
+            "multiple explicit",
+            markers.clone(),
+            "Later::",
+            "explicit_selector",
+            Some("Later"),
+        ),
+        (
+            "multiple unused function",
+            format!("{function}{markers}"),
+            "Marked::",
+            "first_marker",
+            None,
+        ),
+        (
+            "interleaved called function",
+            format!("First::\n /x/\n{function}{call}"),
+            "Marked::",
+            "explicit_selector",
+            Some("Marked"),
+        ),
+    ];
+    let decision_id = "decision:entry:spec:0";
+    let step_ids = [
+        "explanation:decision:entry:spec:0:0",
+        "explanation:decision:entry:spec:0:1",
+    ];
+    let mut missing = Vec::new();
+    for (name, source, header, basis, selector) in cases {
+        let label = header.split_once(':').expect("rule header").0;
+        let rule_id = format!("rule:{label}");
+        for detail in [SemanticSourceDetail::Text, SemanticSourceDetail::None] {
+            let context = format!("{name} ({detail:?})");
+            let mut options = SemanticIndexOptions::new("entry-coverage.spec", detail);
+            if let Some(selector) = selector {
+                options = options.with_entry_rule(selector);
+            }
+            let index = SemanticIndex::from_source(&source, options).expect("index constructs");
+            let mut request = SemanticQuery::new(SemanticQueryOperation::Explain);
+            request.subjects = vec!["spec:0".into()];
+            request.source.detail = detail;
+            let answer = index.query(&request);
+            assert_eq!(
+                answer,
+                index.query_neutral(&canonical_value(&request)),
+                "{context}"
+            );
+            assert_eq!(
+                answer.snapshot.state,
+                SemanticSnapshotState::Compiled,
+                "{context}"
+            );
+            assert!(!answer.snapshot.has_execution, "{context}");
+            if !answer.ok {
+                missing.push(context);
+                continue;
+            }
+            assert_eq!(
+                answer
+                    .records
+                    .iter()
+                    .map(|record| record.id.as_str())
+                    .collect::<Vec<_>>(),
+                [decision_id, step_ids[0], step_ids[1]],
+                "{context}"
+            );
+            let decision = &answer.records[0];
+            let steps = &answer.records[1..];
+            assert_eq!(decision.facts["outcome"], rule_id, "{context}");
+            assert_eq!(
+                steps[0].facts["rule_code"],
+                if selector.is_some() {
+                    "entry_explicit_selector"
+                } else {
+                    "entry_explicit_selector_absent"
+                },
+                "{context}"
+            );
+            let second_code = match basis {
+                "first_marker" => "entry_first_marker",
+                "first_rule" => "entry_first_rule",
+                "explicit_selector" => "entry_explicit_rule",
+                _ => unreachable!("unknown expected basis"),
+            };
+            assert_eq!(steps[1].facts["rule_code"], second_code, "{context}");
+            assert_eq!(
+                steps[0].facts["output_fact"],
+                json!({
+                    "record_id": "spec:0", "path": "/facts/entry_selection_basis", "value": basis,
+                }),
+                "{context}"
+            );
+            assert_eq!(
+                steps[1].facts["output_fact"],
+                json!({
+                    "record_id": "spec:0", "path": "/facts/entry_rule_id", "value": rule_id,
+                }),
+                "{context}"
+            );
+            assert_eq!(answer.relations.len(), 2, "{context}");
+            for ((ordinal, step), relation) in steps.iter().enumerate().zip(&answer.relations) {
+                assert_eq!(step.order, ordinal, "{context}");
+                assert_eq!(relation.order, ordinal, "{context}");
+                assert_eq!(relation.from_id, decision_id, "{context}");
+                assert_eq!(relation.to_id, step_ids[ordinal], "{context}");
+                assert_eq!(relation.kind, "explained_by", "{context}");
+                assert_eq!(relation.evidence_ids, [rule_id.as_str()], "{context}");
+                assert_eq!(relation.source, decision.source, "{context}");
+                assert_eq!(step.source, decision.source, "{context}");
+                if detail == SemanticSourceDetail::None {
+                    assert!(step.facts["summary"].is_null(), "{context}");
+                    assert_eq!(step.redactions, ["/facts/summary"], "{context}");
+                }
+            }
+            if detail == SemanticSourceDetail::Text {
+                let evidence = decision.source.as_ref().expect("authored header evidence");
+                let start = source.find(header).expect("authored header in fixture");
+                let span = evidence.span.as_ref().expect("authored header span");
+                assert_eq!(evidence.excerpt.as_deref(), Some(header), "{context}");
+                assert_eq!(
+                    (span.start_byte, span.end_byte),
+                    (start, start + header.len()),
+                    "{context}"
+                );
+            } else {
+                assert!(decision.source.is_none(), "{context}");
+            }
+        }
+    }
+    assert!(missing.is_empty(), "missing entry explanation: {missing:?}");
+}
+
+#[test]
+fn missing_entry_has_no_explanation() {
+    let index = SemanticIndex::from_source(
+        "Single:\n /x/\n",
+        SemanticIndexOptions::new("missing-entry.spec", SemanticSourceDetail::Text)
+            .with_entry_rule("Missing"),
+    )
+    .expect("failed language outcome retains a semantic index");
+    let mut request = SemanticQuery::new(SemanticQueryOperation::Explain);
+    request.subjects = vec!["spec:0".into()];
+    let answer = index.query(&request);
+    assert_eq!(
+        answer.snapshot.state,
+        SemanticSnapshotState::FailedCompilation
+    );
+    assert!(!answer.snapshot.has_execution);
+    assert!(!answer.ok);
+    assert!(answer.records.is_empty());
+    assert!(answer.relations.is_empty());
+    assert_eq!(answer.diagnostics[0].fields["reason"], "not_explainable");
 }
 
 #[test]

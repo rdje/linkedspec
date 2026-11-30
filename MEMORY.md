@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `487f2c8681519b767743070c3455a1647917087d` — clean activation for Perl successful entry explanations.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.19.4.2`, subject `LUA-STARTUP-READING.2.19.4.2: explain every successful Perl entry selection`.
-- active_work_unit: `LUA-STARTUP-READING.2.19.4.3` owns Rust successful entry explanations.
+- activation_commit: `fc5a134dc87999ec5c6c6cff2146733a4697e8c1` — clean activation for Rust successful entry explanations.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.19.4.3`, subject `LUA-STARTUP-READING.2.19.4.3: explain every successful Rust entry selection`.
+- active_work_unit: `LUA-STARTUP-READING.2.19.4.4` owns Dart successful entry explanations.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Reproduce the Rust omissions, then use the compiled selection and header evidence for every successful entry without changing prior digests.
+- next_action: Reproduce the Dart omissions and restore entry evidence using its existing compiled selection and header, with exact failure and digest controls.
 - in_flight_uncommitted: None after landing this slice; no running job.
-- latest_checkpoint: Perl and both Lua hosts explain ten successful selection shapes at text and none. Perl passes four direct suites and the book, preserving compiled failure and all twenty frozen responses.
-- current_home: Use lua-static-completion-sha-emitter-reading-and-conditional-gaps.md for the common contract and perl-root-rule-selection-core.md for the Perl result.
+- latest_checkpoint: Rust, Perl and both Lua hosts explain all ten success shapes. Rust passes query, static, admission and book checks, preserving failed selection and all twenty frozen responses.
+- current_home: Use lua-static-completion-sha-emitter-reading-and-conditional-gaps.md for the common contract and rust-semantic-static-projection.md for the Rust result.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

@@ -905,7 +905,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
 - ID: `LUA-STARTUP-READING.2.2`
   Status: `done`
   Goal: Restore the declared PUC Lua 5.4 primary proof and make runtime/header identity explicit.
-  Evidence: September 12 .1.2 runtime census reports lua and pkg-config lua both 5.5.1, with LuaJIT 2.1.1788460057. The canonical lua-toolchain-package-policy declares PUC 5.4.8. The targeted wrapper selects unversioned lua and the builder independently selects pkg-config lua, with no target-version or header/runtime identity guard. No lua5.4/lua54 command, versioned pkg-config entry or installed Homebrew 5.4 tree was found in the inspected toolchain locations.
+  Evidence: Exact original field in `docs/knowledge/lua-toolchain-package-policy.md`.
   Children: `.2.2.1`, `.2.2.2`, `.2.2.3`, `.2.2.4`
   Dependencies: ADR0123 scoped startup and the declared 5.4.8 toolchain policy.
   Acceptance: Establish a repository-local or explicitly documented read-only 5.4 runtime/development pair, bind and validate both identities before building, reject mismatch with precise diagnostics, and rerun required conformance on 5.4 plus LuaJIT. The measured .1.2 PUC process is 5.5.1; earlier unversioned passes did not record a 5.4 runtime identity and cannot establish it. Source reading itself grants no conformance admission.
@@ -1182,7 +1182,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
 - ID: `LUA-STARTUP-READING.2.3`
   Status: `done`
   Goal: Repair the located native regex error-formatting crash and lost diagnostics.
-  Evidence: .1.2 raw valid-match control succeeds, then LuaJIT loses offset/provider detail for [, ( and (?<; PUC 5.5.1 crashes on [. regex_pcre2.c lines 55/62 pass unsupported %lu to luaL_error. Exact 5.5.1 formatter source leaves its numeric argument unconsumed, so the following %s reads offset 1 as a pointer. The captured stack confirms strlen(1) through luaO_pushvfstring/lua_pushvfstring/luaL_error/compile_regex. No declared 5.4 execution or crash is claimed; full cause and official references are in lua-native-readme-and-action-ast-reading.
+  Evidence: Exact original field in `docs/knowledge/lua-native-readme-and-action-ast-reading.md`.
   Children: `.2.3.1`, `.2.3.2`
   Dependencies: Startup .3/.4/.5 before repair; preserve .2.2 declared-primary identity ownership.
   Reading .1.41 extension: Package run.lua5193-5215 includes a direct malformed-pattern compile through the same native formatting path. The entire group is explicitly excluded from both installed-host reading proofs; its regex/input/boundary/mode/foreign-match checks retain this repair owner and must be re-admitted after the native fix and runtime prerequisites. No fresh failure or crash is induced; all other safe complete groups are selected unchanged.
@@ -2317,8 +2317,23 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — The book example passes.
 
 - ID: `LUA-STARTUP-READING.2.19.4.3`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `fc5a134dc87999ec5c6c6cff2146733a4697e8c1`.
   Acceptance: Reproduce and repair Rust success coverage with unchanged failure and digests.
+  Verification tier: `focused`
+  Focused checks: Rust public and static projection tests, native admission, formatting and executed book example.
+  Canonical trigger: None; existing decision and query contracts.
+  Claim verification: none: Deterministic public and fixture checks.
+  Verification: Fourteen omissions before repair. Seven query, nine static and one composed admission test pass. All twenty frozen responses and the book pass.
+  Commit: `LUA-STARTUP-READING.2.19.4.3: explain every successful Rust entry selection`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Explain omits successful selections.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Rule and function counts gate the Rust projector.
+  - [x] **FIX** — Use the compiled selection and rule source.
+  - [x] **ADDRESSED (verified)** — All success shapes pass in typed and neutral queries.
+  - [x] **NO REGRESSION** — Failure, privacy, full fixtures and twenty digests pass.
+  - [x] **LOCKSTEP** — The rendered book example runs successfully.
 
 - ID: `LUA-STARTUP-READING.2.19.4.4`
   Status: `pending`
@@ -3183,7 +3198,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Status: `done`
   Goal: Make retained Lua staged diagnostics obey the shared byte-ceiling contract.
   Dependencies: Startup .3/.4/.5 and supported-PUC .2.2; coordinate shared accounting DART-STARTUP-READING.2.17.1 and Julia .2.14.
-  Evidence: .1.24 independently measures seven private recursive cases: allowance 1 retains 187 bytes; allowance 64 retains 188 for one failure and 375 across two, including a second sentinel with maximum_bytes 0. Zero rejects; 256/4096 controls fit. bounded_diagnostic at lines1790-1806 measures but does not recheck its fallback, then clamps remaining bytes at zero. Existing staged consumers pass 890 per host. Ordinary and maximum-exact exhausted-call controls correctly reject; no Lua call-overflow defect or production-carrier recurrence is inferred.
+  Evidence: Exact original field in `docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md`.
   Children: `.2.26.1`, `.2.26.2`, `.2.26.3`.
   Acceptance: Enforce retained-byte limits under the shared accounting decision; preserve deterministic diagnostics, parent settlement and authority narrowing. Exact evidence: docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md.
   Verification: Native repair and supported carrier proof closed by shared2.17.3; exact canonical receipt required.
@@ -3462,7 +3477,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.19.4.3` | `pending` | Restore Rust entry explanation coverage. |
+| 1 | `LUA-STARTUP-READING.2.19.4.4` | `pending` | Restore Dart entry explanation coverage. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
@@ -3510,6 +3525,8 @@ All initially reached Lua package groups pass focused checks.
 - None for authorized read-only continuation after .3.2. Lua reading is closed under ADR0119; absent full-component/PUC5.4 proof and all failed/excluded checks remain repair obligations. Installed5.5 native/generated nil-error tests remain failed under .2.2; declared5.4 proof remains pending. The baseline public-selector failure is tracked under startup .28.7 and is not a passing gate. The finite ADR0118 allowance and each actual candidate remain checked; startup .80 and all later verification/repair prerequisites retain their owners.
 
 ## Verification Log
+
+- `2026-11-30` .2.19.4.3: Rust query, static, admission and book pass after fourteen omissions.
 
 - `2026-11-30` .2.19.4.2: Four Perl suites and the book pass after fourteen explain omissions.
 
@@ -3663,6 +3680,8 @@ All initially reached Lua package groups pass focused checks.
 
 ## Commit Log
 
+- `2026-11-30` .2.19.4.3: `LUA-STARTUP-READING.2.19.4.3: explain every successful Rust entry selection`.
+
 - `2026-11-30` .2.19.4.2: `LUA-STARTUP-READING.2.19.4.2: explain every successful Perl entry selection`.
 
 - `2026-11-30` .2.19.4.1: `LUA-STARTUP-READING.2.19.4.1: report unknown Perl semantic selectors`.
@@ -3814,6 +3833,8 @@ All initially reached Lua package groups pass focused checks.
 - `SESSION-STARTUP-READING.3.6.0 - freeze exact Lua reading ownership and capacity intake` owns creation of this plan.
 
 ## Changelog
+
+- `2026-11-30` .2.19.4.3: Explain every successful Rust entry.
 
 - `2026-11-30` .2.19.4.2: Explain every successful Perl entry.
 
