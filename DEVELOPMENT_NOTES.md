@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-30 — resolve Lua indexed regex relations
+
+The projector maps compiled selectors to retained slot IDs before emitting relations. Both hosts reproduce ten preimage failures covering the wrong duplicate, missing target and unprojected parent. Both hosts pass focused static and public query checks, runtime projection and the book example. Exact compiled and native runtime observations match the preimage.
+
 ## 2026-11-30 — retain same-line Lua regex slots
 
 The parser records private token ranges and the projector uses compiled parent ownership for same-line occurrences. The token ends at the consumed slash, including when a named sibling starts immediately afterward. Both Lua hosts pass exact excerpts, named Unicode, inline, staged and action-decoy controls, plus the book example. Parsed rows, compiled rows and runtime values match the six-case baseline. Public queries reproduce a wrong indexed relation target both before and after this slice. .2.16.4 owns that repair.

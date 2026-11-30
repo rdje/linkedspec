@@ -13,7 +13,7 @@ answers:
   - why do Lua and Perl disagree on same-line action match ownership
   - which evidence distinguishes Lua semantic projection from runtime match parity
 date: 2026-09-13
-status: mixed and same-line regex-slot projection focused-checked; indexed relation targeting and other source ownership repairs remain open
+status: mixed and same-line slots and indexed relations focused-checked; independent carrier and other source ownership repairs remain open
 tags: [lua, reading, semantic, source-correlation, regex, action-edges, runtime, verification]
 evidence: "LUA-STARTUP-READING.1.18 from cdf15066d507d5bced806dbee5139aeab203e270 reads 1,500 fragments /50,709 bytes. Four selected suites pass 591 assertions per installed host. Ten full semantic observations agree across hosts: three construction failures, three wrong-source cases, four successful controls. An additional 16 native/reconstructed matcher rows per host and eight reference Get executions locate same-line match ownership divergence. .2.16/.2.17/.2.18 and shared startup .70 own repairs."
 reverify:
@@ -139,6 +139,14 @@ The projector concatenates the raw compiled target index into a relation ID,
 while published structural IDs count only retained occurrences. Both hosts
 agree on the preimage and current observations. `.2.16.4` owns the target
 mapping before independent `.2.16.2` carrier proof.
+
+`.2.16.4` maps each retained slot's compiled ordinal to its published ID.
+It resolves selector relations after collecting records for all rules.
+Both supported hosts report the correct first and second duplicate records
+even when the target rule is authored after the edge. A selector whose
+compiled target has no retained slot reports the cross-rule dispatch, with
+each published relation meeting the endpoint constraint. Focused static,
+public-query and runtime-projection tests and the book example pass.
 
 For grouped edges, `explicit_target_index`374–384 searches target-label occurrences
 for an adjacent matching bracket. It cannot recover the first target's inherited

@@ -1802,10 +1802,11 @@ produce separate semantic records and exact excerpts. A standalone sibling
 beside a cross-rule parent matcher stays visible. Both hosts pass focused
 duplicate, named Unicode, inline header and action-literal controls.
 
-**Known Lua indexed-edge relation gap.** If a rule begins with a parent matcher
-and its next matcher is a structural slot, an edge selecting the latter can
-refer to a missing semantic record. The compiled selector resolves the correct
-matcher. `.2.16.4` owns the semantic relation's target resolution.
+**Lua indexed edges refer to retained slots.** A `selects_regex` relation uses
+the public record ID for the compiled occurrence. Both hosts pass focused
+forward and backward selectors, duplicate matchers and public record lookups.
+A cross-rule edge into an unprojected parent matcher still reports its rule
+target. Independent carrier verification remains under `.2.16.2`.
 
 **Known Lua semantic limitation — grouped selectors:** both
 `-> ChildLong | Child[1] { return(match_text()) }` and the same form with Other

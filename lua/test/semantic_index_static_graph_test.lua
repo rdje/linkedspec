@@ -219,6 +219,57 @@ end
 
 check_mixed_regex_slots()
 
+local function check_mixed_regex_selectors()
+  local target = "Top::\n /m/ -> Child { return(match_text()) }\n /b/\n /b/\nChild::\n /m/\n"
+  local selector = "Other::\n /x/ -> Top[1] { return(match_text()) }\n"
+    .. " /y/ -> Top[2] { return(match_text()) }\n /z/ -> Top[0] { return(match_text()) }\n"
+  for _, example in ipairs({
+    {"backward target", target .. selector, 3},
+    {"forward target", selector .. target, 7},
+  }) do
+    local label, source, first_slot_line = example[1], example[2], example[3]
+    local index = linkedspec.semantic_index(source, options("mixed-selectors.spec", "text"))
+    local function query(operation, query_options)
+      query_options.source = {detail = "text"}
+      local request = linkedspec.semantic_query_request(operation, query_options)
+      return linkedspec.semantic_query_to_json(index:query(request))
+    end
+    local listed = query("list", {record_kinds = {"regex_slot"}})
+    local retained = {}
+    for _, record in ipairs(listed.records) do
+      if record.owner_id == "rule:Top" then retained[#retained + 1] = record end
+    end
+    check_equal(#retained, 2, label .. " retains both duplicate target slots")
+    for offset = 0, 1 do
+      local edge_id = "edge:rule:Other:" .. offset
+      local response = query("relations", {subjects = {edge_id}, relation_kinds = {"selects_regex"}})
+      check_equal(#response.relations, 1, label .. " retained selector relation")
+      if response.relations[1] then
+        local target_id = response.relations[1].to_id
+        check_equal(target_id, "regex:rule:Top:" .. offset, label .. " actual retained target")
+        local found = query("get", {subjects = {target_id}})
+        check_equal(found.ok, true, label .. " selector target resolves")
+        if found.records[1] then
+          check_equal(found.records[1].source.span.start_line, first_slot_line + offset,
+            label .. " selector chooses the exact duplicate occurrence")
+        end
+      end
+    end
+
+    local hidden = query("relations", {
+      subjects = {"edge:rule:Other:2"},
+      relation_kinds = {"dispatches_to", "selects_regex"},
+    })
+    check_equal(#hidden.relations, 1, label .. " only projects the visible rule target")
+    if hidden.relations[1] then
+      check_equal(hidden.relations[1].kind, "dispatches_to", label .. " rule dispatch preserved")
+      check_equal(hidden.relations[1].to_id, "rule:Top", label .. " dispatches to the target rule")
+    end
+  end
+end
+
+check_mixed_regex_selectors()
+
 check_equal(#edges, 2, "graph edge count")
 check_equal(edges[1].facts.source_form, "indexed", "first edge source form")
 check_equal(edges[2].facts.source_form, "indexed", "second edge source form")

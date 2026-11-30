@@ -2664,6 +2664,30 @@ assert(records[1].source.span.start_column == 7)
 assert(records[2].source.span.start_column == 11)
 ```
 
+An indexed edge's `selects_regex` relation uses the published ID for the
+compiled occurrence. For a cross-rule edge into a parent matcher that has
+no structural record, the query reports the rule-level dispatch.
+
+```lua
+local selectors = linkedspec.semantic_index(source .. [[
+Other::
+ /x/ -> Top[1] { return(match_text()) }
+]], {logical_name = "slot-selector.spec", source_detail_ceiling = "text"})
+local relation_request = linkedspec.semantic_query_request("relations", {
+  subjects = {"edge:rule:Other:0"},
+  relation_kinds = {"selects_regex"},
+})
+local selected = linkedspec.semantic_query_to_json(selectors:query(relation_request))
+local slot_id = selected.relations[1].to_id
+assert(slot_id == "regex:rule:Top:0")
+local slot_request = linkedspec.semantic_query_request("get", {
+  subjects = {slot_id},
+  source = {detail = "text"},
+})
+local slot_result = linkedspec.semantic_query_to_json(selectors:query(slot_request))
+assert(slot_result.records[1].source.excerpt == "/b/")
+```
+
 Repeated lifecycle markers are occurrence identities, not a marker-keyed map. Two authored `E` blocks correlate
 sequentially to two compiled payloads and become `...:E:0` and `...:E:1`, preserving order, source, and separately
 inferred return shape. Shape inference is conservative and reads typed ActionIR literals only; it never samples

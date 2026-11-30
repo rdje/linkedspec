@@ -574,6 +574,7 @@ local function project_regex_slots(scan, compiled, edges, fail)
             slot = #result,
           })
         end
+        occurrence.compiled_index = regex_index
         result[#result + 1] = occurrence
       end
       regex_index = regex_index + 1
@@ -2032,6 +2033,8 @@ local function build_compiled(context)
   local records = json.array()
   local relations = json.array()
   local record_sources = {}
+  local slot_ids_by_rule = {}
+  local slot_selections = {}
   local definition_order = json.array()
   local compiled_order = json.array()
   for index, label in ipairs(compiled.definition_order) do definition_order[index] = rule_id(label) end
@@ -2091,9 +2094,12 @@ local function build_compiled(context)
       })
     )
 
+    local slot_ids = {}
+    slot_ids_by_rule[id] = slot_ids
     for slot_offset, slot in ipairs(slots) do
       local slot_order = slot_offset - 1
       local slot_id = "regex:" .. id .. ":" .. slot_order
+      slot_ids[slot.compiled_index] = slot_id
       local slot_source = register_source(source_refs, slot_id, slot.range, context)
       record_sources[slot_id] = slot_source
       records[#records + 1] = record(
@@ -2197,14 +2203,24 @@ local function build_compiled(context)
         )
       end
       if edge.target_index ~= nil then
-        relations[#relations + 1] = relation(
-          "selects_regex",
-          edge_id,
-          "regex:" .. target_rule_id .. ":" .. edge.target_index,
-          edge_order,
-          edge_source
-        )
+        slot_selections[#slot_selections + 1] = {
+          edge_id = edge_id,
+          target_rule_id = target_rule_id,
+          target_index = edge.target_index,
+          order = edge_order,
+          source = edge_source,
+        }
       end
+    end
+  end
+
+  for _, selection in ipairs(slot_selections) do
+    local target_slots = slot_ids_by_rule[selection.target_rule_id]
+    local target_id = target_slots and target_slots[selection.target_index]
+    if target_id ~= nil then
+      relations[#relations + 1] = relation(
+        "selects_regex", selection.edge_id, target_id, selection.order, selection.source
+      )
     end
   end
 

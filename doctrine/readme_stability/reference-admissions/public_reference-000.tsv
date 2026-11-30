@@ -29,7 +29,7 @@ docs/linkedspec-book/src/dsl/values-containers-and-flow-helpers.md	LUA-STARTUP-R
 docs/linkedspec-book/src/index.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0a129e808fb3fb6b21787091bc31a081d060c1ac0edc44f9645171a0ef254b23
 docs/linkedspec-book/src/overview/design-rationale.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	7f6cdde29a314bfbe0cbf740f2b9f8478848f5b7e9138ac2fd768468587e10f6
 docs/linkedspec-book/src/overview/documentation-layers.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	575cf2ce303ca06292dd7a734ccf9f5f709f45ecd1b974c0d7663915bfc2b1ee
-docs/linkedspec-book/src/overview/project-status.md	LUA-STARTUP-READING.2.16.3	8fd767de063267b609981fd4cfcd56c70678fde55259b4f02a6f0ddd191eecee
+docs/linkedspec-book/src/overview/project-status.md	LUA-STARTUP-READING.2.16.4	3be6ff788004b9a86e552fda01311c28591fd2bf7039cb9929f1c7ed2ccdacbf
 docs/linkedspec-book/src/overview/what-is-linkedspec.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	70d72dc417a0cf43bb2e14cdd8719f2c3dbad354fd2d7d9bbf25633e0d911fe1
 docs/linkedspec-book/src/public-api/descriptor-introspection.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	1e957803415adaba23b15a32f2388a9d71a041716689e8045fa799b852d7cae0
 docs/linkedspec-book/src/public-api/get-and-get-parser.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2a635657ca19e3602f1fff742564589468d1b3479ff5813aeed87295c0a58464
@@ -41,7 +41,7 @@ docs/linkedspec-book/src/public-api/integration-rust.md	TYPE-REFERENCE-BOOK.1.2.
 docs/linkedspec-book/src/public-api/integration.md	LUA-STARTUP-READING.2.3.2	b707048024addf7702807fcc36d20c9d074ce1e25802c188c534a01e3e11fe2f
 docs/linkedspec-book/src/public-api/native-spec-loading.md	LUA-STARTUP-READING.2.8.27	b78786f2190dcf988bdcfdbaff890de2c2181a85f3fc1ee20cd2497ac91df647
 docs/linkedspec-book/src/public-api/plugin-registry.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	fe00a325064037455df8ffcdc611d5838df9001c5783a350c7900b1ab62ccff9
-docs/linkedspec-book/src/public-api/semantic-introspection.md	LUA-STARTUP-READING.2.16.3	98de97d9aefddf1078f931b0cdfbd5931232261eb028f5390f6c84cab23ed1bf
+docs/linkedspec-book/src/public-api/semantic-introspection.md	LUA-STARTUP-READING.2.16.4	1359ed25818570406a5e032ee11f46381b9f9770f9a078162d246fe76d11db1f
 docs/linkedspec-book/src/public-api/trace-api.md	LUA-STARTUP-READING.2.8.19	8773d419c656a4e55756702fc23bc5b23002af16b089bfab635059cb2bd19bd7
 docs/linkedspec-book/src/specs-and-corpora/ebnf-spec-walkthrough.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	e74d2266f2c28d1a5425a94c60718548eb26cc83ed700fe4478cd23593ab1868
 docs/linkedspec-book/src/specs-and-corpora/lispish-spec-walkthrough.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	06cc2056aaddd80631878f99b75922c062f3e441562eed9233592cbae60d3c55
