@@ -1792,13 +1792,15 @@ exact authored sources. They do not close the broader failure-normalization audi
 Exact nine-case public query, typed/runtime and diagnostic proof:
 `docs/knowledge/lua-static-completion-sha-emitter-reading-and-conditional-gaps.md`.
 
-**Known Lua semantic limitation — mixed regex-slot order:** a Top rule containing
-`/a/ -> Child { return(match_text()) }` before a standalone `/b/` compiles and
-executes, but semantic index construction rejects its structural slot. Reversing
-those members permits construction and reports the exact `/b/` source. The
-projector removes parent matchers from authored slots before comparing against an
-unfiltered compiled prefix. Lua `.2.16.1/.2` own typed slot correlation and
-independent carrier proof; the runtime matcher limitation below is separate.
+**Lua correlates mixed regex slots.** The semantic index reports a standalone
+`/b/` after a cross-rule parent matcher, with its exact authored source.
+Both Lua hosts pass focused parent-first, slot-first, duplicate and self-indexed
+checks. Independent carrier verification remains under `.2.16.2`.
+
+**Known Lua same-line slot gap.** Two standalone regexes on one physical line
+compile as separate occurrences, but the semantic index reports only the first.
+When the second occurrence attaches to another rule, the index omits both.
+`.2.16.3` owns the correction to occurrence-level source projection.
 
 **Known Lua semantic limitation — grouped selectors:** both
 `-> ChildLong | Child[1] { return(match_text()) }` and the same form with Other

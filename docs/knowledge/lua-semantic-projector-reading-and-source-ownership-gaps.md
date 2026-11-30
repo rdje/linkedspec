@@ -4,6 +4,7 @@ title: Lua projector reading separates source correlation failures from explicit
 answers:
   - what did Lua startup reading group eighteen cover
   - why does Lua semantic index reject mixed parent and structural regex slots
+  - why does Lua semantic index omit regex siblings on a single physical line
   - do Lua grouped action edges preserve shared semantic selectors
   - can Lua semantic call and binding source point into a regex matcher
   - which tasks fix Lua semantic projector source correlation
@@ -11,7 +12,7 @@ answers:
   - why do Lua and Perl disagree on same-line action match ownership
   - which evidence distinguishes Lua semantic projection from runtime match parity
 date: 2026-09-13
-status: group eighteen read; three Lua repair roots and shared grouped recurrence pending
+status: mixed regex-slot correlation focused-checked; same-line retention and other source ownership repairs remain open
 tags: [lua, reading, semantic, source-correlation, regex, action-edges, runtime, verification]
 evidence: "LUA-STARTUP-READING.1.18 from cdf15066d507d5bced806dbee5139aeab203e270 reads 1,500 fragments /50,709 bytes. Four selected suites pass 591 assertions per installed host. Ten full semantic observations agree across hosts: three construction failures, three wrong-source cases, four successful controls. An additional 16 native/reconstructed matcher rows per host and eight reference Get executions locate same-line match ownership divergence. .2.16/.2.17/.2.18 and shared startup .70 own repairs."
 reverify:
@@ -102,6 +103,23 @@ structural slots, then at538 compares against the unfiltered compiled prefix.
 The mixed parent-first case therefore compares retained b against compiled a.
 Lua `.2.16.1/.2` own typed ownership reconciliation and independent carrier proof;
 repair must not erase compiler facts or weaken correlation diagnostics.
+
+The focused `.2.16.1` repair advances the compiled ordinal for every authored
+regex occurrence, including omitted parents and occurrences sharing a source
+line. A retained slot checks its compiled ordinal, line, optional name, and
+pattern. Structural order and source excerpts pass on both supported hosts,
+including parent-first, slot-first, interleaved duplicates and self-indexed
+sources. The original and repaired probes have identical parsed rows, compiled
+rows and runtime values. An altered compiled name with an unchanged pattern is
+rejected using the existing correlation diagnostic.
+
+The isolated same-line cases expose an additional projection defect on both
+hosts. With Top's `/b/ /c/` members on one line, two compiled rows exist and
+only b is reported. With `/b/ /a/ -> Child { return(match_text()) }`, the
+semantic index omits b as well. The current source scan groups by line, keeps
+one representative regex, and classifies it with all edges on the line.
+`.2.16.3` owns occurrence-level retention and source ranges before the
+independent `.2.16.2` carrier work.
 
 For grouped edges, `explicit_target_index`374–384 searches target-label occurrences
 for an adjacent matching bracket. It cannot recover the first target's inherited

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua preserves rejected-query evidence. Mixed regex-slot ownership is next.
+Lua correlates mixed regex slots. Same-line structural occurrences are next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.15.1 keeps false in rejected contract and cursor evidence.
+LUA-STARTUP-READING.2.16.1 correlates retained Lua slots against their actual compiled rows.
 
 ## Next Action
 
-Correlate mixed Lua regex slots to their compiled owners under LUA-STARTUP-READING.2.16.1.
+Retain distinct Lua regex slots on the same physical line under LUA-STARTUP-READING.2.16.3.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.16.1 — Both Lua hosts pass focused mixed-slot order, source and query checks.
 - LUA-STARTUP-READING.2.15.1 — Both Lua hosts pass focused raw query evidence and book checks.
 - LUA-STARTUP-READING.2.24.14 — Seven reproducible local test copies removed and confirmed absent.
 - LUA-STARTUP-READING.2.14.1 — Both Lua hosts pass focused diagnostic null and detachment checks.
@@ -29,7 +30,6 @@ Correlate mixed Lua regex slots to their compiled owners under LUA-STARTUP-READI
 - LUA-STARTUP-READING.2.10.1 — Both Lua hosts preserve false child values and pass indexed controls.
 - LUA-STARTUP-READING.2.8.27 — Typed active-name errors and ordered call paths pass on both Lua hosts.
 - LUA-STARTUP-READING.2.8.25 — Prefix validation and offline classifier preparation pass on both Lua hosts.
-- LUA-STARTUP-READING.2.8.23 — Typed parser errors, cache and both body parsing routes pass per host.
 
 ## History
 

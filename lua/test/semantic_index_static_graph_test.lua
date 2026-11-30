@@ -135,6 +135,61 @@ check_equal(slots[1].id, "regex:rule:Child:0", "first duplicate slot id")
 check_equal(slots[2].id, "regex:rule:Child:1", "second duplicate slot id")
 check_equal(slots[1].facts.pattern, "a", "first duplicate pattern")
 check_equal(slots[2].facts.pattern, "a", "second duplicate pattern")
+
+local function check_mixed_regex_slots()
+  local parent = "/a/ -> Child { return(match_text()) }"
+  local self_indexed = "/b/ -> Top[0] { return(match_text()) }"
+  local function top_slots(label, members)
+    local source = "Top::\n " .. table.concat(members, "\n ") .. "\nChild::\n /a/\n"
+    local ok, index = pcall(linkedspec.semantic_index, source, options("mixed.spec", "text"))
+    check(ok, label .. " semantic index constructs: " .. tostring(index))
+    if not ok then return nil, source end
+    local request = linkedspec.semantic_query_request("list", {
+      record_kinds = {"regex_slot"},
+      source = {detail = "text"},
+    })
+    local response = linkedspec.semantic_query_to_json(index:query(request))
+    local records = {}
+    for _, record in ipairs(response.records) do
+      if record.owner_id == "rule:Top" then records[#records + 1] = record end
+    end
+    return records, source
+  end
+
+  for _, example in ipairs({
+    {"parent first", {parent, "/b/"}, {{"/b/", 3}}},
+    {"slot first", {"/b/", parent}, {{"/b/", 2}}},
+    {"interleaved duplicates", {"/b/", parent, "second = /b/"}, {{"/b/", 2}, {"second = /b/", 4}}},
+    {"self-indexed", {parent, self_indexed}, {{self_indexed, 3}}},
+  }) do
+    local label, records, source = example[1], top_slots(example[1], example[2])
+    if records then
+      check_equal(#records, #example[3], label .. " structural slot count")
+      for position, expected_slot in ipairs(example[3]) do
+        local record = records[position]
+        if record then
+          check_equal(record.id, "regex:rule:Top:" .. (position - 1), label .. " stable id")
+          check_equal(record.facts.authored_index, position - 1, label .. " authored order")
+          check_equal(record.facts.pattern, "b", label .. " compiled structural pattern")
+          check_equal(record.source.excerpt, expected_slot[1], label .. " exact excerpt")
+          local span = record.source.span
+          check_equal(span.start_line, expected_slot[2], label .. " authored line")
+          check_equal(source:sub(span.start_byte + 1, span.end_byte), expected_slot[1],
+            label .. " source byte range")
+        end
+      end
+    end
+  end
+
+  local later = top_slots("earlier same-line matchers", {"/b/ /c/", parent, "/d/"})
+  if later then
+    local last = later[#later]
+    check(last ~= nil and last.source.excerpt == "/d/", "later structural slot keeps its own source")
+  end
+end
+
+check_mixed_regex_slots()
+
 check_equal(#edges, 2, "graph edge count")
 check_equal(edges[1].facts.source_form, "indexed", "first edge source form")
 check_equal(edges[2].facts.source_form, "indexed", "second edge source form")

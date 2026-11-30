@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-30 — correlate mixed Lua regex slots
+
+The projector checks each retained slot against its compiled ordinal, line, name and pattern. Both Lua hosts pass the static graph, query and book checks and reject an altered slot name. The observed parsed rows, compiler rows and runtime values match the baseline. Same-line omission is confirmed and queued under .2.16.3.
+
 ## 2026-11-30 — keep false in rejected Lua query evidence
 
 The protected evidence copy now branches on success before returning its value. Two focused assertions reproduce the old false loss on each host. The query kernel passes on both hosts with cyclic and nonportable fallback controls. The book example verifies both serialized false fields and zero cost. Independent transport proof remains under .2.15.2.

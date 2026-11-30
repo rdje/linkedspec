@@ -2039,26 +2039,51 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Status: `pending`
   Goal: Correlate mixed structural regex slots against their actual compiled owners.
   Evidence: Reading .1.18 compiles and executes parent-first and slot-first Top members to a on both installed hosts. Parent-first compiled patterns [a,b] nevertheless fail public semantic construction with semantic_static_correlation_failed, identity Top, slot0; slot-first [b,a] succeeds with exact /b/ source. project_regex_slots filters authored parent matchers and then compares the retained list to the unfiltered compiled prefix.
-  Children: `.2.16.1`, `.2.16.2`
+  Children: `.2.16.1`, `.2.16.2`, `.2.16.3`
   Dependencies: Startup .3/.4/.5 and .2.2 supported-PUC proof; coordinate Julia .2.16 without merging backend implementation ownership.
   Acceptance: Preserve typed slot identity and authored occurrence, independent of interleaved parent matchers; retain duplicate and self-indexed slots, exact source references, runtime observations and selector diagnostics.
   Verification: `pending` repair; .1.18 records both exact two-host counterexamples and controls.
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.16.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `f294a2104839f036e48a2c73d023e9c08d597775`.
+  Scope: Correlate retained Lua semantic regex-slot occurrences with their actual compiled rows.
+  Task cap: Route exact original verification log rows to the coverage card.
   Goal: Repair the filtered-authored versus unfiltered-compiled regex-slot join.
   Dependencies: Parent .2.16 prerequisites and explicit typed ownership/index census.
   Acceptance: Establish independent RED/GREEN expectations for parent-first, slot-first, interleaved, duplicate and self-indexed members; correlate retained slots to actual accepted owners without weakening mismatch diagnostics or changing compiled parser behavior.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Public mixed-slot RED/GREEN, static graph and query kernel, compiler and runtime comparison, mismatched slot identity, book example/render.
+  Canonical trigger: None. Independent carrier proof remains .2.16.2-owned.
+  Claim verification: none: Deterministic slot identity and source controls.
+  Verification: Four focused preimage failures per host. Both hosts pass 104 static graph and 604 query assertions, retain compiler/runtime evidence, reject a mismatched slot and run the book example.
+  Commit: `LUA-STARTUP-READING.2.16.1: correlate mixed Lua regex slots with compiled occurrences`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Public semantic index rejects mixed slots that compile and execute.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The source projector compares retained slots with the unfiltered compiled prefix.
+  - [x] **FIX** — Match the actual compiled occurrence before placing retained slots in structural order.
+  - [x] **ADDRESSED (verified)** — Both hosts return exact source and indices for the focused mixed cases.
+  - [x] **NO REGRESSION** — Compiled rows, runtime values, query controls and mismatch rejection pass.
+  - [x] **LOCKSTEP** — The public book example passes, and .2.16.3 owns the same-line projection gap.
 
 - ID: `LUA-STARTUP-READING.2.16.2`
   Status: `pending`
   Goal: Independently verify mixed-slot semantic construction and dependent carriers.
-  Dependencies: .2.16.1 committed cleanly.
+  Dependencies: .2.16.1 and .2.16.3 committed cleanly.
   Acceptance: Compare complete typed/raw query records, relations, slot identities and UTF-8 source spans on supported PUC and LuaJIT; cover native/reconstructed/generated observations and applicable MCP routes, preserve compiler/runtime evidence, update book/Knowledge and close only on required proof.
   Verification: `pending`
+  Commit: `pending`
+
+- ID: `LUA-STARTUP-READING.2.16.3`
+  Status: `pending`
+  Goal: Retain distinct regex slots authored on the same physical line.
+  Dependencies: .2.16.1 committed cleanly.
+  Evidence: Both Lua hosts compile `/b/ /c/` into two Top rows but the index reports only b. With `/b/ /a/ -> Child { return(match_text()) }` it reports no Top slot, although b precedes the attached a. The source scan retains one regex per member and applies edge classification to the whole line.
+  Acceptance: Project each structural occurrence with its actual authored source range, including same-line siblings before a parent matcher. Preserve compiled order, duplicate identities and the existing single-occurrence source rules.
+  Schedule: Next product slice after .2.16.1, before independent .2.16.2 proof.
+  Verification: Both public query reproductions and compiled-row comparisons confirmed on PUC Lua and LuaJIT.
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.17`
@@ -3281,7 +3306,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.16.1` | `pending` | Correlate mixed regex slots with their compiled owners. |
+| 1 | `LUA-STARTUP-READING.2.16.3` | `pending` | Retain same-line structural regex occurrences and their source ranges. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
@@ -3402,11 +3427,11 @@ All initially reached Lua package groups pass focused checks.
 
 - `2026-09-13` .1.32: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-13` .1.31: Lua .1.31 completes diagnostic and duplicate-slot tests and reads gap-capture lines 1-947 in eight complete windows: 1,500 fragments /54,442 bytes; cumulative 31/51, 42,151 fragments /1,557,723 bytes. All 99 Lua sources remain baseline-identical; 56 files are fully read. Both installed hosts pass 832 focused assertions: diagnostic119, duplicate-slot112 and gap-prefix185 each. Neutral duplicate-slot7/0/59 and gap9/0/63 with public8/15/10/34 pass. Gap metadata checks span two source regions, so the prefix does not rerun the earlier full392 proof. Existing .2.1 owns precise private-stage guidance qualification; all thirty-three repair roots and earlier failures remain open. Next .1.32 completes gap tests and reads logical, map-leaves and MCP-binding ranges; named arguments and startup/ADR0118 prerequisites remain unchanged.
+- `2026-09-13` .1.31: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-13` .1.30: Lua .1.30 reads the registry suffix, complete body-fluent/callable tests and diagnostic prefix in eight complete windows: 1,500 fragments /60,799 bytes; cumulative 30/51, 40,651 fragments /1,503,281 bytes. All 99 Lua sources remain baseline-identical; 54 files are fully read. Both installed hosts pass 1,564 focused assertions and match 46 complete graph/default observations. New .2.33 owns nested runtime-array member loss; .2.8.27/.28 own active-name defaults, and existing function-option proof gains its ninth route. Prior neutral callable proof remains dated and input-identical. All thirty-three repair roots and earlier failures remain open. Next .1.31 reads remaining diagnostic and owned duplicate-slot/gap tests; named arguments and startup/ADR0118 prerequisites remain unchanged.
+- `2026-09-13` .1.30: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
-- `2026-09-13` .1.29: Lua .1.29 reads the classifier suffix, full function parser/shell and registry prefix in eight complete windows: 1,500 fragments /50,431 bytes; cumulative 29/51, 39,151 fragments /1,442,482 bytes. All 99 Lua sources remain baseline-identical; 51 files are fully read. Eleven selected tests pass 169 assertions per installed host; 166 complete diagnostic observations match across hosts and both neutral callable checkers pass. New .2.31 owns payload versions and false line metadata; .2.32 owns caller mutation during codeblock projection. Existing .2.8 gains six default-validation children, .2.1 gains exact guidance evidence and Julia .2.22 gains a qualified counterpart link. Prior classifier proof remains dated. All thirty-two repair roots and earlier failures remain open. Next .1.30 reads the registry suffix and focused test sources; named arguments and startup/ADR0118 prerequisites remain unchanged.
+- `2026-09-13` .1.29: Exact original verification log row in `docs/knowledge/lua-startup-reading-coverage.md`.
 
 - `2026-09-13` .1.28: Lua .1.28 reads every casing suffix and rule-label table line in seven complete windows: 1,500 fragments /34,274 bytes; cumulative 28/51, 37,651 fragments /1,392,051 bytes. All 99 Lua sources remain baseline-identical; 48 files are fully read. All 158 Cased, 464 Case_Ignorable and 806 XID_Continue ranges match neutral data. Both installed hosts pass 16,276 complete valid casing observations, 136 malformed UTF-8 observations and 3,412 classifier assertions; offline rule-label regeneration passes. Prior casing fixtures and generation evidence remain dated and source-identical. No new runtime defect is found; .2.1 gains precise stale-guidance evidence. All thirty repair roots and earlier failures remain open. Next .1.29 reads the classifier suffix and function-definition modules; named arguments and startup/ADR0118 prerequisites remain unchanged.
 

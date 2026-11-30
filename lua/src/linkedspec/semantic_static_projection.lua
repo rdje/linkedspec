@@ -387,7 +387,8 @@ local function scan_member(source, range, elements, mode)
   local text = source_slice(source, range)
   local result = {
     range = range,
-    regex = nil,
+    first_regex = nil,
+    regex_count = 0,
     regex_flags = "",
     edges = {},
     lifecycle = nil,
@@ -397,8 +398,11 @@ local function scan_member(source, range, elements, mode)
     local kind = element.kind
     local node_type = spec_ast.node_type(kind)
     if node_type == "RegexBodyElementKind" then
-      if result.regex == nil then result.regex = kind.pattern end
-      result.regex_flags = leading_regex_flags(text)
+      result.regex_count = result.regex_count + 1
+      if result.first_regex == nil then
+        result.first_regex = element
+        result.regex_flags = leading_regex_flags(text)
+      end
     elseif node_type == "ActionEdgeBodyElementKind" then
       for _, target in ipairs(kind.targets) do
         result.edges[#result.edges + 1] = {
@@ -525,21 +529,28 @@ end
 
 local function project_regex_slots(scan, compiled, fail)
   local result = {}
+  local regex_index = 0
   for _, member in ipairs(scan.members) do
-    if member.regex ~= nil then
+    local authored = member.first_regex
+    if authored ~= nil then
       local retained = #member.edges == 0
       for _, edge in ipairs(member.edges) do
         if edge.target == compiled.label and edge.target_index ~= nil then retained = true end
       end
-      if retained then result[#result + 1] = member end
+      if retained then
+        local slot = compiled.regex_slots[regex_index + 1]
+        if slot == nil or slot.regex_index ~= regex_index or slot.line ~= authored.line or
+            slot.slot_id ~= authored.kind.slot_id or
+            compiled.regex_patterns[regex_index + 1] ~= authored.kind.pattern then
+          correlation_fail(fail, "Authored and compiled regex-slot identities differ", compiled.label, {
+            slot = #result,
+          })
+        end
+        result[#result + 1] = member
+      end
     end
-  end
-  for index, slot in ipairs(result) do
-    if compiled.regex_patterns[index] ~= slot.regex then
-      correlation_fail(fail, "Authored and compiled regex-slot identities differ", compiled.label, {
-        slot = index - 1,
-      })
-    end
+    -- The compiler counts every occurrence, including parent matchers.
+    regex_index = regex_index + member.regex_count
   end
   return result
 end
@@ -2067,7 +2078,7 @@ local function build_compiled(context)
         slot_source,
         json.harray({
           authored_index = slot_order,
-          pattern = slot.regex,
+          pattern = slot.first_regex.kind.pattern,
           flags = slot.regex_flags,
           combined_owner_ids = json.array({ id }),
           target_shape = value_shape("regex_slot"),

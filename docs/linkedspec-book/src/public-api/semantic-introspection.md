@@ -2614,6 +2614,38 @@ parent matchers used to dispatch to Child, but those matchers are not Top regex-
 slots. The runtime-static fixture's two self-indexed matchers are structural slots and therefore remain, with
 `selects_regex` but no redundant self `dispatches_to` relation.
 
+Lua correlates a structural slot with its compiled occurrence even when a
+cross-rule parent matcher precedes it. The public records preserve the
+structural order and the exact authored source.
+
+```lua
+local linkedspec = require("linkedspec")
+local source = [[
+Top::
+ /a/ -> Child { return(match_text()) }
+ /b/
+Child::
+ /a/
+]]
+local index = linkedspec.semantic_index(source, {
+  logical_name = "mixed-slots.spec",
+  source_detail_ceiling = "text",
+})
+local request = linkedspec.semantic_query_request("list", {
+  record_kinds = {"regex_slot"},
+  source = {detail = "text"},
+})
+local response = linkedspec.semantic_query_to_json(index:query(request))
+local top_slots = {}
+for _, slot in ipairs(response.records) do
+  if slot.owner_id == "rule:Top" then top_slots[#top_slots + 1] = slot end
+end
+assert(#top_slots == 1)
+assert(top_slots[1].id == "regex:rule:Top:0")
+assert(top_slots[1].facts.pattern == "b")
+assert(top_slots[1].source.excerpt == "/b/")
+```
+
 Repeated lifecycle markers are occurrence identities, not a marker-keyed map. Two authored `E` blocks correlate
 sequentially to two compiled payloads and become `...:E:0` and `...:E:1`, preserving order, source, and separately
 inferred return shape. Shape inference is conservative and reads typed ActionIR literals only; it never samples
