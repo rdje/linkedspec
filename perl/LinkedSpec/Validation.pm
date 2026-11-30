@@ -1091,7 +1091,7 @@ sub _validate_dsl_syntax_body {
     my $position = $line_positions[$line_index];
     return _report_bare_group_without_block($spec_content, $position, $option, $current_rule->{label}, $targets);
    }
-   if ($start_depth == 0 && !_looks_like_supported_rule_paragraph_member_line($line)) {
+   if ($start_depth == 0 && !_looks_like_supported_rule_paragraph_member_line($line, 1)) {
     my $position = $line_positions[$line_index];
     _report_dsl_validation_failure($spec_content, $position,
      "Unsupported top-level rule paragraph content",
@@ -1234,8 +1234,10 @@ my $regex_depth = 0;
 }
 
 sub _looks_like_supported_rule_paragraph_member_line {
- my ($line) = @_;
+ my ($line, $at_body_line_start) = @_;
  return 0 unless defined $line;
+ # The bootstrap grammar recognizes attached indexed bare members at physical line start.
+ return 1 if $at_body_line_start && $line =~ /^\s*\w+\s*\[\s*[^\]\s]+\s*\]\s*[.{]/o;
  while (1) {
   return 1 if $line =~ /^\s*$/o;
   return 1 if $line =~ /^\s*#/o;

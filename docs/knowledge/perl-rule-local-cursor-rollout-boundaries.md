@@ -97,3 +97,29 @@ final symmetric five-backend admission plus shared CLI documentation.
 Related: [[rule-local-cursor-neutral-contract]],
 [[rule-local-cursor-and-bare-edge-contract]],
 [[and-or-cursor-ownership-audit]], and [[FUTURE-PARITY-BACKLOG]].
+
+## Indexed bare action bodies on 2026-11-30
+
+`SESSION-STARTUP-READING.57.5` admits selected single-target blocks and
+fluent continuations at a physical body-line start. The paragraph guard
+formerly allowed attached forms after an unindexed label and allowed a
+selected single label only at end of line. Bootstrap already emits the
+typed `BARE_EDGE` for the newly admitted body forms, so the parser grammar
+requires no body change. RuleIR keeps AND blind calls from discarding a named
+selector: both typed names and numeric selectors reach
+`bare_edge_index_requires_action` at `normalize_edges`.
+
+`t/rule_local_cursor_perl_execution.t` compares named and numeric body
+forms to their explicit twins, checks descriptor selector provenance, and
+replays accepted and rejected input. Unknown slot names, empty selectors and
+trailing members retain their rejection boundary. The authored book
+example exercises a numeric block and its named fluent equivalent.
+
+`SESSION-STARTUP-READING.57.6` owns the separate Perl header-rest discrepancy.
+`LinkedSpec::BootstrapSpec::run_bootstrap_parse` emits `BARE_EDGE` for all
+six body controls (plain, block and fluent, each indexed and unindexed).
+It emits no edge for their header-rest twins, and the two braced forms
+emit `ICODE`. The three bare-member matchers in `BootstrapSpec/Core.pm`
+anchor at physical line start. Header matches leave the initial member to
+generic inline handlers. The body admission check is applied at an actual
+body-line start so the change cannot introduce silent header dispatch.

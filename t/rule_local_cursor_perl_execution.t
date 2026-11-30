@@ -326,4 +326,61 @@ unlike(
 like($generated_v2, qr/linkedspec-generated-source-v2/, 'generated-source contract identity advances to v2');
 unlike($generated_v2, qr/linkedspec-generated-source-v1/, 'fresh generated source does not retain the v1 identity');
 
+subtest 'indexed bare action bodies retain the written target slot' => sub {
+ my $child = "\nChild:\n /a/\n second=/b/\n";
+ my @cases = (
+  ['numeric block', '', '1', 'numeric', 1, ' { return(match_text()) }', 'b'],
+  ['named block', '', 'second', 'named', 'second', ' { return(match_text()) }', 'b'],
+  ['numeric fluent', '', '1', 'numeric', 1, '.return(match_text())', 'b'],
+  ['named fluent in OR', 'OR', 'second', 'named', 'second', '.return(match_text())', ['b']],
+ );
+ for my $case (@cases) {
+  my ($label, $mode, $selector, $kind, $authored, $suffix, $expected) = @$case;
+  my $member = "Child[$selector]$suffix";
+  my $source = "Top::$mode\n $member$child";
+  my $explicit = "Top::$mode\n -> $member$child";
+  my ($parser, $value) = run_live($source, 'b');
+  my ($explicit_parser, $explicit_value) = run_live($explicit, 'b');
+  ok(ref($parser) eq 'CODE' && ref($explicit_parser) eq 'CODE', "$label and its explicit twin compile");
+  is_deeply($value, $expected, "$label matches the selected slot");
+  is_deeply($explicit_value, $expected, "$label agrees with its explicit twin");
+  if (ref($parser) eq 'CODE') {
+   my $other_slot = 'a';
+   is($parser->(\$other_slot), undef, "$label misses the other slot");
+  }
+
+  my $descriptor = LinkedSpec::Get(\$source, return_descriptor => 1);
+  my $meta = $descriptor && $descriptor->{spec}{Top}{meta};
+  is($meta && $meta->{edge_ownership}, 'action', "$label derives action ownership");
+  is_deeply($meta && $meta->{resolved_slot_edges}, [{
+   target_rule => 'Child', regex_index => 1, target_slot_id => 'second',
+   selector_kind => $kind, authored_selector => $authored,
+  }], "$label retains typed selector provenance");
+ }
+
+ for my $case (
+  ['1', ' { return(match_text()) }', 'regex_index', 1],
+  ['second', '.return(match_text())', 'authored_selector', 'second'],
+  ['second', '', 'authored_selector', 'second'],
+ ) {
+  my ($selector, $suffix, $field, $value) = @$case;
+  my $source = "Top::AND\n Child[$selector]$suffix$child";
+  my %context;
+  ok(!defined(LinkedSpec::Get(\$source, runtime_ctx_ref => \%context)),
+   "$selector$suffix cannot select a slot on a bare blind edge");
+  is($context{last_error}{code}, 'bare_edge_index_requires_action', "$selector$suffix reports the ownership error");
+  is($context{last_error}{$field}, $value, "$selector$suffix reports the written selector");
+ }
+
+ for my $member (
+  'Child[missing] { return(match_text()) }',
+  'Child[] { return(match_text()) }',
+  'Child[1] { return(match_text()) } leftover',
+  'first=/x/ Child[1] { return(match_text()) }',
+ ) {
+  my $source = "Top::\n $member$child";
+  ok(!defined(LinkedSpec::Get(\$source)), "$member is rejected");
+ }
+};
+
 done_testing;

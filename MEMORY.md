@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `ab42666177628fcdafb43460e331d99c9ce9caa1` — clean activation for explicit Lua action slots.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.18.1`, subject `LUA-STARTUP-READING.2.18.1: honor explicit Lua action target slots`.
-- active_work_unit: `SESSION-STARTUP-READING.57.5` owns compact indexed bare actions in Perl.
+- activation_commit: `00cac4c3b0caaa97a0e537682b67df66a2a7eabf` — clean activation for Perl indexed bare actions.
+- latest_completed_leaf: `SESSION-STARTUP-READING.57.5`, subject `SESSION-STARTUP-READING.57.5: admit Perl indexed bare action bodies`.
+- active_work_unit: `SESSION-STARTUP-READING.57.6` owns header-rest bare member dispatch in Perl.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Reproduce compact indexed bare action admission through normal Perl Get and isolate the paragraph guard from RuleIR lowering. Repair and verify named/numeric selectors with their explicit twins.
+- next_action: Reconcile header-rest bare edge grammar with the bootstrap member anchor. Compare typed normalization, source positions and explicit twins through normal Get before selecting the fix.
 - in_flight_uncommitted: None after landing this slice; no running job.
-- latest_checkpoint: Both Lua hosts match the written explicit slots in focused checks. Independent supported-carrier proof remains .2.18.2-owned.
-- current_home: Use lua-semantic-projector-reading-and-source-ownership-gaps.md for the Lua fix and the newly owned Perl guard discrepancy. Then return to Lua .2.19.1 when clean.
+- latest_checkpoint: Perl indexed bodies match their explicit target and AND emits the typed ownership error. Header-rest bare targets remain under .57.6.
+- current_home: Use perl-rule-local-cursor-rollout-boundaries.md and .57.6. Return to Lua .2.19.1 after the Perl header repair is clean.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

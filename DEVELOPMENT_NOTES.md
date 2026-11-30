@@ -10,6 +10,10 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-30 — admit Perl indexed bare action bodies
+
+Perl paragraph validation now recognizes the compact indexed prefix on a physical body line. RuleIR rejects any retained bare blind selector before lowering and reports its authored name or numeric index. The separate preimages fail 20 and six assertions, and the focused execution and descriptor/lifecycle suites pass. Bootstrap gives header-rest twins no edge, so .57.6 owns that remaining parser defect. The book now states both outcomes.
+
 ## 2026-11-30 — honor explicit Lua action target slots
 
 Lua resolves matchers from authored target slots and retains a separate parent ordinal for source correlation. Cross-rule, reversed and repeated AND dependencies execute in written order, while increasing local actions retain the structural sequence. The 48-input Perl comparison distinguishes 35 preimage value failures. Both hosts pass direct-dependent tests and the book. Independent carrier proof stays with .2.18.2. Perl compact indexed bare actions fail early validation and have repair owner SESSION-STARTUP-READING.57.5.

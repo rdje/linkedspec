@@ -420,7 +420,7 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Status: `pending`
   Goal: Preserve valid bare action selectors and reject forbidden bare blind selectors.
   Dependencies: prerequisite .3/.4/.5; coordinate rule-local cursor and inter-match gap authored-slot authority.
-  Children: `.57.1`, `.57.2`, `.57.3`, `.57.4`, `.57.5`
+  Children: `.57.1`, `.57.2`, `.57.3`, `.57.4`, `.57.5`, `.57.6`
   Acceptance: Blind ownership must not silently discard authored selector syntax. Preserve unselected bare
     calls and valid explicit action selectors; keep this defect separate from existing Perl return-path .27.
 - ID: `SESSION-STARTUP-READING.57.1`
@@ -459,22 +459,43 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Verification: `pending` — RuleIR blind normalization checks defined(index) only, then stores child/code
     and normalized label/index fields without named-selector provenance. Public Get and descriptor
     controls independently confirm acceptance and projection loss for named/unknown/malformed brackets.
+  Update: .57.5 rejects retained named selectors before blind lowering and retains the written selector in the error. Complete the original malformed, source and generated coverage under .57.3.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.57.4`
   Status: `pending`
   Goal: Close selector-rejection public teaching and supported backend/carrier recurrence.
-  Dependencies: .57.2, .57.3, .57.5.
+  Dependencies: .57.2, .57.3, .57.5, .57.6.
   Acceptance: Audit remaining backends, own/fix additional gaps, verify complete supported reconstructed/
     generated/emitted routes, document explicit action selector examples and forbidden blind forms, and
     run canonical public/cross-backend closeout without renewing broader parity from narrow fixtures.
   Verification: `pending`
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.57.5`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `00cac4c3b0caaa97a0e537682b67df66a2a7eabf`.
   Goal: Admit compact single-target indexed bare actions in Perl.
-  Dependencies: ADR 0044 and clean Lua .2.18.1 checkpoint; keep .57.3 blind normalization separate.
+  Dependencies: ADR 0044 and clean Lua .2.18.1 checkpoint. Close the named-blind normalization bypass as needed to prevent compact admission from widening invalid AND syntax. Other .57.3 acceptance remains separately owned.
   Acceptance: In Default/OR, `Child[1] { return(match_text()) }` selects the same slot as the explicit edge. Reproduce with normal Get and distinguish paragraph admission from typed lowering. Cover named and numeric selectors, bare attached blocks and fluent continuations, forbidden AND index, and malformed tail controls. Preserve source selector identity; update the book after focused verification.
-  Verification: Pending; fresh Get rejects the compact numeric action before normalization. `Validation.pm`'s single-member guard permits bracketed labels at end of line and for groups but misses the attached single-target form. Lua selects b. Schedule immediately after Lua .2.18.1.
+  Verification tier: `focused`
+  Focused checks: Normal Get, explicit twins and descriptor provenance, preimage module checks, rule-local descriptor, standalone lifecycle and extracted mdBook.
+  Canonical trigger: None. Existing syntax and diagnostics; startup .57.4 retains broad proof.
+  Claim verification: none: Deterministic acceptance, match values and diagnostic fields.
+  Verification: Replacing the current Validation and RuleIR modules independently with their clean preimages yields 20 and 6 failures in the focused group. With both repairs, 86 execution and 38 descriptor/lifecycle checks pass, plus the complete 37-assertion new subtest and four exact book results on Perl and both Lua hosts.
+  Commit: `SESSION-STARTUP-READING.57.5: admit Perl indexed bare action bodies`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Normal Get rejects indexed bare body actions with attached blocks or fluents.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Paragraph validation admits bare selectors only before line end; blind normalization checks only a numeric index.
+  - [x] **FIX** — Admit the indexed attached body prefix and preserve authored selector evidence on blind rejection.
+  - [x] **ADDRESSED (verified)** — Numeric and named actions match their explicit twins and retain typed descriptor evidence.
+  - [x] **NO REGRESSION** — Earlier bodies, malformed tails, numeric and named blind rejection, and lifecycle/descriptor neighbors pass.
+  - [x] **LOCKSTEP** — The book exercises the two spellings and documents the separate Perl header-rest defect.
+- ID: `SESSION-STARTUP-READING.57.6`
+  Status: `pending`
+  Goal: Preserve Perl header-rest bare members as rule edges.
+  Dependencies: Clean .57.5; ADR 0044 line-level grammar and accepted Lua header-rest control.
+  Acceptance: Treat the first bare member after a rule label consistently with its own-body-line spelling. Distinguish a header from an earlier member, preserve lifecycle priority, and verify plain, numeric/named, attached/fluent, grouped, AND rejection and explicit twins. Reconcile production bootstrap and authored self-hosted grammar. Preserve original source positions and recovery for incomplete members.
+  Verification: Pending. All six body controls emit BARE_EDGE. The six header twins emit no edge; the two braced forms instead emit ICODE. Bootstrap bare matchers are anchored to a physical line start, whereas generic inline handlers can consume the remaining header. Prioritize next because native parsing can silently alter dispatch.
   Commit: `pending`
 - ID: `SESSION-STARTUP-READING.58`
   Status: `pending`

@@ -723,16 +723,19 @@ sub _normalize_rule_ir_edges {
   }
 
   if ($ownership eq 'blind') {
-   my ($indexed) = grep { defined($_->{index}) } @$targets;
+   my ($indexed) = grep { defined($_->{index}) || defined($_->{authored_selector}) } @$targets;
    if ($indexed) {
+    my $selector = $indexed->{authored_selector} // $indexed->{index};
     die _rule_ir_diagnostic(
      code => 'bare_edge_index_requires_action',
      stage => 'normalize_edges',
      summary => "Indexed bare edge in AND rule '$label' requires explicit action ownership",
-     detail => "Use '-> " . $indexed->{label} . '[' . $indexed->{index} . "]' for an indexed action edge",
+     detail => "Use '-> " . $indexed->{label} . "[$selector]' for an indexed action edge",
      rule_label => $label,
      target => $indexed->{label},
-     regex_index => $indexed->{index},
+     defined($indexed->{index})
+      ? (regex_index => $indexed->{index})
+      : (authored_selector => $selector),
     )
    }
    if (@$targets > 1) {

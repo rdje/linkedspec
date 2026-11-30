@@ -611,8 +611,7 @@ Use the repeated `AND` family when a whole group needs to recur. Do not model a 
 
 ## Bare child members derive edge ownership
 
-A complete child rule name may be written without an explicit edge token when it starts a physical body line or
-the rule-header rest:
+A complete child rule name may be written without an explicit edge token at the start of a physical body line.
 
 ```text
 Record::AND
@@ -651,8 +650,25 @@ Grouped or indexed bare members require action ownership, so they are invalid in
 explicitly with `->`. A grouped action also requires a shared block. `=> Child[0]` is invalid because a blind call
 does not select a child regex slot.
 
-Recognition is line-scoped. `Top:: Child` is a bare candidate, but the suffix in `Top:: /x/ Child` is not; write
-an explicit edge when it follows another same-line member. Lifecycle markers have lexical priority. If a rule is
+In a Default rule, a numeric or named bare selector can carry an action block
+or a fluent continuation. The Perl and Lua parsers resolve this example to
+the second slot of `Child`.
+
+```spec
+Top::
+ Child[1] { return(match_text()) }
+Child:
+ /a/
+ second=/b/
+```
+
+Input `b` returns `"b"` and input `a` returns `null`.
+`Child[second].return(match_text())` produces the same results.
+
+Lua also recognizes `Top:: Child` as a bare candidate. With Perl, place the
+bare edge on its own line or write the explicit edge in the header, such as
+`Top:: -> Child`. Use an explicit edge after another member on the same line.
+Lifecycle markers have lexical priority. If a rule is
 named `I`, a bare `I` remains the lifecycle marker, while `=> I` explicitly calls the rule. Forward-declared bare
 targets are valid because resolution happens after the complete rule-label set is known.
 
