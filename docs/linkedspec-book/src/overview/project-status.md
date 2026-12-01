@@ -1624,16 +1624,25 @@ repair and independent carrier proof, coordinated with the shared Dart `.2.17.1`
 accounting decision and Julia `.2.14`. The current evidence comes from private
 recursive-host calls; the existing positive staged suites still pass.
 
-**Known Lua marker limitation — special detachment mishandles cycles and null:**
-ordinary cyclic objects reject promptly and ordinary null values survive.
-Marker-shaped host values follow a separate walk: root and nested cycles reach
-the diagnostic probe’s fixed instruction guard, and an extension containing null
-is rejected. False and valid acyclic marker controls pass. Lua `.2.27.1-.3` own
-cycle-aware traversal, null preservation and independent affected-carrier proof.
-The probes use tiny host-created values with bounded execution; they do not
-establish an ordinary authored-spec loop. Atomic marker node accounting remains
-the existing behavior, and arbitrary extension fields are not thereby admitted
-as valid declaration options.
+**Lua staged marker detachment:** Marker-shaped host values reject a cycle
+with the path to the repeated table. Shared acyclic values detach into
+independent copies. A marker still counts as one node.
+
+```lua
+local json = require("linkedspec.json")
+local staged = require("linkedspec.staged_ast_enrichment")
+local marker = json.harray({
+  kind = "STAGED_PARSE_JOB_MARKER", version = 2,
+  sidecar_kind = "staged_parse_job_v2", staged_parse_job_v2 = json.harray(),
+})
+marker.extension = marker
+local detached = staged.detach_plain(marker, 1)
+assert(detached.accepted == false and detached.reason == "<result>/extension")
+```
+
+Ordinary objects can contain JSON null. Marker extensions containing JSON null
+still reject under the current marker check. Lua `.2.27.2` owns that repair, and
+`.2.27.3` owns independent carrier verification.
 
 **Known Lua capture limitation — private range storage accepts malformed input:**
 direct host calls can store negative, reversed, fractional or non-finite capture
@@ -1643,7 +1652,7 @@ caller edits. Native matching supplies PCRE endpoint pairs, and staged declarati
 converts retrieved endpoints through typed source authority before using the span;
 these probes do not establish a failure from ordinary spec input. Lua `.2.28.1-.3`
 own the producer/consumer invariant, validated storage and independent provenance
-proof. Exact replay for these three limitations:
+proof. The recorded capture replay is in
 `docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md`.
 
 **Lua staged array membership:** Job identity and AST detachment check every

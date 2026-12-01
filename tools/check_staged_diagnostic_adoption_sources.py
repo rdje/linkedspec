@@ -14,9 +14,9 @@ LUA_SEED_PATHS = (
     'lua/src/linkedspec/staged_ast_enrichment.lua',
     'lua/test/staged_ast_enrichment_contract_test.lua',
 )
-LUA_STAGED_MEMBERSHIP = (
+LUA_STAGED_NATIVE_SHA256 = (
     'd8777d0663cfd1a36548d5ea416f3fd94ca60bb9e096b09a4a0f7ad6e1b5416d',
-    '18cb137965639f2b003857ecb60dd1e21414fbfcff02f1c480de5886b5c0c211',
+    '94bb3e41d79107dd5770f1460a10bd4ca0dbb9bf08bcaf91ff637b9938304a9f',
 )
 MIGRATIONS = {
     't/staged_ast_enrichment_perl_contract.t': [
@@ -107,7 +107,7 @@ def main():
         actual = Path(path).read_text()
         if path == LUA_SEED_PATHS[0]:
             images = tuple(hashlib.sha256(value.encode()).hexdigest() for value in (expected, actual))
-            assert images == LUA_STAGED_MEMBERSHIP, path + ': unreviewed staged array source transition'
+            assert images == LUA_STAGED_NATIVE_SHA256, path + ': unreviewed Lua staged source transition'
         else:
             assert actual == expected, path + ': unreviewed diagnostic implementation/input change'
     print(f'PASS: five whole consumers, exact inventory and Lua seed transitions, {controls} corruption rejections, '

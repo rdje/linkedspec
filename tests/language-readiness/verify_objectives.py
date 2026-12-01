@@ -1588,7 +1588,7 @@ def owned_lua_classifier_migration_stage(read=None):
          'efb1f0afca5153d62aa7e5a8ef778f02e4e41482f02ca13a074e810efaa5e118'),
         ('tools/check_staged_diagnostic_adoption_sources.py',
          'd626255c88cbaca8e66bf8915007c7946a46781c1661db327989906c26510eed',
-         '374d2cc7c283351b52888321737e55cd22d35b53e74c56fddfc5ab592c8e08ee'),
+         'a6eabedf522d6be064e417728c391e83647518bde4ce148d9d690e5bcf72516f'),
         ('tools/run_ci_local.sh',
          'b6a6a19be0a748963508f0b2dffdc38a783b9f5cb53f7ee46de660385756fcf9',
          'ab8d689001b7c3768c3d68404ee83fc52c6ca79c4b6799d67cff8f8381a08f0a'),
@@ -1710,9 +1710,9 @@ LUA_SOURCE_EMITTER = 'lua/src/linkedspec/source_emitter.lua'
 LUA_AUDIT_CURRENT_SHA256 = {
     # LUA-STARTUP-READING.2.20.1 validates the generated-plan contract.
     LUA_SOURCE_EMITTER: 'b19aa15611c590829bca59bffaae7da984b2ef19110c1ce1fa9146c9336512f6',
-    # LUA-STARTUP-READING.2.25.1 validates staged tagged-array membership.
+    # LUA-STARTUP-READING.2.27.1 rejects marker cycles during detachment.
     'lua/src/linkedspec/staged_ast_enrichment.lua':
-        '18cb137965639f2b003857ecb60dd1e21414fbfcff02f1c480de5886b5c0c211',
+        '94bb3e41d79107dd5770f1460a10bd4ca0dbb9bf08bcaf91ff637b9938304a9f',
 }
 LUA_AUDIT_TRANSITIONS = (
     ('lua/src/linkedspec/action_parser.lua',
@@ -1760,6 +1760,8 @@ LUA_AUDIT_TRANSITIONS = (
      'c54ce527c93261cdab6a03653d8cf8196d246147c8256b9995b7886c1dd22cfd', (
         ('a915b250f213b79265aefb45857ce9de475c0733', '45e397d25fe13f3cf836a47e9ad79867cdb5e959',
          'd8777d0663cfd1a36548d5ea416f3fd94ca60bb9e096b09a4a0f7ad6e1b5416d'),
+        ('a7d403e3d499fa2f4008b9e0adbb8bf2d70266b4', '33557dfd84c78dda91c0629b70d857c5f85f28ee',
+         '18cb137965639f2b003857ecb60dd1e21414fbfcff02f1c480de5886b5c0c211'),
     )),
     ('lua/test/staged_ast_enrichment_contract_test.lua',
      'dd744cd5a34e0aef778258a4aa373e784f1a40fb6f83ae6ea9f1ee1fc2e0d2b4', (

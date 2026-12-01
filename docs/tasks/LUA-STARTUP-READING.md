@@ -3206,7 +3206,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Goal: Close independently audited Lua reading under a verified canonical boundary or a newly explicit director disposition.
   Scope: Reading parent .1, audit/closeout .3, startup .3.6 and supporting-code .3.7 handoff; preserve every runtime/test repair and all remaining startup requirements.
   Dependencies: .3.1 committed; the director has authorized disposition of the committed reading-only proposal. Reuse unchanged compatible dependency products; the build-reuse requirement does not block reading.
-  Acceptance: Reverify the committed audit and all source/repair boundaries; close only reading containers after the required disposition. Never report the known PUC5.5 component failures or excluded native regex cases as passing. Normal hooks, memory, book and continuity remain required; no runtime, gate, receipt, capacity or dependency change belongs to this closeout.
+  Acceptance: Exact original field in `docs/knowledge/lua-startup-reading-coverage.md`.
   Verification: Exact original field in `docs/knowledge/lua-startup-reading-coverage.md`.
   Candidate verification: Exact historical field: docs/knowledge/lua-startup-reading-coverage.md.
   Commit: `LUA-STARTUP-READING.3.2 - close authorized Lua reading and resume supporting inventory`.
@@ -3284,7 +3284,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Activation commit: `a7d403e3d499fa2f4008b9e0adbb8bf2d70266b4`.
   Goal: Validate full tagged-array membership in staged plain-data classification.
   Dependencies: Parent .2.25 prerequisites.
-  Acceptance: Require dense one-based integer keys for tagged arrays before copy_plain and detach_plain traverse them; preserve valid empty/dense arrays, harray identity, scalar false/null, finite values, shared acyclic data and cycle rejection. Census affected logical identity, snapshot and detachment consumers with bounded evidence before broadening implementation.
+  Acceptance: Exact original field in `docs/knowledge/lua-validator-staged-prefix-reading-and-array-gaps.md`.
   Verification tier: `focused`
   Focused checks: Both hosts, staged931, checked book example, historical source guards.
   Canonical trigger: Push.
@@ -3313,7 +3313,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Activation commit: `a915b250f213b79265aefb45857ce9de475c0733`
   Goal: Validate explicit staged initial-call counts before absent-value defaulting.
   Dependencies: Parent .2.8 startup and supported-PUC prerequisites.
-  Acceptance: Default total_calls only when absent; reject false and all invalid supplied counts using the existing staged snapshot error. Preserve exact zero/positive seeds, guarded dispatch admission and counters across recursive depths.
+  Acceptance: Exact original field in `docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md`.
   Verification tier: `focused`
   Focused checks: False and invalid seed cases, exact cumulative counts and exhausted dispatch, staged931 and rendered book per host.
   Canonical trigger: Independent verification under .2.8.16 and historical source admission under .2.5.2.
@@ -3343,7 +3343,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Dependencies: Startup .3/.4/.5 and supported-PUC .2.2; coordinate shared accounting DART-STARTUP-READING.2.17.1 and Julia .2.14.
   Evidence: Exact original field in `docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md`.
   Children: `.2.26.1`, `.2.26.2`, `.2.26.3`.
-  Acceptance: Enforce retained-byte limits under the shared accounting decision; preserve deterministic diagnostics, parent settlement and authority narrowing. Exact evidence: docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md.
+  Acceptance: Exact original field in `docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md`.
   Verification: Native repair and supported carrier proof closed by shared2.17.3; exact canonical receipt required.
   Commit: Shared DART-STARTUP-READING.2.17.3.
 
@@ -3389,12 +3389,25 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.27.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `33557dfd84c78dda91c0629b70d857c5f85f28ee`.
   Goal: Add cycle-aware marker traversal with deterministic detachment rejection.
   Dependencies: Parent .2.27 prerequisites.
   Acceptance: Track only the active recursion path in marker live-key validation; reject root and nested cycles without unbounded traversal, preserve shared acyclic values and existing source-attributed failure reasons. Retain controlled instruction bounds for negative diagnostic tests.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Both hosts, bounded regression, staged931, rendered example and source guards.
+  Canonical trigger: Push.
+  Claim verification: none: Deterministic cycle cases.
+  Verification: Two guard hits per preimage host. Both now reject at the repeated path.
+  Commit: `LUA-STARTUP-READING.2.27.1: reject Lua staged marker cycles`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Root and nested cycles reach the guard.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Marker recursion lacks an active path.
+  - [x] **FIX** — Track the active marker tables.
+  - [x] **ADDRESSED (verified)** — Both hosts reject before the guard.
+  - [x] **NO REGRESSION** — Sharing, live-key errors and atomic nodes pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `LUA-STARTUP-READING.2.27.2`
   Status: `pending`
@@ -3620,7 +3633,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.27.1` | `pending` | Reject cycles in marker detachment before unbounded traversal. |
+| 1 | `LUA-STARTUP-READING.2.27.2` | `pending` | Preserve JSON null during marker detachment. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |

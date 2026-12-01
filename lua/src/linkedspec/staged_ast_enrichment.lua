@@ -1229,10 +1229,11 @@ local function detach_plain(value, maximum)
     end
     if current.kind == MARKER_KIND and current.version == 2 and
         current.sidecar_kind == SIDECAR_KIND and type(current[SIDECAR_KIND]) == "table" then
+      local marker_path = {}
       local function reject_live_keys(value, current_path)
         if type(value) ~= "table" then return true end
-        local kind = plain_table_kind(value)
-        if kind == nil then return false, current_path end
+        if marker_path[value] or plain_table_kind(value) == nil then return false, current_path end
+        marker_path[value] = true
         for key, child in pairs(value) do
           local name = tostring(key)
           if type(key) == "string" and LIVE_RESULT_KEYS[key] then
@@ -1241,6 +1242,7 @@ local function detach_plain(value, maximum)
           local accepted, reason = reject_live_keys(child, current_path .. "/" .. name)
           if not accepted then return false, reason end
         end
+        marker_path[value] = nil
         return true
       end
       local accepted, reason = reject_live_keys(current, path)

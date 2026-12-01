@@ -135,10 +135,9 @@ expected bytes. Run
 
 # Marker traversal and snapshot-copy boundaries
 
-The marker-specific `reject_live_keys` at line 1187 recurses before the ordinary walk's
-active-table guard and before `copy_plain` performs its own cycle check. Two tiny
-host-created root/nested cycles inside marker-shaped values reach the probe's
-10,000-instruction guard. The ordinary cyclic object rejects with nodes 2 and
+The marker-specific `reject_live_keys` at the reading baseline recurred before
+the ordinary walk or copy could detect cycles. Two tiny host-created root/nested
+cycles reached the probe's 10,000-instruction guard. The ordinary object rejected with nodes 2 and
 reason `<result>/loop` before that guard. No unbounded execution is run.
 The isolated detachment probe disables LuaJIT compilation and restores its debug
 hook after every case; this instrumentation establishes bounded traversal evidence,
@@ -153,9 +152,12 @@ one atomic node under a one-node allowance, consistent with the existing private
 staged design; no new node-accounting defect is inferred. Arbitrary host marker
 extensions are not thereby admitted as valid authored declaration options.
 
-`.2.27.1/.2` own cycle-aware traversal and null preservation, with independent
-proof `.2.27.3`. Parent/child and supported-carrier reachability remain for that
-proof; these cases establish private detachment behavior only.
+`.2.27.1` tracks tables on the active marker traversal path. The root and nested
+cycles reject at the repeated table before the same bound on both Lua hosts.
+The maintained Lua package test preserves caller cycles, shared acyclic copies,
+live-key rejection and one-node markers. The untouched staged contract consumer
+passes on both hosts. Marker null and independent carrier proof remain owned by
+`.2.27.2` and `.2.27.3`.
 
 `execution_seed` at the reading baseline copied snapshot data before frozen-registry
 validation. A malformed aliases array with an extra false member rejects when
@@ -265,4 +267,16 @@ This field preserves the accepted historical reading outcome.
 
 ```text
   Evidence: .1.24 independently measures seven private recursive cases: allowance 1 retains 187 bytes; allowance 64 retains 188 for one failure and 375 across two, including a second sentinel with maximum_bytes 0. Zero rejects; 256/4096 controls fit. bounded_diagnostic at lines1790-1806 measures but does not recheck its fallback, then clamps remaining bytes at zero. Existing staged consumers pass 890 per host. Ordinary and maximum-exact exhausted-call controls correctly reject; no Lua call-overflow defect or production-carrier recurrence is inferred.
+```
+
+# Exact closed .2.26 acceptance field
+
+```text
+  Acceptance: Enforce retained-byte limits under the shared accounting decision; preserve deterministic diagnostics, parent settlement and authority narrowing. Exact evidence: docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md.
+```
+
+# Exact closed .2.8.15 acceptance field
+
+```text
+  Acceptance: Default total_calls only when absent; reject false and all invalid supplied counts using the existing staged snapshot error. Preserve exact zero/positive seeds, guarded dispatch admission and counters across recursive depths.
 ```

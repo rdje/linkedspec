@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Continue Lua staged defects. Tagged arrays are validated before copying.
+Continue Lua staged defects. Marker detachment rejects cycles at the repeated table.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.25.1 rejects malformed tagged arrays before staged copying and hashing.
+LUA-STARTUP-READING.2.27.1 rejects root and nested marker cycles.
 
 ## Next Action
 
-Reject cycles in Lua marker detachment under LUA-STARTUP-READING.2.27.1.
+Preserve JSON null in Lua marker detachment under LUA-STARTUP-READING.2.27.2.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.27.1 — Both hosts reject marker cycles at the repeated path before the instruction limit.
 - LUA-STARTUP-READING.2.25.1 — Nine cases now reject per host and the existing staged checks pass.
 - LUA-STARTUP-READING.2.23.4 — Both hosts reject infinity and NaN across three AST routes and preserve valid selectors.
 - LUA-STARTUP-READING.2.24.15 — Removed five superseded mdBook renders and verified the current render.
@@ -29,7 +30,6 @@ Reject cycles in Lua marker detachment under LUA-STARTUP-READING.2.27.1.
 - LUA-STARTUP-READING.2.19.4.2 — Perl explains successful selections at both ceilings and preserves twenty frozen responses.
 - LUA-STARTUP-READING.2.19.4.1 — Perl reports the unresolved selector at both source ceilings and retains the ordinary parser behavior.
 - LUA-STARTUP-READING.2.19.2 — Both Lua hosts explain ten success shapes at both ceilings and preserve twenty frozen query digests.
-- LUA-STARTUP-READING.2.19.1 — Both Lua hosts reproduce missing steps and twenty frozen hashes agree in the proposed model.
 
 ## History
 

@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `a7d403e3d499fa2f4008b9e0adbb8bf2d70266b4` — clean activation for Lua staged array membership validation.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.25.1`, subject `LUA-STARTUP-READING.2.25.1: reject malformed Lua staged arrays`.
-- active_work_unit: `LUA-STARTUP-READING.2.27.1` owns bounded Lua marker cycle handling.
+- activation_commit: `33557dfd84c78dda91c0629b70d857c5f85f28ee` — clean activation for Lua staged marker cycle checks.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.27.1`, subject `LUA-STARTUP-READING.2.27.1: reject Lua staged marker cycles`.
+- active_work_unit: `LUA-STARTUP-READING.2.27.2` owns Lua marker null preservation.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Reject root and nested marker cycles during detachment. Preserve shared acyclic values and atomic accounting.
+- next_action: Preserve the JSON null sentinel in nested marker values and retain existing cycle and live-value rejection.
 - in_flight_uncommitted: none; derive current commit and worktree state from Git.
-- latest_checkpoint: Both Lua hosts reject malformed staged arrays and preserve the original typed registry error. Independent carrier proof stays in .2.25.2.
-- current_home: docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md owns marker cycles, prior seed evidence and the separate null repair.
+- latest_checkpoint: Both Lua hosts reject marker cycles at the repeated path and preserve shared acyclic markers. Independent carrier proof remains .2.27.3.
+- current_home: docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md owns marker cycle evidence and null behavior.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

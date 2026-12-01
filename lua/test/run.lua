@@ -4576,6 +4576,73 @@ test("Lua staged copies reject malformed tagged arrays before retaining members"
   assert_equal(table.concat(accepted, ", "), "", "malformed staged arrays accepted")
 end)
 
+test("Lua staged marker detachment rejects cycles with the repeated path", function()
+  local staged = require("linkedspec.staged_ast_enrichment")
+  local function marker()
+    return json.harray({
+      kind = "STAGED_PARSE_JOB_MARKER",
+      version = 2,
+      sidecar_kind = "staged_parse_job_v2",
+      staged_parse_job_v2 = json.harray(),
+    })
+  end
+  local function detach_with_limit(value)
+    local old_hook, old_mask, old_count = debug.gethook()
+    local restore_jit = jit and jit.status()
+    if restore_jit then jit.off() end
+    local ticks = 0
+    debug.sethook(function()
+      ticks = ticks + 1
+      if ticks >= 100 then
+        debug.sethook()
+        error("marker detachment exceeded the instruction limit", 0)
+      end
+    end, "", 100)
+    local ok, result = pcall(staged.detach_plain, value, 1)
+    debug.sethook(old_hook, old_mask, old_count)
+    if restore_jit then jit.on() end
+    return ok, result
+  end
+
+  local root = marker()
+  root.extension = root
+  local nested = marker()
+  nested.extension = json.harray()
+  nested.extension.loop = nested.extension
+  local failures = {}
+  for _, case in ipairs({
+    { root, "<result>/extension" },
+    { nested, "<result>/extension/loop" },
+  }) do
+    local value, path = case[1], case[2]
+    local ok, result = detach_with_limit(value)
+    if not ok then
+      failures[#failures + 1] = path .. " " .. tostring(result)
+    else
+      assert_equal(result.accepted, false, path .. " rejected")
+      assert_equal(result.reason, path, path .. " diagnostic")
+      assert_equal(result.nodes, 1, path .. " atomic marker")
+    end
+  end
+  assert_equal(root.extension, root, "root cycle retained by caller")
+  assert_equal(nested.extension.loop, nested.extension, "nested cycle retained by caller")
+
+  local shared = json.array({ false, 1.25 })
+  local acyclic = marker()
+  acyclic.extension = json.harray({ left = shared, right = shared })
+  local detached = staged.detach_plain(acyclic, 1)
+  assert_equal(detached.accepted, true, "shared acyclic value")
+  assert_equal(detached.nodes, 1, "acyclic marker remains atomic")
+  detached.value.extension.left[1] = true
+  assert_equal(detached.value.extension.right[1], false, "detached sibling")
+  assert_equal(shared[1], false, "caller array")
+  acyclic.extension.callback = false
+  local live = staged.detach_plain(acyclic, 1)
+  assert_equal(live.accepted, false, "live key")
+  assert_equal(live.reason, "<result>/extension/callback", "live key path")
+  assert_equal(table.concat(failures, ", "), "", "cyclic marker did not reject within the guard")
+end)
+
 test("compiled spec preserves ordered rules modes dependencies and ActionIR payloads", function()
   local normalize = registry_function(
     "normalize",
