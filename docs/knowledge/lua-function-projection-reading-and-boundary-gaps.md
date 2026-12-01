@@ -11,7 +11,7 @@ answers:
   - "does Lua replace an explicitly false function parser with the default"
   - "does the Lua rule label prefix scanner treat false position as omitted"
 date: 2026-09-13
-status: exact scoped reading complete; metadata, caller-copy and default-validation repairs pending
+status: supplied payload versions fixed with focused checks; other metadata and caller-copy work remains open
 tags: [lua, functions, projection, source-spans, validation, startup, evidence]
 evidence: "LUA-STARTUP-READING.1.29 activates from e38ca093856d4ec749e1ae125b3c10a90f6058ab. All 1500 fragments /50431 bytes are read in eight complete windows. Existing 338 assertions and 166 complete two-host observations pass, with precise malformed acceptances preserved as pending .2.31/.32 and six .2.8 children. Both neutral callable checkers pass. Prior source, guidance, repair evidence and parked named arguments remain intact."
 reverify: "Run LUA_FUNCTION_PROJECTION_READING_29 and its managed commands below. This is focused diagnostic reproduction, not a full gate or repair closure."
@@ -90,9 +90,9 @@ Top:: I.return(one("ok"))
 ```
 
 A changed payload version of `99`, a missing payload version, `false`, or `null`
-is retained through supplied-node staging, compilation and execution returning
-`ok`. `validate_body_payload` at shell line 423 checks kind and common fields
-without a version check. Separately, changing definition/body/payload/job line
+was retained through supplied-node staging, compilation and execution returning
+`ok`. The original shell checked kind and common payload fields while accepting
+any version. Separately, changing definition/body/payload/job line
 spans together to 99 also executes and retains line 99 for this line-1 function;
 payload provenance still says line 1. `span_field` at 129 requires positive ordered
 lines, and `validate_span_text` at 160 checks character slices without deriving
@@ -105,12 +105,27 @@ boolean outer version, boolean outer arity and negative version reject with the
 existing typed projection errors. All twelve fixed caller inputs remain exact.
 Lua's correct outer boolean rejection is distinct from Julia's Bool/Integer issue.
 
-`.2.31.1` owns payload versions, `.2.31.2` source-derived lines and provenance, and
-`.2.31.3` supported-carrier/public proof. Julia `.2.22` gains a qualified counterpart
-link without a fresh Julia execution or replacement of its older evidence.
-Ordinary source parsing produces clean metadata; the measured malformed carrier is
-the public caller-supplied node API. No emitted, CLI/MCP or semantic-query outcome
-is inferred from these native projection/staging/compile/runtime observations.
+`.2.31.1` validates supplied payload version one before normalization can write
+to a codeblock node. Each Lua host reproduces 30 acceptances on the preimage
+and now rejects all 30 using a typed projection error. The package test
+crosses fixed, variadic, and final-codeblock declarations with two public
+routes and missing, unsupported, Boolean, null, and string versions. Valid
+nodes still project and stage, and newly rejecting calls preserve inputs.
+Source-derived lines and independent carrier proof remain `.2.31.2/.3`.
+
+The adjacent checks on both managed hosts used the same fixed declaration.
+After bundled parsing, set `nodes[1].body_parse_job.version` to nil or 99
+and call `parse_spec_with_staged_user_function_definition_asts`. Dispatch
+returns a function with the original invalid job version. The shell checks job
+fields without a version check, and `normalize_job` only reconstructs the
+optional version. `.2.31.4` owns version-one job validation at both boundaries.
+
+For the distinct native payload route, call
+`parse_spec_with_user_function_definition_asts`, set
+`spec.functions[1].body_payload.version = 99`, and call
+`dispatch_function_body_parse_jobs`. Both hosts retain 99 in the dispatched
+spec because the dispatch function validates the job but lacks a payload
+version check. `.2.31.5` owns validation for supplied native payloads.
 
 # Confirmed caller mutation — .2.32
 

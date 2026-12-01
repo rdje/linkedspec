@@ -88,7 +88,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Focused checks: Complete exact reading, scoped/native/API reconciliation and identity-qualified executable diagnostics; source/range identity, memory, Knowledge, history, book and normal doctrines.
   Canonical trigger: Ordinary source-reading evidence only; no source or runtime changes. Later closeout and push retain existing prerequisites.
   Goal: Read and understand group 2: README.md through action_call_names.lua.
-  Scope: `lua/README.md` lines 946-1377; `lua/bin/corpus_runner.lua` lines 1-17; `lua/bin/linkedspec-lua` lines 1-31; `lua/native/filesystem_native.c` lines 1-92; `lua/native/mcp_system.c` lines 1-85; `lua/native/regex_pcre2.c` lines 1-233; `lua/src/linkedspec/action_ast.lua` lines 1-371; `lua/src/linkedspec/action_call_names.lua` lines 1-239
+  Scope: Exact original field in `docs/knowledge/lua-native-readme-and-action-ast-reading.md`.
   Baseline evidence: 1500 fragments / 54321 bytes; ordered range SHA-256 `edbc6d329884611882069b9d24de3a8f4eae4764b9f8f66306fab982cef67934`.
   Dependencies: .1.1 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
@@ -319,7 +319,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Focused checks: Exact bounded reading/baseline identity; recognition adapter, scalar and semantic Knowledge reconciliation and focused component proof; memory, Knowledge, histories, rendered book and normal doctrines.
   Canonical trigger: Ordinary source-reading evidence; no runtime or contract change. Later closeout and push retain their canonical prerequisites.
   Goal: Read and understand group 16: recognition_transaction_runtime.lua through semantic_index.lua.
-  Scope: `lua/src/linkedspec/recognition_transaction_runtime.lua` lines 142-501; `lua/src/linkedspec/runtime_scoped_binding.lua` lines 1-102; `lua/src/linkedspec/scalar_numeric.lua` lines 1-192; `lua/src/linkedspec/semantic_compilation_outcome.lua` lines 1-253; `lua/src/linkedspec/semantic_index.lua` lines 1-593
+  Scope: Exact original field in `docs/knowledge/lua-recognition-numeric-semantic-reading-and-copy-gaps.md`.
   Baseline evidence: 1500 fragments / 46858 bytes; ordered range SHA-256 `96a35519ffd3e49916b79e25a81b9e376cc3090aee62bc5a63293d947ad7a0d3`.
   Dependencies: .1.15 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
@@ -586,7 +586,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Focused checks: Exact bounded source/baseline reading; MCP stdio, progressive-span dispatch, project storage, recognition transaction and recursive-observation Knowledge reconciliation; complete read native consumers and directly relevant neutral proof; memory, Knowledge, shared history, book and normal doctrines.
   Canonical trigger: Ordinary test-source reading and bounded repair intake; no production change. Existing runtime/native-error limitations remain explicit; later closeout and push retain canonical prerequisites.
   Goal: Read and understand group 34: mcp_server_lua_stdio_test.lua through recursive_observation_contract_test.lua.
-  Scope: `lua/test/mcp_server_lua_stdio_test.lua` lines 194-468; `lua/test/progressive_span_dispatch_contract_test.lua` lines 1-464; `lua/test/project_data_storage_test.lua` lines 1-48; `lua/test/recognition_transaction_contract_test.lua` lines 1-571; `lua/test/recursive_observation_contract_test.lua` lines 1-142
+  Scope: Exact original field in `docs/knowledge/lua-stdio-progressive-recognition-consumer-reading.md`.
   Baseline evidence: 1500 fragments / 59616 bytes; ordered range SHA-256 `4aaa093775ad1c374ee3383eaa7fed860790bcab924804476f630f69ebb549ee`.
   Dependencies: .1.33 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
@@ -609,13 +609,13 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
 
 - ID: `LUA-STARTUP-READING.1.36`
   Status: `done`
-  History maintenance: Own the mandatory CHANGES.md rollover reached at466/512 lines by this leaf's new entry. Use the existing ADR0118 allowance and complete-record tool; archive only the exact clean-HEAD suffix, preserve every prior segment/manifest row, verify full-history reconstruction before/after and update the current memory capacity pointer before commit.
+  History maintenance: Exact original field in `docs/knowledge/lua-root-cursor-consumer-reading.md`.
   Activation commit: `5e716ab1efe0dae02d2d121dd1c227cc8395a61f`.
   Verification tier: `focused`
   Focused checks: Exact bounded source/baseline reading; root-selection and rule-local cursor Knowledge reconciliation; complete read consumers and explicitly bounded execution prefix; directly relevant neutral contracts, memory, Knowledge, history, book and normal doctrines.
   Canonical trigger: Ordinary test-source reading and bounded repair intake; no production change. Existing runtime/native-error limitations remain explicit; later closeout and push retain canonical prerequisites.
   Goal: Read and understand group 36: root_rule_selection_core_test.lua through rule_local_cursor_execution_test.lua.
-  Scope: `lua/test/root_rule_selection_core_test.lua` lines 205-278; `lua/test/root_rule_selection_routes_test.lua` lines 1-353; `lua/test/rule_local_cursor_contract_test.lua` lines 1-486; `lua/test/rule_local_cursor_descriptor_test.lua` lines 1-260; `lua/test/rule_local_cursor_execution_test.lua` lines 1-327
+  Scope: Exact original field in `docs/knowledge/lua-root-cursor-consumer-reading.md`.
   Baseline evidence: 1500 fragments / 55300 bytes; ordered range SHA-256 `c19db68ddab9476cd7c6ef7f976ead22388e5a89daceeadc37bc4ffcb20ff763`.
   Dependencies: .1.35 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
@@ -727,7 +727,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Focused checks: All five exact owned source ranges and unchanged baseline; safe complete package and semantic tests on both installed hosts; Knowledge and repair reconciliation, source/history preservation, reconstructed coverage, book, explicit memory and normal doctrines.
   Canonical trigger: Ordinary source reading and bounded repair intake without production changes; known runtime failures and native-error exclusions remain; startup closeout and push retain canonical prerequisites.
   Goal: Read and understand group 44: run.lua through semantic_index_query_kernel_test.lua.
-  Scope: `lua/test/run.lua` lines 9353-9517; `lua/test/semantic_index_call_core_test.lua` lines 1-414; `lua/test/semantic_index_call_staged_generated_test.lua` lines 1-392; `lua/test/semantic_index_compilation_foundation_test.lua` lines 1-375; `lua/test/semantic_index_query_kernel_test.lua` lines 1-154
+  Scope: Exact original field in `docs/knowledge/lua-package-completion-semantic-foundation-reading.md`.
   Baseline evidence: 1500 fragments / 58471 bytes; ordered range SHA-256 `ccdcfd70b869e38fc3f3ddf8a7511e76855abf5dcff2e05876fade1c099397de`.
   Dependencies: .1.43 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
@@ -756,7 +756,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Canonical trigger: Ordinary source reading and bounded evidence intake plus existing-tool hot-shard rollover, without production or infrastructure changes. Supported-runtime repairs and startup closeout/push retain canonical prerequisites.
   Owned history maintenance: The next seven-line notes record reaches 466/512 lines and requires rollover. Preserve the clean-HEAD suffix with the existing tool, verify root/segment/manifest and full history bytes, then update the bounded memory pointer in this same leaf.
   Goal: Read and understand group 46: semantic_index_runtime_observation_native_test.lua through semantic_index_static_remaining_test.lua.
-  Scope: `lua/test/semantic_index_runtime_observation_native_test.lua` lines 258-548; `lua/test/semantic_index_runtime_projection_test.lua` lines 1-472; `lua/test/semantic_index_source_foundation_test.lua` lines 1-438; `lua/test/semantic_index_static_graph_test.lua` lines 1-226; `lua/test/semantic_index_static_remaining_test.lua` lines 1-73
+  Scope: Exact original field in `docs/knowledge/lua-semantic-foundation-observation-fixture-reading.md`.
   Baseline evidence: 1500 fragments / 62032 bytes; ordered range SHA-256 `d9b9711ece56ff8f978153b81464f3d1701cd3a84adf8609e692e46bead50002`.
   Dependencies: .1.45 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
@@ -798,7 +798,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Focused checks: Exact five owned source ranges and unchanged Lua baseline; completely read staged/lifecycle/typed-source/Unicode checks on both installed hosts after Knowledge reconciliation; preserve every prior failure and repair owner, verify coverage and source/task/history preservation, render book, check explicit memory and all normal doctrines.
   Canonical trigger: Ordinary bounded source reading and evidence intake without production or infrastructure change; supported-runtime repairs, complete-consumer admission, startup closeout and push retain canonical prerequisites.
   Goal: Read and understand group 49: staged_ast_enrichment_contract_test.lua through unicode_rule_label_identity_routes_test.lua.
-  Scope: `lua/test/staged_ast_enrichment_contract_test.lua` lines 1741-2094; `lua/test/standalone_lifecycle_block_contract_test.lua` lines 1-228; `lua/test/typed_source_location_contract_test.lua` lines 1-435; `lua/test/unicode_rule_label_classifier_test.lua` lines 1-98; `lua/test/unicode_rule_label_identity_routes_test.lua` lines 1-385
+  Scope: Exact original field in `docs/knowledge/lua-staged-lifecycle-typed-unicode-consumer-reading.md`.
   Baseline evidence: 1500 fragments / 57785 bytes; ordered range SHA-256 `625df2d24b896f1788c4dffc59193536acfece01368b90ff8a8cf670bf854b7d`.
   Dependencies: .1.48 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
@@ -3023,20 +3023,33 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Goal: Reject malformed function payload versions and source-inconsistent line metadata before staging and compilation.
   Evidence: .1.29 changes the actual spec-owned fixed-function node. Payload version99, absent version, false and null survive staging/compile/runtime value ok. Setting definition/body/payload/job line spans to99 for a line1 source also survives; provenance retains line1. Twelve complete cases per host include five malformed acceptances, clean input and six typed rejecting comparisons; fixed caller nodes remain exact.
   Cause: definition_shell.lua423 validates payload kind/common fields without version; span_field129 checks positive ordered lines and validate_span_text160 checks character slices without deriving line coordinates. Lua outer boolean version/arity correctly reject, unlike the separate Julia Bool/Integer finding.
-  Children: `.2.31.1` payload versions; `.2.31.2` source-derived line/provenance consistency; `.2.31.3` supported-carrier/public proof.
+  Children: `.2.31.1` supplied payload versions; `.2.31.2` source line provenance; `.2.31.3` carrier proof; `.2.31.4` job versions; `.2.31.5` native payload versions.
   Dependencies: Startup .3/.4/.5 and complete Lua reading; coordinate JULIA-STARTUP-READING.2.22 without recounting its dated evidence.
   Acceptance: Preserve valid fixed/variadic/codeblock output and source-owned grammar; reject malformed retained metadata with the proper typed owner before artifacts. Distinguish caller-supplied nodes from clean ordinary-parser output.
   Verification: `pending`; docs/knowledge/lua-function-projection-reading-and-boundary-gaps.md records exact results.
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.31.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `865045ecc070d075a0cc918f64f75fa987890865`.
   Goal: Validate function staged-payload versions and exact types.
   Scope: Function payload schema and directly dependent sidecars.
   Dependencies: Startup .3/.4/.5 and complete Lua reading; retain canonical payload version policy.
   Acceptance: Required version1 stays exact; missing/99/false/null versions reject before retained AST or dispatch; preserve correct outer boolean rejection.
-  Verification: `pending`; exact intake and replay: docs/knowledge/lua-function-projection-reading-and-boundary-gaps.md.
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Both hosts, supplied projection and staging, function shell groups and book.
+  Canonical trigger: Push.
+  Claim verification: none: Deterministic version checks.
+  Verification: 30 RED per host. Nine shell groups pass on both. Adjacent gaps owned by .2.31.4/.5.
+  Commit: `LUA-STARTUP-READING.2.31.1: validate Lua staged function payload versions`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Invalid payload versions survive two routes.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Shell omits version validation.
+  - [x] **FIX** — Check supplied payload version before normalization.
+  - [x] **ADDRESSED (verified)** — All 30 cases now reject.
+  - [x] **NO REGRESSION** — Valid declarations and caller data pass.
+  - [x] **LOCKSTEP** — Book example passes both hosts. Managed `mdbook build` and `git diff --check` pass.
 
 - ID: `LUA-STARTUP-READING.2.31.2`
   Status: `pending`
@@ -3055,6 +3068,20 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Acceptance: All five malformed cases reject, valid controls retain values and typed failures; synchronize the book and run canonical proof at designated closure.
   Verification: `pending`; exact intake and replay: docs/knowledge/lua-function-projection-reading-and-boundary-gaps.md.
   Commit: `pending`
+
+- ID: `LUA-STARTUP-READING.2.31.4`
+  Status: `pending`
+  Goal: Validate function-body parse-job versions at projection and dispatch.
+  Evidence: Both Lua hosts stage supplied job versions nil and 99.
+  Acceptance: Require version one for function-body jobs before retention or execution.
+  Dependencies: .2.31.1 committed cleanly. Schedule next.
+
+- ID: `LUA-STARTUP-READING.2.31.5`
+  Status: `pending`
+  Goal: Validate versions of supplied payloads in native function-body dispatch.
+  Evidence: Both hosts retain payload version 99 when dispatch receives a mutated SpecFile.
+  Acceptance: Reject malformed supplied payloads while preserving omitted native payloads.
+  Dependencies: .2.31.4 committed cleanly. Schedule immediately after it.
 
 - ID: `LUA-STARTUP-READING.2.32`
   Status: `pending`
@@ -3646,7 +3673,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.31.1` | `pending` | Reject invalid staged function payload versions. |
+| 1 | `LUA-STARTUP-READING.2.31.4` | `pending` | Reject invalid function-body job versions. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |

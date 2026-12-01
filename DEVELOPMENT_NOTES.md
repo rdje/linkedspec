@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-01 — validate Lua staged function payload versions
+
+All three bundled function declaration shapes emit staged payload
+version one. The shell checks it before codeblock normalization can
+modify the supplied payload. Separate reproduced gaps in job version
+validation and direct native payload dispatch are owned by .2.31.4/.5.
+
 ## 2026-12-01 — preserve JSON null in Lua staged markers
 
 The marker walk recognizes the established JSON null sentinel before

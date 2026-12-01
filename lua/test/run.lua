@@ -2745,6 +2745,54 @@ test("function shell rejects spec-produced error and drifting sidecars", functio
   end, "body_parse_job text does not match body_source", "sidecar drift")
 end)
 
+test("function shell validates supplied staged payload versions", function()
+  local accepted = {}
+  local routes = {
+    { "projection", linkedspec.project_user_function_definition_asts },
+    { "staging", linkedspec.parse_spec_with_staged_user_function_definition_asts },
+  }
+  for _, declaration in ipairs({
+    { "fixed", "fn one(value) { return(value) }" },
+    { "variadic", "fn one(value, ...rest) { return(value) }" },
+    { "codeblock", "fn one(value, callback: codeblock) { return(value) }" },
+  }) do
+    local source = declaration[2] .. "\nTop::\n /x/\n"
+    local nodes = linkedspec.parse_user_function_definition_asts(source)
+    assert_equal(#nodes, 1, declaration[1] .. " authored function")
+    assert_equal(nodes[1].body_payload.version, 1, declaration[1] .. " authored payload version")
+    local authored = json.encode(nodes)
+    for _, route in ipairs(routes) do
+      local label, operation = declaration[1] .. " " .. route[1], route[2]
+      local clean = operation(source, json.decode(authored)).functions[1]
+      assert_equal(clean.body_payload.version, 1, label .. " retained version")
+      local bad_outer = json.decode(authored)
+      bad_outer[1].version = false
+      local outer_ok, outer_error = pcall(operation, source, bad_outer)
+      assert_equal(outer_ok, false, label .. " outer Boolean version rejected")
+      assert_equal(linkedspec.is_user_function_projection_error(outer_error), true, label .. " outer error type")
+      assert_contains(outer_error, "field 'version' must be a non-negative integer", label .. " outer error")
+      for _, case in ipairs({
+        { "missing" }, { "unsupported", 99 }, { "Boolean", false },
+        { "null", json.null }, { "string", "1" },
+      }) do
+        local supplied = json.decode(authored)
+        supplied[1].body_payload.version = case[2]
+        local before = json.encode(supplied)
+        local ok, diagnostic = pcall(operation, source, supplied)
+        local context = label .. " " .. case[1]
+        if ok then
+          accepted[#accepted + 1] = context
+        else
+          assert_equal(linkedspec.is_user_function_projection_error(diagnostic), true, context .. " error type")
+          assert_contains(diagnostic, "body_payload version must be 1", context .. " diagnostic")
+          assert_equal(json.encode(supplied), before, context .. " caller values")
+        end
+      end
+    end
+  end
+  assert_equal(table.concat(accepted, ", "), "", "invalid staged function payload versions accepted")
+end)
+
 test("function shell normalizes nested spec output shapes", function()
   local source = 'fn zero() {return("zero")}\nTop::\n /x/\n'
   local node = definition_node(source, "zero", {}, 'return("zero")')

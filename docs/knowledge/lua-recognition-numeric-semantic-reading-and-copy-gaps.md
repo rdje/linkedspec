@@ -330,3 +330,9 @@ pass; all nine normal doctrine hooks govern the commit.
 ```text
   Acceptance: Handle json.null before generic table copying, preserve recursive array/harray/null/false structure and caller isolation, and retain deterministic fields and recognized-versus-unrecognized error behavior. Split any newly required public schema or nonportable-domain change before broadening scope.
 ```
+
+# Exact closed .1.16 scope field
+
+```text
+  Scope: `lua/src/linkedspec/recognition_transaction_runtime.lua` lines 142-501; `lua/src/linkedspec/runtime_scoped_binding.lua` lines 1-102; `lua/src/linkedspec/scalar_numeric.lua` lines 1-192; `lua/src/linkedspec/semantic_compilation_outcome.lua` lines 1-253; `lua/src/linkedspec/semantic_index.lua` lines 1-593
+```

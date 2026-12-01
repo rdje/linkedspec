@@ -23,11 +23,11 @@ docs/knowledge/lua-staged-diagnostic-hard-caps.md	LUA-STARTUP-READING.2.24.15	97
 docs/knowledge/lua-staged-function-body-registry.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d215c73d88248d3cc250cb1b73dc3962eca4155b5b01bf98c7027557c597bb55
 docs/knowledge/lua-staged-function-execution-split.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d49d2f2c9f1ea72b0a91a51f54efd7b552acee62cada7ab2638bd25517088e7a
 docs/knowledge/lua-staged-function-runtime-closeout.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6634262f8eac9d50d5b99a06cd7aa2ef125ef4369e51a1c70baabe257b5dd524
-docs/knowledge/lua-staged-lifecycle-typed-unicode-consumer-reading.md	LUA-STARTUP-READING.2.2.4.5	c274ac3c13b342fc09f2ef0f9cfa845250578a7cefbf92ad11b7a0a506cc64de
+docs/knowledge/lua-staged-lifecycle-typed-unicode-consumer-reading.md	LUA-STARTUP-READING.2.31.1	a86ddb53884443b855961bd758463e17411c4572bdd5212e9a0f0f0995625f49
 docs/knowledge/lua-startup-reading-coverage.md	LUA-STARTUP-READING.2.27.2	7e1b1c30ff2e3e18c40f6b2be77bfce6f114fd9faee10e81591977f8971227c2
 docs/knowledge/lua-statement-regex-mutation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	dc492212e862e16377fa83f3ee56538655debc990ce1a90ba1a8126e563c8dc4
 docs/knowledge/lua-static-completion-sha-emitter-reading-and-conditional-gaps.md	LUA-STARTUP-READING.2.19.4.5	ccec1a8a8186df748c331f185b7eee5a99d013a0400a8b6e72a09b78391f915b
-docs/knowledge/lua-stdio-progressive-recognition-consumer-reading.md	LUA-STARTUP-READING.2.24.10	e920f449fa33581cce1b7dcb91711e4977b551f8f8bf061bb61f8dc445620e98
+docs/knowledge/lua-stdio-progressive-recognition-consumer-reading.md	LUA-STARTUP-READING.2.31.1	d2013850697933ff1b58771a312e35f52dabb7706a081b411e12eac4258241b4
 docs/knowledge/lua-storage-census-failure-status.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	124c2fb7e59e4a2826a0d760c8245eda3838b870512e374338e2b0525353fe93
 docs/knowledge/lua-string-corpus-proof-routing.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d7be1ef70a61310b845c8eb7b9033256f8a44c26f23d8aee561c479d0dfa5d94
 docs/knowledge/lua-string-helper-parity-closeout.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9f65c6846a60abe84a7765e0dd165d7227072bf4e8b73fb7e85e4dfd4220703a

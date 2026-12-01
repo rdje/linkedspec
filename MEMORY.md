@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `cf6be0783646d261154007cc896989d4f7f25051` — clean activation for Lua staged marker null preservation.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.27.2`, subject `LUA-STARTUP-READING.2.27.2: preserve JSON null in Lua staged markers`.
-- active_work_unit: `LUA-STARTUP-READING.2.31.1` owns staged Lua function payload version validation.
+- activation_commit: `865045ecc070d075a0cc918f64f75fa987890865` — clean activation for Lua function payload version validation.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.31.1`, subject `LUA-STARTUP-READING.2.31.1: validate Lua staged function payload versions`.
+- active_work_unit: `LUA-STARTUP-READING.2.31.4` owns Lua function-body parse-job version validation.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Reject absent or invalid versions on supplied staged function payloads before retention or dispatch. Preserve version one.
+- next_action: Reject missing and unsupported function-body job versions during supplied projection and direct dispatch. Then repair the direct native payload path under .2.31.5.
 - in_flight_uncommitted: none; derive current commit and worktree state from Git.
-- latest_checkpoint: Both Lua hosts preserve JSON null in staged markers and reject cycles and live values. Independent proof remains .2.27.3.
-- current_home: docs/knowledge/lua-function-projection-reading-and-boundary-gaps.md owns staged payload versions and separate source-coordinate validation.
+- latest_checkpoint: Both Lua hosts reject 30 invalid supplied payload versions across projection and staging with caller inputs intact. Native marker carrier verification stays .2.27.3-owned.
+- current_home: docs/knowledge/lua-function-projection-reading-and-boundary-gaps.md owns the job version repro and distinct native payload and source-coordinate repairs.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

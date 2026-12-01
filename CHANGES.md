@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-01 — validate Lua staged function payload versions
+
+LUA-STARTUP-READING.2.31.1 rejects invalid supplied payload versions in
+function projection and staged composition. Both Lua hosts pass fixed,
+variadic and final-codeblock controls.
+
 ## 2026-12-01 — preserve JSON null in Lua staged markers
 
 LUA-STARTUP-READING.2.27.2 preserves direct and nested JSON null during

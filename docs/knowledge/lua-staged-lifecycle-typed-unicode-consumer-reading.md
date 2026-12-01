@@ -213,3 +213,9 @@ or push is claimed here.
 ```text
   Verification: Lua .1.49 reads five exact ranges in eleven complete windows: 1,500 fragments /57,785 bytes; cumulative 49/51, 69,040 fragments /2,642,497 bytes. All 99 Lua sources remain baseline-identical; 94 files are fully read. Full staged 890/lifecycle 109/typed-source 240/classifier 1706 and exact identity prefix 341 pass per installed host, 6,572 assertions total. Staged production runs use fresh state in the current host; the identity prefix independently executes a fresh emitted process and both primary source forms, ending before later selector diagnostics. Lifecycle/typed/Unicode neutral checkers pass; current typed rollout is 14/0/231. Existing .2.1 gains a dated typed-admission guidance qualification; no new repair node. All 34 repair roots, known runtime failures and native-error exclusions remain open. Next .1.50 completes identity and reads Unicode negative/routes plus write-vivification ranges; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-staged-lifecycle-typed-unicode-consumer-reading.md.
 ```
+
+# Exact closed .1.49 scope field
+
+```text
+  Scope: `lua/test/staged_ast_enrichment_contract_test.lua` lines 1741-2094; `lua/test/standalone_lifecycle_block_contract_test.lua` lines 1-228; `lua/test/typed_source_location_contract_test.lua` lines 1-435; `lua/test/unicode_rule_label_classifier_test.lua` lines 1-98; `lua/test/unicode_rule_label_identity_routes_test.lua` lines 1-385
+```

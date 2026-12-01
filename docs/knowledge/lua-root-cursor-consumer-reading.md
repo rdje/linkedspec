@@ -228,3 +228,15 @@ nine-doctrine hooks remain the commit admission boundary.
 ```text
   Verification: Lua .1.36 completes root-core, root-routes, cursor-admission and cursor-descriptor tests and reads cursor-execution lines 1-327 in ten complete windows: 1,500 fragments /55,300 bytes; cumulative 36/51, 49,651 fragments /1,852,679 bytes. All 99 Lua sources remain baseline-identical; 73 files are fully read. Both installed hosts pass 2,662 assertions: root99, routes106, cursor119, descriptor912 and execution-prefix95 each. Root routes execute current-host emitted modules; cursor admission checks emitted text, and descriptor equivalence accounts for logical source identity. Fresh cursor8/0/60/public30/28 passes; prior root-neutral inputs remain byte-identical. Existing .2.1 owns precise count, identity and stage guidance qualification; all thirty-three repair roots and earlier failures remain open. Next .1.37 completes cursor execution and reads generated/normalization/removal/package ranges; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-root-cursor-consumer-reading.md.
 ```
+
+# Exact closed .1.36 history maintenance field
+
+```text
+  History maintenance: Own the mandatory CHANGES.md rollover reached at466/512 lines by this leaf's new entry. Use the existing ADR0118 allowance and complete-record tool; archive only the exact clean-HEAD suffix, preserve every prior segment/manifest row, verify full-history reconstruction before/after and update the current memory capacity pointer before commit.
+```
+
+# Exact closed .1.36 scope field
+
+```text
+  Scope: `lua/test/root_rule_selection_core_test.lua` lines 205-278; `lua/test/root_rule_selection_routes_test.lua` lines 1-353; `lua/test/rule_local_cursor_contract_test.lua` lines 1-486; `lua/test/rule_local_cursor_descriptor_test.lua` lines 1-260; `lua/test/rule_local_cursor_execution_test.lua` lines 1-327
+```
