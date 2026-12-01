@@ -269,3 +269,9 @@ landing; no canonical gate or push is claimed.
 ```text
   Acceptance: Census scalar/byte positions, spans and related integer predicates; use finite integer validation without changing in-range Unicode semantics or finite out-of-range typed errors. Keep invalid compatibility calls returning nil; decompose any additional affected context fields before repair.
 ```
+
+# Exact closed .1.20 scope field
+
+```text
+  Scope: `lua/src/linkedspec/source_emitter.lua` lines 166-789; `lua/src/linkedspec/source_location.lua` lines 1-436; `lua/src/linkedspec/source_location_runtime.lua` lines 1-325; `lua/src/linkedspec/spec_ast.lua` lines 1-115
+```

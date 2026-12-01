@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `b301afe5b7f3f35cc9e553f4ca549a3c7f934f5d` — clean activation for the requested artifact cleanup.
-- latest_completed_leaf: `REPO-HYGIENE.25`, subject `REPO-HYGIENE.25: reclaim verified generated storage`.
-- active_work_unit: `LUA-STARTUP-READING.2.31.2` owns the Lua function metadata line-span fix.
-- run_state: PNT resumes Lua product defect repair from the committed requested cleanup.
-- next_action: Reproduce coherent false source lines, then bind function, body, payload and job spans to the existing Unicode and LF coordinate policy.
+- activation_commit: `2d1bcc40c8cba1b06f4c0e6162895eadf23cdf8f` — clean activation for Lua source lines.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.31.2`, subject `LUA-STARTUP-READING.2.31.2: validate Lua function source lines`.
+- active_work_unit: `LUA-STARTUP-READING.2.32.1` owns detached codeblock function projection.
+- run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
+- next_action: Reproduce mutation of caller-owned codeblock nodes, then canonicalize detached metadata without changing accepted output.
 - in_flight_uncommitted: None.
-- latest_checkpoint: Verified idle build and test outputs were removed. Both retained archive and historical proof inputs passed, and Cargo offline metadata resolves.
-- current_home: docs/knowledge/lua-function-projection-reading-and-boundary-gaps.md owns Lua source coordinates. docs/ARTIFACT_CLEANUP.md records the completed cleanup.
+- latest_checkpoint: Both Lua hosts check supplied line spans against source, preserve Unicode, CR/LF behavior and reject false provenance. Independent carrier proof remains .2.31.3-owned.
+- current_home: docs/knowledge/lua-function-projection-reading-and-boundary-gaps.md owns the Lua source-coordinate and caller-mutation evidence.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

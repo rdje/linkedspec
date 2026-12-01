@@ -229,3 +229,9 @@ search-index warning (10,033,316 bytes), owned by startup .41.9. Knowledge is
 ```text
   Verification: Lua .1.6 reads four exact ranges in ten windows: 1,500 fragments /58,462 bytes; cumulative 6/51, 8,445 fragments /342,343 bytes. All 99 Lua sources remain baseline-identical. Pure compiled-state controls pass 25 per installed runtime, 50 total; regex-slot59, cursor60 and signature3/9/7 checks pass. Independent census confirms 105 corpus directories and 315 UTF-8 files without Lua corpus execution. Existing .2.1 owns the stale corpus-card primary-scaffold sentence; all seven local repairs and startup .37.1 remain pending. No declared 5.4 conformance, native build or full gate is claimed. Next .1.7; startup prerequisites and ADR0118 remain. Independent all-source/range reconstruction and exact replay bytes pass. Preserve 1,378 prior source/card/decision/history files, 2,448 unchanged task nodes, all 58 Known headings and exact history suffixes/preambles/query; no new node. Knowledge1092/8779, memory60, histories256/403 and rendered book pass; normal hooks enforce resulting-tree pressure at landing.
 ```
+
+# Exact closed .1.6 scope field
+
+```text
+  Scope: `lua/src/linkedspec/compiled_spec.lua` lines 890-1529; `lua/src/linkedspec/corpus.lua` lines 1-524; `lua/src/linkedspec/corpus_runner.lua` lines 1-102; `lua/src/linkedspec/init.lua` lines 1-234
+```

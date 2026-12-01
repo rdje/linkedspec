@@ -11,7 +11,7 @@ answers:
   - "does Lua replace an explicitly false function parser with the default"
   - "does the Lua rule label prefix scanner treat false position as omitted"
 date: 2026-09-13
-status: function payload and job versions fixed with focused checks; source coordinates and caller-copy work remain open
+status: function versions and source coordinates fixed with focused checks; caller-copy work remains open
 tags: [lua, functions, projection, source-spans, validation, startup, evidence]
 evidence: "LUA-STARTUP-READING.1.29 activates from e38ca093856d4ec749e1ae125b3c10a90f6058ab. All 1500 fragments /50431 bytes are read in eight complete windows. Existing 338 assertions and 166 complete two-host observations pass, with precise malformed acceptances preserved as pending .2.31/.32 and six .2.8 children. Both neutral callable checkers pass. Prior source, guidance, repair evidence and parked named arguments remain intact."
 reverify: "Run LUA_FUNCTION_PROJECTION_READING_29 and its managed commands below. This is focused diagnostic reproduction, not a full gate or repair closure."
@@ -111,7 +111,15 @@ and now rejects all 30 using a typed projection error. The package test
 crosses fixed, variadic, and final-codeblock declarations with two public
 routes and missing, unsupported, Boolean, null, and string versions. Valid
 nodes still project and stage, and newly rejecting calls preserve inputs.
-Source-derived lines and independent carrier proof remain `.2.31.2/.3`.
+Independent carrier proof remains `.2.31.3`.
+
+`.2.31.2` checks function and body line endpoints against the original
+Unicode source before normalizing codeblock metadata. Existing body-span
+equality covers payload and job endpoints. Supplied `source_slice` provenance
+has its own offsets and line endpoints checked. LF advances the line number
+in both LF and CRLF input, and a lone CR leaves the number unchanged.
+Both hosts reject the malformed line cases in `lua/test/run.lua` while
+preserving valid locations, omitted provenance and caller values on rejection.
 
 The adjacent checks on both managed hosts used the same fixed declaration.
 After bundled parsing, setting `nodes[1].body_parse_job.version` to nil or 99

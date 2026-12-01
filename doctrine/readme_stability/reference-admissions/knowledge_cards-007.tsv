@@ -50,7 +50,7 @@ docs/knowledge/lua-validator-staged-prefix-reading-and-array-gaps.md	LUA-STARTUP
 docs/knowledge/lua-variadic-user-function-routing.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	e7cde3d34dc46d859dce81d2dd75646d03ea63f7d48ca122e38301b4146114da
 docs/knowledge/lua-variadic-v2-runtime.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	1db329da698a67f771604465b2f4b6d291a90b25543972954a247190848cdc6b
 docs/knowledge/lua-variadic-v2-signature-state.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	88d085c7938815dd9b8726a11a21066151a6941bbdfac0a15e3e3605f1d087cf
-docs/knowledge/lua-wire-cli-recognition-reading-and-finite-state-gap.md	LUA-STARTUP-READING.2.20.1	39d45788c528453b56dcb79ac54e84a8fde9744e292cdffa3872156a86b79ce2
+docs/knowledge/lua-wire-cli-recognition-reading-and-finite-state-gap.md	LUA-STARTUP-READING.2.31.2	5a7641de8097a0568ce80903d6316c7510eab6eb310e5cf66f63acb6324fb03b
 docs/knowledge/macos-rust-first-launch-validation-latency.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	55f3498086fb5cfa9884329a6306837c309985bf4a634bbf7230e0bbbaba8986
 docs/knowledge/map-leaves-function-scope-contract-conflict.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	1b41fe3f2a65a449335d468f05392f620f49fa7b47548c6f657e9d7c8e7e5a5e
 docs/knowledge/map-leaves-mutation-dart-runtime.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	48c56718870d18c96ec81417c2bccab88b9e83e9ef6a9f5f6e5c6cf2a74ce76c

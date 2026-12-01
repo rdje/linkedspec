@@ -63,7 +63,7 @@ docs/knowledge/lua-callable-pipeline-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23
 docs/knowledge/lua-canonical-set-result-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b7a0e154a5fec4c44105228b257656952dbe87cca4d0b8df955a49a3e0211a42
 docs/knowledge/lua-capture-cursor-runtime-audit.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9be6cbaa77554c3cd451bc9ed2d76e2f14e48241499b9dbff6b6b27298e777fa
 docs/knowledge/lua-capture-endpoint-absence-compatibility.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	98cf18971e8bf0c0835d3b87453c5ed6e157215e42b9fe43e39a568961e78d35
-docs/knowledge/lua-compiled-corpus-facade-reading.md	LUA-STARTUP-READING.2.2.2	3f19cf6999439f9206bf24448a9d61938d6809deb54fdce3bbba30f86d10322b
+docs/knowledge/lua-compiled-corpus-facade-reading.md	LUA-STARTUP-READING.2.31.2	fda39d7ad39451e74e8bb899c9c09f3c01b7ced7f04bb9f93ea36d24a5b08de3
 docs/knowledge/lua-compiled-spec-state.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6ea452adc6fd6d8a6084e801d5fdb10f2d7e0645cf660a28f4c1055acd5b3df2
 docs/knowledge/lua-complete-named-mark-parity.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	71992a27fcfb16666241de547a7da847f59095f6621ee22e3ad201e6dd480d91
 docs/knowledge/lua-constructor-result-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9755424f9a0cdedbad9043efafa6d4904b6a26f4ef5913e7da500154ea8708de
@@ -90,7 +90,7 @@ docs/knowledge/lua-diagnostic-slot-gap-consumer-reading.md	LUA-STARTUP-READING.2
 docs/knowledge/lua-diagnostics-trace-boundary.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c571601e2462194fa097e53baca6530bb27029d31d6a3cbfcb5d60fe9e51ff01
 docs/knowledge/lua-direct-loader-roles.md	TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.0	d591c8294c1b73e542a274ba1988f6f328fd566893db21018757f75536eac723
 docs/knowledge/lua-duplicate-regex-slot-identity-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b71e1dfea89a88a663fe244c594d030c3459e6736327d1e9f0289c2d78005b71
-docs/knowledge/lua-emitter-source-location-reading-and-boundary-gaps.md	LUA-STARTUP-READING.2.23.2	1feaec3fa16279fa1a5b6f1cd1a0afede1d8ffb01a9a89b2d226c1a505e6bc41
+docs/knowledge/lua-emitter-source-location-reading-and-boundary-gaps.md	LUA-STARTUP-READING.2.31.2	5e373ab43dd11209ce7452c355218888af94347c04affeb195cc2d3e775ad136
 docs/knowledge/lua-emptiness-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	1e677f6bc02fc60e7bde9be6e6afad367af4ee24a77c58714eb1f5e373c09f83
 docs/knowledge/lua-exhaustive-runtime-call-audit.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	da3ed18f7d10960a3c45323c934be4bd63248ac670ec80217b51b6dbf678f07e
 docs/knowledge/lua-explicit-callable-codeblock-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d23133a03bb8ac5f07125e46d174e3f322640c45d0ae57923454705bd5ce103f
@@ -105,7 +105,7 @@ docs/knowledge/lua-frontend-ast-json-contract.md	TYPE-REFERENCE-BOOK.1.2.20.1.10
 docs/knowledge/lua-frontend-validation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c99e9b351c7dcce73eede205facc35aff2d03bd17e1198b4756b5f2fa8e49890
 docs/knowledge/lua-full-corpus-gate.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f005ab8f2c471351b17072a43db2d0154b2b06dfb30c11310aafe8922eabd07b
 docs/knowledge/lua-function-definition-shell-projection.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	493423b5c0f2003097a3aa02e97300ab1874967453ebeb90060fea000cd20806
-docs/knowledge/lua-function-projection-reading-and-boundary-gaps.md	LUA-STARTUP-READING.2.31.5	ff672e43c9b7b87564c90b87f04915f6c1abc4fc26f907ce56266fa60562a917
+docs/knowledge/lua-function-projection-reading-and-boundary-gaps.md	LUA-STARTUP-READING.2.31.2	c894c61118ffb0857fc1b2765b42faf4fc964c2df2eada648927dec5d713f933
 docs/knowledge/lua-gap-early-ls-return-cursor-drift.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	072dd558b94f9e471fe0c8a686e7206a3e5d6c69662552a64b39b658c11ae541
 docs/knowledge/lua-gap-logical-map-consumer-reading.md	LUA-STARTUP-READING.2.31.5	8de01c0426057abbc8a510c9a9bb7e5e0c451a328868cff4c0c4f63c26f28be7
 docs/knowledge/lua-gap-slot-record-selection-guard.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2c7377b5418eb79eb813111bbdee9d63b1fa8bfc9efbd6de6d6fb0462cd59718

@@ -98,6 +98,7 @@ end
 
 local function codepoint_offsets(source)
   local offsets = { [0] = 1 }
+  local newlines = {}
   local character_count = 0
   local byte_position = 1
   while byte_position <= #source do
@@ -115,8 +116,11 @@ local function codepoint_offsets(source)
     byte_position = byte_position + width
     character_count = character_count + 1
     offsets[character_count] = byte_position
+    if first == 0x0A then
+      newlines[#newlines + 1] = character_count
+    end
   end
-  return offsets, character_count
+  return offsets, character_count, newlines
 end
 
 local function source_slice(source, offsets, character_count, start_position, end_position)
@@ -168,6 +172,44 @@ local function validate_span_text(source, offsets, character_count, span, expect
     projection_fail(
       "function_definition node " .. index .. " " .. field .. " does not match its source span"
     )
+  end
+end
+
+local function source_line(newlines, position)
+  local first, last = 1, #newlines
+  while first <= last do
+    local middle = math.floor((first + last) / 2)
+    if newlines[middle] <= position then
+      first = middle + 1
+    else
+      last = middle - 1
+    end
+  end
+  return first
+end
+
+local function validate_span_lines(newlines, span, field, index)
+  local line_start = source_line(newlines, span.start)
+  local line_end = source_line(newlines, span["end"])
+  if span.line_start ~= line_start or span.line_end ~= line_end then
+    projection_fail(
+      "function_definition node " .. index .. " " .. field .. " line span " ..
+      span.line_start .. ".." .. span.line_end .. " does not match source lines " .. line_start .. ".." .. line_end
+    )
+  end
+end
+
+local function validate_payload_provenance(payload, newlines, character_count, index)
+  if json.kind(payload) ~= "harray" or json.kind(payload.provenance) ~= "array" then return end
+  for item_index, item in ipairs(payload.provenance) do
+    if json.kind(item) == "harray" and item.kind == "source_slice" then
+      local field = "body_payload provenance[" .. (item_index - 1) .. "].source_span"
+      local span = span_field(item, "source_span", index)
+      if span["end"] > character_count then
+        projection_fail("function_definition node " .. index .. " " .. field .. " is outside source")
+      end
+      validate_span_lines(newlines, span, field, index)
+    end
   end
 end
 
@@ -499,11 +541,20 @@ local function validate_body_record_version(record, field, index)
   end
 end
 
-local function project_function(object, source, offsets, character_count, index)
+local function project_function(object, source, offsets, character_count, newlines, index)
   assert_string_field(object, "kind", "user_function_definition", index)
-  -- Check versions before codeblock normalization can write to a supplied node.
+  -- Check source coordinates and versions before normalizing supplied codeblock records.
   validate_body_record_version(object.body_payload, "body_payload", index)
   validate_body_record_version(object.body_parse_job, "body_parse_job", index)
+  local source_text = string_field(object, "source_text", "function_definition")
+  local source_span = span_field(object, "source_span", index)
+  validate_span_text(source, offsets, character_count, source_span, source_text, "source_text", index)
+  validate_span_lines(newlines, source_span, "source_span", index)
+  local body_source = string_field(object, "body_source", "function_definition")
+  local body_span = span_field(object, "body_span", index)
+  validate_span_text(source, offsets, character_count, body_span, body_source, "body_source", index)
+  validate_span_lines(newlines, body_span, "body_span", index)
+  validate_payload_provenance(object.body_payload, newlines, character_count, index)
   canonicalize_codeblock_definition(object, index)
   local version = integer_field(object, "version", index)
   local name = string_field(object, "name", "function_definition")
@@ -552,12 +603,6 @@ local function project_function(object, source, offsets, character_count, index)
     )
   end
 
-  local source_text = string_field(object, "source_text", "function_definition")
-  local source_span = span_field(object, "source_span", index)
-  validate_span_text(source, offsets, character_count, source_span, source_text, "source_text", index)
-  local body_source = string_field(object, "body_source", "function_definition")
-  local body_span = span_field(object, "body_span", index)
-  validate_span_text(source, offsets, character_count, body_span, body_source, "body_source", index)
   if source_span.start > body_span.start or body_span.start > body_span["end"] or
       body_span["end"] > source_span["end"] then
     projection_fail("function_definition node " .. index .. " body span is outside source span")
@@ -734,7 +779,7 @@ function M.project(source, definition_nodes, options)
     "source_bytes=" .. #source,
     function()
       local nodes = array_value(definition_nodes, "definition_nodes")
-      local offsets, character_count = codepoint_offsets(source)
+      local offsets, character_count, newlines = codepoint_offsets(source)
       local functions = {}
       local spans = {}
       for lua_index, node_value in ipairs(nodes) do
@@ -742,7 +787,7 @@ function M.project(source, definition_nodes, options)
         local object = object_value(node_value, "definition node " .. index)
         local node_type = string_field(object, "type", "definition node")
         if node_type == "function_definition" then
-          local projected = project_function(object, source, offsets, character_count, index)
+          local projected = project_function(object, source, offsets, character_count, newlines, index)
           functions[#functions + 1] = projected.definition
           spans[#spans + 1] = projected.span
           trace_support.decision(

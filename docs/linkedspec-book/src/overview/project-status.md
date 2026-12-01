@@ -1463,8 +1463,28 @@ local dispatched = ls.dispatch_function_body_parse_jobs(native)
 assert(dispatched.spec.functions[1].body_ast.kind == "action_block")
 ```
 
-Consistent sidecar line spans can still disagree with source lines, tracked by
-`.2.31.2`. Independent carrier verification remains under `.2.31.3`.
+Lua verifies the line at each endpoint of a supplied function or body span.
+Offsets count Unicode scalars and lines start at one. LF advances the line
+number, including the LF in CRLF. A lone CR leaves the line number unchanged.
+Payload and job spans must agree with the verified body span. Each supplied
+`source_slice` provenance entry also has its lines checked against its offsets.
+Independent carrier verification remains under `.2.31.3`.
+
+```lua
+local ls = require("linkedspec")
+local source = "fn one(value) { return(value) }\nTop::\n /x/\n"
+local nodes = ls.parse_user_function_definition_asts(source)
+for _, span in ipairs({
+  nodes[1].body_span,
+  nodes[1].body_payload.source_span,
+  nodes[1].body_parse_job.source_span,
+}) do
+  span.line_start, span.line_end = 99, 99
+end
+local ok, failure = pcall(ls.project_user_function_definition_asts, source, nodes)
+assert(not ok and ls.is_user_function_projection_error(failure))
+assert(failure.message:find("line span 99..99 does not match source lines 1..1", 1, true))
+```
 
 **Known Lua function projection limitation — caller nodes can change:** final-
 codeblock projection rewrites `fixed_params`/`codeblock_param` into `params`/`arity`

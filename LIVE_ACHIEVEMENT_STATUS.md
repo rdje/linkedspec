@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Continue Lua staged defects after the requested disk cleanup.
+Continue Lua staged defects. Function projection checks supplied line endpoints.
 
 ## Latest Completed Slice
 
-REPO-HYGIENE.25 reclaimed verified generated storage and checked retained inputs.
+LUA-STARTUP-READING.2.31.2 verifies function and body lines against source.
 
 ## Next Action
 
-Validate function metadata line spans against source under LUA-STARTUP-READING.2.31.2.
+Detach codeblock projection from caller nodes under LUA-STARTUP-READING.2.32.1.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.31.2 — Both hosts reject false definition, body and provenance lines while preserving valid Unicode spans.
 - REPO-HYGIENE.25 — Removed idle Cargo, book, compiler and exact scratch copies. Historical reader manifests pass after repair.
 - LUA-STARTUP-READING.2.31.5 — Both hosts reject malformed native payload versions and preserve valid and omitted payloads.
 - LUA-STARTUP-READING.2.31.4 — Both hosts reject missing and unsupported job versions across four routes and three function forms.
@@ -29,7 +30,6 @@ Validate function metadata line spans against source under LUA-STARTUP-READING.2
 - LUA-STARTUP-READING.2.21.1 — Lua rejects non-finite coordinates while finite range diagnostics still serialize.
 - LUA-STARTUP-READING.2.20.1 — Lua defaults omitted contract values and rejects explicit false on both hosts.
 - LUA-STARTUP-READING.2.19.4.5 — Shared entry selection checks 22 exact answers while preserving the original twenty.
-- JULIA-STARTUP-READING.2.17.1 — Julia explains ten success shapes at both ceilings and preserves twenty frozen responses.
 
 ## History
 

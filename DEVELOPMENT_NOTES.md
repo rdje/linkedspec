@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-01 — derive Lua function lines from source
+
+The function shell records LF boundaries during its Unicode scalar walk.
+Projection checks endpoint lines before normalizing codeblock metadata.
+Existing body-span equality covers the payload and job spans. Source-slice
+provenance keeps its own source-derived coordinates.
+
 ## 2026-12-01 — verify generated copies and their readers
 
 REPO-HYGIENE.25 matched scratch documents by Git path, mode and blob.

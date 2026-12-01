@@ -2759,6 +2759,61 @@ local invalid_function_payload_versions = {
   { "null", json.null }, { "string", "1" },
 }
 
+test("function shell validates supplied source lines", function()
+  local accepted = {}
+  for _, newline in ipairs({ "\n", "\r\n" }) do
+    for _, declaration in ipairs(supplied_function_declarations) do
+      local multiline = declaration[2]:gsub(" return%(value%) ", newline .. "  \rreturn(value)" .. newline)
+      local source = table.concat({ 'fn prefix() { return("é") }', multiline, "Top::", " /x/", "" }, newline)
+      local nodes = linkedspec.parse_user_function_definition_asts(source)
+      assert_equal(#nodes, 2, declaration[1] .. " authored functions")
+      local authored = json.encode(nodes)
+      for _, route in ipairs(supplied_function_routes) do
+        local label, operation = declaration[1] .. " " .. route[1], route[2]
+        local clean = operation(source, json.decode(authored)).functions[2]
+        assert_equal(clean.source_span.line_start, 2, label .. " definition start")
+        assert_equal(clean.source_span.line_end, 4, label .. " definition end")
+        assert_equal(clean.body_span.line_start, 2, label .. " body start")
+        assert_equal(clean.body_span.line_end, 4, label .. " body end")
+
+        local without_provenance = json.decode(authored)
+        without_provenance[2].body_payload.provenance = nil
+        local projected = operation(source, without_provenance).functions[2]
+        assert_equal(projected.body_payload.provenance, nil, label .. " omitted provenance")
+
+        for _, case in ipairs({ "definition", "body", "provenance" }) do
+          local supplied = json.decode(authored)
+          local node = supplied[2]
+          local spans
+          if case == "definition" then
+            spans = { node.source_span }
+          elseif case == "body" then
+            spans = { node.body_span, node.body_payload.source_span, node.body_parse_job.source_span }
+          else
+            spans = { node.body_payload.provenance[1].source_span }
+          end
+          for _, span in ipairs(spans) do
+            span.line_start = 99
+            span.line_end = 99
+          end
+
+          local before = json.encode(supplied)
+          local ok, diagnostic = pcall(operation, source, supplied)
+          local context = label .. " " .. case
+          if ok then
+            accepted[#accepted + 1] = context
+          else
+            assert_equal(linkedspec.is_user_function_projection_error(diagnostic), true, context .. " error type")
+            assert_contains(diagnostic, "line span 99..99 does not match source lines 2..4", context .. " diagnostic")
+            assert_equal(json.encode(supplied), before, context .. " caller values")
+          end
+        end
+      end
+    end
+  end
+  assert_equal(table.concat(accepted, ", "), "", "invalid function source lines accepted")
+end)
+
 test("function shell validates supplied staged payload versions", function()
   local accepted = {}
   for _, declaration in ipairs(supplied_function_declarations) do
