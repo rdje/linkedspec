@@ -100,11 +100,12 @@ at index3 after a hole. The cloned/projected value is only `[true]` on both host
 The lost member is deliberately supplied through a mutable host table; a valid
 serialized JSON array cannot encode this malformed shape.
 
-The same helper returns number values without a finite check. A host infinity is
-accepted and retained by both native construction and from_json, then JSON encoding
-fails. This differs from .2.21's rejected-coordinate diagnostic and .2.11's exact
-integer serialization. New .2.23.1 owns complete array validation and .2.23.2 finite
-payload checks, with .2.23.3 independent boundary/carrier proof.
+Before `.2.23.2`, the same helper returned numbers without a finite check. Native
+construction and from_json retained host infinities until JSON encoding. The
+shared copier now rejects both infinities and NaN at the number boundary in
+construction, reconstruction, and projection. Both Lua hosts retain exact
+representable integers, fractions, false and nested null. Independent
+carrier proof retains its `.2.23.3` owner.
 
 Reconstructed object lists have another pre-validation loss point: the helpers
 at898/914 use ipairs before their resulting dense list reaches a constructor.
@@ -126,8 +127,18 @@ or decoding an AST list. Both Lua hosts reject holes and extra keys in the two
 function fields through native and reconstructed input, and in reconstructed
 rules and parameter names. The caller retains every member. Dense lists
 preserve order, false, nested null, and deep copies of shared acyclic values.
-Cyclic values retain the established diagnostic. Numeric validation stays
-with `.2.23.2` and independent carrier proof with `.2.23.3`.
+Cyclic values retain the established diagnostic. Independent carrier proof stays
+with `.2.23.3`.
+
+### Authored selector metadata
+
+The `.2.23.2` adjacent census reached a distinct scalar path. Both Lua hosts
+retain infinity, negative infinity and NaN in EdgeTarget and BareEdgeTarget
+`authored_selector`. To reproduce, construct either target with
+`{label="Done", index=0, authored_selector=math.huge}`, project it with
+`spec_ast.to_json`, reconstruct the same node type, and encode the projection.
+Encoding raises `cannot encode a non-finite number`. These fields bypass
+the payload copier. `.2.23.4` owns their construction and projection repair.
 
 ## Selected proof and process-group warning
 
@@ -215,4 +226,16 @@ no full CI or push is claimed.
 
 ```text
   Findings: New .2.22/.2.23 own native false-field defaults and complete typed JSON validation; .2.1 gains stale guidance locations. Startup .7 retains the known child-group warning and its unresolved original PGID; subsequent control and empty listing do not close repair.
+```
+
+# Exact closed .2.22.1 acceptance field
+
+```text
+  Acceptance: Correct both selector_kind defaults and three fluent-chain plus functions defaults. Preserve the distinction between optional fields and supplied false; retain dense list copying, existing type messages, valid absent/current values and reconstruction behavior. Census adjacent constructor defaults before closure.
+```
+
+# Exact closed .2.23.1 acceptance field
+
+```text
+  Acceptance: Validate dense one-based integer keys before clone_json array traversal and both JSON string/object list decoders. Reject holes/extra keys without dropping evidence or mutating callers; preserve valid arrays, order, JSON identity, shared acyclic values and existing cycle rejection.
 ```

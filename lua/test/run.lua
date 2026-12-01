@@ -4356,17 +4356,18 @@ test("native Lua AST defaults only omitted selector and list fields", function()
   assert_equal(table.concat(accepted_false, ", "), "", "native false fields accepted")
 end)
 
-test("Lua AST copying and reconstruction reject malformed typed arrays", function()
+local function function_with_ast_value(field, value)
   local span = ast.source_span({ line_start = 1, line_end = 1 })
-  local function make_function(field, value)
-    local options = {
-      name = "echo", params = { "value" }, arity = 1,
-      source = "fn echo(value) { return(value) }", body_source = "return(value)",
-      source_span = span, body_span = span,
-    }
-    options[field] = value
-    return ast.function_definition(options)
-  end
+  local options = {
+    name = "echo", params = { "value" }, arity = 1,
+    source = "fn echo(value) { return(value) }", body_source = "return(value)",
+    source_span = span, body_span = span,
+  }
+  options[field] = value
+  return ast.function_definition(options)
+end
+
+test("Lua AST copying and reconstruction reject malformed typed arrays", function()
   local accepted = {}
   local function check_malformed(name, item, build)
     for _, key in ipairs({ 3, "extra" }) do
@@ -4383,22 +4384,22 @@ test("Lua AST copying and reconstruction reject malformed typed arrays", functio
       assert_equal(supplied[key], item, label .. " rejected caller value")
     end
   end
-  local encoded_function = ast.to_json(make_function("body_ast", false))
+  local encoded_function = ast.to_json(function_with_ast_value("body_ast", false))
   for _, field in ipairs({ "body_payload", "body_ast" }) do
-    check_malformed("native " .. field, true, function(value) return make_function(field, value) end)
+    check_malformed("native " .. field, true, function(value) return function_with_ast_value(field, value) end)
     check_malformed("reconstructed " .. field, true, function(value)
-      local encoded = ast.to_json(make_function(field, false))
+      local encoded = ast.to_json(function_with_ast_value(field, false))
       encoded[field] = value
       return ast.from_json("FunctionDefinition", encoded)
     end)
 
     local child = json.harray({ value = json.null })
-    local copied = make_function(field, json.array({ false, child, child, json.null }))[field]
+    local copied = function_with_ast_value(field, json.array({ false, child, child, json.null }))[field]
     child.value = true
     assert_equal(json.encode(copied), '[false,{"value":null},{"value":null},null]', field .. " dense copy")
     local cycle = json.array()
     cycle[1] = cycle
-    assert_error_contains(function() make_function(field, cycle) end, "must not be cyclic", field .. " cycle")
+    assert_error_contains(function() function_with_ast_value(field, cycle) end, "must not be cyclic", field .. " cycle")
   end
 
   check_malformed("reconstructed params", "value", function(value)
@@ -4412,6 +4413,47 @@ test("Lua AST copying and reconstruction reject malformed typed arrays", functio
     return ast.from_json("SpecFile", spec)
   end)
   assert_equal(table.concat(accepted, ", "), "", "malformed typed arrays accepted")
+end)
+
+test("Lua AST function values reject non-finite numbers on every copy path", function()
+  local accepted = {}
+  for _, field in ipairs({ "body_payload", "body_ast" }) do
+    local routes = {
+      { "native", function(value) return function_with_ast_value(field, value) end },
+      { "reconstructed", function(value)
+        local encoded = ast.to_json(function_with_ast_value(field, false))
+        encoded[field] = value
+        return ast.from_json("FunctionDefinition", encoded)
+      end },
+      { "projected", function(value)
+        local fn = function_with_ast_value(field, false)
+        fn[field] = value
+        return ast.to_json(fn)
+      end },
+    }
+    for _, route in ipairs(routes) do
+      local name, copy = route[1], route[2]
+      for _, bad in ipairs({ math.huge, -math.huge, 0 / 0 }) do
+        for _, value in ipairs({ bad, json.harray({ values = json.array({ bad }) }) }) do
+          local ok, diagnostic = pcall(copy, value)
+          if ok then
+            accepted[#accepted + 1] = name .. " " .. field
+          else
+            assert_contains(diagnostic, "FunctionDefinition." .. field .. " numbers must be finite",
+              name .. " " .. field .. " number diagnostic")
+          end
+        end
+      end
+      local exact_integer = math.maxinteger or 9007199254740991
+      local values = copy(json.array({ exact_integer, 1.25, false, json.null }))[field]
+      assert_equal(values[1], exact_integer, name .. " exact integer")
+      assert_equal(values[2], 1.25, name .. " finite fraction")
+      assert_equal(values[3], false, name .. " Boolean false")
+      assert_equal(values[4], json.null, name .. " nested null")
+      assert_equal(copy(false)[field], false, name .. " scalar false")
+    end
+  end
+  assert_equal(#accepted, 0, "non-finite AST values accepted (" .. table.concat(accepted, ", ") .. ")")
 end)
 
 test("compiled spec preserves ordered rules modes dependencies and ActionIR payloads", function()

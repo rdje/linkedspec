@@ -204,7 +204,12 @@ local function clone_json(value, context, active)
   local kind = json.kind(value)
   if kind == "null" then
     return json.null
-  elseif kind == "string" or kind == "number" or kind == "boolean" then
+  elseif kind == "number" then
+    if not (value > -math.huge and value < math.huge) then
+      fail(context .. " numbers must be finite")
+    end
+    return value
+  elseif kind == "string" or kind == "boolean" then
     return value
   elseif kind ~= "array" and kind ~= "harray" then
     fail(context .. " must be a typed JSON value")

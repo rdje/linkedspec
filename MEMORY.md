@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `677513c13060dce31f13ea7a06b8a565b69675c3` — clean activation for Lua typed-array validation.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.23.1`, subject `LUA-STARTUP-READING.2.23.1: reject malformed Lua typed AST arrays`.
-- active_work_unit: `LUA-STARTUP-READING.2.23.2` owns finite Lua AST payload values.
+- activation_commit: `8bed0d1197280ebb468b100e09fe35274b5b1ff0` — clean activation for finite Lua AST payload validation.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.23.2`, subject `LUA-STARTUP-READING.2.23.2: reject non-finite Lua AST payload numbers`.
+- active_work_unit: `LUA-STARTUP-READING.2.23.4` owns finite Lua edge selector metadata.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Reproduce non-finite numbers in the two Lua function payload fields, then reject them before copying while preserving valid numeric and false values.
+- next_action: Repair the reproduced non-finite authored_selector values in both Lua edge target types, including projection.
 - in_flight_uncommitted: none; derive current commit and worktree state from Git.
-- latest_checkpoint: Both Lua hosts reject malformed typed arrays in native copy and reconstruction and retain caller and dense values.
-- current_home: Use lua-spec-ast-loader-reading-and-validation-gaps.md for finite AST payload validation, malformed arrays and native defaults.
+- latest_checkpoint: Both Lua hosts reject non-finite AST payload values on construction, reconstruction and projection. Exact finite values remain.
+- current_home: Use lua-spec-ast-loader-reading-and-validation-gaps.md for authored selector metadata and the completed AST value repairs.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

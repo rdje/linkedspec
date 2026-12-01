@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-01 — reject non-finite Lua AST payload numbers
+
+The typed copier now checks numeric finiteness before retaining a scalar.
+Both Lua hosts reproduce 36 silent acceptances before the fix across native,
+reconstructed and projected function fields. Finite fractions, exact available
+integers, false and null pass. A separate authored-selector path bypasses the
+copier and reaches encoding with non-finite values. It has repair owner .2.23.4.
+
 ## 2026-12-01 — reject malformed Lua typed AST arrays
 
 Both Lua hosts reproduce twelve silent acceptances across function payload and

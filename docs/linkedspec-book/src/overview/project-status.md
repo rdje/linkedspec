@@ -1715,10 +1715,15 @@ contiguous one-based indexes. For example, an array with entries at indexes
 reconstruction reads a typed list of rules or parameter names from a host
 table. Dense arrays preserve order, `false`, and nested `null`.
 
-**Known Lua AST payload limitation — non-finite numbers:** A host-supplied
-infinity can still reach a function payload or body AST and cause JSON encoding
-to fail. Lua `.2.23.2` owns finite-number validation and `.2.23.3` owns
-independent carrier proof for both array and numeric inputs.
+**Lua AST payload numbers:** Native construction, reconstruction, and
+projection of a function payload or body AST reject infinity and NaN.
+Finite integers and fractions, Boolean `false`, and nested `null` still
+round-trip. Independent carrier proof remains under `.2.23.3`.
+
+**Known Lua edge metadata limitation:** A host-supplied non-finite
+`authored_selector` on an edge target can reach JSON encoding and fail
+there. The two edge target constructors and their projections are tracked
+under `.2.23.4`.
 
 **Lua generated execution options:** direct and traced generated calls and
 freshly emitted modules reject a false options argument. Failure construction

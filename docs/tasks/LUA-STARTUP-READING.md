@@ -942,7 +942,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Activation commit: `5e4d37ec5feb27045eadf32655b831c478312c0a`
   Goal: Reverify primary Lua conformance and close the runtime-identity gap.
   Dependencies: .2.2.1, .2.2.3 and .2.3.2 clean; resolve package failures under .2.2.4.
-  Acceptance: Run the complete relevant primary and LuaJIT component proof with explicit version evidence, preserve prior 5.5.1 observations as such, update public claims accurately and satisfy canonical toolchain/admission requirements before parent closeout.
+  Acceptance: Exact original field in `docs/knowledge/lua-toolchain-package-policy.md`.
   Reading .1.17 acceptance: Re-run both complete semantic native-observation121 and generated-observation80 consumers on the restored declared5.4 host and LuaJIT, with exact nil/false/string/table error identity controls. Retain the two measured installed5.5 failures as host-incompatibility evidence; an unrelated passing consumer does not close them.
   Verification tier: `canonical`
   Focused checks: Complete Lua component, original historical parser and two corruption controls, rendered book.
@@ -1970,7 +1970,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   History: Required CHANGES rollover adds exact canonical segment 4922 and preserves all earlier source declarations.
   Goal: Repair both semantic diagnostic copy helpers without changing portable data meaning.
   Dependencies: Parent .2.14 prerequisites and typed-field domain census.
-  Acceptance: Handle json.null before generic table copying, preserve recursive array/harray/null/false structure and caller isolation, and retain deterministic fields and recognized-versus-unrecognized error behavior. Split any newly required public schema or nonportable-domain change before broadening scope.
+  Acceptance: Exact original field in `docs/knowledge/lua-recognition-numeric-semantic-reading-and-copy-gaps.md`.
   Verification tier: `focused`
   Focused checks: Independent seam regressions within semantic compilation foundation, source foundation and book example on both Lua hosts.
   Canonical trigger: None. Independent producer and carrier proof remains .2.14.2-owned.
@@ -2011,7 +2011,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Task cap: Route exact original verification log rows to the coverage card.
   Goal: Correct the query evidence success/value distinction.
   Dependencies: Parent .2.15 prerequisites and caller census.
-  Acceptance: Preserve false for rejected contract and cursor evidence using explicit copy-success branching; retain true, zero, null and nested controls, safe fallback on invalid host/cyclic evidence and existing request-validation ordering. No query operation or budget policy change belongs here.
+  Acceptance: Exact original field in `docs/knowledge/lua-semantic-query-observation-reading-and-evidence-gaps.md`.
   Verification tier: `focused`
   Focused checks: Public query kernel and serialized book example on both Lua hosts.
   Canonical trigger: None. Independent response and transport proof remains .2.15.2-owned.
@@ -2052,7 +2052,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Task cap: Route exact original verification log rows to the coverage card.
   Goal: Repair the filtered-authored versus unfiltered-compiled regex-slot join.
   Dependencies: Parent .2.16 prerequisites and explicit typed ownership/index census.
-  Acceptance: Establish independent RED/GREEN expectations for parent-first, slot-first, interleaved, duplicate and self-indexed members; correlate retained slots to actual accepted owners without weakening mismatch diagnostics or changing compiled parser behavior.
+  Acceptance: Exact original field in `docs/knowledge/lua-semantic-projector-reading-and-source-ownership-gaps.md`.
   Verification tier: `focused`
   Focused checks: Public mixed-slot RED/GREEN, static graph and query kernel, compiler and runtime comparison, mismatched slot identity, book example/render.
   Canonical trigger: None. Independent carrier proof remains .2.16.2-owned.
@@ -2500,7 +2500,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Activation commit: `767edece595dace0e6a2b671caab5393f6cb328c`.
   Goal: Use absence-only handling for the generated plan contract parameter.
   Dependencies: Parent .2.20 prerequisites.
-  Acceptance: Preserve validate_generated_source_contract_v2 string and mismatch diagnostics, validate explicit false as an invalid value, and keep omitted/current values successful. Census callers without changing emitted v2 contract/version or unrelated options.
+  Acceptance: Exact original field in `docs/knowledge/lua-emitter-source-location-reading-and-boundary-gaps.md`.
   Verification tier: `focused`
   Focused checks: Both Lua hosts, plan contract values, frozen cursor suite, historical source binding and mdBook.
   Canonical trigger: None. Generated format and validation interfaces retain their current contract.
@@ -2538,7 +2538,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Goal: Reject non-finite typed-source coordinate inputs before constructing coordinate-bearing errors.
   Book correction: Synchronize the adjacent generated contract status with .2.20.1.
   Dependencies: Parent .2.21 prerequisites.
-  Acceptance: Census scalar/byte positions, spans and related integer predicates; use finite integer validation without changing in-range Unicode semantics or finite out-of-range typed errors. Keep invalid compatibility calls returning nil; decompose any additional affected context fields before repair.
+  Acceptance: Exact original field in `docs/knowledge/lua-emitter-source-location-reading-and-boundary-gaps.md`.
   Verification tier: `focused`
   Focused checks: Both Lua hosts, direct positions, compatibility spans, typed diagnostics, cursor aliases and mdBook.
   Canonical trigger: None. Private coordinate validation preserves the diagnostic schema.
@@ -2575,7 +2575,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Activation commit: `ba6879989ccacc5c4918cff98da8e4881bafd6c1`.
   Goal: Use nil-only defaulting for source-AST selector and optional list fields.
   Dependencies: Parent .2.22 prerequisites.
-  Acceptance: Correct both selector_kind defaults and three fluent-chain plus functions defaults. Preserve the distinction between optional fields and supplied false; retain dense list copying, existing type messages, valid absent/current values and reconstruction behavior. Census adjacent constructor defaults before closure.
+  Acceptance: Exact original field in `docs/knowledge/lua-spec-ast-loader-reading-and-validation-gaps.md`.
   Verification tier: `focused`
   Focused checks: Both hosts, six-field native/reconstructed checks, normalization, active-edge and emitted plan checks, and book.
   Canonical trigger: None. Valid AST shapes and generated formats retain their current contract.
@@ -2603,7 +2603,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Status: `pending`
   Goal: Validate complete typed JSON shapes and finite payloads before AST copying or reconstruction.
   Dependencies: Startup .3/.4/.5 and supported-PUC .2.2; preserve .2.11 integer encoding and .2.21 coordinate-error scope.
-  Acceptance: Own dense-array repair .2.23.1, finite-payload repair .2.23.2 and independent proof .2.23.3. Inputs are deliberately altered host typed tables or non-finite host numbers; no valid serialized JSON, ordinary-spec data loss or runtime execution consequence is demonstrated.
+  Acceptance: Own array repair .2.23.1, finite payloads .2.23.2, independent proof .2.23.3 and selector metadata .2.23.4. The invalid inputs are host-created typed arrays or non-finite host numbers.
   Verification: .1.21: clone_json copies only the length-selected array prefix and returns numbers unchecked; both function payload fields lose extra/hole members or retain infinity until encoding fails. from_json list helpers use ipairs and discard malformed rules-array tails while native construction rejects them. Exact two-host observations retain false/nested null and cyclic rejection controls.
   Commit: `pending`
 
@@ -2612,7 +2612,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Activation commit: `677513c13060dce31f13ea7a06b8a565b69675c3`.
   Goal: Reject malformed typed-array membership before payload copying and JSON list decoding.
   Dependencies: Parent .2.23 prerequisites.
-  Acceptance: Validate dense one-based integer keys before clone_json array traversal and both JSON string/object list decoders. Reject holes/extra keys without dropping evidence or mutating callers; preserve valid arrays, order, JSON identity, shared acyclic values and existing cycle rejection.
+  Acceptance: Exact original field in `docs/knowledge/lua-spec-ast-loader-reading-and-validation-gaps.md`.
   Verification tier: `focused`
   Focused checks: Both hosts, malformed typed copies and lists, preservation controls, descriptor, staged AST and book.
   Canonical trigger: None. Existing typed-list and diagnostic contracts.
@@ -2629,12 +2629,25 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — Book and Knowledge reflect staged repair scope.
 
 - ID: `LUA-STARTUP-READING.2.23.2`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `8bed0d1197280ebb468b100e09fe35274b5b1ff0`.
   Goal: Reject non-finite numeric AST payload values before retaining or projecting them.
   Dependencies: Parent .2.23 prerequisites.
   Acceptance: Bound finite validation in clone_json for FunctionDefinition.body_payload/body_ast and nested typed JSON values, including direct and from_json callers. Preserve representable finite values and scalar false; keep numeric encoding .2.11 and source-coordinate .2.21 repairs distinct. Census adjacent scalar metadata separately before widening scope.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Both hosts, finite/non-finite native, reconstructed and projected AST values, descriptor, staged AST and book.
+  Canonical trigger: None. Existing payload shape and finite scalar representation.
+  Claim verification: none: Deterministic number-boundary cases.
+  Verification: 36 preimage failures per host. New groups, descriptor912 and staged931 pass. Metadata goes to .2.23.4.
+  Commit: `LUA-STARTUP-READING.2.23.2: reject non-finite Lua AST payload numbers`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Invalid numbers survive AST copying.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The Lua copier accepts all numbers.
+  - [x] **FIX** — Check finiteness before retaining the number.
+  - [x] **ADDRESSED (verified)** — Both hosts reject each non-finite value.
+  - [x] **NO REGRESSION** — Finite numbers, false and null pass.
+  - [x] **LOCKSTEP** — Book and Knowledge include the separate metadata defect.
 
 - ID: `LUA-STARTUP-READING.2.23.3`
   Status: `pending`
@@ -2643,6 +2656,13 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Acceptance: Exercise native/from_json/serialization boundaries for both payload fields and string/object list consumers with valid dense, sparse, extra-key, cyclic, shared, finite and non-finite inputs on supported hosts. Retain existing optional outer-null normalization and nested null/false values; establish any broader reachability before claims. Preserve descriptor/root/load/generated consumers and synchronize book/Knowledge.
   Verification: `pending`
   Commit: `pending`
+
+- ID: `LUA-STARTUP-READING.2.23.4`
+  Status: `pending`
+  Goal: Reject non-finite authored selectors on both Lua edge target types.
+  Evidence: Both hosts retain infinities and NaN through native and reconstructed authored_selector, then JSON encoding fails.
+  Acceptance: Validate both constructors and projection. Preserve finite numbers, named selectors and omission.
+  Dependencies: .2.23.2 committed cleanly.
 
 - ID: `LUA-STARTUP-READING.2.8.11`
   Status: `done`
@@ -3561,7 +3581,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.23.2` | `pending` | Reject non-finite Lua AST payload numbers. |
+| 1 | `LUA-STARTUP-READING.2.23.4` | `pending` | Reject non-finite Lua edge selector metadata. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |

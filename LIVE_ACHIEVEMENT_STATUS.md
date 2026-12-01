@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Continue Lua defect fixes. AST copy and reconstruction reject malformed typed arrays.
+Continue Lua defect fixes. Function AST copies reject infinity and NaN.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.23.1 validates typed array membership before Lua AST copy and reconstruction.
+LUA-STARTUP-READING.2.23.2 checks finite numbers during Lua AST construction, reconstruction and projection.
 
 ## Next Action
 
-Reject non-finite Lua AST payload numbers under LUA-STARTUP-READING.2.23.2.
+Reject non-finite Lua edge selector metadata under LUA-STARTUP-READING.2.23.4.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.23.2 — Both Lua hosts reject non-finite payload values and preserve finite numbers, false and null.
 - LUA-STARTUP-READING.2.23.1 — Lua rejects sparse and extra-key AST arrays across native and reconstructed input.
 - LUA-STARTUP-READING.2.22.1 — The six supplied Lua AST fields agree with reconstruction on both hosts.
 - LUA-STARTUP-READING.2.21.1 — Lua rejects non-finite coordinates while finite range diagnostics still serialize.
@@ -29,7 +30,6 @@ Reject non-finite Lua AST payload numbers under LUA-STARTUP-READING.2.23.2.
 - SESSION-STARTUP-READING.57.6.2 — Header and body diagnostics agree. Four fresh corpus cases pass on six runtime legs.
 - SESSION-STARTUP-READING.57.6.1 — Header and body bare targets agree in native Perl with exact physical lines.
 - SESSION-STARTUP-READING.57.5 — Perl admits indexed action bodies and retains exact bare blind selector diagnostics.
-- LUA-STARTUP-READING.2.18.1 — Both Lua hosts match the written child slot and preserve local sparse AND structure.
 
 ## History
 

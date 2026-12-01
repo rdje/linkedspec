@@ -388,3 +388,9 @@ these document checks closes a source/runtime repair or the earlier failed tests
 ```text
   Acceptance: Freeze exact failing and control source spans independently; handle grouped, noncapturing and whitespace-prefixed regexes plus nested calls, quoted/comment decoys and repeated helper names. Preserve source ownership rather than skipping an arbitrary first call or weakening correlation failures.
 ```
+
+# Exact closed .2.16.1 acceptance field
+
+```text
+  Acceptance: Establish independent RED/GREEN expectations for parent-first, slot-first, interleaved, duplicate and self-indexed members; correlate retained slots to actual accepted owners without weakening mismatch diagnostics or changing compiled parser behavior.
+```

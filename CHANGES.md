@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-01 — reject non-finite Lua AST payload numbers
+
+LUA-STARTUP-READING.2.23.2 rejects infinities and NaN in function payloads
+and body ASTs before copying or projecting them.
+
 ## 2026-12-01 — reject malformed Lua typed AST arrays
 
 LUA-STARTUP-READING.2.23.1 checks membership before copying function arrays
