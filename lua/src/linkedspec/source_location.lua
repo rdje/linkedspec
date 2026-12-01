@@ -25,7 +25,8 @@ local function fail(message)
 end
 
 local function is_integer(value)
-  return type(value) == "number" and value == math.floor(value)
+  return type(value) == "number" and value > -math.huge and value < math.huge and
+    value == math.floor(value)
 end
 
 local function token_metatable(node_type)

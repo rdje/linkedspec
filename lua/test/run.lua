@@ -6378,6 +6378,45 @@ Top::
   assert_equal(result.value.col, 1, "absent column origin")
 end)
 
+test("private Lua source coordinates reject infinity before making diagnostics", function()
+  local locations = require("linkedspec.source_location")
+  local adapter = require("linkedspec.source_location_runtime").runtime("é💡")
+  local authority = locations.source_authority({ sources = json.harray({ input = "é💡" }) })
+  local context = locations.source_location_context({ rule_role = "Top", invocation_role = "test" })
+  local function position(offset)
+    return locations.position(authority, { source_id = "input", offset = offset, context = context })
+  end
+  local function position_from_byte(offset)
+    return locations.position_from_utf8_byte(authority, {
+      source_id = "input", utf8_byte_offset = offset, context = context,
+    })
+  end
+  for _, offset in ipairs({ math.huge, -math.huge }) do
+    assert_error_contains(function() position(offset) end, "offset must be an integer", "infinite scalar offset")
+    assert_error_contains(function() position_from_byte(offset) end, "offset must be an integer", "infinite byte offset")
+    assert_equal(adapter:position_from_scalar(offset, "Top", "test"), nil, "infinite scalar compatibility")
+    assert_equal(adapter:position_from_byte(offset, "Top", "test"), nil, "infinite byte compatibility")
+    assert_equal(adapter:span_from_scalars(0, offset, "Top", "test"), nil, "infinite scalar span compatibility")
+    assert_equal(adapter:span_from_bytes(offset, 6, "Top", "test"), nil, "infinite byte span compatibility")
+  end
+  for _, offset in ipairs({ 0 / 0, 0.5, "1" }) do
+    assert_error_contains(function() position(offset) end, "offset must be an integer", "invalid scalar shape")
+    assert_error_contains(function() position_from_byte(offset) end, "offset must be an integer", "invalid byte shape")
+  end
+
+  assert_equal(locations.position_offset(position(2)), 2, "Unicode scalar end")
+  assert_equal(locations.position_offset(position_from_byte(6)), 2, "Unicode byte end")
+  for _, invalid in ipairs({ { position, 3 }, { position_from_byte, 1 } }) do
+    local ok, diagnostic = pcall(invalid[1], invalid[2])
+    assert_equal(ok, false, "finite range error")
+    assert_equal(locations.is_error(diagnostic), true, "typed finite range error")
+    local value = json.decode(json.encode(locations.to_json(diagnostic)))
+    assert_equal(value.code, "source_location_position_out_of_range", "range error code")
+    assert_equal(value.position_offset, invalid[2], "finite offset retained")
+    assert_equal(value.source_length, 2, "source scalar length retained")
+  end
+end)
+
 test("runtime input cursor views and explicit controls are Unicode exact", function()
   local source = [[
 Top::AND

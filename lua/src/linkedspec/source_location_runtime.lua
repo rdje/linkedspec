@@ -152,6 +152,10 @@ local function compatible(operation)
   error(value, 0)
 end
 
+local function is_infinite(offset)
+  return offset == math.huge or offset == -math.huge
+end
+
 local function detached_rows(rows)
   local result = json.array()
   for index, row in ipairs(rows) do result[index] = json.array({ row[1], row[2] }) end
@@ -188,20 +192,24 @@ end
 
 function AdapterMethods:position_from_byte(byte_offset, rule_label, projection)
   return compatible(function()
+    local context = projection_context(rule_label, projection)
+    if is_infinite(byte_offset) then return nil end
     return source_location.position_from_utf8_byte(self.authority, {
       source_id = INPUT_SOURCE_ID,
       utf8_byte_offset = byte_offset,
-      context = projection_context(rule_label, projection),
+      context = context,
     })
   end)
 end
 
 function AdapterMethods:position_from_scalar(offset, rule_label, projection)
   return compatible(function()
+    local context = projection_context(rule_label, projection)
+    if is_infinite(offset) then return nil end
     return source_location.position(self.authority, {
       source_id = INPUT_SOURCE_ID,
       offset = offset,
-      context = projection_context(rule_label, projection),
+      context = context,
     })
   end)
 end

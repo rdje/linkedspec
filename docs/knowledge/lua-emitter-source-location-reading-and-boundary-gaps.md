@@ -101,9 +101,10 @@ carrier verification remains `.2.20.2`-owned.
 
 ## Rejected source coordinates and diagnostics
 
-Both scalar and UTF-8-byte position constructors reject positive and negative
-infinity; neither produces a Position. However `source_location.lua`27 treats
-infinity as an integer because it equals its floor. Constructors249–258/273–285
+Before `.2.21.1`, both scalar and UTF-8-byte position constructors reject
+positive and negative infinity without producing a Position.
+`source_location.lua`27 treated infinity as an integer because it equals its
+floor. Constructors249–258/273–285
 therefore create `source_location_position_out_of_range` errors whose
 `position_offset` still contains infinity. `to_json`418–431 copies that field;
 JSON encoding then reports `cannot encode a non-finite number`.
@@ -112,10 +113,15 @@ For input `abc`, offset3 succeeds and serializes; finite outside offset4 rejects
 with the exact typed error and serializes. All invalid controls return nil through
 the runtime compatibility adapter. Eight complete observations per host separate
 rejection, typed error identity, JSON conversion and compatibility projection.
-This is distinct from .2.12's accepted private recognition coordinates: no infinite
-Position, ordinary-spec reachability or MCP propagation is demonstrated here.
-New .2.21/.2.21.1/.2.21.2 own finite integer validation, a bounded adjacent census
-and independent diagnostic/compatibility proof without admitting a public value API.
+This historical observation concerns private source positions.
+
+`.2.21.1` adds finite bounds to the integer predicate before the scalar or byte
+constructor can build a coordinate-bearing error. The adapter retains nil
+for infinities in positions and spans after building the normal diagnostic
+context. On both Lua hosts, the Unicode end and finite range diagnostics
+still pass and serialize. NaN, fractional values and strings reach the same
+integer validation as before. Independent carrier proof remains under
+`.2.21.2`.
 
 ## Typed input slicing and host arithmetic
 

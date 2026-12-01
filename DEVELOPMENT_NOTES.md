@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-01 — keep non-finite Lua offsets out of diagnostics
+
+Lua's integer predicate now excludes both infinities before range checks.
+The adapter preserves its nil result for those offsets and still validates
+its ordinary context. The same focused checks exercise Unicode end positions
+and serialize finite scalar and byte errors. The adjacent book status now also
+reflects the committed generated-plan contract repair.
+
 ## 2026-12-01 — reject false Lua generated-plan contract values
 
 Lua passes the fourth plan-validator argument to the existing contract checker

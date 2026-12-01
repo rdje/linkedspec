@@ -908,7 +908,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Evidence: Exact original field in `docs/knowledge/lua-toolchain-package-policy.md`.
   Children: `.2.2.1`, `.2.2.2`, `.2.2.3`, `.2.2.4`
   Dependencies: ADR0123 scoped startup and the declared 5.4.8 toolchain policy.
-  Acceptance: Establish a repository-local or explicitly documented read-only 5.4 runtime/development pair, bind and validate both identities before building, reject mismatch with precise diagnostics, and rerun required conformance on 5.4 plus LuaJIT. The measured .1.2 PUC process is 5.5.1; earlier unversioned passes did not record a 5.4 runtime identity and cannot establish it. Source reading itself grants no conformance admission.
+  Acceptance: Exact original field in `docs/knowledge/lua-native-readme-and-action-ast-reading.md`.
   Reading .1.17 extension: Installed PUC5.5 fails one native and one generated semantic-observation assertion because error(nil,0) becomes the string <no error object>; LuaJIT passes both. A bare pcall/error probe without importing LinkedSpec reproduces the difference, while false/string/table identity controls agree. Official Lua5.5 manual section2.3 and ldebug.c luaG_errormsg document/implement this host change. Keep the declared5.4 target and restore matching runtime/header proof; do not rewrite the 5.4 nil-error expectations or translate that legitimate string back into nil.
   Reading .1.45 extension: Complete unchanged generated-observation tests again report exactly one of80 failures on installed PUC5.5, exit1: nil callback exact identity expected nil, got <no error object>. LuaJIT passes80/80. Query571 and the completely read/executed native prefix41 pass on both hosts; no fresh full-native or supported5.4 result is claimed. The existing child17 host-level cause applies unchanged; evidence verification preserves the failing exit and diagnostic, without another cause probe or oracle change.
   Reading .1.46 extension: The now-completely-read native observation suite freshly repeats PUC5.5 FAIL120/121, exit1, solely nil callback value preserved: expected nil, got <no error object>; LuaJIT passes121/121. Projection269/source382/graph64 pass per host. This retains the child17 cause and declared5.4 target without oracle changes or supported-runtime certification.
@@ -1187,7 +1187,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Dependencies: Startup .3/.4/.5 before repair; preserve .2.2 declared-primary identity ownership.
   Reading .1.41 extension: Package run.lua5193-5215 includes a direct malformed-pattern compile through the same native formatting path. The entire group is explicitly excluded from both installed-host reading proofs; its regex/input/boundary/mode/foreign-match checks retain this repair owner and must be re-admitted after the native fix and runtime prerequisites. No fresh failure or crash is induced; all other safe complete groups are selected unchanged.
   Reading .1.42 extension: Package groups 6820-6860 (helper matches), 6861-6907 (pure split), and 6908-6977 (statement regex substitution) contain malformed patterns that reach the known native compile path. All three complete groups remain unexecuted on both installed hosts; their otherwise-valid flag/value/mutation cases are not counted as fresh passes. Re-admit the full original groups after the native fix and runtime prerequisites; no new failure is induced.
-  Acceptance: Locate the failure with an exact native stack and valid/malformed controls; preserve meaningful offset/provider detail through supported Lua error formatting and high-level typed wrappers; prove malformed caller patterns cannot crash supported runtimes. Keep observed 5.5 behavior distinct from declared 5.4 proof.
+  Acceptance: Exact original field in `docs/knowledge/lua-native-readme-and-action-ast-reading.md`.
   Verification: Supported-host repair, independent checks and complete component admission under .2.2.2.
   Commit: `LUA-STARTUP-READING.2.2.2: verify declared Lua runtime conformance`
 
@@ -1197,7 +1197,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Goal: Correct the demonstrated C error-reporting mechanism with source-attributed controls.
   Scope: lua/native/regex_pcre2.c diagnostic branches and directly affected matching/error tests; no regex semantic or global toolchain-policy change.
   Dependencies: Parent .2.3 prerequisites and completed causal diagnosis; matching runtime/header identity.
-  Acceptance: Keep a failing control for the actual defective formatter/crash mechanism, preserve byte offsets and provider text for distinct invalid patterns, retain valid match/capture behavior and verify safe Lua errors through native plus public matching paths on declared PUC 5.4 and LuaJIT.
+  Acceptance: Exact original field in `docs/knowledge/lua-native-readme-and-action-ast-reading.md`.
   Verification tier: `focused`
   Focused checks: Native/public diagnostics, eight dependent groups and executed/rendered book.
   Canonical trigger: Complete conformance under .2.2.2.
@@ -1218,7 +1218,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Activation commit: `b6996a107e0d5a07ced10f3846100300e4472391`
   Goal: Independently verify native regex error safety and close its repair.
   Dependencies: .2.3.1 committed cleanly; .2.2 primary identity available.
-  Acceptance: Reproduce the original malformed-pattern cases through raw and public entrypoints without process failure, verify exact useful diagnostics and valid controls on both supported runtimes, preserve scope-qualified 5.5 observations and run the applicable component/admission proof before closeout.
+  Acceptance: Exact original field in `docs/knowledge/lua-native-readme-and-action-ast-reading.md`.
   Verification tier: `focused`
   Focused checks: Independent PCRE2 differential, valid match and CLI controls per host, book.
   Canonical trigger: Complete component admission under .2.2.2.
@@ -1242,7 +1242,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Goal: Add the missing diagnostic emission to the documented native example.
   Scope: lua/README.md native engine and diagnostic example context, corresponding book explanation and exact executable documentation proof.
   Dependencies: Parent .2.4 prerequisites.
-  Acceptance: Use an explicit say/print operation in the demonstrated source or provide a complete dedicated engine. Assert exact typed event fields, stable parse value and quiet no-sink behavior; validate the exact documented bytes on both supported runtimes without mutating the runtime to satisfy an incorrect example.
+  Acceptance: Exact original field in `docs/knowledge/lua-native-readme-and-action-ast-reading.md`.
   Verification tier: `focused`
   Focused checks: Old example and control, exact corrected snippet and output streams, diagnostic output contract on both hosts, rendered book inclusion.
   Canonical trigger: Parent admission under .2.4.2 after implementation slices.
@@ -2525,7 +2525,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.21`
-  Status: `pending`
+  Status: `active` / focused repair complete; independent carrier proof pending
   Goal: Keep rejected non-finite source coordinates out of typed diagnostic records.
   Dependencies: Startup .3/.4/.5 and supported-PUC .2.2; coordinate private recognition repair .2.12.
   Acceptance: Bound private position integer validation and verify it under .2.21.1/.2.21.2; preserve valid positions, finite range errors and compatibility nil behavior. No public Position/Span API or new diagnostic schema is admitted.
@@ -2533,12 +2533,26 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.21.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `15c1946766ea439252fbfd61c80b9ed25dae8bd3`.
   Goal: Reject non-finite typed-source coordinate inputs before constructing coordinate-bearing errors.
+  Book correction: Synchronize the adjacent generated contract status with .2.20.1.
   Dependencies: Parent .2.21 prerequisites.
   Acceptance: Census scalar/byte positions, spans and related integer predicates; use finite integer validation without changing in-range Unicode semantics or finite out-of-range typed errors. Keep invalid compatibility calls returning nil; decompose any additional affected context fields before repair.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Both Lua hosts, direct positions, compatibility spans, typed diagnostics, cursor aliases and mdBook.
+  Canonical trigger: None. Private coordinate validation preserves the diagnostic schema.
+  Claim verification: none: Deterministic position and serialization cases.
+  Verification: Both hosts pass the regression and existing 240 typed and 638 alias checks.
+  Commit: `LUA-STARTUP-READING.2.21.1: keep non-finite Lua offsets out of diagnostics`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Infinity enters a private range error.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The integer predicate accepts infinity.
+  - [x] **FIX** — Check finiteness before building a coordinate-bearing error.
+  - [x] **ADDRESSED (verified)** — Both constructors reject non-finite inputs.
+  - [x] **NO REGRESSION** — Unicode, finite diagnostics and adapter nil pass.
+  - [x] **LOCKSTEP** — Book and Knowledge report the current behavior.
 
 - ID: `LUA-STARTUP-READING.2.21.2`
   Status: `pending`
@@ -3521,7 +3535,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.21.1` | `pending` | Keep non-finite coordinates out of Lua diagnostics. |
+| 1 | `LUA-STARTUP-READING.2.22.1` | `pending` | Validate supplied Lua native AST fields. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |

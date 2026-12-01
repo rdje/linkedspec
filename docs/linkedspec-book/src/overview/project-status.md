@@ -1729,23 +1729,19 @@ hosts, preserved values and diagnostic callbacks. See the
 [Lua integration guide](../public-api/integration-lua.md#supply-generated-execution-options).
 Independent route verification remains under `.2.8.10`.
 
-**Known Lua generated validation limitation — false contract selects the default:**
-`validate_generated_rule_plan_v2(compiled, plan, identity, false)` accepts the
-current contract after defaulting. Omission and the actual current string are
-valid; true, zero and an invalid string reject. Lua `.2.20.1/.2.20.2` own
-absence-only handling and independent generated-route proof. The generated
-module's direct literal validator remains strict; stale emitted-contract acceptance
-has not been demonstrated.
+**Lua generated plan validation:** `validate_generated_rule_plan_v2` uses the
+current contract when the fourth argument is omitted. Explicit values must
+be non-empty strings. False receives the string validation error and an older
+contract string receives the typed version mismatch. Focused checks pass on
+both hosts. Independent generated-route verification remains under `.2.20.2`.
 
-**Known Lua typed-source limitation — rejected coordinates can spoil diagnostics:**
-the private scalar and byte position constructors reject both infinities, but
-place the non-finite coordinate in the typed error's `position_offset` field.
-Converting that error to a record succeeds; encoding the record as JSON fails.
-For `abc`, position 3 remains valid and outside position 4 produces a serializable
-range error. The compatibility adapter returns nil for the invalid positions.
-Lua `.2.21.1/.2.21.2` own finite input validation and independent diagnostic proof.
-No infinite Position is created, and ordinary-spec or MCP propagation has not
-been demonstrated. This differs from the private recognition-state issue below.
+**Lua typed-source diagnostics:** private scalar and byte position constructors
+reject non-finite inputs at integer validation. The runtime compatibility
+adapter still returns nil for both infinities. Finite range errors keep
+serializable offsets. For `é💡`, the end is scalar offset 2 or byte offset 6.
+Byte offset 1 is inside `é`, so it produces a typed range error that retains
+`position_offset: 1`. Both Lua hosts pass focused checks. Independent
+carrier verification remains under `.2.21.2`.
 
 **Lua input-slice clipping:** both Lua hosts clip the width before calculating
 the endpoint. On `xabc`, a maximum integer width from positions 1, 3 and 4
