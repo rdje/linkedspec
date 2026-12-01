@@ -77,7 +77,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
   Physical reading: Six untruncated windows: 1-160,161-320,321-480,481-640,641-800,801-945; all 945 LF fragments /65,532 bytes. Concatenation SHA-256 ac6176bb87a5c39cc13cbad39a5c4c0a6d2450872e68b0db92993c0d06f136d0; original scope/range digest unchanged.
   Comprehension: Exact original field in `docs/knowledge/lua-readme-reading-and-status-drift.md`.
-  Findings: .2.1/.2.1.1/.2.1.2 own the obsolete 176/177 current-failure prose, bounded correction and independent verification; all remain pending behind startup prerequisites. No new runtime defect or full-gate pass is claimed.
+  Findings: Exact original field in `docs/knowledge/lua-readme-reading-and-status-drift.md`.
   Verification: Exact original field in `docs/knowledge/lua-readme-reading-and-status-drift.md`.
   Commit: `LUA-STARTUP-READING.1.1 - read Lua README prefix and own stale gate guidance`
 
@@ -142,7 +142,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Dependencies: .1.4 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
   Physical reading: Exact original field in `docs/knowledge/lua-startup-reading-coverage.md`.
-  Findings: Existing startup .37.1 now records the Lua zero-parent-step nested callback observation and positive control; no duplicate repair root. Compiled order, copied child regex and descriptor/source snapshots pass. Preserve .2.1-.2.7 and all source prerequisites.
+  Findings: Exact original field in `docs/knowledge/lua-authority-compiled-reading-and-nested-step-gap.md`.
   Communication: Director requests factual local parser/compiler descriptions following a reported UI notice; its platform cause is not established.
   Verification: Exact original field in `docs/knowledge/lua-authority-compiled-reading-and-nested-step-gap.md`.
   Commit: `LUA-STARTUP-READING.1.5 - read authority and compiled state and record nested step gap`
@@ -159,7 +159,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Dependencies: .1.5 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
   Physical reading: Exact original field in `docs/knowledge/lua-startup-reading-coverage.md`.
-  Findings: Extend existing .2.1 and its repair/verification children to the stale corpus-card primary-scaffold sentence; preserve dated evidence and every earlier repair. No runtime defect is inferred.
+  Findings: Exact original field in `docs/knowledge/lua-compiled-corpus-facade-reading.md`.
   Verification: Exact original field in `docs/knowledge/lua-compiled-corpus-facade-reading.md`.
   Commit: `LUA-STARTUP-READING.1.6 - read compiled state corpus and facade boundaries`
 
@@ -175,7 +175,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Dependencies: .1.6 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
   Physical reading: Exact original field in `docs/knowledge/lua-startup-reading-coverage.md`.
-  Findings: .2.8/.2.8.1/.2.8.2 own explicit false iteration-option defaulting; matched omitted/positive/other-invalid cases isolate the existing or-default before type validation. .2.1 gains stale canonical runtime guidance; all prior source and repairs remain.
+  Findings: Exact original field in `docs/knowledge/lua-interpreter-prefix-reading-and-iteration-option-gap.md`.
   Verification: Exact original field in `docs/knowledge/lua-interpreter-prefix-reading-and-iteration-option-gap.md`.
   Commit: `LUA-STARTUP-READING.1.7 - read interpreter prefix and own iteration option validation`
 
@@ -544,7 +544,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Focused checks: Exact bounded source/baseline reading; diagnostic-output, duplicate-regex-slot and inter-match-gap Knowledge reconciliation; safe scoped native consumers and directly relevant neutral proof; memory, Knowledge, shared history, book and normal doctrines.
   Canonical trigger: Ordinary test-source reading and bounded repair intake; no production change. Existing runtime/native-error limitations remain explicit; later closeout and push retain canonical prerequisites.
   Goal: Read and understand group 31: diagnostic_output_contract_test.lua through inter_match_gap_capture_contract_test.lua.
-  Scope: `lua/test/diagnostic_output_contract_test.lua` lines 242-327; `lua/test/duplicate_regex_slot_identity_contract_test.lua` lines 1-467; `lua/test/inter_match_gap_capture_contract_test.lua` lines 1-947
+  Scope: Exact original field in `docs/knowledge/lua-diagnostic-slot-gap-consumer-reading.md`.
   Baseline evidence: 1500 fragments / 54442 bytes; ordered range SHA-256 `3289093b514031c30ff31b742148da9b5276d643fab27c77daccdc0693d101fc`.
   Dependencies: .1.30 committed with clean handoff.
   Acceptance: Read every scoped byte without truncation; record comprehension, Knowledge and repair reconciliation, focused proof and a clean per-leaf commit.
@@ -3138,13 +3138,26 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.32.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `d37dd2b9a89e1eac4e8664b749fa931199003e22`.
   Goal: Canonicalize codeblock function definitions in detached state.
   Scope: project_function/canonicalize_codeblock_definition and shell input admission.
   Dependencies: Startup .3/.4/.5 and complete Lua reading; retain fixed/variadic behavior.
   Acceptance: No caller write precedes validation; canonical metadata stays identical and drift retains the same typed error without partial input changes.
-  Verification: `pending`; exact intake and replay: docs/knowledge/lua-function-projection-reading-and-boundary-gaps.md.
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Both hosts, supplied success and late job drift, function shell and registry groups, `mdbook build` and `git diff --check`.
+  Canonical trigger: Push.
+  Claim verification: none: Deterministic caller-preservation assertions.
+  Verification: Both hosts reproduce and fix success and rejection writes. Fourteen groups pass on each. Broader `.2.32.2` remains deferred.
+  Commit: `LUA-STARTUP-READING.2.32.1: preserve caller codeblock definitions`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Codeblock projection mutates supplied records.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The normalizer writes into the caller's payload before checking the job.
+  - [x] **FIX** — Canonicalize copied function, payload and job records.
+  - [x] **ADDRESSED (verified)** — Success and rejection preserve supplied JSON.
+  - [x] **NO REGRESSION** — Canonical codeblock output and typed drift errors pass.
+  - [x] **LOCKSTEP** — Worked book example, `mdbook build` and `git diff --check` pass.
 
 - ID: `LUA-STARTUP-READING.2.32.2`
   Status: `pending`
@@ -3716,7 +3729,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.32.1` | `pending` | Detach codeblock function projection from caller nodes. |
+| 1 | `LUA-STARTUP-READING.2.33.1` | `pending` | Validate nested invocation arrays before copying. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |

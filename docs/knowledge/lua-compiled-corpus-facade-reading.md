@@ -235,3 +235,9 @@ search-index warning (10,033,316 bytes), owned by startup .41.9. Knowledge is
 ```text
   Scope: `lua/src/linkedspec/compiled_spec.lua` lines 890-1529; `lua/src/linkedspec/corpus.lua` lines 1-524; `lua/src/linkedspec/corpus_runner.lua` lines 1-102; `lua/src/linkedspec/init.lua` lines 1-234
 ```
+
+# Exact closed .1.6 findings field
+
+```text
+  Findings: Extend existing .2.1 and its repair/verification children to the stale corpus-card primary-scaffold sentence; preserve dated evidence and every earlier repair. No runtime defect is inferred.
+```

@@ -2568,7 +2568,9 @@ test("function shell preserves exact final codeblock parameter metadata", functi
     "callback",
     " return(value) "
   )
-  local projection = linkedspec.project_user_function_definition_asts(source, json.array({ node }))
+  local supplied = json.array({ node })
+  local before = json.encode(supplied)
+  local projection = linkedspec.project_user_function_definition_asts(source, supplied)
   local definition = projection.functions[1]
   local projected = ast.to_json(definition)
   assert_equal(projected.params[1], "value", "codeblock fixed parameter")
@@ -2621,6 +2623,7 @@ test("function shell preserves exact final codeblock parameter metadata", functi
     json.encode(descriptor.functions.apply.body_parse_job.parameter_kinds),
     "codeblock descriptor staged parameter-kinds copy"
   )
+  assert_equal(json.encode(supplied), before, "successful codeblock projection preserves supplied nodes")
 end)
 
 test("function shell rejects drifting and invalid codeblock declarations", function()
@@ -2631,9 +2634,13 @@ test("function shell rejects drifting and invalid codeblock declarations", funct
 
   local drifted = fresh_node()
   drifted.body_parse_job.parameter_kinds = json.harray({ value = "codeblock" })
-  assert_error_contains(function()
-    linkedspec.project_user_function_definition_asts(source, json.array({ drifted }))
-  end, "must declare only the final parameter as codeblock", "codeblock sidecar drift")
+  local supplied = json.array({ drifted })
+  local before = json.encode(supplied)
+  local ok, failure = pcall(linkedspec.project_user_function_definition_asts, source, supplied)
+  assert_equal(ok, false, "codeblock sidecar drift rejects")
+  assert_equal(linkedspec.is_user_function_projection_error(failure), true, "codeblock sidecar drift type")
+  assert_contains(failure, "must declare only the final parameter as codeblock", "codeblock sidecar drift")
+  assert_equal(json.encode(supplied), before, "rejected codeblock projection preserves supplied nodes")
 
   local cases = {
     {

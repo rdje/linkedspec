@@ -258,8 +258,17 @@ local function parameter_kinds_field(object, params, context, index)
   return result
 end
 
+local function canonicalize_codeblock_record(record, params)
+  local canonical = json.harray(record)
+  canonical.params = json.array(params)
+  canonical.arity = #params
+  canonical.fixed_params = nil
+  canonical.codeblock_param = nil
+  return canonical
+end
+
 local function canonicalize_codeblock_definition(object, index)
-  if object.codeblock_param == nil then return end
+  if object.codeblock_param == nil then return object end
   if integer_field(object, "version", index) ~= 1 then
     projection_fail("function_definition node " .. index .. " codeblock declaration requires version 1")
   end
@@ -276,6 +285,7 @@ local function canonicalize_codeblock_definition(object, index)
   params[#params + 1] = codeblock_param
   parameter_kinds_field(object, params, "function definition", index)
 
+  local canonical = canonicalize_codeblock_record(object, params)
   for _, field in ipairs({ "body_payload", "body_parse_job" }) do
     local record = object_value(
       required_value(object, field, index),
@@ -288,16 +298,10 @@ local function canonicalize_codeblock_definition(object, index)
       projection_fail("function_definition node " .. index .. " " .. field .. " codeblock_param does not match")
     end
     parameter_kinds_field(record, params, field, index)
-    record.params = json.array(params)
-    record.arity = #params
-    record.fixed_params = nil
-    record.codeblock_param = nil
+    canonical[field] = canonicalize_codeblock_record(record, params)
   end
 
-  object.params = json.array(params)
-  object.arity = #params
-  object.fixed_params = nil
-  object.codeblock_param = nil
+  return canonical
 end
 
 local CALLABLE_SIGNATURE_FIELDS = {
@@ -555,7 +559,7 @@ local function project_function(object, source, offsets, character_count, newlin
   validate_span_text(source, offsets, character_count, body_span, body_source, "body_source", index)
   validate_span_lines(newlines, body_span, "body_span", index)
   validate_payload_provenance(object.body_payload, newlines, character_count, index)
-  canonicalize_codeblock_definition(object, index)
+  object = canonicalize_codeblock_definition(object, index)
   local version = integer_field(object, "version", index)
   local name = string_field(object, "name", "function_definition")
   if not is_identifier(name) then

@@ -11,7 +11,7 @@ answers:
   - "does Lua replace an explicitly false function parser with the default"
   - "does the Lua rule label prefix scanner treat false position as omitted"
 date: 2026-09-13
-status: function versions and source coordinates fixed with focused checks; caller-copy work remains open
+status: function versions, source coordinates and detached normalization fixed with focused checks
 tags: [lua, functions, projection, source-spans, validation, startup, evidence]
 evidence: "LUA-STARTUP-READING.1.29 activates from e38ca093856d4ec749e1ae125b3c10a90f6058ab. All 1500 fragments /50431 bytes are read in eight complete windows. Existing 338 assertions and 166 complete two-host observations pass, with precise malformed acceptances preserved as pending .2.31/.32 and six .2.8 children. Both neutral callable checkers pass. Prior source, guidance, repair evidence and parked named arguments remain intact."
 reverify: "Run LUA_FUNCTION_PROJECTION_READING_29 and its managed commands below. This is focused diagnostic reproduction, not a full gate or repair closure."
@@ -139,7 +139,7 @@ typed registry diagnostic. Version-one and omitted payloads both dispatch
 successfully. A hand-built registry fixture now declares version one for its
 supplied payload, matching the bundled grammar.
 
-# Confirmed caller mutation — .2.32
+# Caller mutation intake and repair — .2.32
 
 Real grammar-produced fixed, variadic and final-codeblock nodes are supplied to
 all three public routes: direct projection, rule-shell composition and staged
@@ -160,6 +160,12 @@ complete before/after graphs and full projected definitions/errors; no mutation
 is inferred merely from reference identity. `.2.32.1` owns detached canonicalization
 and `.2.32.2` exact success/failure and direct-consumer proof. Current canonical
 outputs and typed failure ownership must be preserved while protecting caller input.
+
+`.2.32.1` copies each supplied record before converting its raw codeblock
+fields. The direct projection tests compare the full supplied JSON before
+and after success and after parameter-kind rejection. Both hosts keep
+canonical output and the original projection error. Independent consumer
+verification remains `.2.32.2`.
 
 # Confirmed absent-value defaults — .2.8 extensions
 

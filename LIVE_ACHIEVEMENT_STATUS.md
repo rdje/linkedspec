@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Continue Lua staged defects. Function projection checks supplied line endpoints.
+Continue Lua defects. Codeblock projection preserves supplied nodes.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.31.2 verifies function and body lines against source.
+LUA-STARTUP-READING.2.32.1 preserves codeblock definitions during projection.
 
 ## Next Action
 
-Detach codeblock projection from caller nodes under LUA-STARTUP-READING.2.32.1.
+Validate nested invocation arrays under LUA-STARTUP-READING.2.33.1.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.32.1 — Both hosts preserve the supplied node on success and a late job rejection.
 - LUA-STARTUP-READING.2.31.2 — Both hosts reject false definition, body and provenance lines while preserving valid Unicode spans.
 - REPO-HYGIENE.25 — Removed idle Cargo, book, compiler and exact scratch copies. Historical reader manifests pass after repair.
 - LUA-STARTUP-READING.2.31.5 — Both hosts reject malformed native payload versions and preserve valid and omitted payloads.
@@ -29,7 +30,6 @@ Detach codeblock projection from caller nodes under LUA-STARTUP-READING.2.32.1.
 - LUA-STARTUP-READING.2.22.1 — The six supplied Lua AST fields agree with reconstruction on both hosts.
 - LUA-STARTUP-READING.2.21.1 — Lua rejects non-finite coordinates while finite range diagnostics still serialize.
 - LUA-STARTUP-READING.2.20.1 — Lua defaults omitted contract values and rejects explicit false on both hosts.
-- LUA-STARTUP-READING.2.19.4.5 — Shared entry selection checks 22 exact answers while preserving the original twenty.
 
 ## History
 

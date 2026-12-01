@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-01 — detach Lua codeblock normalization
+
+The signature normalizer copies the supplied function, payload and
+parse job before changing their fields. Existing sidecar serialization
+detaches the retained output. The late job-drift control compares the
+entire caller node batch after the typed error.
+
 ## 2026-12-01 — derive Lua function lines from source
 
 The function shell records LF boundaries during its Unicode scalar walk.

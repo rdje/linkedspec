@@ -2,7 +2,7 @@ docs/knowledge/lua-interpreter-callable-reading-and-child-false-gap.md	LUA-START
 docs/knowledge/lua-interpreter-helper-reading-and-false-delimiter-gap.md	LUA-STARTUP-READING.2.19.4.2	2bedb1f86f6500c33ad359168b2d3e00f5e412c7b8cf7a4801eafd5f478de548
 docs/knowledge/lua-interpreter-json-reading-and-option-table-gap.md	LUA-STARTUP-READING.2.23.1	4239666ff70c5ee78e850df39c7fe2112046cb2c4c243ab910f39383c57c1971
 docs/knowledge/lua-interpreter-local-variable-ceiling.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	dfb429f9476866d2e24de47e10ab378ac9f24aa55701eef80fafa337ad40b53c
-docs/knowledge/lua-interpreter-prefix-reading-and-iteration-option-gap.md	LUA-STARTUP-READING.2.23.1	22ccab55d8d0e86345b04085258fb8429f32bb6441a2e95291cabf550a3d9e22
+docs/knowledge/lua-interpreter-prefix-reading-and-iteration-option-gap.md	LUA-STARTUP-READING.2.32.1	ddf6e3e949930720e177aaf4f43853a5f66c30048631c80cd97fadf1fa6f4d20
 docs/knowledge/lua-invocation-and-callable-consumer-reading.md	LUA-STARTUP-READING.2.31.5	1a4402379d6a780dafd1e7a144a1ae59dad85459646015efd50233c965e39b51
 docs/knowledge/lua-json-matching-reading-and-integer-encoding-gap.md	LUA-STARTUP-READING.2.23.1	c50a938ce4d4ad3dcff60ae4ddc885b6f098984d819d76f4b9f7384961925910
 docs/knowledge/lua-key-count-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.75.6.5	ff177bfc4c9794189063d730608a5d4af8aa5f4ea0eae48c62ab247aaaa73752
@@ -60,7 +60,7 @@ docs/knowledge/lua-raw-error-observation-scope.md	TYPE-REFERENCE-BOOK.1.2.23.4.2
 docs/knowledge/lua-reading-commit-closeout-audit.md	LUA-STARTUP-READING.2.27.2	bfbedc5daea9b2db5eed36686e14b90cb1bb90d4e2ae04556b4fa76a2692b31e
 docs/knowledge/lua-reading-evidence-capacity-admission.md	LUA-STARTUP-READING.2.25.1	2bff56f0618b92466b1f942600645e63c1a4004fd98123df4fda774e44e25b1e
 docs/knowledge/lua-reading-evidence-capacity-proposal.md	LUA-STARTUP-READING.2.25.1	9e19a3f24959f14a680c4aa3a2378ad00e2d50f4bff903fe44e28422f4cd11b9
-docs/knowledge/lua-readme-reading-and-status-drift.md	LUA-STARTUP-READING.2.8.21	904fc07e4be370cda2aad767279ec5b549710c03f85d92dbe6a0bb84d36564bb
+docs/knowledge/lua-readme-reading-and-status-drift.md	LUA-STARTUP-READING.2.32.1	ce15e891a9adf5bb6c5d9642da0c2b8d1a8db9febdf9c7c98cd4b299d47b45b9
 docs/knowledge/lua-receiver-copy-value-preservation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	7e8bbafcdc783eaabb565ce99ebd6ac183250682024e014696187e658438fcb5
 docs/knowledge/lua-receiver-string-bridge-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d7390973550d2ec7af25ed6524b8a87d08cb78f0d91852b51f9d87d0d06eddb3
 docs/knowledge/lua-recognition-numeric-semantic-reading-and-copy-gaps.md	LUA-STARTUP-READING.2.31.1	732543450376bd13c2d47ee9b2f5b410b7a8b353ad20fe419a87e781879e01b7

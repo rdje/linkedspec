@@ -230,3 +230,9 @@ warning stays startup .41.9-owned. Normal doctrines govern candidate landing.
 ```text
   Acceptance: Show false-default RED and typed-rejection GREEN with omitted/positive controls; retain invalid true/zero/negative/fraction/string handling, declared supported-runtime coverage and full interpreter syntax checks. Do not change the default or repetition/while semantics.
 ```
+
+# Exact closed .1.7 findings field
+
+```text
+  Findings: .2.8/.2.8.1/.2.8.2 own explicit false iteration-option defaulting; matched omitted/positive/other-invalid cases isolate the existing or-default before type validation. .2.1 gains stale canonical runtime guidance; all prior source and repairs remain.
+```

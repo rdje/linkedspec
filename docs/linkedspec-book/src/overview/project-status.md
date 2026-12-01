@@ -1486,15 +1486,22 @@ assert(not ok and ls.is_user_function_projection_error(failure))
 assert(failure.message:find("line span 99..99 does not match source lines 1..1", 1, true))
 ```
 
-**Known Lua function projection limitation — caller nodes can change:** final-
-codeblock projection rewrites `fixed_params`/`codeblock_param` into `params`/`arity`
-in supplied nodes and both sidecars. A wrong job parameter kind rejects after the
-payload has already changed, leaving a partial caller-side update. This occurs
-through direct projection, rule-shell composition and staged composition. Fixed
-and variadic comparison nodes remain unchanged. Lua `.2.32.1/.2` own detached
-canonicalization and complete success/failure proof, preserving current canonical
-output and typed errors. Exact metadata, mutation and default evidence:
-`docs/knowledge/lua-function-projection-reading-and-boundary-gaps.md`.
+**Lua codeblock projection** keeps the supplied function, payload and job
+available for reuse. The projected function exposes canonical `params` and
+`arity`, and the caller retains the grammar's `fixed_params` and
+`codeblock_param` fields. An invalid job parameter kind raises a typed
+projection error while preserving the original payload.
+
+```lua
+local ls = require("linkedspec")
+local source = "fn one(value, callback: codeblock) { return(value) }\nTop::\n /x/\n"
+local nodes = ls.parse_user_function_definition_asts(source)
+local projected = ls.project_user_function_definition_asts(source, nodes)
+assert(projected.functions[1].params[2] == "callback")
+assert(nodes[1].body_payload.codeblock_param == "callback")
+```
+
+Independent checks across all three projection routes remain under `.2.32.2`.
 
 **Generated Lua MCP binding:** the current 83,166-byte module matches its neutral
 repository inputs. Both installed Lua hosts pass 116 focused binding checks each,

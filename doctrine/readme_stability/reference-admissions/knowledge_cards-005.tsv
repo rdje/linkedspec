@@ -47,7 +47,7 @@ docs/knowledge/lua-arithmetic-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20
 docs/knowledge/lua-array-pipeline-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.79.5	7f1bf6cb04a8869d968ee416e346d8cdc8cc669356e115f4fe650af9312303e4
 docs/knowledge/lua-array-split-mutation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	7441fd6d84185128e0994ef3d653f1cc2cba51e1846765a214bfb284a1274e4c
 docs/knowledge/lua-array-transform-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.78.5	49882fa10fcd73835547cbb988b12af26b2b42da759659baf2d53aa026efdb81
-docs/knowledge/lua-authority-compiled-reading-and-nested-step-gap.md	LUA-STARTUP-READING.2.2.2	68baf6c1e99fad3698f7527425479a48a30a2d951ffab3a328e53b31ba627409
+docs/knowledge/lua-authority-compiled-reading-and-nested-step-gap.md	LUA-STARTUP-READING.2.32.1	8a3667dba8121401a21035146cc33d9c76e80774496714c8255317cbc55c1cc4
 docs/knowledge/lua-backend-full-parity-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	7e3fbffed6633dcb0907065ae4816fca609056a334bb952eac8a240aec2e4b34
 docs/knowledge/lua-blind-postcall-return-scope-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c0c8c94f09cff020a7b65ec787ac96bb876b65f507eeecf368d0b7720bf1d154
 docs/knowledge/lua-blind-target-regex-projection.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	772501cc71e8cc155937328f6ec4da1414340587fad86a7a4f00f4f4fab7dc95
@@ -63,7 +63,7 @@ docs/knowledge/lua-callable-pipeline-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23
 docs/knowledge/lua-canonical-set-result-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b7a0e154a5fec4c44105228b257656952dbe87cca4d0b8df955a49a3e0211a42
 docs/knowledge/lua-capture-cursor-runtime-audit.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9be6cbaa77554c3cd451bc9ed2d76e2f14e48241499b9dbff6b6b27298e777fa
 docs/knowledge/lua-capture-endpoint-absence-compatibility.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	98cf18971e8bf0c0835d3b87453c5ed6e157215e42b9fe43e39a568961e78d35
-docs/knowledge/lua-compiled-corpus-facade-reading.md	LUA-STARTUP-READING.2.31.2	fda39d7ad39451e74e8bb899c9c09f3c01b7ced7f04bb9f93ea36d24a5b08de3
+docs/knowledge/lua-compiled-corpus-facade-reading.md	LUA-STARTUP-READING.2.32.1	642b5d6bae5c3a670ce3449b2330ca515b919e2f46156ea24a52bd84b4d76967
 docs/knowledge/lua-compiled-spec-state.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6ea452adc6fd6d8a6084e801d5fdb10f2d7e0645cf660a28f4c1055acd5b3df2
 docs/knowledge/lua-complete-named-mark-parity.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	71992a27fcfb16666241de547a7da847f59095f6621ee22e3ad201e6dd480d91
 docs/knowledge/lua-constructor-result-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9755424f9a0cdedbad9043efafa6d4904b6a26f4ef5913e7da500154ea8708de
@@ -86,7 +86,7 @@ docs/knowledge/lua-definedness-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.2
 docs/knowledge/lua-descriptor-trace-admission-split.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	8ff389db08ce2c24986253a0981e2f819372e421109bead56fad94b336a037e9
 docs/knowledge/lua-descriptor-trace-closeout.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	cddb31814591b81949f0cce10a8bea87396b903ceafb685ee90ed7e3d7502de1
 docs/knowledge/lua-diagnostic-output-events.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	28c75e3aa5e3b077f5ae8fcdbcf28b063abf4104ad9105abf11df0e290eb030c
-docs/knowledge/lua-diagnostic-slot-gap-consumer-reading.md	LUA-STARTUP-READING.2.24.5.1	c9a95f962fb5d814b70ee6b26d79e376038528ede646c64217d49ed1154e120e
+docs/knowledge/lua-diagnostic-slot-gap-consumer-reading.md	LUA-STARTUP-READING.2.32.1	8440df4758a7a39268a9ee930602447f43ce2e7ab6b9fb5764004ec5eeeff3be
 docs/knowledge/lua-diagnostics-trace-boundary.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c571601e2462194fa097e53baca6530bb27029d31d6a3cbfcb5d60fe9e51ff01
 docs/knowledge/lua-direct-loader-roles.md	TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.0	d591c8294c1b73e542a274ba1988f6f328fd566893db21018757f75536eac723
 docs/knowledge/lua-duplicate-regex-slot-identity-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b71e1dfea89a88a663fe244c594d030c3459e6736327d1e9f0289c2d78005b71
@@ -104,8 +104,8 @@ docs/knowledge/lua-free-string-result-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	
 docs/knowledge/lua-frontend-ast-json-contract.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	921f27b70705dc4a978b12b11819c3fb7c76501781ae5bbed19f008512595c3d
 docs/knowledge/lua-frontend-validation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c99e9b351c7dcce73eede205facc35aff2d03bd17e1198b4756b5f2fa8e49890
 docs/knowledge/lua-full-corpus-gate.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f005ab8f2c471351b17072a43db2d0154b2b06dfb30c11310aafe8922eabd07b
-docs/knowledge/lua-function-definition-shell-projection.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	493423b5c0f2003097a3aa02e97300ab1874967453ebeb90060fea000cd20806
-docs/knowledge/lua-function-projection-reading-and-boundary-gaps.md	LUA-STARTUP-READING.2.31.2	c894c61118ffb0857fc1b2765b42faf4fc964c2df2eada648927dec5d713f933
+docs/knowledge/lua-function-definition-shell-projection.md	LUA-STARTUP-READING.2.32.1	f032614dc8754393c92db3df975aaf2a996ed313bab6c8fcdf909192036d3b24
+docs/knowledge/lua-function-projection-reading-and-boundary-gaps.md	LUA-STARTUP-READING.2.32.1	418b708762d9ec86e41f1e00be8b04da97a57d096fb2343add29bc0123935d54
 docs/knowledge/lua-gap-early-ls-return-cursor-drift.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	072dd558b94f9e471fe0c8a686e7206a3e5d6c69662552a64b39b658c11ae541
 docs/knowledge/lua-gap-logical-map-consumer-reading.md	LUA-STARTUP-READING.2.31.5	8de01c0426057abbc8a510c9a9bb7e5e0c451a328868cff4c0c4f63c26f28be7
 docs/knowledge/lua-gap-slot-record-selection-guard.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2c7377b5418eb79eb813111bbdee9d63b1fa8bfc9efbd6de6d6fb0462cd59718

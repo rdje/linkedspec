@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-01 — preserve caller codeblock definitions
+
+LUA-STARTUP-READING.2.32.1 leaves supplied function records intact on
+successful and rejecting codeblock projection. Both Lua hosts preserve
+the canonical output and typed job-drift diagnostics.
+
 ## 2026-12-01 — validate Lua function source lines
 
 LUA-STARTUP-READING.2.31.2 checks supplied definition, body and source-slice
