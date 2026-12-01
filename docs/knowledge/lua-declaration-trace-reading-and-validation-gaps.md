@@ -268,3 +268,9 @@ this focused reading leaf does not claim canonical CI or a repaired runtime.
 ```text
   Acceptance: Reject explicitly false table/level/sink values using existing errors. Keep absent defaults, supported numeric thresholds, typed controls and valid false reset_file/emoji fields. Validate before preparing files; preserve explicitly requested quiet reset.
 ```
+
+# Exact closed .1.25 scope field
+
+```text
+  Scope: `lua/src/linkedspec/staged_parse_job.lua` lines 50-264; `lua/src/linkedspec/staged_parser_registry.lua` lines 1-567; `lua/src/linkedspec/trace.lua` lines 1-500; `lua/src/linkedspec/trace_support.lua` lines 1-49; `lua/src/linkedspec/unicode_case_mapping.lua` lines 1-169
+```

@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `37af326f320405d191a8260372589ce4e65587be` — clean activation for Lua function-body job version validation.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.31.4`, subject `LUA-STARTUP-READING.2.31.4: validate Lua function-body parse-job versions`.
-- active_work_unit: `LUA-STARTUP-READING.2.31.5` owns supplied Lua payload version validation in native dispatch.
+- activation_commit: `d9465952d2c24f1543d0b51d9927fc0b212c4404` — clean activation for Lua native payload version validation.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.31.5`, subject `LUA-STARTUP-READING.2.31.5: validate Lua native function payload versions`.
+- active_work_unit: `LUA-STARTUP-READING.2.31.2` owns source-derived function metadata line spans.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Reject invalid supplied payload versions during native function-body dispatch and preserve omitted payloads.
+- next_action: Derive function line spans from admitted source coordinates. Reproduce the coherent wrong-line inputs and preserve Unicode and CR/LF behavior.
 - in_flight_uncommitted: none; derive current commit and worktree state from Git.
-- latest_checkpoint: Both Lua hosts reject 24 formerly accepted function-body job versions across four routes. Independent carrier proof remains .2.31.3-owned.
-- current_home: docs/knowledge/lua-function-projection-reading-and-boundary-gaps.md owns the native payload reproduction and separate source-coordinate repair.
+- latest_checkpoint: Both hosts reject 15 previously accepted native payload versions. Valid and omitted payloads dispatch. Independent carrier proof remains .2.31.3-owned.
+- current_home: docs/knowledge/lua-function-projection-reading-and-boundary-gaps.md owns the source-coordinate reproduction and completed version fixes.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

@@ -11,7 +11,7 @@ answers:
   - "does Lua replace an explicitly false function parser with the default"
   - "does the Lua rule label prefix scanner treat false position as omitted"
 date: 2026-09-13
-status: supplied payload and function-body job versions fixed with focused checks; other metadata and caller-copy work remains open
+status: function payload and job versions fixed with focused checks; source coordinates and caller-copy work remain open
 tags: [lua, functions, projection, source-spans, validation, startup, evidence]
 evidence: "LUA-STARTUP-READING.1.29 activates from e38ca093856d4ec749e1ae125b3c10a90f6058ab. All 1500 fragments /50431 bytes are read in eight complete windows. Existing 338 assertions and 166 complete two-host observations pass, with precise malformed acceptances preserved as pending .2.31/.32 and six .2.8 children. Both neutral callable checkers pass. Prior source, guidance, repair evidence and parked named arguments remain intact."
 reverify: "Run LUA_FUNCTION_PROJECTION_READING_29 and its managed commands below. This is focused diagnostic reproduction, not a full gate or repair closure."
@@ -124,9 +124,12 @@ forms and four routes. Caller nodes stay intact on rejection.
 For the distinct native payload route, call
 `parse_spec_with_user_function_definition_asts`, set
 `spec.functions[1].body_payload.version = 99`, and call
-`dispatch_function_body_parse_jobs`. Both hosts retain 99 in the dispatched
-spec because the dispatch function validates the job but lacks a payload
-version check. `.2.31.5` owns validation for supplied native payloads.
+`dispatch_function_body_parse_jobs`. Both hosts previously retained 99 in the
+dispatched spec. `.2.31.5` checks the supplied payload version before the body
+parser is invoked. Fifteen preimage acceptances per host now reject with a
+typed registry diagnostic. Version-one and omitted payloads both dispatch
+successfully. A hand-built registry fixture now declares version one for its
+supplied payload, matching the bundled grammar.
 
 # Confirmed caller mutation — .2.32
 

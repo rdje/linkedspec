@@ -287,3 +287,9 @@ This field preserves the accepted historical reading outcome.
 ```text
   Acceptance: Track only the active recursion path in marker live-key validation; reject root and nested cycles without unbounded traversal, preserve shared acyclic values and existing source-attributed failure reasons. Retain controlled instruction bounds for negative diagnostic tests.
 ```
+
+# Exact closed .2.27.2 acceptance field
+
+```text
+  Acceptance: Recognize the established json.null sentinel before treating tables as containers; preserve nested null/false and ordinary marker fields while retaining non-plain/live/function rejection and atomic counting.
+```

@@ -1434,7 +1434,8 @@ Exact evidence: `docs/knowledge/lua-invocation-and-callable-consumer-reading.md`
 **Lua function payloads and parse jobs** use version `1` in supplied fixed,
 variadic, and final-codeblock declarations. Projection checks both versions
 before retaining a function. Native dispatch and direct job execution also
-check function-body job versions before parsing the body.
+check function-body job versions before parsing the body. Native dispatch
+checks the version of any supplied payload and also accepts an omitted payload.
 
 ```lua
 local ls = require("linkedspec")
@@ -1450,11 +1451,20 @@ nodes[1].body_parse_job.version = nil
 ok, failure = pcall(ls.project_user_function_definition_asts, source, nodes)
 assert(not ok and ls.is_user_function_projection_error(failure))
 assert(failure.message:find("body_parse_job version must be 1", 1, true))
+
+nodes = ls.parse_user_function_definition_asts(source)
+local native = ls.parse_spec_with_user_function_definition_asts(source, nodes)
+native.functions[1].body_payload.version = 99
+ok, failure = pcall(ls.dispatch_function_body_parse_jobs, native)
+assert(not ok and ls.is_staged_parser_registry_error(failure))
+
+native.functions[1].body_payload = nil
+local dispatched = ls.dispatch_function_body_parse_jobs(native)
+assert(dispatched.spec.functions[1].body_ast.kind == "action_block")
 ```
 
-Payloads supplied directly to native body dispatch still need version validation
-under `.2.31.5`. Consistent sidecar line spans can still disagree with source
-lines, tracked by `.2.31.2`. Independent carrier verification remains under `.2.31.3`.
+Consistent sidecar line spans can still disagree with source lines, tracked by
+`.2.31.2`. Independent carrier verification remains under `.2.31.3`.
 
 **Known Lua function projection limitation — caller nodes can change:** final-
 codeblock projection rewrites `fixed_params`/`codeblock_param` into `params`/`arity`

@@ -378,6 +378,10 @@ end
 
 local function validate_function_body_job(definition, index, job)
   normalize_job(job)
+  local payload = definition.body_payload
+  if payload ~= nil and (json.kind(payload) ~= "harray" or payload.version ~= 1) then
+    fail("function " .. definition.name .. " body_payload version must be 1")
+  end
   if definition.signature ~= nil then
     if job.params ~= nil or job.arity ~= nil then
       fail(

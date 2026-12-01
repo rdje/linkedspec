@@ -17,10 +17,10 @@ docs/knowledge/lua-staged-ast-enrichment-dormant-red.md	TYPE-REFERENCE-BOOK.1.2.
 docs/knowledge/lua-staged-ast-enrichment-marker-provenance.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	229e368ec6b6c93dc4b2ed2eb52f208ddcdf23bde6b63b974b3f6d8fb460a768
 docs/knowledge/lua-staged-ast-enrichment-recomposition.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6f2f9d0ebc2c5da672196fbdf060d315908265b2c208c6c74c1c093da1184f07
 docs/knowledge/lua-staged-ast-enrichment-recursive-carriers.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f5a6632d29de4bb617f17599e86a3b97271f5487b74f00dc7ce7614b2a6a0d9c
-docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md	LUA-STARTUP-READING.2.27.2	946f20475abc2fc9324d012b23d29101065873f9159a6daffe5dab410949af23
+docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md	LUA-STARTUP-READING.2.31.5	671ecde2bae6b9b07135579ee13dedbebb5a5fa0c8a3d844b98215497f2457b6
 docs/knowledge/lua-staged-declaration-depth-recursion-consumer-reading.md	LUA-STARTUP-READING.2.2.4.5	85763bf2937471def77b567ec294b2b89b6a75df66fbf4b93e1691e98b8c104c
 docs/knowledge/lua-staged-diagnostic-hard-caps.md	LUA-STARTUP-READING.2.24.15	975e931f9bf57501bc8bde609d46b42a452aebf439ebc4e1bc99abbd8fe57eef
-docs/knowledge/lua-staged-function-body-registry.md	LUA-STARTUP-READING.2.31.4	1b2bfac1962d4f206f605996bb7e9f50f8c27405c50db653d8b8abaf3fbf2235
+docs/knowledge/lua-staged-function-body-registry.md	LUA-STARTUP-READING.2.31.5	145bbc6caaada68e526462811d1df83e251da2d14d150cb981d57943af4557ba
 docs/knowledge/lua-staged-function-execution-split.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d49d2f2c9f1ea72b0a91a51f54efd7b552acee62cada7ab2638bd25517088e7a
 docs/knowledge/lua-staged-function-runtime-closeout.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6634262f8eac9d50d5b99a06cd7aa2ef125ef4369e51a1c70baabe257b5dd524
 docs/knowledge/lua-staged-lifecycle-typed-unicode-consumer-reading.md	LUA-STARTUP-READING.2.31.1	a86ddb53884443b855961bd758463e17411c4572bdd5212e9a0f0f0995625f49

@@ -232,3 +232,9 @@ repair, full gate or supported-runtime certification is represented as complete.
 ```text
   Verification: False was accepted on both ABIs because the truthy default ran before dense-list validation. Nil-only defaulting gives the exact typed list error, retains ordered detached paths and recursion identity, and passes the four selected groups and book example on PUC Lua 5.4.8 and LuaJIT. See docs/knowledge/lua-invocation-and-callable-consumer-reading.md.
 ```
+
+# Exact closed .1.30 scope field
+
+```text
+  Scope: `lua/src/linkedspec/user_function_registry.lua` lines 368-539; `lua/test/body_fluent_whole_token_test.lua` lines 1-137; `lua/test/callable_codeblock_literal_contract_test.lua` lines 1-950; `lua/test/diagnostic_output_contract_test.lua` lines 1-241
+```

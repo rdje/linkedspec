@@ -2754,6 +2754,10 @@ local supplied_function_declarations = {
   { "variadic", "fn one(value, ...rest) { return(value) }" },
   { "codeblock", "fn one(value, callback: codeblock) { return(value) }" },
 }
+local invalid_function_payload_versions = {
+  { "missing" }, { "unsupported", 99 }, { "Boolean", false },
+  { "null", json.null }, { "string", "1" },
+}
 
 test("function shell validates supplied staged payload versions", function()
   local accepted = {}
@@ -2773,10 +2777,7 @@ test("function shell validates supplied staged payload versions", function()
       assert_equal(outer_ok, false, label .. " outer Boolean version rejected")
       assert_equal(linkedspec.is_user_function_projection_error(outer_error), true, label .. " outer error type")
       assert_contains(outer_error, "field 'version' must be a non-negative integer", label .. " outer error")
-      for _, case in ipairs({
-        { "missing" }, { "unsupported", 99 }, { "Boolean", false },
-        { "null", json.null }, { "string", "1" },
-      }) do
+      for _, case in ipairs(invalid_function_payload_versions) do
         local supplied = json.decode(authored)
         supplied[1].body_payload.version = case[2]
         local before = json.encode(supplied)
@@ -2847,6 +2848,45 @@ test("function shell and dispatch validate staged function-body job versions", f
     end
   end
   assert_equal(table.concat(accepted, ", "), "", "invalid function-body job versions accepted")
+end)
+
+test("staged parser registry validates supplied native function payload versions", function()
+  local accepted = {}
+  for _, declaration in ipairs(supplied_function_declarations) do
+    local name = declaration[1]
+    local source = declaration[2] .. "\nTop::\n /x/\n"
+    local nodes = linkedspec.parse_user_function_definition_asts(source)
+    local spec = linkedspec.parse_spec_with_user_function_definition_asts(source, nodes)
+    local definition = spec.functions[1]
+    local original = json.encode(definition.body_payload)
+    assert_equal(definition.body_payload.version, 1, name .. " authored version")
+    local valid = linkedspec.dispatch_function_body_parse_jobs(spec).spec.functions[1]
+    assert_equal(valid.body_ast.kind, "action_block", name .. " valid body")
+    assert_equal(json.encode(valid.body_payload), original, name .. " version-one payload retained")
+
+    definition.body_payload = nil
+    local omitted = linkedspec.dispatch_function_body_parse_jobs(spec).spec.functions[1]
+    assert_equal(omitted.body_ast.kind, "action_block", name .. " omitted payload still dispatches")
+    assert_equal(omitted.body_payload, nil, name .. " omitted payload stays omitted")
+    for _, case in ipairs(invalid_function_payload_versions) do
+      local supplied = json.decode(original)
+      supplied.version = case[2]
+      definition.body_payload = supplied
+      local before = json.encode(supplied)
+      local ok, diagnostic = pcall(linkedspec.dispatch_function_body_parse_jobs, spec)
+      local label = name .. " " .. case[1]
+      if ok then
+        accepted[#accepted + 1] = label
+      else
+        assert_equal(linkedspec.is_staged_parser_registry_error(diagnostic), true, label .. " error type")
+        assert_contains(diagnostic, "body_payload version must be 1", label)
+      end
+      assert_equal(definition.body_payload, supplied, label .. " same caller payload")
+      assert_equal(json.encode(definition.body_payload), before, label .. " caller values")
+      assert_equal(definition.body_ast, nil, label .. " caller body")
+    end
+  end
+  assert_equal(table.concat(accepted, ", "), "", "invalid native function payload versions accepted")
 end)
 
 test("function shell normalizes nested spec output shapes", function()
@@ -3361,6 +3401,7 @@ local function registry_function(name, params, index, body_ast, body_source_over
   local path = { "functions", tostring(index), "body_source" }
   local payload = json.harray({
     kind = "staged_payload",
+    version = 1,
     node_kind = "function_definition",
     payload_kind = "function_body",
     parent_ast_path = json.array(path),

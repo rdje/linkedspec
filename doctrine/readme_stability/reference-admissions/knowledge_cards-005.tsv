@@ -80,7 +80,7 @@ docs/knowledge/lua-corpus-manifest-io.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	84fcb3f
 docs/knowledge/lua-count-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.73.6.5	2efb85c56e9637418eb090180984c2be9290d46fc3a44b672535321c6346adfd
 docs/knowledge/lua-cursor-completion-package-prefix-reading.md	LUA-STARTUP-READING.2.31.4	ea073fa4ad74dc6bbadab6afb23abad9989b420907f94dfbc75854f2995ca1a8
 docs/knowledge/lua-cursor-rewind-number-results.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c63744e39d58ae2b61378c36b2728cc5331b5cabf75d2e8017d4834652ccd019
-docs/knowledge/lua-declaration-trace-reading-and-validation-gaps.md	LUA-STARTUP-READING.2.24.15	42ce993e4346599b4b5c4d2c48c9e884102abfd354212ce710d0b31f79885e7f
+docs/knowledge/lua-declaration-trace-reading-and-validation-gaps.md	LUA-STARTUP-READING.2.31.5	f8edaca76bb9e9b55b469dbf3b1ca525be96a8678a34e83b764b72aaf6b4e8d6
 docs/knowledge/lua-default-blind-generated-family-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2deb03fe82909eb4cf1bb440afbfdd6a32b120289f641191541021c69d300a18
 docs/knowledge/lua-definedness-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	93ca73687a79ccc18dffaaa4b76a7bfc0758e0118f3aa114fa52c44aa0e34bd9
 docs/knowledge/lua-descriptor-trace-admission-split.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	8ff389db08ce2c24986253a0981e2f819372e421109bead56fad94b336a037e9
@@ -105,9 +105,9 @@ docs/knowledge/lua-frontend-ast-json-contract.md	TYPE-REFERENCE-BOOK.1.2.20.1.10
 docs/knowledge/lua-frontend-validation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c99e9b351c7dcce73eede205facc35aff2d03bd17e1198b4756b5f2fa8e49890
 docs/knowledge/lua-full-corpus-gate.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f005ab8f2c471351b17072a43db2d0154b2b06dfb30c11310aafe8922eabd07b
 docs/knowledge/lua-function-definition-shell-projection.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	493423b5c0f2003097a3aa02e97300ab1874967453ebeb90060fea000cd20806
-docs/knowledge/lua-function-projection-reading-and-boundary-gaps.md	LUA-STARTUP-READING.2.31.4	86a2625a57b901d8875a426321549232a9007a0d20478db3424a23a59d2cc4f6
+docs/knowledge/lua-function-projection-reading-and-boundary-gaps.md	LUA-STARTUP-READING.2.31.5	ff672e43c9b7b87564c90b87f04915f6c1abc4fc26f907ce56266fa60562a917
 docs/knowledge/lua-gap-early-ls-return-cursor-drift.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	072dd558b94f9e471fe0c8a686e7206a3e5d6c69662552a64b39b658c11ae541
-docs/knowledge/lua-gap-logical-map-consumer-reading.md	LUA-STARTUP-READING.2.24.5.1	2d9127666f7a33acf3c789f0e7c2e5e0b12e74651913878d234ce1120b5b5acb
+docs/knowledge/lua-gap-logical-map-consumer-reading.md	LUA-STARTUP-READING.2.31.5	8de01c0426057abbc8a510c9a9bb7e5e0c451a328868cff4c0c4f63c26f28be7
 docs/knowledge/lua-gap-slot-record-selection-guard.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2c7377b5418eb79eb813111bbdee9d63b1fa8bfc9efbd6de6d6fb0462cd59718
 docs/knowledge/lua-gap-string-result-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b6c11f2d526e9822226333a80febd70870469f4555fbbe297876b232b47da8c0
 docs/knowledge/lua-generated-mcp-first-byte-range-reading.md	LUA-STARTUP-READING.2.19.4.2	c9580d213b0ac5ebdfa7128208f25727a1d380584208144f173082e8068f64c5

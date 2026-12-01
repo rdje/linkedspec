@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Continue Lua staged defects. Function-body job versions are checked before dispatch.
+Continue Lua staged defects. Native body dispatch checks supplied payload versions.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.31.4 rejects missing and unsupported function-body job versions.
+LUA-STARTUP-READING.2.31.5 rejects invalid supplied payload versions during native dispatch.
 
 ## Next Action
 
-Reject invalid native function payload versions under LUA-STARTUP-READING.2.31.5.
+Validate function metadata line spans against source under LUA-STARTUP-READING.2.31.2.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.31.5 — Both hosts reject malformed native payload versions and preserve valid and omitted payloads.
 - LUA-STARTUP-READING.2.31.4 — Both hosts reject missing and unsupported job versions across four routes and three function forms.
 - LUA-STARTUP-READING.2.31.1 — Both hosts reject invalid payload versions across the three function forms and two supplied-node APIs.
 - LUA-STARTUP-READING.2.27.2 — Both hosts preserve marker null, reject cyclic and live values, and pass the staged checks.
@@ -29,7 +30,6 @@ Reject invalid native function payload versions under LUA-STARTUP-READING.2.31.5
 - LUA-STARTUP-READING.2.19.4.5 — Shared entry selection checks 22 exact answers while preserving the original twenty.
 - JULIA-STARTUP-READING.2.17.1 — Julia explains ten success shapes at both ceilings and preserves twenty frozen responses.
 - LUA-STARTUP-READING.2.19.4.4 — Dart explains ten success shapes at both ceilings and preserves twenty frozen responses.
-- LUA-STARTUP-READING.2.19.4.3 — Rust explains ten success shapes at both ceilings and preserves twenty frozen responses.
 
 ## History
 

@@ -42,6 +42,8 @@ dispatch.
 Lua `.2.31.4` requires numeric version one for function-body jobs during native
 dispatch and direct job execution. The check runs before resolving the body
 parser. Function declaration kinds share this staged job version.
+Lua `.2.31.5` also validates the version of a supplied function payload before
+dispatch. A native definition may omit its payload.
 
 The provider is intentionally narrow. Registered fixed-v1, variadic-v2, and contextual-final-block execution have
 landed through `.5.1.2-.5.1.4.2`, and `.5.1.5` closes their parent. Native loading closes through `.5.2.4`;

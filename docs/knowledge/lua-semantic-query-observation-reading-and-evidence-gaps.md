@@ -249,3 +249,9 @@ required for the commit. These document checks do not erase the two failed tests
 ```text
   Acceptance: Preserve false for rejected contract and cursor evidence using explicit copy-success branching; retain true, zero, null and nested controls, safe fallback on invalid host/cyclic evidence and existing request-validation ordering. No query operation or budget policy change belongs here.
 ```
+
+# Exact closed .1.17 scope field
+
+```text
+  Scope: `lua/src/linkedspec/semantic_index.lua` lines 594-753; `lua/src/linkedspec/semantic_observation.lua` lines 1-119; `lua/src/linkedspec/semantic_query.lua` lines 1-1142; `lua/src/linkedspec/semantic_runtime_projection.lua` lines 1-79
+```

@@ -3,7 +3,7 @@ docs/knowledge/lua-interpreter-helper-reading-and-false-delimiter-gap.md	LUA-STA
 docs/knowledge/lua-interpreter-json-reading-and-option-table-gap.md	LUA-STARTUP-READING.2.23.1	4239666ff70c5ee78e850df39c7fe2112046cb2c4c243ab910f39383c57c1971
 docs/knowledge/lua-interpreter-local-variable-ceiling.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	dfb429f9476866d2e24de47e10ab378ac9f24aa55701eef80fafa337ad40b53c
 docs/knowledge/lua-interpreter-prefix-reading-and-iteration-option-gap.md	LUA-STARTUP-READING.2.23.1	22ccab55d8d0e86345b04085258fb8429f32bb6441a2e95291cabf550a3d9e22
-docs/knowledge/lua-invocation-and-callable-consumer-reading.md	LUA-STARTUP-READING.2.19.4.4	980069f132e9a828859c5749a6dc508e4d5440c6c23244354c1054dec75e7b5e
+docs/knowledge/lua-invocation-and-callable-consumer-reading.md	LUA-STARTUP-READING.2.31.5	1a4402379d6a780dafd1e7a144a1ae59dad85459646015efd50233c965e39b51
 docs/knowledge/lua-json-matching-reading-and-integer-encoding-gap.md	LUA-STARTUP-READING.2.23.1	c50a938ce4d4ad3dcff60ae4ddc885b6f098984d819d76f4b9f7384961925910
 docs/knowledge/lua-key-count-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.75.6.5	ff177bfc4c9794189063d730608a5d4af8aa5f4ea0eae48c62ab247aaaa73752
 docs/knowledge/lua-length-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.75.5	1327c984b36506e8295f865ba865910808863b4a906d6bfe873f42f25430b4e0
@@ -13,7 +13,7 @@ docs/knowledge/lua-local-match-writer-presence-compatibility.md	TYPE-REFERENCE-B
 docs/knowledge/lua-logical-helper-execution.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	daeadf581d83c85d2aa00f499e7fdcdd7a02af15ab91686c69284963ce3d2202
 docs/knowledge/lua-logical-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	bf3df5a0cc174fc250c7869e4a9f6f516345d8297baf0f45535fefc192ef5c37
 docs/knowledge/lua-lossless-child-carrier-readiness.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0df90b3e0eedb33bd4af41a211e36434dcabd5a92b8c1c76c41b340c28306540
-docs/knowledge/lua-mcp-consumer-reading.md	LUA-STARTUP-READING.2.24.5.2	68ea3498865c0d09ef9ca1cf26ac7ed3d99cc45fa26d1e5da347d5d36ac92ff5
+docs/knowledge/lua-mcp-consumer-reading.md	LUA-STARTUP-READING.2.31.5	b46c3211943bbbc89315e4fb822079515dfba17cffbba8fc7dd093ea7ec902b2
 docs/knowledge/lua-mcp-decoded-server.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	64a44a70717184c80b6b2398e9250620d84cc18c01df3dc3239919f9128a9216
 docs/knowledge/lua-mcp-implementation-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	12c454320e480698d7b899478e4930a0faf92ca0cf34529c32124b8d22448581
 docs/knowledge/lua-mcp-runtime-server-reading-and-validation-gaps.md	LUA-STARTUP-READING.2.20.1	bfc11e67df5250109469d3b4acf9e7c3bb1ff589e668378952c9330db951f002
@@ -69,7 +69,7 @@ docs/knowledge/lua-recognition-transaction-dormant-red.md	TYPE-REFERENCE-BOOK.1.
 docs/knowledge/lua-recognition-transaction-integration.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	abf470a2cecd09f35e06fbe9dc1634b1bc50afe4ea47aa3d477e85094f591187
 docs/knowledge/lua-recognition-transaction-private-authority.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	4a4985fd088ba4a6bb9dc4122de96150fb6c0f748fcb6323ee62b0403ac4ca93
 docs/knowledge/lua-recursive-observation-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	effa1d441512c9f537bd952b0f7e887db722420ed08b9d91fd57d61b2b0e1190
-docs/knowledge/lua-recursive-repeated-root-consumer-reading.md	LUA-STARTUP-READING.2.2.1	ea33fb3cf98fc9c226ddf59e2b7e764ffe4681a3b091536e926725abda997207
+docs/knowledge/lua-recursive-repeated-root-consumer-reading.md	LUA-STARTUP-READING.2.31.5	cf0201faa1e37ab9744d3bd5b028ac1f6bab9245bfc9186cfd7321bbcf3f5e09
 docs/knowledge/lua-repeated-and-group-outcomes.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	3796d3243345c04a16d06196f0934510eafa127154ccb582416e45f847317b75
 docs/knowledge/lua-root-cursor-consumer-reading.md	LUA-STARTUP-READING.2.31.1	c0296ce07aced0a8c2f99668e03caa6f87a1845d7de2282196a4af51a43a2533
 docs/knowledge/lua-root-rule-selection-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c2dc4ab99c7b54b82ee71403678691c70afd674125e4823db251ba7380313760
@@ -124,5 +124,5 @@ docs/knowledge/lua-semantic-introspection-authority-map.md	TYPE-REFERENCE-BOOK.1
 docs/knowledge/lua-semantic-projector-reading-and-source-ownership-gaps.md	LUA-STARTUP-READING.2.23.4	fc1fe83a712d84eb7a0af10585830dbcbd56311a9e224c616542e618d4dda647
 docs/knowledge/lua-semantic-query-authority-map.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0d96ab874c6a28e21b75244ff8f217e9604e1cdb6faf5d8914644cbfc1ee2a20
 docs/knowledge/lua-semantic-query-kernel.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	cddc4bd9abc0b58bbb211b9b4bd2f30a2a23d8c65976728281fd0f5777b83f50
-docs/knowledge/lua-semantic-query-observation-reading-and-evidence-gaps.md	LUA-STARTUP-READING.2.23.2	26f5d0f7fdd63df5a01284ef152ce44d3621a2f1c54a5816fdafe47146b08062
+docs/knowledge/lua-semantic-query-observation-reading-and-evidence-gaps.md	LUA-STARTUP-READING.2.31.5	f7c897ccb6e71b82a7821b7fae74f3b1bb48c0e0e93854957cbb0005b6191865
 docs/knowledge/lua-semantic-query-public-api.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b4626b84c359d060c6e4355c6b1541c05b5a9e3deff119d3db39d5436bbccf26
