@@ -414,7 +414,8 @@ end
 
 function M.validate_generated_rule_plan_v2(compiled, plan, source_identity, actual_contract)
   local identity = require_string(source_identity, "source_identity", false)
-  M.validate_generated_source_contract_v2(actual_contract or M.GENERATED_SOURCE_CONTRACT, identity)
+  if actual_contract == nil then actual_contract = M.GENERATED_SOURCE_CONTRACT end
+  M.validate_generated_source_contract_v2(actual_contract, identity)
   if compiled_spec.node_type(compiled) ~= "CompiledSpec" then
     raise(M.generated_source_compile_failed(identity, "compiled must be a CompiledSpec"))
   end

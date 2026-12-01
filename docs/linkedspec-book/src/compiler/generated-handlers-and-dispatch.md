@@ -196,6 +196,20 @@ without adding another resolver. Cursor leaf
 invocation-local selector. V2 derives family-owned cursor/structure at each generated entry and rejects a v1
 identity before embedded payload decoding.
 
+When calling Lua's `validate_generated_rule_plan_v2` directly, omit the fourth
+argument to use the current contract. A supplied contract must be a non-empty
+string. The validator reports a typed contract-version mismatch for an older
+contract string and a string validation error for a Boolean or number.
+
+```lua
+local ls = require("linkedspec")
+local compiled = ls.compile_spec(ls.parse_spec("Top::\n /x/\n"))
+local plan = ls.build_generated_rule_plan(compiled)
+ls.validate_generated_rule_plan_v2(compiled, plan, "example.spec")
+local ok = pcall(ls.validate_generated_rule_plan_v2, compiled, plan, "example.spec", false)
+assert(ok == false)
+```
+
 Across all five backends, root-selection parity is closed without widening any generated family plan. Run
 `bash tools/check_root_rule_selection_five_backend.sh` to recheck generated direct/traced and emitted-source
 direct/traced admission roles beside the native, descriptor, diagnostic, trace, and primary projections.

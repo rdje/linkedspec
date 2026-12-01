@@ -4786,6 +4786,39 @@ test("generated Lua module executes direct and traced roles in process", functio
   assert_equal(compatibility.metadata().source_identity, "<inline>", "compatibility identity")
 end)
 
+test("generated Lua plans default only an omitted source contract", function()
+  local identity = "generated/plan-contract.spec"
+  local compiled = linkedspec.compile_spec(linkedspec.parse_spec([[
+Top::
+ /x/
+ E { return(match_text()) }
+]]))
+  local plan = linkedspec.build_generated_rule_plan(compiled)
+  local validate = linkedspec.validate_generated_rule_plan_v2
+  local contract = linkedspec.GENERATED_SOURCE_CONTRACT
+  assert_equal(validate(compiled, plan, identity).Top, "default", "omitted contract")
+  assert_equal(validate(compiled, plan, identity, contract).Top, "default", "current contract")
+  for _, invalid in ipairs({ false, true, 0 }) do
+    assert_error_contains(function() validate(compiled, plan, identity, invalid) end,
+      "actual generated source contract must be a string", "explicit contract " .. tostring(invalid))
+  end
+  assert_error_contains(function() validate(compiled, plan, identity, "") end,
+    "actual generated source contract must not be empty", "explicit empty contract")
+
+  local ok, mismatch = pcall(validate, compiled, plan, identity, "linkedspec-generated-source-v1")
+  assert_equal(ok, false, "version mismatch rejected")
+  assert_equal(linkedspec.is_generated_source_error(mismatch), true, "typed version mismatch")
+  assert_equal(mismatch.stage, "validate_generated_plan", "version mismatch stage")
+  assert_equal(mismatch.code, linkedspec.GENERATED_SOURCE_CONTRACT_VERSION_MISMATCH_CODE, "version mismatch code")
+  assert_equal(mismatch.source_identity, identity, "version mismatch identity")
+  assert_equal(mismatch.actual_contract, "linkedspec-generated-source-v1", "mismatched value retained")
+  assert_equal(mismatch.expected_contract, contract, "active contract retained")
+  assert_equal(linkedspec.execute_generated_parser_v2(compiled, plan, "x", identity), "x", "direct generated execution")
+  local emitted = load_generated_lua_module(linkedspec.emit_lua_source_v2(compiled, identity))
+  emitted.validate_plan(emitted.plan())
+  assert_equal(emitted.execute("x"), "x", "emitted validation and execution")
+end)
+
 test("generated Lua plans classify validate execute and trace all ten structural families", function()
   local compiled, cases = generated_family_matrix()
   local identity = "generated-source/lua-family-matrix.spec"

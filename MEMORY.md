@@ -1,19 +1,19 @@
 # MEMORY
 
-- activation_commit: `f922353deb12e3098d4252ca0b8f6fd9ac653245` — clean activation for shared entry explanation admission.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.19.4.5`, subject `LUA-STARTUP-READING.2.19.4.5: gate shared entry selection explanations`.
-- active_work_unit: `LUA-STARTUP-READING.2.20.1` owns Lua generated plan contract validation.
+- activation_commit: `767edece595dace0e6a2b671caab5393f6cb328c` — clean activation for generated plan contract validation.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.20.1`, subject `LUA-STARTUP-READING.2.20.1: reject false Lua generated-plan contract values`.
+- active_work_unit: `LUA-STARTUP-READING.2.21.1` owns finite Lua diagnostic coordinates.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Reproduce false acceptance through validate_generated_rule_plan_v2 on both Lua hosts, fix absence-only handling and retain strict emitted literal validation.
+- next_action: Reproduce non-finite diagnostic coordinates on both Lua hosts and apply the existing position bounds while preserving valid diagnostics.
 - in_flight_uncommitted: none; derive current commit and worktree state from Git.
-- latest_checkpoint: Shared entry admission checks 22 exact responses on six legs, preserves the original twenty and restores Lua's generated AND family. Exact canonical receipt required.
-- current_home: Use lua-emitter-source-location-reading-and-boundary-gaps.md for generated plan validation, and semantic-introspection-neutral-contract.md for the completed shared cases.
+- latest_checkpoint: Both Lua hosts reject explicit false generated plan contracts and pass focused generated cursor and book checks.
+- current_home: Use lua-emitter-source-location-reading-and-boundary-gaps.md for diagnostic coordinates and the completed plan contract repair.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
 - other_product_homes: docs/knowledge/dart-large-number-helper-corruption.md; docs/knowledge/dart-helper-unicode-order-gap.md; docs/knowledge/dart-slice-end-overflow.md. Use Knowledge Map if a path/query changed; do not excavate old live chronology.
-- canonical_boundary: At f39cdfbc4, exact canonical proof passed for classifier regeneration, historical source recovery, 1,035 main tests and dual-ABI Lua. Lua carrier .2.24.6 and shared parity .54.3 remain deferred during defect fixes. Julia selector admission stays .2.23.2-owned.
-- deferred_verification: Lua .2.4.2/.2.5.2/.2.6.2/.2.7.2 and .2.8 even proof leaves through .28, plus .2.9.2/.2.10.2/.2.11.2/.2.12.2/.2.19.3. Julia2.17.2/2.22.3/2.23.2/2.24.2; Dart2.22.2/2.23.2/70.3 and older native admission leaves retain owners until implementation finishes; startup54.3/full3.2/51.1 remain.
+- canonical_boundary: At 767edece5, exact historical replay, 1,035 main tests, dual Lua and the six-runtime semantic matrix pass. Lua carrier .2.24.6 and shared parity .54.3 remain deferred. Julia selector admission stays .2.23.2-owned.
+- deferred_verification: Lua .2.4.2/.2.5.2/.2.6.2/.2.7.2 and .2.8 even proof leaves through .28, plus .2.9.2/.2.10.2/.2.11.2/.2.12.2/.2.19.3/.2.20.2. Julia2.17.2/2.22.3/2.23.2/2.24.2; Dart2.22.2/2.23.2/70.3 and older native admission leaves retain owners until implementation finishes; startup54.3/full3.2/51.1 remain.
 - deferred_decisions: Hard caps settled and native/carrier adoption complete under shared2.17.3; canonical receipt governs landing. Mixed2.12.4 and Entry3.2.3.1 retain nonblocking questions.
 - secondary_findings: Lua .2.8.29 owns two private fixture bounds. DART2.30 owns node charge27 versus peer1; DART2.27/ SPEC…7.2.2.1 retain their prior secondary owners.
 - discussion: PARSER-AUTHORING-APIS.8–.12/closure6 stay deferred. Canonical docs/knowledge/parser-authoring-dbinp-intake.md owns the service/AST agenda; prefer coherent native APIs with no additional mandatory file, optional manifests only after a worked flow proves need.

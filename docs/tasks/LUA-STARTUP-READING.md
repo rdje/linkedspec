@@ -1466,7 +1466,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Goal: Validate supplied matching cursors and register option tables before defaulting.
   Dependencies: Parent .2.8 startup/identity prerequisites; preserve the separate numeric-field and public-runtime table repairs.
   Scope: seek_match, consume_match, match_runtime_regex_slot and runtime_match_registers defaults in lua/src/linkedspec/matching.lua, inherited runtime/alternation aliases and with_cursor_byte.
-  Acceptance: Default only nil; reject false using existing typed offset/table errors. Preserve omitted/zero/valid numeric cursors, negative/end clamping, Unicode boundary rejection, independent seek/consume policy, explicit null capture clearing, child/local register identity and caller inputs. Show all six observed false routes RED/GREEN without exercising the separately broken native invalid-pattern formatter.
+  Acceptance: Exact original field in `docs/knowledge/lua-json-matching-reading-and-integer-encoding-gap.md`.
   Verification tier: `focused`
   Focused checks: Six false defaults, cursor and register controls, matching syntax, matching groups3, duplicate slots112 and worked book per host.
   Canonical trigger: Independent matching proof under .2.8.6 and historical source admission under .2.5.2.
@@ -1495,7 +1495,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Activation commit: `32ebb0e95dd9f88a2525ca635fff20382315bb77`
   Goal: Reject explicitly false MCP deployment-policy and registration constructor option tables.
   Dependencies: Startup .3/.4/.5; retain .2.2 supported-PUC prerequisites and the other .2.8 surfaces.
-  Acceptance: Replace false-erasing defaults at mcp_server.lua 142/180 with absent-only handling, retaining established plain-table diagnostics, immutable object identities, valid field values and nil/empty defaults. Preserve correct false-field rejection and register_index/serve_stdio option validation. Inspect the separate package-private test dependency defaults as a documented scope census; decompose additional required changes before expanding this repair.
+  Acceptance: Exact original field in `docs/knowledge/lua-mcp-runtime-server-reading-and-validation-gaps.md`.
   Verification tier: `focused`
   Focused checks: Public and module constructors, false fields, existing registered and stdio options, decoded289 and executed/rendered book per host.
   Canonical trigger: Independent constructor verification under .2.8.8.
@@ -1812,7 +1812,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Task cap: Route five exact closed fields to cards.
   Goal: Repair finite-number validation for private frame coordinates, marks and progress operands.
   Dependencies: Parent .2.12 prerequisites and current private-call domain census.
-  Acceptance: Reject both infinities in frame_state cursor/boundary/marks, write_mark and each progress operand before mutation or acceptance. Retain omitted boundary behavior, finite negative/zero/positive integer storage already accepted by the private model, and established invalid-type errors. Preserve finite one-shot zero-width and required forward-progress behavior. Audit adapter-produced values and decompose any newly required contract or public behavior change before expanding this repair.
+  Acceptance: Exact original field in `docs/knowledge/lua-wire-cli-recognition-reading-and-finite-state-gap.md`.
   Verification tier: `focused`
   Focused checks: Private authority RED/GREEN, neutral contract, live repetition and book render.
   Canonical trigger: None. Independent carrier matrix stays .2.12.2-owned.
@@ -2488,7 +2488,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — The book example matches the authored normal Get fixture and renders.
 
 - ID: `LUA-STARTUP-READING.2.20`
-  Status: `pending`
+  Status: `active` / focused repair complete; independent carrier proof pending
   Goal: Validate explicitly supplied generated-source contract values before applying omission defaults.
   Dependencies: Startup .3/.4/.5 and supported-PUC .2.2.
   Acceptance: Repair and independently verify only the plan-validator optional contract boundary under .2.20.1/.2.20.2; preserve strict emitted literal validation, generated format and valid absent/current contract behavior.
@@ -2496,12 +2496,25 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.20.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `767edece595dace0e6a2b671caab5393f6cb328c`.
   Goal: Use absence-only handling for the generated plan contract parameter.
   Dependencies: Parent .2.20 prerequisites.
   Acceptance: Preserve validate_generated_source_contract_v2 string and mismatch diagnostics, validate explicit false as an invalid value, and keep omitted/current values successful. Census callers without changing emitted v2 contract/version or unrelated options.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Both Lua hosts, plan contract values, frozen cursor suite, historical source binding and mdBook.
+  Canonical trigger: None. Generated format and validation interfaces retain their current contract.
+  Claim verification: none: Deterministic contract-value checks.
+  Verification: False fails the regression before repair. Both hosts pass the new case, 222 cursor checks and the book example.
+  Commit: `LUA-STARTUP-READING.2.20.1: reject false Lua generated-plan contract values`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Explicit false passes plan validation.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The Lua emitter defaults false with `or`.
+  - [x] **FIX** — Default only nil before checking the contract.
+  - [x] **ADDRESSED (verified)** — Both Lua hosts reject explicit false.
+  - [x] **NO REGRESSION** — Valid plans and emitted validation still pass.
+  - [x] **LOCKSTEP** — Exact book example and Knowledge updated.
 
 - ID: `LUA-STARTUP-READING.2.20.2`
   Status: `pending`
@@ -3508,7 +3521,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.20.1` | `pending` | Reject false generated plan contract values on both Lua hosts. |
+| 1 | `LUA-STARTUP-READING.2.21.1` | `pending` | Keep non-finite coordinates out of Lua diagnostics. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |

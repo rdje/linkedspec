@@ -230,3 +230,9 @@ validation passes at 60 lines. All normal hooks remain required.
 ```text
   Verification: Lua .1.15 completes wire, primary CLI and recognition transaction reading and reads the runtime adapter prefix in eleven complete windows: 1,500 fragments /51,908 bytes; cumulative 15/51, 18,151 fragments /768,251 bytes. All 99 Lua sources remain baseline-identical; 24 files are fully read. Both installed hosts pass 246 recognition assertions and 30 valid boundary controls each, 552 assertions total; default-environment CLI conformance separately passes 66 cases per host. Nine private non-finite observations per host gain .2.12 repair/proof ownership; stale transaction integration commentary extends .2.1. Neutral recognition validation passes 138 ActionIR rows, 250 calls and 58 mutations with existing governance checks. All twelve Lua repair roots and startup .37.1/.28.7 remain pending. Named-argument direction remains approved and parked under PARSER-AUTHORING-APIS.4. Next .1.16 reads the adapter suffix, scoped binding, scalar numeric, compilation outcome and semantic index prefix under unchanged startup and ADR0118 prerequisites. Required engineering-notes rollover and independent preservation are recorded in the fact card; memory, Knowledge, history pressure, rendered book and normal hooks govern landing.
 ```
+
+# Exact closed .2.12.1 acceptance field
+
+```text
+  Acceptance: Reject both infinities in frame_state cursor/boundary/marks, write_mark and each progress operand before mutation or acceptance. Retain omitted boundary behavior, finite negative/zero/positive integer storage already accepted by the private model, and established invalid-type errors. Preserve finite one-shot zero-width and required forward-progress behavior. Audit adapter-produced values and decompose any newly required contract or public behavior change before expanding this repair.
+```

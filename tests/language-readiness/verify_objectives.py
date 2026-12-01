@@ -1706,9 +1706,9 @@ def perl_entry_compiler_predecessor(read):
 
 
 LUA_STORAGE_AUDIT_SOURCE = 'tools/test_lua_project_data_storage.sh'
-# LUA-STARTUP-READING.2.19.4.5 admits the reviewed AND family correction.
-LUA_AND_FAMILY_SOURCE = 'lua/src/linkedspec/source_emitter.lua'
-LUA_AND_FAMILY_SHA256 = '1ad0cd668acdd2ad88edb6ac374bf5fcd9a9280a5f636c2a9536e113ca18d76b'
+# LUA-STARTUP-READING.2.20.1 admits the generated-plan contract validation fix.
+LUA_SOURCE_EMITTER = 'lua/src/linkedspec/source_emitter.lua'
+LUA_PLAN_VALIDATION_SHA256 = 'b19aa15611c590829bca59bffaae7da984b2ef19110c1ce1fa9146c9336512f6'
 LUA_AUDIT_TRANSITIONS = (
     ('lua/src/linkedspec/action_parser.lua',
      '055835b9c7eefb1ba2773e4c7b3870c2130221358ba856b280184238882819fc', (
@@ -1744,10 +1744,12 @@ LUA_AUDIT_TRANSITIONS = (
         ('ab42666177628fcdafb43460e331d99c9ce9caa1', '00cac4c3b0caaa97a0e537682b67df66a2a7eabf',
          '8c9e8666e000e836882a3d97c461996d39aa425dd319df90f238ce6eadad0577'),
     )),
-    (LUA_AND_FAMILY_SOURCE,
+    (LUA_SOURCE_EMITTER,
      'b20dde552b13c5cb3ae3b118dc11df72849628aa61a92db986da4d7cefd0c79a', (
         ('7c626f505d7f9b8a46255f3fd0b96d9ab3aac638', 'cf9dfea61f7cab5f3417c613b351523c5019c13b',
          '20062b8c70c96d5ce40753a9fac74000125a82157fda5a1a4d1a54a379492fc0'),
+        ('f922353deb12e3098d4252ca0b8f6fd9ac653245', '767edece595dace0e6a2b671caab5393f6cb328c',
+         '1ad0cd668acdd2ad88edb6ac374bf5fcd9a9280a5f636c2a9536e113ca18d76b'),
     )),
     ('lua/src/linkedspec/staged_ast_enrichment.lua',
      'c54ce527c93261cdab6a03653d8cf8196d246147c8256b9995b7886c1dd22cfd', (
@@ -1777,7 +1779,7 @@ def lua_audit_predecessor(read):
             successor = images.image(commit, name, fingerprint)
             require(successor != current, 'redundant Lua successor: ' + name)
             current = successor
-        expected = LUA_AND_FAMILY_SHA256 if name == LUA_AND_FAMILY_SOURCE else digest(current)
+        expected = LUA_PLAN_VALIDATION_SHA256 if name == LUA_SOURCE_EMITTER else digest(current)
         require(digest(read(name)) == expected, 'unreviewed Lua successor: ' + name)
 
     class LuaStorageStage(_IMAGE_MODULE.SourceBackedCIStage):

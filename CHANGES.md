@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-01 — reject false Lua generated-plan contract values
+
+LUA-STARTUP-READING.2.20.1 defaults the contract only when omitted. Explicit
+false now receives the existing string validation error on both Lua hosts.
+
 ## 2026-11-30 — gate shared entry selection explanations
 
 LUA-STARTUP-READING.2.19.4.5 adds eleven authored sources and 22 exact answers

@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-01 — reject false Lua generated-plan contract values
+
+Lua passes the fourth plan-validator argument to the existing contract checker
+after defaulting nil. Generated execution and emitted plan checks omit this
+argument. Fresh modules validate the embedded contract before rebuilding their
+payload. The historical source check admits this narrow emitter revision after
+the committed AND family repair. Independent execution proof remains .2.20.2.
+
 ## 2026-11-30 — gate shared entry selection explanations
 
 One authored fixture drives the public cases on all native runtimes. The

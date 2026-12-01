@@ -89,12 +89,15 @@ and repeat for `luajit`. The package generated-module group includes this test.
 The diagnostic callback and generated cursor suites pass per host. Independent
 route verification remains `.2.8.10`-owned.
 
-Separately, `validate_generated_rule_plan_v2`409 substitutes the current contract
-when passed false. Omission/current/false validate, true/zero fail string validation,
-and an invalid string reports contract mismatch. `init.lua`187 exports the current
-constant used by the valid control. New .2.20/.2.20.1/.2.20.2 own absent-only contract
-handling and supported-route proof. Direct generated-literal validation remains
-strict; this observation does not show acceptance of a stale emitted contract.
+Before `.2.20.1`, `validate_generated_rule_plan_v2` used `or` to substitute the
+current contract for omitted values and explicit false. That branch let false
+reach validation as a valid string. The public validator now defaults only
+`nil`. Both Lua hosts reject false, true and a number with the existing string
+error. Omission and the current contract pass. Empty strings retain the empty
+value error and an old contract string retains the typed mismatch, including
+the expected and supplied contracts. Freshly emitted modules still validate
+their own contract literal before reconstructing the payload. Independent
+carrier verification remains `.2.20.2`-owned.
 
 ## Rejected source coordinates and diagnostics
 

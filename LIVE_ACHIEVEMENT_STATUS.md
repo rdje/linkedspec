@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Entry explanations have shared native and neutral conformance across six runtime legs. Continue Lua defect fixes.
+Continue Lua defect fixes. Generated plans now validate supplied contract values.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.19.4.5 gates eleven entry cases at text and none on all six legs and restores Lua's generated AND family.
+LUA-STARTUP-READING.2.20.1 rejects explicit false generated plan contract values on both Lua hosts.
 
 ## Next Action
 
-Repair explicit generated plan contract validation under LUA-STARTUP-READING.2.20.1.
+Repair non-finite source coordinates in Lua diagnostics under LUA-STARTUP-READING.2.21.1.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.20.1 — Lua defaults omitted contract values and rejects explicit false on both hosts.
 - LUA-STARTUP-READING.2.19.4.5 — Shared entry selection checks 22 exact answers while preserving the original twenty.
 - JULIA-STARTUP-READING.2.17.1 — Julia explains ten success shapes at both ceilings and preserves twenty frozen responses.
 - LUA-STARTUP-READING.2.19.4.4 — Dart explains ten success shapes at both ceilings and preserves twenty frozen responses.
@@ -29,7 +30,6 @@ Repair explicit generated plan contract validation under LUA-STARTUP-READING.2.2
 - LUA-STARTUP-READING.2.17.1 — Both Lua hosts pass exact public call and binding source checks.
 - LUA-STARTUP-READING.2.16.4 — Both Lua hosts pass focused indexed target and public record lookup checks.
 - LUA-STARTUP-READING.2.16.3 — Both Lua hosts pass focused same-line slot and source checks.
-- LUA-STARTUP-READING.2.16.1 — Both Lua hosts pass focused mixed-slot order, source and query checks.
 
 ## History
 
