@@ -200,12 +200,16 @@ local function require_node(value, expected_type, context)
   return value
 end
 
+local function is_finite_number(value)
+  return value > -math.huge and value < math.huge
+end
+
 local function clone_json(value, context, active)
   local kind = json.kind(value)
   if kind == "null" then
     return json.null
   elseif kind == "number" then
-    if not (value > -math.huge and value < math.huge) then
+    if not is_finite_number(value) then
       fail(context .. " numbers must be finite")
     end
     return value
@@ -456,16 +460,24 @@ function M.rule_header(options)
   })
 end
 
+local function optional_authored_selector(value, context)
+  local kind = type(value)
+  if kind == "number" then
+    if not is_finite_number(value) then
+      fail(context .. ".authored_selector must be finite when numeric")
+    end
+  elseif value ~= nil and kind ~= "string" then
+    fail(context .. ".authored_selector must be a string or number when present")
+  end
+  return value
+end
+
 function M.edge_target(options)
   options = options_table(options, "EdgeTarget")
   local index = options.index == nil and 0 or required_integer(options, "index", "EdgeTarget")
   local selector_kind = options.selector_kind == nil and "numeric" or
     required_string(options, "selector_kind", "EdgeTarget")
-  local authored_selector = options.authored_selector
-  if authored_selector ~= nil and type(authored_selector) ~= "string" and
-      type(authored_selector) ~= "number" then
-    fail("EdgeTarget.authored_selector must be a string or number when present")
-  end
+  local authored_selector = optional_authored_selector(options.authored_selector, "EdgeTarget")
   return node("EdgeTarget", {
     label = required_string(options, "label", "EdgeTarget"),
     index = index,
@@ -479,11 +491,7 @@ function M.bare_edge_target(options)
   local selector_kind = options.selector_kind == nil and
     (options.index == nil and "unindexed" or "numeric") or
     required_string(options, "selector_kind", "BareEdgeTarget")
-  local authored_selector = options.authored_selector
-  if authored_selector ~= nil and type(authored_selector) ~= "string" and
-      type(authored_selector) ~= "number" then
-    fail("BareEdgeTarget.authored_selector must be a string or number when present")
-  end
+  local authored_selector = optional_authored_selector(options.authored_selector, "BareEdgeTarget")
   return node("BareEdgeTarget", {
     label = required_string(options, "label", "BareEdgeTarget"),
     index = optional_integer(options, "index", "BareEdgeTarget"),
@@ -799,16 +807,11 @@ project = function(value)
     result.line = value.line
   elseif BODY_KIND_TYPES[node_type] then
     return project_body_kind(value)
-  elseif node_type == "EdgeTarget" then
+  elseif node_type == "EdgeTarget" or node_type == "BareEdgeTarget" then
     result.label = value.label
     result.index = value.index
     result.selector_kind = value.selector_kind
-    result.authored_selector = value.authored_selector == nil and json.null or value.authored_selector
-  elseif node_type == "BareEdgeTarget" then
-    result.label = value.label
-    put_optional(result, "index", value.index)
-    result.selector_kind = value.selector_kind
-    result.authored_selector = value.authored_selector == nil and json.null or value.authored_selector
+    result.authored_selector = optional_authored_selector(value.authored_selector, node_type) or json.null
   elseif node_type == "FluentCall" then
     result.method = value.method
     result.args = value.args
@@ -886,12 +889,9 @@ local function json_optional_integer(object, field, context)
   return value
 end
 
-local function json_optional_scalar(object, field, context)
-  local value = object[field]
-  if value == nil or value == json.null then return nil end
-  if type(value) ~= "string" and type(value) ~= "number" then
-    fail(context .. "." .. field .. " must be a string or number when present")
-  end
+local function json_optional_authored_selector(object)
+  local value = object.authored_selector
+  if value == json.null then return nil end
   return value
 end
 
@@ -1140,14 +1140,14 @@ build = function(node_type, value)
       label = json_string(object, "label", node_type),
       index = json_integer(object, "index", node_type),
       selector_kind = json_optional_string(object, "selector_kind", node_type),
-      authored_selector = json_optional_scalar(object, "authored_selector", node_type),
+      authored_selector = json_optional_authored_selector(object),
     })
   elseif node_type == "BareEdgeTarget" then
     return M.bare_edge_target({
       label = json_string(object, "label", node_type),
       index = json_optional_integer(object, "index", node_type),
       selector_kind = json_optional_string(object, "selector_kind", node_type),
-      authored_selector = json_optional_scalar(object, "authored_selector", node_type),
+      authored_selector = json_optional_authored_selector(object),
     })
   elseif node_type == "FluentCall" then
     return M.fluent_call({

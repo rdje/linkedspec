@@ -2085,7 +2085,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Goal: Retain distinct regex slots authored on the same physical line.
   Dependencies: .2.16.1 committed cleanly.
   Evidence: Exact original field in `docs/knowledge/lua-semantic-projector-reading-and-source-ownership-gaps.md`.
-  Acceptance: Project each structural occurrence with its actual authored source range, including same-line siblings before a parent matcher. Preserve compiled order, duplicate identities and the existing single-occurrence source rules.
+  Acceptance: Exact original field in `docs/knowledge/lua-semantic-projector-reading-and-source-ownership-gaps.md`.
   Schedule: Next product slice after .2.16.1, before independent .2.16.2 proof.
   Verification tier: `focused`
   Focused checks: Public static graph, query kernel, duplicate regex identity, exact preimage comparison, staged source and book on both hosts.
@@ -2110,7 +2110,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Goal: Resolve indexed Lua edges to the retained semantic regex record.
   Dependencies: .2.16.3 committed cleanly.
   Evidence: Exact original field in `docs/knowledge/lua-semantic-projector-reading-and-source-ownership-gaps.md`.
-  Acceptance: Translate a compiled target to its actual retained record. Publish the relation only for a retained target, per the neutral endpoint invariant. Preserve structural IDs, duplicates, native edges and retained self-indexed controls.
+  Acceptance: Exact original field in `docs/knowledge/lua-semantic-projector-reading-and-source-ownership-gaps.md`.
   Schedule: Next product slice after .2.16.3.
   Verification tier: `focused`
   Focused checks: Static graph and public queries, runtime projection, exact native comparison and book on both hosts.
@@ -2633,7 +2633,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Activation commit: `8bed0d1197280ebb468b100e09fe35274b5b1ff0`.
   Goal: Reject non-finite numeric AST payload values before retaining or projecting them.
   Dependencies: Parent .2.23 prerequisites.
-  Acceptance: Bound finite validation in clone_json for FunctionDefinition.body_payload/body_ast and nested typed JSON values, including direct and from_json callers. Preserve representable finite values and scalar false; keep numeric encoding .2.11 and source-coordinate .2.21 repairs distinct. Census adjacent scalar metadata separately before widening scope.
+  Acceptance: Exact original field in `docs/knowledge/lua-spec-ast-loader-reading-and-validation-gaps.md`.
   Verification tier: `focused`
   Focused checks: Both hosts, finite/non-finite native, reconstructed and projected AST values, descriptor, staged AST and book.
   Canonical trigger: None. Existing payload shape and finite scalar representation.
@@ -2658,11 +2658,26 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.23.4`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `ab0596ebbd7625973f47f4648ce5170895eabddd`.
   Goal: Reject non-finite authored selectors on both Lua edge target types.
   Evidence: Both hosts retain infinities and NaN through native and reconstructed authored_selector, then JSON encoding fails.
   Acceptance: Validate both constructors and projection. Preserve finite numbers, named selectors and omission.
   Dependencies: .2.23.2 committed cleanly.
+  Verification tier: `focused`
+  Focused checks: Both hosts, three AST routes, normalization, active body and rendered example.
+  Canonical trigger: Push.
+  Claim verification: none: Deterministic selector boundary cases.
+  Verification: 18 RED per host. New groups, normalization258, active136 and book pass.
+  Commit: `LUA-STARTUP-READING.2.23.4: reject non-finite Lua edge selector metadata`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Both hosts retain invalid metadata.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Edge AST fields check type only.
+  - [x] **FIX** — Reuse finite validation at AST boundaries.
+  - [x] **ADDRESSED (verified)** — All 18 cases now reject.
+  - [x] **NO REGRESSION** — Numbers, names and omission round-trip.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `LUA-STARTUP-READING.2.8.11`
   Status: `done`
@@ -3592,7 +3607,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.23.4` | `pending` | Reject non-finite Lua edge selector metadata. |
+| 1 | `LUA-STARTUP-READING.2.25.1` | `pending` | Validate staged array membership before copying. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |

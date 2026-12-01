@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `d5a2ef97c4867b0150f4cea884efd8ee8ffb5c3c` — clean activation for daily artifact cleanup.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.24.15`, subject `LUA-STARTUP-READING.2.24.15: clean completed mdBook renders`.
-- active_work_unit: `LUA-STARTUP-READING.2.23.4` owns finite Lua edge selector metadata.
+- activation_commit: `ab0596ebbd7625973f47f4648ce5170895eabddd` — clean activation for Lua authored selector validation.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.23.4`, subject `LUA-STARTUP-READING.2.23.4: reject non-finite Lua edge selector metadata`.
+- active_work_unit: `LUA-STARTUP-READING.2.25.1` owns complete Lua staged array membership.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Repair the reproduced non-finite authored_selector values in both Lua edge target types, including projection.
+- next_action: Reject extra keys and holes in tagged staged arrays before copying or detaching them, then focus-test both Lua hosts.
 - in_flight_uncommitted: none; derive current commit and worktree state from Git.
-- latest_checkpoint: Both Lua hosts reject non-finite AST payload values on construction, reconstruction and projection. Exact finite values remain.
-- current_home: Use lua-spec-ast-loader-reading-and-validation-gaps.md for authored selector metadata and the completed AST value repairs.
+- latest_checkpoint: Both Lua hosts reject non-finite payload and selector values on construction, reconstruction, and projection.
+- current_home: Use docs/knowledge/lua-validator-staged-prefix-reading-and-array-gaps.md for the staged array defect. The AST loader card owns the completed AST value repairs.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

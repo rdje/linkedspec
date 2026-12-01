@@ -4456,6 +4456,52 @@ test("Lua AST function values reject non-finite numbers on every copy path", fun
   assert_equal(#accepted, 0, "non-finite AST values accepted (" .. table.concat(accepted, ", ") .. ")")
 end)
 
+test("Lua AST edge selectors reject non-finite metadata on every copy path", function()
+  local accepted = {}
+  for _, case in ipairs({ { "EdgeTarget", ast.edge_target }, { "BareEdgeTarget", ast.bare_edge_target } }) do
+    local node_type, build = case[1], case[2]
+    local field = node_type .. ".authored_selector"
+    local function construct(value)
+      return build({ label = "Done", index = 0, authored_selector = value })
+    end
+    local function reconstruct(value)
+      local object = ast.to_json(construct())
+      object.authored_selector = value
+      return ast.from_json(node_type, object)
+    end
+    local function project(value)
+      local target = construct()
+      target.authored_selector = value
+      return ast.to_json(target)
+    end
+    local routes = { { "native", construct }, { "reconstructed", reconstruct }, { "projected", project } }
+    for _, route in ipairs(routes) do
+      local name, copy = route[1], route[2]
+      local context = field .. " " .. name
+      for _, bad in ipairs({ { "infinity", math.huge }, { "negative infinity", -math.huge }, { "NaN", 0 / 0 } }) do
+        local ok, diagnostic = pcall(copy, bad[2])
+        if ok then
+          accepted[#accepted + 1] = context .. " " .. bad[1]
+        else
+          assert_contains(diagnostic, field .. " must be finite when numeric", context .. " " .. bad[1])
+        end
+      end
+      for _, valid in ipairs({ 0, 1.25, math.maxinteger or 9007199254740991, "slot_name" }) do
+        assert_equal(copy(valid).authored_selector, valid, context .. " valid selector")
+      end
+    end
+    assert_equal(construct().authored_selector, nil, field .. " omitted at construction")
+    assert_equal(reconstruct().authored_selector, nil, field .. " omitted at reconstruction")
+    assert_equal(reconstruct(json.null).authored_selector, nil, field .. " reconstructed null")
+    assert_equal(project().authored_selector, json.null, field .. " projected null")
+    assert_error_contains(function() construct(false) end,
+      field .. " must be a string or number when present", field .. " native Boolean")
+    assert_error_contains(function() reconstruct(false) end,
+      field .. " must be a string or number when present", field .. " reconstructed Boolean")
+  end
+  assert_equal(table.concat(accepted, ", "), "", "non-finite edge selectors accepted")
+end)
+
 test("compiled spec preserves ordered rules modes dependencies and ActionIR payloads", function()
   local normalize = registry_function(
     "normalize",

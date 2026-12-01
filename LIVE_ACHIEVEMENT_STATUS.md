@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Continue Lua defect fixes. Function AST copies reject infinity and NaN.
+Continue Lua defect fixes. Edge AST metadata checks finite numbers before serialization.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.24.15 removes five superseded mdBook renders and verifies the current one.
+LUA-STARTUP-READING.2.23.4 rejects non-finite authored selectors on both Lua edge target types.
 
 ## Next Action
 
-Reject non-finite Lua edge selector metadata under LUA-STARTUP-READING.2.23.4.
+Reject malformed Lua staged arrays before copying under LUA-STARTUP-READING.2.25.1.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.23.4 — Both hosts reject infinity and NaN across three AST routes and preserve valid selectors.
 - LUA-STARTUP-READING.2.24.15 — Removed five superseded mdBook renders and verified the current render.
 - LUA-STARTUP-READING.2.23.2 — Both Lua hosts reject non-finite payload values and preserve finite numbers, false and null.
 - LUA-STARTUP-READING.2.23.1 — Lua rejects sparse and extra-key AST arrays across native and reconstructed input.
@@ -29,7 +30,6 @@ Reject non-finite Lua edge selector metadata under LUA-STARTUP-READING.2.23.4.
 - LUA-STARTUP-READING.2.19.2 — Both Lua hosts explain ten success shapes at both ceilings and preserve twenty frozen query digests.
 - LUA-STARTUP-READING.2.19.1 — Both Lua hosts reproduce missing steps and twenty frozen hashes agree in the proposed model.
 - SESSION-STARTUP-READING.57.6.2 — Header and body diagnostics agree. Four fresh corpus cases pass on six runtime legs.
-- SESSION-STARTUP-READING.57.6.1 — Header and body bare targets agree in native Perl with exact physical lines.
 
 ## History
 

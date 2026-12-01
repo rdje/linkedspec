@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-01 — reject non-finite Lua edge selector metadata
+
+LUA-STARTUP-READING.2.23.4 validates `authored_selector` on both edge
+target types at construction, reconstruction, and projection. Both Lua
+hosts pass the regression and affected normalization and body checks.
+
 ## 2026-12-01 — clean completed mdBook renders
 
 LUA-STARTUP-READING.2.24.15 removes five superseded local renders and keeps

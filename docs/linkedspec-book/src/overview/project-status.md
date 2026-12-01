@@ -1720,10 +1720,22 @@ projection of a function payload or body AST reject infinity and NaN.
 Finite integers and fractions, Boolean `false`, and nested `null` still
 round-trip. Independent carrier proof remains under `.2.23.3`.
 
-**Known Lua edge metadata limitation:** A host-supplied non-finite
-`authored_selector` on an edge target can reach JSON encoding and fail
-there. The two edge target constructors and their projections are tracked
-under `.2.23.4`.
+**Lua edge selector metadata:** Both edge target types accept finite numbers
+and strings in `authored_selector`. Construction, JSON reconstruction,
+and projection reject infinity and NaN with a field-specific error.
+An omitted selector projects to JSON `null`.
+
+```lua
+local ast = require("linkedspec.spec_ast")
+local ok, message = pcall(ast.edge_target, { label = "Done", authored_selector = math.huge })
+assert(not ok)
+assert(message == "spec AST error: EdgeTarget.authored_selector must be finite when numeric")
+
+local named = ast.bare_edge_target({
+  label = "Done", selector_kind = "named", authored_selector = "item",
+})
+assert(ast.to_json(named).authored_selector == "item")
+```
 
 **Lua generated execution options:** direct and traced generated calls and
 freshly emitted modules reject a false options argument. Failure construction

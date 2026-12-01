@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-01 — reject non-finite Lua edge selector metadata
+
+Both edge target types share one selector check at construction and
+projection. The JSON reader normalizes null and reuses construction.
+This keeps serializability checks close to the source of the invalid
+field. The regression exercises all three routes on both hosts.
+
 ## 2026-12-01 — clean completed mdBook renders
 
 Five same-volume ignored renders had known producers and tracked source.

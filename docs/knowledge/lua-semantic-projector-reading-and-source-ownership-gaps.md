@@ -394,3 +394,15 @@ these document checks closes a source/runtime repair or the earlier failed tests
 ```text
   Acceptance: Establish independent RED/GREEN expectations for parent-first, slot-first, interleaved, duplicate and self-indexed members; correlate retained slots to actual accepted owners without weakening mismatch diagnostics or changing compiled parser behavior.
 ```
+
+# Exact closed .2.16.3 acceptance field
+
+```text
+  Acceptance: Project each structural occurrence with its actual authored source range, including same-line siblings before a parent matcher. Preserve compiled order, duplicate identities and the existing single-occurrence source rules.
+```
+
+# Exact closed .2.16.4 acceptance field
+
+```text
+  Acceptance: Translate a compiled target to its actual retained record. Publish the relation only for a retained target, per the neutral endpoint invariant. Preserve structural IDs, duplicates, native edges and retained self-indexed controls.
+```

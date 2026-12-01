@@ -6,6 +6,7 @@ answers:
   - "does Lua AST reconstruction reject false selector and list fields"
   - "can Lua AST JSON reconstruction discard malformed array members"
   - "does Lua function payload copying reject non finite numbers"
+  - "does Lua reject non finite authored selector metadata on an edge target"
   - "how does Lua AST payload copying preserve false and null"
   - "what did Lua startup reading group 21 cover"
   - "did the Lua descriptor reading check emit a process group warning"
@@ -132,13 +133,22 @@ with `.2.23.3`.
 
 ### Authored selector metadata
 
-The `.2.23.2` adjacent census reached a distinct scalar path. Both Lua hosts
-retain infinity, negative infinity and NaN in EdgeTarget and BareEdgeTarget
-`authored_selector`. To reproduce, construct either target with
+The `.2.23.2` adjacent census reached a distinct scalar path. Before
+`.2.23.4`, both Lua hosts retained infinity, negative infinity and NaN in
+EdgeTarget and BareEdgeTarget `authored_selector`. To reproduce on that
+preimage, construct either target with
 `{label="Done", index=0, authored_selector=math.huge}`, project it with
 `spec_ast.to_json`, reconstruct the same node type, and encode the projection.
-Encoding raises `cannot encode a non-finite number`. These fields bypass
-the payload copier. `.2.23.4` owns their construction and projection repair.
+Encoding raised `cannot encode a non-finite number`. These fields bypassed
+the payload copier.
+
+`.2.23.4` shares selector validation between construction and projection.
+JSON reconstruction normalizes null and uses the constructor. Run the
+`Lua AST edge selectors reject non-finite metadata on every copy path` group in
+`lua/test/run.lua` on PUC and LuaJIT. It reproduces all 18 acceptances on the
+preimage and exercises both target types on all three boundaries. It preserves
+finite numbers, names and the nil/JSON null representation. The directly
+affected normalization and active edge-body groups pass on both hosts.
 
 ## Selected proof and process-group warning
 
@@ -238,4 +248,10 @@ no full CI or push is claimed.
 
 ```text
   Acceptance: Validate dense one-based integer keys before clone_json array traversal and both JSON string/object list decoders. Reject holes/extra keys without dropping evidence or mutating callers; preserve valid arrays, order, JSON identity, shared acyclic values and existing cycle rejection.
+```
+
+# Exact closed .2.23.2 acceptance field
+
+```text
+  Acceptance: Bound finite validation in clone_json for FunctionDefinition.body_payload/body_ast and nested typed JSON values, including direct and from_json callers. Preserve representable finite values and scalar false; keep numeric encoding .2.11 and source-coordinate .2.21 repairs distinct. Census adjacent scalar metadata separately before widening scope.
 ```
