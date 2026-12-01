@@ -238,3 +238,21 @@ print('PASS whole Lua legacy consumer except selected oracle;3 corruptions rejec
 ```
 
 Shared adoption update (2026-11-24): `docs/knowledge/staged-diagnostic-carrier-adoption.md` owns current neutral38/134/public130, normal624 and oracle/runtime falsification. Native source/oracle recipes above retain their captured commit epochs; current full-consumer source replay also applies the exact inventory-only migration enforced by `tools/check_staged_diagnostic_adoption_sources.py`. Canonical acceptance requires the shared candidate receipt.
+
+# Exact closed .2.26.1 acceptance field
+
+```text
+  Acceptance: Map the adopted unit and too-small/exhausted behavior to Lua sentinel fields, stage-chain growth, sidecar copies and diagnostic-node settlement. Preserve the measured failure as historical evidence; do not silently exempt fallback bytes or change other backends here.
+```
+
+# Exact closed .2.26.2 acceptance field
+
+```text
+  Acceptance: Check the final retained representation and cumulative remainder before publication; handle tiny positive allowances and later exhausted siblings according to the shared contract. Preserve failure policies, source context and valid diagnostics without resetting authority.
+```
+
+# Exact closed .2.26.3 acceptance field
+
+```text
+  Acceptance: Measure compact UTF-8 bytes under all failure policies, nesting/stage chains and cumulative exhaustion; include cases where even the fallback cannot fit. Verify native/reconstructed/generated/emitted and recurring consumers, retain guarded maximum-call controls and update book/Knowledge after proof.
+```

@@ -1,7 +1,7 @@
 # MEMORY
 
-- activation_commit: `8bed0d1197280ebb468b100e09fe35274b5b1ff0` — clean activation for finite Lua AST payload validation.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.23.2`, subject `LUA-STARTUP-READING.2.23.2: reject non-finite Lua AST payload numbers`.
+- activation_commit: `d5a2ef97c4867b0150f4cea884efd8ee8ffb5c3c` — clean activation for daily artifact cleanup.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.24.15`, subject `LUA-STARTUP-READING.2.24.15: clean completed mdBook renders`.
 - active_work_unit: `LUA-STARTUP-READING.2.23.4` owns finite Lua edge selector metadata.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
 - next_action: Repair the reproduced non-finite authored_selector values in both Lua edge target types, including projection.
@@ -19,7 +19,7 @@
 - discussion: PARSER-AUTHORING-APIS.8–.12/closure6 stay deferred. Canonical docs/knowledge/parser-authoring-dbinp-intake.md owns the service/AST agenda; prefer coherent native APIs with no additional mandatory file, optional manifests only after a worked flow proves need.
 - discussion_intake: November26 DBIQNP for PARSER-AUTHORING-APIS.1/.8–.10. Reuse rule/function libraries and distinguish static rule parameters from invocation values. Director prefers AST-level macro expansion for debugging and general examples. Consider frozen resolved facts, hygienic names, expansion inspection with invocation/definition origins, node construction, optional schemas, structural queries and provenance-preserving inspection. Grammar-expansion and returned ASTs retain distinct schemas. Carry this into the next authorized authoring intake; product work continues.
 - maintenance: Artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain deferred owners. Known managed-wrapper setpgid recurrence remains SESSION.7-owned; it did not prevent the verified final book render.
-- cleanup: 2026-11-30T05:10:47Z, six reproducible book extracts and one Perl preimage removed under .2.24.14. See ARTIFACT_CLEANUP.md and engineering notes.
+- cleanup: 2026-12-01T05:29:37Z, five earlier reproducible book renders removed under .2.24.15. Current render and Rust caches retained. See ARTIFACT_CLEANUP.md.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
 - session_health: Continue Lua product defects with focused checks and independent verification deferred until implementation finishes.

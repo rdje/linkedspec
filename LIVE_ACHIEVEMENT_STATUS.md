@@ -6,7 +6,7 @@ Continue Lua defect fixes. Function AST copies reject infinity and NaN.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.23.2 checks finite numbers during Lua AST construction, reconstruction and projection.
+LUA-STARTUP-READING.2.24.15 removes five superseded mdBook renders and verifies the current one.
 
 ## Next Action
 
@@ -14,6 +14,7 @@ Reject non-finite Lua edge selector metadata under LUA-STARTUP-READING.2.23.4.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.24.15 — Removed five superseded mdBook renders and verified the current render.
 - LUA-STARTUP-READING.2.23.2 — Both Lua hosts reject non-finite payload values and preserve finite numbers, false and null.
 - LUA-STARTUP-READING.2.23.1 — Lua rejects sparse and extra-key AST arrays across native and reconstructed input.
 - LUA-STARTUP-READING.2.22.1 — The six supplied Lua AST fields agree with reconstruction on both hosts.
@@ -29,7 +30,6 @@ Reject non-finite Lua edge selector metadata under LUA-STARTUP-READING.2.23.4.
 - LUA-STARTUP-READING.2.19.1 — Both Lua hosts reproduce missing steps and twenty frozen hashes agree in the proposed model.
 - SESSION-STARTUP-READING.57.6.2 — Header and body diagnostics agree. Four fresh corpus cases pass on six runtime legs.
 - SESSION-STARTUP-READING.57.6.1 — Header and body bare targets agree in native Perl with exact physical lines.
-- SESSION-STARTUP-READING.57.5 — Perl admits indexed action bodies and retains exact bare blind selector diagnostics.
 
 ## History
 

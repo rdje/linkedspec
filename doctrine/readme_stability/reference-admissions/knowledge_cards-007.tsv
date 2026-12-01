@@ -19,7 +19,7 @@ docs/knowledge/lua-staged-ast-enrichment-recomposition.md	TYPE-REFERENCE-BOOK.1.
 docs/knowledge/lua-staged-ast-enrichment-recursive-carriers.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f5a6632d29de4bb617f17599e86a3b97271f5487b74f00dc7ce7614b2a6a0d9c
 docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md	LUA-STARTUP-READING.2.19.4.3	61c9cbdf8517b4f334ded712b6512e25e8961f3d3730dec0769802f4a6f07c65
 docs/knowledge/lua-staged-declaration-depth-recursion-consumer-reading.md	LUA-STARTUP-READING.2.2.4.5	85763bf2937471def77b567ec294b2b89b6a75df66fbf4b93e1691e98b8c104c
-docs/knowledge/lua-staged-diagnostic-hard-caps.md	DART-STARTUP-READING.2.17.3	2a7fc96c494481543a70e5cbd4452336703e7d0d227a9a14fca53875b1fd3179
+docs/knowledge/lua-staged-diagnostic-hard-caps.md	LUA-STARTUP-READING.2.24.15	975e931f9bf57501bc8bde609d46b42a452aebf439ebc4e1bc99abbd8fe57eef
 docs/knowledge/lua-staged-function-body-registry.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d215c73d88248d3cc250cb1b73dc3962eca4155b5b01bf98c7027557c597bb55
 docs/knowledge/lua-staged-function-execution-split.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d49d2f2c9f1ea72b0a91a51f54efd7b552acee62cada7ab2638bd25517088e7a
 docs/knowledge/lua-staged-function-runtime-closeout.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6634262f8eac9d50d5b99a06cd7aa2ef125ef4369e51a1c70baabe257b5dd524

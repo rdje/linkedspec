@@ -2992,6 +2992,17 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Verification: Six book extracts and one Perl preimage absent. Rust caches retained.
   Commit: `LUA-STARTUP-READING.2.24.14: clean consumed test copies`
 
+- ID: `LUA-STARTUP-READING.2.24.15`
+  Status: `done`
+  Activation commit: `d5a2ef97c4867b0150f4cea884efd8ee8ffb5c3c`
+  Goal: Remove earlier reproducible book renders from this session.
+  Verification tier: `focused`
+  Focused checks: Producer logs, Git and same-volume checks, retained render and residue census.
+  Canonical trigger: Push.
+  Claim verification: none: Reproducible local artifacts.
+  Verification: Five renders absent. Current book and Rust caches retained.
+  Commit: `LUA-STARTUP-READING.2.24.15: clean completed mdBook renders`
+
 - ID: `LUA-STARTUP-READING.2.31`
   Status: `pending`
   Goal: Reject malformed function payload versions and source-inconsistent line metadata before staging and compilation.
@@ -3312,7 +3323,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Status: `done`
   Goal: Reconcile Lua diagnostic accounting with the shared truncation decision.
   Dependencies: Shared DART-STARTUP-READING.2.17.1 and startup prerequisites.
-  Acceptance: Map the adopted unit and too-small/exhausted behavior to Lua sentinel fields, stage-chain growth, sidecar copies and diagnostic-node settlement. Preserve the measured failure as historical evidence; do not silently exempt fallback bytes or change other backends here.
+  Acceptance: Exact original field in `docs/knowledge/lua-staged-diagnostic-hard-caps.md`.
   Verification: Shared decision fulfilled by56e4bb3b/ADR0143; exact fallback, cumulative bytes, tiny grants, lineage/copies/policies settled. Local mirror aligned by native2.26.2.
   Commit: `56e4bb3b5e35f276a13b5df976d599273530365c` (shared decision).
 
@@ -3327,7 +3338,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Evidence: Prepared probes emitted103/99 bytes under64; entry/post controls now enforce the cap.
   Goal: Enforce the adopted retained diagnostic limit in Lua recursive settlement.
   Dependencies: .2.26.1 committed cleanly.
-  Acceptance: Check the final retained representation and cumulative remainder before publication; handle tiny positive allowances and later exhausted siblings according to the shared contract. Preserve failure policies, source context and valid diagnostics without resetting authority.
+  Acceptance: Exact original field in `docs/knowledge/lua-staged-diagnostic-hard-caps.md`.
   Verification: PASS frozen57/410/native339/original11/syntax per5.4.8/JIT; source/book/integrity. Full2.26.3 pending.
   Commit: This leaf commit.
 
@@ -3335,7 +3346,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Status: `done`
   Goal: Independently verify Lua diagnostic bytes across supported staged carriers.
   Dependencies: .2.26.2 committed cleanly and supported-PUC proof available.
-  Acceptance: Measure compact UTF-8 bytes under all failure policies, nesting/stage chains and cumulative exhaustion; include cases where even the fallback cannot fit. Verify native/reconstructed/generated/emitted and recurring consumers, retain guarded maximum-call controls and update book/Knowledge after proof.
+  Acceptance: Exact original field in `docs/knowledge/lua-staged-diagnostic-hard-caps.md`.
   Verification: Shared DART2.17.3 owns native/reconstructed/plan/fresh104 per runtime, independent bytes/fresh state/unchanged inputs; canonical receipt required.
   Commit: Shared DART-STARTUP-READING.2.17.3.
 
@@ -3441,7 +3452,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Activation commit: `ffeefe149f3a4b86438a0e3b6e3bd603b0250f92`.
   Goal: Validate original trace options and level/sink field types before defaults.
   Dependencies: Startup .3/.4/.5 and supported-PUC .2.2; reading .1.25.
-  Acceptance: Reject explicitly false table/level/sink values using existing errors. Keep absent defaults, supported numeric thresholds, typed controls and valid false reset_file/emoji fields. Validate before preparing files; preserve explicitly requested quiet reset.
+  Acceptance: Exact original field in `docs/knowledge/lua-declaration-trace-reading-and-validation-gaps.md`.
   Verification tier: `focused`
   Focused checks: Eight typed false cases, controls/sinks/native trace groups and rendered book example on both hosts.
   Canonical trigger: Independent route proof remains under .2.8.20.

@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-01 — clean completed mdBook renders
+
+Five same-volume ignored renders had known producers and tracked source.
+`bash tools/run_mdbook_local.sh` regenerates the book. The current render
+remains available. The Rust census found incremental build data and no stray
+logs in the inspected target directories.
+
 ## 2026-12-01 — reject non-finite Lua AST payload numbers
 
 The typed copier now checks numeric finiteness before retaining a scalar.
