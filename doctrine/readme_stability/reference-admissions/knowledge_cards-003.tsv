@@ -46,7 +46,7 @@ docs/knowledge/helper-purge-task-narrative-headroom.md	TYPE-REFERENCE-BOOK.1.2.2
 docs/knowledge/historical-objective-audit-input-recovery.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0056baa6fcce07fdbd38cd70d0f1832001636aa51ac307efdc030f54cf5dc830
 docs/knowledge/historical-selector-diagnostic-classification.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	42c21dc68a4622ee8c5a40ede14e3e487d2cbf935541f4a17188ac38bda79efc
 docs/knowledge/history-fixture-managed-lifetime.md	REPO-HYGIENE.24.2	7a06520b40f5b8fa0f7f20b4c0fad2398dedb663df56e555c9eeef832db3ed89
-docs/knowledge/history-fixture-verified-copy-disposal.md	REPO-HYGIENE.24.2	8463f2da749b43c25010efd1503e664be3b7035dfc05a0b9d5fa3d6b378a0b7f
+docs/knowledge/history-fixture-verified-copy-disposal.md	REPO-HYGIENE.25	53dde0aeb680af3c8958590087488b0ce035e818832cf29aec4334813ab99df8
 docs/knowledge/hlink-scalarref-oracle-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	707ab66f1f39951b8cca2dd1b60508585c22172f7062bab3ed10482b899f79d5
 docs/knowledge/hosted-ci-disabled-run-local-gate.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	beb23bbc37e7b1cd2a8fe8ea6359252b213ab0c93dd62d79cc133a221fdd50f9
 docs/knowledge/hygiene-closed-task-narrative-headroom.md	TYPE-REFERENCE-BOOK.1.2.23.4.29	1656e7a3ad63d988772912ce50459226daf8fe6090255d07a1fdb42775f52faf

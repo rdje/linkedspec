@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-01 — verify generated copies and their readers
+
+REPO-HYGIENE.25 matched scratch documents by Git path, mode and blob.
+Some historical consumers resolve an input tree through report JSON.
+The cleanup restored those copies from Git and checked complete input
+manifests. REPO-HYGIENE.26 owns clean-checkout replay for those consumers.
+
 ## 2026-12-01 — validate Lua native function payload versions
 
 The native registry validates a supplied payload before parsing the

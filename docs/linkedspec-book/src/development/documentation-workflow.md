@@ -1308,6 +1308,16 @@ remain separate. New CI stages must preserve the earlier inverses and controls.
 
 ## Safe artifact cleanup
 
+For an explicitly requested cleanup, use Cargo's `clean` command through
+`tools/run_cargo_local.sh` for a verified idle build target. Keep the Cargo
+dependency store for offline use. A locked offline `metadata` check exercises
+dependency resolution and may recreate a small compiler metadata file.
+Subsequent builds compile the removed targets again.
+
+An old test tree can contain both generated copies and unique inputs. Match
+copied documents to their source path, mode and blob in Git before removing
+them. Keep the files that differ and the paths still used by a reader.
+
 An explicitly requested November18 cleanup removes only inactive, unbound, fully closed compiler-cache groups from the two current incremental directories. Opaque compiler headers, payload hashes, all-mode claim bindings and successful alias-aware process inspection qualify the selection. Both old caches are quarantined before one offline Rust target passes all six tests. The actual disposal removes 1,410 inodes totaling 6,588,628,992 allocated metadata bytes and retains 25,720 other entries; those totals do not establish physical/APFS free-space causality. Original disposable bytes are not archived. A cache recreated during verification remains retained separately.
 
 A passing rebuild can remove outside hardlinks of a retained cache inode. In this cleanup, eight files keep their mode, device, inode, size, modification time and allocated blocks while link count decreases and ctime changes. A same-volume hardlink control distinguishes that transition from payload or selected-inode movement. The post-Rust retained metadata epoch is sealed before disposal, independently reconciled afterward, and both original roots are restored with no quarantine residue. This describes the earlier compiler-cache slice; the subsequent monitor disposition is recorded below. Larger source/proof views remain separately owned.

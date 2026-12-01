@@ -13,7 +13,7 @@ docs/linkedspec-book/src/compiler/generated-handlers-and-dispatch.md	LUA-STARTUP
 docs/linkedspec-book/src/compiler/pipeline-overview.md	SESSION-STARTUP-READING.57.6.2	1d135e7cbd5a23a4ebad2e57841129a559990bde38e5ffee47bbbe758eb74524
 docs/linkedspec-book/src/compiler/staged-ast-enrichment.md	LUA-STARTUP-READING.2.8.17	9892291f7fbe5c0e4eda98df4e8eb710c6724a16238f43a99cf69589479a9c4b
 docs/linkedspec-book/src/development/codegen-inspector.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	a695de68f3aa86242c7aeaba63d0981cdd268ee65fca2c6a17bf5bfef6eff81a
-docs/linkedspec-book/src/development/documentation-workflow.md	JULIA-STARTUP-READING.2.29	85f709bcffae2ffe737e292f9c71b84ad29147331f03c8e9722799ffe40b5551
+docs/linkedspec-book/src/development/documentation-workflow.md	REPO-HYGIENE.25	ebda8f8ed93083b89d5e46d1acbb16d387dca72907a6c96612636e45772546ac
 docs/linkedspec-book/src/development/local-ci-and-regression.md	LUA-STARTUP-READING.2.2.1	bd48933a9b11c976a7a3e04bff79797d82164a33d0627799f5b9dc9703faccab
 docs/linkedspec-book/src/development/macos-rust-launch-latency.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	fa7d0935c2f9ee4a3b9f2a0ab30ff1ac9efdbac5b899e362eec7c5e637e162d0
 docs/linkedspec-book/src/development/regression-fixtures.md	DART-STARTUP-READING.2.24.2	e689476e197c2106c6e95f0745e02a395346499f3eafb88b5b6ff5860fb35eaf

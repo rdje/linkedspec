@@ -2,11 +2,11 @@
 
 ## Current Activity
 
-Continue Lua staged defects. Native body dispatch checks supplied payload versions.
+Continue Lua staged defects after the requested disk cleanup.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.31.5 rejects invalid supplied payload versions during native dispatch.
+REPO-HYGIENE.25 reclaimed verified generated storage and checked retained inputs.
 
 ## Next Action
 
@@ -14,6 +14,7 @@ Validate function metadata line spans against source under LUA-STARTUP-READING.2
 
 ## Recent Completions
 
+- REPO-HYGIENE.25 — Removed idle Cargo, book, compiler and exact scratch copies. Historical reader manifests pass after repair.
 - LUA-STARTUP-READING.2.31.5 — Both hosts reject malformed native payload versions and preserve valid and omitted payloads.
 - LUA-STARTUP-READING.2.31.4 — Both hosts reject missing and unsupported job versions across four routes and three function forms.
 - LUA-STARTUP-READING.2.31.1 — Both hosts reject invalid payload versions across the three function forms and two supplied-node APIs.
@@ -29,7 +30,6 @@ Validate function metadata line spans against source under LUA-STARTUP-READING.2
 - LUA-STARTUP-READING.2.20.1 — Lua defaults omitted contract values and rejects explicit false on both hosts.
 - LUA-STARTUP-READING.2.19.4.5 — Shared entry selection checks 22 exact answers while preserving the original twenty.
 - JULIA-STARTUP-READING.2.17.1 — Julia explains ten success shapes at both ceilings and preserves twenty frozen responses.
-- LUA-STARTUP-READING.2.19.4.4 — Dart explains ten success shapes at both ceilings and preserves twenty frozen responses.
 
 ## History
 

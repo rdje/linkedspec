@@ -1,4 +1,4 @@
 # Latest artifact cleanup
 
-- Date: 2026-12-01T05:29:37Z
-- Summary: LUA-STARTUP-READING.2.24.15 removed five completed mdBook renders and confirmed their absence. The current render and Rust incremental caches remain.
+- Date: 2026-12-01T11:35:05Z
+- Summary: REPO-HYGIENE.25 removed idle Cargo outputs, old book renders, compiler and analyzer caches, archive recovery copies, and verified scratch duplicates. Historical reader inputs were restored and checked.
