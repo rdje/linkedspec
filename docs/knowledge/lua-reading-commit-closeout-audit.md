@@ -345,3 +345,9 @@ Related facts: [[lua-startup-reading-coverage]], [[lua-final-source-consumer-rea
 ```text
   Acceptance: Verify exact scopes and source trees at every unique commit, first-parent activations, durable comprehension/proof and pending repair preservation. Reconcile every known failed/excluded check, supported-host limits, current no-build directive and actual candidate capacity; make the closeout proposal reviewable without closing parents, changing gates or running excluded probes.
 ```
+
+# Exact closed .3.2 authorization field
+
+```text
+  Authorization: On 2026-09-13, after the exact .3.1 proposal and clarification, the director authorizes unblocking and continuing the read-only work while avoiding unnecessary RGX/PGEN rebuilds. Close only verified Lua reading using focused evidence; retain all failed/excluded results and repairs. The subsequent explicit grant confirms waiving one full repository CI run solely for Lua source-reading completion. Record the exact scope in ADR0119.
+```

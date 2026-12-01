@@ -1231,7 +1231,7 @@ local function detach_plain(value, maximum)
         current.sidecar_kind == SIDECAR_KIND and type(current[SIDECAR_KIND]) == "table" then
       local marker_path = {}
       local function reject_live_keys(value, current_path)
-        if type(value) ~= "table" then return true end
+        if value == json.null or type(value) ~= "table" then return true end
         if marker_path[value] or plain_table_kind(value) == nil then return false, current_path end
         marker_path[value] = true
         for key, child in pairs(value) do

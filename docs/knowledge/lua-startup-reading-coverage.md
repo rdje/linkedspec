@@ -199,6 +199,8 @@ LUA_COMPARABLE_READING_GROWTH
 
 The diagnostic native repair routes only this narrative field for required capacity.
 All other closed3.2 fields, approvals, Goal/Acceptance contracts and limits stay exact.
+This replay reads its working files at the repair revision
+`b3dca2ae6eccc4eadb0fa4d7c155b50dcf3bc3a2`.
 
 ```python
 # LUA_DIAGNOSTIC_REPAIR_HEADROOM

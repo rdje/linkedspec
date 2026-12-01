@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Continue Lua staged defects. Marker detachment rejects cycles at the repeated table.
+Continue Lua staged defects. Marker detachment preserves JSON null.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.27.1 rejects root and nested marker cycles.
+LUA-STARTUP-READING.2.27.2 preserves direct and nested marker null.
 
 ## Next Action
 
-Preserve JSON null in Lua marker detachment under LUA-STARTUP-READING.2.27.2.
+Reject invalid staged function payload versions under LUA-STARTUP-READING.2.31.1.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.27.2 — Both hosts preserve marker null, reject cyclic and live values, and pass the staged checks.
 - LUA-STARTUP-READING.2.27.1 — Both hosts reject marker cycles at the repeated path before the instruction limit.
 - LUA-STARTUP-READING.2.25.1 — Nine cases now reject per host and the existing staged checks pass.
 - LUA-STARTUP-READING.2.23.4 — Both hosts reject infinity and NaN across three AST routes and preserve valid selectors.
@@ -29,7 +30,6 @@ Preserve JSON null in Lua marker detachment under LUA-STARTUP-READING.2.27.2.
 - LUA-STARTUP-READING.2.19.4.3 — Rust explains ten success shapes at both ceilings and preserves twenty frozen responses.
 - LUA-STARTUP-READING.2.19.4.2 — Perl explains successful selections at both ceilings and preserves twenty frozen responses.
 - LUA-STARTUP-READING.2.19.4.1 — Perl reports the unresolved selector at both source ceilings and retains the ordinary parser behavior.
-- LUA-STARTUP-READING.2.19.2 — Both Lua hosts explain ten success shapes at both ceilings and preserve twenty frozen query digests.
 
 ## History
 

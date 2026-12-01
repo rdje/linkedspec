@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-01 — preserve JSON null in Lua staged markers
+
+The marker walk recognizes the established JSON null sentinel before
+classifying tables. The copier keeps the same sentinel while detaching
+containers. Both Lua hosts pass direct and nested null, cycles, live
+data, one-node accounting and the existing staged consumer.
+
 ## 2026-12-01 — reject Lua staged marker cycles
 
 Marker live-key validation tracks active tables before visiting members.

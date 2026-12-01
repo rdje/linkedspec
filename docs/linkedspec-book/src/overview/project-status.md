@@ -1624,9 +1624,9 @@ repair and independent carrier proof, coordinated with the shared Dart `.2.17.1`
 accounting decision and Julia `.2.14`. The current evidence comes from private
 recursive-host calls; the existing positive staged suites still pass.
 
-**Lua staged marker detachment:** Marker-shaped host values reject a cycle
-with the path to the repeated table. Shared acyclic values detach into
-independent copies. A marker still counts as one node.
+**Lua staged marker detachment** rejects cycles with the path to the
+repeated table. Shared acyclic values detach into independent copies
+and preserve nested JSON null. A marker still counts as one node.
 
 ```lua
 local json = require("linkedspec.json")
@@ -1638,11 +1638,15 @@ local marker = json.harray({
 marker.extension = marker
 local detached = staged.detach_plain(marker, 1)
 assert(detached.accepted == false and detached.reason == "<result>/extension")
+
+marker.extension = json.harray({ values = json.array({ false, json.null }) })
+local retained = staged.detach_plain(marker, 1)
+assert(retained.accepted and retained.nodes == 1)
+assert(retained.value.extension.values[1] == false)
+assert(retained.value.extension.values[2] == json.null)
 ```
 
-Ordinary objects can contain JSON null. Marker extensions containing JSON null
-still reject under the current marker check. Lua `.2.27.2` owns that repair, and
-`.2.27.3` owns independent carrier verification.
+Independent carrier verification remains under `.2.27.3`.
 
 **Known Lua capture limitation — private range storage accepts malformed input:**
 direct host calls can store negative, reversed, fractional or non-finite capture

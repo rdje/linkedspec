@@ -196,3 +196,9 @@ This field preserves the accepted historical reading outcome.
 ```text
   Acceptance: Require dense one-based integer keys for tagged arrays before copy_plain and detach_plain traverse them; preserve valid empty/dense arrays, harray identity, scalar false/null, finite values, shared acyclic data and cycle rejection. Census affected logical identity, snapshot and detachment consumers with bounded evidence before broadening implementation.
 ```
+
+# Exact closed .2.8.13 acceptance field
+
+```text
+  Acceptance: Change the validate_spec option default to absent-only; reject false with the existing typed table error and preserve strict_syntax/trace validation, successful nil/table behavior and no caller mutation.
+```

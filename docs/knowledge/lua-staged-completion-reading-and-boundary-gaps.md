@@ -143,11 +143,10 @@ The isolated detachment probe disables LuaJIT compilation and restores its debug
 hook after every case; this instrumentation establishes bounded traversal evidence,
 not an uninstrumented timeout, process crash or authored parser loop.
 
-A marker extension containing json.null rejects at `<result>/extension` because
-this sentinel is a tagged table and the marker recursion treats it as a container.
-An ordinary object containing null survives; marker false, ordinary valid marker
-and finite acyclic extended marker controls pass. Function-valued marker content
-correctly rejects. A marker with 100 finite extra array elements still counts as
+A marker extension containing json.null used to reject at `<result>/extension`
+because the marker recursion treated the sentinel as a container. The ordinary
+null, marker false, and finite acyclic controls passed. Function-valued marker
+content correctly rejected. A marker with 100 finite extra array elements still counts as
 one atomic node under a one-node allowance, consistent with the existing private
 staged design; no new node-accounting defect is inferred. Arbitrary host marker
 extensions are not thereby admitted as valid authored declaration options.
@@ -156,8 +155,10 @@ extensions are not thereby admitted as valid authored declaration options.
 cycles reject at the repeated table before the same bound on both Lua hosts.
 The maintained Lua package test preserves caller cycles, shared acyclic copies,
 live-key rejection and one-node markers. The untouched staged contract consumer
-passes on both hosts. Marker null and independent carrier proof remain owned by
-`.2.27.2` and `.2.27.3`.
+passes on both hosts. Lua `.2.27.2` recognizes the JSON null sentinel before the
+container check. The regular package test verifies exact direct and nested
+projections, caller isolation, live-value rejection and one-node accounting
+on both hosts. Independent carrier proof remains with `.2.27.3`.
 
 `execution_seed` at the reading baseline copied snapshot data before frozen-registry
 validation. A malformed aliases array with an extra false member rejects when
@@ -279,4 +280,10 @@ This field preserves the accepted historical reading outcome.
 
 ```text
   Acceptance: Default total_calls only when absent; reject false and all invalid supplied counts using the existing staged snapshot error. Preserve exact zero/positive seeds, guarded dispatch admission and counters across recursive depths.
+```
+
+# Exact closed .2.27.1 acceptance field
+
+```text
+  Acceptance: Track only the active recursion path in marker live-key validation; reject root and nested cycles without unbounded traversal, preserve shared acyclic values and existing source-attributed failure reasons. Retain controlled instruction bounds for negative diagnostic tests.
 ```

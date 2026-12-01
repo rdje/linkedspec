@@ -16,7 +16,7 @@ LUA_SEED_PATHS = (
 )
 LUA_STAGED_NATIVE_SHA256 = (
     'd8777d0663cfd1a36548d5ea416f3fd94ca60bb9e096b09a4a0f7ad6e1b5416d',
-    '94bb3e41d79107dd5770f1460a10bd4ca0dbb9bf08bcaf91ff637b9938304a9f',
+    'ddf31d6fe7dac405eec93a9557b9015f7a921704a0421395ba0a7fccb2ee94c8',
 )
 MIGRATIONS = {
     't/staged_ast_enrichment_perl_contract.t': [

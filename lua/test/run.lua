@@ -4576,16 +4576,18 @@ test("Lua staged copies reject malformed tagged arrays before retaining members"
   assert_equal(table.concat(accepted, ", "), "", "malformed staged arrays accepted")
 end)
 
+local function staged_test_marker(extension)
+  return json.harray({
+    kind = "STAGED_PARSE_JOB_MARKER",
+    version = 2,
+    sidecar_kind = "staged_parse_job_v2",
+    staged_parse_job_v2 = json.harray(),
+    extension = extension,
+  })
+end
+
 test("Lua staged marker detachment rejects cycles with the repeated path", function()
   local staged = require("linkedspec.staged_ast_enrichment")
-  local function marker()
-    return json.harray({
-      kind = "STAGED_PARSE_JOB_MARKER",
-      version = 2,
-      sidecar_kind = "staged_parse_job_v2",
-      staged_parse_job_v2 = json.harray(),
-    })
-  end
   local function detach_with_limit(value)
     local old_hook, old_mask, old_count = debug.gethook()
     local restore_jit = jit and jit.status()
@@ -4604,9 +4606,9 @@ test("Lua staged marker detachment rejects cycles with the repeated path", funct
     return ok, result
   end
 
-  local root = marker()
+  local root = staged_test_marker()
   root.extension = root
-  local nested = marker()
+  local nested = staged_test_marker()
   nested.extension = json.harray()
   nested.extension.loop = nested.extension
   local failures = {}
@@ -4628,7 +4630,7 @@ test("Lua staged marker detachment rejects cycles with the repeated path", funct
   assert_equal(nested.extension.loop, nested.extension, "nested cycle retained by caller")
 
   local shared = json.array({ false, 1.25 })
-  local acyclic = marker()
+  local acyclic = staged_test_marker()
   acyclic.extension = json.harray({ left = shared, right = shared })
   local detached = staged.detach_plain(acyclic, 1)
   assert_equal(detached.accepted, true, "shared acyclic value")
@@ -4641,6 +4643,35 @@ test("Lua staged marker detachment rejects cycles with the repeated path", funct
   assert_equal(live.accepted, false, "live key")
   assert_equal(live.reason, "<result>/extension/callback", "live key path")
   assert_equal(table.concat(failures, ", "), "", "cyclic marker did not reject within the guard")
+end)
+
+test("Lua staged marker detachment preserves JSON null", function()
+  local staged = require("linkedspec.staged_ast_enrichment")
+  local rejected = {}
+  for _, case in ipairs({
+    { "direct", json.null },
+    { "nested", json.harray({ values = json.array({ false, json.null, 1.25 }) }) },
+  }) do
+    local marker = staged_test_marker(case[2])
+    local detached = staged.detach_plain(marker, 1)
+    if not detached.accepted then
+      rejected[#rejected + 1] = case[1] .. " " .. detached.reason
+    else
+      assert_equal(detached.nodes, 1, case[1] .. " atomic marker")
+      assert_equal(json.encode(detached.value), json.encode(marker), case[1] .. " exact projected values")
+      if case[1] == "direct" then
+        assert_equal(detached.value.extension, json.null, "direct sentinel")
+      else
+        detached.value.extension.values[1] = true
+        assert_equal(marker.extension.values[1], false, "copied nested array")
+        assert_equal(detached.value.extension.values[2], json.null, "nested sentinel")
+      end
+    end
+  end
+  local live = staged.detach_plain(staged_test_marker(json.harray({ get_live = function() end })), 1)
+  assert_equal(live.accepted, false, "function is live data")
+  assert_equal(live.reason, "<result>", "live data diagnostic")
+  assert_equal(table.concat(rejected, ", "), "", "marker null values rejected")
 end)
 
 test("compiled spec preserves ordered rules modes dependencies and ActionIR payloads", function()

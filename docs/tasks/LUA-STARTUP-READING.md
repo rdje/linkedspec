@@ -3199,7 +3199,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
 - ID: `LUA-STARTUP-READING.3.2`
   Status: `done`
   Activation commit: `21210a8bcfa70f605897a13ddafa8c2fe65078ba`.
-  Authorization: On 2026-09-13, after the exact .3.1 proposal and clarification, the director authorizes unblocking and continuing the read-only work while avoiding unnecessary RGX/PGEN rebuilds. Close only verified Lua reading using focused evidence; retain all failed/excluded results and repairs. The subsequent explicit grant confirms waiving one full repository CI run solely for Lua source-reading completion. Record the exact scope in ADR0119.
+  Authorization: Exact original field in `docs/knowledge/lua-reading-commit-closeout-audit.md`.
   Verification tier: `focused`
   Focused checks: Reexecute both committed .3.1 audit recipes; exact source/reading/repair/history preservation and parent-only closure; all normal doctrines, Knowledge, memory, both histories, rendered book and current-frontier agreement.
   Canonical trigger: Director-authorized reading-only disposition of the committed .3.1 proposal; no canonical CI/receipt or fresh full Lua/PUC5.4 gate is claimed. No runtime, dependency, policy implementation or later executable verification is waived.
@@ -3244,7 +3244,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Activation commit: `a06d8d9b546fb79d0661fb40929ee5255fbf92cb`
   Goal: Validate explicitly supplied validator options before applying absent defaults.
   Dependencies: Parent .2.8 startup and supported-PUC prerequisites.
-  Acceptance: Change the validate_spec option default to absent-only; reject false with the existing typed table error and preserve strict_syntax/trace validation, successful nil/table behavior and no caller mutation.
+  Acceptance: Exact original field in `docs/knowledge/lua-validator-staged-prefix-reading-and-array-gaps.md`.
   Verification tier: `focused`
   Focused checks: Exact validator table and field cases, caller trace, source and pipeline groups6, syntax and worked book per host.
   Canonical trigger: Independent proof under .2.8.14 and historical source admission under .2.5.2.
@@ -3393,7 +3393,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Activation commit: `33557dfd84c78dda91c0629b70d857c5f85f28ee`.
   Goal: Add cycle-aware marker traversal with deterministic detachment rejection.
   Dependencies: Parent .2.27 prerequisites.
-  Acceptance: Track only the active recursion path in marker live-key validation; reject root and nested cycles without unbounded traversal, preserve shared acyclic values and existing source-attributed failure reasons. Retain controlled instruction bounds for negative diagnostic tests.
+  Acceptance: Exact original field in `docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md`.
   Verification tier: `focused`
   Focused checks: Both hosts, bounded regression, staged931, rendered example and source guards.
   Canonical trigger: Push.
@@ -3410,12 +3410,25 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `LUA-STARTUP-READING.2.27.2`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `cf6be0783646d261154007cc896989d4f7f25051`.
   Goal: Preserve JSON null in marker-specific plain-data validation.
   Dependencies: .2.27.1 committed cleanly.
   Acceptance: Recognize the established json.null sentinel before treating tables as containers; preserve nested null/false and ordinary marker fields while retaining non-plain/live/function rejection and atomic counting.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Both hosts, direct/nested null, cycle and live controls, staged931, source guards and the book.
+  Canonical trigger: Push.
+  Claim verification: none: Deterministic sentinel cases.
+  Verification: Two preimage rejections per host. Both retain null at both depths.
+  Commit: `LUA-STARTUP-READING.2.27.2: preserve JSON null in Lua staged markers`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Marker null rejects.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Marker walk treats the sentinel as a table.
+  - [x] **FIX** — Accept the sentinel as a scalar.
+  - [x] **ADDRESSED (verified)** — Null survives at both depths.
+  - [x] **NO REGRESSION** — Cycles, live data and node charges pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `LUA-STARTUP-READING.2.27.3`
   Status: `pending`
@@ -3633,7 +3646,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.27.2` | `pending` | Preserve JSON null during marker detachment. |
+| 1 | `LUA-STARTUP-READING.2.31.1` | `pending` | Reject invalid staged function payload versions. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
