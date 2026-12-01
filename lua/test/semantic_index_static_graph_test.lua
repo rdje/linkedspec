@@ -22,6 +22,7 @@ end
 
 local linkedspec = require("linkedspec")
 local json = linkedspec.json
+local sha256 = require("linkedspec.sha256")
 local semantic_index_module = require("linkedspec.semantic_index")
 
 local function options(logical_name, source_detail_ceiling, entry_rule)
@@ -333,26 +334,9 @@ check_equal(default_rule.facts.is_repetition, false, "Default neutral repetition
 check_equal(default_rule.facts.rep_min, json.null, "Default neutral minimum")
 check_equal(default_rule.facts.rep_max, json.null, "Default neutral maximum")
 
-local two_rules = "First:\n /x/\nSecond:\n /y/\n"
-local first_marker = "First:\n /x/\nMarked::\n /y/\nLater::\n /z/\n"
-local fn = "fn echo(value) { return(value) }\n"
-local single = "Single:\n /x/\n"
-local marked = "Marked::\n /y/\n"
-local called = "Marked::\n /y/ -> Marked { return(echo(match_text())) }\n"
-local cases = {
-  { "single marker", marked, "Marked::", "first_marker" },
-  { "single markerless", single, "Single:", "first_rule" },
-  { "single explicit", single, "Single:", "explicit_selector", "Single" },
-  { "single unused function", fn .. marked, "Marked::", "first_marker" },
-  { "single called function", fn .. called, "Marked::", "first_marker" },
-  { "multiple markers", first_marker, "Marked::", "first_marker" },
-  { "multiple markerless", two_rules, "First:", "first_rule" },
-  { "multiple explicit", first_marker, "Later::", "explicit_selector", "Later" },
-  { "multiple unused function", fn .. first_marker, "Marked::", "first_marker" },
-  { "multiple interleaved function", "First::\n /x/\n" .. fn .. called,
-    "Marked::", "explicit_selector", "Marked" },
-  { "missing entry", single, nil, nil, "Missing" },
-}
+local entry_fixtures = json.decode(read_file(
+  "capability_conformance/semantic_introspection/entry_selection_cases.json"
+))
 local selection_bases = {
   first_marker = "first_authored_marker",
   first_rule = "first_authored_rule",
@@ -364,15 +348,22 @@ local selection_steps = {
   explicit_selector = "entry_explicit_rule",
 }
 local decision_id = "decision:entry:spec:0"
-for _, case in ipairs(cases) do
-  local label, source, header, basis, selector = case[1], case[2], case[3], case[4], case[5]
+for _, case in ipairs(entry_fixtures.cases) do
+  local label, source, basis = case.id, case.source, case.basis
+  local header = case.header ~= json.null and case.header or nil
+  local selector = case.entry_rule ~= json.null and case.entry_rule or nil
   for _, ceiling in ipairs({ "text", "none" }) do
     local context = label .. " (" .. ceiling .. ") "
-    local index = linkedspec.semantic_index(source, options("entry-coverage.spec", ceiling, selector))
+    local index = linkedspec.semantic_index(source, options(entry_fixtures.logical_name, ceiling, selector))
     local selected = index:entry_selection()
-    local answer = index:query(linkedspec.semantic_query_request("explain", {
-      subjects = { "spec:0" }, source = { detail = ceiling },
-    })):to_json()
+    local request = linkedspec.semantic_query_request("explain", {
+      subjects = { "spec:0" }, source = { detail = ceiling, include_content_digest = ceiling == "text" },
+    })
+    local answer = index:query(request):to_json()
+    local encoded = json.encode(answer)
+    check_equal(sha256.hex(encoded), case.response_sha256[ceiling], context .. "response digest")
+    check_equal(json.encode(index:query_neutral(request:to_json()):to_json()), encoded,
+      context .. "typed and neutral response identity")
     check_equal(answer.snapshot.has_execution, false, context .. "static snapshot")
     if header == nil then
       check_equal(selected, nil, context .. "no selection")

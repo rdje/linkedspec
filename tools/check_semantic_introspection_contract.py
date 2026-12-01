@@ -16,6 +16,7 @@ from urllib.parse import quote_from_bytes
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACT_PATH = ROOT / "capability_conformance" / "semantic_introspection_contract.json"
 MODEL_PATH = ROOT / "capability_conformance" / "semantic_introspection_model.json"
+ENTRY_CASES_PATH = ROOT / "capability_conformance" / "semantic_introspection" / "entry_selection_cases.json"
 TOOLBOX_PATH = ROOT / "TOOLBOX.md"
 MCP_ADMISSION_PATH = ROOT / "capability_conformance" / "mcp_implementation_admission.json"
 CONTRACT_ID = "linkedspec-semantic-introspection-contract-v1"
@@ -1257,6 +1258,105 @@ def validate_query_cases(contract: dict[str, Any], model: dict[str, Any]) -> dic
     return hashes
 
 
+def entry_case_digests(contract: dict[str, Any], model: dict[str, Any], bundle: dict[str, Any]) -> dict[str, dict[str, str]]:
+    require_fields(bundle, {"format", "logical_name", "cases"}, "entry selection fixtures")
+    require(bundle["format"] == 1 and bundle["logical_name"] == "entry-coverage.spec", "entry fixture identity drifted")
+    cases = bundle["cases"]
+    require(isinstance(cases, list), "entry fixtures must be a list")
+    for case in cases:
+        require_fields(case, {"id", "source", "entry_rule", "header", "basis", "response_sha256"}, "entry fixture")
+    require([case["id"] for case in cases] == [
+        "single_marker", "single_markerless", "single_explicit", "single_unused_function",
+        "single_called_function", "multiple_markers", "multiple_markerless", "multiple_explicit",
+        "multiple_unused_function", "interleaved_called_function", "unknown_selector",
+    ], "entry fixture coverage/order drifted")
+    graph = next(snapshot for snapshot in model["snapshots"] if snapshot["id"] == "graph")
+    decision_id = "decision:entry:spec:0"
+    entry_records = [row for row in graph["records"] if row["id"] == decision_id or row["owner_id"] == decision_id]
+    entry_relations = [row for row in graph["relations"] if row["from_id"] == decision_id]
+    require(len(entry_records) == 3 and len(entry_relations) == 2, "entry example topology drifted")
+    explain = next(row["request"] for row in contract["query_cases"] if row["id"] == "graph_explain_entry")
+    hashes = {}
+    for case in cases:
+        context = f"entry fixture {case['id']}"
+        source = case["source"]
+        require(isinstance(source, str), f"{context} source must be text")
+        headers = list(re.finditer(r"^([A-Za-z][A-Za-z0-9_]*)(::?)$", source, re.M))
+        require(headers and len({row[1] for row in headers}) == len(headers), f"{context} lacks distinct authored headers")
+        selector = case["entry_rule"]
+        require(selector is None or isinstance(selector, str) and selector, f"{context} selector drifted")
+        first_marker = next((row for row in headers if row[2] == "::"), None)
+        if selector is None:
+            selected = first_marker or headers[0]
+            basis = "first_marker" if first_marker else "first_rule"
+        else:
+            selected = next((row for row in headers if row[1] == selector), None)
+            basis = "explicit_selector" if selected else None
+        require(case["header"] == (selected[0] if selected else None) and case["basis"] == basis,
+                f"{context} expectation disagrees with authored selection")
+
+        records, relations, sources = [], [], {}
+        if selected:
+            label = selected[1]
+            rule_id = f"rule:{label}"
+            line = source.count("\n", 0, selected.start()) + 1
+            sources["header"] = {
+                "source_id": "source:0", "logical_name": bundle["logical_name"],
+                "span": {
+                    "start_byte": len(source[:selected.start()].encode("utf-8")),
+                    "end_byte": len(source[:selected.end()].encode("utf-8")),
+                    "start_line": line, "end_line": line,
+                    "start_column": 1, "end_column": len(selected[0]) + 1,
+                },
+                "excerpt": selected[0], "content_digest": "sha256:" + hashlib.sha256(source.encode("utf-8")).hexdigest(),
+                "provenance_ids": [],
+            }
+            validate_source_ref(sources["header"], source.encode("utf-8"), bundle["logical_name"], context)
+            records = copy.deepcopy(entry_records)
+            decision, first, second = records
+            decision["facts"]["outcome"] = rule_id
+            first["facts"]["output_fact"]["value"] = basis
+            if selector is not None:
+                first["facts"].update(rule_code="entry_explicit_selector", summary=f"The caller selected {label}.")
+            resolution_code, resolution_summary = {
+                "first_marker": ("entry_first_marker", f"The first authored entry marker selects {label}."),
+                "first_rule": ("entry_first_rule", f"The first authored rule selects {label}."),
+                "explicit_selector": ("entry_explicit_rule", f"The explicit selector resolves to {label}."),
+            }[basis]
+            second["facts"].update(rule_code=resolution_code, summary=resolution_summary, input_ids=[rule_id])
+            second["facts"]["output_fact"]["value"] = rule_id
+            relations = copy.deepcopy(entry_relations)
+            for row in records + relations:
+                row["source"] = "header"
+            for row in relations:
+                row["evidence_ids"] = [rule_id]
+
+        hashes[case["id"]] = {}
+        for ceiling in ("text", "none"):
+            snapshot = {
+                "snapshot": {"id": "snapshot:0", "state": "compiled" if selected else "failed_compilation",
+                             "has_execution": False, "source_detail_ceiling": ceiling,
+                             "content_digest_available": ceiling == "text"},
+                "records": records, "relations": relations, "source_refs": sources,
+            }
+            request = {**explain, "subjects": ["spec:0"],
+                       "source": {"detail": ceiling, "include_content_digest": ceiling == "text"}}
+            response = evaluate_query(contract, snapshot, request)
+            validate_response(contract, response, f"{context}/{ceiling}")
+            require(response["ok"] is bool(selected), f"{context}/{ceiling} explain status drifted")
+            hashes[case["id"]][ceiling] = canonical_digest(response)
+    return hashes
+
+
+def validate_entry_cases(contract: dict[str, Any], model: dict[str, Any]) -> int:
+    fixtures = load_json(ENTRY_CASES_PATH)
+    actual = entry_case_digests(contract, model, fixtures)
+    for case in fixtures["cases"]:
+        case_id = case["id"]
+        require(actual[case_id] == case["response_sha256"], f"entry fixture {case_id} exact response digest drifted")
+    return sum(len(responses) for responses in actual.values())
+
+
 def validate_filesystem(contract: dict[str, Any]) -> None:
     for fixture in contract["source_fixtures"]:
         path = ROOT / fixture["path"]
@@ -1359,6 +1459,16 @@ def validate_filesystem(contract: dict[str, Any]) -> None:
     require(recurring_path.is_file(), "semantic recurring driver is missing")
     require(recurring_path.stat().st_mode & 0o111 != 0, "semantic recurring driver is not executable")
     recurring_text = recurring_path.read_text(encoding="utf-8")
+    entry_consumer_markers = (
+        "prove -Iperl t/semantic_index_perl_query.t",
+        "--test semantic_index_query shared_entry_selection_cases_match_exact_responses",
+        "test/semantic_index_query_kernel_test.dart --name 'entry evidence'",
+        'include("julia/test/semantic_index_query_public_test.jl")',
+        "puc lua/test/semantic_index_static_graph_test.lua",
+        "luajit lua/test/semantic_index_static_graph_test.lua",
+    )
+    for marker in entry_consumer_markers:
+        require(marker in recurring_text, f"{recurring['driver']} omits entry-selection consumer {marker}")
     require(
         'source "$REPO_ROOT/tools/project_data_env.sh"' in recurring_text
         and 'linkedspec_project_data_enter_run "$REPO_ROOT/tools/check_semantic_introspection_six_runtime.sh" "$@"' in recurring_text,
@@ -1632,6 +1742,7 @@ def main() -> int:
         return 0
     hashes = validate_bundle(contract, model, check_filesystem=True)
     rejected = validate_mutations(contract, model)
+    entry_cases = validate_entry_cases(contract, model)
     rollout_complete = sum(row["status"] == "complete" for row in contract["rollout"])
     admission_complete = sum(row["status"] == "complete" for row in contract["target_admissions"])
     print(
@@ -1640,6 +1751,7 @@ def main() -> int:
         f"rollout {rollout_complete} complete / {len(contract['rollout']) - rollout_complete} pending, "
         f"admission {admission_complete} complete / {len(contract['target_admissions']) - admission_complete} pending"
     )
+    print(f"semantic entry selection: {entry_cases} exact responses")
     return 0
 
 

@@ -41,3 +41,9 @@ declared5.4/unsafe formatter/full admission remain separate prerequisites.
 2026-10-29 group .2 now enables two further structural rows: current normal
 189 assertions29healthy2owned dormant; dependency fixture sources unchanged.
 Current group proof: [[lua-repeated-and-group-outcomes]]. Original .1 packet frozen.
+
+# Exact closed .2.18.1 acceptance field
+
+```text
+  Acceptance: Freeze independent reference RED/GREEN cases with differing parent and child patterns, multiple explicit targets/indices, target-only and self-target controls. Reconcile effective runtime patterns and ordered slot identities without deleting authored regex evidence or silently changing grouped/bare/blind contracts; split any additional backend repair before editing.
+```

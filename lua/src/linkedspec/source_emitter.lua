@@ -354,10 +354,15 @@ function M.classify_generated_rule_family(rule)
   if mode == "Pipe" then return "or_acode" end
   if mode == "Single" then return "and_single_acode" end
   if mode == "And" then
-    if #rule.regex_patterns <= 1 and #rule.action_edges <= 1 then
-      return "and_single_acode"
+    if #rule.action_edges > 1 then return "and_acode_seq" end
+    local slot_count = #rule.regex_slots
+    local edge = rule.action_edges[1]
+    -- A separate cross-rule action contributes its own matcher slot.
+    -- An inline action already has an authored parent slot.
+    if edge and not edge.has_parent_regex and edge.targets[1].label ~= rule.label then
+      slot_count = slot_count + 1
     end
-    return "and_acode_seq"
+    return slot_count <= 1 and "and_single_acode" or "and_acode_seq"
   end
   fail("unsupported generated rule mode '" .. tostring(mode) .. "'")
 end

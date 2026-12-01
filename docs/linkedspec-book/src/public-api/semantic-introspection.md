@@ -152,6 +152,36 @@ The answer begins with the decision, then its ordered `explanation_step` records
 relations. Every step names portable input ids and one output fact; MCP forwards these native facts and never
 invents explanation prose.
 
+Entry explanations are available on Perl, Rust, Dart, Julia, PUC Lua, and
+LuaJIT. For example, compiling the following specification without an explicit
+selector selects `Marked` by its entry marker.
+
+```text
+First:
+ /x/
+Marked::
+ /y/
+Later::
+ /z/
+```
+
+Asking to explain `spec:0` returns the decision for `rule:Marked` and two
+ordered steps. Their output facts are `entry_selection_basis = first_marker`
+and `entry_rule_id = rule:Marked`. A successful explicit selector for
+`Later` instead yields `explicit_selector` and `rule:Later`. With no entry
+markers or explicit selector the basis is `first_rule` and the selected rule
+is `rule:First`. An unknown explicit selector yields `failed_compilation`
+and the explain query returns `not_explainable`.
+
+The shared conformance cases cover ten successful shapes, including specs with
+one rule or with functions, and one unknown selector. The public query APIs on
+all six runtime legs match 22 exact responses. Where an API provides both typed
+and neutral requests, both forms give the same answer. At `text` the
+response identifies the selected header and can include the authored source
+digest. At `none` the decision facts remain available and source references
+and summaries are redacted. The original twenty semantic and MCP responses
+retain their existing digests.
+
 ### Privacy — request only permitted source detail
 
 Construction sets a maximum `none`, `identity`, `span`, or `text` ceiling. Each query requests no more than that

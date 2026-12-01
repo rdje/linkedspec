@@ -8,6 +8,9 @@ use std::fmt::Write;
 
 const CONTRACT: &str =
     include_str!("../../../capability_conformance/semantic_introspection_contract.json");
+const ENTRY_FIXTURES: &str = include_str!(
+    "../../../capability_conformance/semantic_introspection/entry_selection_cases.json"
+);
 const GRAPH: &[u8] =
     include_bytes!("../../../capability_conformance/semantic_introspection/graph.spec");
 const CALLS: &[u8] =
@@ -52,104 +55,32 @@ fn contract() -> Value {
 }
 
 #[test]
-fn every_successful_entry_selection_has_ordered_evidence() {
-    let single = "Single:\n /x/\n";
-    let marked = "Marked::\n /y/\n";
-    let plain = "First:\n /x/\nSecond:\n /y/\n";
-    let markers = format!("First:\n /x/\n{marked}Later::\n /z/\n");
-    let function = "fn echo(value) { return(value) }\n";
-    let call = "Marked::\n /y/ -> Marked { return(echo(match_text())) }\n";
-    let cases = [
-        (
-            "single marker",
-            marked.into(),
-            "Marked::",
-            "first_marker",
-            None,
-        ),
-        (
-            "single markerless",
-            single.into(),
-            "Single:",
-            "first_rule",
-            None,
-        ),
-        (
-            "single explicit",
-            single.into(),
-            "Single:",
-            "explicit_selector",
-            Some("Single"),
-        ),
-        (
-            "single unused function",
-            format!("{function}{marked}"),
-            "Marked::",
-            "first_marker",
-            None,
-        ),
-        (
-            "single called function",
-            format!("{function}{call}"),
-            "Marked::",
-            "first_marker",
-            None,
-        ),
-        (
-            "multiple markers",
-            markers.clone(),
-            "Marked::",
-            "first_marker",
-            None,
-        ),
-        (
-            "multiple markerless",
-            plain.into(),
-            "First:",
-            "first_rule",
-            None,
-        ),
-        (
-            "multiple explicit",
-            markers.clone(),
-            "Later::",
-            "explicit_selector",
-            Some("Later"),
-        ),
-        (
-            "multiple unused function",
-            format!("{function}{markers}"),
-            "Marked::",
-            "first_marker",
-            None,
-        ),
-        (
-            "interleaved called function",
-            format!("First::\n /x/\n{function}{call}"),
-            "Marked::",
-            "explicit_selector",
-            Some("Marked"),
-        ),
-    ];
+fn shared_entry_selection_cases_match_exact_responses() {
+    let fixtures: Value = serde_json::from_str(ENTRY_FIXTURES).expect("entry selection fixtures");
+    let logical_name = fixtures["logical_name"].as_str().expect("fixture identity");
     let decision_id = "decision:entry:spec:0";
     let step_ids = [
         "explanation:decision:entry:spec:0:0",
         "explanation:decision:entry:spec:0:1",
     ];
-    let mut missing = Vec::new();
-    for (name, source, header, basis, selector) in cases {
-        let label = header.split_once(':').expect("rule header").0;
-        let rule_id = format!("rule:{label}");
-        for detail in [SemanticSourceDetail::Text, SemanticSourceDetail::None] {
-            let context = format!("{name} ({detail:?})");
-            let mut options = SemanticIndexOptions::new("entry-coverage.spec", detail);
+    for case in fixtures["cases"].as_array().expect("entry cases") {
+        let name = case["id"].as_str().expect("case id");
+        let source = case["source"].as_str().expect("spec source");
+        let selector = case["entry_rule"].as_str();
+        for (ceiling, detail) in [
+            ("text", SemanticSourceDetail::Text),
+            ("none", SemanticSourceDetail::None),
+        ] {
+            let context = format!("{name} ({ceiling})");
+            let mut options = SemanticIndexOptions::new(logical_name, detail);
             if let Some(selector) = selector {
                 options = options.with_entry_rule(selector);
             }
-            let index = SemanticIndex::from_source(&source, options).expect("index constructs");
+            let index = SemanticIndex::from_source(source, options).expect("index constructs");
             let mut request = SemanticQuery::new(SemanticQueryOperation::Explain);
             request.subjects = vec!["spec:0".into()];
             request.source.detail = detail;
+            request.source.include_content_digest = detail == SemanticSourceDetail::Text;
             let answer = index.query(&request);
             assert_eq!(
                 answer,
@@ -157,15 +88,38 @@ fn every_successful_entry_selection_has_ordered_evidence() {
                 "{context}"
             );
             assert_eq!(
+                canonical_digest(&answer),
+                case["response_sha256"][ceiling]
+                    .as_str()
+                    .expect("frozen response digest"),
+                "{context}"
+            );
+            assert!(!answer.snapshot.has_execution, "{context}");
+            let Some(header) = case["header"].as_str() else {
+                assert_eq!(
+                    answer.snapshot.state,
+                    SemanticSnapshotState::FailedCompilation,
+                    "{context}"
+                );
+                assert!(
+                    !answer.ok && answer.records.is_empty() && answer.relations.is_empty(),
+                    "{context}"
+                );
+                assert_eq!(
+                    answer.diagnostics[0].fields["reason"], "not_explainable",
+                    "{context}"
+                );
+                continue;
+            };
+            let basis = case["basis"].as_str().expect("selection basis");
+            let label = header.split_once(':').expect("rule header").0;
+            let rule_id = format!("rule:{label}");
+            assert_eq!(
                 answer.snapshot.state,
                 SemanticSnapshotState::Compiled,
                 "{context}"
             );
-            assert!(!answer.snapshot.has_execution, "{context}");
-            if !answer.ok {
-                missing.push(context);
-                continue;
-            }
+            assert!(answer.ok, "{context}");
             assert_eq!(
                 answer
                     .records
@@ -238,29 +192,6 @@ fn every_successful_entry_selection_has_ordered_evidence() {
             }
         }
     }
-    assert!(missing.is_empty(), "missing entry explanation: {missing:?}");
-}
-
-#[test]
-fn missing_entry_has_no_explanation() {
-    let index = SemanticIndex::from_source(
-        "Single:\n /x/\n",
-        SemanticIndexOptions::new("missing-entry.spec", SemanticSourceDetail::Text)
-            .with_entry_rule("Missing"),
-    )
-    .expect("failed language outcome retains a semantic index");
-    let mut request = SemanticQuery::new(SemanticQueryOperation::Explain);
-    request.subjects = vec!["spec:0".into()];
-    let answer = index.query(&request);
-    assert_eq!(
-        answer.snapshot.state,
-        SemanticSnapshotState::FailedCompilation
-    );
-    assert!(!answer.snapshot.has_execution);
-    assert!(!answer.ok);
-    assert!(answer.records.is_empty());
-    assert!(answer.relations.is_empty());
-    assert_eq!(answer.diagnostics[0].fields["reason"], "not_explainable");
 }
 
 #[test]

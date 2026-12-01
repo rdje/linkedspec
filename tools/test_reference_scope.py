@@ -76,7 +76,23 @@ def historical_source_controls():
         "reference_scope_objectives", root / "tests/language-readiness/verify_objectives.py")
     audit = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(audit)
+    artifact = audit.owned_bare_edge_artifact_stage()
+    for name in artifact.SOURCES:
+        assert artifact.read_before(name) == audit.git("show", f"7186055aa^:{name}")
+    assert len(audit.falsify_current_source_stage(audit.owned_bare_edge_artifact_stage)) == 8
     factory = audit.owned_factory_source_stage()
+    compiler = "perl/LinkedSpec/Compiler.pm"
+    before = audit.git("show", f"487f2c868^:{compiler}")
+    assert factory.read_before(compiler) == before
+    current = audit.read_relative(compiler)
+    for candidate in (before, current + b"\n"):
+        try:
+            audit.perl_entry_compiler_predecessor(
+                lambda path: candidate if path == compiler else audit.read_relative(path))
+        except ValueError as error:
+            assert str(error) == "unreviewed Perl entry compiler successor: " + compiler
+        else:
+            raise AssertionError("admitted changed Perl entry compiler source")
     scope = factory.reference_scope_migration
     for name in scope.SOURCES:
         assert scope.read_before(name) == audit.git("show", f"cee27d9f7:{name}")

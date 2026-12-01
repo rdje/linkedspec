@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "logical_name": "entry-coverage.spec",
+  "cases": [
+    {"id": "single_marker", "source": "Marked::\n /y/\n", "entry_rule": null, "header": "Marked::", "basis": "first_marker",
+     "response_sha256": {"text": "8f8e1fdcef807cca05d141ccacee24a36b84ea12bb93043a97b7da8328147e99", "none": "56d298f10eb098e2934ab098545af94ca9bd816019f464de23edee1817337352"}},
+    {"id": "single_markerless", "source": "Single:\n /x/\n", "entry_rule": null, "header": "Single:", "basis": "first_rule",
+     "response_sha256": {"text": "50f12ce66af0af265d091cf7788e4fb68f0c950aaf58a1d120374bfc7d59042e", "none": "5488bc041689035e77902a480e44cf4e942d07edb081330fb7682a6b75a8e654"}},
+    {"id": "single_explicit", "source": "Single:\n /x/\n", "entry_rule": "Single", "header": "Single:", "basis": "explicit_selector",
+     "response_sha256": {"text": "5966e9ea4aeca1457209e938599021118ffd527754c196036b5083a378906fba", "none": "6a8a37f12ff14ec318c85a37f70575174f32a954131dfc06a602bd0132fc6748"}},
+    {"id": "single_unused_function", "source": "fn echo(value) { return(value) }\nMarked::\n /y/\n", "entry_rule": null, "header": "Marked::", "basis": "first_marker",
+     "response_sha256": {"text": "71e4d89d982f7bcac26926b394bf8b9149d61aa295ffe2badb471bcbd9b47aeb", "none": "56d298f10eb098e2934ab098545af94ca9bd816019f464de23edee1817337352"}},
+    {"id": "single_called_function", "source": "fn echo(value) { return(value) }\nMarked::\n /y/ -> Marked { return(echo(match_text())) }\n", "entry_rule": null, "header": "Marked::", "basis": "first_marker",
+     "response_sha256": {"text": "f12d7e2ef6690bed82ffa15fa2ae9e8441ba6168acfdef64fa94242ffe930bd5", "none": "56d298f10eb098e2934ab098545af94ca9bd816019f464de23edee1817337352"}},
+    {"id": "multiple_markers", "source": "First:\n /x/\nMarked::\n /y/\nLater::\n /z/\n", "entry_rule": null, "header": "Marked::", "basis": "first_marker",
+     "response_sha256": {"text": "d41d5d1cd97a48f56402b82512a33e2b65e25ac1e913d8db8a1fbcdf758a04be", "none": "56d298f10eb098e2934ab098545af94ca9bd816019f464de23edee1817337352"}},
+    {"id": "multiple_markerless", "source": "First:\n /x/\nSecond:\n /y/\n", "entry_rule": null, "header": "First:", "basis": "first_rule",
+     "response_sha256": {"text": "1e2be2c42786173861cee39a3e97e85020c1bc1d61fc0173973ad3acb25e8a23", "none": "454911b24754456763b062e4965543d6fc88dfe20d5ff078342128d5492a68e7"}},
+    {"id": "multiple_explicit", "source": "First:\n /x/\nMarked::\n /y/\nLater::\n /z/\n", "entry_rule": "Later", "header": "Later::", "basis": "explicit_selector",
+     "response_sha256": {"text": "fb0f90cd73a031fe4191a0d5c8c7f6bad9d710818961cc3346f8635ad98f8824", "none": "71c141f8508df169c37f4f0c6f057a75c3b7284e2e48c73fb635f13bc3dda402"}},
+    {"id": "multiple_unused_function", "source": "fn echo(value) { return(value) }\nFirst:\n /x/\nMarked::\n /y/\nLater::\n /z/\n", "entry_rule": null, "header": "Marked::", "basis": "first_marker",
+     "response_sha256": {"text": "721edebe768e1dd71150f0a883c543143ea1417d3546954fa523b683162771e8", "none": "56d298f10eb098e2934ab098545af94ca9bd816019f464de23edee1817337352"}},
+    {"id": "interleaved_called_function", "source": "First::\n /x/\nfn echo(value) { return(value) }\nMarked::\n /y/ -> Marked { return(echo(match_text())) }\n", "entry_rule": "Marked", "header": "Marked::", "basis": "explicit_selector",
+     "response_sha256": {"text": "a2166b67c989555caf90ca96a849daae7416c9cdc5c93c32824fa84daa009b18", "none": "187aec12b48c3399e5b9aee61cc58a42864c1d34f0519be0c6c432b7dc161c44"}},
+    {"id": "unknown_selector", "source": "Single:\n /x/\n", "entry_rule": "Missing", "header": null, "basis": null,
+     "response_sha256": {"text": "e1800cdc59a4660302786ae6e2cf55f5993eecfb517e9fdf72d29bf2386f029e", "none": "4219d7a9324fbff218d11f3b101e7373288f410bfeb67a1fe7da1c1016013ae1"}}
+  ]
+}

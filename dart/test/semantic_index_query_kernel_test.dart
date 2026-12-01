@@ -9,48 +9,15 @@ import 'package:test/test.dart';
 
 void main() {
   group('entry evidence', () {
-    const single = 'Single:\n /x/\n';
-    const marked = 'Marked::\n /y/\n';
-    const plain = 'First:\n /x/\nSecond:\n /y/\n';
-    const markers = 'First:\n /x/\n${marked}Later::\n /z/\n';
-    const function = 'fn echo(value) { return(value) }\n';
-    const call = 'Marked::\n /y/ -> Marked { return(echo(match_text())) }\n';
-    const cases = [
-      ('single marker', marked, 'Marked::', 'first_marker', null),
-      ('single markerless', single, 'Single:', 'first_rule', null),
-      ('single explicit', single, 'Single:', 'explicit_selector', 'Single'),
-      (
-        'single unused function',
-        '$function$marked',
-        'Marked::',
-        'first_marker',
-        null,
-      ),
-      (
-        'single called function',
-        '$function$call',
-        'Marked::',
-        'first_marker',
-        null,
-      ),
-      ('multiple markers', markers, 'Marked::', 'first_marker', null),
-      ('multiple markerless', plain, 'First:', 'first_rule', null),
-      ('multiple explicit', markers, 'Later::', 'explicit_selector', 'Later'),
-      (
-        'multiple unused function',
-        '$function$markers',
-        'Marked::',
-        'first_marker',
-        null,
-      ),
-      (
-        'interleaved called function',
-        'First::\n /x/\n$function$call',
-        'Marked::',
-        'explicit_selector',
-        'Marked',
-      ),
-    ];
+    final fixture =
+        jsonDecode(
+              File(
+                '../capability_conformance/semantic_introspection/entry_selection_cases.json',
+              ).readAsStringSync(),
+            )
+            as Map<String, Object?>;
+    final cases = (fixture['cases']! as List<Object?>)
+        .cast<Map<String, Object?>>();
     const decisionId = 'decision:entry:spec:0';
     const stepIds = [
       'explanation:decision:entry:spec:0:0',
@@ -60,12 +27,18 @@ void main() {
       SemanticSourceDetail.text,
       SemanticSourceDetail.none,
     ]) {
-      for (final (name, source, header, basis, selector) in cases) {
+      for (final entryCase in cases) {
+        final name = entryCase['id']! as String;
+        final source = entryCase['source']! as String;
+        final selector = entryCase['entry_rule'] as String?;
+        final header = entryCase['header'] as String?;
+        final basis = entryCase['basis'] as String?;
+        final digests = entryCase['response_sha256']! as Map<String, Object?>;
         test('$name (${detail.wireName})', () {
           final index = SemanticIndex.fromSource(
             source,
             options: SemanticIndexOptions(
-              logicalName: 'entry-coverage.spec',
+              logicalName: fixture['logical_name']! as String,
               sourceDetailCeiling: detail,
               entryRule: selector,
             ),
@@ -73,12 +46,30 @@ void main() {
           final request = SemanticQuery(
             operation: SemanticQueryOperation.explain,
             subjects: const ['spec:0'],
-            source: SemanticQuerySource(detail: detail),
+            source: SemanticQuerySource(
+              detail: detail,
+              includeContentDigest: detail == SemanticSourceDetail.text,
+            ),
           );
           final answer = index.query(request);
           expect(answer, index.queryNeutral(request.toJson()));
-          expect(answer.snapshot.state, SemanticSnapshotState.compiled);
+          expect(_canonicalDigest(answer.toJson()), digests[detail.wireName]);
           expect(answer.snapshot.hasExecution, isFalse);
+          if (header == null) {
+            expect(
+              answer.snapshot.state,
+              SemanticSnapshotState.failedCompilation,
+            );
+            expect(answer.ok, isFalse);
+            expect(answer.records, isEmpty);
+            expect(answer.relations, isEmpty);
+            expect(
+              answer.diagnostics.single.fields['reason'],
+              'not_explainable',
+            );
+            return;
+          }
+          expect(answer.snapshot.state, SemanticSnapshotState.compiled);
           expect(
             answer.ok,
             isTrue,
@@ -144,29 +135,6 @@ void main() {
           }
         });
       }
-      test('unknown selector (${detail.wireName})', () {
-        final index = SemanticIndex.fromSource(
-          single,
-          options: SemanticIndexOptions(
-            logicalName: 'entry-coverage.spec',
-            sourceDetailCeiling: detail,
-            entryRule: 'Missing',
-          ),
-        );
-        final answer = index.query(
-          SemanticQuery(
-            operation: SemanticQueryOperation.explain,
-            subjects: const ['spec:0'],
-            source: SemanticQuerySource(detail: detail),
-          ),
-        );
-        expect(answer.snapshot.state, SemanticSnapshotState.failedCompilation);
-        expect(answer.snapshot.hasExecution, isFalse);
-        expect(answer.ok, isFalse);
-        expect(answer.records, isEmpty);
-        expect(answer.relations, isEmpty);
-        expect(answer.diagnostics.single.fields['reason'], 'not_explainable');
-      });
     }
   });
 

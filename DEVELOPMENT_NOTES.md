@@ -10,6 +10,30 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-11-30 — gate shared entry selection explanations
+
+One authored fixture drives the public cases on all native runtimes. The
+neutral checker derives each selected header and response independently.
+Exact text responses bind the registered source digest. None responses preserve
+the decision facts and redact source data. Unknown selection remains failed
+at both ceilings. The six-runtime matrix runs the extension beside the original
+twenty cases. The historical source-image gate pins the canonical driver, so
+canonical verification enables its existing `LINKEDSPEC_RUN_SEMANTIC_MATRIX=1`
+switch. Independent Lua and Julia carrier proofs retain their owners.
+
+The historical replay controls also reproduced drift at the clean activation.
+The exact successor views cover the artifact guard, its test, and the Dart
+matcher from 7186055aa, two Lua interpreter and compiled-spec fixes from
+4f309638d and 00cac4c3b, and the Perl compiler fix from 487f2c868. The earlier
+proof inputs come from Git. Source controls reject unreviewed successor bytes.
+
+Canonical Lua also reproduced a generated family regression after child matcher
+resolution. Classify AND by authored slots plus a separate cross-rule action.
+An inline action already owns a slot. The exact emitter image preserves earlier
+audit inputs, and the active Lua family matrix covers both shapes. The main Lua
+suite exercises the written target for corpus endpoints, compiled edges, cursor
+traces, and active child reuse. Local marker traces use a selected self slot.
+
 ## 2026-11-30 — explain every successful Julia entry selection
 
 Julia entry evidence now comes from the compiled selection regardless of rule or function count. The new list and explain matrix confirms seven omitted success shapes at text and none before the change. After the repair, the complete grouped suites pass 1,643 focused assertions, including all twenty frozen responses. Shared query admission and independent carrier proof retain their owners.

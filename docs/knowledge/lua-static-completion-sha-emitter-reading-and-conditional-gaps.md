@@ -166,7 +166,9 @@ admission consumer checks all twenty response digests on both hosts. Broader
 native/generated/transport proof remains
 `.2.19.3`-owned. Perl, Rust and Dart now use the compiler's selected entry
 under `.2.19.4.2` through `.2.19.4.4`, and Julia does so under `.2.17.1`.
-Shared query admission remains `.2.19.4.5`-owned.
+Shared query admission `.2.19.4.5` freezes 22 exact public answers across
+all six runtime legs. See [[semantic-introspection-neutral-contract]] for the
+authored cases and recurring checks.
 
 ## Proof scope and exact replay
 
@@ -243,4 +245,22 @@ not close source/runtime repairs or the earlier failed observation tests.
 
 ```text
   Verification: Both hosts agree on 22 cases. Seven of ten compiled shapes omit the decision at both ceilings, with three multi-rule controls and one failed selection. Adding 3 records and 2 relations to each of calls, runtime, privacy and privacy_limited in an isolated oracle comparison preserves all twenty existing response digests.
+```
+
+# Exact closed .2.19.1 decision field
+
+```text
+  Decision: Retain a decision and two ordered steps for every successful selected entry. Use the existing selected rule, basis and authored header reference. A failed selection supplies no entry decision. Preserve the twenty frozen queries and model/hash inputs. In the Lua implementation compare complete projections to targeted authored entry additions for the four affected fixture profiles; admit the new shared queries only after counterpart coverage.
+```
+
+# Exact closed .2.19.1 acceptance field
+
+```text
+  Acceptance: Enumerate single/multiple rules, unused/used functions, explicit selector, first marker and first authored rule; independently define expected decision/source/step topology and affected models, hashes, queries and carriers. Preserve existing evidence and coordinate one coherent contract disposition before implementation.
+```
+
+# Exact closed .2.19.2 acceptance field
+
+```text
+  Acceptance: Emit the three existing entry records and two relations on every successful selection, using the retained selection and header evidence. Preserve failure, privacy and canonical order. Compare full affected Lua fixtures against explicit added expectations and keep the twenty shared query digests exact. Keep helper-only projection under startup .22 separate.
 ```

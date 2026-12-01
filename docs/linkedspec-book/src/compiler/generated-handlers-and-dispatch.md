@@ -41,6 +41,21 @@ family mismatches. Generated-source failures use stable emission, compile/load,
 plan-validation, and execution stages with source identity and available rule/
 family attribution. Lua Default blind repetition uses `rep_bcode`; ordinary Default regex scanning keeps `default`. Regenerate older Lua Default blind modules that contain the wrong `and_bcode` row: the corrected validator rejects them with `generated_plan_family_mismatch` at `validate_generated_plan`. The ten-family vocabulary, minimal plan and format 2 are unchanged.
 
+Lua classifies an AND rule with one authored regex slot and its inline action
+as `and_single_acode`. The action can resolve to a matcher in another rule.
+
+```text
+Top:AND
+ /one/ -> Child { return("one") }
+Child: /one/
+```
+
+A separate cross-rule action after a standalone regex contributes another slot.
+The rule then classifies as `and_acode_seq`. If a Lua module generated during the
+inline-action regression reports `and_acode_seq` for the example above,
+regenerate it from its specification before executing it with the corrected
+runtime. Plan validation reports `generated_plan_family_mismatch` for that row.
+
 Conformance remains interpreter-first. The neutral direct fixture proves result,
 trace roles, and identity. The initial generated corpus subset contains eight
 named fixtures; Rust must broaden to the complete 105-case manifest, while new

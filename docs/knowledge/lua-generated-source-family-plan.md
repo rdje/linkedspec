@@ -10,6 +10,7 @@ answers:
   - how is the generated Lua all-family matrix tested
   - why must Lua generated repetition classification use mode names
   - does generated Lua preserve variadic rest arrays
+  - how does Lua classify inline and separate cross-rule AND actions in a generated plan
 date: 2026-07-19
 status: current at generated-source v2
 tags: [lua, generated-source, family-plan, direct-execution, trace, variadic, PUC-Lua, LuaJIT]
@@ -72,3 +73,12 @@ boolean warning above. Existing ten-family vocabulary/format2/minimal rows are
 unchanged; current mechanism/artifact proof:
 [[lua-default-blind-generated-family-gap]]. Affected old modules require
 regeneration and reject typed family mismatch with the corrected runtime.
+
+LUA-STARTUP-READING.2.19.4.5 repairs the AND family regression introduced by
+the explicit child matcher resolution in `00cac4c3b`. The plan counts authored
+slots and separate cross-rule actions. Compiled `regex_patterns` can include a
+child matcher for an action that already has an authored parent slot. Counting
+that matcher twice changes a single action to a sequence. The original cursor
+suite exercises the single inline action on both hosts. The active all-family
+matrix in `lua/test/run.lua` also exercises a separate cross-rule action after
+a standalone regex, through direct plans and freshly emitted modules.

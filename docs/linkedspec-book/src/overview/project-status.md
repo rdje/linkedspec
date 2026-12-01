@@ -2234,8 +2234,9 @@ supported-route/public proof.
 steps for every successful entry selection. This includes single-rule specs
 and specs with user-defined functions. The selected rule supplies the source
 evidence under the requested detail. Unknown selectors still fail. Julia
-`.2.17.2` owns independent carrier verification, and Lua `.2.19.4.5` owns
-shared query admission.
+`.2.17.2` owns independent carrier verification. Shared query admission under
+Lua `.2.19.4.5` checks 22 exact responses on all six runtime legs, covering
+ten successful entry selections and one unknown selector at `text` and `none`.
 
 **Known shared limitation — semantic query budgets:** Julia, both installed Lua
 hosts and the neutral evaluator can return two explanation relations with

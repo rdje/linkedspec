@@ -153,25 +153,9 @@ subtest 'unknown explicit selector yields a failed static snapshot' => sub {
  }
 };
 
-subtest 'successful entry selection has ordered evidence in every spec shape' => sub {
- my $single = "Single:\n /x/\n";
- my $marked = "Marked::\n /y/\n";
- my $two_plain = "First:\n /x/\nSecond:\n /y/\n";
- my $multiple_markers = "First:\n /x/\n${marked}Later::\n /z/\n";
- my $function = "fn echo(value) { return(value) }\n";
- my $call = "Marked::\n /y/ -> Marked { return(echo(match_text())) }\n";
- my @cases = (
-  ['single marker', $marked, 'Marked::', 'first_marker'],
-  ['single markerless', $single, 'Single:', 'first_rule'],
-  ['single explicit', $single, 'Single:', 'explicit_selector', 'Single'],
-  ['single unused function', $function . $marked, 'Marked::', 'first_marker'],
-  ['single called function', $function . $call, 'Marked::', 'first_marker'],
-  ['multiple markers', $multiple_markers, 'Marked::', 'first_marker'],
-  ['multiple markerless', $two_plain, 'First:', 'first_rule'],
-  ['multiple explicit', $multiple_markers, 'Later::', 'explicit_selector', 'Later'],
-  ['multiple unused function', $function . $multiple_markers, 'Marked::', 'first_marker'],
-  ['interleaved called function', "First::\n /x/\n" . $function . $call,
-   'Marked::', 'explicit_selector', 'Marked'],
+subtest 'shared entry selection cases have exact public responses' => sub {
+ my $fixtures = read_json(
+  "$Bin/../capability_conformance/semantic_introspection/entry_selection_cases.json",
  );
  my %second_code = (
   first_marker => 'entry_first_marker', first_rule => 'entry_first_rule',
@@ -180,23 +164,30 @@ subtest 'successful entry selection has ordered evidence in every spec shape' =>
  my ($governed) = grep { $_->{id} eq 'graph_explain_entry' } @{$contract->{query_cases}};
  my $decision_id = 'decision:entry:spec:0';
  my @step_ids = map { "explanation:$decision_id:$_" } (0, 1);
- foreach my $case (@cases) {
-  my ($name, $source, $header, $basis, $selector) = @$case;
-  my ($label) = $header =~ /\A([^:]+)/;
-  my $rule_id = "rule:$label";
+ foreach my $case (@{$fixtures->{cases}}) {
+  my ($name, $source, $header, $basis, $selector) = @$case{qw(id source header basis entry_rule)};
   foreach my $ceiling (qw(text none)) {
    my $context = "$name ($ceiling)";
    my $index = LinkedSpec::semantic_index(\$source,
-    logical_name => 'entry-coverage.spec', source_detail_ceiling => $ceiling,
+    logical_name => $fixtures->{logical_name}, source_detail_ceiling => $ceiling,
     defined($selector) ? (top_rule => $selector) : (),
    );
    my $request = clone_plain($governed->{request});
    $request->{subjects} = ['spec:0'];
    $request->{source}{detail} = $ceiling;
+   $request->{source}{include_content_digest} = $ceiling eq 'text' ? JSON::PP::true : JSON::PP::false;
    my $answer = $index->query($request);
-   is($answer->{snapshot}{state}, 'compiled', "$context: compiled snapshot");
+   is(canonical_digest($answer), $case->{response_sha256}{$ceiling}, "$context: exact response digest");
    ok(!$answer->{snapshot}{has_execution}, "$context: selector evidence is static");
+   if (!defined($header)) {
+    is($answer->{snapshot}{state}, 'failed_compilation', "$context: unknown selector fails");
+    is($answer->{diagnostics}[0]{fields}{reason}, 'not_explainable', "$context: failed selection has no explanation");
+    next;
+   }
+   is($answer->{snapshot}{state}, 'compiled', "$context: compiled snapshot");
    ok($answer->{ok}, "$context: successful selection can be explained") or next;
+   my ($label) = $header =~ /\A([^:]+)/;
+   my $rule_id = "rule:$label";
    is_deeply([map { $_->{id} } @{$answer->{records}}], [$decision_id, @step_ids],
     "$context: entry decision and ordered steps");
    my ($decision, @steps) = @{$answer->{records}};

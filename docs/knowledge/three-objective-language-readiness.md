@@ -2,6 +2,7 @@
 id: three-objective-language-readiness
 title: Three bounded probes compose existing primitives while preserving authoring costs and open defects
 answers:
+  - "which November 30 source images blocked historical replay and how were they restored"
   - "why did hard diagnostic adoption reject historical staged source inputs"
   - "how does diagnostic CI admission preserve committed runtime and contract predecessors"
   - "why did constructor admission reject committed mixed control sources"
@@ -450,3 +451,15 @@ The isolated recovery command restores the original 134 inputs byte for
 byte, rejects a distinct mutation of each Lua input, and makes zero original
 log reads or tracked writes. Historical runtime results retain their dates.
 Lua carrier execution proof remains with `.2.24.6`.
+
+## November 30 committed defect successors
+
+`LUA-STARTUP-READING.2.19.4.5` owns the canonical replay blocker at
+`f922353de`. The bare-edge corpus source links in `7186055aa` changed the
+artifact guard and its test and the Dart matcher. Lua's `4f309638d` and
+`00cac4c3b` changed the interpreter and compiled-spec projection. Perl's
+`487f2c868` changed the compiler
+to expose real failed entry selection. The replay checks each exact successor
+and retrieves its prior source image from Git. The historical control still
+rejects a changed canonical driver. Run `bash tools/run_python_project_data.sh
+tools/test_reference_scope.py` and the isolated replay command above.

@@ -12,6 +12,14 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-11-30 — gate shared entry selection explanations
+
+LUA-STARTUP-READING.2.19.4.5 adds eleven authored sources and 22 exact answers
+to the neutral and native semantic query checks on six runtime legs. The
+original semantic contract, model, and MCP transport inputs stay byte-exact.
+Lua's generated AND plan now retains the single-action family when compilation
+appends a child matcher for an inline action.
+
 ## 2026-11-30 — explain every successful Julia entry selection
 
 JULIA-STARTUP-READING.2.17.1 emits the entry decision and two steps for every successful Julia selection. Focused tests cover typed and neutral queries, privacy, failed selection, complete projections and all twenty frozen responses.

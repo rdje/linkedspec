@@ -14,7 +14,8 @@ answers:
   - why are there 81 semantic introspection mutations
   - how is semantic introspection TOOLBOX current state guarded
   - does the semantic toolbox guard change the contract mutation count
-date: 2026-07-21
+  - where do all six runtimes check exact public entry selection explanations
+date: 2026-11-30
 status: current complete neutral contract; all six runtimes admitted and public rollout closed
 tags: [introspection, semantic-api, conformance, fixtures, mutations, privacy, parity, FUTURE-PARITY-BACKLOG]
 evidence: "FUTURE-PARITY-BACKLOG.10.2 freezes linkedspec-semantic-model-v1 and linkedspec-semantic-query-v1 in semantic_introspection_contract.json/model.json; later backend, recurring, MCP, and public leaves preserve that authority. FUTURE-PARITY-BACKLOG.10.10 completes the current checker at six groups, 20 exact response digests, 128 rejected mutations, public rollout 9/9, and native admission 6/6."
@@ -62,6 +63,18 @@ The neutral leaf itself deliberately admitted no native backend. Subsequent exac
 Rust, Dart, Julia, PUC Lua, and LuaJIT across typed/raw-neutral static and observed-runtime answers. Native and MCP
 recurring proofs are complete, and public rollout is complete at 9/9 with admission 6/6; no second evaluator or
 semantic owner was introduced.
+
+The entry-selection extension under LUA-STARTUP-READING.2.19.4.5 uses
+`capability_conformance/semantic_introspection/entry_selection_cases.json` for eleven authored
+cases. The existing evaluator derives the selected header, ordered explanation steps and exact
+answer at each of two ceilings. Text requests include the authored source digest; none requests
+preserve the selected rule and basis with source and summaries redacted. Unknown selection yields
+the failed snapshot and `not_explainable`. Each public query API compares all 22 digests.
+Typed and raw-neutral paths agree where both are provided. The six-runtime matrix runs the
+cases on Perl, Rust, Dart, Julia, PUC Lua and LuaJIT. Canonical CI runs the neutral checker and
+includes this native matrix with `LINKEDSPEC_RUN_SEMANTIC_MATRIX=1`. The existing switch
+preserves the canonical driver's exact historical source-image identity.
+The original contract, model and MCP transport inputs remain byte-identical.
 
 Related facts: [[semantic-introspection-api-mcp-direction]], [[semantic-introspection-static-rule-authority]],
 [[semantic-introspection-generated-plan-authority]],

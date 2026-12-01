@@ -1345,8 +1345,8 @@ Top::
     assert_equal(linkedspec.is_corpus_fixture_execution_result(scalar), true, "fixture record identity")
     assert_equal(scalar.actual_value, "scalar-ok", "scalar value")
     assert_equal(scalar.matched, true, "scalar matched")
-    assert_equal(scalar.cursor_code_unit, 1, "scalar byte endpoint")
-    assert_equal(scalar.cursor_char_offset, 1, "scalar character endpoint")
+    assert_equal(scalar.cursor_code_unit, 6, "scalar target match byte endpoint")
+    assert_equal(scalar.cursor_char_offset, 6, "scalar target match character endpoint")
     assert_equal(scalar.failure_stage, nil, "scalar failure stage")
 
     local aggregate = linkedspec.corpus_fixture_result(execution, "nested_aggregate_output")
@@ -4337,7 +4337,10 @@ test("compiled spec preserves ordered rules modes dependencies and ActionIR payl
   assert_equal(compiled:rule("Top").mode_metadata.is_and, true, "mode and")
   assert_equal(compiled:rule("Top").mode_metadata.rep_min, 1, "mode minimum")
   assert_equal(compiled:rule("Top").mode_metadata.rep_max, 2, "mode maximum")
-  assert_equal(compiled:rule("Top").action_edges[1].regex_index, 0, "same-line parent regex")
+  local compiled_top = compiled:rule("Top")
+  local edge = compiled_top.action_edges[1]
+  assert_equal(edge.parent_regex_index, 0, "same-line parent regex")
+  assert_equal(compiled_top.regex_patterns[edge.regex_index + 1], "x", "resolved child regex")
   assert_equal(compiled.dependency_regex_state.dependency_regex_map.Top.patterns[1], "x", "dependency pattern")
 
   local payloads = linkedspec.compiled_spec.action_payloads(compiled:rule("Top"))
@@ -4577,6 +4580,11 @@ AndSingle:AND
  /one/ -> AndSingleDone { return("and-single") }
 AndSingleDone: /one/
 
+AndSeparate:AND
+ /one/
+ -> AndSeparateDone { return("and-separate") }
+AndSeparateDone: /two/
+
 AndSeq:AND
  /a/ -> AndSeqFirst
  /[ \t]+b/ -> AndSeqSecond { return("and-seq") }
@@ -4636,6 +4644,7 @@ RepAndBlindB:& /b/ LE { return("B") }
     { label = "DefaultRoot", family = "default", input = "hello one hello two" },
     { label = "OrAcode", family = "or_acode", input = "go" },
     { label = "AndSingle", family = "and_single_acode", input = "one" },
+    { label = "AndSeparate", family = "and_acode_seq", input = "two" },
     { label = "AndSeq", family = "and_acode_seq", input = "a b" },
     { label = "AndBcode", family = "and_bcode", input = "a b" },
     { label = "OrBcode", family = "or_bcode", input = "a" },
@@ -5732,7 +5741,7 @@ test("runtime trace events expose exact interpreter decisions without changing r
     fail("missing trace event " .. topic .. (details and (" containing " .. details) or ""))
   end
 
-  -- Match the caller's prefix before running its action and dispatching Child.
+  -- The written child slot covers the full prefix before the action.
   local source = [[
 Top::AND
  I { mark_here(init_mark) }
@@ -5744,18 +5753,15 @@ Top::AND
    rewind_entry_start()
    mark_here(action_mark)
  }
- @capture_slice
- @mark(slot_mark)
  E {
    return({
      "body" : body,
-     "action_mark" : mark_pos(action_mark),
-     "slot_mark" : mark_pos(slot_mark)
+     "action_mark" : mark_pos(action_mark)
    })
  }
 
 Child:
- /CHILD[ ]*/
+ /BEGIN[ ]*CHILD[ ]*/
  E { return("child") }
 
 Boundary: /STOP/
@@ -5779,7 +5785,7 @@ Boundary: /STOP/
   find_event(
     traced_emitter,
     "lua_runtime:regex_match",
-    "rule=Top cursor_policy=consume mode=AND expected_index=0"
+    "rule=Top cursor_policy=consume mode=AND expected_index=1"
   )
   find_event(
     traced_emitter,
@@ -5795,8 +5801,21 @@ Boundary: /STOP/
   find_event(traced_emitter, "lua_runtime:source_boundary", "helper=capture_until_boundary rule=Top")
   find_event(traced_emitter, "lua_runtime:source_boundary", "found=1")
   find_event(traced_emitter, "lua_runtime:mark_capture", "source=helper rule=Top helper=mark_here")
-  find_event(traced_emitter, "lua_runtime:mark_capture", "source=rule_slot rule=Top kind=capture_boundary")
-  find_event(traced_emitter, "lua_runtime:mark_capture", "source=rule_slot rule=Top kind=named_mark")
+
+  local marker_source = [[
+Top::AND
+ /a/ -> Top[0] { cursor_pos() }
+ @capture_slice
+ @mark(slot_mark)
+ E { return(mark_pos(slot_mark)) }
+]]
+  local marker_engine = linkedspec.runtime_engine(linkedspec.compile_spec(linkedspec.parse_spec(marker_source)))
+  local marker_emitter = emitter()
+  local marker_result = linkedspec.runtime_parse(marker_engine, "a", { trace = marker_emitter })
+  assert_equal(marker_result.value, 1, "selected local slot marks its end")
+  assert_equal(marker_result.value, linkedspec.runtime_parse(marker_engine, "a").value, "marker trace preserves its result")
+  find_event(marker_emitter, "lua_runtime:mark_capture", "source=rule_slot rule=Top kind=capture_boundary")
+  find_event(marker_emitter, "lua_runtime:mark_capture", "source=rule_slot rule=Top kind=named_mark")
 
   local enter_count = 0
   local exit_count = 0
@@ -5817,7 +5836,7 @@ Boundary: /STOP/
   local miss_event = find_event(
     miss_emitter,
     "lua_runtime:regex_match",
-    "rule=Top cursor_policy=consume mode=AND expected_index=0"
+    "rule=Top cursor_policy=consume mode=AND expected_index=1"
   )
   assert_contains(miss_event.details, "taken=0", "regex no-match decision")
 
@@ -6329,7 +6348,7 @@ end)
 test("runtime input cursor views and explicit controls are Unicode exact", function()
   local source = [[
 Top::AND
- /é/ -> Value { return(call(Value)) }
+ /é/ -> Top[0] { return(call(Value)) }
 
 Value:OR+
  /ab🙂/
@@ -7419,7 +7438,7 @@ Top::
 Child:
  /b/
  E { return(["child", match_text(), cursor_pos()]) }
-]], "ab")
+]], "bb")
   assert_json_equal(current.value, json.decode(
     '[["child","b",2],["child","b",2],2]'
   ), "current action-edge child value and return channel")
@@ -7459,7 +7478,7 @@ Other:
 Child:
  /c/
  E { return("child") }
-]], "abc")
+]], "cbc")
   assert_json_equal(unrelated.value, json.decode('["other","child",3]'), "unrelated named call")
   assert_equal(unrelated.cursor_code_unit, 3, "unrelated named call cursor")
   assert_equal(count_rule_entries(unrelated_events, "Other"), 1, "unrelated rule call count")

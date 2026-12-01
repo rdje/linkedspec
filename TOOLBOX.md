@@ -920,6 +920,8 @@ primary adapter. See [[inter-match-gap-lua-implementation-plan]].
   source policy, pages/budgets, backend rollout metadata, or future native/MCP consumers.
 - **HOW:** `bash tools/run_python_project_data.sh tools/check_semantic_introspection_contract.py`.
 - **OUTPUT:** `semantic introspection contract: 6 fixture groups, 20 exact queries, 128 rejected mutations, rollout 9 complete / 0 pending, admission 6 complete / 0 pending`.
+  The following line reports `semantic entry selection: 22 exact responses`
+  for the shared successful and unknown entry-selector cases.
 - **PUBLIC NO-DRIFT:** the same independent checker requires 28 current documents, nine worked example families,
   native and MCP six-runtime recurring drivers, and the accepted-but-unscaffolded backend-companion boundary. It
   rejects omitted surfaces/markers, stale current claims, example drift, recurring-proof loss, companion-boundary

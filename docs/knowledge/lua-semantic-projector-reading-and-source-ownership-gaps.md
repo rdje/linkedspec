@@ -382,3 +382,9 @@ these document checks closes a source/runtime repair or the earlier failed tests
 ```text
   Verification: 48 exact inputs agree with Perl after 35 value mismatches at the preimage. Both hosts pass 136 active-edge checks, 235 ordered structure, 112 duplicate slot and 207 static assertions. Both hosts and Perl pass seven exact book inputs.
 ```
+
+# Exact closed .2.17.1 acceptance field
+
+```text
+  Acceptance: Freeze exact failing and control source spans independently; handle grouped, noncapturing and whitespace-prefixed regexes plus nested calls, quoted/comment decoys and repeated helper names. Preserve source ownership rather than skipping an arbitrary first call or weakening correlation failures.
+```

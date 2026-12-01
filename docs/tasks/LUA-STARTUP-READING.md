@@ -2144,7 +2144,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Task cap: Route exact original verification log rows to the coverage card.
   Goal: Repair lexical boundaries used by semantic action-call source matching.
   Dependencies: Parent .2.17 prerequisites and typed/source occurrence census.
-  Acceptance: Freeze exact failing and control source spans independently; handle grouped, noncapturing and whitespace-prefixed regexes plus nested calls, quoted/comment decoys and repeated helper names. Preserve source ownership rather than skipping an arbitrary first call or weakening correlation failures.
+  Acceptance: Exact original field in `docs/knowledge/lua-semantic-projector-reading-and-source-ownership-gaps.md`.
   Verification tier: `focused`
   Focused checks: Public call-core exact sources, staged/generated call projection, static graph, native comparison and book on both hosts.
   Canonical trigger: None. Independent carrier proof remains .2.17.2-owned.
@@ -2183,7 +2183,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Activation commit: `ab42666177628fcdafb43460e331d99c9ce9caa1`.
   Goal: Repair same-line action matcher selection from explicit target-slot authority.
   Dependencies: Parent .2.18 prerequisites and compiler/runtime/descriptor ownership census.
-  Acceptance: Freeze independent reference RED/GREEN cases with differing parent and child patterns, multiple explicit targets/indices, target-only and self-target controls. Reconcile effective runtime patterns and ordered slot identities without deleting authored regex evidence or silently changing grouped/bare/blind contracts; split any additional backend repair before editing.
+  Acceptance: Exact original field in `docs/knowledge/lua-and-required-dependency-steps.md`.
   Verification tier: `focused`
   Focused checks: Native and reconstructed Perl Get comparison; active-edge, sparse AND, duplicate slot, static graph and rendered book.
   Canonical trigger: None. Independent supported-carrier proof remains .2.18.2-owned.
@@ -2208,13 +2208,13 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.19`
-  Status: `active` / bounded expectation established; Lua implementation next
+  Status: `active` / implementation and shared admission complete; independent carriers pending
   Goal: Make Lua entry-explanation coverage independent of unrelated function and rule counts.
   Evidence: Reading .1.19 on both installed hosts retains selected entry Top and normal execution for single-rule, two-rule and two-rule-plus-unused-function sources. Only the function-free two-rule query returns an entry decision and two explanation steps; the others return semantic_query_invalid/not_explainable. semantic_static_projection.lua conditionally calls add_entry_explanation only when parsed.functions is empty and compiled rule count exceeds one.
   Children: `.2.19.1` coordinated expectations/impact; `.2.19.2` implementation; `.2.19.3` independent proof; `.2.19.4` shared counterpart coverage.
   Dependencies: Startup .3/.4/.5 and .2.2 supported-PUC proof; coordinate Julia .2.17.1 and shared startup .22 without merging their separate omissions.
   Acceptance: Explicitly resolve entry-evidence coverage and frozen-model/hash implications, then retain truthful selection basis, selected rule and deterministic explanation records across the agreed supported cases. No current limitation is silently ratified or fixture silently refreshed.
-  Verification: .2.19.1 verifies the omission and neutral query impact. .2.19.2 implements the agreed successful-selection coverage.
+  Verification: .2.19.1-.2 and .2.19.4 cover implementation and recurring shared cases. Independent carrier proof stays .2.19.3-owned.
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.19.1`
@@ -2222,8 +2222,8 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Activation commit: `7186055aa77af3dd78ef0b014495b75755738d25`.
   Goal: Bound entry-explanation expectations and shared frozen-model impact before source repair.
   Dependencies: Parent .2.19 prerequisites; retrieve Julia .2.17.1's coverage decision and current neutral authorities.
-  Acceptance: Enumerate single/multiple rules, unused/used functions, explicit selector, first marker and first authored rule; independently define expected decision/source/step topology and affected models, hashes, queries and carriers. Preserve existing evidence and coordinate one coherent contract disposition before implementation.
-  Decision: Retain a decision and two ordered steps for every successful selected entry. Use the existing selected rule, basis and authored header reference. A failed selection supplies no entry decision. Preserve the twenty frozen queries and model/hash inputs. In the Lua implementation compare complete projections to targeted authored entry additions for the four affected fixture profiles; admit the new shared queries only after counterpart coverage.
+  Acceptance: Exact original field in `docs/knowledge/lua-static-completion-sha-emitter-reading-and-conditional-gaps.md`.
+  Decision: Exact original field in `docs/knowledge/lua-static-completion-sha-emitter-reading-and-conditional-gaps.md`.
   Verification tier: `focused`
   Focused checks: Managed PUC 5.4.8 and LuaJIT public selection/explain at text and none; unchanged neutral evaluator replay with the proposed additional records; book render.
   Canonical trigger: None; behavior and shared fixture contracts are unchanged by this expectation slice.
@@ -2244,7 +2244,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Activation commit: `e2aa03d981c9f1727f6a5f5535df4c1635855387`.
   Goal: Implement the agreed Lua entry-explanation coverage without incidental registry gates.
   Dependencies: .2.19.1 committed cleanly and any shared expectation prerequisite completed.
-  Acceptance: Emit the three existing entry records and two relations on every successful selection, using the retained selection and header evidence. Preserve failure, privacy and canonical order. Compare full affected Lua fixtures against explicit added expectations and keep the twenty shared query digests exact. Keep helper-only projection under startup .22 separate.
+  Acceptance: Exact original field in `docs/knowledge/lua-static-completion-sha-emitter-reading-and-conditional-gaps.md`.
   Verification tier: `focused`
   Focused checks: Dual-ABI public explain RED/GREEN, full affected projections, twenty frozen native responses, neutral contract and book.
   Canonical trigger: None; existing record and query contracts.
@@ -2269,12 +2269,12 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.19.4`
-  Status: `active`
+  Status: `done`
   Goal: Align counterpart entry explanations and admit the additional shared query cases.
   Dependencies: .2.19.2 clean and Julia .2.17.1 coordination; schedule after the Lua implementation with other shared semantic defects.
   Children: .1 Perl failed selection; .2 Perl success; .3 Rust; .4 Dart; .5 shared admission. Julia .2.17.1 remains separate.
   Acceptance: Match decisions, source ceilings, failed selection and twenty prior digests before shared admission.
-  Commit: `pending`
+  Commit: Closed with .2.19.4.5.
 
 - ID: `LUA-STARTUP-READING.2.19.4.1`
   Status: `done`
@@ -2355,8 +2355,24 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — The rendered book example runs.
 
 - ID: `LUA-STARTUP-READING.2.19.4.5`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `f922353deb12e3098d4252ca0b8f6fd9ac653245`.
   Acceptance: Admit the shared queries after .1–.4 and Julia .2.17.1, preserving all prior digests.
+  Blockers owned here: Bind exact replay inputs. Correct Lua's generated AND family count and align legacy tests with written target selection.
+  Verification tier: `canonical`
+  Focused checks: Exact native and neutral answers, replay controls, dual Lua AND/target checks, frozen inputs and rendered book.
+  Canonical trigger: Shared runtime admission with LINKEDSPEC_RUN_SEMANTIC_MATRIX=1.
+  Claim verification: none: Deterministic shared contract vectors.
+  Verification: All six native legs match 22 exact answers. The original twenty and 128 controls still pass. Exact canonical receipt required.
+  Commit: `LUA-STARTUP-READING.2.19.4.5: gate shared entry selection explanations`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Entry coverage lived in separate backend test matrices.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The frozen twenty queries lack the added shapes.
+  - [x] **FIX** — Share authored cases and independently derive exact expectations.
+  - [x] **ADDRESSED (verified)** — Native typed/raw and neutral answers agree.
+  - [x] **NO REGRESSION** — Existing semantic and MCP inputs are byte-exact.
+  - [x] **LOCKSTEP** — Book, neutral gate and existing matrix use the shared cases.
 
 - ID: `LUA-STARTUP-READING.2.8.9`
   Status: `done`
@@ -3492,7 +3508,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.19.4.5` | `pending` | Admit shared entry queries after Julia .2.17.1. |
+| 1 | `LUA-STARTUP-READING.2.20.1` | `pending` | Reject false generated plan contract values on both Lua hosts. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |

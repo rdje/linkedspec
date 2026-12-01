@@ -42,7 +42,7 @@ docs/knowledge/lua-actionir-contract-resolver.md	TYPE-REFERENCE-BOOK.1.2.20.1.10
 docs/knowledge/lua-active-edge-body-candidate-ownership.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	a11e133e77da550edc2e5f0462263646578c660f1183aa5faaf49c6a8eb80476
 docs/knowledge/lua-advanced-corpus-residual-split.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	49875387eeb7c620f44a57613d6b1360feec914e5afa586d72c36b01af061655
 docs/knowledge/lua-aggregate-selector-compile-rejection.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	dcd65c62f4ebf9ebb65769c20f4d022f5d82bfb46ff8f085a11f0943951ce169
-docs/knowledge/lua-and-required-dependency-steps.md	LUA-STARTUP-READING.2.18.1	5c05e3c1d5aa60f5eb14c3eb6ccc5c532d7bdf0b61c27d7b722d48abe87615fe
+docs/knowledge/lua-and-required-dependency-steps.md	LUA-STARTUP-READING.2.19.4.5	5a682c4facea25e660ac4fe6dcec85076857fed2fa35438ebd0fc8384e2effc5
 docs/knowledge/lua-arithmetic-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	cb9ba738804fbea7f529c0df1899192e067db5461e9a75fe566ec671230b0619
 docs/knowledge/lua-array-pipeline-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.79.5	7f1bf6cb04a8869d968ee416e346d8cdc8cc669356e115f4fe650af9312303e4
 docs/knowledge/lua-array-split-mutation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	7441fd6d84185128e0994ef3d653f1cc2cba51e1846765a214bfb284a1274e4c
@@ -114,7 +114,7 @@ docs/knowledge/lua-generated-mcp-first-byte-range-reading.md	LUA-STARTUP-READING
 docs/knowledge/lua-generated-mcp-payload-completion-reading.md	LUA-STARTUP-READING.2.11.1	e0396c04c25512f80b4a4425453c96e0fce255b9b22f9b5648032626abe119c9
 docs/knowledge/lua-generated-source-accepted-subset.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2a3021af56634e3ba637339bb916929084586db3d04ee10ccce73dec848e665f
 docs/knowledge/lua-generated-source-emitter-core.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	1f0e95b0dfe12fcdb935d805b9781ba25a49964090599532c626591a737fc493
-docs/knowledge/lua-generated-source-family-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b065077853dbd620ca04959ef2373db3fcc270f6dc96ff5971b7d73615e38697
+docs/knowledge/lua-generated-source-family-plan.md	LUA-STARTUP-READING.2.19.4.5	953ea0d4e0095b115223e3b3f608134e842b19822ae598780c84b060eeb2e316
 docs/knowledge/lua-generated-source-fresh-process-isolation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	abe8e0a40afa1e871c5257be854a3ef081363f09963ad59c591c53f94b10dd08
 docs/knowledge/lua-generated-source-scaffold-split.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	48b52b87e4af07d9e989a1fca97436e07bbe1ca220821abb8d81ace1eea2aa15
 docs/knowledge/lua-generated-source-v2-rule-local-cursor.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	62a14672d1a7b313b2691e1cfb521351d2cd0aa315200fec5663e405fe9ebe70

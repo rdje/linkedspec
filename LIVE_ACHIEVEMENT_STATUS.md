@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-All six runtimes explain successful entry selection in focused checks. Shared admission is next.
+Entry explanations have shared native and neutral conformance across six runtime legs. Continue Lua defect fixes.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.17.1 restores Julia entry explanations from the compiler's selection.
+LUA-STARTUP-READING.2.19.4.5 gates eleven entry cases at text and none on all six legs and restores Lua's generated AND family.
 
 ## Next Action
 
-Admit shared entry explanations under LUA-STARTUP-READING.2.19.4.5.
+Repair explicit generated plan contract validation under LUA-STARTUP-READING.2.20.1.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.19.4.5 — Shared entry selection checks 22 exact answers while preserving the original twenty.
 - JULIA-STARTUP-READING.2.17.1 — Julia explains ten success shapes at both ceilings and preserves twenty frozen responses.
 - LUA-STARTUP-READING.2.19.4.4 — Dart explains ten success shapes at both ceilings and preserves twenty frozen responses.
 - LUA-STARTUP-READING.2.19.4.3 — Rust explains ten success shapes at both ceilings and preserves twenty frozen responses.
@@ -29,7 +30,6 @@ Admit shared entry explanations under LUA-STARTUP-READING.2.19.4.5.
 - LUA-STARTUP-READING.2.16.4 — Both Lua hosts pass focused indexed target and public record lookup checks.
 - LUA-STARTUP-READING.2.16.3 — Both Lua hosts pass focused same-line slot and source checks.
 - LUA-STARTUP-READING.2.16.1 — Both Lua hosts pass focused mixed-slot order, source and query checks.
-- LUA-STARTUP-READING.2.15.1 — Both Lua hosts pass focused raw query evidence and book checks.
 
 ## History
 

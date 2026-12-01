@@ -1320,7 +1320,7 @@ def owned_dart_post_constructor_stage(read=None):
 
 
 def owned_dart_matching_successor_stage(read=None):
-    """Keep committed literal-normalization repairs above the original Pattern image."""
+    """Keep committed matcher repairs above the original Pattern image."""
     read = read_relative if read is None else read
     images = current_image_admissions(read)
     name = 'dart/lib/src/runtime/matching.dart'
@@ -1337,6 +1337,10 @@ def owned_dart_matching_successor_stage(read=None):
          'c2aacd954bf1072b5428aeb34ba70c1f57744606',
          '4961264c735421dc88f1a00f499b2525dd5efd13d0a906682a593b6641b66f89',
          'ab42a605f852db41b9709cf710f64c7a7d0621a6851105805dce3be003de95b3'),
+        ('SESSION-STARTUP-READING.57.6.2', '0f77d0dc1ed8fb72cd5462b7709593f9fa8af61d',
+         '7186055aa77af3dd78ef0b014495b75755738d25',
+         'ab42a605f852db41b9709cf710f64c7a7d0621a6851105805dce3be003de95b3',
+         '12d952adba2d2b04916971adf7d39eab01fbc23f57e70eabb89d4fc3fc094e95'),
     )
 
     class MatchingStage(_IMAGE_MODULE.SourceBackedCIStage):
@@ -1347,10 +1351,10 @@ def owned_dart_matching_successor_stage(read=None):
                 dict(owner=owner, activation_commit=parent, source_commit=commit,
                      before_sha256=before, current_sha256=after)
                 for owner, parent, commit, before, after in transitions],
-                source_stage='committed literal-normalization successors above the Pattern image',
+                source_stage='committed matcher successors above the Pattern image',
                 scope='Source identities only; no historical runtime replay or broader regex admission')
 
-    current_activation = 'b3dca2ae6eccc4eadb0fa4d7c155b50dcf3bc3a2'
+    current_activation = '7186055aa77af3dd78ef0b014495b75755738d25'
     data = dict(version=1, owner='DART-STARTUP-READING.2.17.3',
         activation_commit=PRODUCT_IMAGE_COMMIT,
         sources=[dict(path=name, before_sha256=transitions[0][3],
@@ -1603,9 +1607,43 @@ def owned_lua_classifier_migration_stage(read=None):
     return LuaClassifierStage(raw, digest(raw), owner, activation, git, read)
 
 
+def owned_bare_edge_artifact_stage(read=None):
+    """Admit the source-link check and test before exposing the earlier guard."""
+    read = read_relative if read is None else read
+    images = current_image_admissions(read)
+    owner = 'SESSION-STARTUP-READING.57.6.2'
+    parent = '0f77d0dc1ed8fb72cd5462b7709593f9fa8af61d'
+    commit = '7186055aa77af3dd78ef0b014495b75755738d25'
+    sources = (
+        ('tools/check_generated_artifacts.py',
+         'e2e39998bf62c865986d46fc8162682845e736e400da2b79ca32b265a1971123',
+         '56ffe4ced266e6cefe7eea4dc2de9861d9940588279a56c958ca082b97a7aad2'),
+        ('tools/test_generated_artifacts.py',
+         'aff00f6afc9f89f1c93281eec92fc1f2796cd1881481ab6287af9abd885004b9',
+         '50cf9c0dd7e702a241696098b33bd10fb249ea33edb37cb05c3b620d937bc602'),
+    )
+
+    class BareEdgeArtifactStage(_IMAGE_MODULE.SourceBackedCIStage):
+        SOURCES = tuple(row[0] for row in sources)
+        SUPPORT = ()
+
+    require(git('rev-parse', commit + '^1').strip() == parent.encode(),
+            'bare-edge artifact parent mismatch')
+    data = dict(version=1, owner=owner, activation_commit=parent, support=[],
+        sources=[dict(path=name, before_sha256=before, current_sha256=after)
+                 for name, before, after in sources])
+    raw = json.dumps(data, sort_keys=True).encode()
+    stage = BareEdgeArtifactStage(raw, digest(raw), owner, parent, git, read)
+    for name, _, after in sources:
+        require(images.image(commit, name, after) == read(name),
+                'bare-edge artifact successor mismatch: ' + name)
+    return stage
+
+
 def owned_reference_scope_migration_stage(read=None):
     """Expose the exact predecessor of the reference-scope source migration."""
-    read = owned_lua_classifier_migration_stage(read).read_before
+    artifacts = owned_bare_edge_artifact_stage(read)
+    read = owned_lua_classifier_migration_stage(artifacts.read_before).read_before
     current_image_admissions(read)
     images = (
         ('doctrine/project_data_storage/python_temporary_owners.json',
@@ -1643,7 +1681,8 @@ def owned_reference_scope_migration_stage(read=None):
 def owned_factory_source_stage(read=None):
     """Retain the artifact guard source required by earlier CI support checks."""
     scope = owned_reference_scope_migration_stage(read)
-    lua_predecessor = lua_audit_predecessor(scope.read_before)
+    perl_predecessor = perl_entry_compiler_predecessor(scope.read_before)
+    lua_predecessor = lua_audit_predecessor(perl_predecessor)
     action_predecessor = julia_action_parser_predecessor(lua_predecessor)
     factory_input = named_selector_predecessor(action_predecessor)
     stage = factory_source_predecessor_stage(factory_input)
@@ -1652,7 +1691,24 @@ def owned_factory_source_stage(read=None):
     return stage
 
 
+def perl_entry_compiler_predecessor(read):
+    """Preserve the compiler image before LUA-STARTUP-READING.2.19.4.1."""
+    name = 'perl/LinkedSpec/Compiler.pm'
+    parent = '9387387d4acb80f2caaaa7059151beca2b96d929'
+    commit = '487f2c8681519b767743070c3455a1647917087d'
+    require(git('rev-parse', commit + '^1').strip() == parent.encode(),
+            'Perl entry compiler successor parent mismatch')
+    images = current_image_admissions(read)
+    before = images.image(parent, name, '465711aa108aba5be83f5d83571e5d5ed7c1d7ce5186a769865a45b18f6715b3')
+    after = images.image(commit, name, '6e5c5307b9e5695873ce0389671661f3fdcc237b119275929d38f53e993e31ba')
+    require(read(name) == after, 'unreviewed Perl entry compiler successor: ' + name)
+    return lambda path: before if path == name else read(path)
+
+
 LUA_STORAGE_AUDIT_SOURCE = 'tools/test_lua_project_data_storage.sh'
+# LUA-STARTUP-READING.2.19.4.5 admits the reviewed AND family correction.
+LUA_AND_FAMILY_SOURCE = 'lua/src/linkedspec/source_emitter.lua'
+LUA_AND_FAMILY_SHA256 = '1ad0cd668acdd2ad88edb6ac374bf5fcd9a9280a5f636c2a9536e113ca18d76b'
 LUA_AUDIT_TRANSITIONS = (
     ('lua/src/linkedspec/action_parser.lua',
      '055835b9c7eefb1ba2773e4c7b3870c2130221358ba856b280184238882819fc', (
@@ -1678,8 +1734,17 @@ LUA_AUDIT_TRANSITIONS = (
          '8759bb7b77a47ef606f5f94c44bc627436149b4841d89fa3c655e795a48ffb41'),
         ('bd6438db24ce8c4780f654d6a2bfb95fd409efbd', '51da43ac9be34c70d5d7026a3a9101d3c4a57c76',
          '0b45548d1b51e8112f1bf266456fcc94fd90c62ea5df5918588cfa0022c75a61'),
+        ('27dcfec2855994cf79c3d48580ab92357227488f', '4f309638d21e399669778e82b96013a3ced9cc92',
+         '2e93c086b91a223abbf4096da035009bc8958023d599c396ce684baa58d10598'),
+        ('ab42666177628fcdafb43460e331d99c9ce9caa1', '00cac4c3b0caaa97a0e537682b67df66a2a7eabf',
+         '5286a81c546f7de632a2a10fbc2b91d17f57180526a4819c09717de5dd45d37c'),
     )),
-    ('lua/src/linkedspec/source_emitter.lua',
+    ('lua/src/linkedspec/compiled_spec.lua',
+     '9615ba900b620694926d24cccd8f4f2c08853fb498968dd5458bd14e33079ff8', (
+        ('ab42666177628fcdafb43460e331d99c9ce9caa1', '00cac4c3b0caaa97a0e537682b67df66a2a7eabf',
+         '8c9e8666e000e836882a3d97c461996d39aa425dd319df90f238ce6eadad0577'),
+    )),
+    (LUA_AND_FAMILY_SOURCE,
      'b20dde552b13c5cb3ae3b118dc11df72849628aa61a92db986da4d7cefd0c79a', (
         ('7c626f505d7f9b8a46255f3fd0b96d9ab3aac638', 'cf9dfea61f7cab5f3417c613b351523c5019c13b',
          '20062b8c70c96d5ce40753a9fac74000125a82157fda5a1a4d1a54a379492fc0'),
@@ -1712,7 +1777,8 @@ def lua_audit_predecessor(read):
             successor = images.image(commit, name, fingerprint)
             require(successor != current, 'redundant Lua successor: ' + name)
             current = successor
-        require(read(name) == current, 'unreviewed Lua successor: ' + name)
+        expected = LUA_AND_FAMILY_SHA256 if name == LUA_AND_FAMILY_SOURCE else digest(current)
+        require(digest(read(name)) == expected, 'unreviewed Lua successor: ' + name)
 
     class LuaStorageStage(_IMAGE_MODULE.SourceBackedCIStage):
         SOURCES = (LUA_STORAGE_AUDIT_SOURCE,)

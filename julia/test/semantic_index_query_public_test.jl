@@ -126,26 +126,9 @@ function _semantic_query_public_invalid_cases()
 end
 
 @testset "Semantic index public typed and raw-neutral query" begin
-    @testset "entry evidence for every successful selection" begin
-        single = "Single:\n /x/\n"
-        marked = "Marked::\n /y/\n"
-        plain = "First:\n /x/\nSecond:\n /y/\n"
-        markers = "First:\n /x/\n$(marked)Later::\n /z/\n"
-        function_source = "fn echo(value) { return(value) }\n"
-        call = "Marked::\n /y/ -> Marked { return(echo(match_text())) }\n"
-        cases = (
-            ("single marker", marked, "Marked::", "first_marker", nothing),
-            ("single markerless", single, "Single:", "first_rule", nothing),
-            ("single explicit", single, "Single:", "explicit_selector", "Single"),
-            ("single unused function", function_source * marked, "Marked::", "first_marker", nothing),
-            ("single called function", function_source * call, "Marked::", "first_marker", nothing),
-            ("multiple markers", markers, "Marked::", "first_marker", nothing),
-            ("multiple markerless", plain, "First:", "first_rule", nothing),
-            ("multiple explicit", markers, "Later::", "explicit_selector", "Later"),
-            ("multiple unused function", function_source * markers, "Marked::", "first_marker", nothing),
-            ("interleaved called function", "First::\n /x/\n" * function_source * call,
-                "Marked::", "explicit_selector", "Marked"),
-        )
+    @testset "shared entry selection evidence and exact responses" begin
+        fixture_path = joinpath(REPO_ROOT, "capability_conformance", "semantic_introspection", "entry_selection_cases.json")
+        fixture = JSON3.read(read(fixture_path, String), Dict{String,Any})
         resolution_step = Dict(
             "first_marker" => "entry_first_marker",
             "first_rule" => "entry_first_rule",
@@ -154,29 +137,44 @@ end
         decision_id = "decision:entry:spec:0"
         step_ids = ["explanation:$(decision_id):0", "explanation:$(decision_id):1"]
         for (detail, ceiling) in (("text", SemanticSourceTextDetail), ("none", SemanticSourceNoneDetail))
-            for (name, source, header, basis, selector) in cases
+            for entry_case in fixture["cases"]
+                name = entry_case["id"]
+                source = entry_case["source"]
+                header = entry_case["header"]
+                basis = entry_case["basis"]
+                selector = entry_case["entry_rule"]
                 @testset "$name ($detail)" begin
                     index = semantic_index(
                         source;
-                        logical_name = "entry-coverage.spec",
+                        logical_name = fixture["logical_name"],
                         source_detail_ceiling = ceiling,
                         entry_rule = selector,
                     )
+                    raw = _semantic_query_public_request("graph_explain_entry")
+                    raw["subjects"] = ["spec:0"]
+                    raw["source"]["detail"] = detail
+                    raw["source"]["include_content_digest"] = detail == "text"
+                    typed = semantic_query(index, _semantic_query_kernel_request(raw))
+                    @test typed == semantic_query_neutral(index, raw)
+                    @test _semantic_query_kernel_digest(typed) == entry_case["response_sha256"][detail]
+                    answer = to_json(typed)
+                    @test !answer["snapshot"]["has_execution"]
+                    if header === nothing
+                        @test answer["snapshot"]["state"] == "failed_compilation"
+                        @test !answer["ok"]
+                        @test isempty(answer["records"])
+                        @test isempty(answer["relations"])
+                        @test only(answer["diagnostics"])["fields"]["reason"] == "not_explainable"
+                        continue
+                    end
+
                     selected_id = "rule:$(first(split(header, ':')))"
                     listing = semantic_query(index, SemanticQuery(SemanticQueryListOperation;
                         record_kinds = ("spec",)))
                     spec_facts = to_json(only(listing.records))["facts"]
                     @test spec_facts["entry_rule_id"] == selected_id
                     @test spec_facts["entry_selection_basis"] == basis
-
-                    raw = _semantic_query_public_request("graph_explain_entry")
-                    raw["subjects"] = ["spec:0"]
-                    raw["source"]["detail"] = detail
-                    typed = semantic_query(index, _semantic_query_kernel_request(raw))
-                    @test typed == semantic_query_neutral(index, raw)
-                    answer = to_json(typed)
                     @test answer["snapshot"]["state"] == "compiled"
-                    @test !answer["snapshot"]["has_execution"]
                     @test answer["ok"]
                     if answer["ok"]
                         decision, first_step, second_step = answer["records"]
@@ -214,20 +212,6 @@ end
                         end
                     end
                 end
-            end
-            @testset "unknown selector ($detail)" begin
-                index = semantic_index(single; logical_name = "entry-coverage.spec",
-                    source_detail_ceiling = ceiling, entry_rule = "Missing")
-                raw = _semantic_query_public_request("graph_explain_entry")
-                raw["subjects"] = ["spec:0"]
-                raw["source"]["detail"] = detail
-                answer = to_json(semantic_query_neutral(index, raw))
-                @test answer["snapshot"]["state"] == "failed_compilation"
-                @test !answer["snapshot"]["has_execution"]
-                @test !answer["ok"]
-                @test isempty(answer["records"])
-                @test isempty(answer["relations"])
-                @test only(answer["diagnostics"])["fields"]["reason"] == "not_explainable"
             end
         end
     end
