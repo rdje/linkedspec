@@ -93,7 +93,7 @@ and copying of supplied dense lists. Independent carrier verification remains
 
 ## Typed array and payload validation
 
-Both FunctionDefinition.body_payload and body_ast accept host-typed arrays whose
+Before `.2.23.1`, both FunctionDefinition.body_payload and body_ast accepted host-typed arrays whose
 first member is true but that also contain either an extra string key or a member
 at index3 after a hole. The cloned/projected value is only `[true]` on both hosts.
 `clone_json`198–231 traverses the length-selected prefix without checking all keys.
@@ -118,9 +118,16 @@ Controls preserve scalar false and nested `[false,null]` through both payload
 fields. Cyclic payloads reject with the exact existing error. A top-level optional
 payload null is retained by the native node but interpreted as absent by from_json;
 this is the existing optional-field normalization, not a new runtime result policy.
-The focused comparison records all 28 payload and four density rows per host,
-separately from the six-field matrix. No caller-created invalid shape is silently
-blessed as a valid JSON array by the repair plan.
+The historical focused comparison records all 28 payload and four density rows
+per host, separately from the six-field matrix.
+
+`.2.23.1` uses the existing dense-list validator before copying a typed array
+or decoding an AST list. Both Lua hosts reject holes and extra keys in the two
+function fields through native and reconstructed input, and in reconstructed
+rules and parameter names. The caller retains every member. Dense lists
+preserve order, false, nested null, and deep copies of shared acyclic values.
+Cyclic values retain the established diagnostic. Numeric validation stays
+with `.2.23.2` and independent carrier proof with `.2.23.3`.
 
 ## Selected proof and process-group warning
 

@@ -4356,6 +4356,64 @@ test("native Lua AST defaults only omitted selector and list fields", function()
   assert_equal(table.concat(accepted_false, ", "), "", "native false fields accepted")
 end)
 
+test("Lua AST copying and reconstruction reject malformed typed arrays", function()
+  local span = ast.source_span({ line_start = 1, line_end = 1 })
+  local function make_function(field, value)
+    local options = {
+      name = "echo", params = { "value" }, arity = 1,
+      source = "fn echo(value) { return(value) }", body_source = "return(value)",
+      source_span = span, body_span = span,
+    }
+    options[field] = value
+    return ast.function_definition(options)
+  end
+  local accepted = {}
+  local function check_malformed(name, item, build)
+    for _, key in ipairs({ 3, "extra" }) do
+      local supplied = json.array({ item })
+      supplied[key] = item
+      local ok, diagnostic = pcall(build, supplied)
+      local label = name .. "[" .. key .. "]"
+      if ok then
+        accepted[#accepted + 1] = label
+      else
+        assert_contains(diagnostic, "must use contiguous one-based integer indexes", label .. " diagnostic")
+      end
+      assert_equal(supplied[1], item, label .. " first caller value")
+      assert_equal(supplied[key], item, label .. " rejected caller value")
+    end
+  end
+  local encoded_function = ast.to_json(make_function("body_ast", false))
+  for _, field in ipairs({ "body_payload", "body_ast" }) do
+    check_malformed("native " .. field, true, function(value) return make_function(field, value) end)
+    check_malformed("reconstructed " .. field, true, function(value)
+      local encoded = ast.to_json(make_function(field, false))
+      encoded[field] = value
+      return ast.from_json("FunctionDefinition", encoded)
+    end)
+
+    local child = json.harray({ value = json.null })
+    local copied = make_function(field, json.array({ false, child, child, json.null }))[field]
+    child.value = true
+    assert_equal(json.encode(copied), '[false,{"value":null},{"value":null},null]', field .. " dense copy")
+    local cycle = json.array()
+    cycle[1] = cycle
+    assert_error_contains(function() make_function(field, cycle) end, "must not be cyclic", field .. " cycle")
+  end
+
+  check_malformed("reconstructed params", "value", function(value)
+    encoded_function.params = value
+    return ast.from_json("FunctionDefinition", encoded_function)
+  end)
+
+  local spec = ast.to_json(linkedspec.parse_spec("Top::\n /x/\n"))
+  check_malformed("reconstructed rules", spec.rules[1], function(value)
+    spec.rules = value
+    return ast.from_json("SpecFile", spec)
+  end)
+  assert_equal(table.concat(accepted, ", "), "", "malformed typed arrays accepted")
+end)
+
 test("compiled spec preserves ordered rules modes dependencies and ActionIR payloads", function()
   local normalize = registry_function(
     "normalize",

@@ -1709,18 +1709,16 @@ constructs an empty functions list. Supplying `functions=false` produces
 omitted defaults, and valid supplied lists are copied. Independent carrier
 verification remains under `.2.22.2`.
 
-**Known Lua AST validation limitation — typed JSON copying can lose invalid members:**
-a host-created typed array containing index 1 and index 3 is malformed because index 2
-is absent. Native SpecFile construction rejects such a rules array, but from_json
-currently copies only its first rule. Function body payload and body AST copying
-similarly discard sparse or extra-key members, and accept host infinity until JSON
-encoding fails. These inputs are deliberately altered typed tables or host numbers;
-valid serialized JSON cannot express the malformed array shape or infinity.
-Lua `.2.23.1/.2.23.2/.2.23.3` own complete array checks, finite payload validation
-and independent proof. Valid false and nested null remain preserved, cycles reject,
-and optional outer-null normalization remains distinct from nested payload values.
-No ordinary-spec runtime loss is established. Exact scope and reproduction:
-`docs/knowledge/lua-spec-ast-loader-reading-and-validation-gaps.md`.
+**Lua typed AST arrays:** Host-supplied payload and AST arrays must use
+contiguous one-based indexes. For example, an array with entries at indexes
+1 and 3 fails validation before copying. The same check applies when JSON
+reconstruction reads a typed list of rules or parameter names from a host
+table. Dense arrays preserve order, `false`, and nested `null`.
+
+**Known Lua AST payload limitation — non-finite numbers:** A host-supplied
+infinity can still reach a function payload or body AST and cause JSON encoding
+to fail. Lua `.2.23.2` owns finite-number validation and `.2.23.3` owns
+independent carrier proof for both array and numeric inputs.
 
 **Lua generated execution options:** direct and traced generated calls and
 freshly emitted modules reject a false options argument. Failure construction

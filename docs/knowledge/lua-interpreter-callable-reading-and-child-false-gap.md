@@ -221,3 +221,9 @@ Independent reconstruction passes 99 sources/51 groups/149 ranges and the exact 
 ```text
   Findings: .2.10/.2.10.1/.2.10.2 own false whole-child push preservation with bounded repair and independent carrier/cache verification. Existing .2.1 extends stale explicit-callable guidance correction; all earlier source/evidence and prerequisites remain.
 ```
+
+# Exact closed .2.10.1 acceptance field
+
+```text
+  Acceptance: Show implicit and explicit false child forms RED/GREEN with matched indexed/nonfalse/null cases. Retain static compiled-rule precedence, target-kind diagnostics and exact output-copy behavior; document the repaired values and relevant scope without changing the separate mutation-result contract.
+```

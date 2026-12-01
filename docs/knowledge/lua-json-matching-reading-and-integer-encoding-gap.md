@@ -301,3 +301,9 @@ Independent reconstruction passes all 99 sources/51 groups/149 ranges and both e
 ```text
   Acceptance: Default only nil; reject false using existing typed offset/table errors. Preserve omitted/zero/valid numeric cursors, negative/end clamping, Unicode boundary rejection, independent seek/consume policy, explicit null capture clearing, child/local register identity and caller inputs. Show all six observed false routes RED/GREEN without exercising the separately broken native invalid-pattern formatter.
 ```
+
+# Exact closed .2.11.1 acceptance field
+
+```text
+  Acceptance: Show positive/negative values beyond2^53 and supported integer limits RED/GREEN; retain small integers, representable integral floats, fractional/exponent values, nonfinite rejection and zero normalization. Keep the LuaJIT fallback loadable and behaviorally unchanged for its represented values.
+```

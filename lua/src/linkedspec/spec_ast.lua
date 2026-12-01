@@ -217,7 +217,7 @@ local function clone_json(value, context, active)
   local result
   if kind == "array" then
     result = json.array()
-    for index = 1, #value do
+    for index = 1, dense_list_length(value, context) do
       result[index] = clone_json(value[index], context, active)
     end
   else
@@ -839,6 +839,7 @@ local function array_value(value, context)
   if json.kind(value) ~= "array" then
     fail(context .. " must be a JSON array")
   end
+  dense_list_length(value, context)
   return value
 end
 

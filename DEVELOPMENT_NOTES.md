@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-01 — reject malformed Lua typed AST arrays
+
+Both Lua hosts reproduce twelve silent acceptances across function payload and
+body AST construction and reconstruction, plus reconstructed params and rules.
+The existing dense-list check now runs before any member copy. Tests retain
+caller data, dense false/null order, detached shared values and cycle errors.
+Finite payload validation remains under .2.23.2.
+
 ## 2026-12-01 — validate supplied Lua AST fields
 
 The two selector constructors and four optional list fields now default only

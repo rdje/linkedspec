@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-01 — reject malformed Lua typed AST arrays
+
+LUA-STARTUP-READING.2.23.1 checks membership before copying function arrays
+or reconstructing AST string and object lists. Holes and extra keys reject.
+
 ## 2026-12-01 — validate supplied Lua AST fields
 
 LUA-STARTUP-READING.2.22.1 rejects explicit false for two selector fields and

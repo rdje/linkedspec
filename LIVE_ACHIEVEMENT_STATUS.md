@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Continue Lua defect fixes. Native AST constructors validate supplied fields before defaulting.
+Continue Lua defect fixes. AST copy and reconstruction reject malformed typed arrays.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.22.1 validates both native selector fields and four optional AST lists.
+LUA-STARTUP-READING.2.23.1 validates typed array membership before Lua AST copy and reconstruction.
 
 ## Next Action
 
-Reject malformed Lua typed arrays before copying under LUA-STARTUP-READING.2.23.1.
+Reject non-finite Lua AST payload numbers under LUA-STARTUP-READING.2.23.2.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.23.1 — Lua rejects sparse and extra-key AST arrays across native and reconstructed input.
 - LUA-STARTUP-READING.2.22.1 — The six supplied Lua AST fields agree with reconstruction on both hosts.
 - LUA-STARTUP-READING.2.21.1 — Lua rejects non-finite coordinates while finite range diagnostics still serialize.
 - LUA-STARTUP-READING.2.20.1 — Lua defaults omitted contract values and rejects explicit false on both hosts.
@@ -29,7 +30,6 @@ Reject malformed Lua typed arrays before copying under LUA-STARTUP-READING.2.23.
 - SESSION-STARTUP-READING.57.6.1 — Header and body bare targets agree in native Perl with exact physical lines.
 - SESSION-STARTUP-READING.57.5 — Perl admits indexed action bodies and retains exact bare blind selector diagnostics.
 - LUA-STARTUP-READING.2.18.1 — Both Lua hosts match the written child slot and preserve local sparse AND structure.
-- LUA-STARTUP-READING.2.17.1 — Both Lua hosts pass exact public call and binding source checks.
 
 ## History
 

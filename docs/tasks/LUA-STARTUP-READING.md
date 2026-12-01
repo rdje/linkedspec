@@ -1406,7 +1406,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Goal: Make runtime-engine iteration defaulting depend on absence and validate every supplied value.
   Scope: The existing max_iterations default/validation in lua/src/linkedspec/interpreter.lua; focused API regression and current public guidance.
   Dependencies: Parent .2.8 prerequisites.
-  Acceptance: Show false-default RED and typed-rejection GREEN with omitted/positive controls; retain invalid true/zero/negative/fraction/string handling, declared supported-runtime coverage and full interpreter syntax checks. Do not change the default or repetition/while semantics.
+  Acceptance: Exact original field in `docs/knowledge/lua-interpreter-prefix-reading-and-iteration-option-gap.md`.
   Verification tier: `focused`
   Focused checks: Constructor absent, positive and eight invalid controls, interpreter syntax, bounded while, cursor108 and worked book per host.
   Canonical trigger: Independent construction and forwarding under .2.8.2 and historical source admission under .2.5.2.
@@ -1436,7 +1436,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Goal: Validate supplied public runtime option tables before applying omitted-table defaults.
   Dependencies: Parent .2.8 startup and declared-runtime prerequisites; preserve separately owned iteration-field work .2.8.1/.2.
   Scope: runtime_engine, runtime_parse and runtime_parse_with_trace options normalization in lua/src/linkedspec/interpreter.lua, plus their execute aliases and focused public API guidance.
-  Acceptance: Default nil only and reject supplied false with the existing typed table error; preserve nil/empty/valid tables, true/number/string rejection, removed cursor-option diagnostics, caller-table preservation and disabled/active trace semantics. Show the five direct entry-point cases RED/GREEN without changing parse output or iteration behavior.
+  Acceptance: Exact original field in `docs/knowledge/lua-interpreter-json-reading-and-option-table-gap.md`.
   Verification tier: `focused`
   Focused checks: Five direct routes, invalid and preserved options, both trace groups, diagnostics119, interpreter syntax and worked book per host.
   Canonical trigger: Independent adapter proof under .2.8.4 and historical source admission under .2.5.2.
@@ -1728,7 +1728,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Goal: Correct whole-result child push selection with explicit optional-index handling.
   Task cap: Route six exact closed fields to cards.
   Dependencies: Parent .2.10 prerequisites.
-  Acceptance: Show implicit and explicit false child forms RED/GREEN with matched indexed/nonfalse/null cases. Retain static compiled-rule precedence, target-kind diagnostics and exact output-copy behavior; document the repaired values and relevant scope without changing the separate mutation-result contract.
+  Acceptance: Exact original field in `docs/knowledge/lua-interpreter-callable-reading-and-child-false-gap.md`.
   Verification tier: `focused`
   Focused checks: Native RED/GREEN and six selected groups per host. Exact prior probe, book example and render.
   Canonical trigger: None. Broad carrier and effect replay stays .2.10.2-owned.
@@ -1770,7 +1770,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Scope: Number formatting in lua/src/linkedspec/json.lua and focused codec/value-carrier regression with accurate public limits. Date the last full Lua book results after new focused groups.
   Task cap: Route eight exact closed fields to cards.
   Dependencies: Parent .2.11 prerequisites.
-  Acceptance: Show positive/negative values beyond2^53 and supported integer limits RED/GREEN; retain small integers, representable integral floats, fractional/exponent values, nonfinite rejection and zero normalization. Keep the LuaJIT fallback loadable and behaviorally unchanged for its represented values.
+  Acceptance: Exact original field in `docs/knowledge/lua-json-matching-reading-and-integer-encoding-gap.md`.
   Verification tier: `focused`
   Focused checks: Exact signed decimal RED/GREEN, direct JSON and MCP clone, typed ActionIR, book example and render.
   Canonical trigger: None. Stored and response carriers stay .2.11.2-owned.
@@ -2379,7 +2379,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Activation commit: `7c626f505d7f9b8a46255f3fd0b96d9ab3aac638`
   Goal: Reject explicitly false generated execution and execution-failure option tables.
   Dependencies: Startup .3/.4/.5; parent .2.8 and supported-PUC .2.2 prerequisites.
-  Acceptance: Use absent-only normalization at source_emitter.lua 250/494; preserve established typed errors, nil/empty defaults, valid option fields, direct/traced/emitted parser values and callback-error identity. Census generated aliases before closure; decompose additional surfaces before expansion.
+  Acceptance: Exact original field in `docs/knowledge/lua-emitter-source-location-reading-and-boundary-gaps.md`.
   Verification tier: `focused`
   Focused checks: Five generated and failure routes, generated module group, diagnostics119, generated cursor222, emitter syntax and worked book per host.
   Canonical trigger: Independent verification under .2.8.10 and historical source admission under .2.5.2.
@@ -2608,12 +2608,25 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.23.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `677513c13060dce31f13ea7a06b8a565b69675c3`.
   Goal: Reject malformed typed-array membership before payload copying and JSON list decoding.
   Dependencies: Parent .2.23 prerequisites.
   Acceptance: Validate dense one-based integer keys before clone_json array traversal and both JSON string/object list decoders. Reject holes/extra keys without dropping evidence or mutating callers; preserve valid arrays, order, JSON identity, shared acyclic values and existing cycle rejection.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Both hosts, malformed typed copies and lists, preservation controls, descriptor, staged AST and book.
+  Canonical trigger: None. Existing typed-list and diagnostic contracts.
+  Claim verification: none: Deterministic array membership controls.
+  Verification: Twelve malformed inputs reproduce per host. Both pass the new group, descriptor912 and staged931.
+  Commit: `LUA-STARTUP-READING.2.23.1: reject malformed Lua typed AST arrays`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Lua copies malformed typed arrays.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Clone and decode walk only a prefix.
+  - [x] **FIX** — Validate density before copying or decoding.
+  - [x] **ADDRESSED (verified)** — Both hosts reject each malformed array.
+  - [x] **NO REGRESSION** — Caller data, dense order and cycle handling pass.
+  - [x] **LOCKSTEP** — Book and Knowledge reflect staged repair scope.
 
 - ID: `LUA-STARTUP-READING.2.23.2`
   Status: `pending`
@@ -3548,7 +3561,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.23.1` | `pending` | Reject malformed Lua typed arrays before copying. |
+| 1 | `LUA-STARTUP-READING.2.23.2` | `pending` | Reject non-finite Lua AST payload numbers. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |

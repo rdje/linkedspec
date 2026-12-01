@@ -240,3 +240,9 @@ Independent reconstruction passes all 99 sources/51 groups/149 ranges and the ex
 ```text
   Findings: Existing .2.8 gains separately decomposed .2.8.3/.4 for false optional-table normalization across engine/parse/execute/traced aliases. Preserve numeric-field .2.8.1/.2 and every earlier source/repair owner. No new repair root or implementation change.
 ```
+
+# Exact closed .2.8.3 acceptance field
+
+```text
+  Acceptance: Default nil only and reject supplied false with the existing typed table error; preserve nil/empty/valid tables, true/number/string rejection, removed cursor-option diagnostics, caller-table preservation and disabled/active trace semantics. Show the five direct entry-point cases RED/GREEN without changing parse output or iteration behavior.
+```
