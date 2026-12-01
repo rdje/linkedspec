@@ -292,3 +292,15 @@ bash tools/project_data_run.sh luajit .linkedspec-data/scratch/lua14/parser-acco
 ```text
   Findings: .2.6/.2.6.1/.2.6.2 own harray pair completeness; .2.7/.2.7.1/.2.7.2 own switch static diagnostic accounting. Direct retained-body resolution isolates the latter without mutation. Existing Lua runtime full-body validation distinguishes this from Dart/Julia execution defects. All earlier repairs remain pending.
 ```
+
+# Exact closed .2.6.1 acceptance field
+
+```text
+  Acceptance: Reject leading, middle and trailing pairless items without dropping source; preserve exact offending spans and valid nested key/value expressions. Exercise malformed helper, scalar and nested members plus empty/valid harray and eager-block controls on both supported runtimes.
+```
+
+# Exact closed .2.7.1 acceptance field
+
+```text
+  Acceptance: Preserve diagnostics for leading/interleaved/trailing non-branches and every duplicate default, including caller-constructed nodes; valid branch contracts appear once in authored order. Keep existing structural/runtime policy and exact Unicode spans.
+```

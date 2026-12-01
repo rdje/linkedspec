@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Continue Lua defect fixes. Private source positions reject non-finite offsets before range checks.
+Continue Lua defect fixes. Native AST constructors validate supplied fields before defaulting.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.21.1 keeps non-finite offsets out of diagnostics and preserves Lua's compatibility nil.
+LUA-STARTUP-READING.2.22.1 validates both native selector fields and four optional AST lists.
 
 ## Next Action
 
-Validate supplied Lua native AST fields under LUA-STARTUP-READING.2.22.1.
+Reject malformed Lua typed arrays before copying under LUA-STARTUP-READING.2.23.1.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.22.1 — The six supplied Lua AST fields agree with reconstruction on both hosts.
 - LUA-STARTUP-READING.2.21.1 — Lua rejects non-finite coordinates while finite range diagnostics still serialize.
 - LUA-STARTUP-READING.2.20.1 — Lua defaults omitted contract values and rejects explicit false on both hosts.
 - LUA-STARTUP-READING.2.19.4.5 — Shared entry selection checks 22 exact answers while preserving the original twenty.
@@ -29,7 +30,6 @@ Validate supplied Lua native AST fields under LUA-STARTUP-READING.2.22.1.
 - SESSION-STARTUP-READING.57.5 — Perl admits indexed action bodies and retains exact bare blind selector diagnostics.
 - LUA-STARTUP-READING.2.18.1 — Both Lua hosts match the written child slot and preserve local sparse AND structure.
 - LUA-STARTUP-READING.2.17.1 — Both Lua hosts pass exact public call and binding source checks.
-- LUA-STARTUP-READING.2.16.4 — Both Lua hosts pass focused indexed target and public record lookup checks.
 
 ## History
 

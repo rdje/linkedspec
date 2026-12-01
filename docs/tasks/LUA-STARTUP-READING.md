@@ -1274,7 +1274,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Goal: Enforce complete quoted-literal recognition at the parser boundary.
   Scope: lua/src/linkedspec/action_parser.lua literal recognition and exact focused parser/contract tests; no new DSL syntax.
   Dependencies: Parent .2.5 prerequisites.
-  Acceptance: Turn exact adjacent-literal and escaped-terminator failures into regression controls; reject them in direct expressions, helper arguments, arrays and assignments. Preserve empty strings, escaped delimiters/backslashes, opposite quote characters, regex escape bytes and Unicode spans. Demonstrate valid controls and fail-closed malformed behavior on supported runtimes.
+  Acceptance: Exact original field in `docs/knowledge/lua-contract-parser-reading-and-string-boundary-gap.md`.
   Verification tier: `focused`
   Focused checks: Ten exact malformed rows, valid escapes and Unicode, ten package groups, fluent boundaries, multiline literals, receiver mutation and native compile plus worked book on both hosts.
   Canonical trigger: Supported-route and historical parser image admission under .2.5.2.
@@ -1315,7 +1315,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Goal: Enforce complete pair recognition in Lua brace literals.
   Scope: action_parser.lua brace classification and direct parser/contract regression controls.
   Dependencies: Parent .2.6 prerequisites.
-  Acceptance: Reject leading, middle and trailing pairless items without dropping source; preserve exact offending spans and valid nested key/value expressions. Exercise malformed helper, scalar and nested members plus empty/valid harray and eager-block controls on both supported runtimes.
+  Acceptance: Exact original field in `docs/knowledge/lua-parser-authority-reading-and-member-omission.md`.
   Verification tier: `focused`
   Focused checks: Seven exact omissions, valid block/empty/nested/constructor and fat-arrow controls, package10, Hash510, with, live compile/runtime and worked book per host.
   Canonical trigger: Independent carrier verification under .2.6.2 and exact parser audit admission under .2.5.2.
@@ -1355,7 +1355,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Goal: Reconcile switch projection with complete ActionIR contract traversal.
   Scope: action_contracts.lua control_switch traversal, necessary parser projection invariants and focused diagnostic tests.
   Dependencies: Parent .2.7 prerequisites.
-  Acceptance: Preserve diagnostics for leading/interleaved/trailing non-branches and every duplicate default, including caller-constructed nodes; valid branch contracts appear once in authored order. Keep existing structural/runtime policy and exact Unicode spans.
+  Acceptance: Exact original field in `docs/knowledge/lua-parser-authority-reading-and-member-omission.md`.
   Verification tier: `focused`
   Focused checks: Five omitted diagnostics with Unicode spans, valid order and bodyless controls, package12, malformed runtime preflight and worked book per host.
   Canonical trigger: Independent verification under .2.7.2 and historical source admission under .2.5.2.
@@ -2410,7 +2410,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Task cap: Route exact original verification log rows to the coverage card.
   Goal: Clip typed input-slice widths before potentially overflowing endpoint arithmetic.
   Dependencies: Startup .3/.4/.5; parent .2.13, supported-PUC .2.2 and shared count policy .60.2.
-  Acceptance: Bound nonnegative width to remaining source length before addition, preserving Unicode scalar positions, empty/end spans and established invalid-input handling. Independently verify max-integer behavior; do not copy Perl floating substr fallback or widen numeric-string acceptance. Coordinate Dart .2.14 and Julia count handling.
+  Acceptance: Exact original field in `docs/knowledge/lua-emitter-source-location-reading-and-boundary-gaps.md`.
   Verification tier: `focused`
   Focused checks: Input cursor and typed source-location suites plus book example on both Lua hosts.
   Canonical trigger: None. Independent carrier proof remains .2.13.4-owned.
@@ -2563,7 +2563,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.22`
-  Status: `pending`
+  Status: `active` / focused repair complete; independent carrier proof pending
   Goal: Reject explicitly false source-AST fields before applying constructor defaults.
   Dependencies: Startup .3/.4/.5 and supported-PUC .2.2.
   Acceptance: Bound six observed field surfaces under .2.22.1/.2.22.2; align native validation with established reconstruction types without changing valid defaults, selector semantics, source identity, generated formats or named-argument plans.
@@ -2571,12 +2571,25 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.22.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `ba6879989ccacc5c4918cff98da8e4881bafd6c1`.
   Goal: Use nil-only defaulting for source-AST selector and optional list fields.
   Dependencies: Parent .2.22 prerequisites.
   Acceptance: Correct both selector_kind defaults and three fluent-chain plus functions defaults. Preserve the distinction between optional fields and supplied false; retain dense list copying, existing type messages, valid absent/current values and reconstruction behavior. Census adjacent constructor defaults before closure.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Both hosts, six-field native/reconstructed checks, normalization, active-edge and emitted plan checks, and book.
+  Canonical trigger: None. Valid AST shapes and generated formats retain their current contract.
+  Claim verification: none: Deterministic field and parity controls.
+  Verification: All six false values reproduce before repair. Both hosts pass 258 normalization, 136 edge and 222 generated checks.
+  Commit: `LUA-STARTUP-READING.2.22.1: validate supplied Lua AST fields`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Native AST construction defaults six false values.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Defaulting precedes each type check.
+  - [x] **FIX** — Default nil and validate supplied values.
+  - [x] **ADDRESSED (verified)** — All six native and reconstruction cases reject false.
+  - [x] **NO REGRESSION** — Selector defaults, copied lists and emitted routes pass.
+  - [x] **LOCKSTEP** — Book and Knowledge report the six repaired fields.
 
 - ID: `LUA-STARTUP-READING.2.22.2`
   Status: `pending`
@@ -2623,7 +2636,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Activation commit: `cf9dfea61f7cab5f3417c613b351523c5019c13b`
   Goal: Reject explicitly false parser and loaded-engine option tables.
   Dependencies: Startup .3/.4/.5 and parent .2.8/.2.2 prerequisites.
-  Acceptance: Use absent-only option normalization in parse_spec and both loaded engine wrappers; preserve source_id validation, trace identity, loaded-derived spec_name/spec_path and caller option copies. Retain valid omitted/empty and field values, typed parse/loader errors and successful parser behavior.
+  Acceptance: Exact original field in `docs/knowledge/lua-spec-parser-validator-reading-and-lexical-gaps.md`.
   Verification tier: `focused`
   Focused checks: Three parser/engine routes, named and path identities, pipeline groups3, parser and loader syntax and worked book per host.
   Canonical trigger: Independent load route verification under .2.8.12 and historical source admission under .2.5.2.
@@ -3535,7 +3548,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.22.1` | `pending` | Validate supplied Lua native AST fields. |
+| 1 | `LUA-STARTUP-READING.2.23.1` | `pending` | Reject malformed Lua typed arrays before copying. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |

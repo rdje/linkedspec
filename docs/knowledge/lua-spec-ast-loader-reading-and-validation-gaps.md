@@ -67,9 +67,9 @@ work active, and the descriptor body still describes generated v1 and staged out
 options. Dated evidence remains intact; current v2 and option-removal facts take
 precedence. No fresh whole-backend gate is claimed by this reconciliation.
 
-## Native defaults differ from reconstruction
+## Native constructor defaults
 
-Six field surfaces default explicit false in native constructors:
+Before `.2.22.1`, six native constructor fields defaulted explicit false:
 
 | Constructor field | False becomes | Equivalent from_json field |
 | --- | --- | --- |
@@ -85,7 +85,11 @@ checks. Omission and valid defaults succeed; true/zero reject. Text remains a va
 string at the selector constructor's type boundary, while text fails list fields.
 This does not admit an arbitrary selector kind into compiled execution.
 Seventy-two observations per host cover all six fields, six values and both routes.
-New .2.22/.2.22.1/.2.22.2 own absent-only construction and independent parity proof.
+`.2.22.1` defaults only omitted values on these six fields. Both Lua hosts
+exercise the native constructor and equivalent JSON reconstruction. The test
+keeps the existing native string and list diagnostics, valid selector defaults
+and copying of supplied dense lists. Independent carrier verification remains
+`.2.22.2`-owned.
 
 ## Typed array and payload validation
 

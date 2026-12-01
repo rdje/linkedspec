@@ -188,6 +188,11 @@ local function copy_node_list(values, expected_type, context)
   return result
 end
 
+local function copy_optional_node_list(values, expected_type, context)
+  if values == nil then return {} end
+  return copy_node_list(values, expected_type, context)
+end
+
 local function require_node(value, expected_type, context)
   if M.node_type(value) ~= expected_type then
     fail(context .. " must be a " .. expected_type .. " node")
@@ -449,10 +454,8 @@ end
 function M.edge_target(options)
   options = options_table(options, "EdgeTarget")
   local index = options.index == nil and 0 or required_integer(options, "index", "EdgeTarget")
-  local selector_kind = options.selector_kind or "numeric"
-  if type(selector_kind) ~= "string" then
-    fail("EdgeTarget.selector_kind must be a string")
-  end
+  local selector_kind = options.selector_kind == nil and "numeric" or
+    required_string(options, "selector_kind", "EdgeTarget")
   local authored_selector = options.authored_selector
   if authored_selector ~= nil and type(authored_selector) ~= "string" and
       type(authored_selector) ~= "number" then
@@ -468,10 +471,9 @@ end
 
 function M.bare_edge_target(options)
   options = options_table(options, "BareEdgeTarget")
-  local selector_kind = options.selector_kind or (options.index == nil and "unindexed" or "numeric")
-  if type(selector_kind) ~= "string" then
-    fail("BareEdgeTarget.selector_kind must be a string")
-  end
+  local selector_kind = options.selector_kind == nil and
+    (options.index == nil and "unindexed" or "numeric") or
+    required_string(options, "selector_kind", "BareEdgeTarget")
   local authored_selector = options.authored_selector
   if authored_selector ~= nil and type(authored_selector) ~= "string" and
       type(authored_selector) ~= "number" then
@@ -513,7 +515,7 @@ function M.action_edge_body_kind(options)
   return node("ActionEdgeBodyElementKind", {
     targets = copy_node_list(options.targets, "EdgeTarget", "ActionEdgeBodyElementKind.targets"),
     code = optional_string(options, "code", "ActionEdgeBodyElementKind"),
-    fluent_chain = copy_node_list(options.fluent_chain or {}, "FluentCall", "ActionEdgeBodyElementKind.fluent_chain"),
+    fluent_chain = copy_optional_node_list(options.fluent_chain, "FluentCall", "ActionEdgeBodyElementKind.fluent_chain"),
   })
 end
 
@@ -523,7 +525,7 @@ function M.blind_edge_body_kind(options)
     target = required_string(options, "target", "BlindEdgeBodyElementKind"),
     index = optional_integer(options, "index", "BlindEdgeBodyElementKind"),
     code = optional_string(options, "code", "BlindEdgeBodyElementKind"),
-    fluent_chain = copy_node_list(options.fluent_chain or {}, "FluentCall", "BlindEdgeBodyElementKind.fluent_chain"),
+    fluent_chain = copy_optional_node_list(options.fluent_chain, "FluentCall", "BlindEdgeBodyElementKind.fluent_chain"),
   })
 end
 
@@ -532,7 +534,7 @@ function M.bare_edge_body_kind(options)
   return node("BareEdgeBodyElementKind", {
     targets = copy_node_list(options.targets, "BareEdgeTarget", "BareEdgeBodyElementKind.targets"),
     code = optional_string(options, "code", "BareEdgeBodyElementKind"),
-    fluent_chain = copy_node_list(options.fluent_chain or {}, "FluentCall", "BareEdgeBodyElementKind.fluent_chain"),
+    fluent_chain = copy_optional_node_list(options.fluent_chain, "FluentCall", "BareEdgeBodyElementKind.fluent_chain"),
   })
 end
 
@@ -612,7 +614,7 @@ function M.spec_file(options)
   return node("SpecFile", {
     source_id = options.source_id == nil and "inline" or
       required_string(options, "source_id", "SpecFile"),
-    functions = copy_node_list(options.functions or {}, "FunctionDefinition", "SpecFile.functions"),
+    functions = copy_optional_node_list(options.functions, "FunctionDefinition", "SpecFile.functions"),
     rules = copy_node_list(options.rules, "Rule", "SpecFile.rules"),
   })
 end

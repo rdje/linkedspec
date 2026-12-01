@@ -1701,13 +1701,13 @@ owns independent source, diagnostic and supported-carrier proof for the complete
 lexical repair group. Exact examples and current outcomes:
 `docs/knowledge/lua-spec-parser-validator-reading-and-lexical-gaps.md`.
 
-**Known Lua AST validation limitation — false fields receive defaults:**
-`spec_ast.spec_file({rules={}, functions=false})` constructs an empty functions list,
-while equivalent JSON reconstruction rejects false as the wrong type. The same
-problem affects native action/blind/bare edge fluent-chain lists and both edge
-selector-kind fields. Omitted values and valid defaults remain supported; true
-and zero reject. Lua `.2.22.1/.2.22.2` own absence-only construction and independent
-native/reconstructed proof without changing valid selector semantics.
+**Lua AST field validation:** Native AST construction and JSON reconstruction
+both reject false for edge selector kinds, action/blind/bare fluent-chain
+lists, and the spec functions list. For example, `spec_ast.spec_file({rules={}})`
+constructs an empty functions list. Supplying `functions=false` produces
+`SpecFile.functions must be an array`. The two selector fields keep their
+omitted defaults, and valid supplied lists are copied. Independent carrier
+verification remains under `.2.22.2`.
 
 **Known Lua AST validation limitation — typed JSON copying can lose invalid members:**
 a host-created typed array containing index 1 and index 3 is malformed because index 2

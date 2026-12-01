@@ -4296,6 +4296,66 @@ local function assert_compiled_error(operation, expected, label)
   return compiled_error
 end
 
+test("native Lua AST defaults only omitted selector and list fields", function()
+  local fluent = ast.fluent_call({ method = "trim", args = "" })
+  local fn = registry_function(
+    "echo", { "value" }, 0,
+    linkedspec.action_ast.to_json(linkedspec.parse_action_block("return(value)")), "return(value)"
+  )
+  local cases = {
+    { "EdgeTarget", ast.edge_target, "selector_kind", { label = "Done" }, "numeric", "named" },
+    { "BareEdgeTarget", ast.bare_edge_target, "selector_kind", { label = "Done" }, "unindexed", "named" },
+    { "ActionEdgeBodyElementKind", ast.action_edge_body_kind, "fluent_chain",
+      { targets = { ast.edge_target({ label = "Done" }) } }, nil, { fluent } },
+    { "BlindEdgeBodyElementKind", ast.blind_edge_body_kind, "fluent_chain",
+      { target = "Done" }, nil, { fluent } },
+    { "BareEdgeBodyElementKind", ast.bare_edge_body_kind, "fluent_chain",
+      { targets = { ast.bare_edge_target({ label = "Done" }) } }, nil, { fluent } },
+    { "SpecFile", ast.spec_file, "functions", { rules = {} }, nil, { fn } },
+  }
+  local accepted_false = {}
+  for _, case in ipairs(cases) do
+    local kind, build, field, options = case[1], case[2], case[3], case[4]
+    local default, supplied = case[5], case[6]
+    local name = kind .. "." .. field
+    local type_error = default and "must be a string" or "must be an array"
+    local reconstructed_kind = field == "fluent_chain" and "BodyElementKind" or kind
+    local reconstructed_error = default and "must be a string" or "must be a JSON array"
+    local omitted = build(options)
+    if default then
+      assert_equal(omitted[field], default, name .. " omitted default")
+    else
+      assert_equal(#omitted[field], 0, name .. " omitted list")
+    end
+    options[field] = supplied
+    local native = build(options)
+    local encoded = ast.to_json(native)
+    assert_equal(json.encode(ast.to_json(ast.from_json(reconstructed_kind, encoded))),
+      json.encode(encoded), name .. " valid reconstruction")
+    if default then
+      assert_equal(native[field], supplied, name .. " explicit selector")
+    else
+      supplied[1] = nil
+      assert_equal(#native[field], 1, name .. " copies the caller list")
+    end
+    options[field] = false
+    local ok, failure = pcall(build, options)
+    if ok then
+      accepted_false[#accepted_false + 1] = name
+    else
+      assert_contains(failure, name .. " " .. type_error, name .. " native Boolean diagnostic")
+    end
+    encoded[field] = false
+    assert_error_contains(function() ast.from_json(reconstructed_kind, encoded) end,
+      reconstructed_error, name .. " reconstructed Boolean")
+    for _, wrong in ipairs({ true, 0 }) do
+      options[field] = wrong
+      assert_error_contains(function() build(options) end, name .. " " .. type_error, name .. " wrong type")
+    end
+  end
+  assert_equal(table.concat(accepted_false, ", "), "", "native false fields accepted")
+end)
+
 test("compiled spec preserves ordered rules modes dependencies and ActionIR payloads", function()
   local normalize = registry_function(
     "normalize",

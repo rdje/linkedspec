@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-01 — validate supplied Lua AST fields
+
+The two selector constructors and four optional list fields now default only
+nil. Supplied values go through the existing string and dense-node-list
+validators. The focused matrix reproduces six Boolean omissions before the
+repair on each host and compares valid native and reconstructed fields,
+caller list copying, and retained type errors.
+
 ## 2026-12-01 — keep non-finite Lua offsets out of diagnostics
 
 Lua's integer predicate now excludes both infinities before range checks.

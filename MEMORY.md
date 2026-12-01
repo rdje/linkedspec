@@ -1,19 +1,19 @@
 # MEMORY
 
-- activation_commit: `15c1946766ea439252fbfd61c80b9ed25dae8bd3` — clean activation for finite Lua diagnostic coordinates.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.21.1`, subject `LUA-STARTUP-READING.2.21.1: keep non-finite Lua offsets out of diagnostics`.
-- active_work_unit: `LUA-STARTUP-READING.2.22.1` owns supplied Lua native AST field validation.
+- activation_commit: `ba6879989ccacc5c4918cff98da8e4881bafd6c1` — clean activation for native Lua AST validation.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.22.1`, subject `LUA-STARTUP-READING.2.22.1: validate supplied Lua AST fields`.
+- active_work_unit: `LUA-STARTUP-READING.2.23.1` owns malformed Lua typed-array validation.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Reproduce supplied false values across the six native AST fields and align their validation with reconstruction.
+- next_action: Reproduce sparse and extra-key typed arrays and apply existing dense checks before AST copying or JSON list reconstruction.
 - in_flight_uncommitted: none; derive current commit and worktree state from Git.
-- latest_checkpoint: Both Lua hosts keep infinities out of private range errors and preserve finite Unicode diagnostics and compatibility nil.
-- current_home: Use lua-spec-ast-loader-reading-and-validation-gaps.md for native AST field validation, and lua-emitter-source-location-reading-and-boundary-gaps.md for the completed coordinate fix.
+- latest_checkpoint: Both Lua hosts reject explicit false in six native AST fields and match valid reconstruction and emitted checks.
+- current_home: Use lua-spec-ast-loader-reading-and-validation-gaps.md for typed-array validation and the completed native defaults.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
 - other_product_homes: docs/knowledge/dart-large-number-helper-corruption.md; docs/knowledge/dart-helper-unicode-order-gap.md; docs/knowledge/dart-slice-end-overflow.md. Use Knowledge Map if a path/query changed; do not excavate old live chronology.
 - canonical_boundary: At 767edece5, exact historical replay, 1,035 main tests, dual Lua and the six-runtime semantic matrix pass. Lua carrier .2.24.6 and shared parity .54.3 remain deferred. Julia selector admission stays .2.23.2-owned.
-- deferred_verification: Lua .2.4.2/.2.5.2/.2.6.2/.2.7.2 and .2.8 even proof leaves through .28, plus .2.9.2/.2.10.2/.2.11.2/.2.12.2/.2.19.3/.2.20.2/.2.21.2. Julia2.17.2/2.22.3/2.23.2/2.24.2; Dart2.22.2/2.23.2/70.3 and older native admission leaves retain owners until implementation finishes; startup54.3/full3.2/51.1 remain.
+- deferred_verification: Lua .2.4.2/.2.5.2/.2.6.2/.2.7.2 and .2.8 even proof leaves through .28, plus .2.9.2/.2.10.2/.2.11.2/.2.12.2/.2.19.3/.2.20.2/.2.21.2/.2.22.2. Julia2.17.2/2.22.3/2.23.2/2.24.2; Dart2.22.2/2.23.2/70.3 and older native admission leaves retain owners until implementation finishes; startup54.3/full3.2/51.1 remain.
 - deferred_decisions: Hard caps settled and native/carrier adoption complete under shared2.17.3; canonical receipt governs landing. Mixed2.12.4 and Entry3.2.3.1 retain nonblocking questions.
 - secondary_findings: Lua .2.8.29 owns two private fixture bounds. DART2.30 owns node charge27 versus peer1; DART2.27/ SPEC…7.2.2.1 retain their prior secondary owners.
 - discussion: PARSER-AUTHORING-APIS.8–.12/closure6 stay deferred. Canonical docs/knowledge/parser-authoring-dbinp-intake.md owns the service/AST agenda; prefer coherent native APIs with no additional mandatory file, optional manifests only after a worked flow proves need.
