@@ -1588,7 +1588,7 @@ def owned_lua_classifier_migration_stage(read=None):
          'efb1f0afca5153d62aa7e5a8ef778f02e4e41482f02ca13a074e810efaa5e118'),
         ('tools/check_staged_diagnostic_adoption_sources.py',
          'd626255c88cbaca8e66bf8915007c7946a46781c1661db327989906c26510eed',
-         '611873e2263ee696b64ae7874e69d4b241910b9b024a9450b95148289a0a4611'),
+         '374d2cc7c283351b52888321737e55cd22d35b53e74c56fddfc5ab592c8e08ee'),
         ('tools/run_ci_local.sh',
          'b6a6a19be0a748963508f0b2dffdc38a783b9f5cb53f7ee46de660385756fcf9',
          'ab8d689001b7c3768c3d68404ee83fc52c6ca79c4b6799d67cff8f8381a08f0a'),
@@ -1706,9 +1706,14 @@ def perl_entry_compiler_predecessor(read):
 
 
 LUA_STORAGE_AUDIT_SOURCE = 'tools/test_lua_project_data_storage.sh'
-# LUA-STARTUP-READING.2.20.1 admits the generated-plan contract validation fix.
 LUA_SOURCE_EMITTER = 'lua/src/linkedspec/source_emitter.lua'
-LUA_PLAN_VALIDATION_SHA256 = 'b19aa15611c590829bca59bffaae7da984b2ef19110c1ce1fa9146c9336512f6'
+LUA_AUDIT_CURRENT_SHA256 = {
+    # LUA-STARTUP-READING.2.20.1 validates the generated-plan contract.
+    LUA_SOURCE_EMITTER: 'b19aa15611c590829bca59bffaae7da984b2ef19110c1ce1fa9146c9336512f6',
+    # LUA-STARTUP-READING.2.25.1 validates staged tagged-array membership.
+    'lua/src/linkedspec/staged_ast_enrichment.lua':
+        '18cb137965639f2b003857ecb60dd1e21414fbfcff02f1c480de5886b5c0c211',
+}
 LUA_AUDIT_TRANSITIONS = (
     ('lua/src/linkedspec/action_parser.lua',
      '055835b9c7eefb1ba2773e4c7b3870c2130221358ba856b280184238882819fc', (
@@ -1779,7 +1784,7 @@ def lua_audit_predecessor(read):
             successor = images.image(commit, name, fingerprint)
             require(successor != current, 'redundant Lua successor: ' + name)
             current = successor
-        expected = LUA_PLAN_VALIDATION_SHA256 if name == LUA_SOURCE_EMITTER else digest(current)
+        expected = LUA_AUDIT_CURRENT_SHA256.get(name, digest(current))
         require(digest(read(name)) == expected, 'unreviewed Lua successor: ' + name)
 
     class LuaStorageStage(_IMAGE_MODULE.SourceBackedCIStage):

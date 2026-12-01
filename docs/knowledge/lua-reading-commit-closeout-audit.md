@@ -339,3 +339,9 @@ Related facts: [[lua-startup-reading-coverage]], [[lua-final-source-consumer-rea
 ```text
   Candidate verification: Both exact new card recipes pass; preservation retains 1429 prior files and 2586/2588 prior task nodes, with only the .3 container and startup .3.6 current owner changed and exactly two new audit/closeout children. All 92 prior Known headings and historical chronology bytes remain; rendered status matches audit and pending disposition. Knowledge is 1138 facts/9086 keys; memory 60 lines; histories 361/291 lines with no rollover, 68 immutable segments and 34 mutation controls. All 20 resulting pressure surfaces/62 routes/32 mutation classes and diff checks pass. Normal doctrine hooks govern landing.
 ```
+
+# Exact closed .3.1 acceptance field
+
+```text
+  Acceptance: Verify exact scopes and source trees at every unique commit, first-parent activations, durable comprehension/proof and pending repair preservation. Reconcile every known failed/excluded check, supported-host limits, current no-build directive and actual candidate capacity; make the closeout proposal reviewable without closing parents, changing gates or running excluded probes.
+```

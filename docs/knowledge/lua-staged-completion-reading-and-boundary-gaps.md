@@ -157,15 +157,16 @@ extensions are not thereby admitted as valid authored declaration options.
 proof `.2.27.3`. Parent/child and supported-carrier reachability remain for that
 proof; these cases establish private detachment behavior only.
 
-`execution_seed` at line 2072 copies snapshot data before the normal frozen-registry
+`execution_seed` at the reading baseline copied snapshot data before frozen-registry
 validation. A malformed aliases array with an extra false member rejects when
 frozen directly but is copied away and accepted as a seed on both hosts. A sparse
 fourth member after two dense entries has host length 2 on PUC and 4 on LuaJIT:
 PUC drops it and accepts; LuaJIT retains a malformed copy horizon and rejects.
 Both direct freezes reject. The probe records original member counts and length
-and executes no factory. Existing `.2.25` owns complete classification before
-copying; this is an additional consumer of the same omission, not a new runtime
-resolution or hashing defect.
+and executes no factory. Lua `.2.25.1` now validates the original snapshot before
+keeping a copy. Both hosts reject the malformed extra alias member with the
+same typed component as direct freezing. Independent carrier proof remains
+with `.2.25.2`.
 
 # Private capture-range admission
 

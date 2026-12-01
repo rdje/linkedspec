@@ -105,9 +105,16 @@ def main():
     assert len(matching_controls) == 4
     diagnostic_sources = factory_stage.diagnostic_sources
     assert len(diagnostic_sources.SOURCES) == 14 and len(diagnostic_sources.SUPPORT) == 1
+    lua_seed_parent = 'a915b250f213b79265aefb45857ce9de475c0733'
+    lua_staged_sources = {
+        'lua/src/linkedspec/staged_ast_enrichment.lua',
+        'lua/test/staged_ast_enrichment_contract_test.lua',
+    }
     for name in diagnostic_sources.SOURCES:
         assert diagnostic_sources.read_before(name) == git('show', f'{REVIEW}:{name}')
-        assert diagnostic_sources.read(name) == (ROOT / name).read_bytes()
+        expected = (git('show', f'{lua_seed_parent}:{name}') if name in lua_staged_sources
+                    else (ROOT / name).read_bytes())
+        assert diagnostic_sources.read(name) == expected
     previous_diagnostics = dict(diagnostic_sources.before)
     native_transitions = diagnostic_sources.report()['committed_transitions']
     assert len(native_transitions) == 6
@@ -123,8 +130,10 @@ def main():
         changed_native.add(name)
     assert len(changed_native) == 5
     for name in changed_native:
-        assert previous_diagnostics[name] == (ROOT / name).read_bytes()
-    diagnostic_source_controls = audit.falsify_current_source_stage(audit.owned_staged_diagnostic_source_stage)
+        assert previous_diagnostics[name] == diagnostic_sources.read(name)
+    lua_predecessor = audit.lua_audit_predecessor(reference_predecessor)
+    diagnostic_source_controls = audit.falsify_current_source_stage(
+        audit.owned_staged_diagnostic_source_stage, lua_predecessor)
     assert len(diagnostic_source_controls) == 57
     images = audit.current_image_admissions(factory_stage.read_before)
     # The scanner successor must retain the actual earlier alias validator.

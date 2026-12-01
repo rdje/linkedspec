@@ -10,7 +10,7 @@ answers:
   - "do Lua staged cache capability arrays reject extra keys"
   - "which tasks own Lua validator and staged array admission repairs"
 date: 2026-09-13
-status: Focused validator option verification passes. Staged host-input repairs remain open.
+status: Focused validator and staged tagged-array repairs pass. Independent carrier verification remains open.
 tags: [lua, startup, validation, staged-parsing, arrays, evidence]
 evidence: "LUA-STARTUP-READING.1.23; clean activation 4e2cbd9a2f33b276718a5b7b8186f6a7df894852. Two exact ranges /1500 fragments /54480 bytes in eight complete windows. Staged890 and gap392 assertions pass per installed host, 2564 total; 52 exact observations agree across hosts. .2.25 owns complete staged tagged-array copying; .2.8.13/.14 own validator options; .2.1 retains dated/current guidance reconciliation. All source remains unchanged."
 reverify:
@@ -85,7 +85,7 @@ false and a valid caller-owned emitter remain usable, and malformed fields
 retain their errors. The focused source and native pipeline groups pass per
 host. Independent carrier verification remains with `.2.8.14`.
 
-The staged `plain_table_kind` at line 94 returns a tagged array's declared kind before
+At the reading baseline, staged `plain_table_kind` at line 94 returned a tagged array's declared kind before
 checking `dense_array`. Its `copy_plain` loop at line 133 and `detach_plain` loop at line 1214
 then walk only the length-selected prefix. The private job_identity route at line 676
 and parent-AST entrypoint at line 2135 expose this behavior:
@@ -108,13 +108,16 @@ The valid cache fixture preserves its exact neutral digest; an extra capability
 member rejects with staged_cache_identity_invalid because that path checks full
 density before copying.
 
-`.2.25` owns full staged membership validation with implementation and independent
-proof children. It coordinates with AST copying .2.23, whose non-finite payload
-acceptance is distinct: these staged paths already reject non-finite numbers.
-These are deliberately altered host tables. No valid serialized JSON, ordinary
-spec input, child execution, recursive scheduling or production-carrier defect
-is demonstrated. The repair must establish each additional affected route before
-making broader claims.
+`.2.25.1` uses the existing dense-array predicate for tagged input.
+Job identity rejects malformed values before hashing, and detachment rejects
+before descendant traversal. Registry freezing checks the declared fields
+before copying the snapshot for identity. Seed construction checks the
+original registry, so invalid aliases retain the typed component diagnostic.
+The callers keep their members and no test callback or factory runs.
+The regular Lua package runner tests nine previously accepted cases per host,
+including numeric extra keys and nested parent arrays. The untouched staged
+consumer and historical source guards pass. These focused checks exercise
+host-created tables. Independent supported-carrier proof stays with `.2.25.2`.
 
 # Focused verification and limits
 

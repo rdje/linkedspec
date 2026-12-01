@@ -3188,7 +3188,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Goal: Independently audit all committed Lua reading evidence and prepare a concrete closeout disposition.
   Scope: All 51 source-reading commits, 149 exact ranges, 99 baseline entries, linked comprehension/verification cards, pending repairs, current Lua driver and canonical dependency-build prerequisites; documentation-only audit and proposal.
   Dependencies: .1.1-.1.51 committed with clean handoff.
-  Acceptance: Verify exact scopes and source trees at every unique commit, first-parent activations, durable comprehension/proof and pending repair preservation. Reconcile every known failed/excluded check, supported-host limits, current no-build directive and actual candidate capacity; make the closeout proposal reviewable without closing parents, changing gates or running excluded probes.
+  Acceptance: Exact original field in `docs/knowledge/lua-reading-commit-closeout-audit.md`.
   Verification tier: `focused`
   Focused checks: Independent source/range/commit/card/repair audit; exact retained focused-result and known-failure boundaries; current versus retained CI-driver identity; prior evidence preservation, memory, Knowledge, both bounded histories, book rendering and all normal doctrine hooks.
   Canonical trigger: Documentation-only independent audit and proposal, not milestone closure. .3.2 requires canonical milestone proof or a newly explicit scoped exception; no prior exception or build authorization is extended.
@@ -3224,7 +3224,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Goal: Prepare a concrete activity-sized Lua evidence-capacity disposition from the frozen 51-child plan.
   Activation commit: `7f97cb630e7f5a64915df8febdab078b9d5be38e`.
   Dependencies: Startup .3.6.0 committed with clean handoff.
-  Acceptance: Reverify the actual candidate and comparable Julia reading growth; project Knowledge/task/map/decision/history counts, lines, bytes and rollovers across all 51 children plus bounded support work. Evaluate lossless alternatives, identify exact necessary controls and verification sequencing, and record a reviewable proposal before any implementation. Existing Julia-only allowances do not authorize Lua increases or exceptions.
+  Acceptance: Exact original field in `docs/knowledge/lua-reading-evidence-capacity-proposal.md`.
   Verification tier: `focused`
   Focused checks: Frozen Lua scope and Julia growth replay; independent and production-function history models; exact current-plus-reserve metrics; previous source/task/card/decision/history/control preservation; Knowledge, memory, both histories, rendered book and normal doctrines.
   Canonical trigger: `none` — a documentation-only capacity proposal. Implementation changes infrastructure and needs canonical proof or a new explicit exception; no registry or guard change belongs here.
@@ -3235,7 +3235,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Status: `done`
   Goal: Record the director's explicit disposition of the committed Lua capacity and verification proposal.
   Dependencies: .4.1 committed and a new explicit director decision; previous Julia approvals do not extend.
-  Acceptance: Resolve the exact eleven controls and containment .14-only before-reading focused/canonical-receipt exception in Capacity proposal .4.1. If approved, record this disposition and a new accepted indexed ADR in the separately owned .14 implementation commit; no separate decision-only commit is required. If denied, preserve all evidence and identify another governed capacity/verification route. No source reading, control change or dependency build is authorized by this pending node.
+  Acceptance: Exact original field in `docs/knowledge/lua-reading-evidence-capacity-admission.md`.
   Verification: Exact original field in `docs/knowledge/lua-reading-evidence-capacity-admission.md`.
   Commit: `LIVE-DOCUMENT-PRESSURE-CONTAINMENT.14 - admit approved Lua reading evidence capacity` (approved disposition recorded with admission)
 
@@ -3280,12 +3280,25 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.25.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `a7d403e3d499fa2f4008b9e0adbb8bf2d70266b4`.
   Goal: Validate full tagged-array membership in staged plain-data classification.
   Dependencies: Parent .2.25 prerequisites.
   Acceptance: Require dense one-based integer keys for tagged arrays before copy_plain and detach_plain traverse them; preserve valid empty/dense arrays, harray identity, scalar false/null, finite values, shared acyclic data and cycle rejection. Census affected logical identity, snapshot and detachment consumers with bounded evidence before broadening implementation.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Both hosts, staged931, checked book example, historical source guards.
+  Canonical trigger: Push.
+  Claim verification: none: Deterministic array membership controls.
+  Verification: Nine RED per host. Both reject all cases. Source-image test checked obsolete Lua seed inputs against current files. Corrected its Git epoch.
+  Commit: `LUA-STARTUP-READING.2.25.1: reject malformed Lua staged arrays`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Tagged extras disappear.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Classifier trusts tag alone.
+  - [x] **FIX** — Check density and validate snapshot before copying.
+  - [x] **ADDRESSED (verified)** — Both hosts reject.
+  - [x] **NO REGRESSION** — Registry diagnostic and valid values pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `LUA-STARTUP-READING.2.25.2`
   Status: `pending`
@@ -3607,7 +3620,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.25.1` | `pending` | Validate staged array membership before copying. |
+| 1 | `LUA-STARTUP-READING.2.27.1` | `pending` | Reject cycles in marker detachment before unbounded traversal. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |

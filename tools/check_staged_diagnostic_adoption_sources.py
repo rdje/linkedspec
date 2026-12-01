@@ -2,6 +2,7 @@
 from __future__ import annotations
 import ast
 import copy
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -12,6 +13,10 @@ LUA_SEED_COMMIT = '45e397d25fe13f3cf836a47e9ad79867cdb5e959'
 LUA_SEED_PATHS = (
     'lua/src/linkedspec/staged_ast_enrichment.lua',
     'lua/test/staged_ast_enrichment_contract_test.lua',
+)
+LUA_STAGED_MEMBERSHIP = (
+    'd8777d0663cfd1a36548d5ea416f3fd94ca60bb9e096b09a4a0f7ad6e1b5416d',
+    '18cb137965639f2b003857ecb60dd1e21414fbfcff02f1c480de5886b5c0c211',
 )
 MIGRATIONS = {
     't/staged_ast_enrichment_perl_contract.t': [
@@ -99,7 +104,12 @@ def main():
     ]
     for path in native_inputs:
         expected = lua_seed_successor(path, baseline(path))
-        assert Path(path).read_text() == expected, path + ': unreviewed diagnostic implementation/input change'
+        actual = Path(path).read_text()
+        if path == LUA_SEED_PATHS[0]:
+            images = tuple(hashlib.sha256(value.encode()).hexdigest() for value in (expected, actual))
+            assert images == LUA_STAGED_MEMBERSHIP, path + ': unreviewed staged array source transition'
+        else:
+            assert actual == expected, path + ': unreviewed diagnostic implementation/input change'
     print(f'PASS: five whole consumers, exact inventory and Lua seed transitions, {controls} corruption rejections, '
           'historical oracle and original fixture, and exact neutral delta.')
 

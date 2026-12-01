@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `ab0596ebbd7625973f47f4648ce5170895eabddd` — clean activation for Lua authored selector validation.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.23.4`, subject `LUA-STARTUP-READING.2.23.4: reject non-finite Lua edge selector metadata`.
-- active_work_unit: `LUA-STARTUP-READING.2.25.1` owns complete Lua staged array membership.
+- activation_commit: `a7d403e3d499fa2f4008b9e0adbb8bf2d70266b4` — clean activation for Lua staged array membership validation.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.25.1`, subject `LUA-STARTUP-READING.2.25.1: reject malformed Lua staged arrays`.
+- active_work_unit: `LUA-STARTUP-READING.2.27.1` owns bounded Lua marker cycle handling.
 - run_state: PNT in progress. Director priority is defect fixes, then product implementation, then secondary work.
-- next_action: Reject extra keys and holes in tagged staged arrays before copying or detaching them, then focus-test both Lua hosts.
+- next_action: Reject root and nested marker cycles during detachment. Preserve shared acyclic values and atomic accounting.
 - in_flight_uncommitted: none; derive current commit and worktree state from Git.
-- latest_checkpoint: Both Lua hosts reject non-finite payload and selector values on construction, reconstruction, and projection.
-- current_home: Use docs/knowledge/lua-validator-staged-prefix-reading-and-array-gaps.md for the staged array defect. The AST loader card owns the completed AST value repairs.
+- latest_checkpoint: Both Lua hosts reject malformed staged arrays and preserve the original typed registry error. Independent carrier proof stays in .2.25.2.
+- current_home: docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md owns marker cycles, prior seed evidence and the separate null repair.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

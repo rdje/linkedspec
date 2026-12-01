@@ -4502,6 +4502,80 @@ test("Lua AST edge selectors reject non-finite metadata on every copy path", fun
   assert_equal(table.concat(accepted, ", "), "", "non-finite edge selectors accepted")
 end)
 
+test("Lua staged copies reject malformed tagged arrays before retaining members", function()
+  local staged = require("linkedspec.staged_ast_enrichment")
+  local contract = json.decode(read_file("capability_conformance/staged_ast_enrichment_contract.json"))
+  local fields = contract.job_id_cases[1]
+  local expected_job_id = fields.expected_job_id
+  fields.id, fields.expected_job_id = nil, nil
+  assert_equal(staged.job_identity(fields), expected_job_id, "clean logical identity")
+
+  local authority = contract.authority_cases[1]
+  local options = json.harray({
+    declaring_spec_id = fields.declaring_spec_id,
+    caller_capabilities = authority.caller_capabilities,
+    caller_policy_modes = authority.caller_policy_modes,
+    caller_ceilings = authority.caller_ceilings,
+    required_source_detail = authority.required_source_detail,
+    required_versions = authority.required_versions,
+  })
+  local snapshot = contract.resolution_snapshot
+  local calls = 0
+  local function unexpected_call()
+    calls = calls + 1
+    fail("invalid array must not execute a callback or factory")
+  end
+  local callbacks = {}
+  for _, entry in ipairs(snapshot.entries) do
+    callbacks[entry.compiled_authority] = unexpected_call
+  end
+  local registry = staged.freeze_registry(snapshot, callbacks)
+  assert_equal(staged.is_execution_seed(staged.execution_seed(snapshot, options, unexpected_call)), true,
+    "valid seed")
+  local shared = json.array({ false, json.null, 1.25 })
+  local parent = json.harray({ left = shared, right = shared, empty = json.array() })
+  local detached = staged.enrich_current_depth(registry, parent, options).ast
+  assert_equal(json.encode(detached), json.encode(parent), "dense payload and empty array")
+  assert_equal(detached.left == shared or detached.left == detached.right, false, "detached aliases")
+  detached.left[1] = true
+  assert_equal(shared[1], false, "caller data after mutation")
+  assert_equal(detached.right[1], false, "sibling data after mutation")
+
+  local accepted = {}
+  local function reject(operation, key, label, error_code, component)
+    local ok, diagnostic = pcall(operation)
+    if ok then
+      accepted[#accepted + 1] = label .. " " .. tostring(key)
+    elseif error_code then
+      assert_equal(staged.diagnostic_code(diagnostic), error_code, label .. " diagnostic")
+      assert_equal(staged.to_json(diagnostic).snapshot_component, component, label .. " component")
+    else
+      assert_contains(diagnostic, "staged AST enrichment cannot copy non-plain data", label .. " diagnostic")
+    end
+  end
+  for _, key in ipairs({ "extra", 1.5, 0, 5 }) do
+    local path = json.array({ "nodes", 0, "payload" })
+    path[key] = false
+    fields.parent_ast_path = path
+    local malformed_parent = json.harray({ nested = path })
+    reject(function() return staged.job_identity(fields) end, key, "job identity")
+    reject(function() return staged.enrich_current_depth(registry, malformed_parent, options) end, key,
+      "parent AST", "staged_registry_snapshot_invalid", "parent_ast:<result>/nested")
+    assert_equal(path[key], false, "invalid caller member retained")
+  end
+
+  local aliases = snapshot.aliases
+  aliases.extra = false
+  local snapshot_error = "staged_registry_snapshot_invalid"
+  reject(function() return staged.freeze_registry(snapshot, callbacks) end, "extra", "registry", snapshot_error,
+    "aliases")
+  reject(function() return staged.execution_seed(snapshot, options, unexpected_call) end, "extra", "seed",
+    snapshot_error, "aliases")
+  assert_equal(aliases.extra, false, "malformed alias member retained")
+  assert_equal(calls, 0, "callback and factory calls")
+  assert_equal(table.concat(accepted, ", "), "", "malformed staged arrays accepted")
+end)
+
 test("compiled spec preserves ordered rules modes dependencies and ActionIR payloads", function()
   local normalize = registry_function(
     "normalize",

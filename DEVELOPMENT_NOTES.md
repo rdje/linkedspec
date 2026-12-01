@@ -10,6 +10,15 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-01 — reject malformed Lua staged arrays
+
+The shared staged classifier checks all tagged array keys. Registry
+freezing and seed construction validate the original shape before any
+copy can affect the outcome. The standalone source-image test had
+compared the pre-seed Lua sources to working files. The check now
+compares the two archived inputs to their exact committed revisions
+and retains the separate current-source and mutation checks.
+
 ## 2026-12-01 — reject non-finite Lua edge selector metadata
 
 Both edge target types share one selector check at construction and

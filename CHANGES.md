@@ -12,6 +12,13 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-01 — reject malformed Lua staged arrays
+
+LUA-STARTUP-READING.2.25.1 rejects extra keys and gaps in tagged Lua
+arrays before copying or hashing. Seed creation preserves the registry's
+typed field diagnostic. The regression and existing staged checks pass
+on both Lua hosts.
+
 ## 2026-12-01 — reject non-finite Lua edge selector metadata
 
 LUA-STARTUP-READING.2.23.4 validates `authored_selector` on both edge

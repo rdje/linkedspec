@@ -91,7 +91,8 @@ end
 
 local function plain_table_kind(value)
   local kind = json.kind(value)
-  if kind == "array" or kind == "harray" then return kind end
+  if kind == "array" then return dense_array(value) and kind or nil end
+  if kind == "harray" then return kind end
   if kind ~= "table" or getmetatable(value) ~= nil then return nil end
   local saw_string = false
   local saw_number = false
@@ -380,7 +381,6 @@ function M.freeze_registry(snapshot, compiled_authorities)
   end
   local entries = {}
   local entry_order = {}
-  local logical = copy_plain(snapshot)
   for index, row in ipairs(snapshot.entries) do
     if not exact_keys(row, {
           resolved_spec_id = true,
@@ -429,7 +429,6 @@ function M.freeze_registry(snapshot, compiled_authorities)
     }
     entries[resolved] = entry
     entry_order[index] = entry
-    logical.entries[index].compiled_authority = "opaque:compiled:callback"
   end
   if next(callbacks) ~= nil then snapshot_error("compiled_authority") end
 
@@ -440,9 +439,13 @@ function M.freeze_registry(snapshot, compiled_authorities)
     declaring_relative = parse_direct_candidates(snapshot.declaring_relative, entries, "declaring_relative"),
     search_roots = parse_ordered_candidates(snapshot.search_roots, entries, "root_id", "search_roots"),
     providers = parse_ordered_candidates(snapshot.providers, entries, "provider_id", "providers"),
-    snapshot_id = "registry-snapshot:sha256:" .. sha256.hex(json.encode(logical)),
     cache = { entries = {}, count = 0, hits = 0, misses = 0 },
   }
+  local logical = copy_plain(snapshot)
+  for _, row in ipairs(logical.entries) do
+    row.compiled_authority = "opaque:compiled:callback"
+  end
+  state.snapshot_id = "registry-snapshot:sha256:" .. sha256.hex(json.encode(logical))
   return new_token("FrozenStagedRegistry", state)
 end
 
@@ -2116,13 +2119,13 @@ end
 
 function M.execution_seed(snapshot, options, authority_factory)
   if type(authority_factory) ~= "function" then snapshot_error("authority_factory") end
-  local owned_snapshot = copy_plain(snapshot)
-  local owned_options = copy_plain(options)
   local placeholders = {}
-  for _, name in ipairs(callback_names(owned_snapshot)) do
+  for _, name in ipairs(callback_names(snapshot)) do
     placeholders[name] = function() return M.child_success(json.null) end
   end
-  M.freeze_registry(owned_snapshot, placeholders)
+  M.freeze_registry(snapshot, placeholders)
+  local owned_snapshot = copy_plain(snapshot)
+  local owned_options = copy_plain(options)
   parse_options(owned_options)
   return new_token("StagedAstEnrichmentSeed", {
     snapshot = owned_snapshot,

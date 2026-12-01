@@ -1646,23 +1646,23 @@ own the producer/consumer invariant, validated storage and independent provenanc
 proof. Exact replay for these three limitations:
 `docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md`.
 
-**Known Lua staged limitation — malformed host arrays can lose members:** a host
-can create a tagged JSON array containing `"nodes"` and then add an extra named
-member or sparse third element. The private staged job-identity and parent-AST
-copy paths currently retain only the dense prefix. The copied parent becomes
-`["nodes"]`, and the job digest matches the clean prefix because the extra data
-was omitted before hashing. The caller’s input remains unchanged, and the parent
-probe executes zero callbacks. Plain malformed arrays reject; valid dense false
-and null elements survive. Cache capability arrays also reject extra members.
-Execution-seed construction also copies a snapshot before validation. An extra
-aliases-array member rejects during direct freezing but is omitted and accepted
-by seed construction. Sparse-tail behavior differs with the host’s array length;
-the evidence retains the PUC acceptance and LuaJIT rejection. No factory executes
-in those controls. Lua `.2.25.1/.2` own full membership validation and independent
-supported-carrier proof. These controlled host-table cases do not establish data
-loss from ordinary spec text or valid serialized JSON. Exact array-copy evidence:
-`docs/knowledge/lua-validator-staged-prefix-reading-and-array-gaps.md`; the seed
-observations are in `docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md`.
+**Lua staged array membership:** Job identity and AST detachment check every
+member of a host-created tagged array before copying it. A tagged array with
+extra keys or gaps rejects. Dense arrays preserve order, `false`, nested
+`null`, and finite numbers. Execution seeds validate the original registry
+snapshot before retaining a copy, so malformed aliases produce the same
+field-specific error as direct registry freezing.
+
+```lua
+local json = require("linkedspec.json")
+local staged = require("linkedspec.staged_ast_enrichment")
+local values = json.array({ "nodes" })
+values[3] = false
+assert(staged.detach_plain(values, 16).accepted == false)
+assert(values[3] == false)
+```
+
+Independent carrier verification remains under `.2.25.2`.
 
 **Known Lua syntax limitation — unfinished edge blocks and fluents can execute:**
 with Done defined before Top, this missing closing brace is currently accepted and
