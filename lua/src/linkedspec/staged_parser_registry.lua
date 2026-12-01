@@ -100,6 +100,10 @@ local function normalize_job(job)
   if normalized.job_id == "" then
     fail("staged parse job job_id must be non-empty")
   end
+  if normalized.node_kind == "function_definition" and normalized.payload_kind == "function_body" and
+      normalized.version ~= 1 then
+    fail("function-body staged parse job version must be 1")
+  end
   local span = normalized.source_span
   if span.start < 0 or span["end"] < 0 or span.start > span["end"] or
       span.line_start <= 0 or span.line_end <= 0 or

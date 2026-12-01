@@ -31,13 +31,17 @@ adapter digest
 and neutral cache/compiled-parser identity, then parses exact body text through
 `parse_action_block(...)` into neutral JSON.
 
-`dispatch_function_body_parse_jobs(...)` validates each fixed-v1 function
+`dispatch_function_body_parse_jobs(...)` validates each function-body
 sidecar, rejects duplicate job ids, and immutably stitches staged
 `action_block` results into matching `body_ast` fields under the
 `replace_field` policy. `stitch_function_body_parse_jobs(...)` returns only the
 stitched spec. `parse_spec_with_staged_user_function_definition_asts(...)`
 composes the existing spec-returned function-definition shell with staged body
 dispatch.
+
+Lua `.2.31.4` requires numeric version one for function-body jobs during native
+dispatch and direct job execution. The check runs before resolving the body
+parser. Function declaration kinds share this staged job version.
 
 The provider is intentionally narrow. Registered fixed-v1, variadic-v2, and contextual-final-block execution have
 landed through `.5.1.2-.5.1.4.2`, and `.5.1.5` closes their parent. Native loading closes through `.5.2.4`;

@@ -20,7 +20,7 @@ docs/knowledge/lua-staged-ast-enrichment-recursive-carriers.md	TYPE-REFERENCE-BO
 docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md	LUA-STARTUP-READING.2.27.2	946f20475abc2fc9324d012b23d29101065873f9159a6daffe5dab410949af23
 docs/knowledge/lua-staged-declaration-depth-recursion-consumer-reading.md	LUA-STARTUP-READING.2.2.4.5	85763bf2937471def77b567ec294b2b89b6a75df66fbf4b93e1691e98b8c104c
 docs/knowledge/lua-staged-diagnostic-hard-caps.md	LUA-STARTUP-READING.2.24.15	975e931f9bf57501bc8bde609d46b42a452aebf439ebc4e1bc99abbd8fe57eef
-docs/knowledge/lua-staged-function-body-registry.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d215c73d88248d3cc250cb1b73dc3962eca4155b5b01bf98c7027557c597bb55
+docs/knowledge/lua-staged-function-body-registry.md	LUA-STARTUP-READING.2.31.4	1b2bfac1962d4f206f605996bb7e9f50f8c27405c50db653d8b8abaf3fbf2235
 docs/knowledge/lua-staged-function-execution-split.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d49d2f2c9f1ea72b0a91a51f54efd7b552acee62cada7ab2638bd25517088e7a
 docs/knowledge/lua-staged-function-runtime-closeout.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6634262f8eac9d50d5b99a06cd7aa2ef125ef4369e51a1c70baabe257b5dd524
 docs/knowledge/lua-staged-lifecycle-typed-unicode-consumer-reading.md	LUA-STARTUP-READING.2.31.1	a86ddb53884443b855961bd758463e17411c4572bdd5212e9a0f0f0995625f49
@@ -42,7 +42,7 @@ docs/knowledge/lua-unicode-rule-label-implementation-plan.md	LUA-STARTUP-READING
 docs/knowledge/lua-unicode-rule-label-negative-isolation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c9ced3684b00f83b575fac1ec042264c3ef621468c28d3539565a6ef292b5ce1
 docs/knowledge/lua-unicode-rule-label-preflight.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c7550d3fa6ee81dae85257122c7af05b7fa8e71e1c1ec7dafeaa1630746013c9
 docs/knowledge/lua-unicode-upper-completion-reading.md	LUA-STARTUP-READING.2.24.9	ca880b2a9316620468140b31253ff2254a89ecd86d04a728903e89ef87115906
-docs/knowledge/lua-unicode-write-failure-state-consumer-reading.md	LUA-STARTUP-READING.2.2.4.6	df32afee1dcfb765478757e12fd422fce8a50cbcc7030216aafb2505ad1ee9bc
+docs/knowledge/lua-unicode-write-failure-state-consumer-reading.md	LUA-STARTUP-READING.2.31.4	c80069d1c79c7c95ec9044846f8048a93a809a20f26b1740e04a57775fce44fb
 docs/knowledge/lua-uniform-binding-runtime.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	cff9d3c6a430b1cb0aaeeb48fbe7f4aef285529a39da2bc0c6a1ccef9bf983bc
 docs/knowledge/lua-unknown-runtime-helper-diagnostic-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	043b65fbaf3bfa096cdc8734af86a9b36925be38b5fc6573bde5cb3e40c9d23f
 docs/knowledge/lua-user-function-registry.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	df8e6e043a104c3ec6104e87b3727d72a09c67e7863a3c1c02e5152db0cd10e4

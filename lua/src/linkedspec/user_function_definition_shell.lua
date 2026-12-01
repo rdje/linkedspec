@@ -493,13 +493,17 @@ local function validate_body_parse_job(
   end
 end
 
+local function validate_body_record_version(record, field, index)
+  if json.kind(record) == "harray" and record.version ~= 1 then
+    projection_fail("function_definition node " .. index .. " " .. field .. " version must be 1")
+  end
+end
+
 local function project_function(object, source, offsets, character_count, index)
   assert_string_field(object, "kind", "user_function_definition", index)
-  -- Check version before codeblock normalization can write to a supplied node.
-  local payload = object.body_payload
-  if json.kind(payload) == "harray" and payload.version ~= 1 then
-    projection_fail("function_definition node " .. index .. " body_payload version must be 1")
-  end
+  -- Check versions before codeblock normalization can write to a supplied node.
+  validate_body_record_version(object.body_payload, "body_payload", index)
+  validate_body_record_version(object.body_parse_job, "body_parse_job", index)
   canonicalize_codeblock_definition(object, index)
   local version = integer_field(object, "version", index)
   local name = string_field(object, "name", "function_definition")

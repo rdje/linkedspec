@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-01 — validate Lua function-body parse-job versions
+
+Projection checks job versions before codeblock normalization writes
+to supplied nodes. The native registry checks reconstructed function-body
+jobs before resolving the body parser. Both hosts exercise four routes,
+three declaration forms and preserved caller values.
+
 ## 2026-12-01 — validate Lua staged function payload versions
 
 All three bundled function declaration shapes emit staged payload

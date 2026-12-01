@@ -2745,23 +2745,25 @@ test("function shell rejects spec-produced error and drifting sidecars", functio
   end, "body_parse_job text does not match body_source", "sidecar drift")
 end)
 
+local supplied_function_routes = {
+  { "projection", linkedspec.project_user_function_definition_asts },
+  { "staging", linkedspec.parse_spec_with_staged_user_function_definition_asts },
+}
+local supplied_function_declarations = {
+  { "fixed", "fn one(value) { return(value) }" },
+  { "variadic", "fn one(value, ...rest) { return(value) }" },
+  { "codeblock", "fn one(value, callback: codeblock) { return(value) }" },
+}
+
 test("function shell validates supplied staged payload versions", function()
   local accepted = {}
-  local routes = {
-    { "projection", linkedspec.project_user_function_definition_asts },
-    { "staging", linkedspec.parse_spec_with_staged_user_function_definition_asts },
-  }
-  for _, declaration in ipairs({
-    { "fixed", "fn one(value) { return(value) }" },
-    { "variadic", "fn one(value, ...rest) { return(value) }" },
-    { "codeblock", "fn one(value, callback: codeblock) { return(value) }" },
-  }) do
+  for _, declaration in ipairs(supplied_function_declarations) do
     local source = declaration[2] .. "\nTop::\n /x/\n"
     local nodes = linkedspec.parse_user_function_definition_asts(source)
     assert_equal(#nodes, 1, declaration[1] .. " authored function")
     assert_equal(nodes[1].body_payload.version, 1, declaration[1] .. " authored payload version")
     local authored = json.encode(nodes)
-    for _, route in ipairs(routes) do
+    for _, route in ipairs(supplied_function_routes) do
       local label, operation = declaration[1] .. " " .. route[1], route[2]
       local clean = operation(source, json.decode(authored)).functions[1]
       assert_equal(clean.body_payload.version, 1, label .. " retained version")
@@ -2791,6 +2793,60 @@ test("function shell validates supplied staged payload versions", function()
     end
   end
   assert_equal(table.concat(accepted, ", "), "", "invalid staged function payload versions accepted")
+end)
+
+test("function shell and dispatch validate staged function-body job versions", function()
+  local accepted = {}
+  local cases = { { "missing" }, { "unsupported", 99 } }
+  for _, declaration in ipairs(supplied_function_declarations) do
+    local source = declaration[2] .. "\nTop::\n /x/\n"
+    local nodes = linkedspec.parse_user_function_definition_asts(source)
+    assert_equal(#nodes, 1, declaration[1] .. " authored function")
+    assert_equal(nodes[1].body_parse_job.version, 1, declaration[1] .. " authored job version")
+    local authored = json.encode(nodes)
+    for _, route in ipairs(supplied_function_routes) do
+      local label, operation = declaration[1] .. " " .. route[1], route[2]
+      local clean = operation(source, json.decode(authored)).functions[1]
+      assert_equal(clean.body_parse_job.version, 1, label .. " retained job version")
+      for _, case in ipairs(cases) do
+        local supplied = json.decode(authored)
+        supplied[1].body_parse_job.version = case[2]
+        local before = json.encode(supplied)
+        local ok, diagnostic = pcall(operation, source, supplied)
+        local context = label .. " " .. case[1]
+        if ok then
+          accepted[#accepted + 1] = context
+        else
+          assert_equal(linkedspec.is_user_function_projection_error(diagnostic), true, context .. " error type")
+          assert_contains(diagnostic, "body_parse_job version must be 1", context .. " diagnostic")
+          assert_equal(json.encode(supplied), before, context .. " caller values")
+        end
+      end
+    end
+    for _, route in ipairs({
+      { "native dispatch", linkedspec.dispatch_function_body_parse_jobs },
+      { "direct execution", function(spec)
+        return linkedspec.execute_staged_parse_job(spec.functions[1].body_parse_job)
+      end },
+    }) do
+      local label, operation = declaration[1] .. " " .. route[1], route[2]
+      local spec = linkedspec.parse_spec_with_user_function_definition_asts(source, json.decode(authored))
+      assert_equal(operation(spec) ~= nil, true, label .. " accepts version one")
+      for _, case in ipairs(cases) do
+        spec.functions[1].body_parse_job.version = case[2]
+        local ok, diagnostic = pcall(operation, spec)
+        local context = label .. " " .. case[1]
+        if ok then
+          accepted[#accepted + 1] = context
+        else
+          assert_contains(diagnostic, "function-body staged parse job version must be 1", context)
+        end
+        assert_equal(spec.functions[1].body_parse_job.version, case[2], context .. " caller version")
+        assert_equal(spec.functions[1].body_ast, nil, context .. " caller body")
+      end
+    end
+  end
+  assert_equal(table.concat(accepted, ", "), "", "invalid function-body job versions accepted")
 end)
 
 test("function shell normalizes nested spec output shapes", function()

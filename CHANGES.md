@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-01 — validate Lua function-body parse-job versions
+
+LUA-STARTUP-READING.2.31.4 requires version one in function-body jobs
+during supplied projection, native dispatch and direct execution.
+Both Lua hosts preserve valid job values and reject malformed versions.
+
 ## 2026-12-01 — validate Lua staged function payload versions
 
 LUA-STARTUP-READING.2.31.1 rejects invalid supplied payload versions in

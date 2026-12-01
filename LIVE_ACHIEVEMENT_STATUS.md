@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Continue Lua staged defects. Supplied function payload versions are checked before staging.
+Continue Lua staged defects. Function-body job versions are checked before dispatch.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.31.1 rejects invalid supplied function payload versions.
+LUA-STARTUP-READING.2.31.4 rejects missing and unsupported function-body job versions.
 
 ## Next Action
 
-Reject invalid function-body parse-job versions under LUA-STARTUP-READING.2.31.4.
+Reject invalid native function payload versions under LUA-STARTUP-READING.2.31.5.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.31.4 — Both hosts reject missing and unsupported job versions across four routes and three function forms.
 - LUA-STARTUP-READING.2.31.1 — Both hosts reject invalid payload versions across the three function forms and two supplied-node APIs.
 - LUA-STARTUP-READING.2.27.2 — Both hosts preserve marker null, reject cyclic and live values, and pass the staged checks.
 - LUA-STARTUP-READING.2.27.1 — Both hosts reject marker cycles at the repeated path before the instruction limit.
@@ -29,7 +30,6 @@ Reject invalid function-body parse-job versions under LUA-STARTUP-READING.2.31.4
 - JULIA-STARTUP-READING.2.17.1 — Julia explains ten success shapes at both ceilings and preserves twenty frozen responses.
 - LUA-STARTUP-READING.2.19.4.4 — Dart explains ten success shapes at both ceilings and preserves twenty frozen responses.
 - LUA-STARTUP-READING.2.19.4.3 — Rust explains ten success shapes at both ceilings and preserves twenty frozen responses.
-- LUA-STARTUP-READING.2.19.4.2 — Perl explains successful selections at both ceilings and preserves twenty frozen responses.
 
 ## History
 

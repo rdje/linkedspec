@@ -11,7 +11,7 @@ answers:
   - "does Lua replace an explicitly false function parser with the default"
   - "does the Lua rule label prefix scanner treat false position as omitted"
 date: 2026-09-13
-status: supplied payload versions fixed with focused checks; other metadata and caller-copy work remains open
+status: supplied payload and function-body job versions fixed with focused checks; other metadata and caller-copy work remains open
 tags: [lua, functions, projection, source-spans, validation, startup, evidence]
 evidence: "LUA-STARTUP-READING.1.29 activates from e38ca093856d4ec749e1ae125b3c10a90f6058ab. All 1500 fragments /50431 bytes are read in eight complete windows. Existing 338 assertions and 166 complete two-host observations pass, with precise malformed acceptances preserved as pending .2.31/.32 and six .2.8 children. Both neutral callable checkers pass. Prior source, guidance, repair evidence and parked named arguments remain intact."
 reverify: "Run LUA_FUNCTION_PROJECTION_READING_29 and its managed commands below. This is focused diagnostic reproduction, not a full gate or repair closure."
@@ -114,11 +114,12 @@ nodes still project and stage, and newly rejecting calls preserve inputs.
 Source-derived lines and independent carrier proof remain `.2.31.2/.3`.
 
 The adjacent checks on both managed hosts used the same fixed declaration.
-After bundled parsing, set `nodes[1].body_parse_job.version` to nil or 99
-and call `parse_spec_with_staged_user_function_definition_asts`. Dispatch
-returns a function with the original invalid job version. The shell checks job
-fields without a version check, and `normalize_job` only reconstructs the
-optional version. `.2.31.4` owns version-one job validation at both boundaries.
+After bundled parsing, setting `nodes[1].body_parse_job.version` to nil or 99
+and calling `parse_spec_with_staged_user_function_definition_asts` used to
+retain the invalid version. `.2.31.4` checks version one before projection
+can normalize the supplied node and during native dispatch. Both managed
+Lua hosts reject all 24 preimage acceptances across the three declaration
+forms and four routes. Caller nodes stay intact on rejection.
 
 For the distinct native payload route, call
 `parse_spec_with_user_function_definition_asts`, set
@@ -274,4 +275,10 @@ is represented as complete.
 
 ```text
   Verification: Lua .1.29 reads the classifier suffix, full function parser/shell and registry prefix in eight complete windows: 1,500 fragments /50,431 bytes; cumulative 29/51, 39,151 fragments /1,442,482 bytes. All 99 Lua sources remain baseline-identical; 51 files are fully read. Eleven selected tests pass 169 assertions per installed host; 166 complete diagnostic observations match across hosts and both neutral callable checkers pass. New .2.31 owns payload versions and false line metadata; .2.32 owns caller mutation during codeblock projection. Existing .2.8 gains six default-validation children, .2.1 gains exact guidance evidence and Julia .2.22 gains a qualified counterpart link. Prior classifier proof remains dated. All thirty-two repair roots and earlier failures remain open. Next .1.30 reads the registry suffix and focused test sources; named arguments and startup/ADR0118 prerequisites remain unchanged. Exact evidence: docs/knowledge/lua-function-projection-reading-and-boundary-gaps.md.
+```
+
+# Exact closed .1.29 scope field
+
+```text
+  Scope: `lua/src/linkedspec/unicode_rule_label.lua` lines 824-920; `lua/src/linkedspec/user_function_definition_parser.lua` lines 1-235; `lua/src/linkedspec/user_function_definition_shell.lua` lines 1-801; `lua/src/linkedspec/user_function_registry.lua` lines 1-367
 ```

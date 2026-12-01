@@ -1431,9 +1431,10 @@ This is a direct host-input boundary before function execution; ordinary source
 arrays and the separate AST/staged array repairs retain their existing contracts.
 Exact evidence: `docs/knowledge/lua-invocation-and-callable-consumer-reading.md`.
 
-**Lua function payload versions** must be the number `1` when projecting
-supplied fixed, variadic, or final-codeblock declarations. Staged composition
-uses the same validation before retaining a function.
+**Lua function payloads and parse jobs** use version `1` in supplied fixed,
+variadic, and final-codeblock declarations. Projection checks both versions
+before retaining a function. Native dispatch and direct job execution also
+check function-body job versions before parsing the body.
 
 ```lua
 local ls = require("linkedspec")
@@ -1443,12 +1444,17 @@ nodes[1].body_payload.version = 99
 local ok, failure = pcall(ls.parse_spec_with_staged_user_function_definition_asts, source, nodes)
 assert(not ok and ls.is_user_function_projection_error(failure))
 assert(failure.message:find("body_payload version must be 1", 1, true))
+
+nodes = ls.parse_user_function_definition_asts(source)
+nodes[1].body_parse_job.version = nil
+ok, failure = pcall(ls.project_user_function_definition_asts, source, nodes)
+assert(not ok and ls.is_user_function_projection_error(failure))
+assert(failure.message:find("body_parse_job version must be 1", 1, true))
 ```
 
-Function-body parse-job versions and payloads supplied directly to native body
-dispatch still need validation under `.2.31.4` and `.2.31.5`.
-Consistent sidecar line spans can still disagree with source lines, tracked by
-`.2.31.2`. Independent carrier verification remains under `.2.31.3`.
+Payloads supplied directly to native body dispatch still need version validation
+under `.2.31.5`. Consistent sidecar line spans can still disagree with source
+lines, tracked by `.2.31.2`. Independent carrier verification remains under `.2.31.3`.
 
 **Known Lua function projection limitation — caller nodes can change:** final-
 codeblock projection rewrites `fixed_params`/`codeblock_param` into `params`/`arity`
