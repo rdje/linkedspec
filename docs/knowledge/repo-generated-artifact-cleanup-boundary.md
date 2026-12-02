@@ -61,6 +61,17 @@ untracking candidate and preserve unique source data. Default outgoing monitor
 retention is bounded; see [[bounded-outgoing-monitor-retention]]. Old dated custody
 observations below are historical facts, not permission to commit generated output.
 
+## December 2 requested cleanup
+
+`REPO-HYGIENE.27` verified that the three archived integration executables could
+still load the published grammar and parse the settings file after disposal of
+their standalone incremental and static-link intermediates. Each executable
+kept its original hash. The same-volume cleanup also retired superseded mdBook
+renders and raw monitor estimates whose saved receipts matched the removed
+packs. The executed guards and measured scope are recorded in
+`docs/claims/REPO-HYGIENE.27.json`. Historical scratch readers still belong to
+`REPO-HYGIENE.26`.
+
 # Shared publication inputs and historical provenance
 
 Before changing a shared book chapter, enumerate intersections across every live claim; the immediate predecessor is insufficient. ADR0133 changed the documentation-workflow chapter before noticing REPO-HYGIENE.15 also bound it. All19 original hashes and claim fields were subsequently verified against clean d8418423e and preserved with only mode/revision changes. The late timing is disclosed; original dated observations are unchanged.

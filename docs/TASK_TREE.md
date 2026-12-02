@@ -1,6 +1,6 @@
 # Repo-Local Task Tree Workflow
 
-Current PNT frontier: Lua `.2.34.1` corrects missing-field observation fixtures. Next `.2.35.1` checks write bindings after failure. `MEMORY.md` owns resume.
+Current PNT frontier: Resume Lua `.2.35.1` post-failure write bindings after the requested `REPO-HYGIENE.27` disk cleanup. `MEMORY.md` owns resume.
 
 November5 frontier: Count P1/compiler73.7/Dart formatting73.8 are committed with focused proof. Growth assessment23.4.8 and the outgoing-scope correction are focused-checked; the fixed pre-landing range has15 commits and the director reports about11.5MB outgoing. The whole local store includes published history and the warned blob already exists at the origin base. Director authorizes RAM-window retry; normal hooks govern landing before selection23.1.35. Prospective input reuse4.12 remains separate. Canonical4683555e is the last published checkpoint.
 

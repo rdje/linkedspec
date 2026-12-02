@@ -1314,6 +1314,12 @@ dependency store for offline use. A locked offline `metadata` check exercises
 dependency resolution and may recreate a small compiler metadata file.
 Subsequent builds compile the removed targets again.
 
+An archived Cargo target may contain an executable you still use. Standalone
+incremental cache files and static-link intermediates may be removed after you
+verify the target is idle and check the retained executable against its expected
+output. Regenerate the current manual with `bash tools/run_mdbook_local.sh`
+after retiring superseded renders.
+
 An old test tree can contain both generated copies and unique inputs. Match
 copied documents to their source path, mode and blob in Git before removing
 them. Keep the files that differ and the paths still used by a reader.

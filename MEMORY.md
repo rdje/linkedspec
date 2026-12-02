@@ -1,7 +1,7 @@
 # MEMORY
 
-- activation_commit: `20a5d466b680ea51f0c15bae18aa7f5f5094ed4d` — clean activation for missing-field fixture repair.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.34.1`, subject `LUA-STARTUP-READING.2.34.1: remove missing observation fields from fixtures`.
+- activation_commit: `5a658f8506fa503f5e5c63a301b436e06bf6a7fe` — clean activation for requested disk cleanup.
+- latest_completed_leaf: `REPO-HYGIENE.27`, subject `REPO-HYGIENE.27: reclaim verified idle local artifacts`.
 - active_work_unit: `LUA-STARTUP-READING.2.35.1` owns post-failure binding checks for Lua write fixtures.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
 - next_action: Use the same failed Lua write execution to check the binding against the neutral fixture expectation.
@@ -19,7 +19,7 @@
 - discussion: PARSER-AUTHORING-APIS.8–.12/closure6 stay deferred. Canonical docs/knowledge/parser-authoring-dbinp-intake.md owns the service/AST agenda; prefer coherent native APIs with no additional mandatory file, optional manifests only after a worked flow proves need.
 - discussion_intake: November26 DBIQNP for PARSER-AUTHORING-APIS.1/.8–.10. Reuse rule/function libraries and distinguish static rule parameters from invocation values. Director prefers AST-level macro expansion for debugging and general examples. Consider frozen resolved facts, hygienic names, expansion inspection with invocation/definition origins, node construction, optional schemas, structural queries and provenance-preserving inspection. Grammar-expansion and returned ASTs retain distinct schemas. Carry this into the next authorized authoring intake; product work continues.
 - maintenance: Artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain deferred owners. Known managed-wrapper setpgid recurrence remains SESSION.7-owned; it did not prevent the verified final book render.
-- cleanup: 2026-12-01T11:35:05Z, REPO-HYGIENE.25 reclaimed verified generated outputs. REPO-HYGIENE.26 owns clean-checkout replay of historical proof readers.
+- cleanup: 2026-12-02T16:24:39Z, REPO-HYGIENE.27 reclaimed verified local artifacts. REPO-HYGIENE.26 owns historical reader replay before further proof-tree disposal.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
 - session_health: Continue Lua product defects with focused checks and independent verification deferred until implementation finishes.

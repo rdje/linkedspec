@@ -2,11 +2,11 @@
 
 ## Current Activity
 
-Continue Lua defects. Missing-field observation fixtures now omit the required fields.
+Resume Lua repairs after the requested disk cleanup.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.34.1 fixes missing-field fixture construction.
+REPO-HYGIENE.27 reclaims verified idle generated files.
 
 ## Next Action
 
@@ -14,6 +14,7 @@ Add post-failure binding checks to the Lua write fixtures under LUA-STARTUP-READ
 
 ## Recent Completions
 
+- REPO-HYGIENE.27 — Cleared superseded book renders, standalone Rust caches and unused monitor packs.
 - LUA-STARTUP-READING.2.34.1 — Both hosts see actual absence for the designated observation fields.
 - LUA-STARTUP-READING.2.33.1 — Both hosts reject malformed invocation arrays and preserve dense aggregate copies.
 - LUA-STARTUP-READING.2.32.1 — Both hosts preserve the supplied node on success and a late job rejection.
@@ -29,7 +30,6 @@ Add post-failure binding checks to the Lua write fixtures under LUA-STARTUP-READ
 - LUA-STARTUP-READING.2.24.15 — Removed five superseded mdBook renders and verified the current render.
 - LUA-STARTUP-READING.2.23.2 — Both Lua hosts reject non-finite payload values and preserve finite numbers, false and null.
 - LUA-STARTUP-READING.2.23.1 — Lua rejects sparse and extra-key AST arrays across native and reconstructed input.
-- LUA-STARTUP-READING.2.22.1 — The six supplied Lua AST fields agree with reconstruction on both hosts.
 
 ## History
 

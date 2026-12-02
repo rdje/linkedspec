@@ -1,4 +1,4 @@
 # Latest artifact cleanup
 
-- Date: 2026-12-01T11:35:05Z
-- Summary: REPO-HYGIENE.25 removed idle Cargo outputs, old book renders, compiler and analyzer caches, archive recovery copies, and verified scratch duplicates. Historical reader inputs were restored and checked.
+- Date: 2026-12-02T16:24:39Z
+- Summary: REPO-HYGIENE.27 removed 4.9 GiB of allocated book renders, Rust compiler intermediates and unused monitor packs. See `docs/claims/REPO-HYGIENE.27.json`.

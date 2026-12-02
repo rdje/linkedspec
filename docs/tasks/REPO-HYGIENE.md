@@ -40,7 +40,7 @@ the durable handoff state current.
 - ID: `REPO-HYGIENE`
   Status: `in_progress`
   Goal: `Repository hygiene — ignore local artifacts and safely reclaim generated caches`
-  Children: `REPO-HYGIENE.1`, `REPO-HYGIENE.2`, `REPO-HYGIENE.3`, `REPO-HYGIENE.4`, `REPO-HYGIENE.5`, `REPO-HYGIENE.6`, `REPO-HYGIENE.7`, `REPO-HYGIENE.8`, `REPO-HYGIENE.9`, `REPO-HYGIENE.10`, `REPO-HYGIENE.11`, `REPO-HYGIENE.12`, `REPO-HYGIENE.13`, `REPO-HYGIENE.14`, `REPO-HYGIENE.15`, `REPO-HYGIENE.16`, `REPO-HYGIENE.17`, `REPO-HYGIENE.18`, `REPO-HYGIENE.19`, `REPO-HYGIENE.20`, `REPO-HYGIENE.21`, `REPO-HYGIENE.22`, `REPO-HYGIENE.23`, `REPO-HYGIENE.24`, `REPO-HYGIENE.25`, `REPO-HYGIENE.26`
+  Children: `REPO-HYGIENE.1`, `REPO-HYGIENE.2`, `REPO-HYGIENE.3`, `REPO-HYGIENE.4`, `REPO-HYGIENE.5`, `REPO-HYGIENE.6`, `REPO-HYGIENE.7`, `REPO-HYGIENE.8`, `REPO-HYGIENE.9`, `REPO-HYGIENE.10`, `REPO-HYGIENE.11`, `REPO-HYGIENE.12`, `REPO-HYGIENE.13`, `REPO-HYGIENE.14`, `REPO-HYGIENE.15`, `REPO-HYGIENE.16`, `REPO-HYGIENE.17`, `REPO-HYGIENE.18`, `REPO-HYGIENE.19`, `REPO-HYGIENE.20`, `REPO-HYGIENE.21`, `REPO-HYGIENE.22`, `REPO-HYGIENE.23`, `REPO-HYGIENE.24`, `REPO-HYGIENE.25`, `REPO-HYGIENE.26`, `REPO-HYGIENE.27`
 
 - ID: `REPO-HYGIENE.25`
   Status: `done` (2026-12-01)
@@ -52,6 +52,17 @@ the durable handoff state current.
   Claim verification: none: One-time local disposal records no reproducible measurement.
   Outcome: Removed idle build outputs, book renders, caches and exact duplicates. Restored files used by historical proof readers and verified their complete manifests. See `docs/ARTIFACT_CLEANUP.md`.
   Commit: `REPO-HYGIENE.25: reclaim verified generated storage`.
+
+- ID: `REPO-HYGIENE.27`
+  Status: `done`
+  Activation commit: `5a658f8506fa503f5e5c63a301b436e06bf6a7fe`.
+  Goal: Reclaim verified idle LinkedSpec artifacts.
+  Verification tier: `focused`
+  Focused checks: Scoped metadata, header/receipt and lsof checks, held-file refusals, exact residue, Rust smoke, `mdbook build`.
+  Canonical trigger: Push.
+  Claim verification: `docs/claims/REPO-HYGIENE.27.json`
+  Outcome: Removed superseded renders, compiler intermediates and unused raw estimates. Retained Rust executables pass with identical hashes.
+  Commit: `REPO-HYGIENE.27: reclaim verified idle local artifacts`
 
 - ID: `REPO-HYGIENE.26`
   Status: `pending`

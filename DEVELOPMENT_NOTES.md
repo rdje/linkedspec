@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-02 — distinguish build intermediates from retained outputs
+
+The cleanup checks Rust cache headers, old monitor pack receipts and mdBook
+output markers before deletion. Same-user `lsof` rejects held files. The
+archived Rust executables keep their hashes and produce the same settings value.
+Historical replay limitations and the executed recipes are in
+`docs/claims/REPO-HYGIENE.27.json`.
+
 ## 2026-12-02 — remove observation sentinel fields explicitly
 
 The malformed-event helper deletes a field when its override is `NIL` and

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "owner": "REPO-HYGIENE.27",
+  "claims": [
+    {
+      "name": "allocated-artifact-disposition",
+      "statement": "The December 2 cleanup removed 5,260,185,600 allocated file bytes from ignored LinkedSpec storage. The before/after same-volume du drop was 5,260,132,352 bytes.",
+      "scope": "The two local disposal passes at activation 5a658f850. Counts refer to allocated file metadata and directory accounting. Preserved Rust consumer executables were checked by SHA-256 and a public Lispish settings run.",
+      "rederive": {
+        "status": "checked",
+        "command": "The historical Python apply passes executed the exact retained prune.py and prune_link_cache.py with --apply. For a read-only plan on available inputs, use bash tools/run_python_project_data.sh docs/checkpoints/REPO-HYGIENE.27/prune.py and the corresponding prune_link_cache.py command. The directory observation used du -x -sk .linkedspec-data before and after disposal.",
+        "granularity": "Per path, stored device/inode/mode/link count and allocation; compiler headers, pack receipt identities, whole render membership, actual residue and independent directory allocation.",
+        "result": "29 render roots / 2,610 files / 763,469,824 allocated bytes; 111 incremental files / 2,104,471,552 bytes; 793 static link files / 1,805,877,248 bytes; four monitor packs / 586,366,976 bytes. The two directory readings were 90,103,132 and 84,966,284 KiB. All selected names were absent and the three retained Rust consumers returned the expected settings value with byte-identical executables."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "A recognized generated cache or render can be removed while it is in use, or a retained Rust executable depends on the selected compiler inputs at runtime.",
+        "oracle": "Actual current-user lsof inode/path observation with an independently held candidate file; compare each retained executable hash and its actual Lispish settings result before and after both passes.",
+        "red_control": "Holding a selected render index and then a selected static library separately made the corresponding idle gate refuse with active project artifact. Both guards allowed their idle cohort and all retained Rust smoke checks passed afterward."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "REPO-HYGIENE.26",
+        "reason": "The exact authored guards, recipes, source inputs and concise outcomes remain tracked. The deliberately disposed local payloads, original allocation metadata and process observations cannot be rederived from a fresh checkout. The named owner retains restoration of historical proof inputs before further reader-bound disposal."
+      }
+    }
+  ]
+}
