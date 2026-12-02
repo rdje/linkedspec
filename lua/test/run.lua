@@ -3939,7 +3939,7 @@ end)
 test("user function invocation frames copy supplied four-kind values into fresh stores", function()
   local definition = registry_function("bind_all", { "scalar", "items", "meta", "callback" }, 0)
   local registry = linkedspec.user_function_registry_from_functions({ definition })
-  local source_items = json.array({ "a", json.harray({ nested = true }) })
+  local source_items = json.array({ "a", json.harray({ nested = true }), false, json.null, json.array() })
   local source_meta = json.harray({ key = json.array({ 1, 2 }) })
   local source_block = linkedspec.parse_action_expression("{ return(value) }")
   assert_equal(linkedspec.runtime_value_kind(source_block), "codeblock", "supplied structural codeblock kind")
@@ -3953,6 +3953,11 @@ test("user function invocation frames copy supplied four-kind values into fresh 
   assert_equal(frame.variables.scalar, "ready", "scalar binding")
   assert_equal(json.kind(frame.variables.items), "array", "array scalar binding")
   assert_equal(json.kind(frame.arrays.items), "array", "typed array store")
+  assert_equal(frame.arguments[2][2].nested, true, "nested harray value")
+  assert_equal(frame.arrays.items[3], false, "false array item")
+  assert_equal(frame.variables.items[4], json.null, "null array item")
+  assert_equal(json.kind(frame.arguments[2][5]), "array", "empty nested array")
+  assert_equal(next(frame.arguments[2][5]), nil, "empty nested array has no entries")
   assert_equal(json.kind(frame.harrays.meta), "harray", "typed harray store")
   assert_equal(frame.variables.callback.kind, "block_value", "codeblock binding")
   assert_equal(frame.variables.outside, nil, "no caller capture")
@@ -3972,6 +3977,40 @@ test("user function invocation frames copy supplied four-kind values into fresh 
   assert_equal(second.arrays.items[1], "a", "fresh array store")
   assert_equal(second.harrays.meta.key[1], 1, "fresh harray store")
 end)
+
+do
+  local extra = json.array({ 7 })
+  extra.extra = false
+  local sparse = json.array({ 7 })
+  sparse[3] = false
+  local hidden_cycle = json.array({ 7 })
+  hidden_cycle.extra = hidden_cycle
+  local direct_cycle = json.array({ 7 })
+  direct_cycle[2] = direct_cycle
+  local cases = {
+    { "keyed array", extra, "evaluated array arguments must use one-based integer indexes" },
+    { "sparse array", sparse, "evaluated array arguments must not be sparse" },
+    { "keyed array cycle", hidden_cycle, "evaluated array arguments must use one-based integer indexes" },
+    { "sparse array inside harray", json.harray({ items = sparse }), "evaluated array arguments must not be sparse" },
+    { "dense array cycle", direct_cycle, "evaluated function arguments must not be cyclic" },
+  }
+  for _, case in ipairs(cases) do
+    local label, value, message = case[1], case[2], case[3]
+    test("user function invocation rejects " .. label, function()
+      local definition = registry_function("bind", { "value" }, 0)
+      local registry = linkedspec.user_function_registry_from_functions({ definition })
+      local diagnostic = assert_registry_error(function()
+        linkedspec.prepare_user_function_invocation(registry, "bind", { value })
+      end, message, nil, label)
+      assert_equal(diagnostic.message, message, label .. " exact diagnostic")
+      assert_equal(extra.extra, false, "extra false member preserved")
+      assert_equal(sparse[2], nil, "sparse hole preserved")
+      assert_equal(sparse[3], false, "sparse false tail preserved")
+      assert_equal(hidden_cycle.extra, hidden_cycle, "keyed cycle preserved")
+      assert_equal(direct_cycle[2], direct_cycle, "dense cycle preserved")
+    end)
+  end
+end
 
 test("user function invocation frames diagnose arity unknown calls and recursion", function()
   local first = registry_function("first", { "value" }, 0)

@@ -10,10 +10,10 @@ answers:
   - "what callable and body fluent proof ran during Lua reading child 30"
   - "which diagnostic output test prefix was executed during Lua reading child 30"
 date: 2026-09-13
-status: exact scoped reading complete; active-path repair focused-checked; nested argument-copy repair pending
+status: exact scoped reading complete; active-path and nested argument-copy repairs focused-checked
 tags: [lua, invocation, arrays, callable, diagnostics, startup, evidence]
 evidence: "LUA-STARTUP-READING.1.30 activates from 4a5feb8ff5a65a82b10a2db8d4dc67f3fdb1a474. All 1500 fragments /60799 bytes are read in eight complete windows. Both installed hosts pass 1564 focused assertions and agree on 46 complete graph/default observations. New .2.33 owns lost nested tagged-array members; .2.8.27/.28 own active-name defaults and existing options gain invocation. No source repair or full gate."
-reverify: "For current active names use the selected invocation tests below. LUA_INVOCATION_READING_30 replays the September intake."
+reverify: "For current invocation admission use the named tests in lua/test/run.lua on PUC Lua 5.4.8 and LuaJIT. LUA_INVOCATION_READING_30 replays the September intake."
 ---
 
 # Exact reading and comprehension
@@ -84,19 +84,19 @@ Existing AST/staged array facts retain separate ownership from runtime arguments
 
 # Confirmed nested argument-array loss — .2.33
 
-Use the public invocation API with the actual compiled function registry and one
-already-evaluated argument. Four malformed tagged shapes are accepted:
+The September baseline used the public invocation API with the actual compiled
+function registry and one already-evaluated argument. It accepted four malformed
+tagged shapes:
 
 - `[7]` with an additional `extra=false` member loses that member.
 - An array with index 1 equal to 7 and index 3 equal to false loses its sparse tail.
 - `[7]` with an extra member referencing the same array loses that cycle edge.
 - A harray containing the sparse array retains only the nested array's first item.
 
-Every caller graph remains unchanged, but the frame's arguments and parameter
-stores contain the shortened copies. `clone_runtime_value` copies a tagged array
-with `ipairs` at registry line 105 without checking all keys/density. The outer
-`evaluated_values` list has a separate dense-list check; it does not validate the
-nested value. Existing active-cycle detection sees only members it traverses.
+Every caller graph remained unchanged, but the frame's arguments and parameter
+stores contained shortened copies. `clone_runtime_value` used `ipairs` without
+checking tagged-array keys and density. The outer `evaluated_values` check did
+not inspect nested values, and cycle detection only saw traversed members.
 
 Nine cases per host include those four malformed acceptances, a dense false/null/
 aggregate control, and four proper rejections: direct array-element cycle, untyped
@@ -112,6 +112,20 @@ AST `.2.23` and staged identity `.2.25` remain independent repair owners. This i
 malformed host-supplied runtime data at the public pre-execution boundary; no valid
 source-authored sparse array, invocation-body execution or emitted malformed-input
 carrier is claimed. No nonfinite-number probe or new numeric policy is involved.
+
+## Current nested array admission
+
+The invocation copier now applies the registry's dense-list check to each
+tagged array before traversing it. This includes arrays reached through a
+harray. Rejection uses the existing registry error type and distinguishes
+invalid keys from missing positions. A dense self-reference still raises the
+cycle error. False, JSON null and an empty tagged array remain valid items.
+
+The named `user function invocation` tests in `lua/test/run.lua` reproduced
+the malformed acceptances and then passed on PUC Lua 5.4.8 and LuaJIT. The
+variadic registry and staged fixed, variadic and contextual-codeblock runtime
+controls passed on both hosts. Whole-graph snapshots and independent consumer
+replay remain with `.2.33.2`.
 
 # Current active name and invocation options — .2.8
 
@@ -174,6 +188,12 @@ Next `.1.31` reads diagnostic 242–327, duplicate-slot 1–467 and gap-capture 
 Startup/ADR0118 and the approved parked authoring direction remain unchanged.
 
 ## Exact reproduction
+
+Run the September intake below at its recorded activation commit. For the
+current implementation, select the `user function invocation` and `user function
+registry resolves variadic` descriptions in `lua/test/run.lua`, plus the runtime
+tests for staged fixed functions, evaluated variadic arguments and contextual
+final codeblocks. Use `tools/run_lua_project_data.sh` for both hosts.
 
 ```bash
 bash tools/project_data_run.sh python3 - <<'LUA_INVOCATION_READING_30'

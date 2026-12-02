@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `d37dd2b9a89e1eac4e8664b749fa931199003e22` — clean activation for Lua codeblock projection.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.32.1`, subject `LUA-STARTUP-READING.2.32.1: preserve caller codeblock definitions`.
-- active_work_unit: `LUA-STARTUP-READING.2.33.1` owns complete nested invocation-array admission.
+- activation_commit: `c4d54f32b502900938b1632e06ac4a3fb76eb1e6` — clean activation for Lua invocation-array admission.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.33.1`, subject `LUA-STARTUP-READING.2.33.1: validate nested invocation arrays`.
+- active_work_unit: `LUA-STARTUP-READING.2.34.1` owns exact missing-field observation fixtures.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Reproduce nested tagged-array loss at invocation, then validate the whole array before copying runtime values.
+- next_action: Reproduce the Lua semantic observation fixture's sentinel fallthrough, then make the intended fields absent.
 - in_flight_uncommitted: None.
-- latest_checkpoint: Both Lua hosts preserve supplied codeblock records on direct projection success and late job-drift rejection. Independent consumer proof remains .2.32.2-owned.
+- latest_checkpoint: Both Lua hosts reject malformed nested tagged arrays at invocation. Independent projection .2.32.2 and invocation .2.33.2 proof remain deferred.
 - current_home: docs/knowledge/lua-invocation-and-callable-consumer-reading.md owns the nested invocation-array evidence.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.

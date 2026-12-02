@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-02 — validate nested Lua invocation arrays
+
+LUA-STARTUP-READING.2.33.1 rejects keyed and sparse tagged argument arrays before
+copying them into an invocation frame. Focused SDK and runtime checks pass on
+PUC Lua 5.4.8 and LuaJIT.
+
 ## 2026-12-01 — preserve caller codeblock definitions
 
 LUA-STARTUP-READING.2.32.1 leaves supplied function records intact on

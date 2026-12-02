@@ -10,6 +10,16 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-02 — reuse dense-list validation during invocation copying
+
+`clone_runtime_value` checks every tagged array before `ipairs`, including
+arrays reached through a harray. The existing typed cycle check still covers
+dense self-references. The public invocation tests reproduce the former
+silent truncation and verify typed rejection, caller preservation and dense
+false and null items.
+The original staged notes exceeded the task collection cap. The owning task
+points to the existing Knowledge Map card for the full graph evidence.
+
 ## 2026-12-01 — detach Lua codeblock normalization
 
 The signature normalizer copies the supplied function, payload and

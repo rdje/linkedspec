@@ -3170,23 +3170,32 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
 
 - ID: `LUA-STARTUP-READING.2.33`
   Status: `pending`
-  Goal: Reject malformed nested tagged-array arguments before constructing invocation stores.
-  Evidence: .1.30 supplies tagged arrays with extra=false, index3=false after index1, an extra-key cycle, and a sparse array nested in a harray. All four pass and lose the non-prefix member in arguments and parameter stores. The caller graph stays exact. Dense false/null/aggregate controls pass; a direct array-element cycle, untyped mixed table and malformed top-level argument lists correctly reject. Nine complete graph-preserving observations per installed host.
-  Cause: clone_runtime_value validates kind/cycle but copies tagged arrays with ipairs at user_function_registry.lua103-107, without applying validate_dense_list to the nested container. prepare_invocation validates only the outer evaluated_values list before invoking that copier for arguments and stores.
-  Children: `.2.33.1` nested array admission; `.2.33.2` exact graph and direct-consumer proof.
-  Dependencies: Startup .3/.4/.5 and complete Lua reading; retain the separate typed-AST .2.23 and staged-identity .2.25 array owners.
-  Acceptance: Reject every malformed nested array before producing any invocation frame; preserve valid false/null values, dense arrays, harrays, typed codeblocks, independent stores and caller graph identity. Do not claim a source-authored malformed array or runtime body execution from this direct host-input diagnostic.
-  Verification: `pending`; docs/knowledge/lua-invocation-and-callable-consumer-reading.md retains complete results and replay.
+  Goal: Reject malformed nested invocation arrays and verify detached copies.
+  Children: `.2.33.1`, `.2.33.2`.
+  Dependencies: Startup .3/.4/.5 and complete Lua reading. AST .2.23 and staged .2.25 remain separate.
+  Acceptance: Typed rejection and exact host graph preservation per child.
+  Verification: `pending`; intake, controls and replay: docs/knowledge/lua-invocation-and-callable-consumer-reading.md.
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.33.1`
-  Status: `pending`
-  Goal: Validate complete nested argument arrays before copying.
-  Scope: clone_runtime_value and all direct invocation copies, including arrays nested in harrays.
-  Dependencies: Startup .3/.4/.5 and complete Lua reading; preserve separate staged/AST array repair ownership.
-  Acceptance: Extra string members, sparse indexes and extra-member cycles cannot silently disappear; established typed rejection and valid copied values remain unchanged.
-  Verification: `pending`; exact intake and replay: docs/knowledge/lua-invocation-and-callable-consumer-reading.md.
-  Commit: `pending`
+  Status: `done`
+  Activation commit: `c4d54f32b502900938b1632e06ac4a3fb76eb1e6`.
+  Goal: Validate every tagged array in `clone_runtime_value`.
+  Acceptance: Reject holes and keyed values before copying.
+  Verification tier: `focused`
+  Focused checks: Dual-host invocation tests and direct dependents, book example, `mdbook build`, `git diff --check`.
+  Canonical trigger: Push.
+  Claim verification: none: Deterministic assertions.
+  Verification: Malformed copies RED then typed rejection PASS on PUC 5.4.8/LuaJIT. Dense values and direct dependents PASS.
+  Commit: `LUA-STARTUP-READING.2.33.1: validate nested invocation arrays`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Silent truncation.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Unchecked `ipairs` in the copier.
+  - [x] **FIX** — Check density and keys.
+  - [x] **ADDRESSED (verified)** — Exact errors pass.
+  - [x] **NO REGRESSION** — Dense values and calls pass.
+  - [x] **LOCKSTEP** — SDK and mdBook updated.
 
 - ID: `LUA-STARTUP-READING.2.33.2`
   Status: `pending`
@@ -3729,7 +3738,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.33.1` | `pending` | Validate nested invocation arrays before copying. |
+| 1 | `LUA-STARTUP-READING.2.34.1` | `pending` | Correct missing-field observation fixtures before their independent proof. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |

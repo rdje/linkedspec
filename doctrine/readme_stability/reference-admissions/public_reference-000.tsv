@@ -39,7 +39,7 @@ docs/linkedspec-book/src/public-api/integration-lua.md	LUA-STARTUP-READING.2.11.
 docs/linkedspec-book/src/public-api/integration-perl.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b84f9af084b3750d719ed71f1edd2bafabea41349bff43ea1508e2eaead9af74
 docs/linkedspec-book/src/public-api/integration-rust.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	958ead8127b47dd1a0ae494ce87ef19fa83451a083ff0523a388004799536442
 docs/linkedspec-book/src/public-api/integration.md	LUA-STARTUP-READING.2.3.2	b707048024addf7702807fcc36d20c9d074ce1e25802c188c534a01e3e11fe2f
-docs/linkedspec-book/src/public-api/native-spec-loading.md	LUA-STARTUP-READING.2.8.27	b78786f2190dcf988bdcfdbaff890de2c2181a85f3fc1ee20cd2497ac91df647
+docs/linkedspec-book/src/public-api/native-spec-loading.md	LUA-STARTUP-READING.2.33.1	3b5364fa937dee503614ade2addd2910f2445ede9303d007bb4b6daf91527e72
 docs/linkedspec-book/src/public-api/plugin-registry.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	fe00a325064037455df8ffcdc611d5838df9001c5783a350c7900b1ab62ccff9
 docs/linkedspec-book/src/public-api/semantic-introspection.md	LUA-STARTUP-READING.2.19.4.5	e6d320c50692868373e06339727cc602dc74923dec6898da6b08dc5a6f051aff
 docs/linkedspec-book/src/public-api/trace-api.md	LUA-STARTUP-READING.2.8.19	8773d419c656a4e55756702fc23bc5b23002af16b089bfab635059cb2bd19bd7
@@ -57,5 +57,5 @@ docs/linkedspec-book/src/user-model/runtime-context-and-tracing.md	TYPE-REFERENC
 docs/linkedspec-book/src/user-model/spec-files-and-rule-paragraphs.md	LUA-STARTUP-READING.2.8.25	731a2b49eb2c69219702b97e0e9d90fa7d0379487021681a5aa0c9aa392d7f18
 docs/linkedspec-book/src/user-model/worked-spec-walkthrough.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	564008087999530f5087c497f7ea035b29368dd7ea337589335a9bd3cf8e6eea
 julia/README.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2430320a4ef885f8788092f1afe8412aac6842862614620aa78c4982ddd42829
-lua/README.md	LUA-STARTUP-READING.2.8.25	bc32c3365df3098279ef983221a8e1f4d1969c295acf934d0935995092dc491c
+lua/README.md	LUA-STARTUP-READING.2.33.1	d2f77f7832d275b131db38f119982cdf05811ac26ece12c30b4e68fb48df7f7d
 rust/README.md	SESSION-STARTUP-READING.54.2.2	deae717d815f447383faa09ae942f483a031bd90d8ba49a38951926887de5b50

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Continue Lua defects. Codeblock projection preserves supplied nodes.
+Continue Lua defects. Invocation preparation validates nested tagged arrays.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.32.1 preserves codeblock definitions during projection.
+LUA-STARTUP-READING.2.33.1 rejects malformed nested arrays before copying them into a frame.
 
 ## Next Action
 
-Validate nested invocation arrays under LUA-STARTUP-READING.2.33.1.
+Fix the missing-field observation fixtures under LUA-STARTUP-READING.2.34.1.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.33.1 — Both hosts reject malformed invocation arrays and preserve dense aggregate copies.
 - LUA-STARTUP-READING.2.32.1 — Both hosts preserve the supplied node on success and a late job rejection.
 - LUA-STARTUP-READING.2.31.2 — Both hosts reject false definition, body and provenance lines while preserving valid Unicode spans.
 - REPO-HYGIENE.25 — Removed idle Cargo, book, compiler and exact scratch copies. Historical reader manifests pass after repair.
@@ -29,7 +30,6 @@ Validate nested invocation arrays under LUA-STARTUP-READING.2.33.1.
 - LUA-STARTUP-READING.2.23.1 — Lua rejects sparse and extra-key AST arrays across native and reconstructed input.
 - LUA-STARTUP-READING.2.22.1 — The six supplied Lua AST fields agree with reconstruction on both hosts.
 - LUA-STARTUP-READING.2.21.1 — Lua rejects non-finite coordinates while finite range diagnostics still serialize.
-- LUA-STARTUP-READING.2.20.1 — Lua defaults omitted contract values and rejects explicit false on both hosts.
 
 ## History
 

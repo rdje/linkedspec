@@ -1020,6 +1020,11 @@ arguments, and never captures caller stores or Lua closures. Exact arity is
 mandatory; unknown names, arity drift, ambiguous/cyclic values, and recursion
 are typed registry errors.
 
+Each tagged array in the argument graph must have contiguous integer keys
+starting at 1. This applies to arrays inside harrays and other arrays. Lua
+`false` and `linkedspec.json.null` occupy real positions. A hole or an extra key
+raises `UserFunctionRegistryException` during frame preparation.
+
 After `dispatch_function_body_parse_jobs(...)` stitches each governed `body_ast`,
 compiled fixed-v1 functions execute directly through the normal runtime:
 

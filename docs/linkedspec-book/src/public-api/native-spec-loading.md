@@ -391,6 +391,31 @@ assert(not accepted and linkedspec.user_function_registry.is_registry_error(inva
 assert(invalid.message == "active_names must be a dense list")
 ```
 
+## Lua invocation arguments
+
+Pass the already-evaluated arguments as a dense Lua list. An argument that is a
+collection uses `linkedspec.json.array` or `linkedspec.json.harray`. Every tagged
+array, including one nested inside a harray or another array, must use contiguous
+integer keys starting at 1. Use `linkedspec.json.null` to keep a position that
+represents a null value. A hole or an extra key raises
+`UserFunctionRegistryException` before a frame is returned.
+
+Using the `echo` registry above:
+
+```lua
+local json = linkedspec.json
+local items = json.array({false, json.null})
+local copied = linkedspec.prepare_user_function_invocation(registry, "echo", {json.harray({items = items})})
+assert(copied.harrays.value.items[1] == false)
+assert(copied.harrays.value.items[2] == json.null)
+assert(copied.harrays.value.items ~= items)
+
+items[4] = false
+local sparse_ok, sparse = pcall(linkedspec.prepare_user_function_invocation, registry, "echo", {items})
+assert(not sparse_ok and linkedspec.user_function_registry.is_registry_error(sparse))
+assert(sparse.message == "evaluated array arguments must not be sparse")
+```
+
 ## Lua library corpus execution
 
 `execute_corpus_fixtures(root[, options])` is the in-process corpus boundary. It first applies the complete strict

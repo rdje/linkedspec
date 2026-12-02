@@ -101,6 +101,7 @@ local function clone_runtime_value(value, active)
   active[value] = true
   local result
   if kind == "array" then
+    validate_dense_list(value, "evaluated array arguments")
     result = json.array()
     for index, item in ipairs(value) do
       result[index] = clone_runtime_value(item, active)
