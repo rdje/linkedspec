@@ -1653,16 +1653,13 @@ ordinary authored-spec reachability is not established. Lua `.2.29.1-.3` own
 original-type validation, complete segment admission and independent carrier proof,
 coordinated with the separately recorded Dart `.2.19` mechanism.
 
-**Known Lua tracing limitation — secondary failures can replace primary errors:**
-when a trace writer throws while closing an error scope, its error currently
-replaces the operation's original error. This is reproduced through public
-`validate_spec`: an unrecognized body normally raises its typed validation error,
-but a writer failing on the exit event replaces that value. A separate host
-formatter returning false raises the expected formatter-type error without closing
-its scope, leaving the next trace line indented. Quiet and healthy-writer controls
-preserve the original error, and ordinary success returns the same result. Lua
-`.2.30.1-.3` own error precedence, cleanup and nested/public-caller verification.
-Exact evidence and replay are in
+**Lua trace error precedence and scope cleanup:** Lua `.2.30.1-.2` preserve the
+original error when a writer fails on an error exit. For example, public
+`validate_spec` still raises its typed validation error for an unrecognized body
+when the exit writer throws. Invalid success-formatter results now cause an
+error exit and restore indentation before raising the diagnostic. Focused checks
+pass on PUC Lua and LuaJIT. Independent nested and public-caller verification
+remains under `.2.30.3`. Exact evidence and replay are in
 `docs/knowledge/lua-declaration-trace-reading-and-validation-gaps.md`.
 
 **Known Lua staged limitation — diagnostic fallbacks can exceed their allowance:**

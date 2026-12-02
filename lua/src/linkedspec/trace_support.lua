@@ -39,7 +39,7 @@ function M.run(emitter, topic, details, operation, success_details)
     exit_details = details_or_error
   end
   if type(exit_details) ~= "string" then
-    error("TraceSupportException: computed success details must be a string", 0)
+    raise_scope_error(emitter, scope, "TraceSupportException: computed success details must be a string")
   end
   trace.exit_trace_scope(emitter, scope, exit_details)
   return result

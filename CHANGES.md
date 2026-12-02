@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-02 — close Lua trace scopes on invalid formatter results
+
+LUA-STARTUP-READING.2.30.2 closes the failed scope before raising the existing
+type diagnostic. Focused standalone and nested trace tests pass on both hosts.
+
 ## 2026-12-02 — preserve primary Lua errors during trace exit
 
 LUA-STARTUP-READING.2.30.1 preserves operation and formatter failures when

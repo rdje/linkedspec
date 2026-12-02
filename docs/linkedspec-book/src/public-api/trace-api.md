@@ -347,6 +347,11 @@ If the original error cannot be rendered, the exit details use
 `error=<unprintable error>`. A writer failure during an otherwise successful
 scope is raised to the caller.
 
+If an internal trace formatter returns a non-string value, the emitter closes
+that scope with an error exit before raising the diagnostic. The caller can
+continue using the emitter at the enclosing indentation level, including when
+its writer failed to deliver the exit.
+
 ```lua
 local ls = require("linkedspec")
 local emitter = ls.trace_emitter(ls.trace_config_enabled(ls.TRACE_DEBUG), {

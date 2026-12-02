@@ -377,6 +377,60 @@ do
     assert_equal(ok, false, "writer failure is raised")
     assert_equal(failure, writer_error, "sole writer failure identity")
   end)
+
+  local invalid_details = "TraceSupportException: computed success details must be a string"
+  for _, case in ipairs({
+    { name = "nil" },
+    { name = "boolean", value = false },
+    { name = "number", value = 7 },
+    { name = "table", value = {} },
+  }) do
+    test("trace closes scopes after " .. case.name .. " formatter results", function()
+      local emitter = linkedspec.trace_emitter(config, { stdout_writer = function() end })
+      local ok, failure = pcall(trace_support.run, emitter, "probe", "start", function()
+        return 7
+      end, function(value)
+        assert_equal(value, 7, "formatter receives the operation result")
+        return case.value
+      end)
+      assert_equal(ok, false, "non-string details are rejected")
+      assert_equal(failure, invalid_details, "original diagnostic")
+
+      linkedspec.log_trace_output(emitter, linkedspec.TRACE_LOW, "after scope")
+      local events = linkedspec.trace_events(emitter)
+      local lines = linkedspec.trace_lines(emitter)
+      assert_equal(#events, 3, "enter, exit, then log")
+      assert_equal(events[2].kind, "exit", "retained exit event")
+      assert_equal(events[2].details, "error=" .. invalid_details, "retained error details")
+      assert_contains(lines[3], "[LOW][log] log_output after scope", "scope closed")
+    end)
+  end
+
+  test("trace restores the parent scope if an invalid details exit fails delivery", function()
+    local emitter = linkedspec.trace_emitter(config, {
+      stdout_writer = function(line)
+        if line:find("<- inner ", 1, true) then error(writer_error, 0) end
+      end,
+    })
+    local result = trace_support.run(emitter, "outer", "start", function()
+      local ok, failure = pcall(trace_support.run, emitter, "inner", "start", function()
+        return 7
+      end, function() return false end)
+      assert_equal(ok, false, "inner scope fails")
+      assert_equal(failure, invalid_details, "writer failure preserves the formatter diagnostic")
+      linkedspec.log_trace_output(emitter, linkedspec.TRACE_LOW, "inside parent")
+      return 9
+    end, function(value) return "result=" .. value end)
+    assert_equal(result, 9, "parent result")
+
+    linkedspec.log_trace_output(emitter, linkedspec.TRACE_LOW, "after parent")
+    local lines = linkedspec.trace_lines(emitter)
+    assert_equal(#lines, 6, "two enters, two exits and two logs")
+    assert_contains(lines[3], "[HIGH][exit]   <- inner error=" .. invalid_details, "inner exit")
+    assert_contains(lines[4], "[LOW][log]   log_output inside parent", "parent indentation")
+    assert_contains(lines[5], "[HIGH][exit] <- outer result=9", "parent success details")
+    assert_contains(lines[6], "[LOW][log] log_output after parent", "root indentation")
+  end)
 end
 
 test("trace sinks and direct runtime entrypoints stay caller-owned and result-neutral", function()

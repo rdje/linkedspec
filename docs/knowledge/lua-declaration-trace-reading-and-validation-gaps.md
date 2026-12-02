@@ -12,7 +12,7 @@ answers:
   - "does Lua trace support close scopes after invalid success details"
   - "which tasks own Lua provenance and trace cleanup repairs"
 date: 2026-09-13
-status: exact reading complete; provenance and trace repairs remain pending
+status: exact reading complete; provenance repair and independent trace verification remain pending
 tags: [lua, startup, staged-parsing, provenance, trace, validation, unicode]
 evidence: "LUA-STARTUP-READING.1.25; clean activation 813b2aad2bda623b4e08f3e48d27f9216a47701e. Five exact ranges /1500 fragments /51794 bytes in nine complete windows. Five selected tests pass 134 assertions per installed host, 268 total. Independent verification pins 164 complete observations and nineteen neutral provenance controls. New .2.29/.2.30 own provenance and trace repairs; .2.8.17-.20 own registry and trace admission. No source changed."
 reverify:
@@ -189,8 +189,13 @@ operation succeeds, a writer error still reaches the caller.
 
 Both Lua hosts reproduce the old error replacement and pass the repaired
 scope tests, including nil and unprintable error objects. The public
-`validate_spec` case retains its typed diagnostic. The invalid success-details
-cleanup and independent nested replay remain with `.2.30.2` and `.2.30.3`.
+`validate_spec` case retains its typed diagnostic.
+
+`.2.30.2` sends invalid computed details through the same failed-scope exit.
+The focused additions reject nil, false, a number, and a table with the existing
+diagnostic and restore the scope. A nested rejection with a throwing exit
+writer retains its event, preserves the diagnostic, and lets the parent render
+a successful exit. Independent nested and public-caller replay remains `.2.30.3`.
 
 # Focused proof and limits
 

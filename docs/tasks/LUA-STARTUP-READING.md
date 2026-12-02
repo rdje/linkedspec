@@ -3675,9 +3675,9 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Status: `pending`
   Goal: Preserve primary trace failures and close scopes on formatter rejection.
   Dependencies: Startup .3/.4/.5 and supported-PUC .2.2; reading .1.25. Keep existing healthy-writer behavior and caller-owned sink semantics.
-  Evidence: trace_support.run calls exit_trace_scope unprotected after operation failure at23, so an exit writer failure replaces the primary value. A real validate_spec error becomes the caller writer token. A formatter returning false raises at36 without closing its scope; the next log retains an extra indent. Quiet/healthy error identity, success value7 and a throwing formatter with a healthy writer are correct. Eight complete observations per installed host use in-memory sinks only.
+  Evidence: Historical writer-error replacement and formatter-result indentation leaks are recorded in `docs/knowledge/lua-declaration-trace-reading-and-validation-gaps.md#trace-error-precedence-and-scope-cleanup`.
   Children: `.2.30.1`, `.2.30.2`, `.2.30.3`.
-  Acceptance: Define and implement deterministic primary-versus-sink failure precedence and balanced scope cleanup. Preserve typed primary error identity and expose secondary trace failures through a deliberate supported channel if needed. Exact replay: docs/knowledge/lua-declaration-trace-reading-and-validation-gaps.md.
+  Acceptance: Preserve typed primary errors and balanced scopes. Expose secondary failures through a supported channel if needed. Independent replay remains `.2.30.3`.
   Verification: `pending`
   Commit: `pending`
 
@@ -3703,12 +3703,25 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — Worked example and current records updated.
 
 - ID: `LUA-STARTUP-READING.2.30.2`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `835fda68e1b2bffa3eae414def2c7f1c429428f6`.
   Goal: Close trace scopes before rejecting invalid computed success details.
   Dependencies: Startup .3/.4/.5 and supported-PUC .2.2; reading .1.25. .2.30 evidence.
-  Acceptance: Ensure all post-operation formatter failure/type branches restore scope state exactly once, including nested scopes; preserve error text and healthy success rendering.
-  Verification: `pending`
-  Commit: `pending`
+  Acceptance: Close once, preserve the diagnostic, and restore parent indentation.
+  Verification tier: `focused`
+  Focused checks: Both hosts run the selected trace tests; `mdbook build`; `git diff --check`.
+  Canonical trigger: Push.
+  Claim verification: none: Deterministic scope and diagnostic assertions.
+  Verification: The same five new cases fail before the repair and pass on both hosts. The original eight selected checks stay green.
+  Commit: `LUA-STARTUP-READING.2.30.2: close trace scopes on invalid formatter results`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Trace events lack the exit after invalid details.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `trace_support.run` raises before closing.
+  - [x] **FIX** — Use the protected failed-scope exit.
+  - [x] **ADDRESSED (verified)** — Standalone and nested trace lines show restored indentation.
+  - [x] **NO REGRESSION** — Original focused trace cases pass.
+  - [x] **LOCKSTEP** — Trace reference, superseded status limitation and current records updated.
 
 - ID: `LUA-STARTUP-READING.2.30.3`
   Status: `pending`
@@ -3766,7 +3779,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.30.2` | `pending` | Close scopes before rejecting invalid computed details. |
+| 1 | `LUA-STARTUP-READING.2.29.1` | `pending` | Validate original staged source provenance before conversion. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Continue Lua repairs. Failed trace exits preserve the operation or formatter error.
+Continue Lua repairs. Invalid formatter results close the failed trace scope.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.30.1 preserves the primary error during trace exit.
+LUA-STARTUP-READING.2.30.2 restores trace scope state before rejecting non-string formatter results.
 
 ## Next Action
 
-Close the trace scope before rejecting invalid computed details under LUA-STARTUP-READING.2.30.2.
+Validate original staged source provenance under LUA-STARTUP-READING.2.29.1.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.30.2 — Both Lua hosts restore standalone and nested trace scopes on invalid formatter results.
 - LUA-STARTUP-READING.2.30.1 — Both Lua hosts preserve the originating failure during a failed trace exit.
 - LUA-STARTUP-READING.2.35.1 — Both Lua hosts check binding presence and value after failed writes.
 - REPO-HYGIENE.27 — Cleared superseded book renders, standalone Rust caches and unused monitor packs.
@@ -29,7 +30,6 @@ Close the trace scope before rejecting invalid computed details under LUA-STARTU
 - LUA-STARTUP-READING.2.27.1 — Both hosts reject marker cycles at the repeated path before the instruction limit.
 - LUA-STARTUP-READING.2.25.1 — Nine cases now reject per host and the existing staged checks pass.
 - LUA-STARTUP-READING.2.23.4 — Both hosts reject infinity and NaN across three AST routes and preserve valid selectors.
-- LUA-STARTUP-READING.2.24.15 — Removed five superseded mdBook renders and verified the current render.
 
 ## History
 

@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `bdc4d3a80968f696ba2cb2e7a0788cf7f9e3ef14` — clean activation for Lua trace error preservation.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.30.1`, subject `LUA-STARTUP-READING.2.30.1: preserve primary errors during trace exit`.
-- active_work_unit: `LUA-STARTUP-READING.2.30.2` owns invalid success-details scope cleanup.
+- activation_commit: `835fda68e1b2bffa3eae414def2c7f1c429428f6` — clean activation for Lua trace scope cleanup.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.30.2`, subject `LUA-STARTUP-READING.2.30.2: close trace scopes on invalid formatter results`.
+- active_work_unit: `LUA-STARTUP-READING.2.29.1` owns original staged source provenance validation.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Reproduce invalid computed trace details leaking indentation, then close the scope before raising the type error.
+- next_action: Reproduce invalid descriptor and marker source provenance through the Lua staged validators, then reject coercion.
 - in_flight_uncommitted: None.
-- latest_checkpoint: Both Lua hosts retain the primary failure and close the failed scope. Independent .2.30.3 and .2.32.2 through .2.35.2 proof remain deferred.
-- current_home: docs/knowledge/lua-declaration-trace-reading-and-validation-gaps.md owns trace-exit failure evidence.
+- latest_checkpoint: Both Lua hosts preserve trace failures and restore standalone and nested scopes. Independent .2.30.3 and .2.32.2 through .2.35.2 proof remain deferred.
+- current_home: docs/knowledge/lua-declaration-trace-reading-and-validation-gaps.md owns provenance and trace-exit evidence.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

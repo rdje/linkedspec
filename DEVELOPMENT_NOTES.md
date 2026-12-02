@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-02 — close trace scopes on the formatter type-error path
+
+The invalid result branch uses the shared failed-scope exit. A nested test
+observes the restored parent indentation and the original diagnostic even
+when the inner exit writer throws. Successful details still render unchanged.
+
 ## 2026-12-02 — protect error rendering and trace exit delivery
 
 The failed-scope helper protects rendering, closes the scope with a fallback
