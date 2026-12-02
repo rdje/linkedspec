@@ -76,7 +76,7 @@ their historical cards remain byte-exact here.
 
 # Original provenance fields and complete segment arrays
 
-`typed_direct_span` at declaration 65–79 converts malformed source/provenance
+At the captured baseline, `typed_direct_span` at declaration 65–79 converts malformed source/provenance
 fields to diagnostic strings `<runtime>` and `<invalid>` before checking exact
 keys, kind, replacement non-emptiness and integer offsets. It omits validation of
 the original string types and then uses those diagnostic labels as source data.
@@ -109,9 +109,15 @@ added false field. The declaration's `ipairs` loop at 141 copies only the prefix
 before typed derived construction, so downstream validation cannot see the lost
 member. These host-table shapes are separate from valid JSON arrays.
 
-Lua `.2.29.1` owns original string validation, `.2.29.2` complete segment shape,
-and `.2.29.3` independent neutral and actual-carrier verification. Coordinate the
-existing `.2.25` density conventions without merging different copying owners.
+Lua `.2.29.1` validates the original string types before constructing positions
+or spans. Only the diagnostic path computes fallback labels. The existing
+declaration code, phase and origin remain, with any valid neighboring field
+retained for attribution. `lua/test/staged_ast_enrichment_contract_test.lua`
+reproduces the eight malformed acceptances and then checks their typed
+diagnostics on PUC Lua 5.4.8 and LuaJIT. Both hosts also materialize the
+explicitly supplied `<runtime>` and `<invalid>` strings in direct and derived
+records. `.2.29.2` owns complete segment shape and `.2.29.3` owns independent
+neutral and actual-carrier verification.
 
 # Trace and registry option admission
 

@@ -64,17 +64,22 @@ end
 
 local function typed_direct_span(authority, record, origin)
   local object = type(record) == "table" and record or {}
-  local source_id = type(object.source_id) == "string" and object.source_id or "<runtime>"
-  local provenance = type(object.provenance) == "string" and object.provenance or "<invalid>"
+  local source_id = object.source_id
+  local provenance = object.provenance
   if not exact_keys(object, {
         kind = true,
         source_id = true,
         start = true,
         ["end"] = true,
         provenance = true,
-      }) or object.kind ~= "direct_span" or provenance == "" or
+      }) or object.kind ~= "direct_span" or
+      type(source_id) ~= "string" or type(provenance) ~= "string" or provenance == "" or
       not is_integer(object.start) or not is_integer(object["end"]) then
-    raise_provenance(origin, source_id, provenance)
+    raise_provenance(
+      origin,
+      type(source_id) == "string" and source_id or "<runtime>",
+      type(provenance) == "string" and provenance or "<invalid>"
+    )
   end
 
   return translate_source_error(function()

@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-02 — keep staged provenance diagnostic labels out of materialization
+
+The direct span validator uses caller-supplied strings for source resolution.
+It computes fallback labels only when raising a typed declaration diagnostic.
+The same function validates each ordered-derived segment.
+
 ## 2026-12-02 — close trace scopes on the formatter type-error path
 
 The invalid result branch uses the shared failed-scope exit. A nested test

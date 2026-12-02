@@ -772,6 +772,66 @@ for _, row in ipairs(contract.provenance_cases) do
   end
 end
 
+do
+  local host_authority = source_location.source_authority({ sources = json.harray({
+    input = "Aé🙂BC",
+    ["<runtime>"] = "R🙂ST",
+  }) })
+  local function direct_span(source_id, provenance)
+    return json.harray({
+      kind = "direct_span",
+      source_id = source_id,
+      start = 1,
+      ["end"] = 3,
+      provenance = provenance,
+    })
+  end
+
+  local function derived_text(segment)
+    return json.harray({
+      kind = "derived_text",
+      policy = "concatenate_in_order",
+      segments = json.array({ segment }),
+    })
+  end
+
+  for _, case in ipairs({
+    { "null source ID", direct_span(json.null, "capture"), "<runtime>", "capture" },
+    { "numeric source ID", direct_span(7, "capture"), "<runtime>", "capture" },
+    { "boolean source ID", direct_span(false, "capture"), "<runtime>", "capture" },
+    { "null label", direct_span("input", json.null), "input", "<invalid>" },
+    { "numeric label", direct_span("input", 7), "input", "<invalid>" },
+    { "object label", direct_span("input", json.harray()), "input", "<invalid>" },
+    { "boolean label", direct_span("input", false), "input", "<invalid>" },
+    { "derived null label", derived_text(direct_span("input", json.null)), "input", "<invalid>" },
+  }) do
+    local origin = "host provenance " .. case[1]
+    local ok, failure = capture(function()
+      return staged_parse_job.validate_and_materialize_provenance(host_authority, case[2], origin)
+    end)
+    check_equal(ok, false, origin .. " rejects")
+    if not ok then
+      check_equal(staged_parse_job.is_error(failure), true, origin .. " typed error")
+      check_same_json(staged_parse_job.to_json(failure), json.harray({
+        code = "staged_source_provenance_invalid",
+        phase = "declare",
+        origin = origin,
+        source_id = case[3],
+        provenance = case[4],
+      }), origin .. " diagnostic attribution")
+    end
+  end
+
+  local literal = direct_span("<runtime>", "<invalid>")
+  for _, record in ipairs({ literal, derived_text(literal) }) do
+    local materialized = staged_parse_job.validate_and_materialize_provenance(
+      host_authority, record, "host provenance literal names"
+    )
+    check_equal(materialized.text, "🙂S", record.kind .. " preserves a literal source name")
+    check_same_json(materialized.provenance, record, record.kind .. " preserves a literal provenance label")
+  end
+end
+
 local alternation = linkedspec.compile_runtime_regex_alternation({ "(a)(a)(é)(🙂)" })
 local raw_match = linkedspec.runtime_match(alternation, "aaé🙂", 0, "consume")
 local public_match = linkedspec.matching.to_json(raw_match)

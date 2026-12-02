@@ -1002,6 +1002,30 @@ and host-seed/carrier proof. The exact reproductions are in
 establish a failure in another backend or through fresh native, reconstructed,
 generated-plan or emitted authored execution. No repair is included in this reading slice.
 
+### Lua provenance field validation
+
+The internal staged declaration validator requires string `source_id` and
+nonempty string `provenance` values in direct spans and in each derived segment.
+A malformed value raises `staged_source_provenance_invalid` in phase `declare`.
+The diagnostic uses `<runtime>` for a non-string source ID and `<invalid>` for
+a non-string provenance label. Materialization uses the caller's valid strings.
+
+With caller sources `input = Aé🙂BC` and `<runtime> = R🙂ST`, these records use
+the scalar interval `[1,3)`:
+
+| Source ID and provenance label | Result |
+| --- | --- |
+| `input` and `capture` | Materializes `é🙂`. |
+| Null and `capture` | Rejects before selecting any source. |
+| `input` and `false` | Rejects with provenance `<invalid>` in the diagnostic. |
+| Explicit strings `<runtime>` and `<invalid>` | Materializes `🙂S` and retains both strings. |
+
+The same field checks apply to every segment in a derived record. Rules such as
+`parse_job(entry_group(0), ...)` supply valid typed provenance through ordinary
+construction. Lua `.2.29.1` covers the private record validator and existing
+staged carrier controls. `.2.29.2` owns derived array shape and `.2.29.3` owns
+independent malformed-carrier verification.
+
 <a id="known-dart-provenance-validation-limitation"></a>
 
 ### Dart provenance field validation

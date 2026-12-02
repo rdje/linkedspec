@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-02 — validate original Lua staged provenance fields
+
+LUA-STARTUP-READING.2.29.1 rejects non-string source IDs and provenance labels
+before constructing spans, with the original typed diagnostic attribution.
+
 ## 2026-12-02 — close Lua trace scopes on invalid formatter results
 
 LUA-STARTUP-READING.2.30.2 closes the failed scope before raising the existing

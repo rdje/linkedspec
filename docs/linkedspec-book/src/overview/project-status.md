@@ -1639,19 +1639,14 @@ All known limitations below retain their repair owners.
 Exact admission and replay: `docs/knowledge/lua-reading-evidence-capacity-admission.md`.
 The historical proposal remains in `docs/knowledge/lua-reading-evidence-capacity-proposal.md`.
 
-**Known Lua provenance limitation — original fields can be replaced before validation:**
-private staged provenance validation currently accepts a null, numeric, object or
-false provenance label by replacing it with the string `<invalid>`. A malformed
-source ID can similarly select a caller-supplied source named `<runtime>`. For
-example, with caller sources `input = Aé🙂BC` and `<runtime> = R🙂ST`, a null source
-ID and span `[1,3)` returns `🙂S`; the neutral validator rejects that malformed
-field. Explicitly supplied string names `<runtime>` and `<invalid>` remain valid.
-Eight malformed type cases differ from the neutral result; eleven valid/rejected
-controls agree. Four additional host-created derived segment arrays lose an extra
-or sparse false member when copied. These are private host-record observations;
-ordinary authored-spec reachability is not established. Lua `.2.29.1-.3` own
-original-type validation, complete segment admission and independent carrier proof,
-coordinated with the separately recorded Dart `.2.19` mechanism.
+**Lua staged provenance validates the original field types:** direct spans and
+each derived segment require string source IDs and provenance labels. Null and
+other non-string inputs raise a typed declaration diagnostic even when the caller
+owns a source named `<runtime>`. Explicit strings `<runtime>` and `<invalid>`
+remain valid. See the [worked provenance examples](../compiler/staged-ast-enrichment.md#lua-provenance-field-validation).
+Lua `.2.29.2` still owns validation of extra or sparse members in host-created
+derived segment arrays. Independent malformed-carrier verification remains
+under `.2.29.3`.
 
 **Lua trace error precedence and scope cleanup:** Lua `.2.30.1-.2` preserve the
 original error when a writer fails on an error exit. For example, public

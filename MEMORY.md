@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `835fda68e1b2bffa3eae414def2c7f1c429428f6` — clean activation for Lua trace scope cleanup.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.30.2`, subject `LUA-STARTUP-READING.2.30.2: close trace scopes on invalid formatter results`.
-- active_work_unit: `LUA-STARTUP-READING.2.29.1` owns original staged source provenance validation.
+- activation_commit: `292ff31a087a23fa74848f55d6fd8fb5ead27016` — clean activation for Lua provenance type validation.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.29.1`, subject `LUA-STARTUP-READING.2.29.1: validate original provenance field types`.
+- active_work_unit: `LUA-STARTUP-READING.2.29.2` owns complete derived segment shape.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Reproduce invalid descriptor and marker source provenance through the Lua staged validators, then reject coercion.
+- next_action: Reproduce sparse and extra-key derived segment arrays losing members, then validate their shape before copying.
 - in_flight_uncommitted: None.
-- latest_checkpoint: Both Lua hosts preserve trace failures and restore standalone and nested scopes. Independent .2.30.3 and .2.32.2 through .2.35.2 proof remain deferred.
+- latest_checkpoint: Original source IDs and labels are validated before materialization. Independent .2.29.3/.2.30.3 and .2.32.2 through .2.35.2 proof remain deferred.
 - current_home: docs/knowledge/lua-declaration-trace-reading-and-validation-gaps.md owns provenance and trace-exit evidence.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Continue Lua repairs. Invalid formatter results close the failed trace scope.
+Continue Lua repairs. Staged provenance now validates the original string fields.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.30.2 restores trace scope state before rejecting non-string formatter results.
+LUA-STARTUP-READING.2.29.1 rejects non-string source IDs and provenance labels before materialization.
 
 ## Next Action
 
-Validate original staged source provenance under LUA-STARTUP-READING.2.29.1.
+Validate complete derived segment arrays under LUA-STARTUP-READING.2.29.2.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.29.1 — Lua rejects non-string provenance fields and retains explicit source names.
 - LUA-STARTUP-READING.2.30.2 — Both Lua hosts restore standalone and nested trace scopes on invalid formatter results.
 - LUA-STARTUP-READING.2.30.1 — Both Lua hosts preserve the originating failure during a failed trace exit.
 - LUA-STARTUP-READING.2.35.1 — Both Lua hosts check binding presence and value after failed writes.
@@ -29,7 +30,6 @@ Validate original staged source provenance under LUA-STARTUP-READING.2.29.1.
 - LUA-STARTUP-READING.2.27.2 — Both hosts preserve marker null, reject cyclic and live values, and pass the staged checks.
 - LUA-STARTUP-READING.2.27.1 — Both hosts reject marker cycles at the repeated path before the instruction limit.
 - LUA-STARTUP-READING.2.25.1 — Nine cases now reject per host and the existing staged checks pass.
-- LUA-STARTUP-READING.2.23.4 — Both hosts reject infinity and NaN across three AST routes and preserve valid selectors.
 
 ## History
 

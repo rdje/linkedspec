@@ -3641,19 +3641,32 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Status: `pending`
   Goal: Validate original staged provenance fields and complete derived segment membership.
   Dependencies: Startup .3/.4/.5 and supported-PUC .2.2; reading .1.25. Coordinate Dart .2.19 and Lua .2.25 density conventions without merging separate copy owners.
-  Evidence: The private validator accepts eight malformed type cases rejected by the neutral materialize_provenance evaluator, with eleven agreeing controls. typed_direct_span at65-79 substitutes diagnostic placeholder strings before checking original types. Caller-owned source <runtime> can therefore be selected by malformed source_id. Four tagged/plain extra/sparse segment arrays lose supplied false members through ipairs at141 before typed derived construction. These are local host-record observations, not authored production-carrier or external source access proof.
+  Evidence: Eight original-type cases and four host-array losses in `docs/knowledge/lua-declaration-trace-reading-and-validation-gaps.md#original-provenance-fields-and-complete-segment-arrays`.
   Children: `.2.29.1`, `.2.29.2`, `.2.29.3`.
-  Acceptance: Reject malformed original field types and malformed host segment arrays before materialization; preserve typed errors and explicitly supplied literal placeholder strings. Exact replay: docs/knowledge/lua-declaration-trace-reading-and-validation-gaps.md.
+  Acceptance: Reject invalid fields and arrays before materialization. Preserve typed errors and valid literal placeholder strings.
   Verification: `pending`
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.29.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `292ff31a087a23fa74848f55d6fd8fb5ead27016`.
   Goal: Separate diagnostic labels from original provenance field validation.
   Dependencies: Startup .3/.4/.5 and supported-PUC .2.2; reading .1.25. .2.29 evidence and Dart .2.19.
-  Acceptance: Reject non-string source_id/provenance before creating positions and spans; preserve diagnostic fallback labels, all valid string names and direct/derived typed attribution.
-  Verification: `pending`
-  Commit: `pending`
+  Acceptance: Reject non-string fields before constructing spans. Preserve typed attribution and literal labels.
+  Verification tier: `focused`
+  Focused checks: Both hosts run the staged contract consumer and `mdbook build`.
+  Canonical trigger: Push.
+  Claim verification: none: Deterministic field and diagnostic assertions.
+  Verification: Eight false acceptances reproduce on both hosts. After the fix, all 959 staged assertions pass on each.
+  Commit: `LUA-STARTUP-READING.2.29.1: validate original provenance field types`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Invalid Lua records produce text.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `typed_direct_span` uses diagnostic defaults as source data.
+  - [x] **FIX** — Check original types before creating positions.
+  - [x] **ADDRESSED (verified)** — Attributed declaration errors on both hosts.
+  - [x] **NO REGRESSION** — Valid literal labels and existing carriers pass.
+  - [x] **LOCKSTEP** — Worked examples and status updated.
 
 - ID: `LUA-STARTUP-READING.2.29.2`
   Status: `pending`
@@ -3779,7 +3792,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.29.1` | `pending` | Validate original staged source provenance before conversion. |
+| 1 | `LUA-STARTUP-READING.2.29.2` | `pending` | Validate complete derived segment shape before copying. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
