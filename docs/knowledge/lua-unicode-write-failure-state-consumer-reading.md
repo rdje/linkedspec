@@ -10,7 +10,7 @@ answers:
   - "which nineteen Lua write failure-state mutations survive"
   - "who owns the Lua write failure-state coverage repair"
 date: 2026-09-13
-status: exact source reading and focused evidence complete; failure-state coverage repair pending
+status: exact source reading complete; failure-state checks added in .2.35.1; independent .2.35.2 remains open
 tags: [lua, startup, reading, unicode, assignment, tests, coverage, mutation]
 evidence: "LUA-STARTUP-READING.1.50 reads four exact ranges, 1500 fragments/61835 bytes, in eleven complete windows. Eight ordinary runs pass 359+1542+179+408 assertions per host, 4976 total; two neutral checkers pass. Nineteen single-field expected_binding input mutations individually survive the unchanged write prefix per host, 38 observations. New .2.35/.1/.2 own exact state-oracle repair; no runtime-state defect is inferred."
 reverify: "Run the exact repository-local replay below; preserve its bounded write prefix, single-field input mutations and earlier native-error exclusions."
@@ -139,6 +139,19 @@ startup .3/.4/.5 and declared-runtime proof. No production or original test byte
 change during this reading slice.
 
 # Reconciliation and focused limits
+
+The subsequent `.1.51` reading check ran the same independent binding
+mutations through the complete original write consumer. The original 438
+assertions and all 19 mutations still passed on both hosts. The remaining
+callable, reconstructed, generated, emitted and primary checks supplied no
+state oracle for the failed executions.
+
+Under `.2.35.1`, the public failure assertions remain the entry-point controls.
+Each failure fixture also evaluates its exact action in a retained private
+interpreter frame. That evaluation checks failure identity or diagnostic code,
+event order, binding presence and the detached value in the same frame. Both
+hosts pass the original fixture data and reject the focused mutations to an
+absent binding and an existing root. `.2.35.2` owns independent mutation replay.
 
 Canonical Unicode negative-isolation and write Lua/neutral cards were fully read
 before their checks. Existing .2.1 now owns the Lua write card's final public-

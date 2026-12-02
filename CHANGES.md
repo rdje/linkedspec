@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-02 — check Lua bindings after failed nested writes
+
+LUA-STARTUP-READING.2.35.1 checks the frozen binding presence and value after
+structural and expression failures. The dual-host write suite passes.
+
 ## 2026-12-02 — reclaim verified idle local artifacts
 
 REPO-HYGIENE.27 removes superseded book renders, standalone Rust compiler

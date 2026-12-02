@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Resume Lua repairs after the requested disk cleanup.
+Continue Lua repairs. Nested-write tests now inspect bindings after failure.
 
 ## Latest Completed Slice
 
-REPO-HYGIENE.27 reclaims verified idle generated files.
+LUA-STARTUP-READING.2.35.1 adds post-failure binding checks.
 
 ## Next Action
 
-Add post-failure binding checks to the Lua write fixtures under LUA-STARTUP-READING.2.35.1.
+Preserve the primary failure when Lua trace exit also fails under LUA-STARTUP-READING.2.30.1.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.35.1 — Both Lua hosts check binding presence and value after failed writes.
 - REPO-HYGIENE.27 — Cleared superseded book renders, standalone Rust caches and unused monitor packs.
 - LUA-STARTUP-READING.2.34.1 — Both hosts see actual absence for the designated observation fields.
 - LUA-STARTUP-READING.2.33.1 — Both hosts reject malformed invocation arrays and preserve dense aggregate copies.
@@ -29,7 +30,6 @@ Add post-failure binding checks to the Lua write fixtures under LUA-STARTUP-READ
 - LUA-STARTUP-READING.2.23.4 — Both hosts reject infinity and NaN across three AST routes and preserve valid selectors.
 - LUA-STARTUP-READING.2.24.15 — Removed five superseded mdBook renders and verified the current render.
 - LUA-STARTUP-READING.2.23.2 — Both Lua hosts reject non-finite payload values and preserve finite numbers, false and null.
-- LUA-STARTUP-READING.2.23.1 — Lua rejects sparse and extra-key AST arrays across native and reconstructed input.
 
 ## History
 

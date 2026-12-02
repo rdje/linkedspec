@@ -42,7 +42,7 @@ docs/knowledge/lua-unicode-rule-label-implementation-plan.md	LUA-STARTUP-READING
 docs/knowledge/lua-unicode-rule-label-negative-isolation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c9ced3684b00f83b575fac1ec042264c3ef621468c28d3539565a6ef292b5ce1
 docs/knowledge/lua-unicode-rule-label-preflight.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c7550d3fa6ee81dae85257122c7af05b7fa8e71e1c1ec7dafeaa1630746013c9
 docs/knowledge/lua-unicode-upper-completion-reading.md	LUA-STARTUP-READING.2.24.9	ca880b2a9316620468140b31253ff2254a89ecd86d04a728903e89ef87115906
-docs/knowledge/lua-unicode-write-failure-state-consumer-reading.md	LUA-STARTUP-READING.2.31.4	c80069d1c79c7c95ec9044846f8048a93a809a20f26b1740e04a57775fce44fb
+docs/knowledge/lua-unicode-write-failure-state-consumer-reading.md	LUA-STARTUP-READING.2.35.1	e72fb2005350507100845c0017639e92c633704bc751b4087b68069a03bd6d17
 docs/knowledge/lua-uniform-binding-runtime.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	cff9d3c6a430b1cb0aaeeb48fbe7f4aef285529a39da2bc0c6a1ccef9bf983bc
 docs/knowledge/lua-unknown-runtime-helper-diagnostic-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	043b65fbaf3bfa096cdc8734af86a9b36925be38b5fc6573bde5cb3e40c9d23f
 docs/knowledge/lua-user-function-registry.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	df8e6e043a104c3ec6104e87b3727d72a09c67e7863a3c1c02e5152db0cd10e4

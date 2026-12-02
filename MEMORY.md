@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `5a658f8506fa503f5e5c63a301b436e06bf6a7fe` — clean activation for requested disk cleanup.
-- latest_completed_leaf: `REPO-HYGIENE.27`, subject `REPO-HYGIENE.27: reclaim verified idle local artifacts`.
-- active_work_unit: `LUA-STARTUP-READING.2.35.1` owns post-failure binding checks for Lua write fixtures.
+- activation_commit: `131ffd00c98879d190ef12e4298a2e6c49e498fc` — clean activation for Lua failed-write binding checks.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.35.1`, subject `LUA-STARTUP-READING.2.35.1: check Lua bindings after failed writes`.
+- active_work_unit: `LUA-STARTUP-READING.2.30.1` owns primary error preservation when trace exit fails.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Use the same failed Lua write execution to check the binding against the neutral fixture expectation.
+- next_action: Reproduce a failing Lua trace-exit writer replacing a primary error, then preserve the primary failure during cleanup.
 - in_flight_uncommitted: None.
-- latest_checkpoint: Both Lua hosts observe actual absence after the semantic fixture fix. Independent .2.32.2, .2.33.2 and .2.34.2 proof remains deferred.
-- current_home: docs/knowledge/lua-unicode-write-failure-state-consumer-reading.md owns the missing write binding checks.
+- latest_checkpoint: Lua failed writes now have exact binding assertions on both hosts. Independent .2.32.2 through .2.35.2 proof remains deferred.
+- current_home: docs/knowledge/lua-declaration-trace-reading-and-validation-gaps.md owns trace-exit failure evidence.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

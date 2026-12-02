@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-02 — observe the failed action's own binding frame
+
+The Lua write fixture uses the existing package-private evaluator to retain
+the context after failure. The assertions compare binding presence and value
+from that execution, alongside its diagnostic and effect order. The public
+runtime-route checks remain in the suite.
+
 ## 2026-12-02 — distinguish build intermediates from retained outputs
 
 The cleanup checks Rust cache headers, old monitor pack receipts and mdBook

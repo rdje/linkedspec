@@ -542,7 +542,7 @@ document = ["a"];
 document[1] = "b";
 ```
 
-That produces `["a", "b"]`. Starting again from `["a"]`, `document[2] = "gap"` fails with `nested_write_array_gap` and leaves `document` as `["a"]`; LinkedSpec never invents an element at index `1`. Likewise, this fails with `nested_write_kind_conflict` and preserves the original scalar:
+That produces `["a", "b"]`. Starting again from `["a"]`, `document[2] = "gap"` fails with `nested_write_array_gap` and leaves `document` as `["a"]`. Likewise, this fails with `nested_write_kind_conflict` and preserves the scalar at `document["item"]`:
 
 ```text
 document = { "item" : "scalar" };
@@ -550,6 +550,16 @@ document["item"]["name"] = "new";
 ```
 
 For `document[first_segment()][second_segment()] = rhs_value()`, the two segment expressions run exactly once in left-to-right order, then the RHS runs exactly once. Only then does the runtime snapshot the target and validate the structure on an isolated copy. Completed expression side effects remain ordinary effects if validation later fails, but no partial container path is published. A successful assignment publishes once and yields a detached updated-root value: later mutation of that result cannot alias the stored `document`.
+
+For example, the right-hand expression below stores `["rhs"]` before the outer
+write checks index `2`. The outer write raises `nested_write_array_gap`, leaving
+`document` bound to `["rhs"]` in the failing action frame.
+
+```text
+document = [];
+document[2] = { document = ["rhs"]; "outer" };
+```
+
 ## Pushing values
 
 Use `push(target, value)` when you want to append.

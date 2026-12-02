@@ -1,6 +1,7 @@
 -- FUTURE-PARITY-BACKLOG.19.6.1 -- frozen nested write-vivification admission.
 
 local linkedspec = require("linkedspec")
+local interpreter = linkedspec.interpreter
 local json = linkedspec.json
 
 local assertions = 0
@@ -78,6 +79,35 @@ local function source_engine(action)
   return linkedspec.runtime_engine(linkedspec.compile_spec(
     linkedspec.parse_spec_with_staged_user_function_definitions(source)
   ))
+end
+
+local function check_failed_binding(engine, action, fixture, failing_marker, injected)
+  local events = {}
+  local ctx = interpreter._receiver_mutation_context_for_testing(engine, {}, function(event)
+    events[#events + 1] = event
+    if failing_marker and event.message:gsub("%s+$", "") == failing_marker then
+      error(injected, 0)
+    end
+  end)
+  local ok, failure = capture(function()
+    return interpreter._receiver_mutation_evaluate_for_testing(engine, ctx, "{ " .. action .. " }")
+  end)
+  check_equal(ok, false, fixture.id .. " binding probe rejects")
+  if injected then
+    check_equal(type(failure) == "table" and failure.failure or nil, injected,
+      fixture.id .. " binding probe failure identity")
+  else
+    check_equal(linkedspec.is_runtime_interpreter_error(failure) and failure.code or nil,
+      fixture.expected_error.code, fixture.id .. " binding probe failure code")
+  end
+  check_same_json(event_messages(events), fixture.expected_effects, fixture.id .. " binding probe order")
+
+  local value, present = interpreter._receiver_mutation_binding_for_testing(ctx, fixture.binding)
+  local expected = fixture.expected_binding
+  check_equal(present, expected.present, fixture.id .. " post-failure binding presence")
+  if expected.present then
+    check_same_json(value, expected.value, fixture.id .. " post-failure binding value")
+  end
 end
 
 local function compile_source(source)
@@ -278,9 +308,10 @@ for _, fixture in ipairs(contract.failure_cases) do
   else
     action = ordinary_action(fixture, false)
   end
+  local engine = source_engine(action)
   local events = {}
   local ok, failure = capture(function()
-    return linkedspec.runtime_parse(source_engine(action), "xhello", {
+    return linkedspec.runtime_parse(engine, "xhello", {
       diagnostic_sink = function(event) events[#events + 1] = event end,
     })
   end)
@@ -308,6 +339,7 @@ for _, fixture in ipairs(contract.failure_cases) do
     }), fixture.id .. " diagnostic span")
   end
   check_same_json(event_messages(events), fixture.expected_effects, fixture.id .. " evaluation order")
+  check_failed_binding(engine, action, fixture)
 end
 
 for _, fixture in ipairs(contract.evaluation_failure_cases) do
@@ -336,9 +368,11 @@ for _, fixture in ipairs(contract.evaluation_failure_cases) do
   local _, injected = capture(function() return linkedspec.runtime_parse({}, "x") end)
   injected.code = expected_failure.code
   injected.message = expected_failure.message
+  local action = table.concat(statements, "; ")
+  local engine = source_engine(action)
   local events = {}
   local ok, failure = capture(function()
-    return linkedspec.runtime_parse(source_engine(table.concat(statements, "; ")), "xhello", {
+    return linkedspec.runtime_parse(engine, "xhello", {
       diagnostic_sink = function(event)
         events[#events + 1] = event
         if event.message:gsub("%s+$", "") == failing_marker then error(injected, 0) end
@@ -350,6 +384,7 @@ for _, fixture in ipairs(contract.evaluation_failure_cases) do
   check_equal(failure.code, expected_failure.code, fixture.id .. " code")
   check_equal(failure.message, expected_failure.message, fixture.id .. " message")
   check_same_json(event_messages(events), fixture.expected_effects, fixture.id .. " stopped order")
+  check_failed_binding(engine, action, fixture, failing_marker, injected)
 end
 
 for _, fixture in ipairs(contract.read_exclusion_cases) do

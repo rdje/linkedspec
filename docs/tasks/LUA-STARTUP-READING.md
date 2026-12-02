@@ -3245,24 +3245,31 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
 
 - ID: `LUA-STARTUP-READING.2.35`
   Status: `pending`
-  Goal: Prove the frozen post-failure binding state for every Lua nested-write structural and expression failure.
-  Scope: lua/test/write_vivification_contract_test.lua structural loop 273-311 and expression-failure loop 313-353; sixteen plus three neutral expected_binding records.
-  Evidence: Reading .1.50 finds that both complete failure loops check diagnostics and expression effects but never inspect fixture.expected_binding or the post-failure binding. The neutral rows require absent/present distinctions, unchanged null/scalar/container roots and the completed RHS update retained after an outer array gap. Nineteen independent scratch fixture-input mutations each change only one expected_binding to a contradictory present object; every unchanged 408-assertion read prefix passes on both installed hosts (38 survivors). Exact failure loops never read that field. This proves missing state oracles in those complete loops; it does not establish a runtime-state defect or execute unread suffix checks.
-  Dependencies: Startup .3/.4/.5 reading and policy prerequisites; preserve all prior runtime repairs and declared-PUC admission requirements.
+  Goal: Check frozen post-failure binding state for Lua nested writes.
+  Dependencies: Startup .3/.4/.5 and declared-PUC admission.
   Children: `.2.35.1`, `.2.35.2`
   Acceptance: Each of the nineteen rows observes the same execution's post-failure binding, including presence separately from null; wrong expected state or forbidden partial publication must fail without undoing completed expression effects.
-  Verification: Reading .1.50 verifies 19 exact single-field mutations and 38 surviving prefix runs, retaining all original assertions and production bytes; replay in docs/knowledge/lua-unicode-write-failure-state-consumer-reading.md. Implementation remains gated.
+  Verification: `pending`; intake, prior mutations and current evidence: docs/knowledge/lua-unicode-write-failure-state-consumer-reading.md.
   Commit: `pending`
-  Reading .1.51 extension: the complete write source is now read. All nineteen independent expected_binding mutations also survive the unchanged full 438-assertion consumer on each installed host (38 full-suite observations), including its function, reconstructed/generated/emitted, primary and malformed-carrier suffix. The suffix supplies no oracle for those nineteen failed executions. Original prefix evidence remains exact; this extends coverage evidence without establishing wrong runtime state.
 
 - ID: `LUA-STARTUP-READING.2.35.1`
-  Status: `pending`
-  Goal: Add exact same-execution post-failure binding assertions to the nineteen Lua neutral cases.
-  Scope: Shared Lua write-vivification consumer; use a narrow existing internal test observation boundary, or task-own a minimal testability change if the current public execution lifetime cannot expose state after failure.
-  Dependencies: Startup .3/.4/.5; parent .2.35 evidence.
-  Acceptance: Check presence and detached value against every frozen expected_binding record after structural or expression failure; retain original diagnostics, failure identity, ordering and no source-format or ordinary runtime change.
-  Verification: `pending`
-  Commit: `pending`
+  Status: `done`
+  Activation commit: `131ffd00c98879d190ef12e4298a2e6c49e498fc`.
+  Goal: Check presence and detached value in each failed write's frame.
+  Verification tier: `focused`
+  Focused checks: Both hosts, full Lua write fixture and targeted input mutations, `mdbook build`, `git diff --check`.
+  Canonical trigger: Push.
+  Claim verification: none: Deterministic binding and error assertions.
+  Verification: Both hosts pass ordinary fixtures and reject changed presence/value expectations. Existing public-route diagnostics pass.
+  Commit: `LUA-STARTUP-READING.2.35.1: check Lua bindings after failed writes`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Wrong binding expectations pass the original suite.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Failure loops omit `expected_binding`.
+  - [x] **FIX** — Retain and inspect the failed private frame.
+  - [x] **ADDRESSED (verified)** — Distinct presence and value mutations reject.
+  - [x] **NO REGRESSION** — Public diagnostics, routes and valid fixtures pass.
+  - [x] **LOCKSTEP** — Book and current records updated.
 
 - ID: `LUA-STARTUP-READING.2.35.2`
   Status: `pending`
@@ -3746,7 +3753,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.35.1` | `pending` | Check post-failure binding state in Lua write fixtures. |
+| 1 | `LUA-STARTUP-READING.2.30.1` | `pending` | Preserve primary failures when trace exit fails. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
