@@ -262,7 +262,11 @@ local function malformed_event(kind, overrides)
     }
   end
   for key, value in pairs(overrides or {}) do
-    fields[key] = value == NIL and nil or value
+    if value == NIL then
+      fields[key] = nil
+    else
+      fields[key] = value
+    end
   end
   return observation._event_for_testing(fields)
 end

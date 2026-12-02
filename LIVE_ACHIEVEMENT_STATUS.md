@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Continue Lua defects. Invocation preparation validates nested tagged arrays.
+Continue Lua defects. Missing-field observation fixtures now omit the required fields.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.33.1 rejects malformed nested arrays before copying them into a frame.
+LUA-STARTUP-READING.2.34.1 fixes missing-field fixture construction.
 
 ## Next Action
 
-Fix the missing-field observation fixtures under LUA-STARTUP-READING.2.34.1.
+Add post-failure binding checks to the Lua write fixtures under LUA-STARTUP-READING.2.35.1.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.34.1 — Both hosts see actual absence for the designated observation fields.
 - LUA-STARTUP-READING.2.33.1 — Both hosts reject malformed invocation arrays and preserve dense aggregate copies.
 - LUA-STARTUP-READING.2.32.1 — Both hosts preserve the supplied node on success and a late job rejection.
 - LUA-STARTUP-READING.2.31.2 — Both hosts reject false definition, body and provenance lines while preserving valid Unicode spans.
@@ -29,7 +30,6 @@ Fix the missing-field observation fixtures under LUA-STARTUP-READING.2.34.1.
 - LUA-STARTUP-READING.2.23.2 — Both Lua hosts reject non-finite payload values and preserve finite numbers, false and null.
 - LUA-STARTUP-READING.2.23.1 — Lua rejects sparse and extra-key AST arrays across native and reconstructed input.
 - LUA-STARTUP-READING.2.22.1 — The six supplied Lua AST fields agree with reconstruction on both hosts.
-- LUA-STARTUP-READING.2.21.1 — Lua rejects non-finite coordinates while finite range diagnostics still serialize.
 
 ## History
 

@@ -11,7 +11,7 @@ answers:
   - "which Lua native observation failure remains on installed PUC5.5"
   - "how did Lua reading child 46 preserve the engineering notes rollover"
 date: 2026-09-13
-status: exact reading and evidence verification complete; fixture repair .2.34 and known PUC nil-error failure remain open
+status: exact reading complete; fixture fix .2.34.1 focused-checked; independent .2.34.2 remains open
 tags: [lua, semantic-introspection, observation, source-map, test-coverage, startup, document-history]
 evidence: "LUA-STARTUP-READING.1.46 activates from 47bea50a5f05756eac9d117662aedd649e483c61. Eleven complete windows read five ranges, 1500 fragments /62032 bytes. Twelve native jobs finish: projection 269/source 382/graph 64 pass per host; native LuaJIT 121 passes and PUC5.5 remains FAIL 120/121 exit 1. Two helper prefixes load; 48 observations establish six misleading missing-field fixtures and correct real-absence rejection. Notes rollover is byte-exact."
 reverify: "Run LUA_SEMANTIC_FIXTURE_READING_46 and the managed commands below. Keep native PUC exit 1 and its exact nil-identity diagnostic. The fixture probe copies the original helper and adds independently absent-field controls. History verification retains clean-HEAD provenance and exact archived bytes."
@@ -90,7 +90,7 @@ the later index call-site count and forbidden dependency/token checks remain
 source scans. Public root exports omit the private derivation/projector/event
 construction seams. Shared explanation-budget and raw-false owners stay open.
 
-# Confirmed fixture gap and correct runtime controls
+# September fixture gap and runtime controls
 
 At runtime-projection-test line 264, `value == NIL and nil or value` never removes
 the field: when the condition succeeds, nil is falsey, so the final `or value`
@@ -114,6 +114,16 @@ that catches restoration of the fallthrough expression. Production and original
 tests remain unchanged until startup .3/.4/.5 and complete reading permit repair.
 The first unexecuted scratch draft assumed an event method; source/API inspection
 corrected it to direct protected field access before either host ran the probe.
+
+## Current fixture construction
+
+`.2.34.1` explicitly removes the key when the override equals `NIL`. All other
+overrides go directly into the event fields. An instrumented copy of
+`lua/test/semantic_index_runtime_projection_test.lua` checked the protected event
+field after construction. Both PUC Lua 5.4.8 and LuaJIT exposed the sentinel in
+the original cases and observed actual absence after the fix. False, JSON null
+and an ordinary table remained distinct. The normal projection suite passed on
+both hosts. Permanent preconditions and independent replay belong to `.2.34.2`.
 
 # Strict source foundation
 

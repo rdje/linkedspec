@@ -3208,23 +3208,31 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
 
 - ID: `LUA-STARTUP-READING.2.34`
   Status: `pending`
-  Goal: Make missing-field observation fixtures actually remove fields and verify their intended boundary.
-  Evidence: Reading .1.46 copies the exact malformed_event helper and proves all six NIL overrides retain that same sentinel table on both installed hosts: contract_id, rule_label, target_rule, regex_index, result status and input_identity. Explicitly absent controls and the original table-valued cases both reject with semantic_index_invalid_observation at execution_observation; 24 exact observations per host. The unchanged 269-assertion suite passes, so its six missing-field labels overstate its actual coverage.
-  Cause: lua/test/semantic_index_runtime_projection_test.lua264 uses value == NIL and nil or value. The nil middle result falls through to or value, preserving NIL. The private event constructor retains those values, and rejection checks assert category/stage rather than verifying absent input fields.
-  Children: `.2.34.1` exact fixture construction; `.2.34.2` explicit missing-field and regression proof.
-  Dependencies: Startup .3/.4/.5 and complete Lua reading before test repair; retain .2.2 runtime/header proof and all unrelated semantic owners.
-  Acceptance: Each missing-field case must contain an absent field before derivation, distinct from table/false/null invalid variants; preserve the existing correct runtime rejection. No new runtime acceptance bug is inferred. Exact evidence and replay: docs/knowledge/lua-semantic-foundation-observation-fixture-reading.md.
-  Verification: `pending`
+  Goal: Exercise missing observation fields with actual absence and guard that fixture shape.
+  Children: `.2.34.1`, `.2.34.2`.
+  Dependencies: Startup .3/.4/.5, complete Lua reading and applicable .2.2 proof.
+  Acceptance: Distinguish missing fields from false, null and tables under existing typed rejection.
+  Verification: `pending`; intake and controls: docs/knowledge/lua-semantic-foundation-observation-fixture-reading.md.
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.34.1`
-  Status: `pending`
-  Goal: Replace the nil-fallthrough expression with explicit field removal in the malformed-event fixture helper.
-  Scope: The test-only helper and all six missing-field inputs; keep valid and non-missing override values exact.
-  Dependencies: Startup .3/.4/.5 and complete Lua reading.
-  Acceptance: All six NIL overrides produce absent event fields, while false, null and table values retain their distinct meanings; production behavior stays unchanged.
-  Verification: `pending`; intake in docs/knowledge/lua-semantic-foundation-observation-fixture-reading.md.
-  Commit: `pending`
+  Status: `done`
+  Activation commit: `20a5d466b680ea51f0c15bae18aa7f5f5094ed4d`.
+  Goal: Delete `NIL` fields in `malformed_event` and preserve other overrides.
+  Verification tier: `focused`
+  Focused checks: Instrumented event fields and normal projection on PUC 5.4.8/LuaJIT, `mdbook build`, `git diff --check`.
+  Canonical trigger: Push.
+  Claim verification: none: Deterministic field-presence assertions.
+  Verification: Sentinel RED before repair, absence and false/null/table controls PASS afterward. Normal projection PASS on both hosts.
+  Commit: `LUA-STARTUP-READING.2.34.1: remove missing observation fields from fixtures`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Both hosts see a table in fields marked missing.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Falling through `and nil or` restores the sentinel.
+  - [x] **FIX** — Delete missing keys explicitly.
+  - [x] **ADDRESSED (verified)** — Protected event fields are absent.
+  - [x] **NO REGRESSION** — Non-missing overrides and projection pass.
+  - [x] **LOCKSTEP** — Book and current records updated.
 
 - ID: `LUA-STARTUP-READING.2.34.2`
   Status: `pending`
@@ -3738,7 +3746,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.34.1` | `pending` | Correct missing-field observation fixtures before their independent proof. |
+| 1 | `LUA-STARTUP-READING.2.35.1` | `pending` | Check post-failure binding state in Lua write fixtures. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |

@@ -3498,6 +3498,10 @@ fractional, or negative positions/indices, wrong nullable fields, unstable input
 results, failed or already-observed bases, and any event that cannot be proven against the static graph. There must
 be exactly one succeeded final result, it must be last, and its rule must be the selected entry rule.
 
+A slot event must include its contract ID, rule label, target rule and regex index. The final result must include
+its status and input identity. An event missing a required field is rejected with
+`semantic_index_invalid_observation` at `execution_observation`.
+
 For each slot event, the executing rule must own an edge whose `selects_regex` relation reaches the named target
 rule and zero-based authored slot. The event record receives source from that slot, value shape from the selecting
 edge, and slot id as relation evidence. The final event receives source and result shape from the selected static
