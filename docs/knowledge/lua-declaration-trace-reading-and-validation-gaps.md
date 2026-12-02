@@ -180,6 +180,18 @@ independent nested/public-caller proof and documentation. Existing healthy-sink
 tests remain valid for their covered cases. No signal, timeout, network endpoint,
 unbounded parser execution or full-suite result is involved.
 
+## Current primary failure precedence
+
+`.2.30.1` protects rendering and delivery while closing a failed trace scope,
+then raises the original operation or formatter failure. A throwing error
+renderer uses `error=<unprintable error>` in the retained exit event. If the
+operation succeeds, a writer error still reaches the caller.
+
+Both Lua hosts reproduce the old error replacement and pass the repaired
+scope tests, including nil and unprintable error objects. The public
+`validate_spec` case retains its typed diagnostic. The invalid success-details
+cleanup and independent nested replay remain with `.2.30.2` and `.2.30.3`.
+
 # Focused proof and limits
 
 Five existing tests selected from unchanged `lua/test/run.lua` pass on installed

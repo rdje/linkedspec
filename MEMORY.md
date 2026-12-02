@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `131ffd00c98879d190ef12e4298a2e6c49e498fc` — clean activation for Lua failed-write binding checks.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.35.1`, subject `LUA-STARTUP-READING.2.35.1: check Lua bindings after failed writes`.
-- active_work_unit: `LUA-STARTUP-READING.2.30.1` owns primary error preservation when trace exit fails.
+- activation_commit: `bdc4d3a80968f696ba2cb2e7a0788cf7f9e3ef14` — clean activation for Lua trace error preservation.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.30.1`, subject `LUA-STARTUP-READING.2.30.1: preserve primary errors during trace exit`.
+- active_work_unit: `LUA-STARTUP-READING.2.30.2` owns invalid success-details scope cleanup.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Reproduce a failing Lua trace-exit writer replacing a primary error, then preserve the primary failure during cleanup.
+- next_action: Reproduce invalid computed trace details leaking indentation, then close the scope before raising the type error.
 - in_flight_uncommitted: None.
-- latest_checkpoint: Lua failed writes now have exact binding assertions on both hosts. Independent .2.32.2 through .2.35.2 proof remains deferred.
+- latest_checkpoint: Both Lua hosts retain the primary failure and close the failed scope. Independent .2.30.3 and .2.32.2 through .2.35.2 proof remain deferred.
 - current_home: docs/knowledge/lua-declaration-trace-reading-and-validation-gaps.md owns trace-exit failure evidence.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.

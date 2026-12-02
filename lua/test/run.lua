@@ -318,6 +318,67 @@ test("trace controls expose ordered levels immutable config and structured primi
   assert_equal(linkedspec.trace_lines(emitter)[1] ~= "caller mutation", true, "line snapshot isolation")
 end)
 
+do
+  local trace_support = require("linkedspec.trace_support")
+  local writer_error = {}
+  local config = linkedspec.trace_config_enabled(linkedspec.TRACE_DEBUG)
+
+  local function emitter_with_failing_exit()
+    return linkedspec.trace_emitter(config, {
+      stdout_writer = function(payload)
+        if payload:find("[exit]", 1, true) then error(writer_error, 0) end
+      end,
+    })
+  end
+
+  local unprintable_error = setmetatable({}, {
+    __tostring = function() error("cannot render primary failure", 0) end,
+  })
+  for _, case in ipairs({
+    { name = "operation", failure = {} },
+    { name = "formatter", failure = {}, formatter = true },
+    { name = "unprintable", failure = unprintable_error, details = "error=<unprintable error>" },
+    { name = "nil" },
+  }) do
+    test("trace support preserves " .. case.name .. " failure when the exit writer fails", function()
+      local emitter = emitter_with_failing_exit()
+      local ok, failure = pcall(trace_support.run, emitter, "probe", "start", function()
+        if not case.formatter then error(case.failure, 0) end
+        return 7
+      end, function(value)
+        assert_equal(value, 7, "success formatter receives the operation result")
+        error(case.failure, 0)
+      end)
+      assert_equal(ok, false, "scope fails")
+      assert_equal(failure == case.failure, true, "primary failure identity")
+      local lines = linkedspec.trace_lines(emitter)
+      assert_equal(#lines, 2, "failed delivery retains the scope exit")
+      assert_contains(lines[2], "[HIGH][exit] <- probe " .. (case.details or "error="), "error exit")
+      linkedspec.log_trace_output(emitter, linkedspec.TRACE_LOW, "after scope")
+      assert_contains(linkedspec.trace_lines(emitter)[3], "[LOW][log] log_output after scope", "scope closed")
+    end)
+  end
+
+  test("trace preserves the public validation error when the exit writer fails", function()
+    local spec = linkedspec.parse_spec("Top::\n ???\n")
+    local quiet_ok, expected = pcall(linkedspec.validate_spec, spec)
+    assert_equal(quiet_ok, false, "quiet validation rejects")
+    assert_equal(linkedspec.is_spec_validation_error(expected), true, "quiet failure type")
+    local traced_ok, failure = pcall(linkedspec.validate_spec, spec, { trace = emitter_with_failing_exit() })
+    assert_equal(traced_ok, false, "traced validation rejects")
+    assert_equal(linkedspec.is_spec_validation_error(failure), true, "traced failure type")
+    assert_equal(tostring(failure), tostring(expected), "validation diagnostic")
+  end)
+
+  test("trace reports an exit writer failure when the operation succeeds", function()
+    local ok, failure = pcall(trace_support.run, emitter_with_failing_exit(), "probe", "start", function()
+      return 7
+    end, "complete")
+    assert_equal(ok, false, "writer failure is raised")
+    assert_equal(failure, writer_error, "sole writer failure identity")
+  end)
+end
+
 test("trace sinks and direct runtime entrypoints stay caller-owned and result-neutral", function()
   with_temp_directory(function(root)
     local route_path = root .. "/route.log"

@@ -42,7 +42,7 @@ docs/linkedspec-book/src/public-api/integration.md	LUA-STARTUP-READING.2.3.2	b70
 docs/linkedspec-book/src/public-api/native-spec-loading.md	LUA-STARTUP-READING.2.33.1	3b5364fa937dee503614ade2addd2910f2445ede9303d007bb4b6daf91527e72
 docs/linkedspec-book/src/public-api/plugin-registry.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	fe00a325064037455df8ffcdc611d5838df9001c5783a350c7900b1ab62ccff9
 docs/linkedspec-book/src/public-api/semantic-introspection.md	LUA-STARTUP-READING.2.34.1	bda6479c7b80e7f4253565821ed3dd272b82fd5db9c8887b5c2a27b145585e24
-docs/linkedspec-book/src/public-api/trace-api.md	LUA-STARTUP-READING.2.8.19	8773d419c656a4e55756702fc23bc5b23002af16b089bfab635059cb2bd19bd7
+docs/linkedspec-book/src/public-api/trace-api.md	LUA-STARTUP-READING.2.30.1	f65bc3f13f644429b97bda3c35719b5885440d2a69f9b7da93a590b94a25b9ed
 docs/linkedspec-book/src/specs-and-corpora/ebnf-spec-walkthrough.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	e74d2266f2c28d1a5425a94c60718548eb26cc83ed700fe4478cd23593ab1868
 docs/linkedspec-book/src/specs-and-corpora/lispish-spec-walkthrough.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	06cc2056aaddd80631878f99b75922c062f3e441562eed9233592cbae60d3c55
 docs/linkedspec-book/src/specs-and-corpora/portmap-spec-walkthrough.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	01dab1b4c29b4085e69aac5bed1de8e66256b1dfaa34ce3c56c3f43d1ad0fd95

@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-02 — protect error rendering and trace exit delivery
+
+The failed-scope helper protects rendering, closes the scope with a fallback
+description when needed, and raises the original error value. The emitter
+decrements indentation before attempting exit delivery. Successful scopes
+continue to surface their writer errors.
+
 ## 2026-12-02 — observe the failed action's own binding frame
 
 The Lua write fixture uses the existing package-private evaluator to retain

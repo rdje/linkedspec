@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Continue Lua repairs. Nested-write tests now inspect bindings after failure.
+Continue Lua repairs. Failed trace exits preserve the operation or formatter error.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.35.1 adds post-failure binding checks.
+LUA-STARTUP-READING.2.30.1 preserves the primary error during trace exit.
 
 ## Next Action
 
-Preserve the primary failure when Lua trace exit also fails under LUA-STARTUP-READING.2.30.1.
+Close the trace scope before rejecting invalid computed details under LUA-STARTUP-READING.2.30.2.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.30.1 — Both Lua hosts preserve the originating failure during a failed trace exit.
 - LUA-STARTUP-READING.2.35.1 — Both Lua hosts check binding presence and value after failed writes.
 - REPO-HYGIENE.27 — Cleared superseded book renders, standalone Rust caches and unused monitor packs.
 - LUA-STARTUP-READING.2.34.1 — Both hosts see actual absence for the designated observation fields.
@@ -29,7 +30,6 @@ Preserve the primary failure when Lua trace exit also fails under LUA-STARTUP-RE
 - LUA-STARTUP-READING.2.25.1 — Nine cases now reject per host and the existing staged checks pass.
 - LUA-STARTUP-READING.2.23.4 — Both hosts reject infinity and NaN across three AST routes and preserve valid selectors.
 - LUA-STARTUP-READING.2.24.15 — Removed five superseded mdBook renders and verified the current render.
-- LUA-STARTUP-READING.2.23.2 — Both Lua hosts reject non-finite payload values and preserve finite numbers, false and null.
 
 ## History
 

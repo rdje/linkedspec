@@ -341,6 +341,24 @@ and typed levels. The sink mode accepts names and typed modes. The boolean
 `reset_file` and `emoji` flags accept `false`. A rejected emitter options value
 raises its error before opening the trace file.
 
+A scoped Lua operation keeps its original error if the trace writer also
+fails while delivering the exit event. The emitter retains the exit event.
+If the original error cannot be rendered, the exit details use
+`error=<unprintable error>`. A writer failure during an otherwise successful
+scope is raised to the caller.
+
+```lua
+local ls = require("linkedspec")
+local emitter = ls.trace_emitter(ls.trace_config_enabled(ls.TRACE_DEBUG), {
+  stdout_writer = function(line)
+    if line:find("[exit]", 1, true) then error("trace writer failed", 0) end
+  end,
+})
+local spec = ls.parse_spec("Top::\n ???\n")
+local ok, failure = pcall(ls.validate_spec, spec, { trace = emitter })
+assert(not ok and ls.is_spec_validation_error(failure))
+```
+
 ```lua
 local ls = require("linkedspec")
 local quiet = ls.trace_config({ level = 0, reset_file = false, emoji = false })

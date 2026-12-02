@@ -3682,12 +3682,25 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.30.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `bdc4d3a80968f696ba2cb2e7a0788cf7f9e3ef14`.
   Goal: Preserve an existing operation or formatter error across trace-exit failure.
   Dependencies: Startup .3/.4/.5 and supported-PUC .2.2; reading .1.25. .2.30 evidence.
-  Acceptance: Choose explicit error precedence consistent with original typed-error preservation, protect cleanup, and retain observable secondary failure information when required by the selected contract. Prove actual validate_spec preserves its original typed failure with a failing writer.
-  Verification: `pending`
-  Commit: `pending`
+  Acceptance: Preserve the original value or typed diagnostic, including a failed error renderer. Preserve the writer's sole failure on success.
+  Verification tier: `focused`
+  Focused checks: Both hosts, selected trace tests and worked `validate_spec` example, `mdbook build`, `git diff --check`.
+  Canonical trigger: Push.
+  Claim verification: none: Deterministic failure and scope assertions.
+  Verification: Both hosts reproduce primary loss and pass after protecting render and exit. Validation type and writer-only failure pass.
+  Commit: `LUA-STARTUP-READING.2.30.1: preserve primary errors during trace exit`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Error exit replaces the primary value.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Unprotected exit in `trace_support.run`.
+  - [x] **FIX** — Protect failed-scope rendering and delivery.
+  - [x] **ADDRESSED (verified)** — Original values and typed validation pass.
+  - [x] **NO REGRESSION** — Successful scopes surface their writer errors.
+  - [x] **LOCKSTEP** — Worked example and current records updated.
 
 - ID: `LUA-STARTUP-READING.2.30.2`
   Status: `pending`
@@ -3753,7 +3766,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.30.1` | `pending` | Preserve primary failures when trace exit fails. |
+| 1 | `LUA-STARTUP-READING.2.30.2` | `pending` | Close scopes before rejecting invalid computed details. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |

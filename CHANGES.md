@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-02 — preserve primary Lua errors during trace exit
+
+LUA-STARTUP-READING.2.30.1 preserves operation and formatter failures when
+delivering their trace exit also fails. The worked validation example and
+focused trace tests pass on PUC Lua 5.4.8 and LuaJIT.
+
 ## 2026-12-02 — check Lua bindings after failed nested writes
 
 LUA-STARTUP-READING.2.35.1 checks the frozen binding presence and value after
