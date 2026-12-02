@@ -444,6 +444,12 @@ uses that span. A reconstructed spec obtains the same pairs from a fresh native
 match. Typed source authority still checks the byte endpoints against the input
 and converts them to scalar positions.
 
+The private range store accepts dense lists of finite nonnegative integer
+pairs. Byte ranges are half-open. An empty list or a zero-width pair such as
+`[8,8)` is valid. A reversed pair such as `[8,2)`, a sparse list, and an
+infinite capture index raise errors. A failed store keeps the match's previous
+pairs, and an absent valid index still returns nil.
+
 Native, normalized reconstructed, validated generated-plan, and independently loaded emitted-module execution
 return the same detached inert marker:
 

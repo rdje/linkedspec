@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-02 — reject malformed capture ranges without replacing stored pairs
+
+The private store checks original keys and finite ordered byte endpoints before
+publishing the detached copy. Lookup rejects non-finite indices. Source bounds
+and UTF-8 scalar boundaries still belong to typed source authority.
+
 ## 2026-12-02 — establish the private capture-range invariant
 
 The native bridge emits one compact range per participating capture. The

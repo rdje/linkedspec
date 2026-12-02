@@ -875,6 +875,60 @@ end
 
 local alternation = linkedspec.compile_runtime_regex_alternation({ "(a)(a)(é)(🙂)" })
 local raw_match = linkedspec.runtime_match(alternation, "aaé🙂", 0, "consume")
+do
+  local capture_ranges = require("linkedspec.staged_capture_provenance")
+  local match = {}
+  local valid = { start_byte = 2, end_byte = 4 }
+  capture_ranges.record(match, { valid })
+
+  for _, case in ipairs({
+    { "negative endpoint", { { start_byte = -1, end_byte = 0 } } },
+    { "reversed endpoints", { { start_byte = 4, end_byte = 2 } } },
+    { "fractional endpoint", { { start_byte = 2, end_byte = 3.5 } } },
+    { "infinite start", { { start_byte = math.huge, end_byte = math.huge } } },
+    { "infinite end", { { start_byte = 2, end_byte = math.huge } } },
+    { "NaN endpoint", { { start_byte = 0 / 0, end_byte = 4 } } },
+    { "extra key", { valid, extra = false } },
+    { "sparse member", { valid, [3] = false } },
+  }) do
+    local name, ranges = case[1], case[2]
+    local ok, failure = capture(function() return capture_ranges.record(match, ranges) end)
+    check_equal(ok, false, "private capture range rejects " .. name)
+    if not ok then
+      check_equal(failure, "staged capture provenance range is malformed", name .. " diagnostic")
+      local start_byte, end_byte = capture_ranges.byte_span(match, 0)
+      check_equal(start_byte, 2, name .. " preserves the stored start")
+      check_equal(end_byte, 4, name .. " preserves the stored end")
+    end
+  end
+
+  local ok, failure = capture(function() return capture_ranges.byte_span(match, math.huge) end)
+  check_equal(ok, false, "private capture range rejects an infinite index")
+  if not ok then
+    check_equal(failure, "staged capture index must be a non-negative integer", "infinite index diagnostic")
+  end
+
+  local zero_width = { start_byte = 8, end_byte = 8 }
+  capture_ranges.record(match, { valid, zero_width })
+  local copy = capture_ranges.copy(match, {})
+  valid.start_byte = 7
+  capture_ranges.record(match, {})
+  check_equal(capture_ranges.byte_span(match, 0), nil, "empty capture list and absent valid index")
+  local start_byte, end_byte = capture_ranges.byte_span(copy, 0)
+  check_equal(start_byte, 2, "private copy retains the original start")
+  check_equal(end_byte, 4, "private copy retains the original end")
+  start_byte, end_byte = capture_ranges.byte_span(copy, 1)
+  check_equal(start_byte, 8, "zero-width capture start")
+  check_equal(end_byte, 8, "zero-width capture end")
+
+  local reindexed = linkedspec.matching.reindex_runtime_regex_match(raw_match, 19)
+  check_equal(reindexed.alternative_index, 19, "reindexed native match alternative")
+  for index, pair in ipairs({ { 0, 1 }, { 1, 2 }, { 2, 4 }, { 4, 8 } }) do
+    start_byte, end_byte = capture_ranges.byte_span(reindexed, index - 1)
+    check_equal(start_byte, pair[1], "native copied capture start " .. index)
+    check_equal(end_byte, pair[2], "native copied capture end " .. index)
+  end
+end
 local public_match = linkedspec.matching.to_json(raw_match)
 check_equal(raw_match.capture_spans, nil, "private capture spans absent from match object")
 check_equal(

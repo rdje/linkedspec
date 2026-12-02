@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Continue Lua repairs. Capture-range producer and consumer boundaries are documented.
+Continue Lua repairs. Private capture storage validates complete keys and byte pairs.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.28.1 traces native capture ranges through private storage and typed source validation.
+LUA-STARTUP-READING.2.28.2 rejects malformed private range lists, endpoints and indices.
 
 ## Next Action
 
-Enforce the private capture-range storage contract under LUA-STARTUP-READING.2.28.2.
+Correct stale Lua README and linked guidance under LUA-STARTUP-READING.2.1.1.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.28.2 — Private capture storage rejects malformed ranges and retains valid copies.
 - LUA-STARTUP-READING.2.28.1 — Documented the Lua capture producer, copy and typed source boundaries.
 - LUA-STARTUP-READING.2.29.2 — Lua rejects sparse and mixed-key segment arrays and retains dense Unicode spans.
 - LUA-STARTUP-READING.2.29.1 — Lua rejects non-string provenance fields and retains explicit source names.
@@ -29,7 +30,6 @@ Enforce the private capture-range storage contract under LUA-STARTUP-READING.2.2
 - LUA-STARTUP-READING.2.31.5 — Both hosts reject malformed native payload versions and preserve valid and omitted payloads.
 - LUA-STARTUP-READING.2.31.4 — Both hosts reject missing and unsupported job versions across four routes and three function forms.
 - LUA-STARTUP-READING.2.31.1 — Both hosts reject invalid payload versions across the three function forms and two supplied-node APIs.
-- LUA-STARTUP-READING.2.27.2 — Both hosts preserve marker null, reject cyclic and live values, and pass the staged checks.
 
 ## History
 

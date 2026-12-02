@@ -6,19 +6,34 @@
 local M = {}
 
 local ranges_by_match = setmetatable({}, { __mode = "k" })
+local RANGE_ERROR = "staged capture provenance range is malformed"
+
+local function is_nonnegative_integer(value)
+  return type(value) == "number" and value >= 0 and value % 1 == 0
+end
 
 function M.record(match, raw_ranges)
   if type(match) ~= "table" or type(raw_ranges) ~= "table" then
     error("staged capture provenance expects a match and range array", 0)
   end
   local owned = {}
-  for index, value in ipairs(raw_ranges) do
-    if type(value) ~= "table" or type(value.start_byte) ~= "number" or
-        type(value.end_byte) ~= "number" then
-      error("staged capture provenance range is malformed", 0)
+  local count = 0
+  local last = 0
+  for index, value in next, raw_ranges do
+    if not is_nonnegative_integer(index) or index == 0 or type(value) ~= "table" then
+      error(RANGE_ERROR, 0)
     end
-    owned[index] = { start_byte = value.start_byte, end_byte = value.end_byte }
+    local start_byte = rawget(value, "start_byte")
+    local end_byte = rawget(value, "end_byte")
+    if not is_nonnegative_integer(start_byte) or not is_nonnegative_integer(end_byte) or
+        start_byte > end_byte then
+      error(RANGE_ERROR, 0)
+    end
+    owned[index] = { start_byte = start_byte, end_byte = end_byte }
+    count = count + 1
+    if index > last then last = index end
   end
+  if count ~= last then error(RANGE_ERROR, 0) end
   ranges_by_match[match] = owned
   return match
 end
@@ -30,7 +45,7 @@ function M.copy(source, target)
 end
 
 function M.byte_span(match, index)
-  if type(index) ~= "number" or index ~= math.floor(index) or index < 0 then
+  if not is_nonnegative_integer(index) then
     error("staged capture index must be a non-negative integer", 0)
   end
   local ranges = ranges_by_match[match]

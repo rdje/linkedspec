@@ -12,7 +12,7 @@ answers:
   - "does Lua private capture provenance validate finite ordered ranges"
   - "which tasks own Lua staged diagnostic marker and capture repairs"
 date: 2026-09-13
-status: historical reading/gaps; native diagnostic2.26.2 repaired, other owners/full adoption remain
+status: historical reading and gaps; native diagnostic and capture-storage repairs landed with their scoped checks
 tags: [lua, startup, staged-parsing, diagnostics, detachment, provenance, validation]
 evidence: "LUA-STARTUP-READING.1.24; clean activation 8469d5ba11c56cc91e0d86b9b586feb68502f9ca. Three exact ranges /1500 fragments /56196 bytes in nine complete windows. Existing staged consumers pass 890 per installed host, 1780 total. Independent checks retain 102 complete observations, including the sparse-seed host difference and bounded marker traversal. .2.26 owns diagnostic bytes, .2.27 marker cycle/null handling, .2.28 capture admission; .2.8.15/.16 and .2.25 retain seeded-count and copy-before-validation extensions. Source remains unchanged."
 reverify:
@@ -173,7 +173,7 @@ with `.2.25.2`.
 
 # Private capture-range admission
 
-The endpoint check at staged_capture_provenance.lua:16 accepts any number, and `ipairs`
+At the captured baseline, the endpoint check at staged_capture_provenance.lua:16 accepts any number, and `ipairs`
 copies only a dense prefix. Direct host calls therefore retain negative/reversed/
 fractional endpoints and infinities/NaN, while string/false endpoints reject.
 Extra named range members and a sparse third pair disappear. Copies remain detached:
@@ -216,6 +216,14 @@ authority validates input length and UTF-8 scalar boundaries before returning
 the materialized span. The existing malformed fixtures enter the private host
 storage directly. The preceding dual-host staged check exercised normal native,
 reconstructed, generated-plan and emitted callers with valid source data.
+
+`.2.28.2` checks every raw list key and both endpoints before publishing a
+detached copy. Sparse or mixed keys, negative or fractional endpoints,
+reversed pairs and non-finite numbers raise the range error. Retrieval
+rejects an infinite index and keeps nil for an absent valid index. The test
+checks that failed writes retain the prior pair and that an empty set,
+zero-width pair and native reindexed Unicode and equal-text captures work.
+Independent malformed-carrier and materialization proof remains `.2.28.3`.
 
 # Proof scope and exact replay
 

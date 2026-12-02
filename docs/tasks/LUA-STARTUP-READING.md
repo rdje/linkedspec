@@ -3569,12 +3569,25 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `LUA-STARTUP-READING.2.28.1: document Lua capture-range authority`
 
 - ID: `LUA-STARTUP-READING.2.28.2`
-  Status: `pending`
-  Goal: Validate complete private range lists, endpoints and indexes before storage.
-  Dependencies: .2.28.1 committed cleanly.
-  Acceptance: Enforce the admitted invariant before copying; reject holes/extra members and invalid endpoint/index values without mutation. Preserve empty compact capture sets, copied ranges and downstream typed-source ownership instead of inventing source bounds in this module.
-  Verification: `pending`
-  Commit: `pending`
+  Status: `done`
+  Activation commit: `1e96b7ce48f0160c1cb64db1eb656432fe34c223`.
+  Goal: Validate private capture ranges.
+  Dependencies: .2.28.1.
+  Acceptance: Apply the canonical range contract.
+  Verification tier: `focused`
+  Focused checks: Both hosts, staged tests, book build.
+  Canonical trigger: Push.
+  Claim verification: none: Deterministic Lua assertions.
+  Verification: Nine RED, then 1,023 staged assertions pass per host.
+  Commit: `LUA-STARTUP-READING.2.28.2: validate Lua capture ranges before storage`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Private probe accepts invalid ranges.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Store trusts types and prefix.
+  - [x] **FIX** — Validate raw keys, endpoints and index.
+  - [x] **ADDRESSED (verified)** — Both hosts reject all nine.
+  - [x] **NO REGRESSION** — Native and copied ranges pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `LUA-STARTUP-READING.2.28.3`
   Status: `pending`
@@ -3810,7 +3823,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.28.2` | `pending` | Enforce the private capture-range storage contract. |
+| 1 | `LUA-STARTUP-READING.2.1.1` | `pending` | Correct stale current Lua README and linked guidance. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |

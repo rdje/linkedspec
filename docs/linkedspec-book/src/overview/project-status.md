@@ -1692,15 +1692,14 @@ assert(retained.value.extension.values[2] == json.null)
 
 Independent carrier verification remains under `.2.27.3`.
 
-**Known Lua capture limitation — private range storage accepts malformed input:**
-direct host calls can store negative, reversed, fractional or non-finite capture
-endpoints. Extra and sparse range-list members are dropped, and an infinite
-capture index is treated as absent. Valid copied ranges remain isolated from
-caller edits. Native matching supplies compact PCRE ranges for participating
-groups. The staged declaration uses typed source authority to check source bounds
-and UTF-8 boundaries. The malformed cases enter private host storage directly.
-Lua `.2.28.1` records the producer and consumer contract. Storage validation and
-independent proof remain under `.2.28.2-.3`. The recorded capture replay is in
+**Lua private capture ranges are validated before storage:** host range lists
+reject holes, extra keys, reversed pairs and non-finite endpoints. Infinite
+capture indices also raise an error. Empty lists, zero-width pairs and valid
+copies retain their existing behavior. Native matching supplies compact PCRE
+ranges, and the staged declaration uses typed source authority to check source
+bounds and UTF-8 boundaries. The malformed cases enter private host storage
+directly. Independent malformed-carrier proof remains under `.2.28.3`.
+The recorded capture replay is in
 `docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md`.
 
 **Lua staged array membership:** Job identity and AST detachment check every
