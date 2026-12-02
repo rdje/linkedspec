@@ -438,6 +438,12 @@ Unicode-scalar half-open spans and materializes direct or nonempty `concatenate_
 such as `(a)(a)` remain two distinct spans, and Unicode captures retain correct scalar coordinates without
 substring search or regex replay.
 
+Only participating captures occupy positions in the compact list. For example,
+matching `(a)?(b)` against `b` records one pair for `b`, so `entry_group(0)`
+uses that span. A reconstructed spec obtains the same pairs from a fresh native
+match. Typed source authority still checks the byte endpoints against the input
+and converts them to scalar positions.
+
 Native, normalized reconstructed, validated generated-plan, and independently loaded emitted-module execution
 return the same detached inert marker:
 

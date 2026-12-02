@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-02 — establish the private capture-range invariant
+
+The native bridge emits one compact range per participating capture. The
+matching wrapper records it, and the staged declaration converts it using typed
+source authority. Reconstructing a spec creates fresh native match ranges.
+
 ## 2026-12-02 — check all derived provenance segment keys
 
 The declaration validates complete raw key membership and copies the verified

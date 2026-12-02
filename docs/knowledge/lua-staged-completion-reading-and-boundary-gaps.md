@@ -191,6 +191,32 @@ PCRE output, ordinary spec reachability or a materialized-source consequence.
 validated private storage and independent provenance/carrier proof. Source-length
 and UTF-8 ownership stay with the typed-source layer.
 
+## Capture-range producer and consumer contract
+
+`LUA-STARTUP-READING.2.28.1` traces the producers at `22834cab8`. In
+`lua/native/regex_pcre2.c`, the bridge visits numbered groups in the same order
+for `captures` and `capture_spans`, skipping the same unset pairs. A pattern
+with no participating groups supplies an empty list. Equal strings and
+zero-width participating groups each retain their own pair.
+
+The only tracked call that records fresh spans is `runtime_regex_match` in
+`lua/src/linkedspec/matching.lua`. The matching module also provides
+`reindex_runtime_regex_match`, which copies the existing private pairs to a
+fresh match. Repository search finds no tracked caller for reindexing. A
+reconstructed `SpecFile` rebuilds the executable and creates fresh native match
+objects during parsing. Capture pairs are absent from serialized match data.
+
+The storage invariant for `.2.28.2` is a dense one-based list, including the
+empty list, containing finite nonnegative integer byte endpoints with start
+less than or equal to end in each pair. The list preserves compact capture
+order without requiring consecutive pairs to follow source offset order.
+`byte_span` uses a finite nonnegative integer index, and a valid missing index
+returns nil. The staged declaration still owns attribution. The typed source
+authority validates input length and UTF-8 scalar boundaries before returning
+the materialized span. The existing malformed fixtures enter the private host
+storage directly. The preceding dual-host staged check exercised normal native,
+reconstructed, generated-plan and emitted callers with valid source data.
+
 # Proof scope and exact replay
 
 Fresh staged consumers pass 890 assertions per installed host, 1,780 total.

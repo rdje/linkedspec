@@ -1696,11 +1696,11 @@ Independent carrier verification remains under `.2.27.3`.
 direct host calls can store negative, reversed, fractional or non-finite capture
 endpoints. Extra and sparse range-list members are dropped, and an infinite
 capture index is treated as absent. Valid copied ranges remain isolated from
-caller edits. Native matching supplies PCRE endpoint pairs, and staged declaration
-converts retrieved endpoints through typed source authority before using the span;
-these probes do not establish a failure from ordinary spec input. Lua `.2.28.1-.3`
-own the producer/consumer invariant, validated storage and independent provenance
-proof. The recorded capture replay is in
+caller edits. Native matching supplies compact PCRE ranges for participating
+groups. The staged declaration uses typed source authority to check source bounds
+and UTF-8 boundaries. The malformed cases enter private host storage directly.
+Lua `.2.28.1` records the producer and consumer contract. Storage validation and
+independent proof remain under `.2.28.2-.3`. The recorded capture replay is in
 `docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md`.
 
 **Lua staged array membership:** Job identity and AST detachment check every

@@ -3549,19 +3549,24 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Status: `pending`
   Goal: Establish and enforce complete private capture-range storage admission.
   Dependencies: Startup .3/.4/.5 and supported-PUC .2.2; preserve native PCRE capture pairing and typed-source final validation.
-  Evidence: .1.24 private record accepts negative, reversed, fractional and non-finite numeric endpoints and drops extra/sparse range-list members through ipairs; byte_span accepts infinity as an absent index. Valid copied ranges remain detached from caller edits; text/false endpoint and ordinary invalid-index controls reject. Numeric-only predicates at staged_capture_provenance.lua lines16/33 omit finite/range checks. Native producer call sites supply PCRE ranges, and staged_parse_job translates retrieved endpoints through typed source authority; no ordinary parser or materialized-source consequence is demonstrated.
+  Evidence: `docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md#private-capture-range-admission` owns the original observations and route audit.
   Children: `.2.28.1`, `.2.28.2`, `.2.28.3`.
-  Acceptance: Confirm producer/consumer invariants, reject malformed private storage without losing range members, and preserve valid compact capture order and repeated-equal capture identity. Exact evidence: docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md.
+  Acceptance: Enforce private range shape and preserve compact order, distinct identities and typed source checks.
   Verification: `pending`
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.28.1`
-  Status: `pending`
-  Goal: Census capture-range producers and define the private admission invariant.
+  Status: `done`
+  Activation commit: `22834cab8bc429925c2b8960e0829045b1a0e72f`.
+  Goal: Trace capture producers and define the private invariant.
   Dependencies: Parent .2.28 prerequisites.
-  Acceptance: Trace record/copy/byte_span inputs from native and reconstructed matching, document required finite non-negative integral ordered endpoints and dense pairing, and distinguish source-length/UTF-8 authority checks that remain downstream. Establish any supported malformed-host route before expanding public claims.
-  Verification: `pending`
-  Commit: `pending`
+  Acceptance: Document native, reconstructed, copied and host-only paths plus the typed source boundary.
+  Verification tier: `focused`
+  Focused checks: Call-site census, existing staged carriers and book build.
+  Canonical trigger: Push.
+  Claim verification: none: Source-based contract census.
+  Verification: The Knowledge card binds the producer, copy, retrieval and source authority sites.
+  Commit: `LUA-STARTUP-READING.2.28.1: document Lua capture-range authority`
 
 - ID: `LUA-STARTUP-READING.2.28.2`
   Status: `pending`
@@ -3805,7 +3810,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.28.1` | `pending` | Establish the private capture-range producer contract. |
+| 1 | `LUA-STARTUP-READING.2.28.2` | `pending` | Enforce the private capture-range storage contract. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
