@@ -12,6 +12,9 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-02 — validate complete Lua derived segment arrays
+
+LUA-STARTUP-READING.2.29.2 rejects incomplete or mixed-key segment arrays before copying.
 ## 2026-12-02 — validate original Lua staged provenance fields
 
 LUA-STARTUP-READING.2.29.1 rejects non-string source IDs and provenance labels

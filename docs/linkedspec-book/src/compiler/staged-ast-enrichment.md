@@ -1020,11 +1020,16 @@ the scalar interval `[1,3)`:
 | `input` and `false` | Rejects with provenance `<invalid>` in the diagnostic. |
 | Explicit strings `<runtime>` and `<invalid>` | Materializes `🙂S` and retains both strings. |
 
-The same field checks apply to every segment in a derived record. Rules such as
-`parse_job(entry_group(0), ...)` supply valid typed provenance through ordinary
-construction. Lua `.2.29.1` covers the private record validator and existing
-staged carrier controls. `.2.29.2` owns derived array shape and `.2.29.3` owns
-independent malformed-carrier verification.
+Derived records require a nonempty array with contiguous one-based indices.
+A first span followed by a missing second span and a third member is rejected,
+as is an array with a named extra key. A dense array containing the two valid
+spans in the table materializes `é🙂🙂S` in order. Each segment retains its
+original source, scalar interval and provenance label.
+
+Rules such as `parse_job(entry_group(0), ...)` supply valid typed provenance
+through ordinary construction. Lua `.2.29.1-.2` cover the private record
+validator and established staged carrier controls. `.2.29.3` owns independent
+malformed-carrier verification.
 
 <a id="known-dart-provenance-validation-limitation"></a>
 

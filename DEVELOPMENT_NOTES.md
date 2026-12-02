@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-02 — check all derived provenance segment keys
+
+The declaration validates complete raw key membership and copies the verified
+one-based extent. This keeps holes or extra keys from disappearing before
+typed span construction and preserves dense segment order.
+
 ## 2026-12-02 — keep staged provenance diagnostic labels out of materialization
 
 The direct span validator uses caller-supplied strings for source resolution.

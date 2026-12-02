@@ -1644,9 +1644,9 @@ each derived segment require string source IDs and provenance labels. Null and
 other non-string inputs raise a typed declaration diagnostic even when the caller
 owns a source named `<runtime>`. Explicit strings `<runtime>` and `<invalid>`
 remain valid. See the [worked provenance examples](../compiler/staged-ast-enrichment.md#lua-provenance-field-validation).
-Lua `.2.29.2` still owns validation of extra or sparse members in host-created
-derived segment arrays. Independent malformed-carrier verification remains
-under `.2.29.3`.
+Host-created derived segment arrays must be nonempty and dense. Extra named
+keys and sparse indices raise the same typed declaration diagnostic.
+Independent malformed-carrier verification remains under `.2.29.3`.
 
 **Lua trace error precedence and scope cleanup:** Lua `.2.30.1-.2` preserve the
 original error when a writer fails on an error exit. For example, public

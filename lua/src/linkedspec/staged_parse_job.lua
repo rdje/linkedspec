@@ -36,6 +36,20 @@ local function exact_keys(value, expected)
   return count == expected_count
 end
 
+local function dense_segment_count(values)
+  local kind = json.kind(values)
+  if kind ~= "array" and kind ~= "table" then return nil end
+  local count = 0
+  local last = 0
+  for index in next, values do
+    if not is_integer(index) or index < 1 then return nil end
+    count = count + 1
+    if index > last then last = index end
+  end
+  if count == 0 or count ~= last then return nil end
+  return count
+end
+
 local function raise_provenance(origin, source_id, provenance)
   error(setmetatable(json.harray({
     code = PROVENANCE_CODE,
@@ -143,15 +157,18 @@ function M.validate_and_materialize_provenance(authority, record, origin)
   end
 
   if not exact_keys(record, { kind = true, policy = true, segments = true }) or
-      record.kind ~= "derived_text" or record.policy ~= "concatenate_in_order" or
-      type(record.segments) ~= "table" or #record.segments == 0 then
+      record.kind ~= "derived_text" or record.policy ~= "concatenate_in_order" then
     raise_provenance(origin, "<derived>", "derived_text")
   end
 
+  local segments = record.segments
+  local count = dense_segment_count(segments)
+  if count == nil then raise_provenance(origin, "<derived>", "derived_text") end
+
   local spans = {}
   local detached_segments = json.array()
-  for index, segment in ipairs(record.segments) do
-    local typed = typed_direct_span(authority, segment, origin)
+  for index = 1, count do
+    local typed = typed_direct_span(authority, segments[index], origin)
     spans[index] = typed.span
     detached_segments[index] = typed.detached
   end

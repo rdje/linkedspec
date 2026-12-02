@@ -787,12 +787,16 @@ do
     })
   end
 
-  local function derived_text(segment)
+  local function derived_segments(segments)
     return json.harray({
       kind = "derived_text",
       policy = "concatenate_in_order",
-      segments = json.array({ segment }),
+      segments = segments,
     })
+  end
+
+  local function derived_text(segment)
+    return derived_segments(json.array({ segment }))
   end
 
   for _, case in ipairs({
@@ -829,6 +833,43 @@ do
     )
     check_equal(materialized.text, "🙂S", record.kind .. " preserves a literal source name")
     check_same_json(materialized.provenance, record, record.kind .. " preserves a literal provenance label")
+  end
+
+  local first = direct_span("input", "capture")
+  for _, case in ipairs({
+    { "plain extra key", { first, extra = false } },
+    { "plain sparse index", { first, [3] = false } },
+    { "tagged extra key", json.array({ first }), "extra" },
+    { "tagged sparse index", json.array({ first }), 3 },
+  }) do
+    local name, segments, added_key = case[1], case[2], case[3]
+    if added_key ~= nil then segments[added_key] = false end
+    local origin = "host derived segments " .. name
+    local ok, failure = capture(function()
+      return staged_parse_job.validate_and_materialize_provenance(
+        host_authority, derived_segments(segments), origin
+      )
+    end)
+    check_equal(ok, false, origin .. " rejects")
+    if not ok then
+      check_equal(staged_parse_job.is_error(failure), true, origin .. " typed error")
+      check_same_json(staged_parse_job.to_json(failure), json.harray({
+        code = "staged_source_provenance_invalid",
+        phase = "declare",
+        origin = origin,
+        source_id = "<derived>",
+        provenance = "derived_text",
+      }), origin .. " diagnostic attribution")
+    end
+  end
+
+  for _, segments in ipairs({ { first, literal }, json.array({ first, literal }) }) do
+    local materialized = staged_parse_job.validate_and_materialize_provenance(
+      host_authority, derived_segments(segments), "host derived dense segments"
+    )
+    check_equal(materialized.text, "é🙂🙂S", "dense segments preserve exact scalar extents and order")
+    check_same_json(materialized.provenance, derived_segments(json.array({ first, literal })),
+      "dense segments preserve both span records")
   end
 end
 

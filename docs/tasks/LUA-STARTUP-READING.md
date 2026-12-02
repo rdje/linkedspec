@@ -3639,11 +3639,11 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
 
 - ID: `LUA-STARTUP-READING.2.29`
   Status: `pending`
-  Goal: Validate original staged provenance fields and complete derived segment membership.
-  Dependencies: Startup .3/.4/.5 and supported-PUC .2.2; reading .1.25. Coordinate Dart .2.19 and Lua .2.25 density conventions without merging separate copy owners.
-  Evidence: Eight original-type cases and four host-array losses in `docs/knowledge/lua-declaration-trace-reading-and-validation-gaps.md#original-provenance-fields-and-complete-segment-arrays`.
+  Goal: Validate staged provenance fields and segment membership.
+  Dependencies: Startup .3/.4/.5, PUC .2.2, reading .1.25, Dart .2.19 and Lua .2.25.
+  Evidence: `docs/knowledge/lua-declaration-trace-reading-and-validation-gaps.md#original-provenance-fields-and-complete-segment-arrays`.
   Children: `.2.29.1`, `.2.29.2`, `.2.29.3`.
-  Acceptance: Reject invalid fields and arrays before materialization. Preserve typed errors and valid literal placeholder strings.
+  Acceptance: Reject invalid fields and arrays. Preserve typed errors and valid literal strings.
   Verification: `pending`
   Commit: `pending`
 
@@ -3669,12 +3669,25 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — Worked examples and status updated.
 
 - ID: `LUA-STARTUP-READING.2.29.2`
-  Status: `pending`
-  Goal: Validate complete derived segment array shape before copying.
-  Dependencies: Startup .3/.4/.5 and supported-PUC .2.2; reading .1.25. .2.29 evidence and .2.25 density conventions.
-  Acceptance: Reject sparse, extra-key or otherwise malformed host arrays before ipairs can erase members; retain ordered nonempty dense segments and exact Unicode scalar extents.
-  Verification: `pending`
-  Commit: `pending`
+  Status: `done`
+  Activation commit: `af321a99b17daae164bcad4a36869613006c3d04`.
+  Goal: Validate complete segment shape before copying.
+  Dependencies: Parent .2.29 prerequisites and .2.29.1.
+  Acceptance: Reject holes and extra keys; preserve ordered scalar extents.
+  Verification tier: `focused`
+  Focused checks: Both hosts run the staged contract; book build.
+  Canonical trigger: Push.
+  Claim verification: none: Deterministic Lua assertions.
+  Verification: Both hosts go from four false acceptances to 975 passing assertions.
+  Commit: `LUA-STARTUP-READING.2.29.2: validate complete derived segment arrays`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Lua probe loses supplied segment keys.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `ipairs` copies only the prefix.
+  - [x] **FIX** — Check raw keys and copy the verified extent.
+  - [x] **ADDRESSED (verified)** — Staged typed errors on both hosts.
+  - [x] **NO REGRESSION** — Ordered Unicode extents pass.
+  - [x] **LOCKSTEP** — Worked examples and status updated.
 
 - ID: `LUA-STARTUP-READING.2.29.3`
   Status: `pending`
@@ -3792,7 +3805,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.29.2` | `pending` | Validate complete derived segment shape before copying. |
+| 1 | `LUA-STARTUP-READING.2.28.1` | `pending` | Establish the private capture-range producer contract. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
