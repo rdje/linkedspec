@@ -30,10 +30,10 @@ levels, named aliases, numeric thresholds, immutable typed configs, and
 A caller-owned emitter records typed enter/exit/decision/mark/dump/log events
 and rendered line snapshots. Output may go to stdout, a routed file, or both;
 routed files support reset/truncate at emitter creation and append otherwise.
-Optional emoji follow the event-level bucket. Disabled configuration emits
-no events or trace lines. An explicit file reset still takes place at emitter
-creation with a disabled configuration. Supplied invalid emitter options fail
-before any file preparation. See [[lua-declaration-trace-reading-and-validation-gaps]]
+Optional emoji follow the event-level bucket. Disabled configuration suppresses
+events and line delivery. Emitter setup still prepares the configured file for
+route or mirror output, and an explicit file reset truncates at any level.
+Invalid emitter options fail before file preparation. See [[lua-declaration-trace-reading-and-validation-gaps]]
 for the validation and focused dual-host checks.
 
 `runtime_parse(...)` and `runtime_execute(...)` accept an emitter in the
@@ -42,8 +42,8 @@ options table as `trace`. `runtime_parse_with_trace(...)` and
 preserve the caller's options table. `.4.4.2` introduced the balanced
 `lua_runtime:parse` scope; `.4.4.3` adds rule, regex, dispatch, recursion,
 lifecycle, cursor, mark/capture, and source-boundary events without changing
-successful result JSON on PUC Lua or LuaJIT. `.5.3.2` now propagates an explicitly caller-created emitter through
-native IO/frontend/compiler/function-shell/staged/engine phases as well; compiled/engine state retains none.
+successful result JSON at the `.4.4.3` checkpoint. `.5.3.2` extended the caller-created emitter through
+native IO/frontend/compiler/function-shell/staged/engine phases. Compiled and engine state retain no emitter.
 
 Related facts: [[lua-runtime-structured-diagnostics]],
 [[lua-runtime-diagnostics-trace-split]], [[lua-runtime-trace-events]], [[dart-trace-controls-sinks]],

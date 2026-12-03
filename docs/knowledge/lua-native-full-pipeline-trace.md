@@ -29,15 +29,18 @@ function projection/registry entries, compiled rules/dependency regex state, nor
 resolve/load/compile/execute phase, and body stitching. Existing detailed interpreter rule/branch/position events
 remain unchanged.
 
-The emitter is observational state, not compiled state. `LoadedCompiledSpec`, `CompiledSpec`, and runtime engines
-do not retain it, and no construction owner calls `trace_emitter(...)`. The caller therefore controls sink lifetime
-and must pass the emitter again for runtime events. Absent/disabled tracing is empty; low filters the medium/high
-construction stream; medium admits decisions; high and above admit balanced scopes. Error scopes close before the
-original typed value is rethrown. Focused proof locks exact routed topic order, zero hidden factory calls, balanced
-validation failure, unchanged `SpecPipelineError` JSON, and exact traced/untraced descriptor/runtime JSON on PUC
-Lua and LuaJIT at 155/155. Public status at this trace boundary is `native-full-pipeline-trace-v1`; complete corpus
-`.6.3` has since advanced it to `runtime-corpus-full` without changing trace behavior. Capability census expansion
-remains owned solely by `.8.4`. No-drift `.5.3.3` closes parents `.5.3`/`.5` and hands off to corpus `.6.1`.
+`LoadedCompiledSpec`, `CompiledSpec`, and runtime engines retain no emitter. The caller controls sink lifetime and
+passes the emitter again for runtime events. Disabled tracing suppresses events and line delivery. Emitter setup
+may still reset a file. Low filters the medium/high construction stream, medium admits decisions, and high and above
+admit scopes. At `.5.3.2`, the healthy-writer proof locked exact routed topic order, zero hidden factory calls,
+balanced validation failure, unchanged `SpecPipelineError` JSON, and equal traced/untraced descriptor/runtime
+JSON with 155/155 on both ABIs. The trace status was `native-full-pipeline-trace-v1`. `.5.3.3` closed `.5.3`/`.5`
+and handed off to corpus `.6.1`. The `.6.3` checkpoint advanced the status to `runtime-corpus-full`.
+
+For scopes managed by `trace_support.run`, `.2.30.1/.2` retain the original operation or formatter failure after an
+exit writer failure and restore indentation. Native runtime parse has a separate exit path and can still replace a
+primary error with a writer error. An initial enter delivery failure can leave a retained enter event without an exit.
+See [[lua-declaration-trace-reading-and-validation-gaps]] for the host observations and repair owners.
 
 Related facts: [[lua-trace-controls-sinks]], [[lua-runtime-trace-events]],
 [[lua-native-spec-pipeline]], [[lua-descriptor-trace-admission-split]],

@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-03 — qualify Lua trace failure guidance
+
+LUA-STARTUP-READING.2.1.5 scopes trace delivery guarantees and records two
+public sink-failure cases with separate repair owners.
+
 ## 2026-12-03 — align Lua staged authoring guidance
 
 LUA-STARTUP-READING.2.1.4 dates earlier staged proof and describes the general v2

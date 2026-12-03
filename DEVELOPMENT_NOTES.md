@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-03 — verify Lua trace controls and failure boundaries
+
+The selected trace cases, exact public reproductions and validation example
+pass as recorded on PUC Lua 5.4.8 and LuaJIT. mdBook renders. The open native
+parse-exit and failed-enter repairs precede independent trace verification.
+
 ## 2026-12-03 — verify Lua staged authoring guidance
 
 The staged consumer passes on PUC Lua 5.4.8 and LuaJIT. The staged neutral and

@@ -116,7 +116,8 @@ be passed through engine creation and then runtime execution, producing one orde
 loading; function-parser cache/construction/execution; shell projection and rule parsing; validation and function/
 rule compilation; staged resolve/load/compile/execute/stitch; engine construction; and runtime rule behavior.
 Compiled specs and engines do not retain the emitter: caller ownership, sink lifetime, and explicit runtime
-injection remain visible. Omitting it is the ordinary quiet path, and disabled emitters record and write nothing.
+injection remain visible. Omitting it is the ordinary quiet path. Disabled emitters suppress events and line
+delivery. An explicit file reset still takes effect during [emitter setup](trace-api.md).
 
 ## Validation and errors
 

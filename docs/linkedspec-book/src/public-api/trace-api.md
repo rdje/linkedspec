@@ -341,7 +341,7 @@ and typed levels. The sink mode accepts names and typed modes. The boolean
 `reset_file` and `emoji` flags accept `false`. A rejected emitter options value
 raises its error before opening the trace file.
 
-A scoped Lua operation keeps its original error if the trace writer also
+The Lua validation scope keeps its original error if the trace writer also
 fails while delivering the exit event. The emitter retains the exit event.
 If the original error cannot be rendered, the exit details use
 `error=<unprintable error>`. A writer failure during an otherwise successful
@@ -437,10 +437,15 @@ local result = linkedspec.runtime_parse(engine, input, { trace = emitter })
 ```
 
 High-level phase scopes use `TRACE_HIGH`; construction decisions use `TRACE_MEDIUM`; existing detailed runtime
-branches and positions remain `TRACE_DEBUG`. Thus a disabled or low emitter is quiet, a medium emitter sees phase
-decisions without high scopes, and high/full/debug progressively admit the balanced phase and runtime stream.
-Errors close every emitted scope before rethrowing the original typed value, so `SpecPipelineError` stage/code JSON
-and successful descriptor/runtime JSON are unchanged by tracing.
+branches and positions remain `TRACE_DEBUG`. A disabled emitter delivers no event lines. A low emitter filters the
+medium and high construction events. A medium emitter sees construction decisions, and high/full/debug admit phase
+and runtime scopes. With a functioning writer, the pipeline tests preserve the `SpecPipelineError` stage and code
+and the successful descriptor and runtime JSON.
+
+If the writer throws during enter delivery, the operation stops at that point. The emitter may retain the attempted
+enter event with no corresponding exit. The native runtime parse exit currently has a separate error path. When
+a diagnostic callback and the parse-exit writer both throw, the caller receives the writer error and the emitter
+retains the parse-exit event. Lua `.2.30.4` owns the runtime repair and `.2.30.5` owns failed enter delivery.
 
 ## Future variant trace parity checklist
 

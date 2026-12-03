@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua staged authoring and function-body loading guidance follows current contracts.
+Lua trace guidance distinguishes healthy delivery from sink failure.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.1.4 dates staged evidence and checks the book’s v1 adapter and v2 authoring guidance.
+LUA-STARTUP-READING.2.1.5 qualifies trace guidance and reproduces native parse-exit and failed-enter gaps on both hosts.
 
 ## Next Action
 
-Correct trace control and pipeline guidance under LUA-STARTUP-READING.2.1.5.
+Repair runtime error precedence under LUA-STARTUP-READING.2.30.4.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.1.5 — Trace docs now describe quiet setup, scoped failure precedence and both open sink-failure gaps.
 - LUA-STARTUP-READING.2.1.4 — The staged book and canonical cards distinguish function-body loading from authored jobs.
 - LUA-STARTUP-READING.2.1.3 — Current frontend guidance preserves earlier gate evidence and documents markerless validation.
 - REPO-HYGIENE.28 — GitHub About read-back and the book overview match LinkedSpec’s current scope.
@@ -29,7 +30,6 @@ Correct trace control and pipeline guidance under LUA-STARTUP-READING.2.1.5.
 - REPO-HYGIENE.27 — Cleared superseded book renders, standalone Rust caches and unused monitor packs.
 - LUA-STARTUP-READING.2.34.1 — Both hosts see actual absence for the designated observation fields.
 - LUA-STARTUP-READING.2.33.1 — Both hosts reject malformed invocation arrays and preserve dense aggregate copies.
-- LUA-STARTUP-READING.2.32.1 — Both hosts preserve the supplied node on success and a late job rejection.
 
 ## History
 

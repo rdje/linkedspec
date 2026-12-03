@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `6107d4fa0427c53af731f87f7ba8bc19cc30cd49` — clean activation for Lua staged authoring guidance.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.1.4`, subject `LUA-STARTUP-READING.2.1.4: align Lua staged authoring guidance`.
-- active_work_unit: `LUA-STARTUP-READING.2.1.5` owns Lua trace control and pipeline guidance.
+- activation_commit: `1489d3dde5ba2260772a1a50ff063a9b56f3851c` — clean activation for Lua trace failure guidance.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.1.5`, subject `LUA-STARTUP-READING.2.1.5: qualify Lua trace failure guidance`.
+- active_work_unit: `LUA-STARTUP-READING.2.30.4` owns native runtime trace failure precedence.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Reconcile Lua trace control and pipeline guidance under `.2.1.5`.
+- next_action: Repair native runtime error precedence when the trace writer also fails during parse exit.
 - in_flight_uncommitted: None.
-- latest_checkpoint: Lua staged guidance distinguishes v1 function bodies from v2 authoring and preserves dated proof. The staged consumer passes on PUC 5.4.8 and LuaJIT. GitHub About is published and verified under REPO-HYGIENE.28. Independent Lua .2.28.3/.2.29.3/.2.30.3 and .2.32.2 through .2.35.2 proof remain deferred.
-- current_home: docs/knowledge/lua-readme-reading-and-status-drift.md owns the original documentation mismatch and correction scope.
+- latest_checkpoint: Both Lua hosts reproduce primary loss during native parse exit and a retained lone enter on failed entry. `.2.30.4/.5` own the repairs before independent `.2.30.3`. GitHub About is published and verified under REPO-HYGIENE.28. Independent .2.28.3/.2.29.3 and .2.32.2 through .2.35.2 remain deferred.
+- current_home: docs/knowledge/lua-declaration-trace-reading-and-validation-gaps.md owns both public reproductions.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

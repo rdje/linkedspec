@@ -206,6 +206,64 @@ diagnostic and restore the scope. A nested rejection with a throwing exit
 writer retains its event, preserves the diagnostic, and lets the parent render
 a successful exit. Independent nested and public-caller replay remains `.2.30.3`.
 
+## Runtime parse exit and undelivered scope entry
+
+At `1489d3dde`, PUC Lua 5.4.8 and LuaJIT reproduce both public boundaries below.
+`interpreter.runtime_parse` exits its parse scope directly on the error path.
+The writer can throw before the interpreter rethrows the diagnostic callback's
+value. The emitter retains the parse-exit event before it attempts delivery.
+`.2.30.4` owns runtime error precedence, including adjacent direct exits.
+
+`trace.enter_trace_scope` stores an enter event and line before the writer
+returns, then increments indentation. Failed delivery aborts validation and
+leaves the retained enter record without an exit. The next log is still at
+root indentation. `.2.30.5` owns retained scope consistency on failed entry.
+
+Run the following Lua chunk through `bash tools/run_lua_project_data.sh puc -`
+and `bash tools/run_lua_project_data.sh luajit -` with the declared PUC toolchain.
+
+```lua
+local ls = require('linkedspec')
+local config = ls.trace_config_enabled(ls.TRACE_DEBUG)
+local engine = ls.runtime_engine(ls.compile_spec(ls.parse_spec([[
+Top::
+ /a/ -> Child
+ E { return(retv) }
+Child:
+ /b/
+ E { say("diagnostic"); return("child") }
+]])))
+local primary, writer_failure = {}, {}
+local function failing_diagnostic_sink() error(primary, 0) end
+local healthy = ls.trace_emitter(config, { stdout_writer = function() end })
+local ok, failure = pcall(ls.runtime_parse, engine, 'ab', {
+  trace = healthy, diagnostic_sink = failing_diagnostic_sink,
+})
+assert(not ok and failure == primary)
+local exit_writer = ls.trace_emitter(config, { stdout_writer = function(line)
+  if line:find('<- lua_runtime:parse ', 1, true) then error(writer_failure, 0) end
+end })
+ok, failure = pcall(ls.runtime_parse, engine, 'ab', {
+  trace = exit_writer, diagnostic_sink = failing_diagnostic_sink,
+})
+assert(not ok and failure == writer_failure)
+local events = ls.trace_events(exit_writer)
+assert(events[#events].topic == 'lua_runtime:parse' and events[#events].kind == 'exit')
+
+local spec = ls.parse_spec('Top::\n ???\n')
+ok, failure = pcall(ls.validate_spec, spec)
+assert(not ok and ls.is_spec_validation_error(failure))
+local entry_writer = ls.trace_emitter(config, { stdout_writer = function(line)
+  if line:find('[enter]', 1, true) then error(writer_failure, 0) end
+end })
+ok, failure = pcall(ls.validate_spec, spec, { trace = entry_writer })
+assert(not ok and failure == writer_failure)
+events = ls.trace_events(entry_writer)
+assert(#events == 1 and events[1].kind == 'enter')
+ls.log_trace_output(entry_writer, ls.TRACE_LOW, 'after failed entry')
+assert(ls.trace_lines(entry_writer)[2] == '[LOW][log] log_output after failed entry\n')
+```
+
 # Focused proof and limits
 
 Five existing tests selected from unchanged `lua/test/run.lua` pass on installed
