@@ -6480,33 +6480,34 @@ execute_rule = function(engine, label, entry_index, ctx, entry_slot)
     if payload.lifecycle == "IT" then has_custom_iteration = true; break end
   end
   ctx.accumulator_stack[#ctx.accumulator_stack + 1] = { label = label, values = accumulator }
-  local trace_scope = runtime_trace_scope(
-    ctx,
-    "lua_runtime:rule",
-    "rule=" .. label .. " entry_regex=" .. tostring(entry_index) ..
-      " mode=" .. rule.mode_metadata.name .. " family=" .. execution_policy.family ..
-      " cursor_policy=" .. execution_policy.cursor_policy .. " cursor=" .. tostring(ctx.cursor_byte),
-    trace.TRACE_HIGH
-  )
-  if generated_family ~= nil and ctx.generated_source_identity ~= nil then
-    runtime_trace_event(
-      ctx,
-      trace.TRACE_MARK,
-      "generated_rule_enter",
-      "source_identity=" .. ctx.generated_source_identity .. " rule=" .. label ..
-        " entry_regex=" .. tostring(entry_index) .. " cursor=" .. tostring(ctx.cursor_byte),
-      trace.TRACE_LOW
-    )
-    runtime_trace_event(
-      ctx,
-      trace.TRACE_MARK,
-      "generated_family_decision",
-      "source_identity=" .. ctx.generated_source_identity .. " rule=" .. label ..
-        " family=" .. generated_family,
-      trace.TRACE_LOW
-    )
-  end
+  local trace_scope
   local ok, result_or_flow = pcall(function()
+    trace_scope = runtime_trace_scope(
+      ctx,
+      "lua_runtime:rule",
+      "rule=" .. label .. " entry_regex=" .. tostring(entry_index) ..
+        " mode=" .. rule.mode_metadata.name .. " family=" .. execution_policy.family ..
+        " cursor_policy=" .. execution_policy.cursor_policy .. " cursor=" .. tostring(ctx.cursor_byte),
+      trace.TRACE_HIGH
+    )
+    if trace_scope ~= nil and generated_family ~= nil and ctx.generated_source_identity ~= nil then
+      runtime_trace_event(
+        ctx,
+        trace.TRACE_MARK,
+        "generated_rule_enter",
+        "source_identity=" .. ctx.generated_source_identity .. " rule=" .. label ..
+          " entry_regex=" .. tostring(entry_index) .. " cursor=" .. tostring(ctx.cursor_byte),
+        trace.TRACE_LOW
+      )
+      runtime_trace_event(
+        ctx,
+        trace.TRACE_MARK,
+        "generated_family_decision",
+        "source_identity=" .. ctx.generated_source_identity .. " rule=" .. label ..
+          " family=" .. generated_family,
+        trace.TRACE_LOW
+      )
+    end
     lifecycle(engine, rule, "I", ctx, accumulator)
     local minimum = rule.mode_metadata.rep_min
     local matched = false
@@ -6713,7 +6714,7 @@ execute_rule = function(engine, label, entry_index, ctx, entry_slot)
   local flow_completed = not ok and getmetatable(result_or_flow) == FLOW_MT and
     (result_or_flow.kind == "return" or result_or_flow.kind == "next")
   local rule_failed = not ok and not flow_completed
-  if ctx.trace ~= nil and generated_family ~= nil and ctx.generated_source_identity ~= nil then
+  if trace_scope ~= nil and generated_family ~= nil and ctx.generated_source_identity ~= nil then
     local details = "source_identity=" .. ctx.generated_source_identity .. " rule=" .. label ..
       " family=" .. generated_family .. " cursor=" .. tostring(ctx.cursor_byte)
     local delivered, failure = pcall(

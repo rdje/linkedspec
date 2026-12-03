@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua runtime trace exits preserve primary errors during failed delivery.
+Lua trace preserves primary errors and restores scopes after failed delivery.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.30.4 repairs rule, parse and generated rule exits with focused dual-host verification.
+LUA-STARTUP-READING.2.30.5 restores retained trace scopes after failed validation or generated rule entry.
 
 ## Next Action
 
-Repair retained trace scopes and generated entry-marker cleanup under LUA-STARTUP-READING.2.30.5.
+Independently verify the completed trace entry and exit repairs under LUA-STARTUP-READING.2.30.3.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.30.5 — Failed entries discard only their attempt or close the opened scope on both hosts.
 - LUA-STARTUP-READING.2.30.4 — Native and emitted runtime preserve primary failures during trace exit.
 - LUA-STARTUP-READING.2.1.5 — Trace docs now describe quiet setup, scoped failure precedence and both open sink-failure gaps.
 - LUA-STARTUP-READING.2.1.4 — The staged book and canonical cards distinguish function-body loading from authored jobs.
@@ -29,7 +30,6 @@ Repair retained trace scopes and generated entry-marker cleanup under LUA-STARTU
 - LUA-STARTUP-READING.2.30.1 — Both Lua hosts preserve the originating failure during a failed trace exit.
 - LUA-STARTUP-READING.2.35.1 — Both Lua hosts check binding presence and value after failed writes.
 - REPO-HYGIENE.27 — Cleared superseded book renders, standalone Rust caches and unused monitor packs.
-- LUA-STARTUP-READING.2.34.1 — Both hosts see actual absence for the designated observation fields.
 
 ## History
 

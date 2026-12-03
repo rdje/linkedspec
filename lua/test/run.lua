@@ -522,6 +522,67 @@ Child:
   end)
 end
 
+test("failed trace enter delivery leaves only the reentrant event", function()
+  local writer_failure = {}
+  local emitter
+  emitter = linkedspec.trace_emitter(linkedspec.trace_config_enabled(linkedspec.TRACE_DEBUG), {
+    stdout_writer = function(line)
+      if line:find("[enter]", 1, true) then
+        linkedspec.log_trace_output(emitter, linkedspec.TRACE_LOW, "during failed entry")
+        error(writer_failure, 0)
+      end
+    end,
+  })
+  local spec = linkedspec.parse_spec("Top::\n ???\n")
+  local ok, failure = pcall(linkedspec.validate_spec, spec, { trace = emitter })
+  assert_equal(ok, false, "entry writer failed")
+  assert_equal(failure == writer_failure, true, "entry writer failure identity")
+  local events = linkedspec.trace_events(emitter)
+  assert_equal(#events, 1, "failed scope enter is discarded")
+  assert_equal(events[1].kind, "log", "reentrant event is retained")
+  linkedspec.log_trace_output(emitter, linkedspec.TRACE_LOW, "after failed entry")
+  local lines = linkedspec.trace_lines(emitter)
+  assert_equal(#lines, 2, "failed enter line is discarded")
+  assert_equal(lines[1], "[LOW][log] log_output during failed entry\n", "reentrant line is retained")
+  assert_equal(lines[2], "[LOW][log] log_output after failed entry\n", "root indentation retained")
+end)
+
+do
+  local source = 'Top::\n /x/\n E { say("entered"); return("ok") }\n'
+  local compiled = linkedspec.compile_spec(linkedspec.parse_spec(source))
+  local load_source = loadstring or load
+  local generated = assert(load_source(linkedspec.emit_lua_source(compiled, "failed-entry.spec")))()
+  local config = linkedspec.trace_config_enabled(linkedspec.TRACE_DEBUG)
+  local writer_message = "generated entry writer failed"
+  for _, marker in ipairs({ "generated_rule_enter", "generated_family_decision" }) do
+    test("failed " .. marker .. " closes the opened rule scope", function()
+      local emitter = linkedspec.trace_emitter(config, { stdout_writer = function(line)
+        if line:find(marker, 1, true) then error(writer_message, 0) end
+      end })
+      local delivered = 0
+      local ok, failure = pcall(generated.execute, "x", {
+        trace = emitter,
+        diagnostic_sink = function() delivered = delivered + 1 end,
+      })
+      assert_equal(ok, false, marker .. " writer failed")
+      assert_equal(linkedspec.is_generated_source_error(failure), true, "typed generated error")
+      assert_equal(failure.detail, writer_message, "entry writer diagnostic")
+      assert_equal(delivered, 0, "rule actions never run")
+
+      local rule_enters, rule_exits = 0, 0
+      for _, event in ipairs(linkedspec.trace_events(emitter)) do
+        if event.topic == "lua_runtime:rule" and event.kind == "enter" then rule_enters = rule_enters + 1 end
+        if event.topic == "lua_runtime:rule" and event.kind == "exit" then rule_exits = rule_exits + 1 end
+      end
+      assert_equal(rule_enters, 1, marker .. " has one rule enter")
+      assert_equal(rule_exits, 1, marker .. " closes the entered rule once")
+      linkedspec.log_trace_output(emitter, linkedspec.TRACE_LOW, "after generated entry failure")
+      local lines = linkedspec.trace_lines(emitter)
+      assert_equal(lines[#lines], "[LOW][log] log_output after generated entry failure\n", "root indentation")
+    end)
+  end
+end
+
 test("trace sinks and direct runtime entrypoints stay caller-owned and result-neutral", function()
   with_temp_directory(function(root)
     local route_path = root .. "/route.log"

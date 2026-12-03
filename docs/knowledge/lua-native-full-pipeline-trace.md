@@ -39,9 +39,9 @@ and handed off to corpus `.6.1`. The `.6.3` checkpoint advanced the status to `r
 
 For scopes managed by `trace_support.run`, `.2.30.1/.2` retain the original operation or formatter failure after an
 exit writer failure and restore indentation. `.2.30.4` applies the same precedence to runtime rule and parse exits,
-including generated rule-exit markers and late staged or semantic observation failures. Failed entry delivery can
-still leave a retained enter without an exit, and a failed generated entry marker can leave indentation. See
-[[lua-declaration-trace-reading-and-validation-gaps]] for the exact observations and repair owners.
+including generated rule-exit markers and late staged or semantic observation failures. `.2.30.5` discards a failed
+scope entry from retained events and lines and closes opened scopes when generated entry or family delivery fails.
+See [[lua-declaration-trace-reading-and-validation-gaps]] for the exact observations and verification ownership.
 
 Related facts: [[lua-trace-controls-sinks]], [[lua-runtime-trace-events]],
 [[lua-native-spec-pipeline]], [[lua-descriptor-trace-admission-split]],

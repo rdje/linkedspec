@@ -448,8 +448,17 @@ function M.enter_trace_scope(emitter, topic, details, level)
   level = M.parse_trace_level(level)
   local emitted = M.trace_should_emit(emitter, level)
   if emitted then
-    M.emit_trace_event(emitter, "enter", topic, details, level)
-    EMITTER_VALUES[emitter].indent_level = EMITTER_VALUES[emitter].indent_level + 1
+    local state = EMITTER_VALUES[emitter]
+    local event_index = #state.events + 1
+    local line_index = #state.lines + 1
+    local delivered, failure = pcall(M.emit_trace_event, emitter, "enter", topic, details, level)
+    if not delivered then
+      -- Roll back this enter without discarding events emitted by the writer.
+      if state.events[event_index] ~= nil then table.remove(state.events, event_index) end
+      if state.lines[line_index] ~= nil then table.remove(state.lines, line_index) end
+      error(failure, 0)
+    end
+    state.indent_level = state.indent_level + 1
   end
   return trace_scope(topic, level, emitted)
 end

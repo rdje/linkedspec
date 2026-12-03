@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-03 — verify Lua trace entry cleanup
+
+Three original cases fail on both Lua hosts before the repair. All 23 selected
+trace cases and 1,028 staged assertions pass afterward. The exact book example
+passes on PUC Lua 5.4.8 and LuaJIT, and mdBook renders.
+
 ## 2026-12-03 — verify Lua runtime trace exit precedence
 
 Before the repair, four selected trace cases and one staged assertion lost the

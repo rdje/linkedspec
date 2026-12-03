@@ -266,17 +266,16 @@ ls.log_trace_output(entry_writer, ls.TRACE_LOW, 'after failed entry')
 assert(ls.trace_lines(entry_writer)[2] == '[LOW][log] log_output after failed entry\n')
 ```
 
-### Runtime exit repair and remaining generated entry failure
+### Runtime exit repair and historical generated entry failure
 
 `.2.30.4` shares the protected failed-scope exit with native execution. Rule and parse exits keep the original
 callback value, typed staged error, or semantic observation error. Generated rule-exit marks use protected
 delivery, preserving a primary error or raising the sole writer failure after the scope closes.
 The focused regressions live in `lua/test/run.lua` and `lua/test/staged_ast_enrichment_contract_test.lua`.
 
-The entry path has a separate failure. The interpreter emits `generated_rule_enter` after its rule scope opens
-and before it catches execution errors. A writer failure there skips rule cleanup, so the final parse exit
-decrements one of two open levels. `.2.30.5` owns this case together with failed validation enter delivery.
-The following probe reproduces the retained scope and indentation on PUC Lua 5.4.8 and LuaJIT.
+Before `.2.30.5`, the interpreter emitted `generated_rule_enter` after its rule scope opened and before it caught
+execution errors. A writer failure there skipped rule cleanup, so the final parse exit decremented one of two
+open levels. The following probe reproduces the old scope and indentation at `033def745` on both hosts.
 
 ```lua
 local ls = require('linkedspec')
@@ -305,6 +304,14 @@ ls.log_trace_output(emitter, ls.TRACE_LOW, 'after failed generated enter')
 local lines = ls.trace_lines(emitter)
 assert(lines[#lines] == '[LOW][log]   log_output after failed generated enter\n')
 ```
+
+### Scope entry repair
+
+`.2.30.5` discards the failed enter event and line by their original positions. Events emitted reentrantly by the
+writer survive. The writer's error remains the caller's error and validation never runs. The interpreter now
+opens rule scopes and emits generated entry and family marks inside its protected execution boundary, so failures
+after a rule opens close its scope and restore indentation. The focused Lua cases cover both generated marks and
+a reentrant validation writer before independent verification under `.2.30.3`.
 
 # Focused proof and limits
 

@@ -444,9 +444,22 @@ medium and high construction events. A medium emitter sees construction decision
 and runtime scopes. With a functioning writer, the pipeline tests preserve the `SpecPipelineError` stage and code
 and the successful descriptor and runtime JSON.
 
-If the writer throws during enter delivery, the operation stops at that point. The emitter may retain the attempted
-enter event with no corresponding exit. If a generated rule's entry marker fails delivery after the rule scope
-opens, the rule scope can leave the emitter indented. Lua `.2.30.5` owns these entry-delivery cases.
+If the writer throws during enter delivery, the operation stops and the emitter discards that attempt from its
+retained events and lines. Other events emitted by the writer remain available. If a generated entry or family
+marker fails after the rule scope opens, the interpreter closes the rule scope and restores the enclosing
+indentation. A sink may have received bytes before it reported the failure.
+
+```lua
+local ls = require("linkedspec")
+local writer_error = {}
+local emitter = ls.trace_emitter(ls.trace_config_enabled(ls.TRACE_DEBUG), {
+  stdout_writer = function() error(writer_error, 0) end,
+})
+local spec = ls.parse_spec("Top::\n /x/\n")
+local ok, failure = pcall(ls.validate_spec, spec, { trace = emitter })
+assert(not ok and failure == writer_error)
+assert(#ls.trace_events(emitter) == 0 and #ls.trace_lines(emitter) == 0)
+```
 
 ## Future variant trace parity checklist
 
