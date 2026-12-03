@@ -3043,7 +3043,7 @@ variadic signature retains minimum 1, unbounded maximum, `items` rest parameter,
 The full extended tree is recursively frozen before the existing test materializer returns a fresh detached,
 plain, host-free JSON copy.
 
-Focused proof passes 128 assertions on PUC Lua and 128 on LuaJIT while the prior source/outcome/graph/remaining
+The original typed-core milestone passed 128 assertions on PUC Lua and 128 on LuaJIT while the prior source/outcome/graph/remaining
 counts stay 379/122/64/122 per ABI. Complete Lua passes package `1..177`, PUC primary 66x2, corpus 105, and storage
 proof; primary 5x2x66, Unicode 10/10, and all six governance ledgers remain exact. Canonical proof passes Rust
 admission 1/1 in 77.99 seconds, Dart 1/1, Julia 416/416 in 27.4 seconds, containment/moved-root execution,
@@ -3743,7 +3743,8 @@ At the `.10.7.5.2` boundary the focused query suite passed 283 assertions on eac
 remaining static 122, call core 136, and staged/generated 97, the seven semantic suites compose at 1,204 per ABI.
 The complete Lua gate passes package `1..177` on both runtimes, PUC primary 66x2, corpus 105/105, and repository-
 volume storage proof. Ambiguous raw JSON-like inputs, all 26 malformed-request envelopes, and every public root/
-index query name were intentionally deferred together to `.10.7.5.3`; runtime events remain `.10.7.6`.
+index query name moved into `.10.7.5.3`. Runtime events followed in `.10.7.6`, and `.10.7.7` admitted the combined
+Lua query surface on both runtimes.
 Complete signoff also passes the five-backend primary matrix in both environments, all ten Unicode manifest legs,
 the six unchanged governance ledgers, and canonical CI through elevated containment, moved-root execution,
 reference primary 66x2, and Phase 0 1,031/1,031.

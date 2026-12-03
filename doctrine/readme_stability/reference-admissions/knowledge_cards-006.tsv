@@ -88,7 +88,7 @@ docs/knowledge/lua-runtime-array-construction.md	TYPE-REFERENCE-BOOK.1.2.20.1.10
 docs/knowledge/lua-runtime-array-helper-closeout.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	856a44bf87cf3c3a7f7a3853ba33fc6892a5982d25f3d0db8f74c81abac61315
 docs/knowledge/lua-runtime-array-mutation-child-flow.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d5053ac4274954cfdaa81c185f88e618370643848f73e7ad1b2dc1c732d44589
 docs/knowledge/lua-runtime-array-selection.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	3886b5e0de1326ede16e3f65c867e1730a59b98c6b15fc909971586effe20f52
-docs/knowledge/lua-runtime-array-transform-pipelines.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	62c509a6d0294aec3bc4b884a76c211c1b01618c8ddc95942f9f24c13441ca0c
+docs/knowledge/lua-runtime-array-transform-pipelines.md	LUA-STARTUP-READING.2.1.19	bce558ffc09ec96cccefc90ff957a2060d4016536c48fca4c85d39e080fd5311
 docs/knowledge/lua-runtime-array-tree-callbacks.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	3cb000d26aee181051d2ed6b86722b05e0392a25772598423926a49c4953cfc3
 docs/knowledge/lua-runtime-attached-while-controls.md	LUA-STARTUP-READING.2.1.18	0e7136e6e6aa025dc8b5bfbdce48b82a5fa9af5355b1aecfe30cfae773e9fed4
 docs/knowledge/lua-runtime-block-control-callback-split.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	85e7d02ba929d1f5f58991d84003087c75a9f4bb8b463428089cf52f7019b70f
@@ -115,14 +115,14 @@ docs/knowledge/lua-runtime-tagged-record-construction.md	TYPE-REFERENCE-BOOK.1.2
 docs/knowledge/lua-runtime-trace-events.md	LUA-STARTUP-READING.2.1.16	f3ca735888347ae8a442ef0a59fbef7aec3a80e454dd51834697c806c63c1b82
 docs/knowledge/lua-scalar-numeric-runtime.md	LUA-STARTUP-READING.2.1.18	b60101911222827bdb7b58a00c92aa373d9a73d9453c858fe4da23850d8c5ea9
 docs/knowledge/lua-semantic-admission-source-alias-consumer-reading.md	LUA-STARTUP-READING.2.31.4	e9ba80dc26c2726977bbb0d830d79b62e96a3f3b19071cc3dbaac9165a46880a
-docs/knowledge/lua-semantic-call-staged-projection-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9092a9148461d53b34d1b724c7fa89ed80a42cebb76dc6e777fe5d41e7026292
-docs/knowledge/lua-semantic-compilation-foundation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	09bdc4ef735af48613ad85eff07b316863d11ce67ba10f26e81430f0ab477780
+docs/knowledge/lua-semantic-call-staged-projection-plan.md	LUA-STARTUP-READING.2.1.19	b853090492b161dec49aa245fa90f4b4f400f19bf0225a056743a4bdcdb3a579
+docs/knowledge/lua-semantic-compilation-foundation.md	LUA-STARTUP-READING.2.1.19	d94df01daf4f05c59eadd68103402bc3b720003d961f20fc8d6a272a8e0b442e
 docs/knowledge/lua-semantic-foundation-observation-fixture-reading.md	LUA-STARTUP-READING.2.34.1	b9280fe1ea6c56f56c55ca39ae72651b8c58673603246320cf255d097b3a290b
 docs/knowledge/lua-semantic-introspection-admission-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	18bed073f5b8187105f8fb0e4b493b0d2ae010a9e33f2acb63bfc71e4e54d3dd
 docs/knowledge/lua-semantic-introspection-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b9e2b7cd8a41ff9ba8745f69962d72102e1ea6ceb5a41e12f853cfeb8437f3b8
 docs/knowledge/lua-semantic-introspection-authority-map.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	aadf2e6479f2804395a5adab496cfd70adf84b69d993df5e2c584a07d6142e6a
 docs/knowledge/lua-semantic-projector-reading-and-source-ownership-gaps.md	LUA-STARTUP-READING.2.23.4	fc1fe83a712d84eb7a0af10585830dbcbd56311a9e224c616542e618d4dda647
 docs/knowledge/lua-semantic-query-authority-map.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0d96ab874c6a28e21b75244ff8f217e9604e1cdb6faf5d8914644cbfc1ee2a20
-docs/knowledge/lua-semantic-query-kernel.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	cddc4bd9abc0b58bbb211b9b4bd2f30a2a23d8c65976728281fd0f5777b83f50
+docs/knowledge/lua-semantic-query-kernel.md	LUA-STARTUP-READING.2.1.19	aee0fa21b4debafed3c9c3ba661b6453a074209b36a923281e696d69748dbb73
 docs/knowledge/lua-semantic-query-observation-reading-and-evidence-gaps.md	LUA-STARTUP-READING.2.31.5	f7c897ccb6e71b82a7821b7fae74f3b1bb48c0e0e93854957cbb0005b6191865
 docs/knowledge/lua-semantic-query-public-api.md	LUA-STARTUP-READING.2.1.1	2dd9803b0af91760b5bda60e2937cd08495d79531a3a787e688406cd6c6873aa

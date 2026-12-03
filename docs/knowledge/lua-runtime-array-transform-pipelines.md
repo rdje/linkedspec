@@ -23,7 +23,9 @@ reverify: "bash tools/run_lua_project_data.sh puc lua/test/definedness_result_re
 
 Lua implements delimiter-first `join_values(delimiter, array)` and receiver-equivalent
 `array.join_values(delimiter)`. A missing or null array returns null, a non-array scalar source returns an empty
-string, and a valid array joins portable scalar-text representations. The common array-chain profile uses join as its final link.
+string, and a valid array joins portable scalar-text representations. The receiver path preserves an explicit
+Boolean `false` delimiter through scalar conversion. Its bounded repair and remaining independent carrier checks
+are tracked in `LUA-STARTUP-READING.2.9`.
 
 `split_each` applies the governed literal/PCRE2 split policy to each source element and flattens the copied pieces.
 `filter_match` accepts a governed PCRE2 regex value and copies matching source elements. `trim_each`,

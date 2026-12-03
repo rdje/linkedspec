@@ -10,6 +10,11 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-03 — verify Lua semantic projection and query guidance
+
+The selected compilation, call, staged, query and String join tests pass
+on both Lua runtimes. The neutral semantic checks and mdBook pass.
+
 ## 2026-12-03 — verify Lua mutation and numeric guidance
 
 Both Lua runtimes pass eleven selected groups. The neutral scalar and

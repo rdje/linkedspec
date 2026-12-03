@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-03 — date Lua semantic projection and query guidance
+
+LUA-STARTUP-READING.2.1.19 dates private projection proofs and links the
+admitted Lua query and observation surface.
+
 ## 2026-12-03 — align Lua mutation and numeric guidance
 
 LUA-STARTUP-READING.2.1.18 distinguishes helper and indexed-write errors and

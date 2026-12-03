@@ -36,12 +36,12 @@ ordered compiled labels, and one selected entry row must agree. Only the selecte
 projector does not require the source emitter, call the plan builder, emit Lua source, load a module, execute a
 generated target, or derive facts from runtime, trace, diagnostics, observation, environment, clock, or randomness.
 
-Focused proof is 136 assertions for the non-staged subset plus 97 assertions for complete staged/generated
+At `.10.7.4.2`, focused proof was 136 assertions for the non-staged subset plus 97 assertions for complete staged/generated
 provenance on each ABI. The complete Lua gate remains source/outcome/graph/remaining 379/122/64/122, package
 `1..177`, PUC primary 66x2, corpus 105, and repository-storage proof. The staged suite deep-equals all 22/25,
 locks every added id/fact/direction, rejects corrupted native sidecars and retained plan identity/order/selection,
-and proves fresh detached plain JSON, private-surface omission, host/path denial, and no execution. No public query,
-runtime observation, generated-format change, semantic rollout, or native admission moves.
+and proves fresh detached plain JSON, private-surface omission, host/path denial, and no execution. Later Lua
+admission composes this projector with public queries and runtime observations.
 
 Canonical proof passes all six doctrines, Rust admission 1/1 in 77.92s, Dart 1/1, Julia 416/416 in 27.3s,
 containment/moved-root execution, reference primary 66x2, and Phase 0 1,031/1,031 in 616s. The Knowledge Map is
@@ -50,7 +50,7 @@ containment/moved-root execution, reference primary 66x2, and Phase 0 1,031/1,03
 No-change `.10.7.4.3` recomposes the six committed semantic suites at exact focused 920 per ABI and passes complete
 Lua, primary 5x2x66, Unicode 10/10, all six unchanged ledgers, and canonical Rust 81.19s + Dart 1/1 + Julia
 416/29.0s + reference primary 66x2 + Phase 0 1,031/648s. It changes no production/test/fixture/API/query/
-observation/format/ledger file, closes parent `.10.7.4`, and hands off to behavior-free query audit `.10.7.5.0`.
+observation/format/ledger file. It closed parent `.10.7.4` before the query audit `.10.7.5.0`.
 
 See [[lua-semantic-call-staged-projection-plan]], [[lua-semantic-introspection-authority-map]],
 [[semantic-introspection-staged-artifact-schema]], [[semantic-introspection-generated-plan-authority]], and

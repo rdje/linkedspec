@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua mutation guidance records indexed and helper diagnostics and dates numeric proof.
+Lua semantic guidance follows the admitted query and observation surface.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.1.18 verifies mutation, numeric and statement-control behavior on both runtimes.
+LUA-STARTUP-READING.2.1.19 dates private projection proof and verifies the current compilation and query suites.
 
 ## Next Action
 
-Align Lua semantic foundation, projection and query guidance under LUA-STARTUP-READING.2.1.19.
+Align Lua observation and callback guidance under LUA-STARTUP-READING.2.1.20.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.1.19 — Lua semantic guidance dates private projection and query proof.
 - LUA-STARTUP-READING.2.1.18 — Lua mutation docs distinguish the two wrong-kind diagnostics.
 - LUA-STARTUP-READING.2.1.17 — Lua tree guidance confirms same-kind traversal and compatible reduction continuations.
 - LUA-STARTUP-READING.2.1.16 — Lua trace guidance gives the portable stage and code for both entry failures.
@@ -29,7 +30,6 @@ Align Lua semantic foundation, projection and query guidance under LUA-STARTUP-R
 - LUA-STARTUP-READING.2.1.6 — Rule-label and fluent evidence keeps its dated scope and points to the admitted semantic index.
 - LUA-STARTUP-READING.2.30.6 — Native and emitted Lua retain the missing-rule diagnostic if the trace writer fails.
 - LUA-STARTUP-READING.2.30.3 — Independent replay confirms trace scope behavior and partial mirror recovery.
-- LUA-STARTUP-READING.2.30.5 — Failed entries discard only their attempt or close the opened scope on both hosts.
 
 ## History
 

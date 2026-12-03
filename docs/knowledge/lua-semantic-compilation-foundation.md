@@ -16,7 +16,7 @@ answers:
   - "does Lua semantic construction rethrow unknown errors"
   - "what tests prove the Lua compiled-or-failed foundation"
 date: 2026-07-25
-status: current implementation; .10.7.2 composition-closed, .10.7.3.0 audit closed, and .10.7.3.1 graph next
+status: compilation foundation complete beneath admitted Lua semantic introspection
 tags: [lua, luajit, semantic-introspection, compilation, diagnostics, generated-source, privacy, no-execution]
 evidence: "lua/src/linkedspec/semantic_compilation_outcome.lua, lua/src/linkedspec/semantic_index.lua, and lua/test/semantic_index_compilation_foundation_test.lua; 122 assertions pass identically on PUC Lua and LuaJIT after the 378-assertion source owner, and .10.7.2.3 recomposes both unchanged."
 reverify: "LINKEDSPEC_LUA_TEST_RUNTIME=lua lua lua/test/semantic_index_compilation_foundation_test.lua; LINKEDSPEC_LUA_TEST_RUNTIME=luajit luajit lua/test/semantic_index_compilation_foundation_test.lua; bash tools/run_lua_local.sh; bash tools/run_python_project_data.sh tools/check_semantic_introspection_contract.py"
@@ -38,17 +38,18 @@ or `failed_compilation` and always reports `has_execution=false`; authority reve
 presence. Entry is `{label,basis}`. Plan is `{contract_id,format_version,source_identity,rows}` and requires at least
 the `identity` ceiling.
 
-Native validation and entry-selection failures preserve exact portable code, stage, message, and detached fields.
+Native validation and entry-selection failures preserve portable code, stage, message, and detached fields.
+The diagnostic-copy repair in `LUA-STARTUP-READING.2.14.1` preserves JSON null within those fields.
 Recognized parser, compiler, and generated-plan owner errors use deterministic `semantic_index_parse_failed` /
 `parse_source`, `semantic_index_compilation_failed` / `compile_source`, and
 `semantic_index_generated_plan_failed` / `build_generated_plan` fallbacks. Recognized validation errors lacking the
 portable native tuple use `semantic_index_validation_failed` / `validate_source`. Any unrecognized thrown value is
 re-raised unchanged, including table identity.
 
-The 122-assertion suite covers graph, explicit/default entry, markerless source, staged functions, native failure,
+The original 122-assertion suite covered graph, explicit/default entry, markerless source, staged functions, native failure,
 parse/empty/missing-selection cases, validation/compile/plan fallbacks, unrecognized sentinel identity, generated
-plan detachment, opacity, source scans, and a target body that would fail if executed. It passes unchanged on PUC
-Lua and LuaJIT. Static projection, record/query APIs, runtime observation, generated-format changes, rollout, and
-admission remain later leaves. No-change `.10.7.2.3` recomposes this suite after the source suite on both ABIs and
-closes the foundation parent without replacement code. See [[lua-semantic-source-foundation]], [[lua-semantic-source-outcome-plan]],
+plan detachment, opacity, source scans, and a target body that would fail if executed. `.10.7.2.3` recomposed it
+with the source suite on PUC Lua and LuaJIT. Static projection, public queries and runtime observations subsequently
+completed, and `.10.7.7` admitted the composed Lua implementation. See [[lua-semantic-introspection-admission]],
+[[lua-semantic-source-foundation]], [[lua-semantic-source-outcome-plan]],
 [[lua-semantic-introspection-authority-map]], and [[semantic-introspection-neutral-contract]].

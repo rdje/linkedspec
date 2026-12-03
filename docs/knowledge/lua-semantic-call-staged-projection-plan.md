@@ -64,6 +64,8 @@ normalized code with authored indentation removed. In the neutral fixture, edge 
 `normalize` span 9..32 would incorrectly produce 61..84; the authored call is 78..101. Edge calls therefore use
 typed outer-before-inner traversal plus a bounded, occurrence-safe scanner over the exact authored member that
 skips strings, regex literals, comments, and balanced nested delimiters.
+The later `.2.17.1` repair binds the parsed matcher boundaries to the scan, and `.2.18.1` restores explicit
+child-slot matcher ownership. Aggregate binding-source coverage remains shared startup `.67.2` work.
 
 All nine distinct neutral ranges reproduce exactly: function 0..43, `trim` 29..40, `Top` 45..50, edge 52..122,
 `normalize` 78..101, `match_text` 88..100, `return` 105..119, `Done` 124..129, and the `Done` regex 131..134. The
@@ -114,12 +116,12 @@ The `.1` implementation deep-equals the governed non-staged snapshot at exactly 
 private source refs. Its global typed preorder is function `trim`, edge `normalize`, nested `match_text`, then edge
 `return`; helper ids remain first-use ordered. The same owner updates function, binding, edge, and rule shapes,
 emits the one user-function resolution decision and two explanation steps, and freezes the complete extended tree
-before the existing materializer returns a fresh detached copy. Focused proof is 128 assertions on both PUC Lua and
+before the existing materializer returns a fresh detached copy. Original `.10.7.4.1` proof passed 128 assertions on both PUC Lua and
 LuaJIT, including reordered Unicode definitions, different byte/scalar widths, duplicate nested occurrences,
 quoted and regex call-like text, variadic rest signatures, and host/privacy denial.
 
-The extension remains behind the existing opaque-index test materializer. It adds no public record accessor/query,
-runtime observation, trace dependency, generated-format change, rollout movement, or native admission. Portable
+At this milestone the extension was reached through the opaque-index test materializer. The later public
+query surface is documented in [[lua-semantic-query-public-api]]. Portable
 output excludes caller paths, host/metatable identity, source/sidecar maps, AST/ActionIR, compiled regex,
 descriptors, implementation source, loaders/executors, sinks, environment, clock, and randomness.
 
@@ -143,8 +145,7 @@ execution, reference primary 66x2, and Phase 0 1,031/1,031 in 616s; Knowledge Ma
 No-change `.10.7.4.3` now recomposes the six committed source/outcome/graph/remaining/core/staged suites at exact
 focused 920 per ABI. Complete Lua, primary 5x2x66, Unicode 10/10, every unchanged ledger, and canonical Rust
 81.19s + Dart 1/1 + Julia 416/29.0s + reference primary 66x2 + Phase 0 1,031/648s pass without a production/test/
-fixture/API/query/observation/format/ledger change. Parent `.10.7.4` is composition-closed; behavior-free immutable-
-query authority audit `.10.7.5.0` follows.
+fixture/API/query/observation/format/ledger change. Parent `.10.7.4` closed before immutable-query work in `.10.7.5`.
 
 See [[lua-semantic-introspection-authority-map]], [[lua-semantic-source-outcome-plan]],
 [[lua-semantic-static-projection-plan]], [[semantic-introspection-neutral-contract]],

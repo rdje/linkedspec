@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `0975673fe45ab295db6c4c05cd31be426dfa11c5` — clean activation for Lua mutation and numeric guidance.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.1.18`, subject `LUA-STARTUP-READING.2.1.18: align Lua mutation and numeric guidance`.
-- active_work_unit: `LUA-STARTUP-READING.2.1.19` owns Lua semantic documentation from .1.44.
+- activation_commit: `17fc7931c8a7c43c6a5fe1f2dfb599b70f50b125` — clean activation for Lua semantic guidance.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.1.19`, subject `LUA-STARTUP-READING.2.1.19: date Lua semantic projection and query guidance`.
+- active_work_unit: `LUA-STARTUP-READING.2.1.20` owns Lua observation and callback guidance from .1.45.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Align Lua semantic foundation, projection and query guidance with the current proof owners.
+- next_action: Date superseded Lua observation admission and document the supported callback error behavior.
 - in_flight_uncommitted: None.
-- latest_checkpoint: Lua mutation guidance distinguishes indexed and helper errors and dates the numeric proof. Trace repair .2.30.6 is closed and GitHub About is published under REPO-HYGIENE.28. Independent .2.28.3/.2.29.3 and .2.32.2 through .2.35.2 remain deferred.
-- current_home: The .1.44 task entry and `docs/knowledge/lua-semantic-compilation-foundation.md` own the next guidance.
+- latest_checkpoint: Lua semantic guidance dates private projection scope and describes admitted queries and observations. Trace repair .2.30.6 is closed and GitHub About is published under REPO-HYGIENE.28. Independent .2.28.3/.2.29.3 and .2.32.2 through .2.35.2 remain deferred.
+- current_home: The .1.45 task entry and `docs/knowledge/lua-semantic-runtime-observation-direct-capture.md` own the next guidance.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

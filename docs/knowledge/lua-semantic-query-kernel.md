@@ -14,7 +14,7 @@ answers:
   - "where is the Lua private semantic query kernel tested"
   - "does the Lua semantic query kernel behave identically on PUC Lua and LuaJIT"
 date: 2026-07-28
-status: current private value and non-traversal foundation beneath the public static evaluator
+status: immutable query foundation used by public static and observed indexes
 tags: [lua, luajit, semantic-introspection, query, capabilities, privacy, immutability, no-execution]
 evidence: docs/tasks/FUTURE-PARITY-BACKLOG.md leaf .10.7.5.1; lua/src/linkedspec/semantic_query.lua; lua/src/linkedspec/semantic_index.lua; lua/test/semantic_index_query_kernel_test.lua; tools/run_lua_local.sh; capability_conformance/semantic_introspection_contract.json
 reverify: "bash tools/run_lua_local.sh; bash tools/run_python_project_data.sh tools/check_semantic_introspection_contract.py; rg -n '_semantic_query_kernel|materialize_static_projection|SemanticQuery(Request|Response)|semantic_index_query_kernel_test' lua/src/linkedspec lua/test tools/run_lua_local.sh"
@@ -42,9 +42,10 @@ handles; `to_json` recursively returns an entirely fresh `json.harray` / `json.a
 input mutation, property-result mutation, nested JSON mutation, repeated queries, and interleaved queries cannot
 alter retained requests, responses, or indexes.
 
-`semantic_index` owns the only authority seam. `_semantic_query_kernel(index, request)` calls
+`semantic_index` owns the authority seam. `_semantic_query_kernel(index, request)` calls
 `materialize_static_projection(index_state(index))` once, then passes that one detached
-`snapshot`/`source_refs`/`records`/`relations` tree to `semantic_query.evaluate`. The evaluator imports only
+`snapshot`/`source_refs`/`records`/`relations` tree to `semantic_query.evaluate`. A derived index can contain
+records from a caller-supplied execution observation. The evaluator imports only
 `linkedspec.json`. It cannot reach retained source text/maps/outcomes, parser/compiler/staged sidecars,
 AST/ActionIR, compiled regexes, generated implementation, emitter/loader/executor, runtime observation, trace or
 diagnostic sinks, paths, environment, time, randomness, callbacks, or host identity; it cannot parse, compile,
@@ -53,11 +54,12 @@ execute, observe, or enable trace.
 Leaf `.10.7.5.2` extended this same evaluator with relations, cursors, non-default page sizes, non-default
 budgets, portable typed errors, deterministic prefixes, and the other ten static hashes; see
 [[lua-semantic-query-traversal]]. Leaf `.10.7.5.3` adds explicit raw JSON-kind validation, all 26 malformed
-boundaries, and the complete public typed/raw-neutral API. Runtime events remain `.10.7.6`.
+boundaries, and the complete public typed/raw-neutral static API. `.10.7.6` added runtime observations, and
+`.10.7.7` admitted the composed implementation on both Lua runtimes.
 
-The focused suite passes 159 assertions unchanged on both ABIs. The seven semantic suites compose at 1,080 per
+At `.10.7.5.1`, the focused suite passed 159 assertions on each ABI. The seven semantic suites composed at 1,080 per
 ABI: source 380, outcome 122, graph 64, remaining static 122, call core 136, staged/generated 97, and query 159.
-The complete Lua gate passes package `1..177` per ABI, PUC primary 66x2, corpus 105/105, and repository-volume
+The complete Lua gate passed package `1..177` per ABI, PUC primary 66x2, corpus 105/105, and repository-volume
 storage proof.
 
 Related facts: [[lua-semantic-query-authority-map]], [[lua-semantic-introspection-authority-map]],
