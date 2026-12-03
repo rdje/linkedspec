@@ -313,6 +313,106 @@ opens rule scopes and emits generated entry and family marks inside its protecte
 after a rule opens close its scope and restore indentation. The focused Lua cases cover both generated marks and
 a reentrant validation writer before independent verification under `.2.30.3`.
 
+### Independent trace closeout
+
+At `e040ce4df`, `.2.30.3` independently checks nested operation and formatter failures, disabled tracing, native and
+emitted `exit_now`, and partial mirror delivery. Run this chunk with the managed Lua launcher on both hosts. Pass
+one fresh repository-local directory as the first argument, containing one empty subdirectory named `blocked`.
+
+```lua
+local ls = require('linkedspec')
+local scope = require('linkedspec.trace_support')
+local config = ls.trace_config_enabled(ls.TRACE_DEBUG)
+local primary, writer_failure = {}, {}
+local quiet = ls.trace_emitter(ls.trace_config_disabled(), { stdout_writer = function() error(writer_failure, 0) end })
+local function operation_error() error(primary, 0) end
+local ok, failure = pcall(scope.run, quiet, 'quiet', '', operation_error, 'finished')
+assert(not ok and failure == primary and #ls.trace_events(quiet) == 0)
+
+local nested = ls.trace_emitter(config, { stdout_writer = function(line)
+  if line:find('<- inner ', 1, true) then error(writer_failure, 0) end
+end })
+local function fails_as(operation, formatter, expected)
+  local accepted, failure = pcall(scope.run, nested, 'inner', '', operation, formatter)
+  assert(not accepted and failure == expected)
+end
+assert(scope.run(nested, 'outer', '', function()
+  fails_as(operation_error, 'finished', primary)
+  fails_as(function() return true end, function() error(nil, 0) end, nil)
+  fails_as(function() return true end, function() return false end,
+    'TraceSupportException: computed success details must be a string')
+  ls.log_trace_output(nested, ls.TRACE_LOW, 'inside outer')
+  return 'complete'
+end, 'finished') == 'complete')
+local lines = ls.trace_lines(nested)
+assert(#lines == 9 and lines[8] == '[LOW][log]   log_output inside outer\n')
+assert(lines[9] == '[HIGH][exit] <- outer finished\n')
+
+local compiled = ls.compile_spec(ls.parse_spec('Top::\n /x/\n E { exit_now(23) }\n'))
+local engine = ls.runtime_engine(compiled)
+local load_source = loadstring or load
+local generated = assert(load_source(ls.emit_lua_source(compiled, 'trace-closeout.spec')))()
+for _, parse in ipairs({ function(options) return ls.runtime_parse(engine, 'x', options) end,
+  function(options) return generated.execute('x', options) end }) do
+  local emitter = ls.trace_emitter(config, { stdout_writer = function(line)
+    if line:find('<- lua_runtime:parse ', 1, true) then error(writer_failure, 0) end
+  end })
+  ok, failure = pcall(parse, { trace = emitter })
+  assert(not ok and ls.is_runtime_exit_now(failure) and failure.status == 23)
+  local events = ls.trace_events(emitter)
+  assert(events[#events].topic == 'lua_runtime:parse' and events[#events].kind == 'exit')
+end
+
+local path = arg[1] .. '/trace.log'
+local saved_path = arg[1] .. '/saved.log'
+local blocked_path = arg[1] .. '/blocked'
+local delivered = {}
+local mirror = ls.trace_emitter(ls.with_trace_sink_mode(ls.with_trace_file(config, path), ls.TRACE_MIRROR), {
+  stdout_writer = function(line) delivered[#delivered + 1] = line end,
+})
+assert(os.rename(path, saved_path))
+assert(os.rename(blocked_path, path))
+local spec = ls.parse_spec('Only:\n /x/\n')
+ok, failure = pcall(ls.validate_spec, spec, { trace = mirror })
+assert(not ok and ls.is_trace_error(failure))
+assert(#delivered == 1 and delivered[1]:find('[enter]', 1, true))
+assert(#ls.trace_events(mirror) == 0 and #ls.trace_lines(mirror) == 0)
+assert(os.rename(path, blocked_path))
+assert(os.rename(saved_path, path))
+assert(ls.validate_spec(spec, { trace = mirror }) == nil)
+local file = assert(io.open(path, 'rb'))
+local bytes = assert(file:read('*a'))
+assert(file:close())
+assert(bytes == table.concat(ls.trace_lines(mirror)))
+assert(table.concat(delivered, '', 2) == bytes)
+```
+
+### Entry-rule diagnostic during failed decision delivery
+
+At `e040ce4df`, both hosts lose the entry-rule diagnostic if delivery of the rejection decision fails before parse
+scope entry. `interpreter.runtime_parse` emits the decision before it raises the typed error. `.2.30.6` owns the repair.
+
+```lua
+local ls = require('linkedspec')
+local compiled = ls.compile_spec(ls.parse_spec('Top::\n /x/\n'))
+local engine = ls.runtime_engine(compiled)
+local loader = loadstring or load
+local generated = assert(loader(ls.emit_lua_source(compiled, 'entry-failure.spec')))()
+local marker = {}
+local config = ls.trace_config_enabled(ls.TRACE_DEBUG)
+local function options(writer)
+  return { top_rule = 'Absent', trace = ls.trace_emitter(config, { stdout_writer = writer }) }
+end
+local ok, failure = pcall(ls.runtime_parse, engine, 'x', options(function() end))
+assert(not ok and ls.is_runtime_interpreter_error(failure) and failure.diagnostic.code == 'entry_rule_not_found')
+ok, failure = pcall(ls.runtime_parse, engine, 'x', options(function() error(marker, 0) end))
+assert(not ok and failure == marker)
+ok, failure = pcall(generated.execute, 'x', options(function() end))
+assert(not ok and ls.is_generated_source_error(failure) and failure.code == 'entry_rule_not_found')
+ok, failure = pcall(generated.execute, 'x', options(function() error(marker, 0) end))
+assert(not ok and ls.is_generated_source_error(failure) and failure.code == 'generated_execution_failed')
+```
+
 # Focused proof and limits
 
 Five existing tests selected from unchanged `lua/test/run.lua` pass on installed

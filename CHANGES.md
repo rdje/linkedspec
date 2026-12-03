@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-03 — independently verify Lua trace scope repairs
+
+LUA-STARTUP-READING.2.30.3 verifies scope cleanup and records the separate
+entry-rule rejection delivery gap for repair.
+
 ## 2026-12-03 — restore Lua trace scopes after failed entry delivery
 
 LUA-STARTUP-READING.2.30.5 discards failed scope enters from retained traces and

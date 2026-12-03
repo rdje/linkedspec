@@ -448,6 +448,9 @@ If the writer throws during enter delivery, the operation stops and the emitter 
 retained events and lines. Other events emitted by the writer remain available. If a generated entry or family
 marker fails after the rule scope opens, the interpreter closes the rule scope and restores the enclosing
 indentation. A sink may have received bytes before it reported the failure.
+For example, the stdout side of a mirrored sink can receive an enter line before
+the file write fails. The emitter discards the failed enter and remains usable
+when file delivery is restored.
 
 ```lua
 local ls = require("linkedspec")
@@ -460,6 +463,11 @@ local ok, failure = pcall(ls.validate_spec, spec, { trace = emitter })
 assert(not ok and failure == writer_error)
 assert(#ls.trace_events(emitter) == 0 and #ls.trace_lines(emitter) == 0)
 ```
+
+Entry selection runs before the parse scope opens. If a requested rule is missing
+and the writer also fails while reporting the rejection, the native path can
+lose `entry_rule_not_found`. The generated path can report `generated_execution_failed`
+in its place. Lua `.2.30.6` owns that decision-delivery repair.
 
 ## Future variant trace parity checklist
 

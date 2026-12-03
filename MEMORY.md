@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `033def7454d03f18f71dab411e265ee1069edba0` — clean activation for Lua trace entry cleanup.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.30.5`, subject `LUA-STARTUP-READING.2.30.5: restore trace scopes after failed entry delivery`.
-- active_work_unit: `LUA-STARTUP-READING.2.30.3` owns independent trace failure verification.
+- activation_commit: `e040ce4dff070687c806296269f29327c0c7f91b` — clean activation for independent Lua trace proof.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.30.3`, subject `LUA-STARTUP-READING.2.30.3: independently verify Lua trace scope repairs`.
+- active_work_unit: `LUA-STARTUP-READING.2.30.6` owns pre-scope entry selection error precedence.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Independently verify the completed Lua trace entry and exit repairs together.
+- next_action: Preserve the native and emitted entry-rule diagnostics when the rejection decision writer also fails.
 - in_flight_uncommitted: None.
-- latest_checkpoint: Lua trace entry and exit repairs pass focused proof on PUC 5.4.8 and LuaJIT. Independent `.2.30.3` is next. GitHub About is published and verified under REPO-HYGIENE.28. Independent .2.28.3/.2.29.3 and .2.32.2 through .2.35.2 remain deferred.
+- latest_checkpoint: Lua trace scope repairs pass independent replay on PUC 5.4.8 and LuaJIT. `.2.30.6` owns the verified pre-scope diagnostic loss. GitHub About is published and verified under REPO-HYGIENE.28. Independent .2.28.3/.2.29.3 and .2.32.2 through .2.35.2 remain deferred.
 - current_home: docs/knowledge/lua-declaration-trace-reading-and-validation-gaps.md owns both public reproductions.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.

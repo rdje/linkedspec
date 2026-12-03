@@ -906,12 +906,12 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Activation: `46152b3fa9612bdaf2a88acbdcd73f315d7a02d7`.
   Goal: Reconcile the remaining .1.21/.1.22 parser, frontend and native-loader guidance.
   Dependencies: .2.1.2.
-  Acceptance: Date old 60/60, descriptor, trace and generated-mode claims against current owners. Preserve historical proof. Keep later parent extensions open.
+  Acceptance: Exact closed scope at `6107d4fa0:docs/tasks/LUA-STARTUP-READING.md`.
   Verification tier: `focused`
   Focused checks: Native resolution and call coverage contracts, exact Lua book example on PUC 5.4.8 and LuaJIT, mdBook.
   Canonical trigger: Push.
   Claim verification: none: Historical evidence dates and deterministic book example.
-  Verification: Five cards follow current interfaces and retain dated counts. Exact markerless book example and both contract checks pass.
+  Verification: Five cards aligned; markerless example and both contracts pass.
   Commit: `LUA-STARTUP-READING.2.1.3: correct Lua frontend and loader guidance`
 
 - ID: `LUA-STARTUP-READING.2.1.4`
@@ -919,7 +919,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Activation: `6107d4fa0427c53af731f87f7ba8bc19cc30cd49`.
   Goal: Reconcile staged parsing guidance from .1.23 and staged registry and execution guidance from .1.25.
   Dependencies: .2.1.3.
-  Acceptance: Preserve historical proof, qualify staged copy limits, and route admitted APIs and carriers to their owners. Keep separate trace guidance open.
+  Acceptance: Exact closed scope at `1489d3dde:docs/tasks/LUA-STARTUP-READING.md`.
   Claim verification: none: Documentation reconciliation of existing contract owners.
   Verification tier: `focused`
   Focused checks: Committed Lua staged consumer on both hosts, neutral/public staged checker and mdBook.
@@ -3757,8 +3757,8 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Status: `pending`
   Goal: Preserve primary trace failures and close scopes on formatter rejection.
   Dependencies: Startup .3/.4/.5 and supported-PUC .2.2; reading .1.25. Keep existing healthy-writer behavior and caller-owned sink semantics.
-  Evidence: Historical writer-error replacement and formatter-result indentation leaks are recorded in `docs/knowledge/lua-declaration-trace-reading-and-validation-gaps.md#trace-error-precedence-and-scope-cleanup`.
-  Children: `.2.30.1-.2.30.5`.
+  Evidence: Exact trace observations in the `.2.30.4` card.
+  Children: `.2.30.1-.2.30.6`.
   Acceptance: Preserve typed primary errors and balanced scopes. Expose secondary failures through a supported channel if needed. Independent replay remains `.2.30.3`.
   Verification: `pending`
   Commit: `pending`
@@ -3792,12 +3792,17 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   TOOLBOX acceptance: Exact closed checklist at `292ff31a0:docs/tasks/LUA-STARTUP-READING.md`.
 
 - ID: `LUA-STARTUP-READING.2.30.3`
-  Status: `pending`
+  Status: `done`
+  Activation: `e040ce4dff070687c806296269f29327c0c7f91b`.
   Goal: Verify trace cleanup and failure precedence independently.
   Dependencies: Startup .3/.4/.5 and supported-PUC .2.2; reading .1.25. .2.30.1/.2/.4/.5 completed.
-  Acceptance: Cover quiet/healthy/failing writers, nested scopes, operation errors, formatter errors and invalid formatter values. Verify original identities, event/line order, subsequent indentation and relevant public pipeline callers; update qualified book claims and run required closeout proof.
-  Verification: `pending`
-  Commit: `pending`
+  Acceptance: Exact scope at `e040ce4df:docs/tasks/LUA-STARTUP-READING.md`.
+  Verification tier: `focused`
+  Focused checks: Committed trace selection, independent sink and runtime cases, mdBook.
+  Canonical trigger: Push.
+  Claim verification: none: Deterministic scope and error checks.
+  Verification: 23 committed cases and independent replay pass on both hosts. Pre-scope rejection gap goes to .6.
+  Commit: `LUA-STARTUP-READING.2.30.3: independently verify Lua trace scope repairs`
 
 - ID: `LUA-STARTUP-READING.2.30.4`
   Status: `done`
@@ -3825,14 +3830,15 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Canonical trigger: Push.
   Verification: Three RED per host, then 23 trace cases and 1028 staged assertions pass per host.
   Commit: `LUA-STARTUP-READING.2.30.5: restore trace scopes after failed entry delivery`
+  TOOLBOX acceptance: Exact closed checklist at `e040ce4df:docs/tasks/LUA-STARTUP-READING.md`.
 
-  TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Failed enter or generated mark leaves open trace state.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Enter records precede delivery; generated marks preceded protected execution.
-  - [x] **FIX** — Roll back failed enter and protect rule entry marks.
-  - [x] **ADDRESSED (verified)** — Both hosts pass via `tools/run_lua_project_data.sh`.
-  - [x] **NO REGRESSION** — Reentrant and healthy events retain order.
-  - [x] **LOCKSTEP** — Book and trace facts match behavior.
+- ID: `LUA-STARTUP-READING.2.30.6`
+  Status: `pending`
+  Goal: Preserve entry-rule diagnostics when the rejection decision writer fails.
+  Evidence: Exact native and emitted repro in the `.2.30.4` card.
+  Acceptance: Keep `entry_rule_not_found` and the retained rejection decision on both Lua hosts.
+  Dependencies: .2.30.3.
+  Claim verification: none: Deterministic diagnostics.
 
 ## Capacity proposal .4.1
 
@@ -3882,7 +3888,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.30.3` | `pending` | Independently verify the completed Lua trace repairs. |
+| 1 | `LUA-STARTUP-READING.2.30.6` | `pending` | Preserve entry-rule diagnostics when rejection delivery fails. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |

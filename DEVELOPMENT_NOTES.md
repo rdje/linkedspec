@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-03 — independently replay Lua trace scope cleanup
+
+Both hosts pass the committed trace selection and the independent nested,
+typed exit and partial mirror cases. The pre-scope entry-rule decision can
+still lose its diagnostic when the writer fails. `.2.30.6` owns that repair.
+
 ## 2026-12-03 — verify Lua trace entry cleanup
 
 Three original cases fail on both Lua hosts before the repair. All 23 selected
