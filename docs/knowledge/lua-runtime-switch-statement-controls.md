@@ -40,4 +40,4 @@ Malformed structure raises a runtime interpreter error with:
 ## Links
 
 - Owner: [[LUA-BACKEND-PARITY]] `.4.3.6.3.2`.
-- Next statement-control leaf: [[LUA-BACKEND-PARITY]] `.4.3.6.3.3`.
+- The following implementation milestone was [[LUA-BACKEND-PARITY]] `.4.3.6.3.3`.

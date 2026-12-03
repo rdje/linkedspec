@@ -37,4 +37,4 @@ continue, matching generated Perl. See [[cross-backend-attached-while-boundary-d
 
 - Owner: [[LUA-BACKEND-PARITY]] `.4.3.6.3.3`.
 - Original contract: [[terse-attached-while-split-ground-truth]].
-- Next Lua leaf: [[LUA-BACKEND-PARITY]] `.4.3.6.4`.
+- The following implementation milestone was [[LUA-BACKEND-PARITY]] `.4.3.6.4`.

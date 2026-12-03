@@ -24,8 +24,9 @@ Bare assignment and `set` replace competing stores. Bare push/`+=`, three-argume
 statement set-key mutation, array-end methods, and standalone collection transforms validate the current runtime
 kind, update the binding, and return or internally store a copied post-operation value. Missing array/harray
 targets create only the required kind.
-Incompatible existing values raise `binding_kind_mismatch` with stable code, identifier, expected-kind, and
-actual-kind fields. Saved mutation results remain independent from later updates.
+Helper mutations report an incompatible binding as `binding_kind_mismatch` with `identifier`, `expected_kind`,
+and `actual_kind`. Direct indexed assignment reports a wrong-kind root as `nested_write_kind_conflict` with
+`binding`, `expected_kind`, and `actual_kind`. Saved mutation results remain independent from later updates.
 
 Registered compiled rules retain precedence for ambiguous `push(name, target)`: the rule executes and its result is
 appended to the target binding. Otherwise the first name is the array binding. Minimal pure array dispatch supplies

@@ -23,10 +23,12 @@ through the same private storage class. An incompatible current value raises
 `binding_kind_mismatch` with stable `identifier`, `expected_kind`, and
 `actual_kind` fields.
 
-Direct `target[key] = value` harray assignment uses that same binding seam and
-yields an independent post-operation snapshot in value positions. Later direct
-or nested mutations do not change saved results. Existing numeric array-index
-assignment remains supported through its array path.
+Direct `target[key] = value` uses the indexed-write planner and yields an
+independent post-operation snapshot in value positions. A wrong-kind root
+raises `nested_write_kind_conflict` with `binding`, `expected_kind`, and
+`actual_kind`. For example, an integer root reports `actual_kind = "integer"`.
+Later direct and nested mutations preserve saved snapshots. Numeric array
+indexes continue to select the array path.
 
 Statement context is the semantic boundary. Assigned or nested
 `set_key(source, key, value)` and receiver `source.set_key(key, value)` remain

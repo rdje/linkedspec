@@ -670,7 +670,9 @@ return(payload);
 > selector forms are shown here only as migration examples. Every tracked `.spec` file and executable embedded
 > source is already selector-free.
 
-The Perl, Rust, Dart, Julia, and Lua backends now execute those selector-free replacements. Their bare array/harray mutations auto-create an absent target of the required kind, return the updated typed binding, and fail an existing incompatible binding with `binding_kind_mismatch`. Mutation results are independent snapshots, so saving an earlier result does not let a later mutation retroactively change it:
+The Perl, Rust, Dart, Julia, and Lua backends execute those selector-free replacements. Helper mutations create
+an absent target of the required kind, return the updated typed binding, and report an incompatible target as
+`binding_kind_mismatch`. The returned value is a snapshot.
 
 ```text
 first = push(items, "a");          # first == ["a"]
@@ -680,6 +682,11 @@ parts = split("a,b", ",");         # pure split
 split(stored_parts, "c,d", ",");  # mutable split; stored_parts == ["c", "d"]
 answer = set(saved, ["b", "a"]).sorted().first;  # answer == "a"
 ```
+
+In Lua, `set_key(target, "key", value)` used as a statement reports `binding_kind_mismatch` when `target`
+already holds an incompatible value. The indexed form `target["key"] = value` reports
+`nested_write_kind_conflict` for a wrong-kind root. With an integer root, its diagnostic identifies the target
+in `binding` and gives `actual_kind = "integer"`.
 
 Exact selector rejection intentionally followed backend enablement: all five backends execute the same bare forms, every tracked `.spec` file and executable embedded source has migrated, and all five structurally reject the removed `array(IDENTIFIER)` / `hash(IDENTIFIER)` forms. This ordering is migration safety, not an unresolved language decision.
 

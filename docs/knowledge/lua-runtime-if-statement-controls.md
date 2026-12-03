@@ -39,4 +39,4 @@ Portable aliases are `i/elif` for marker chains and `when/otherwise` for attache
 ## Links
 
 - Owner: [[LUA-BACKEND-PARITY]] `.4.3.6.3.1`.
-- Next statement-control leaf: [[LUA-BACKEND-PARITY]] `.4.3.6.3.2`.
+- The following implementation milestone was [[LUA-BACKEND-PARITY]] `.4.3.6.3.2`.

@@ -25,5 +25,7 @@ now admitted through the same evaluator. Aggregate reducers use a separate typed
 module, so their one-array contract does not weaken scalar helper arity.
 
 The Lua test reads `capability_conformance/scalar_numeric_contract.json`, executes its exact `spec_source`, and
-compares the complete returned JSON value with `expected`. The composed checker then runs the same contract through
-all six runtime variants, so admission means exact structured results rather than similar happy paths.
+compares the complete returned JSON value with `expected`. The composed checker runs the same 55 cases through
+all six runtime variants. Those cases established the common fixture. Later magnitude tests found wraparound in
+PUC Lua integer operations. `LUA-STARTUP-READING.2.13.1.1-.4` repaired the measured scalar and reducer paths
+with focused checks on both Lua runtimes. Independent carrier and magnitude verification is owned by `.2.13.2`.
