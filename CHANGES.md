@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-03 — align Lua matching and trace guidance
+
+LUA-STARTUP-READING.2.1.16 documents the repaired regex diagnostics,
+current root-selection errors, and admitted full-pipeline tracing.
+
 ## 2026-12-03 — align Lua callable and emitter guidance
 
 LUA-STARTUP-READING.2.1.15 dates callable and generated-source admission

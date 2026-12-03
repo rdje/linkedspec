@@ -27,8 +27,9 @@ node type `RuntimeInterpreterException`. Its optional `error.diagnostic` is a ty
 - optional caller-owned `spec_name` and `spec_path`;
 - `top_rule`, deepest available `rule_label`, and `handler_source_label`.
 
-`runtime_engine(compiled, { spec_name = ..., spec_path = ... })` stores source identity for failures only. Specific
-stages include `top_rule_selection`, `runtime_input`, `rule_lookup`, and `runtime_execution`. Lua handler identity
+`runtime_engine(compiled, { spec_name = ..., spec_path = ... })` stores source identity for failures only. An unknown
+entry reports `select_entry_rule` / `entry_rule_not_found`. A spec with no rules reports `validate_spec` /
+`no_rules_defined`. Other stages include `runtime_input`, `rule_lookup`, and `runtime_execution`. Lua handler identity
 uses `lua_runtime` without a rule or `lua_runtime:rule:<label>` when a rule is known.
 
 Each rule wrapper attaches a fallback diagnostic before its local context is discarded. If a child or direct
@@ -41,9 +42,9 @@ the entire stack unwinds.
 are omitted. Existing textual `tostring(error)` / `error.message` content and all successful `RuntimeParseResult`
 fields remain unchanged.
 
-PUC Lua and LuaJIT pass the same 126/126 suite, including exact missing-rule JSON, nested child attribution,
+The original `.4.4.1` checkpoint passed 126/126 on PUC Lua and LuaJIT, including exact missing-rule JSON, nested child attribution,
 richer lookup preservation, empty-state selection, strict invalid-input attribution, optional source identity,
-runtime-error JSON, and successful-result preservation. Public status is `runtime-structured-diagnostics`.
+runtime-error JSON, and successful-result preservation. Its milestone status was `runtime-structured-diagnostics`.
 
 Related facts: [[lua-runtime-diagnostics-trace-split]], [[dart-runtime-structured-diagnostics]],
 [[julia-runtime-structured-diagnostics]], [[rust-runtime-structured-diagnostics]],
@@ -64,4 +65,5 @@ REVIEW.md; readonly recovery uses review_qualified2.py in that packet.
 
 November13 selected-field qualification: [[lua-raw-error-observation-scope]] records the eight-case/four-route old-current companion and the original scopes of eight function-grammar result-guard normals. Earlier counts/observations remain dated; no all-native-field, retrospective custody or fresh-process credit is added. Selected normal128 per installed host and specific legacyRED1/rawGREEN0 pass; broader native4.2/SESSION5 and current discovery4.1 remain separate.
 
-The original126-suite result above remains dated history. The current focused recipe avoids the known unsafe full Lua formatter path, still owned by LUA-STARTUP-READING.2.3; declared5.4 remains separately owned.
+The November probe excluded the then-defective native regex formatter. `LUA-STARTUP-READING.2.3` repaired and
+verified that path on both admitted Lua runtimes.

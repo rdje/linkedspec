@@ -189,10 +189,11 @@ trace observes the entry boundary. Route proof and omission-sensitive topology a
 `.9.1.1.2.3.3`.
 
 Lua emits `lua_runtime:entry_rule_selection` at low level before it creates runtime context or enters the parse
-scope. Native, loaded, normalized-AST, generated-v1, and freshly emitted traced calls therefore report the same
+scope. Native, loaded, normalized-AST, generated-v2, and freshly emitted traced calls report the same
 invocation-local selector. Success details are `requested=... effective=... basis=...`; failure details are
-`requested=... effective=<none> stage=... code=...`. PUC Lua and LuaJIT produce the same event. Quiet tracing
-remains empty, and caller-owned emitters are reused rather than replaced.
+`requested=... effective=<none> stage=... code=...`. An unknown rule reports `select_entry_rule` /
+`entry_rule_not_found`. A zero-rule spec reports `validate_spec` / `no_rules_defined`. PUC Lua and LuaJIT produce the
+same event. Quiet tracing records no events, and the runtime reuses the caller's emitter.
 
 Example Rust usage:
 

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua callable and emitter guidance follows completed admission.
+Lua matching and trace guidance reflects current diagnostics and root-selection events.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.1.15 verifies fixed-arity and variadic calls in one emitted book example.
+LUA-STARTUP-READING.2.1.16 verifies regex diagnostics, raw errors and root-selection routes on both runtimes.
 
 ## Next Action
 
-Date Lua matching, diagnostics and trace guidance under LUA-STARTUP-READING.2.1.16.
+Align Lua capture, helper and runtime guidance under LUA-STARTUP-READING.2.1.17.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.1.16 — Lua trace guidance gives the portable stage and code for both entry failures.
 - LUA-STARTUP-READING.2.1.15 — The emitted book example preserves fixed and variadic values.
 - LUA-STARTUP-READING.2.1.14 — Lua loading documents zero-rule rejection and validates a nested sparse argument.
 - LUA-STARTUP-READING.2.1.13 — Lua CLI admission is dated and the book reflects the current corpus offsets.
@@ -29,7 +30,6 @@ Date Lua matching, diagnostics and trace guidance under LUA-STARTUP-READING.2.1.
 - LUA-STARTUP-READING.2.30.5 — Failed entries discard only their attempt or close the opened scope on both hosts.
 - LUA-STARTUP-READING.2.30.4 — Native and emitted runtime preserve primary failures during trace exit.
 - LUA-STARTUP-READING.2.1.5 — Trace docs now describe quiet setup, scoped failure precedence and both open sink-failure gaps.
-- LUA-STARTUP-READING.2.1.4 — The staged book and canonical cards distinguish function-body loading from authored jobs.
 
 ## History
 

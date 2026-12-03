@@ -846,7 +846,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Status: `pending`
   Goal: Correct stale present-tense Lua README, canonical guidance and stale source comments while preserving historical evidence.
   Completed `.2.1.1-.5` scope: README, frontend, loader, staged and trace guidance. Exact closed intake and its source pointers remain at `1489d3dde:docs/tasks/LUA-STARTUP-READING.md`.
-  Children: `.2.1.1-.2.1.16`
+  Children: `.2.1.1-.2.1.17`
   Dependencies: Startup .3/.4/.5 and the complete Lua README reading before source-document repair.
   `.2.1.6/.7` close `.1.28-.1.30` wording. `.2.1.8` owns `.1.31`; exact intake at `a35c8106a:docs/tasks/LUA-STARTUP-READING.md`.
   `.2.1.9` owns `.1.33` Lua MCP guidance; exact intake at `74919a430:docs/tasks/LUA-STARTUP-READING.md`.
@@ -857,7 +857,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   `.2.1.14` owns `.1.39` Lua frontend and registry guidance; exact intake at `27f3e2c6b:docs/tasks/LUA-STARTUP-READING.md`.
   `.2.1.15` owns `.1.40` Lua fixed, variadic and emitted guidance; exact intake at `fe04c8b09:docs/tasks/LUA-STARTUP-READING.md`.
   `.2.1.16` owns `.1.41` Lua matching, diagnostics and trace guidance; exact intake at `9a73ed7e7:docs/tasks/LUA-STARTUP-READING.md`.
-  Reading .1.42 extension: lua-capture-cursor-runtime-audit and punctuation-light-zero-argument-calls retain future generated-source wording despite the admitted emitter/runtime; the capture audit also retains a next diagnostic owner. lua-string-helper-parity-closeout still presents numeric helpers as the next active frontier and shipped-fixture admission as future; lua-helper-regex-split-mutation-preflight retains present-tense missing runtime mechanisms despite its implementation updates. Date these exact stages and qualify invalid-pattern guarantees against .2.3. lua-runtime-harray-tree-callbacks says any non-harray receiver returns null although its generalized dispatcher admits array roots; qualify that sentence to the harray route and preserve the exact cross-kind leaf contract. Existing .1.9 explicit-callable and .2.33 malformed-container qualifications remain; do not rewrite historical proof.
+  `.2.1.17` owns `.1.42` Lua capture, helper and runtime guidance; exact intake at `24019e103:docs/tasks/LUA-STARTUP-READING.md`.
   Reading .1.43 extension: lua-runtime-named-harray-mutation still describes direct indexed writes through the earlier shared harray seam; current package proof distinguishes direct nested_write_kind_conflict with binding/integer fields from statement set_key binding_kind_mismatch. Qualify that direct-route description and the uniform-binding card generic wrong-kind wording against the nested-write owner, preserving valid copied snapshots. Qualify scalar-numeric broad portable-result wording against already-measured .2.13 finite integer arithmetic overflow; the exact 55-case neutral fixture remains valid evidence, not an all-integer proof. Date if/switch/while next-leaf links as historical sequencing; their current control behavior remains unchanged.
   Reading .1.44 extension: lua-semantic-compilation-foundation retains graph/query/observation/admission as later work despite admitted successors; lua-semantic-call-staged-projection-plan and lua-semantic-staged-generated-projection retain private-stage/no-public/next-query wording and the earlier128 core count, while current core136 and full97 tests pass. Date those stage statements and retain exact 18/16 versus22/25 scope. lua-semantic-query-kernel still calls runtime events future and its159 suite current despite already-recorded public/observed successors; this reading only executes its SHA prefix, so it adds no fresh full-query claim. Qualify blanket source-correlation and diagnostic-copy wording against existing .2.14/.2.17/.2.18 and startup .67.2 owners, and array-transform scalar-text wording against .2.9. No old card or production repair occurs here.
   Acceptance: Remove the false current failure projection, distinguish historical counts from current guidance, preserve useful unique history through canonical pointers, and independently verify the resulting public wording and native command examples.
@@ -1052,8 +1052,18 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `LUA-STARTUP-READING.2.1.15: align Lua callable and emitter guidance`
 
 - ID: `LUA-STARTUP-READING.2.1.16`
-  Status: `pending`
+  Status: `done`
   Goal: Date Lua matching, diagnostics and trace guidance from .1.41.
+  Verification tier: `focused`
+  Focused checks: Dual Lua regex diagnostics, raw errors and root routes, root contract and mdBook.
+  Canonical trigger: Documentation only.
+  Claim verification: none: Historical documentation alignment.
+  Verification: Native regex, 128 raw error and 124 root checks per ABI; neutral and mdBook pass.
+  Commit: `LUA-STARTUP-READING.2.1.16: align Lua matching and trace guidance`
+
+- ID: `LUA-STARTUP-READING.2.1.17`
+  Status: `pending`
+  Goal: Align Lua capture, helper and runtime guidance from .1.42.
 
 - ID: `LUA-STARTUP-READING.2.2`
   Status: `done`
@@ -3996,7 +4006,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.1.16` | `pending` | Date Lua matching, diagnostics and trace guidance. |
+| 1 | `LUA-STARTUP-READING.2.1.17` | `pending` | Align Lua capture, helper and runtime guidance. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |

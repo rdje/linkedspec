@@ -19,8 +19,8 @@ reverify: "bash tools/run_lua_local.sh && rg -n 'lua_runtime:(rule|regex_match|c
 `LUA-BACKEND-PARITY.4.4.3` instruments the existing Lua interpreter behind the
 optional caller-owned trace emitter; there is no parallel traced runtime.
 
-At `high`, execution emits balanced parse/rule scopes and lifecycle-block
-marks. At `debug`, it emits regex match/no-match decisions, action/blind
+With healthy trace delivery, execution emits balanced parse/rule scopes and lifecycle-block
+marks at `high`. At `debug`, it emits regex match/no-match decisions, action/blind
 child-dispatch decisions, recursion-cutoff decisions, all four cursor-control
 transitions, successful and unusable source-boundary events, governed helper
 mark/capture positions, and post-mutation rule-slot capture/named-mark events.
@@ -30,11 +30,13 @@ lifecycle-line, boundary-span, helper, arity, and rule-slot identity where the
 mechanism provides it. Public cursor/capture values remain Unicode-character
 based; internal trace spans report the byte offsets used by the Lua runtime.
 
-Disabled or absent emitters remain no-ops. Focused dual-ABI tests prove exact
+Disabled emitters deliver no events or lines. An explicitly requested file reset
+still runs during emitter creation. Focused dual-ABI tests prove exact
 traced/untraced result JSON across successful, no-match, action-dispatch,
-blind-dispatch, and recursion-cutoff paths. The public mechanism status is
-`runtime-trace-events`; full frontend/compiler/function/staged propagation is
-still dependency-gated under `.5.3`.
+blind-dispatch, and recursion-cutoff paths. The `.4.4.3` milestone published
+`runtime-trace-events`. [[lua-native-full-pipeline-trace]] records the completed
+frontend, compiler, function and staged propagation. Trace writer and formatter
+failure behavior is covered in [[lua-declaration-trace-reading-and-validation-gaps]].
 
 Related facts: [[lua-trace-controls-sinks]],
 [[lua-runtime-diagnostics-trace-split]], [[julia-runtime-trace-events]],

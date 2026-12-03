@@ -30,10 +30,10 @@ The shared PUC Lua/LuaJIT gate also locks positive and fixed-width negative
 lookbehind, including the one-character form used by `spec.spec`.
 
 `tools/build_lua_native.sh` compiles the same binding separately for PUC Lua and
-LuaJIT. `tools/run_lua_local.sh` writes both module pairs below one unique managed
-repository temporary root, selects the matching `LUA_CPATH`, and removes the root
-on every exit. `tools/run_lua_project_data.sh` supplies the same contract for one
-targeted ABI command. Matching is in-process; no shell matcher, LuaRocks tree,
+LuaJIT. `tools/run_lua_local.sh` builds PCRE2, filesystem and MCP system modules
+for each ABI below managed repository scratch. It selects the matching
+`LUA_CPATH` and removes the build directories on exit. `tools/run_lua_project_data.sh`
+supplies the same contract for one targeted ABI command. Matching is in-process; no shell matcher, LuaRocks tree,
 checked binary, or global install exists.
 
 `compile_runtime_regex_alternation(...)` accepts pattern lists or a
@@ -46,8 +46,10 @@ explicit zero-width state.
 Typed immutable registers keep entry and local matches separate, seed child
 entry state from caller-local state, track cursor/capture anchors, and detect
 zero progress. Absence is `nil`; a real zero-width `[0, 0)` match is a present
-typed record. Invalid patterns, UTF-8 input, character-boundary offsets, modes,
-and foreign-input match records are typed failures.
+typed record. Malformed UTF-8 input, invalid character-boundary offsets or modes, and foreign-input
+match records are typed failures. `LUA-STARTUP-READING.2.3` repaired native pattern
+failure formatting. The public `regex_compile` error carries the alternative
+index, pattern, PCRE2 message, and the provider's byte offset in its message.
 
 Related facts: [[lua-project-data-ssd-storage]], [[lua-toolchain-package-policy]], [[spec-regex-feature-contract]],
 [[lua-compiled-spec-state]], [[julia-runtime-matching-state]],
