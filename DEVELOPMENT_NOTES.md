@@ -10,6 +10,11 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-03 — verify Lua write vivification guidance
+
+Both Lua runtimes pass 525 assertions. Neutral write and public mutation checks
+pass, and the book renders the retained-frame guidance.
+
 ## 2026-12-03 — verify Lua typed-source consumer guidance
 
 Both Lua runtimes pass the typed-source suite. The neutral checker, exact

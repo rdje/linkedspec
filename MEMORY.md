@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `9dffe8c705e048e0550c895cc4064d94a900313a` — clean activation for Lua typed-source admission history.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.1.23`, subject `LUA-STARTUP-READING.2.1.23: date Lua typed-source consumer admission`.
-- active_work_unit: `LUA-STARTUP-READING.2.1.24` owns Lua write vivification guidance from .1.50.
+- activation_commit: `757f90527ad5bcfd7ad653cdb829d2aa56dd61d7` — clean activation for Lua write vivification guidance.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.1.24`, subject `LUA-STARTUP-READING.2.1.24: align Lua write vivification guidance`.
+- active_work_unit: `LUA-STARTUP-READING.2.1.25` owns Lua progressive span-dispatch guidance from .1.51.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Date write vivification public admission and align the failure-state fixture guidance.
+- next_action: Date progressive span-dispatch milestones and scope the fixture proof.
 - in_flight_uncommitted: None.
-- latest_checkpoint: Lua .2.1.23 dates typed-source admission and verifies both runtime routes. REPO-HYGIENE.29 retires obsolete renders and .28 publishes GitHub About. Trace repair .2.30.6 is closed. Independent .2.28.3/.2.29.3 and .2.32.2 through .2.35.2 remain deferred.
-- current_home: The .1.50 task entry and `docs/knowledge/write-vivification-lua-runtime.md` own the next guidance.
+- latest_checkpoint: Lua .2.1.24 dates write vivification admission and verifies both runtimes. REPO-HYGIENE.29 retires obsolete renders and .28 publishes GitHub About. Trace repair .2.30.6 is closed. Independent .2.28.3/.2.29.3 and .2.32.2 through .2.35.2 remain deferred.
+- current_home: The .1.51 task entry and its progressive-authority reading card own the next guidance.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

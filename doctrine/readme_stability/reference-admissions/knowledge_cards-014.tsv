@@ -36,7 +36,7 @@ docs/knowledge/working-vars-no-strict-need-my-lexical.md	TYPE-REFERENCE-BOOK.1.2
 docs/knowledge/write-map-leaves-neutral-composition.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	1f45c33b8ce6ec4f32f1a86bb6765da6b583eaed1521af81d0e70bf042b02aa4
 docs/knowledge/write-vivification-dart-runtime.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	4ae9c1a26d8fe0fa0bf5e1f6a9a0b8b939c484289a568cd5a4276489e9917a6b
 docs/knowledge/write-vivification-julia-runtime.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2158a287e47b18dd7748051d1160ac35c2fda2137bb8fe858f97a79bdcf51a4f
-docs/knowledge/write-vivification-lua-runtime.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9b6b93f7ea3d1e3a6cdaa8ec942ddc0c69e93fbdae708ff06eba5f4855f9a435
+docs/knowledge/write-vivification-lua-runtime.md	LUA-STARTUP-READING.2.1.24	557033f406c4c70c82282e2de199d0c216dcbe171b025a1fd7776478f1b4853d
 docs/knowledge/write-vivification-neutral-contract.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	57f967190e12b71f734185132de076709724b6e796df089a8e41683f43c914c0
 docs/knowledge/write-vivification-perl-reference.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	eeeeefacf5ec795eee3160c4f9984f5ebc22726a87912fa7dbc1ecf9ff641880
 docs/knowledge/write-vivification-receiver-mutation-direction.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	4b48b13adb327f891717bf44b27c093d21da00f8010e162f9c5830e5229e9eb7

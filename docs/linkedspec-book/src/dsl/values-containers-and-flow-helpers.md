@@ -560,6 +560,10 @@ document = [];
 document[2] = { document = ["rhs"]; "outer" };
 ```
 
+Lua's regression suite checks that result after a failed action by inspecting a retained interpreter frame.
+It checks whether the binding exists separately from its value, so an absent `document` and an explicitly
+null `document` are distinguishable. Public parse cases also check the diagnostic and evaluation order.
+
 ## Pushing values
 
 Use `push(target, value)` when you want to append.

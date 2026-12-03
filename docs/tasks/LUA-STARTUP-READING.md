@@ -846,7 +846,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Status: `pending`
   Goal: Correct stale present-tense Lua README, canonical guidance and stale source comments while preserving historical evidence.
   Completed `.2.1.1-.5` scope: README, frontend, loader, staged and trace guidance. Exact closed intake and its source pointers remain at `1489d3dde:docs/tasks/LUA-STARTUP-READING.md`.
-  Children: `.2.1.1-.2.1.24`
+  Children: `.2.1.1-.2.1.25`
   Dependencies: Startup .3/.4/.5 and the complete Lua README reading before source-document repair.
   `.2.1.6/.7` close `.1.28-.1.30` wording. `.2.1.8` owns `.1.31`; exact intake at `a35c8106a:docs/tasks/LUA-STARTUP-READING.md`.
   `.2.1.9` owns `.1.33` Lua MCP guidance; exact intake at `74919a430:docs/tasks/LUA-STARTUP-READING.md`.
@@ -868,7 +868,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
   `.2.1.23` owns `.1.49` typed-source admission history; exact intake at `3fa2252a0:docs/tasks/LUA-STARTUP-READING.md`.
   `.2.1.24` owns `.1.50` write vivification admission history; exact intake at `9dffe8c70:docs/tasks/LUA-STARTUP-READING.md`.
-  Reading .1.51 extension: progressive private-authority and admission/dormant-RED cards retain stage-specific 7/9/112 or pending recurrence/public pointers; current neutral proof remains 9/9/116 with public 6/12/10/60. Preserve dated 273 authority and 178 carrier milestones and intentional authority non-discovery. Its execution-row parent_state is a detached local copy never supplied to the callback or authority, so that comparison is fixture consistency rather than an adversarial shared-state isolation proof. Its healthy nested 20-2-3=15 budget fixture does not close startup .37.1 parent-ceiling inheritance. The complete write 438 proof extends .2.35 with 38 full-suite mutation survivors; no historical card changes here.
+  `.2.1.25` owns `.1.51` progressive span-dispatch history; exact intake at `757f90527:docs/tasks/LUA-STARTUP-READING.md`.
 
 - ID: `LUA-STARTUP-READING.2.1.1`
   Status: `done`
@@ -1132,8 +1132,18 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `LUA-STARTUP-READING.2.1.23: date Lua typed-source consumer admission`
 
 - ID: `LUA-STARTUP-READING.2.1.24`
-  Status: `pending`
+  Status: `done`
   Goal: Align Lua write vivification coverage and public admission guidance from .1.50.
+  Verification tier: `focused`
+  Focused checks: Both ABI write fixtures, neutral and public mutation checks, and mdBook.
+  Canonical trigger: Documentation only.
+  Claim verification: none: Historical documentation alignment.
+  Verification: 525 per ABI, neutral 105 and public 50 mutations, rendered guide pass. Independent .2.35.2 remains open.
+  Commit: `LUA-STARTUP-READING.2.1.24: align Lua write vivification guidance`
+
+- ID: `LUA-STARTUP-READING.2.1.25`
+  Status: `pending`
+  Goal: Date Lua progressive span-dispatch milestones and scope the fixture proof from .1.51.
 
 - ID: `LUA-STARTUP-READING.2.2`
   Status: `done`
@@ -4076,7 +4086,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.1.24` | `pending` | Align Lua write vivification coverage and public admission. |
+| 1 | `LUA-STARTUP-READING.2.1.25` | `pending` | Date progressive span-dispatch milestones and scope the proof. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |

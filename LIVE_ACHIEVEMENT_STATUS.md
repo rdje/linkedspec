@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua typed-source proof is documented at its original and current rollout states.
+Lua nested-write guidance documents the admitted behavior and post-failure binding checks.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.1.23 verifies the shared typed-source consumer on both Lua runtimes.
+LUA-STARTUP-READING.2.1.24 verifies the shared write consumer and public guidance.
 
 ## Next Action
 
-Align write vivification coverage and public admission under LUA-STARTUP-READING.2.1.24.
+Date Lua progressive span-dispatch milestones under LUA-STARTUP-READING.2.1.25.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.1.24 — Dates write vivification admission and verifies the binding-state guidance.
 - LUA-STARTUP-READING.2.1.23 — Dates the former dormant consumer's admission and verifies its current commands.
 - LUA-STARTUP-READING.2.1.22 — Dates Lua admission milestones and verifies the current alias inventory.
 - REPO-HYGIENE.29 — Removed 18 obsolete review renders after liveness checks and rebuilt the book.
@@ -29,7 +30,6 @@ Align write vivification coverage and public admission under LUA-STARTUP-READING
 - LUA-STARTUP-READING.2.1.12 — The descriptor book documents the loaded fixture's logical source ID.
 - LUA-STARTUP-READING.2.1.11 — Lua observation and root selection follow completed public checks.
 - LUA-STARTUP-READING.2.1.10 — Lua span and recognition guidance follows the current recurring proof.
-- LUA-STARTUP-READING.2.1.9 — Lua MCP guidance reflects the completed rollout and the shared twelve-role consumer.
 
 ## History
 
