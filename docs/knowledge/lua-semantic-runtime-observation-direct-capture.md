@@ -46,8 +46,10 @@ Accepted slots deliver synchronously before `accept_match`, using `one:char_end(
 identity. Normally constructed results then deliver one `rule_result` with status `succeeded` and
 `input:sha256:<lowercase-hex>` over the exact input bytes. That includes normal `matched=false` results. Entry
 selection, execution, and `RuntimeExitNow` failures omit the final event. Callback failure stops later delivery;
-a private protected carrier lets all active trace scopes close and then rethrows the exact caller string, table,
-`nil`, or existing runtime-error object. Trace bytes/events, diagnostic events, results, cursors, and reentrant
+a private protected carrier lets active trace scopes close and then rethrows the callback error value delivered by
+the Lua host. Strings, tables, and existing runtime-error objects retain identity. PUC Lua 5.4.8 and LuaJIT deliver
+`nil` from `error(nil, 0)`. PUC Lua 5.5.1 substitutes its own error string before LinkedSpec receives the value.
+Trace bytes/events, diagnostic events, results, cursors, and reentrant
 invocation sequences remain independent.
 
 No-sink match paths create no semantic closure or event and do not call the match scalar-end converter. No-sink
@@ -57,8 +59,8 @@ external executable, optional native digest module, path, or cache.
 
 The canonical `runtime.spec` over `ab\n` returns `['A','B']`, finishes at byte/scalar cursor 2, selects `Top[0]`
 at scalar 1 and `Top[1]` at scalar 2, then completes `Top` at scalar 2 with input identity
-`input:sha256:a63d8014dba891345b30174df2b2a57efbb65b4f9f09b98f245d1b3192277ece`. Focused proof passes 121 assertions per
-ABI; the seven static/query suites total 1,493 per ABI, and complete Lua passes package `1..177`, PUC primary
+`input:sha256:a63d8014dba891345b30174df2b2a57efbb65b4f9f09b98f245d1b3192277ece`. At `.10.7.6.1`, focused proof passed 121 assertions per
+ABI. The seven static/query suites totaled 1,493 per ABI, and complete Lua passed package `1..177`, PUC primary
 66x2, corpus 105/105, and the 14-owner repository-storage proof.
 
 Complete signoff passes primary 5x2x66, Unicode 10/10, every unchanged no-drift ledger, and canonical six-doctrine

@@ -3449,9 +3449,10 @@ A normally unmatched result is still a successful invocation and gets one final 
 execution failures, and `RuntimeExitNow` do not. If the callback rejects a slot, no later slot or final event is
 delivered. If it rejects the final event, the callback has seen it but the parse does not return.
 
-Callbacks are synchronous and may throw any Lua value. A private semantic-only carrier survives nested runtime
-catches and trace-scope cleanup, then restores the exact original string, table, `nil`, or existing runtime error
-to the caller. Trace output/events and `diagnostic_sink` events remain byte/value-identical with and without the
+Callbacks are synchronous. A private semantic-only carrier survives nested runtime catches and trace-scope
+cleanup, then rethrows the error value the Lua host supplied. On PUC Lua 5.4.8 and LuaJIT, `error(nil, 0)` yields
+`nil` to the caller's `pcall`. PUC Lua 5.5.1 supplies an error string for that call before it reaches LinkedSpec.
+Trace output/events and `diagnostic_sink` events agree with and without the
 semantic sink, and reentrant parses retain separate event sequences. When no sink is present, the slot path does
 not construct a closure or event and does not convert the match end; the final path does not construct an event or
 hash input. Source identities and final input identities share one package-internal arithmetic SHA-256 owner that
@@ -3460,9 +3461,8 @@ uses the common Lua 5.1 surface and no external executable or optional digest mo
 Direct engines, `LoadedCompiledSpec:create_engine()`, normalized-AST reconstruction, execute aliases, traced
 convenience calls, public generated-plan helpers, and freshly emitted modules all reuse this one native seam.
 Generated execution installs a separate semantic callback carrier before broad generated-error translation, so
-the exact arbitrary caller failure survives without sharing the diagnostic carrier. Immutable observed-index
-derivation is described below. Generated-source v2/format 2, results, trace, diagnostics, rollout 5/9, and native
-admission 4/6 are unchanged.
+the callback error value survives through the same host contract. Immutable observed-index derivation is described
+below. The original observation milestone recorded rollout 5/9 and native admission 4/6.
 
 The focused native suite passes 121 assertions per ABI. The seven existing semantic suites now total 1,493 per
 ABI because source-foundation proof also checks the shared SHA-256 dependency. Complete Lua passes package
@@ -3553,8 +3553,8 @@ Generated execution wraps only the supplied semantic callback in a private gener
 delegating to the native runtime. The runtime accepts a generated sink only when the exact wrapped function is
 also present as its package-private marker. This prevents arbitrary generated metadata or a directly supplied
 sink from bypassing the generated boundary. After native trace cleanup, the wrapper recognizes only its own
-carrier and rethrows the original string, table, `nil`, or existing runtime error; the broad
-`GeneratedSourceError` translator still owns unrelated failures. Diagnostic callbacks use their separate carrier.
+carrier and rethrows the callback error value the host supplied. The `GeneratedSourceError` translator handles
+unrelated failures. Diagnostic callbacks use a separate carrier.
 
 The already-option-bearing emitted wrappers needed no emitted-text change. Repeated source bytes remain
 deterministic `linkedspec-generated-source-v2` / format 2, and every plan row still contains exactly `{label,
@@ -3563,9 +3563,10 @@ existing runtime guard still skips event construction, scalar conversion, and in
 cursors, trace bytes/events, and diagnostic events are unchanged; normal unmatched execution emits its final
 success, while entry/runtime/`exit_now` failures do not.
 
-The route owner passes 80 assertions per ABI. All ten Lua semantic owners compose at 1,964 assertions per ABI;
+At `.10.7.6.3`, the route owner passed 80 assertions per ABI. All ten Lua semantic owners composed at 1,964 assertions per ABI;
 complete Lua passes package `1..177` on each ABI, PUC primary 66x2, corpus 105/105, and the 15-owner same-volume
-storage oracle. Semantic rollout remains 5/9 and native admission remains 4/6 pending their separate owners.
+storage oracle. Semantic rollout was 5/9 and native admission was 4/6 at that checkpoint. Lua admission
+completed in `.10.7.7`, and `.10.10` completed the public rollout.
 
 Complete signoff passes primary 5x2x66, Unicode 10/10, all six unchanged ledgers, and canonical CI with Rust
 admission 1/1 in 82.65 seconds, Dart 1/1, Julia 416/416 in 29.5 seconds, containment/moved-root proof, reference

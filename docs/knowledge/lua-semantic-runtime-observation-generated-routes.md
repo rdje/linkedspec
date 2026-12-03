@@ -12,7 +12,7 @@ answers:
   - "does Lua emitted exit produce a final semantic result event"
   - "does Lua serialize semantic observation state into generated source"
 date: 2026-07-28
-status: current generated-plan and fresh-emitted direct/traced propagation; parent composition closeout complete
+status: direct and traced generated-plan and emitted propagation admitted on both Lua runtimes
 tags: [lua, luajit, semantic-introspection, runtime, observation, generated-source, trace, diagnostics]
 evidence: lua/src/linkedspec/source_emitter.lua; lua/src/linkedspec/interpreter.lua; lua/test/semantic_index_runtime_observation_generated_routes_test.lua; docs/tasks/FUTURE-PARITY-BACKLOG.md leaf .10.7.6.3
 last_verified: 2026-07-28
@@ -34,8 +34,9 @@ the committed native runtime seams; generated execution creates no second event 
 function as both `semantic_observation_sink` and the package-private `_generated_semantic_observation_sink` marker.
 The native runtime accepts generated observation only when the two function identities are exact. Native cleanup
 may unwrap its own semantic carrier, after which the generated wrapper recognizes its carrier before broad
-`GeneratedSourceError` translation and rethrows the original string, table, `nil`, or runtime-error object. The
-existing diagnostic callback carrier remains separate; arbitrary generated metadata cannot authorize the sink.
+`GeneratedSourceError` translation and rethrows the callback error value delivered by the Lua host. On admitted
+PUC Lua 5.4.8 and LuaJIT, this includes `nil` from `error(nil, 0)`. On PUC Lua 5.5.1 the host supplies an error
+string for that call. The existing diagnostic callback carrier remains separate.
 
 The emitted wrappers already forwarded their options table, so this propagation changes no emitted source text.
 Repeated bytes remain deterministic `linkedspec-generated-source-v2` / format 2 and plan rows remain exactly
@@ -49,10 +50,10 @@ cursor, trace bytes/events, or diagnostic events. Normal unmatched execution emi
 runtime, and immediate-exit failures omit it. Callback failure stops later delivery, and reentrant calls retain
 separate event sequences.
 
-The focused route owner passes 80 assertions on each ABI, including rejection of generated sinks without the exact
-marker and markers without generated metadata. All ten Lua semantic owners compose at 1,964 assertions per ABI;
-complete Lua passes package `1..177` per ABI, PUC primary 66x2, corpus 105/105, and 15-owner same-volume storage.
-Semantic rollout remains 5/9 and native admission remains 4/6 pending their separate owners.
+At `.10.7.6.3`, the focused route owner passed 80 assertions on each ABI, including rejection of generated sinks
+without the exact marker and markers without generated metadata. All ten Lua semantic owners composed at 1,964
+assertions per ABI. Complete Lua passed package `1..177` per ABI, PUC primary 66x2, corpus 105/105, and 15-owner
+same-volume storage. The ledger at that milestone recorded semantic rollout 5/9 and native admission 4/6.
 
 Complete signoff passes primary 5x2x66, Unicode 10/10, all six unchanged ledgers, and canonical CI with Rust
 admission 1/1 in 82.65 seconds, Dart 1/1, Julia 416/416 in 29.5 seconds, containment/moved-root proof, reference
@@ -64,7 +65,8 @@ No-change closeout `.10.7.6.4` starts from clean commit `04ab4fec`, reruns all t
 1,964 assertions per ABI, and closes parent `.10.7.6` without adding another adapter or moving emitted bytes,
 format, rollout, admission, or governance. Its canonical proof passes Rust admission 1/1 in 81.52 seconds, Dart
 1/1, Julia 416/416 in 29.0 seconds, containment/moved-root proof, reference primary 66x2, and Phase 0 1,031/1,031
-in 656 seconds. Exact ordered dual-ABI admission remains `.10.7.7`.
+in 656 seconds. `.10.7.7` then completed Lua admission, and `.10.10` closed the public rollout.
+See [[lua-semantic-introspection-admission]].
 
 Related facts: [[lua-semantic-runtime-observation-authority-map]],
 [[lua-semantic-runtime-observation-direct-capture]], [[lua-semantic-runtime-observation-derivation]],

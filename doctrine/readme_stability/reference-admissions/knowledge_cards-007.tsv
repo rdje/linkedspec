@@ -1,8 +1,8 @@
 docs/knowledge/lua-semantic-query-traversal.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	046aef120cfb419628e418ba94b08fa2aa8ac9b080d3a62fe121a568ec724dce
 docs/knowledge/lua-semantic-runtime-observation-authority-map.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	bf57412177da53a0bb610c26cf3f832c417ec9a9f62e23b8f22288664072f2fb
 docs/knowledge/lua-semantic-runtime-observation-derivation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	8a0f38af8b83e3d243fc664352bdabc93804db8339af973ef0ace18e90df9d86
-docs/knowledge/lua-semantic-runtime-observation-direct-capture.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9482f097faa0750edfb3704b3dbafecae1cd30088666a5145d73e14872c5b85c
-docs/knowledge/lua-semantic-runtime-observation-generated-routes.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	45cd82c48161a7746bcfce04d8275492be81a20affb125c08e7372c4abf04c8e
+docs/knowledge/lua-semantic-runtime-observation-direct-capture.md	LUA-STARTUP-READING.2.1.20	5bc207b3f77a20e3b5fe1847bc3aee46d06139f4f5baf3aab9c1aa990cc6171e
+docs/knowledge/lua-semantic-runtime-observation-generated-routes.md	LUA-STARTUP-READING.2.1.20	04ba04456e945f1ce02f4965978dc6d454fd24793f91c7e9be99cfddcdda5c50
 docs/knowledge/lua-semantic-source-foundation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	7a2002006994fd5265833d18e09b9a5fbf246cd5555a900555018ead4de5a7bd
 docs/knowledge/lua-semantic-source-outcome-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6832e3fa1881f86872401cae18215693d3ff65e2504a8272e326c6d3443f75b0
 docs/knowledge/lua-semantic-staged-generated-projection.md	LUA-STARTUP-READING.2.1.19	e35f945e20b74345d91ab5e90d84bc98029cd11a8edef0faf2652d4865422289

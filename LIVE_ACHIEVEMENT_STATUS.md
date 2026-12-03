@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua semantic guidance follows the admitted query and observation surface.
+Lua observation callback guidance reflects the admitted runtime versions.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.1.19 dates private projection proof and verifies the current compilation and query suites.
+LUA-STARTUP-READING.2.1.20 verifies native and emitted routes and confirms host nil-error behavior.
 
 ## Next Action
 
-Align Lua observation and callback guidance under LUA-STARTUP-READING.2.1.20.
+Align Lua semantic source and static projection guidance under LUA-STARTUP-READING.2.1.21.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.1.20 — Lua observation guidance documents how the runtime supplies callback error values.
 - LUA-STARTUP-READING.2.1.19 — Lua semantic guidance dates private projection and query proof.
 - LUA-STARTUP-READING.2.1.18 — Lua mutation docs distinguish the two wrong-kind diagnostics.
 - LUA-STARTUP-READING.2.1.17 — Lua tree guidance confirms same-kind traversal and compatible reduction continuations.
@@ -29,7 +30,6 @@ Align Lua observation and callback guidance under LUA-STARTUP-READING.2.1.20.
 - LUA-STARTUP-READING.2.1.7 — Lua function guidance follows current routes and demonstrates detached projection.
 - LUA-STARTUP-READING.2.1.6 — Rule-label and fluent evidence keeps its dated scope and points to the admitted semantic index.
 - LUA-STARTUP-READING.2.30.6 — Native and emitted Lua retain the missing-rule diagnostic if the trace writer fails.
-- LUA-STARTUP-READING.2.30.3 — Independent replay confirms trace scope behavior and partial mirror recovery.
 
 ## History
 
