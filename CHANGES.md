@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-03 — date Lua typed-source consumer admission
+
+LUA-STARTUP-READING.2.1.23 dates the former dormant consumer's admission and
+gives current verification commands for both Lua runtimes.
+
 ## 2026-12-03 — date Lua admission and alias guidance
 
 LUA-STARTUP-READING.2.1.22 records the completed semantic and typed-source

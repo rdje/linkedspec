@@ -35,7 +35,7 @@ docs/knowledge/lua-string-predicate-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.
 docs/knowledge/lua-toolchain-package-policy.md	LUA-STARTUP-READING.2.23.2	abda7fefbe97bdbb7c2399c1d248c68f5012cba2aee581ee1647e47f5bebe91b
 docs/knowledge/lua-trace-controls-sinks.md	LUA-STARTUP-READING.2.1.5	0c1580f2e6cc755d19667665ad8bf80cc65162783195b4c0689e11b134de01cd
 docs/knowledge/lua-typed-source-compatibility-alias-gap.md	LUA-STARTUP-READING.2.1.22	dbcbbfa9fd3dc5f7ab61772b6731fe5c704783b797b1d2a562292881ab138233
-docs/knowledge/lua-typed-source-location-dormant-red.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	07760887eecc55d0a08a2163a9063f49e71cf18b2105856330bdd9c3482ac3f8
+docs/knowledge/lua-typed-source-location-dormant-red.md	LUA-STARTUP-READING.2.1.23	ff948a2e6b45b7193fb4ba43b6aaef07bfc2d47f8cdd5151ed96db23ddd14979
 docs/knowledge/lua-unicode-casing-properties-and-rule-label-reading.md	LUA-STARTUP-READING.2.24.1.1	d1c8d07773bcadec006b00255af7b346ad6afaf71001ef5626ae6cbad9e27939
 docs/knowledge/lua-unicode-lower-completion-reading.md	LUA-STARTUP-READING.2.24.8	0bcc47aafe11fc843df0a219976d8dbb229c1b8154206067c93f802dbac44118
 docs/knowledge/lua-unicode-rule-label-implementation-plan.md	LUA-STARTUP-READING.2.1.6	87ef13d052ca28b888b9546f3792a81f17726085543f328291726d07279f4564

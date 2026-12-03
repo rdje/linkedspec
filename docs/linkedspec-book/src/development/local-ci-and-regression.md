@@ -227,7 +227,7 @@ bash tools/run_julia_project_data.sh --project=julia \
   'using LinkedSpecJulia, JSON3, Test; include("julia/test/typed_source_location_contract_test.jl"); include("julia/test/recursive_observation_contract_test.jl")'
 ```
 
-The gate then requires the shared Lua consumer and executes it once through each repository-routed ABI:
+Lua source-location admission `.14.2.5.3` registered the 240-assertion consumer. The gate runs it once per ABI:
 
 ```bash
 bash tools/run_lua_project_data.sh puc lua/test/typed_source_location_contract_test.lua
@@ -236,12 +236,12 @@ bash tools/run_lua_project_data.sh luajit lua/test/typed_source_location_contrac
 bash tools/run_lua_project_data.sh luajit lua/test/recursive_observation_contract_test.lua
 ```
 
-Its current rollout result is 14 complete / 0 pending with 231 registered mutations. Passing this gate proves the
-neutral contract, both completed public-structure rows, and all six internal runtime targets across their exact
-value/helper carriers. Rust and Lua retain UTF-8-byte registers, Dart retains UTF-16 code-unit registers, and Julia
-retains zero-based UTF-8 code-unit registers while each converts at its immutable typed boundary. Transaction
-safety is a projection of the separately admitted recognition authority; this adds no public authored
-`Position`/`Span` value, syntax, runtime behavior, or public API.
+The Lua admission recorded 8 complete rollout legs, 6 pending and 42 mutations. The neutral checker now reports
+14 complete / 0 pending and 231 mutations. The gate covers the neutral contract, completed public-structure rows,
+and all six internal runtime targets across their exact value/helper carriers. Rust and Lua retain UTF-8-byte
+registers, Dart retains UTF-16 code-unit registers, and Julia retains zero-based UTF-8 code-unit registers while
+each converts at its immutable typed boundary. `Position` and `Span` are private values. The separately admitted
+recognition authority owns public cursor transaction syntax.
 
 The dedicated recursive-observation recurrence runs only the exact observation consumers and support ledgers:
 

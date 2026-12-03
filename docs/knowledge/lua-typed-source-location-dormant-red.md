@@ -16,6 +16,7 @@ answers:
   - "is the Lua typed source location consumer admitted now"
   - "does ordinary Lua discovery execute the typed source consumer on both ABIs"
 date: 2026-08-07
+last_verified: 2026-12-03
 status: private core, projections, ordinary discovery, canonical execution, and dual-ABI admission complete
 tags: [lua, PUC-Lua, LuaJIT, source-location, spans, cursor, helpers, RED, FUTURE-PARITY-BACKLOG]
 evidence: "FUTURE-PARITY-BACKLOG.14.2.5.0.2 adds lua/test/typed_source_location_contract_test.lua at its final path while leaving it outside tools/run_lua_local.sh ordinary discovery and tools/run_ci_local.sh canonical registration. LINKEDSPEC_LUA_TYPED_SOURCE_RED_MODE selects core or projection. Both modes parse completely and exit 1 identically on PUC Lua and LuaJIT with the sole stable boundary 'Lua typed source RED: missing linkedspec.source_location'. Projection lookup is strictly after that module, so immutable core .14.2.5.1 can make core mode green and advance projection mode to missing linkedspec.typed_source_projection_rows. The consumer freezes exact 3/7/6/3 immutable fixtures, four private diagnostics, detached values, Unicode-scalar/UTF-8-byte evidence, 47/30/11/4 catalogs plus seven aliases, rule-local marks, anonymous capture boundary, cursor save/rewind/restore, and native/reconstructed/generated-plan results. Production, ordinary tests, current aliases, byte registers, external values, neutral 7/7/41, lua_dual_abi pending state, schemas, and sole-facing behavior do not move. Retrieval also found that parent .14.2.5 named .1-.3 but no explicit records had ever existed; .0.2 materializes their already-declared core/projection/admission boundaries before handoff."
@@ -26,7 +27,10 @@ evidence_update_2026_08_07_projections: "FUTURE-PARITY-BACKLOG.14.2.5.2 gives ea
 evidence_update_2026_08_07_projection_signoff: "The sole-facing book documents implemented-but-unadmitted Lua projection in four current pages and renders 79 files/14188 KiB with changed prose and commands in separate blocks. Knowledge remains 789/6504 and all seven doctrines pass. The definitive canonical rerun preserves capability 80/0/0, typed source 7/7/41, semantic 6 groups/20 responses/128 mutations/9 complete/6 admitted, MCP complete/141, containment and relocation, CLI 66x2, RAM 65%, and Phase 0 1031/1031 in 662 seconds before the exact local-CI marker. Two earlier attempts correctly caught and led to repair of exact governed capability/semantic wording lost from refreshed summary rows; no behavior or rollout state changed."
 evidence_update_2026_08_07_admission: "FUTURE-PARITY-BACKLOG.14.2.5.3 removes the test-local RED selector and conditional projection scaffolding, then runs the unchanged complete 240-assertion body exactly once per ABI in ordinary and canonical discovery. The neutral checker requires the tracked path, exact two ordinary command forms, exact two repository-routed canonical commands, no stale dormancy, and Lua complete-to-pending rejection. Focused and complete gates pass 240/240 per ABI plus package 177/177 per ABI, aliases 638/638, CLI 66x2, corpus 105/105, and storage 18/3. Only lua_dual_abi advances, producing 8 complete / 6 pending / 42 mutations without production, register, result, schema, DSL, README, or other-backend change."
 evidence_update_2026_08_07_admission_signoff: "Lua admission signoff builds the sole-facing book at 79 files/14184 KiB with separate rendered blocks, regenerates Knowledge at 789/6512, and passes all seven doctrines. Definitive canonical CI preserves capability 80/0/0 and typed source 8/6/42, executes Perl 10, Rust/Dart 4/4, Julia 127/127, PUC Lua/LuaJIT 240/240, every byte-fresh MCP binding and composed semantic/MCP admission, containment plus relocated/moved/outside-CWD execution, and CLI 66x2. It reports RAM 75% and passes Phase 0 1031/1031 in 670 seconds before the exact local-CI marker and exit zero."
-reverify: "bash tools/run_python_project_data.sh tools/check_typed_source_location_contract.py && bash tools/run_lua_project_data.sh puc lua/test/typed_source_location_contract_test.lua && bash tools/run_lua_project_data.sh luajit lua/test/typed_source_location_contract_test.lua && test \"$(rg -c 'typed_source_location_contract_test[.]lua' tools/run_lua_local.sh)\" = 2 && test \"$(rg -c 'run_lua_project_data[.]sh (puc|luajit) lua/test/typed_source_location_contract_test[.]lua' tools/run_ci_local.sh)\" = 2"
+reverify:
+  - bash tools/run_python_project_data.sh tools/check_typed_source_location_contract.py
+  - bash tools/run_lua_project_data.sh puc lua/test/typed_source_location_contract_test.lua
+  - bash tools/run_lua_project_data.sh luajit lua/test/typed_source_location_contract_test.lua
 ---
 
 # Lua typed source-location admission
@@ -40,16 +44,17 @@ The value core remains a private direct module. Each runtime execution context n
 over one copied `input` authority, and the package root exposes only the engine-validated detached projection and
 alias catalogs required by the frozen consumer. No typed token becomes an authored runtime value.
 
-Core mode consumes all neutral decoded sources, positions, direct spans, derived texts, and the four value errors.
-Projection mode consumes fresh detached 47/30/11/4 family catalogs plus seven aliases and proves existing named-
-mark, anonymous-boundary, and cursor-stack results through native, reconstructed, and generated-plan execution.
-The dedicated alias consumer retains loaded and independently emitted proof. The implementation does not create a
-second interpreter or change existing UTF-8-byte registers, values, or mutation timing.
+The value assertions exercise decoded sources, positions, direct spans, derived texts, and four errors. The
+projection assertions exercise detached 47/30/11/4 family catalogs, seven aliases, named marks, anonymous
+boundaries, and cursor-stack results through native, reconstructed, and generated-plan execution. The dedicated
+alias consumer also checks loaded and independently emitted routes. All routes preserve UTF-8-byte registers,
+external results, and mutation timing.
 
-The earlier RED selector and conditional projection scaffolding are gone. The independent neutral checker locks
-the two ordinary command forms, two canonical commands, tracked path, single-execution multiplicity, and absence of
-stale dormancy. It promotes only `lua_dual_abi`, so all six runtime targets are now internally admitted at exact
-8 complete / 6 pending / 42 mutations while public authored typed values and transactions remain future.
+The admission in `.14.2.5.3` removed the earlier RED selector and completed `lua_dual_abi`. That stage recorded
+8 complete / 6 pending rollout legs and 42 mutations. The current neutral checker verifies one invocation per
+ABI in ordinary and canonical flows. Combined closeout `.14.8` records 14 complete / 0 pending and 231 mutations.
+Authored cursor transactions have their own admitted recognition contract. The source-location value types remain
+private.
 
 ## Links
 

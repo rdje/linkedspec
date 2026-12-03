@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-03 — verify Lua typed-source consumer guidance
+
+Both Lua runtimes pass the typed-source suite. The neutral checker, exact
+ordinary and canonical command counts, and rendered guide pass.
+The first commit check caught a four-line overflow. The guide now fits the existing cap.
+
 ## 2026-12-03 — reconcile Lua admission histories
 
 Both runtimes pass semantic admission, alias and typed-source checks. The two

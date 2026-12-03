@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua semantic admission and source aliases reflect the completed rollouts.
+Lua typed-source proof is documented at its original and current rollout states.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.1.22 verifies the admission and alias suites on both Lua runtimes.
+LUA-STARTUP-READING.2.1.23 verifies the shared typed-source consumer on both Lua runtimes.
 
 ## Next Action
 
-Date the earlier typed-source consumer milestones under LUA-STARTUP-READING.2.1.23.
+Align write vivification coverage and public admission under LUA-STARTUP-READING.2.1.24.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.1.23 — Dates the former dormant consumer's admission and verifies its current commands.
 - LUA-STARTUP-READING.2.1.22 — Dates Lua admission milestones and verifies the current alias inventory.
 - REPO-HYGIENE.29 — Removed 18 obsolete review renders after liveness checks and rebuilt the book.
 - LUA-STARTUP-READING.2.1.21 — The Lua source and derivation guidance dates earlier proof and records the corrected absence fixtures.
@@ -29,7 +30,6 @@ Date the earlier typed-source consumer milestones under LUA-STARTUP-READING.2.1.
 - LUA-STARTUP-READING.2.1.11 — Lua observation and root selection follow completed public checks.
 - LUA-STARTUP-READING.2.1.10 — Lua span and recognition guidance follows the current recurring proof.
 - LUA-STARTUP-READING.2.1.9 — Lua MCP guidance reflects the completed rollout and the shared twelve-role consumer.
-- LUA-STARTUP-READING.2.1.8 — Gap-capture rollout guidance matches the admitted Lua routes.
 
 ## History
 
