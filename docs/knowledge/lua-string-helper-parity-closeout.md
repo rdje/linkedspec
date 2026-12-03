@@ -16,7 +16,9 @@ reverify:
   - "bash tools/run_lua_project_data.sh puc lua/test/substring_optional_arguments_test.lua && bash tools/run_lua_project_data.sh luajit lua/test/substring_optional_arguments_test.lua"
 ---
 
-July12's 76/76-per-ABI milestone covered its deterministic/Unicode/scalar/regex/split/mutation surface. It is historical evidence, not a current test total or complete fluent/portable admission. The old numeric-next frontier is superseded by MEMORY/task trees. Current examples use cat; concat remains retired. [[terse-string-comparison-bridge-contract]] owns the current comparison handoff. Declared5.4 and malformed-native-pattern repairs remain LUA-STARTUP-READING.2.2/.2.3; do not replay excluded malformed patterns from the old whole-run command.
+The July 12 milestone passed 76 tests on each ABI for deterministic, Unicode, scalar, regex, split, and mutation behavior.
+Current examples use `cat`. [[terse-string-comparison-bridge-contract]] covers the comparison routes.
+LUA-STARTUP-READING.2.2/.2.3 restored declared PUC Lua 5.4 and repaired native malformed-pattern diagnostics.
 
 TYPE23.3.19.5 independently reproduces textified scalar identities/null operands,
 typed index errors and[]/SCA/malformed SAC on both safe hosts/native-plan-fresh.

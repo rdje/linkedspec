@@ -1061,6 +1061,9 @@ On a scalar receiver, traversal returns `undef` without running the callback. `w
 
 The same receiver block methods also work on array trees. Array roots and nested arrays are traversal nodes. Scalar and hash values are leaves, and hash leaves are not traversed recursively. Traversal is depth-first by zero-based index. Callback blocks get scoped `value`, `index`, `path`, `depth`, and reduction-only `acc`.
 
+In Lua, both root kinds use the same dispatcher. With a hash root, a nested array is passed to the
+callback as one value. With an array root, a nested hash is passed as one value.
+
 ```text
 items = ["a", ["b", "c"], { "h" : "H" }];
 

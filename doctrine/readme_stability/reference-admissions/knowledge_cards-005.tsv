@@ -61,7 +61,7 @@ docs/knowledge/lua-callable-codeblock-typed-audit.md	TYPE-REFERENCE-BOOK.1.2.23.
 docs/knowledge/lua-callable-key-count-preservation.md	TYPE-REFERENCE-BOOK.1.2.23.4.28	b752243136e16e7173188fad7a67db369a1cde7e8cac31ff1d3902b3c802339a
 docs/knowledge/lua-callable-pipeline-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.4.28	67becff310f2eb49a233e6f920f286a3e442c2913aedaa170dfde9ee4b9fcdd2
 docs/knowledge/lua-canonical-set-result-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b7a0e154a5fec4c44105228b257656952dbe87cca4d0b8df955a49a3e0211a42
-docs/knowledge/lua-capture-cursor-runtime-audit.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9be6cbaa77554c3cd451bc9ed2d76e2f14e48241499b9dbff6b6b27298e777fa
+docs/knowledge/lua-capture-cursor-runtime-audit.md	LUA-STARTUP-READING.2.1.17	6409d8bb6d484cb55d2c0759164202d18ffef6b8925f0ada839f0ee10d821d77
 docs/knowledge/lua-capture-endpoint-absence-compatibility.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	98cf18971e8bf0c0835d3b87453c5ed6e157215e42b9fe43e39a568961e78d35
 docs/knowledge/lua-compiled-corpus-facade-reading.md	LUA-STARTUP-READING.2.1.1	72b4280117bcd1334a572a3d5c8359554e80790d87e02380aa49cea6d1058a31
 docs/knowledge/lua-compiled-spec-state.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6ea452adc6fd6d8a6084e801d5fdb10f2d7e0645cf660a28f4c1055acd5b3df2
@@ -123,6 +123,6 @@ docs/knowledge/lua-governed-named-span-parity.md	TYPE-REFERENCE-BOOK.1.2.20.1.10
 docs/knowledge/lua-hash-value-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.77.5	2ec9b88636707220fc9055b3ca58621ad2769b3d2be4c7bd87ffe87482e0f098
 docs/knowledge/lua-hash-view-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.76.5	ad0f3fc85c9b28b4b7bf3b8f520a69694cc04e2aaaf9cfce94bcd77304925a76
 docs/knowledge/lua-helper-regex-matches.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	19d52bae24fa88d6c3c73a7ea97009f3fabb6f42c398c7fa8ab9fef2a4a6e6ec
-docs/knowledge/lua-helper-regex-split-mutation-preflight.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	5dae604624b04e716dcfa431d3129d62dda6c878416b715d256ea6c9e9c059f6
+docs/knowledge/lua-helper-regex-split-mutation-preflight.md	LUA-STARTUP-READING.2.1.17	f89d1aa0b17b156f744c43fd359a55a79ba68458eecff0af5bbaf01c9b3ea7bc
 docs/knowledge/lua-implicit-blind-iteration-collections.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	fa7299fbe3c011e57f07ef6c159497aebdea4b2c4a679a76dad116e99810e391
 docs/knowledge/lua-index-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2b6396c10ce820b142b7752f93ae2dbd8a1e808896a2073eaa8874507ffb3ad3

@@ -53,9 +53,9 @@ null and past-end spans return empty text. Cursor saves are LIFO across the pars
 rewind are no-ops, and rewinds change the synchronized cursor without replacing entry/local match snapshots. A
 consume-mode test proves the next regex starts from the rewound cursor.
 
-The governed exact fixtures cover cursor/input values, explicit cursor control, anonymous captures, and a named
+The original audit fixtures covered cursor/input values, explicit cursor control, anonymous captures, and a named
 subset: `mark_here`, input-boundary marks, copy/existence/position, anonymous/named bridges, and stable/advancing
-named spans. They do not cover seven helpers that the public source-boundary reference presents as current:
+named spans. They omitted seven helpers:
 `mark_entry_start`, `mark_entry_end`, `mark_match_start`, `mark_match_end`, `mark_line`, `mark_col`, and
 `clear_mark`. Those seven are real non-compatibility Perl contracts but are absent from the aligned Dart, Julia,
 and Lua 239-name inventories; Rust's earlier parity audit also recorded the entry/match writers as follow-on gaps.
@@ -66,8 +66,8 @@ on all five backends; `.17.5` admits all seven into the shared 246-name inventor
 governed occurrence sources, and independently checks all 122 public Perl contracts. `.4.3.7.3` closes full-
 family named-mark parity without changing the admitted inventory. Placement-sensitive split/mark rule-member
 execution closes in `.4.3.7.4`; exhaustive inventory/public no-drift `.4.3.7.6` closes the parent at 121/121 on
-both Lua ABIs. The next native helper owner is diagnostic output `.4.3.8`; generated-state preservation and
-execution remain explicitly future under `.8.1-.8.4`.
+both Lua ABIs. Diagnostic output followed under `.4.3.8` and is documented in
+[[lua-diagnostic-output-events]]. Generated preservation and execution completed in `.8.1-.8.4`.
 
 `capture_until_boundary` stays separate from ordinary capture spans: it resolves compiled regex-bearing rules,
 seeks all usable candidates from the live cursor through a boundary-specific alternation cache, chooses the

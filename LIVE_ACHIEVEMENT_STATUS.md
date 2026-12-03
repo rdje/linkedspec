@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua matching and trace guidance reflects current diagnostics and root-selection events.
+Lua capture and helper guidance describes current regex and tree behavior.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.1.16 verifies regex diagnostics, raw errors and root-selection routes on both runtimes.
+LUA-STARTUP-READING.2.1.17 verifies named marks, regex helpers and both tree traversal root kinds.
 
 ## Next Action
 
-Align Lua capture, helper and runtime guidance under LUA-STARTUP-READING.2.1.17.
+Align Lua mutation, numeric and control-flow guidance under LUA-STARTUP-READING.2.1.18.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.1.17 — Lua tree guidance confirms same-kind traversal and compatible reduction continuations.
 - LUA-STARTUP-READING.2.1.16 — Lua trace guidance gives the portable stage and code for both entry failures.
 - LUA-STARTUP-READING.2.1.15 — The emitted book example preserves fixed and variadic values.
 - LUA-STARTUP-READING.2.1.14 — Lua loading documents zero-rule rejection and validates a nested sparse argument.
@@ -29,7 +30,6 @@ Align Lua capture, helper and runtime guidance under LUA-STARTUP-READING.2.1.17.
 - LUA-STARTUP-READING.2.30.3 — Independent replay confirms trace scope behavior and partial mirror recovery.
 - LUA-STARTUP-READING.2.30.5 — Failed entries discard only their attempt or close the opened scope on both hosts.
 - LUA-STARTUP-READING.2.30.4 — Native and emitted runtime preserve primary failures during trace exit.
-- LUA-STARTUP-READING.2.1.5 — Trace docs now describe quiet setup, scoped failure precedence and both open sink-failure gaps.
 
 ## History
 

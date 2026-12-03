@@ -25,7 +25,7 @@ docs/linkedspec-book/src/dsl/declaration-helper-reference.md	TYPE-REFERENCE-BOOK
 docs/linkedspec-book/src/dsl/fluent-and-block-forms.md	LUA-STARTUP-READING.2.2.4.4	616502ed4ba05b8b2816a57d9cfbadeefa98c71417528fbbcbbeaef3e0548d68
 docs/linkedspec-book/src/dsl/source-boundary-helper-reference.md	LUA-STARTUP-READING.2.13.3	89f6494d8379276465e0fc5064995eb073b50dd22997243bfa399113dbe9c003
 docs/linkedspec-book/src/dsl/value-container-flow-helper-reference.md	LUA-STARTUP-READING.2.2.4.9	f4c00482915a62e0e83b657ab9f78356d245f6eae47dd5fd8770902f9ada0f5c
-docs/linkedspec-book/src/dsl/values-containers-and-flow-helpers.md	LUA-STARTUP-READING.2.35.1	3f3de1ccc6090a3ef318c9778312a4c815ded3ecdff00ce64afb4d8638dba397
+docs/linkedspec-book/src/dsl/values-containers-and-flow-helpers.md	LUA-STARTUP-READING.2.1.17	416f7381e6f5933a0d166f3e4d3d48a1f6d72356151dd94216abba5c1cb458d5
 docs/linkedspec-book/src/index.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0a129e808fb3fb6b21787091bc31a081d060c1ac0edc44f9645171a0ef254b23
 docs/linkedspec-book/src/overview/design-rationale.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	7f6cdde29a314bfbe0cbf740f2b9f8478848f5b7e9138ac2fd768468587e10f6
 docs/linkedspec-book/src/overview/documentation-layers.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	575cf2ce303ca06292dd7a734ccf9f5f709f45ecd1b974c0d7663915bfc2b1ee

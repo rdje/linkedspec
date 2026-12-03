@@ -30,7 +30,7 @@ docs/knowledge/lua-static-completion-sha-emitter-reading-and-conditional-gaps.md
 docs/knowledge/lua-stdio-progressive-recognition-consumer-reading.md	LUA-STARTUP-READING.2.31.1	d2013850697933ff1b58771a312e35f52dabb7706a081b411e12eac4258241b4
 docs/knowledge/lua-storage-census-failure-status.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	124c2fb7e59e4a2826a0d760c8245eda3838b870512e374338e2b0525353fe93
 docs/knowledge/lua-string-corpus-proof-routing.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d7be1ef70a61310b845c8eb7b9033256f8a44c26f23d8aee561c479d0dfa5d94
-docs/knowledge/lua-string-helper-parity-closeout.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9f65c6846a60abe84a7765e0dd165d7227072bf4e8b73fb7e85e4dfd4220703a
+docs/knowledge/lua-string-helper-parity-closeout.md	LUA-STARTUP-READING.2.1.17	c21398ba5eba5ebda1af75b8965bb6cf8e188c69807c2e24c3bb5775adad3f7a
 docs/knowledge/lua-string-predicate-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	36312db753f47c387cf974f8e4347c19d9df6ec9d2d8696ddc6bdaf73c853d1f
 docs/knowledge/lua-toolchain-package-policy.md	LUA-STARTUP-READING.2.23.2	abda7fefbe97bdbb7c2399c1d248c68f5012cba2aee581ee1647e47f5bebe91b
 docs/knowledge/lua-trace-controls-sinks.md	LUA-STARTUP-READING.2.1.5	0c1580f2e6cc755d19667665ad8bf80cc65162783195b4c0689e11b134de01cd

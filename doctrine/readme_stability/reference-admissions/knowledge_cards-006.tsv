@@ -100,7 +100,7 @@ docs/knowledge/lua-runtime-harray-construction.md	TYPE-REFERENCE-BOOK.1.2.20.1.1
 docs/knowledge/lua-runtime-harray-helper-closeout.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	3cdc6e9d2e2679a819a99b42afd8271c76b8c897dbd7bc86147ac493e396b00c
 docs/knowledge/lua-runtime-harray-helper-split.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2c75815b33a6f4ef1912c63e58a1f47ec8baaea79c4bf2648ba918133b1e19f0
 docs/knowledge/lua-runtime-harray-transforms.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	62c118c4c79d048fc64b98c7af15436b4d0a54e56b9c569a46c1c2d25b5858f6
-docs/knowledge/lua-runtime-harray-tree-callbacks.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	41efa7564f234b1ae97131b6d3dd7d97126e4921e8c0803c7fe3d47d3d7c6a07
+docs/knowledge/lua-runtime-harray-tree-callbacks.md	LUA-STARTUP-READING.2.1.17	b36541716ef5577cd5f8b0a01422e6cf5d3fec195b436f3e22f9a4ab087cdd53
 docs/knowledge/lua-runtime-harray-views.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	4e8fc0c60cd337c72926212731f3ff7bdff2742d78f904d82d8fbdb32b6395c7
 docs/knowledge/lua-runtime-helper-family-split.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	990e8225777a8d37d53ff136858aa4b933f4610f30efc351645b7815a86c6371
 docs/knowledge/lua-runtime-helper-no-drift-closeout.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	731f3380fff33a9b69b75aead64c7b381507c2670f755b04366d19cd9b58aa64

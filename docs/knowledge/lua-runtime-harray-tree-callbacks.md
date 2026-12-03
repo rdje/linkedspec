@@ -20,8 +20,9 @@ reverify: "bash tools/run_lua_local.sh && rg -n 'run_frame|evaluate_tree_receive
 ---
 
 Lua evaluates `walk_leaves`, `map_leaves`, and `reduce_leaves` only after the existing receiver callable metadata
-has validated the final `callback: codeblock` slot and the method's ordinary argument count. A non-harray receiver
-returns null before the reduce initial expression or callback executes. Empty harrays execute no callbacks.
+has validated the final `callback: codeblock` slot and the method's ordinary argument count. The dispatcher
+accepts harray and array roots. A receiver of any other kind returns null before evaluating the reduce initial
+expression or callback. Empty harrays execute no callbacks.
 
 Each harray node visits its string keys in lexical order. A nested harray is an interior node; every other typed
 value is a leaf, including arrays and null. The path is a fresh array of root-to-leaf keys and `depth` is exactly
@@ -35,9 +36,9 @@ side effects on names outside the callback frame persist normally.
 
 `walk_leaves` ignores callback results and returns a copy of the receiver, so hash-family continuation remains
 valid. `map_leaves` rebuilds a typed harray with each leaf replaced by its copied callback result. `reduce_leaves`
-evaluates its initial value once for a valid harray, threads each copied callback result, and is terminal in a
-receiver chain. The later array-root leaf reuses this dispatcher but does not create cross-kind recursion: the
-receiver root kind selects the only interior-node kind, so arrays remain leaves under a harray root.
+evaluates its initial value once for a valid harray and threads each copied callback result. The final accumulator
+can continue into a compatible method, such as `.trim()` on a String. The receiver root kind selects interior
+nodes, so arrays remain leaves under a harray root.
 
 Related facts: [[perl-hash-tree-traversal-callback-frame]], [[rust-hash-tree-traversal-receiver-blocks]],
 [[hash-tree-callback-append-scope-collision]], [[lua-runtime-builtin-final-codeblocks-with]],
