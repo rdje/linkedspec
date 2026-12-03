@@ -3745,8 +3745,8 @@ Complete signoff also passes the five-backend primary matrix in both environment
 the six unchanged governance ledgers, and canonical CI through elevated containment, moved-root execution,
 reference primary 66x2, and Phase 0 1,031/1,031.
 
-The remaining dependency order mirrors the admitted adapters while respecting Lua's table and dual-ABI risks.
-Unicode negative/isolation audit `.10.7.1.3.0` found one pre-existing body-fluent suffix-loss defect on both ABIs:
+The Lua Unicode rule-label prerequisite established exact declaration and edge target identity. Unicode
+negative/isolation audit `.10.7.1.3.0` found one pre-existing body-fluent suffix-loss defect on both ABIs:
 `.Töp()` and `.A·B()` validated as ASCII-prefix methods because the body adapter discarded the fluent parser's
 unconsumed remainder. Narrow `.3.1` now propagates that existing remainder, so seven measured suffix classes become
 exact raw validation failures while no-prefix/newline controls, valid ASCII methods, and recognized body
@@ -3756,12 +3756,12 @@ reject across four roles, two AST trust paths, artifact and loaded/generated/emi
 selectors, diagnostics, traces, strict loaders, primary commands, and every adjacent grammar at 1,542 assertions
 per ABI. Parent `.3` is closed without production, format, API, semantic, rollout, or admission movement. `.4` is
 complete and recomposes every committed owner unchanged, closing the Unicode prerequisite. The opaque source and
-outcome parent is composition-closed; private static projection `.3`, calls/staging/generated `.4`, immutable typed/raw-neutral
-query `.5`, caller-owned typed runtime observation `.6`, and one byte-identical ordered consumer at `.7` then
-remain. Public semantic values must be detached and canonical; metatable names, `table: 0x...` identity, paths,
+outcome owner followed in `.10.7.2`, along with the later static projection, call and generated projections,
+query, and runtime observation owners. The ordered `.10.7.7` consumer verifies the admitted Lua implementation on
+both ABIs. Public semantic values are detached and canonical. Metatable names, `table: 0x...` identity, paths,
 regex userdata, AST/ActionIR, callbacks, and trace objects can never enter portable responses. Unicode behavior
-changes only the Lua native label boundary: the neutral contract, generated-source format, semantic six groups /
-20 responses / 89 mutations, rollout 5/9, and native admission 4/6 remain unchanged.
+changed only the Lua native label boundary. The neutral contract, generated-source format, semantic six groups /
+20 responses / 89 mutations, rollout 5/9, and native admission 4/6 stayed unchanged at that prerequisite boundary.
 
 ## Exact v1 record model
 

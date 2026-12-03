@@ -16,7 +16,7 @@ answers:
   - "how are Lua Unicode rule-label tests registered on both ABIs"
   - "what is the Lua Unicode rule-label implementation dependency order"
 date: 2026-07-25
-status: composition-closed through FUTURE-PARITY-BACKLOG.10.7.1.4; source/outcome planning .10.7.2.0 is next
+status: Unicode prerequisite closed in FUTURE-PARITY-BACKLOG.10.7.1.4; Lua semantic admission complete
 tags: [lua, luajit, unicode, rule-labels, parser, validation, generation, testing]
 evidence: "FUTURE-PARITY-BACKLOG.10.7.1.4 recomposes every committed owner unchanged: per ABI classifier 1706, routes 179, identity 359, body-fluent 166, negative/isolation 1542, and package 1..177; PUC primary 66x2/corpus 105; primary 5x2x66; Rust Unicode 5+3, Dart 28, Julia 3831; canonical Rust 81.21s/Dart 1/1/Julia 416 in 28.8s/reference 66x2/Phase 0 1031. Parent .10.7.1 closes without production, contract, format, API, semantic, rollout, or admission movement; governance remains 6/20/89 at 5/9 + 4/6."
 reverify: "bash tools/run_python_project_data.sh tools/check_unicode_rule_label_contract.py; bash tools/run_lua_local.sh; rg -n 'parse_header|looks_like_header|parse_action_prefix|parse_bare_prefix|read_word|check_at_least_one_rule|check_rule_labels|fresh emitted host status|adjacent grammar' lua/src/linkedspec/spec_parser.lua lua/src/linkedspec/spec_validator.lua lua/test/unicode_rule_label_identity_routes_test.lua lua/test/unicode_rule_label_negative_isolation_test.lua"
@@ -51,7 +51,7 @@ code `invalid_rule_label`, stage `validate_rule_labels`, role `declaration` or `
 `role`, and target owner `rule_label`, with the message that the value is not a nonempty Unicode 17.0.0
 `XID_Continue` rule label. This boundary closes both programmatic and `SpecFile` JSON-reconstructed trust routes.
 
-Implementation order is fixed. `.10.7.1.1` owns generation/checking, classifier/parser/validator behavior, and
+The implementation landed in this order. `.10.7.1.1` owns generation/checking, classifier/parser/validator behavior, and
 classifier/native-route suites. `.2` owns exact positive/distinct identity through AST, compiled/descriptor/plan,
 reconstruction, direct/generated/fresh-emitted execution, selector, diagnostic, trace, loader, and primary routes.
 `.3` owns every negative/trust route and all adjacent-grammar isolation. Its `.0` audit freezes one measured
@@ -62,23 +62,23 @@ the Unicode checker and canonical CI independently lock artifact and registratio
 [[lua-unicode-rule-label-preflight]], [[unicode-rule-label-contract]], and
 [[lua-semantic-introspection-authority-map]].
 
-Implementation `.10.7.1.1` now realizes the first stage exactly as planned. The generated module is byte-identical
+Implementation `.10.7.1.1` completed the first stage. The generated module is byte-identical
 under regeneration, all 1,612 range endpoints and every 9/8/2 neutral fixture are classifier-checked, malformed
 UTF-8 is rejected without host-library help, and prefix positions stay one-based UTF-8 byte offsets. Headers and
 header-looking body termination share one field scanner; action, blind, and bare targets use the same generated
 prefix authority with whole-edge remainder guards. `Top:::` is no longer a partial header, and malformed target
 suffixes remain raw. The first validator pass rejects programmatic and reconstructed declaration/target labels
 with the exact portable diagnostic. Root `linkedspec` still exports no classifier API, and the generic ASCII word
-reader remains unchanged for non-label identifiers. Exact downstream identity remains `.2`, the exhaustive
-negative/isolation matrix remains `.3`, and no semantic rollout or admission row moves before those proofs and
-composition `.4` close the prerequisite.
+reader remains unchanged for non-label identifiers. The subsequent `.2`, `.3`, and `.4` supplied exact downstream
+identity, the negative/isolation matrix, and composition proof before the semantic rollout advanced.
 
 Exact identity `.10.7.1.2` is now complete without a production change. One suite derives ten unique byte strings
 from every positive/distinct fixture and proves exact order/key/value identity across AST, compiled/native JSON,
 descriptor, generated plan, strict loader, reconstructed/direct/generated/in-process emitted/fresh emitted runtime,
 selector, diagnostic, trace, and both primary source forms. The normalization-sensitive pair remains two separate
 rules; portable artifacts exclude loader paths and Lua table/userdata identities. All 359 assertions pass unchanged
-on PUC Lua and LuaJIT. Negative trust routes and adjacent grammar isolation remain `.3`; recomposition remains `.4`.
+on PUC Lua and LuaJIT. The subsequent `.3` covered negative trust routes and adjacent grammar isolation, and `.4`
+recomposed the prerequisite.
 
 The `.3.0` audit found one adjacent-grammar defect that predates Unicode rule labels: body fluents keep their ASCII
 method scanner, but `parse_single_element` discards the unconsumed remainder returned by `parse_fluent_chain`.
@@ -90,10 +90,10 @@ seven measured suffix classes become exact raw tails and validation failures; va
 empty/dollar/no-prefix and newline controls, comments, lifecycle, regex, and action continuations remain intact at
 166 assertions per ABI. Exhaustive `.3.2` now derives all eight neutral negatives and proves every four-role/two-
 trust-path validation, artifact, loaded/generated/emitted/fresh runtime, selector, diagnostic, trace, loader,
-primary, host-denial, and adjacent-grammar boundary at 1,542 assertions per ABI. Parent `.3` is closed; `.4` now
-recomposes every committed owner unchanged and closes `.10.7.1`. Source/outcome planning `.10.7.2.0` follows. See
-[[lua-body-fluent-suffix-loss]] and
-[[lua-unicode-rule-label-negative-isolation]].
+primary, host-denial, and adjacent-grammar boundary at 1,542 assertions per ABI. Recomposition `.10.7.1.4` closed
+the Unicode prerequisite. The subsequent `.10.7.2.0` plan led to the completed strict semantic source and outcome
+owner in `.10.7.2`. See [[lua-body-fluent-suffix-loss]], [[lua-unicode-rule-label-negative-isolation]], and
+[[lua-semantic-introspection-admission]].
 
 # Exact closed .2.8.25 verification field
 

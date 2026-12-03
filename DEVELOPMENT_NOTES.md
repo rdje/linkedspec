@@ -10,6 +10,11 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-03 — verify Lua Unicode and fluent guidance
+
+The focused rule-label and body-fluent consumers pass 179 and 168 assertions
+on each Lua host. The Unicode contract and rendered semantic chapter pass.
+
 ## 2026-12-03 — verify Lua entry-rule diagnostic precedence
 
 The native and emitted writer-failure cases both fail before the repair. The

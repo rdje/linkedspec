@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-03 — date completed Lua Unicode planning
+
+LUA-STARTUP-READING.2.1.6 preserves Unicode and fluent proof and points readers
+to the subsequent admitted Lua semantic implementation.
+
 ## 2026-12-03 — preserve Lua entry-rule diagnostics during trace delivery
 
 LUA-STARTUP-READING.2.30.6 preserves pre-scope selection diagnostics when the

@@ -12,7 +12,9 @@ date: 2026-07-25
 status: repaired by FUTURE-PARITY-BACKLOG.10.7.1.3.1 and exhaustively recomposed by .10.7.1.3.2
 tags: [lua, luajit, parser, fluent, unicode, whole-token, diagnostics]
 evidence: "FUTURE-PARITY-BACKLOG.10.7.1.3.0 directly reproduces the byte-identical PUC Lua/LuaJIT defect; .10.7.1.3.1 replaces only the body adapter's hardcoded empty remainder with fluent.remainder. lua/test/body_fluent_whole_token_test.lua proves all seven precomposed/middle-dot/hyphen/space/emoji/colon/slash suffixes remain visible as exact RawBodyElementKind tails and fail validation; empty/dollar/no-prefix and newline controls retain raw ownership; and _method9, chained calls, comments, lifecycle, regex, action-edge, and child-regex routes remain valid. The same 166 assertions pass per ABI, the complete Lua gate remains 1..177 per ABI plus PUC primary 66x2/corpus 105, and tools/check_unicode_rule_label_contract.py locks the topology and registrations."
-reverify: "rg -n 'local fluent = parse_fluent_chain|remainder = fluent.remainder|local conditional = text:match' lua/src/linkedspec/spec_parser.lua; LUA_PATH='lua/src/?.lua;lua/src/?/init.lua;;' lua lua/test/body_fluent_whole_token_test.lua; LUA_PATH='lua/src/?.lua;lua/src/?/init.lua;;' luajit lua/test/body_fluent_whole_token_test.lua"
+reverify:
+  - "bash tools/run_lua_project_data.sh puc lua/test/body_fluent_whole_token_test.lua"
+  - "bash tools/run_lua_project_data.sh luajit lua/test/body_fluent_whole_token_test.lua"
 ---
 
 The rule-label Unicode change did not create this defect. Lua body fluents retain their established ASCII method
@@ -34,9 +36,10 @@ returned by `parse_fluent_chain`. The normal body loop materializes an unrecogni
 complete malformed line remains visible and validation fails. The ASCII fluent-method grammar is unchanged.
 Focused proof also locks `_method9`, chained calls, comments, and recognized lifecycle/regex/action continuations.
 `.10.7.1.3.2` now proves the repaired boundary inside the exhaustive negative/trust/artifact/runtime and adjacent-
-grammar suite: 1,542 assertions pass unchanged on both ABIs. No-change `.10.7.1.4` recomposes the prerequisite and
-closes `.10.7.1`; source/outcome planning `.10.7.2.0` follows.
-See [[lua-unicode-rule-label-negative-isolation]].
+grammar suite: 1,542 assertions passed unchanged on both ABIs. No-change `.10.7.1.4` recomposed the prerequisite and
+closed `.10.7.1` before `.10.7.2.0` planned the semantic source and outcome owner. That owner is now part of the
+admitted Lua semantic index. See [[lua-unicode-rule-label-negative-isolation]] and
+[[lua-semantic-introspection-admission]].
 
 November 26, `LUA-STARTUP-READING.2.24.10` keeps the typed ASCII chain for
 inspection and rejects it during source validation when it has no owning

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua trace preserves entry-rule rejection diagnostics when decision delivery fails.
+Lua rule-label and fluent guidance dates the prerequisites of the admitted semantic index.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.30.6 repairs pre-scope diagnostic loss on both Lua hosts and closes the trace repair.
+LUA-STARTUP-READING.2.1.6 aligns Lua Unicode and fluent planning references with current semantic admission.
 
 ## Next Action
 
-Reconcile rule-label and fluent guidance under LUA-STARTUP-READING.2.1.6.
+Reconcile function and callable guidance under LUA-STARTUP-READING.2.1.7.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.1.6 — Rule-label and fluent evidence keeps its dated scope and points to the admitted semantic index.
 - LUA-STARTUP-READING.2.30.6 — Native and emitted Lua retain the missing-rule diagnostic if the trace writer fails.
 - LUA-STARTUP-READING.2.30.3 — Independent replay confirms trace scope behavior and partial mirror recovery.
 - LUA-STARTUP-READING.2.30.5 — Failed entries discard only their attempt or close the opened scope on both hosts.
@@ -29,7 +30,6 @@ Reconcile rule-label and fluent guidance under LUA-STARTUP-READING.2.1.6.
 - LUA-STARTUP-READING.2.29.2 — Lua rejects sparse and mixed-key segment arrays and retains dense Unicode spans.
 - LUA-STARTUP-READING.2.29.1 — Lua rejects non-string provenance fields and retains explicit source names.
 - LUA-STARTUP-READING.2.30.2 — Both Lua hosts restore standalone and nested trace scopes on invalid formatter results.
-- LUA-STARTUP-READING.2.30.1 — Both Lua hosts preserve the originating failure during a failed trace exit.
 
 ## History
 
