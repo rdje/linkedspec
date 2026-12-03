@@ -349,6 +349,19 @@ Parser-spec parse/validation/compile, parser execution, and unsupported output f
 `UserFunctionDefinitionParserError` values with a `stage` field. Function error nodes remain ordinary typed source
 parse errors, and staged-dispatch errors retain their staged-registry owner.
 
+When you supply definition nodes explicitly, the projector canonicalizes final codeblock parameters in separate
+function and job records. You can reuse the original nodes after successful projection or a validation error.
+
+```lua
+local ls = require("linkedspec")
+local source = "fn apply(value, callback: codeblock) { return(value) }\nTop::\n /x/\n"
+local nodes = ls.parse_user_function_definition_asts(source)
+local original = ls.json.encode(nodes)
+local projection = ls.project_user_function_definition_asts(source, nodes)
+assert(projection.functions[1].parameter_kinds.callback == "codeblock")
+assert(ls.json.encode(nodes) == original)
+```
+
 Omit the options argument or pass a table to the parser constructor, parser
 metadata, automatic node and staged parsers, explicit projection and rule shell,
 registry constructors, and invocation preparation. A supplied `false`, `true`,

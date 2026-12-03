@@ -846,10 +846,9 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Status: `pending`
   Goal: Correct stale present-tense Lua README, canonical guidance and stale source comments while preserving historical evidence.
   Completed `.2.1.1-.5` scope: README, frontend, loader, staged and trace guidance. Exact closed intake and its source pointers remain at `1489d3dde:docs/tasks/LUA-STARTUP-READING.md`.
-  Children: `.2.1.1-.2.1.7`
+  Children: `.2.1.1-.2.1.8`
   Dependencies: Startup .3/.4/.5 and the complete Lua README reading before source-document repair.
-  `.2.1.6` closes `.1.28/.1.30`. `.2.1.7` owns `.1.29`; exact intake at `4d42063a8:docs/tasks/LUA-STARTUP-READING.md`.
-  Reading .1.31 extension: inter_match_gap_capture_contract_test.lua header lines6-7 and inter-match-gap-lua-implementation-plan metadata/lines77/110 retain private-stage recurring/public-pending guidance despite the explicitly current closed successor and neutral9/0/63/public8/15/10/34. Date or qualify these precise stage boundaries; preserve historical 392=178+33+46+105+30 proof. The metadata assertions span two regions, so the fresh prefix is 106+33+46=185, not a contradictory full-suite count.
+  `.2.1.6/.7` close `.1.28-.1.30` wording. `.2.1.8` owns `.1.31`; exact intake at `a35c8106a:docs/tasks/LUA-STARTUP-READING.md`.
   Reading .1.33 extension: lua-native-mcp-server-plan still says Lua will provide the implemented server and gives an unqualified exact 82,543-byte bundle; current binding is 83,166 bytes with an 82,882-byte canonical bundle. lua-mcp-implementation-admission retains shared-rollout-pending body guidance, while the decoded-server successor and fresh admission checker record complete 5/5 implementations, 6/6 runtimes and 141 mutations. Date or qualify these precise current-guidance sentences; preserve the earlier implementation and admission counts.
   Reading .1.34 extension: lua-progressive-span-dispatch-admission and lua-progressive-span-dispatch-carriers retain current pending-recurrence/public metadata despite the closed recomposition successor and fresh 9/9/116 plus public6/12/10/60. lua-recognition-transaction-integration retains a current 243-assertion consumer sentence, superseded by admitted 246 proof. lua-project-data-ssd-storage still describes a two-module build despite its current three-module oracle. Qualify these exact current-guidance statements while preserving their dated implementation counts and unchanged private interfaces.
   Reading .1.35 extension: lua-recursive-observation-admission metadata and final current guidance still leave public closeout pending despite the completed observation-specific and program-wide successors (fresh typed14/0/231, observation-public6/6/10). lua-root-rule-selection-routes still leaves final public .6 pending despite the completed five-backend successor and fresh root7/0/54/public24/18. Qualify these precise current-guidance statements while preserving dated milestones, supported-runtime limits and unchanged private/selection behavior.
@@ -951,9 +950,21 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `LUA-STARTUP-READING.2.1.6: date completed Lua Unicode planning`
 
 - ID: `LUA-STARTUP-READING.2.1.7`
-  Status: `pending`
+  Status: `done`
+  Activation: `a35c8106a68ce6ef74ba7ae4b301477327e602fe`.
   Goal: Align Lua function and callable guidance from .1.29.
   Acceptance: Preserve dated proof and follow current descriptor, generated, callable and sidecar-copy owners.
+  Claim verification: none: Historical documentation alignment.
+  Verification tier: `focused`
+  Focused checks: Both hosts' projection example and callable consumer, neutral contracts and mdBook.
+  Canonical trigger: Push.
+  Verification: Projection example and 449 callable assertions per host; neutral contracts and book pass.
+  Commit: `LUA-STARTUP-READING.2.1.7: align Lua function and callable guidance`
+
+- ID: `LUA-STARTUP-READING.2.1.8`
+  Status: `pending`
+  Goal: Date the gap-capture rollout and consumer guidance from .1.31.
+  Acceptance: Preserve historical proofs and reflect admitted public and recurring Lua routes.
   Claim verification: none: Historical documentation alignment.
 
 - ID: `LUA-STARTUP-READING.2.2`
@@ -3911,7 +3922,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.1.7` | `pending` | Align function and callable guidance. |
+| 1 | `LUA-STARTUP-READING.2.1.8` | `pending` | Align gap-capture rollout guidance. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |

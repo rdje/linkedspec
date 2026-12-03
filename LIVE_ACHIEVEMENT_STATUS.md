@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua rule-label and fluent guidance dates the prerequisites of the admitted semantic index.
+Lua function and callable guidance follows the admitted descriptor and generated routes.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.1.6 aligns Lua Unicode and fluent planning references with current semantic admission.
+LUA-STARTUP-READING.2.1.7 aligns function and callable guidance and verifies the documented projection example.
 
 ## Next Action
 
-Reconcile function and callable guidance under LUA-STARTUP-READING.2.1.7.
+Reconcile gap-capture rollout guidance under LUA-STARTUP-READING.2.1.8.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.1.7 — Lua function guidance follows current routes and demonstrates detached projection.
 - LUA-STARTUP-READING.2.1.6 — Rule-label and fluent evidence keeps its dated scope and points to the admitted semantic index.
 - LUA-STARTUP-READING.2.30.6 — Native and emitted Lua retain the missing-rule diagnostic if the trace writer fails.
 - LUA-STARTUP-READING.2.30.3 — Independent replay confirms trace scope behavior and partial mirror recovery.
@@ -29,7 +30,6 @@ Reconcile function and callable guidance under LUA-STARTUP-READING.2.1.7.
 - LUA-STARTUP-READING.2.28.1 — Documented the Lua capture producer, copy and typed source boundaries.
 - LUA-STARTUP-READING.2.29.2 — Lua rejects sparse and mixed-key segment arrays and retains dense Unicode spans.
 - LUA-STARTUP-READING.2.29.1 — Lua rejects non-string provenance fields and retains explicit source names.
-- LUA-STARTUP-READING.2.30.2 — Both Lua hosts restore standalone and nested trace scopes on invalid formatter results.
 
 ## History
 

@@ -31,8 +31,9 @@ staged payload/job identity, parent path, parser/top rule, result field/policy, 
 Spans are zero-based Unicode character indexes, not UTF-8 byte offsets. Lua first validates strict UTF-8 as its host
 representation, then maps character indexes to byte boundaries without confusing the encoding with Unicode itself.
 
-Final-codeblock normalization works on copies of the supplied function and its
-sidecars before returning the canonical signature. Parent paths normalize to
+Final-codeblock normalization builds separate maps and parameter lists for the supplied function, its body
+payload, and its parse job. `.2.32.1` confirms that the original nodes remain intact on success and late job
+rejection. Independent coverage across all projection consumers remains `.2.32.2`. Parent paths normalize to
 `functions.<index>.body_source`, and body job IDs become
 deterministic from the normalized path, parser/top identity, and body span. Function spans are replaced with spaces
 per character while CR/LF and all outside Unicode text remain intact, so subsequent rule line numbers do not move.

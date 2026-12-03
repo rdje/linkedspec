@@ -9,7 +9,7 @@ docs/knowledge/lua-semantic-staged-generated-projection.md	TYPE-REFERENCE-BOOK.1
 docs/knowledge/lua-semantic-static-projection-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d7497835c4ef40826435a1602496a465dfca48c69cf196b3c14f07a34c8aa6d3
 docs/knowledge/lua-sparse-and-independent-intake.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	31f69b6aca1d4f448fff54307d3bc6f55c519c13847d1da26e905e8525350ff3
 docs/knowledge/lua-spec-ast-loader-reading-and-validation-gaps.md	LUA-STARTUP-READING.2.23.4	5f4099847091a93ffcc61d3d66336f6e403fcd84d2380a1cecf3a582b8a3b0d1
-docs/knowledge/lua-spec-defined-function-parser.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	ce698d12ea38537fd3b1e59c4f61b58684575db15047a7d0f3ff5c637b71023c
+docs/knowledge/lua-spec-defined-function-parser.md	LUA-STARTUP-READING.2.1.7	ee9e21a3fe7ce4f03d0bd8edaf7377c1c132afd6b4b559f1df02f7fa895048ac
 docs/knowledge/lua-spec-parser-validator-reading-and-lexical-gaps.md	LUA-STARTUP-READING.2.22.1	9302bf9c11cc31ae4d55e4f752a8abc3d6573ea853fb661244fe183860b04680
 docs/knowledge/lua-staged-ast-enrichment-carriers-admission.md	LUA-STARTUP-READING.2.1.4	65d4bc2aefbd8f44416ddf90452620efb93c491d6697652088c058d97d67c6f7
 docs/knowledge/lua-staged-ast-enrichment-current-depth-authority.md	LUA-STARTUP-READING.2.1.4	409755f467878a369158dc1bb7a64a99864585a80d71ccd87dae0e539ba6c347
@@ -45,11 +45,11 @@ docs/knowledge/lua-unicode-upper-completion-reading.md	LUA-STARTUP-READING.2.24.
 docs/knowledge/lua-unicode-write-failure-state-consumer-reading.md	LUA-STARTUP-READING.2.35.1	e72fb2005350507100845c0017639e92c633704bc751b4087b68069a03bd6d17
 docs/knowledge/lua-uniform-binding-runtime.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	cff9d3c6a430b1cb0aaeeb48fbe7f4aef285529a39da2bc0c6a1ccef9bf983bc
 docs/knowledge/lua-unknown-runtime-helper-diagnostic-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	043b65fbaf3bfa096cdc8734af86a9b36925be38b5fc6573bde5cb3e40c9d23f
-docs/knowledge/lua-user-function-registry.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	df8e6e043a104c3ec6104e87b3727d72a09c67e7863a3c1c02e5152db0cd10e4
+docs/knowledge/lua-user-function-registry.md	LUA-STARTUP-READING.2.1.7	6458dcffdb61992b95e5a19a14ab2d0eaddffb866e74ed4a830a728870ef894c
 docs/knowledge/lua-validator-staged-prefix-reading-and-array-gaps.md	LUA-STARTUP-READING.2.27.2	4189265060725e4ebf479165419185a7117edacc4c6bd8f3017b6476c746fc6c
 docs/knowledge/lua-variadic-user-function-routing.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	e7cde3d34dc46d859dce81d2dd75646d03ea63f7d48ca122e38301b4146114da
 docs/knowledge/lua-variadic-v2-runtime.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	1db329da698a67f771604465b2f4b6d291a90b25543972954a247190848cdc6b
-docs/knowledge/lua-variadic-v2-signature-state.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	88d085c7938815dd9b8726a11a21066151a6941bbdfac0a15e3e3605f1d087cf
+docs/knowledge/lua-variadic-v2-signature-state.md	LUA-STARTUP-READING.2.1.7	1bd281dd70ee857cf9ede12c8f1e337e7040a935ff9a65e347ec50670b4cad73
 docs/knowledge/lua-wire-cli-recognition-reading-and-finite-state-gap.md	LUA-STARTUP-READING.2.31.2	5a7641de8097a0568ce80903d6316c7510eab6eb310e5cf66f63acb6324fb03b
 docs/knowledge/macos-rust-first-launch-validation-latency.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	55f3498086fb5cfa9884329a6306837c309985bf4a634bbf7230e0bbbaba8986
 docs/knowledge/map-leaves-function-scope-contract-conflict.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	1b41fe3f2a65a449335d468f05392f620f49fa7b47548c6f657e9d7c8e7e5a5e

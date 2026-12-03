@@ -28,12 +28,12 @@ Callable metadata drives contextual normalization. For a registered definition s
 mutate the source ActionIR. It converts only structural `block_value`; a keyed brace expression stays
 `hash_literal` and is never promoted by position. Existing built-in final-codeblock contracts remain unchanged.
 
-This leaf is deliberately metadata-only, but its direct successor is complete. `LUA-BACKEND-PARITY.5.1.4.2`
-invokes user-function contextual blocks in the current isolated function frame with copied/restored stores,
+The metadata milestone preceded `LUA-BACKEND-PARITY.5.1.4.2`. The runtime invokes contextual blocks in the
+current isolated function frame with copied/restored stores,
 chainable return behavior, static callable precedence, and typed wrong-kind/missing/arity/recursion diagnostics.
-Outward descriptor v3 is complete in `.5.3.1`; generated preservation and execution remain `.8`, and explicit
-`{|params| ...}` values plus bound dynamic calls remain `.11.8`.
+Outward descriptor v3 landed in `.5.3.1`. Generated execution also preserves contextual metadata. Explicit
+`{|params| ...}` literals and bound dynamic calls are supported through the general callable runtime.
 
 Related facts: [[final-codeblock-parameter-declaration]], [[perl-generic-final-codeblock-normalization]],
-[[lua-staged-function-execution-split]], [[lua-variadic-v2-runtime]].
-[[lua-contextual-user-function-codeblock-runtime]].
+[[lua-staged-function-execution-split]], [[lua-variadic-v2-runtime]],
+[[lua-contextual-user-function-codeblock-runtime]], and [[lua-callable-codeblock-emitted-route-identity]].

@@ -12,7 +12,7 @@ answers:
 date: 2026-07-11
 status: current
 tags: [lua, actionir, functions, staged-parsing, registry, runtime-boundary]
-evidence: "LUA-BACKEND-PARITY.3.3 adds lua/src/linkedspec/user_function_registry.lua and 4 focused tests; .3.4 carries it into compiled state/descriptors; .4.1 adds matching. The full Lua gate passes 60/60 on PUC Lua and LuaJIT; exact 239-name and 105-fixture coverage remains green."
+evidence: "LUA-BACKEND-PARITY.3.3 adds lua/src/linkedspec/user_function_registry.lua and 4 focused tests; .3.4 carries it into compiled state/descriptors; .4.1 adds matching. The .4.1 checkpoint recorded 60/60 on PUC Lua and LuaJIT, along with 239-name and 105-fixture coverage."
 evidence_update_2026_07_15_staged_dispatch: "LUA-BACKEND-PARITY.5.1.1 adds the separate staged parser registry over these preserved jobs and stitch seam; PUC Lua and LuaJIT pass 130/130 with status runtime-staged-registry."
 evidence_update_2026_07_15_fixed_runtime: "LUA-BACKEND-PARITY.5.1.2 consumes the registry and invocation frames for registry-first fixed-v1 execution. PUC Lua and LuaJIT pass 133/133 with status runtime-user-functions-fixed-v1; variadic state .5.1.3.1 is active."
 evidence_update_2026_07_15_closeout: "LUA-BACKEND-PARITY.5.1.3-.5.1.5 extend the same registry/frame through variadic-v2 and contextual-codeblock runtime, then close no-drift at 146/146 with status runtime-user-functions-contextual-codeblock-v1."
@@ -41,10 +41,11 @@ exact registered calls classify before helper fallback and registered-name
 arity drift stays explicit.
 
 `prepare_user_function_invocation(...)` is a pre-execution data boundary. Its
-argument list contains already-evaluated values, so the later runtime owns
+argument list contains already-evaluated values, so the runtime owns
 evaluation order. It accepts only scalar, typed array, typed harray, and typed
 codeblock values; recursively copies mutable aggregates, reparses codeblock
 source into an independent AST, and creates fresh variable/array/harray stores.
+Each nested array must be dense before copying.
 It accepts no caller-store object and rejects Lua functions, ambiguous plain
 tables, and cycles, so there is no implicit caller mutation or host closure
 capture. Active-name recursion is rejected with typed stage, rule, helper,
@@ -52,12 +53,13 @@ handler-source, and cycle identity.
 
 This `.3.3` leaf did not itself dispatch staged jobs or execute function bodies. The separate `.5.1.1` registry
 now dispatches/stitches them, and `.5.1.2-.5.1.4.2` consume the preserved records for fixed-v1, variadic-v2, and
-contextual execution without changing this registry's ownership. No-drift `.5.1.5` closes the parent. Descriptor
-admission follows in `.5.3`, with generated preservation/execution under `.8`.
+contextual execution without changing this registry's ownership. No-drift `.5.1.5` closed the parent. Descriptor
+admission `.5.3` and generated preservation/execution `.8` subsequently completed.
 
 Related facts: [[lua-function-definition-shell-projection]],
 [[lua-staged-function-body-registry]],
 [[lua-actionir-contract-resolver]], [[julia-user-function-registry]],
 [[dart-function-registry]], [[function-body-parse-job-sidecar]],
 [[text-to-ast-backend-doctrine]].
-See also [[lua-variadic-user-function-routing]], [[lua-fixed-v1-user-function-runtime]].
+See also [[lua-variadic-user-function-routing]], [[lua-fixed-v1-user-function-runtime]],
+and [[lua-generated-source-emitter-core]].
