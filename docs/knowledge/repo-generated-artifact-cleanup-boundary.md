@@ -12,6 +12,7 @@ answers:
   - "which generated artifacts are safe to delete for disk cleanup"
   - "can I delete rust target to recover space"
   - "can I delete docs/linkedspec-book/book"
+  - "how did the December 3 cleanup verify obsolete mdBook renders"
   - "should cleanup delete rgx log files"
   - "should cleanup delete rgx bin files"
   - "which Julia generated artifacts are safe to delete"
@@ -60,6 +61,15 @@ outcomes; generated payloads remain ignored local data. Verify every disposal or
 untracking candidate and preserve unique source data. Default outgoing monitor
 retention is bounded; see [[bounded-outgoing-monitor-retention]]. Old dated custody
 observations below are historical facts, not permission to commit generated output.
+
+## December 3 requested cleanup
+
+`REPO-HYGIENE.29` retired 18 obsolete Lua review book renders after checking
+the generated layout, reader references and same-user open files. The held-file
+control refused the first candidate while its index was open. The apply pass
+matched the reviewed inventory, removed 1,620 files and preserved the latest
+render. Source regeneration passed. The measured allocation and replay limits
+are in `docs/claims/REPO-HYGIENE.29.json`.
 
 ## December 2 requested cleanup
 

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "owner": "REPO-HYGIENE.29",
+  "claims": [
+    {
+      "name": "obsolete-lua-book-render-disposition",
+      "statement": "The December 3 cleanup removed 18 generated book roots, 1,620 files and 481,599,488 allocated file bytes.",
+      "scope": "The reviewed Lua review render roots from .2.1.3 through .2.1.20 at activation 13cd3db79. Allocation is per-file metadata. The previous current 90-file render was preserved and the updated book rebuilt from source.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/REPO-HYGIENE.29/prune_renders.py, then the same command with --apply-plan and the reviewed digest. The book was rebuilt with bash tools/run_mdbook_local.sh --dest-dir .linkedspec-data/repo-hygiene-29/book.",
+        "granularity": "Exact same-device per-path identities and allocated blocks, mdBook layout, tracked and ignored status, retained reader references, same-user open-file observation and independent directory residue.",
+        "result": "Reviewed digest 3f414e87d40b378fa4fa353d1586ac445f35bf5c251b0dd7dba227f3fbbb99db matched the apply inventory. All 18 roots were absent afterward and identities in the previous current render matched exactly. The rebuilt chapter shows the new cleanup guidance."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "An obsolete render can be selected even when a file in it is held open.",
+        "oracle": "The retained --check-held-file control holds the first candidate index in a parent process and runs the normal inventory in a child.",
+        "red_control": "The child rejected the held index as an active project artifact. The identical idle inventory then passed, matched the apply digest and removed only the reviewed roots."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "REPO-HYGIENE.26",
+        "reason": "The authored recipe, guard, original book sources and bounded result survive. Removed renders and historical filesystem allocations and process observations cannot be reproduced from the committed state. The repair owner handles reuse of retained historical inputs without preserving discarded renders."
+      }
+    }
+  ]
+}

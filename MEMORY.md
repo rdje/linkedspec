@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `2f1935ceaa83086f9fb82ca5c9b9c648cc410014` — clean activation for Lua semantic source and derivation guidance.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.1.21`, subject `LUA-STARTUP-READING.2.1.21: align Lua semantic source and derivation guidance`.
+- activation_commit: `13cd3db79b3ddb7a2040da9f5e31c037cc329724` — clean activation for the daily book render cleanup.
+- latest_completed_leaf: `REPO-HYGIENE.29`, subject `REPO-HYGIENE.29: retire superseded Lua review renders`.
 - active_work_unit: `LUA-STARTUP-READING.2.1.22` owns Lua semantic admission and typed-source aliases from .1.47.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
 - next_action: Date superseded Lua admission and typed-source alias guidance against their current owners.
 - in_flight_uncommitted: None.
-- latest_checkpoint: Lua semantic source and derivation guidance dates milestones and identifies the missing-field fixture repair. Trace repair .2.30.6 is closed and GitHub About is published under REPO-HYGIENE.28. Independent .2.28.3/.2.29.3 and .2.32.2 through .2.35.2 remain deferred.
+- latest_checkpoint: The obsolete book render cleanup is complete. Lua .2.1.21 dates semantic milestones, trace repair .2.30.6 is closed, and GitHub About is published under REPO-HYGIENE.28. Independent .2.28.3/.2.29.3 and .2.32.2 through .2.35.2 remain deferred.
 - current_home: The .1.47 task entry and `docs/knowledge/lua-semantic-introspection-admission.md` own the next guidance.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
@@ -20,7 +20,7 @@
 - discussion_intake: November26 DBIQNP for PARSER-AUTHORING-APIS.1/.8–.10. Reuse rule/function libraries and distinguish static rule parameters from invocation values. Director prefers AST-level macro expansion for debugging and general examples. Consider frozen resolved facts, hygienic names, expansion inspection with invocation/definition origins, node construction, optional schemas, structural queries and provenance-preserving inspection. Grammar-expansion and returned ASTs retain distinct schemas. Carry this into the next authorized authoring intake; product work continues.
 - maintenance: The task evidence collection is near its byte limit. Route detailed Lua review evidence to the canonical card and recheck pressure before staging. Artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain deferred owners. Managed-wrapper setpgid remains SESSION.7-owned.
 - history_intake: On December 2 the director explicitly authorized the .2.28.1 changelog segment, manifest and catalogue pages as canonical archive records. Automatic review accepted the exact files after that authorization. Segment 4921 matches clean `22834cab8` lines 250–460 of `CHANGES.md`. Generated query output and prior proof candidates remain ignored.
-- cleanup: 2026-12-02T16:24:39Z, REPO-HYGIENE.27 reclaimed verified local artifacts. REPO-HYGIENE.26 owns historical reader replay before further proof-tree disposal.
+- cleanup: 2026-12-03T18:04:36Z, REPO-HYGIENE.29 retired obsolete book renders and rebuilt the current book. REPO-HYGIENE.26 owns historical reader replay before further proof-tree disposal.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
 - session_health: Continue Lua product defects with focused checks and independent verification deferred until implementation finishes.

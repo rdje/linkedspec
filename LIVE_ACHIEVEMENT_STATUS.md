@@ -2,11 +2,11 @@
 
 ## Current Activity
 
-Lua source and derivation guidance reflects current imports and observed-index fixtures.
+The daily cleanup is complete. Lua semantic guidance review resumes next.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.1.21 verifies the source, static projection, and derivation suites on both runtimes.
+REPO-HYGIENE.29 verifies the obsolete render removal and rebuilds the manual.
 
 ## Next Action
 
@@ -14,6 +14,7 @@ Align Lua semantic admission and typed-source alias guidance under LUA-STARTUP-R
 
 ## Recent Completions
 
+- REPO-HYGIENE.29 — Removed 18 obsolete review renders after liveness checks and rebuilt the book.
 - LUA-STARTUP-READING.2.1.21 — The Lua source and derivation guidance dates earlier proof and records the corrected absence fixtures.
 - LUA-STARTUP-READING.2.1.20 — Lua observation guidance documents how the runtime supplies callback error values.
 - LUA-STARTUP-READING.2.1.19 — Lua semantic guidance dates private projection and query proof.
@@ -29,7 +30,6 @@ Align Lua semantic admission and typed-source alias guidance under LUA-STARTUP-R
 - LUA-STARTUP-READING.2.1.9 — Lua MCP guidance reflects the completed rollout and the shared twelve-role consumer.
 - LUA-STARTUP-READING.2.1.8 — Gap-capture rollout guidance matches the admitted Lua routes.
 - LUA-STARTUP-READING.2.1.7 — Lua function guidance follows current routes and demonstrates detached projection.
-- LUA-STARTUP-READING.2.1.6 — Rule-label and fluent evidence keeps its dated scope and points to the admitted semantic index.
 
 ## History
 

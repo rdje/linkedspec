@@ -1,6 +1,6 @@
 # Repo-Local Task Tree Workflow
 
-Current PNT frontier: `REPO-HYGIENE.28` verifies GitHub About and the book overview. Next Lua `.2.1.3` reconciles parser and frontend guidance. `MEMORY.md` owns resume.
+`MEMORY.md` records the active PNT leaf, its clean activation commit and the next action.
 
 November5 frontier: Count P1/compiler73.7/Dart formatting73.8 are committed with focused proof. Growth assessment23.4.8 and the outgoing-scope correction are focused-checked; the fixed pre-landing range has15 commits and the director reports about11.5MB outgoing. The whole local store includes published history and the warned blob already exists at the origin base. Director authorizes RAM-window retry; normal hooks govern landing before selection23.1.35. Prospective input reuse4.12 remains separate. Canonical4683555e is the last published checkpoint.
 
@@ -3260,7 +3260,7 @@ PNT-eligible until explicitly activated or until the roadmap selects that lane.
 | `MDBOOK-VARIANT-AGNOSTIC` | `completed` | `Overall roadmap — documentation and book sync` | All 7 leaves (`.1` audit, `.2` overview, `.3` user-model, `.4` public-api, `.5` DSL+compiler/arch, `.6` appendix+corpus+dev, `.7` final consistency sweep) | [docs/tasks/MDBOOK-VARIANT-AGNOSTIC.md](docs/tasks/MDBOOK-VARIANT-AGNOSTIC.md) |
 | `SPEC-SPEC-SELFHOST` | `completed` | `Phase 7 follow-on — self-hosted .spec grammar (rewrite)` | All 4 leaves (`.1` inventory, `.2` rewrite spec.spec, `.3` verify + cross-check, `.4` docs sync) | [docs/tasks/SPEC-SPEC-SELFHOST.md](docs/tasks/SPEC-SPEC-SELFHOST.md) |
 | `TASK-TREE-INDEX-SYNC` | `completed` | `Overall roadmap — documentation and tracker maintenance` | `TASK-TREE-INDEX-SYNC.1` (reconcile stale frontier index) | [docs/tasks/TASK-TREE-INDEX-SYNC.md](docs/tasks/TASK-TREE-INDEX-SYNC.md) |
-| `REPO-HYGIENE` | `active` / remaining fixture and archival work scheduled | `Overall roadmap / repository maintenance` | `.27` reclaims verified idle artifacts. `.28` updates GitHub About and the book overview. `.26` owns historical reader replay before further proof-tree disposal. | [docs/tasks/REPO-HYGIENE.md](docs/tasks/REPO-HYGIENE.md) |
+| `REPO-HYGIENE` | `active` / remaining fixture and archival work scheduled | `Overall roadmap / repository maintenance` | `.29` retires superseded book renders. `.28` updates GitHub About and the book overview. `.26` owns historical reader replay before further proof-tree disposal. | [docs/tasks/REPO-HYGIENE.md](docs/tasks/REPO-HYGIENE.md) |
 | `RUST-EDGE-SEMANTICS` | `completed` | `Phase 9 — Rust variant (correctness fix)` | All 4 leaves (`.1` audit, `.2` compiler rewrite, `.3` regression tests, `.4` finalization) | [docs/tasks/RUST-EDGE-SEMANTICS.md](docs/tasks/RUST-EDGE-SEMANTICS.md) |
 | `ROADMAP-V2-TRACKER-SYNC` | `completed` | `Overall roadmap — documentation and tracker maintenance` | All 5 leaves (`.1` audit, `.2` tracker update, `.3` live docs, `.4` mdBook audit, `.5` finalization) | [docs/tasks/ROADMAP-V2-TRACKER-SYNC.md](docs/tasks/ROADMAP-V2-TRACKER-SYNC.md) |
 | `LIFECYCLE-FAMILY-AUDIT` | `completed` | `Overall roadmap — near-term priority 1: lifecycle-family follow-through` | All 4 leaves (`.1` inventory, `.2` gap analysis, `.3` documentation, `.4` finalization) | [docs/tasks/LIFECYCLE-FAMILY-AUDIT.md](docs/tasks/LIFECYCLE-FAMILY-AUDIT.md) |

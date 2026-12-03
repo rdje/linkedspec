@@ -1317,8 +1317,11 @@ Subsequent builds compile the removed targets again.
 An archived Cargo target may contain an executable you still use. Standalone
 incremental cache files and static-link intermediates may be removed after you
 verify the target is idle and check the retained executable against its expected
-output. Regenerate the current manual with `bash tools/run_mdbook_local.sh`
-after retiring superseded renders.
+output. Before retiring a superseded mdBook render, verify the directory against
+its generated layout and check that no retained reader or running process uses
+it. Keep the current render available. Rebuild the manual from its sources with
+`bash tools/run_mdbook_local.sh` and record the disposition in the latest
+artifact cleanup entry, `docs/ARTIFACT_CLEANUP.md`.
 
 An old test tree can contain both generated copies and unique inputs. Match
 copied documents to their source path, mode and blob in Git before removing

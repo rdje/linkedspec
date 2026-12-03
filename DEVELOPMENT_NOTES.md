@@ -10,6 +10,11 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-03 — verify obsolete book render cleanup
+
+The held-file control rejects the candidate, the reviewed inventory matches
+disposal, and all 18 roots are absent. The current book rebuilt successfully.
+
 ## 2026-12-03 — verify Lua semantic source and derivation guidance
 
 Both Lua runtimes pass the source, static graph and derivation suites. The

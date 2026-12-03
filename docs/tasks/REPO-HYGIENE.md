@@ -40,20 +40,30 @@ the durable handoff state current.
 - ID: `REPO-HYGIENE`
   Status: `in_progress`
   Goal: `Repository hygiene — ignore local artifacts and safely reclaim generated caches`
-  Children: `REPO-HYGIENE.1`, `REPO-HYGIENE.2`, `REPO-HYGIENE.3`, `REPO-HYGIENE.4`, `REPO-HYGIENE.5`, `REPO-HYGIENE.6`, `REPO-HYGIENE.7`, `REPO-HYGIENE.8`, `REPO-HYGIENE.9`, `REPO-HYGIENE.10`, `REPO-HYGIENE.11`, `REPO-HYGIENE.12`, `REPO-HYGIENE.13`, `REPO-HYGIENE.14`, `REPO-HYGIENE.15`, `REPO-HYGIENE.16`, `REPO-HYGIENE.17`, `REPO-HYGIENE.18`, `REPO-HYGIENE.19`, `REPO-HYGIENE.20`, `REPO-HYGIENE.21`, `REPO-HYGIENE.22`, `REPO-HYGIENE.23`, `REPO-HYGIENE.24`, `REPO-HYGIENE.25`, `REPO-HYGIENE.26`, `REPO-HYGIENE.27`, `REPO-HYGIENE.28`
+  Children: `REPO-HYGIENE.1`, `REPO-HYGIENE.2`, `REPO-HYGIENE.3`, `REPO-HYGIENE.4`, `REPO-HYGIENE.5`, `REPO-HYGIENE.6`, `REPO-HYGIENE.7`, `REPO-HYGIENE.8`, `REPO-HYGIENE.9`, `REPO-HYGIENE.10`, `REPO-HYGIENE.11`, `REPO-HYGIENE.12`, `REPO-HYGIENE.13`, `REPO-HYGIENE.14`, `REPO-HYGIENE.15`, `REPO-HYGIENE.16`, `REPO-HYGIENE.17`, `REPO-HYGIENE.18`, `REPO-HYGIENE.19`, `REPO-HYGIENE.20`, `REPO-HYGIENE.21`, `REPO-HYGIENE.22`, `REPO-HYGIENE.23`, `REPO-HYGIENE.24`, `REPO-HYGIENE.25`, `REPO-HYGIENE.26`, `REPO-HYGIENE.27`, `REPO-HYGIENE.28`, `REPO-HYGIENE.29`
+
+- ID: `REPO-HYGIENE.29`
+  Status: `done`
+  Activation commit: `13cd3db79b3ddb7a2040da9f5e31c037cc329724`.
+  Goal: Retire `.linkedspec-data/lua-startup-reading-2.1.{3..20}/book` and refresh the daily record.
+  Verification tier: `focused`
+  Focused checks: Reader and Git checks, held-file lsof control, exact inventory, residue and mdBook.
+  Canonical trigger: Push.
+  Claim verification: `docs/claims/REPO-HYGIENE.29.json`
+  Acceptance: Remove only idle generated roots and preserve current and historical readers. Replace the stale `.2.1.3` startup pointer with `MEMORY.md`.
+  Verification: Removed 18 roots and 1,620 files (481,599,488 allocated bytes). Held-file refusal, apply digest, residue, retained view and regeneration pass.
+  Commit: `REPO-HYGIENE.29: retire superseded Lua review renders`
 
 - ID: `REPO-HYGIENE.28`
   Status: `done`
   Activation commit: `ad78563a865bd041a4ee871c2f327da66525dd61`.
   Goal: Update the GitHub About description for `rdje/linkedspec` and align the book overview.
-  Evidence: About said “Alternative format to EBNF for prototyping and fast parser creation”. The book overview still called `parse_job` future; `docs/knowledge/portable-parse-job-public-authoring.md` records its portable admission and the overview was outside the staged public wording gate.
-  Acceptance: Update the description field, verify the saved value, and document the admitted staged authoring boundary.
+  Intake, acceptance, and exact published description: `46152b3fa:docs/tasks/REPO-HYGIENE.md`.
   Verification tier: `focused`
   Focused checks: GitHub metadata read-back, staged authoring contract, mdBook.
   Canonical trigger: Push.
   Claim verification: none: Exact metadata and documentation checks.
-  Verification: GitHub read-back matched the exact published description. The staged authoring checker and rendered overview pass.
-  Published description: A parser DSL for extracting structured data from nested text, with recursive rules, explicit cursor control, and staged parsing. One .spec format across Perl, Rust, Dart, Julia, and Lua.
+  Verification: Exact GitHub read-back, staged authoring checker and rendered overview pass.
   Commit: `REPO-HYGIENE.28: update GitHub About and align the overview`
 
 - ID: `REPO-HYGIENE.25`
