@@ -2,11 +2,11 @@
 
 ## Current Activity
 
-Continue Lua documentation repairs. The README and its callable examples pass independent review.
+LinkedSpec’s GitHub About description and book overview reflect current capabilities.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.1.2 independently verifies the README correction and rendered book.
+REPO-HYGIENE.28 publishes the About description and aligns the overview’s staged parsing guidance.
 
 ## Next Action
 
@@ -14,6 +14,7 @@ Correct remaining parser and frontend guidance under LUA-STARTUP-READING.2.1.3.
 
 ## Recent Completions
 
+- REPO-HYGIENE.28 — GitHub About read-back and the book overview match LinkedSpec’s current scope.
 - LUA-STARTUP-READING.2.1.2 — Independent checks confirm dated README evidence and callable behavior.
 - LUA-STARTUP-READING.2.1.1 — Current Lua guidance routes dated gate evidence and current commands accurately.
 - LUA-STARTUP-READING.2.28.2 — Private capture storage rejects malformed ranges and retains valid copies.
@@ -29,7 +30,6 @@ Correct remaining parser and frontend guidance under LUA-STARTUP-READING.2.1.3.
 - LUA-STARTUP-READING.2.32.1 — Both hosts preserve the supplied node on success and a late job rejection.
 - LUA-STARTUP-READING.2.31.2 — Both hosts reject false definition, body and provenance lines while preserving valid Unicode spans.
 - REPO-HYGIENE.25 — Removed idle Cargo, book, compiler and exact scratch copies. Historical reader manifests pass after repair.
-- LUA-STARTUP-READING.2.31.5 — Both hosts reject malformed native payload versions and preserve valid and omitted payloads.
 
 ## History
 

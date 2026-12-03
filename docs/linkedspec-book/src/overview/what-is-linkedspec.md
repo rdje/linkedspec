@@ -1,6 +1,9 @@
 # What LinkedSpec Is
 
-LinkedSpec is a progressive extraction parser DSL. The `.spec` language is its universal contract; a LinkedSpec *backend* compiles those `.spec` files into ready-to-call parsers. The Perl implementation is the reference backend (the canonical behavioral oracle), and additional backends (such as Rust) run the same `.spec` files with identical semantics.
+LinkedSpec is a parser DSL for extracting structured data from nested text, with
+recursive rules, explicit cursor control, and staged parsing. The Perl reference
+backend and native Rust, Dart, Julia, and Lua variants use the same `.spec` format.
+See the [backend handoff](../appendix/backend-handoff.md) for capability status.
 
 A `.spec` file is a compact, rule-paragraph language. A backend compiles it into a runnable parser (a coderef in the Perl reference backend). Those parsers match structured input, extract meaningful regions, and return AST payloads defined by the spec author.
 
@@ -27,18 +30,16 @@ Dart, Zig, Go, or another backend can implement it, but none of those languages 
 the contract. The contract is `.spec` source, typed AST payloads, parse jobs, descriptors,
 diagnostics, and deterministic parser entry points.
 
-The reserved design for marking such payloads is `parse_job(text_expr, options)`: a
-future portable helper that records parser identity, source span, parent AST path, result
-insertion policy, and failure policy as metadata. Current shipped parsers do not yet
-accept or execute that helper.
+One portable annotation, `target = parse_job(source_bound_text, hash(literal options))`,
+marks a captured region for staged parsing. The marker carries parser identity, source
+provenance, and result and failure policies. After the parent returns its AST, the staged
+scheduler can resolve marked jobs against an immutable registry of parsers the caller
+has already compiled. The annotation itself supplies metadata. See the worked examples
+in [Staged AST Enrichment](../compiler/staged-ast-enrichment.md).
 
-The reserved dispatch design resolves those jobs through a deterministic parser registry,
-caches compiled next-stage parsers by content/capability fingerprints, and runs jobs in a
-stable queue. Current shipped parsers implement only the first narrow
-`body_parse_job` path for top-level user-function bodies: `actionir-body.spec` resolves
-through a built-in provider, runs top rule `action_block`, and stitches the returned
-body AST into `body_ast`. General public parse-job authoring, provider search, and
-recursive staged queues remain future work.
+Top-level user-function bodies also use the narrower `body_parse_job` path. Its built-in
+provider resolves `actionir-body.spec`, runs `action_block`, and stitches the parsed body
+into `body_ast`.
 
 LinkedSpec also has a reserved design for spec-file composition. Future file-scope
 directives such as `import "common/atoms.spec" as atoms` and

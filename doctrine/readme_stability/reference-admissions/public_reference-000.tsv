@@ -30,7 +30,7 @@ docs/linkedspec-book/src/index.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0a129e808fb3fb
 docs/linkedspec-book/src/overview/design-rationale.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	7f6cdde29a314bfbe0cbf740f2b9f8478848f5b7e9138ac2fd768468587e10f6
 docs/linkedspec-book/src/overview/documentation-layers.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	575cf2ce303ca06292dd7a734ccf9f5f709f45ecd1b974c0d7663915bfc2b1ee
 docs/linkedspec-book/src/overview/project-status.md	LUA-STARTUP-READING.2.1.2	4615d14953ed937842aaf4734ad748a15ad8fb6686f7a4686b53e71201f30ff9
-docs/linkedspec-book/src/overview/what-is-linkedspec.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	70d72dc417a0cf43bb2e14cdd8719f2c3dbad354fd2d7d9bbf25633e0d911fe1
+docs/linkedspec-book/src/overview/what-is-linkedspec.md	REPO-HYGIENE.28	7cdfddc3a66452712b7afdcc4300153ddeb38411be456bf5b9c4c4b3d4d10234
 docs/linkedspec-book/src/public-api/descriptor-introspection.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	1e957803415adaba23b15a32f2388a9d71a041716689e8045fa799b852d7cae0
 docs/linkedspec-book/src/public-api/get-and-get-parser.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2a635657ca19e3602f1fff742564589468d1b3479ff5813aeed87295c0a58464
 docs/linkedspec-book/src/public-api/integration-dart.md	DART-STARTUP-READING.2.25.3	52788024682605eb282aa4615dc01140eca54d0303a7afd2211623206d2e5b06

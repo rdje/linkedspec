@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `498668c2578f18758bbcc2c198c0968618ee1fdd` — clean activation for independent Lua README review.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.1.2`, subject `LUA-STARTUP-READING.2.1.2: independently verify Lua README guidance`.
+- activation_commit: `ad78563a865bd041a4ee871c2f327da66525dd61` — clean activation for GitHub About and the book overview.
+- latest_completed_leaf: `REPO-HYGIENE.28`, subject `REPO-HYGIENE.28: update GitHub About and align the overview`.
 - active_work_unit: `LUA-STARTUP-READING.2.1.3` owns parser, frontend and native-loader guidance.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: First update the director-authorized GitHub About field under its repository metadata leaf, then reconcile the four Lua parser/frontend guidance cards.
+- next_action: Reconcile the four Lua parser, frontend and native-loader guidance cards under `.2.1.3`.
 - in_flight_uncommitted: None.
-- latest_checkpoint: Independent README, rendered overview and callable proof pass. The parent stays open for more Lua wording. Independent .2.28.3/.2.29.3/.2.30.3 and .2.32.2 through .2.35.2 proof remain deferred.
+- latest_checkpoint: The director-authorized GitHub About description is published and verified. The book overview follows the admitted staged parsing contract. Independent Lua .2.28.3/.2.29.3/.2.30.3 and .2.32.2 through .2.35.2 proof remain deferred.
 - current_home: docs/knowledge/lua-readme-reading-and-status-drift.md owns the original documentation mismatch and correction scope.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
@@ -20,7 +20,6 @@
 - discussion_intake: November26 DBIQNP for PARSER-AUTHORING-APIS.1/.8–.10. Reuse rule/function libraries and distinguish static rule parameters from invocation values. Director prefers AST-level macro expansion for debugging and general examples. Consider frozen resolved facts, hygienic names, expansion inspection with invocation/definition origins, node construction, optional schemas, structural queries and provenance-preserving inspection. Grammar-expansion and returned ASTs retain distinct schemas. Carry this into the next authorized authoring intake; product work continues.
 - maintenance: The task evidence collection is near its byte limit. Route detailed Lua review evidence to the canonical card and recheck pressure before staging. Artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain deferred owners. Managed-wrapper setpgid remains SESSION.7-owned.
 - history_intake: On December 2 the director explicitly authorized the .2.28.1 changelog segment, manifest and catalogue pages as canonical archive records. Automatic review accepted the exact files after that authorization. Segment 4921 matches clean `22834cab8` lines 250–460 of `CHANGES.md`. Generated query output and prior proof candidates remain ignored.
-- requested_followup: The director authorized updating the GitHub About description for `rdje/linkedspec`. Confirmed admin access. Activate a repository metadata leaf after `.2.1.2` lands cleanly, then resume Lua `.2.1.3`.
 - cleanup: 2026-12-02T16:24:39Z, REPO-HYGIENE.27 reclaimed verified local artifacts. REPO-HYGIENE.26 owns historical reader replay before further proof-tree disposal.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.

@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-03 — align the public introduction with staged parsing
+
+The About description and book introduction use the common `.spec` format and
+current backend names. The staged authoring contract owns the annotated
+assignment and precompiled-registry boundary described by the overview.
+
 ## 2026-12-03 — verify Lua wording against its recorded admissions
 
 The README examples and callback evidence metadata match their prior authored
