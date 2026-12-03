@@ -341,8 +341,10 @@ and typed levels. The sink mode accepts names and typed modes. The boolean
 `reset_file` and `emoji` flags accept `false`. A rejected emitter options value
 raises its error before opening the trace file.
 
-The Lua validation scope keeps its original error if the trace writer also
-fails while delivering the exit event. The emitter retains the exit event.
+Lua validation, runtime rule and parse scopes keep the primary error if the
+trace writer also fails while delivering the exit event. The emitter retains
+the exit event. When delivery of a generated rule-exit marker fails, the rule
+scope closes and the primary error takes precedence.
 If the original error cannot be rendered, the exit details use
 `error=<unprintable error>`. A writer failure during an otherwise successful
 scope is raised to the caller.
@@ -443,9 +445,8 @@ and runtime scopes. With a functioning writer, the pipeline tests preserve the `
 and the successful descriptor and runtime JSON.
 
 If the writer throws during enter delivery, the operation stops at that point. The emitter may retain the attempted
-enter event with no corresponding exit. The native runtime parse exit currently has a separate error path. When
-a diagnostic callback and the parse-exit writer both throw, the caller receives the writer error and the emitter
-retains the parse-exit event. Lua `.2.30.4` owns the runtime repair and `.2.30.5` owns failed enter delivery.
+enter event with no corresponding exit. If a generated rule's entry marker fails delivery after the rule scope
+opens, the rule scope can leave the emitter indented. Lua `.2.30.5` owns these entry-delivery cases.
 
 ## Future variant trace parity checklist
 

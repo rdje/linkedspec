@@ -10,6 +10,8 @@ answers:
   - "does Lua trace config reject false options levels and sink modes"
   - "can a failing Lua trace writer replace the original typed error"
   - "does Lua trace support close scopes after invalid success details"
+  - "does Lua preserve runtime callback or staged errors after trace exit delivery fails"
+  - "can a generated Lua trace entry marker leak rule indentation"
   - "which tasks own Lua provenance and trace cleanup repairs"
 date: 2026-09-13
 status: exact reading complete; independent provenance and trace verification remain pending
@@ -262,6 +264,46 @@ events = ls.trace_events(entry_writer)
 assert(#events == 1 and events[1].kind == 'enter')
 ls.log_trace_output(entry_writer, ls.TRACE_LOW, 'after failed entry')
 assert(ls.trace_lines(entry_writer)[2] == '[LOW][log] log_output after failed entry\n')
+```
+
+### Runtime exit repair and remaining generated entry failure
+
+`.2.30.4` shares the protected failed-scope exit with native execution. Rule and parse exits keep the original
+callback value, typed staged error, or semantic observation error. Generated rule-exit marks use protected
+delivery, preserving a primary error or raising the sole writer failure after the scope closes.
+The focused regressions live in `lua/test/run.lua` and `lua/test/staged_ast_enrichment_contract_test.lua`.
+
+The entry path has a separate failure. The interpreter emits `generated_rule_enter` after its rule scope opens
+and before it catches execution errors. A writer failure there skips rule cleanup, so the final parse exit
+decrements one of two open levels. `.2.30.5` owns this case together with failed validation enter delivery.
+The following probe reproduces the retained scope and indentation on PUC Lua 5.4.8 and LuaJIT.
+
+```lua
+local ls = require('linkedspec')
+local source = 'Top::\n /x/\n E { say("entered"); return("ok") }\n'
+local compiled = ls.compile_spec(ls.parse_spec(source))
+local load_source = loadstring or load
+local generated = assert(load_source(ls.emit_lua_source(compiled, 'failed-entry.spec')))()
+local delivered = 0
+local emitter = ls.trace_emitter(ls.trace_config_enabled(ls.TRACE_DEBUG), { stdout_writer = function(line)
+  if line:find('generated_rule_enter', 1, true) then error('generated entry writer failed', 0) end
+end })
+local ok, failure = pcall(generated.execute, 'x', {
+  trace = emitter,
+  diagnostic_sink = function() delivered = delivered + 1 end,
+})
+assert(not ok and ls.is_generated_source_error(failure) and delivered == 0)
+local rule_enters, rule_exits = 0, 0
+for _, event in ipairs(ls.trace_events(emitter)) do
+  if event.topic == 'lua_runtime:rule' then
+    if event.kind == 'enter' then rule_enters = rule_enters + 1 end
+    if event.kind == 'exit' then rule_exits = rule_exits + 1 end
+  end
+end
+assert(rule_enters == 1 and rule_exits == 0)
+ls.log_trace_output(emitter, ls.TRACE_LOW, 'after failed generated enter')
+local lines = ls.trace_lines(emitter)
+assert(lines[#lines] == '[LOW][log]   log_output after failed generated enter\n')
 ```
 
 # Focused proof and limits

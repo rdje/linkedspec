@@ -2,11 +2,17 @@ local trace = require("linkedspec.trace")
 
 local M = {}
 
-local function raise_scope_error(emitter, scope, failure)
-  local rendered, details = pcall(tostring, failure)
-  if not rendered or type(details) ~= "string" then details = "<unprintable error>" end
+function M.exit_failed_scope(emitter, scope, failure, description, suffix)
+  if description == nil then
+    local rendered, details = pcall(tostring, failure)
+    description = rendered and type(details) == "string" and details or "<unprintable error>"
+  end
   -- Preserve the originating failure even when delivery of the exit event raises.
-  pcall(trace.exit_trace_scope, emitter, scope, "error=" .. details)
+  pcall(trace.exit_trace_scope, emitter, scope, "error=" .. description .. (suffix or ""))
+end
+
+local function raise_scope_error(emitter, scope, failure)
+  M.exit_failed_scope(emitter, scope, failure)
   error(failure, 0)
 end
 

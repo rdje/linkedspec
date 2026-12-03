@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua trace guidance distinguishes healthy delivery from sink failure.
+Lua runtime trace exits preserve primary errors during failed delivery.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.1.5 qualifies trace guidance and reproduces native parse-exit and failed-enter gaps on both hosts.
+LUA-STARTUP-READING.2.30.4 repairs rule, parse and generated rule exits with focused dual-host verification.
 
 ## Next Action
 
-Repair runtime error precedence under LUA-STARTUP-READING.2.30.4.
+Repair retained trace scopes and generated entry-marker cleanup under LUA-STARTUP-READING.2.30.5.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.30.4 — Native and emitted runtime preserve primary failures during trace exit.
 - LUA-STARTUP-READING.2.1.5 — Trace docs now describe quiet setup, scoped failure precedence and both open sink-failure gaps.
 - LUA-STARTUP-READING.2.1.4 — The staged book and canonical cards distinguish function-body loading from authored jobs.
 - LUA-STARTUP-READING.2.1.3 — Current frontend guidance preserves earlier gate evidence and documents markerless validation.
@@ -29,7 +30,6 @@ Repair runtime error precedence under LUA-STARTUP-READING.2.30.4.
 - LUA-STARTUP-READING.2.35.1 — Both Lua hosts check binding presence and value after failed writes.
 - REPO-HYGIENE.27 — Cleared superseded book renders, standalone Rust caches and unused monitor packs.
 - LUA-STARTUP-READING.2.34.1 — Both hosts see actual absence for the designated observation fields.
-- LUA-STARTUP-READING.2.33.1 — Both hosts reject malformed invocation arrays and preserve dense aggregate copies.
 
 ## History
 

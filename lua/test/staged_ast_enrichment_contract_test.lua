@@ -2245,6 +2245,32 @@ check_equal(enrichment_error_code(native_failure), "staged_child_failed", "nativ
 check_equal(enrichment_error_code(generated_failure), "staged_child_failed", "generated staged failure identity")
 check(enrichment_diagnostic_is_complete(native_failure), "native staged failure context complete")
 check(enrichment_diagnostic_is_complete(generated_failure), "generated staged failure context complete")
+
+local parse_exit_failure = {}
+local emitter = linkedspec.trace_emitter(linkedspec.trace_config_enabled(linkedspec.TRACE_DEBUG), {
+  stdout_writer = function(line)
+    if line:find("<- lua_runtime:parse ", 1, true) then error(parse_exit_failure, 0) end
+  end,
+})
+local traced_failure_ok, traced_failure = capture(function()
+  return linkedspec.runtime_parse(
+    linkedspec.runtime_engine(production_compiled, { staged_ast_enrichment_seed = failure_seed }),
+    "1+2;",
+    { trace = emitter }
+  )
+end)
+check_equal(traced_failure_ok, false, "staged failure rejects despite failing trace writer")
+check_equal(enrichment_error_code(traced_failure), "staged_child_failed", "traced staged failure identity")
+if staged_ast_enrichment.is_error(traced_failure) then
+  check_same_json(
+    staged_ast_enrichment.to_json(traced_failure),
+    staged_ast_enrichment.to_json(native_failure),
+    "trace writer failure preserves staged diagnostic fields"
+  )
+end
+local trace_events = linkedspec.trace_events(emitter)
+check_equal(trace_events[#trace_events].topic, "lua_runtime:parse", "last retained staged-failure scope")
+check_equal(trace_events[#trace_events].kind, "exit", "retained staged-failure exit")
 end)()
 
 check(file_exists(CONSUMER_PATH), "stable final-path consumer exists")

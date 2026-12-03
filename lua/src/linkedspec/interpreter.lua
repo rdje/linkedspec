@@ -432,10 +432,6 @@ local function runtime_trace_scope(ctx, topic, details, level)
   return trace.enter_trace_scope(ctx.trace, topic, details, level)
 end
 
-local function runtime_trace_scope_exit(ctx, scope, details)
-  if ctx.trace ~= nil and scope ~= nil then trace.exit_trace_scope(ctx.trace, scope, details) end
-end
-
 local execute_rule
 local evaluate_expr
 local evaluate_block_value
@@ -6714,27 +6710,33 @@ execute_rule = function(engine, label, entry_index, ctx, entry_slot)
       rule_label = label,
     }))
   end
-  local trace_exit_details
-  if ok then
-    trace_exit_details = "matched=" .. tostring(result_or_flow.matched) .. " cursor=" .. tostring(ctx.cursor_byte)
-  elseif getmetatable(result_or_flow) == FLOW_MT and
-      (result_or_flow.kind == "return" or result_or_flow.kind == "next") then
-    trace_exit_details = "matched=true cursor=" .. tostring(ctx.cursor_byte)
-  else
-    local message = getmetatable(result_or_flow) == ERROR_MT and result_or_flow.message or tostring(result_or_flow)
-    trace_exit_details = "error=" .. message .. " cursor=" .. tostring(ctx.cursor_byte)
-  end
-  if generated_family ~= nil and ctx.generated_source_identity ~= nil then
-    runtime_trace_event(
-      ctx,
-      trace.TRACE_MARK,
-      "generated_rule_exit",
-      "source_identity=" .. ctx.generated_source_identity .. " rule=" .. label ..
-        " family=" .. generated_family .. " cursor=" .. tostring(ctx.cursor_byte),
-      trace.TRACE_LOW
+  local flow_completed = not ok and getmetatable(result_or_flow) == FLOW_MT and
+    (result_or_flow.kind == "return" or result_or_flow.kind == "next")
+  local rule_failed = not ok and not flow_completed
+  if ctx.trace ~= nil and generated_family ~= nil and ctx.generated_source_identity ~= nil then
+    local details = "source_identity=" .. ctx.generated_source_identity .. " rule=" .. label ..
+      " family=" .. generated_family .. " cursor=" .. tostring(ctx.cursor_byte)
+    local delivered, failure = pcall(
+      runtime_trace_event, ctx, trace.TRACE_MARK, "generated_rule_exit", details, trace.TRACE_LOW
     )
+    if not delivered and not rule_failed then
+      -- Close the rule scope even when the mark is the first failure.
+      ok = false
+      result_or_flow = failure
+      flow_completed = false
+      rule_failed = true
+    end
   end
-  runtime_trace_scope_exit(ctx, trace_scope, trace_exit_details)
+  if trace_scope ~= nil then
+    local cursor = " cursor=" .. tostring(ctx.cursor_byte)
+    if rule_failed then
+      local description = getmetatable(result_or_flow) == ERROR_MT and result_or_flow.message or nil
+      trace_support.exit_failed_scope(ctx.trace, trace_scope, result_or_flow, description, cursor)
+    else
+      local matched = flow_completed or result_or_flow.matched
+      trace.exit_trace_scope(ctx.trace, trace_scope, "matched=" .. tostring(matched) .. cursor)
+    end
+  end
   ctx.accumulator_stack[#ctx.accumulator_stack] = nil
   ctx.rule_stack[#ctx.rule_stack] = nil
   ctx.registers = saved_registers
@@ -6875,17 +6877,15 @@ function M.runtime_parse(engine, input, options)
       }))
     end
     if trace_scope ~= nil then
-      local message
+      local description
       if sink_failed then
-        message = "diagnostic_output_sink"
+        description = "diagnostic_output_sink"
       elseif semantic_sink_failed then
-        message = "semantic_observation_sink"
+        description = "semantic_observation_sink"
       elseif M.is_runtime_interpreter_error(result) or M.is_runtime_exit_now(result) then
-        message = result.message
-      else
-        message = tostring(result)
+        description = result.message
       end
-      trace.exit_trace_scope(options.trace, trace_scope, "error=" .. message)
+      trace_support.exit_failed_scope(options.trace, trace_scope, result, description)
     end
     if sink_failed then error(result.failure, 0) end
     if semantic_sink_failed then error(observation.sink_failure_value(result), 0) end
@@ -6905,7 +6905,7 @@ function M.runtime_parse(engine, input, options)
     end)
     if not staged_ok then
       if trace_scope ~= nil then
-        trace.exit_trace_scope(options.trace, trace_scope, "error=" .. tostring(staged_result))
+        trace_support.exit_failed_scope(options.trace, trace_scope, staged_result)
       end
       error(staged_result, 0)
     end
@@ -6928,7 +6928,7 @@ function M.runtime_parse(engine, input, options)
     )
     if not delivered then
       if trace_scope ~= nil then
-        trace.exit_trace_scope(options.trace, trace_scope, "error=semantic_observation_sink")
+        trace_support.exit_failed_scope(options.trace, trace_scope, failure, "semantic_observation_sink")
       end
       if observation.is_sink_failure(failure) then
         error(observation.sink_failure_value(failure), 0)

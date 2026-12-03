@@ -433,6 +433,95 @@ do
   end)
 end
 
+do
+  local config = linkedspec.trace_config_enabled(linkedspec.TRACE_DEBUG)
+  local writer_failure = {}
+  local compiled = linkedspec.compile_spec(linkedspec.parse_spec([[
+Top::
+ /a/ -> Child
+ E { return(retv) }
+Child:
+ /b/
+ E { say("diagnostic"); return("child") }
+]]))
+  local engine = linkedspec.runtime_engine(compiled)
+
+  local function failing_writer(marker)
+    return function(line)
+      if line:find(marker, 1, true) then error(writer_failure, 0) end
+    end
+  end
+
+  for _, scope in ipairs({ "rule", "parse" }) do
+    test("runtime preserves the diagnostic callback error across a " .. scope .. " exit", function()
+      local primary = {}
+      local emitter = linkedspec.trace_emitter(config, {
+        stdout_writer = failing_writer("<- lua_runtime:" .. scope .. " "),
+      })
+      local ok, failure = pcall(linkedspec.runtime_parse, engine, "ab", {
+        trace = emitter,
+        diagnostic_sink = function() error(primary, 0) end,
+      })
+      assert_equal(ok, false, "diagnostic callback fails")
+      assert_equal(failure == primary, true, "diagnostic callback failure identity")
+
+      local events = linkedspec.trace_events(emitter)
+      assert_equal(events[#events].topic, "lua_runtime:parse", "last retained scope")
+      assert_equal(events[#events].kind, "exit", "retained parse exit")
+      assert_equal(events[#events].details, "error=diagnostic_output_sink", "exit diagnostic")
+      linkedspec.log_trace_output(emitter, linkedspec.TRACE_LOW, "after failure")
+      local lines = linkedspec.trace_lines(emitter)
+      assert_equal(lines[#lines], "[LOW][log] log_output after failure\n", "restored root indentation")
+    end)
+  end
+
+  test("runtime preserves the final observation failure across a parse trace exit", function()
+    local primary = {}
+    local emitter = linkedspec.trace_emitter(config, { stdout_writer = failing_writer("<- lua_runtime:parse ") })
+    local ok, failure = pcall(linkedspec.runtime_parse, engine, "ab", {
+      trace = emitter,
+      semantic_observation_sink = function(event)
+        if event.event_kind == "rule_result" then error(primary, 0) end
+      end,
+    })
+    assert_equal(ok, false, "final observation callback fails")
+    assert_equal(failure == primary, true, "observation callback failure identity")
+    local events = linkedspec.trace_events(emitter)
+    assert_equal(events[#events].details, "error=semantic_observation_sink", "exit diagnostic")
+  end)
+
+  test("generated rule exit markers preserve the primary diagnostic callback failure", function()
+    local load_source = loadstring or load
+    local generated = assert(load_source(linkedspec.emit_lua_source(compiled, "trace-failure.spec")))()
+    local primary = {}
+    local ok, failure = pcall(generated.execute_with_trace, "ab", config, {
+      stdout_writer = failing_writer("generated_rule_exit"),
+      diagnostic_sink = function() error(primary, 0) end,
+    })
+    assert_equal(ok, false, "generated diagnostic callback fails")
+    assert_equal(failure == primary, true, "generated callback failure identity")
+
+    local writer_message = "generated exit marker writer failed"
+    local emitter = linkedspec.trace_emitter(config, { stdout_writer = function(line)
+      if line:find("generated_rule_exit", 1, true) then error(writer_message, 0) end
+    end })
+    ok, failure = pcall(generated.execute, "ab", { trace = emitter })
+    assert_equal(ok, false, "successful generated rule reports failed marker delivery")
+    assert_equal(linkedspec.is_generated_source_error(failure), true, "typed generated error")
+    assert_equal(failure.detail, writer_message, "sole writer failure detail")
+    linkedspec.log_trace_output(emitter, linkedspec.TRACE_LOW, "after generated writer failure")
+    local lines = linkedspec.trace_lines(emitter)
+    assert_equal(lines[#lines], "[LOW][log] log_output after generated writer failure\n", "root indentation")
+  end)
+
+  test("runtime exposes the sole writer failure after successful parsing", function()
+    local emitter = linkedspec.trace_emitter(config, { stdout_writer = failing_writer("<- lua_runtime:parse ") })
+    local ok, failure = pcall(linkedspec.runtime_parse, engine, "ab", { trace = emitter })
+    assert_equal(ok, false, "successful parse still reports failed trace delivery")
+    assert_equal(failure == writer_failure, true, "sole writer failure identity")
+  end)
+end
+
 test("trace sinks and direct runtime entrypoints stay caller-owned and result-neutral", function()
   with_temp_directory(function(root)
     local route_path = root .. "/route.log"

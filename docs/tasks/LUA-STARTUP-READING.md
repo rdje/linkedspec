@@ -3775,14 +3775,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Claim verification: none: Deterministic failure and scope assertions.
   Verification: Both hosts reproduce primary loss and pass after protecting render and exit. Validation type and writer-only failure pass.
   Commit: `LUA-STARTUP-READING.2.30.1: preserve primary errors during trace exit`
-
-  TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Error exit replaces the primary value.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Unprotected exit in `trace_support.run`.
-  - [x] **FIX** — Protect failed-scope rendering and delivery.
-  - [x] **ADDRESSED (verified)** — Original values and typed validation pass.
-  - [x] **NO REGRESSION** — Successful scopes surface their writer errors.
-  - [x] **LOCKSTEP** — Worked example and current records updated.
+  TOOLBOX acceptance: Exact closed checklist at `835fda68e:docs/tasks/LUA-STARTUP-READING.md`.
 
 - ID: `LUA-STARTUP-READING.2.30.2`
   Status: `done`
@@ -3796,14 +3789,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Claim verification: none: Deterministic scope and diagnostic assertions.
   Verification: The same five new cases fail before the repair and pass on both hosts. The original eight selected checks stay green.
   Commit: `LUA-STARTUP-READING.2.30.2: close trace scopes on invalid formatter results`
-
-  TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Trace events lack the exit after invalid details.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — `trace_support.run` raises before closing.
-  - [x] **FIX** — Use the protected failed-scope exit.
-  - [x] **ADDRESSED (verified)** — Standalone and nested trace lines show restored indentation.
-  - [x] **NO REGRESSION** — Original focused trace cases pass.
-  - [x] **LOCKSTEP** — Trace reference, superseded status limitation and current records updated.
+  TOOLBOX acceptance: Exact closed checklist at `292ff31a0:docs/tasks/LUA-STARTUP-READING.md`.
 
 - ID: `LUA-STARTUP-READING.2.30.3`
   Status: `pending`
@@ -3814,17 +3800,30 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.30.4`
-  Status: `pending`
-  Goal: Preserve primary runtime errors when native parse-exit delivery fails.
-  Evidence: Diagnostic callback identity is lost on both hosts. Exact public probe and direct exit owner in `docs/knowledge/lua-declaration-trace-reading-and-validation-gaps.md#runtime-parse-exit-and-undelivered-scope-entry`.
-  Dependencies: .2.1.5. Implement before .2.30.5 and independent .2.30.3.
+  Status: `done`
+  Activation: `fab26a3981befe0353216f0cf14b75b30d7f85df`.
+  Goal: Preserve primary runtime errors across failed trace exits.
+  Evidence: `docs/knowledge/lua-declaration-trace-reading-and-validation-gaps.md#runtime-parse-exit-and-undelivered-scope-entry`.
+  Dependencies: .2.1.5.
   Claim verification: none: Deterministic failure identity.
-  Verification: `pending`
+  Verification tier: `focused`
+  Focused checks: Both hosts' selected trace and staged consumers, staged contract checker and mdBook.
+  Canonical trigger: Push.
+  Verification: 20 trace cases and 1028 staged assertions per host. RED covers four trace cases, one staged assertion and the sole generated writer's indentation leak.
+  Commit: `LUA-STARTUP-READING.2.30.4: preserve runtime errors during trace exit`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Public runtime and emitted exits replace primary failures.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Interpreter exits and generated rule marks deliver without protection.
+  - [x] **FIX** — Share protected failed-scope exit and retain primary values.
+  - [x] **ADDRESSED (verified)** — `tools/run_lua_project_data.sh` confirms native, emitted and staged errors.
+  - [x] **NO REGRESSION** — Successful parses still report sole writer failure.
+  - [x] **LOCKSTEP** — Trace book and Knowledge updated; failed entry stays .5-owned.
 
 - ID: `LUA-STARTUP-READING.2.30.5`
   Status: `pending`
-  Goal: Keep retained trace scopes consistent when initial enter delivery fails.
-  Evidence: Public validation retains a lone enter record on both hosts. Reproducer is shared with .2.30.4.
+  Goal: Keep retained scopes and indentation consistent when entry delivery fails.
+  Evidence: Public validation retains a lone enter; a generated entry mark leaks indentation. Both hosts reproduce the probes in the .2.30.4 card.
   Dependencies: .2.30.4.
   Claim verification: none: Deterministic scope records.
   Verification: `pending`
@@ -3877,7 +3876,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.30.4` | `pending` | Preserve primary errors across native runtime trace exit. |
+| 1 | `LUA-STARTUP-READING.2.30.5` | `pending` | Restore trace scope state after failed entry delivery. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |

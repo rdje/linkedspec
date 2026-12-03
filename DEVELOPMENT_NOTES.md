@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-03 — verify Lua runtime trace exit precedence
+
+Before the repair, four selected trace cases and one staged assertion lost the
+primary error on each host. A sole generated exit-marker writer failure also
+left indentation. All twenty trace cases and 1,028 staged assertions now pass
+on PUC Lua 5.4.8 and LuaJIT. The staged contract checker and book pass.
+
 ## 2026-12-03 — verify Lua trace controls and failure boundaries
 
 The selected trace cases, exact public reproductions and validation example

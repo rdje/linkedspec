@@ -38,9 +38,10 @@ JSON with 155/155 on both ABIs. The trace status was `native-full-pipeline-trace
 and handed off to corpus `.6.1`. The `.6.3` checkpoint advanced the status to `runtime-corpus-full`.
 
 For scopes managed by `trace_support.run`, `.2.30.1/.2` retain the original operation or formatter failure after an
-exit writer failure and restore indentation. Native runtime parse has a separate exit path and can still replace a
-primary error with a writer error. An initial enter delivery failure can leave a retained enter event without an exit.
-See [[lua-declaration-trace-reading-and-validation-gaps]] for the host observations and repair owners.
+exit writer failure and restore indentation. `.2.30.4` applies the same precedence to runtime rule and parse exits,
+including generated rule-exit markers and late staged or semantic observation failures. Failed entry delivery can
+still leave a retained enter without an exit, and a failed generated entry marker can leave indentation. See
+[[lua-declaration-trace-reading-and-validation-gaps]] for the exact observations and repair owners.
 
 Related facts: [[lua-trace-controls-sinks]], [[lua-runtime-trace-events]],
 [[lua-native-spec-pipeline]], [[lua-descriptor-trace-admission-split]],
