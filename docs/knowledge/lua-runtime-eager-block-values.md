@@ -39,9 +39,9 @@ the Lua-only behavior as a compatibility promise.
 
 The `codeblock` value kind remains real. A trailing contextual block is still a
 structural final `block_value` argument until a signature-governed callable
-executes it. Registry/invocation boundaries can copy typed block records, and
-future explicit first-class values use `{|params| ...}`. Eager ordinary braces
-must not erase those distinct contextual and explicit callable paths.
+executes it. Registry and invocation boundaries can copy typed block records.
+An explicit `{|params| ...}` literal holds a callable value and executes when
+invoked. [[lua-callable-codeblock-emitted-route-identity]] owns the carrier evidence.
 
 Related facts: [[terse-expression-valued-block-early-return]],
 [[lua-runtime-core-value-capture-helpers]], [[lua-actionir-ast-parser]],

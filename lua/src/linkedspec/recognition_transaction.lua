@@ -1,7 +1,7 @@
 -- Private invocation frames and linear recognition-transaction tokens.
 --
--- This module is required directly by the exact conformance tests and will be
--- consumed by the runtime integration leaf.
+-- The interpreter uses this module through recognition_transaction_runtime.
+-- The conformance tests also exercise the authority directly.
 -- lua/src/linkedspec/init.lua deliberately does not export these authority,
 -- frame, snapshot, or token handles.
 

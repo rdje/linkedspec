@@ -85,16 +85,11 @@ suite counts are historical proof boundaries, not freshly measured totals.
 
 # Existing documentation repair extension
 
-The current-status corpus IO card ends by describing the primary command as an
-explicit parser scaffold failure. This conflicts with the facade's implemented
-primary command/status and the later .7.1–.7.3 admission records. Its strict corpus
-IO explanation remains useful. Existing Lua `.2.1` now owns this exact stale
-current-tense sentence alongside the README status drift; `.2.1.1` repairs the
-canonical card while preserving dated evidence and `.2.1.2` independently verifies
-both public and canonical current guidance. No new runtime defect or duplicate
-repair root is inferred; all seven local roots remain pending behind startup
-reading/book/policy prerequisites. The old card remains byte-exact until that
-owned correction, and this card records the current qualification.
+At this reading, the corpus IO card still described the primary command as a
+parser scaffold. That statement predated the implemented facade and the later
+`.7.1–.7.3` admission records. Lua `.2.1.1` corrects the canonical card while
+preserving the dated corpus evidence. `.2.1.2` owns independent review of the
+public and canonical guidance.
 
 # Focused proof
 

@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-03 — distinguish Lua admission history from current command guidance
+
+Keep the recorded gate totals at their admission checkpoints. The README now
+points to the standard package command for current results, and the linked
+runtime guidance follows the admitted cursor, callable and observation owners.
+
 ## 2026-12-02 — reject malformed capture ranges without replacing stored pairs
 
 The private store checks original keys and finite ordered byte endpoints before

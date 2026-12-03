@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Continue Lua repairs. Private capture storage validates complete keys and byte pairs.
+Continue Lua repairs. The README and linked guidance reflect current Lua behavior.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.28.2 rejects malformed private range lists, endpoints and indices.
+LUA-STARTUP-READING.2.1.1 corrects obsolete Lua gate, CLI and runtime statements.
 
 ## Next Action
 
-Correct stale Lua README and linked guidance under LUA-STARTUP-READING.2.1.1.
+Independently verify the Lua README correction under LUA-STARTUP-READING.2.1.2.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.1.1 — Current Lua guidance routes dated gate evidence and current commands accurately.
 - LUA-STARTUP-READING.2.28.2 — Private capture storage rejects malformed ranges and retains valid copies.
 - LUA-STARTUP-READING.2.28.1 — Documented the Lua capture producer, copy and typed source boundaries.
 - LUA-STARTUP-READING.2.29.2 — Lua rejects sparse and mixed-key segment arrays and retains dense Unicode spans.
@@ -29,7 +30,6 @@ Correct stale Lua README and linked guidance under LUA-STARTUP-READING.2.1.1.
 - REPO-HYGIENE.25 — Removed idle Cargo, book, compiler and exact scratch copies. Historical reader manifests pass after repair.
 - LUA-STARTUP-READING.2.31.5 — Both hosts reject malformed native payload versions and preserve valid and omitted payloads.
 - LUA-STARTUP-READING.2.31.4 — Both hosts reject missing and unsupported job versions across four routes and three function forms.
-- LUA-STARTUP-READING.2.31.1 — Both hosts reject invalid payload versions across the three function forms and two supplied-node APIs.
 
 ## History
 

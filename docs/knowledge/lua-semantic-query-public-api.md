@@ -67,13 +67,14 @@ repository-volume storage proof.
 Leaf `.10.7.6.2` now derives a separate `has_execution=true` index from protected native events and one detached
 static projection. The existing typed and raw-neutral query paths consume that projection without new execution
 authority and match the exact twentieth `runtime_events` digest. The nine semantic suites now total 1,884
-assertions per ABI; generated/emitted observation remains pending in `.10.7.6.3`.
+assertions per ABI at that milestone. `.10.7.6.3` subsequently admitted generated
+and emitted observation. See [[lua-semantic-runtime-observation-generated-routes]].
 
 No-change leaf `.10.7.5.4` reruns those seven committed suites from clean public commit `65cb13da` and closes the
 immutable query parent without a replacement production/test/API owner. Complete dual-ABI Lua, primary 5x2x66,
 Unicode 10/10, all six unchanged ledgers, canonical Rust 77.93s + Dart 1/1 + Julia 416/27.4s + containment/
 moved-root + reference 66x2 + Phase 0 1,031/622s, mdBook, Knowledge Map, and exact cleanup pass. Runtime observation
-remains solely `.10.7.6` work.
+was tracked separately under `.10.7.6`.
 
 Related facts: [[lua-semantic-query-authority-map]], [[lua-semantic-query-kernel]],
 [[lua-semantic-query-traversal]], [[lua-semantic-introspection-authority-map]],

@@ -63,7 +63,7 @@ docs/knowledge/lua-callable-pipeline-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23
 docs/knowledge/lua-canonical-set-result-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b7a0e154a5fec4c44105228b257656952dbe87cca4d0b8df955a49a3e0211a42
 docs/knowledge/lua-capture-cursor-runtime-audit.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9be6cbaa77554c3cd451bc9ed2d76e2f14e48241499b9dbff6b6b27298e777fa
 docs/knowledge/lua-capture-endpoint-absence-compatibility.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	98cf18971e8bf0c0835d3b87453c5ed6e157215e42b9fe43e39a568961e78d35
-docs/knowledge/lua-compiled-corpus-facade-reading.md	LUA-STARTUP-READING.2.32.1	642b5d6bae5c3a670ce3449b2330ca515b919e2f46156ea24a52bd84b4d76967
+docs/knowledge/lua-compiled-corpus-facade-reading.md	LUA-STARTUP-READING.2.1.1	72b4280117bcd1334a572a3d5c8359554e80790d87e02380aa49cea6d1058a31
 docs/knowledge/lua-compiled-spec-state.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6ea452adc6fd6d8a6084e801d5fdb10f2d7e0645cf660a28f4c1055acd5b3df2
 docs/knowledge/lua-complete-named-mark-parity.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	71992a27fcfb16666241de547a7da847f59095f6621ee22e3ad201e6dd480d91
 docs/knowledge/lua-constructor-result-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9755424f9a0cdedbad9043efafa6d4904b6a26f4ef5913e7da500154ea8708de
@@ -76,7 +76,7 @@ docs/knowledge/lua-copied-null-contains.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	163ed
 docs/knowledge/lua-copied-null-index.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6e71145201e0a5c2e3f04357d3e34895e1f95fc084de5533a2afb34aff8c56e6
 docs/knowledge/lua-copied-null-presence.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6a41d68a5044a10e09325832375331d157264c49682222e5db10a01799d08fff
 docs/knowledge/lua-core-spec-parser.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	46e3998c318237a52b5133fafeda6abf32a0a6f7c7f46e4556a61f9c96b0b6db
-docs/knowledge/lua-corpus-manifest-io.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	84fcb3fd20d82655d4d4c7ac5e76d994b2713b3d9627975f86e36c000abae53e
+docs/knowledge/lua-corpus-manifest-io.md	LUA-STARTUP-READING.2.1.1	9896271b60dd78873d9723f693c1151852ed4d1bbb18d31e4a13ae2f3721cf5c
 docs/knowledge/lua-count-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.73.6.5	2efb85c56e9637418eb090180984c2be9290d46fc3a44b672535321c6346adfd
 docs/knowledge/lua-cursor-completion-package-prefix-reading.md	LUA-STARTUP-READING.2.31.4	ea073fa4ad74dc6bbadab6afb23abad9989b420907f94dfbc75854f2995ca1a8
 docs/knowledge/lua-cursor-rewind-number-results.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c63744e39d58ae2b61378c36b2728cc5331b5cabf75d2e8017d4834652ccd019

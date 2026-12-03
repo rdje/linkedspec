@@ -1,6 +1,7 @@
 -- Opaque strict-source, compiled-or-failed, static-projection, and immutable
 -- static-query and immutable observed-runtime foundation for Lua semantic
--- introspection. Generated observation propagation remains a later owner.
+-- introspection. Native and generated execution feed protected observations
+-- through the same derivation API.
 
 local json = require("linkedspec.json")
 local sha256 = require("linkedspec.sha256")

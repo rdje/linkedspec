@@ -2097,21 +2097,15 @@ The same focused check confirms compiled rule ordering, copied child regex data
 and descriptor snapshot isolation. Exact replay and limits:
 `docs/knowledge/lua-authority-compiled-reading-and-nested-step-gap.md`.
 
-**Known Lua documentation limitation — obsolete gate status:** the backend README
-still presents an earlier `176/177` help failure as current. Dated admission records
-already supersede that failure; the first reading slice freshly passes root 139 and
-logical 359 assertions per selected runtime invocation, without recording exact
-PUC 5.4 identity or claiming a new complete gate run. The second slice also finds
-the stale count repeated and admitted callable syntax still described as future work.
-Lua `.2.1.1` owns the wording correction and `.2.1.2` independent verification after
-startup prerequisites. Exact evidence: `docs/knowledge/lua-readme-reading-and-status-drift.md`.
-The same repair now includes the canonical corpus IO card's obsolete statement
-that the primary command is a scaffold. The primary parser command is implemented;
-corpus validation/execution remains separate developer tooling. Exact reconciliation:
-`docs/knowledge/lua-compiled-corpus-facade-reading.md`.
-Older runtime cards also need their global-mode, missing-container and future-callable
-wording reconciled under .2.1. Current engines reject global cursor overrides;
-nested writes create typed missing containers and explicit callable literals are implemented.
+**Lua README and runtime guidance:** Lua `.2.1.1` replaced two obsolete current
+gate statements with historical admission evidence and the command for checking
+the current package. The earlier `176/177` help failure belongs to the rollout
+history. The primary parser command and corpus developer command have distinct
+roles. Current engines use rule-local cursor policy, nested writes create typed
+missing containers where the write contract permits it, and explicit callable
+values execute on invocation. `.2.1.2` owns independent documentation review.
+The recorded discrepancy and its owners are in
+`docs/knowledge/lua-readme-reading-and-status-drift.md`.
 
 **Lua primary toolchain identity:** the declared primary is PUC Lua 5.4.8. The
 September 12 unversioned runtime and development package both resolved to

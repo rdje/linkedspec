@@ -402,7 +402,8 @@ assert(first.cache_key.content_digest == linkedspec.ACTION_IR_BODY_ADAPTER_DIGES
 
 `execute_staged_parse_job(...)` and `execute_staged_parse_jobs(...)` expose the lower-level provider queue;
 `stitch_function_body_parse_jobs(...)` returns only the immutably stitched spec. This boundary intentionally
-supports only `actionir-body.spec` / `action_block`; registered user-function execution is the next runtime layer.
+supports only `actionir-body.spec` / `action_block`. The interpreter executes registered user functions
+from the compiled spec.
 
 Deterministic scalar/string helpers include lazy fallback, definedness/
 emptiness, Unicode trim/length/substrings, literal transforms/predicates,
@@ -656,9 +657,9 @@ Top::
 
 This returns boolean `true`. `and()` and `not(false, true)` instead raise `helper_arity_mismatch` before an
 operand can run, with `code`, `helper_name`, `actual_arity`, and `expected_arity` in the typed diagnostic. The
-expanded neutral consumer passes 359/359 on both ABIs across native, reconstructed, generated-plan direct/traced,
-loaded emitted-module direct/traced, and primary roles with exact generated source attribution. The complete local
-gate remains at the staged 176/177 per-ABI help boundary; corpus is 105/105 per ABI.
+expanded neutral consumer passed 359/359 on both ABIs across native, reconstructed, generated-plan direct/traced,
+loaded emitted-module direct/traced, and primary roles with exact generated source attribution at its admission
+checkpoint. For a current complete package and corpus result, run `bash tools/run_lua_local.sh`.
 
 Generated plans expose `execute_generated_parser_v2` and `execute_generated_parser_with_trace_v2`; emitted modules
 expose `generated.execute` and `generated.execute_with_trace`. Each pair preserves values, eager effects, typed
@@ -1148,11 +1149,11 @@ arrays from emitted state. Contract-sourced `.8.3` additionally validates the co
 105-fixture manifest, consumes the exact eight neutral names in contract order, proves
 each interpreter value first, and independently loads all eight emitted modules in the
 selected ABI host. Exact results, metadata, plans, fixed user-function execution,
-portable trace identity, empty stderr, and cleanup pass at 177/177 on both ABIs. Final
-capability-census admission `.8.4` is complete at five-backend 80/0/0; cursor-v2 rollout proof is separately owned
-by `FUTURE-PARITY-BACKLOG.9.1.7.4`, whose dedicated 106 assertions and eight-consumer 2,027-assertion focused
-total pass on both ABIs. Current complete-package execution remains 176/177 only because `.5` owns the staged
-primary-help change.
+portable trace identity, empty stderr, and cleanup all passed at the `.8.3` checkpoint,
+which recorded 177/177 on both ABIs. Final
+capability-census admission `.8.4` is complete at its five-backend 80/0/0 checkpoint. Cursor-v2 rollout proof
+belongs to `FUTURE-PARITY-BACKLOG.9.1.7.4`, which passed the dedicated 106 assertions and the focused 2,027
+assertions across eight consumers on both ABIs at admission.
 
 `compiled:to_json()` projects the internal effective state.
 `compiled:to_descriptor_json()` and `linkedspec.to_descriptor_json(compiled)`
@@ -1377,8 +1378,9 @@ also has one portable typed contract across all five backends: strings remain
 unchanged, booleans become `"1"`/`"0"`, finite numbers use stable shortest
 decimal text with zero normalized to `"0"`, and null/aggregate/codeblock
 arguments make the expression return null. The executable neutral fixture
-covers function and receiver form; explicit codeblock-call syntax remains in
-the future-parity backlog.
+covers function and receiver form. Explicit callable blocks use `{|params| ...}`
+and have their own construction, invocation and carrier coverage under
+`FUTURE-PARITY-BACKLOG.11.8.1-.4`.
 
 `matches(value, /pattern/flags)` and receiver `.matches(...)` reuse the native
 PCRE2 owner in seek mode. `i`, `m`, `s`, and `x` affect compilation; `g` and

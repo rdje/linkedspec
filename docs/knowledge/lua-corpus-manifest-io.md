@@ -32,8 +32,9 @@ portable directory iterator; it creates no package or cache state.
 Unicode is the character/code-point model. UTF-8, UTF-16, and UTF-32 are encodings of Unicode; this corpus contract
 deliberately selects strict UTF-8 at its persisted byte boundary and does not auto-detect UTF-16 or UTF-32. The
 developer corpus command validates and reports the corpus by default; bare `--execute` now runs all 105 fixtures
-through `execute_corpus_fixtures(...)`, reports ordered PASS/FAIL results, and uses exits 0/1/2. The primary
-`linkedspec-lua` command remains a distinct explicit parser scaffold failure.
+through `execute_corpus_fixtures(...)`, reports ordered PASS/FAIL results, and uses exits 0/1/2.
+The primary `linkedspec-lua` command executes a parser request through the native Lua pipeline.
+Its command contract and verification belong to [[lua-primary-cli-no-drift-closeout]].
 
 Related facts: [[lua-controlled-corpus-execution]], [[primary-cli-strict-utf8-text-contract]],
 [[lua-full-corpus-gate]], [[lua-toolchain-package-policy]], [[lua-native-backend-scaffold]],

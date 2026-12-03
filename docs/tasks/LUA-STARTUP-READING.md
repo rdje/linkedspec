@@ -885,13 +885,26 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Reading .1.51 extension: progressive private-authority and admission/dormant-RED cards retain stage-specific 7/9/112 or pending recurrence/public pointers; current neutral proof remains 9/9/116 with public 6/12/10/60. Preserve dated 273 authority and 178 carrier milestones and intentional authority non-discovery. Its execution-row parent_state is a detached local copy never supplied to the callback or authority, so that comparison is fixture consistency rather than an adversarial shared-state isolation proof. Its healthy nested 20-2-3=15 budget fixture does not close startup .37.1 parent-ceiling inheritance. The complete write 438 proof extends .2.35 with 38 full-suite mutation survivors; no historical card changes here.
 
 - ID: `LUA-STARTUP-READING.2.1.1`
-  Status: `pending`
-  Goal: Repair the exact stale Lua README status and reconcile nearby historical rollout wording.
-  Scope: lua/README.md logical/generated gate paragraphs, scalar-coercion callable-syntax sentence and docs/knowledge/lua-corpus-manifest-io.md primary-scaffold sentence; stale global-engine-mode, nested-write and callable-current prose in docs/knowledge/lua-runtime-rule-interpreter.md and docs/knowledge/lua-runtime-core-value-capture-helpers.md; explicit-callable future prose in docs/knowledge/lua-runtime-builtin-final-codeblocks-with.md and docs/knowledge/lua-runtime-eager-block-values.md; the stale future-integration header in lua/src/linkedspec/recognition_transaction.lua; generated-observation future wording in lua/src/linkedspec/semantic_index.lua and docs/knowledge/lua-semantic-query-public-api.md; directly related current-versus-historical guidance; public book and canonical evidence pointers.
-  Dependencies: Parent .2.1 prerequisites; .1.2 completes the README; current evidence retrieval before claiming any contemporary suite count.
-  Acceptance: Replace the obsolete 176/177 current-failure statement with accurate dated evidence or stable command guidance. Audit nearby present-tense counts against their canonical owners without treating earlier passing counts as freshly measured signoff. Preserve source examples, distinct proof scope and unique history. Run changed-document public contract checks, book render and relevant two-ABI command proof.
-  Verification: `pending`
-  Commit: `pending`
+  Status: `done`
+  Activation commit: `a0074142723f0b64af65140ac4b889b746b9979a`.
+  Goal: Repair stale Lua README status and nearby guidance.
+  Scope: `docs/knowledge/lua-readme-reading-and-status-drift.md#wording-correction-scope`.
+  Dependencies: Parent prerequisites and .1.2.
+  Acceptance: Replace obsolete current claims, retain historical evidence and verify supported command guidance.
+  Verification tier: `focused`
+  Focused checks: Both hosts run the primary/callable probe; public wording and book.
+  Canonical trigger: Push.
+  Claim verification: none: Historical counts and deterministic command checks.
+  Verification: Book, public wording and command proof pass. Historical gate counts retain scope.
+  Commit: `LUA-STARTUP-READING.2.1.1: correct stale Lua README guidance`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — README presents two obsolete gate failures as current.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Later Lua admission superseded both statements.
+  - [x] **FIX** — Reconcile README, cards and comments with canonical owners.
+  - [x] **ADDRESSED (verified)** — Current wording follows admitted behavior.
+  - [x] **NO REGRESSION** — Historical checks and user examples retain scope.
+  - [x] **LOCKSTEP** — Project status and current records updated.
 
 - ID: `LUA-STARTUP-READING.2.1.2`
   Status: `pending`
@@ -3823,7 +3836,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.1.1` | `pending` | Correct stale current Lua README and linked guidance. |
+| 1 | `LUA-STARTUP-READING.2.1.2` | `pending` | Independently review Lua README and linked guidance. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |

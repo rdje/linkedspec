@@ -31,7 +31,8 @@ mutable aggregates and reparse block source into independent typed nodes.
 An ordinary authored no-pair `{ statements }` expression is not an inert stored
 codeblock: it executes eagerly and yields its final/local-return value. Typed
 block records remain observable at contextual final-argument and registry-frame
-boundaries; future explicit callable values use `{|params| ...}`.
+boundaries. Explicit callable values use `{|params| ...}` and execute when
+invoked. See [[lua-callable-codeblock-emitted-route-identity]].
 
 Runtime context may keep scalar, array, and harray stores separately, but a
 `.spec` name exposes one current typed value. Bare assignment and `set(name,

@@ -24,8 +24,9 @@ reverify: "bash tools/run_lua_local.sh"
 Lua compiled-rule execution lives in `lua/src/linkedspec/interpreter.lua` over
 `CompiledSpec` and the native-PCRE2 match/register layer.
 
-`runtime_engine(compiled, options)` accepts seek/consume mode and a positive
-safety limit. `runtime_parse(engine, input)` and its `runtime_execute` alias
+`runtime_engine(compiled, options)` accepts a positive `max_iterations` safety
+limit. Rule-local cursor policy comes from the compiled rules. A supplied global
+`parse_mode` raises `parse_mode_override_removed`. `runtime_parse(engine, input)` and its `runtime_execute` alias
 execute default, Single, AND, OR, optional, star/plus, and bounded modes through
 regex or blind paths. Action/blind children inherit entry match state, return
 through `retv`, and cannot leak scalar/array/harray writes into their caller.

@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `1e96b7ce48f0160c1cb64db1eb656432fe34c223` — clean activation for Lua capture-range storage validation.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.28.2`, subject `LUA-STARTUP-READING.2.28.2: validate Lua capture ranges before storage`.
-- active_work_unit: `LUA-STARTUP-READING.2.1.1` owns stale current Lua README and linked guidance.
+- activation_commit: `a0074142723f0b64af65140ac4b889b746b9979a` — clean activation for Lua README and linked guidance.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.1.1`, subject `LUA-STARTUP-READING.2.1.1: correct stale Lua README guidance`.
+- active_work_unit: `LUA-STARTUP-READING.2.1.2` owns independent documentation review.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Check current Lua README claims against canonical sources, then correct the stale status and linked guidance.
+- next_action: Independently read the rendered and canonical Lua guidance, then verify its claims against the recorded admission scope.
 - in_flight_uncommitted: None.
-- latest_checkpoint: Private capture storage validates complete keys, byte pairs and lookup indices. Independent .2.28.3/.2.29.3/.2.30.3 and .2.32.2 through .2.35.2 proof remain deferred.
-- current_home: docs/knowledge/lua-staged-completion-reading-and-boundary-gaps.md owns the private capture-range evidence.
+- latest_checkpoint: Current Lua README and runtime guidance retain historical results and current command checks. Independent .2.28.3/.2.29.3/.2.30.3 and .2.32.2 through .2.35.2 proof remain deferred.
+- current_home: docs/knowledge/lua-readme-reading-and-status-drift.md owns the original documentation mismatch and correction scope.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
@@ -18,7 +18,7 @@
 - secondary_findings: Lua .2.8.29 owns two private fixture bounds. DART2.30 owns node charge27 versus peer1; DART2.27/ SPEC…7.2.2.1 retain their prior secondary owners.
 - discussion: PARSER-AUTHORING-APIS.8–.12/closure6 stay deferred. Canonical docs/knowledge/parser-authoring-dbinp-intake.md owns the service/AST agenda; prefer coherent native APIs with no additional mandatory file, optional manifests only after a worked flow proves need.
 - discussion_intake: November26 DBIQNP for PARSER-AUTHORING-APIS.1/.8–.10. Reuse rule/function libraries and distinguish static rule parameters from invocation values. Director prefers AST-level macro expansion for debugging and general examples. Consider frozen resolved facts, hygienic names, expansion inspection with invocation/definition origins, node construction, optional schemas, structural queries and provenance-preserving inspection. Grammar-expansion and returned ASTs retain distinct schemas. Carry this into the next authorized authoring intake; product work continues.
-- maintenance: The task evidence collection is near its byte limit. Route detailed .2.1.1 evidence to its canonical card and recheck pressure before staging. Artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain deferred owners. Managed-wrapper setpgid remains SESSION.7-owned.
+- maintenance: The task evidence collection is near its byte limit. Route detailed Lua review evidence to the canonical card and recheck pressure before staging. Artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain deferred owners. Managed-wrapper setpgid remains SESSION.7-owned.
 - history_intake: On December 2 the director explicitly authorized the .2.28.1 changelog segment, manifest and catalogue pages as canonical archive records. Automatic review accepted the exact files after that authorization. Segment 4921 matches clean `22834cab8` lines 250–460 of `CHANGES.md`. Generated query output and prior proof candidates remain ignored.
 - cleanup: 2026-12-02T16:24:39Z, REPO-HYGIENE.27 reclaimed verified local artifacts. REPO-HYGIENE.26 owns historical reader replay before further proof-tree disposal.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.

@@ -100,8 +100,26 @@ prose after its underlying cursor/help issue was resolved; no new runtime failur
 or current full-gate pass is inferred from this documentation comparison.
 
 `LUA-STARTUP-READING.2.1` owns correction, `.2.1.1` the bounded wording repair,
-and `.2.1.2` independent verification. They remain pending behind startup .3/.4/.5
-and the complete README read. The public project-status page exposes this limit.
+and `.2.1.2` independent verification. The December 3 `.2.1.1` correction removes
+the duplicate current-failure statements and points to the normal package command.
+It also reconciles the corpus CLI, rule-local engine policy, explicit callable
+values, recognition authority and generated observation guidance with their
+admitted owners. The mdBook records current roles and the independently tracked review.
+
+## Wording correction scope
+
+`.2.1.1` covers the Lua README's logical and generated gate history, scalar
+coercion and callable syntax, and the staged function-body provider. It updates
+the corpus manifest and facade-reading cards, rule interpreter and core-value
+cards, the two eager/contextual callable cards, the recognition and semantic
+index module headers, the semantic query card, and the project-status book
+section. The nearby nested-write guidance already describes typed missing
+containers, so its example remains valid. The runtime changes are comments.
+
+The focused command probe runs the primary parser and callable example, checks
+help and the retired global cursor policy, and uses the managed wrappers on
+PUC Lua 5.4.8 and LuaJIT. Historical suite counts retain their original scope.
+Independent review stays with `.2.1.2`.
 Nearby historical counts must retain their dates and proof scope rather than be
 silently replaced with an unmeasured contemporary total.
 
