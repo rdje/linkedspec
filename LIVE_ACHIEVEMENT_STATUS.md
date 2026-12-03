@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua CLI and corpus guidance describes the existing native pipeline and its current tests.
+Lua frontend and registry guidance follows the current validation and argument-copy boundaries.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.1.13 dates CLI admission and verifies the Lua package and corpus behavior.
+LUA-STARTUP-READING.2.1.14 verifies the book examples and shared action-name inventory on both runtimes.
 
 ## Next Action
 
-Align Lua frontend and registry guidance under LUA-STARTUP-READING.2.1.14.
+Date Lua fixed, variadic and emitted guidance under LUA-STARTUP-READING.2.1.15.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.1.14 — Lua loading documents zero-rule rejection and validates a nested sparse argument.
 - LUA-STARTUP-READING.2.1.13 — Lua CLI admission is dated and the book reflects the current corpus offsets.
 - LUA-STARTUP-READING.2.1.12 — The descriptor book documents the loaded fixture's logical source ID.
 - LUA-STARTUP-READING.2.1.11 — Lua observation and root selection follow completed public checks.
@@ -29,7 +30,6 @@ Align Lua frontend and registry guidance under LUA-STARTUP-READING.2.1.14.
 - LUA-STARTUP-READING.2.1.5 — Trace docs now describe quiet setup, scoped failure precedence and both open sink-failure gaps.
 - LUA-STARTUP-READING.2.1.4 — The staged book and canonical cards distinguish function-body loading from authored jobs.
 - LUA-STARTUP-READING.2.1.3 — Current frontend guidance preserves earlier gate evidence and documents markerless validation.
-- REPO-HYGIENE.28 — GitHub About read-back and the book overview match LinkedSpec’s current scope.
 
 ## History
 

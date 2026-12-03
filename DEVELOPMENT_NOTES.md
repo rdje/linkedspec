@@ -10,6 +10,11 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-03 — verify Lua frontend and registry guidance
+
+The book examples pass on PUC Lua 5.4.8 and LuaJIT. Both runtimes recognize
+all current governed action names. Language coverage and mdBook pass.
+
 ## 2026-12-03 — verify Lua CLI and corpus guidance
 
 The Lua package suite passes on PUC Lua 5.4.8 and LuaJIT. Five primary

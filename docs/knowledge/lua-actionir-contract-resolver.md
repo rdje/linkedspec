@@ -27,8 +27,8 @@ the same neutral fields as Dart and Julia.
 `canonical_action_helper_name(name)` maps current numeric words/symbols and
 control aliases to their canonical names. The governed `=(target, value)`
 symbol form is parsed and resolves to `set`. `is_known_action_ir_call_name`
-delegates to the same exact 239-name `action_call_names` table already used by
-source function validation; there is no competing resolver inventory.
+uses `action_call_names`, the table shared with source function validation.
+The recorded 239-name inventory belongs to the `.4.1` checkpoint.
 
 Unknown/non-current calls produce `unknown_helper`, and parser fallback nodes
 produce `raw_perl`. Both are typed generic diagnostics; neither invokes an

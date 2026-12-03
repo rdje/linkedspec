@@ -104,6 +104,10 @@ local spec = linkedspec.parse_spec("Top::\n /x/\n")
 assert(linkedspec.validate_spec(spec, { strict_syntax = false }) == nil)
 local markerless = linkedspec.parse_spec("Only:\n /x/\n")
 assert(linkedspec.validate_spec(markerless) == nil)
+local empty = linkedspec.parse_spec("")
+local empty_ok, empty_error = pcall(linkedspec.validate_spec, empty)
+assert(not empty_ok and linkedspec.is_spec_validation_error(empty_error))
+assert(empty_error.code == "no_rules_defined")
 
 local ok, failure = pcall(linkedspec.validate_spec, spec, false)
 assert(not ok and linkedspec.is_spec_validation_error(failure))
@@ -427,7 +431,9 @@ assert(copied.harrays.value.items[2] == json.null)
 assert(copied.harrays.value.items ~= items)
 
 items[4] = false
-local sparse_ok, sparse = pcall(linkedspec.prepare_user_function_invocation, registry, "echo", {items})
+local sparse_ok, sparse = pcall(
+  linkedspec.prepare_user_function_invocation, registry, "echo", {json.harray({items = items})}
+)
 assert(not sparse_ok and linkedspec.user_function_registry.is_registry_error(sparse))
 assert(sparse.message == "evaluated array arguments must not be sparse")
 ```

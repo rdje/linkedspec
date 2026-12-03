@@ -38,7 +38,7 @@ docs/knowledge/lossless-child-readiness-reconciliation.md	TYPE-REFERENCE-BOOK.1.
 docs/knowledge/lossless-gap-cross-tree-handoff.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	69557d77dd070e81d62f19a7e035b2447146973c52d62df3bab6e0c91a82c266
 docs/knowledge/lua-action-edge-child-call-reuse.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	197f72f9a544b0005115d4696ab6eaca2f5d53d6f285df58847a3614f0a1d259
 docs/knowledge/lua-actionir-ast-parser.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c0aa3fe802fd0cb71b140b1c6cc62715d21f68b063e9a02884d2f05075f082bb
-docs/knowledge/lua-actionir-contract-resolver.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f280c66ffeb7312bfcf4468416cbbf38fdc830b80956e057e23cebc76bf8d044
+docs/knowledge/lua-actionir-contract-resolver.md	LUA-STARTUP-READING.2.1.14	8c719a12f52227ddd0c85e747a528c1f4696cb15fef3b4eea88a371ad6821f98
 docs/knowledge/lua-active-edge-body-candidate-ownership.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	a11e133e77da550edc2e5f0462263646578c660f1183aa5faaf49c6a8eb80476
 docs/knowledge/lua-advanced-corpus-residual-split.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	49875387eeb7c620f44a57613d6b1360feec914e5afa586d72c36b01af061655
 docs/knowledge/lua-aggregate-selector-compile-rejection.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	dcd65c62f4ebf9ebb65769c20f4d022f5d82bfb46ff8f085a11f0943951ce169
@@ -102,7 +102,7 @@ docs/knowledge/lua-flat-array-hash-splicing.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9
 docs/knowledge/lua-free-default-result-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	bbe7be5008c59ea81c778cf64883a715c1b72868dae58747cf299e930384a26d
 docs/knowledge/lua-free-string-result-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	de56b8d63fe9b62a19bc7027686c8544599f6916f8be4e4a4880e84462264f88
 docs/knowledge/lua-frontend-ast-json-contract.md	LUA-STARTUP-READING.2.1.3	ae2deded7e582615e9cc8bcc87e9aa20d4886d91eb01918b39cc7df53a13c82c
-docs/knowledge/lua-frontend-validation.md	LUA-STARTUP-READING.2.1.3	5b0d7d008c883ab88cf32a0664537d8d7af83c8ff5bafb7cb103297ad334d842
+docs/knowledge/lua-frontend-validation.md	LUA-STARTUP-READING.2.1.14	093ad1fbf8ef8929f341585941246dd04666d972c734ff8de65456a3bcc2ce69
 docs/knowledge/lua-full-corpus-gate.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f005ab8f2c471351b17072a43db2d0154b2b06dfb30c11310aafe8922eabd07b
 docs/knowledge/lua-function-definition-shell-projection.md	LUA-STARTUP-READING.2.1.7	f6232eb5590d4d6557f8bd0310c1361e92dc77e3334dbf9f42e7b45afd7c71a0
 docs/knowledge/lua-function-projection-reading-and-boundary-gaps.md	LUA-STARTUP-READING.2.32.1	418b708762d9ec86e41f1e00be8b04da97a57d096fb2343add29bc0123935d54

@@ -17,7 +17,8 @@ reverify: "bash tools/run_lua_local.sh && perl tools/check_language_capability_c
 ---
 
 Public `linkedspec.validate_spec(spec, options)` accepts a typed `SpecFile`. It requires at least one rule and
-allows a nonempty spec without an explicit top-rule marker. It checks duplicate rules/functions, user-function
+allows a nonempty spec without an explicit top-rule marker. A zero-rule spec raises `no_rules_defined`.
+It checks duplicate rules/functions, user-function
 identifiers/params/arity and collisions, raw fallback lines, mixed action/blind edges, grouped action targets without
 shared code, undefined targets, regex-slot bounds, and lightweight regex structure. Failures are typed
 `SpecValidationException` values with stable messages. Success returns no value.
@@ -26,7 +27,8 @@ shared code, undefined targets, regex-slot bounds, and lightweight regex structu
 caller can inspect its AST before choosing validation. Validation does not compile ActionIR or execute source.
 
 `lua/src/linkedspec/action_call_names.lua` supplies the reserved action names for validation and Lua ActionIR
-contracts. `tools/check_language_capability_coverage.pl` checks the shared governed names across native backends
+contracts. The 239 names recorded at `.4.1` were that checkpoint's inventory. The current module and
+`tools/check_language_capability_coverage.pl` supply and check the shared governed names across native backends
 and accounts for compatibility-only names separately. Lua ActionIR has no arbitrary Lua-global fallback.
 
 Focused validation found and fixed a parser defect in empty-body header detection: labels such as `Child:` now

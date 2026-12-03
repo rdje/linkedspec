@@ -45,7 +45,9 @@ argument list contains already-evaluated values, so the runtime owns
 evaluation order. It accepts only scalar, typed array, typed harray, and typed
 codeblock values; recursively copies mutable aggregates, reparses codeblock
 source into an independent AST, and creates fresh variable/array/harray stores.
-Each nested array must be dense before copying.
+Every tagged array is checked for contiguous one-based integer keys before
+copying, including arrays nested inside harray or array arguments. A hole or
+an extra key raises `UserFunctionRegistryException`.
 It accepts no caller-store object and rejects Lua functions, ambiguous plain
 tables, and cycles, so there is no implicit caller mutation or host closure
 capture. Active-name recursion is rejected with typed stage, rule, helper,
