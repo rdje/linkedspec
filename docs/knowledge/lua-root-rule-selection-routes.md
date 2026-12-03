@@ -33,6 +33,10 @@ Lua route adapters do not own precedence. Loaded source and normalized AST recon
 compiled state. Generated-v2 direct/traced plus freshly persisted emitted direct/traced execution pass the
 invocation-local `top_rule` to the ordinary runtime. `resolve_entry_rule` remains the only semantic decision owner.
 
+Loaded regex slots retain the file's logical `source_id`. The root-selection fixtures check that identity before
+aligning it with the inline slots for descriptor comparison. This distinguishes source identity from the
+authored rule order and markers that both routes preserve.
+
 Generated source is contract v2/format 2. Its plan retains only ordered `{label, family}` rows: authored
 marker identity lives in reconstructed compiled state, and an explicit selector belongs only to one invocation.
 Plan validation runs before execution, so a stale plan fails before selection even when the caller also requests

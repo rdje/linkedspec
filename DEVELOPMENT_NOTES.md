@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-03 — verify Lua descriptor source identity guidance
+
+Both Lua runtimes pass the descriptor, cursor and root route consumers. The
+loaded fixture checks the file's logical source ID before aligning it for
+descriptor comparison. Both neutral/public checkers and mdBook pass.
+
 ## 2026-12-03 — verify Lua observation and root selection guidance
 
 PUC Lua 5.4.8 and LuaJIT pass the observation, root routes and root admission

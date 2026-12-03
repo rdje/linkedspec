@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua observation and root-selection guidance describes the complete recurring and public checks.
+Lua cursor and descriptor guidance distinguishes loaded and inline source identity.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.1.11 dates observation and root-selection milestones and verifies the shared Lua consumers.
+LUA-STARTUP-READING.2.1.12 verifies the Lua descriptor and cursor contracts on both runtimes.
 
 ## Next Action
 
-Align Lua cursor and descriptor source identity guidance under LUA-STARTUP-READING.2.1.12.
+Align Lua CLI, corpus and parser guidance under LUA-STARTUP-READING.2.1.13.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.1.12 — The descriptor book documents the loaded fixture's logical source ID.
 - LUA-STARTUP-READING.2.1.11 — Lua observation and root selection follow completed public checks.
 - LUA-STARTUP-READING.2.1.10 — Lua span and recognition guidance follows the current recurring proof.
 - LUA-STARTUP-READING.2.1.9 — Lua MCP guidance reflects the completed rollout and the shared twelve-role consumer.
@@ -29,7 +30,6 @@ Align Lua cursor and descriptor source identity guidance under LUA-STARTUP-READI
 - LUA-STARTUP-READING.2.1.3 — Current frontend guidance preserves earlier gate evidence and documents markerless validation.
 - REPO-HYGIENE.28 — GitHub About read-back and the book overview match LinkedSpec’s current scope.
 - LUA-STARTUP-READING.2.1.2 — Independent checks confirm dated README evidence and callable behavior.
-- LUA-STARTUP-READING.2.1.1 — Current Lua guidance routes dated gate evidence and current commands accurately.
 
 ## History
 

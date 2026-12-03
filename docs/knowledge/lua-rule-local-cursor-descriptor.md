@@ -48,8 +48,9 @@ policy. Invalid reconstructed edge state retains the portable diagnostic before 
 
 At `.9.1.7.3`, the 875-assertion `lua/test/rule_local_cursor_descriptor_test.lua` covered all 36 family spellings, valid
 edge rows, invalid edge/set cases, exact root/rule field sets, direct rule projection, and loaded compilation and AND
-execution for its loading fixtures. The driver uses the same consumer on PUC Lua and LuaJIT with their respective
-native modules. Generated source now uses `linkedspec-generated-source-v2` and the public global `parse_mode`
+execution for its loading fixtures. The current consumer also checks slot source identity and the independent
+descriptor projections. The driver uses the same consumer on PUC Lua and LuaJIT with their respective native
+modules. Generated source now uses `linkedspec-generated-source-v2` and the public global `parse_mode`
 option has been removed. The descriptor contract retains its independent `linkedspec-rule-local-cursor-v1` identity.
 
 Related: [[lua-rule-local-cursor-normalization]], [[lua-rule-local-cursor-execution]],

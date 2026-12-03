@@ -101,7 +101,7 @@ docs/knowledge/numeric-comparison-result-source-guards.md	TYPE-REFERENCE-BOOK.1.
 docs/knowledge/opaque-pack-byte-recovery-prototype.md	TYPE-REFERENCE-BOOK.1.2.23.4.45.2.0	01248107c2ef50006e0359b0c0852d8682e9e093c94b7664f0584112be63ee41
 docs/knowledge/optional-native-parser-acceleration.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	5d2959e255c45036e7930fc857fcdb503afc9159801245b0e0147bd5a962822d
 docs/knowledge/ordinary-with-hash-result-continuation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b3a058a6a1f153f9cc2de17b8aa527236474bfada2bdb61becd6396fba6e4706
-docs/knowledge/outward-compiled-descriptor-four-backend-contract.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	47cd307fc0f74fe31671347ee4b81be2cea037e4e81ae2fb30e6557b2aa4648c
+docs/knowledge/outward-compiled-descriptor-four-backend-contract.md	LUA-STARTUP-READING.2.1.12	bb73f27fcf922d8e2c4eb73288c55837921d2518a69fb49452d832585ff53252
 docs/knowledge/outward-descriptor-is-not-semantic-wire-model.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	ddba3206522735028fcd0920a0ce5958c4aeec35211eddea698c99ffc4665953
 docs/knowledge/outward-function-descriptor-record-shape-drift.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	aed8d8d09668e05f8a76511f0262775412151e965e0501ca331a881810da16d6
 docs/knowledge/ownerdispatch-shared-seam.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	75f8668d463e4da527fc3bbbeca9f3c9eab3784adb91b9b84f79886703005203

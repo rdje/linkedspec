@@ -16,9 +16,11 @@
 > root-selection descriptor identity through its exact 15-role consumer; the descriptor contains no cursor-owned
 > legacy field.
 >
-> Lua/LuaJIT descriptor `.9.1.7.3` now projects cursor v1 directly from normalized compiled rules. Direct,
-> normalized, and loaded descriptor bytes agree, including handler/root-marker identity and exact action/blind
-> semantic rows. Global engine/parse/loader/corpus/generated overrides are removed as of `.9.1.7.5`.
+> Lua projects cursor v1 from normalized compiled rules on PUC Lua and LuaJIT. Direct and normalized descriptor
+> bytes agree when they share the same logical source. Loading a file gives its regex slots the file's logical
+> `source_id`. For example, the loaded AND fixture expects `descriptor.spec` where the inline fixture uses
+> `inline`. After aligning that source ID, the fixture compares the complete descriptor byte for byte.
+> Global cursor overrides were removed in `.9.1.7.5`.
 > Generated source is v2/format 2 and derives policy from family without copying cursor state into this descriptor
 > or its minimal generated plan. One exact 15-role consumer now admits this descriptor projection together with
 > every other Lua cursor role on both ABIs.

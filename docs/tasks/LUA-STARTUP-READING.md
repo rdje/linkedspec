@@ -846,14 +846,14 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Status: `pending`
   Goal: Correct stale present-tense Lua README, canonical guidance and stale source comments while preserving historical evidence.
   Completed `.2.1.1-.5` scope: README, frontend, loader, staged and trace guidance. Exact closed intake and its source pointers remain at `1489d3dde:docs/tasks/LUA-STARTUP-READING.md`.
-  Children: `.2.1.1-.2.1.12`
+  Children: `.2.1.1-.2.1.13`
   Dependencies: Startup .3/.4/.5 and the complete Lua README reading before source-document repair.
   `.2.1.6/.7` close `.1.28-.1.30` wording. `.2.1.8` owns `.1.31`; exact intake at `a35c8106a:docs/tasks/LUA-STARTUP-READING.md`.
   `.2.1.9` owns `.1.33` Lua MCP guidance; exact intake at `74919a430:docs/tasks/LUA-STARTUP-READING.md`.
   `.2.1.10` owns `.1.34` span dispatch, recognition and data storage; exact intake at `453fbed16:docs/tasks/LUA-STARTUP-READING.md`.
   `.2.1.11` owns `.1.35` observation and root-selection guidance; exact intake at `d1f352fb2:docs/tasks/LUA-STARTUP-READING.md`.
   `.2.1.12` owns `.1.36` cursor, descriptor and source identity guidance; exact intake at `a9141931e:docs/tasks/LUA-STARTUP-READING.md`.
-  Reading .1.38 extension: lua-primary-cli-adapter, lua-primary-cli-recurring-admission and lua-primary-cli-no-drift-closeout retain unqualified current169/61 and pending-generated wording; the last also describes two native modules. Qualify against the already-recorded177/66 and current three-module owners, preserving dated milestones. lua-controlled-corpus-execution describes the permanent core endpoint as1/1; the current consumer locks6/6 after the September4 stale child-regex cursor evidence correction in write-vivification commit7ed47a0a11. Date the old endpoint with the historical admission card, and qualify lua-core-spec-parser final later-owner wording against implemented compilation/runtime/corpus/CLI. Existing corpus-scaffold, frontend-current-count and trace-writer corrections remain owned here; no runtime repair or historical-node rewrite follows from these documentation discrepancies.
+  `.2.1.13` owns `.1.38` Lua CLI, corpus and parser guidance; exact intake at `ac89b51ca:docs/tasks/LUA-STARTUP-READING.md`.
   Reading .1.39 extension: lua-frontend-validation still states top-rule presence and current239 names, while the current consumer accepts markerless nonempty source, rejects zero rules and locks250 names; lua-actionir-contract-resolver also retains the current239 sentence. Qualify these precise claims without erasing the dated60/239 milestones. Qualify lua-user-function-registry blanket nested-copy/cycle guarantees against already-owned .2.33 malformed tagged-array member loss; valid dense rest-array and caller-isolation tests remain green. Existing generated/callable forward-pointer repairs stay unchanged.
   Reading .1.40 extension: lua-fixed-v1-user-function-runtime final paragraph still calls contextual-stage status current and native loading active; lua-variadic-v2-runtime still calls generated admission future; lua-generated-source-emitter-core metadata ends with census .8.4 pending although its body and successor closeout mark it closed. Date or qualify these precise stage pointers, preserving historical counts and current execution behavior. The existing .2.33 nested-copy qualification also applies to fixed/variadic runtime prose; accepted dense-value and generated tests do not close it.
   Reading .1.41 extension: lua-runtime-matching-state still says module pairs and blanket typed invalid-pattern failures; qualify against the current three-module wrapper and .2.3 observed native formatting failure. lua-runtime-structured-diagnostics retains top_rule_selection/current126/status wording despite current select_entry_rule/no_rules_defined fields and later status; lua-runtime-trace-events retains .5.3 pending/current trace-only status despite complete pipeline admission. Date these exact claims, preserving their historical checks and existing healthy-writer/runtime qualifications.
@@ -1012,8 +1012,18 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `LUA-STARTUP-READING.2.1.11: date Lua observation and root selection rollout`
 
 - ID: `LUA-STARTUP-READING.2.1.12`
-  Status: `pending`
+  Status: `done`
   Goal: Align Lua cursor and descriptor source identity guidance from .1.36.
+  Verification tier: `focused`
+  Focused checks: Dual Lua descriptor, cursor and root routes, neutral checkers, CLI manifest count and mdBook.
+  Canonical trigger: Documentation only.
+  Claim verification: none: Historical documentation alignment.
+  Verification: Descriptor 912, cursor 119 and root routes 124 per ABI; 66 unique CLI cases, both checkers and book pass.
+  Commit: `LUA-STARTUP-READING.2.1.12: distinguish Lua descriptor source identity`
+
+- ID: `LUA-STARTUP-READING.2.1.13`
+  Status: `pending`
+  Goal: Align Lua CLI, corpus and parser guidance from .1.38.
 
 - ID: `LUA-STARTUP-READING.2.2`
   Status: `done`
@@ -3956,7 +3966,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.1.12` | `pending` | Align Lua cursor and descriptor source identity guidance. |
+| 1 | `LUA-STARTUP-READING.2.1.13` | `pending` | Align Lua CLI, corpus and parser guidance. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |

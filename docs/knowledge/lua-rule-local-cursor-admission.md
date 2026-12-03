@@ -30,9 +30,10 @@ optional `LINKEDSPEC_RUN_LUA=1` registration, rollout state, and mutation
 sensitivity. Missing, duplicated, renamed, asymmetric, or unregistered roles
 therefore fail independently of the semantic unit suites.
 
-Lua admission advances only `lua_dual_abi`. Recurring five-backend composition
-and public no-drift remain under `.9.1.8-.9`; the separate root-selection
-admission remains `.9.1.1.2.5.3`.
+Lua admission `.9.1.7.6` advanced `lua_dual_abi`. `.9.1.8-.9` completed the
+recurring and public cursor checks. The separate root-selection admission
+`.9.1.1.2.5.3` was followed by the completed recurring and public check in
+`.9.1.1.2.6`.
 
 Related: [[rule-local-cursor-neutral-contract]],
 [[rule-local-cursor-and-bare-edge-contract]],

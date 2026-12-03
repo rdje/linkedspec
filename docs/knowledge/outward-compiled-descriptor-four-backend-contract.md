@@ -32,10 +32,10 @@ variant from `.9.1.3.3`, Rust from `.9.1.4.4`, Dart from `.9.1.5.3`, Julia from 
 
 Focused tests in every implemented variant load this same file. Perl adds the zero-based source-order index during
 outward projection. Dart and Julia use descriptor-specific projections, preserving their internal AST JSON shape.
-Rust's typed projection already uses the canonical fields. Julia and Lua additionally prove direct, normalized
-`SpecFile`-JSON, and loaded descriptor byte identity across all 36 cursor families and every normalized edge. Lua
-runs that proof on both PUC Lua and LuaJIT. This prevents any variant's internal serialization convention from
-silently redefining the shared user-facing API.
+Rust's typed projection already uses the canonical fields. Julia and Lua compare direct and normalized
+`SpecFile`-JSON descriptors across the 36 cursor family spellings and exercise normalized edges. Separate
+loading fixtures check the file's logical source identity and compare descriptor content after aligning the
+slot source IDs. Lua runs its checks on PUC Lua and LuaJIT.
 
 
 ## September 13 complete neutral descriptor reading

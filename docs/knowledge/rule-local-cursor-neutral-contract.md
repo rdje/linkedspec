@@ -185,8 +185,9 @@ the checker locks its complete package driver and optional canonical registratio
 registration. One recurring driver composes all six runtime legs, selected primary cases, and support ledgers;
 seven additional mutations raised the total to 56. Public contract coverage and admission add four rejected
 mutations, closing the ledger at 60. Generated-source v1 remains the historical unmigrated-backend baseline.
-The shared primary interface reached 63 cases during cursor rollout and is now a current 65-case five-backend
-projection after root-selection admission.
+The shared primary interface reached 63 cases during cursor rollout and 65 at root-selection admission.
+The current case inventory lives in `cli_conformance/manifest.json`. The recurring cursor driver selects its
+declared subset from that inventory.
 
 Related: [[rule-local-cursor-and-bare-edge-contract]],
 [[and-or-cursor-ownership-audit]], and [[rule-local-cursor-ownership-decision]].

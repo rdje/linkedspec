@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-03 — distinguish Lua descriptor source identity
+
+LUA-STARTUP-READING.2.1.12 explains why a loaded regex slot can retain a
+different logical source ID and dates the cursor and root admission milestones.
+
 ## 2026-12-03 — date Lua observation and root selection rollout
 
 LUA-STARTUP-READING.2.1.11 dates observation milestones and documents current
