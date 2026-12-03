@@ -182,8 +182,8 @@ else:
 
 #### What the current admitted engines do today
 
-Perl, Rust, Dart, Julia, PUC Lua, and LuaJIT now recognize and independently admit the four forms. Canonical CI
-requires their exact 51-test, 12-test, 10-test, current 207-assertion Julia, and shared 246-assertion-per-Lua-ABI consumers.
+Perl, Rust, Dart, Julia, PUC Lua, and LuaJIT recognize and independently admit the four forms. Canonical CI
+runs each runtime's admission consumer, using the same Lua source for the separate PUC Lua and LuaJIT runs.
 `save_cursor()` and `restore_cursor()` remain older cursor-only LIFO compatibility
 controls. They do not
 save the anonymous boundary or named marks, carry an invocation/source owner, or diagnose reuse and escape. They
@@ -710,9 +710,10 @@ bash tools/run_julia_project_data.sh --project=julia --startup-file=no --history
 Julia's rollout row advanced alone in its admission; the later Lua slice did not rewrite that implementation.
 
 Lua now has the same admitted private end-to-end behavior through one shared Lua-5.1-compatible implementation.
-The exact consumer runs 246 assertions unchanged on PUC Lua and LuaJIT. It verifies the 187-assertion private
-authority boundary, four non-eager nodes, recursive effects, cursor-only progress, and native, reconstructed,
-generated-plan, and independently loaded emitted-module execution. Successful `false` remains staged until commit.
+The consumer passed 246 assertions on each ABI at the original public closeout. It checks four non-eager nodes,
+recursive effects, cursor-only progress, and native, reconstructed, generated-plan, and independently loaded
+emitted-module execution. Successful `false` remains staged until commit. Later coverage checks that the private
+authority rejects non-finite frame coordinates, marks and progress operands before using them.
 Ordinary Lua discovery and canonical CI each execute that source once per ABI:
 
 ```bash
@@ -836,9 +837,8 @@ implementation slice. It does not add an authored value or promote final public 
 There is still no public `Position` or `Span` authored value, public recursive-observation API, or span-native
 parser dispatch. The private recursive-observation spelling and detached harray carrier are executable in the
 neutral contract and admitted internally on Perl, Rust, Dart, Julia, PUC Lua, and LuaJIT. Exact transaction spelling is current on Perl, Rust,
-Dart, Julia, PUC Lua, and LuaJIT. Lua's shared
-private authority passes 187 assertions per ABI, and its admitted consumer passes 246 per ABI across four dedicated
-nodes, recursive effect/progress policy, and all four runtime carriers after recurring/public metadata closeout. The modules remain unexported
+Dart, Julia, PUC Lua, and LuaJIT. Lua uses four dedicated nodes and applies the same recursive effect and progress
+policy across all four runtime carriers. The modules remain unexported
 while the consumer is ordinarily and canonically discovered once per ABI. Transaction rollout is complete at
 9/9 under `.14.3.8`; the unchanged recurring authority and all six admissions remain exact. Final program-wide
 closeout `FUTURE-PARITY-BACKLOG.14.8` now composes every existing recurring authority, so typed-source composition
@@ -846,6 +846,7 @@ is 14 complete / 0 pending with 231 mutations. The transaction row is an authori
 projection of the separately complete 9/9 recognition program: it changes no syntax, runtime, or public API.
 
 Progressive span dispatch is current as one private intrinsic on Perl, Rust, Dart, Julia, PUC Lua, and LuaJIT; its exact recurring proof and public no-drift contract are complete at 9/9 without exporting a public facade, schema, semantic/MCP, CLI, or README surface.
+PUC Lua and LuaJIT run the same carrier consumer as two separate routes in the recurring proof.
 The executable neutral authority remains the cross-backend source of truth. The reserved private expression is:
 
 ```text

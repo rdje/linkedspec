@@ -44,9 +44,10 @@ use the effective interpreter, and emitted modules reconstruct and compile the
 same effective spec in memory before invoking that plan. No carrier-specific
 transaction implementation or filesystem workspace exists.
 
-The admitted full consumer passes 243 assertions on each ABI. Neither private
-module is exported; ordinary discovery and canonical CI each execute the exact
-source once per ABI.
+The original admission `.14.3.6.3` passed 243 assertions per ABI. Recurring and
+public closeout passed 246. `LUA-STARTUP-READING.2.12.1` extends the same consumer
+with finite-coordinate, mark and progress checks. Ordinary discovery and
+canonical CI each execute the source once per ABI, using the private modules.
 
 ## Links
 

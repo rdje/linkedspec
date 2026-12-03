@@ -47,12 +47,12 @@ docs/knowledge/lua-presence-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1
 docs/knowledge/lua-primary-cli-adapter.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9fdf53115d7e82e9c9f04d2beeaa5d60f5aca331f483a088ca91e8424662d114
 docs/knowledge/lua-primary-cli-no-drift-closeout.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	01cba807c61868cad3693b082d2544137c7ce2f279397a3bc8699e0ac4b21363
 docs/knowledge/lua-primary-cli-recurring-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	ee75429d8c81139c4a64f41a2dcdf6a02c07c279d1ba4b60127727881ae01ce9
-docs/knowledge/lua-progressive-span-dispatch-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9e033935069880cce48c4c4f540be20a1ef0598f9dddea1e62247d7a1ab7a16d
-docs/knowledge/lua-progressive-span-dispatch-carriers.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	870ab8c577ab85fd92f6ea67b808c22a98b627603e4143c942918f62acb1545e
+docs/knowledge/lua-progressive-span-dispatch-admission.md	LUA-STARTUP-READING.2.1.10	15901c0dab0a731b4975bcf87d3e7ac38c4b319ec5673fa660ecac5d18125a41
+docs/knowledge/lua-progressive-span-dispatch-carriers.md	LUA-STARTUP-READING.2.1.10	1f865b6e6813b1631de38febc403a76dc030a9808a354d03bdc3cea5822e9e57
 docs/knowledge/lua-progressive-span-dispatch-dormant-red.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b49ab06c3323b938064c2ab8e51a6d35795f87f660148a545633198f8d014976
 docs/knowledge/lua-progressive-span-dispatch-private-authority.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	37b907f52b32486379de7e7f2c49edc6da50e428a52d1ef11a0dae2288f9105e
 docs/knowledge/lua-progressive-span-dispatch-recomposition.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6f6e49084d307df63c4d92ce4451dea6083368749f22a14c9c6b7cafba24920b
-docs/knowledge/lua-project-data-ssd-storage.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	69cf477446d686e1d865d5f51586ca64df4417f5eb8ad53106e232fa7aa06889
+docs/knowledge/lua-project-data-ssd-storage.md	LUA-STARTUP-READING.2.1.10	175c37fb9976fcd4a06e6b5b4b08e3c3d655e28bf4841c0bdfb412566b606979
 docs/knowledge/lua-pure-split-bridge.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	67b43679cd2858dbecb52f25b8b639985fea6cf0dfb8d1ae6738dd2261582de0
 docs/knowledge/lua-push-snapshot-result-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	5b0300638a70d141f61a5b54f54d0f0f789231d81f43a0f91bc3596bc995b04a
 docs/knowledge/lua-query-generated-observation-consumer-reading.md	LUA-STARTUP-READING.2.31.2	3353bc8ee214def82ab9703f04a1e6dbdcf0e96062ab01950a32af9e4cf30af9
@@ -64,9 +64,9 @@ docs/knowledge/lua-readme-reading-and-status-drift.md	LUA-STARTUP-READING.2.1.3	
 docs/knowledge/lua-receiver-copy-value-preservation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	7e8bbafcdc783eaabb565ce99ebd6ac183250682024e014696187e658438fcb5
 docs/knowledge/lua-receiver-string-bridge-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d7390973550d2ec7af25ed6524b8a87d08cb78f0d91852b51f9d87d0d06eddb3
 docs/knowledge/lua-recognition-numeric-semantic-reading-and-copy-gaps.md	LUA-STARTUP-READING.2.31.1	732543450376bd13c2d47ee9b2f5b410b7a8b353ad20fe419a87e781879e01b7
-docs/knowledge/lua-recognition-transaction-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c81df69433dbb4ab504cb25d597c3a1870504cac39e9c289a78614d116a32e6f
+docs/knowledge/lua-recognition-transaction-admission.md	LUA-STARTUP-READING.2.1.10	12dc626972f7054693445a245bb5745c9c80f6c3290288a4e48f05dbd4add30b
 docs/knowledge/lua-recognition-transaction-dormant-red.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	77a602fd9b317792c8ee1a2d590af736e03608e193b7ae13e451d2b95cac8740
-docs/knowledge/lua-recognition-transaction-integration.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	abf470a2cecd09f35e06fbe9dc1634b1bc50afe4ea47aa3d477e85094f591187
+docs/knowledge/lua-recognition-transaction-integration.md	LUA-STARTUP-READING.2.1.10	cf8b598ffdd23db03e157b453914471247209c04a802a54ee067c99a64012367
 docs/knowledge/lua-recognition-transaction-private-authority.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	4a4985fd088ba4a6bb9dc4122de96150fb6c0f748fcb6323ee62b0403ac4ca93
 docs/knowledge/lua-recursive-observation-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	effa1d441512c9f537bd952b0f7e887db722420ed08b9d91fd57d61b2b0e1190
 docs/knowledge/lua-recursive-repeated-root-consumer-reading.md	LUA-STARTUP-READING.2.31.5	cf0201faa1e37ab9744d3bd5b028ac1f6bab9245bfc9186cfd7321bbcf3f5e09

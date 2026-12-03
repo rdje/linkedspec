@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-03 — verify Lua span dispatch, recognition and storage guidance
+
+Both Lua runtimes pass the span and recognition consumers. The storage oracle
+checks all three native modules for each ABI. Both public contract checkers
+pass, and the capture and source locations chapter renders.
+
 ## 2026-12-03 — verify Lua MCP admission guidance
 
 The Lua MCP binding and exact twelve-role consumer pass on PUC Lua 5.4.8 and LuaJIT.

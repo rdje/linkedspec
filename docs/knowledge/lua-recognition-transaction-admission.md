@@ -30,10 +30,10 @@ Lua runtimes. Ordinary discovery and canonical CI each run it once with PUC
 Lua and once with LuaJIT. There is no selector, skip route, ABI-specific copy,
 or conditional integration block.
 
-Admission changes proof and governed availability, not the implementation.
-The same private authority and runtime adapter remain unexported. Each ABI
-executes all 246 assertions, including successful `false` payload retention
-through native, reconstructed, generated-plan, and emitted carriers.
+At public closeout `.14.3.8`, each ABI executed 246 assertions, including
+successful `false` payload retention through native, reconstructed,
+generated-plan, and emitted carriers. `LUA-STARTUP-READING.2.12.1` adds
+finite-coordinate and progress regressions to the same consumer.
 
 Neutral, Perl, Rust, Dart, Julia, PUC Lua, LuaJIT, recurring composition, and
 public no-drift are complete at 9/9 under `.14.3.8`.

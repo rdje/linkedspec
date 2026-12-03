@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua MCP guidance reflects native admission and the completed six-runtime rollout.
+Lua span and recognition guidance reflects completed recurring and public admission.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.1.9 dates Lua MCP implementation and verifies the shared consumer on both hosts.
+LUA-STARTUP-READING.2.1.10 aligns span dispatch, recognition and storage guidance with the Lua and neutral checks.
 
 ## Next Action
 
-Align Lua span dispatch, recognition and storage guidance under LUA-STARTUP-READING.2.1.10.
+Align Lua observation and root-selection guidance under LUA-STARTUP-READING.2.1.11.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.1.10 — Lua span and recognition guidance follows the current recurring proof.
 - LUA-STARTUP-READING.2.1.9 — Lua MCP guidance reflects the completed rollout and the shared twelve-role consumer.
 - LUA-STARTUP-READING.2.1.8 — Gap-capture rollout guidance matches the admitted Lua routes.
 - LUA-STARTUP-READING.2.1.7 — Lua function guidance follows current routes and demonstrates detached projection.
@@ -29,7 +30,6 @@ Align Lua span dispatch, recognition and storage guidance under LUA-STARTUP-READ
 - LUA-STARTUP-READING.2.1.2 — Independent checks confirm dated README evidence and callable behavior.
 - LUA-STARTUP-READING.2.1.1 — Current Lua guidance routes dated gate evidence and current commands accurately.
 - LUA-STARTUP-READING.2.28.2 — Private capture storage rejects malformed ranges and retains valid copies.
-- LUA-STARTUP-READING.2.28.1 — Documented the Lua capture producer, copy and typed source boundaries.
 
 ## History
 

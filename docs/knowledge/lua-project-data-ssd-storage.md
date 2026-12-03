@@ -35,9 +35,10 @@ $ bash tools/run_lua_project_data.sh puc -e 'local l = require("linkedspec"); pr
 $ bash tools/run_lua_project_data.sh luajit lua/test/rule_local_cursor_descriptor_test.lua
 ```
 
-The wrapper derives the checkout from its own file, enters a managed run, creates a unique native directory below
-`TMPDIR`, builds the selected ABI's PCRE2, filesystem and MCP-system modules, supplies repository `LUA_PATH` and disposable
-`LUA_CPATH`, runs the child from the repository root, and removes the native directory. The complete
+The wrapper derives the checkout from its own file and starts a managed run. It builds three modules for the
+selected ABI under its routed `TMPDIR`: `linkedspec_regex_pcre2.so`, `linkedspec_filesystem_native.so`, and
+`linkedspec_mcp_system.so`. It supplies repository `LUA_PATH` and disposable `LUA_CPATH`, runs the child from
+the repository root, and removes the native directory. The complete
 `tools/run_lua_local.sh` gate follows the same contract while building both ABIs once for its full package,
 primary-command, corpus, and integrated storage proof.
 
