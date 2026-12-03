@@ -235,9 +235,12 @@ cannot alter the payload.
 ```lua
 local linkedspec = require("linkedspec")
 
-local parsed = linkedspec.parse_spec([[
+local parsed = linkedspec.parse_spec_with_staged_user_function_definitions([[
+fn identity(value) { return(value) }
+fn collect(...items) { return(items) }
+
 Top::
- I { return("generated") }
+ I { return(collect(identity("generated"), false)) }
  /x/
 ]])
 local compiled = linkedspec.compile_spec(parsed)
@@ -260,7 +263,8 @@ local plan = generated.plan()
 generated.validate_plan(plan)
 assert(plan[1].label == "Top")
 assert(plan[1].family == "default")
-assert(generated.execute("x", { top_rule = "Top" }) == "generated")
+local value = generated.execute("x", { top_rule = "Top" })
+assert(linkedspec.json.encode(value) == '["generated",false]')
 ```
 
 The emitted module exports:

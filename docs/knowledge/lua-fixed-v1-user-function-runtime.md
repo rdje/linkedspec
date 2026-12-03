@@ -26,8 +26,10 @@ keyword AST arguments, evaluates positional arguments exactly once from left to
 right in caller scope, and passes those values to
 `user_function_registry.prepare_invocation(...)`.
 
-The invocation frame recursively copies mutable values and supplies fresh scalar,
-array, and harray stores. Function execution temporarily installs only those
+The invocation frame recursively copies valid mutable values and supplies fresh
+scalar, array, and harray stores. The registry checks that every tagged array
+uses contiguous one-based integer keys, including arrays nested inside another
+argument. Function execution temporarily installs those
 stores and the active-function path, then restores every caller object through a
 protected cleanup boundary on both success and failure. Undeclared caller
 bindings are therefore not captured, and mutations to array/harray parameters do
@@ -46,9 +48,10 @@ calls execute normally and discard only the returned value.
 Exact arity uses `user_function_arity_mismatch`. Registered keyword arguments use
 `user_function_keyword_arguments_unsupported` before any argument evaluation.
 Direct and mutual recursion use `user_function_recursion` with the complete cycle
-and function-owned runtime diagnostic attribution. This leaf first published
-`runtime-user-functions-fixed-v1`; later variadic/contextual leaves advance current status to
-`runtime-user-functions-contextual-codeblock-v1`, close parent `.5.1`, and activate native loading `.5.2`.
+and function-owned runtime diagnostic attribution. `.5.1.2` first published
+`runtime-user-functions-fixed-v1`. Variadic and contextual execution followed
+before `.5.1` closed. Native loading `.5.2` is implemented and documented in
+[[lua-native-spec-loading-closeout]].
 
 Related facts: [[lua-user-function-registry]],
 [[lua-staged-function-body-registry]],

@@ -10,6 +10,11 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-03 — verify Lua callable and emitter guidance
+
+The emitted book example and 449 callable assertions pass on each Lua
+runtime. The callable signature and generated-source checks pass.
+
 ## 2026-12-03 — verify Lua frontend and registry guidance
 
 The book examples pass on PUC Lua 5.4.8 and LuaJIT. Both runtimes recognize

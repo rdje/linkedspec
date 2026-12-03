@@ -1,6 +1,6 @@
 ---
 id: lua-generated-source-emitter-core
-title: Lua generated-source core emits deterministic exact effective state without claiming plan admission
+title: Lua emits deterministic v2 modules from effective compiled state
 answers:
   - how do I emit generated Lua source
   - what does emit_lua_source_v2 return
@@ -10,9 +10,10 @@ answers:
   - which generated Lua roles are still pending
   - what errors can the Lua source emitter return
 date: 2026-07-19
-status: current at generated-source v2
+status: generated-source v2, fresh-host execution, family and corpus proof, and capability census complete
 tags: [lua, generated-source, source-emitter, metadata, errors, utf8, callable-signature]
 evidence: "LUA-BACKEND-PARITY.8.1.1 adds lua/src/linkedspec/source_emitter.lua and public exports. Equivalent CompiledSpec plus identity emits byte-identical ASCII native Lua. Source-ordered function registry definitions preserve fixed-v1 params/arity, variadic-v2 signature/rest, and final-codeblock-v3 parameter_kinds; compiled_rule_order preserves last-definition effective rules. spec_ast JSON is canonical strict UTF-8 and embedded with identity as lowercase hex. Loaded modules expose metadata(), execute(), and execute_with_trace(); typed portable emit/compile-load/execution failures retain identity and attribution. LUA-BACKEND-PARITY.8.1.2 adds exact fresh-process valid/corrupt load-run-cleanup proof; .8.2 adds plan()/validate_plan(), exact ten-family authoritative nested execution, portable trace, all-family isolation, and emitted variadic proof; .8.3 adds exact contract-ordered interpreter-first 8/105 fresh-host load/value/metadata/plan/trace proof. PUC Lua and LuaJIT each pass 177/177; canonical reference CLI is 61x2 and Phase 0 is 1031/1031 in 620 seconds. Census .8.4 remains."
+evidence_update_2026_07_16_census: "LUA-BACKEND-PARITY.8.4 completes the generated-source capability census. See [[lua-five-backend-capability-admission]]."
 reverify: "bash tools/run_lua_local.sh; perl tools/check_generated_source_contract.pl; rg -n 'emit_lua_source_v2|LINKEDSPEC_GENERATED_SOURCE|function M.execute' lua/src/linkedspec/source_emitter.lua lua/test/run.lua lua/README.md docs/linkedspec-book/src/public-api/native-spec-loading.md"
 ---
 

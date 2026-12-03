@@ -16,19 +16,19 @@ reverify: "bash tools/run_lua_local.sh && bash tools/run_python_project_data.sh 
 
 Lua executes native variadic-v2 user functions through the same staged ActionIR body runtime used by fixed-v1
 functions. The caller evaluates every positional argument exactly once from left to right. The invocation frame
-copies every evaluated value, binds fixed-prefix names through the ordinary isolated stores, then copies each extra
+copies valid evaluated values, binds fixed-prefix names through the ordinary isolated stores, then copies each extra
 again into one new typed `json.array()` bound to the signature's final rest name.
 
 This is LinkedSpec rest binding, not Lua `...`, a host splat, or closure dispatch. Empty calls receive a fresh empty
-array; repeated calls do not alias. Nested arrays/harrays plus null, boolean, and structural codeblock identities
-survive, while mutations cannot reach caller values or another invocation. Returned rest arrays are ordinary
-values and can feed compatible receiver chains.
+array. Nested arrays and harrays retain null, boolean, and structural codeblock values in the copy. The registry
+rejects holes and keys outside the contiguous one-based array before copying. Returned rest arrays can feed
+compatible receiver chains.
 
 The exact neutral fixture in `capability_conformance/callable_signature_contract.json` passes unchanged. Calls
 below the fixed-prefix minimum report `user_function_arity_mismatch` with `at least N`; keywords report
-`user_function_keyword_arguments_unsupported`. Exact outward descriptor admission is complete in `.5.3.1`, while
-generated preservation/execution remains `.8.1-.4`; native execution does not retire the future generated
-capability by itself.
+`user_function_keyword_arguments_unsupported`. `.5.3.1` admitted the outward descriptor. The generated-source
+rollout in `.8.1-.8.4` added variadic preservation and execution. The Lua package consumer runs the neutral
+signature fixture through both native execution and emitted modules.
 
 Related facts: [[variadic-user-function-contract]], [[lua-variadic-user-function-routing]],
 [[lua-variadic-v2-signature-state]], [[lua-staged-function-execution-split]].

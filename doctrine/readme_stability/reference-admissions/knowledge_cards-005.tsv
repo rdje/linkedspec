@@ -97,7 +97,7 @@ docs/knowledge/lua-explicit-callable-codeblock-gap.md	TYPE-REFERENCE-BOOK.1.2.20
 docs/knowledge/lua-final-codeblock-metadata.md	LUA-STARTUP-READING.2.1.7	cac2e0d8feefb896ba54ddee2f942d758161ae248fef9a1853cfd0ad4c67c5c8
 docs/knowledge/lua-final-source-consumer-reading.md	LUA-STARTUP-READING.2.2.4.7	58349e4250900c7cae364d5bd094f6b7945e3fb83ebe3fbb217d06941ee3bf10
 docs/knowledge/lua-five-backend-capability-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	70c6d2dca94960bd6cec5d65bf7d55ca07fc1cd8d0cd9539008cc85e6d64fe4e
-docs/knowledge/lua-fixed-v1-user-function-runtime.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	5435f09dac7e1d0a092ac4f88f740c6605d453833e44b698a9e2325606aa06d6
+docs/knowledge/lua-fixed-v1-user-function-runtime.md	LUA-STARTUP-READING.2.1.15	2d464bac0053df8d5b0ff0710acfcd41e7041471be5b4c9839446cc6cb310a6f
 docs/knowledge/lua-flat-array-hash-splicing.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	96ec3c8dd62b4c6e431a1ec80dda01914d62bcd6a97a0bb66a586b297d984e15
 docs/knowledge/lua-free-default-result-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	bbe7be5008c59ea81c778cf64883a715c1b72868dae58747cf299e930384a26d
 docs/knowledge/lua-free-string-result-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	de56b8d63fe9b62a19bc7027686c8544599f6916f8be4e4a4880e84462264f88
@@ -113,7 +113,7 @@ docs/knowledge/lua-gap-string-result-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b
 docs/knowledge/lua-generated-mcp-first-byte-range-reading.md	LUA-STARTUP-READING.2.19.4.2	c9580d213b0ac5ebdfa7128208f25727a1d380584208144f173082e8068f64c5
 docs/knowledge/lua-generated-mcp-payload-completion-reading.md	LUA-STARTUP-READING.2.11.1	e0396c04c25512f80b4a4425453c96e0fce255b9b22f9b5648032626abe119c9
 docs/knowledge/lua-generated-source-accepted-subset.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2a3021af56634e3ba637339bb916929084586db3d04ee10ccce73dec848e665f
-docs/knowledge/lua-generated-source-emitter-core.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	1f0e95b0dfe12fcdb935d805b9781ba25a49964090599532c626591a737fc493
+docs/knowledge/lua-generated-source-emitter-core.md	LUA-STARTUP-READING.2.1.15	32ce706a5e02c046a4449e0e89404c3b13013a2f6f74df1b39e8efea222f68bd
 docs/knowledge/lua-generated-source-family-plan.md	LUA-STARTUP-READING.2.19.4.5	953ea0d4e0095b115223e3b3f608134e842b19822ae598780c84b060eeb2e316
 docs/knowledge/lua-generated-source-fresh-process-isolation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	abe8e0a40afa1e871c5257be854a3ef081363f09963ad59c591c53f94b10dd08
 docs/knowledge/lua-generated-source-scaffold-split.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	48b52b87e4af07d9e989a1fca97436e07bbe1ca220821abb8d81ace1eea2aa15

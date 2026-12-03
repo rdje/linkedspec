@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua frontend and registry guidance follows the current validation and argument-copy boundaries.
+Lua callable and emitter guidance follows completed admission.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.1.14 verifies the book examples and shared action-name inventory on both runtimes.
+LUA-STARTUP-READING.2.1.15 verifies fixed-arity and variadic calls in one emitted book example.
 
 ## Next Action
 
-Date Lua fixed, variadic and emitted guidance under LUA-STARTUP-READING.2.1.15.
+Date Lua matching, diagnostics and trace guidance under LUA-STARTUP-READING.2.1.16.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.1.15 — The emitted book example preserves fixed and variadic values.
 - LUA-STARTUP-READING.2.1.14 — Lua loading documents zero-rule rejection and validates a nested sparse argument.
 - LUA-STARTUP-READING.2.1.13 — Lua CLI admission is dated and the book reflects the current corpus offsets.
 - LUA-STARTUP-READING.2.1.12 — The descriptor book documents the loaded fixture's logical source ID.
@@ -29,7 +30,6 @@ Date Lua fixed, variadic and emitted guidance under LUA-STARTUP-READING.2.1.15.
 - LUA-STARTUP-READING.2.30.4 — Native and emitted runtime preserve primary failures during trace exit.
 - LUA-STARTUP-READING.2.1.5 — Trace docs now describe quiet setup, scoped failure precedence and both open sink-failure gaps.
 - LUA-STARTUP-READING.2.1.4 — The staged book and canonical cards distinguish function-body loading from authored jobs.
-- LUA-STARTUP-READING.2.1.3 — Current frontend guidance preserves earlier gate evidence and documents markerless validation.
 
 ## History
 

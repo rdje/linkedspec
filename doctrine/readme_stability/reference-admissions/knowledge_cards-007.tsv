@@ -48,7 +48,7 @@ docs/knowledge/lua-unknown-runtime-helper-diagnostic-gap.md	TYPE-REFERENCE-BOOK.
 docs/knowledge/lua-user-function-registry.md	LUA-STARTUP-READING.2.1.14	9b27ec5a7f84e42f28b2e5e17c274692471c316c36ab8bf4ca72a9a8ba6878f0
 docs/knowledge/lua-validator-staged-prefix-reading-and-array-gaps.md	LUA-STARTUP-READING.2.27.2	4189265060725e4ebf479165419185a7117edacc4c6bd8f3017b6476c746fc6c
 docs/knowledge/lua-variadic-user-function-routing.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	e7cde3d34dc46d859dce81d2dd75646d03ea63f7d48ca122e38301b4146114da
-docs/knowledge/lua-variadic-v2-runtime.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	1db329da698a67f771604465b2f4b6d291a90b25543972954a247190848cdc6b
+docs/knowledge/lua-variadic-v2-runtime.md	LUA-STARTUP-READING.2.1.15	5e54ab16c4f7f6b6edf225b788a6a5fc50e8acb6c3083bd49add40d99c92eb5f
 docs/knowledge/lua-variadic-v2-signature-state.md	LUA-STARTUP-READING.2.1.7	1bd281dd70ee857cf9ede12c8f1e337e7040a935ff9a65e347ec50670b4cad73
 docs/knowledge/lua-wire-cli-recognition-reading-and-finite-state-gap.md	LUA-STARTUP-READING.2.31.2	5a7641de8097a0568ce80903d6316c7510eab6eb310e5cf66f63acb6324fb03b
 docs/knowledge/macos-rust-first-launch-validation-latency.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	55f3498086fb5cfa9884329a6306837c309985bf4a634bbf7230e0bbbaba8986
