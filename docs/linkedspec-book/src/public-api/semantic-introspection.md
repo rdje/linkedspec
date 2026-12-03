@@ -239,8 +239,11 @@ the unchanged neutral request through the second read-only tool:
 ```
 
 The successful result's `structuredContent` is the exact native response; decoding `content[0].text` yields the
-same value. Five native MCP implementations serve Perl, Rust, Dart, Julia, and Lua, with the one Lua source admitted
-independently on PUC Lua and LuaJIT. An optional future aggregator may route to them but cannot own indexes,
+same value. Five native MCP implementations serve Perl, Rust, Dart, Julia, and Lua. PUC Lua and LuaJIT share
+the Lua server source and generated contract binding, with a native system module built for each runtime.
+Each runtime runs the same Lua admission consumer to compare the native and MCP responses for capabilities
+and nineteen queries.
+An optional future aggregator may route to them but cannot own indexes,
 compile source, cache semantic responses, or reinterpret results.
 
 The neutral contract is complete. Semantic public rollout is **9 complete / 0 pending**, and backend admission is

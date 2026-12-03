@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-03 — date Lua MCP implementation and admission
+
+LUA-STARTUP-READING.2.1.9 dates the Lua MCP plan and original admission. The book
+and knowledge cards describe the completed rollout and the shared dual-runtime consumer.
+
 ## 2026-12-03 — date completed Lua gap capture rollout
 
 LUA-STARTUP-READING.2.1.8 dates private Lua admission and identifies the completed

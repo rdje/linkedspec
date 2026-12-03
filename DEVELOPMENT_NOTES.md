@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-03 — verify Lua MCP admission guidance
+
+The Lua MCP binding and exact twelve-role consumer pass on PUC Lua 5.4.8 and LuaJIT.
+The current ledger confirms five implementations, six runtimes and complete rollout.
+The public semantic introspection chapter renders.
+
 ## 2026-12-03 — verify Lua gap-capture rollout guidance
 
 The gap consumer passes 392 assertions on PUC Lua 5.4.8 and LuaJIT. The neutral

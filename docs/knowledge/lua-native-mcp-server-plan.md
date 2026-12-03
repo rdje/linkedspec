@@ -24,7 +24,7 @@ evidence_update_2026_07_29_decoded: "FUTURE-PARITY-BACKLOG.10.9.6.1 implements t
 evidence_update_2026_07_29_stdio: "FUTURE-PARITY-BACKLOG.10.9.6.2 implements private iterative mcp_wire.lua plus public server:serve_stdio over caller-owned streams. JSON-pointer token metadata preserves integer-only schema outcomes across LuaJIT collapse; bounded framing, canonical LF, cancellation-through-flush, EOF/I/O release, and fixed diagnostics pass 247 assertions per ABI. Governance rejects 98 mutations while formal status remains 4/5 + 4/6 pending exact admission."
 evidence_update_2026_07_29_admission: "FUTURE-PARITY-BACKLOG.10.9.6.3 runs one unchanged 202-assertion twelve-role consumer independently on PUC Lua and LuaJIT. The ledger reaches 5/5 implementations + 6/6 runtimes, rollout pending, with 114 rejected mutations; canonical CI passes Phase 0 1,031/1,031 in 659 seconds and the complete dual-ABI Lua opt-in."
 evidence_update_2026_07_29_closeout: "FUTURE-PARITY-BACKLOG.10.9.6.4 recomposes the committed neutral, five implementation, and six runtime owners unchanged. Canonical CI passes Phase 0 1,031/1,031 in 652 seconds plus the complete dual-ABI Lua gate; the ledger remains 5/5 + 6/6 pending/114 and parent .10.9.6 closes without production, fixture, contract, or topology movement."
-last_verified: 2026-07-30
+last_verified: 2026-12-03
 reverify:
   - "bash tools/run_lua_local.sh"
   - "bash tools/run_python_project_data.sh tools/check_mcp_implementation_admission.py"
@@ -33,14 +33,15 @@ reverify:
 
 # Lua Native MCP Server Plan
 
-Lua will provide one native MCP implementation from one Lua-5.1-compatible source graph. PUC Lua and LuaJIT load
+Lua provides one native MCP implementation from one Lua-5.1-compatible source graph. PUC Lua and LuaJIT load
 separately compiled native modules but execute the exact same generated binding, runtime, server, wire, consumer,
 and ordered admission roles. The public server identity is `linkedspec-semantic-lua` on both ABIs; admission
 reporting outside the wire distinguishes the runtimes.
 
-The generated `mcp_contract.lua` stores the exact 82,543-byte canonical bundle in a deterministic long-bracket
-literal. The generator selects the first delimiter level whose closing token is absent and emits no newline after
-the opener. Private runtime code verifies the exact length and SHA-256, decodes through `linkedspec.json`, validates
+The July 29 architecture audit used the 82,543-byte canonical bundle. The generated `mcp_contract.lua` stores
+the current bundle in a deterministic long-bracket literal. The generator selects the first delimiter level
+whose closing token is absent and emits no newline after the opener. Private runtime code verifies the exact
+length and SHA-256, decodes through `linkedspec.json`, validates
 the frozen schema profile, and exposes only detached clones. On both measured ABIs the existing pure-Lua JSON
 codec round-trips the bundle byte-for-byte; pure-Lua SHA-256 is acceptable as a one-time initialization check.
 
@@ -49,7 +50,7 @@ LuaJIT collapses `1`, `1.0`, and `1e0`. Private `mcp_wire.lua` therefore perform
 preflight before decoding, recording integer versus fraction/exponent tokens and enforcing the depth-64, duplicate
 decoded-key, UTF-8, JSON, schema, and JSON-RPC-id rules identically. It reads caller-owned streams one byte at a
 time because larger fixed reads block on interactive pipes; the measured cost for the maximum 1 MiB frame is
-about 0.096 seconds on PUC Lua and 0.059 seconds on LuaJIT.
+about 0.096 seconds on PUC Lua and 0.059 seconds on LuaJIT in the July 29 architecture audit.
 
 One tracked `lua/native/mcp_system.c` supplies only fixed 32-byte OS entropy and monotonic milliseconds. The
 existing builder compiles it separately for both ABIs in repository-volume managed scratch. Darwin/BSD uses

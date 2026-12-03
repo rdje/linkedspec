@@ -15,12 +15,12 @@ docs/knowledge/lua-logical-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.
 docs/knowledge/lua-lossless-child-carrier-readiness.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0df90b3e0eedb33bd4af41a211e36434dcabd5a92b8c1c76c41b340c28306540
 docs/knowledge/lua-mcp-consumer-reading.md	LUA-STARTUP-READING.2.31.5	b46c3211943bbbc89315e4fb822079515dfba17cffbba8fc7dd093ea7ec902b2
 docs/knowledge/lua-mcp-decoded-server.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	64a44a70717184c80b6b2398e9250620d84cc18c01df3dc3239919f9128a9216
-docs/knowledge/lua-mcp-implementation-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	12c454320e480698d7b899478e4930a0faf92ca0cf34529c32124b8d22448581
+docs/knowledge/lua-mcp-implementation-admission.md	LUA-STARTUP-READING.2.1.9	4e3e274b6eb14ad0300d4cdb91e48a523f379d30dd511c704e8db066331df5c9
 docs/knowledge/lua-mcp-runtime-server-reading-and-validation-gaps.md	LUA-STARTUP-READING.2.31.2	6479224d8c01a496cfb99a1e189c446eff78fcd33b8a15e09defdefdfd18b35f
 docs/knowledge/lua-named-capture-endpoint-origin-compatibility.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2cc8898fa500f90af1f0604c5a88a126638683d8556d150cffb4c0b236575275
 docs/knowledge/lua-native-backend-scaffold.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b74da2384e79abd4527ccfca4751aea9ac5b3fdd36b364cb6a56f5ad748565f7
 docs/knowledge/lua-native-full-pipeline-trace.md	LUA-STARTUP-READING.2.30.5	0faf41884a7c3f0f4d6b624a38801423c0e1d8f9ec025feb5cdb44a92924f918
-docs/knowledge/lua-native-mcp-server-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f3947ee202714d536d63464bb370bbab8822dc9af8c4d9c0256df9b6f3904352
+docs/knowledge/lua-native-mcp-server-plan.md	LUA-STARTUP-READING.2.1.9	88c3e6f1949d0b9496e82987bc10bfa84f1394a8aa0017102c0b9aee200fa02b
 docs/knowledge/lua-native-readme-and-action-ast-reading.md	LUA-STARTUP-READING.2.31.1	d56cccb69cc939e6d65f02581ce6a81705b8b7cf5d51a7c7f635cb7f00b534dc
 docs/knowledge/lua-native-spec-loading-closeout.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	234a1aa95bc5bd7bdfa85cf61efb95cdfe0ea72145844eb1836e60ee55cecf28
 docs/knowledge/lua-native-spec-loading-split.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	edb1f82f788aa44056908076613fe41d1facf775a298803db5bd6debc4b0c9e2
