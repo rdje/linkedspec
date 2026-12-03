@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua frontend, loader and cursor guidance follows current contracts.
+Lua staged authoring and function-body loading guidance follows current contracts.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.1.3 dates old frontend evidence and checks the book’s markerless validation example on both Lua hosts.
+LUA-STARTUP-READING.2.1.4 dates staged evidence and checks the book’s v1 adapter and v2 authoring guidance.
 
 ## Next Action
 
-Correct staged parsing and registry guidance under LUA-STARTUP-READING.2.1.4.
+Correct trace control and pipeline guidance under LUA-STARTUP-READING.2.1.5.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.1.4 — The staged book and canonical cards distinguish function-body loading from authored jobs.
 - LUA-STARTUP-READING.2.1.3 — Current frontend guidance preserves earlier gate evidence and documents markerless validation.
 - REPO-HYGIENE.28 — GitHub About read-back and the book overview match LinkedSpec’s current scope.
 - LUA-STARTUP-READING.2.1.2 — Independent checks confirm dated README evidence and callable behavior.
@@ -29,7 +30,6 @@ Correct staged parsing and registry guidance under LUA-STARTUP-READING.2.1.4.
 - LUA-STARTUP-READING.2.34.1 — Both hosts see actual absence for the designated observation fields.
 - LUA-STARTUP-READING.2.33.1 — Both hosts reject malformed invocation arrays and preserve dense aggregate copies.
 - LUA-STARTUP-READING.2.32.1 — Both hosts preserve the supplied node on success and a late job rejection.
-- LUA-STARTUP-READING.2.31.2 — Both hosts reject false definition, body and provenance lines while preserving valid Unicode spans.
 
 ## History
 

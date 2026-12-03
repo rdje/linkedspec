@@ -364,8 +364,10 @@ result_field     = body_ast
 failure_policy   = fail
 ```
 
-It carries copied exact text plus legacy numeric offset/line span and executes one stable depth. An explicit adapter
-accepts it unchanged. General v2 `parse_job(...)` does not silently emit or upgrade v1 records.
+The v1 adapter receives exact function-body text and a legacy numeric offset and line span. It executes one depth
+using the built-in ActionIR body parser and writes `body_ast`. For a job authored in a `.spec` action, use the
+[v2 assignment form](#a-parse-job-is-a-marker-not-an-immediate-parser-call). It produces a marker that the general
+scheduler processes using the caller's frozen parser registry.
 
 In Lua, `execute_staged_parse_jobs`, `execute_staged_parse_job`,
 `dispatch_function_body_parse_jobs`, `stitch_function_body_parse_jobs` and

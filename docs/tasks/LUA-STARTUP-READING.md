@@ -848,10 +848,9 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Completed wording scope: `.2.1.1` repaired readings `.1.1`, `.1.2`, `.1.6`, `.1.7`, `.1.9`, `.1.15` and `.1.17`; `.2.1.2` independently verifies that slice. Exact earlier task text remains in `a0074142:docs/tasks/LUA-STARTUP-READING.md`. Current evidence is in `docs/knowledge/lua-readme-reading-and-status-drift.md`.
   Completed `.1.21/.1.22` wording: `.2.1.3` corrects five parser, frontend, loader and cursor cards. Original intake remains at `46152b3fa:docs/tasks/LUA-STARTUP-READING.md`.
   Source: docs/knowledge/lua-readme-reading-and-status-drift.md retains exact dated bytes, locations and commands.
-  Children: `.2.1.1`, `.2.1.2`, `.2.1.3`, `.2.1.4`
+  Children: `.2.1.1`, `.2.1.2`, `.2.1.3`, `.2.1.4`, `.2.1.5`
   Dependencies: Startup .3/.4/.5 and the complete Lua README reading before source-document repair.
-  Reading .1.23 extension: Retrieved staged marker/current-depth/admission/recomposition cards retain dated 888-assertion evidence and some present-tense 888 totals; the unchanged admitted source freshly passes 890 on each installed host. Preserve historical evidence while reconciling current prose after startup gates. Current-depth copy guarantees also require the qualified .2.25 malformed-host-array limitation.
-  Reading .1.25 extension: lua-staged-function-body-registry still calls public parse_job and recursive queues future; lua-staged-function-execution-split retains pending descriptors/generated/callable wording despite later admitted owners. Reconcile these dated/current boundaries. Qualify trace control silence against explicit file-reset semantics and full-pipeline original-error/balanced-scope claims against the newly measured .2.30 limitations; retain original healthy-writer test evidence.
+  Completed `.1.23/.1.25` staged wording: `.2.1.4`; original fields at `6107d4fa0:docs/tasks/LUA-STARTUP-READING.md`. Remaining `.1.25` trace guidance is `.2.1.5`.
   Reading .1.28 extension: lua-unicode-rule-label-implementation-plan metadata line19 and final paragraph still describe source/outcome planning .10.7.2.0 as next despite the current admitted semantic owners. Date or qualify these two precise forward pointers under this existing repair; preserve the historical classifier, route, identity, negative-isolation and recomposition results, and the explicitly superseded preflight. Exact current reading and verification: docs/knowledge/lua-unicode-casing-properties-and-rule-label-reading.md.
   Reading .1.29 extension: lua-spec-defined-function-parser, lua-user-function-registry, lua-variadic-v2-signature-state and lua-final-codeblock-metadata retain future descriptor/generated/explicit-callable guidance despite admitted successors. Date those exact later-owner sentences and qualify lua-function-definition-shell-projection sidecar-copy wording against .2.32; preserve original milestones, runtime facts and historical counts.
   Reading .1.30 extension: lua-body-fluent-suffix-loss ends with source/outcome planning .10.7.2.0 as a future step despite later admitted semantic owners. Qualify that precise forward pointer while preserving the repaired suffix behavior, original milestone counts and current 166-assertion consumer proof.
@@ -927,11 +926,24 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `LUA-STARTUP-READING.2.1.3: correct Lua frontend and loader guidance`
 
 - ID: `LUA-STARTUP-READING.2.1.4`
-  Status: `pending`
+  Status: `done`
+  Activation: `6107d4fa0427c53af731f87f7ba8bc19cc30cd49`.
   Goal: Reconcile staged parsing guidance from .1.23 and staged registry and execution guidance from .1.25.
   Dependencies: .2.1.3.
   Acceptance: Preserve historical proof, qualify staged copy limits, and route admitted APIs and carriers to their owners. Keep separate trace guidance open.
   Claim verification: none: Documentation reconciliation of existing contract owners.
+  Verification tier: `focused`
+  Focused checks: Committed Lua staged consumer on both hosts, neutral/public staged checker and mdBook.
+  Canonical trigger: Push.
+  Verification: Staged consumer 1023 per host; neutral/public checker and book link pass.
+  Commit: `LUA-STARTUP-READING.2.1.4: align Lua staged authoring guidance`
+
+- ID: `LUA-STARTUP-READING.2.1.5`
+  Status: `pending`
+  Goal: Reconcile Lua trace controls and pipeline guidance from .1.25 with file-reset and .2.30 failure behavior.
+  Dependencies: .2.1.4.
+  Acceptance: Preserve the healthy-writer proof and scope the current claims.
+  Claim verification: none: Existing trace contract guidance.
   Verification: `pending`
   Commit: `pending`
 
@@ -3856,7 +3868,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.1.4` | `pending` | Reconcile staged parsing and registry guidance. |
+| 1 | `LUA-STARTUP-READING.2.1.5` | `pending` | Reconcile trace control and pipeline guidance. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |

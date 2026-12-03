@@ -68,6 +68,11 @@ scheduler-side diagnostic. Multiple appends to one array are valid and follow
 the deterministic job order, while incompatible shared targets reject before
 execution.
 
+Lua `.2.25.1` validates complete host-supplied array membership before copying or hashing. A tagged array with
+a gap or an extra key is rejected; a dense list retains its members and order. The original host-table
+reproductions and focused repair proof are in [[lua-validator-staged-prefix-reading-and-array-gaps]].
+Independent carrier verification remains under `.2.25.2`.
+
 Returned authority-free markers remain inert on this one-depth API. Leaf
 `.14.7.7.3` preserves that behavior and adds a separate breadth-first entrypoint
 plus fresh production carriers; see

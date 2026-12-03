@@ -28,7 +28,7 @@ block execution. At that boundary it did not dispatch body parse jobs or execute
 registered functions from the runtime. `.5.1.1` has since added the minimal
 staged registry; `.5.1.2` has since added registered fixed-v1 execution.
 
-The implementation order is therefore:
+The implementation landed in this order:
 
 - `.5.1.1` (done): minimal deterministic `actionir-body.spec` provider, queue,
   execution, and immutable `body_ast` stitching;
@@ -40,10 +40,10 @@ The implementation order is therefore:
   user-function block execution;
 - `.5.1.5` (done): focused/public/durable/canonical no-drift.
 
-Outward descriptors and full-pipeline trace stay `.5.3`; generated
-preservation/execution stays `.8`. Explicit `{|params| ...}` literals and bound
-codeblock-variable invocation remain `FUTURE-PARITY-BACKLOG.11.8` because they
-need a general dynamic callable runtime, not merely a contextual final argument.
+The later `.5.3` work completed outward descriptors and full-pipeline trace. The `.8` generated route preserves and
+executes the staged function state. Explicit `{|params| ...}` literals and bound codeblock-variable invocation now
+use the general dynamic callable runtime, including freshly emitted execution. A declared contextual final
+argument retains its separate invocation contract.
 
 Related facts: [[lua-user-function-registry]],
 [[lua-function-definition-shell-projection]],
@@ -53,4 +53,5 @@ Related facts: [[lua-user-function-registry]],
 [[final-codeblock-parameter-declaration]],
 [[lua-runtime-block-control-callback-split]],
 [[lua-fixed-v1-user-function-runtime]].
-[[lua-variadic-v2-signature-state]], [[lua-variadic-v2-runtime]].
+[[lua-variadic-v2-signature-state]], [[lua-variadic-v2-runtime]], and
+[[lua-callable-codeblock-emitted-route-identity]].

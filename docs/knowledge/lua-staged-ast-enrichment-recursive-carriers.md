@@ -67,9 +67,10 @@ reconstructed, generated-plan, and independently loaded emitted-module routes
 all forward the same optional host seed without serializing it. With no seed,
 the existing inert marker result is unchanged.
 
-This is private production behavior. Leaf `.14.7.7.4` admits the unchanged
-consumer once per ABI and promotes Lua rollout; `.5` retains independent
-recomposition without behavior change.
+The scheduler and host seed remain private production interfaces. The admitted exact-assignment authoring path
+uses the scheduler through the supported execution carriers. Leaf `.14.7.7.4` admitted the consumer once per ABI,
+and `.14.7.7.5` independently recomposed it without a behavior change. See
+[[lua-staged-ast-enrichment-recomposition]] and [[portable-parse-job-public-authoring]].
 
 Related: [[lua-staged-ast-enrichment-current-depth-authority]],
 [[lua-staged-ast-enrichment-marker-provenance]],

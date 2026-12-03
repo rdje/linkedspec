@@ -45,11 +45,11 @@ parser. Function declaration kinds share this staged job version.
 Lua `.2.31.5` also validates the version of a supplied function payload before
 dispatch. A native definition may omit its payload.
 
-The provider is intentionally narrow. Registered fixed-v1, variadic-v2, and contextual-final-block execution have
-landed through `.5.1.2-.5.1.4.2`, and `.5.1.5` closes their parent. Native loading closes through `.5.2.4`;
-outward descriptors `.5.3.1` and full-pipeline trace `.5.3.2` are complete; public `parse_job(...)` authoring, multiple
-parser families, and recursive staged queues remain later staged-authoring
-work.
+The v1 provider remains limited to the built-in function-body parser. Registered fixed-v1, variadic-v2, and
+contextual-final-block execution landed through `.5.1.2-.5.1.4.2`. Native loading, outward descriptors, and
+full-pipeline trace are also complete. The separate general staged authoring path admits an exact
+`parse_job(...)` assignment and uses a caller-frozen registry and a recursive queue. See
+[[portable-parse-job-public-authoring]] and [[lua-staged-ast-enrichment-recursive-carriers]].
 
 Related facts: [[function-body-staged-registry-dispatch]],
 [[lua-function-definition-shell-projection]],

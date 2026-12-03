@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-03 — verify Lua staged authoring guidance
+
+The staged consumer passes on PUC Lua 5.4.8 and LuaJIT. The staged neutral and
+public contract checks pass. The rendered v1 adapter guidance links to the v2
+assignment form.
+
 ## 2026-12-03 — verify Lua frontend and loader guidance
 
 The native resolution and language capability contract checks pass. The exact

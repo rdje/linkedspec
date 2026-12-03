@@ -11,7 +11,7 @@ docs/linkedspec-book/src/compiler/compiled-state-model.md	TYPE-REFERENCE-BOOK.1.
 docs/linkedspec-book/src/compiler/diagnostics.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c056208de474cdaf6a385f14eb36421068f0bd9c970f7ef1f071a890159f4c24
 docs/linkedspec-book/src/compiler/generated-handlers-and-dispatch.md	LUA-STARTUP-READING.2.20.1	17a676b88f871ab7a662eee49b7c43aa4abf5e6a12dd179a9ca3b6418972ad11
 docs/linkedspec-book/src/compiler/pipeline-overview.md	SESSION-STARTUP-READING.57.6.2	1d135e7cbd5a23a4ebad2e57841129a559990bde38e5ffee47bbbe758eb74524
-docs/linkedspec-book/src/compiler/staged-ast-enrichment.md	LUA-STARTUP-READING.2.28.2	4b1fe49f06cbc46eebf9aa273cf354ad5c65cf6b3d4efdc0576be11a12090432
+docs/linkedspec-book/src/compiler/staged-ast-enrichment.md	LUA-STARTUP-READING.2.1.4	285ecb5213a8706835cc5cc68227e67457c5046e8f34e33d8ef9b1d99946baa1
 docs/linkedspec-book/src/development/codegen-inspector.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	a695de68f3aa86242c7aeaba63d0981cdd268ee65fca2c6a17bf5bfef6eff81a
 docs/linkedspec-book/src/development/documentation-workflow.md	REPO-HYGIENE.27	e995f5fe83c45a8ddfc70784f5c2a52a6b86fac404be0bcc7deffb136ba8ddd8
 docs/linkedspec-book/src/development/local-ci-and-regression.md	LUA-STARTUP-READING.2.2.1	bd48933a9b11c976a7a3e04bff79797d82164a33d0627799f5b9dc9703faccab

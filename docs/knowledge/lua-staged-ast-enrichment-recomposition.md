@@ -31,10 +31,10 @@ This closeout adds no umbrella oracle and changes no executable owner. It reruns
 Lua-5.1-compatible source on both supported hosts, recomposes the four carrier routes and fresh host authority,
 checks every admitted peer/current projection, and then closes only task and continuity state.
 
-All five backend sources and six runtime routes remain admitted at 123 neutral mutations. The Lua source
-runs exactly once per ABI in ordinary and canonical proof; native, reconstructed, generated-plan, and emitted
-results remain equal and authority-free outside their host invocation. Recurring proof and exact public scalar
-assignment-form `parse_job(...)` authoring and final `.14.7.10` recomposition are current.
+The recomposition milestone covered five backend sources, six runtime routes, and 123 neutral mutations. The Lua
+source runs exactly once per ABI in ordinary and canonical proof. Native, reconstructed, generated-plan, and
+emitted results remain equal and authority-free outside their host invocation. Recurring proof and exact public
+scalar assignment-form `parse_job(...)` authoring are current, with final recomposition recorded in `.14.7.10`.
 
 The executable checker governs behavior, lifecycle, and topology. Knowledge indexing guarantees card freshness
 but cannot infer that bounded prose changed from "recomposition pending" to "recomposition complete", so this

@@ -34,14 +34,15 @@ copy or fork it: the ordinary driver runs the same file once with PUC Lua and on
 TAP suite omits it. Canonical CI owns one tracked-file requirement and one exact project-data-routed execution per
 ABI.
 
-Admission changes lifecycle and proof topology only. The committed marker/provenance, caller-frozen resolution and
+Admission changed lifecycle and proof topology only. The committed marker/provenance, caller-frozen resolution and
 plan cache, complete-depth policies, breadth-first recursion, source rebasing, and fresh native/reconstructed/
-generated-plan/emitted carriers remain byte-for-byte unchanged. Each explicit and discovered route reports
-888/888.
+generated-plan/emitted carriers remained byte-for-byte unchanged in `.14.7.7.4`. Each explicit and discovered
+route reported 888/888 at that checkpoint.
 
-The neutral contract records every backend complete, all nine rollout rows current, and 123 neutral mutations.
-The shared Lua source participates once per ABI in recurring proof, and exact assignment-form public
-`parse_job(...)` authoring is current without executable movement. Final program recomposition remains `.14.7.10`.
+The neutral contract recorded nine current rollout rows and 123 mutations at admission. The shared Lua source
+participates once per ABI in recurring proof, and exact assignment-form public
+`parse_job(...)` authoring is current. [[lua-staged-ast-enrichment-recomposition]] records the final
+`.14.7.10` recomposition and its later dual-ABI evidence.
 
 Related: [[lua-staged-ast-enrichment-recursive-carriers]],
 [[lua-staged-ast-enrichment-dormant-red]], [[staged-consumer-current-projection-lockstep]],

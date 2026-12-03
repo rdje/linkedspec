@@ -50,10 +50,12 @@ contains no source authority, match object, parser, registry, callback, schedule
 handle. All eight neutral accepted/rejected provenance rows use the exact `staged_source_provenance_invalid`
 diagnostic family.
 
-The final-path consumer is admitted unchanged. Its native, normalized reconstructed, generated-plan, and
-independently loaded emitted-module marker routes agree on both Lua ABIs. Separate current-depth and recursive
-authorities consume those markers at 888/888 per ABI; ordinary and canonical routes run the stable source once per
-ABI. Function-body v1 and public routes remain unchanged.
+The final-path consumer was admitted unchanged in `.14.7.7.4`. Its native, normalized reconstructed, generated-plan,
+and independently loaded emitted-module marker routes agreed on both Lua ABIs. The separate current-depth and
+recursive authorities passed 888/888 per ABI at that checkpoint. The ordinary and canonical routes still run the
+shared consumer once per ABI. See [[lua-staged-ast-enrichment-recomposition]] for later proof and
+[[portable-parse-job-public-authoring]] for the admitted assignment syntax. Function-body v1 retains its separate
+compatibility adapter.
 
 Related: [[lua-staged-ast-enrichment-dormant-red]], [[lua-staged-ast-enrichment-current-depth-authority]],
 [[lua-staged-ast-enrichment-recursive-carriers]], [[lua-staged-ast-enrichment-carriers-admission]],

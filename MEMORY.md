@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `46152b3fa9612bdaf2a88acbdcd73f315d7a02d7` — clean activation for Lua frontend and loader guidance.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.1.3`, subject `LUA-STARTUP-READING.2.1.3: correct Lua frontend and loader guidance`.
-- active_work_unit: `LUA-STARTUP-READING.2.1.4` owns staged parsing and registry guidance.
+- activation_commit: `6107d4fa0427c53af731f87f7ba8bc19cc30cd49` — clean activation for Lua staged authoring guidance.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.1.4`, subject `LUA-STARTUP-READING.2.1.4: align Lua staged authoring guidance`.
+- active_work_unit: `LUA-STARTUP-READING.2.1.5` owns Lua trace control and pipeline guidance.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Reconcile Lua staged parsing, registry and execution guidance under `.2.1.4`.
+- next_action: Reconcile Lua trace control and pipeline guidance under `.2.1.5`.
 - in_flight_uncommitted: None.
-- latest_checkpoint: Five Lua frontend, loading and cursor cards preserve dated proof. The book's markerless example passes on PUC 5.4.8 and LuaJIT. GitHub About remains published and verified under REPO-HYGIENE.28. Independent Lua .2.28.3/.2.29.3/.2.30.3 and .2.32.2 through .2.35.2 proof remain deferred.
+- latest_checkpoint: Lua staged guidance distinguishes v1 function bodies from v2 authoring and preserves dated proof. The staged consumer passes on PUC 5.4.8 and LuaJIT. GitHub About is published and verified under REPO-HYGIENE.28. Independent Lua .2.28.3/.2.29.3/.2.30.3 and .2.32.2 through .2.35.2 proof remain deferred.
 - current_home: docs/knowledge/lua-readme-reading-and-status-drift.md owns the original documentation mismatch and correction scope.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
