@@ -845,17 +845,11 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
 - ID: `LUA-STARTUP-READING.2.1`
   Status: `pending`
   Goal: Correct stale present-tense Lua README, canonical guidance and stale source comments while preserving historical evidence.
-  Evidence: Reading .1.1 finds lua/README.md lines 656-657 still saying the complete gate remains at staged 176/177. Canonical lua-root-rule-selection-preflight records superseding July 19 admission at 177/177 per ABI, and lua-callable-codeblock-emitted-route-identity records later complete 177/177 with CLI 66x2. The current 139 root and 359 logical assertions per ABI pass; no new full-gate result or runtime failure is inferred.
-  Reading .1.2 extension: The generated-source section repeats the obsolete current 176/177 claim, and the scalar-coercion section still calls explicit codeblock-call syntax future despite the already documented and admitted callable implementation. Reconcile all three exact current-tense statements under the same documentation repair.
-  Reading .1.6 extension: docs/knowledge/lua-corpus-manifest-io.md still calls the primary parser a scaffold failure despite later .7.1-.7.3 admission and current facade status/exports. Correct that exact current-tense sentence with preserved dated corpus evidence under the same documentation repair; source and canonical reconciliation are in docs/knowledge/lua-compiled-corpus-facade-reading.md.
-  Reading .1.7 extension: lua-runtime-rule-interpreter still describes global seek/consume engine options; lua-runtime-core-value-capture-helpers still describes no intermediate creation and future explicit callable values. Current option rejection, nested-write creation and codeblock-kind probes plus their admitted canonical owners supersede those sentences. Include these exact runtime-card corrections without deleting historical proof.
-  Reading .1.9 extension: lua-runtime-builtin-final-codeblocks-with and lua-runtime-eager-block-values retain future explicit-callable prose despite the current common executor and emitted-identity admission. Include these exact current-guidance corrections; keep the original dated implementation evidence intact.
-  Reading .1.15 extension: recognition_transaction.lua header lines 3–4 still describes future runtime consumption despite the integrated adapter and current 246-assertion admitted consumer on both hosts. Correct or explicitly date this source comment under the existing guidance repair; preserve the private facade boundary and historical integration evidence.
-  Reading .1.17 extension: semantic_index.lua header line3 still calls generated observation propagation a later owner; lua-semantic-query-public-api retains present-tense pending-generated/observation wording despite its current-complete metadata and implemented generated-route consumer. Correct or explicitly date these exact claims under the existing guidance repair, preserving original stage-specific counts and chronology.
+  Completed wording scope: `.2.1.1` repaired readings `.1.1`, `.1.2`, `.1.6`, `.1.7`, `.1.9`, `.1.15` and `.1.17`; `.2.1.2` independently verifies that slice. Exact earlier task text remains in `a0074142:docs/tasks/LUA-STARTUP-READING.md`. Current evidence is in `docs/knowledge/lua-readme-reading-and-status-drift.md`.
   Reading .1.21 extension: lua-frontend-ast-json-contract and lua-frontend-validation still label dated 60/60 evidence as the current full gate; lua-native-spec-resolution ends with descriptors/full trace active despite later closeout; lua-rule-local-cursor-descriptor retains generated-v1 and staged outer-option body guidance superseded by the current v2/removed-option owners. Correct or explicitly date these precise claims, retaining all historic counts and current supported-PUC limitations.
   Reading .1.22 extension: lua-core-spec-parser still labels its historical 60/60 local gate current; date or correct that sentence with the other frontend cards, retaining original source/corpus milestones and the supported-PUC limitation.
   Source: docs/knowledge/lua-readme-reading-and-status-drift.md retains exact dated bytes, locations and commands.
-  Children: `.2.1.1`, `.2.1.2`
+  Children: `.2.1.1`, `.2.1.2`, `.2.1.3`
   Dependencies: Startup .3/.4/.5 and the complete Lua README reading before source-document repair.
   Reading .1.23 extension: Retrieved staged marker/current-depth/admission/recomposition cards retain dated 888-assertion evidence and some present-tense 888 totals; the unchanged admitted source freshly passes 890 on each installed host. Preserve historical evidence while reconciling current prose after startup gates. Current-depth copy guarantees also require the qualified .2.25 malformed-host-array limitation.
   Reading .1.25 extension: lua-staged-function-body-registry still calls public parse_job and recursive queues future; lua-staged-function-execution-split retains pending descriptors/generated/callable wording despite later admitted owners. Reconcile these dated/current boundaries. Qualify trace control silence against explicit file-reset semantics and full-pipeline original-error/balanced-scope claims against the newly measured .2.30 limitations; retain original healthy-writer test evidence.
@@ -907,11 +901,24 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — Project status and current records updated.
 
 - ID: `LUA-STARTUP-READING.2.1.2`
-  Status: `pending`
-  Goal: Independently verify and close the Lua README status correction.
+  Status: `done`
+  Activation commit: `498668c2578f18758bbcc2c198c0968618ee1fdd`.
+  Goal: Independently verify the Lua README status correction.
   Dependencies: .2.1.1 committed cleanly.
   Acceptance: Compare the original dated statement with the corrected rendered and canonical corpus/runtime guidance, confirm no stale failure is presented as current and no unsupported pass is substituted, preserve historical provenance and all other known limitations, verify applicable public contracts and close .2.1 only on evidence.
   Reading .1.9 acceptance: Check both older callback cards against the common dynamic executor and independently loaded emitted proof; retain their original dates and measured counts.
+  Verification tier: `focused`
+  Focused checks: Committed docs and example comparison, callable governance, both hosts' fresh emitted callable check and mdBook.
+  Canonical trigger: Push.
+  Claim verification: none: Deterministic doc and callable checks.
+  Verification: Committed docs and rendered book match the scoped claims; callable consumer passes 449 assertions per host, including fresh emitted execution. Parent remains open.
+  Commit: `LUA-STARTUP-READING.2.1.2: independently verify Lua README guidance`
+
+- ID: `LUA-STARTUP-READING.2.1.3`
+  Status: `pending`
+  Goal: Reconcile the remaining .1.21/.1.22 parser, frontend and native-loader guidance.
+  Dependencies: .2.1.2.
+  Acceptance: Date old 60/60, descriptor, trace and generated-mode claims against current owners. Preserve historical proof. Keep later parent extensions open.
   Verification: `pending`
   Commit: `pending`
 
@@ -3836,7 +3843,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.1.2` | `pending` | Independently review Lua README and linked guidance. |
+| 1 | `LUA-STARTUP-READING.2.1.3` | `pending` | Reconcile parser, frontend and native-loader guidance. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |

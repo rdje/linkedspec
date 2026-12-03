@@ -2103,7 +2103,9 @@ the current package. The earlier `176/177` help failure belongs to the rollout
 history. The primary parser command and corpus developer command have distinct
 roles. Current engines use rule-local cursor policy, nested writes create typed
 missing containers where the write contract permits it, and explicit callable
-values execute on invocation. `.2.1.2` owns independent documentation review.
+values execute on invocation. `.2.1.2` verifies the corrected guidance and
+callable carrier examples. Remaining historical status issues stay tracked
+under the parent Lua documentation task.
 The recorded discrepancy and its owners are in
 `docs/knowledge/lua-readme-reading-and-status-drift.md`.
 

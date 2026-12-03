@@ -119,7 +119,20 @@ containers, so its example remains valid. The runtime changes are comments.
 The focused command probe runs the primary parser and callable example, checks
 help and the retired global cursor policy, and uses the managed wrappers on
 PUC Lua 5.4.8 and LuaJIT. Historical suite counts retain their original scope.
-Independent review stays with `.2.1.2`.
+
+## Independent README review
+
+`.2.1.2` compares the original and corrected Git blobs at `a0074142` and
+`498668c2`. The README removes both obsolete current counts, preserves the
+worked code blocks byte for byte, and links the current package command.
+The rendered overview dates the old gate failure. The two callback cards keep
+their original dates and measured evidence. The callable contract check and
+fresh emitted execution use the existing native and generated owners.
+
+The parent remains open. `lua-frontend-ast-json-contract`,
+`lua-frontend-validation` and `lua-core-spec-parser` still cite early gate
+counts as current, and `lua-native-spec-resolution` presents earlier descriptor
+and trace work as active. `.2.1.3` owns the four cards' `.1.21/.1.22` review.
 Nearby historical counts must retain their dates and proof scope rather than be
 silently replaced with an unmeasured contemporary total.
 

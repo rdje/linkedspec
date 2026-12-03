@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-03 — verify Lua wording against its recorded admissions
+
+The README examples and callback evidence metadata match their prior authored
+bytes. The Lua documentation task remains open for later stale facts, with
+parser and frontend wording first.
+
 ## 2026-12-03 — distinguish Lua admission history from current command guidance
 
 Keep the recorded gate totals at their admission checkpoints. The README now

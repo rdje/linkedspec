@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Continue Lua repairs. The README and linked guidance reflect current Lua behavior.
+Continue Lua documentation repairs. The README and its callable examples pass independent review.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.1.1 corrects obsolete Lua gate, CLI and runtime statements.
+LUA-STARTUP-READING.2.1.2 independently verifies the README correction and rendered book.
 
 ## Next Action
 
-Independently verify the Lua README correction under LUA-STARTUP-READING.2.1.2.
+Correct remaining parser and frontend guidance under LUA-STARTUP-READING.2.1.3.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.1.2 — Independent checks confirm dated README evidence and callable behavior.
 - LUA-STARTUP-READING.2.1.1 — Current Lua guidance routes dated gate evidence and current commands accurately.
 - LUA-STARTUP-READING.2.28.2 — Private capture storage rejects malformed ranges and retains valid copies.
 - LUA-STARTUP-READING.2.28.1 — Documented the Lua capture producer, copy and typed source boundaries.
@@ -29,7 +30,6 @@ Independently verify the Lua README correction under LUA-STARTUP-READING.2.1.2.
 - LUA-STARTUP-READING.2.31.2 — Both hosts reject false definition, body and provenance lines while preserving valid Unicode spans.
 - REPO-HYGIENE.25 — Removed idle Cargo, book, compiler and exact scratch copies. Historical reader manifests pass after repair.
 - LUA-STARTUP-READING.2.31.5 — Both hosts reject malformed native payload versions and preserve valid and omitted payloads.
-- LUA-STARTUP-READING.2.31.4 — Both hosts reject missing and unsupported job versions across four routes and three function forms.
 
 ## History
 

@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-03 — verify the corrected Lua README guidance
+
+LUA-STARTUP-READING.2.1.2 independently checks the committed correction, rendered
+book and callable carriers. The remaining parser and frontend guidance has an owner.
+
 ## 2026-12-03 — correct stale Lua README and linked guidance
 
 LUA-STARTUP-READING.2.1.1 removes obsolete current-failure wording and reconciles
