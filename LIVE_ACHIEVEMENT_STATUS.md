@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-The daily cleanup is complete. Lua semantic guidance review resumes next.
+Lua semantic admission and source aliases reflect the completed rollouts.
 
 ## Latest Completed Slice
 
-REPO-HYGIENE.29 verifies the obsolete render removal and rebuilds the manual.
+LUA-STARTUP-READING.2.1.22 verifies the admission and alias suites on both Lua runtimes.
 
 ## Next Action
 
-Align Lua semantic admission and typed-source alias guidance under LUA-STARTUP-READING.2.1.22.
+Date the earlier typed-source consumer milestones under LUA-STARTUP-READING.2.1.23.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.1.22 — Dates Lua admission milestones and verifies the current alias inventory.
 - REPO-HYGIENE.29 — Removed 18 obsolete review renders after liveness checks and rebuilt the book.
 - LUA-STARTUP-READING.2.1.21 — The Lua source and derivation guidance dates earlier proof and records the corrected absence fixtures.
 - LUA-STARTUP-READING.2.1.20 — Lua observation guidance documents how the runtime supplies callback error values.
@@ -29,7 +30,6 @@ Align Lua semantic admission and typed-source alias guidance under LUA-STARTUP-R
 - LUA-STARTUP-READING.2.1.10 — Lua span and recognition guidance follows the current recurring proof.
 - LUA-STARTUP-READING.2.1.9 — Lua MCP guidance reflects the completed rollout and the shared twelve-role consumer.
 - LUA-STARTUP-READING.2.1.8 — Gap-capture rollout guidance matches the admitted Lua routes.
-- LUA-STARTUP-READING.2.1.7 — Lua function guidance follows current routes and demonstrates detached projection.
 
 ## History
 

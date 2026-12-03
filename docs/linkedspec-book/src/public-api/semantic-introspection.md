@@ -3587,9 +3587,8 @@ Complete closeout proof passes Lua package `1..177` per ABI, PUC primary 66x2, c
 the five-backend primary 5x2x66 matrix, all ten Unicode-manifest legs, and every unchanged governance ledger.
 Canonical CI passes all six doctrines, Rust admission 1/1 in 81.52 seconds, Dart 1/1, Julia 416/416 in 29.0
 seconds, elevated process containment, moved-root proof, reference primary 66x2, and Phase 0 1,031/1,031 in 656
-seconds. Parent `.10.7.6` is therefore composition-closed without changing deterministic generated-source
-v2/format 2, semantic rollout 5/9, or native admission 4/6. The separate ordered dual-ABI admission consumer
-remains `.10.7.7`.
+seconds. Parent `.10.7.6` closed at generated-source v2/format 2, semantic rollout 5/9, and native admission 4/6.
+The ordered dual-ABI consumer incorporated those observation checks in `.10.7.7`.
 
 #### Lua dual-ABI admission
 
@@ -3606,7 +3605,7 @@ observation objects, generated implementation source, trace, and pointer-like id
 
 Both Lua admission rows reference one identical consumer object, `tools/run_lua_local.sh` invokes its same path
 exactly once per ABI, and canonical CI requires it. Nine independent mutations lock the two ABI statuses and the
-shared path, ordered roles, driver, Lua-only rollout, and registration. Each ABI passes exactly 408 assertions.
+shared path, ordered roles, driver, Lua-only rollout, and registration. The original run passed 408 assertions per ABI.
 At the Lua admission boundary, the neutral gate reported six groups, twenty response hashes, and 98 rejected
 mutations at rollout 6/9 and native admission 6/6.
 
@@ -3614,8 +3613,9 @@ All eleven Lua semantic owners pass 2,372 assertions per ABI. Complete Lua passe
 interpreters, PUC primary 66x2, corpus 105/105, and the 16-owner same-volume storage oracle. The five-backend
 primary matrix passes 5x2x66 and every Unicode-manifest backend/environment leg passes. Canonical CI passes six
 doctrines, Rust admission 1/1 in 80.10 seconds, Dart 1/1, Julia 416/416 in 28.5 seconds, process containment,
-moved-root proof, reference primary 66x2, and Phase 0 1,031/1,031 in 663 seconds. Lua parent `.10.7` is closed;
-Knowledge Map 735/5,894 passes, and recurring six-runtime composition remains separately owned by `.10.8`.
+moved-root proof, reference primary 66x2, and Phase 0 1,031/1,031 in 663 seconds. Lua parent `.10.7` closed with
+Knowledge Map 735/5,894. Recurrence followed in `.10.8`. Public closeout `.10.10` reached rollout 9/9 and 128 rejected
+mutations, with native admission 6/6.
 
 #### Recurring six-runtime proof
 
@@ -4184,7 +4184,7 @@ The dependency order is:
 | `.10.7.6.2` | Lua immutable observed-index derivation | implemented; strict detached topology validation, exact twentieth digest, new 269/focused 1,884 per ABI, generated propagation fenced |
 | `.10.7.6.3` | Lua generated and emitted runtime observation | implemented; public/fresh-emitted direct/traced plus isolated dual-ABI routes, exact callback identity and marker fences, new 80/focused 1,964 per ABI, unchanged v2/format 2 |
 | `.10.7.6.4` | Lua runtime-observation composition closeout | complete; committed focused 1,964 plus full signoff closes `.10.7.6` without replacement code, format change, or promotion |
-| `.10.7.7` | Lua exact dual-ABI semantic admission | complete; one shared twelve-role source passes 408 assertions per ABI, identical two-row topology and nine mutations advance only Lua to 6/9 rollout and 6/6 admission |
+| `.10.7.7` | Lua exact dual-ABI semantic admission | complete. The original shared twelve-role consumer passed 408 assertions per ABI. At that stage, identical admission rows and nine mutations advanced rollout to 6/9 and admission to 6/6. |
 | `.10.7` | PUC Lua and LuaJIT identity | complete |
 | `.10.8` | recurring six-runtime proof | implemented; exact six-runtime driver, three 5x2 primary cases, support ledgers, canonical opt-in, and seven mutations advance only recurring to 7/9 |
 | `.10.9.0` | one-contract/five-implementation/six-runtime MCP topology | complete; behavior-free architecture record |

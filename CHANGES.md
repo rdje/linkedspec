@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-03 — date Lua admission and alias guidance
+
+LUA-STARTUP-READING.2.1.22 records the completed semantic and typed-source
+rollouts and preserves the earlier admission and alias milestones.
+
 ## 2026-12-03 — retire superseded Lua review book renders
 
 REPO-HYGIENE.29 removes 18 verified idle renders and updates the daily cleanup

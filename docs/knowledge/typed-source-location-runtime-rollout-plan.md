@@ -263,14 +263,15 @@ unconditionally through the exact repository-routed Julia command in canonical C
 
 Lua has all 92 canonical helper spellings, all seven compatibility aliases, and one shared UTF-8-byte interpreter
 topology on PUC Lua and LuaJIT. The aliases live in a separate known-name inventory and canonicalize into existing
-preferred helper branches without widening the common 246-name inventory. Private core `.14.2.5.1` owns copied
-decoded-source authority, scalar/byte/coordinate tables, opaque immutable Position/Span/DerivedText values,
-detached records, ordered materialization, and the four value errors. Projection `.14.2.5.2` now gives each runtime
+preferred helper branches. The shared inventory had 246 names at the alias prerequisite and has 250 now.
+Private core `.14.2.5.1` owns copied decoded-source authority, scalar/byte/coordinate tables, opaque immutable
+Position/Span/DerivedText values, detached records, ordered materialization, and the four value errors.
+Projection `.14.2.5.2` gives each runtime
 input one such authority and routes all 92+7 paths through typed construction, validation, coordinates, slicing,
 materialization, marks, boundaries, and cursor control while preserving the existing UTF-8-byte registers and every
 external result/mutation shape. The admitted consumer passes 240/240 on both ABIs across native, reconstructed,
 and generated-plan execution. Ordinary discovery executes it once per ABI, canonical CI runs the exact two
-repository-routed commands, and only `lua_dual_abi` advances to complete.
+repository-routed commands. That admission completed `lua_dual_abi`.
 
 ## Final combined authoring-model closeout
 

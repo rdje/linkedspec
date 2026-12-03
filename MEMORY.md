@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `13cd3db79b3ddb7a2040da9f5e31c037cc329724` — clean activation for the daily book render cleanup.
-- latest_completed_leaf: `REPO-HYGIENE.29`, subject `REPO-HYGIENE.29: retire superseded Lua review renders`.
-- active_work_unit: `LUA-STARTUP-READING.2.1.22` owns Lua semantic admission and typed-source aliases from .1.47.
+- activation_commit: `3fa2252a0d965e964d37ae7969d6f136a1a12fca` — clean activation for Lua admission and alias guidance.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.1.22`, subject `LUA-STARTUP-READING.2.1.22: date Lua admission and alias guidance`.
+- active_work_unit: `LUA-STARTUP-READING.2.1.23` owns Lua typed-source admission history from .1.49.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Date superseded Lua admission and typed-source alias guidance against their current owners.
+- next_action: Date the former dormant typed-source consumer's admission milestones.
 - in_flight_uncommitted: None.
-- latest_checkpoint: The obsolete book render cleanup is complete. Lua .2.1.21 dates semantic milestones, trace repair .2.30.6 is closed, and GitHub About is published under REPO-HYGIENE.28. Independent .2.28.3/.2.29.3 and .2.32.2 through .2.35.2 remain deferred.
-- current_home: The .1.47 task entry and `docs/knowledge/lua-semantic-introspection-admission.md` own the next guidance.
+- latest_checkpoint: Lua .2.1.22 dates admission and alias milestones. Obsolete book renders retired under REPO-HYGIENE.29, trace repair .2.30.6 is closed and GitHub About is published under REPO-HYGIENE.28. Independent .2.28.3/.2.29.3 and .2.32.2 through .2.35.2 remain deferred.
+- current_home: The .1.49 task entry and `docs/knowledge/lua-typed-source-location-dormant-red.md` own the next guidance.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

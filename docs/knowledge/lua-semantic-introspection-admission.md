@@ -17,10 +17,11 @@ date: 2026-07-28
 status: current
 supersedes: lua-semantic-introspection-admission-plan
 tags: [lua, luajit, semantic-introspection, admission, conformance, mutations, rollout, parity]
-evidence: "FUTURE-PARITY-BACKLOG.10.7.7 adds lua/test/semantic_introspection_lua_admission_test.lua, one exact Lua-5.1-compatible ordered 12-role consumer run unchanged on PUC Lua and LuaJIT. It composes strict source/outcome snapshots, static/call/staged/generated projections, immutable typed/raw-neutral queries, native observations, observed-index derivation, public generated helpers, fresh emitted modules, trace, and isolated hosts. Each ABI passes 408 assertions. Both admission rows share the same path/driver/roles; nine Lua mutations bring the neutral contract to 98 rejected mutations and advance only lua_dual_abi to rollout 6/9 and native admission 6/6."
-last_verified: 2026-07-28
+evidence: "FUTURE-PARITY-BACKLOG.10.7.7 admitted one shared 12-role Lua consumer. The original run passed 408 assertions per ABI and brought the neutral ledger to 98 mutations, rollout 6/9 and admission 6/6. Recurrence followed in .10.8 and .10.10 closed the public rollout at 9/9, native admission 6/6 and 128 mutations."
+last_verified: 2026-12-03
 reverify:
-  - "bash tools/run_lua_local.sh"
+  - "bash tools/run_lua_project_data.sh puc lua/test/semantic_introspection_lua_admission_test.lua"
+  - "bash tools/run_lua_project_data.sh luajit lua/test/semantic_introspection_lua_admission_test.lua"
   - "bash tools/run_python_project_data.sh tools/check_semantic_introspection_contract.py"
 ---
 
@@ -39,10 +40,12 @@ implementation/type text, AST/ActionIR, observation objects, generated source, t
 The neutral checker requires identical consumer objects for both ABI rows, exact ordered role markers, one
 canonical invocation per ABI, and canonical CI registration. Nine mutations independently lock the two admission
 statuses, path omission/alteration, role omission/reordering, driver alteration, rollout rollback, and
-registration omission. Governance is six fixture groups, twenty response hashes, 98 rejected mutations, rollout
-6/9, and native admission 6/6. Recurring six-runtime composition remains the separate next owner.
+registration omission. The July 28 admission recorded six fixture groups, twenty response hashes, 98 rejected
+mutations, rollout 6/9, and native admission 6/6. The six-runtime driver added in `.10.8` reuses this consumer.
+Public closeout `.10.10` reached rollout 9/9 and 128 rejected mutations, with native admission at 6/6.
 
-Related facts: [[semantic-introspection-neutral-contract]], [[lua-semantic-introspection-authority-map]],
+Related facts: [[semantic-introspection-public-no-drift]], [[semantic-introspection-neutral-contract]],
+[[lua-semantic-introspection-authority-map]],
 [[lua-semantic-query-public-api]], [[lua-semantic-runtime-observation-authority-map]],
 [[lua-semantic-runtime-observation-generated-routes]], [[perl-semantic-introspection-admission]],
 [[rust-semantic-introspection-admission]], [[dart-semantic-introspection-admission]], and
