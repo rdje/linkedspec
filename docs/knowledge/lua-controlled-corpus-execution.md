@@ -38,10 +38,11 @@ valid execution set exists. `CorpusExecutionResult` retains the full validation 
 `corpus_fixture_passed`, `corpus_execution_passed`, `corpus_passed_count`, `corpus_failures`, and
 `corpus_fixture_result` query it.
 
-The developer `lua/bin/corpus_runner.lua` validates only by default. Under `.6.3`, bare `--execute` now runs the
+The developer `lua/bin/corpus_runner.lua` validates only by default. Bare `--execute` runs the
 complete manifest through this library API and maps all-pass, fixture-failure, and argument/manifest outcomes to
-exits 0, 1, and 2. `LUA-BACKEND-PARITY.6.1.3` permanently executes exact core offsets 0-39 at 40/40 with endpoint
-1/1; `.6.1.4` permanently executes capability offsets 99-104 at 6/6 with endpoints `2,1,2,1,5,5`; `.6.2.6`
+exits 0, 1, and 2. `LUA-BACKEND-PARITY.6.1.3` admitted exact core offsets 0-39 at 40/40 with the original
+1/1 endpoint expectation. The current consumer checks byte and character offsets of 6 across that window.
+`.6.1.4` admits capability offsets 99-104 at 6/6 with endpoints `2,1,2,1,5,5`; `.6.2.6`
 permanently executes advanced/shipped offsets 40-98 at 59/59. Final `.6.3` locks one ordered 105/105 run. Related
 facts: [[lua-full-corpus-gate]], [[lua-corpus-manifest-io]],
 [[lua-controlled-corpus-admission-split]], [[lua-native-spec-pipeline]], [[lua-native-full-pipeline-trace]].

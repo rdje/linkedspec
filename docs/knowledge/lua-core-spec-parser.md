@@ -35,8 +35,9 @@ line, and the last statement on that line needs no trailing semicolon. The parse
 text. When compact lifecycle fluent calls are normalized into same-line statement code, it inserts `; ` only
 between calls and never after the final call.
 
-Parsing remains separate from validation and typed ActionIR parsing. The compiled and execution routes are
-described in [[lua-native-spec-pipeline]], [[lua-controlled-corpus-execution]], and [[lua-primary-cli-adapter]].
+Parsing produces the source AST. The native pipeline validates that AST, compiles typed ActionIR, and executes
+the compiled spec. The developer corpus runner and the primary parser CLI both use the implemented pipeline.
+See [[lua-native-spec-pipeline]], [[lua-controlled-corpus-execution]], and [[lua-primary-cli-adapter]].
 
 Related facts: [[lua-frontend-ast-json-contract]], [[lua-actionir-ast-parser]], [[canonical-statement-separator-syntax]],
 [[dart-core-spec-parser]], [[julia-core-spec-parser]], [[text-to-ast-backend-doctrine]].

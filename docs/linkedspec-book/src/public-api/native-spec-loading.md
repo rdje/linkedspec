@@ -167,7 +167,7 @@ failures, no hidden emitter creation, and traced/untraced descriptor/runtime ide
 155/155. Complete interpreter-corpus admission raised the suite to 167/167 on both runtimes with status
 `runtime-corpus-full` at the `.6.3` boundary; primary CLI work raised the suite to 169/169 and status
 `runtime-corpus-primary-cli`. Generated-source core `.8.1.1` raised the suite to 172/172, and isolated-host proof
-`.8.1.2` now raises the current suite to 173/173 without changing that status.
+`.8.1.2` reached 173/173 at its admission checkpoint.
 
 ## Lua primary parser command
 
@@ -204,11 +204,10 @@ flag is absent from help and returns its targeted usage migration error if suppl
 Source, input, arguments, JSON, help/errors, and canonical trace are strict preserved UTF-8. Success emits one
 recursively key-sorted JSON value plus one newline and exits 0; compilation/input/invocation failures emit one
 stable phase heading and exit 1; usage exits 2. CLI trace is ADR `0024`'s portable phase protocol, not the rich
-native emitter stream. Relative paths use the actual process cwd queried through the narrow filesystem adapter,
-so no shell, subprocess, or environment option parser owns semantics. PUC Lua and LuaJIT pass 169/169, and the
-unchanged shared process manifest now passes recurring 61/61 runs in default and POSIX environments. The warmed
-cross-backend matrix passes 5x2x61; public status is `runtime-corpus-primary-cli`, no-drift `.7.3` closes parent
-`.7`. Planning leaf `.8.1.0` corrected the older v1/v2-only generated-source scope against current outward
+native emitter stream. The filesystem adapter obtains the actual process cwd for relative paths. Lua's original
+CLI admission passed 169 package tests per ABI and 61 PUC Lua process cases per option environment. The current
+primary manifest contains 66 cases. The recurring PUC Lua gate runs them with `POSIXLY_CORRECT` unset and set.
+The public status is `runtime-corpus-primary-cli`. Planning leaf `.8.1.0` corrected the generated-source scope against outward
 descriptor v3. Emitter core `.8.1.1` supplies deterministic exact-v1/v2/v3 source construction, and `.8.1.2`
 proves persisted valid and corrupt modules in fresh PUC Lua/LuaJIT hosts with complete caller-owned cleanup.
 Exact generated family execution closes under `.8.2`, contract-sourced accepted-subset `.8.3` is closed, and
@@ -496,9 +495,9 @@ exact order: `capability_cursor_control_surface`, `capability_pure_helper_surfac
 endpoints are `2,1,2,1,5,5`, and every actual output remains exactly `[expected_json]`. Controlled scalar,
 nested aggregate, rule dispatch,
 lifecycle, top-level function, boundary/trace, parse, validation, runtime, mismatch, no-match, and continuation
-proof passes 160/160 on both PUC Lua and LuaJIT. The recurring core test additionally locks 40/40 manifest-ordered
+proof passed 160/160 on both PUC Lua and LuaJIT at `.6.1.2`. The recurring core test checks 40 manifest-ordered
 results from `proof_edge_array_literal` through `terse_2_2_5_2_attached_switch_blocks`: every actual output is
-exactly `[expected_json]` and every case matches at byte/character endpoint 1. The governed test locks 6/6 with
+exactly `[expected_json]` and every case matches at byte and character offsets of 6. The governed test locks 6/6 with
 the per-fixture endpoints above. Advanced/shipped offsets 40-98 are likewise permanently 59/59. Final `.6.3`
-executes all 105 fixtures as one ordered library/runner gate with zero failures; both ABI suites pass 167/167 and
-status is `runtime-corpus-full`.
+established the ordered 105-fixture library and runner gate. At that checkpoint, both ABI suites passed 167/167
+at `runtime-corpus-full`. The later primary CLI admission advanced the public status to `runtime-corpus-primary-cli`.

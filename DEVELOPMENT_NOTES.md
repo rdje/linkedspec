@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-03 — verify Lua CLI and corpus guidance
+
+The Lua package suite passes on PUC Lua 5.4.8 and LuaJIT. Five primary
+process cases pass with `POSIXLY_CORRECT` unset and set. Both updated
+book chapters render.
+
 ## 2026-12-03 — verify Lua descriptor source identity guidance
 
 Both Lua runtimes pass the descriptor, cursor and root route consumers. The

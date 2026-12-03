@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua cursor and descriptor guidance distinguishes loaded and inline source identity.
+Lua CLI and corpus guidance describes the existing native pipeline and its current tests.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.1.12 verifies the Lua descriptor and cursor contracts on both runtimes.
+LUA-STARTUP-READING.2.1.13 dates CLI admission and verifies the Lua package and corpus behavior.
 
 ## Next Action
 
-Align Lua CLI, corpus and parser guidance under LUA-STARTUP-READING.2.1.13.
+Align Lua frontend and registry guidance under LUA-STARTUP-READING.2.1.14.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.1.13 — Lua CLI admission is dated and the book reflects the current corpus offsets.
 - LUA-STARTUP-READING.2.1.12 — The descriptor book documents the loaded fixture's logical source ID.
 - LUA-STARTUP-READING.2.1.11 — Lua observation and root selection follow completed public checks.
 - LUA-STARTUP-READING.2.1.10 — Lua span and recognition guidance follows the current recurring proof.
@@ -29,7 +30,6 @@ Align Lua CLI, corpus and parser guidance under LUA-STARTUP-READING.2.1.13.
 - LUA-STARTUP-READING.2.1.4 — The staged book and canonical cards distinguish function-body loading from authored jobs.
 - LUA-STARTUP-READING.2.1.3 — Current frontend guidance preserves earlier gate evidence and documents markerless validation.
 - REPO-HYGIENE.28 — GitHub About read-back and the book overview match LinkedSpec’s current scope.
-- LUA-STARTUP-READING.2.1.2 — Independent checks confirm dated README evidence and callable behavior.
 
 ## History
 

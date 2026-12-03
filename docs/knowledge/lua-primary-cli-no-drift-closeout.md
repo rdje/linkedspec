@@ -21,29 +21,26 @@ evidence_update_2026_07_16_final_admission: "LUA-BACKEND-PARITY.8.4 closes the h
 reverify: "bash tools/run_lua_local.sh && rg -n 'LUA_CPATH|LuaRocks|runtime-corpus-primary-cli|corpus/status|8.1' lua/README.md docs/linkedspec-book/src/public-api/native-spec-loading.md docs/linkedspec-book/src/appendix/backend-handoff.md docs/tasks/LUA-BACKEND-PARITY.md"
 ---
 
-`LUA-BACKEND-PARITY.7.3` closes the Lua primary-command parent without changing
-runtime, CLI, corpus, generated-source, or capability behavior. The exact
-current proof remains 169/169 native tests on PUC Lua and LuaJIT, 61/61 primary
+`LUA-BACKEND-PARITY.7.3` closed the Lua primary-command parent. The July 15
+proof recorded 169/169 native tests on PUC Lua and LuaJIT, 61/61 primary
 process cases under both default and POSIX option environments on PUC Lua,
 105/105 complete corpus execution, and the shared five-backend 5x2x61 matrix.
-The closeout's canonical local CI also passes the reference CLI 61/61 in both
+The closeout's canonical local CI also passed the reference CLI 61/61 in both
 option environments and Phase 0 1031/1031 in 608 seconds.
 
-Repository checkout use requires the two native PCRE2/filesystem modules. Run a
-targeted command through `tools/run_lua_project_data.sh puc ...` (or `luajit`):
-the wrapper builds below managed repository scratch, supplies `LUA_PATH` and
-`LUA_CPATH` to the child, and cleans on exit. The tracked primary and corpus
+The primary parser uses the PCRE2 and filesystem modules. The targeted checkout
+wrapper `tools/run_lua_project_data.sh` builds those modules and the MCP system
+module for the selected `puc` or `luajit` runtime. It supplies repository-local
+`LUA_PATH` and `LUA_CPATH` to the child and cleans on exit. The tracked primary and corpus
 executables locate `lua/src` themselves. No native module, Lua package, or
 command is installed globally, and LuaRocks is not a dependency.
 
 The primary command remains parser-oriented. The unchanged manifest proves
 that `status` and `corpus` are rejected positionals; validation and full
 105-case execution remain on the separate developer corpus runner. Public
-status stays `runtime-corpus-primary-cli`. Deterministic generated Lua source
-core is current through `.8.1.1`, and fresh-process PUC Lua/LuaJIT valid/corrupt
-proof is closed under `.8.1.2`. Ten-family execution `.8.2` is also closed.
-Contract-sourced 8/105 admission `.8.3` is also closed, and final
-census/handoff `.8.4` closes the Lua tree at five-backend 80/0/0.
+status is `runtime-corpus-primary-cli`. The later generated-source rollout
+completed the emitter, fresh-process proof, ten-family execution and corpus
+subset before the `.8.4` census.
 
 Related facts: [[lua-primary-cli-adapter]],
 [[lua-primary-cli-recurring-admission]], [[lua-native-backend-scaffold]], [[lua-project-data-ssd-storage]],

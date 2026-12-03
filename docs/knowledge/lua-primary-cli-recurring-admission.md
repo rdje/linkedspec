@@ -17,27 +17,24 @@ evidence: "LUA-BACKEND-PARITY.7.2 replaces focused Lua command smokes with the u
 reverify: "bash tools/run_lua_local.sh && bash tools/run_primary_cli_matrix.sh"
 ---
 
-`tools/run_lua_local.sh` is the recurring focused owner. After building the
-primary PUC Lua native modules once in a unique temporary directory, it runs
-the complete unchanged `cli_conformance/manifest.json` with
-`POSIXLY_CORRECT` explicitly unset and then set. Both legs pass 61/61. The
-same focused gate keeps the full 169-test PUC Lua and LuaJIT suites plus
-complete 105/105 developer-corpus execution.
+`tools/run_lua_local.sh` runs the Lua package suite on PUC Lua and LuaJIT.
+Its PUC Lua primary command runs all cases in `cli_conformance/manifest.json`
+with `POSIXLY_CORRECT` unset and set. The same driver runs the complete
+developer corpus. At admission `.7.2`, the package suites had 169 cases each,
+the primary manifest had 61 cases, and the corpus passed 105/105.
 
-`tools/run_primary_cli_matrix.sh` now accepts `LINKEDSPEC_LUA_CMD`, builds
+`tools/run_primary_cli_matrix.sh` accepts `LINKEDSPEC_LUA_CMD`, builds
 only the primary PUC Lua native adapters under the active managed repository scratch root, exports
 their path only to the Lua command through `env LUA_CPATH=...`, and removes
 the temporary tree on every exit. Perl, Rust, Dart, Julia, and Lua consume
-one unchanged manifest under default and POSIX environments: 5 backends x 2
-environments x 61 exact stdout/stderr/file/exit/display cases.
+one manifest under default and POSIX environments. Its current 66 cases cover
+stdout, stderr, files, exit status, and displayed commands.
 
-This admission changes no primary adapter semantics, corpus oracles,
-generated source, or capability census. Public Lua status advances from
-`runtime-corpus-full` to `runtime-corpus-primary-cli`; generated-source and
-capability admission remain `.8.1-.8.4`. Final CLI/native/corpus documentation
-no-drift `.7.3` has since closed parent `.7` and activated scaffold `.8.1`.
+Admission `.7.2` advanced Lua to `runtime-corpus-primary-cli`, and `.7.3` closed
+the CLI documentation work. Generated-source and capability admission followed
+in `.8.1-.8.4` and are complete.
 
-The canonical local CI gate independently exits 0 with its reference CLI
+At `.7.2`, canonical local CI independently exited 0 with its reference CLI
 legs at 61/61 under default and POSIX environments and Phase 0 at
 `1..1031` in 607 seconds.
 

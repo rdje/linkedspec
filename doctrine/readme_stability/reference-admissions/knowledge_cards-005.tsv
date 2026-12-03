@@ -71,11 +71,11 @@ docs/knowledge/lua-contains-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0e4
 docs/knowledge/lua-contextual-user-function-codeblock-runtime.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	25d0c0393f8620cae0c026e84e286d46822ce43d66e650c6811f0c5acd16306a
 docs/knowledge/lua-contract-parser-reading-and-string-boundary-gap.md	LUA-STARTUP-READING.2.22.1	e59d41f1a2906c1c3cc9b145baacddd7c60094ec35045ec746897973e27468e7
 docs/knowledge/lua-controlled-corpus-admission-split.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	5d002cde913267ee410980aef07a88c2fd34e9828c82da5fbec695e04965f57b
-docs/knowledge/lua-controlled-corpus-execution.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	58a5f76ff080db90504e7421db719ba8ba0f57fd0884f632694f3e10b38aa1e9
+docs/knowledge/lua-controlled-corpus-execution.md	LUA-STARTUP-READING.2.1.13	86fd59bbf62848b9eeec9684663485d5d802000e305319182ae574f8542ebd1a
 docs/knowledge/lua-copied-null-contains.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	163ed8a650c4e20817c4c8e386ea83aedf0904232c89a8a937e7fbba80ed00a9
 docs/knowledge/lua-copied-null-index.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6e71145201e0a5c2e3f04357d3e34895e1f95fc084de5533a2afb34aff8c56e6
 docs/knowledge/lua-copied-null-presence.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6a41d68a5044a10e09325832375331d157264c49682222e5db10a01799d08fff
-docs/knowledge/lua-core-spec-parser.md	LUA-STARTUP-READING.2.1.3	c3a95812d04cc35570785b31d4d12eeb16107d29dae5152d214636c8a72b3240
+docs/knowledge/lua-core-spec-parser.md	LUA-STARTUP-READING.2.1.13	91656f1b4fdcd9ef35ac7dcad1ad8d2a20daee2d4318f5c1ab99f881927fa8c7
 docs/knowledge/lua-corpus-manifest-io.md	LUA-STARTUP-READING.2.1.1	9896271b60dd78873d9723f693c1151852ed4d1bbb18d31e4a13ae2f3721cf5c
 docs/knowledge/lua-count-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.73.6.5	2efb85c56e9637418eb090180984c2be9290d46fc3a44b672535321c6346adfd
 docs/knowledge/lua-cursor-completion-package-prefix-reading.md	LUA-STARTUP-READING.2.31.4	ea073fa4ad74dc6bbadab6afb23abad9989b420907f94dfbc75854f2995ca1a8

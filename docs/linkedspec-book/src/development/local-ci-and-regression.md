@@ -1092,8 +1092,8 @@ The `.7.1` adapter passes the canonical local gate without recurring Lua admissi
 environments remain 61/61 and Phase 0 reaches `1..1031` in 606 seconds.
 Admission `.7.2` independently passes the canonical local gate with the same reference CLI legs at 61/61 and
 Phase 0 true reach `1..1031` in 607 seconds.
-The same suite permanently executes exact manifest offsets 0-39 at 40/40, locks first/last names, every wrapped
-expected output, and byte/character endpoint 1, without promoting the developer command.
+The package suite executes corpus offsets 0-39 and checks the first and last names, every wrapped expected
+output, and byte and character offsets of 6.
 It also permanently executes exact capability offsets 99-104 at 6/6, locking all six governed names, unchanged
 wrapped outputs, and byte/character endpoints `2,1,2,1,5,5`.
 Advanced/shipped admission likewise executes exact offsets 40-98 at 59/59. Its independent literal ledger locks

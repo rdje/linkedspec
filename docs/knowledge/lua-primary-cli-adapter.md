@@ -49,11 +49,11 @@ relative CLI file resolution to use the actual process cwd without a shell,
 subprocess, or `PWD` environment assumption. Parser semantics remain wholly in
 the library.
 
-Both ABI suites pass 169/169. The unchanged 61-case process manifest is already
-green under default and `POSIXLY_CORRECT=1`; `.7.2` has since made both legs
-recurring and extended the shared matrix to 5x2x61. Current status is
-`runtime-corpus-primary-cli`. The `.7.1` canonical local CI baseline exits 0
-with Phase 0 true reach `1..1031` in 606 seconds.
+At the July 15 `.7.1` checkpoint, both ABI suites passed 169/169 and the
+61-case process manifest passed with `POSIXLY_CORRECT` unset and set.
+`.7.2` made both legs recurring and extended the shared matrix to 5x2x61.
+The current process inventory is `cli_conformance/manifest.json`, and
+the Lua status is `runtime-corpus-primary-cli`.
 
 Related facts: [[user-observable-backend-cli-parity-contract]],
 [[primary-cli-strict-utf8-text-contract]], [[canonical-primary-cli-trace-protocol]],
