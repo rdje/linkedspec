@@ -95,12 +95,15 @@ assert(not created and message == "SpecLoaderError: loaded spec engine options m
 ```
 
 `validate_spec` also accepts an options table or an omitted argument.
-`strict_syntax` is a boolean field within the table.
+`strict_syntax` is a boolean field within the table. The spec needs at least one rule, and the explicit top-rule
+marker is optional for validation.
 
 ```lua
 local linkedspec = require("linkedspec")
 local spec = linkedspec.parse_spec("Top::\n /x/\n")
 assert(linkedspec.validate_spec(spec, { strict_syntax = false }) == nil)
+local markerless = linkedspec.parse_spec("Only:\n /x/\n")
+assert(linkedspec.validate_spec(markerless) == nil)
 
 local ok, failure = pcall(linkedspec.validate_spec, spec, false)
 assert(not ok and linkedspec.is_spec_validation_error(failure))

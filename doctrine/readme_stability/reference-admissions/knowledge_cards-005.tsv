@@ -75,7 +75,7 @@ docs/knowledge/lua-controlled-corpus-execution.md	TYPE-REFERENCE-BOOK.1.2.20.1.1
 docs/knowledge/lua-copied-null-contains.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	163ed8a650c4e20817c4c8e386ea83aedf0904232c89a8a937e7fbba80ed00a9
 docs/knowledge/lua-copied-null-index.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6e71145201e0a5c2e3f04357d3e34895e1f95fc084de5533a2afb34aff8c56e6
 docs/knowledge/lua-copied-null-presence.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6a41d68a5044a10e09325832375331d157264c49682222e5db10a01799d08fff
-docs/knowledge/lua-core-spec-parser.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	46e3998c318237a52b5133fafeda6abf32a0a6f7c7f46e4556a61f9c96b0b6db
+docs/knowledge/lua-core-spec-parser.md	LUA-STARTUP-READING.2.1.3	c3a95812d04cc35570785b31d4d12eeb16107d29dae5152d214636c8a72b3240
 docs/knowledge/lua-corpus-manifest-io.md	LUA-STARTUP-READING.2.1.1	9896271b60dd78873d9723f693c1151852ed4d1bbb18d31e4a13ae2f3721cf5c
 docs/knowledge/lua-count-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.73.6.5	2efb85c56e9637418eb090180984c2be9290d46fc3a44b672535321c6346adfd
 docs/knowledge/lua-cursor-completion-package-prefix-reading.md	LUA-STARTUP-READING.2.31.4	ea073fa4ad74dc6bbadab6afb23abad9989b420907f94dfbc75854f2995ca1a8
@@ -101,8 +101,8 @@ docs/knowledge/lua-fixed-v1-user-function-runtime.md	TYPE-REFERENCE-BOOK.1.2.20.
 docs/knowledge/lua-flat-array-hash-splicing.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	96ec3c8dd62b4c6e431a1ec80dda01914d62bcd6a97a0bb66a586b297d984e15
 docs/knowledge/lua-free-default-result-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	bbe7be5008c59ea81c778cf64883a715c1b72868dae58747cf299e930384a26d
 docs/knowledge/lua-free-string-result-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	de56b8d63fe9b62a19bc7027686c8544599f6916f8be4e4a4880e84462264f88
-docs/knowledge/lua-frontend-ast-json-contract.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	921f27b70705dc4a978b12b11819c3fb7c76501781ae5bbed19f008512595c3d
-docs/knowledge/lua-frontend-validation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c99e9b351c7dcce73eede205facc35aff2d03bd17e1198b4756b5f2fa8e49890
+docs/knowledge/lua-frontend-ast-json-contract.md	LUA-STARTUP-READING.2.1.3	ae2deded7e582615e9cc8bcc87e9aa20d4886d91eb01918b39cc7df53a13c82c
+docs/knowledge/lua-frontend-validation.md	LUA-STARTUP-READING.2.1.3	5b0d7d008c883ab88cf32a0664537d8d7af83c8ff5bafb7cb103297ad334d842
 docs/knowledge/lua-full-corpus-gate.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f005ab8f2c471351b17072a43db2d0154b2b06dfb30c11310aafe8922eabd07b
 docs/knowledge/lua-function-definition-shell-projection.md	LUA-STARTUP-READING.2.32.1	f032614dc8754393c92db3df975aaf2a996ed313bab6c8fcdf909192036d3b24
 docs/knowledge/lua-function-projection-reading-and-boundary-gaps.md	LUA-STARTUP-READING.2.32.1	418b708762d9ec86e41f1e00be8b04da97a57d096fb2343add29bc0123935d54

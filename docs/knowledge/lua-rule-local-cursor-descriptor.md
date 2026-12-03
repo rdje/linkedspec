@@ -41,17 +41,19 @@ converge. Lua omits optional `source_form`: ADR `0044` makes it non-semantic and
 retain it.
 
 There is no outward descriptor decoder and no descriptor-owned cursor input. The real reconstruction route
-round-trips normalized `SpecFile` JSON and recompiles; file loading invokes the same compiler. Direct, normalized,
-and loaded descriptors are byte-identical, and loaded live execution spends the same family-derived policy.
-Invalid reconstructed edge state retains the portable validation diagnostic before descriptor projection.
+round-trips normalized `SpecFile` JSON and recompiles; file loading invokes the same compiler. Direct and
+normalized descriptors match byte for byte. The loaded AND fixture checks its file's logical `source_id` before
+aligning that field with the inline descriptor for comparison. Loaded execution uses the same family-derived
+policy. Invalid reconstructed edge state retains the portable diagnostic before descriptor projection.
 
-`lua/test/rule_local_cursor_descriptor_test.lua` reads both neutral JSON contracts. Its 875 assertions cover all
-36 family spellings, every valid edge and exact semantic row, every portable invalid edge/set case, exact root/
-rule field sets, direct rule projection, direct/normalized/loaded byte identity, and loaded AND execution. The
-driver runs the same consumer with separately built PUC Lua and LuaJIT modules. Generated source remains v1 and
-the high-level outer option remains staged; neither compatibility seam appears in the descriptor.
+At `.9.1.7.3`, the 875-assertion `lua/test/rule_local_cursor_descriptor_test.lua` covered all 36 family spellings, valid
+edge rows, invalid edge/set cases, exact root/rule field sets, direct rule projection, and loaded compilation and AND
+execution for its loading fixtures. The driver uses the same consumer on PUC Lua and LuaJIT with their respective
+native modules. Generated source now uses `linkedspec-generated-source-v2` and the public global `parse_mode`
+option has been removed. The descriptor contract retains its independent `linkedspec-rule-local-cursor-v1` identity.
 
 Related: [[lua-rule-local-cursor-normalization]], [[lua-rule-local-cursor-execution]],
-[[lua-rule-local-cursor-preflight]], [[julia-rule-local-cursor-descriptor]],
+[[lua-rule-local-cursor-preflight]], [[lua-generated-source-v2-rule-local-cursor]],
+[[lua-global-cursor-option-removal]], [[julia-rule-local-cursor-descriptor]],
 [[dart-rule-local-cursor-descriptor]], [[outward-compiled-descriptor-four-backend-contract]], and
 [[rule-local-cursor-neutral-contract]].

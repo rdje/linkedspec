@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-03 — correct Lua frontend and loader guidance
+
+LUA-STARTUP-READING.2.1.3 dates early Lua evidence, points to current loader and
+cursor contracts, and documents markerless validation with a runnable book example.
+
 ## 2026-12-03 — update GitHub About and the book overview
 
 REPO-HYGIENE.28 publishes and verifies the LinkedSpec About description. The book

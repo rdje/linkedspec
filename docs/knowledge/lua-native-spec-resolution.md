@@ -38,8 +38,10 @@ nine resolution/file-kind, and four text cases plus supplemental Unicode name an
 ABIs. This leaf's status was `native-spec-resolution-loading-v1`; subsequent `.5.2.2` adds cached automatic
 spec-owned function-shell parsing at 151/151. `.5.2.3` then adds typed loaded/compiled state, exact source-stage
 errors, and source-identified engines at 153/153. `.5.2.4` closes exact source/API/test/public no-drift without a
-behavior change; current status remains `native-spec-pipeline-v1` and descriptors/full trace `.5.3` is active.
+behavior change at the `native-spec-pipeline-v1` checkpoint. `.5.3.1` and `.5.3.2` subsequently admitted descriptors
+and full-pipeline tracing. `.5.3.3` closed their public and admission guidance.
 
 Related facts: [[native-spec-resolution-contract]], [[lua-native-spec-loading-split]],
 [[native-in-memory-backend-contract]], [[lua-function-definition-shell-projection]],
-[[lua-spec-defined-function-parser]], [[lua-native-spec-pipeline]], [[lua-native-spec-loading-closeout]].
+[[lua-spec-defined-function-parser]], [[lua-native-spec-pipeline]], [[lua-native-spec-loading-closeout]],
+[[lua-native-full-pipeline-trace]].

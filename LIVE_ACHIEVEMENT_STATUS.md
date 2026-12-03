@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-LinkedSpec’s GitHub About description and book overview reflect current capabilities.
+Lua frontend, loader and cursor guidance follows current contracts.
 
 ## Latest Completed Slice
 
-REPO-HYGIENE.28 publishes the About description and aligns the overview’s staged parsing guidance.
+LUA-STARTUP-READING.2.1.3 dates old frontend evidence and checks the book’s markerless validation example on both Lua hosts.
 
 ## Next Action
 
-Correct remaining parser and frontend guidance under LUA-STARTUP-READING.2.1.3.
+Correct staged parsing and registry guidance under LUA-STARTUP-READING.2.1.4.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.1.3 — Current frontend guidance preserves earlier gate evidence and documents markerless validation.
 - REPO-HYGIENE.28 — GitHub About read-back and the book overview match LinkedSpec’s current scope.
 - LUA-STARTUP-READING.2.1.2 — Independent checks confirm dated README evidence and callable behavior.
 - LUA-STARTUP-READING.2.1.1 — Current Lua guidance routes dated gate evidence and current commands accurately.
@@ -29,7 +30,6 @@ Correct remaining parser and frontend guidance under LUA-STARTUP-READING.2.1.3.
 - LUA-STARTUP-READING.2.33.1 — Both hosts reject malformed invocation arrays and preserve dense aggregate copies.
 - LUA-STARTUP-READING.2.32.1 — Both hosts preserve the supplied node on success and a late job rejection.
 - LUA-STARTUP-READING.2.31.2 — Both hosts reject false definition, body and provenance lines while preserving valid Unicode spans.
-- REPO-HYGIENE.25 — Removed idle Cargo, book, compiler and exact scratch copies. Historical reader manifests pass after repair.
 
 ## History
 

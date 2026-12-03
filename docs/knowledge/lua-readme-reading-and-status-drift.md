@@ -129,12 +129,13 @@ The rendered overview dates the old gate failure. The two callback cards keep
 their original dates and measured evidence. The callable contract check and
 fresh emitted execution use the existing native and generated owners.
 
-The parent remains open. `lua-frontend-ast-json-contract`,
-`lua-frontend-validation` and `lua-core-spec-parser` still cite early gate
-counts as current, and `lua-native-spec-resolution` presents earlier descriptor
-and trace work as active. `.2.1.3` owns the four cards' `.1.21/.1.22` review.
-Nearby historical counts must retain their dates and proof scope rather than be
-silently replaced with an unmeasured contemporary total.
+The subsequent `.2.1.3` correction dates the early gate counts in
+[[lua-frontend-ast-json-contract]], [[lua-frontend-validation]], and
+[[lua-core-spec-parser]], closes the old descriptor and trace pointers in
+[[lua-native-spec-resolution]], and updates the generated-source and outer-option
+guidance in [[lua-rule-local-cursor-descriptor]]. The book's markerless validation
+example executes on PUC Lua 5.4.8 and LuaJIT. The parent stays open for the later
+reading groups, starting with the staged guidance in `.2.1.4`.
 
 Fresh selected proof on September 12 passes root selection 139 and logical helpers
 359 assertions on each ABI: 996 total. The neutral root checker passes 8 selection,

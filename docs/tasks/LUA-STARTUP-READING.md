@@ -846,10 +846,9 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Status: `pending`
   Goal: Correct stale present-tense Lua README, canonical guidance and stale source comments while preserving historical evidence.
   Completed wording scope: `.2.1.1` repaired readings `.1.1`, `.1.2`, `.1.6`, `.1.7`, `.1.9`, `.1.15` and `.1.17`; `.2.1.2` independently verifies that slice. Exact earlier task text remains in `a0074142:docs/tasks/LUA-STARTUP-READING.md`. Current evidence is in `docs/knowledge/lua-readme-reading-and-status-drift.md`.
-  Reading .1.21 extension: lua-frontend-ast-json-contract and lua-frontend-validation still label dated 60/60 evidence as the current full gate; lua-native-spec-resolution ends with descriptors/full trace active despite later closeout; lua-rule-local-cursor-descriptor retains generated-v1 and staged outer-option body guidance superseded by the current v2/removed-option owners. Correct or explicitly date these precise claims, retaining all historic counts and current supported-PUC limitations.
-  Reading .1.22 extension: lua-core-spec-parser still labels its historical 60/60 local gate current; date or correct that sentence with the other frontend cards, retaining original source/corpus milestones and the supported-PUC limitation.
+  Completed `.1.21/.1.22` wording: `.2.1.3` corrects five parser, frontend, loader and cursor cards. Original intake remains at `46152b3fa:docs/tasks/LUA-STARTUP-READING.md`.
   Source: docs/knowledge/lua-readme-reading-and-status-drift.md retains exact dated bytes, locations and commands.
-  Children: `.2.1.1`, `.2.1.2`, `.2.1.3`
+  Children: `.2.1.1`, `.2.1.2`, `.2.1.3`, `.2.1.4`
   Dependencies: Startup .3/.4/.5 and the complete Lua README reading before source-document repair.
   Reading .1.23 extension: Retrieved staged marker/current-depth/admission/recomposition cards retain dated 888-assertion evidence and some present-tense 888 totals; the unchanged admitted source freshly passes 890 on each installed host. Preserve historical evidence while reconciling current prose after startup gates. Current-depth copy guarantees also require the qualified .2.25 malformed-host-array limitation.
   Reading .1.25 extension: lua-staged-function-body-registry still calls public parse_job and recursive queues future; lua-staged-function-execution-split retains pending descriptors/generated/callable wording despite later admitted owners. Reconcile these dated/current boundaries. Qualify trace control silence against explicit file-reset semantics and full-pipeline original-error/balanced-scope claims against the newly measured .2.30 limitations; retain original healthy-writer test evidence.
@@ -915,10 +914,24 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `LUA-STARTUP-READING.2.1.2: independently verify Lua README guidance`
 
 - ID: `LUA-STARTUP-READING.2.1.3`
-  Status: `pending`
+  Status: `done`
+  Activation: `46152b3fa9612bdaf2a88acbdcd73f315d7a02d7`.
   Goal: Reconcile the remaining .1.21/.1.22 parser, frontend and native-loader guidance.
   Dependencies: .2.1.2.
   Acceptance: Date old 60/60, descriptor, trace and generated-mode claims against current owners. Preserve historical proof. Keep later parent extensions open.
+  Verification tier: `focused`
+  Focused checks: Native resolution and call coverage contracts, exact Lua book example on PUC 5.4.8 and LuaJIT, mdBook.
+  Canonical trigger: Push.
+  Claim verification: none: Historical evidence dates and deterministic book example.
+  Verification: Five cards follow current interfaces and retain dated counts. Exact markerless book example and both contract checks pass.
+  Commit: `LUA-STARTUP-READING.2.1.3: correct Lua frontend and loader guidance`
+
+- ID: `LUA-STARTUP-READING.2.1.4`
+  Status: `pending`
+  Goal: Reconcile staged parsing guidance from .1.23 and staged registry and execution guidance from .1.25.
+  Dependencies: .2.1.3.
+  Acceptance: Preserve historical proof, qualify staged copy limits, and route admitted APIs and carriers to their owners. Keep separate trace guidance open.
+  Claim verification: none: Documentation reconciliation of existing contract owners.
   Verification: `pending`
   Commit: `pending`
 
@@ -3843,7 +3856,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.1.3` | `pending` | Reconcile parser, frontend and native-loader guidance. |
+| 1 | `LUA-STARTUP-READING.2.1.4` | `pending` | Reconcile staged parsing and registry guidance. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |

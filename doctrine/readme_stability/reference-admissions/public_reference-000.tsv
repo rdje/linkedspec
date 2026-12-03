@@ -39,7 +39,7 @@ docs/linkedspec-book/src/public-api/integration-lua.md	LUA-STARTUP-READING.2.11.
 docs/linkedspec-book/src/public-api/integration-perl.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b84f9af084b3750d719ed71f1edd2bafabea41349bff43ea1508e2eaead9af74
 docs/linkedspec-book/src/public-api/integration-rust.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	958ead8127b47dd1a0ae494ce87ef19fa83451a083ff0523a388004799536442
 docs/linkedspec-book/src/public-api/integration.md	LUA-STARTUP-READING.2.3.2	b707048024addf7702807fcc36d20c9d074ce1e25802c188c534a01e3e11fe2f
-docs/linkedspec-book/src/public-api/native-spec-loading.md	LUA-STARTUP-READING.2.33.1	3b5364fa937dee503614ade2addd2910f2445ede9303d007bb4b6daf91527e72
+docs/linkedspec-book/src/public-api/native-spec-loading.md	LUA-STARTUP-READING.2.1.3	6e617d31fa5a220dad820772637dc052edd186a587d5f109060fda22c62939c0
 docs/linkedspec-book/src/public-api/plugin-registry.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	fe00a325064037455df8ffcdc611d5838df9001c5783a350c7900b1ab62ccff9
 docs/linkedspec-book/src/public-api/semantic-introspection.md	LUA-STARTUP-READING.2.34.1	bda6479c7b80e7f4253565821ed3dd272b82fd5db9c8887b5c2a27b145585e24
 docs/linkedspec-book/src/public-api/trace-api.md	LUA-STARTUP-READING.2.30.2	fc03571436915d3987ab11a804769b306dde288040041af56265cf4ae0abd94c
