@@ -2742,13 +2742,13 @@ Direct PUC Lua and LuaJIT probes agree on the frozen inputs: graph is 128 bytes 
 `Top/first_authored_marker` and plan `Top/and_acode_seq,Child/rep_acode`; privacy is 13 bytes with `Töp/default`;
 calls is 135 bytes with function `normalize`, rules `Top,Done`, and two `default` rows. `failed.spec` retains native
 `bare_edge_target_undefined` / `normalize_edges`; a missing selector retains `entry_rule_not_found` /
-`select_entry_rule`. Malformed byte `0xff` currently reaches trusted staging and becomes a wrapped parser error,
-which is why strict semantic decoding must precede language work. A target body that calls
+`select_entry_rule`. In the earlier direct language-parser probe, malformed byte `0xff` reached trusted staging
+and yielded a wrapped parser error. The semantic index rejects malformed UTF-8 before language work. A target body that calls
 `fail("target must not run")` still parses, validates, compiles, selects, and plans successfully, proving the
 foundation need not invoke caller target actions or lifecycle code. Trusted bundled staged-parser execution remains
 compiler infrastructure. The foundation never accepts a caller path, loads caller source, emits or executes
 generated code, invokes target actions or lifecycle bodies, or creates trace, diagnostic-sink, query, or
-observation state. Its focused source suite passes 378 assertions and the outcome suite passes 122 assertions
+observation state. The original source suite passed 378 assertions and the outcome suite passed 122 assertions
 identically on PUC Lua and LuaJIT. Together they cover SHA-256 padding, Unicode coordinates, every ceiling,
 graph/explicit/default/markerless/staged cases, native and fallback failures, entry/plan identity, detachment,
 opacity, unrecognized-error identity, dependency scans, and target no-execution.
@@ -2756,9 +2756,8 @@ opacity, unrecognized-error identity, dependency scans, and target no-execution.
 No-change closeout `.10.7.2.3` starts from committed outcome `c8501d3a` and adds no replacement production module,
 test, fixture, API, semantic record/query, runtime observation, or generated format. It reruns the source then
 outcome suites unchanged for exact 378+122 assertions on both ABIs, followed by the complete Lua, cross-backend,
-ledger, and canonical gates. This composition closes the opaque source/outcome parent. The next Lua work is the
-behavior-free static-authority audit `.10.7.3.0`; callers must not infer a static record or query surface from the
-foundation values.
+ledger, and canonical gates. This composition closed the opaque source/outcome parent. Static projection,
+public queries, and observation followed. The completed public API is described above.
 
 ### Frozen Lua private static-projection boundary
 

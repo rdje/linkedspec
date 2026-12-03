@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-03 — align Lua semantic source and derivation guidance
+
+LUA-STARTUP-READING.2.1.21 dates source and static projection milestones and
+records the corrected missing-observation fixtures.
+
 ## 2026-12-03 — align Lua observation callback guidance
 
 LUA-STARTUP-READING.2.1.20 documents callback error values on the admitted Lua

@@ -1,12 +1,12 @@
 docs/knowledge/lua-semantic-query-traversal.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	046aef120cfb419628e418ba94b08fa2aa8ac9b080d3a62fe121a568ec724dce
 docs/knowledge/lua-semantic-runtime-observation-authority-map.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	bf57412177da53a0bb610c26cf3f832c417ec9a9f62e23b8f22288664072f2fb
-docs/knowledge/lua-semantic-runtime-observation-derivation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	8a0f38af8b83e3d243fc664352bdabc93804db8339af973ef0ace18e90df9d86
+docs/knowledge/lua-semantic-runtime-observation-derivation.md	LUA-STARTUP-READING.2.1.21	48966db3abeb9346df7d8ddb67838e99e69bbd964f0174d719a2f0e9339705af
 docs/knowledge/lua-semantic-runtime-observation-direct-capture.md	LUA-STARTUP-READING.2.1.20	5bc207b3f77a20e3b5fe1847bc3aee46d06139f4f5baf3aab9c1aa990cc6171e
 docs/knowledge/lua-semantic-runtime-observation-generated-routes.md	LUA-STARTUP-READING.2.1.20	04ba04456e945f1ce02f4965978dc6d454fd24793f91c7e9be99cfddcdda5c50
-docs/knowledge/lua-semantic-source-foundation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	7a2002006994fd5265833d18e09b9a5fbf246cd5555a900555018ead4de5a7bd
+docs/knowledge/lua-semantic-source-foundation.md	LUA-STARTUP-READING.2.1.21	5b50b0ea86d70b42092608f01efa4abf81aeae22ed7bb6a6631cf447277b3521
 docs/knowledge/lua-semantic-source-outcome-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6832e3fa1881f86872401cae18215693d3ff65e2504a8272e326c6d3443f75b0
 docs/knowledge/lua-semantic-staged-generated-projection.md	LUA-STARTUP-READING.2.1.19	e35f945e20b74345d91ab5e90d84bc98029cd11a8edef0faf2652d4865422289
-docs/knowledge/lua-semantic-static-projection-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d7497835c4ef40826435a1602496a465dfca48c69cf196b3c14f07a34c8aa6d3
+docs/knowledge/lua-semantic-static-projection-plan.md	LUA-STARTUP-READING.2.1.21	b6757a6b5ecb99c9cef319918f2942f509434ca11ba41b0a5af9e54d44756a1f
 docs/knowledge/lua-sparse-and-independent-intake.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	31f69b6aca1d4f448fff54307d3bc6f55c519c13847d1da26e905e8525350ff3
 docs/knowledge/lua-spec-ast-loader-reading-and-validation-gaps.md	LUA-STARTUP-READING.2.23.4	5f4099847091a93ffcc61d3d66336f6e403fcd84d2380a1cecf3a582b8a3b0d1
 docs/knowledge/lua-spec-defined-function-parser.md	LUA-STARTUP-READING.2.1.7	ee9e21a3fe7ce4f03d0bd8edaf7377c1c132afd6b4b559f1df02f7fa895048ac

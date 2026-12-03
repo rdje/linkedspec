@@ -21,10 +21,10 @@ answers:
   - "what tests prove the Lua semantic source foundation"
   - "what remains after the Lua semantic source foundation"
 date: 2026-07-25
-status: current implementation; .10.7.2 composition-closed, .10.7.3.0 audit closed, and .10.7.3.1 graph next
+status: source foundation complete beneath admitted Lua semantic introspection
 tags: [lua, luajit, semantic-introspection, source-map, sha256, utf8, privacy, no-execution]
-evidence: "lua/src/linkedspec/semantic_index.lua and lua/test/semantic_index_source_foundation_test.lua; 378 assertions pass byte-identically on PUC Lua and LuaJIT before the 122-assertion outcome suite, .10.7.2.3 recomposes both unchanged, and semantic governance remains 6/20/89 at 5/9 rollout plus 4/6 admission."
-reverify: "LINKEDSPEC_LUA_TEST_RUNTIME=lua lua lua/test/semantic_index_source_foundation_test.lua; LINKEDSPEC_LUA_TEST_RUNTIME=luajit luajit lua/test/semantic_index_source_foundation_test.lua; bash tools/run_lua_local.sh; bash tools/run_python_project_data.sh tools/check_semantic_introspection_contract.py"
+evidence: "lua/src/linkedspec/semantic_index.lua and lua/test/semantic_index_source_foundation_test.lua; .10.7.2.3 recomposed the original 378 source and 122 outcome assertions on both Lua runtimes. .2.1.21 reran the current 382 source assertions per runtime."
+reverify: "bash tools/run_lua_project_data.sh puc lua/test/semantic_index_source_foundation_test.lua; bash tools/run_lua_project_data.sh luajit lua/test/semantic_index_source_foundation_test.lua; bash tools/run_python_project_data.sh tools/check_semantic_introspection_contract.py"
 ---
 
 # Lua semantic source foundation
@@ -41,8 +41,7 @@ The returned index is an empty protected table. Package-private weak-key state r
 options, byte/scalar boundary tables, and digest. Identity, span, and error results use the same empty-handle
 pattern; ordinary writes and metatable replacement fail, iteration exposes no state, and stable strings omit the
 logical name, source, paths, host types, and addresses. `to_json()` and error `fields` return fresh detached JSON
-objects. This is Lua's idiomatic privacy/immutability boundary; later outcome/projection work extends the same
-owner rather than copying authority into public table fields.
+objects. The index retains its compiled outcome and static projection in the same private state.
 
 The source map records zero-based half-open byte and Unicode-scalar boundaries. Public lines and columns are
 one-based Unicode-scalar coordinates. LF advances the line and resets the following column to one; CR is an
@@ -61,13 +60,14 @@ Policy failures are immutable `SemanticIndexError` handles with stable `stage`, 
 `fields`, and `to_json()`. The source leaf owns `semantic_index_invalid_source`,
 `semantic_index_invalid_utf8`, `semantic_index_invalid_option`, `semantic_source_detail_forbidden`,
 `semantic_source_range_invalid`, `semantic_source_boundary_invalid`, and `semantic_source_needle_invalid`.
-Direct-module scans prove importing `linkedspec.semantic_index` itself loads only JSON plus the Unicode classifier.
-Construction validates and maps source before it lazily loads the outcome owner; that owner may call the staged
-parser, validator, compiler, selector, and generated-plan builder, but it does not load caller paths, execute
-target/generated code, or create runtime, trace, diagnostic-sink, query, or observation state.
+`linkedspec.semantic_index` immediately imports JSON, SHA-256, and the Unicode rule-label classifier. Compilation
+outcome, static projection, query evaluation, and runtime projection are lazy imports. Construction validates and
+maps source before the outcome owner can call the staged parser, validator, compiler, selector, and generated-plan
+builder. Target execution and observation collection belong to later invocation routes.
 
-The focused source suite passes 378 assertions on each ABI. Outcome leaf `.10.7.2.2` now stages, parses, validates,
+The original source suite passed 378 assertions on each ABI. The ledger then recorded 6/20/89, rollout 5/9 and
+native admission 4/6. Outcome leaf `.10.7.2.2` stages, parses, validates,
 compiles, selects an entry, and builds a generated-v2 plan once, retaining either one compiled or one recognized-
-failed outcome. Static records, query, runtime observation, rollout, and admission remain later leaves. See
-[[lua-semantic-source-outcome-plan]], [[lua-semantic-introspection-authority-map]], and
-[[lua-semantic-compilation-foundation]], and [[semantic-introspection-neutral-contract]].
+failed outcome. The static, query, and observation successors are admitted under `.10.7.7`. See
+[[lua-semantic-source-outcome-plan]], [[lua-semantic-introspection-authority-map]],
+[[lua-semantic-compilation-foundation]], and [[lua-semantic-introspection-admission]].

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua observation callback guidance reflects the admitted runtime versions.
+Lua source and derivation guidance reflects current imports and observed-index fixtures.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.1.20 verifies native and emitted routes and confirms host nil-error behavior.
+LUA-STARTUP-READING.2.1.21 verifies the source, static projection, and derivation suites on both runtimes.
 
 ## Next Action
 
-Align Lua semantic source and static projection guidance under LUA-STARTUP-READING.2.1.21.
+Align Lua semantic admission and typed-source alias guidance under LUA-STARTUP-READING.2.1.22.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.1.21 — The Lua source and derivation guidance dates earlier proof and records the corrected absence fixtures.
 - LUA-STARTUP-READING.2.1.20 — Lua observation guidance documents how the runtime supplies callback error values.
 - LUA-STARTUP-READING.2.1.19 — Lua semantic guidance dates private projection and query proof.
 - LUA-STARTUP-READING.2.1.18 — Lua mutation docs distinguish the two wrong-kind diagnostics.
@@ -29,7 +30,6 @@ Align Lua semantic source and static projection guidance under LUA-STARTUP-READI
 - LUA-STARTUP-READING.2.1.8 — Gap-capture rollout guidance matches the admitted Lua routes.
 - LUA-STARTUP-READING.2.1.7 — Lua function guidance follows current routes and demonstrates detached projection.
 - LUA-STARTUP-READING.2.1.6 — Rule-label and fluent evidence keeps its dated scope and points to the admitted semantic index.
-- LUA-STARTUP-READING.2.30.6 — Native and emitted Lua retain the missing-rule diagnostic if the trace writer fails.
 
 ## History
 

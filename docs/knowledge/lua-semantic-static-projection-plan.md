@@ -106,17 +106,17 @@ the boundary.
 
 The construction ceiling does not delete private source authority. ADR `0049` requires limits and redaction before
 records leave the native API, and the exact `privacy_limited` construction oracle therefore retains full private
-source references while snapshotting `identity` plus `content_digest_available=false`. The later query evaluator
-must reject requests above that ceiling and materialize only identity fields for an allowed identity request. This
+source references while snapshotting `identity` plus `content_digest_available=false`. The admitted query evaluator
+rejects requests above that ceiling and materializes only identity fields for an allowed identity request. This
 is the same split already implemented by Perl, Rust, Dart, and Julia; the package-private exact-oracle seam is not
 a public source path. See [[semantic-source-ceiling-boundary]].
 
-Implementation order is fixed. `.10.7.3.1` owns the private immutable graph/source/evidence projector and exact
-12/14 graph equality. Behavior-free `.10.7.3.2.0` reconciles the source-ceiling boundary; `.10.7.3.2.1` owns both
+The implementation sequence began with `.10.7.3.1`, which owns the private immutable graph/source/evidence
+projector and exact 12/14 graph equality. Behavior-free `.10.7.3.2.0` reconciles the source-ceiling boundary; `.10.7.3.2.1` owns both
 privacy ceilings, failed and runtime-static targets, repeated lifecycle identity, detached copies, and host/no-
 execution denial. `.10.7.3.3` recomposes all five committed targets and
-closes the parent without a replacement implementation or public query. Calls/staging/generated detail remains
-`.10.7.4`; query `.10.7.5`; runtime observation `.10.7.6`; and dual-ABI admission `.10.7.7`.
+closes the parent without a replacement implementation or public query. The successors were calls, staging and
+generated detail in `.10.7.4`, query in `.10.7.5`, runtime observation in `.10.7.6`, and dual-ABI admission in `.10.7.7`.
 
 The audit adds no production source, replacement test, fixture, API, records, query, runtime observation,
 generated format, rollout, or native-admission behavior. PUC Lua 5.4 and LuaJIT 2.1 produced byte-identical audit
@@ -162,8 +162,8 @@ recomposition `.10.7.3.3` now starts from clean `2a6f24c4` and reruns the four c
 Unicode 10/10, and all six ledgers pass. Canonical passes six doctrines, Rust admission 78.12 seconds, Dart 1/1,
 Julia 416/416 in 27.4 seconds, corrected containment, moved-root proof, reference primary 66x2, and Phase 0
 1,031/1,031 in 649 seconds. The exact five-target topology, isolation, and public fence therefore compose without
-replacement code or semantic promotion. Parent `.10.7.3` is closed; behavior-free calls/staging/generated
-authority audit `.10.7.4.0` is next.
+replacement code or semantic promotion. Parent `.10.7.3` closed before calls, staging and generated projection
+in `.10.7.4`. The composed Lua implementation is admitted under `.10.7.7`.
 
 See [[lua-semantic-introspection-authority-map]], [[lua-semantic-compilation-foundation]],
 [[lua-semantic-source-outcome-plan]], [[semantic-introspection-neutral-contract]],

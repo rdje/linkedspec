@@ -846,7 +846,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Status: `pending`
   Goal: Correct stale present-tense Lua README, canonical guidance and stale source comments while preserving historical evidence.
   Completed `.2.1.1-.5` scope: README, frontend, loader, staged and trace guidance. Exact closed intake and its source pointers remain at `1489d3dde:docs/tasks/LUA-STARTUP-READING.md`.
-  Children: `.2.1.1-.2.1.21`
+  Children: `.2.1.1-.2.1.22`
   Dependencies: Startup .3/.4/.5 and the complete Lua README reading before source-document repair.
   `.2.1.6/.7` close `.1.28-.1.30` wording. `.2.1.8` owns `.1.31`; exact intake at `a35c8106a:docs/tasks/LUA-STARTUP-READING.md`.
   `.2.1.9` owns `.1.33` Lua MCP guidance; exact intake at `74919a430:docs/tasks/LUA-STARTUP-READING.md`.
@@ -863,7 +863,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Acceptance: Remove the false current failure projection, distinguish historical counts from current guidance, preserve useful unique history through canonical pointers, and independently verify the resulting public wording and native command examples.
   `.2.1.20` owns `.1.45` Lua observation and callback guidance; exact intake at `17fc7931c:docs/tasks/LUA-STARTUP-READING.md`.
   `.2.1.21` owns `.1.46` Lua semantic source and static projection guidance; exact intake at `03479a368:docs/tasks/LUA-STARTUP-READING.md`.
-  Reading .1.47 extension: lua-semantic-introspection-admission still presents rollout 6/9, 98 mutations and next recurring owner as current; the admitted recurring/public successor and fresh checker retain 9/9, 6/6, 128. lua-typed-source-compatibility-alias-gap still calls 246 names current and typed-source RED pending, despite current 250 and completed 14/0/231 typed rollout. Date these exact stage pointers, preserving original 408/638 fixture proof. Passing admission fixtures do not close .2.2/.2.34, raw-false .2.15 or shared-budget startup .82. Existing staged 888/890 guidance qualification remains unchanged; this leaf executes only staged helpers 1-222.
+  `.2.1.22` owns `.1.47` Lua semantic admission and typed-source aliases; exact intake at `2f1935cea:docs/tasks/LUA-STARTUP-READING.md`.
   Verification: `pending`
   Commit: `pending`
   Reading .1.49 extension: lua-typed-source-location-dormant-red retains present-tense 8 complete /6 pending /42 mutation admission totals after its dated milestones; current neutral proof is 14/0/231 and the unchanged full Lua consumer remains 240 per host. Date that stage-specific conclusion without rewriting historical proof. Full staged 890 reconfirms the already-owned 888/890 qualification; Unicode source/outcome-next guidance remains owned by the existing .1.28 extension. The new identity prefix proves 341 assertions through fresh emitted execution and both primary source forms, not the full 359 or its later selector diagnostics. No existing runtime or fixture repair closes.
@@ -1102,8 +1102,18 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `LUA-STARTUP-READING.2.1.20: align Lua observation callback guidance`
 
 - ID: `LUA-STARTUP-READING.2.1.21`
-  Status: `pending`
+  Status: `done`
   Goal: Align Lua semantic source and static projection guidance from .1.46.
+  Verification tier: `focused`
+  Focused checks: Dual Lua source, graph and derivation, import census, neutral semantic check and mdBook.
+  Canonical trigger: Documentation only.
+  Claim verification: none: Historical documentation alignment.
+  Verification: Source 382, graph 985 and derivation 269 per ABI; imports, neutral check and book pass.
+  Commit: `LUA-STARTUP-READING.2.1.21: align Lua semantic source and derivation guidance`
+
+- ID: `LUA-STARTUP-READING.2.1.22`
+  Status: `pending`
+  Goal: Align Lua semantic admission and typed-source alias guidance from .1.47.
 
 - ID: `LUA-STARTUP-READING.2.2`
   Status: `done`
@@ -4046,7 +4056,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.1.21` | `pending` | Align Lua semantic source and static projection guidance. |
+| 1 | `LUA-STARTUP-READING.2.1.22` | `pending` | Align Lua admission and typed-source alias guidance. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |

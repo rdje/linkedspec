@@ -38,6 +38,8 @@ lowercase `input:sha256:` identity with 64 hex digits. Each slot must map from i
 one owned edge and `selects_regex` relation to the named target rule and authored zero-based slot. Failed or
 already-observed bases plus foreign, reordered, duplicate-final, wrong-entry, missing-slot, and unrelated-edge
 sequences reject as protected `semantic_index_invalid_observation` errors at stage `execution_observation`.
+Six original missing-field fixtures supplied a table where they intended to omit a field. Repair
+`LUA-STARTUP-READING.2.34.1` removes those keys explicitly and preserves the distinct false, null and table controls.
 
 Authority is exactly one fresh detached materialization of the immutable static projection plus detached JSON
 from each protected event. Slot source comes from the selected regex-slot record and slot value shape comes from
@@ -55,11 +57,10 @@ identical.
 
 Canonical `runtime.spec` over `ab\n` produces two slot events at scalar positions one and two plus final `Top`
 success at position two. Typed `query` and raw-neutral `query_neutral` both retain exact `runtime_events` digest
-`36897041c6f71b95b577ce7b38f42d3649c6adffc6c37c069944a90f6eb65887`. Focused derivation proof passes 269
-assertions per ABI; the nine owners at this derivation boundary compose at 1,884 assertions per ABI. Generated-plan
-and emitted observation propagation is now implemented by `.10.7.6.3` and reuses this method unchanged. Its 80
-route assertions bring the ten-owner focused total to 1,964 per ABI without changing generated-source v2/format 2,
-rollout 5/9, native admission 4/6, or any governance ledger.
+`36897041c6f71b95b577ce7b38f42d3649c6adffc6c37c069944a90f6eb65887`. The original derivation proof passed 269
+assertions per ABI, and nine owners totaled 1,884 assertions per ABI. `.10.7.6.3` added generated-plan and emitted
+propagation through this method. Its original 80 route assertions brought the ten-owner total to 1,964 per ABI.
+The ledger then recorded rollout 5/9 and native admission 4/6. Lua admission followed under `.10.7.7`.
 
 Complete proof passes Lua package `1..177` on both ABIs, PUC primary 66x2, corpus 105/105, storage 14, primary
 5x2x66, Unicode 10/10, all six ledgers, canonical CI through Phase 0 1,031/1,031 in 654 seconds, mdBook, and
