@@ -129,6 +129,8 @@ under an earlier active parent. The checker now rejects self-parent, reuse, inva
 tuple comparison. Two additional static diagnostics reserve invalid-target and invalid-static-call errors. Ten
 reason-checked state corruptions plus three surface/topology mutations raise typed-source governance from 57 to 70.
 Runtime admissions and their exact `.14.4.7` recurring proof are complete. Recursive-observation public projection/no-drift is current: the private authored spelling and exact six-runtime proof are documented without adding a public API.
+Observation-specific public checks closed in `.14.4.8`. The combined typed-source and public checks closed
+in `.14.8`.
 
 Perl owns one dedicated private `OBSERVE_RECOGNITION` ActionIR node; Rust owns one dedicated private
 `ObserveRecognition` expression node; Dart and Julia each own one dedicated private
@@ -828,8 +830,8 @@ bash tools/check_recursive_observation_six_runtime.sh
 ```
 
 It then runs the same three support ledgers. `LINKEDSPEC_RUN_RECURSIVE_OBSERVATION_MATRIX=1` selects it from
-canonical CI. Twelve additional regressions make only `recursive_observation` complete, advancing the current
-contract to 9 complete / 5 pending / 114 mutations before the separately governed public-projection checks.
+canonical CI. At `.14.4.7`, the typed-source ledger reached 9 complete / 5 pending with 87 rejected mutations.
+The observation-specific public check in `.14.4.8` raised the count to 114. The combined rollout closed in `.14.8`.
 
 The unchanged `.14.2.7` recomposition reruns that authority and closes the six-runtime internal value/helper
 implementation slice. It does not add an authored value or promote final public no-drift.

@@ -53,12 +53,11 @@ an `E` block can coincidentally return the same final value after a successful m
 Lua core now exposes the same order on PUC Lua and LuaJIT: validation accepts one-or-more-rule markerless source,
 one compiled-state resolver selects before runtime context/user code, zero/unknown failures are portable, and the
 descriptor preserves authored marker identity. Its hand-authored regressions use `I` for direct entry evidence.
-Loaded source, normalized reconstruction, generated-v1 direct/traced, and freshly emitted direct/traced calls now
-reuse that resolver without adding selection fields to generated plans. Low trace and portable wrapper failures
-carry the same requested/effective/basis or stage/code identity on both ABIs. Cursor migration and final Lua
-admission are now complete under `.9.1.7` and `.9.1.1.2.5.3`. One exact shared-source 15-role consumer passes
-139/139 on each ABI, package 177/177x2, primary 65/65x4, and corpus 105/105x2. Markerless execution is implemented
-and final recurring/public no-drift closes rollout at 7 complete / 0 pending. Run
+Loaded source, normalized reconstruction, generated-v2 direct and traced execution, and freshly emitted modules
+reuse that resolver. Low trace records the requested rule, effective rule and selection basis. Both ABIs share
+the portable selection diagnostics. Lua admission `.9.1.1.2.5.3` passed a shared 15-role consumer with 139
+assertions per ABI, package 177/177x2, primary 65/65x4, and corpus 105/105x2. The final recurring check runs
+that consumer on each ABI and closes rollout at 7 complete / 0 pending. Run
 `bash tools/check_root_rule_selection_five_backend.sh` for the composed six-runtime and selected-primary proof.
 Cursor public no-drift is separately closed at 81 migration files, 8 complete / 0 pending, and 60 rejected
 mutations; rule-local cursor behavior is defined by authored family, not a caller option.

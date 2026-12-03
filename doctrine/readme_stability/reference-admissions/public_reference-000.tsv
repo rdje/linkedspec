@@ -20,7 +20,7 @@ docs/linkedspec-book/src/development/regression-fixtures.md	DART-STARTUP-READING
 docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md	LUA-STARTUP-READING.2.18.1	729dee68ec0496f5713f3ef9ca7783e32de16976233a77fa0eb9f681add78905
 docs/linkedspec-book/src/dsl/action-model-and-helper-surface.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f72bd0aafa79c016a81ef37c8bbc24973cd55ae1ac8fa5bb39484af04a1ebfe3
 docs/linkedspec-book/src/dsl/actionir-lowering-mental-model.md	DART-STARTUP-READING.2.24.2	d0cd90527b94e0b9365a7f4919713fb8fe9335fc58d8415e0d55b44189ea8279
-docs/linkedspec-book/src/dsl/capture-marks-and-source-locations.md	LUA-STARTUP-READING.2.1.10	a905cbd94912ab3b9b293cdcbe4eeb1c3a0840d1ba45dc45771b3c03f1f76c01
+docs/linkedspec-book/src/dsl/capture-marks-and-source-locations.md	LUA-STARTUP-READING.2.1.11	6fe9b38668cedf57a023030bf760436f01895118260ff3564134be8996c91f9a
 docs/linkedspec-book/src/dsl/declaration-helper-reference.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	3a3e2430de60f898ac2167d47612e1378f4f49e478cee8576816da28d9d4641a
 docs/linkedspec-book/src/dsl/fluent-and-block-forms.md	LUA-STARTUP-READING.2.2.4.4	616502ed4ba05b8b2816a57d9cfbadeefa98c71417528fbbcbbeaef3e0548d68
 docs/linkedspec-book/src/dsl/source-boundary-helper-reference.md	LUA-STARTUP-READING.2.13.3	89f6494d8379276465e0fc5064995eb073b50dd22997243bfa399113dbe9c003
@@ -54,7 +54,7 @@ docs/linkedspec-book/src/user-model/blind-calls-and-parser-orchestration.md	TYPE
 docs/linkedspec-book/src/user-model/regex-in-spec.md	JULIA-STARTUP-READING.2.21.4	7150d94d93e433ba05d2b1eec8efda26ba835760918076470385c5b95788d250
 docs/linkedspec-book/src/user-model/rule-modes-and-parse-modes.md	SESSION-STARTUP-READING.57.6.1	46556ae12c4b37e40097f8a6ceab7107a24fdef31b59921885f7cd01f943637f
 docs/linkedspec-book/src/user-model/runtime-context-and-tracing.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	4705ecabaab5cb159245172adaf409031680f35538408d0fd0a2f9800b685d3f
-docs/linkedspec-book/src/user-model/spec-files-and-rule-paragraphs.md	LUA-STARTUP-READING.2.8.25	731a2b49eb2c69219702b97e0e9d90fa7d0379487021681a5aa0c9aa392d7f18
+docs/linkedspec-book/src/user-model/spec-files-and-rule-paragraphs.md	LUA-STARTUP-READING.2.1.11	bf5ebb503a2bf1b1e6b6ab145205e617ab1681095409cce3274d0ac4337d5415
 docs/linkedspec-book/src/user-model/worked-spec-walkthrough.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	564008087999530f5087c497f7ea035b29368dd7ea337589335a9bd3cf8e6eea
 julia/README.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2430320a4ef885f8788092f1afe8412aac6842862614620aa78c4982ddd42829
 lua/README.md	LUA-STARTUP-READING.2.1.1	f4f8b0b35f187b5f97732e3f63eb4d6945d15c4162cc1c7be3b95c120b4d2356

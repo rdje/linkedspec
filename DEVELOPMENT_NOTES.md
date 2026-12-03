@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-03 — verify Lua observation and root selection guidance
+
+PUC Lua 5.4.8 and LuaJIT pass the observation, root routes and root admission
+consumers. The typed-source and root public checks pass, and both updated
+book chapters render.
+
 ## 2026-12-03 — verify Lua span dispatch, recognition and storage guidance
 
 Both Lua runtimes pass the span and recognition consumers. The storage oracle

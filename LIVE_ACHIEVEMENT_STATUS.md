@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua span and recognition guidance reflects completed recurring and public admission.
+Lua observation and root-selection guidance describes the complete recurring and public checks.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.1.10 aligns span dispatch, recognition and storage guidance with the Lua and neutral checks.
+LUA-STARTUP-READING.2.1.11 dates observation and root-selection milestones and verifies the shared Lua consumers.
 
 ## Next Action
 
-Align Lua observation and root-selection guidance under LUA-STARTUP-READING.2.1.11.
+Align Lua cursor and descriptor source identity guidance under LUA-STARTUP-READING.2.1.12.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.1.11 — Lua observation and root selection follow completed public checks.
 - LUA-STARTUP-READING.2.1.10 — Lua span and recognition guidance follows the current recurring proof.
 - LUA-STARTUP-READING.2.1.9 — Lua MCP guidance reflects the completed rollout and the shared twelve-role consumer.
 - LUA-STARTUP-READING.2.1.8 — Gap-capture rollout guidance matches the admitted Lua routes.
@@ -29,7 +30,6 @@ Align Lua observation and root-selection guidance under LUA-STARTUP-READING.2.1.
 - REPO-HYGIENE.28 — GitHub About read-back and the book overview match LinkedSpec’s current scope.
 - LUA-STARTUP-READING.2.1.2 — Independent checks confirm dated README evidence and callable behavior.
 - LUA-STARTUP-READING.2.1.1 — Current Lua guidance routes dated gate evidence and current commands accurately.
-- LUA-STARTUP-READING.2.28.2 — Private capture storage rejects malformed ranges and retains valid copies.
 
 ## History
 

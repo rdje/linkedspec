@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-03 — date Lua observation and root selection rollout
+
+LUA-STARTUP-READING.2.1.11 dates observation milestones and documents current
+generated-v2 root selection and the completed recurring and public checks.
+
 ## 2026-12-03 — align Lua span and recognition proof guidance
 
 LUA-STARTUP-READING.2.1.10 records the completed span rollout, dates original

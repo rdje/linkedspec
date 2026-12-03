@@ -17,7 +17,7 @@ answers:
   - "is Lua recursive observation admitted in canonical CI"
   - "does Lua recursive observation change the public facade"
 date: 2026-08-12
-status: current private shared-Lua admission on both ABIs; recurrence current and public closeout pending
+status: private shared-Lua admission on both ABIs, six-runtime recurrence and public no-drift complete
 tags: [lua, puc-lua, luajit, source-location, recursion, observation, generated-source, admission, FUTURE-PARITY-BACKLOG]
 evidence: "FUTURE-PARITY-BACKLOG.14.4.6 adds one Lua-5.1-compatible dedicated observe_recognition action node, compiler-wide static and transaction-effect validation, direct-parent and rejected-attempt identity in the existing RecognitionTransaction authority, pending-entry observation scopes, ephemeral runtime completions, detached typed record construction, and action-edge single dispatch. lua/test/recursive_observation_contract_test.lua passes 43 assertions independently on PUC Lua and LuaJIT across native, reconstructed, generated-plan, and independently loaded emitted-source execution, including captured bind-before-error records for direct rejection, mutual rejection, and abort. A multibyte-input case proves zero-based UTF-8-byte registers become Unicode-scalar positions only through source_location projection. The typed-source checker records Perl, Rust, Dart, Julia, PUC Lua, and LuaJIT on the still-pending recursive_observation row at 8 complete / 6 pending / 75 mutations. Recognition remains 129 current + four dedicated transaction nodes / 246 calls / 58 mutations because observation closes through the existing binding_write effect rather than widening its public inventory."
 evidence_update_2026_08_12_recurrence: "The dedicated .14.4.7 gate now runs this same source once on PUC Lua and once on LuaJIT after the four other backend consumers, then runs all three support ledgers. Recurrence is complete at typed-source 9/5/87 while public closeout stays pending; no Lua implementation or facade changes."
@@ -48,10 +48,10 @@ only at projection time. Native, compiled-spec reconstruction, generated-plan ex
 emitted-source execution converge on the same engine. One Lua-5.1-compatible consumer proves all 43 assertions
 independently on PUC Lua and LuaJIT.
 
-The surface remains grammar-owned and private: it adds no facade export, public helper or typed value, schema
-field/version, semantic/MCP projection, CLI option, or README claim. The exact six-runtime recurring composition
-is now current through `.14.4.7`; public closeout remains separately owned by `.14.4.8` and the final combined
-`.14.8` row.
+The grammar owns this private form and its detached observation record. `.14.4.7` established six-runtime
+recurrence, `.14.4.8` completed the observation-specific public projection, and `.14.8` completed the combined
+typed-source rollout. [[recursive-observation-public-no-drift]] records which outward surfaces the public
+check guards.
 
 Definitive signoff passes all eight doctrines, repository containment/relocation, primary CLI 66/66 in both option
 environments, RAM 61%, Phase 0 1,031/1,031 in 734 seconds, and the complete six-runtime typed-source opt-in. The

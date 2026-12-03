@@ -68,14 +68,14 @@ docs/knowledge/lua-recognition-transaction-admission.md	LUA-STARTUP-READING.2.1.
 docs/knowledge/lua-recognition-transaction-dormant-red.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	77a602fd9b317792c8ee1a2d590af736e03608e193b7ae13e451d2b95cac8740
 docs/knowledge/lua-recognition-transaction-integration.md	LUA-STARTUP-READING.2.1.10	cf8b598ffdd23db03e157b453914471247209c04a802a54ee067c99a64012367
 docs/knowledge/lua-recognition-transaction-private-authority.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	4a4985fd088ba4a6bb9dc4122de96150fb6c0f748fcb6323ee62b0403ac4ca93
-docs/knowledge/lua-recursive-observation-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	effa1d441512c9f537bd952b0f7e887db722420ed08b9d91fd57d61b2b0e1190
+docs/knowledge/lua-recursive-observation-admission.md	LUA-STARTUP-READING.2.1.11	7b17d50a9927af66db2ab84948be75a0f987e6036fb1c375a38265d0e2b07f83
 docs/knowledge/lua-recursive-repeated-root-consumer-reading.md	LUA-STARTUP-READING.2.31.5	cf0201faa1e37ab9744d3bd5b028ac1f6bab9245bfc9186cfd7321bbcf3f5e09
 docs/knowledge/lua-repeated-and-group-outcomes.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	3796d3243345c04a16d06196f0934510eafa127154ccb582416e45f847317b75
 docs/knowledge/lua-root-cursor-consumer-reading.md	LUA-STARTUP-READING.2.31.1	c0296ce07aced0a8c2f99668e03caa6f87a1845d7de2282196a4af51a43a2533
 docs/knowledge/lua-root-rule-selection-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c2dc4ab99c7b54b82ee71403678691c70afd674125e4823db251ba7380313760
 docs/knowledge/lua-root-rule-selection-core.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	50d3725a6a20e6984c85b852ff8b0c6aac51dfdcd48fe553cceeeda3b5218b58
 docs/knowledge/lua-root-rule-selection-preflight.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b5f77f81792563ed7ab83880fbaf71ebd869933ff8d3c09b052a07f834759be8
-docs/knowledge/lua-root-rule-selection-routes.md	LUA-STARTUP-READING.2.30.6	1be7b6e88fe302ad53395bee009d304d8d0491f380b75e365bf034c80c5b68d8
+docs/knowledge/lua-root-rule-selection-routes.md	LUA-STARTUP-READING.2.1.11	f4762cf27dd8e159d324753f388e3e217d2c5c295079f71a7a752357617c9d35
 docs/knowledge/lua-rule-call-selection-guard.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	145b71a45888b9b829525a5858189e5e962e9e1429cbd45dbe9442c9ae3f4b0c
 docs/knowledge/lua-rule-local-cursor-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	694a1ecfce83dcfa23264eb3ca8efc4de27d07317b8c7dd3acb1167a9f706e2a
 docs/knowledge/lua-rule-local-cursor-descriptor.md	LUA-STARTUP-READING.2.1.3	62c78c5c93544158a50a5b2c191077d76e365b2fe1b93a54353c750ebebe8940
