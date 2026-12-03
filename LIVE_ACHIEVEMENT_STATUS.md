@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua function and callable guidance follows the admitted descriptor and generated routes.
+Lua gap-capture guidance reflects complete recurring and public admission.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.1.7 aligns function and callable guidance and verifies the documented projection example.
+LUA-STARTUP-READING.2.1.8 dates private gap admission and verifies the unchanged consumer on both hosts.
 
 ## Next Action
 
-Reconcile gap-capture rollout guidance under LUA-STARTUP-READING.2.1.8.
+Reconcile Lua MCP implementation and admission guidance under LUA-STARTUP-READING.2.1.9.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.1.8 — Gap-capture rollout guidance matches the admitted Lua routes.
 - LUA-STARTUP-READING.2.1.7 — Lua function guidance follows current routes and demonstrates detached projection.
 - LUA-STARTUP-READING.2.1.6 — Rule-label and fluent evidence keeps its dated scope and points to the admitted semantic index.
 - LUA-STARTUP-READING.2.30.6 — Native and emitted Lua retain the missing-rule diagnostic if the trace writer fails.
@@ -29,7 +30,6 @@ Reconcile gap-capture rollout guidance under LUA-STARTUP-READING.2.1.8.
 - LUA-STARTUP-READING.2.28.2 — Private capture storage rejects malformed ranges and retains valid copies.
 - LUA-STARTUP-READING.2.28.1 — Documented the Lua capture producer, copy and typed source boundaries.
 - LUA-STARTUP-READING.2.29.2 — Lua rejects sparse and mixed-key segment arrays and retains dense Unicode spans.
-- LUA-STARTUP-READING.2.29.1 — Lua rejects non-string provenance fields and retains explicit source names.
 
 ## History
 

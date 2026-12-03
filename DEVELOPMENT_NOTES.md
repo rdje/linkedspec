@@ -10,6 +10,11 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-03 — verify Lua gap-capture rollout guidance
+
+The gap consumer passes 392 assertions on PUC Lua 5.4.8 and LuaJIT. The neutral
+and public gap checks pass, and mdBook renders.
+
 ## 2026-12-03 — verify Lua function and callable guidance
 
 The exact projection example and 449 callable assertions pass on PUC Lua 5.4.8

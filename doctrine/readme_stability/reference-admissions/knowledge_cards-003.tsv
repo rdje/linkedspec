@@ -58,7 +58,7 @@ docs/knowledge/inter-match-gap-capture-origin-and-contract.md	TYPE-REFERENCE-BOO
 docs/knowledge/inter-match-gap-dart-implementation-plan.md	DART-STARTUP-READING.2.15.4	e8216556557cb276041c205c0e6093f0a5ab9da1b7457dde57b26bceed2dd813
 docs/knowledge/inter-match-gap-executable-contract-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	db43d8884cf994edeb244f6123b56d3e83c0d10507c67c94c5a7ebd6cebff674
 docs/knowledge/inter-match-gap-julia-implementation-plan.md	JULIA-STARTUP-READING.2.22.1	82dfd0e80be1f75acc7abfc40cefda4c4d980fcc3f33448daede8de126ce953e
-docs/knowledge/inter-match-gap-lua-implementation-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	a0004431918eaaf6ea090cc921e040f9905d6a0e6e867d78ebad59634066b4a7
+docs/knowledge/inter-match-gap-lua-implementation-plan.md	LUA-STARTUP-READING.2.1.8	2b044c9a81965fe9654bdec2b969d7681e7eb8864a1c3ef3e00be25a7cf6e0fb
 docs/knowledge/inter-match-gap-neutral-closeout.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	a28ebab557d9ef125ac3674839ba0c946dc051b4956fe41ac58ae7a60591722d
 docs/knowledge/inter-match-gap-perl-implementation-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0abbf145631f92eb24d21b33b9f85f1472e569c81d4d8c0d956d217402fe4a68
 docs/knowledge/inter-match-gap-recurring-governance.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	72044021539251645b89b7720ed22eb38f47ee6086e6b35d8da3f86f8a8a4c29

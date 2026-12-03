@@ -21,7 +21,7 @@ answers:
   - "how does Lua gap admission change rollout and mutations"
   - "is Lua capture_gaps implemented now"
 date: 2026-08-16
-status: shared PUC Lua and LuaJIT implementation and exact nine-role private admission complete through .6.5 at 7 complete / 2 pending
+status: shared implementation admitted at .6.5; recurring and public rollout complete through .7.3
 tags: [lua, luajit, capture, segmentation, named-slots, recognition, source-location, generated-source, emitted-source, primary, plan]
 evidence: "INTER-MATCH-GAP-CAPTURE.6.1-.6.5 implement and privately admit one shared PUC-Lua/LuaJIT authored/static/compiled, private native, carrier, independently emitted, and existing-primary path. The existing recognition invocation frame/checkpoint owns activation, committed gap cursor, accepted count, phase, candidate/tail, and detached child entry identity while detached frame state stays cursor/boundary/marks. Capture-only preselection precedes LS; child-extended commit precedes IT; successful tails precede LX/EX/E; legacy slot events retain post-action/pre-LE timing. Normalized SpecFile JSON is the sole reconstruction and emitted carrier. Descriptor rule meta adds detached regex_slots, capture_gaps, and five-field resolved_slot_edges while legacy fields stay exact. Direct/traced generated-v2 execution reuses the same engine with format 2 and {label,family} plans unchanged. Unchanged emitted output is independently loaded as ten value and two typed-error modules in fresh PUC-Lua and LuaJIT children below routed TMPDIR. The admitted consumer passes 392 assertions per ABI: 178 metadata + 33 native + 46 carrier + 105 emitted + 30 admission. It executes the exact neutral nine-role ledger once per ABI in explicit, ordinary, canonical, and rooted routes; primary_command reuses linkedspec.run_primary_cli. Complete Lua is 178 tests per ABI, primary 66x2, corpus 105, storage 19 owners/three native modules; gap is 7/2/60 plus sixteen Lua admission mutations."
 reverify: "bash tools/run_lua_local.sh && bash tools/check_inter_match_gap_capture_six_runtime.sh && bash tools/run_python_project_data.sh tools/check_recognition_transaction_contract.py && bash tools/run_python_project_data.sh tools/check_duplicate_regex_slot_identity_contract.py && perl tools/check_generated_source_contract.pl && bash tools/test_lua_project_data_storage.sh"
@@ -29,11 +29,10 @@ reverify: "bash tools/run_lua_local.sh && bash tools/check_inter_match_gap_captu
 
 # Lua inter-match gap implementation plan
 
-`INTER-MATCH-GAP-CAPTURE.6.0` is behavior-free. Repository-routed probes produce the same result on PUC Lua and
-LuaJIT: numeric `Rule[0]` selects normally, while named declarations, named selectors, and `@capture_gaps` remain
-raw invalid body syntax. The four future accessors parse as ordinary action calls and fail at runtime as
-unsupported helpers. The existing primary adapter reports parser compilation failure for the complete future
-syntax.
+At the behavior-free `.6.0` checkpoint, numeric `Rule[0]` selected normally on PUC Lua and LuaJIT, while
+named declarations, named selectors, and `@capture_gaps` remained raw invalid body syntax. The four accessors
+parsed as ordinary action calls and failed as unsupported helpers. The primary adapter reported compilation
+failure for the unimplemented syntax.
 
 The runtime ordering establishes one critical boundary. Existing anonymous split markers and named `@mark(...)`
 compile as rule-slot events attached to the preceding regex index, then fire after its accepted action or target
@@ -74,9 +73,9 @@ retain their current `LS`-before-selection order.
    `target_lifecycle`, `recursion_and_rollback`, `portable_diagnostics`, and `primary_command`. Ordinary,
    canonical, and rooted registration are each exact once per ABI. Only `puc_lua_runtime` and `luajit_runtime`
    advance, taking governance from 5/4/58 to 7/2/60 by appending their two runtime regressions. Ten dormancy
-   mutations become sixteen admission mutations; recurring and public rows remain pending for `.7`.
+   mutations became sixteen admission mutations. The subsequent `.7` leaves completed recurring and public admission.
 
-## Current `.6.5` admission boundary
+## Historical `.6.5` admission boundary
 
 All five implementation/admission leaves are complete. `SpecFile.source_id` is the sole logical static-source carrier and
 defaults to `inline` for legacy constructors/JSON. Direct parsing, both staged layers, normalized JSON, and the
@@ -94,8 +93,8 @@ rule-slot events, generated format 2, and `{label,family}` plans stay byte/shape
 rows truthfully retain their caller-logical source id, while an inline reconstruction uses `inline`; mutating
 either detached projection cannot mutate compiled state.
 
-The final consumer exists at its permanent path and passes 392 assertions on both PUC Lua and LuaJIT when called
-explicitly and through every admitted route: 178 metadata assertions, 33 private native assertions, 46 carrier
+The permanent consumer passed 392 assertions on both PUC Lua and LuaJIT at this checkpoint, explicitly and
+through every admitted route: 178 metadata assertions, 33 private native assertions, 46 carrier
 assertions, 105 independently emitted assertions, and 30 admission assertions. The carrier group
 round-trips normalized `SpecFile` JSON, checks descriptor detachment and provenance, and executes Unicode,
 child-extended, nested, recursive, rollback, and typed-error cases through direct and traced generated entrypoints
@@ -103,11 +102,12 @@ on the same engine. The emitted group calls unchanged `emit_lua_source_v2`, inde
 typed-error modules in fresh children for each ABI, compares native/direct/traced outcomes and exact plans, and
 retains generated trace/source identity. Its workspace, runner, manifest, traces, and child output stay below
 repository-routed `TMPDIR`; the child consumes trace bytes before recursive cleanup and returns them in its JSON
-envelope. The exact executable storage census is 19 owners with three dual-ABI native modules. Sixteen checker-
+envelope. The checkpoint's storage census recorded 19 owners with three dual-ABI native modules. Sixteen checker-
 local admission mutations require consumer identity, exact role order, primary composition, ordinary/canonical/
 rooted multiplicity and order, later-public ownership, and facade absence. Native, carrier, independently emitted,
-and primary roles execute through the same invocation/token authority; both Lua runtime rows are admitted at
-7/2/60, while recurring/public rows remain pending.
+and primary roles execute through the same invocation/token authority. Private admission recorded 7/2/60.
+[[inter-match-gap-recurring-public-closeout-plan]] records the subsequent recurring and public rollout,
+which reached 9 complete / 0 pending with 63 mutations at closeout.
 
 ## Existing authorities to preserve
 

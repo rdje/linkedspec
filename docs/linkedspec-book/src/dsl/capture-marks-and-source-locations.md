@@ -1152,7 +1152,8 @@ generated parity. Admission `.2.4` runs that complete consumer in canonical CI a
 promotes only `perl_runtime`, and advances the checker to 56 mutations without outward public admission.
 Rust `.3.5`, Dart `.4.5`, Julia `.5.5`, and shared Lua `.6.5` add the exact primary-command role, admit their
 complete nine-role consumers to ordinary and canonical execution, and run once after their preceding runtime in
-the rooted route. Only their private runtime rows advance. Julia's admitted ledger exercises native execution, normalized ordinary
+the rooted route. Those leaves advanced private runtime rows. `.7.1-.7.3` completed recurring and public admission,
+including the shared Lua consumer on PUC Lua and LuaJIT. Julia's admitted ledger exercises native execution, normalized ordinary
 reconstruction, descriptor provenance, generated-v2 plan execution, independently loaded emitted source,
 target lifecycle, recursion/rollback isolation, portable diagnostics, and the existing primary CLI adapter in
 declared order. Its preceding `.5.1-.5.4` stages retain 105 metadata, 33 native, 46 carrier, and 105 emitted

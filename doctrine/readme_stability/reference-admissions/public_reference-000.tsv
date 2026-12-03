@@ -20,7 +20,7 @@ docs/linkedspec-book/src/development/regression-fixtures.md	DART-STARTUP-READING
 docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md	LUA-STARTUP-READING.2.18.1	729dee68ec0496f5713f3ef9ca7783e32de16976233a77fa0eb9f681add78905
 docs/linkedspec-book/src/dsl/action-model-and-helper-surface.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f72bd0aafa79c016a81ef37c8bbc24973cd55ae1ac8fa5bb39484af04a1ebfe3
 docs/linkedspec-book/src/dsl/actionir-lowering-mental-model.md	DART-STARTUP-READING.2.24.2	d0cd90527b94e0b9365a7f4919713fb8fe9335fc58d8415e0d55b44189ea8279
-docs/linkedspec-book/src/dsl/capture-marks-and-source-locations.md	DART-STARTUP-READING.2.24.2	ecabc4091b005b92c6a560fea9c69d01ada34e635df1114d761942ea6ca2d876
+docs/linkedspec-book/src/dsl/capture-marks-and-source-locations.md	LUA-STARTUP-READING.2.1.8	9dd727546b3355d23ed35583d315fb356f9a74effc93c371b9087202c35da023
 docs/linkedspec-book/src/dsl/declaration-helper-reference.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	3a3e2430de60f898ac2167d47612e1378f4f49e478cee8576816da28d9d4641a
 docs/linkedspec-book/src/dsl/fluent-and-block-forms.md	LUA-STARTUP-READING.2.2.4.4	616502ed4ba05b8b2816a57d9cfbadeefa98c71417528fbbcbbeaef3e0548d68
 docs/linkedspec-book/src/dsl/source-boundary-helper-reference.md	LUA-STARTUP-READING.2.13.3	89f6494d8379276465e0fc5064995eb073b50dd22997243bfa399113dbe9c003

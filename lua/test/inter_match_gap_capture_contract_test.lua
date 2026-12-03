@@ -4,7 +4,7 @@
 -- source identity, private native state/lifecycle, normalized reconstruction,
 -- compatible descriptors, generated-v2 execution, and independently loaded
 -- emitted-source execution, existing-primary parity, and exact nine-role
--- composition on both Lua ABIs. Recurring/public admission remains owned by `.7`.
+-- composition on both Lua ABIs. `.7.1-.7.3` completed recurring and public admission.
 
 local linkedspec = require("linkedspec")
 local json = linkedspec.json

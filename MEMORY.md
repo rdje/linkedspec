@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `a35c8106a68ce6ef74ba7ae4b301477327e602fe` — clean activation for Lua function and callable guidance.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.1.7`, subject `LUA-STARTUP-READING.2.1.7: align Lua function and callable guidance`.
-- active_work_unit: `LUA-STARTUP-READING.2.1.8` owns Lua gap-capture rollout guidance from .1.31.
+- activation_commit: `74919a43009fbc99098606bed23690db5e71d9d8` — clean activation for Lua gap-capture documentation.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.1.8`, subject `LUA-STARTUP-READING.2.1.8: date completed Lua gap capture rollout`.
+- active_work_unit: `LUA-STARTUP-READING.2.1.9` owns Lua MCP implementation and admission guidance from .1.33.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Date the superseded Lua gap-capture rollout pointers and preserve the original proof.
+- next_action: Date superseded Lua MCP implementation and admission claims against the current admitted owner.
 - in_flight_uncommitted: None.
-- latest_checkpoint: Lua function and callable guidance follows current descriptors and emitted carriers. The projection example passes on both hosts. Trace repair .2.30.6 is closed and GitHub About is published under REPO-HYGIENE.28. Independent .2.28.3/.2.29.3 and .2.32.2 through .2.35.2 remain deferred.
-- current_home: The .1.31 task entry and `docs/knowledge/inter-match-gap-lua-implementation-plan.md` own the next guidance.
+- latest_checkpoint: Lua gap-capture guidance dates private admission and points to complete public and recurring proof. Trace repair .2.30.6 is closed and GitHub About is published under REPO-HYGIENE.28. Independent .2.28.3/.2.29.3 and .2.32.2 through .2.35.2 remain deferred.
+- current_home: The .1.33 task entry and `docs/knowledge/lua-native-mcp-server-plan.md` own the next guidance.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
