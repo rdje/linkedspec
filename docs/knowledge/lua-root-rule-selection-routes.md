@@ -40,7 +40,8 @@ an unknown rule.
 
 Trace and error wrappers preserve selection identity. Low trace records requested selector or `<default>`,
 effective rule, and basis. A failed selection records `effective=<none>` plus portable stage/code and creates no
-parse scope. Loader and generated boundaries preserve zero-rule and unknown-selection identities without
+parse scope. A writer failure during that rejection preserves the original selection diagnostic and the retained
+decision. Loader and generated boundaries preserve zero-rule and unknown-selection identities without
 specializing unrelated failures. PUC Lua and LuaJIT produce the same result, trace, and diagnostic projection.
 
 The authored selection fixtures return distinct values from

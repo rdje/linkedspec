@@ -389,8 +389,9 @@ assert(table.concat(delivered, '', 2) == bytes)
 
 ### Entry-rule diagnostic during failed decision delivery
 
-At `e040ce4df`, both hosts lose the entry-rule diagnostic if delivery of the rejection decision fails before parse
-scope entry. `interpreter.runtime_parse` emits the decision before it raises the typed error. `.2.30.6` owns the repair.
+At `e040ce4df`, a rejection writer failure replaced the entry-rule diagnostic on both hosts before parse scope entry.
+`.2.30.6` protects delivery of a rejected selection before raising its original diagnostic. The native and emitted
+regressions are in `lua/test/root_rule_selection_routes_test.lua`. The following probe captures the old behavior.
 
 ```lua
 local ls = require('linkedspec')

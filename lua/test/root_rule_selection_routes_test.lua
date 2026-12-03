@@ -309,6 +309,51 @@ with_temp_directory(function(root)
   check_contains(failure_event.details, "code=entry_rule_not_found", "generated failure code")
   check_contains(table.concat(output), "lua_runtime:entry_rule_selection", "generated failure trace output")
 
+  local engine = linkedspec.runtime_engine(compiled)
+  local failed_route_path = root .. "/failure.lua"
+  write_file(failed_route_path, linkedspec.emit_lua_source_v2(compiled, identity))
+  local emitted = assert(loadfile(failed_route_path))()
+  local writer_failure = {}
+  local function failing_emitter()
+    return linkedspec.trace_emitter(linkedspec.trace_config_enabled(linkedspec.TRACE_LOW), {
+      stdout_writer = function() error(writer_failure, 0) end,
+    })
+  end
+  for _, route in ipairs({
+    { name = "native", execute = function(options) return linkedspec.runtime_parse(engine, "x", options) end,
+      diagnostic = function(failure)
+        if linkedspec.is_runtime_interpreter_error(failure) then
+          return linkedspec.interpreter.to_json(failure.diagnostic)
+        end
+      end },
+    { name = "emitted", execute = function(options) return emitted.execute("x", options) end,
+      diagnostic = function(failure)
+        if linkedspec.is_generated_source_error(failure) then
+          return linkedspec.generated_source_error_to_json(failure)
+        end
+      end },
+  }) do
+    local healthy_trace = trace_emitter()
+    local healthy_ok, healthy_failure = pcall(route.execute, { top_rule = "Missing", trace = healthy_trace })
+    local failed_trace = failing_emitter()
+    local failed_ok, failed_delivery = pcall(route.execute, { top_rule = "Missing", trace = failed_trace })
+    local expected = route.diagnostic(healthy_failure)
+    local actual = route.diagnostic(failed_delivery)
+    check_equal(healthy_ok, false, route.name .. " healthy writer rejects missing rule")
+    check_equal(failed_ok, false, route.name .. " failing writer still rejects missing rule")
+    check_equal(expected and expected.code, "entry_rule_not_found", route.name .. " original selection code")
+    check_same_json(actual or json.null, expected, route.name .. " failed delivery preserves selection diagnostic")
+    check_equal(#linkedspec.trace_events(failed_trace), 1, route.name .. " no parse scope on rejection")
+    check_equal(selection_event(failed_trace, route.name).details, selection_event(healthy_trace, route.name).details,
+      route.name .. " rejected decision details persist")
+  end
+  local accepted, sole_writer_error = pcall(linkedspec.runtime_parse, engine, "x", {
+    top_rule = "Earlier",
+    trace = failing_emitter(),
+  })
+  check_equal(accepted, false, "successful selection exposes failed delivery")
+  check_equal(sole_writer_error == writer_failure, true, "successful selection writer failure identity")
+
   local empty = linkedspec.compile_spec(linkedspec.spec_ast.spec_file({ rules = {} }), { validate_source = false })
   local zero_generated_ok, zero_generated = capture(function()
     return linkedspec.execute_generated_parser_v2(empty, {}, "", identity, { top_rule = "Missing" })

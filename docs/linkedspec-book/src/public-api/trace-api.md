@@ -465,9 +465,9 @@ assert(#ls.trace_events(emitter) == 0 and #ls.trace_lines(emitter) == 0)
 ```
 
 Entry selection runs before the parse scope opens. If a requested rule is missing
-and the writer also fails while reporting the rejection, the native path can
-lose `entry_rule_not_found`. The generated path can report `generated_execution_failed`
-in its place. Lua `.2.30.6` owns that decision-delivery repair.
+and the trace writer also fails while reporting the rejection, native and emitted
+execution still report `entry_rule_not_found`. The emitter retains the rejection
+decision. A writer failure during successful selection still reaches the caller.
 
 ## Future variant trace parity checklist
 

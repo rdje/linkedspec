@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-03 — verify Lua entry-rule diagnostic precedence
+
+The native and emitted writer-failure cases both fail before the repair. The
+124 route and 99 core assertions pass afterward on both Lua hosts. The shared
+root contract check and mdBook pass.
+
 ## 2026-12-03 — independently replay Lua trace scope cleanup
 
 Both hosts pass the committed trace selection and the independent nested,

@@ -846,11 +846,10 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Status: `pending`
   Goal: Correct stale present-tense Lua README, canonical guidance and stale source comments while preserving historical evidence.
   Completed `.2.1.1-.5` scope: README, frontend, loader, staged and trace guidance. Exact closed intake and its source pointers remain at `1489d3dde:docs/tasks/LUA-STARTUP-READING.md`.
-  Children: `.2.1.1`, `.2.1.2`, `.2.1.3`, `.2.1.4`, `.2.1.5`
+  Children: `.2.1.1-.2.1.6`
   Dependencies: Startup .3/.4/.5 and the complete Lua README reading before source-document repair.
-  Reading .1.28 extension: lua-unicode-rule-label-implementation-plan metadata line19 and final paragraph still describe source/outcome planning .10.7.2.0 as next despite the current admitted semantic owners. Date or qualify these two precise forward pointers under this existing repair; preserve the historical classifier, route, identity, negative-isolation and recomposition results, and the explicitly superseded preflight. Exact current reading and verification: docs/knowledge/lua-unicode-casing-properties-and-rule-label-reading.md.
+  Readings `.1.28/.1.30`: `.2.1.6` owns superseded rule-label and fluent planning pointers. Exact intake at `42f638cdb:docs/tasks/LUA-STARTUP-READING.md`.
   Reading .1.29 extension: lua-spec-defined-function-parser, lua-user-function-registry, lua-variadic-v2-signature-state and lua-final-codeblock-metadata retain future descriptor/generated/explicit-callable guidance despite admitted successors. Date those exact later-owner sentences and qualify lua-function-definition-shell-projection sidecar-copy wording against .2.32; preserve original milestones, runtime facts and historical counts.
-  Reading .1.30 extension: lua-body-fluent-suffix-loss ends with source/outcome planning .10.7.2.0 as a future step despite later admitted semantic owners. Qualify that precise forward pointer while preserving the repaired suffix behavior, original milestone counts and current 166-assertion consumer proof.
   Reading .1.31 extension: inter_match_gap_capture_contract_test.lua header lines6-7 and inter-match-gap-lua-implementation-plan metadata/lines77/110 retain private-stage recurring/public-pending guidance despite the explicitly current closed successor and neutral9/0/63/public8/15/10/34. Date or qualify these precise stage boundaries; preserve historical 392=178+33+46+105+30 proof. The metadata assertions span two regions, so the fresh prefix is 106+33+46=185, not a contradictory full-suite count.
   Reading .1.33 extension: lua-native-mcp-server-plan still says Lua will provide the implemented server and gives an unqualified exact 82,543-byte bundle; current binding is 83,166 bytes with an 82,882-byte canonical bundle. lua-mcp-implementation-admission retains shared-rollout-pending body guidance, while the decoded-server successor and fresh admission checker record complete 5/5 implementations, 6/6 runtimes and 141 mutations. Date or qualify these precise current-guidance sentences; preserve the earlier implementation and admission counts.
   Reading .1.34 extension: lua-progressive-span-dispatch-admission and lua-progressive-span-dispatch-carriers retain current pending-recurrence/public metadata despite the closed recomposition successor and fresh 9/9/116 plus public6/12/10/60. lua-recognition-transaction-integration retains a current 243-assertion consumer sentence, superseded by admitted 246 proof. lua-project-data-ssd-storage still describes a two-module build despite its current three-module oracle. Qualify these exact current-guidance statements while preserving their dated implementation counts and unchanged private interfaces.
@@ -939,6 +938,12 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Canonical trigger: Push.
   Verification: Fifteen selected checks and both defect observations per host; book example and render pass.
   Commit: `LUA-STARTUP-READING.2.1.5: qualify Lua trace failure guidance`
+
+- ID: `LUA-STARTUP-READING.2.1.6`
+  Status: `pending`
+  Goal: Date superseded Lua rule-label and fluent planning pointers.
+  Acceptance: Preserve admitted behavior and historical evidence from .1.28 and .1.30.
+  Claim verification: none: Historical documentation alignment.
 
 - ID: `LUA-STARTUP-READING.2.2`
   Status: `done`
@@ -3754,14 +3759,14 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `pending`
 
 - ID: `LUA-STARTUP-READING.2.30`
-  Status: `pending`
-  Goal: Preserve primary trace failures and close scopes on formatter rejection.
-  Dependencies: Startup .3/.4/.5 and supported-PUC .2.2; reading .1.25. Keep existing healthy-writer behavior and caller-owned sink semantics.
-  Evidence: Exact trace observations in the `.2.30.4` card.
+  Status: `done`
+  Goal: Preserve primary failures and balanced trace scopes.
+  Dependencies: Lua startup and .1.25.
+  Evidence: `.2.30.4` card; original plan at `42f638cdb:docs/tasks/LUA-STARTUP-READING.md`.
   Children: `.2.30.1-.2.30.6`.
-  Acceptance: Preserve typed primary errors and balanced scopes. Expose secondary failures through a supported channel if needed. Independent replay remains `.2.30.3`.
-  Verification: `pending`
-  Commit: `pending`
+  Acceptance: Preserve typed primary errors and caller-owned sinks.
+  Verification: Independent scope replay .3 and rejection delivery .6 pass on both hosts.
+  Commit: `LUA-STARTUP-READING.2.30.6: preserve entry-rule diagnostics during trace delivery`
 
 - ID: `LUA-STARTUP-READING.2.30.1`
   Status: `done`
@@ -3795,7 +3800,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Status: `done`
   Activation: `e040ce4dff070687c806296269f29327c0c7f91b`.
   Goal: Verify trace cleanup and failure precedence independently.
-  Dependencies: Startup .3/.4/.5 and supported-PUC .2.2; reading .1.25. .2.30.1/.2/.4/.5 completed.
+  Dependencies: .2.30.1/.2/.4/.5.
   Acceptance: Exact scope at `e040ce4df:docs/tasks/LUA-STARTUP-READING.md`.
   Verification tier: `focused`
   Focused checks: Committed trace selection, independent sink and runtime cases, mdBook.
@@ -3814,7 +3819,7 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Verification tier: `focused`
   Focused checks: Both hosts' selected trace and staged consumers, staged contract checker and mdBook.
   Canonical trigger: Push.
-  Verification: 20 trace cases and 1028 staged assertions per host. RED covers four trace cases, one staged assertion and the sole generated writer's indentation leak.
+  Verification: 20 trace and 1028 staged checks per host; exact RED at `033def745`.
   Commit: `LUA-STARTUP-READING.2.30.4: preserve runtime errors during trace exit`
   TOOLBOX acceptance: Exact closed checklist at `033def745:docs/tasks/LUA-STARTUP-READING.md`.
 
@@ -3833,12 +3838,26 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   TOOLBOX acceptance: Exact closed checklist at `e040ce4df:docs/tasks/LUA-STARTUP-READING.md`.
 
 - ID: `LUA-STARTUP-READING.2.30.6`
-  Status: `pending`
+  Status: `done`
+  Activation: `42f638cdb1292f6970cb3a872607e4a4b452d939`.
   Goal: Preserve entry-rule diagnostics when the rejection decision writer fails.
   Evidence: Exact native and emitted repro in the `.2.30.4` card.
   Acceptance: Keep `entry_rule_not_found` and the retained rejection decision on both Lua hosts.
   Dependencies: .2.30.3.
   Claim verification: none: Deterministic diagnostics.
+  Verification tier: `focused`
+  Focused checks: Both hosts' root core and route consumers, neutral root contract and mdBook.
+  Canonical trigger: Push.
+  Verification: Two RED per host, then 124 route and 99 core assertions pass per host.
+  Commit: `LUA-STARTUP-READING.2.30.6: preserve entry-rule diagnostics during trace delivery`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Native and emitted routes lose the missing-rule diagnostic.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Unprotected rejection decision in `runtime_parse`.
+  - [x] **FIX** — Protect failed selection delivery.
+  - [x] **ADDRESSED (verified)** — Root route JSON matches on both hosts; `mdbook build` passes.
+  - [x] **NO REGRESSION** — Successful selection still reports sole writer failure.
+  - [x] **LOCKSTEP** — Trace book and selection fact updated.
 
 ## Capacity proposal .4.1
 
@@ -3888,7 +3907,7 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.30.6` | `pending` | Preserve entry-rule diagnostics when rejection delivery fails. |
+| 1 | `LUA-STARTUP-READING.2.1.6` | `pending` | Date superseded rule-label and fluent planning guidance. |
 | 2 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
 | 3 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
 | 4 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |

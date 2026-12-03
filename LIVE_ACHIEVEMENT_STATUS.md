@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua trace scope repairs pass independent replay on both hosts.
+Lua trace preserves entry-rule rejection diagnostics when decision delivery fails.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.30.3 independently verifies Lua trace scope cleanup and reproduces a separate pre-scope diagnostic loss.
+LUA-STARTUP-READING.2.30.6 repairs pre-scope diagnostic loss on both Lua hosts and closes the trace repair.
 
 ## Next Action
 
-Repair entry-rule diagnostic precedence under LUA-STARTUP-READING.2.30.6.
+Reconcile rule-label and fluent guidance under LUA-STARTUP-READING.2.1.6.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.30.6 — Native and emitted Lua retain the missing-rule diagnostic if the trace writer fails.
 - LUA-STARTUP-READING.2.30.3 — Independent replay confirms trace scope behavior and partial mirror recovery.
 - LUA-STARTUP-READING.2.30.5 — Failed entries discard only their attempt or close the opened scope on both hosts.
 - LUA-STARTUP-READING.2.30.4 — Native and emitted runtime preserve primary failures during trace exit.
@@ -29,7 +30,6 @@ Repair entry-rule diagnostic precedence under LUA-STARTUP-READING.2.30.6.
 - LUA-STARTUP-READING.2.29.1 — Lua rejects non-string provenance fields and retains explicit source names.
 - LUA-STARTUP-READING.2.30.2 — Both Lua hosts restore standalone and nested trace scopes on invalid formatter results.
 - LUA-STARTUP-READING.2.30.1 — Both Lua hosts preserve the originating failure during a failed trace exit.
-- LUA-STARTUP-READING.2.35.1 — Both Lua hosts check binding presence and value after failed writes.
 
 ## History
 
