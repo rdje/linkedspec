@@ -13,6 +13,7 @@ answers:
   - "can I delete rust target to recover space"
   - "can I delete docs/linkedspec-book/book"
   - "how did the December 3 cleanup verify obsolete mdBook renders"
+  - "where is the latest disk cleanup in the mdBook"
   - "should cleanup delete rgx log files"
   - "should cleanup delete rgx bin files"
   - "which Julia generated artifacts are safe to delete"
@@ -61,6 +62,14 @@ outcomes; generated payloads remain ignored local data. Verify every disposal or
 untracking candidate and preserve unique source data. Default outgoing monitor
 retention is bounded; see [[bounded-outgoing-monitor-retention]]. Old dated custody
 observations below are historical facts, not permission to commit generated output.
+
+## December 4 daily cleanup
+
+`REPO-HYGIENE.30` independently counted the selected render files and their
+allocated blocks. An open index blocked its candidate. The same idle plan
+then removed 14 obsolete renders, while the latest render and all selected
+parents' other entries stayed available. The book displays the dated record
+from `docs/ARTIFACT_CLEANUP.md`. See `docs/claims/REPO-HYGIENE.30.json`.
 
 ## December 3 requested cleanup
 

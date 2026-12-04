@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-04 — retire superseded review book renders
+
+The daily cleanup removed verified idle renders. The book displays the dated
+cleanup record from its maintained source.
+
 ## 2026-12-04 — isolate Perl scalar Array helper inputs
 
 Perl Array helpers no longer read host arrays when given numeric or string

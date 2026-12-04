@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "owner": "REPO-HYGIENE.30",
+  "claims": [
+    {
+      "name": "december-four-verified-book-render-disposition",
+      "statement": "The December 4 cleanup removed 14 obsolete mdBook renders, 1,260 files and 374,738,944 allocated file bytes.",
+      "scope": "The exact reviewed book roots under LinkedSpec project storage at b1aa4fd17. The total is the sum of allocated file blocks reported by macOS. The current book and sibling entries were preserved.",
+      "rederive": {
+        "status": "checked",
+        "command": "Run bash tools/run_python_project_data.sh docs/checkpoints/REPO-HYGIENE.30/prune_renders.py, then the same command with --apply-plan and the reviewed digest.",
+        "granularity": "Exact same-volume file identities, generated layout, allocation, retained reader references, same-user open-file observation and residue.",
+        "result": "Independent find and /usr/bin/stat counted 1,260 files and 374,738,944 bytes. Review and apply matched 0569215a454e59c92a80e78e8c81adb0cdaa6f7425459a5ea7c8e35a7543f046. All selected roots were absent and the current 90-file render and sibling names matched afterward."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "An idle-render cleanup can select a render while its index is held open.",
+        "oracle": "The tracked --check-held-file control holds a real selected index and runs the normal inventory in a child.",
+        "red_control": "The child refused the open .2.1.21 index as an active artifact. After it closed, the exact reviewed plan passed and removed the idle renders."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "REPO-HYGIENE.26",
+        "reason": "The authored recipe, guard, sources and bounded result survive in Git. Original filesystem allocation, open-file state and deleted generated renders cannot be replayed. The repair owner handles retained historical reader inputs."
+      }
+    }
+  ]
+}

@@ -6,7 +6,7 @@ Perl Array helpers keep scalar sources independent of host Array contents.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.98 fixes scalar-source Array helpers in native and emitted execution.
+REPO-HYGIENE.30 retired 14 superseded renders and published the current cleanup record in the book.
 
 ## Next Action
 
@@ -14,6 +14,7 @@ Repair numeric reducer result kinds under SESSION-STARTUP-READING.95.
 
 ## Recent Completions
 
+- REPO-HYGIENE.30 — Retired 14 idle renders after reader and open-file checks.
 - SESSION-STARTUP-READING.98 — Isolates scalar Array helper inputs and preserves existing Array behavior.
 - SESSION-STARTUP-READING.94 — Keeps numeric constructor inputs decimal and independent of host Array slots.
 - LUA-STARTUP-READING.2.7.3 — Retains malformed statement-control fields alongside runtime rule and function context.
@@ -29,7 +30,6 @@ Repair numeric reducer result kinds under SESSION-STARTUP-READING.95.
 - LUA-STARTUP-READING.2.1.20 — Lua observation guidance documents how the runtime supplies callback error values.
 - LUA-STARTUP-READING.2.1.19 — Lua semantic guidance dates private projection and query proof.
 - LUA-STARTUP-READING.2.1.18 — Lua mutation docs distinguish the two wrong-kind diagnostics.
-- LUA-STARTUP-READING.2.1.17 — Lua tree guidance confirms same-kind traversal and compatible reduction continuations.
 
 ## History
 

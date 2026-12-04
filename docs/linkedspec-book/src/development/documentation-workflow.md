@@ -1320,8 +1320,9 @@ verify the target is idle and check the retained executable against its expected
 output. Before retiring a superseded mdBook render, verify the directory against
 its generated layout and check that no retained reader or running process uses
 it. Keep the current render available. Rebuild the manual from its sources with
-`bash tools/run_mdbook_local.sh` and record the disposition in the latest
-artifact cleanup entry, `docs/ARTIFACT_CLEANUP.md`.
+`bash tools/run_mdbook_local.sh` and update `docs/ARTIFACT_CLEANUP.md`.
+
+{{#include ../../../ARTIFACT_CLEANUP.md:3:4}}
 
 An old test tree can contain both generated copies and unique inputs. Match
 copied documents to their source path, mode and blob in Git before removing

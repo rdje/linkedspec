@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `07683fe367c3495723c6be10e52d528d116eb652` — clean activation for Perl scalar Array helper repair.
-- latest_completed_leaf: `SESSION-STARTUP-READING.98`, subject `SESSION-STARTUP-READING.98: isolate Perl scalar Array helper inputs`.
+- activation_commit: `b1aa4fd176fd3277d5191b99fcc1914a13a9c86d` — clean activation for daily render cleanup.
+- latest_completed_leaf: `REPO-HYGIENE.30`, subject `REPO-HYGIENE.30: retire superseded review book renders`.
 - active_work_unit: `SESSION-STARTUP-READING.95` owns Perl numeric reducer result kinds.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
 - next_action: Reproduce and repair numeric reducer result kinds through real array index consumers under .95.
 - in_flight_uncommitted: None.
-- latest_checkpoint: Perl .98 isolates scalar Array helpers and .94 preserves numeric constructor values. Lua .2.7.3 preserves runtime diagnostics and .2.6.2 verifies harray members. REPO-HYGIENE.29 retires obsolete renders and .28 publishes GitHub About.
+- latest_checkpoint: Perl .98 isolates scalar Array helpers and .94 preserves numeric constructor values. Lua .2.7.3 preserves runtime diagnostics and .2.6.2 verifies harray members. REPO-HYGIENE.30 retires obsolete renders and .28 publishes GitHub About.
 - current_home: Startup `.95` and docs/knowledge/perl-numeric-reducer-string-result-kinds.md own numeric reducer results.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
@@ -20,7 +20,7 @@
 - discussion_intake: November26 DBIQNP for PARSER-AUTHORING-APIS.1/.8–.10. Reuse rule/function libraries and distinguish static rule parameters from invocation values. Director prefers AST-level macro expansion for debugging and general examples. Consider frozen resolved facts, hygienic names, expansion inspection with invocation/definition origins, node construction, optional schemas, structural queries and provenance-preserving inspection. Grammar-expansion and returned ASTs retain distinct schemas. Carry this into the next authorized authoring intake; product work continues.
 - maintenance: The task evidence collection is near its byte limit. Route detailed Lua review evidence to the canonical card and recheck pressure before staging. Artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain deferred owners. Managed-wrapper setpgid remains SESSION.7-owned.
 - history_intake: On December 2 the director explicitly authorized the .2.28.1 changelog segment, manifest and catalogue pages as canonical archive records. Automatic review accepted the exact files after that authorization. Segment 4921 matches clean `22834cab8` lines 250–460 of `CHANGES.md`. Generated query output and prior proof candidates remain ignored.
-- cleanup: 2026-12-03T18:04:36Z, REPO-HYGIENE.29 retired obsolete book renders and rebuilt the current book. REPO-HYGIENE.26 owns historical reader replay before further proof-tree disposal.
+- cleanup: 2026-12-04T21:02:13Z, REPO-HYGIENE.30 retired obsolete book renders and rebuilt the manual. REPO-HYGIENE.26 owns historical reader replay before proof-tree disposal.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
 - session_health: Continue product defects with focused checks and defer independent verification until implementation finishes.

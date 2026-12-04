@@ -40,7 +40,18 @@ the durable handoff state current.
 - ID: `REPO-HYGIENE`
   Status: `in_progress`
   Goal: `Repository hygiene — ignore local artifacts and safely reclaim generated caches`
-  Children: `REPO-HYGIENE.1`, `REPO-HYGIENE.2`, `REPO-HYGIENE.3`, `REPO-HYGIENE.4`, `REPO-HYGIENE.5`, `REPO-HYGIENE.6`, `REPO-HYGIENE.7`, `REPO-HYGIENE.8`, `REPO-HYGIENE.9`, `REPO-HYGIENE.10`, `REPO-HYGIENE.11`, `REPO-HYGIENE.12`, `REPO-HYGIENE.13`, `REPO-HYGIENE.14`, `REPO-HYGIENE.15`, `REPO-HYGIENE.16`, `REPO-HYGIENE.17`, `REPO-HYGIENE.18`, `REPO-HYGIENE.19`, `REPO-HYGIENE.20`, `REPO-HYGIENE.21`, `REPO-HYGIENE.22`, `REPO-HYGIENE.23`, `REPO-HYGIENE.24`, `REPO-HYGIENE.25`, `REPO-HYGIENE.26`, `REPO-HYGIENE.27`, `REPO-HYGIENE.28`, `REPO-HYGIENE.29`
+  Children: `REPO-HYGIENE.1`, `REPO-HYGIENE.2`, `REPO-HYGIENE.3`, `REPO-HYGIENE.4`, `REPO-HYGIENE.5`, `REPO-HYGIENE.6`, `REPO-HYGIENE.7`, `REPO-HYGIENE.8`, `REPO-HYGIENE.9`, `REPO-HYGIENE.10`, `REPO-HYGIENE.11`, `REPO-HYGIENE.12`, `REPO-HYGIENE.13`, `REPO-HYGIENE.14`, `REPO-HYGIENE.15`, `REPO-HYGIENE.16`, `REPO-HYGIENE.17`, `REPO-HYGIENE.18`, `REPO-HYGIENE.19`, `REPO-HYGIENE.20`, `REPO-HYGIENE.21`, `REPO-HYGIENE.22`, `REPO-HYGIENE.23`, `REPO-HYGIENE.24`, `REPO-HYGIENE.25`, `REPO-HYGIENE.26`, `REPO-HYGIENE.27`, `REPO-HYGIENE.28`, `REPO-HYGIENE.29`, `REPO-HYGIENE.30`
+
+- ID: `REPO-HYGIENE.30`
+  Status: `done`
+  Goal: Retire obsolete review book renders and refresh the daily record.
+  Acceptance: Preserve current and named renders; remove only the reviewed idle generated roots.
+  Verification tier: `focused`
+  Focused checks: Reader and liveness guards, independent stat, residue and book.
+  Canonical trigger: Final clean push.
+  Claim verification: `docs/claims/REPO-HYGIENE.30.json`
+  Verification: Held-file refusal, exact 14-root disposal, retained entries and rendered record pass.
+  Commit: `REPO-HYGIENE.30: retire superseded review book renders`
 
 - ID: `REPO-HYGIENE.29`
   Status: `done`
@@ -473,9 +484,7 @@ the durable handoff state current.
 
 | Date | Leaf | Checks | Result |
 | --- | --- | --- | --- |
-| `2026-10-24` | `REPO-HYGIENE.22` | Dated 2026-10-24T20:34:23.372982+00:00 review retains 23966 parent candidates/23129277530 bytes and six explicit Rust locations; zero artifact removals. Independent population/lstat, traversal controls and five metadata denials pass; book95/actual missing-marker RED and three actual input denials/bypass/restoration pass. | PASS — current book/Perl syntax and final readers; normal focused hooks govern landing. |
-| `2026-10-11` | `REPO-HYGIENE.16` | Guarded actual census/fresh lstat, size/traversal/four channel controls, preceding readonly baseline; histories/Knowledge/memory/claims/diff/hooks | PASS — dated retained snapshot/zero removals; source-established proof-routing repair .10 next. |
-| `2026-10-10` | `REPO-HYGIENE.15` | Guarded actual parent/Rust census, fresh per-file lstat, size/traversal/four channel controls, Git attribution audit; memory/Knowledge/history/claims/diff/hooks | PASS — dated retained snapshot; zero removals; two commit projections repaired. |
+| `2026-10-10–24` | `.15`, `.16`, `.22` | Exact dated checks retained at `b1aa4fd17:docs/tasks/REPO-HYGIENE.md` and in their claims. | PASS, zero removals. |
 | `2026-10-09` | `REPO-HYGIENE.14` | Guarded actual census/review, independent metadata and size/boundary/channel controls; memory/Knowledge/history/claims/diff/hooks | PASS — dated retained snapshot; zero removals. |
 | `2026-10-08` | `REPO-HYGIENE.13` | Actual census/live lstat/source guards/boundary fixtures/claim preservation; memory/Knowledge/history/diff and normal doctrines | PASS — dated retained snapshot; zero removals. |
 | `2026-10-08` | `REPO-HYGIENE.12` | Original/qualified card and current book review; unchanged production/test/CI paths; memory/Knowledge/history/diff and normal doctrines | Historical lifecycle qualification only; no new measurement. |

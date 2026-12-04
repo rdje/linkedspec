@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-04 — retire superseded review book renders
+
+REPO-HYGIENE.30 matched independent file and allocation counts to the
+reviewed plan. The open-file control refused one render. After removal, the
+current render and other entries in selected parent directories matched.
+The cleanup record is included in the book's development chapter.
+
 ## 2026-12-04 — isolate Perl scalar Array helper inputs
 
 Startup .98 reproduced numeric and quoted scalar host-array reads through
