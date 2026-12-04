@@ -5624,7 +5624,11 @@ my $lower_numeric_array_reducer_source_expr = sub {
 
   if ($kind eq 'number') {
    my $source = $node->{source};
-   return $source if defined($source) && $source =~ /\A-?\d+(?:\.\d+)?\z/o;
+   if (defined($source) && $source =~ /\A-?\d+(?:\.\d+)?\z/o) {
+    # DSL numerals are decimal even when Perl would read an octal integer.
+    $source =~ s/\A(-?)0+(?=[0-9])/$1/;
+    return $source;
+   }
    return defined($node->{value}) ? (''.$node->{value}) : undef;
   }
   return $ast_string_source_node->($node) if $kind eq 'string';

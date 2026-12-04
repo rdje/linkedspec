@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua runtime diagnostics retain structured statement-control details.
+Perl numeric array constructors and their consumers preserve authored values.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.7.3 fixes lost diagnostic fields with focused checks on both runtimes.
+SESSION-STARTUP-READING.94 preserves Perl numeric array values in native and emitted execution.
 
 ## Next Action
 
-Verify attached switch diagnostics under LUA-STARTUP-READING.2.7.2.
+Isolate bare Number inputs to Perl Array helpers under SESSION-STARTUP-READING.98.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.94 — Keeps numeric constructor inputs decimal and independent of host Array slots.
 - LUA-STARTUP-READING.2.7.3 — Retains malformed statement-control fields alongside runtime rule and function context.
 - LUA-STARTUP-READING.2.6.2 — Verifies exact harray member spans and valid container results on both runtimes.
 - LUA-STARTUP-READING.2.5.2 — Verifies quoted boundaries and generated quote equivalence on both runtimes.
@@ -29,7 +30,6 @@ Verify attached switch diagnostics under LUA-STARTUP-READING.2.7.2.
 - LUA-STARTUP-READING.2.1.18 — Lua mutation docs distinguish the two wrong-kind diagnostics.
 - LUA-STARTUP-READING.2.1.17 — Lua tree guidance confirms same-kind traversal and compatible reduction continuations.
 - LUA-STARTUP-READING.2.1.16 — Lua trace guidance gives the portable stage and code for both entry failures.
-- LUA-STARTUP-READING.2.1.15 — The emitted book example preserves fixed and variadic values.
 
 ## History
 

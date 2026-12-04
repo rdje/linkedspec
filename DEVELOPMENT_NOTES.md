@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-04 — preserve Perl numeric array constructor values
+
+Startup .94 reproduced host Array reads in native and emitted parsers.
+The wrapped-symbol classifier declines digit-only constructor arguments.
+Typed numeric code emits decimal values for padded source. The direct
+constructor and AST suites, fresh book module and render cover the changed
+paths. Startup .98 owns distinct bare-number helper behavior.
+
 ## 2026-12-04 — retain Lua statement-control diagnostic fields
 
 LUA-STARTUP-READING.2.7.3 reproduced loss of nested diagnostic fields on both

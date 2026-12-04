@@ -182,8 +182,9 @@ sub _extract_array_symbol_name {
  $token = $trim_action_ir_value->($token);
  return undef unless defined($token) && length($token);
  if ($token =~ /^array\s*\(\s*(\w+)\s*\)$/o) {
-  return undef if _is_reserved_array_symbol_name($1);
-  return $1;
+  my $name = $1;
+  return undef if $name =~ /\A\d+\z/o || _is_reserved_array_symbol_name($name);
+  return $name;
  }
  if ($token =~ /^(\w+)$/o) {
   return undef if _is_reserved_array_symbol_name($1);

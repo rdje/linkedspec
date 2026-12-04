@@ -2129,16 +2129,25 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Commit: `SESSION-STARTUP-READING.93 - record retained artifact census`
 
 - ID: `SESSION-STARTUP-READING.94`
-  Status: `pending`
+  Status: `done`
   Goal: Repair Perl single numeric array constructor literals misread as aggregate binding names.
-  Dependencies: Finish .91, due artifact census .93 and legacy verification-cost repair .92 cleanly, then this constructor repair before .51.
-  Planned tier: focused for a bounded Perl constructor lowering correction; canonical for governed contract or infrastructure movement.
-  Planned focused proof: Public Get/call_spec_handler_subst and native/fresh emitted RED/GREEN for array(3) versus [3], zero/negative/decimal/string/boolean/null and multi-argument controls, function scope, exact one-identifier retirement, numeric reducers and direct-dependent constructor tests; complete Phase0 and executed book source.
-  Planned canonical boundary: Any neutral contract/format/gate/storage change and final clean push.
-  Acceptance: Numeric constructor arguments are values, not host aggregate names; existing selector retirement and array-valued helper semantics remain exact. Audit neighboring shared-name consumers through public probes and own confirmed independent repairs.
-  Evidence: .91 final compatibility extension exposes array(3) -> [] and sum(array(3)) ->0. Public call_spec_handler_subst emits return [@3], while sum([3]) emits [3] and returns3. Clean49678 loaded explicitly reproduces the failing constructor controls across all six reducers; this predates .91. MethodLowering's final array(...) compatibility path extracts a name before lowering the argument and accepts digit-only names through its legacy word regex. The reducer fast-path guard does not change the constructor owner.
-  Scope: .91 keeps the correct single literal [3] as its reducer acceptance control; it does not bless the constructor failure or widen its production patch. Current public constructor boundary is documented until this required repair.
-  Commit: `pending`
+  Dependencies: .91, .92 and .93 complete.
+  Acceptance: Preserve numeric values through constructors and their consumers, including decimal zero padding. Retain one-identifier selector rejection.
+  Evidence: `docs/knowledge/perl-single-numeric-array-constructor.md`; original entry at `16d0a894c:docs/tasks/SESSION-STARTUP-READING.50-99.md`.
+  Verification tier: `focused`
+  Focused checks: Native, emitted, constructor/AST tests and book.
+  Canonical trigger: Final clean push.
+  Claim verification: none: Deterministic API cases.
+  Verification: Native and emitted RED/GREEN; 52 focused tests plus exact book output.
+  Commit: `SESSION-STARTUP-READING.94: preserve Perl numeric array constructor values`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Constructor reads host data.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Extractor accepts digit names.
+  - [x] **FIX** — Emit numeric values with decimal semantics.
+  - [x] **ADDRESSED (verified)** — Native and emitted agree.
+  - [x] **NO REGRESSION** — Primitive and function controls.
+  - [x] **LOCKSTEP** — Exact book source and render.
 
 - ID: `SESSION-STARTUP-READING.95`
   Status: `pending`
@@ -2182,3 +2191,11 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **ADDRESSED (verified)** — Typed exact cases, inline/file CLI and loader PASS.
   - [x] **NO REGRESSION** — Comments, siblings, legacy Raw and direct suites PASS.
   - [x] **LOCKSTEP** — Book examples executed and rendered. Julia .2.20.2 resumes next.
+
+- ID: `SESSION-STARTUP-READING.98`
+  Status: `pending`
+  Goal: Isolate bare-number Perl Array helper inputs from host Array slots.
+  Dependencies: After constructor .94 and before numeric-result .95.
+  Evidence: Public Get with localized `@main::3` makes `first(3)` return its element and `count(3)` return 1. `last(3)` lowers to invalid numeric-array syntax.
+  Acceptance: Preserve each public empty/rejection policy and actual Array behavior across native and emitted execution.
+  Commit: `pending`

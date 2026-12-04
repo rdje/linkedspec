@@ -372,10 +372,20 @@ On input `x`, the result is:
 
 The function-local assignment is separated from `return(...)` by its newline;
 a line-ending `;` is optional and valid. See [statement separators](fluent-and-block-forms.md#statement-separators).
-For one bare value, use `[value]`: exact `array(value)` remains removed selector syntax. A separate current
-Perl constructor defect makes `array(3)` return `[]`; use `[3]` for a single numeric
-literal. The constructor repair is tracked under `SESSION-STARTUP-READING.94`;
-multiple numeric arguments such as `array(3,1,2)` work.
+For one bare value, use `[value]`. Exact `array(value)` is retired selector syntax.
+
+Single numeric arguments construct a one-element array. In the Perl backend,
+leading zeroes in these numeric literals still denote decimal values.
+
+```text
+Value:: I {
+    return([array(3), sum(array(3)), array(08), [010]])
+}
+```
+
+The result is `[[3],3,[8],[10]]`. A quoted numeric spelling keeps its string
+kind, so `array("3")` returns `["3"]`. Regenerate Perl parser sources emitted
+before the constructor fix to pick up the corrected lowering.
 
 ### Nested values in hash constructors
 

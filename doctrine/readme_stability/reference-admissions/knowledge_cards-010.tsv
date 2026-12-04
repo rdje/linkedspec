@@ -6,7 +6,7 @@ docs/knowledge/perl-semantic-introspection-authority-map.md	TYPE-REFERENCE-BOOK.
 docs/knowledge/perl-semantic-query-evaluator.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	cfda07af5a3825a4cd82409f45c0cb11f940237ff4f65e7f38ab67dd5b8d7868
 docs/knowledge/perl-semantic-runtime-observation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	e910e571a1a501c0bdc18d56700414dbd26f09ac05e0b969f686e1fba2e5e5b5
 docs/knowledge/perl-semantic-static-projection.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b40e30bb25a9f8af7705f829707a6b5c1cb50c9c45543cde78e9e6a40ae5c2e5
-docs/knowledge/perl-single-numeric-array-constructor.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	4272a587f9fda6be54390631da9f955be5f65d77a0eafd24cc8196bb7433b63f
+docs/knowledge/perl-single-numeric-array-constructor.md	SESSION-STARTUP-READING.94	58843007498d2d3ecaab5234fe5d6c63ae1e97a7754348c75da77d5156564f51
 docs/knowledge/perl-slash-call-outer-block-validation.md	SESSION-STARTUP-READING.54.1	b707897a86d356e0aca387e4c177c4cb1b33ca6b7519e4da89a43befad3a50ee
 docs/knowledge/perl-sort-comparator-working-variable-capture.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b3faba1bb3168d8eb9eb194067cdb7ca225f93e2e2d7e7d578072ad258f353b5
 docs/knowledge/perl-sorted-values-scalar-host-isolation.md	TYPE-REFERENCE-BOOK.1.2.23.3.76.1	e740c253650a1ca1edc9007571f30770e7eb678134d5ade8cc1a691b9548b43e

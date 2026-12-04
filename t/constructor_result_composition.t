@@ -133,4 +133,27 @@ subtest 'needed Hash key failure precedes consumer' => sub {
 
 check_source('computed_key_forms',q|Value:: I {names=["idx"];meta={"key":"field"};return([hash("k".cat("x"),1),hash(names[0],2),hash(meta["key"],3),hash({return("block")},4),hash(cat("c","all"),5)])}|,'x',$json->decode(q|[{"kx":1},{"idx":2},{"field":3},{"block":4},{"call":5}]|),0,'Value');
 check_source('bare_tag_policy',q|Value:: I {token="changed";return(hash(token,1))}|,'x',$json->decode(q|{"token":1}|),0,'Value');
+
+{
+    no strict 'refs';
+    local @{'main::3'} = ('outside-slot');
+    check_source('single_numeric_array_constructor', <<'SPEC', 'x',
+Value:: I {
+    return([array(3), array(0), array(-3), array(3.5), array("3"), array(false),
+        array(undef), array(3,1,2), [3], sum(array(3)), count(array(3)),
+        first(array(3)), copy(array(3)), array(3).count()])
+}
+SPEC
+        $json->decode(q|[[3],[0],[-3],[3.5],["3"],[false],[null],[3,1,2],[3],3,1,3,[3],1]|), 0, 'Value');
+    is_deeply(\@{'main::3'}, ['outside-slot'], 'constructor leaves the host Array slot alone')
+        unless @ARGV && !grep { $_ eq 'single_numeric_array_constructor' } @ARGV;
+}
+
+check_source('decimal_array_constructor_values', <<'SPEC', 'x',
+fn build(value) {
+    return([array(3), array(08), array(-010), array(010,08,value)])
+}
+Value:: I { return([build("scope"), [08,010,-010]]) }
+SPEC
+    $json->decode(q|[[[3],[8],[-10],[10,8,"scope"]],[8,10,-10]]|), 0, 'Value');
 done_testing();
