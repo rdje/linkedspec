@@ -489,6 +489,30 @@ Quote fixed field names because keys are expressions. A nonempty brace
 expression with no top-level pair is an eager block. A colon inside a string
 or nested value stays part of that value.
 
+Compiled and generated execution preserve the complete nested harray. For
+example, the colon in `"a:b"` stays inside the array item.
+
+```lua
+local linkedspec = require("linkedspec")
+local source = [[
+Top::
+ /x/
+ E { return({ "key": 1, "nested": { "name": "é", "items": [1, "a:b"] } }) }
+]]
+local compiled = linkedspec.compile_spec(linkedspec.parse_spec(source))
+local load_chunk = loadstring or load
+local generated = assert(load_chunk(linkedspec.emit_lua_source_v2(compiled, "harray.spec")))()
+assert(linkedspec.json.encode(generated.execute("x")) ==
+  '{"key":1,"nested":{"items":[1,"a:b"],"name":"é"}}')
+```
+
+Normal and reconstructed compilation reject
+`return({ "é": 1, mystery_probe() })` at the half-open action span `[17, 32)`.
+The diagnostic points to `mystery_probe()` because it has no top-level colon.
+Compilation checks the member even with `validate_source = false`. When a
+generated module loads a malformed embedded `SpecFile`, the error identifies
+the source and carries the underlying parser error text.
+
 ### Inspect static diagnostics in an attached switch
 
 The contract resolver walks the whole attached body in source order. It

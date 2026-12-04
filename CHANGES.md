@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-04 — verify complete Lua harray members
+
+LUA-STARTUP-READING.2.6.2 verifies the former member omissions, exact source
+spans, and nested harray results across the supported Lua routes. The book
+shows a complete nested harray through generated execution.
+
 ## 2026-12-04 — verify complete Lua quoted literals
 
 LUA-STARTUP-READING.2.5.2 verifies malformed quoted values through compilation,

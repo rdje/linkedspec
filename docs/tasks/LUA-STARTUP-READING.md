@@ -1573,14 +1573,14 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — Both book examples PASS.
 
 - ID: `LUA-STARTUP-READING.2.6`
-  Status: `pending`
-  Goal: Reject incomplete harray literal members instead of silently losing authored content.
-  Evidence: .1.4 pure parser/resolver probes on measured PUC 5.5.1 and LuaJIT accept both { key: 1, mystery_probe() } and { mystery_probe(), key: 1 } as one-entry hash_literal values with ok=true and no mystery_probe AST node or diagnostic. The lone { mystery_probe() } control retains a block and unknown_helper. action_parser.lua's brace classifier appends only comma parts containing a separator and returns a hash as soon as any pair exists, silently skipping other parts.
+  Status: `done`
+  Goal: Reject incomplete harray literal members.
+  Evidence: `docs/knowledge/lua-parser-authority-reading-and-member-omission.md`; original entry at `65783036:docs/tasks/LUA-STARTUP-READING.md`.
   Children: `.2.6.1`, `.2.6.2`
-  Dependencies: Startup .3/.4/.5 before source repair; .2.2 for declared-primary conformance.
-  Acceptance: Account for every authored literal member or produce a precise diagnostic; preserve empty and valid colon harrays, eager blocks, nested values, helper hash construction and retired fat-arrow guidance. Do not invent mixed block/harray syntax.
-  Verification: `pending`
-  Commit: `pending`
+  Dependencies: See original entry.
+  Acceptance: Preserve harray members and eager blocks.
+  Verification: `.2.6.2` passes on both hosts.
+  Commit: `.2.6.2`
 
 - ID: `LUA-STARTUP-READING.2.6.1`
   Status: `done`
@@ -1605,12 +1605,25 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — Verify normal compile/runtime and execute/render the book.
 
 - ID: `LUA-STARTUP-READING.2.6.2`
-  Status: `pending`
-  Goal: Independently verify harray member completeness and close its repair.
-  Dependencies: .2.6.1 committed cleanly; declared-primary identity available.
-  Acceptance: Repeat exact source controls through direct ActionIR and supported compiled/reconstructed/generated entrypoints, prove no semantic member is lost, preserve existing valid harray semantics and update the public limitation after component proof.
-  Verification: `pending`
-  Commit: `pending`
+  Status: `done`
+  Goal: Verify Lua harray member completeness.
+  Dependencies: Clean .2.6.1 and supported Lua hosts.
+  Scope: Harray member fixture and integration book.
+  Acceptance: Exact spans and complete values on supported routes.
+  Verification tier: `canonical`
+  Focused checks: Historical replay, dual-ABI routes and book.
+  Canonical trigger: Parent closeout requires staged CI proof.
+  Claim verification: none: Authored deterministic correctness cases.
+  Verification: Both hosts pass replay, fixture and book.
+  Commit: `LUA-STARTUP-READING.2.6.2: verify complete Lua harray members`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Original parser drops seven members.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Only separated parts retained.
+  - [x] **FIX** — Verify the existing member guard via public routes.
+  - [x] **ADDRESSED (verified)** — Dual-ABI carrier fixture PASS.
+  - [x] **NO REGRESSION** — Valid nested and empty values agree.
+  - [x] **LOCKSTEP** — Both book examples PASS.
 
 - ID: `LUA-STARTUP-READING.2.7`
   Status: `pending`
@@ -4116,25 +4129,24 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
-| 2 | `LUA-STARTUP-READING.2.7.2` | `pending` | Verify switch diagnostics and preflight across supported carriers after implementation. |
-| 3 | `LUA-STARTUP-READING.2.8.2` | `pending` | Independently verify iteration field forwarding after implementation. |
-| 4 | `LUA-STARTUP-READING.2.8.4` | `pending` | Independently verify direct and adapter option tables after implementation. |
-| 5 | `LUA-STARTUP-READING.2.8.6` | `pending` | Independently verify matching and registers after implementation. |
-| 6 | `LUA-STARTUP-READING.2.8.8` | `pending` | Independently verify MCP constructor callers after implementation. |
-| 7 | `LUA-STARTUP-READING.2.8.10` | `pending` | Independently verify generated options after implementation. |
-| 8 | `LUA-STARTUP-READING.2.8.12` | `pending` | Independently verify parser and loaded options after implementation. |
-| 9 | `LUA-STARTUP-READING.2.8.14` | `pending` | Independently verify validator and compilation options after implementation. |
-| 10 | `LUA-STARTUP-READING.2.8.16` | `pending` | Independently verify staged seed carriers after implementation. |
-| 11 | `LUA-STARTUP-READING.2.8.18` | `pending` | Independently verify registry routes after implementation. |
-| 12 | `LUA-STARTUP-READING.2.8.20` | `pending` | Independently verify trace admission and sinks after implementation. |
-| 13 | `LUA-STARTUP-READING.2.8.22` | `pending` | Independently verify function option routes after implementation. |
-| 14 | `LUA-STARTUP-READING.2.8.24` | `pending` | Independently verify parser admission and caching after implementation. |
-| 15 | `LUA-STARTUP-READING.2.8.26` | `pending` | Independently verify classifier positions and callers after implementation. |
-| 16 | `LUA-STARTUP-READING.2.8.28` | `pending` | Independently verify active-name path admission and recursion. |
-| 17 | `LUA-STARTUP-READING.2.10.2` | `pending` | Independently verify child push across carriers. |
-| 18 | `LUA-STARTUP-READING.2.11.2` | `pending` | Independently verify integer copies across carriers. |
-| 19 | `LUA-STARTUP-READING.2.12.2` | `pending` | Independently verify finite recognition across carriers. |
+| 1 | `LUA-STARTUP-READING.2.7.2` | `pending` | Verify switch diagnostics and preflight across supported carriers after implementation. |
+| 2 | `LUA-STARTUP-READING.2.8.2` | `pending` | Independently verify iteration field forwarding after implementation. |
+| 3 | `LUA-STARTUP-READING.2.8.4` | `pending` | Independently verify direct and adapter option tables after implementation. |
+| 4 | `LUA-STARTUP-READING.2.8.6` | `pending` | Independently verify matching and registers after implementation. |
+| 5 | `LUA-STARTUP-READING.2.8.8` | `pending` | Independently verify MCP constructor callers after implementation. |
+| 6 | `LUA-STARTUP-READING.2.8.10` | `pending` | Independently verify generated options after implementation. |
+| 7 | `LUA-STARTUP-READING.2.8.12` | `pending` | Independently verify parser and loaded options after implementation. |
+| 8 | `LUA-STARTUP-READING.2.8.14` | `pending` | Independently verify validator and compilation options after implementation. |
+| 9 | `LUA-STARTUP-READING.2.8.16` | `pending` | Independently verify staged seed carriers after implementation. |
+| 10 | `LUA-STARTUP-READING.2.8.18` | `pending` | Independently verify registry routes after implementation. |
+| 11 | `LUA-STARTUP-READING.2.8.20` | `pending` | Independently verify trace admission and sinks after implementation. |
+| 12 | `LUA-STARTUP-READING.2.8.22` | `pending` | Independently verify function option routes after implementation. |
+| 13 | `LUA-STARTUP-READING.2.8.24` | `pending` | Independently verify parser admission and caching after implementation. |
+| 14 | `LUA-STARTUP-READING.2.8.26` | `pending` | Independently verify classifier positions and callers after implementation. |
+| 15 | `LUA-STARTUP-READING.2.8.28` | `pending` | Independently verify active-name path admission and recursion. |
+| 16 | `LUA-STARTUP-READING.2.10.2` | `pending` | Independently verify child push across carriers. |
+| 17 | `LUA-STARTUP-READING.2.11.2` | `pending` | Independently verify integer copies across carriers. |
+| 18 | `LUA-STARTUP-READING.2.12.2` | `pending` | Independently verify finite recognition across carriers. |
 
 ## Decisions
 
@@ -4161,6 +4173,8 @@ All initially reached Lua package groups pass focused checks.
 - ADR0119 closes Lua reading. `.2.2` verifies declared PUC 5.4.8 and LuaJIT. Installed PUC 5.5.1 converts a nil callback error to text as documented in `.2.1.20`. Startup `.28.7` retains the baseline public-selector failure; `.80` retains its deferred proof. ADR0118 capacity and later repair prerequisites still apply.
 
 ## Verification Log
+
+- `2026-12-04` .2.6.2: Both Lua hosts and book pass.
 
 - `2026-12-04` .2.5.2: Both Lua hosts and book pass.
 
@@ -4324,6 +4338,8 @@ All initially reached Lua package groups pass focused checks.
 
 ## Commit Log
 
+- `2026-12-04` .2.6.2: `LUA-STARTUP-READING.2.6.2: verify complete Lua harray members`.
+
 - `2026-12-04` .2.5.2: `LUA-STARTUP-READING.2.5.2: verify complete Lua quoted literals`.
 
 - `2026-12-04` .2.4.2: `LUA-STARTUP-READING.2.4.2: verify the Lua diagnostic sink example`.
@@ -4485,6 +4501,8 @@ All initially reached Lua package groups pass focused checks.
 - `SESSION-STARTUP-READING.3.6.0 - freeze exact Lua reading ownership and capacity intake` owns creation of this plan.
 
 ## Changelog
+
+- `2026-12-04` .2.6.2: Verify Lua harray members.
 
 - `2026-12-04` .2.5.2: Verify Lua quoted boundaries.
 

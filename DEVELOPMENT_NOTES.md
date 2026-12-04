@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-04 — independently verify complete Lua harray members
+
+The preimage drops all seven malformed members and still resolves the
+contracts successfully. Both supported runtimes now return exact authored
+spans. Compiled and reconstructed routes retain the same diagnostic. A bad
+generated payload fails during load, with source identity and parser text.
+Nested and empty harrays and the `hash` helper agree across routes.
+
 ## 2026-12-04 — independently verify complete Lua quoted literals
 
 The prior parser accepts the malformed direct controls. Both supported Lua

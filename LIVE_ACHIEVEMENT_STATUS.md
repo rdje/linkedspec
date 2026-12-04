@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua integration guidance demonstrates complete quoted literals through generated execution.
+Lua integration guidance demonstrates harray member completeness through generated execution.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.5.2 verifies historical failures and current compiled, reconstructed, and generated routes.
+LUA-STARTUP-READING.2.6.2 verifies harray member rejections and valid nested values on both runtimes.
 
 ## Next Action
 
-Verify complete harray members under LUA-STARTUP-READING.2.6.2.
+Verify attached switch diagnostics under LUA-STARTUP-READING.2.7.2.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.6.2 — Verifies exact harray member spans and valid container results on both runtimes.
 - LUA-STARTUP-READING.2.5.2 — Verifies quoted boundaries and generated quote equivalence on both runtimes.
 - LUA-STARTUP-READING.2.4.2 — Independently verifies diagnostic sink events and quiet streams on both runtimes.
 - LUA-STARTUP-READING.2.1.25 — Dates Lua span-dispatch admission and scopes the fixture proof.
@@ -29,7 +30,6 @@ Verify complete harray members under LUA-STARTUP-READING.2.6.2.
 - LUA-STARTUP-READING.2.1.16 — Lua trace guidance gives the portable stage and code for both entry failures.
 - LUA-STARTUP-READING.2.1.15 — The emitted book example preserves fixed and variadic values.
 - LUA-STARTUP-READING.2.1.14 — Lua loading documents zero-rule rejection and validates a nested sparse argument.
-- LUA-STARTUP-READING.2.1.13 — Lua CLI admission is dated and the book reflects the current corpus offsets.
 
 ## History
 

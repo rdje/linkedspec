@@ -6,13 +6,14 @@ answers:
   - why could Lua harray literals discard pairless members
   - how does Lua reject a harray member without a key/value separator
   - which task fixes Lua hash literal member completeness
+  - how do Lua compiled reconstructed and generated routes handle incomplete harray members
   - why could Lua switch contract resolution omit an unknown helper
   - how does Lua resolve static contracts for a complete attached switch body
   - does Lua attached switch runtime validate its complete body
   - how was the private Lua authority tested without a native build
   - which part of Lua progressive authority was read in group four
 date: 2026-09-12
-status: exact group four read; focused harray and switch resolver repairs pass
+status: exact group four read; harray routes verified and switch resolver repair passes focused checks
 tags: [lua, parser, harray, switch, progressive, authority, reading, diagnostics]
 evidence: "LUA-STARTUP-READING.1.4 reads 1500 fragments /58,518 bytes from clean 344f4503b3601bf3349af6124fe1225af0322aa4. 272 selected existing private-authority assertions plus 13 parser boundary controls pass per measured runtime (PUC 5.5.1 and LuaJIT 2.1.1788460057). Four harray omission and two switch diagnostic omission controls per runtime are confirmed; .2.6/.2.7 own repairs and independent verification. All source bytes remain baseline-identical."
 reverify:
@@ -20,6 +21,8 @@ reverify:
   - "Run LUA_READING_COVERAGE from docs/knowledge/lua-startup-reading-coverage.md for exact all-source/range reconstruction."
   - "bash tools/run_python_project_data.sh tools/check_progressive_span_dispatch_contract.py"
   - "bash tools/run_python_project_data.sh tools/check_write_vivification_contract.py"
+  - "bash tools/run_lua_project_data.sh puc lua/test/harray_literal_member_boundary_test.lua"
+  - "bash tools/run_lua_project_data.sh luajit lua/test/harray_literal_member_boundary_test.lua"
 ---
 
 # Physical reading
@@ -104,8 +107,24 @@ With the pair selected as in [[lua-staged-diagnostic-hard-caps]], run
 `bash tools/run_lua_project_data.sh puc lua/test/harray_literal_member_boundary_test.lua`
 and repeat with `luajit`. The same regression runs in the package literal group.
 The compiler rejects a malformed member before execution. The valid twin returns
-`{"key":1,"nested":{"name":"é"}}` on both hosts. `.2.6.2` retains the independent
-carrier proof.
+`{"key":1,"nested":{"name":"é"}}` on both hosts.
+
+## Independent route verification
+
+`.2.6.2` reloads the committed `2c742078` parser image on supported PUC Lua 5.4.8
+and LuaJIT. It reproduces all seven fixture omissions and the successful
+contract results. The current parser reports seven typed authored spans. The
+eager block still retains the unknown helper and reports `unknown_helper`.
+
+The supported compiler rejects `return({ "é": 1, mystery_probe() })` at
+action-body Unicode scalar span `[17, 32)`. Default compilation, compilation
+with validation disabled, and reconstruction from typed `SpecFile` JSON
+return the same diagnostic. Module loading after replacing the emitted
+effective spec with that malformed payload reports `generated_source_compile_failed`
+with stage `compile_or_load_generated_source`, the source identity, and the
+parser error text. Native, reconstructed, and emitted executions preserve the
+exact nested harray, empty harray, and `hash` constructor results. Both book
+examples execute on the supported runtimes.
 
 # Historical switch diagnostic omission
 
