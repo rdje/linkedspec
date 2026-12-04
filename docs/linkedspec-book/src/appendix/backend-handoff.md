@@ -905,7 +905,7 @@ copied-source invocations, typed rebased callback views, narrowing grants/ceilin
 expiring requests, and detached bounded results pass 273 assertions per ABI. Carrier `.2` adds one exclusive node
 and four fresh-authority routes, making the shared consumer GREEN at 178/178 per ABI while dormant. Admission `.3`
 moves that same source into ordinary discovery once per ABI and one exact canonical route per ABI, promoting only
-PUC Lua and LuaJIT to rollout 7/9/112. The authority proof remains dormant; recomposition `.4` follows.
+PUC Lua and LuaJIT to rollout 7/9/112 at that stage. Recomposition `.4` retained direct-only authority proof.
 
 The spec's body shell is a
 linked opener/closer parse: `body_brace`

@@ -32,7 +32,7 @@ Trusted host code may construct immutable logical entries only from
 already-compiled callbacks. A fresh invocation copies decoded sources into the
 existing private typed-source authority. Each callback receives an opaque
 bounded view whose local scalar coordinates rebase to the original source;
-effective capabilities, policies, detail, and numeric ceilings can only narrow.
+effective capability, policy, detail, and numeric-ceiling metadata is narrowed.
 Cancellation identity, absolute deadline, remaining steps, active decreasing
 global-span chain, depth, and call count are shared across nested dispatch.
 
@@ -43,6 +43,12 @@ fail with typed diagnostics. The dormant consumer covers the full neutral
 matrix, all 26 diagnostic schemas, rebasing, nested shared limits, expiry,
 detachment, and UTF-8 diagnostic truncation on both hosts.
 
+Each execution-row parent comparison uses a detached fixture copy that is
+never supplied to the callback. It checks consistency of the expected parent
+record. The nested step fixture starts at 20, charges 2 and 3, and leaves 15.
+`SESSION-STARTUP-READING.37.1` owns the separately reproduced case where a child
+can run with an exhausted parent ceiling.
+
 Carrier leaf `FUTURE-PARITY-BACKLOG.14.6.6.2` starts fresh execution state from
 this core for every native and generated top-level run. Admission `.14.6.6.3`
 routes only the carrier consumer; the exhaustive authority proof remains
@@ -50,7 +56,8 @@ dormant, and the module remains private and unexported.
 
 Independent recomposition `.14.6.6.4` directly reruns the dormant authority on
 both hosts and proves the admitted four-carrier topology still serializes no
-live authority.
+live authority. Six-runtime recurrence followed in `.14.6.7`, and `.14.6.8`
+closed the public rollout at 9/9 with 116 contract mutations.
 
 Related facts: [[lua-progressive-span-dispatch-carriers]],
 [[lua-progressive-span-dispatch-admission]],

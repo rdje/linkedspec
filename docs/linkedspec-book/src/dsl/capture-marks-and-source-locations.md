@@ -966,7 +966,7 @@ generated-plan, and independently loaded emitted-module routes return the same d
 the parent cursor. Serialized and emitted data contain no callback, registry entry, fingerprint, decoded input
 snapshot, cancellation token, or mutable authority. The same consumer passes 178/178 on each ABI. Admission
 `.14.6.6.3` moves it into ordinary discovery once per ABI and one exact canonical route per ABI, promoting only
-PUC Lua and LuaJIT to 7/9/112 while keeping the authority matrix dormant.
+PUC Lua and LuaJIT to 7/9/112 at that stage. The authority matrix still runs as a direct check.
 
 Run the same admitted carrier proof on both hosts:
 
@@ -979,9 +979,10 @@ Both commands pass 178 assertions and execute the same source unchanged on PUC L
 
 The authority is a separate direct module and remains outside the package facade. It accepts immutable logical entries
 containing already-compiled callbacks, starts fresh copied-source invocations, and creates callback-scoped bounded
-views through Lua's existing private typed-source core. Local scalar positions/spans/diagnostics rebase globally;
-capabilities/policies intersect; ceilings take minima; cancellation/deadline/steps and decreasing chain/depth/call
-limits remain shared. Views and retained nested requests expire after callback return or failure. Results must be
+views through Lua's existing private typed-source core. Local scalar positions, spans, and diagnostics rebase
+globally. Capability and policy metadata intersect, and effective ceiling metadata takes minima. Nested calls
+share cancellation, deadlines, and the invocation step counter. Chain, depth, and call limits apply across nested
+dispatch. Views and retained nested requests expire after callback return or failure. Results must be
 finite, deeply detached, JSON-shaped, live-field-free, cycle-free, and within the effective node ceiling. Its
 opaque execution seed is the only carrier seam; generated data never serialize that seed.
 
@@ -992,14 +993,15 @@ bash tools/run_lua_project_data.sh puc lua/test_dormant/progressive_span_dispatc
 bash tools/run_lua_project_data.sh luajit lua/test_dormant/progressive_span_dispatch_authority_test.lua
 ```
 
-Each command passes 273 assertions across the complete neutral matrix, all 26 diagnostic contexts, nested
-rebasing/shared limits, callback/request expiry, immutable inputs, result detachment, bounds, and UTF-8 diagnostic
-truncation. The module is unexported; carriers receive only its opaque live seed, and no serialized or emitted
-artifact contains it. Admission routes only the carrier consumer; the authority proof remains dormant.
+Each command passes 273 assertions across the neutral matrix, including all 26 diagnostic contexts, rebasing,
+shared step deductions, callback/request expiry, immutable inputs, result detachment, and UTF-8 diagnostic
+truncation. The parent comparison checks a detached fixture record. The separate exhausted-parent ceiling case
+remains tracked under `SESSION-STARTUP-READING.37.1`. Carriers use an opaque live seed that stays outside
+serialized and emitted data.
 
-Until the later public leaves land, use the current helpers documented in this chapter. Do not assume typed positions or
-typed spans are authored values. The `recognition_*` operations are current across all six runtime routes, while
-their exact recurring composition and public no-drift projection are both current.
+Six-runtime recurrence `.14.6.7` and public closeout `.14.6.8` bring the current ledger to 9/9 and 116 contract
+mutations. Use the authored helpers documented in this chapter, including the admitted `recognition_*` operations.
+Typed positions and spans remain internal values.
 
 ## Five anchor families
 

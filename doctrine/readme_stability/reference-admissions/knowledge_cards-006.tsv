@@ -47,10 +47,10 @@ docs/knowledge/lua-presence-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1
 docs/knowledge/lua-primary-cli-adapter.md	LUA-STARTUP-READING.2.1.13	1a65efa8289f56a8b96d629918d0738dd1c7f1ee51f854fd29ec5c296e1b248f
 docs/knowledge/lua-primary-cli-no-drift-closeout.md	LUA-STARTUP-READING.2.1.13	cd243aff79a9faa43d75a935e258fafdffe5512fca8dfeda7d9acfb2fe11f6ac
 docs/knowledge/lua-primary-cli-recurring-admission.md	LUA-STARTUP-READING.2.1.13	2ca6d3b622b4367aed925f0d2ca89a104527ba9cd54f8d553aa69f3683f616c2
-docs/knowledge/lua-progressive-span-dispatch-admission.md	LUA-STARTUP-READING.2.1.10	15901c0dab0a731b4975bcf87d3e7ac38c4b319ec5673fa660ecac5d18125a41
+docs/knowledge/lua-progressive-span-dispatch-admission.md	LUA-STARTUP-READING.2.1.25	c2ee7ada6a661b6375d2beda1923f8c531d5200daa4c052f0df62e9ffe36d006
 docs/knowledge/lua-progressive-span-dispatch-carriers.md	LUA-STARTUP-READING.2.1.10	1f865b6e6813b1631de38febc403a76dc030a9808a354d03bdc3cea5822e9e57
-docs/knowledge/lua-progressive-span-dispatch-dormant-red.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b49ab06c3323b938064c2ab8e51a6d35795f87f660148a545633198f8d014976
-docs/knowledge/lua-progressive-span-dispatch-private-authority.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	37b907f52b32486379de7e7f2c49edc6da50e428a52d1ef11a0dae2288f9105e
+docs/knowledge/lua-progressive-span-dispatch-dormant-red.md	LUA-STARTUP-READING.2.1.25	644460553446756192db4ca34d0119dd11697aab160e1f35d7bbc1c4eff98f59
+docs/knowledge/lua-progressive-span-dispatch-private-authority.md	LUA-STARTUP-READING.2.1.25	6fc8e2d4916494344763b26a6229db46bb99857e47bc57b7d62a3c6824104587
 docs/knowledge/lua-progressive-span-dispatch-recomposition.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6f6e49084d307df63c4d92ce4451dea6083368749f22a14c9c6b7cafba24920b
 docs/knowledge/lua-project-data-ssd-storage.md	LUA-STARTUP-READING.2.1.10	175c37fb9976fcd4a06e6b5b4b08e3c3d655e28bf4841c0bdfb412566b606979
 docs/knowledge/lua-pure-split-bridge.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	67b43679cd2858dbecb52f25b8b639985fea6cf0dfb8d1ae6738dd2261582de0

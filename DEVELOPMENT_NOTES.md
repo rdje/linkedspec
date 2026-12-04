@@ -10,6 +10,11 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-04 — verify Lua progressive span-dispatch guidance
+
+Both Lua runtimes pass the admitted carrier and direct authority suites.
+The neutral contract, discovery checks, and both rendered chapters pass.
+
 ## 2026-12-03 — verify Lua write vivification guidance
 
 Both Lua runtimes pass 525 assertions. Neutral write and public mutation checks

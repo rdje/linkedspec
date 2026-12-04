@@ -1,7 +1,7 @@
 USER_GUIDE.md	DART-STARTUP-READING.2.1.4	e624add6dc2e915157c597485d4627b110a2972fc6868e6b6e71ce609cdcd5ed
 dart/README.md	DART-STARTUP-READING.2.6	9a92d7a396a9d80da57770e8cb053060581b80fcb80d2a8b203c85e2c1b826ce
 docs/linkedspec-book/src/SUMMARY.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c03d98fa7402249761b77e240abcd7a8f634566088f6ea49640d1019f6736a6c
-docs/linkedspec-book/src/appendix/backend-handoff.md	SESSION-STARTUP-READING.57.6.2	bf9723ce901fb90e8747048d2d89ad61116a88f8a509c6d66455ee5435c8ab7b
+docs/linkedspec-book/src/appendix/backend-handoff.md	LUA-STARTUP-READING.2.1.25	c5a16fe5fb8d1866ef544788da810f3838e1e88280ce3db2a995eb73b318120f
 docs/linkedspec-book/src/appendix/formal-grammar.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	4978c9250cdcf67c961889c9b279c07d0e687d08840706c5c4d4d3d538dc0755
 docs/linkedspec-book/src/appendix/helper-contract-catalog.md	TYPE-REFERENCE-BOOK.1.2.23.3.80.5	521e031cfc79e0fd0dd6b717d6ec10f3001be7b95dec07f532bb6ddb69b89f20
 docs/linkedspec-book/src/appendix/runtime-semantics.md	TYPE-REFERENCE-BOOK.1.2.23.4.28	83c58b939ff8f33fc4cc5f891790f161edf022f0f2d0b6ba49335685c5129907
@@ -20,7 +20,7 @@ docs/linkedspec-book/src/development/regression-fixtures.md	DART-STARTUP-READING
 docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md	LUA-STARTUP-READING.2.18.1	729dee68ec0496f5713f3ef9ca7783e32de16976233a77fa0eb9f681add78905
 docs/linkedspec-book/src/dsl/action-model-and-helper-surface.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f72bd0aafa79c016a81ef37c8bbc24973cd55ae1ac8fa5bb39484af04a1ebfe3
 docs/linkedspec-book/src/dsl/actionir-lowering-mental-model.md	DART-STARTUP-READING.2.24.2	d0cd90527b94e0b9365a7f4919713fb8fe9335fc58d8415e0d55b44189ea8279
-docs/linkedspec-book/src/dsl/capture-marks-and-source-locations.md	LUA-STARTUP-READING.2.1.11	6fe9b38668cedf57a023030bf760436f01895118260ff3564134be8996c91f9a
+docs/linkedspec-book/src/dsl/capture-marks-and-source-locations.md	LUA-STARTUP-READING.2.1.25	44cf994cf63c1da13e85858732a16b4632a88e77a2f9bdcff00ae098004c1e79
 docs/linkedspec-book/src/dsl/declaration-helper-reference.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	3a3e2430de60f898ac2167d47612e1378f4f49e478cee8576816da28d9d4641a
 docs/linkedspec-book/src/dsl/fluent-and-block-forms.md	LUA-STARTUP-READING.2.2.4.4	616502ed4ba05b8b2816a57d9cfbadeefa98c71417528fbbcbbeaef3e0548d68
 docs/linkedspec-book/src/dsl/source-boundary-helper-reference.md	LUA-STARTUP-READING.2.13.3	89f6494d8379276465e0fc5064995eb073b50dd22997243bfa399113dbe9c003

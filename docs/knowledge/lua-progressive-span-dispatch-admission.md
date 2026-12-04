@@ -20,32 +20,29 @@ reverify:
   - "bash tools/run_lua_project_data.sh luajit lua/test_dormant/progressive_span_dispatch_authority_test.lua"
   - "bash tools/run_python_project_data.sh tools/check_progressive_span_dispatch_contract.py"
   - "test ! -e lua/test_dormant/progressive_span_dispatch_contract_test.lua"
-  - "test \"$(rg -c 'lua/test/progressive_span_dispatch_contract_test[.]lua' tools/run_lua_local.sh)\" -eq 2"
-  - "test \"$(rg -c 'running exact Lua progressive span-dispatch admission consumer' tools/run_ci_local.sh)\" -eq 2"
+  - test "$(rg -c 'lua/test/progressive_span_dispatch_contract_test[.]lua' tools/run_lua_local.sh)" -eq 2
+  - test "$(rg -c 'running exact Lua progressive span-dispatch admission consumer' tools/run_ci_local.sh)" -eq 2
 ---
 
 # Private dual-ABI Lua progressive admission
 
 The 178-assertion carrier proof entered ordinary Lua discovery at `.14.6.6.3`.
-The ordinary driver executes
-the one shared source once on PUC Lua and once on LuaJIT. Canonical CI
+The ordinary driver executes the shared source once on PUC Lua and once on LuaJIT. Canonical CI
 independently requires the tracked path and repeats one exact repository-routed
 command per ABI, making both runtime rollout rows explicit and recoverable.
 
-This leaf changes no parser, compiler, runtime, authority, generated format, or
-public API. It promotes only the two private Lua runtime rows. The authority
-matrix remains a separate dormant proof so ordinary carrier admission does not
-duplicate its 273 exhaustive assertions on each host. Recurring six-runtime
-composition, typed progressive projection, and public no-drift retain their
-separate owners.
+That admission completed the two private Lua runtime rows, bringing the neutral
+rollout to 7/9 with 112 mutations. The separate 273-assertion authority matrix
+continues to run directly on each host. Ordinary and canonical discovery include
+the carrier consumer.
 
 Independent recomposition `.14.6.6.4` closed the shared Lua admission.
 Recurring `.14.6.7` runs the same source on both ABIs as two of the six runtime
-routes, and `.14.6.8` completes public no-drift. The
-[[lua-progressive-span-dispatch-recomposition]] card records both successors.
+routes, and `.14.6.8` completed public no-drift at 9/9 with 116 contract mutations.
+The [[lua-progressive-span-dispatch-recomposition]] card records both successors.
 
 Related facts: [[progressive-span-dispatch-audit-plan]],
 [[lua-progressive-span-dispatch-private-authority]],
-[[lua-progressive-span-dispatch-carriers]], and
+[[lua-progressive-span-dispatch-carriers]],
 [[lua-progressive-span-dispatch-dormant-red]], and
 [[lua-progressive-span-dispatch-recomposition]].

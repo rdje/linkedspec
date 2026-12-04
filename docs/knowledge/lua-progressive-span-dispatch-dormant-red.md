@@ -39,10 +39,10 @@ independently loaded emitted module converge on the detached child result. The
 narrow staged function-body registry still rejects logical parser identity
 `expr-v1`, so it is not progressive execution authority.
 
-The consumer also locks the neutral 7/9/112 inventory, nine admitted carrier
-paths, both complete Lua rollout rows, normalized reconstruction, the unchanged
-one-row generated-v2 plan, emitted identity, and exact dual-ABI discovery. The
-package facade and outward surfaces remain free of the private intrinsic.
+At Lua admission the neutral ledger recorded 7/9 and 112 mutations. The current
+consumer checks all nine completed rollout rows, 116 mutations, nine Lua carrier
+paths, normalized reconstruction, the one-row generated-v2 plan, emitted identity,
+and exact dual-ABI discovery. The intrinsic remains private.
 
 Child `.14.6.6.1` owns one private authority shared by both ABIs and proven
 separately at 273/273 per host. `.2` owns the dedicated node and four carriers;
