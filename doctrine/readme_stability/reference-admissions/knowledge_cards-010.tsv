@@ -41,7 +41,7 @@ docs/knowledge/phase0-behavior-calibration-source-stages.md	DART-STARTUP-READING
 docs/knowledge/phase0-code-slot-equivalence-observation-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6f963697ab59324fe35104a942f7ecf7480aa1b8412464cf1726693ad0c04cbe
 docs/knowledge/phase0-compiler-scanner-mock-historical-inverse.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	a2579462df2206037c781299d79811facf02762ebd25df0016d0318fcb53e89a
 docs/knowledge/phase0-cursor-source-observation-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	86adb2304745c1f9b0a3564a8c6abe6c439f4771a25756bca0c19f56f5feddca
-docs/knowledge/phase0-legacy-pathsearch-generated-tree-scan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	baa1a1629af272953cc4f5f6119ceaebd8cb7d1f1c47c09ea28c85285bed9d77
+docs/knowledge/phase0-legacy-pathsearch-generated-tree-scan.md	SESSION-STARTUP-READING.96	d60dbfd63612057f42d1243931c8f197b421306b46d248d813acb2c07562b79a
 docs/knowledge/phase0-num-min-lowering-fixture.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c494221c3ee0a3534ec290b7a239ce2278ae14b76828b68f3836342ad4569753
 docs/knowledge/phase0-private-owner-focused-selection.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	bbf8a6ffd9267fdc95f933fe974a3a12aa3d8a3ea80dc86a433e0881e6538a99
 docs/knowledge/phase0-regression-structure.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	01cad8920a91aa1937f05f13b2956fdc1624bf3d83b63e941f1e0f823e11d8c1

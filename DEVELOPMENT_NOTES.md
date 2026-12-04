@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-05 — bound legacy Perl parser discovery
+
+Startup .96 prunes generated subtrees before visiting descendants, remembers
+the module path at load, and stores the ordered discovery directories once.
+The isolated regression covers cache growth and extra roots. A guarded public
+probe observes the real checkout root before File::Find can descend.
+
 ## 2026-12-04 — preserve Perl reducer input kinds
 
 Startup .99 traced changed JSON kinds to numeric flags cached on aliased

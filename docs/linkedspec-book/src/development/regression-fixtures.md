@@ -55,21 +55,20 @@ prove -v -Iperl t/phase0_validation_fuzz.t
 
 ## Legacy discovery regression isolation
 
-Phase 0 runs `t/legacy_pathsearch_fallback.t` in a fresh Perl process. It copies the
-unchanged `PathSearch.pm` into a small consumer tree and uses the checkout's real
+Phase 0 runs `t/legacy_pathsearch_fallback.t` in a fresh Perl process. It copies
+the active `PathSearch.pm` into a small consumer tree and uses the checkout's real
 `LinkedSpec::get_parser` resolver and compiler. The test checks a nested fallback
-hit, the exact parser result, a missing-name warning, explicit-path bypass and
-process-local discovery caching. An unrelated tree containing 1,024 directories
-and a matching decoy is excluded from discovery, and the fixture is removed.
-
-This keeps verification independent of retained build/cache size. It does not
-change legacy production discovery: a cold bare-name miss can still recursively
-scan its module checkout. New integrations should use the explicit ordered roots
-of `LinkedSpec::SpecLoader`, described in the public API chapter.
+hit, a missing-name warning, explicit-path bypass, duplicate order and cache
+reuse. Matching decoys inside generated directories test the production pruning
+rules. The test also checks that a directory explicitly supplied to `PathSearch`
+remains registered and removes its fixtures at exit.
 
 ```bash
 env PERL5LIB= bash tools/project_data_run.sh prove -v -Iperl t/legacy_pathsearch_fallback.t
 ```
+
+Pass `:: 100 relative` to make larger generated trees and load the module
+through a relative include path before changing directories.
 
 See [Local CI and Regression](local-ci-and-regression.md#verification-tiers) for verification tiers and gate composition.
 

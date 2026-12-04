@@ -2171,14 +2171,21 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **LOCKSTEP** — Exact book inputs and render pass.
 
 - ID: `SESSION-STARTUP-READING.96`
-  Status: `pending`
-  Goal: Resolve legacy production PathSearch discovery cost without silently changing compatibility.
-  Priority: P2; schedule after .94/.95/.51 and before .52. The .92 test repair does not close this production concern.
-  Reproduce: A cold public get_parser call for a bare name absent from local candidates invokes PathSearch::go; its first call recursively inventories the module checkout, including generated trees, and caches the resulting directories. Observe the real find call/root before traversal for bounded diagnosis; use an isolated consumer to measure changing directory counts. Never scan dependency internals merely to reproduce latency.
-  Impact: First-call latency and cached directory metadata scale with unrelated checkout output; ordinary legacy users retain this exposure after .92 isolates verification.
-  Acceptance: Establish required compatibility for implicit roots, extra roots, duplicate names and cache lifetime from public authority and tests. Select and implement a bounded discovery strategy with explicit ownership of any compatibility decision; preserve the portable SpecLoader contract. Verify cold/warm hits and misses, changing output size, source diagnostics and public teaching. Split and seek a director decision only if an actual compatibility conflict cannot be resolved from authority.
-  Verification: pending; .92 uses the unchanged production module in a seven-visit consumer and rejects a checkout-root mutation before traversal. The earlier production-size observation remains in docs/knowledge/phase0-legacy-pathsearch-generated-tree-scan.md.
-  Commit: `pending`
+  Status: `done`
+  Goal: Bound legacy bare-name discovery independently of generated storage.
+  Verification tier: `focused`
+  Focused checks: Isolated real fallback RED/GREEN, portable loader, public book and render.
+  Canonical trigger: Final clean push; the portable contract is unchanged.
+  Claim verification: none: Authored correctness cases, no latency claim.
+  Evidence: `docs/knowledge/phase0-legacy-pathsearch-generated-tree-scan.md`; intake at `29eb2bcff:docs/tasks/SESSION-STARTUP-READING.50-99.md`.
+  Commit: `SESSION-STARTUP-READING.96: bound legacy Perl parser discovery`
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Cold bare miss scans storage; relative module load fails after chdir.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Unpruned File::Find; late resolution of `%INC`.
+  - [x] **FIX** — Prune generated trees and retain module identity and ordered roots.
+  - [x] **ADDRESSED (verified)** — Cold/warm, duplicate, size and relative-load controls.
+  - [x] **NO REGRESSION** — Native portable fixture, explicit paths and added roots.
+  - [x] **LOCKSTEP** — Public book examples and render pass.
 
 - ID: `SESSION-STARTUP-READING.97`
   Status: `done`

@@ -23,10 +23,10 @@ then append `.spec`, then try the repository's `specs/` directory. Behavior afte
 Rust and Dart reported a miss. Julia recursively scanned selected repository directories in sorted order. Perl
 called legacy `PathSearch` for a bare-name miss. The later adoption below replaces that Julia behavior.
 
-`PathSearch` cannot serve as a portable duplicate-name contract in its current form. Its process-wide state starts
-with the current working directory plus a recursive repository walk, later roots are merged through a hash, and
-matches are selected from hash-key iteration order. It also caches the discovered set across calls. The result is
-implicit, process-dependent discovery rather than caller-visible deterministic precedence.
+Before startup .96, `PathSearch` merged its process-wide directory cache
+through a hash and selected a match in hash-key order. Startup .96 orders the
+legacy directories and prunes generated storage. See
+[[phase0-legacy-pathsearch-generated-tree-scan]] for the current behavior.
 
 The native parity lane therefore separates compatibility from the portable API. Rust, Dart, and Julia now take
 explicit ordered search roots, and the checked-in fixture owns precedence, regular-file handling, strict preserved

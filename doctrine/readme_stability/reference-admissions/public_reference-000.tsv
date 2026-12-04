@@ -16,7 +16,7 @@ docs/linkedspec-book/src/development/codegen-inspector.md	TYPE-REFERENCE-BOOK.1.
 docs/linkedspec-book/src/development/documentation-workflow.md	REPO-HYGIENE.30	08110c20873fef141b1105aa464a9f0cef7c5865ea5fe3d7f528827b63927a15
 docs/linkedspec-book/src/development/local-ci-and-regression.md	LUA-STARTUP-READING.2.1.23	cfae1dabb978524f3455fe63d26eebe99d3f0547cd9e69003b7970c9c8d77c5d
 docs/linkedspec-book/src/development/macos-rust-launch-latency.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	fa7d0935c2f9ee4a3b9f2a0ab30ff1ac9efdbac5b899e362eec7c5e637e162d0
-docs/linkedspec-book/src/development/regression-fixtures.md	DART-STARTUP-READING.2.24.2	e689476e197c2106c6e95f0745e02a395346499f3eafb88b5b6ff5860fb35eaf
+docs/linkedspec-book/src/development/regression-fixtures.md	SESSION-STARTUP-READING.96	46eb4fa300c434da29eaf1b99fe6b1b7a02aa527f2d2029e09b1facfa7d12e02
 docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md	LUA-STARTUP-READING.2.18.1	729dee68ec0496f5713f3ef9ca7783e32de16976233a77fa0eb9f681add78905
 docs/linkedspec-book/src/dsl/action-model-and-helper-surface.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f72bd0aafa79c016a81ef37c8bbc24973cd55ae1ac8fa5bb39484af04a1ebfe3
 docs/linkedspec-book/src/dsl/actionir-lowering-mental-model.md	DART-STARTUP-READING.2.24.2	d0cd90527b94e0b9365a7f4919713fb8fe9335fc58d8415e0d55b44189ea8279
@@ -32,7 +32,7 @@ docs/linkedspec-book/src/overview/documentation-layers.md	TYPE-REFERENCE-BOOK.1.
 docs/linkedspec-book/src/overview/project-status.md	LUA-STARTUP-READING.2.4.2	cf3a1648443d9f64b8d6b1670c1f0a53c79e554b75a710833574d4689f693b68
 docs/linkedspec-book/src/overview/what-is-linkedspec.md	REPO-HYGIENE.28	7cdfddc3a66452712b7afdcc4300153ddeb38411be456bf5b9c4c4b3d4d10234
 docs/linkedspec-book/src/public-api/descriptor-introspection.md	LUA-STARTUP-READING.2.1.12	f1b5ded6f4a81eed91140e0bc45de5dbbad44578ed6041d2a80285cae80229a2
-docs/linkedspec-book/src/public-api/get-and-get-parser.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2a635657ca19e3602f1fff742564589468d1b3479ff5813aeed87295c0a58464
+docs/linkedspec-book/src/public-api/get-and-get-parser.md	SESSION-STARTUP-READING.96	4989429d7f5b387e7ba3c7d87ee5374948938cd2810285d7f3ba79a55c1dd2fd
 docs/linkedspec-book/src/public-api/integration-dart.md	DART-STARTUP-READING.2.25.3	52788024682605eb282aa4615dc01140eca54d0303a7afd2211623206d2e5b06
 docs/linkedspec-book/src/public-api/integration-julia.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b6c42ff4d60e18bd17beca4a27546276f15098d18a3370de5418f59f6d2559d0
 docs/linkedspec-book/src/public-api/integration-lua.md	LUA-STARTUP-READING.2.7.3	6b3818cfd6630aa0534b71b09c83991532b0e9ca55cbd71441ad982656b2c9ca

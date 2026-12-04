@@ -33,6 +33,13 @@ sub capture_lookup {
     return ($parser, $out, $err);
 }
 
+sub write_fixture_spec {
+    my ($path, $value) = @_;
+    open my $fh, '>', $path or die "Cannot create '$path': $!";
+    print {$fh} qq{Top:: I { return("$value") }\n} or die "Cannot write '$path': $!";
+    close $fh or die "Cannot close '$path': $!";
+}
+
 # Run this file in a fresh process: PathSearch's lexical state must neither come
 # from Phase0 nor survive into its later cases. Copy only this unchanged module;
 # the public resolver and compiler are loaded from the actual checkout above.
@@ -54,9 +61,26 @@ is(read_bytes($module_copy), read_bytes($module_source), 'real PathSearch module
 
 my $name = 'isolated_legacy_fallback_' . $$;
 my $missing = 'isolated_legacy_missing_' . $$;
+my $duplicate = 'isolated_legacy_duplicate_' . $$;
 my $source_spec = File::Spec->catfile($repo, 'specs', 'Lispish.spec');
 my $target = File::Spec->catfile($nested, "$name.spec");
 copy($source_spec, $target) or die "Cannot copy fallback spec: $!";
+
+# The implicit search must not enter project storage or Git metadata even
+# when a matching name is present at the root of an excluded directory.
+my @output_roots = map { File::Spec->catdir($fixture, @$_) }
+    ['.linkedspec-data'], ['.git'], ['rust', 'target'], ['dart', '.dart_tool'], ['dart', 'build'];
+my $output_branches = $ARGV[0] // 16;
+die "Output branch count must be a positive integer\n" unless $output_branches =~ /\A[1-9][0-9]*\z/;
+for my $root (@output_roots) {
+    make_path(File::Spec->catdir($root, "output-$_", 'deps')) for 1 .. $output_branches;
+    write_fixture_spec(File::Spec->catfile($root, "$missing.spec"), 'excluded');
+}
+my @ordered_directories = map { File::Spec->catdir($fixture, $_) } qw(ordered-a ordered-b);
+make_path(reverse @ordered_directories);
+write_fixture_spec(File::Spec->catfile($ordered_directories[1], "$duplicate.spec"), 'later');
+write_fixture_spec(File::Spec->catfile($ordered_directories[0], "$duplicate.spec"), 'earlier');
+
 # This sibling represents arbitrarily large checkout build/cache storage. A
 # discoverable decoy for the missing name makes accidental traversal observable.
 for my $index (1 .. 512) {
@@ -66,10 +90,14 @@ copy($source_spec, File::Spec->catfile($excluded, "$missing.spec"))
     or die "Cannot copy excluded decoy: $!";
 
 my $original_cwd = getcwd();
+my $relative_load = ($ARGV[1] // '') eq 'relative';
+chdir($relative_load ? $fixture : $working) or die "Cannot enter fixture: $!";
+{
+    local @INC = ($relative_load ? 'perl' : $module_dir, @INC);
+    require PathSearch;
+    is(abs_path($INC{'PathSearch.pm'}), $module_copy, 'legacy discovery is rooted at isolated module copy');
+}
 chdir $working or die "Cannot enter fixture working directory: $!";
-unshift @INC, $module_dir;
-require PathSearch;
-is(abs_path($INC{'PathSearch.pm'}), $module_copy, 'legacy discovery is rooted at isolated module copy');
 ok(!-e "$name.spec", 'cwd candidate is absent');
 ok(!-e File::Spec->catfile($repo, 'specs', "$name.spec"), 'real resolver module-relative candidate is absent');
 
@@ -108,7 +136,11 @@ my $real_find = \&PathSearch::find;
     is_deeply($value, ['u', ['v']], 'fallback parser returns the exact Lispish value');
     ok(grep($_ eq $target, @visited), 'real recursive search reached the nested spec');
     ok(!grep(index($_, $excluded) == 0, @visited), 'large unrelated tree was never visited');
-    is(scalar @visited, 7, 'discovery visit count is bounded independently of excluded storage');
+    for my $root (@output_roots) {
+        my $relative = File::Spec->abs2rel($root, $fixture);
+        my $child_prefix = File::Spec->catfile($root, 'output-');
+        ok(!grep(index($_, $child_prefix) == 0, @visited), "cold discovery prunes $relative");
+    }
 
     ($parser, $out, $err) = capture_lookup($missing);
     is($go_calls, 2, 'missing-name lookup calls real fallback once more');
@@ -123,6 +155,33 @@ my $real_find = \&PathSearch::find;
     is($go_calls, 2, 'explicit missing path still bypasses fallback');
     ok(!defined $parser, 'explicit missing path returns undef');
     like($out, qr/Spec path not found/, 'explicit missing path retains its diagnostic');
+
+    ($parser, $out, $err) = capture_lookup($duplicate);
+    ok(ref($parser) eq 'CODE', 'implicit duplicate resolves to a parser');
+    is($parser->(\'x'), 'earlier', 'implicit duplicate names use lexical directory order') if $parser;
+    is($out . $err, '', 'the duplicate selection has no diagnostics');
+
+    my $late = 'isolated_legacy_late_' . $$;
+    my $new_directory = File::Spec->catdir($fixture, 'created-after-discovery');
+    make_path($new_directory);
+    write_fixture_spec(File::Spec->catfile($new_directory, "$late.spec"), 'new-directory');
+    ($parser, $out, $err) = capture_lookup($late);
+    ok(!defined $parser, 'directories created after initialization do not enter the snapshot');
+    write_fixture_spec(File::Spec->catfile($nested, "$late.spec"), 'new-file');
+    ($parser, $out, $err) = capture_lookup($late);
+    ok(ref($parser) eq 'CODE', 'new files in known directories remain discoverable');
+    is($parser->(\'x'), 'new-file', 'warm discovery reads the newly added file') if $parser;
+
+    my $extra = File::Spec->catfile($excluded, "$missing.spec");
+    is(PathSearch->go($missing, 'spec', undef, $excluded, $output_roots[0]), $extra,
+        'explicit extra roots use their supplied order and can name excluded storage');
+    is(PathSearch->go($missing, 'spec'), $extra, 'explicit extra roots remain registered on warm lookup');
+    ($parser, $out, $err) = capture_lookup($missing);
+    ok(ref($parser) eq 'CODE', 'public fallback can use an explicitly registered directory');
+    my $config = File::Spec->catfile($excluded, "$missing.conf");
+    write_fixture_spec($config, 'default-extension');
+    is(PathSearch->new()->go($missing), $config, 'the default extension works through the object API');
+    is($find_calls, 1, 'warm lookups and explicit additions never repeat discovery');
 }
 
 diag(sprintf 'cold legacy discovery: %d visits, %.6f seconds (excludes compilation)',

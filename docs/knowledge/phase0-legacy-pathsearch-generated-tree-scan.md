@@ -6,11 +6,13 @@ answers:
   - "why is the Phase0 process traversing rust target debug deps"
   - "which task isolates legacy PathSearch verification from build cache size"
   - "does isolated Phase0 fallback verification change production PathSearch discovery"
-date: 2026-09-27
-status: verification repair .92 passes full Phase0; unchanged production cost owned by .96
+  - "how does legacy PathSearch handle generated directories and duplicate names"
+  - "why could legacy PathSearch fail after a working-directory change"
+date: 2026-12-05
+status: .92 isolates verification; .96 repairs legacy production discovery
 tags: [perl, phase0, verification, pathsearch, storage, SESSION-STARTUP-READING]
 evidence: "During .90 verification, the live PID37696 fallback fixture identifies get_parser_pathsearch_fallback. A one-second read-only sample at22m40s puts all83 main-thread observations in stat/lstat, and lsof reports cwd rust/target/debug/deps. The unchanged fallback consumer calls real get_parser; PathSearch initializes its process-wide directory list by File::Find over the repository without pruning build/cache trees. .92 owns bounded real-fallback verification; no live fixture, cache or dependency source was changed."
-reverify: "env PERL5LIB= bash tools/project_data_run.sh prove -v -Iperl t/legacy_pathsearch_fallback.t t/native_spec_resolution.t; env PERL5LIB= bash tools/project_data_run.sh prove -v -Iperl t/phase0_regression.t"
+reverify: "bash tools/project_data_run.sh prove -v -Iperl t/legacy_pathsearch_fallback.t :: 3; bash tools/project_data_run.sh prove -v -Iperl t/legacy_pathsearch_fallback.t :: 100 relative; bash tools/project_data_run.sh prove -Iperl t/native_spec_resolution.t"
 ---
 
 The historical `.90` regression command is unchanged:
@@ -64,3 +66,20 @@ implied by this repair.
 Full Phase0 acceptance passes 1,033/1,033 in 1,042 seconds. The separate portable
 loader plus isolated fallback run passes 32 top-level results. Exact commands and
 log hashes live in the `.92` task record; production discovery remains unchanged.
+
+## December 5: bound legacy production discovery
+
+Startup .96 prunes `.git`, `.linkedspec-data`, `rust/target`, `dart/.dart_tool`
+and `dart/build` from the implicit `PathSearch` walk. The first lookup's
+working directory precedes the lexical checkout directory order. Explicit
+extra directories are checked directly and stay registered in insertion order.
+The process snapshots directories, so a newly added file in a known directory
+can resolve on a warm lookup. The resolver's earlier local candidates and the
+portable `LinkedSpec::SpecLoader` remain independent of this walk.
+
+The original module resolved `%INC` during its first lookup. If it was loaded
+via `-Iperl` and the caller changed directories beforehand, `fileparse` received
+an undefined module path. The current module resolves its own path when loaded.
+The isolated regression covers both load forms and generated decoys. Compare
+against `29eb2bcff:perl/PathSearch.pm` for the preimage. Traversal measurements
+from .92 describe the earlier isolated fixture only.

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Perl parser discovery continues with the legacy bare-name fallback.
+Perl expression handling continues with grouped values and calls.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.99 preserves string input kinds in compiled and deferred Perl reducers.
+SESSION-STARTUP-READING.96 bounds legacy bare-name discovery and preserves relative module loading.
 
 ## Next Action
 
-Reproduce the legacy `get_parser` discovery cost under SESSION-STARTUP-READING.96 and establish its compatibility requirements.
+Reproduce the remaining grouped expression cases under SESSION-STARTUP-READING.87.4.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.96 — Skips generated storage and chooses deterministic legacy name matches.
 - SESSION-STARTUP-READING.99 — Preserves the original JSON kinds through Perl array reductions.
 - SESSION-STARTUP-READING.95 — Produces numeric Array indexes from selected decimal text while preserving selected Booleans.
 - REPO-HYGIENE.30 — Retired 14 idle renders after reader and open-file checks.
@@ -29,7 +30,6 @@ Reproduce the legacy `get_parser` discovery cost under SESSION-STARTUP-READING.9
 - LUA-STARTUP-READING.2.1.22 — Dates Lua admission milestones and verifies the current alias inventory.
 - REPO-HYGIENE.29 — Removed 18 obsolete review renders after liveness checks and rebuilt the book.
 - LUA-STARTUP-READING.2.1.21 — The Lua source and derivation guidance dates earlier proof and records the corrected absence fixtures.
-- LUA-STARTUP-READING.2.1.20 — Lua observation guidance documents how the runtime supplies callback error values.
 
 ## History
 

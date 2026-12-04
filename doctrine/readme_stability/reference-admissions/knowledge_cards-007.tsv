@@ -86,7 +86,7 @@ docs/knowledge/named-writer-endpoint-presence-authority.md	TYPE-REFERENCE-BOOK.1
 docs/knowledge/native-consumer-source-routes.md	TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.0	da631fa0cf560a2ff378155894377219744137e87739d7727c27a9832d921f67
 docs/knowledge/native-in-memory-backend-contract.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	5ce7f918ceb294a04c6769de63627555f14a8cce92805f859f41d3dfcbe6dd31
 docs/knowledge/native-spec-resolution-contract.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	53f370104a9a9426b5109a6f91407ffcc650c68ebf9c225b1178dec63fd5ab36
-docs/knowledge/native-spec-resolution-policy-drift.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	ca3022a5a297d460d1b9dc231c1a8512a97822979b14ccbfe44174432d005de1
+docs/knowledge/native-spec-resolution-policy-drift.md	SESSION-STARTUP-READING.96	fbf2671d333f4ce271cfff050f9e8e8d2cf582792a336684ac9ed8ff54714d82
 docs/knowledge/nested-tree-dart-carrier-readiness.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c29a1bde32722c94b966ea4bfd4881fb6b4467e34e80e7a5299012db3733f588
 docs/knowledge/nested-tree-julia-carrier-readiness.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	1a2ba62d95c84bdc914fbd9329158c8093d75a4e0277d0816426a90905426a72
 docs/knowledge/nested-tree-lua-carrier-readiness.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0a00feaddf1832854adfcd30296ce63dc26169a7afffb8fd4c9a05b0392cde5c

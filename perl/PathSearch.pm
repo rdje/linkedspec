@@ -7,41 +7,60 @@
 package PathSearch;
 
 use 5.010;
+use strict;
+use warnings;
 
-use File::Basename;
+use Cwd qw(abs_path getcwd realpath);
+use File::Basename qw(dirname);
+use File::Find qw(find);
 use File::Spec;
-use File::Find;
-use Cwd;
 
+# Resolve the loaded module while its relative filename still has its original cwd.
+my $module_path = abs_path(__FILE__);
 
-sub new {bless {}, ref $_[0] || $_[0]}
+sub new { bless {}, ref($_[0]) || $_[0] }
 
-sub go  {
-my ($this, $basename, $extension, @more_search_dir) = @_;
+sub _initial_search_directories {
+    die 'Cannot locate the loaded PathSearch module' unless defined $module_path;
+    my $root = realpath(File::Spec->catdir(dirname($module_path), File::Spec->updir()));
+    opendir(my $directory, $root) or die "can't opendir $root: $!";
+    closedir $directory;
 
-return undef unless $basename;
+    my %excluded = map { File::Spec->canonpath(File::Spec->catdir($root, @$_)) => 1 }
+        ['.git'], ['.linkedspec-data'], ['rust', 'target'], ['dart', '.dart_tool'], ['dart', 'build'];
+    my $cwd = getcwd();
+    my @directories;
+    find(sub {
+        my $path = $File::Find::name;
+        if ($excluded{File::Spec->canonpath($path)}) {
+            $File::Find::prune = 1;
+            return;
+        }
+        push @directories, $path if -d;
+    }, $root);
 
-state $search_path = do {
-           my $top_dir    = Cwd::realpath(File::Spec->catdir((File::Basename::fileparse(Cwd::abs_path($INC{__PACKAGE__.'.pm'})))[1], File::Spec->updir()));
-           opendir(my $dir, $top_dir) || die "can't opendir $top_dir: $!";
-	   my @dirs = getcwd (); find(sub {push @dirs, $File::Find::name if -d}, $top_dir);
-	   \@dirs
-          };
-
- my $base_ext = $basename . ($extension ? ".$extension" : ".conf");
- my %a_dlist  = map {$_, 1} @$search_path, grep -d, @more_search_dir; 
- my @a_dlist  = keys %a_dlist;
- my @results  = map {File::Spec->catfile($_, $base_ext)} grep {-f File::Spec->catfile($_, $base_ext)} @a_dlist;
-
- @$search_path = @a_dlist;
- 
- if (@results) {
-  return $results[0]
- } else {
-   warn "\n(PathSearch) -W Unable to find file '$base_ext' in \n** @$search_path **, ";
-   return undef
- }
+    my %seen;
+    return [grep { defined($_) && !$seen{$_}++ } $cwd, sort @directories];
 }
 
+sub go {
+    my ($this, $basename, $extension, @more_search_dir) = @_;
+    return undef unless $basename;
+
+    state $search_path = _initial_search_directories();
+    if (@more_search_dir) {
+        my %seen = map { $_ => 1 } @$search_path;
+        push @$search_path, grep { defined($_) && -d $_ && !$seen{$_}++ } @more_search_dir;
+    }
+
+    my $base_ext = $basename . ($extension ? ".$extension" : '.conf');
+    foreach my $directory (@$search_path) {
+        my $candidate = File::Spec->catfile($directory, $base_ext);
+        return $candidate if -f $candidate;
+    }
+
+    warn "\n(PathSearch) -W Unable to find file '$base_ext' in \n** @$search_path **, ";
+    return undef;
+}
 
 1;

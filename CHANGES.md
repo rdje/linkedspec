@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-05 — bound legacy Perl parser discovery
+
+Legacy bare-name lookups skip implicit build and Git storage, choose duplicate
+names in path order, and work after loading PathSearch from a relative path.
+
 ## 2026-12-04 — preserve Perl reducer input kinds
 
 Array reductions preserve the original element types in JSON. The new book

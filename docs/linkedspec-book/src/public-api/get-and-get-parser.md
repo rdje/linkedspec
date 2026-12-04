@@ -55,10 +55,10 @@ staged parser/compiler/runtime. The original four-backend admission is closed un
 
 The implementation audit found that the former adapters did not share one fallback policy. Rust and Dart stopped
 after three local candidates, Julia added a sorted recursive repository search, and Perl delegated a bare miss to
-legacy `PathSearch`, whose recursively cached directory set and hash-key selection do not define portable
-duplicate-name precedence. ADR `0026` therefore makes additional search roots explicit and ordered. The Rust,
+legacy `PathSearch`, which then used a recursive directory cache and unordered duplicate selection.
+ADR `0026` makes portable search roots explicit and ordered. The Rust,
 Dart, Julia, and Lua native APIs now use that policy; Julia's recursive adapter fallback was removed. Perl's
-implicit recursive fallback remains a compatibility extension, not the semantic model that new variants reproduce.
+implicit recursive fallback remains available as a [legacy compatibility extension](#legacy-bare-name-lookup).
 
 ### Portable file-oriented contract
 
@@ -343,6 +343,26 @@ my $ast = $parser->(\$input);
 ```
 
 Use this form when you want LinkedSpec to resolve a shipped or local spec by name.
+
+### Legacy bare-name lookup
+
+`get_parser('Lispish')` checks the exact name in the current directory, then
+`Lispish.spec` there, then the bundled `specs/Lispish.spec`. An explicit path
+such as `get_parser('specs/Lispish.spec')`, or a name already ending in `.spec`,
+uses local resolution only.
+
+A bare miss invokes `PathSearch`. On its first lookup it records the current
+directory and the directories under the loaded module's checkout. It checks the
+current directory first, then the checkout directories in lexical path order.
+The implicit walk skips `.git`, `.linkedspec-data`, `rust/target`,
+`dart/.dart_tool` and `dart/build`. The first regular file wins.
+
+`PathSearch->go($name, 'spec', @extra_directories)` registers additional
+directories directly in the supplied order, after the implicit directories.
+Explicitly registered directories can include paths skipped by the implicit
+walk. New files in known directories remain visible during the process. A
+directory added to the checkout becomes part of implicit discovery in a new
+process.
 
 ## Why both exist
 
