@@ -1597,12 +1597,12 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `LUA-STARTUP-READING.2.6.1: reject incomplete Lua harray members`
 
   TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Seven parser and contract cases lose authored members per host.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — Brace classification appends only separated parts.
-  - [x] **FIX** — Retain the first pairless source and reject it in a literal.
-  - [x] **ADDRESSED (verified)** — Exact typed diagnostic and Unicode spans on supported hosts.
-  - [x] **NO REGRESSION** — Empty, nested, eager block, Hash and retired fat-arrow checks pass.
-  - [x] **LOCKSTEP** — Verify normal compile/runtime and execute/render the book.
+  - [x] **REPRODUCE / ISSUE** — Seven omitted members.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Brace classifier skips pairless parts.
+  - [x] **FIX** — Keep and reject the pairless part.
+  - [x] **ADDRESSED (verified)** — Typed Unicode spans.
+  - [x] **NO REGRESSION** — Valid values, blocks and syntax controls.
+  - [x] **LOCKSTEP** — Compile, execute and render.
 
 - ID: `LUA-STARTUP-READING.2.6.2`
   Status: `done`
@@ -1628,10 +1628,10 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
 - ID: `LUA-STARTUP-READING.2.7`
   Status: `pending`
   Goal: Make Lua switch contract diagnostics account for the complete retained authored body.
-  Evidence: .1.4 retains a trailing unknown call or an earlier default body in control_switch.body, but action_contracts.lua visits only extracted cases/final default when present, returning ok=true with no unknown_helper. Directly resolving the retained body exposes that diagnostic. Parser projection and resolver selection are the exact mechanism. Runtime execute_attached_switch instead validates the entire body before evaluating its subject and rejects non-branches/duplicate defaults; this is a static diagnostic gap, not a reproduced runtime omission.
-  Children: `.2.7.1`, `.2.7.2`
-  Dependencies: Startup .3/.4/.5 before source repair; preserve Lua's existing complete runtime validation and separate Dart/Julia owners.
-  Acceptance: Return complete source-attributed static diagnostics or explicit structural rejection without double-counting valid branches. Preserve valid attached/marker/value controls and runtime preflight-before-subject behavior; no inferred cross-backend execution change.
+  Evidence: See `docs/knowledge/lua-parser-authority-reading-and-member-omission.md`.
+  Children: `.2.7.1`, `.2.7.3`, `.2.7.2`
+  Dependencies: Startup .3/.4/.5; see original entry below.
+  Acceptance: Original field retained at `7b7169598:docs/tasks/LUA-STARTUP-READING.md`.
   Verification: `pending`
   Commit: `pending`
 
@@ -1650,8 +1650,8 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `LUA-STARTUP-READING.2.7.1: retain Lua attached switch body diagnostics`
 
   TOOLBOX Acceptance Checklist:
-  - [x] **REPRODUCE / ISSUE** — Five exact projection omissions per supported runtime.
-  - [x] **ROOT CAUSE (WHY + WHERE)** — `control_switch` prefers projected branches.
+  - [x] **REPRODUCE / ISSUE** — Five projection omissions.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Resolver prefers projected branches.
   - [x] **FIX** — Visit authored body once when present.
   - [x] **ADDRESSED (verified)** — Exact ordered diagnostics and Unicode spans.
   - [x] **NO REGRESSION** — Valid static, bodyless controls and runtime preflight.
@@ -1660,10 +1660,30 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
 - ID: `LUA-STARTUP-READING.2.7.2`
   Status: `pending`
   Goal: Independently verify complete switch diagnostics and unchanged runtime validation.
-  Dependencies: .2.7.1 committed cleanly; .2.2 for supported primary runtime proof.
+  Dependencies: .2.7.1 and .2.7.3; .2.2 for supported primary runtime proof.
   Acceptance: Reexecute the exact diagnostic controls, valid attached/marker/lazy cases and malformed runtime preflight controls on supported carriers. Prove invalid bodies remain rejected before subject effects, retain source diagnostics and update public claims only after verification.
   Verification: `pending`
   Commit: `pending`
+
+- ID: `LUA-STARTUP-READING.2.7.3`
+  Status: `done`
+  Goal: Retain structured Lua statement-control error fields.
+  Evidence: Structured failure section in the parent card.
+  Acceptance: Preserve four error fields and existing attribution.
+  Verification tier: `focused`
+  Focused checks: Both ABIs, generated envelope and book.
+  Canonical trigger: .2.7.2 owns parent and source replay.
+  Claim verification: none: Deterministic API regression.
+  Verification: Exact RED and focused GREEN on both ABIs.
+  Commit: `LUA-STARTUP-READING.2.7.3: retain Lua statement-control diagnostic fields`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Nested fields absent.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Wrapper drops fields.
+  - [x] **FIX** — Carry the four known fields.
+  - [x] **ADDRESSED (verified)** — Both ABIs.
+  - [x] **NO REGRESSION** — Stage and preflight held.
+  - [x] **LOCKSTEP** — Run and render example.
 
 - ID: `LUA-STARTUP-READING.2.8`
   Status: `pending`

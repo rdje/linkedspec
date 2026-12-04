@@ -1,18 +1,18 @@
 # MEMORY
 
-- activation_commit: `65783036d08be37601e3e66c8bc08fc894960149` — clean activation for Lua harray member verification.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.6.2`, subject `LUA-STARTUP-READING.2.6.2: verify complete Lua harray members`.
+- activation_commit: `7b716959809b3f6a3c90a49fe1a252bde6b70c04` — clean activation for Lua statement-control diagnostic repair.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.7.3`, subject `LUA-STARTUP-READING.2.7.3: retain Lua statement-control diagnostic fields`.
 - active_work_unit: `LUA-STARTUP-READING.2.7.2` owns the independent attached switch diagnostic proof.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
 - next_action: Verify attached switch contract diagnostics and runtime validation through supported Lua routes.
 - in_flight_uncommitted: None.
-- latest_checkpoint: Lua .2.6.2 verifies harray members and .2.5.2 verifies quoted literals on both supported runtimes. .2.1 closeout stays deferred. REPO-HYGIENE.29 retires obsolete renders and .28 publishes GitHub About. Independent .2.28.3/.2.29.3 and .2.32.2 through .2.35.2 remain deferred.
+- latest_checkpoint: Lua .2.7.3 preserves runtime diagnostic fields with focused proof on both hosts. .2.6.2 verifies harray members. .2.1 closeout stays deferred. REPO-HYGIENE.29 retires obsolete renders and .28 publishes GitHub About. Independent .2.28.3/.2.29.3 and .2.32.2 through .2.35.2 remain deferred.
 - current_home: Lua `.2.7.2` and docs/knowledge/lua-parser-authority-reading-and-member-omission.md own the independent attached switch proof.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
 - other_product_homes: docs/knowledge/dart-large-number-helper-corruption.md; docs/knowledge/dart-helper-unicode-order-gap.md; docs/knowledge/dart-slice-end-overflow.md. Use Knowledge Map if a path/query changed; do not excavate old live chronology.
-- canonical_boundary: At 65783036, required canonical CI passes, including exact historical replay and 1,035 main tests. Lua carrier .2.24.6 and shared parity .54.3 remain deferred. Julia selector admission stays .2.23.2-owned.
+- canonical_boundary: At 7b7169598, required canonical CI passes, with historical replay and 1,035 main tests. .2.7.3 is focused; .2.7.2 owns its source replay. Lua carrier .2.24.6 and shared parity .54.3 remain deferred. Julia selector admission stays .2.23.2-owned.
 - deferred_verification: Lua .2.8 even proof leaves through .28, plus .2.9.2/.2.10.2/.2.11.2/.2.12.2/.2.19.3/.2.20.2/.2.21.2/.2.22.2. Julia2.17.2/2.22.3/2.23.2/2.24.2; Dart2.22.2/2.23.2/70.3 and older native admission leaves retain owners until implementation finishes; startup54.3/full3.2/51.1 remain.
 - deferred_decisions: Hard caps settled and native/carrier adoption complete under shared2.17.3; canonical receipt governs landing. Mixed2.12.4 and Entry3.2.3.1 retain nonblocking questions.
 - secondary_findings: Lua .2.8.29 owns two private fixture bounds. DART2.30 owns node charge27 versus peer1; DART2.27/ SPEC…7.2.2.1 retain their prior secondary owners.

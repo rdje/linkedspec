@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-04 — retain Lua statement-control diagnostic fields
+
+LUA-STARTUP-READING.2.7.3 reproduced loss of nested diagnostic fields on both
+Lua hosts. The shared wrapper keeps the four authored error fields alongside
+the existing rule and function context. The exact fixture, generated error
+controls, worked example, and book render pass. .2.7.2 owns canonical replay.
+
 ## 2026-12-04 — independently verify complete Lua harray members
 
 The preimage drops all seven malformed members and still resolves the

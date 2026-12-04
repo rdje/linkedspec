@@ -64,3 +64,92 @@ local authored = linkedspec.parse_action_expression('switch("é") { ' .. cases[1
 require_diagnostics(projected_switch(authored, authored.body), cases[1][2])
 
 assert(#failures == 0, table.concat(failures, "\n"))
+
+local spec_ast, json = linkedspec.spec_ast, linkedspec.json
+local source_id = "attached-switch-diagnostics.spec"
+local load_chunk = loadstring or load
+
+local function malformed_runtime_control(compiled, expected)
+  local ok, failure = pcall(linkedspec.runtime_parse, linkedspec.runtime_engine(compiled), "x")
+  assert(not ok and linkedspec.is_runtime_interpreter_error(failure))
+  assert(failure.code == "malformed_statement_control" and failure.reason == expected.reason)
+  assert(failure.control_keyword == expected.keyword and failure.action_kind == expected.kind)
+
+  local diagnostic = failure.diagnostic
+  assert(linkedspec.is_runtime_diagnostic(diagnostic))
+  assert(diagnostic.stage == expected.stage and diagnostic.handler_source_label == expected.handler)
+  assert(diagnostic.rule_label == "Top" and diagnostic.detail == failure.message)
+  assert(diagnostic.code == "malformed_statement_control", "structured runtime diagnostic drops the code")
+  assert(diagnostic.reason == expected.reason)
+  assert(diagnostic.control_keyword == expected.keyword and diagnostic.action_kind == expected.kind)
+  return failure
+end
+
+for _, row in ipairs({
+  { 'case("é") { return(1) }; missing_trailing()', "call", "call", "expected attached case/default branch" },
+  { 'default { return(1) } default { return(2) }', "default", "control_default", "duplicate default" },
+  { 'default { return(1) } case("é") { return(2) }', "case", "control_case", "case follows default" },
+  { 'case("é"); default { return(1) }', "case", "control_case", "cannot mix attached and marker branches" },
+}) do
+  local source = 'Top::\n /x/ E { switch(exit_now(40)) { ' .. row[1] .. ' } }\n'
+  local spec = linkedspec.parse_spec(source, { source_id = source_id })
+  local restored = spec_ast.from_json("SpecFile", json.decode(json.encode(spec_ast.to_json(spec))))
+  for _, candidate in ipairs({ spec, restored }) do
+    local compiled = linkedspec.compile_spec(candidate)
+    local failure = malformed_runtime_control(compiled, {
+      keyword = row[2],
+      kind = row[3],
+      reason = row[4],
+      stage = "runtime_execution",
+      handler = "lua_runtime:rule:Top",
+    })
+    local generated = assert(load_chunk(linkedspec.emit_lua_source_v2(compiled, source_id)))()
+    local ok, emitted_failure = pcall(generated.execute, "x")
+    assert(not ok and linkedspec.is_generated_source_error(emitted_failure))
+    local diagnostic = linkedspec.generated_source_error_to_json(emitted_failure)
+    assert(diagnostic.code == "generated_execution_failed" and diagnostic.stage == "execute_generated")
+    assert(diagnostic.source_identity == source_id and diagnostic.rule_label == "Top")
+    assert(diagnostic.handler_family == "default" and diagnostic.detail == tostring(failure))
+  end
+end
+
+local function_source = [[
+fn choose() { switch(exit_now(40)) { default { return(1) } default { return(2) } } }
+Top::
+ /x/ E { return(choose()) }
+]]
+local function_spec = linkedspec.parse_spec_with_staged_user_function_definitions(function_source)
+malformed_runtime_control(linkedspec.compile_spec(function_spec), {
+  keyword = "default",
+  kind = "control_default",
+  reason = "duplicate default",
+  stage = "user_function_body",
+  handler = "lua_runtime:function:choose",
+})
+
+local marker_spec = linkedspec.parse_spec([[
+Top::
+ /x/ E {
+   switch(exit_now(40))
+   default()
+     return(1)
+   default()
+     return(2)
+   endswitch()
+ }
+]])
+malformed_runtime_control(linkedspec.compile_spec(marker_spec), {
+  keyword = "default",
+  kind = "control_default",
+  reason = "duplicate default",
+  stage = "runtime_execution",
+  handler = "lua_runtime:rule:Top",
+})
+
+local reachable = linkedspec.parse_spec('Top::\n /x/ E { switch(exit_now(40)) { case("é") { return(1) } } }\n')
+local compiled = linkedspec.compile_spec(reachable)
+local ok, failure = pcall(linkedspec.runtime_parse, linkedspec.runtime_engine(compiled), "x")
+assert(not ok and linkedspec.is_runtime_exit_now(failure) and failure.status == 40)
+local generated = assert(load_chunk(linkedspec.emit_lua_source_v2(compiled, source_id)))()
+local generated_ok, generated_failure = pcall(generated.execute, "x")
+assert(not generated_ok and linkedspec.is_runtime_exit_now(generated_failure) and generated_failure.status == 40)

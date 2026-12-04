@@ -13,7 +13,7 @@ answers:
   - how was the private Lua authority tested without a native build
   - which part of Lua progressive authority was read in group four
 date: 2026-09-12
-status: exact group four read; harray routes verified and switch resolver repair passes focused checks
+status: harray routes verified; switch traversal and structured runtime diagnostics pass focused checks
 tags: [lua, parser, harray, switch, progressive, authority, reading, diagnostics]
 evidence: "LUA-STARTUP-READING.1.4 reads 1500 fragments /58,518 bytes from clean 344f4503b3601bf3349af6124fe1225af0322aa4. 272 selected existing private-authority assertions plus 13 parser boundary controls pass per measured runtime (PUC 5.5.1 and LuaJIT 2.1.1788460057). Four harray omission and two switch diagnostic omission controls per runtime are confirmed; .2.6/.2.7 own repairs and independent verification. All source bytes remain baseline-identical."
 reverify:
@@ -167,6 +167,27 @@ marker and lazy control groups pass. Invalid body shape and duplicate defaults
 still produce `malformed_statement_control` before an `exit_now` subject can run.
 Runtime execution and parser projections keep their existing implementation.
 Independent carrier verification remains with `.2.7.2`.
+
+# Structured runtime statement-control failure
+
+`.2.7.3` reproduces the structured loss on both supported hosts. Compile
+`switch(exit_now(40)) { default { return(1) } default { return(2) } }` in
+the `Top` rule and call `runtime_parse`. The interpreter error carries the
+code, keyword, action kind, and reason. At `7b7169598`, the generic wrapper
+adds rule context but drops those fields from `failure.diagnostic`.
+
+`with_runtime_diagnostic` copies those four existing fields for
+`malformed_statement_control` while keeping the diagnostic's contextual
+stage, rule, and handler. The fixed fixture covers four attached-body errors
+in native, reconstructed, and generated execution, plus marker control and
+a staged user-function body. That function keeps `user_function_body` and
+`lua_runtime:function:choose`. The valid exit control reaches status 40.
+The generated envelope keeps its existing code, stage, identity, and detail.
+
+Run `bash tools/run_lua_project_data.sh puc lua/test/attached_switch_contract_body_test.lua`
+and repeat with `luajit`. Both runtimes failed the new nested-code assertion
+before the fix. The attached-switch section of the Lua integration guide
+includes the direct diagnostic example.
 
 # Focused proof and declared-primary qualification
 

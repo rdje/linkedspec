@@ -42,7 +42,7 @@ docs/knowledge/lua-package-generated-runtime-cursor-reading.md	LUA-STARTUP-READI
 docs/knowledge/lua-package-named-capture-scoped-callback-reading.md	LUA-STARTUP-READING.2.2.4.1	5c754380594864436f9ae1774ae6210c1a0691d8669da0c0762893100a362619
 docs/knowledge/lua-package-pipeline-corpus-frontend-reading.md	LUA-STARTUP-READING.2.2.3	79b1f8e00c5cd9f82bd2443708bc0bcc4dce082bd84a4ef21d3d4c1c26c1948c
 docs/knowledge/lua-package-validation-function-registry-reading.md	LUA-STARTUP-READING.2.2.3	5fde827d2ab3701e62a780e59abdd7a992fce4be2c4a1e7860ad3ffdec59a652
-docs/knowledge/lua-parser-authority-reading-and-member-omission.md	LUA-STARTUP-READING.2.6.2	5a5569ebcbc4035cb645b90aaf22d0f50174e7d1158d916a0e181a4c4de2061b
+docs/knowledge/lua-parser-authority-reading-and-member-omission.md	LUA-STARTUP-READING.2.7.3	c9ec0912756ecee340309e4d881f3fce686f25682b8d1dea35db20ace62aad74
 docs/knowledge/lua-presence-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	53ed39a11a67f33425eea606d2977c7d0ecbf0362c3354502d655a3d91d9369a
 docs/knowledge/lua-primary-cli-adapter.md	LUA-STARTUP-READING.2.1.13	1a65efa8289f56a8b96d629918d0738dd1c7f1ee51f854fd29ec5c296e1b248f
 docs/knowledge/lua-primary-cli-no-drift-closeout.md	LUA-STARTUP-READING.2.1.13	cd243aff79a9faa43d75a935e258fafdffe5512fca8dfeda7d9acfb2fe11f6ac

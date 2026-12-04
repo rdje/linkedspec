@@ -538,6 +538,32 @@ The static check includes calls in both default bodies if the source has two.
 Runtime validation rejects the duplicate before running the subject or either
 branch.
 
+The runtime interpreter error exposes the structural failure in its diagnostic.
+
+```lua
+local linkedspec = require("linkedspec")
+local source = [[
+Top::
+ /x/ E {
+   switch(exit_now(40)) {
+     default { return(1) }
+     default { return(2) }
+   }
+ }
+]]
+local compiled = linkedspec.compile_spec(linkedspec.parse_spec(source))
+local ok, failure = pcall(linkedspec.runtime_parse, linkedspec.runtime_engine(compiled), "x")
+assert(not ok and linkedspec.is_runtime_interpreter_error(failure))
+local diagnostic = failure.diagnostic
+assert(diagnostic.code == "malformed_statement_control")
+assert(diagnostic.reason == "duplicate default")
+assert(diagnostic.control_keyword == "default" and diagnostic.action_kind == "control_default")
+assert(diagnostic.rule_label == "Top")
+```
+
+Generated execution uses its `generated_execution_failed` envelope and includes
+the failing rule, source identity, and interpreter message.
+
 ### Set the runtime iteration limit
 
 `runtime_engine` uses 10,000 when you omit `max_iterations`. Supply a positive

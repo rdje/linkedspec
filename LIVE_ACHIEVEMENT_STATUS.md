@@ -2,11 +2,11 @@
 
 ## Current Activity
 
-Lua integration guidance demonstrates harray member completeness through generated execution.
+Lua runtime diagnostics retain structured statement-control details.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.6.2 verifies harray member rejections and valid nested values on both runtimes.
+LUA-STARTUP-READING.2.7.3 fixes lost diagnostic fields with focused checks on both runtimes.
 
 ## Next Action
 
@@ -14,6 +14,7 @@ Verify attached switch diagnostics under LUA-STARTUP-READING.2.7.2.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.7.3 — Retains malformed statement-control fields alongside runtime rule and function context.
 - LUA-STARTUP-READING.2.6.2 — Verifies exact harray member spans and valid container results on both runtimes.
 - LUA-STARTUP-READING.2.5.2 — Verifies quoted boundaries and generated quote equivalence on both runtimes.
 - LUA-STARTUP-READING.2.4.2 — Independently verifies diagnostic sink events and quiet streams on both runtimes.
@@ -29,7 +30,6 @@ Verify attached switch diagnostics under LUA-STARTUP-READING.2.7.2.
 - LUA-STARTUP-READING.2.1.17 — Lua tree guidance confirms same-kind traversal and compatible reduction continuations.
 - LUA-STARTUP-READING.2.1.16 — Lua trace guidance gives the portable stage and code for both entry failures.
 - LUA-STARTUP-READING.2.1.15 — The emitted book example preserves fixed and variadic values.
-- LUA-STARTUP-READING.2.1.14 — Lua loading documents zero-rule rejection and validates a nested sparse argument.
 
 ## History
 

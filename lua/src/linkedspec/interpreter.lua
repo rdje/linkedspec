@@ -334,6 +334,12 @@ end
 
 local function with_runtime_diagnostic(value, diagnostic)
   if getmetatable(value) ~= ERROR_MT or value.diagnostic ~= nil then return value end
+  if value.code == "malformed_statement_control" then
+    diagnostic.code = value.code
+    diagnostic.reason = value.reason
+    diagnostic.control_keyword = value.control_keyword
+    diagnostic.action_kind = value.action_kind
+  end
   local wrapped = {}
   for key, field_value in pairs(value) do wrapped[key] = field_value end
   wrapped.diagnostic = diagnostic
