@@ -24,8 +24,8 @@ docs/linkedspec-book/src/dsl/capture-marks-and-source-locations.md	LUA-STARTUP-R
 docs/linkedspec-book/src/dsl/declaration-helper-reference.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	3a3e2430de60f898ac2167d47612e1378f4f49e478cee8576816da28d9d4641a
 docs/linkedspec-book/src/dsl/fluent-and-block-forms.md	LUA-STARTUP-READING.2.2.4.4	616502ed4ba05b8b2816a57d9cfbadeefa98c71417528fbbcbbeaef3e0548d68
 docs/linkedspec-book/src/dsl/source-boundary-helper-reference.md	LUA-STARTUP-READING.2.13.3	89f6494d8379276465e0fc5064995eb073b50dd22997243bfa399113dbe9c003
-docs/linkedspec-book/src/dsl/value-container-flow-helper-reference.md	SESSION-STARTUP-READING.95	4e55ab603a1e664f2f323cf3fd7a7f2b8349912ac50bd3d6d942a91c866a841e
-docs/linkedspec-book/src/dsl/values-containers-and-flow-helpers.md	SESSION-STARTUP-READING.95	2551f5f9de6e876687ced550976d44706c78bee685bb3f3b859373094fe7f91c
+docs/linkedspec-book/src/dsl/value-container-flow-helper-reference.md	SESSION-STARTUP-READING.99	96c641c09437e980f8c66f116fe1f7e00e3c827423ac89b3e6865b45134c5351
+docs/linkedspec-book/src/dsl/values-containers-and-flow-helpers.md	SESSION-STARTUP-READING.99	0a7a3f46561b7fb8e610989947c6dd009e4aec9c277354a8d7966bd1f70485a4
 docs/linkedspec-book/src/index.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0a129e808fb3fb6b21787091bc31a081d060c1ac0edc44f9645171a0ef254b23
 docs/linkedspec-book/src/overview/design-rationale.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	7f6cdde29a314bfbe0cbf740f2b9f8478848f5b7e9138ac2fd768468587e10f6
 docs/linkedspec-book/src/overview/documentation-layers.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	575cf2ce303ca06292dd7a734ccf9f5f709f45ecd1b974c0d7663915bfc2b1ee

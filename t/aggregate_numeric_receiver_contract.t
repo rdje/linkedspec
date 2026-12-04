@@ -112,5 +112,53 @@ subtest 'selected aggregate values are numeric Array indexes' => sub {
     is_deeply(\@warnings, [], 'decimal text, Booleans and legacy singleton preserve warning behavior');
 };
 
+subtest 'reducers preserve the source Array value kinds' => sub {
+    my $preservation_source = "Top:: I {\n";
+    my (@rows, @expected_rows);
+    for my $example ([sum => 6], [avg => 2], [median => 2], [range => 2], [min => 1], [max => 3]) {
+        my ($helper, $expected) = @$example;
+        $preservation_source .= <<"SPEC";
+    free_$helper = ["3","1","2"];
+    receiver_$helper = ["3","1","2"];
+    direct_$helper = $helper(free_$helper);
+    method_$helper = receiver_$helper.$helper();
+    callback_$helper = {|values, other| return([
+        [$helper(values),copy(values)],
+        [other.$helper(),copy(other)]
+    ]) };
+    deferred_$helper = callback_$helper(["3","1","2"],["3","1","2"]);
+SPEC
+        my $deferred = "deferred_$helper";
+        push @rows, "[direct_$helper,copy(free_$helper)]", "[method_$helper,copy(receiver_$helper)]",
+            "${deferred}[0]", "${deferred}[1]";
+        push @expected_rows, map { [$expected, ['3','1','2']] } 1 .. 4;
+    }
+    $preservation_source .= <<'SPEC';
+    invalid_values = ["3","1","bad"];
+    invalid = [min(invalid_values),copy(invalid_values)];
+SPEC
+    $preservation_source .= '    return([' . join(',', @rows, 'invalid') . "]);\n}\n";
+    push @expected_rows, [undef, ['3','1','bad']];
+    my $expected = $json->encode(\@expected_rows);
+
+    my %context;
+    my $parser = LinkedSpec::Get(\$preservation_source, runtime_ctx_ref => \%context);
+    my $input = 'x';
+    my $actual = $parser->(\$input);
+    is($context{last_error}, undef, 'native reductions finish');
+    is($json->encode($actual), $expected, 'native results and source kinds are exact');
+
+    my $emitted = LinkedSpec::emit_generated_source(
+        \$preservation_source, source_identity => 'aggregate-numeric-source-preservation.spec');
+    my $loaded = eval "package LinkedSpec::AggregateNumericSourceGenerated; $emitted; 1";
+    ok($loaded, 'generated source compiles') or diag($@);
+    if ($loaded) {
+        my $fresh_input = 'x';
+        my $fresh = eval { LinkedSpec::AggregateNumericSourceGenerated::Execute(\$fresh_input) };
+        is("$@", '', 'generated reductions finish');
+        is($json->encode($fresh), $expected, 'generated results and source kinds are exact');
+    }
+};
+
 done_testing() unless caller;
 1;

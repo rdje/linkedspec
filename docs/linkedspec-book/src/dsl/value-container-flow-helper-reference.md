@@ -1172,7 +1172,8 @@ A number-yielding block can also be the receiver, as in `{ 3.5 }.floor().add(2)`
 On Perl, `sum` and `avg` accept the same array-valued sources as `median`,
 `range`, `min` and `max`: literals, bindings, direct reads, function arguments
 and function results. Their `num_*` spellings are equivalent. A selector is
-evaluated once, and reduction leaves the source array unchanged.
+evaluated once, and reduction preserves the source array's element kinds and
+order.
 
 This complete example uses line breaks as statement separators; trailing
 semicolons are optional and valid:
@@ -1191,11 +1192,20 @@ The first row contains sum, average, median, range, minimum and maximum.
 The second row shows the empty-array results: sum is `0`; the other five
 reducers return `undef` (JSON `null`). A missing direct-read result, a non-array source,
 or an array containing `undef` or nonnumeric text also returns `undef`.
-Decimal strings such as `"3"` are accepted as numeric elements. Current Perl
-`min`/`max` and odd-length `median` preserve a selected numeric string as a string;
-for example, `min(["3","1","2"])` returns `"1"`. This numeric-result defect is
-tracked under `SESSION-STARTUP-READING.95`. The scalar numeric contract is separate;
-this example does not change numeric coercion.
+Decimal strings such as `"3"` are accepted as numeric elements. In this example
+the minimum is a number, and the original array still contains strings. The
+result is `[1,["3","1","2"]]`.
+
+```text
+Top:: I {
+    values = ["3","1","2"];
+    minimum = min(values);
+    return([minimum,copy(values)]);
+}
+```
+
+Re-emit existing generated Perl parsers to pick up the corrected array
+reduction behavior.
 
 Numeric helpers compose with array helpers:
 

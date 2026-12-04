@@ -753,7 +753,7 @@ The same rule covers scalar `num_mul`, `num_min` and `num_max`; explicit flat sp
 Typed boolean literals and parameters remain nonnumeric, including inside Perl callbacks. See [literal examples](#literal-kinds-inside-perl-codeblocks). Array reducers use the separate [aggregate rules](#aggregate-numeric-helpers-in-codeblocks). Other executed unsupported calls keep their typed `unknown_helper` cause.
 ### Aggregate numeric helpers in codeblocks
 
-Perl callbacks execute `num_sum`, `num_avg`, `num_median`, `num_range`, and single-array `num_min`/`num_max`. Their word aliases and terminal array methods `sum()`, `avg()`, `median()`, `range()`, `min()` and `max()` also work. Array parameters, direct reads and registered-function results are accepted sources. The source is evaluated once; the reducer does not reorder its array.
+Perl callbacks execute `num_sum`, `num_avg`, `num_median`, `num_range`, and single-array `num_min`/`num_max`. Their word aliases and terminal array methods `sum()`, `avg()`, `median()`, `range()`, `min()` and `max()` also work. Array parameters, direct reads and registered-function results are accepted sources. Evaluation reads the source once and preserves its element kinds and order.
 
 These use the Perl aggregate checks. Every item must match the legacy decimal
 spelling, and a null or nonnumeric item invalidates the whole reduction. Empty

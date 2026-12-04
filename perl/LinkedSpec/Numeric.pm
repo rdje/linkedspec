@@ -51,18 +51,25 @@ sub evaluate_array {
  my ($helper, $source) = @_;
  $helper = array_helper_name($helper);
  return undef unless defined($helper) && ref($source) eq 'ARRAY';
- foreach my $term (@$source) {
+ # Perl may cache string or numeric representations on the scalar it reads.
+ # Work on local copies so the source keeps its original value kinds.
+ foreach my $operand (@$source) {
+  my $term = $operand;
   return undef unless defined($term) && $term =~ /\A-?(?:\d+(?:\.\d+)?|\.\d+)\z/;
  }
  if ($helper eq 'num_sum' || $helper eq 'num_avg') {
   my $total = 0;
-  $total += $_ for @$source;
+  foreach my $operand (@$source) {
+   my $term = $operand;
+   $total += $term;
+  }
   return $total if $helper eq 'num_sum';
   return @$source ? $total / @$source : undef
  }
  return undef unless @$source;
  if ($helper eq 'num_median') {
-  my @terms = sort { $a <=> $b } @$source;
+  my @terms = @$source;
+  @terms = sort { $a <=> $b } @terms;
   my $middle = int(@terms / 2);
   return @terms % 2
    ? array_selected_value($terms[$middle])
@@ -70,14 +77,16 @@ sub evaluate_array {
  }
  if ($helper eq 'num_min' || $helper eq 'num_max') {
   my $selected;
-  foreach my $term (@$source) {
+  foreach my $operand (@$source) {
+   my $term = $operand;
    $selected = $term if !defined($selected)
     || ($helper eq 'num_min' ? $term < $selected : $term > $selected);
   }
   return array_selected_value($selected)
  }
  my ($minimum, $maximum, $seen);
- foreach my $term (@$source) {
+ foreach my $operand (@$source) {
+  my $term = $operand;
   if ($seen) {
    $minimum = $term if $term < $minimum;
    $maximum = $term if $term > $maximum;

@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-04 — preserve Perl reducer input kinds
+
+Startup .99 traced changed JSON kinds to numeric flags cached on aliased
+operands. Compiled loops and the deferred runtime use local operands, and
+deferred median sorts a copy. The native and emitted regression exercises all
+six reductions across calls, receivers and deferred forms.
+
 ## 2026-12-04 — return numeric Perl array reducer selections
 
 Startup .95 routes the compiled and deferred selectors through one conversion.

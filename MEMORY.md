@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `7b2a06920b6753cfc81e9490006761a2a1b7f8fe` — clean activation for numeric reducer results.
-- latest_completed_leaf: `SESSION-STARTUP-READING.95`, subject `SESSION-STARTUP-READING.95: return numeric Perl array reducer selections`.
-- active_work_unit: `SESSION-STARTUP-READING.99` owns preservation of source Array strings during reduction.
+- activation_commit: `7ca5d90c499bd08b546fab7483fa0ae1bc8c82db` — clean activation for reducer input kinds.
+- latest_completed_leaf: `SESSION-STARTUP-READING.99`, subject `SESSION-STARTUP-READING.99: preserve Perl reducer input kinds`.
+- active_work_unit: `SESSION-STARTUP-READING.96` owns legacy bare-name discovery cost.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Isolate why the direct `min(values)` changes source string serialization and retain numeric results under .99.
+- next_action: Reproduce the cold legacy `get_parser` fallback and establish compatibility for implicit roots, duplicates and cache behavior under .96.
 - in_flight_uncommitted: None.
-- latest_checkpoint: Perl .95 returns numeric selections from decimal text. Perl .98 and .94 repair Array helpers and constructors. Lua .2.7.3 preserves runtime diagnostics. REPO-HYGIENE.30 retires obsolete renders and .28 publishes GitHub About.
-- current_home: Startup `.99` and docs/knowledge/perl-numeric-reducer-string-result-kinds.md own the source string witness.
+- latest_checkpoint: Perl .99 preserves reducer input kinds, .95 returns numeric selections and .98/.94 repair Array helpers and constructors. Lua .2.7.3 preserves runtime diagnostics. REPO-HYGIENE.30 retires obsolete renders and .28 publishes GitHub About.
+- current_home: Startup `.96` and docs/knowledge/phase0-legacy-pathsearch-generated-tree-scan.md own legacy discovery.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

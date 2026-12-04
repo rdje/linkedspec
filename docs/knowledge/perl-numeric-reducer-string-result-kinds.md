@@ -10,7 +10,7 @@ answers:
   - "how must a historical Perl source shadow verify the loaded owner"
   - "why can a Perl reduction make the input array serialize strings as numbers"
 date: 2026-12-04
-status: result kind fixed in startup .95; input serialization tracked in .99
+status: result kind fixed in startup .95; source kind preservation fixed in .99
 tags: [perl, numeric, arrays, captures, serialization, mdbook]
 evidence: "Real Array index writes reject selected decimal strings at preimage 7b2a06920 and pass after .95, with native and fresh emitted execution."
 reverify:
@@ -32,10 +32,20 @@ remain historical because the original environment was unretained. The
 historical `docs/checkpoints/type-aggregate-codeblocks/verify_kinds.py` checks
 the old failure and uses its checkpoint recipes and loaded-owner proof.
 
-`values=["3","1","2"]; used=min(values); return(copy(values))` separately
-serializes the original array as `["3",1,2]` before and after the result repair.
-All three element string flags remain set. `values.min()` keeps all three JSON
-strings in the same example. Startup .99 owns the direct-call discrepancy.
+At preimage `7ca5d90c4`, `values=["3","1","2"]; used=min(values);
+return(copy(values))` serialized the original array as `["3",1,2]` with all
+three string flags still set. The compiler's direct-call loop aliased array
+elements while comparing them, which let Perl cache numeric flags. The receiver
+form preserved the caller array in this example. Inside a deferred callback,
+both call forms could alter the parameter's serialization. Deferred median's
+sort also read the aliased source elements.
+
+Startup .99 copies each operand before matching or performing arithmetic and
+sorts deferred median's working array. `t/aggregate_numeric_receiver_contract.t`
+checks all six reductions in direct calls, receivers and both deferred forms,
+plus an invalid operand. They preserve the original element kinds and order
+while producing the same reduction results. Re-emit previously generated Perl
+parsers to update their compiled loops.
 
 A shadow path alone does not prove which owner loaded. Validate the absolute
 loaded paths in `%INC` against the supplied snapshot before comparing results.

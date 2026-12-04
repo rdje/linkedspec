@@ -2221,10 +2221,19 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **LOCKSTEP** — Exact book source and render.
 
 - ID: `SESSION-STARTUP-READING.99`
-  Status: `pending`
-  Goal: Preserve numeric strings in Perl Array inputs after a reducer call.
-  Reproduce: `values=["3","1","2"]; used=min(values); return(copy(values))` serializes as `["3",1,2]`. Receiver `values.min()` preserves all three strings. Both retain text flags before and after .95.
-  Impact: A read-only reduction can alter the public JSON shape. Evidence is in `docs/knowledge/perl-numeric-reducer-string-result-kinds.md`.
-  Dependencies: After .95; before production discovery .96.
-  Acceptance: Preserve source string serialization and numeric results through native and emitted execution.
-  Commit: `pending`
+  Status: `done`
+  Goal: Preserve source Array string kinds during reduction.
+  Dependencies: After .95 and before .96.
+  Verification tier: `focused`
+  Focused checks: Aggregate recurrence and book probes.
+  Canonical trigger: Final clean push.
+  Claim verification: none: Deterministic cases.
+  Evidence: `docs/knowledge/perl-numeric-reducer-string-result-kinds.md`.
+  Commit: `SESSION-STARTUP-READING.99: preserve Perl reducer input kinds`
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — `min(values)` changes string JSON kinds.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Aliased operands cache numeric flags.
+  - [x] **FIX** — Use local operands and sort a copy.
+  - [x] **ADDRESSED (verified)** — Native and emitted RED/GREEN.
+  - [x] **NO REGRESSION** — All six results and invalid case preserved.
+  - [x] **LOCKSTEP** — Both book examples and render pass.

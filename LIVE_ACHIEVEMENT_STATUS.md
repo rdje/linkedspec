@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Perl numeric helper repairs continue with input string preservation.
+Perl parser discovery continues with the legacy bare-name fallback.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.95 makes numeric text selected by Perl array reducers usable as an Array index.
+SESSION-STARTUP-READING.99 preserves string input kinds in compiled and deferred Perl reducers.
 
 ## Next Action
 
-Repair the source-side serialization change after a direct `min(values)` under SESSION-STARTUP-READING.99.
+Reproduce the legacy `get_parser` discovery cost under SESSION-STARTUP-READING.96 and establish its compatibility requirements.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.99 — Preserves the original JSON kinds through Perl array reductions.
 - SESSION-STARTUP-READING.95 — Produces numeric Array indexes from selected decimal text while preserving selected Booleans.
 - REPO-HYGIENE.30 — Retired 14 idle renders after reader and open-file checks.
 - SESSION-STARTUP-READING.98 — Isolates scalar Array helper inputs and preserves existing Array behavior.
@@ -29,7 +30,6 @@ Repair the source-side serialization change after a direct `min(values)` under S
 - REPO-HYGIENE.29 — Removed 18 obsolete review renders after liveness checks and rebuilt the book.
 - LUA-STARTUP-READING.2.1.21 — The Lua source and derivation guidance dates earlier proof and records the corrected absence fixtures.
 - LUA-STARTUP-READING.2.1.20 — Lua observation guidance documents how the runtime supplies callback error values.
-- LUA-STARTUP-READING.2.1.19 — Lua semantic guidance dates private projection and query proof.
 
 ## History
 
