@@ -3,6 +3,8 @@ id: three-objective-language-readiness
 title: Three bounded probes compose existing primitives while preserving authoring costs and open defects
 answers:
   - "which November 30 source images blocked historical replay and how were they restored"
+  - "why did the December 4 Lua diagnostic canonical run reject an unreviewed successor"
+  - "how does the staged-diagnostic guard share the Lua fixture history"
   - "why did hard diagnostic adoption reject historical staged source inputs"
   - "how does diagnostic CI admission preserve committed runtime and contract predecessors"
   - "why did constructor admission reject committed mixed control sources"
@@ -463,3 +465,28 @@ to expose real failed entry selection. The replay checks each exact successor
 and retrieves its prior source image from Git. The historical control still
 rejects a changed canonical driver. Run `bash tools/run_python_project_data.sh
 tools/test_reference_scope.py` and the isolated replay command above.
+
+## December 4 Lua trace and staged-fixture successors
+
+The first `.2.4.2` canonical run stopped in `tools/test_reference_scope.py`
+because the Lua predecessor chain omitted three committed interpreter trace
+repairs. The staged fixture likewise had four newer commits for provenance,
+capture ranges and trace error handling. The audit now checks each exact Git
+parent and successor hash. Replay still reads the original interpreter and
+fixture bytes. The focused reference-scope check covers the composed path.
+
+The next canonical run reached the isolated replay and rejected the gap-capture
+fixture. The sole unadmitted executable difference among the 149 recorded
+paths was the rollout comment in `453fbed16`. Its parent contains exactly the
+original image from `2aeed31ff`. The same Lua predecessor check binds the
+comment-only successor and supplies the historical fixture to the replay.
+The isolated recovery command above restores all 134 inputs, passes 22
+recovery controls and rejects nine Lua source corruptions. The healthy replay
+performs zero original-log reads and zero tracked writes.
+
+The third canonical run passed that replay and stopped in
+`tools/check_staged_diagnostic_adoption_sources.py`, which still expected the
+fixture at the historical seed. The dedicated guard compares the seed to its
+independent inventory migration, then follows the same committed transitions as
+the replay. The isolated audit validates the new guard, restores its exact prior
+source for the classifier migration, and retains the older corruption controls.

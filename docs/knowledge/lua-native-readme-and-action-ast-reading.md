@@ -251,8 +251,11 @@ The historical recipe below repeats the mismatch on the restored PUC 5.4.8
 pair and LuaJIT 2.1.1788460057 at `1c40f079536fe0c80b5b4fc611bd2401eb508c85`.
 Lua .2.4.1 gives the example its own diagnostic-producing engine. Both parses
 return `child` and the sink receives exactly one event with the fields above.
-The mdBook includes that exact snippet from the README. Independent closeout
-remains with .2.4.2.
+The mdBook includes that exact snippet from the README. Lua .2.4.2 independently
+matches the current anchor to the bytes from implementation `3c2399293`.
+The historical assertion fails on PUC 5.4.8 and LuaJIT 2.1.1788460057; the
+corrected example exits successfully with empty stdout and stderr on both.
+The original and corrected inputs are available through the recipes below.
 
 The original combined probe is retained at
 `.linkedspec-data/scratch/lua12/readme-native-probe.lua` (SHA-256

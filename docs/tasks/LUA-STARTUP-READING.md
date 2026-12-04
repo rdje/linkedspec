@@ -856,14 +856,9 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   `.2.1.13` owns `.1.38` Lua CLI, corpus and parser guidance; exact intake at `ac89b51ca:docs/tasks/LUA-STARTUP-READING.md`.
   `.2.1.14` owns `.1.39` Lua frontend and registry guidance; exact intake at `27f3e2c6b:docs/tasks/LUA-STARTUP-READING.md`.
   `.2.1.15` owns `.1.40` Lua fixed, variadic and emitted guidance; exact intake at `fe04c8b09:docs/tasks/LUA-STARTUP-READING.md`.
-  `.2.1.16` owns `.1.41` Lua matching, diagnostics and trace guidance; exact intake at `9a73ed7e7:docs/tasks/LUA-STARTUP-READING.md`.
-  `.2.1.17` owns `.1.42` Lua capture, helper and runtime guidance; exact intake at `24019e103:docs/tasks/LUA-STARTUP-READING.md`.
-  `.2.1.18` owns `.1.43` Lua mutation, numeric and control-flow guidance; exact intake at `944914c5a:docs/tasks/LUA-STARTUP-READING.md`.
-  `.2.1.19` owns `.1.44` Lua semantic documentation; exact intake at `0975673fe:docs/tasks/LUA-STARTUP-READING.md`.
+  `.2.1.16-.19` close `.1.41-.1.44` guidance; exact intake and individual source pointers: `e8e70f99f:docs/tasks/LUA-STARTUP-READING.md`.
   Acceptance: Remove the false current failure projection, distinguish historical counts from current guidance, preserve useful unique history through canonical pointers, and independently verify the resulting public wording and native command examples.
-  `.2.1.20` owns `.1.45` Lua observation and callback guidance; exact intake at `17fc7931c:docs/tasks/LUA-STARTUP-READING.md`.
-  `.2.1.21` owns `.1.46` Lua semantic source and static projection guidance; exact intake at `03479a368:docs/tasks/LUA-STARTUP-READING.md`.
-  `.2.1.22` owns `.1.47` Lua semantic admission and typed-source aliases; exact intake at `2f1935cea:docs/tasks/LUA-STARTUP-READING.md`.
+  `.2.1.20-.22` close `.1.45-.1.47` guidance; exact intake and individual source pointers: `e8e70f99f:docs/tasks/LUA-STARTUP-READING.md`.
   Verification: 25 focused passes; canonical closeout pending.
   Commit: `pending`
   `.2.1.23` owns `.1.49` typed-source admission history; exact intake at `3fa2252a0:docs/tasks/LUA-STARTUP-READING.md`.
@@ -1477,20 +1472,21 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `LUA-STARTUP-READING.2.3.2: verify supported Lua regex diagnostics`
 
 - ID: `LUA-STARTUP-READING.2.4`
-  Status: `pending`
-  Goal: Repair the Lua README diagnostic example's missing event-producing operation.
-  Evidence: The exact README engine and sink block yield result child and zero events, so line 1208's typed-event assertion fails. Adding only say("diagnostic") before the child's existing return yields one RuntimeDiagnosticOutputEvent with helper_name say, rule_label Child and message diagnostic plus LF, preserving result child on measured PUC 5.5.1 and LuaJIT.
+  Status: `done`
+  Goal: Teach diagnostic delivery with an executable Lua example.
+  Evidence: Exact preimage finding and replay in `docs/knowledge/lua-native-readme-and-action-ast-reading.md`.
+  Original scope and acceptance: `e8e70f99f:docs/tasks/LUA-STARTUP-READING.md`.
   Children: `.2.4.1`, `.2.4.2`
-  Dependencies: Startup .3/.4/.5 before source-document repair; preserve runtime/version proof scope.
-  Acceptance: Teach an executable self-contained diagnostic example whose source actually emits the asserted event, preserve quiet and result behavior, and independently run the exact documented sequence.
-  Verification: `pending`
-  Commit: `pending`
+  Dependencies: Startup .3/.4/.5.
+  Acceptance: One typed event, stable parse values and quiet streams on both hosts.
+  Verification: `.2.4.2` independently verifies both supported runtimes.
+  Commit: `.2.4.2`
 
 - ID: `LUA-STARTUP-READING.2.4.1`
   Status: `done`
   Activation commit: `1c40f079536fe0c80b5b4fc611bd2401eb508c85`
   Goal: Add the missing diagnostic emission to the documented native example.
-  Scope: lua/README.md native engine and diagnostic example context, corresponding book explanation and exact executable documentation proof.
+  Scope: Lua README engine and sink example, book and exact replay.
   Dependencies: Parent .2.4 prerequisites.
   Acceptance: Exact original field in `docs/knowledge/lua-native-readme-and-action-ast-reading.md`.
   Verification tier: `focused`
@@ -1501,12 +1497,26 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   Commit: `LUA-STARTUP-READING.2.4.1: fix the executable Lua diagnostic sink example`
 
 - ID: `LUA-STARTUP-READING.2.4.2`
-  Status: `pending`
-  Goal: Independently verify and close the diagnostic teaching repair.
-  Dependencies: .2.4.1 committed cleanly and declared-primary proof available.
-  Acceptance: Extract and execute the exact documented sequence, confirm its event count/type/fields and parse result, preserve the old failure as dated evidence and update the public limitation only after supported-runtime proof passes.
-  Verification: `pending`
-  Commit: `pending`
+  Status: `done`
+  Goal: Independently replay the exact Lua example.
+  Dependencies: Clean .2.4.1 and supported toolchains.
+  Canonical blocker repair: Bind eight Lua transitions and reuse the test chain in the staged-diagnostic guard. Preserve original images and seed.
+  Repair the uniform-binding guard's stale Lua indexed-write anchor from `17fc7931c`.
+  Acceptance: Historical failure, exact event and parse result, both streams quiet, and rendered guidance.
+  Verification tier: `canonical`
+  Focused checks: Both Lua hosts, exact README and historical audit replay, mutation controls, and book.
+  Canonical trigger: Parent closeout requires the staged CI receipt.
+  Claim verification: none: Exact documentation and deterministic assertions.
+  Verification: Both hosts pass exact replay and 119 assertions. Book passes.
+  Commit: `LUA-STARTUP-READING.2.4.2: verify the Lua diagnostic sink example`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — `bash tools/run_ci_local.sh` rejected the Lua interpreter successor.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Replay and diagnostic guard omitted newer Lua images.
+  - [x] **FIX** — Share exact parent, commit and SHA-256 transitions.
+  - [x] **ADDRESSED (verified)** — Reference scope, isolated replay and carrier probe pass.
+  - [x] **NO REGRESSION** — Original preimages, seed and guard controls pass.
+  - [x] **LOCKSTEP** — Task, Knowledge, mdBook and live records agree.
 
 - ID: `LUA-STARTUP-READING.2.5`
   Status: `pending`
@@ -4093,27 +4103,26 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.4.2` | `pending` | Independently replay the committed example and close its parent after implementation. |
-| 2 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
-| 3 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
-| 4 | `LUA-STARTUP-READING.2.7.2` | `pending` | Verify switch diagnostics and preflight across supported carriers after implementation. |
-| 5 | `LUA-STARTUP-READING.2.8.2` | `pending` | Independently verify iteration field forwarding after implementation. |
-| 6 | `LUA-STARTUP-READING.2.8.4` | `pending` | Independently verify direct and adapter option tables after implementation. |
-| 7 | `LUA-STARTUP-READING.2.8.6` | `pending` | Independently verify matching and registers after implementation. |
-| 8 | `LUA-STARTUP-READING.2.8.8` | `pending` | Independently verify MCP constructor callers after implementation. |
-| 9 | `LUA-STARTUP-READING.2.8.10` | `pending` | Independently verify generated options after implementation. |
-| 10 | `LUA-STARTUP-READING.2.8.12` | `pending` | Independently verify parser and loaded options after implementation. |
-| 11 | `LUA-STARTUP-READING.2.8.14` | `pending` | Independently verify validator and compilation options after implementation. |
-| 12 | `LUA-STARTUP-READING.2.8.16` | `pending` | Independently verify staged seed carriers after implementation. |
-| 13 | `LUA-STARTUP-READING.2.8.18` | `pending` | Independently verify registry routes after implementation. |
-| 14 | `LUA-STARTUP-READING.2.8.20` | `pending` | Independently verify trace admission and sinks after implementation. |
-| 15 | `LUA-STARTUP-READING.2.8.22` | `pending` | Independently verify function option routes after implementation. |
-| 16 | `LUA-STARTUP-READING.2.8.24` | `pending` | Independently verify parser admission and caching after implementation. |
-| 17 | `LUA-STARTUP-READING.2.8.26` | `pending` | Independently verify classifier positions and callers after implementation. |
-| 18 | `LUA-STARTUP-READING.2.8.28` | `pending` | Independently verify active-name path admission and recursion. |
-| 19 | `LUA-STARTUP-READING.2.10.2` | `pending` | Independently verify child push across carriers. |
-| 20 | `LUA-STARTUP-READING.2.11.2` | `pending` | Independently verify integer copies across carriers. |
-| 21 | `LUA-STARTUP-READING.2.12.2` | `pending` | Independently verify finite recognition across carriers. |
+| 1 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
+| 2 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
+| 3 | `LUA-STARTUP-READING.2.7.2` | `pending` | Verify switch diagnostics and preflight across supported carriers after implementation. |
+| 4 | `LUA-STARTUP-READING.2.8.2` | `pending` | Independently verify iteration field forwarding after implementation. |
+| 5 | `LUA-STARTUP-READING.2.8.4` | `pending` | Independently verify direct and adapter option tables after implementation. |
+| 6 | `LUA-STARTUP-READING.2.8.6` | `pending` | Independently verify matching and registers after implementation. |
+| 7 | `LUA-STARTUP-READING.2.8.8` | `pending` | Independently verify MCP constructor callers after implementation. |
+| 8 | `LUA-STARTUP-READING.2.8.10` | `pending` | Independently verify generated options after implementation. |
+| 9 | `LUA-STARTUP-READING.2.8.12` | `pending` | Independently verify parser and loaded options after implementation. |
+| 10 | `LUA-STARTUP-READING.2.8.14` | `pending` | Independently verify validator and compilation options after implementation. |
+| 11 | `LUA-STARTUP-READING.2.8.16` | `pending` | Independently verify staged seed carriers after implementation. |
+| 12 | `LUA-STARTUP-READING.2.8.18` | `pending` | Independently verify registry routes after implementation. |
+| 13 | `LUA-STARTUP-READING.2.8.20` | `pending` | Independently verify trace admission and sinks after implementation. |
+| 14 | `LUA-STARTUP-READING.2.8.22` | `pending` | Independently verify function option routes after implementation. |
+| 15 | `LUA-STARTUP-READING.2.8.24` | `pending` | Independently verify parser admission and caching after implementation. |
+| 16 | `LUA-STARTUP-READING.2.8.26` | `pending` | Independently verify classifier positions and callers after implementation. |
+| 17 | `LUA-STARTUP-READING.2.8.28` | `pending` | Independently verify active-name path admission and recursion. |
+| 18 | `LUA-STARTUP-READING.2.10.2` | `pending` | Independently verify child push across carriers. |
+| 19 | `LUA-STARTUP-READING.2.11.2` | `pending` | Independently verify integer copies across carriers. |
+| 20 | `LUA-STARTUP-READING.2.12.2` | `pending` | Independently verify finite recognition across carriers. |
 
 ## Decisions
 
@@ -4140,6 +4149,8 @@ All initially reached Lua package groups pass focused checks.
 - ADR0119 closes Lua reading. `.2.2` verifies declared PUC 5.4.8 and LuaJIT. Installed PUC 5.5.1 converts a nil callback error to text as documented in `.2.1.20`. Startup `.28.7` retains the baseline public-selector failure; `.80` retains its deferred proof. ADR0118 capacity and later repair prerequisites still apply.
 
 ## Verification Log
+
+- `2026-12-04` .2.4.2: Historical failure, quiet corrected example, 119 per ABI, and book pass.
 
 - `2026-12-04` .2.1.25: Both ABIs, neutral contract, discovery and book pass.
 
@@ -4299,6 +4310,8 @@ All initially reached Lua package groups pass focused checks.
 
 ## Commit Log
 
+- `2026-12-04` .2.4.2: `LUA-STARTUP-READING.2.4.2: verify the Lua diagnostic sink example`.
+
 - `2026-12-04` .2.1.25: `LUA-STARTUP-READING.2.1.25: date Lua progressive span-dispatch guidance`.
 
 - `2026-11-30` .2.19.4.4: `LUA-STARTUP-READING.2.19.4.4: explain every successful Dart entry selection`.
@@ -4456,6 +4469,8 @@ All initially reached Lua package groups pass focused checks.
 - `SESSION-STARTUP-READING.3.6.0 - freeze exact Lua reading ownership and capacity intake` owns creation of this plan.
 
 ## Changelog
+
+- `2026-12-04` .2.4.2: Independently verify the diagnostic sink example.
 
 - `2026-12-04` .2.1.25: Date span-dispatch milestones and scope fixture evidence.
 

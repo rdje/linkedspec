@@ -67,7 +67,8 @@ REQUIRED_ANCHORS = {
         "statement set-key mutation, array-end methods, and standalone collection transforms",
     ],
     "docs/knowledge/lua-runtime-named-harray-mutation.md": [
-        "Direct `target[key] = value` harray assignment uses that same binding seam",
+        "Direct `target[key] = value` uses the indexed-write planner and yields an "
+        "independent post-operation snapshot in value positions",
         "Statement context is the semantic boundary",
     ],
     "docs/knowledge/uniform-binding-array-end-result-supersession.md": [

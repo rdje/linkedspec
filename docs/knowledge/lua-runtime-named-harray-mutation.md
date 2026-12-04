@@ -9,6 +9,7 @@ answers:
   - are Lua harray mutation snapshots independent
   - is Lua receiver set_key pure
   - does Lua preserve numeric array index assignment
+  - why did the uniform binding documentation guard reject Lua indexed assignment
 date: 2026-07-13
 status: current
 tags: [lua, runtime, harray, mutation, bindings, set-key, LUA-BACKEND-PARITY]
@@ -29,6 +30,11 @@ raises `nested_write_kind_conflict` with `binding`, `expected_kind`, and
 `actual_kind`. For example, an integer root reports `actual_kind = "integer"`.
 Later direct and nested mutations preserve saved snapshots. Numeric array
 indexes continue to select the array path.
+
+The fourth `.2.4.2` canonical run exposed the guard's stale reference to the
+old shared binding seam. `tools/check_uniform_binding_mutation_result_surface.py`
+checks the indexed-write planner and the independent result described here.
+It rejects a changed claim that aliases the current binding.
 
 Statement context is the semantic boundary. Assigned or nested
 `set_key(source, key, value)` and receiver `source.set_key(key, value)` remain

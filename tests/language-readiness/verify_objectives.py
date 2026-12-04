@@ -1607,6 +1607,25 @@ def owned_lua_classifier_migration_stage(read=None):
     return LuaClassifierStage(raw, digest(raw), owner, activation, git, read)
 
 
+def owned_lua_diagnostic_consumer_stage(read=None):
+    read = read_relative if read is None else read
+    current_image_admissions(read)
+    name = 'tools/check_staged_diagnostic_adoption_sources.py'
+
+    class LuaDiagnosticConsumerStage(_IMAGE_MODULE.SourceBackedCIStage):
+        SOURCES = (name,)
+        SUPPORT = ()
+
+    owner = 'LUA-STARTUP-READING.2.4.2'
+    activation = 'e8e70f99fcdb759cef028b35d6385410440390df'
+    data = dict(version=1, owner=owner, activation_commit=activation, support=[], sources=[dict(
+        path=name,
+        before_sha256='81545f60c19232abca71a90db092c523c4c8c8c54b78421446aaf575ea171100',
+        current_sha256='3c48e391077f012c77df34fed087f93c35cb600a6019f7950f55940180aecf26')])
+    raw = json.dumps(data, sort_keys=True).encode()
+    return LuaDiagnosticConsumerStage(raw, digest(raw), owner, activation, git, read)
+
+
 def owned_bare_edge_artifact_stage(read=None):
     """Admit the source-link check and test before exposing the earlier guard."""
     read = read_relative if read is None else read
@@ -1643,7 +1662,8 @@ def owned_bare_edge_artifact_stage(read=None):
 def owned_reference_scope_migration_stage(read=None):
     """Expose the exact predecessor of the reference-scope source migration."""
     artifacts = owned_bare_edge_artifact_stage(read)
-    read = owned_lua_classifier_migration_stage(artifacts.read_before).read_before
+    diagnostic_consumer = owned_lua_diagnostic_consumer_stage(artifacts.read_before)
+    read = owned_lua_classifier_migration_stage(diagnostic_consumer.read_before).read_before
     current_image_admissions(read)
     images = (
         ('doctrine/project_data_storage/python_temporary_owners.json',
@@ -1743,6 +1763,12 @@ LUA_AUDIT_TRANSITIONS = (
          '2e93c086b91a223abbf4096da035009bc8958023d599c396ce684baa58d10598'),
         ('ab42666177628fcdafb43460e331d99c9ce9caa1', '00cac4c3b0caaa97a0e537682b67df66a2a7eabf',
          '5286a81c546f7de632a2a10fbc2b91d17f57180526a4819c09717de5dd45d37c'),
+        ('fab26a3981befe0353216f0cf14b75b30d7f85df', '033def7454d03f18f71dab411e265ee1069edba0',
+         '4d6219b88f9a12006e1ad9b57138e4e6786d41797703ad9618825d4e2978d527'),
+        ('033def7454d03f18f71dab411e265ee1069edba0', 'e040ce4dff070687c806296269f29327c0c7f91b',
+         'cfde5b4a66cdde0769a6b9d20478561280ae2d192dddb2389975abe77f1a2691'),
+        ('42f638cdb1292f6970cb3a872607e4a4b452d939', '4d42063a8923b0b6b89169be1cef9943b6561f9a',
+         'f825e62362f25ac927390ed1647a9f510bf837617d798295f687ee27c86ed614'),
     )),
     ('lua/src/linkedspec/compiled_spec.lua',
      '9615ba900b620694926d24cccd8f4f2c08853fb498968dd5458bd14e33079ff8', (
@@ -1765,12 +1791,39 @@ LUA_AUDIT_TRANSITIONS = (
         ('33557dfd84c78dda91c0629b70d857c5f85f28ee', 'cf6be0783646d261154007cc896989d4f7f25051',
          '94bb3e41d79107dd5770f1460a10bd4ca0dbb9bf08bcaf91ff637b9938304a9f'),
     )),
+    ('lua/test/inter_match_gap_capture_contract_test.lua',
+     '323a3fca5c7d3e1a85af8f387b0efec3bff779feb5478974d195a5da930f05ce', (
+        ('74919a43009fbc99098606bed23690db5e71d9d8', '453fbed16fc6d74442c2d290aba0d170fc1e0f04',
+         '30c5556220ef594dc0a3bb972f4cfbe0ed09a1015e618a135953a1b23eec3e51'),
+    )),
     ('lua/test/staged_ast_enrichment_contract_test.lua',
      'dd744cd5a34e0aef778258a4aa373e784f1a40fb6f83ae6ea9f1ee1fc2e0d2b4', (
         ('a915b250f213b79265aefb45857ce9de475c0733', '45e397d25fe13f3cf836a47e9ad79867cdb5e959',
          '34a1c2342c7acfe0608a2eb471e25195333fb74531a4928dc55970ad96f072e2'),
+        ('292ff31a087a23fa74848f55d6fd8fb5ead27016', 'af321a99b17daae164bcad4a36869613006c3d04',
+         'aedc50376fa3e88edee9bb0b4f156f7c59c66d65be5b6a2a7127c244f6d16699'),
+        ('af321a99b17daae164bcad4a36869613006c3d04', '22834cab8bc429925c2b8960e0829045b1a0e72f',
+         'b0c0a238c40c77f1a54af55dea74234fd2e11a2b297ca8bc11eb700da780e5fd'),
+        ('1e96b7ce48f0160c1cb64db1eb656432fe34c223', 'a0074142723f0b64af65140ac4b889b746b9979a',
+         '32e468d53066cfc57259f107dec96bc876bb6cd846a347104a02d83b541fc4b7'),
+        ('fab26a3981befe0353216f0cf14b75b30d7f85df', '033def7454d03f18f71dab411e265ee1069edba0',
+         'd5087f2d134fa2e335d904684eb351e6cd80fb448f79d3903b433faf9968f72d'),
     )),
 )
+
+
+def lua_audit_images(name, before, transitions, images):
+    original = images.image(transitions[0][0], name, before)
+    current = original
+    for parent, commit, fingerprint in transitions:
+        require(git('rev-parse', commit + '^1').strip() == parent.encode(),
+                'Lua successor parent mismatch: ' + name)
+        require(images.image(parent, name, digest(current)) == current,
+                'Lua successor preimage mismatch: ' + name)
+        successor = images.image(commit, name, fingerprint)
+        require(successor != current, 'redundant Lua successor: ' + name)
+        current = successor
+    return original, current
 
 
 def lua_audit_predecessor(read):
@@ -1778,16 +1831,7 @@ def lua_audit_predecessor(read):
     images = current_image_admissions(read)
     predecessors = {}
     for name, before, transitions in LUA_AUDIT_TRANSITIONS:
-        current = images.image(transitions[0][0], name, before)
-        predecessors[name] = current
-        for parent, commit, fingerprint in transitions:
-            require(git('rev-parse', commit + '^1').strip() == parent.encode(),
-                    'Lua successor parent mismatch: ' + name)
-            require(images.image(parent, name, digest(current)) == current,
-                    'Lua successor preimage mismatch: ' + name)
-            successor = images.image(commit, name, fingerprint)
-            require(successor != current, 'redundant Lua successor: ' + name)
-            current = successor
+        predecessors[name], current = lua_audit_images(name, before, transitions, images)
         expected = LUA_AUDIT_CURRENT_SHA256.get(name, digest(current))
         require(digest(read(name)) == expected, 'unreviewed Lua successor: ' + name)
 
@@ -3925,7 +3969,9 @@ def falsify(report):
             "owned_rust_observation_source_mutations_rejected": falsify_owned_rust_observation_source(),
             "owned_factory_source_mutations_rejected": falsify_owned_factory_source(),
             "lua_audit_source_mutations_rejected": falsify_lua_audit_predecessor(),
-            "lua_classifier_migration_mutations_rejected": falsify_current_source_stage(owned_lua_classifier_migration_stage),
+            "lua_diagnostic_consumer_mutations_rejected": falsify_current_source_stage(owned_lua_diagnostic_consumer_stage),
+            "lua_classifier_migration_mutations_rejected": falsify_current_source_stage(
+                owned_lua_classifier_migration_stage, owned_lua_diagnostic_consumer_stage().read_before),
             "constructor_admission_mutations_rejected": falsify_current_source_stage(owned_current_constructor_admission_stage, scope_predecessor),
             "staged_diagnostic_admission_mutations_rejected": falsify_current_source_stage(owned_staged_diagnostic_admission_stage, scope_predecessor),
             "dart_runtime_successor_mutations_rejected": falsify_current_source_stage(owned_current_dart_runtime_successor_stage, read_relative),

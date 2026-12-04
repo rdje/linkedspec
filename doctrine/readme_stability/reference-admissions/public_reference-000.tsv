@@ -29,13 +29,13 @@ docs/linkedspec-book/src/dsl/values-containers-and-flow-helpers.md	LUA-STARTUP-R
 docs/linkedspec-book/src/index.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0a129e808fb3fb6b21787091bc31a081d060c1ac0edc44f9645171a0ef254b23
 docs/linkedspec-book/src/overview/design-rationale.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	7f6cdde29a314bfbe0cbf740f2b9f8478848f5b7e9138ac2fd768468587e10f6
 docs/linkedspec-book/src/overview/documentation-layers.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	575cf2ce303ca06292dd7a734ccf9f5f709f45ecd1b974c0d7663915bfc2b1ee
-docs/linkedspec-book/src/overview/project-status.md	LUA-STARTUP-READING.2.1.2	4615d14953ed937842aaf4734ad748a15ad8fb6686f7a4686b53e71201f30ff9
+docs/linkedspec-book/src/overview/project-status.md	LUA-STARTUP-READING.2.4.2	cf3a1648443d9f64b8d6b1670c1f0a53c79e554b75a710833574d4689f693b68
 docs/linkedspec-book/src/overview/what-is-linkedspec.md	REPO-HYGIENE.28	7cdfddc3a66452712b7afdcc4300153ddeb38411be456bf5b9c4c4b3d4d10234
 docs/linkedspec-book/src/public-api/descriptor-introspection.md	LUA-STARTUP-READING.2.1.12	f1b5ded6f4a81eed91140e0bc45de5dbbad44578ed6041d2a80285cae80229a2
 docs/linkedspec-book/src/public-api/get-and-get-parser.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2a635657ca19e3602f1fff742564589468d1b3479ff5813aeed87295c0a58464
 docs/linkedspec-book/src/public-api/integration-dart.md	DART-STARTUP-READING.2.25.3	52788024682605eb282aa4615dc01140eca54d0303a7afd2211623206d2e5b06
 docs/linkedspec-book/src/public-api/integration-julia.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b6c42ff4d60e18bd17beca4a27546276f15098d18a3370de5418f59f6d2559d0
-docs/linkedspec-book/src/public-api/integration-lua.md	LUA-STARTUP-READING.2.11.1	c842213396f32ee42871ace0b3b7e684d2b5accaed03e4d4685f6f86ec927044
+docs/linkedspec-book/src/public-api/integration-lua.md	LUA-STARTUP-READING.2.4.2	53185a35a5cd4e855abba7801c5274b10e2f253814be0b43535c46ad5f4d4b5d
 docs/linkedspec-book/src/public-api/integration-perl.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b84f9af084b3750d719ed71f1edd2bafabea41349bff43ea1508e2eaead9af74
 docs/linkedspec-book/src/public-api/integration-rust.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	958ead8127b47dd1a0ae494ce87ef19fa83451a083ff0523a388004799536442
 docs/linkedspec-book/src/public-api/integration.md	LUA-STARTUP-READING.2.3.2	b707048024addf7702807fcc36d20c9d074ce1e25802c188c534a01e3e11fe2f

@@ -2,7 +2,9 @@
 from __future__ import annotations
 import ast
 import copy
+from functools import cache
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import subprocess
@@ -51,12 +53,28 @@ def lua_seed_successor(path, previous):
     return successor
 
 
+def lua_consumer_image(path, seed):
+    auditor = Path(__file__).resolve().parents[1] / 'tests/language-readiness/verify_objectives.py'
+    spec = importlib.util.spec_from_file_location('lua_diagnostic_source_audit', auditor)
+    audit = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(audit)
+    _, before, transitions = next(row for row in audit.LUA_AUDIT_TRANSITIONS if row[0] == path)
+    parent, commit, digest = transitions[0]
+    assert (parent, commit) == (LUA_SEED_PARENT, LUA_SEED_COMMIT), 'Lua consumer seed transition changed'
+    images = audit.current_image_admissions(audit.read_relative)
+    assert images.image(commit, path, digest) == seed.encode(), path + ': Lua seed consumer changed'
+    _, current = audit.lua_audit_images(path, before, transitions, images)
+    return current.decode()
+
+
+@cache
 def expected_consumer(path):
     value = baseline(path)
     for old, new in MIGRATIONS[path]:
         assert value.count(old) == 1, path + ': inventory migration anchor'
         value = value.replace(old, new)
-    return lua_seed_successor(path, value)
+    seed = lua_seed_successor(path, value)
+    return lua_consumer_image(path, seed) if path == LUA_SEED_PATHS[1] else seed
 
 
 def verify_consumer(path, value):
@@ -110,7 +128,7 @@ def main():
             assert images == LUA_STAGED_NATIVE_SHA256, path + ': unreviewed Lua staged source transition'
         else:
             assert actual == expected, path + ': unreviewed diagnostic implementation/input change'
-    print(f'PASS: five whole consumers, exact inventory and Lua seed transitions, {controls} corruption rejections, '
+    print(f'PASS: five whole consumers, exact inventory and reviewed Lua transitions, {controls} corruption rejections, '
           'historical oracle and original fixture, and exact neutral delta.')
 
 

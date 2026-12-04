@@ -298,7 +298,8 @@ Diagnostic helpers deliver typed events separately from parse values. In an
 embedded Lua application, pass `diagnostic_sink` to `runtime_parse` to receive
 events synchronously. The child rule below calls `say` and returns `"child"`.
 Both calls return the same parse value. The call with a sink receives one typed
-event with the helper name, rule label and newline-terminated message.
+event with the helper name, rule label and newline-terminated message. Running
+the example on its own leaves both stdout and stderr empty.
 
 ```lua
 {{#include ../../../../lua/README.md:lua-native-diagnostic-sink}}

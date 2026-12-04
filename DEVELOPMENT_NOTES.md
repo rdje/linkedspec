@@ -10,6 +10,21 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-04 — independently replay the Lua diagnostic sink example
+
+PUC Lua 5.4.8 and LuaJIT reproduce the old zero-event failure and pass the
+corrected README example and 119 diagnostic assertions each. The book renders
+the shared example. Canonical CI first rejected the Lua interpreter successor,
+then the isolated replay rejected a gap-capture fixture comment. Eight exact
+Git transitions preserve the original interpreter and fixture images. The
+isolated replay passes all original recovery controls and rejects altered Lua inputs.
+The staged-diagnostic guard validates the same Lua fixture lineage and retains
+its independent seed comparison. The isolated audit checks both guard versions.
+The normal staged-diagnostic carrier probe passes across all supported routes.
+The fourth canonical run exposed an obsolete uniform-binding documentation
+anchor from `17fc7931c`. The guard checks the current indexed-write planner
+and detached result wording, with a changed-snapshot rejection control.
+
 ## 2026-12-04 — verify Lua progressive span-dispatch guidance
 
 Both Lua runtimes pass the admitted carrier and direct authority suites.

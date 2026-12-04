@@ -21,7 +21,7 @@ docs/knowledge/lua-named-capture-endpoint-origin-compatibility.md	TYPE-REFERENCE
 docs/knowledge/lua-native-backend-scaffold.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b74da2384e79abd4527ccfca4751aea9ac5b3fdd36b364cb6a56f5ad748565f7
 docs/knowledge/lua-native-full-pipeline-trace.md	LUA-STARTUP-READING.2.30.5	0faf41884a7c3f0f4d6b624a38801423c0e1d8f9ec025feb5cdb44a92924f918
 docs/knowledge/lua-native-mcp-server-plan.md	LUA-STARTUP-READING.2.1.9	88c3e6f1949d0b9496e82987bc10bfa84f1394a8aa0017102c0b9aee200fa02b
-docs/knowledge/lua-native-readme-and-action-ast-reading.md	LUA-STARTUP-READING.2.31.1	d56cccb69cc939e6d65f02581ce6a81705b8b7cf5d51a7c7f635cb7f00b534dc
+docs/knowledge/lua-native-readme-and-action-ast-reading.md	LUA-STARTUP-READING.2.4.2	3c5960d427bbb8a0a7163b097d3238a962934911b6ccf887994a80c7a0678723
 docs/knowledge/lua-native-spec-loading-closeout.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	234a1aa95bc5bd7bdfa85cf61efb95cdfe0ea72145844eb1836e60ee55cecf28
 docs/knowledge/lua-native-spec-loading-split.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	edb1f82f788aa44056908076613fe41d1facf775a298803db5bd6debc4b0c9e2
 docs/knowledge/lua-native-spec-pipeline.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	58c8f7a156ab1072d2cb7a33aac4496d4d16183b04b765eca092eb4f7f187410
@@ -107,7 +107,7 @@ docs/knowledge/lua-runtime-helper-no-drift-closeout.md	TYPE-REFERENCE-BOOK.1.2.2
 docs/knowledge/lua-runtime-if-statement-controls.md	LUA-STARTUP-READING.2.1.18	67cd35d362d3596ab3b446d1b648b124202356883861fe5fd71935e12dddd443
 docs/knowledge/lua-runtime-lazy-inline-controls.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	e8edde3687be89ca161bd9b2eaf4b03eaed28dba783bf52868795b141c7ba90c
 docs/knowledge/lua-runtime-matching-state.md	LUA-STARTUP-READING.2.1.16	112e2327b9c12a29ef6cf4634d0af50783a4c772443d5ae7e383962d201a04ec
-docs/knowledge/lua-runtime-named-harray-mutation.md	LUA-STARTUP-READING.2.1.18	35529ff5fc38dc8b4f4ded841c34f5305cccc37a8e95d9a6b491fee4023f0f2a
+docs/knowledge/lua-runtime-named-harray-mutation.md	LUA-STARTUP-READING.2.4.2	0b69c8ecdd0872fa6d27bbbf94339dc7514e57978dc27fa00fdc1d4ea74914db
 docs/knowledge/lua-runtime-rule-interpreter.md	LUA-STARTUP-READING.2.1.1	4f1c029b09bfe95d0b7f134b9fdf61a5333300e185cc008739779ff9382a14b3
 docs/knowledge/lua-runtime-structured-diagnostics.md	LUA-STARTUP-READING.2.1.16	0c4602367e8ea3a0d992828480dad59dff156d3772e66ffcdfaa554a06461b21
 docs/knowledge/lua-runtime-switch-statement-controls.md	LUA-STARTUP-READING.2.1.18	c2f457e0c70fe9a41232ea94000b3ddcb741f8f1d7d3bc52bc22b632a9170be6

@@ -1,19 +1,19 @@
 # MEMORY
 
-- activation_commit: `1712c4c34f43fe068a586729fdcadde2a262f2ff` — clean activation for Lua span-dispatch guidance.
-- latest_completed_leaf: `LUA-STARTUP-READING.2.1.25`, subject `LUA-STARTUP-READING.2.1.25: date Lua progressive span-dispatch guidance`.
-- active_work_unit: `LUA-STARTUP-READING.2.4.2` owns verification of the committed diagnostic sink example.
+- activation_commit: `e8e70f99fcdb759cef028b35d6385410440390df` — clean activation for Lua diagnostic example verification.
+- latest_completed_leaf: `LUA-STARTUP-READING.2.4.2`, subject `LUA-STARTUP-READING.2.4.2: verify the Lua diagnostic sink example`.
+- active_work_unit: `LUA-STARTUP-READING.2.5.2` owns the independent quoted-literal proof.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Extract and replay the exact Lua README diagnostic sink example on both supported runtimes.
+- next_action: Verify the reviewed Lua parser images and replay malformed and valid quoted literals through supported routes.
 - in_flight_uncommitted: None.
-- latest_checkpoint: Lua .2.1.25 dates span-dispatch admission and verifies both runtimes. Parent .2.1 closeout is deferred. REPO-HYGIENE.29 retires obsolete renders and .28 publishes GitHub About. Trace repair .2.30.6 is closed. Independent .2.28.3/.2.29.3 and .2.32.2 through .2.35.2 remain deferred.
-- current_home: Lua .2.4.2 and docs/knowledge/lua-native-readme-and-action-ast-reading.md own the diagnostic example.
+- latest_checkpoint: Lua .2.4.2 closes diagnostic teaching with both supported runtimes. .2.1.25 dates span-dispatch admission and .2.1 closeout stays deferred. REPO-HYGIENE.29 retires obsolete renders and .28 publishes GitHub About. Independent .2.28.3/.2.29.3 and .2.32.2 through .2.35.2 remain deferred.
+- current_home: Lua `.2.5.2` and docs/knowledge/lua-contract-parser-reading-and-string-boundary-gap.md own the independent quoted-literal proof.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
 - other_product_homes: docs/knowledge/dart-large-number-helper-corruption.md; docs/knowledge/dart-helper-unicode-order-gap.md; docs/knowledge/dart-slice-end-overflow.md. Use Knowledge Map if a path/query changed; do not excavate old live chronology.
 - canonical_boundary: At 767edece5, exact historical replay, 1,035 main tests, dual Lua and the six-runtime semantic matrix pass. Lua carrier .2.24.6 and shared parity .54.3 remain deferred. Julia selector admission stays .2.23.2-owned.
-- deferred_verification: Lua .2.5.2/.2.6.2/.2.7.2 and .2.8 even proof leaves through .28, plus .2.9.2/.2.10.2/.2.11.2/.2.12.2/.2.19.3/.2.20.2/.2.21.2/.2.22.2. Julia2.17.2/2.22.3/2.23.2/2.24.2; Dart2.22.2/2.23.2/70.3 and older native admission leaves retain owners until implementation finishes; startup54.3/full3.2/51.1 remain.
+- deferred_verification: Lua .2.6.2/.2.7.2 and .2.8 even proof leaves through .28, plus .2.9.2/.2.10.2/.2.11.2/.2.12.2/.2.19.3/.2.20.2/.2.21.2/.2.22.2. Julia2.17.2/2.22.3/2.23.2/2.24.2; Dart2.22.2/2.23.2/70.3 and older native admission leaves retain owners until implementation finishes; startup54.3/full3.2/51.1 remain.
 - deferred_decisions: Hard caps settled and native/carrier adoption complete under shared2.17.3; canonical receipt governs landing. Mixed2.12.4 and Entry3.2.3.1 retain nonblocking questions.
 - secondary_findings: Lua .2.8.29 owns two private fixture bounds. DART2.30 owns node charge27 versus peer1; DART2.27/ SPEC…7.2.2.1 retain their prior secondary owners.
 - discussion: PARSER-AUTHORING-APIS.8–.12/closure6 stay deferred. Canonical docs/knowledge/parser-authoring-dbinp-intake.md owns the service/AST agenda; prefer coherent native APIs with no additional mandatory file, optional manifests only after a worked flow proves need.

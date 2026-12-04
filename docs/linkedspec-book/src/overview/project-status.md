@@ -2151,6 +2151,9 @@ stdout and stderr.
 
 Exact scope, runtime identities, example replay and original diagnostic evidence
 are recorded in `docs/knowledge/lua-native-readme-and-action-ast-reading.md`.
+The historical audit checks the committed Lua trace and fixture changes before
+replaying the original source images. The staged-diagnostic check follows the
+same fixture history and verifies the original fixture used for adoption.
 Separately sampled native import waits stop in macOS `dlopen/mapSegments/fcntl`;
 startup `.81.1` retains controlled loader diagnosis. A stack location and concurrent
 system-service CPU use do not establish an operating-system cause or remedy.

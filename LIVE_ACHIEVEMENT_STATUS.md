@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua span-dispatch guidance dates admission and scopes the private authority proof.
+Lua integration guidance demonstrates typed diagnostic delivery and quiet streams.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.1.25 verifies dual-runtime examples, discovery, and the rendered book.
+LUA-STARTUP-READING.2.4.2 independently verifies the exact Lua README example.
 
 ## Next Action
 
-Replay the committed Lua diagnostic sink example under LUA-STARTUP-READING.2.4.2.
+Verify complete quoted-literal boundaries under LUA-STARTUP-READING.2.5.2.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.4.2 — Independently verifies diagnostic sink events and quiet streams on both runtimes.
 - LUA-STARTUP-READING.2.1.25 — Dates Lua span-dispatch admission and scopes the fixture proof.
 - LUA-STARTUP-READING.2.1.24 — Dates write vivification admission and verifies the binding-state guidance.
 - LUA-STARTUP-READING.2.1.23 — Dates the former dormant consumer's admission and verifies its current commands.
@@ -29,7 +30,6 @@ Replay the committed Lua diagnostic sink example under LUA-STARTUP-READING.2.4.2
 - LUA-STARTUP-READING.2.1.14 — Lua loading documents zero-rule rejection and validates a nested sparse argument.
 - LUA-STARTUP-READING.2.1.13 — Lua CLI admission is dated and the book reflects the current corpus offsets.
 - LUA-STARTUP-READING.2.1.12 — The descriptor book documents the loaded fixture's logical source ID.
-- LUA-STARTUP-READING.2.1.11 — Lua observation and root selection follow completed public checks.
 
 ## History
 
