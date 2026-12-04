@@ -2152,12 +2152,12 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
 - ID: `SESSION-STARTUP-READING.95`
   Status: `pending`
   Goal: Make numeric reducer result kinds match the documented numeric contract for numeric-string/capture inputs.
-  Dependencies: Finish .91 cleanly, then .93/.92/.94 before this repair and .51. Preserve all existing value-composition work.
+  Dependencies: .91, .92, .93, .94 and .98 complete. Preserve value composition.
   Planned tier: Choose at activation after the aggregate contract/backend audit; focused for a local Perl defect without policy movement, canonical for public/cross-backend contract movement.
   Planned focused proof: Internal scalar flags and public array-write index consumers plus strict serialized JSON kinds, not only Test::More scalar equality, for six reducers over numeric strings/captures, odd/even median, singleton arrays, min/max, invalid kinds, bindings/functions, aliases and native/fresh emitted carriers; exact old/new catalog examples and selected direct dependents plus complete Phase0.
   Planned canonical boundary: Any numeric coercion/portable contract movement, generated format or gate change and final clean push.
   Acceptance: Numeric reducers return documented numeric kinds consistently; malformed operands retain the chosen authority's exact rejection semantics. Existing book examples and regression tests must distinguish quoted strings from JSON numbers.
-  Evidence: During .91 lockstep proof, eight actual catalog sources execute through Get. Three mismatch JSON type: array min captures return ["1"] rather than [1], array max ["8"] rather than [8], odd median ["3"] rather than [3]. Sum/avg/range and scalar min/max match. MethodLowering numeric-array emitters compare/sort terms but min/max and odd median return an original element without numeric conversion; copied native/generated source follows that mechanism. Test::More is_deeply treats these scalar representations equally, so .91 numeric-string value assertions do not claim strict numeric JSON kind acceptance.
+  Evidence: `docs/knowledge/perl-numeric-reducer-string-result-kinds.md` and the exact earlier fields at `07683fe36:docs/tasks/SESSION-STARTUP-READING.50-99.md`.
   Scope: .91 documents actual current Perl results and preserves algorithms; this new required leaf owns the numeric-result correction and independent strict-kind proof. Do not silently re-bless the desired numeric contract.
   Commit: `pending`
 
@@ -2193,9 +2193,22 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **LOCKSTEP** — Book examples executed and rendered. Julia .2.20.2 resumes next.
 
 - ID: `SESSION-STARTUP-READING.98`
-  Status: `pending`
-  Goal: Isolate bare-number Perl Array helper inputs from host Array slots.
+  Status: `done`
+  Goal: Isolate scalar Perl Array helper inputs from host slots.
   Dependencies: After constructor .94 and before numeric-result .95.
-  Evidence: Public Get with localized `@main::3` makes `first(3)` return its element and `count(3)` return 1. `last(3)` lowers to invalid numeric-array syntax.
-  Acceptance: Preserve each public empty/rejection policy and actual Array behavior across native and emitted execution.
-  Commit: `pending`
+  Evidence: Scalar helper section in `docs/knowledge/perl-single-numeric-array-constructor.md`.
+  Acceptance: Preserve null/empty results, effects and actual Arrays across native and emitted routes.
+  Verification tier: `focused`
+  Focused checks: Native, emitted, adjacent selections and book.
+  Canonical trigger: Final clean push.
+  Claim verification: none: Deterministic API cases.
+  Verification: RED/GREEN, 41 focused tests, and exact book output.
+  Commit: `SESSION-STARTUP-READING.98: isolate Perl scalar Array helper inputs`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Scalar reads the host slot.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Symbol classification and dereference.
+  - [x] **FIX** — Reject digit names and guard computed dereferences.
+  - [x] **ADDRESSED (verified)** — Native and emitted agree.
+  - [x] **NO REGRESSION** — Actual Arrays and empty controls.
+  - [x] **LOCKSTEP** — Exact book source and render.

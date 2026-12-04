@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-04 — isolate Perl scalar Array helper inputs
+
+Startup .98 reproduced numeric and quoted scalar host-array reads through
+native and emitted parsers. The shared extractor declines digits. The
+computed last, membership and join paths only dereference reference values.
+Focused Array selection, constructor and book checks pass.
+
 ## 2026-12-04 — preserve Perl numeric array constructor values
 
 Startup .94 reproduced host Array reads in native and emitted parsers.

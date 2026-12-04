@@ -156,4 +156,29 @@ fn build(value) {
 Value:: I { return([build("scope"), [08,010,-010]]) }
 SPEC
     $json->decode(q|[[[3],[8],[-10],[10,8,"scope"]],[8,10,-10]]|), 0, 'Value');
+
+{
+    no strict 'refs';
+    local @{'main::3'} = ('outside-slot', 'another-slot');
+
+    check_source('scalar_array_helper_sources', <<'SPEC', 'x',
+Value:: I {
+    items = ["alpha","beta"];
+    return([first(3), count(3), contains(3,"outside-slot"), index_of(3,"outside-slot"),
+        join_values(",",3), array("head",flat_array(3)), last("3"), contains("3","outside-slot"),
+        join_values(",","3"), join_values(",",undef), join_values(",",[]),
+        first(items), last(items), count(items), contains(items,"beta"), index_of(items,"beta"),
+        join_values(",",items), array("head",flat_array(items)), [last([]),last(undef)]])
+}
+SPEC
+        $json->decode(q|[null,0,0,null,"",["head"],null,0,"",null,"","alpha","beta",2,1,1,"alpha,beta",["head","alpha","beta"],[null,null]]|),
+        0, 'Value');
+
+    check_source('last_numeric_array_helper_source',
+        q|Value:: I { return([last(3), last(3.0), last(-3)]) }|,
+        'x', $json->decode(q|[null,null,null]|), 0, 'Value');
+
+    is_deeply(\@{'main::3'}, ['outside-slot', 'another-slot'], 'Array helpers leave the host slot alone')
+        unless @ARGV && !grep { $_ eq 'scalar_array_helper_sources' || $_ eq 'last_numeric_array_helper_source' } @ARGV;
+}
 done_testing();

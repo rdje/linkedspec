@@ -8515,7 +8515,7 @@ if ($method_call && $method_call->{method} eq 'num_add') {
   $lowered_target = $target_expr unless defined($lowered_target) && length($lowered_target);
   return undef unless defined($lowered_target) && length($lowered_target);
 
-  return 'do { my $__ls_last = '.$lowered_target.'; defined($__ls_last) && @{$__ls_last} ? $__ls_last->[-1] : undef }';
+  return 'do { my $__ls_last = '.$lowered_target.'; ref($__ls_last) && @{$__ls_last} ? $__ls_last->[-1] : undef }';
  }
  if ($method_call && $method_call->{method} eq 'drop_front') {
   my $tail_args = $normalize_collection_args->($method_call->{args} || [], 1, 2);
@@ -8824,7 +8824,7 @@ if ($method_call && $method_call->{method} eq 'num_add') {
   $lowered_target = $target_expr unless defined($lowered_target) && length($lowered_target);
   return undef unless defined($lowered_target) && length($lowered_target);
 
- return 'do { my $__ls_contains_array = '.$lowered_target.'; my $__ls_contains_needle = '.$needle_expr.'; defined($__ls_contains_array) ? ((defined($__ls_contains_needle) ? scalar(grep { defined($_) && $_ eq $__ls_contains_needle } @{$__ls_contains_array}) : scalar(grep { !defined($_) } @{$__ls_contains_array})) ? 1 : 0) : 0 }';
+ return 'do { my $__ls_contains_array = '.$lowered_target.'; my $__ls_contains_needle = '.$needle_expr.'; ref($__ls_contains_array) ? ((defined($__ls_contains_needle) ? scalar(grep { defined($_) && $_ eq $__ls_contains_needle } @{$__ls_contains_array}) : scalar(grep { !defined($_) } @{$__ls_contains_array})) ? 1 : 0) : 0 }';
 }
 if ($method_call && $method_call->{method} eq 'index_of') {
  my $index_of_args = $normalize_method_args_with_optional_scope->($method_call->{args} || [], 2, 2);
@@ -9116,7 +9116,7 @@ if ($method_call && $method_call->{method} eq 'index_of') {
   $lowered_array = $array_expr unless defined($lowered_array) && length($lowered_array);
   return undef unless defined($lowered_array) && length($lowered_array);
 
-  return 'do { my $__ls_join_values = '.$lowered_array.'; defined($__ls_join_values) ? join('.$delimiter_expr.', @{$__ls_join_values}) : $__ls_join_values }';
+  return 'do { my $__ls_join_values = '.$lowered_array.'; defined($__ls_join_values) ? join('.$delimiter_expr.', ref($__ls_join_values) ? @{$__ls_join_values} : ()) : $__ls_join_values }';
  }
  if ($method_call && $method_call->{method} eq 'coalesce') {
   my $coalesce_args = $normalize_method_args_with_optional_scope->($method_call->{args} || [], 2, undef, 1);

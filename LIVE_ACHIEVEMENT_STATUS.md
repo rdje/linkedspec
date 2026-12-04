@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Perl numeric array constructors and their consumers preserve authored values.
+Perl Array helpers keep scalar sources independent of host Array contents.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.94 preserves Perl numeric array values in native and emitted execution.
+SESSION-STARTUP-READING.98 fixes scalar-source Array helpers in native and emitted execution.
 
 ## Next Action
 
-Isolate bare Number inputs to Perl Array helpers under SESSION-STARTUP-READING.98.
+Repair numeric reducer result kinds under SESSION-STARTUP-READING.95.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.98 — Isolates scalar Array helper inputs and preserves existing Array behavior.
 - SESSION-STARTUP-READING.94 — Keeps numeric constructor inputs decimal and independent of host Array slots.
 - LUA-STARTUP-READING.2.7.3 — Retains malformed statement-control fields alongside runtime rule and function context.
 - LUA-STARTUP-READING.2.6.2 — Verifies exact harray member spans and valid container results on both runtimes.
@@ -29,7 +30,6 @@ Isolate bare Number inputs to Perl Array helpers under SESSION-STARTUP-READING.9
 - LUA-STARTUP-READING.2.1.19 — Lua semantic guidance dates private projection and query proof.
 - LUA-STARTUP-READING.2.1.18 — Lua mutation docs distinguish the two wrong-kind diagnostics.
 - LUA-STARTUP-READING.2.1.17 — Lua tree guidance confirms same-kind traversal and compatible reduction continuations.
-- LUA-STARTUP-READING.2.1.16 — Lua trace guidance gives the portable stage and code for both entry failures.
 
 ## History
 

@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-04 — isolate Perl scalar Array helper inputs
+
+Perl Array helpers no longer read host arrays when given numeric or string
+scalars. Normal Array inputs retain their values and call behavior.
+
 ## 2026-12-04 — preserve Perl numeric array constructor values
 
 `array(3)` constructs `[3]` in Perl, including when a helper consumes it.

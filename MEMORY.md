@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `16d0a894c06c7678696ac0fc22caf6505aae4b34` — clean activation for Perl numeric array constructor repair.
-- latest_completed_leaf: `SESSION-STARTUP-READING.94`, subject `SESSION-STARTUP-READING.94: preserve Perl numeric array constructor values`.
-- active_work_unit: `SESSION-STARTUP-READING.98` owns bare-number input isolation in Perl Array helpers.
+- activation_commit: `07683fe367c3495723c6be10e52d528d116eb652` — clean activation for Perl scalar Array helper repair.
+- latest_completed_leaf: `SESSION-STARTUP-READING.98`, subject `SESSION-STARTUP-READING.98: isolate Perl scalar Array helper inputs`.
+- active_work_unit: `SESSION-STARTUP-READING.95` owns Perl numeric reducer result kinds.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Reproduce and repair native and emitted bare-number Array helper inputs under .98.
+- next_action: Reproduce and repair numeric reducer result kinds through real array index consumers under .95.
 - in_flight_uncommitted: None.
-- latest_checkpoint: Perl .94 preserves numeric array constructor values with focused native and emitted proof. Lua .2.7.3 preserves runtime diagnostics and .2.6.2 verifies harray members. REPO-HYGIENE.29 retires obsolete renders and .28 publishes GitHub About.
-- current_home: Startup `.98` and docs/knowledge/perl-single-numeric-array-constructor.md own bare-number Array helper isolation.
+- latest_checkpoint: Perl .98 isolates scalar Array helpers and .94 preserves numeric constructor values. Lua .2.7.3 preserves runtime diagnostics and .2.6.2 verifies harray members. REPO-HYGIENE.29 retires obsolete renders and .28 publishes GitHub About.
+- current_home: Startup `.95` and docs/knowledge/perl-numeric-reducer-string-result-kinds.md own numeric reducer results.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

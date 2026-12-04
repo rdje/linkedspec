@@ -1291,6 +1291,21 @@ Array helpers return either scalar information about an array or a new array val
 | `sorted(array_expr)` | array value | return a lexical sorted copy. |
 | `reversed(array_expr)` | array value | return a reversed copy. |
 
+In Perl, a numeric or string scalar supplies no array elements to these
+free helpers. In this example, count and membership return zero, selections
+and an unsuccessful index lookup return null, and join returns empty text.
+`flat_array` supplies no elements to the surrounding constructor.
+
+```text
+Value:: I {
+    return([first(3), last("3"), count(3), contains("3","item"),
+        index_of(3,"item"), join_values(",",3), array("head",flat_array(3))])
+}
+```
+
+The result is `[null,null,0,0,null,"",["head"]]`. A null join source still
+returns null. Regenerate Perl parser sources emitted before this fix.
+
 Examples:
 
 ```text

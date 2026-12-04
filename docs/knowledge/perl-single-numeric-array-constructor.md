@@ -6,8 +6,10 @@ answers:
   - "why does sum(array(3)) return zero while sum([3]) returns three"
   - "which task repairs single numeric array constructor literals"
   - "does Perl array(08) interpret leading zeroes as decimal"
+  - "why did Perl first or count on a bare number read a host Array"
+  - "what do Perl Array helpers return for numeric and string scalar sources"
 date: 2026-09-26
-status: constructor repair .94 passes focused native and emitted checks; bare-number helper repair .98 remains
+status: constructor .94 and scalar Array helpers .98 pass focused native and emitted checks
 tags: [perl, arrays, constructor, numeric, lowering]
 evidence: "Explicit clean49678 MethodLowering and91 candidate both return [] for array(3), [3] for [3],0 for sum(array(3)) and3 for sum([3]); public substitution emits return [@3]. Exact source and values: docs/checkpoints/SESSION-STARTUP-READING.94-numeric-constructor.json."
 reverify: "Replay the checkpoint sources through LinkedSpec::Get/runtime_ctx_ref and call_spec_handler_subst under tools/project_data_run.sh; inspect values and numeric aggregate-name residue."
@@ -40,6 +42,28 @@ cases in `t/constructor_result_composition.t` reproduce the old failures
 and verify native and newly emitted rules, exact JSON kinds, function scope,
 copy, count, first, and sum. Run `bash tools/project_data_run.sh prove -Iperl t/constructor_result_composition.t`.
 
-The same localized slot affects bare `first(3)` and `count(3)` at
-`16d0a894c`; `last(3)` fails rule-handler compilation. `.98` owns the
-separate bare-input routing and the public empty or rejection policies.
+# Scalar inputs to Array helpers
+
+At `07683fe36`, localize `@main::3` to two distinct strings and execute
+`first(3)`, `count(3)`, `contains(3, ...)`, `index_of(3, ...)`,
+`join_values(",",3)`, or a constructor containing `flat_array(3)` through
+public `Get`. Each can see the host elements. `last(3)` fails during
+handler compilation. The quoted value `"3"` also reads the slot through
+`last`, `contains`, and `join_values`. Those three computed fallbacks
+dereference scalar text without a reference check.
+
+`.98` owns the shared symbol classification, the three computed fallbacks,
+and preservation of each helper's actual Array and empty-value behavior.
+
+The extractor now rejects digit-only bare names as well as wrapped numeric
+arguments. The computed `last`, `contains`, and `join_values` paths gate
+dereferencing on an actual reference. `last` yields null and `contains`
+yields zero for numeric or string scalars. A defined scalar join source
+contributes an empty list. A null join source returns null. Join delimiter
+and membership needle evaluation keep their original ordering.
+
+`t/constructor_result_composition.t` locks native and emitted results,
+actual Arrays, empty and null values, and the unchanged localized slot.
+The adjacent deferred selection and scalar receiver suites retain their
+current behavior. Execute the free-helper example from the Array helpers
+section of the book through both Perl routes.
