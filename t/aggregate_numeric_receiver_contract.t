@@ -1,5 +1,6 @@
 use strict;
 use warnings;
+use utf8;
 use Test::More;
 use JSON::PP ();
 use LinkedSpec ();
@@ -43,5 +44,73 @@ if ($loaded) {
     is("$@", '', 'fresh aggregate execution has no thrown error');
     is($json->encode($fresh), $json->encode($expected), 'fresh aggregate results, overloads, order and scope');
 }
+
+my $selected_source = <<'SPEC';
+fn smallest(values) { return(num_min(values)) }
+Top:: I {
+    values = ["3","1","2"];
+    low = min(["2","1"]);
+    high = max(["0","1"]);
+    middle = median(["4","1","0"]);
+    named_low = values.min();
+    named_high = values.max();
+    named_middle = values.median();
+    pipeline = values.sorted().take(2).max();
+    function_value = smallest(values);
+    reduce = {|numbers| return([numbers.min(),max(numbers),median(numbers)]) };
+    deferred = reduce(values);
+    truth = min([and(1,1),3]);
+    zero = median([and(0,1)]);
+    boolean_max = {|value| return(max([value,-1])) };
+    items = ["zero","one","two","three"];
+    items[low] = "free min";
+    items[high] = "free max";
+    items[middle] = "free median";
+    items[named_low] = "named min";
+    items[named_high] = "named max";
+    items[named_middle] = "named median";
+    items[pipeline] = "pipeline max";
+    items[function_value] = "function min";
+    items[deferred[0]] = "callback min";
+    items[deferred[1]] = "callback max";
+    items[deferred[2]] = "callback median";
+    controls = [sum([]),avg([]),median([]),range([]),min([]),max([]),
+        sum([undef]),avg(["bad"]),median([""]),range([undef]),min([" 1"]),max(["bad"]),
+        median(["2","4"]),min(["-2.5","-.5"]),max([".5","2.5"]),min(and(1,1),3),min(["١"])];
+    return([[low,high,middle,named_low,named_high,named_middle,pipeline,function_value],
+        deferred,[truth,zero,boolean_max(and(0,1))],items,join_values(",",values),controls]);
+}
+SPEC
+my $selected_expected = $json->decode(<<'JSON');
+[
+  [1,1,1,1,3,2,2,1], [1,3,2], [true,false,false],
+  ["zero","callback min","callback median","callback max"],
+  "3,1,2", [0,null,null,null,null,null,null,null,null,null,null,null,3,-2.5,2.5,null,"\u0661"]
+]
+JSON
+
+subtest 'selected aggregate values are numeric Array indexes' => sub {
+    my @warnings;
+    local $SIG{__WARN__} = sub { push @warnings, @_ };
+    my %context;
+    my $parser = LinkedSpec::Get(\$selected_source, runtime_ctx_ref => \%context);
+    my $input = 'x';
+    my $actual = $parser->(\$input);
+    is($context{last_error}, undef, 'native index writes accept selected results');
+    is($json->encode($actual), $json->encode($selected_expected), 'native values retain exact JSON kinds');
+
+    my $emitted = LinkedSpec::emit_generated_source(
+        \$selected_source, source_identity => 'aggregate-numeric-selected-kind.spec');
+    my $loaded = eval "package LinkedSpec::AggregateNumericSelectedKindGenerated; $emitted; 1";
+    ok($loaded, 'generated source compiles') or diag($@);
+    if ($loaded) {
+        my $fresh_input = 'x';
+        my $fresh = eval { LinkedSpec::AggregateNumericSelectedKindGenerated::Execute(\$fresh_input) };
+        is("$@", '', 'generated index writes accept selected results');
+        is($json->encode($fresh), $json->encode($selected_expected), 'generated values retain exact JSON kinds');
+    }
+    is_deeply(\@warnings, [], 'decimal text, Booleans and legacy singleton preserve warning behavior');
+};
+
 done_testing() unless caller;
 1;

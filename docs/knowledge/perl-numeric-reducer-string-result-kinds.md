@@ -1,6 +1,6 @@
 ---
 id: perl-numeric-reducer-string-result-kinds
-title: Perl selected numeric-string results can hide string kind behind numeric JSON
+title: Perl array reducers produce numeric indexes from selected decimal text
 answers:
   - "why does numeric array minimum return a string on Perl"
   - "why does odd median of capture groups return a quoted number"
@@ -8,33 +8,34 @@ answers:
   - "which task fixes numeric reducer result kinds"
   - "can JSON show a number while Perl still treats a reducer result as a string"
   - "how must a historical Perl source shadow verify the loaded owner"
-date: 2026-10-21
-status: current internal-kind defect95; historical JSON observations qualified
+  - "why can a Perl reduction make the input array serialize strings as numbers"
+date: 2026-12-04
+status: result kind fixed in startup .95; input serialization tracked in .99
 tags: [perl, numeric, arrays, captures, serialization, mdbook]
-evidence: "Aggregate7 retains five public native/fresh index controls and scalar flags: selected min/max/odd median reject; scalar min/add succeed. JSON::PP4.06 emits1 for all five, while selected results retain POK/string kind."
+evidence: "Real Array index writes reject selected decimal strings at preimage 7b2a06920 and pass after .95, with native and fresh emitted execution."
 reverify:
-  - "bash tools/run_python_project_data.sh docs/checkpoints/type-aggregate-codeblocks/verify_kinds.py"
-  - "bash tools/run_python_project_data.sh docs/checkpoints/type-aggregate-codeblocks/verify_library.py"
+  - "bash tools/project_data_run.sh prove -Iperl t/aggregate_numeric_receiver_contract.t t/scalar_numeric_contract.t"
 ---
 
-Array min/max and odd median select terms without scalar0+ conversion;
-comparisons can retain POK alongside numeric flags. BindingRuntime::_runtime_kind gives that string flag
-priority, so `index=min(["2","1"]); items[index]="changed"` requires a harray
-and rejects an array with nested_write_kind_conflict. Max/odd-median twins fail;
-scalar min/add controls update the array successfully. Scalar arithmetic such
-as add(min(["2","1"]),0) supplies a numeric index as a workaround.
+Array min/max and odd median previously returned the selected term with its
+original string flag. `BindingRuntime::_runtime_kind` gave that flag priority
+over numeric flags, so `index=min(["2","1"]); items[index]="changed"` rejected
+an Array with `nested_write_kind_conflict`. Scalar min and add were controls.
+The compiled reducers and deferred runtime now share
+`LinkedSpec::Numeric::array_selected_value`. It converts recognizable numbers
+from decimal text and preserves selected Booleans and empty results. The
+aggregate operand match and the scalar numeric contract remain unchanged.
 
-Perl5.34.1/JSON::PP4.06 emits1 for all five despite three string flags. Original95
-reported three quoted results. Exact8 now render numbers through native/fresh,
-three emitter epochs and real accepted91 library bytes (192 inputs,65 loaded
-owners verified), with current tools/dependencies. Original instrument/environment
-is unretained: keep quoted observations dated, without guessing a source cause.
+On the retained Perl 5.34.1 and JSON::PP 4.06, all five index operands can
+serialize as `1` before the repair. The earlier September quoted observations
+remain historical because the original environment was unretained. The
+historical `docs/checkpoints/type-aggregate-codeblocks/verify_kinds.py` checks
+the old failure and uses its checkpoint recipes and loaded-owner proof.
 
-Evidence: docs/checkpoints/type-aggregate-codeblocks/ (raw channels, source bytes,
-loaded owners, flags and public failures).95 stays after93/92/94 before51: audit
-aggregate inputs and repair kinds with consumer recurrence. No95 fix/backend
-admission from7.
+`values=["3","1","2"]; used=min(values); return(copy(values))` separately
+serializes the original array as `["3",1,2]` before and after the result repair.
+All three element string flags remain set. `values.min()` keeps all three JSON
+strings in the same example. Startup .99 owns the direct-call discrepancy.
 
-The retained minimum of [true,3] also remains Boolean;95 must audit input admission separately from numeric result kind.
-
-A shadow path alone does not prove the selected owner loaded. Initial shadows misloaded current modules and were rejected; loaded-byte verification plus exact restoration admits the actual replay.
+A shadow path alone does not prove which owner loaded. Validate the absolute
+loaded paths in `%INC` against the supplied snapshot before comparing results.

@@ -1093,7 +1093,7 @@ Perl callable bodies also execute the six array reducers and their terminal
 receiver forms. These retain the separate aggregate checks: every item must be
 decimal-looking; empty sum is `0` and the other empty reducers are `undef`.
 See [aggregate callback examples](values-containers-and-flow-helpers.md#aggregate-numeric-helpers-in-codeblocks)
-for parameters, effects, min/max overloads and the selected-string index limit.
+for parameters, effects, min/max overloads and a direct numeric-index example.
 
 Arithmetic symbols are accepted as the equivalent call names for the binary or
 variadic arithmetic family: `+(a, b)` -> `num_add(a, b)`, `-(a, b)` ->

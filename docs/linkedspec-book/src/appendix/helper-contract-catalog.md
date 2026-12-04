@@ -2041,13 +2041,13 @@ unchanged.
 - **Signature**: `num_min(a: numeric, b: numeric, ...: numeric)` (two or more scalar operands) or `num_min(arr: array)`
 - **Returns**: numeric
 - **Behavior**: Returns the smallest scalar operand. Every operand must be numeric; `num_min(1, 2, 3)` uses all three. Array form: returns the minimum element. Returns `undef` for empty array, non-array, or non-numeric elements.
-- **Example**: 2-arg — over `/(\d+),(\d+)/`, `num_min(entry_group(0), entry_group(1))` on `8,3` → `[3]`. Array — over `/(\d+),(\d+),(\d+),(\d+)/`, `num_min(array(entry_group(0), entry_group(1), entry_group(2), entry_group(3)))` on `8,3,5,1` → `[1]` on the current Perl/JSON route (internal selected-kind limitation below). Ordinary Perl/Rust/Dart/Julia/Lua result chaining: `[2,4,6].min().add(1)` → `3`; `[2,4].sum().min(3).add(1)` → `4` keeps the scalar overload.
+- **Example**: 2-arg — over `/(\d+),(\d+)/`, `num_min(entry_group(0), entry_group(1))` on `8,3` → `[3]`. Array — over `/(\d+),(\d+),(\d+),(\d+)/`, `num_min(array(entry_group(0), entry_group(1), entry_group(2), entry_group(3)))` on `8,3,5,1` → `[1]`. Ordinary Perl/Rust/Dart/Julia/Lua result chaining: `[2,4,6].min().add(1)` → `3`; `[2,4].sum().min(3).add(1)` → `4` keeps the scalar overload.
 
 ### `num_max(a, b)` / `num_max(arr)`
 - **Signature**: `num_max(a: numeric, b: numeric, ...: numeric)` (two or more scalar operands) or `num_max(arr: array)`
 - **Returns**: numeric
 - **Behavior**: Returns the largest scalar operand. Every operand must be numeric; `num_max(1, 2, 3)` uses all three. Array form: returns the maximum element.
-- **Example**: 2-arg — over `/(\d+),(\d+)/`, `num_max(entry_group(0), entry_group(1))` on `8,3` → `[8]`. Array — over `/(\d+),(\d+),(\d+),(\d+)/`, `num_max(array(entry_group(0), entry_group(1), entry_group(2), entry_group(3)))` on `8,3,5,1` → `[8]` on the current Perl/JSON route (internal selected-kind limitation below). Ordinary Perl/Rust/Dart/Julia/Lua result chaining: `[2,4,6].max().add(1)` → `7`.
+- **Example**: 2-arg — over `/(\d+),(\d+)/`, `num_max(entry_group(0), entry_group(1))` on `8,3` → `[8]`. Array — over `/(\d+),(\d+),(\d+),(\d+)/`, `num_max(array(entry_group(0), entry_group(1), entry_group(2), entry_group(3)))` on `8,3,5,1` → `[8]`. Ordinary Perl/Rust/Dart/Julia/Lua result chaining: `[2,4,6].max().add(1)` → `7`.
 
 ### `num_clamp(x, lo, hi)`
 - **Signature**: `num_clamp(x: numeric, lo: numeric, hi: numeric)`
@@ -2080,18 +2080,11 @@ unchanged.
 - **Signature**: `num_median(arr: array)`
 - **Returns**: numeric
 - **Behavior**: Median of array elements after numeric sort. For even-length arrays, returns the average of the two middle elements. Returns `undef` for empty array, non-array, or non-numeric elements.
-- **Example**: over `/(\d+),(\d+),(\d+),(\d+),(\d+)/`, `num_median(array(entry_group(0), entry_group(1), entry_group(2), entry_group(3), entry_group(4)))` on `5,1,3,2,4` → `[3]` on the current Perl/JSON route (sorted `1,2,3,4,5`; internal selected-kind limitation below). Ordinary Perl/Rust/Dart/Julia/Lua result chaining: `[2,4,6].median().add(1)` → `5`; `[4,1,3,2].median().mul(2)` → `5`.
+- **Example**: over `/(\d+),(\d+),(\d+),(\d+),(\d+)/`, `num_median(array(entry_group(0), entry_group(1), entry_group(2), entry_group(3), entry_group(4)))` on `5,1,3,2,4` → `[3]` (sorted `1,2,3,4,5`). Ordinary Perl/Rust/Dart/Julia/Lua result chaining: `[2,4,6].median().add(1)` → `5`; `[4,1,3,2].median().mul(2)` → `5`.
 
-Current Perl type limitation: array-form `num_min`/`num_max` and odd-length
-`num_median` can retain a selected numeric string's internal kind. Current
-Perl5.34.1/JSON::PP4.06 renders the examples above as numbers, including when
-replaying the recorded sources with the older owned Perl library. The September
-quoted-JSON observations remain historical; their original process/instrument
-is not reconstructed. JSON alone is insufficient: these selected results still
-fail as array-write indexes with `nested_write_kind_conflict`, while scalar
-min/add controls work. `SESSION-STARTUP-READING.95` owns the internal-kind repair.
-See the [worked numeric-index conversion](../dsl/values-containers-and-flow-helpers.md#aggregate-numeric-helpers-in-codeblocks)
-for an arithmetic workaround. No result-kind fix is claimed by callback availability.
+Perl's array-form `num_min`, `num_max`, and odd-length `num_median` convert a
+selected decimal string that Perl can read as a number. An integral result can
+serve directly as an array-write index. See the [worked index example](../dsl/values-containers-and-flow-helpers.md#aggregate-numeric-helpers-in-codeblocks).
 
 ### `num_range(arr)`
 - **Signature**: `num_range(arr: array)`

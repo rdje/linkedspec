@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-04 — return numeric Perl array reducer selections
+
+Startup .95 routes the compiled and deferred selectors through one conversion.
+Array writes distinguish the old string flags from numeric results even when
+JSON looks the same. The direct and receiver call difference on input string
+serialization is independent and owned by .99.
+
 ## 2026-12-04 — retire superseded review book renders
 
 REPO-HYGIENE.30 matched independent file and allocation counts to the

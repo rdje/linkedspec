@@ -6,6 +6,7 @@ use warnings;
 
 use B ();
 use POSIX ();
+use Scalar::Util qw(looks_like_number);
 
 our $CONTRACT_ID = 'linkedspec-scalar-numeric-v1';
 
@@ -28,16 +29,22 @@ sub scalar_helper_name {
  return undef
 }
 
-# Array reducers retain the existing Perl aggregate policy, independently of
-# CONTRACT_ID: every term must match the legacy decimal spelling. In particular,
-# this does not add scalar-number finite/boolean rules or normalize selected
-# original min/max/odd-median terms (the separate result-kind repair owns those).
+# Array reducers use the Perl aggregate policy independently of CONTRACT_ID.
+# Terms must match the legacy decimal spelling.
 sub array_helper_name {
  my ($name) = @_;
  return undef unless defined($name) && !ref($name);
  my $helper = $name =~ /\Anum_/ ? $name : 'num_'.$name;
  return $helper if $helper =~ /\Anum_(?:sum|avg|median|range|min|max)\z/;
  return undef
+}
+
+sub array_selected_value {
+ my ($value) = @_;
+ # The legacy match also admits overloaded operands and Unicode decimal
+ # characters Perl cannot convert. Preserve those values and empty results.
+ return $value if !defined($value) || ref($value) || !looks_like_number($value);
+ return 0 + $value
 }
 
 sub evaluate_array {
@@ -57,7 +64,9 @@ sub evaluate_array {
  if ($helper eq 'num_median') {
   my @terms = sort { $a <=> $b } @$source;
   my $middle = int(@terms / 2);
-  return @terms % 2 ? $terms[$middle] : ($terms[$middle - 1] + $terms[$middle]) / 2
+  return @terms % 2
+   ? array_selected_value($terms[$middle])
+   : ($terms[$middle - 1] + $terms[$middle]) / 2
  }
  if ($helper eq 'num_min' || $helper eq 'num_max') {
   my $selected;
@@ -65,7 +74,7 @@ sub evaluate_array {
    $selected = $term if !defined($selected)
     || ($helper eq 'num_min' ? $term < $selected : $term > $selected);
   }
-  return $selected
+  return array_selected_value($selected)
  }
  my ($minimum, $maximum, $seen);
  foreach my $term (@$source) {

@@ -2150,18 +2150,25 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **LOCKSTEP** — Exact book source and render.
 
 - ID: `SESSION-STARTUP-READING.95`
-  Status: `pending`
+  Status: `done`
   Goal: Make numeric reducer result kinds match the documented numeric contract for numeric-string/capture inputs.
   Dependencies: .91, .92, .93, .94 and .98 complete. Preserve value composition.
-  Planned tier: Choose at activation after the aggregate contract/backend audit; focused for a local Perl defect without policy movement, canonical for public/cross-backend contract movement.
-  Planned focused proof: Internal scalar flags and public array-write index consumers plus strict serialized JSON kinds, not only Test::More scalar equality, for six reducers over numeric strings/captures, odd/even median, singleton arrays, min/max, invalid kinds, bindings/functions, aliases and native/fresh emitted carriers; exact old/new catalog examples and selected direct dependents plus complete Phase0.
-  Planned canonical boundary: Any numeric coercion/portable contract movement, generated format or gate change and final clean push.
+  Verification tier: `focused`
+  Focused checks: Native/emitted index RED/GREEN, aggregate/scalar/callable suites, four book examples and render.
+  Canonical trigger: Final clean push. Aggregate admission, Boolean selection and shared contracts stay unchanged.
+  Claim verification: none: Authored deterministic regression inputs and exact expected kinds.
   Acceptance: Numeric reducers return documented numeric kinds consistently; malformed operands retain the chosen authority's exact rejection semantics. Existing book examples and regression tests must distinguish quoted strings from JSON numbers.
-  Evidence: `docs/knowledge/perl-numeric-reducer-string-result-kinds.md` and the exact earlier fields at `07683fe36:docs/tasks/SESSION-STARTUP-READING.50-99.md`.
-  Scope: .91 documents actual current Perl results and preserves algorithms; this new required leaf owns the numeric-result correction and independent strict-kind proof. Do not silently re-bless the desired numeric contract.
-  Commit: `pending`
+  Evidence: `docs/knowledge/perl-numeric-reducer-string-result-kinds.md`. Intake/plan at `7b2a06920:docs/tasks/SESSION-STARTUP-READING.50-99.md`.
+  Verification: Decimal selections and public writes pass; Boolean, invalid and empty controls pass. Capture examples produce integers natively and in fresh modules.
+  Commit: `SESSION-STARTUP-READING.95: return numeric Perl array reducer selections`
 
-  Aggregate7 intake (2026-10-21): Current JSON::PP4.06 can emit1 while selected min/max/odd median retain POK/string kind. Three real native/fresh array-write indexes reject with nested_write_kind_conflict; scalar min/add controls succeed. Exact old8 now render numbers even with the accepted91 owned library under current system/dependency prerequisites; original producer/environment is unretained. Keep old observations historical. type-aggregate-codeblocks/verify_kinds.py owns independent current diagnosis;95 must repair internal kinds and add consumer recurrence. Priority/dependencies remain unchanged; no95 completion in7. The measured [true,3] minimum also remains Boolean; include intended Boolean admission versus numeric result kind in the authority audit.
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Native/emitted nested writes reject decimal selections.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Reducers pass a string flag to BindingRuntime.
+  - [x] **FIX** — Convert numeric selections through the shared Perl helper.
+  - [x] **ADDRESSED (verified)** — Every selected decimal result supports numeric consumers.
+  - [x] **NO REGRESSION** — Legacy admission and selected Boolean kind pass.
+  - [x] **LOCKSTEP** — Exact book inputs and render pass.
 
 - ID: `SESSION-STARTUP-READING.96`
   Status: `pending`
@@ -2212,3 +2219,12 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   - [x] **ADDRESSED (verified)** — Native and emitted agree.
   - [x] **NO REGRESSION** — Actual Arrays and empty controls.
   - [x] **LOCKSTEP** — Exact book source and render.
+
+- ID: `SESSION-STARTUP-READING.99`
+  Status: `pending`
+  Goal: Preserve numeric strings in Perl Array inputs after a reducer call.
+  Reproduce: `values=["3","1","2"]; used=min(values); return(copy(values))` serializes as `["3",1,2]`. Receiver `values.min()` preserves all three strings. Both retain text flags before and after .95.
+  Impact: A read-only reduction can alter the public JSON shape. Evidence is in `docs/knowledge/perl-numeric-reducer-string-result-kinds.md`.
+  Dependencies: After .95; before production discovery .96.
+  Acceptance: Preserve source string serialization and numeric results through native and emitted execution.
+  Commit: `pending`

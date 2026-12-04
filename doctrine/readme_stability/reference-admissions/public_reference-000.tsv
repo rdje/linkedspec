@@ -3,7 +3,7 @@ dart/README.md	DART-STARTUP-READING.2.6	9a92d7a396a9d80da57770e8cb053060581b80fc
 docs/linkedspec-book/src/SUMMARY.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c03d98fa7402249761b77e240abcd7a8f634566088f6ea49640d1019f6736a6c
 docs/linkedspec-book/src/appendix/backend-handoff.md	LUA-STARTUP-READING.2.1.25	c5a16fe5fb8d1866ef544788da810f3838e1e88280ce3db2a995eb73b318120f
 docs/linkedspec-book/src/appendix/formal-grammar.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	4978c9250cdcf67c961889c9b279c07d0e687d08840706c5c4d4d3d538dc0755
-docs/linkedspec-book/src/appendix/helper-contract-catalog.md	TYPE-REFERENCE-BOOK.1.2.23.3.80.5	521e031cfc79e0fd0dd6b717d6ec10f3001be7b95dec07f532bb6ddb69b89f20
+docs/linkedspec-book/src/appendix/helper-contract-catalog.md	SESSION-STARTUP-READING.95	91b68f926f81e53030702cc74e366945d0dee7c59033efc39d6cf3ea7619b26b
 docs/linkedspec-book/src/appendix/runtime-semantics.md	TYPE-REFERENCE-BOOK.1.2.23.4.28	83c58b939ff8f33fc4cc5f891790f161edf022f0f2d0b6ba49335685c5129907
 docs/linkedspec-book/src/architecture/owner-tree.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b6d390a59b5ed6f91da6a544e6a5bf85f63251a25a1cf6dfc6c73cd8849aa575
 docs/linkedspec-book/src/architecture/structured-format-program.md	LUA-STARTUP-READING.2.3.2	58e99fb163e1fb340ee20ce780f9e7d9c4b44519ed3cd82999de5f419fbb29fb
@@ -24,8 +24,8 @@ docs/linkedspec-book/src/dsl/capture-marks-and-source-locations.md	LUA-STARTUP-R
 docs/linkedspec-book/src/dsl/declaration-helper-reference.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	3a3e2430de60f898ac2167d47612e1378f4f49e478cee8576816da28d9d4641a
 docs/linkedspec-book/src/dsl/fluent-and-block-forms.md	LUA-STARTUP-READING.2.2.4.4	616502ed4ba05b8b2816a57d9cfbadeefa98c71417528fbbcbbeaef3e0548d68
 docs/linkedspec-book/src/dsl/source-boundary-helper-reference.md	LUA-STARTUP-READING.2.13.3	89f6494d8379276465e0fc5064995eb073b50dd22997243bfa399113dbe9c003
-docs/linkedspec-book/src/dsl/value-container-flow-helper-reference.md	SESSION-STARTUP-READING.98	5d2c3ad72519743e638ea38936b03332b2a3035a1244afc64a0f5ed39dc7ea2a
-docs/linkedspec-book/src/dsl/values-containers-and-flow-helpers.md	LUA-STARTUP-READING.2.1.24	e40fc2b188c5888e70e8b2108b256480f0a56b96a44e0681f7454d1401138d7c
+docs/linkedspec-book/src/dsl/value-container-flow-helper-reference.md	SESSION-STARTUP-READING.95	4e55ab603a1e664f2f323cf3fd7a7f2b8349912ac50bd3d6d942a91c866a841e
+docs/linkedspec-book/src/dsl/values-containers-and-flow-helpers.md	SESSION-STARTUP-READING.95	2551f5f9de6e876687ced550976d44706c78bee685bb3f3b859373094fe7f91c
 docs/linkedspec-book/src/index.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0a129e808fb3fb6b21787091bc31a081d060c1ac0edc44f9645171a0ef254b23
 docs/linkedspec-book/src/overview/design-rationale.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	7f6cdde29a314bfbe0cbf740f2b9f8478848f5b7e9138ac2fd768468587e10f6
 docs/linkedspec-book/src/overview/documentation-layers.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	575cf2ce303ca06292dd7a734ccf9f5f709f45ecd1b974c0d7663915bfc2b1ee

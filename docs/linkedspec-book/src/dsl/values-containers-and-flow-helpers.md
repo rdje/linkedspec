@@ -755,7 +755,11 @@ Typed boolean literals and parameters remain nonnumeric, including inside Perl c
 
 Perl callbacks execute `num_sum`, `num_avg`, `num_median`, `num_range`, and single-array `num_min`/`num_max`. Their word aliases and terminal array methods `sum()`, `avg()`, `median()`, `range()`, `min()` and `max()` also work. Array parameters, direct reads and registered-function results are accepted sources. The source is evaluated once; the reducer does not reorder its array.
 
-These use the existing Perl aggregate checks, separately from the strict scalar numeric contract. Every item must match the legacy decimal spelling; a null or nonnumeric item invalidates the whole reduction. Empty `sum([])` is `0`; the other five empty reductions are `undef`. These older checks differ from the scalar finite-number and Boolean rules. Perl can accept typed Boolean items as `0`/`1`; for example, the minimum of `[and(1,1),3]` remains Boolean true. That input/result-kind boundary is part of the pending aggregate authority and result-kind audit, not a new scalar rule.
+These use the Perl aggregate checks. Every item must match the legacy decimal
+spelling, and a null or nonnumeric item invalidates the whole reduction. Empty
+`sum([])` is `0`. The other five empty reductions are `undef`. The aggregate
+rules accept Boolean items with decimal spelling. Selecting a Boolean preserves
+its kind. For example, the minimum of `[and(1,1),3]` returns Boolean true.
 
 This returns `[[12,4,3,7,1,8],0,null,null]`:
 
@@ -777,16 +781,17 @@ out = cb();
 return([out,trace]);
 ```
 
-One existing Perl result-kind defect remains: min/max and odd median can select an original numeric string. Current JSON output can show `1` while its internal kind is still string. Using that result directly as an array-write index fails with `nested_write_kind_conflict`. Scalar arithmetic converts it to a numeric value; this example returns `["zero","changed"]`:
+Perl returns numeric values when min, max or odd median selects text that Perl
+can read as a number. An integral result can serve directly as an array-write
+index. This example returns `["zero","changed"]`.
 
 ```text
 items = ["zero","one"];
-index = add(min(["2","1"]),0);
+index = min(["2","1"]);
 items[index] = "changed";
 return(items);
 ```
 
-That conversion is a workaround, not the pending result-kind repair. Boolean body literals and deferred general array pipelines retain the limits above.
 ### Callable values in with
 
 In Perl, a scoped value that contains a codeblock can be invoked as value(). The following expressions return "yes", ["first","second","first"], and ["inner","outer"], respectively:
