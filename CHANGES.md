@@ -12,6 +12,13 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-04 — verify complete Lua quoted literals
+
+LUA-STARTUP-READING.2.5.2 verifies malformed quoted values through compilation,
+JSON reconstruction, and generated module loading. Valid single- and
+double-quoted values agree on both Lua runtimes. The book includes a runnable
+generated example.
+
 ## 2026-12-04 — verify the Lua diagnostic sink example
 
 LUA-STARTUP-READING.2.4.2 independently verifies the exact documented example,

@@ -7,11 +7,12 @@ answers:
   - how does Lua reject extra source after an ActionIR string literal
   - does Lua reject an escaped final quote without a closing delimiter
   - which task fixes Lua complete string literal boundaries
+  - how do Lua compiled reconstructed and generated routes handle malformed quoted values
   - how can Lua parser diagnostics run without building native modules
   - what is the measured Lua current helper inventory in September
   - how does Lua distinguish contextual and inert callable contract traversal
 date: 2026-09-12
-status: exact group three read; quoted-literal repair passes focused verification
+status: exact group three read; Lua quoted-literal repair verified across supported routes
 tags: [lua, parser, actionir, contracts, strings, reading, diagnostics]
 evidence: "LUA-STARTUP-READING.1.3 reads 1500 fragments /50,175 bytes from clean cbb483fb4633e1cd246002f105cb81ecacb92a19; source baseline remains exact. Pure ActionIR/contract probes pass 32 valid controls on measured PUC 5.5.1 and LuaJIT 2.1.1788460057, and identify three direct plus three nested malformed-string acceptances on each. .2.5/.2.5.1/.2.5.2 own complete literal parsing and independent verification."
 reverify:
@@ -21,6 +22,8 @@ reverify:
   - "bash tools/run_python_project_data.sh tools/check_callable_signature_contract.py"
   - "bash tools/run_python_project_data.sh tools/check_callable_codeblock_contract.py"
   - "bash tools/run_python_project_data.sh tools/check_punctuation_light_zero_arg_contract.py"
+  - "bash tools/run_lua_project_data.sh puc lua/test/quoted_literal_boundary_test.lua"
+  - "bash tools/run_lua_project_data.sh luajit lua/test/quoted_literal_boundary_test.lua"
 ---
 
 # Exact reading and scope
@@ -150,8 +153,31 @@ diagnostic. The focused quoted-value, computed-selection and Unicode
 negative-isolation consumers cover these boundaries on PUC Lua 5.4.8 and LuaJIT.
 The normal package literal group includes the same regression. The focused
 compiler example rejects `return(cat("é" "b"))` and executes
-`return(cat("é", "b"))` as `"éb"`. `.2.5.2` retains independent route coverage
-and exact historical image admission before canonical verification.
+`return(cat("é", "b"))` as `"éb"`.
+
+## Independent route verification
+
+`.2.5.2` recovers the parser at `3c2399293` and independently repeats the
+adjacent double-quote, adjacent single-quote, and escaped-final-quote failures
+on supported PUC Lua 5.4.8 and LuaJIT. Both current hosts reject those sources
+with the expected authored spans. The two valid quote styles retain `\s` and
+both Unicode scalars. The replay derives the six-scalar span from the source.
+
+The original parser image precedes five admitted changes in `LUA_AUDIT_TRANSITIONS`.
+Each parent image matches the previous image byte for byte. The classifier
+successor in `f39cdfbc4` then matches the current parser and is separately
+validated by `owned_lua_classifier_migration_stage`. Canonical CI at
+`a68f8b141` already verifies both source stages and their corruption controls.
+
+`return(cat("é" "b"))` reports `trailing_string_literal_source` at the
+action-body Unicode scalar span `[15, 18)` through normal compilation,
+compilation with validation disabled, and reconstructed `SpecFile` JSON.
+The dual-host fixture replaces only the emitted module's effective spec
+payload with that malformed typed spec. Module loading rejects it at
+`compile_or_load_generated_source` with `generated_source_compile_failed`,
+the declared source identity, and the original parser error text. Native,
+reconstructed, and emitted executions of the valid quote twins return the
+same `éb"🐈` value. The integration chapter provides executable examples.
 
 # Self-contained pure-module replay
 

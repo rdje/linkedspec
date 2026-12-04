@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Lua integration guidance demonstrates typed diagnostic delivery and quiet streams.
+Lua integration guidance demonstrates complete quoted literals through generated execution.
 
 ## Latest Completed Slice
 
-LUA-STARTUP-READING.2.4.2 independently verifies the exact Lua README example.
+LUA-STARTUP-READING.2.5.2 verifies historical failures and current compiled, reconstructed, and generated routes.
 
 ## Next Action
 
-Verify complete quoted-literal boundaries under LUA-STARTUP-READING.2.5.2.
+Verify complete harray members under LUA-STARTUP-READING.2.6.2.
 
 ## Recent Completions
 
+- LUA-STARTUP-READING.2.5.2 — Verifies quoted boundaries and generated quote equivalence on both runtimes.
 - LUA-STARTUP-READING.2.4.2 — Independently verifies diagnostic sink events and quiet streams on both runtimes.
 - LUA-STARTUP-READING.2.1.25 — Dates Lua span-dispatch admission and scopes the fixture proof.
 - LUA-STARTUP-READING.2.1.24 — Dates write vivification admission and verifies the binding-state guidance.
@@ -29,7 +30,6 @@ Verify complete quoted-literal boundaries under LUA-STARTUP-READING.2.5.2.
 - LUA-STARTUP-READING.2.1.15 — The emitted book example preserves fixed and variadic values.
 - LUA-STARTUP-READING.2.1.14 — Lua loading documents zero-rule rejection and validates a nested sparse argument.
 - LUA-STARTUP-READING.2.1.13 — Lua CLI admission is dated and the book reflects the current corpus offsets.
-- LUA-STARTUP-READING.2.1.12 — The descriptor book documents the loaded fixture's logical source ID.
 
 ## History
 

@@ -1519,14 +1519,14 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — Task, Knowledge, mdBook and live records agree.
 
 - ID: `LUA-STARTUP-READING.2.5`
-  Status: `pending`
+  Status: `done`
   Goal: Reject malformed or incomplete quoted ActionIR values instead of silently absorbing extra source.
-  Evidence: .1.3 direct parse_action_expression and contract resolution on PUC 5.5.1 and LuaJIT accept adjacent double-quoted or single-quoted literals as one string with embedded unescaped delimiters, and report ok=true. action_parser.lua lines 538-543 check only the first and last delimiter before unescaping the entire interior; no complete literal-boundary validation occurs there. An escaped final quote without a real terminator is also accepted; malformed strings survive call, array and assignment nesting. Escaped-quote positive controls retain their intended value. Exact evidence and replay: docs/knowledge/lua-contract-parser-reading-and-string-boundary-gap.md.
+  Evidence: Historical replay in `docs/knowledge/lua-contract-parser-reading-and-string-boundary-gap.md`; original entry at `a68f8b141:docs/tasks/LUA-STARTUP-READING.md`.
   Children: `.2.5.1`, `.2.5.2`
   Dependencies: Startup .3/.4/.5 before source repair; .2.2 for declared-primary conformance proof.
-  Acceptance: Honor the existing one-literal grammar and escape semantics, reject trailing or unterminated source with precise source-attributed diagnostics, preserve valid single/double-quoted and regex-pattern strings, and verify direct plus nested/public supported routes without inventing implicit concatenation.
-  Verification: `pending`
-  Commit: `pending`
+  Acceptance: Reject malformed quotes and preserve valid escaping. Full contract at the original entry above.
+  Verification: `.2.5.2` proves supported routes on both hosts.
+  Commit: `.2.5.2`
 
 - ID: `LUA-STARTUP-READING.2.5.1`
   Status: `done`
@@ -1551,13 +1551,26 @@ Preserve comprehension, exact coverage and actionable repair ownership. Startup
   - [x] **LOCKSTEP** — Run and render the integration example.
 
 - ID: `LUA-STARTUP-READING.2.5.2`
-  Status: `pending`
-  Goal: Independently verify complete string boundaries and close the parser repair.
+  Status: `done`
+  Goal: Independently verify and close the quoted-literal repair.
   Dependencies: .2.5.1 committed cleanly; .2.2 primary identity available.
-  Canonical prerequisite: Bind reviewed Lua source transitions in the historical objective audit and preserve the original images.
-  Acceptance: Reexecute the frozen malformed and valid controls through direct ActionIR, compiled specification and supported reconstructed/generated routes. Verify exact diagnostics/spans, preserve current escaping and quote equivalence, update public limitations only after the selected component proof passes.
-  Verification: `pending`
-  Commit: `pending`
+  Scope: Quoted-literal fixture and integration book.
+  Canonical prerequisite: Exact parser lineage already passes at `a68f8b141`.
+  Acceptance: Exact typed spans and quote equivalence across supported routes.
+  Verification tier: `canonical`
+  Focused checks: Exact Git images, historical direct replay, dual-ABI typed and generated routes, and both book examples.
+  Canonical trigger: Parent closeout requires staged CI proof.
+  Claim verification: none: Authored correctness and exact source identities.
+  Verification: Both hosts pass replay, fixture and book.
+  Commit: `LUA-STARTUP-READING.2.5.2: verify complete Lua quoted literals`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Original parser accepts malformed quotes.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Only outer delimiters checked.
+  - [x] **FIX** — Verify the existing literal scanner via public routes.
+  - [x] **ADDRESSED (verified)** — Dual-ABI carrier fixture PASS.
+  - [x] **NO REGRESSION** — Valid quote twins agree.
+  - [x] **LOCKSTEP** — Both book examples PASS.
 
 - ID: `LUA-STARTUP-READING.2.6`
   Status: `pending`
@@ -4103,26 +4116,25 @@ All initially reached Lua package groups pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.5.2` | `pending` | Verify quoted literals across supported carriers after implementation. |
-| 2 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
-| 3 | `LUA-STARTUP-READING.2.7.2` | `pending` | Verify switch diagnostics and preflight across supported carriers after implementation. |
-| 4 | `LUA-STARTUP-READING.2.8.2` | `pending` | Independently verify iteration field forwarding after implementation. |
-| 5 | `LUA-STARTUP-READING.2.8.4` | `pending` | Independently verify direct and adapter option tables after implementation. |
-| 6 | `LUA-STARTUP-READING.2.8.6` | `pending` | Independently verify matching and registers after implementation. |
-| 7 | `LUA-STARTUP-READING.2.8.8` | `pending` | Independently verify MCP constructor callers after implementation. |
-| 8 | `LUA-STARTUP-READING.2.8.10` | `pending` | Independently verify generated options after implementation. |
-| 9 | `LUA-STARTUP-READING.2.8.12` | `pending` | Independently verify parser and loaded options after implementation. |
-| 10 | `LUA-STARTUP-READING.2.8.14` | `pending` | Independently verify validator and compilation options after implementation. |
-| 11 | `LUA-STARTUP-READING.2.8.16` | `pending` | Independently verify staged seed carriers after implementation. |
-| 12 | `LUA-STARTUP-READING.2.8.18` | `pending` | Independently verify registry routes after implementation. |
-| 13 | `LUA-STARTUP-READING.2.8.20` | `pending` | Independently verify trace admission and sinks after implementation. |
-| 14 | `LUA-STARTUP-READING.2.8.22` | `pending` | Independently verify function option routes after implementation. |
-| 15 | `LUA-STARTUP-READING.2.8.24` | `pending` | Independently verify parser admission and caching after implementation. |
-| 16 | `LUA-STARTUP-READING.2.8.26` | `pending` | Independently verify classifier positions and callers after implementation. |
-| 17 | `LUA-STARTUP-READING.2.8.28` | `pending` | Independently verify active-name path admission and recursion. |
-| 18 | `LUA-STARTUP-READING.2.10.2` | `pending` | Independently verify child push across carriers. |
-| 19 | `LUA-STARTUP-READING.2.11.2` | `pending` | Independently verify integer copies across carriers. |
-| 20 | `LUA-STARTUP-READING.2.12.2` | `pending` | Independently verify finite recognition across carriers. |
+| 1 | `LUA-STARTUP-READING.2.6.2` | `pending` | Verify harray members across supported carriers after implementation. |
+| 2 | `LUA-STARTUP-READING.2.7.2` | `pending` | Verify switch diagnostics and preflight across supported carriers after implementation. |
+| 3 | `LUA-STARTUP-READING.2.8.2` | `pending` | Independently verify iteration field forwarding after implementation. |
+| 4 | `LUA-STARTUP-READING.2.8.4` | `pending` | Independently verify direct and adapter option tables after implementation. |
+| 5 | `LUA-STARTUP-READING.2.8.6` | `pending` | Independently verify matching and registers after implementation. |
+| 6 | `LUA-STARTUP-READING.2.8.8` | `pending` | Independently verify MCP constructor callers after implementation. |
+| 7 | `LUA-STARTUP-READING.2.8.10` | `pending` | Independently verify generated options after implementation. |
+| 8 | `LUA-STARTUP-READING.2.8.12` | `pending` | Independently verify parser and loaded options after implementation. |
+| 9 | `LUA-STARTUP-READING.2.8.14` | `pending` | Independently verify validator and compilation options after implementation. |
+| 10 | `LUA-STARTUP-READING.2.8.16` | `pending` | Independently verify staged seed carriers after implementation. |
+| 11 | `LUA-STARTUP-READING.2.8.18` | `pending` | Independently verify registry routes after implementation. |
+| 12 | `LUA-STARTUP-READING.2.8.20` | `pending` | Independently verify trace admission and sinks after implementation. |
+| 13 | `LUA-STARTUP-READING.2.8.22` | `pending` | Independently verify function option routes after implementation. |
+| 14 | `LUA-STARTUP-READING.2.8.24` | `pending` | Independently verify parser admission and caching after implementation. |
+| 15 | `LUA-STARTUP-READING.2.8.26` | `pending` | Independently verify classifier positions and callers after implementation. |
+| 16 | `LUA-STARTUP-READING.2.8.28` | `pending` | Independently verify active-name path admission and recursion. |
+| 17 | `LUA-STARTUP-READING.2.10.2` | `pending` | Independently verify child push across carriers. |
+| 18 | `LUA-STARTUP-READING.2.11.2` | `pending` | Independently verify integer copies across carriers. |
+| 19 | `LUA-STARTUP-READING.2.12.2` | `pending` | Independently verify finite recognition across carriers. |
 
 ## Decisions
 
@@ -4149,6 +4161,8 @@ All initially reached Lua package groups pass focused checks.
 - ADR0119 closes Lua reading. `.2.2` verifies declared PUC 5.4.8 and LuaJIT. Installed PUC 5.5.1 converts a nil callback error to text as documented in `.2.1.20`. Startup `.28.7` retains the baseline public-selector failure; `.80` retains its deferred proof. ADR0118 capacity and later repair prerequisites still apply.
 
 ## Verification Log
+
+- `2026-12-04` .2.5.2: Both Lua hosts and book pass.
 
 - `2026-12-04` .2.4.2: Historical failure, quiet corrected example, 119 per ABI, and book pass.
 
@@ -4310,6 +4324,8 @@ All initially reached Lua package groups pass focused checks.
 
 ## Commit Log
 
+- `2026-12-04` .2.5.2: `LUA-STARTUP-READING.2.5.2: verify complete Lua quoted literals`.
+
 - `2026-12-04` .2.4.2: `LUA-STARTUP-READING.2.4.2: verify the Lua diagnostic sink example`.
 
 - `2026-12-04` .2.1.25: `LUA-STARTUP-READING.2.1.25: date Lua progressive span-dispatch guidance`.
@@ -4469,6 +4485,8 @@ All initially reached Lua package groups pass focused checks.
 - `SESSION-STARTUP-READING.3.6.0 - freeze exact Lua reading ownership and capacity intake` owns creation of this plan.
 
 ## Changelog
+
+- `2026-12-04` .2.5.2: Verify Lua quoted boundaries.
 
 - `2026-12-04` .2.4.2: Independently verify the diagnostic sink example.
 

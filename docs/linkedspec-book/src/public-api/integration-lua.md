@@ -441,6 +441,31 @@ Both quote styles decode escaped quotes and backslashes and retain regex
 escapes such as `\s` in string values. An unsupported single-dot postfix after
 a quoted receiver retains the unsupported-expression result.
 
+Compilation keeps the same check when a grammar is rebuilt from its typed
+`SpecFile` JSON. In a rule, the span is relative to the action body. The
+example compiles both quote styles and runs their generated modules.
+
+```lua
+local linkedspec = require("linkedspec")
+local ast, json = linkedspec.spec_ast, linkedspec.json
+local load_chunk = loadstring or load
+
+for _, expression in ipairs({ [=[cat("é", "b\"🐈")]=], [=[cat('é', 'b"🐈')]=] }) do
+  local source = "Top::\n /x/\n E { return(" .. expression .. ") }\n"
+  local spec = linkedspec.parse_spec(source)
+  local reconstructed = ast.from_json("SpecFile", json.decode(json.encode(ast.to_json(spec))))
+  local compiled = linkedspec.compile_spec(reconstructed)
+  local generated = assert(load_chunk(linkedspec.emit_lua_source_v2(compiled, "quoted.spec")))()
+  assert(generated.execute("x") == 'éb"🐈')
+end
+```
+
+With `return(cat("é" "b"))`, compilation reports
+`trailing_string_literal_source` at the half-open action span `[15, 18)`.
+That check also runs with `validate_source = false`. When a generated module
+loads a malformed embedded `SpecFile`, `generated_source_compile_failed`
+reports the source identity and the underlying parser error text.
+
 ### Inspect an ActionIR harray literal
 
 Every member of a harray literal uses `key: value`. In Lua, a member without a

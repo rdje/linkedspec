@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-04 — independently verify complete Lua quoted literals
+
+The prior parser accepts the malformed direct controls. Both supported Lua
+hosts now reject them. The composed check covers the same Unicode action span
+with validation enabled, disabled, and after typed JSON reconstruction.
+A deliberately altered generated payload keeps source identity and underlying
+parser error text. Valid quote twins and both rendered book examples pass.
+
 ## 2026-12-04 — independently replay the Lua diagnostic sink example
 
 PUC Lua 5.4.8 and LuaJIT reproduce the old zero-event failure and pass the
