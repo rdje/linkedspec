@@ -154,6 +154,12 @@ format-preservation layer if those are needed.
 
 ## Verification boundary
 
+The shipped grammar has a confirmed long-string limitation on Rust. A list
+containing a quoted run of 100 ASCII `a` characters parses, while the same
+list with 128 rejects the document and emits no value. The shared corpus
+currently checks spelling and escapes on short tokens. The repair is tracked
+as `SEXPR-DOCUMENT-INTEGRATION.3`.
+
 `tests/sexpr-document-v1/contract.json` contains 37 independently authored cases:
 21 accepted documents and 16 rejections, including the four-form ARCHOGEN input
 and all four SEMULITH kind examples. `entry-prefix.json` adds 14 independent

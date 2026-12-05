@@ -1,18 +1,18 @@
 # MEMORY
 
-- activation_commit: `c09b4c27b9db99026c3d4fbe316c3add28796573` — clean activation for function grammar verification.
-- latest_completed_leaf: `SUPPORTING-SOURCE-READING.2.3`, subject `SUPPORTING-SOURCE-READING.2.3: verify function grammar compatibility`.
+- activation_commit: `9c25615770959d6a18da1becbef32d44dee5dd71` — clean activation for Rust long-string intake.
+- latest_completed_leaf: `SEXPR-DOCUMENT-INTEGRATION.3.0`, subject `SEXPR-DOCUMENT-INTEGRATION.3.0: track Rust long-string rejection`.
 - active_work_unit: `SUPPORTING-SOURCE-READING.2.12.4` owns canonical edge-body verification.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
 - next_action: Verify the completed Rust and Dart edge-body repairs under .2.12.4 and close the parent with receipt-bound evidence.
 - in_flight_uncommitted: None.
-- latest_checkpoint: Supporting .2.3 closes function grammar verification. .2.9 matches five CLI comparison ASTs and 41 Rust checks. .2.16 retains the upstream RGX reproduction.
+- latest_checkpoint: S-expression .3 owns the Rust long-string rejection after edge-body verification. Supporting .2.3 closes function grammar verification. .2.16 retains the upstream RGX reproduction.
 - current_home: `docs/tasks/SUPPORTING-SOURCE-READING.md` and `docs/knowledge/fluent-edge-block-ownership.md` own edge-body verification.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
 - other_product_homes: docs/knowledge/dart-large-number-helper-corruption.md; docs/knowledge/dart-helper-unicode-order-gap.md; docs/knowledge/dart-slice-end-overflow.md. Use Knowledge Map if a path/query changed; do not excavate old live chronology.
-- canonical_boundary: At 7b7169598, required canonical CI passes, with historical replay and 1,035 main tests. .2.7.3 is focused; .2.7.2 owns its source replay. Lua carrier .2.24.6 and shared parity .54.3 remain deferred. Julia selector admission stays .2.23.2-owned.
+- canonical_boundary: At 9c2561577, canonical CI passes historical replay and 1,035 Phase 0 tests. Lua switch .2.7.2, carrier .2.24.6, shared parity .54.3 and Julia selector .2.23.2 retain separate verification.
 - deferred_verification: Lua .2.7.2, .2.8 even proof leaves through .28, .2.9.2/.2.10.2/.2.11.2/.2.12.2/.2.19.3/.2.20.2/.2.21.2/.2.22.2, .2.28.3/.2.29.3 and .2.32.2 through .2.35.2. Julia2.17.2/2.22.3/2.23.2/2.24.2; Dart2.22.2/2.23.2/70.3 and older native admission leaves retain owners; startup54.3/full3.2/51.1 remain.
 - deferred_decisions: Hard caps settled and native/carrier adoption complete under shared2.17.3; canonical receipt governs landing. Mixed2.12.4 and Entry3.2.3.1 retain nonblocking questions.
 - secondary_findings: Lua .2.8.29 owns two private fixture bounds. DART2.30 owns node charge27 versus peer1; DART2.27/ SPEC…7.2.2.1 retain their prior secondary owners.

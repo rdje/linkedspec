@@ -6,7 +6,7 @@ The completed edge-body repairs move to canonical verification.
 
 ## Latest Completed Slice
 
-SUPPORTING-SOURCE-READING.2.3 completes canonical verification of the function grammar repairs.
+SEXPR-DOCUMENT-INTEGRATION.3.0 confirms and records the Rust long-string rejection.
 
 ## Next Action
 
@@ -14,6 +14,7 @@ Verify Rust and Dart edge-body ownership under SUPPORTING-SOURCE-READING.2.12.4.
 
 ## Recent Completions
 
+- SEXPR-DOCUMENT-INTEGRATION.3.0 — Confirms the Rust long-string rejection and schedules the shared grammar repair.
 - SUPPORTING-SOURCE-READING.2.3 — Verifies function captures, complete bodies and primary registration at the canonical boundary.
 - SUPPORTING-SOURCE-READING.2.9 — Preserves nested and mixed slash comparison bodies on Rust.
 - SUPPORTING-SOURCE-READING.2.15 — Preserves grouped regex braces in inline lifecycle blocks and functions.
@@ -29,7 +30,6 @@ Verify Rust and Dart edge-body ownership under SUPPORTING-SOURCE-READING.2.12.4.
 - SUPPORTING-SOURCE-READING.2.3.3 — Preserves rest-only and fixed-prefix signatures with their bodies.
 - SUPPORTING-SOURCE-READING.2.10 — Preserves Perl caller continuation and local value-block returns.
 - SUPPORTING-SOURCE-READING.2.3.2 — Preserves fixed empty parameters and complete bodies.
-- SESSION-STARTUP-READING.87.4 — Preserves grouped numeric values and corrects grouped-index diagnostics.
 
 ## History
 

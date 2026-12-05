@@ -3,46 +3,37 @@
 ## Metadata
 
 - Tree ID: `SEXPR-DOCUMENT-INTEGRATION`
-- Status: `done`
+- Status: `active`
 - Roadmap lane: `Native integration / ARCHOGEN and SEMULITH document reports`
 - Created: `2026-09-23`
-- Last updated: `2026-09-23`
+- Last updated: `2026-12-05`
 - Owner: repo-local workflow
 - Intake owners: `SESSION-STARTUP-READING.83.2.3` and `.83.3`
 
 ## Goal
 
-Finish native file delivery and independent admission of ADR0124's complete,
-kind-preserving s-expression document contract. The grammar and six-runtime
-contract implementation are committed at `77d7b3db1b65a2c83072447a6aec77456ca7aede`.
-The remaining reports are ARCHOGEN/LS-002 complete input/all forms,
-ARCHOGEN/LS-003 token kinds, and SEMULITH/LS-002 token kinds.
+Preserve ADR0124's complete, kind-preserving document contract. The original
+grammar landed at `77d7b3db1b65a2c83072447a6aec77456ca7aede`. .1 and .2 delivered
+and admitted native files for ARCHOGEN/LS-002 and LS-003 and SEMULITH/LS-002.
+.3 owns ARCHWRIGHT's long-string report.
 
 ## Non-Goals
 
-- Do not change historical Lispish behavior, its adapter, the authored contract,
-  runtime APIs, dependency implementation, pins or build procedures.
-- Do not implement a downstream application's schema or claim its acceptance.
-- Source-layout relocation is not a cross-platform or release-profile guarantee.
+- Preserve historical Lispish, authored expectations, native APIs and dependency integration.
+- Downstream schema, acceptance and release-profile guarantees remain caller-owned.
 
 ## Acceptance Criteria
 
-- Deliver a separate native Rust `sexpr_file` example through public loader and
-  engine APIs, preserving the tagged document directly.
-- Verify all 37 authored cases as real files, including all report examples;
-  strict UTF-8, paths, failures, multiple files, packaging and relocation.
-- Retain historical Lispish file-consumer checks.
-- Independently recompose six-runtime grammar proof and native integration
-  boundaries; synchronize every backend integration guide and the shared book.
-- Keep all project data on the repository volume, preserve task/history evidence
-  and limits, and commit each leaf through `COMMIT.md`.
+- Keep the public `sexpr_file` loader and tagged output. Initial .1/.2 scope covers
+  37 authored files, UTF-8, failures, paths, packaging, relocation and Lispish.
+- Verify six runtimes, align the public guides and book, and follow `COMMIT.md`.
 
 ## Task Tree
 
 - ID: `SEXPR-DOCUMENT-INTEGRATION`
-  Status: `done`
-  Goal: Deliver native file integration and close the verified document-report scope.
-  Children: `SEXPR-DOCUMENT-INTEGRATION.1`, `SEXPR-DOCUMENT-INTEGRATION.2`
+  Status: `active`
+  Goal: Preserve native complete-document parsing.
+  Children: `.1`, `.2`, `.3`
 
 - ID: `SEXPR-DOCUMENT-INTEGRATION.1`
   Status: `done`
@@ -86,11 +77,31 @@ ARCHOGEN/LS-003 token kinds, and SEMULITH/LS-002 token kinds.
   - [x] **NO REGRESSION** — Historical Lispish passes 26 file values and 18 groups; grammar source and authored expectations remain exact. Canonical admission reruns six-runtime recovery and repository recurrence.
   - [x] **LOCKSTEP** — The five guides, shared book, ADR, report register, roadmap and continuity agree. Downstream application acceptance and upstream RGX work remain separately owned.
 
+- ID: `SEXPR-DOCUMENT-INTEGRATION.3`
+  Status: `pending`
+  Goal: Accept valid long quoted strings through the shipped complete-document grammar.
+  Children: `.3.0`
+  Dependencies: Begin after SUPPORTING-SOURCE-READING.2.12.4.
+  Acceptance: Preserve exact 100-, 128- and 4096-character lexemes, Unicode, escapes and multiline input. Retain malformed-input rejection and verify all backends.
+  Commit: `pending`
+
+- ID: `SEXPR-DOCUMENT-INTEGRATION.3.0`
+  Status: `done`
+  Activation commit: `9c25615770959d6a18da1becbef32d44dee5dd71`.
+  Verification tier: `focused`
+  Focused checks: Current Rust CLI with stock and proposed grammar, shared corpus and rendered book.
+  Canonical trigger: .3 shared grammar repair and final push.
+  Claim verification: none: Exact contract cases and fixture lengths.
+  Goal: Record the independently reproduced ARCHWRIGHT long-string failure and schedule .3.
+  Reproduce: Parse `(comment "…")` with `Document` in the shipped spec, replacing the ellipsis with 128 ASCII a characters. Rust exits 1 with empty stdout. The 100-character control passes.
+  Evidence: The proposed grammar returned exact 128- and 4096-character lexemes on the same Rust CLI. Both Rust verifiers share 51 cases with a longest quoted lexeme of 11 characters.
+  Commit: `SEXPR-DOCUMENT-INTEGRATION.3.0: track Rust long-string rejection`.
+
 ## Current Frontier
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `SEXPR-DOCUMENT-INTEGRATION.2` | `done` | Local integration admission is complete; resume startup .46 from the clean landing. |
+| 1 | `SEXPR-DOCUMENT-INTEGRATION.3` | `pending` | Repair the confirmed Rust long-string rejection after edge-body verification. |
 
 ## Decisions
 
@@ -99,32 +110,7 @@ ARCHOGEN/LS-003 token kinds, and SEMULITH/LS-002 token kinds.
 - `2026-09-23`: Keep the old `lispish_file` consumer independently usable. The new consumer returns the grammar's tagged native value without reconstructing token kinds or imposing the old adapter's depth limit.
 - `2026-09-23`: The final admission leaf owns formal startup-parent closeout. Its technical prerequisites remain every completed implementation committed at a clean boundary; delivery .1 is an ordinary focused example/test/documentation leaf.
 
-## Open Questions
+## History
 
-- None blocking the native delivery leaf. Downstream application acceptance remains caller-owned.
-
-## Blockers
-
-- None. RGX's separate bootstrap-report issue remains upstream-owned and is not part of document delivery.
-
-## Verification Log
-
-| Date | Leaf | Checks | Result |
-| --- | --- | --- | --- |
-| `2026-09-23` | `.1` | 37 authored file cases / 36 process groups; legacy 26/18 plus 3 adapter tests; build, formatting and source/expectation preservation | PASS; ordinary documentation/doctrine checks govern landing. |
-| `2026-09-23` | `.2` | Six public-loader routes: 37 cases and 21 groups each; native files 37/36; legacy 26/18 | PASS; exact staged canonical proof governs landing. |
-
-## Commit Log
-
-| Leaf | Commit subject or reference | Notes |
-| --- | --- | --- |
-| `.1` | `SEXPR-DOCUMENT-INTEGRATION.1 - deliver native s-expression file consumer` | Focused native file delivery from clean 77d7b3db1. |
-| `.2` | `SEXPR-DOCUMENT-INTEGRATION.2 - admit complete document integration` | Independent local admission; exact canonical receipt required. |
-
-## Changelog
-
-- `2026-09-23`: Own remaining native delivery and admission in a bounded semantic tree before changing code.
-
-- `2026-09-23`: .1 delivers the verified native file consumer and updated public guidance; .2 is the independent admission frontier.
-
-- `2026-09-23`: .2 independently admits local document integration and closes startup .83/.83.2/.83.2.3/.83.3; startup .46 is the next repair.
+Original status, verification and commit chronology: `9c2561577:docs/tasks/SEXPR-DOCUMENT-INTEGRATION.md`.
+RGX bootstrap and downstream acceptance retain their separate owners.

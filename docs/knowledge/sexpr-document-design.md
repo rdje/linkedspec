@@ -12,8 +12,9 @@ answers:
   - how do the backend integration guides select the complete document grammar
   - where is the native complete s-expression file consumer
   - how does sexpr_file report a rejected document and locate its grammar
-date: 2026-09-23
-status: grammar, native Rust file consumer and six-runtime public-loader integration admitted
+  - why does the Rust complete document grammar reject long quoted strings
+date: 2026-12-05
+status: native delivery admitted with a confirmed Rust long-string defect
 tags: [s-expression, grammar, token-kind, validation, compatibility]
 evidence: "Startup .83.1 authors 37 independent cases and preserves bounded prototype proof. Task .45 closes the compiler warning/drop repair. Production .83.2.2 passes all 37 cases, 21 round trips and 16 same-engine recovery checks on each of six runtimes, with descriptor readiness and an independent skipped-text mutation; its driver recurs in canonical CI. Native delivery .1 passes the unchanged 37 cases as files and 36 process groups; legacy 26-file/18-group and three adapter checks pass. Admission .2 adds all 37 cases and 21 process groups through each of six public-loader routes."
 reverify: "Run bash tools/check_sexpr_document_v1.sh for the grammar and follow the Rust integration guide's native build plus examples/integration/rust/verify_sexpr.py for file delivery. SEXPR-DOCUMENT-INTEGRATION.2 admits public-loader integration; run examples/integration/verify_sexpr.py once per runtime through the managed Python wrapper. The historical SEXPR_DOCUMENT_DESIGN_PROOF below preserves feasibility scope."
@@ -31,6 +32,17 @@ guard and14 independent controls without changing the37-case authority. Current
 native and maintained file/public-loader checks consume51 cases (27 accept/24
 reject), including text skipped by the public wrapper before the grammar runs.
 The dated implementation and admission results below retain their original scope.
+
+December 5: Rust's primary CLI with the shipped `Document` rule accepts
+`(comment "…")` with 100 ASCII `a` characters inside the quotes. The same
+command with 128 characters exits 1 with empty stdout. The grammar's
+`String` pattern still matches one ordinary character or escape per
+repetition. Changing only that pattern to the ARCHWRIGHT report's
+possessive plain-run form produces the exact quoted lexemes at 128 and
+4,096 characters on the same binary. This isolates the grammar pattern
+as the trigger at the public boundary. The 51-case shared corpus's longest
+expected quoted lexeme is 11 characters, including the quotes. Repair
+and cross-backend recurrence belong to `SEXPR-DOCUMENT-INTEGRATION.3`.
 
 Production .83.2.2 consumes all 37 authored cases across Perl/Rust/Dart/Julia/PUC Lua/LuaJIT,
 with 21 token-spelling round trips and 16 same-engine recovery checks per route.

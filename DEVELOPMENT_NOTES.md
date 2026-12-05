@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-05 — confirm the Rust document string-length gap
+
+The shipped grammar accepts the 100-character control and rejects the
+128-character ARCHWRIGHT input on the primary Rust CLI. On the same binary,
+the proposed grammar preserves complete 128- and 4,096-character lexemes.
+Both Rust verifiers reuse the 51-case corpus, whose longest expected quoted
+lexeme is eleven characters. `SEXPR-DOCUMENT-INTEGRATION.3` owns the repair.
+
 ## 2026-12-05 — close function grammar verification
 
 The parent closeout covers the named capture repairs, complete function

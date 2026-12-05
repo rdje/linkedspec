@@ -85,7 +85,7 @@ docs/knowledge/semantic-introspection-static-rule-authority.md	TYPE-REFERENCE-BO
 docs/knowledge/semantic-query-budget-contract-gaps.md	JULIA-STARTUP-READING.2.21.2	a8b950d86e62de195c55bf25871aaeafd5604f5d4693b9dd0208179e76a026a7
 docs/knowledge/semantic-rule-calls-empty-function-gate.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9aeb787ed0c00f1053fae4c59464a3a0557370140efd97433fe7a95817a41041
 docs/knowledge/semantic-source-ceiling-boundary.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	dfd69ee4858798625bc2212c102695b128f4b85c8ccacc8fca112ea3df7ab831
-docs/knowledge/sexpr-document-design.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	e7bac80a9de1cec446fc5494a60e5253f7bb0e62158c3fbae7c6a65534409780
+docs/knowledge/sexpr-document-design.md	SEXPR-DOCUMENT-INTEGRATION.3.0	ad9223b298f717a2312717b83739e8fc3d5635803e31589a15f662189a60acfe
 docs/knowledge/sexpr-document-entry-prefix-validation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	35a2d3071da04997e183d7bcb75950da8259d8eadad7607ca4705d8fef4999f2
 docs/knowledge/shared-host-ram-budget.md	TYPE-REFERENCE-BOOK.1.2.23.4.14	4ade2a571c0117a26b3f1d506e3fe0fe8c04d6c1ff508a54afe918c415946a8b
 docs/knowledge/short-wrapper-alias-retirement-policy.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	1e7869aef2373a7ad165b8fe9ae83e32c84227444d99ee23f8a53773e75f855b
