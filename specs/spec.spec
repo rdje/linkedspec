@@ -301,7 +301,9 @@ function_body_brace: /\{/ /\}/
 function_body_token: /"(?:\\.|[^"])*"|'(?:\\.|[^'])*'|\/\/[^\n]*|#[^\n]*|\/(?:\\.|[^\/\\\n])+\/[A-Za-z]*/
  I.return_undef()
 
-variadic_function_definition: /fn[ \t]+([A-Za-z_]\w*)\s*\(\s*(?:(?<params>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s*,\s*)?\.\.\.(?<rest_param>[A-Za-z_]\w*)\s*\)\s*(?<blkVFN>\{(?:[^{}"']++|"(?:\\.|[^"])*+"|'(?:\\.|[^'])*+'|(?&blkVFN))*+\})/
+# Require a complete braced body before consuming the declaration. Recognize
+# the same comment and regex tokens as function_body_token before trying braces.
+variadic_function_definition: /fn[ \t]+([A-Za-z_]\w*)\s*\(\s*(?:(?<params>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s*,\s*)?\.\.\.(?<rest_param>[A-Za-z_]\w*)\s*\)\s*(?<blkVFN>\{(?:[^{}"'\/#]++|"(?:\\.|[^"])*+"|'(?:\\.|[^'])*+'|\/\/[^\n]*|#[^\n]*|\/(?:\\.|[^\/\\\n])+\/[A-Za-z]*|\/|(?&blkVFN))*+\})/
  I {
   positionals = entry_named(params).split(/\s*,\s*/).trim_each().filter_nonempty();
   return({
@@ -320,7 +322,7 @@ variadic_function_definition: /fn[ \t]+([A-Za-z_]\w*)\s*\(\s*(?:(?<params>[A-Za-
   })
  }
 
-function_definition: /fn[ \t]+([A-Za-z_]\w*)\s*\(\s*(?<params>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)?\s*\)\s*(?<blkFN>\{(?:[^{}"']++|"(?:\\.|[^"])*+"|'(?:\\.|[^'])*+'|(?&blkFN))*+\})/
+function_definition: /fn[ \t]+([A-Za-z_]\w*)\s*\(\s*(?<params>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)?\s*\)\s*(?<blkFN>\{(?:[^{}"'\/#]++|"(?:\\.|[^"])*+"|'(?:\\.|[^'])*+'|\/\/[^\n]*|#[^\n]*|\/(?:\\.|[^\/\\\n])+\/[A-Za-z]*|\/|(?&blkFN))*+\})/
  I.return(hash("type", "function_definition", "name", entry_group(0), "params", entry_named(params), "body", entry_named(blkFN)))
 
 # ---- split / mark marker: `@capture_slice`, `@capture_from_here`, `@move_pos`, `@mark(name)`

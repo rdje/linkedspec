@@ -165,6 +165,23 @@ and `max_arity` of `null`. The node's `body` is `{ return(items) }`, including
 both braces. For `collect(prefix, ...items)`, `positional_params` contains
 `prefix` and `min_arity` is `1`.
 
+The comparison grammar keeps braces inside regex literals as part of the
+function body. This applies to both fixed and variadic declarations.
+
+```spec
+Top::
+ I { return([has_brace("}"), check_brace("x", "extra")]) }
+fn has_brace(value) { return(matches(value, /}/)) }
+fn check_brace(value, ...rest) { return([matches(value, /}/), count(rest)]) }
+```
+
+Perl returns `[1,[0,1]]`. Parsing the declarations with `spec_file` gives
+`has_brace` the exact `body` value `{ return(matches(value, /}/)) }`. Quoted
+text, escaped regex delimiters and line comments also keep their original
+text. If the declaration is missing its closing brace, the comparison parser
+can still recognize a following rule header. Rust has a separate limitation
+with nested blocks in variadic bodies. [Current parser limits](../overview/project-status.md)
+
 ### Callable-codeblock literal and dynamic call (five-backend construction and invocation)
 
 ADR 0031 adopts callable literals; ADR 0032 adds a final contextual-codeblock parameter declaration:

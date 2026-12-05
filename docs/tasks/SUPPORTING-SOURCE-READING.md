@@ -384,13 +384,10 @@ from runtime signoff. Existing startup and backend repairs remain open.
 
 - ID: `SUPPORTING-SOURCE-READING.2.3`
   Status: `pending`
-  Goal: Repair optional-capture assumptions in canonical self-hosted AST fields.
-  Intake owner: `.1.18` complete source reading and bounded LinkedSpec descriptor/parser/generated-source probes.
-  Confirmed evidence: Compact numbered captures shifted three optional fields. Exact preimages, controls and repaired forms are in `docs/knowledge/self-hosted-grammar-ast-drift.md`.
-  Dependencies: .1.18 owns diagnosis/intake; implementation retains SESSION-STARTUP-READING .3/.4/.5 prerequisites. Preserve existing unrelated repair owners.
-  Acceptance: Each repair verifies exact AST and direct consumers, including relevant primary registration. Keep capture participation semantics and update the handbook in each slice.
+  Goal: Verify optional-capture repairs in self-hosted ASTs and primary registration.
+  Dependencies: `.1.18` intake and startup .3/.4/.5. See the grammar-drift card for exact preimages and controls.
   Children: `.2.3.1`, `.2.3.2`, `.2.3.3`
-  Verification: All three children have focused proof. Parent verification follows implementation under ADR0073.
+  Verification: Children have focused proof. Verify the capture and function grammar repairs together after `.2.7/.2.14`, under ADR0073.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.2.3.1`
@@ -507,13 +504,22 @@ from runtime signoff. Existing startup and backend repairs remain open.
   - [x] **LOCKSTEP** — Task, ADR0120, Knowledge, roadmaps, book, CHANGES, DEVELOPMENT_NOTES and MEMORY describe the applied correction and separately authorized next closeout; git diff --check verifies hygiene.
 
 - ID: `SUPPORTING-SOURCE-READING.2.7`
-  Status: `pending`
-  Goal: Preserve regex-literal braces in self-hosted fixed and variadic bodies.
-  Intake owner: `.1.19` and original STAGED-LINKED-PARSING.5.2 audit.
-  Dependencies: Startup .3/.4/.5. Preserve dedicated parsing and .2.1/.2.3.
-  Acceptance: Repair lexical extraction and mirrors. Verify exact regex/quoted braces, nested, malformed and neighboring bodies with direct consumers and book.
-  Verification: Confirmed open. Exact matched comparisons and the dedicated `regex_literal` boundary are retained in `docs/knowledge/function-definition-staged-ast-audit.md`.
-  Commit: `pending`
+  Status: `done`
+  Activation commit: `67e3a45f06de85404f9f43945634c252ad8e01b7`.
+  Verification tier: `focused`
+  Focused checks: Matched Perl 71 and Dart 34, five flat CLI ASTs, mirrors and rendered book.
+  Canonical trigger: Parent `.2.3` after implementation and final push.
+  Claim verification: none: Exact AST and capture cases.
+  Goal: Preserve regex braces in fixed and variadic bodies.
+  Verification: Reproduced truncation and malformed ownership before the change. Complete bodies and handbook output pass after it.
+  Commit: `SUPPORTING-SOURCE-READING.2.7: preserve regex braces in function bodies`.
+  Acceptance Checklist (.2.7):
+  - [x] **REPRODUCE / ISSUE** — `/}/` closes the body early.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The two body captures protect quotes only. See the function audit card.
+  - [x] **FIX** — Consume regex and comment tokens before braces.
+  - [x] **ADDRESSED (verified)** — Exact body, escaped slash, and following rule after a malformed body.
+  - [x] **NO REGRESSION** — Neighbor and division controls. Existing Rust nesting `.2.9` and mixed slash `.2.14` remain owned.
+  - [x] **LOCKSTEP** — Handbook example and task records.
 
 - ID: `SUPPORTING-SOURCE-READING.2.8`
   Status: `done`
@@ -680,6 +686,13 @@ from runtime signoff. Existing startup and backend repairs remain open.
   - [x] **NO REGRESSION** — Contextual forms, malformed calls and computed-read boundaries.
   - [x] **LOCKSTEP** — Handbook example and task records.
 
+- ID: `SUPPORTING-SOURCE-READING.2.14`
+  Status: `pending`
+  Goal: Distinguish division from a later regex in a function body.
+  Priority: P1; the dedicated shell can truncate a registered function.
+  Acceptance: Preserve `/(8, 2)` before `/}/` and grouped regex controls through the dedicated, self-hosted and primary Perl routes. Repro is in the function audit card.
+  Commit: `pending`
+
 - ID: `SUPPORTING-SOURCE-READING.3`
   Status: `done`
   Activation commit: `51fa104fe3b8cff023bb9272e17e4f2a222f9ecf`.
@@ -711,7 +724,7 @@ from runtime signoff. Existing startup and backend repairs remain open.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `SUPPORTING-SOURCE-READING.2.7` | `pending` | Preserve regex literals in self-hosted function bodies. |
+| 1 | `SUPPORTING-SOURCE-READING.2.14` | `pending` | Repair the primary function compilation failure when division precedes a regex. |
 
 ## Decisions
 

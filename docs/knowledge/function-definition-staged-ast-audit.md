@@ -8,13 +8,14 @@ answers:
   - "why are numbered captures wrong for zero-arg functions"
   - "how should zero-arg function definitions parse"
   - "how should regex braces in function bodies be tested"
+  - "why can a division call before a regex truncate a function body"
   - "what function definition variation matrix is required"
   - "what did STAGED-LINKED-PARSING.5.2 audit"
 date: 2026-07-02
 status: current
 tags: [architecture, staged-parsing, user-functions, ast, source-provenance, language-neutral]
-evidence: "STAGED-LINKED-PARSING.5.2 audited specs/spec.spec, LinkedSpec::UserFunctionRegistry, Rust parser/compiler structs, phase0 user-function tests, and focused LinkedSpec::Get probes. Direct top regex rules read entry_group(...) as null, so focused AST-shape tests need a wrapper top rule dispatching into a normal function_definition rule. The current specs/spec.spec numbered captures mis-shape zero-arg functions because optional captures are compacted; named captures preserve body correctly. The current body regex also fails or truncates regex literals containing braces. ADR 0017 defines the target neutral function_definition AST shape and variation matrix before implementation."
-reverify: "rg -n 'STAGED-LINKED-PARSING\\.5\\.2|0017|function_definition|entry_group\\(\\.\\.\\.\\) as null|zero-argument|regex literals containing braces|body_parse_job' docs/tasks/STAGED-LINKED-PARSING.md docs/decisions/0017-function-definition-staged-ast-contract.md docs/linkedspec-book/src ROADMAP_V2.md specs/spec.spec"
+evidence: "The July STAGED-LINKED-PARSING.5.2 audit and ADR 0017 record the function node shape, exact provenance, and wrapper harness. Supporting .2.3.2 and .2.3.3 repair optional fields. Supporting .2.7 preserves braces in ordinary regex literals and keeps adjacent rules visible after an unclosed declaration. Supporting .2.14 owns a division call paired with the opening slash of a later regex in the dedicated and comparison grammars."
+reverify: "PERL5LIB= bash tools/project_data_run.sh prove -Iperl t/variadic_user_function_contract.t"
 ---
 
 The focused function-definition AST harness should not make `function_definition` itself
@@ -22,10 +23,10 @@ the top regex rule. A top rule has no entering match, so `entry_group(...)` is n
 there. Use a small wrapper top rule that dispatches to a normal
 `function_definition:` rule, collects child values, and returns them from `LX`.
 
-The current `specs/spec.spec` function rule uses numbered captures around an optional
-parameter list. Numbered capture helpers are compacted to participating captures, so
-zero-argument functions shift the body into the `params` slot and leave `body` null.
-The implementation proof must use named captures or an equivalent structured parse.
+The July 2 `specs/spec.spec` function rule used numbered captures around an optional
+parameter list. Numbered capture helpers compact participating captures, so zero-argument
+functions shifted the body into `params` and left `body` null. Supporting `.2.3.2`
+retains the independent `params` and `blkFN` values.
 
 The target staged node is a source-ordered function-definition object with `type`,
 `name`, parsed `params`, `arity`, exact `source_text`, neutral `source_span`, exact inner
@@ -86,3 +87,31 @@ SELF_HOSTED_REGEX_BODY_RECONCILIATION
 
 Related current evidence: [[spec-defined-user-function-definition-parser]] and
 [[self-hosted-grammar-ast-drift]]. All prior dated audit evidence remains intact.
+
+## December 5 — require the closing brace after lexical tokens
+
+The fixed and variadic named body captures consume slash-delimited regexes and
+line comments before considering brace delimiters. A slash without a complete
+regex can still be consumed as ordinary body text. Dart recognizes the authored
+token alternatives when matching these captures and preserves older patterns.
+The two-anchor prototype reused `function_body_token` and `function_body_brace`
+and preserved valid bodies. With `fn probe(value) { return(matches(value, /}/))`
+before `Next: /x/`, it consumed through EOF and omitted `Next`. The complete
+body match keeps `Next` in this malformed case. The nested variadic declaration
+is missing in Rust on both the activation and the candidate, under `.2.9`.
+Reverify with
+`PERL5LIB= bash tools/project_data_run.sh prove -Iperl t/variadic_user_function_contract.t`
+and the Dart `regex_pattern_views_test.dart` through the project-data wrapper.
+
+## December 5 — ambiguous slash before a pattern operand
+
+`fn probe(value) { return([/(8, 2), matches(value, /}/)]) }`
+reveals a separate defect in the dedicated shell. Its `regex_literal` starts at
+the division slash and ends at the actual pattern's opener. The brace after
+that false match closes the function, so `body_source` ends at `matches(value, /`.
+Reproduce with `user_function_definitions` in `specs/user_function_definition.spec`.
+Add `Root::` and `I { return(probe("}")) }` before the declaration and `Next: /x/`
+after it. The primary Perl command with `--top-rule Root --input x` fails
+compilation. `LinkedSpec::Get` reports trailing unsupported paragraph content
+on line 3 starting at `/)]) }`. `.2.14` owns classification of the slash and
+exact extraction in the dedicated, primary and self-hosted routes.

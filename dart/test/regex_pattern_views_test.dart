@@ -121,6 +121,22 @@ void main() {
     expect(indexed?.namedCapture('target'), 'I');
     expect(indexed?.namedCapture('selector'), 'second');
   });
+  test('function patterns consume complete regex literals before braces', () {
+    for (final (label, params, capture) in [
+      ('function_definition', 'value', 'blkFN'),
+      ('variadic_function_definition', 'value, ...rest', 'blkVFN'),
+    ]) {
+      final function = RuntimeRegexAlternation.compile([rulePattern(label)]);
+      const body = r'{ return(if(1) { return(matches(value, /\/[}]/i)) }) }';
+      final definition = 'fn probe($params) $body';
+      final match = function.consumeMatch('$definition\nNext: /x/', 0);
+      expect(match?.namedCapture(capture), body);
+      expect(match?.codeUnitEnd, definition.length);
+
+      final unclosed = 'fn probe($params) { return(matches(value, /}/))';
+      expect(function.consumeMatch('$unclosed\nNext: /x/', 0), isNull);
+    }
+  });
   const block = '{ return(7) }';
   final families = <(String, String, String, String, Map<String, String>)>[
     ('square', _square, '[x [y]]', '[x [y]]', {}),

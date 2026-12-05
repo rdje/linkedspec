@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-05 — recognize regex tokens in compared function bodies
+
+The named body patterns require a balanced declaration after consuming regex
+and comment tokens. Dart includes those authored tokens in its brace scanner.
+Perl 71, Dart 34, five flat CLI ASTs and the book example pass. The mixed slash
+case and Rust nested recognition retain `.2.14` and `.2.9` owners.
+
 ## 2026-12-05 — reserve the lifecycle fluent prefix at member starts
 
 The bare target guard recognizes a complete lifecycle marker before a dot.

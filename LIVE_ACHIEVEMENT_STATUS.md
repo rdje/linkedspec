@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Self-hosted grammar work moves to regex literals in function bodies.
+Function parsing work moves to a division call before a regex literal.
 
 ## Latest Completed Slice
 
-SUPPORTING-SOURCE-READING.2.5 preserves indented lifecycle fluents in the comparison AST.
+SUPPORTING-SOURCE-READING.2.7 preserves regex braces in self-hosted fixed and variadic bodies.
 
 ## Next Action
 
-Compare self-hosted and dedicated function body extraction under SUPPORTING-SOURCE-READING.2.7.
+Repair ambiguous slash recognition in primary and comparison parsing under SUPPORTING-SOURCE-READING.2.14.
 
 ## Recent Completions
 
+- SUPPORTING-SOURCE-READING.2.7 — Preserves regex tokens and the later rule after an unclosed declaration.
 - SUPPORTING-SOURCE-READING.2.5 — Keeps lifecycle source and marker ownership at indented member starts.
 - SUPPORTING-SOURCE-READING.2.13 — Preserves callback effects and restoration through statement discard.
 - SUPPORTING-SOURCE-READING.2.11 — Preserves scoped effects in standalone contextual `with` calls.
@@ -28,7 +29,6 @@ Compare self-hosted and dedicated function body extraction under SUPPORTING-SOUR
 - SUPPORTING-SOURCE-READING.2.2 — Retains attached bare fluent blocks and owns separate compiler and recognition gaps.
 - SUPPORTING-SOURCE-READING.2.1 — Retains typed declaration bodies and staged provenance in the self-hosted tree.
 - PERL-TRACE-UNICODE-SINK.2 — Loads the warning-enabled compiler quietly and preserves emitted child calls.
-- PERL-TRACE-UNICODE-SINK.1 — Encodes decoded trace text for raw sinks and preserves configured consoles.
 - SESSION-STARTUP-READING.87.4 — Preserves grouped numeric values and corrects grouped-index diagnostics.
 
 ## History

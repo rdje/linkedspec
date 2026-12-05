@@ -440,14 +440,15 @@ conditional and its comparison node. [Bare child members](../user-model/rule-mod
 
 | Self-hosted input | Current limitation | Repair owner |
 | --- | --- | --- |
-| A bare fluent block containing an inner brace pair | The Rust comparison route can omit the whole edge. Perl, Dart, Julia, and Lua retain the matched body. | Supporting `.2.9` |
-| `fn probe(value) { return(matches(value, /}/)) }` | The function body truncates at the regex brace. The dedicated parser preserves it. | Supporting `.2.7` |
+| A bare fluent block or a variadic function body with an inner block | The Rust comparison route can omit the edge or declaration. | Supporting `.2.9` |
+| `fn probe(value) { return([/(8, 2), matches(value, /}/)]) }` | A division call before a regex on the same line can cause a false function close and fail Perl compilation. | Supporting `.2.14` |
 
 Numbered captures compact absent groups. Named reads preserve the optional
 bare selector and the fixed or variadic function fields. The comparison grammar
 keeps lifecycle fluents on indented member lines and preserves their complete
-source text. Explicit fluent edges also retain raw action text. The table
-concerns comparison ASTs.
+source text. Fixed and variadic function declarations preserve braces inside
+ordinary regex literals, including escaped delimiters. Explicit fluent edges
+also retain raw action text. The nested bare-edge row concerns comparison ASTs.
 
 The Perl compiler reports `unsupported_contextual_edge_helper` for an
 attached `.with()` block on a fluent edge. Attached `.if(1)` remains a

@@ -108,6 +108,39 @@ SPEC
  is_deeply($runtime->(\$input), [1, '}', 'ab'], 'the primary compiler executes all three registered functions');
 };
 
+subtest 'self-hosted function bodies preserve braces inside regex literals' => sub {
+ my $program = <<'SPEC';
+Top::
+fn fixed(value) { return(matches(value, /}/)) }
+fn variadic(value, ...rest) {
+ # An apparent close } stays inside the comment.
+ return(if(1) { return(matches(value, /\/[}]/i)) })
+}
+fn quoted() { return("}") }
+fn divide() { return(/(8, 2)) }
+Next: /x/
+SPEC
+ my $ast = $self_hosted_parser->(\$program);
+ my @definitions = grep { $_->{type} eq 'function_definition' } map { @$_ } @$ast;
+ my $dedicated = LinkedSpec::get_parser('user_function_definition')->(\$program);
+ is_deeply(
+  [map { [$_->{name}, $_->{body}] } @definitions],
+  [map { [$_->{name}, '{' . $_->{body_source} . '}'] } @$dedicated],
+  'complete fixed and variadic bodies match the dedicated shell',
+ );
+ is_deeply([map { $_->[0]{label} } @$ast], [qw(Top Next)], 'the following rule is independent');
+
+ my $unclosed = <<'SPEC';
+Top::
+fn broken(value) { return(matches(value, /}/))
+Next: /x/
+SPEC
+ my $broken_ast = $self_hosted_parser->(\$unclosed);
+ is_deeply([grep { $_->{type} eq 'function_definition' } map { @$_ } @$broken_ast], [],
+  'a regex brace does not close an unbalanced declaration');
+ is_deeply([map { $_->[0]{label} } @$broken_ast], [qw(Top Next)], 'the malformed body leaves the next rule visible');
+};
+
 subtest 'direct function controls preserve caller and value-block return boundaries' => sub {
  my $program = <<'SPEC';
 fn branch_only(value) { if (value) { return("taken") } }

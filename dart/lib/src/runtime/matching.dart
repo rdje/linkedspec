@@ -649,6 +649,8 @@ const _specStandaloneLifecycleMemberPattern =
 const _specBareHeaderPrefix =
     r'(?m:(?:^|(?<inline_bare>\G)(?![ \t]*(?:I|LS|LE|LX|E|EX|IT)(?!\w)))[ \t]*';
 const _specBareFluentLifecycleGuard = r'(?!(?:I|LS|LE|LX|E|EX|IT)\s*\.)';
+const _specFunctionBodyTokenPattern =
+    r'\/\/[^\n]*|#[^\n]*|\/(?:\\.|[^\/\\\n])+\/[A-Za-z]*';
 
 enum _StructuralRegexKind {
   squareBrackets,
@@ -888,6 +890,15 @@ final class _StructuralRegExp implements Pattern {
   final bool _isDotAll;
   final bool _hasBareHeader;
   late final RegExp? _specPrefix;
+  late final RegExp? _functionBodyToken =
+      pattern.contains(_specFunctionBodyTokenPattern)
+      ? RegExp(
+          _specFunctionBodyTokenPattern,
+          caseSensitive: _isCaseSensitive,
+          unicode: _isUnicode,
+          dotAll: _isDotAll,
+        )
+      : null;
   static final _cursorWhitespacePrefix = RegExp(r'\s*');
   static final _bareTargetSeparator = RegExp(r'[ \t\[|]');
   static const _lifecycleMarkers = {'I', 'LS', 'LE', 'LX', 'E', 'EX', 'IT'};
@@ -1379,7 +1390,11 @@ final class _StructuralRegExp implements Pattern {
       return null;
     }
     final blockStart = prefix.end;
-    final blockEnd = _parseBalancedCodeBlock(input, blockStart);
+    final blockEnd = _parseBalancedCodeBlock(
+      input,
+      blockStart,
+      bodyToken: _functionBodyToken,
+    );
     if (blockEnd == null) {
       return null;
     }
@@ -1967,12 +1982,17 @@ int? _parseBalanced(String input, int start, int open, int close) {
   return null;
 }
 
-int? _parseBalancedCodeBlock(String input, int start) {
+int? _parseBalancedCodeBlock(String input, int start, {RegExp? bodyToken}) {
   if (!_hasCodeUnit(input, start, _openBrace)) {
     return null;
   }
   var depth = 0;
   for (var cursor = start; cursor < input.length; cursor += 1) {
+    final token = bodyToken?.matchAsPrefix(input, cursor);
+    if (token != null) {
+      cursor = token.end - 1;
+      continue;
+    }
     final code = input.codeUnitAt(cursor);
     if (code == _doubleQuote || code == _singleQuote) {
       final quotedEnd = _parseEscapedQuoted(input, cursor, code);
