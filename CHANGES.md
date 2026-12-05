@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-05 — lower grouped Perl numeric values
+
+Ordinary Perl assignments accept grouped numeric calls. A grouped binding
+before an index produces a diagnostic that points to the direct read form.
+
 ## 2026-12-05 — bound legacy Perl parser discovery
 
 Legacy bare-name lookups skip implicit build and Git storage, choose duplicate

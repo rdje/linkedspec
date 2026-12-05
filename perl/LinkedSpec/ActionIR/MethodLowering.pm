@@ -1374,7 +1374,7 @@ sub _method_value_is_numeric_literal {
  return ref($node) eq 'HASH' && ($node->{kind} // '') eq 'number';
 }
 
-sub _ordinary_grouped_assignment_node {
+sub _ordinary_grouped_value_node {
  my ($node, $deps) = @_;
  return undef unless ref($node) eq 'HASH' && ($node->{kind} // '') eq 'raw_perl';
  my $source = $node->{source};
@@ -1390,9 +1390,30 @@ sub _ordinary_grouped_assignment_node {
  }
  my $inner = LinkedSpec::ActionIR::AST::parse_action_expr($source,
   { deps => $deps || {}, base_start => $start });
- return undef unless ref($inner) eq 'HASH'
-  && ($inner->{kind} // '') =~ /\Aassign_(?:scalar|array_append|hash_index|nested_access)\z/;
- return $inner
+ return undef unless ref($inner) eq 'HASH';
+ my $kind = $inner->{kind} // '';
+ return $inner if $kind =~ /\Aassign_(?:scalar|array_append|hash_index|nested_access)\z/;
+ return $inner if $kind eq 'call'
+  && (defined(LinkedSpec::Numeric::scalar_helper_name($inner->{name}))
+   || defined(LinkedSpec::Numeric::array_helper_name($inner->{name})));
+ return undef
+}
+
+sub _ordinary_grouped_binding_access_error_expr {
+ my ($node) = @_;
+ return undef unless ref($node) eq 'HASH' && ($node->{kind} // '') eq 'raw_perl';
+ my $source = $node->{source} // '';
+ return undef unless $source =~ /\A((?:\(\s*)+)([A-Za-z_][A-Za-z0-9_]*)((?:\s*\))+)\s*(?=\[)/;
+ my ($openings, $name, $closings, $index_start) = ($1, $2, $3, $+[0]);
+ my $opening_count = $openings =~ tr/(//;
+ my $closing_count = $closings =~ tr/)//;
+ return undef unless $opening_count == $closing_count;
+
+ LinkedSpec::OwnerDispatch::require_pkg(__PACKAGE__, 'LinkedSpec::ActionIR::AST::Parser');
+ my $segments = LinkedSpec::ActionIR::AST::Parser::_parse_access_segments($source, $index_start, 0);
+ return undef unless ref($segments) eq 'ARRAY' && @$segments;
+
+ return 'do { die "LINKEDSPEC_GROUPED_BINDING_ACCESS: use '.$name.'[...] without parentheses\n" }'
 }
 
 sub _actionir_ast_quote_string_source {
@@ -2994,8 +3015,8 @@ sub _user_function_collect_local_decls_from_node {
  my $kind = $node->{kind} // '';
 
  if ($kind eq 'raw_perl') {
-  my $assignment = _ordinary_grouped_assignment_node($node);
-  _user_function_collect_local_decls_from_node($assignment, $decls, $params) if $assignment;
+  my $grouped_value = _ordinary_grouped_value_node($node);
+  _user_function_collect_local_decls_from_node($grouped_value, $decls, $params) if $grouped_value;
   return;
  }
 
@@ -5638,8 +5659,10 @@ my $lower_numeric_array_reducer_source_expr = sub {
   return $node->{value} ? 'do { require JSON::PP; JSON::PP::true }' : 'do { require JSON::PP; JSON::PP::false }'
    if $kind eq 'boolean';
   if ($kind eq 'raw_perl') {
-   my $assignment = _ordinary_grouped_assignment_node($node, $deps);
-   return $lower_ast_scalar_assignment_value_node->($assignment) if $assignment;
+   my $grouped_value = _ordinary_grouped_value_node($node, $deps);
+   return $lower_ast_value_node->($grouped_value, $opts) if $grouped_value;
+   my $grouped_access_error = _ordinary_grouped_binding_access_error_expr($node);
+   return $grouped_access_error if defined $grouped_access_error;
    my $source = $node->{source};
    if (defined($source) && $source =~ /^\((.*)\)$/s) {
     my $inner = $trim_action_ir_value->($1);
@@ -7523,14 +7546,16 @@ my $lower_numeric_array_reducer_source_expr = sub {
    if $named_mark_call && !($named_mark_call->{method} eq 'capture_take'
     && !@{$named_mark_call->{args} || []});
  }
- # Compatibility helpers still receive authored grouped assignment operands.
- # Admit only those typed assignments; retain the bridge for other raw forms.
+ # Preserve typed grouped assignments and numeric calls in the compatibility
+ # path. Parenthesizing a binding before its selector is outside reader syntax.
  my $ast_node = ref($provided_ast) eq 'HASH' ? $provided_ast
   : (!$compat_bridge || $trimmed =~ /\A\(/) ? _parse_method_value_ast_expr($trimmed, $deps) : undef;
- my $grouped_assignment = _ordinary_grouped_assignment_node($ast_node, $deps);
- unless ($compat_bridge && !$grouped_assignment) {
+ my $grouped_value = _ordinary_grouped_value_node($ast_node, $deps);
+ my $grouped_access_error = _ordinary_grouped_binding_access_error_expr($ast_node);
+ return $grouped_access_error if defined $grouped_access_error;
+ unless ($compat_bridge && !$grouped_value) {
   if (ref($ast_node) eq 'HASH') {
-   $ast_node = $grouped_assignment || $ast_node;
+   $ast_node = $grouped_value || $ast_node;
    my $ast_kind = $ast_node->{kind} // '';
    if ($ast_kind ne 'raw_perl') {
     my $ast_lowered = $lower_ast_value_node->($ast_node);

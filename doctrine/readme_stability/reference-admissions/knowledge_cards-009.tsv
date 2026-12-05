@@ -86,7 +86,7 @@ docs/knowledge/perl-push-aggregate-value-abi.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	
 docs/knowledge/perl-quoted-action-source-ownership.md	DART-STARTUP-READING.2.15.3.1	30f6a361212a38e25a6e97104841ade73c387a5c3b3a379482c8326dfa275b54
 docs/knowledge/perl-quoted-boundary-labels.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	8b54b996767c9c538ccf17ede223d8bebd9098158fd1a89cd5aebdcbadece6b1
 docs/knowledge/perl-quoted-primitive-rewrite-event-drift.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	1f765957c9459a1aa5cef4289fc64b2af9de8c55b9e1c6f5b2de8a41dbb3a3a5
-docs/knowledge/perl-raw-readiness-source-unit-provenance.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	5ef3d0b864887c47f2f1767f3bf7e61ca3bec5825799e3754bae45fcf21e588a
+docs/knowledge/perl-raw-readiness-source-unit-provenance.md	SESSION-STARTUP-READING.87.4	cf1fafdc99e062f26313aef1ce3020645f7f1d8189c44f9a48eccfe737fece1a
 docs/knowledge/perl-read-helper-source-relations.md	TYPE-REFERENCE-BOOK.1.2.23.4.1.1.1.1.1.1.1.1.1.1.3.1.1.2.2.1	dd547fc2a88fd17a6e3c4cb5078e2c8c194db6f32b828b4fa2e1ad9bf4d2803f
 docs/knowledge/perl-receiver-copy-book-prerequisite.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	5ddcedb2b4c44b902eb2751d11c0a662aec986d51a83ad160ea1e7f7e144026f
 docs/knowledge/perl-receiver-copy-canonical-selection.md	DART-STARTUP-READING.2.24.2	eda2e20abf1040a603c9e267926286fcfc169707117bf11bad0903eb8e0a4c63

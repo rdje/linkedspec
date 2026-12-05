@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Perl expression handling continues with grouped values and calls.
+Perl diagnostic output continues with Unicode trace routing.
 
 ## Latest Completed Slice
 
-SESSION-STARTUP-READING.96 bounds legacy bare-name discovery and preserves relative module loading.
+SESSION-STARTUP-READING.87.4 preserves ordinary grouped numeric calls and diagnoses unsupported grouped binding indexes.
 
 ## Next Action
 
-Reproduce the remaining grouped expression cases under SESSION-STARTUP-READING.87.4.
+Reproduce the routed and mirrored Unicode trace warnings under PERL-TRACE-UNICODE-SINK.1.
 
 ## Recent Completions
 
+- SESSION-STARTUP-READING.87.4 — Preserves grouped numeric values and corrects grouped-index diagnostics.
 - SESSION-STARTUP-READING.96 — Skips generated storage and chooses deterministic legacy name matches.
 - SESSION-STARTUP-READING.99 — Preserves the original JSON kinds through Perl array reductions.
 - SESSION-STARTUP-READING.95 — Produces numeric Array indexes from selected decimal text while preserving selected Booleans.
@@ -29,7 +30,6 @@ Reproduce the remaining grouped expression cases under SESSION-STARTUP-READING.8
 - LUA-STARTUP-READING.2.1.23 — Dates the former dormant consumer's admission and verifies its current commands.
 - LUA-STARTUP-READING.2.1.22 — Dates Lua admission milestones and verifies the current alias inventory.
 - REPO-HYGIENE.29 — Removed 18 obsolete review renders after liveness checks and rebuilt the book.
-- LUA-STARTUP-READING.2.1.21 — The Lua source and derivation guidance dates earlier proof and records the corrected absence fixtures.
 
 ## History
 

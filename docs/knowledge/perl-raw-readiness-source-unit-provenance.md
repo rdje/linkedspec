@@ -17,6 +17,8 @@ answers:
   - "why are supported legacy wrappers raw in the AST but readiness canonical"
   - "does a canonical return cover unsupported inner operands"
   - "are grouped assignment receivers raw inside deferred codeblocks"
+  - "why did Perl grouped numeric calls fail in ordinary assignment values"
+  - "what does Perl report for parentheses around a binding before its index"
 date: 2026-10-25
 status: verified source-unit reporting and compatibility at363c79109; quoted/comment/marker successors remain open
 tags: [perl, actionir, readiness, blind-call, provenance]
@@ -156,3 +158,18 @@ broader optional-coverage claim. `.0.7.2.0` freezes the focused claim at that
 revision and routes quoted-data diagnosis `.0.7.2.1` before implementation.
 
 October25: TYPE-REFERENCE-BOOK.1.2.19 repairs ordinary stored grouped assignments. MethodLowering skipped raw whole-expression ASTs, including the compatibility bridge used by helper operands. It now unwraps only balanced assignment groups into existing typed nodes, preserving inner offsets; function-local declaration discovery follows the same nodes. Native/fresh focused checks cover stored snapshots, arguments, receivers, locals and ordered effects. Parser schema/reporting and deferred raw-group rejection remain unchanged. No broad or portable admission is claimed.
+
+December 5: Startup .87.4 confirms native and emitted Perl already evaluate
+grouped `div` in a `return` and in a caller's helper argument. At preimage
+`ae79b994f`, the same balanced group as an assignment value bypassed typed
+lowering. Named division reached a host call and the symbolic form was treated
+as an unterminated pattern. Ordinary lowering now admits the inner numeric
+call through the same compatibility route used for grouped assignments.
+Function locals follow that typed expression.
+
+At the same preimage, `(items)[0]` could return the literal `"items"` and
+`(keys)[0]` could fail as a raw host builtin. The bracket reader's named-binding
+form is `items[0]`. Ordinary Perl now diagnoses the unsupported grouped spelling
+with `LINKEDSPEC_GROUPED_BINDING_ACCESS` in native and emitted execution. The
+public AST still describes these raw-shaped forms as `raw_perl`. The grouped
+value regression covers both paths and explicit raw Perl controls.

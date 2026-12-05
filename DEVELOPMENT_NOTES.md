@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-05 — lower grouped Perl numeric values
+
+Startup .87.4 uses typed ordinary lowering for the existing numeric calls
+inside balanced parentheses. A bare binding wrapped before brackets gets the
+same corrective diagnostic in native and emitted execution. The tests retain
+the raw AST boundary and validate function-local reads and explicit host code.
+
 ## 2026-12-05 — bound legacy Perl parser discovery
 
 Startup .96 prunes generated subtrees before visiting descendants, remembers

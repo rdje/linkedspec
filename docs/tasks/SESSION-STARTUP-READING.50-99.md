@@ -1976,16 +1976,21 @@ After an owned edit run: perl tools/update_task_tree_index.pl --tree SESSION-STA
   Resolution: TYPE-REFERENCE-BOOK.1.2.5 supplies the shared numeric route and preserves genuine unknown-call diagnostics. Its startup-inputs/startup-run capsules execute the exact original div(14,2) and /(14,2) lifecycle sources through descriptor/Get/fresh generated source, both7. Original dated intake above remains; grouping .87.4 is still open.
   Commit: Implementation owner TYPE-REFERENCE-BOOK.1.2.5; derive identity from Git subject.
 - ID: `SESSION-STARTUP-READING.87.4`
-  Status: `pending`
-  Goal: Reconcile Perl parenthesized expression handling with the authored-expression contract.
-  Dependencies: .86.5-contexts parenthesized/named controls; formal action grammar, AST and value-lowering contracts before implementation.
-  Planned tier: focused unless a new grouping contract is required.
-  Planned focused proof: Grouped versus direct named/symbol expressions, public AST/lowered/error probes and malformed controls; fix admitted shapes and add direct/generated recurrence.
-  Planned canonical boundary: Any contract expansion requires prior decision; routine supported-shape repair uses final repair-group acceptance.
-  Acceptance: Determine grouping's supported boundary from canonical records, then repair admitted composition or provide accurate explicit syntax diagnostics. Do not mistake raw-host fallback for validated DSL support or widen grammar from a failing probe alone.
-  Verification: out=(/(14,2)) reaches rule_handler_compile/Search pattern not terminated; out=(div(14,2)) reaches rule_handler_eval/undefined host div. Both validate structurally; direct named and receiver controls return7. These are distinct from .86.5 outer validation and remain owned for contract reconciliation and repair.
-  Additional boundary: .50/.88 retain (keys)[0] as an unlowered Perl grouped-postfix control with rule_handler_compile/too few arguments for keys; direct keys[0] succeeds. Reconcile its admitted grammar before any expansion; do not advertise the Rust-only grouped control as portable.
-  Commit: `pending`
+  Status: `done`
+  Goal: Preserve grouped numeric calls and diagnose unsupported grouped binding indexes on Perl.
+  Verification tier: `focused`
+  Focused checks: Native/emitted grouped values and diagnostics, computed reads and book.
+  Canonical trigger: Final clean push. Public AST, deferred and portable contracts stay unchanged.
+  Claim verification: none: Deterministic API cases.
+  Evidence: `docs/knowledge/perl-raw-readiness-source-unit-provenance.md`; intake at `ae79b994f:docs/tasks/SESSION-STARTUP-READING.50-99.md`.
+  Commit: `SESSION-STARTUP-READING.87.4: lower grouped Perl numeric values`
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Grouped division fails; `(items)[0]` can return `"items"`.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The ordinary lowering bridge bypasses raw groups.
+  - [x] **FIX** — Reuse typed numeric lowering; diagnose grouped binding indexes.
+  - [x] **ADDRESSED (verified)** — Native and emitted RED/GREEN.
+  - [x] **NO REGRESSION** — Assignment, computed read, local and host controls.
+  - [x] **LOCKSTEP** — Exact book source and render pass.
 
 - ID: `SESSION-STARTUP-READING.88`
   Status: `done`

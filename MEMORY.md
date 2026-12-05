@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `29eb2bcff9eecb4606333848c5c0c5fedec7067b` — clean activation for legacy discovery.
-- latest_completed_leaf: `SESSION-STARTUP-READING.96`, subject `SESSION-STARTUP-READING.96: bound legacy Perl parser discovery`.
-- active_work_unit: `SESSION-STARTUP-READING.87.4` owns grouped Perl expression handling.
+- activation_commit: `ae79b994fb05391fad051fff0e65af9bfa02f28c` — clean activation for grouped expressions.
+- latest_completed_leaf: `SESSION-STARTUP-READING.87.4`, subject `SESSION-STARTUP-READING.87.4: lower grouped Perl numeric values`.
+- active_work_unit: `PERL-TRACE-UNICODE-SINK.1` owns Perl trace Unicode output.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Reverify grouped named and symbolic calls and grouped indexed reads under .87.4 against the current action grammar.
+- next_action: Reproduce the Unicode warning and verify the routed file/stderr byte boundary through public `configure_trace` under PERL-TRACE-UNICODE-SINK.1.
 - in_flight_uncommitted: None.
-- latest_checkpoint: Perl .96 bounds legacy discovery; .99 and .95 preserve reducer inputs and return numeric selections. Lua .2.7.3 keeps runtime diagnostic fields. REPO-HYGIENE.30 retires obsolete renders and .28 publishes GitHub About.
-- current_home: Startup `.87.4` owns grouped expressions. The legacy lookup policy is in `docs/knowledge/phase0-legacy-pathsearch-generated-tree-scan.md`.
+- latest_checkpoint: Perl .87.4 repairs grouped values, .96 bounds legacy discovery, and .95/.99 preserve reducer result/input kinds. Lua .2.7.3 keeps runtime diagnostic fields. REPO-HYGIENE.30 retires obsolete renders and .28 publishes GitHub About.
+- current_home: `docs/tasks/PERL-TRACE-UNICODE-SINK.md` owns the trace issue. Grouped expression evidence remains in `docs/knowledge/perl-raw-readiness-source-unit-provenance.md`.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
