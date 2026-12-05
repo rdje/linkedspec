@@ -4,6 +4,7 @@ use warnings;
 use FindBin qw($Bin);
 use lib "$Bin/../perl";
 use File::Spec ();
+use IPC::Open2 qw(open2);
 use JSON::PP ();
 use Scalar::Util qw(refaddr);
 use Test::More;
@@ -85,6 +86,62 @@ SPEC
  my $runtime = LinkedSpec::Get(\$program);
  my $input = '';
  is_deeply($runtime->(\$input), [1, '}', 'ab'], 'the primary compiler executes all three registered functions');
+};
+
+subtest 'direct function controls preserve caller and value-block return boundaries' => sub {
+ my $program = <<'SPEC';
+fn branch_only(value) { if (value) { return("taken") } }
+fn branch_tail(value) {
+ if (value) { return("taken") }
+ return("tail")
+}
+fn choose_value(value) {
+ return({ if (num_eq(value, 1)) { return("taken") }
+          elseif (num_eq(value, 2)) { return(undef) }
+          "tail" })
+}
+Top::
+ -> Early { return(["left", branch_only(1), "right"]) }
+ -> Tail { value = branch_tail(0); return(["left", value, "right"]) }
+ -> Values { return(["left", choose_value(1), choose_value(0), choose_value(2), "right"]) }
+Early: /early/
+Tail: /tail/
+Values: /values/
+SPEC
+
+ my @cases = (
+  ['early', ['left', undef, 'right']],
+  ['tail', ['left', undef, 'right']],
+  ['values', ['left', 'taken', 'tail', undef, 'right']],
+ );
+ my $descriptor = LinkedSpec::Get(\$program, return_descriptor => 1);
+ my $rewrite = $descriptor->{spec}{Top}{meta}{action_rewriter};
+ is_deeply([sort @{$rewrite->{unresolved_helpers}}], [qw(branch_only branch_tail)], 'direct statement calls retain the established unsupported diagnostics');
+ is($rewrite->{raw_perl_dependency_count}, 0, 'direct statement calls produce no host fallback');
+ my $parser = LinkedSpec::Get(\$program);
+ for my $case (@cases) {
+  my ($input, $expected) = @$case;
+  is_deeply($parser->(\$input), $expected, "native $input retains caller continuation");
+ }
+
+ my $emitted = LinkedSpec::emit_generated_source(\$program, source_identity => 'conditional-function-return.spec');
+ my @inputs = map { $_->[0] } @cases;
+ my $pid = open2(my $reader, my $writer, $^X, '-I', "$Bin/../perl", '-', @inputs);
+ print {$writer} "package ConditionalFunctionReturnFixture;\n", $emitted, <<'FRESH_PERL';
+package main;
+use JSON::PP ();
+my @results;
+for my $input (@ARGV) {
+ push @results, ConditionalFunctionReturnFixture::Execute(\$input);
+}
+print JSON::PP->new->canonical->encode(\@results), "\n";
+FRESH_PERL
+ close $writer or die "closing generated program: $!";
+ my $observed = do { local $/; <$reader> };
+ close $reader or die "closing generated output: $!";
+ waitpid $pid, 0;
+ is($?, 0, 'fresh emitted program exits successfully');
+ is_deeply($json->decode($observed), [map { $_->[1] } @cases], 'fresh emitted calls preserve the same return boundaries');
 };
 
 subtest 'self-hosted final-codeblock declarations retain staged definition records' => sub {

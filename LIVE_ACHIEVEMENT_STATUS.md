@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Perl user-function work moves to function-local conditional returns.
+Self-hosted grammar work moves to rest-only variadic declarations.
 
 ## Latest Completed Slice
 
-SUPPORTING-SOURCE-READING.2.3.2 preserves complete bodies on fixed zero-argument declarations.
+SUPPORTING-SOURCE-READING.2.10 keeps unsupported Perl function statements out of the caller's control flow.
 
 ## Next Action
 
-Reproduce conditional function return escape under SUPPORTING-SOURCE-READING.2.10.
+Compare rest-only and fixed-prefix captures under SUPPORTING-SOURCE-READING.2.3.3.
 
 ## Recent Completions
 
+- SUPPORTING-SOURCE-READING.2.10 — Preserves Perl caller continuation and local value-block returns.
 - SUPPORTING-SOURCE-READING.2.3.2 — Preserves fixed empty parameters and complete bodies.
 - SUPPORTING-SOURCE-READING.2.3.1 — Verifies target, selector and chain across three selector forms.
 - SUPPORTING-SOURCE-READING.2.2 — Retains attached bare fluent blocks and owns separate compiler and recognition gaps.
@@ -29,7 +30,6 @@ Reproduce conditional function return escape under SUPPORTING-SOURCE-READING.2.1
 - SESSION-STARTUP-READING.94 — Keeps numeric constructor inputs decimal and independent of host Array slots.
 - LUA-STARTUP-READING.2.7.3 — Retains malformed statement-control fields alongside runtime rule and function context.
 - LUA-STARTUP-READING.2.6.2 — Verifies exact harray member spans and valid container results on both runtimes.
-- LUA-STARTUP-READING.2.5.2 — Verifies quoted boundaries and generated quote equivalence on both runtimes.
 
 ## History
 

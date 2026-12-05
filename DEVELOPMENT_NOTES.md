@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-05 — contain unsupported Perl function control
+
+The Perl value-oriented function MVP rejects direct control nodes before
+source fallback. This prevents a host return inside an inline function body
+from exiting the calling parser. The existing value-block compiler retains
+the supported local return path.
+
 ## 2026-12-05 — preserve fixed empty parameter captures
 
 The canonical fixed rule uses named reads after the optional parameter list.

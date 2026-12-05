@@ -455,9 +455,9 @@ The primary Perl compiler reports a host syntax error when `.with()` has an
 attached block on a bare or explicit fluent edge. Attached `.if(1)` and value-context
 `with` execute through the primary parser. Supporting `.2.8` owns the fluent-edge repair.
 
-A conditional return inside a Perl user function can exit the calling parser.
-An untaken condition followed by a tail return can yield a null value.
-Supporting `.2.10` owns function return isolation.
+Perl diagnoses direct function statement controls before emission. Returned
+conditional value blocks keep their returns local to the function result.
+[Function definitions](../appendix/formal-grammar.md#12-top-level-function-definitions)
 
 **Known Perl string-literal fidelity gap (September 13):** a primary action
 returning `"@capture_gaps"` currently returns an empty string; returning the

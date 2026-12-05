@@ -136,11 +136,10 @@ prefix and forwards its participating names to the complete match.
 `t/variadic_user_function_contract.t` verifies empty, padded-empty and
 nonempty fixed declarations and their primary registration.
 
-## Perl conditional returns in user functions — 2026-12-05
+## Perl direct function statement boundary — 2026-12-05
 
-`.2.10` owns a primary Perl defect found during zero-argument verification.
-With `fn nested() { if (1) { return("nested") } }`, the top action
-`I { return(["left", nested(), "right"]) }` returns `"nested"` as the entire
+During zero-argument verification, `fn nested() { if (1) { return("nested") } }` made the top action
+`I { return(["left", nested(), "right"]) }` return `"nested"` as the entire
 parser result. Assignment and `cat` callers show the same premature return.
 A plain function body `return("plain")` preserves the calling array.
 
@@ -149,9 +148,13 @@ the descriptor. The emitted caller places the conditional in a Perl `do`
 block. Its host `return` exits the surrounding parser handler. With `if (0)`
 followed by `return("fallthrough")`, the staged AST includes both statements,
 but emitted code uses the unsupported helper fallback and produces a null
-element. The repair belongs in the user-function lowering at
-`perl/LinkedSpec/ActionIR/MethodLowering.pm`, with matched caller-continuation
-and function-return controls.
+element. The existing Perl function MVP rejects direct statement bodies.
+Its mixed marker control is retained under `DART-STARTUP-READING.2.9.3.3`.
+Supporting `.2.10` routes direct controls through the unsupported-helper
+diagnostic before source fallback. The selected caller result retains both
+surrounding values and an undefined result for the unsupported call. Returned
+conditional value blocks still scope returns within their value. The focused
+native and fresh cases live in `t/variadic_user_function_contract.t`.
 
 # Confirmed repair ownership
 

@@ -99,6 +99,24 @@ arity and a braced body. Zero-argument functions therefore use `fn name() { ... 
 they may use the supported helper/value/block DSL and function-local working variables,
 then return the final expression or an explicit `return(expr)` payload.
 
+In Perl, a returned value block can contain a conditional with a local
+return. The calling action continues with the value from that block.
+
+```spec
+fn choose(flag) {
+ return({ if (flag) { return("taken") }; "tail" })
+}
+Top::
+ I { return(["before", choose(1), choose(0), "after"]) }
+```
+
+```json
+["before","taken","tail","after"]
+```
+
+Calls to Perl functions with direct statement controls use the unsupported
+helper diagnostic in the descriptor and yield `undef` in the calling expression.
+
 The following are deferred extension topics, not accepted syntax or semantics:
 
 - alternate definition spellings such as `function name(args) ... endfunction` or

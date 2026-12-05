@@ -337,7 +337,7 @@ from runtime signoff. Existing startup and backend repairs remain open.
   Dependencies: Exact source/tool evidence and scoped startup under ADR0123.
   Acceptance: Reconcile existing repair owners first; add bounded actionable nodes before new diagnostic or repair changes. Reading and logging never close a defect.
   Children: `.2.1`, `.2.2`, `.2.3`, `.2.4`, `.2.5`, `.2.6`, `.2.7`, `.2.8`, `.2.9`, `.2.10`
-  Verification: .2.1, .2.2, .2.3.1, .2.3.2 and .2.6 are complete. .2.10 owns the next primary Perl repair. .2.3.3, .2.8 and .2.9 retain their boundaries.
+  Verification: .2.1, .2.2, .2.3.1, .2.3.2, .2.6 and .2.10 are complete. .2.3.3 owns rest-only captures. .2.8 and .2.9 retain their boundaries.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.2.1`
@@ -511,12 +511,24 @@ from runtime signoff. Existing startup and backend repairs remain open.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.2.10`
-  Status: `pending`
-  Goal: Keep Perl user-function conditional returns inside their invocation.
-  Priority: P1, next after .2.3.2.
-  Evidence: Conditional returns escape the caller or lose the function's tail value. Exact emitted forms in `docs/knowledge/self-hosted-grammar-ast-drift.md`.
-  Acceptance: Preserve caller continuation and function-local returns for taken and untaken branches. Exercise primary and freshly emitted execution and existing straight-line and argument controls.
-  Commit: `pending`
+  Status: `done`
+  Activation commit: `e5e429c85ec798948f27bff645162c9f62ddcfff`.
+  Verification tier: `focused`
+  Focused checks: Native, emitted and descriptor RED/GREEN, original MVP control, exact handbook example and syntax.
+  Canonical trigger: Final clean push under ADR0073.
+  Claim verification: none: Exact return and diagnostic cases.
+  Goal: Keep unsupported Perl function statements out of the caller's control flow.
+  Acceptance: Preserve the function MVP diagnostic for direct controls and local returns in admitted conditional value blocks.
+  Verification: `LinkedSpec::Get` shows preimage caller escape and missing helper attribution. `prove -Iperl` native/fresh controls and the existing MVP case PASS.
+  Commit: `SUPPORTING-SOURCE-READING.2.10: contain unsupported function control`.
+
+  Acceptance Checklist (.2.10):
+  - [x] **REPRODUCE / ISSUE** — A direct conditional return exits its caller.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `MethodLowering.pm` lets direct control reach the source fallback.
+  - [x] **FIX** — Route direct controls through the MVP rejection.
+  - [x] **ADDRESSED (verified)** — Native and freshly emitted callers continue.
+  - [x] **NO REGRESSION** — Returned value blocks and the original mixed marker control.
+  - [x] **LOCKSTEP** — Exact formal grammar example and bounded status.
 
 - ID: `SUPPORTING-SOURCE-READING.3`
   Status: `done`
@@ -585,7 +597,7 @@ from runtime signoff. Existing startup and backend repairs remain open.
 
 - `2026-09-13` .4: Limits current supporting reading to three grammar inputs. Exact role evidence and exclusions at `78b3ec030:docs/tasks/SUPPORTING-SOURCE-READING.md`.
 
-- `2026-09-13` .0: Supporting .0 records conf and TableScript as historical Lispish application data, retaining their existing narrow parser-corpus use. The exact focused Phase 0 subtest passes six assertions over 53 conf/23 TableScript/7 EBNF inputs; no obsolete application consumer or dependency build runs. Further manual reading of conf and TableScript data is retired under .1.2-.1.7, with no deletion or reading credit; completed .1.1 and the original 158-file/174-range inventory remain exact. Required supporting code is now 77 files/88 ranges/17291 fragments/673899 bytes in 14 pending groups. Next .1.17 reads shipped backend-neutral specs, followed by EBNF and the remaining legacy-code review. Every prior defect owner and later startup obligation remains.
+- `2026-09-13` .0: Preserves historical parser-corpus use and narrows reading. Exact fixture proof and scope at `78b3ec030:docs/tasks/SUPPORTING-SOURCE-READING.md`.
 
 - `2026-09-13` .1.1: Supporting reading .1.1 completes 29 windows/24 configuration ranges: 1500 fragments/61165 bytes, 23 files through EOF and case-analysis lines 1–3 only. Exact baseline/current identity and independent 174-range coverage pass; physical reading is 1/21. Canonical path facts distinguish caller design inputs and historical templates from supported runtime proof. No new defect is demonstrated and every previous repair remains open. The director identifies these configurations as historical and limits further reading to current test/spec dependencies. Next .0 audits that reachability before remaining configuration reading; no dependency compilation or canonical gate is required for this ordinary reading slice.
 

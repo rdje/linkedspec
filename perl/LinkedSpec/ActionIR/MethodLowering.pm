@@ -4851,6 +4851,11 @@ my $lower_numeric_array_reducer_source_expr = sub {
   my $statements = ref($body_ast) eq 'HASH' ? $body_ast->{statements} : undef;
   return _actionir_ast_unsupported_helper_expr($name)
    unless ref($statements) eq 'ARRAY';
+  # Conditional value blocks own their returns. Direct statement controls use
+  # the unsupported-call path before source fallback can emit a caller return.
+  return _actionir_ast_unsupported_helper_expr($name)
+   if grep { ref($_) eq 'HASH' && ref($_->{expr}) eq 'HASH'
+       && ($_->{expr}{kind} // '') =~ /\Acontrol_/ } @$statements;
 
   my $body_deps = _user_function_deps_with_call($deps, $name);
   delete $body_deps->{__user_function_runtime_arguments};
