@@ -349,7 +349,10 @@ slash_line_comment: /\/\/[^\n]*/
 hash_line_comment: /#[^\n]*/
  I.return_undef()
 
-regex_literal: /\/(?:\\.|[^\/\\\n])+\/[A-Za-z]*/
+# A parenthesized slash candidate must leave an action boundary. Otherwise
+# the candidate end can belong to a later pattern. Separate continuation
+# assertions keep RGX from accepting an early delimiter in the lexical token.
+regex_literal: /\/(?![ \t]*\((?:\\.|[^\/\\\n])*\/(?![A-Za-z]*[ \t]*[,;#:=+*%<>!?\-])(?![A-Za-z]*[ \t]*&&)(?![A-Za-z]*[ \t]*\|\|)(?![A-Za-z]*[ \t]*\.[ \t]*[A-Za-z_]\w*[ \t]*\()(?![A-Za-z]*[ \t]*(?:[)\]}][ \t]*)+(?:[,;.#:=+*%<>!&|?\-]|\b(?:else|elseif)\b|[A-Za-z_]\w*[ \t]*[(=:]|\/\/|\/(?:\\.|[^\/\\\n])+\/[A-Za-z]*(?=[ \t]*(?:#|\r?\n|$))|\r?\n|$))(?![A-Za-z]*[ \t]*\r?\n)(?![A-Za-z]*[ \t]*$))(?:\\.|[^\/\\\n])+\/[A-Za-z]*/
  I.return_undef()
 
 malformed_function_definition: /(?m)^[ \t]*fn\b[^\n]*/

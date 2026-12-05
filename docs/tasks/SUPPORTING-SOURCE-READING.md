@@ -336,8 +336,8 @@ from runtime signoff. Existing startup and backend repairs remain open.
   Goal: Own every newly established supporting-source defect or documentation gap through repair and verification.
   Dependencies: Exact source/tool evidence and scoped startup under ADR0123.
   Acceptance: Reconcile existing repair owners first; add bounded actionable nodes before new diagnostic or repair changes. Reading and logging never close a defect.
-  Children: `.2.1`, `.2.2`, `.2.3`, `.2.4`, `.2.5`, `.2.6`, `.2.7`, `.2.8`, `.2.9`, `.2.10`, `.2.11`, `.2.12`, `.2.13`
-  Verification: .2.1, .2.2, .2.3.1–.3, .2.6, .2.8, .2.10, .2.11, .2.12.1–.3 and .2.13 have focused proof. .2.5 owns lifecycle indentation.
+  Children: `.2.1` through `.2.15`.
+  Verification: Focused proof is recorded on the repair leaves. Parent and deferred verification follow the corresponding implementation work.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.2.1`
@@ -454,12 +454,9 @@ from runtime signoff. Existing startup and backend repairs remain open.
 
 - ID: `SUPPORTING-SOURCE-READING.2.4`
   Status: `pending`
-  Goal: Repair Perl string-literal fidelity exposed by the self-hosted capture_gaps directive.
-  Intake owner: `.1.18` complete source reading and bounded LinkedSpec descriptor/parser/generated-source probes.
-  Confirmed evidence: ValueExpr passes quoted literals to host interpolation. The directive and primary double-quoted control lose `@capture_gaps`. Exact quote controls and scope are in the grammar-drift card.
-  Dependencies: .1.18 owns diagnosis/intake; implementation retains SESSION-STARTUP-READING .3/.4/.5 prerequisites. Preserve existing unrelated repair owners.
-  Acceptance: Use the backend-neutral string contract; preserve sigils, quotes, backslashes and supported escapes through the responsible literal/aggregate lowering surfaces. Do not close the general defect by changing only one grammar quote. Add exact returned-value and AST recurrence for both quote styles, sigils and escape controls; test affected self-hosted directive and applicable runtime/generated paths, compare the neutral contract, and reconcile public limitations.
-  Verification: Confirmed open; exact dated replay and source mechanism in docs/knowledge/self-hosted-grammar-ast-drift.md.
+  Goal: Repair Perl literal fidelity exposed by `@capture_gaps` under the neutral string contract.
+  Dependencies: `.1.18` intake and startup .3/.4/.5. Product deferral remains.
+  Acceptance: Preserve sigils, quotes, backslashes and supported escapes for both quote styles in directive, aggregate, runtime and emitted values. Exact controls, cause and contract are in the grammar-drift card.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.2.5`
@@ -543,10 +540,9 @@ from runtime signoff. Existing startup and backend repairs remain open.
 
 - ID: `SUPPORTING-SOURCE-READING.2.9`
   Status: `pending`
-  Goal: Preserve Rust comparison nodes for nested edge and variadic bodies.
-  Priority: P2, after the .2.3 capture repairs.
-  Dependencies: Public RGX behavior only. See `docs/knowledge/self-hosted-grammar-ast-drift.md`.
-  Acceptance: Preserve both edge starts, selectors and variadic signatures. Verify the public RGX reproducers and exact ASTs. Coordinate fixes through the published interface.
+  Goal: Repair Rust comparison matches for nested bodies and mixed slash calls.
+  Dependencies: Public RGX only. Exact edge and function reproducers are in the grammar-drift and function audit cards.
+  Acceptance: Verify both edge starts, signatures, full bodies and following rules using the published interface.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.2.10`
@@ -687,10 +683,28 @@ from runtime signoff. Existing startup and backend repairs remain open.
   - [x] **LOCKSTEP** — Handbook example and task records.
 
 - ID: `SUPPORTING-SOURCE-READING.2.14`
+  Status: `done`
+  Activation commit: `6c707affb68cb3a3237f16b19e0e8613fd609b35`.
+  Verification tier: `focused`
+  Focused checks: Perl 72, Dart 35, four matching comparison CLIs, unchanged Rust comparison and primary Perl/Rust book examples.
+  Canonical trigger: Parent `.2.3` and clean push.
+  Claim verification: none: Exact AST and execution cases.
+  Goal: Keep division and a later regex in the function body.
+  Verification: Both primary examples and four comparison CLIs pass. Rust comparison retains its activation output under `.2.9`.
+  Commit: `SUPPORTING-SOURCE-READING.2.14: preserve division before function regexes`.
+  Acceptance Checklist (.2.14):
+  - [x] **REPRODUCE / ISSUE** — Division borrows a later pattern opener.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The definition token accepts an incomplete action continuation.
+  - [x] **FIX** — Guard parenthesized candidates and derive the Dart token from authored source.
+  - [x] **ADDRESSED (verified)** — Exact fixed and variadic source and primary call output.
+  - [x] **NO REGRESSION** — Grouped shell shapes and following rules. `.2.9` and `.2.15` retain independent gaps.
+  - [x] **LOCKSTEP** — Handbook, function audit card and task records.
+
+- ID: `SUPPORTING-SOURCE-READING.2.15`
   Status: `pending`
-  Goal: Distinguish division from a later regex in a function body.
-  Priority: P1; the dedicated shell can truncate a registered function.
-  Acceptance: Preserve `/(8, 2)` before `/}/` and grouped regex controls through the dedicated, self-hosted and primary Perl routes. Repro is in the function audit card.
+  Goal: Execute Perl grouped regex operands containing commas and braces.
+  Priority: P1. The activation produces null for `/(a,b),c}/` in a function and rejects the inline lifecycle twin.
+  Acceptance: Preserve the literal through validation and lowering with exact matches and division controls.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.3`
@@ -724,7 +738,7 @@ from runtime signoff. Existing startup and backend repairs remain open.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `SUPPORTING-SOURCE-READING.2.14` | `pending` | Repair the primary function compilation failure when division precedes a regex. |
+| 1 | `SUPPORTING-SOURCE-READING.2.15` | `pending` | Repair Perl execution of grouped regex operands containing commas and braces. |
 
 ## Decisions
 

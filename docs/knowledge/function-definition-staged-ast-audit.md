@@ -14,7 +14,7 @@ answers:
 date: 2026-07-02
 status: current
 tags: [architecture, staged-parsing, user-functions, ast, source-provenance, language-neutral]
-evidence: "The July STAGED-LINKED-PARSING.5.2 audit and ADR 0017 record the function node shape, exact provenance, and wrapper harness. Supporting .2.3.2 and .2.3.3 repair optional fields. Supporting .2.7 preserves braces in ordinary regex literals and keeps adjacent rules visible after an unclosed declaration. Supporting .2.14 owns a division call paired with the opening slash of a later regex in the dedicated and comparison grammars."
+evidence: "The July STAGED-LINKED-PARSING.5.2 audit and ADR 0017 record the function node shape, exact provenance, and wrapper harness. Supporting .2.3.2 and .2.3.3 repair optional fields. Supporting .2.7 preserves braces in ordinary regex literals and keeps adjacent rules visible after an unclosed declaration. Supporting .2.14 guards the end of a parenthesized regex candidate so division can precede a later regex in the dedicated and comparison grammars."
 reverify: "PERL5LIB= bash tools/project_data_run.sh prove -Iperl t/variadic_user_function_contract.t"
 ---
 
@@ -105,13 +105,40 @@ and the Dart `regex_pattern_views_test.dart` through the project-data wrapper.
 
 ## December 5 — ambiguous slash before a pattern operand
 
-`fn probe(value) { return([/(8, 2), matches(value, /}/)]) }`
-reveals a separate defect in the dedicated shell. Its `regex_literal` starts at
-the division slash and ends at the actual pattern's opener. The brace after
-that false match closes the function, so `body_source` ends at `matches(value, /`.
-Reproduce with `user_function_definitions` in `specs/user_function_definition.spec`.
+At `6c707affb`, `fn probe(value) { return([/(8, 2), matches(value, /}/)]) }`
+revealed a defect in the dedicated shell. Its `regex_literal` started at
+the division slash and ended at the actual pattern's opener. The brace after
+that false match closed the function, so `body_source` ended at `matches(value, /`.
+Reproduce with that commit's `user_function_definitions` in `specs/user_function_definition.spec`.
 Add `Root::` and `I { return(probe("}")) }` before the declaration and `Next: /x/`
-after it. The primary Perl command with `--top-rule Root --input x` fails
-compilation. `LinkedSpec::Get` reports trailing unsupported paragraph content
-on line 3 starting at `/)]) }`. `.2.14` owns classification of the slash and
-exact extraction in the dedicated, primary and self-hosted routes.
+after it. The primary Perl command with `--top-rule Root --input x` failed
+compilation. `LinkedSpec::Get` reported trailing unsupported paragraph content
+on line 3 starting at `/)]) }`.
+
+The repair checks the source after a candidate closing slash when the first
+slash is followed by an open parenthesis. A real grouped pattern can be
+followed by action punctuation, a complete statement continuation, or the end
+of its line. In `/word}/` and `/]}/`, the opening slash leaves pattern text
+where an action boundary would have to be. That rejects the earlier candidate
+and leaves the regex literal for the body scanner. Dart compiles the authored
+body tokens from the canonical pattern. Reverify with the Perl contract above
+and `test/regex_pattern_views_test.dart` through the Dart project-data wrapper.
+
+Both public RGX builds `4c2c7a87b5229686` and `555fd1fe6fdc87d7` allow the
+first slash through a negative lookahead whose continuation branches contain
+an alternation. Independent inverse assertions fix the isolated lexical token.
+With the token first in the brace alternation, the isolated body also matches.
+The full function prefix with its ASCII identifier classes still produces the
+short match. Replacing those classes with `\w+` makes the probe pass, but
+changes the accepted first character. `.2.9` owns the exact comparison result
+through the public RGX interface. No dependency pins changed.
+
+## December 5 — grouped comma-pattern execution
+
+The dedicated and comparison grammars preserve the complete body of
+`fn comma(value) { return(matches(value, /(a,b),c}/)) }`. With the activation
+definition grammar, a root returning `[comma("a,b,c}"), quantifier("}")]`
+returns `[null,1]`, where `quantifier` uses `/(?:}){1}/`. A root containing
+`I { return(matches("a,b,c}", /(a,b),c}/)) }` fails Perl validation at the
+closing brace. These sites are outside the definition-shell correction.
+Supporting `.2.15` owns the primary parser and action lowering repair.

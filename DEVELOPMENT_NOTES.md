@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-05 — guard the closing slash of a parenthesized candidate
+
+The definition shell checks the continuation before accepting a closing slash.
+Dart compiles the authored lexical run. The public RGX token and full-pattern
+controls, primary grouped-comma failure and repair owners are in the function
+audit card. Rust comparison retains the activation output on the mixed fixture.
+The rebuilt Rust primary command executes the handbook example.
+
 ## 2026-12-05 — recognize regex tokens in compared function bodies
 
 The named body patterns require a balanced declaration after consuming regex

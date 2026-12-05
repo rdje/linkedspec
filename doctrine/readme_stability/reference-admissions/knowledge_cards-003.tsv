@@ -10,7 +10,7 @@ docs/knowledge/free-string-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.
 docs/knowledge/function-body-parse-job-sidecar.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	01b4d4a8c2ebe8d5e9ac548a12eb179c9fbc6e53da77d4788d54ce6954811094
 docs/knowledge/function-body-staged-prototype-proof.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	182c95ed0b4e54035c214b2ed14bbaf1d60450d30a2b009149ca3d8a2a595e76
 docs/knowledge/function-body-staged-registry-dispatch.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	261c4f1b345c96452bc1ff7381fda25e8f3b6573e3404497abb2deb7c80da824
-docs/knowledge/function-definition-staged-ast-audit.md	SUPPORTING-SOURCE-READING.2.7	ee34ac60315600ebfb8354934ec24c13d843af300a1fac42739aba073441d6c5
+docs/knowledge/function-definition-staged-ast-audit.md	SUPPORTING-SOURCE-READING.2.14	e5ecaa9c50a8cf7cc047fd98861d9a85839112c7f305a808f72ccc7c341ac184
 docs/knowledge/future-parity-task-partition-capacity.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	694ca8cd8fa0928be8668f2c2a85026bd48646481ddb79895c4b1e9e7ee20124
 docs/knowledge/future-parity-task-partition-contract.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0ebf7cf9ce1591e6341825457a546764fa47b6bd38a9f577ba70d1d8514c1b12
 docs/knowledge/gap-selected-match-ls-live-cursor-authority.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	a193d3a9ccbfcfcc6de7b9740775c0848c81833c3bed52a710bce267c2c0e7f4

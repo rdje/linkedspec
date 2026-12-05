@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Function parsing work moves to a division call before a regex literal.
+Perl action parsing work moves to grouped regex operands containing commas.
 
 ## Latest Completed Slice
 
-SUPPORTING-SOURCE-READING.2.7 preserves regex braces in self-hosted fixed and variadic bodies.
+SUPPORTING-SOURCE-READING.2.14 preserves a division call before a regex in Perl function bodies.
 
 ## Next Action
 
-Repair ambiguous slash recognition in primary and comparison parsing under SUPPORTING-SOURCE-READING.2.14.
+Trace grouped regex selection through Perl validation and function lowering under SUPPORTING-SOURCE-READING.2.15.
 
 ## Recent Completions
 
+- SUPPORTING-SOURCE-READING.2.14 — Preserves complete function bodies with division before a regex.
 - SUPPORTING-SOURCE-READING.2.7 — Preserves regex tokens and the later rule after an unclosed declaration.
 - SUPPORTING-SOURCE-READING.2.5 — Keeps lifecycle source and marker ownership at indented member starts.
 - SUPPORTING-SOURCE-READING.2.13 — Preserves callback effects and restoration through statement discard.
@@ -28,7 +29,6 @@ Repair ambiguous slash recognition in primary and comparison parsing under SUPPO
 - SUPPORTING-SOURCE-READING.2.3.1 — Verifies target, selector and chain across three selector forms.
 - SUPPORTING-SOURCE-READING.2.2 — Retains attached bare fluent blocks and owns separate compiler and recognition gaps.
 - SUPPORTING-SOURCE-READING.2.1 — Retains typed declaration bodies and staged provenance in the self-hosted tree.
-- PERL-TRACE-UNICODE-SINK.2 — Loads the warning-enabled compiler quietly and preserves emitted child calls.
 - SESSION-STARTUP-READING.87.4 — Preserves grouped numeric values and corrects grouped-index diagnostics.
 
 ## History

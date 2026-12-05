@@ -649,8 +649,10 @@ const _specStandaloneLifecycleMemberPattern =
 const _specBareHeaderPrefix =
     r'(?m:(?:^|(?<inline_bare>\G)(?![ \t]*(?:I|LS|LE|LX|E|EX|IT)(?!\w)))[ \t]*';
 const _specBareFluentLifecycleGuard = r'(?!(?:I|LS|LE|LX|E|EX|IT)\s*\.)';
-const _specFunctionBodyTokenPattern =
-    r'\/\/[^\n]*|#[^\n]*|\/(?:\\.|[^\/\\\n])+\/[A-Za-z]*';
+const _specFunctionBodyTokenPrefix = r'\/\/[^\n]*|#[^\n]*|';
+const _specFunctionBodyTokenSuffix = r'|\/|(?&blk';
+const _specFunctionBodyOpen = r'>\{(?:';
+const _specFunctionBodyTextBranch = r'''|[^{}"'\/#]++''';
 
 enum _StructuralRegexKind {
   squareBrackets,
@@ -890,15 +892,7 @@ final class _StructuralRegExp implements Pattern {
   final bool _isDotAll;
   final bool _hasBareHeader;
   late final RegExp? _specPrefix;
-  late final RegExp? _functionBodyToken =
-      pattern.contains(_specFunctionBodyTokenPattern)
-      ? RegExp(
-          _specFunctionBodyTokenPattern,
-          caseSensitive: _isCaseSensitive,
-          unicode: _isUnicode,
-          dotAll: _isDotAll,
-        )
-      : null;
+  late final RegExp? _functionBodyToken = _compileFunctionBodyToken();
   static final _cursorWhitespacePrefix = RegExp(r'\s*');
   static final _bareTargetSeparator = RegExp(r'[ \t\[|]');
   static const _lifecycleMarkers = {'I', 'LS', 'LE', 'LX', 'E', 'EX', 'IT'};
@@ -910,6 +904,28 @@ final class _StructuralRegExp implements Pattern {
   bool get isUnicode => _isUnicode;
 
   bool get isDotAll => _isDotAll;
+
+  RegExp? _compileFunctionBodyToken() {
+    final comments = pattern.indexOf(_specFunctionBodyTokenPrefix);
+    final opening = pattern.indexOf(_specFunctionBodyOpen);
+    if (comments < 0 || opening < 0) {
+      return null;
+    }
+    final text = pattern.indexOf(_specFunctionBodyTextBranch, comments);
+    final start = text < 0 ? comments : opening + _specFunctionBodyOpen.length;
+    final end = text < 0
+        ? pattern.indexOf(_specFunctionBodyTokenSuffix, comments)
+        : text;
+    if (end < start) {
+      return null;
+    }
+    return RegExp(
+      pattern.substring(start, end),
+      caseSensitive: _isCaseSensitive,
+      unicode: _isUnicode,
+      dotAll: _isDotAll,
+    );
+  }
 
   @override
   Iterable<_StructuralRegExpMatch> allMatches(

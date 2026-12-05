@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-05 — preserve division before a regex in function declarations
+
+Perl keeps both operands when division precedes a regex on the same line.
+The focused comparison fixture agrees on Perl, Dart, Julia and Lua.
+
 ## 2026-12-05 — preserve regex braces in self-hosted function bodies
 
 Fixed and variadic declarations keep complete regex literals and comments

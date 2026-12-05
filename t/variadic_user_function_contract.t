@@ -141,6 +141,41 @@ SPEC
  is_deeply([map { $_->[0]{label} } @$broken_ast], [qw(Top Next)], 'the malformed body leaves the next rule visible');
 };
 
+subtest 'division cannot consume the opening slash of a later pattern' => sub {
+ my $program = <<'SPEC';
+Top::
+ I { return([divide_then_match("word}"), divide_nested("]}", "extra"), quantified("}")]) }
+fn divide_then_match(value) { return([/(8, 2), matches(value, /word}/)]) }
+fn divide_nested(value, ...rest) { return([/(num_add(4, 4), 2), matches(value, /]}/)]) }
+fn grouped(value) { return(matches(value, /(a,b),c}/)) }
+fn quantified(value) { return(matches(value, /(?:}){1}/)) }
+fn pattern_last() { pattern = /(})/ } /y/
+Next: /x/
+SPEC
+ my @expected = (
+  ['divide_then_match', ' return([/(8, 2), matches(value, /word}/)]) '],
+  ['divide_nested', ' return([/(num_add(4, 4), 2), matches(value, /]}/)]) '],
+  ['grouped', ' return(matches(value, /(a,b),c}/)) '],
+  ['quantified', ' return(matches(value, /(?:}){1}/)) '],
+  ['pattern_last', ' pattern = /(})/ '],
+ );
+ my $dedicated = LinkedSpec::get_parser('user_function_definition')->(\$program);
+ is_deeply([map { [$_->{name}, $_->{body_source}] } @$dedicated], \@expected,
+  'the dedicated grammar preserves division calls and grouped regexes');
+ my $ast = $self_hosted_parser->(\$program);
+ my @definitions = grep { $_->{type} eq 'function_definition' } map { @$_ } @$ast;
+ is_deeply([map { [$_->{name}, $_->{body}] } @definitions],
+  [map { [$_->[0], '{' . $_->[1] . '}'] } @expected], 'the comparison grammar preserves the same bodies');
+ is_deeply([map { $_->[0]{label} } @$ast], [qw(Top Next)], 'the following rule is independent');
+ my $parser = LinkedSpec::Get(\$program);
+ ok(ref($parser) eq 'CODE', 'the primary path compiles the complete declarations');
+ SKIP: {
+  skip 'requires a compiled parser', 1 unless ref($parser) eq 'CODE';
+  my $input = '';
+  is_deeply($parser->(\$input), [[4, 1], [4, 1], 1], 'division and both pattern forms execute');
+ }
+};
+
 subtest 'direct function controls preserve caller and value-block return boundaries' => sub {
  my $program = <<'SPEC';
 fn branch_only(value) { if (value) { return("taken") } }

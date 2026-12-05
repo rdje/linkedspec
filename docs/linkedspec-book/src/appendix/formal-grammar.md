@@ -172,10 +172,12 @@ function body. This applies to both fixed and variadic declarations.
 Top::
  I { return([has_brace("}"), check_brace("x", "extra")]) }
 fn has_brace(value) { return(matches(value, /}/)) }
-fn check_brace(value, ...rest) { return([matches(value, /}/), count(rest)]) }
+fn check_brace(value, ...rest) { return([/(8, 2), matches(value, /}/), count(rest)]) }
 ```
 
-Perl returns `[1,[0,1]]`. Parsing the declarations with `spec_file` gives
+Perl returns `[1,[4,0,1]]`. Rust returns `[true,[4,false,1]]`.
+The slash in `/(8, 2)` starts a division call,
+and the later slashes enclose the regex. Parsing with `spec_file` gives
 `has_brace` the exact `body` value `{ return(matches(value, /}/)) }`. Quoted
 text, escaped regex delimiters and line comments also keep their original
 text. If the declaration is missing its closing brace, the comparison parser

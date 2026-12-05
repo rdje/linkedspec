@@ -137,6 +137,22 @@ void main() {
       expect(function.consumeMatch('$unclosed\nNext: /x/', 0), isNull);
     }
   });
+  test('a division call cannot borrow a later pattern delimiter', () {
+    final function = RuntimeRegexAlternation.compile([
+      rulePattern('function_definition'),
+    ]);
+    for (final (body, following) in [
+      (r'{ return([/(8, 2), matches(value, /word}/)]) }', '\nNext: /x/'),
+      (r'{ return([/(num_add(4, 4), 2), matches(value, /]}/)]) }', ''),
+      (r'{ return(matches(value, /(a,b),c}/)) }', ''),
+      (r'{ pattern = /(})/ }', ' /x/'),
+    ]) {
+      final definition = 'fn probe(value) $body';
+      final match = function.consumeMatch('$definition$following', 0);
+      expect(match?.namedCapture('blkFN'), body);
+      expect(match?.codeUnitEnd, definition.length);
+    }
+  });
   const block = '{ return(7) }';
   final families = <(String, String, String, String, Map<String, String>)>[
     ('square', _square, '[x [y]]', '[x [y]]', {}),
