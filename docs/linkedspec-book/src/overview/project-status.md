@@ -442,13 +442,12 @@ conditional and its comparison node. [Bare child members](../user-model/rule-mod
 | --- | --- | --- |
 | A bare fluent block containing an inner brace pair | The Rust comparison route can omit the whole edge. Perl, Dart, Julia, and Lua retain the matched body. | Supporting `.2.9` |
 | `fn probe(value) { return(matches(value, /}/)) }` | The function body truncates at the regex brace. The dedicated parser preserves it. | Supporting `.2.7` |
-| An indented `I.return("a")` | Classified as a bare edge rather than lifecycle `I`. | Supporting `.2.5` |
 
 Numbered captures compact absent groups. Named reads preserve the optional
-bare selector and the fixed or variadic function fields. Indentation affects
-lifecycle selection because the bare pattern starts earlier. Explicit fluent
-edges retain raw action text, and explicit and standalone brace lifecycle
-controls remain correct. The table concerns comparison ASTs.
+bare selector and the fixed or variadic function fields. The comparison grammar
+keeps lifecycle fluents on indented member lines and preserves their complete
+source text. Explicit fluent edges also retain raw action text. The table
+concerns comparison ASTs.
 
 The Perl compiler reports `unsupported_contextual_edge_helper` for an
 attached `.with()` block on a fluent edge. Attached `.if(1)` remains a

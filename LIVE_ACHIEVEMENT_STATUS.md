@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Self-hosted grammar work moves to indented lifecycle fluents.
+Self-hosted grammar work moves to regex literals in function bodies.
 
 ## Latest Completed Slice
 
-SUPPORTING-SOURCE-READING.2.13 invokes explicit and bound callbacks in standalone `with` calls.
+SUPPORTING-SOURCE-READING.2.5 preserves indented lifecycle fluents in the comparison AST.
 
 ## Next Action
 
-Reproduce the indented lifecycle match ordering and repair its grammar under SUPPORTING-SOURCE-READING.2.5.
+Compare self-hosted and dedicated function body extraction under SUPPORTING-SOURCE-READING.2.7.
 
 ## Recent Completions
 
+- SUPPORTING-SOURCE-READING.2.5 — Keeps lifecycle source and marker ownership at indented member starts.
 - SUPPORTING-SOURCE-READING.2.13 — Preserves callback effects and restoration through statement discard.
 - SUPPORTING-SOURCE-READING.2.11 — Preserves scoped effects in standalone contextual `with` calls.
 - SUPPORTING-SOURCE-READING.2.12.3 — Diagnoses detached Rust continuation blocks at the method line.
@@ -29,7 +30,6 @@ Reproduce the indented lifecycle match ordering and repair its grammar under SUP
 - PERL-TRACE-UNICODE-SINK.2 — Loads the warning-enabled compiler quietly and preserves emitted child calls.
 - PERL-TRACE-UNICODE-SINK.1 — Encodes decoded trace text for raw sinks and preserves configured consoles.
 - SESSION-STARTUP-READING.87.4 — Preserves grouped numeric values and corrects grouped-index diagnostics.
-- SESSION-STARTUP-READING.96 — Skips generated storage and chooses deterministic legacy name matches.
 
 ## History
 

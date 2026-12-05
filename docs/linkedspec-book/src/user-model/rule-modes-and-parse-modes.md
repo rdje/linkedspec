@@ -709,9 +709,31 @@ Child:
 
 Input `b` returns `"b"` and input `a` returns `null`. Use an explicit
 edge after another member on the same line.
-Lifecycle markers have lexical priority. If a rule is
-named `I`, a bare `I` remains the lifecycle marker, while `=> I` explicitly calls the rule. Forward-declared bare
-targets are valid because resolution happens after the complete rule-label set is known.
+
+A lifecycle marker followed by a fluent call keeps its lifecycle meaning at
+the start of a member line, with or without spaces or tabs. Labels that
+begin with a marker, such as `IChild`, still name child rules.
+
+```spec
+Top::
+  I.return("ready")
+  IChild.return(match_text())
+IChild: /x/
+```
+
+The self-hosted comparison grammar (`spec_file`) returns these two members
+for `Top`.
+
+```json
+[
+  {"fluent":"1","marker":"I","raw":"I.return(\"ready\")","type":"lifecycle"},
+  {"fluent":".return(match_text())","index":null,"source_form":"bare","target":"IChild","type":"bare_edge"}
+]
+```
+
+The same fluent rule applies to `LS`, `LE`, `LX`, `E`, `EX`, and `IT`.
+Use `=> I` to explicitly call a rule named `I`. Forward-declared bare
+targets resolve after the compiler has collected all rule labels.
 
 ## Blind calls follow the rule label
 

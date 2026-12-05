@@ -71,6 +71,32 @@ for my $marker (qw(I LS LE LX E EX IT)) {
  ok(!exists($ast->[0][1]{targets}), "$marker is never projected as a bare-edge target");
 }
 
+subtest 'lifecycle fluents retain marker ownership across indentation' => sub {
+ for my $marker (qw(I LS LE LX E EX IT)) {
+  my $fluent = qq~$marker .return(cat("$marker", "}"))~;
+  for my $indent ('', ' ', "\t") {
+   my $ast = parse_source("Top::\n$indent$fluent\n");
+   is_deeply($ast->[0][1], {type => 'lifecycle', marker => $marker, fluent => '1', raw => $fluent},
+    "$marker keeps its complete chain at indentation ".unpack('H*', $indent));
+  }
+ }
+
+ my $with_body = qq~LS.when(1) {\n return(cat("body", "}"))\n}~;
+ my $attached = parse_source("Top::\n\t$with_body\n IChild.return(\"neighbor\")\n");
+ is_deeply($attached->[0][1], {type => 'lifecycle', marker => 'LS', fluent => '1', raw => $with_body},
+  'an indented fluent retains its multiline attached body');
+ is_deeply($attached->[0][2], {type => 'bare_edge', target => 'IChild', index => undef,
+   fluent => '.return("neighbor")', source_form => 'bare'}, 'a marker-prefixed ordinary label remains an edge');
+
+ my $header = parse_source('Top:: I.return("inline")');
+ is_deeply($header->[0][1], {type => 'lifecycle', marker => 'I', fluent => '1', raw => 'I.return("inline")'},
+  'header-rest lifecycle fluent retains marker ownership');
+
+ my $indexed = parse_source("Top::\n I[second].return(\"indexed\")\n");
+ is_deeply($indexed->[0][1], {type => 'bare_edge', target => 'I', index => 'second',
+   fluent => '.return("indexed")', source_form => 'bare'}, 'an indexed comparison edge retains its selector');
+};
+
 subtest 'bare fluent edges retain optional attached block text' => sub {
  my $bare = {
   type => 'bare_edge',

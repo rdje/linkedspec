@@ -1,0 +1,209 @@
+## 2026-12-03 — verify Lua matching and trace guidance
+
+Both Lua runtimes pass the native regex, raw error and root-route checks.
+The root contract passes and the trace chapter renders.
+
+## 2026-12-03 — verify Lua callable and emitter guidance
+
+The emitted book example and 449 callable assertions pass on each Lua
+runtime. The callable signature and generated-source checks pass.
+
+## 2026-12-03 — verify Lua frontend and registry guidance
+
+The book examples pass on PUC Lua 5.4.8 and LuaJIT. Both runtimes recognize
+all current governed action names. Language coverage and mdBook pass.
+
+## 2026-12-03 — verify Lua CLI and corpus guidance
+
+The Lua package suite passes on PUC Lua 5.4.8 and LuaJIT. Five primary
+process cases pass with `POSIXLY_CORRECT` unset and set. Both updated
+book chapters render.
+
+## 2026-12-03 — verify Lua descriptor source identity guidance
+
+Both Lua runtimes pass the descriptor, cursor and root route consumers. The
+loaded fixture checks the file's logical source ID before aligning it for
+descriptor comparison. Both neutral/public checkers and mdBook pass.
+
+## 2026-12-03 — verify Lua observation and root selection guidance
+
+PUC Lua 5.4.8 and LuaJIT pass the observation, root routes and root admission
+consumers. The typed-source and root public checks pass, and both updated
+book chapters render.
+
+## 2026-12-03 — verify Lua span dispatch, recognition and storage guidance
+
+Both Lua runtimes pass the span and recognition consumers. The storage oracle
+checks all three native modules for each ABI. Both public contract checkers
+pass, and the capture and source locations chapter renders.
+
+## 2026-12-03 — verify Lua MCP admission guidance
+
+The Lua MCP binding and exact twelve-role consumer pass on PUC Lua 5.4.8 and LuaJIT.
+The current ledger confirms five implementations, six runtimes and complete rollout.
+The public semantic introspection chapter renders.
+
+## 2026-12-03 — verify Lua gap-capture rollout guidance
+
+The gap consumer passes 392 assertions on PUC Lua 5.4.8 and LuaJIT. The neutral
+and public gap checks pass, and mdBook renders.
+
+## 2026-12-03 — verify Lua function and callable guidance
+
+The exact projection example and 449 callable assertions pass on PUC Lua 5.4.8
+and LuaJIT. Neutral signature and callable checks pass, and mdBook renders.
+
+## 2026-12-03 — verify Lua Unicode and fluent guidance
+
+The focused rule-label and body-fluent consumers pass 179 and 168 assertions
+on each Lua host. The Unicode contract and rendered semantic chapter pass.
+
+## 2026-12-03 — verify Lua entry-rule diagnostic precedence
+
+The native and emitted writer-failure cases both fail before the repair. The
+124 route and 99 core assertions pass afterward on both Lua hosts. The shared
+root contract check and mdBook pass.
+
+## 2026-12-03 — independently replay Lua trace scope cleanup
+
+Both hosts pass the committed trace selection and the independent nested,
+typed exit and partial mirror cases. The pre-scope entry-rule decision can
+still lose its diagnostic when the writer fails. `.2.30.6` owns that repair.
+
+## 2026-12-03 — verify Lua trace entry cleanup
+
+Three original cases fail on both Lua hosts before the repair. All 23 selected
+trace cases and 1,028 staged assertions pass afterward. The exact book example
+passes on PUC Lua 5.4.8 and LuaJIT, and mdBook renders.
+
+## 2026-12-03 — verify Lua runtime trace exit precedence
+
+Before the repair, four selected trace cases and one staged assertion lost the
+primary error on each host. A sole generated exit-marker writer failure also
+left indentation. All twenty trace cases and 1,028 staged assertions now pass
+on PUC Lua 5.4.8 and LuaJIT. The staged contract checker and book pass.
+
+## 2026-12-03 — verify Lua trace controls and failure boundaries
+
+The selected trace cases, exact public reproductions and validation example
+pass as recorded on PUC Lua 5.4.8 and LuaJIT. mdBook renders. The open native
+parse-exit and failed-enter repairs precede independent trace verification.
+
+## 2026-12-03 — verify Lua staged authoring guidance
+
+The staged consumer passes on PUC Lua 5.4.8 and LuaJIT. The staged neutral and
+public contract checks pass. The rendered v1 adapter guidance links to the v2
+assignment form.
+
+## 2026-12-03 — verify Lua frontend and loader guidance
+
+The native resolution and language capability contract checks pass. The exact
+markerless book example passes with PUC Lua 5.4.8 and LuaJIT, and mdBook renders.
+Early frontend and cursor measurements retain their original scope.
+
+## 2026-12-03 — align the public introduction with staged parsing
+
+The About description and book introduction use the common `.spec` format and
+current backend names. The staged authoring contract owns the annotated
+assignment and precompiled-registry boundary described by the overview.
+
+## 2026-12-03 — verify Lua wording against its recorded admissions
+
+The README examples and callback evidence metadata match their prior authored
+bytes. The Lua documentation task remains open for later stale facts, with
+parser and frontend wording first.
+
+## 2026-12-03 — distinguish Lua admission history from current command guidance
+
+Keep the recorded gate totals at their admission checkpoints. The README now
+points to the standard package command for current results, and the linked
+runtime guidance follows the admitted cursor, callable and observation owners.
+
+## 2026-12-02 — reject malformed capture ranges without replacing stored pairs
+
+The private store checks original keys and finite ordered byte endpoints before
+publishing the detached copy. Lookup rejects non-finite indices. Source bounds
+and UTF-8 scalar boundaries still belong to typed source authority.
+
+## 2026-12-02 — establish the private capture-range invariant
+
+The native bridge emits one compact range per participating capture. The
+matching wrapper records it, and the staged declaration converts it using typed
+source authority. Reconstructing a spec creates fresh native match ranges.
+
+## 2026-12-02 — check all derived provenance segment keys
+
+The declaration validates complete raw key membership and copies the verified
+one-based extent. This keeps holes or extra keys from disappearing before
+typed span construction and preserves dense segment order.
+
+## 2026-12-02 — keep staged provenance diagnostic labels out of materialization
+
+The direct span validator uses caller-supplied strings for source resolution.
+It computes fallback labels only when raising a typed declaration diagnostic.
+The same function validates each ordered-derived segment.
+
+## 2026-12-02 — close trace scopes on the formatter type-error path
+
+The invalid result branch uses the shared failed-scope exit. A nested test
+observes the restored parent indentation and the original diagnostic even
+when the inner exit writer throws. Successful details still render unchanged.
+
+## 2026-12-02 — protect error rendering and trace exit delivery
+
+The failed-scope helper protects rendering, closes the scope with a fallback
+description when needed, and raises the original error value. The emitter
+decrements indentation before attempting exit delivery. Successful scopes
+continue to surface their writer errors.
+
+## 2026-12-02 — observe the failed action's own binding frame
+
+The Lua write fixture uses the existing package-private evaluator to retain
+the context after failure. The assertions compare binding presence and value
+from that execution, alongside its diagnostic and effect order. The public
+runtime-route checks remain in the suite.
+
+## 2026-12-02 — distinguish build intermediates from retained outputs
+
+The cleanup checks Rust cache headers, old monitor pack receipts and mdBook
+output markers before deletion. Same-user `lsof` rejects held files. The
+archived Rust executables keep their hashes and produce the same settings value.
+Historical replay limitations and the executed recipes are in
+`docs/claims/REPO-HYGIENE.27.json`.
+
+## 2026-12-02 — remove observation sentinel fields explicitly
+
+The malformed-event helper deletes a field when its override is `NIL` and
+assigns all other values directly. Fixture probes now see absence on both Lua
+hosts and preserve false, JSON null and an ordinary table.
+
+## 2026-12-02 — reuse dense-list validation during invocation copying
+
+`clone_runtime_value` checks every tagged array before `ipairs`, including
+arrays reached through a harray. The existing typed cycle check still covers
+dense self-references. The public invocation tests reproduce the former
+silent truncation and verify typed rejection, caller preservation and dense
+false and null items.
+The original staged notes exceeded the task collection cap. The owning task
+points to the existing Knowledge Map card for the full graph evidence.
+
+## 2026-12-01 — detach Lua codeblock normalization
+
+The signature normalizer copies the supplied function, payload and
+parse job before changing their fields. Existing sidecar serialization
+detaches the retained output. The late job-drift control compares the
+entire caller node batch after the typed error.
+
+## 2026-12-01 — derive Lua function lines from source
+
+The function shell records LF boundaries during its Unicode scalar walk.
+Projection checks endpoint lines before normalizing codeblock metadata.
+Existing body-span equality covers the payload and job spans. Source-slice
+provenance keeps its own source-derived coordinates.
+
+## 2026-12-01 — verify generated copies and their readers
+
+REPO-HYGIENE.25 matched scratch documents by Git path, mode and blob.
+Some historical consumers resolve an input tree through report JSON.
+The cleanup restored those copies from Git and checked complete input
+manifests. REPO-HYGIENE.26 owns clean-checkout replay for those consumers.

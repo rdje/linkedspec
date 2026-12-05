@@ -185,7 +185,7 @@ native and fresh cases live in `t/variadic_user_function_contract.t`.
 | `.2.2` | The original grammar returned identical nodes for distinct bare fluent bodies. | Repaired by the `code` projection above. |
 | `.2.3` | Unindexed fluents, fixed zero-argument functions and rest-only functions shifted fields. | The three repaired grammar consumers read named fields after optional captures. The runtime still compacts nonparticipating numbered captures. |
 | `.2.4` | `@capture_gaps` produces an empty directive string; the same double-quoted text also becomes empty in a primary action. | Perl literal lowering passes quoted source through, leaving host interpolation in generated code. Repair general literal fidelity and verify directive metadata, rather than only changing that grammar quote. |
-| `.2.5` | A leading space/tab makes `I.return("a")` a bare edge. | The anchored bare pattern consumes indentation and starts earlier than the unanchored lifecycle fluent. Align grammar reservation while preserving normal matcher choice. |
+| `.2.5` done | A leading space/tab formerly made `I.return("a")` a bare edge. | The bare fluent production reserves a lifecycle marker followed by a dot, including optional intervening whitespace. |
 
 All ids expand under [[SUPPORTING-SOURCE-READING]]. Scoped startup follows ADR0123.
 Implementation and focused verification share each bounded repair leaf;
@@ -219,7 +219,7 @@ Explicit action and blind fluent controls retain full raw text; grouped bare
 blocks retain code, and plain indexed edges retain their index. Loss is demonstrated
 for the self-hosted bare fluent AST, not inferred as a primary execution failure.
 
-**Lifecycle selection.** The generated root calls `LinkedRE::or` with its compiled
+**Historical lifecycle selection.** Before `.2.5`, the generated root called `LinkedRE::or` with its compiled
 dependency alternation. For `Root::` followed by unindented `I.return("a")`, both
 candidate patterns start at offset7; lifecycle wins the authored-order tie. With
 one space or tab, lifecycle starts at8 while bare fluent starts at7, so the latter
@@ -231,6 +231,18 @@ explicit and standalone lifecycle controls are correct. Source owners are
 [[duplicate-regex-slot-identity-contract]] documents the correct earliest-start,
 then authored-order choice policy. Do not change that runtime policy to mask this
 grammar defect or merge it with existing Rust whitespace repair owners.
+
+**Lifecycle reservation repair.** Only `bare_edge_fluent` guards the start of its
+target capture against `I|LS|LE|LX|E|EX|IT` followed by optional whitespace and
+a dot. Dart consumes that guard before reading the authored Unicode label
+class and includes it in the compiled prefix. Lifecycle captures keep the
+same offsets and `raw` shape. Marker-prefix labels and indexed comparison
+edges keep their prior captures. Reverify with
+`PERL5LIB= bash tools/project_data_run.sh prove -Iperl t/standalone_lifecycle_block_self_hosted_contract.t`
+and `cd dart && bash ../tools/run_dart_project_data.sh test test/regex_pattern_views_test.dart`.
+The exact `.2.5` activation also fails that Dart file's two variadic view
+assertions. `.2.3.3` added `params` and `rest_param` beside `blkVFN`. Updating
+the shared expected map exercises the shipped captures in both API routes.
 
 **Literal fidelity.** `ValueExpr::_lower_primitive_literal_expr` returns the quoted
 DSL token unchanged for strings. Dumped primary code contains

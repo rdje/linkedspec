@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `1bf7087751bf5608cc2264994a7c8e3c0cc034f6` — clean activation for explicit callback discard.
-- latest_completed_leaf: `SUPPORTING-SOURCE-READING.2.13`, subject `SUPPORTING-SOURCE-READING.2.13: discard explicit with callback results`.
-- active_work_unit: `SUPPORTING-SOURCE-READING.2.5` owns self-hosted lifecycle fluent indentation.
+- activation_commit: `def6cf5029654d97cc10d05475d7f4cc6f4ead65` — clean activation for indented lifecycle fluents.
+- latest_completed_leaf: `SUPPORTING-SOURCE-READING.2.5`, subject `SUPPORTING-SOURCE-READING.2.5: preserve indented lifecycle fluents`.
+- active_work_unit: `SUPPORTING-SOURCE-READING.2.7` owns regex literals in self-hosted function bodies.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Reproduce the indented lifecycle selection in .2.5. Retain marker priority by repairing the authored grammar and direct consumers.
+- next_action: Reproduce the fixed and variadic regex-brace cases in .2.7 against the dedicated function grammar, then repair body extraction.
 - in_flight_uncommitted: None.
-- latest_checkpoint: Supporting .2.11 and .2.13 verify standalone with statements. .2.12.4 owns deferred edge proof and .2.9 Rust nested recognition. REPO-HYGIENE.30 retires obsolete renders and .28 publishes GitHub About.
-- current_home: `docs/tasks/SUPPORTING-SOURCE-READING.md` and `docs/knowledge/self-hosted-grammar-ast-drift.md` own lifecycle indentation.
+- latest_checkpoint: Supporting .2.5 matches five CLI comparison ASTs. .2.12.4 owns deferred edge proof and .2.9 Rust nested recognition. REPO-HYGIENE.30 retires obsolete renders and .28 publishes GitHub About.
+- current_home: `docs/tasks/SUPPORTING-SOURCE-READING.md` and `docs/knowledge/function-definition-staged-ast-audit.md` own regex-brace extraction.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

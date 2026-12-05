@@ -103,6 +103,24 @@ void main() {
       .whereType<RegexBodyElementKind>()
       .single
       .pattern;
+  test('bare fluent patterns reserve lifecycle labels at physical starts', () {
+    final bare = RuntimeRegexAlternation.compile([
+      rulePattern('bare_edge_fluent'),
+    ]);
+    for (final marker in ['I', 'LS', 'LE', 'LX', 'E', 'EX', 'IT']) {
+      for (final indent in ['', ' ', '\t']) {
+        expect(bare.consumeMatch('$indent$marker .return("value")', 0), isNull);
+      }
+    }
+    for (final target in ['IChild', 'ITeam', 'I綿']) {
+      final match = bare.consumeMatch('  $target.return("value")', 0);
+      expect(match?.namedCapture('target'), target);
+      expect(match?.namedCapture('chain'), '.return("value")');
+    }
+    final indexed = bare.consumeMatch('  I[second].return("value")', 0);
+    expect(indexed?.namedCapture('target'), 'I');
+    expect(indexed?.namedCapture('selector'), 'second');
+  });
   const block = '{ return(7) }';
   final families = <(String, String, String, String, Map<String, String>)>[
     ('square', _square, '[x [y]]', '[x [y]]', {}),
@@ -151,7 +169,7 @@ void main() {
       (
         'variadic_function_definition',
         'fn value(arg, ...rest) $block',
-        {'blkVFN': block},
+        {'params': 'arg', 'rest_param': 'rest', 'blkVFN': block},
       ),
     ])
       (label, rulePattern(label), subject, subject, named),

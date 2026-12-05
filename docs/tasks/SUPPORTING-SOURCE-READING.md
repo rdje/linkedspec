@@ -466,14 +466,23 @@ from runtime signoff. Existing startup and backend repairs remain open.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.2.5`
-  Status: `pending`
-  Goal: Reserve lifecycle fluents at indented physical member boundaries.
-  Intake owner: `.1.18` complete source reading and bounded LinkedSpec descriptor/parser/generated-source probes.
-  Confirmed evidence: `LinkedRE::or` gives unindented `I.return` an authored-order tie at offset 7. A space or tab moves only the lifecycle match to offset 8. The grammar-drift card retains both candidates and the brace controls.
-  Dependencies: .1.18 owns diagnosis/intake; implementation retains SESSION-STARTUP-READING .3/.4/.5 prerequisites. Preserve existing unrelated repair owners.
-  Acceptance: Repair the canonical grammar and governed mirrors while retaining normal earliest-start/authored-order choice semantics; include all reserved lifecycle markers, supported indentation, fluent spacing and genuine bare-edge labels. Assert exact marker/chain/body identity for unindented, space and tab cases; cover multiline/nested/string controls and neighboring bare members, then run applicable grammar-consumer proof and reconcile the book. Focused changed-surface/direct-dependent checks govern ordinary repairs; designated verification and push boundaries follow ADR 0073.
-  Verification: Confirmed open; exact dated replay and source mechanism in docs/knowledge/self-hosted-grammar-ast-drift.md.
-  Commit: `pending`
+  Status: `done`
+  Activation commit: `def6cf5029654d97cc10d05475d7f4cc6f4ead65`.
+  Verification tier: `focused`
+  Focused checks: Matched Perl and Dart tests, five CLI comparisons, Unicode mirrors and handbook.
+  Canonical trigger: Deferred until the feature verification or push boundary under ADR0073.
+  Claim verification: none: Exact AST and capture cases.
+  Goal: Reserve lifecycle fluents on indented member lines.
+  Intake owner: `.1.18`; requires startup .3/.4/.5.
+  Verification: Matched Perl 117 and Dart 36 pass. Five CLI ASTs agree. Exact book and Unicode controls pass. Full gate deferred.
+  Commit: `SUPPORTING-SOURCE-READING.2.5: preserve indented lifecycle fluents`.
+  Acceptance Checklist (.2.5):
+  - [x] **REPRODUCE / ISSUE** — Indented fluents became bare edges.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The anchored bare rule starts before the lifecycle match. See the grammar-drift card.
+  - [x] **FIX** — Reserve the marker-dot prefix in the bare fluent and honor it in Dart.
+  - [x] **ADDRESSED (verified)** — All markers at three indent levels, including complete nested and quoted text.
+  - [x] **NO REGRESSION** — Neighbor and indexed forms retained. Two stale Dart variadic-view expectations reproduce on activation and pass with exact named fields.
+  - [x] **LOCKSTEP** — Task, Knowledge, live docs, book and grammar mirrors agree.
 
 - ID: `SUPPORTING-SOURCE-READING.2.6`
   Status: `done`
@@ -499,11 +508,11 @@ from runtime signoff. Existing startup and backend repairs remain open.
 
 - ID: `SUPPORTING-SOURCE-READING.2.7`
   Status: `pending`
-  Goal: Preserve regex-literal braces in canonical self-hosted fixed and variadic function bodies.
-  Intake owner: .1.19 reconciles the existing July2 STAGED-LINKED-PARSING.5.2 audit with the dedicated grammar and current comparison parser; no first-discovery claim.
-  Dependencies: Startup .3/.4/.5; preserve dedicated parser behavior and existing .2.1/.2.3 function repairs.
-  Acceptance: Root-cause with exact matched self-hosted/dedicated body probes; replace the responsible quote-only body boundary handling with faithful lexical extraction in the canonical grammar and governed mirrors. Commit repaired exact regex-brace, quoted-brace, nested, malformed and adjacent-body recurrence with focused direct-consumer proof and public reconciliation. Do not close merely because the dedicated parser already succeeds.
-  Verification: Confirmed open by four matched current comparisons: fixed and fixed-prefix variadic bodies with /}/ both truncate at the regex brace in spec.spec; quoted-brace twins and all four dedicated body strings remain exact. The self-hosted monolithic body regex protects quotes/nested braces but has no regex token boundary; dedicated linked regex_literal shields it. Existing July evidence is retained in function-definition-staged-ast-audit; .1.19 records exact replay there.
+  Goal: Preserve regex-literal braces in self-hosted fixed and variadic bodies.
+  Intake owner: `.1.19` and original STAGED-LINKED-PARSING.5.2 audit.
+  Dependencies: Startup .3/.4/.5. Preserve dedicated parsing and .2.1/.2.3.
+  Acceptance: Repair lexical extraction and mirrors. Verify exact regex/quoted braces, nested, malformed and neighboring bodies with direct consumers and book.
+  Verification: Confirmed open. Exact matched comparisons and the dedicated `regex_literal` boundary are retained in `docs/knowledge/function-definition-staged-ast-audit.md`.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.2.8`
@@ -702,7 +711,7 @@ from runtime signoff. Existing startup and backend repairs remain open.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `SUPPORTING-SOURCE-READING.2.5` | `pending` | Preserve indented lifecycle fluents in the self-hosted grammar. |
+| 1 | `SUPPORTING-SOURCE-READING.2.7` | `pending` | Preserve regex literals in self-hosted function bodies. |
 
 ## Decisions
 

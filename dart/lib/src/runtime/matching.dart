@@ -648,6 +648,7 @@ const _specStandaloneLifecycleMemberPattern =
     r'''(?:\G\s*|(?m:^[ \t]*))(?<blkSLB>\{(?:[^{}"']++|"(?:\\.|[^"])*+"|'(?:\\.|[^'])*+'|(?&blkSLB))*+\})''';
 const _specBareHeaderPrefix =
     r'(?m:(?:^|(?<inline_bare>\G)(?![ \t]*(?:I|LS|LE|LX|E|EX|IT)(?!\w)))[ \t]*';
+const _specBareFluentLifecycleGuard = r'(?!(?:I|LS|LE|LX|E|EX|IT)\s*\.)';
 
 enum _StructuralRegexKind {
   squareBrackets,
@@ -788,14 +789,18 @@ RegExp? _compileSpecStructuralPrefix(
     case _StructuralRegexKind.specBareFluent:
     case _StructuralRegexKind.specBarePlain:
       final header = pattern.startsWith(_specBareHeaderPrefix);
-      final label = _specRuleLabelAtom(
-        pattern,
-        header ? '${_specBareHeaderPrefix}(?<target>' : r'(?m:^[ \t]*(',
-      );
+      final labelPrefix = header
+          ? '${_specBareHeaderPrefix}(?<target>'
+          : r'(?m:^[ \t]*(';
+      final guard =
+          pattern.startsWith('$labelPrefix$_specBareFluentLifecycleGuard')
+          ? _specBareFluentLifecycleGuard
+          : '';
+      final label = _specRuleLabelAtom(pattern, '$labelPrefix$guard');
       final start = header ? '' : '^';
       final selector = header ? r'[^\]\s]+' : r'\d+';
       return RegExp(
-        '$start[ \\t]*($label)[ \\t]*(?:\\[[ \\t]*($selector)[ \\t]*\\][ \\t]*)?',
+        '$start[ \\t]*($guard$label)[ \\t]*(?:\\[[ \\t]*($selector)[ \\t]*\\][ \\t]*)?',
         caseSensitive: caseSensitive,
         multiLine: true,
         unicode: unicode,
