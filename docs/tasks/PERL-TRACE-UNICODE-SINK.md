@@ -3,7 +3,7 @@
 ## Metadata
 
 - Tree ID: `PERL-TRACE-UNICODE-SINK`
-- Status: `active`
+- Status: `done`
 - Created: `2026-10-04`
 - Last updated: `2026-12-05`
 - Owner: repo-local workflow
@@ -11,11 +11,9 @@
 
 ## Goal and schedule
 
-Repair the Perl trace sink's character/byte boundary through its published trace controls.
-This defect is owned here during quoted-source diagnosis; the active compiler leaf continues
-without a dirty-tree pivot. Activate this repair after the current compiler readiness prerequisites
-and their clean committed handoff. Existing TRACE-OBSERVABILITY completion remains historical;
-this newly reproduced Unicode sink scope is separate.
+Quoted-source diagnosis exposed a Unicode trace sink issue. Leaf .1 corrects
+the native trace encoding boundary. Leaf .2 clears the independent compiler
+warning found during that verification.
 
 - ID: `PERL-TRACE-UNICODE-SINK.1`
   Status: `done`
@@ -38,10 +36,21 @@ this newly reproduced Unicode sink scope is separate.
   - [x] **LOCKSTEP** — Toolbox, public example and render.
 
 - ID: `PERL-TRACE-UNICODE-SINK.2`
-  Status: `pending`
-  Goal: Remove Perl compiler module-load warnings about unescaped regex braces.
-  Reproduce: `bash tools/project_data_run.sh perl -w -Iperl -MLinkedSpec::SpecEntry -e 1` warns at `perl/LinkedSpec/SpecEntry.pm:579` before trace setup.
-  Impact: Warning-enabled processes get diagnostics before compiling a spec.
-  Dependencies: Land .1 first; keep generated handler matching and source bytes intact.
-  Acceptance: Preserve the handler-reference rewrite, and prove warning-free load and the emitted handler behavior.
-  Commit: `pending`
+  Status: `done`
+  Activation: Clean `f5dde95e1f0d9ae713a2faf0d7a2de110c56456b`.
+  Goal: Load `SpecEntry` quietly under `perl -w`.
+  Evidence: `docs/knowledge/perl-native-trace-unicode-sink.md`.
+  Verification tier: `focused`
+  Focused checks: Warning-load RED/GREEN, exact emitted source and fresh execution, book render.
+  Canonical trigger: Final clean push; the emitted format and handler bytes stay unchanged.
+  Claim verification: none: Authored deterministic cases.
+  Verification: `LinkedSpec::Get`, fresh emitted child and `perl -w` module load PASS. Direct `-w -c` reports the existing `REs` warning owned by SESSION-STARTUP-READING.10.
+  Commit: `PERL-TRACE-UNICODE-SINK.2: escape literal braces in handler rewrite`
+
+  TOOLBOX Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — `perl -w` warns during `SpecEntry` load.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Unescaped pattern braces at `perl/LinkedSpec/SpecEntry.pm:579`.
+  - [x] **FIX** — Escape the literal braces in the match.
+  - [x] **ADDRESSED (verified)** — Cold process succeeds with quiet channels.
+  - [x] **NO REGRESSION** — Child handler source bytes and execution agree.
+  - [x] **LOCKSTEP** — Book command and render PASS.

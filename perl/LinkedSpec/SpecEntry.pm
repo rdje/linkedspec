@@ -576,7 +576,7 @@ sub compile_spec_entry {
   $info{handler_json} = $handler;
  } else {
   my $external_handler = $handler;
-  $external_handler =~ s/&{\$\$descr{spec}{(\w+)}{handler}}/&{\$\$descr{spec}{$1}}/g;
+  $external_handler =~ s/&\{\$\$descr\{spec\}\{(\w+)\}\{handler\}\}/&{\$\$descr{spec}{$1}}/g;
   _call_runtime_ctx('emit_runtime_ctx_parser_source_line', $runtime_ctx, "\n $label => sub {\n$external_handler\n },\n");
 
   $info{handler} = _build_runtime_handler(

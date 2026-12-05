@@ -72,6 +72,15 @@ through a relative include path before changing directories.
 
 See [Local CI and Regression](local-ci-and-regression.md#verification-tiers) for verification tiers and gate composition.
 
+## Perl compiler load with warnings enabled
+
+The trace CLI suite runs the compiler module in a fresh warning-enabled Perl
+process. This command succeeds with empty stdout and stderr.
+
+```bash
+bash tools/project_data_run.sh perl -w -Iperl -MLinkedSpec::SpecEntry -e 1
+```
+
 ## Retained rejected-source diagnostics
 
 A historical diagnostic can deliberately contain language that the current compiler

@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `5f8d7551692b42e7c3391d6600a95474c5a82293` — clean activation for Unicode trace output.
-- latest_completed_leaf: `PERL-TRACE-UNICODE-SINK.1`, subject `PERL-TRACE-UNICODE-SINK.1: encode native Perl trace text at byte sinks`.
-- active_work_unit: `PERL-TRACE-UNICODE-SINK.2` owns the Perl compiler regex warning.
+- activation_commit: `f5dde95e1f0d9ae713a2faf0d7a2de110c56456b` — clean activation for Perl compiler warnings.
+- latest_completed_leaf: `PERL-TRACE-UNICODE-SINK.2`, subject `PERL-TRACE-UNICODE-SINK.2: escape literal braces in handler rewrite`.
+- active_work_unit: `SUPPORTING-SOURCE-READING.2.1` owns typed final-codeblock declarations in the self-hosted AST.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Repair the warning on `perl -w -Iperl -MLinkedSpec::SpecEntry -e 1`, preserving emitted handler-reference matching under PERL-TRACE-UNICODE-SINK.2.
+- next_action: Reproduce typed final-codeblock declaration omission under SUPPORTING-SOURCE-READING.2.1 and compare the canonical self-hosted and dedicated grammar routes.
 - in_flight_uncommitted: None.
-- latest_checkpoint: Perl trace .1 encodes decoded text at byte sinks. Startup .87.4 repairs grouping, .96 bounds legacy discovery, and .95/.99 preserve reducer kinds. Lua .2.7.3 keeps runtime diagnostic fields. REPO-HYGIENE.30 retires obsolete renders and .28 publishes GitHub About.
-- current_home: `docs/tasks/PERL-TRACE-UNICODE-SINK.md` and `docs/knowledge/perl-native-trace-unicode-sink.md` own the encoding and compiler warning witnesses.
+- latest_checkpoint: Perl trace .1 encodes decoded text and .2 keeps compiler loading quiet. Startup .87.4 repairs grouping, .96 bounds legacy discovery and .95/.99 preserve reducer kinds. REPO-HYGIENE.30 retires obsolete renders and .28 publishes GitHub About.
+- current_home: `docs/tasks/SUPPORTING-SOURCE-READING.md` and `docs/knowledge/self-hosted-grammar-ast-drift.md` own the next grammar repair.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

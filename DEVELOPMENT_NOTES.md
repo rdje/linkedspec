@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-05 — escape literal braces in the Perl handler rewrite
+
+The compiler matches handler-table braces as literal characters. The cold
+`perl -w` check is in the trace suite. Native and independently loaded
+emitted calls agree, and the generated source compares byte for byte.
+
 ## 2026-12-05 — encode native Perl trace text at byte sinks
 
 The Perl writer encodes character payloads into a copy for raw file and

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Perl diagnostic output continues with a compiler module-load warning.
+Self-hosted grammar work resumes with typed final codeblock declarations.
 
 ## Latest Completed Slice
 
-PERL-TRACE-UNICODE-SINK.1 writes Unicode trace text consistently to byte-oriented sinks.
+PERL-TRACE-UNICODE-SINK.2 removes warnings from the compiler's handler-reference rewrite.
 
 ## Next Action
 
-Repair the `SpecEntry` regex warning under PERL-TRACE-UNICODE-SINK.2.
+Reproduce omission of typed final-codeblock declarations under SUPPORTING-SOURCE-READING.2.1.
 
 ## Recent Completions
 
+- PERL-TRACE-UNICODE-SINK.2 — Loads the warning-enabled compiler quietly and preserves emitted child calls.
 - PERL-TRACE-UNICODE-SINK.1 — Encodes decoded trace text for raw sinks and preserves configured consoles.
 - SESSION-STARTUP-READING.87.4 — Preserves grouped numeric values and corrects grouped-index diagnostics.
 - SESSION-STARTUP-READING.96 — Skips generated storage and chooses deterministic legacy name matches.
@@ -29,7 +30,6 @@ Repair the `SpecEntry` regex warning under PERL-TRACE-UNICODE-SINK.2.
 - LUA-STARTUP-READING.2.1.25 — Dates Lua span-dispatch admission and scopes the fixture proof.
 - LUA-STARTUP-READING.2.1.24 — Dates write vivification admission and verifies the binding-state guidance.
 - LUA-STARTUP-READING.2.1.23 — Dates the former dormant consumer's admission and verifies its current commands.
-- LUA-STARTUP-READING.2.1.22 — Dates Lua admission milestones and verifies the current alias inventory.
 
 ## History
 

@@ -67,6 +67,14 @@ my $cli = File::Spec->catfile($repo_root, 'bin', 'linkedspec');
 my $perl_lib = File::Spec->catdir($repo_root, 'perl');
 my @cli = ($^X, '-I', $perl_lib, $cli);
 
+subtest 'warning-enabled Perl loads the compiler module quietly' => sub {
+ my ($exit, $stdout, $stderr) = _run_cmd($^X, '-w', '-I', $perl_lib,
+  '-MLinkedSpec::SpecEntry', '-e', '1');
+ is($exit, 0, 'the compiler module loads with global warnings enabled');
+ is($stdout, '', 'module load has no stdout output');
+ is($stderr, '', 'module load has no Perl warnings');
+};
+
 subtest 'help documents trace flags' => sub {
  my ($exit, $stdout, $stderr) = _run_cmd(@cli, '--help');
  is($exit, 0, '--help exits successfully');

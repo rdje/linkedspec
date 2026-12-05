@@ -5,6 +5,7 @@ answers:
   - "why did routed Perl traces report Wide character in print"
   - "could routed Perl trace files mix Latin bytes and UTF-8"
   - "how does Perl native trace preserve a configured console encoding"
+  - "why did SpecEntry warn about unescaped regex braces with Perl -w"
 date: 2026-12-05
 status: native trace sink repaired in PERL-TRACE-UNICODE-SINK.1
 tags: [perl, trace, unicode, utf8, diagnostics]
@@ -24,6 +25,8 @@ writer copies byte payloads directly to the file. The focused regression covers
 route, mirror, a configured UTF-8 console, an emoji, byte append and quiet reset.
 See [[canonical-primary-cli-trace-protocol]] for the separate CLI event stream.
 
-`perl -w -Iperl -MLinkedSpec::SpecEntry -e 1` separately reproduces module-load
-warnings for literal regex braces before trace configuration. Trace task .2
-owns that compiler warning and its emitted-handler compatibility checks.
+At `f5dde95e1`, loading `LinkedSpec::SpecEntry` with `perl -w` warned about
+literal regex braces before trace configuration. Trace task .2 escapes those
+braces in the generated-handler reference rewrite. The warning-enabled load
+regression passes, and emitted source for the `flat-public-captures` fixture
+in `t/generated_source_contract.t` matches the preimage byte for byte.
