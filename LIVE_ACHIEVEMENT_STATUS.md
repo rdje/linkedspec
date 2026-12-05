@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Rust comparison work moves to nested body and mixed slash recognition.
+The completed function grammar repairs move to canonical verification.
 
 ## Latest Completed Slice
 
-SUPPORTING-SOURCE-READING.2.15 preserves literal braces in Perl grouped regex operands.
+SUPPORTING-SOURCE-READING.2.9 preserves full Rust comparison bodies and following rules.
 
 ## Next Action
 
-Resolve the exact Rust comparison reproductions through the RGX public interface under SUPPORTING-SOURCE-READING.2.9.
+Verify the completed function grammar repairs at the canonical boundary under SUPPORTING-SOURCE-READING.2.3.
 
 ## Recent Completions
 
+- SUPPORTING-SOURCE-READING.2.9 — Preserves nested and mixed slash comparison bodies on Rust.
 - SUPPORTING-SOURCE-READING.2.15 — Preserves grouped regex braces in inline lifecycle blocks and functions.
 - SUPPORTING-SOURCE-READING.2.14 — Preserves complete function bodies with division before a regex.
 - SUPPORTING-SOURCE-READING.2.7 — Preserves regex tokens and the later rule after an unclosed declaration.
@@ -28,7 +29,6 @@ Resolve the exact Rust comparison reproductions through the RGX public interface
 - SUPPORTING-SOURCE-READING.2.10 — Preserves Perl caller continuation and local value-block returns.
 - SUPPORTING-SOURCE-READING.2.3.2 — Preserves fixed empty parameters and complete bodies.
 - SUPPORTING-SOURCE-READING.2.3.1 — Verifies target, selector and chain across three selector forms.
-- SUPPORTING-SOURCE-READING.2.2 — Retains attached bare fluent blocks and owns separate compiler and recognition gaps.
 - SESSION-STARTUP-READING.87.4 — Preserves grouped numeric values and corrects grouped-index diagnostics.
 
 ## History

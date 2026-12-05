@@ -710,6 +710,22 @@ Child:
 Input `b` returns `"b"` and input `a` returns `null`. Use an explicit
 edge after another member on the same line.
 
+When inspecting a spec with the comparison grammar `spec_file`, the first
+member after the header can carry nested braces. The same applies to a
+physical-line member.
+
+```spec
+Top:: Child[second].return(match_text()) { if(1) { return("marked") } return(2) }
+Child:
+ second=/b/
+```
+
+The comparison node retains the complete source of its `code` value.
+
+```json
+{"code":"{ if(1) { return(\"marked\") } return(2) }","fluent":".return(match_text())","index":"second","source_form":"bare","target":"Child","type":"bare_edge"}
+```
+
 A lifecycle marker followed by a fluent call keeps its lifecycle meaning at
 the start of a member line, with or without spaces or tabs. Labels that
 begin with a marker, such as `IChild`, still name child rules.

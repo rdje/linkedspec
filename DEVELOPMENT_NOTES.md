@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-05 — match Rust comparison prefixes and braced suffixes separately
+
+The matcher composes RGX captures for the authored structural patterns and
+retains the match with the earliest start and authored slot. The five CLI
+comparison fixture and 41 Rust checks pass. `.2.16` tracks the public RGX
+behavior with the original combined pattern.
+
 ## 2026-12-05 — retain literal braces inside a helper pattern
 
 The Perl operand check accepts a closing brace without a corresponding

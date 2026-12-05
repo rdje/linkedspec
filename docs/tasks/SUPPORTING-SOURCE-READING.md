@@ -22,15 +22,11 @@ from runtime signoff. Existing startup and backend repairs remain open.
 - Exact selectors: prefixes `conf/`, `tablescript/`, `noncore/`, `specs/`, `ebnf/`.
 - All 158 baseline modes/blobs/current bytes are unchanged: 25,612 LF delimiters, 25,613 fragments, 964,256 bytes; no empty or binary member.
 - Twenty-one groups contain 174 disjoint inclusive line ranges, bounded by 1500 fragments /65536 bytes each. Smaller output windows remain mandatory.
-- Original baseline ranges remain below as inventory. .0 retires further configuration/TableScript reading; .4 narrows remaining work to exact Required reading scope overlays in .1.17-.1.19. Historical application code/data and grammar fixtures are retained without manual reading credit. Crossing constructs retain explicit suffix ownership.
-- No complete baseline-range reading is credited from earlier startup source records; isolated diagnostics and references do not establish exhaustive physical coverage.
-- Current disposition under .0/.4: one historical group complete; seventeen groups explicitly superseded. Required current grammar reading is three files/five ranges/629 fragments/96781 bytes in .1.17-.1.19. Preserve every original Scope/digest, all files/tests and existing repair owners. See docs/knowledge/current-supporting-grammar-dependencies.md for role evidence and exact replay.
-- Retrieve Knowledge before interpreting source; use LinkedSpec Toolbox probes before diagnosing specification behavior. Do not classify historical syntax as a new defect by inspection alone.
-- Preserve executable/file provenance and qualified legacy versus supported behavior. Do not run historical adapters or arbitrary configuration side effects merely to read them.
-- ADR0123 supersedes blanket startup reading for ordinary repairs. `.3/.4/.5` retain their separate startup audit scope. ADR0120 records the historical .2.6 and reading closeout exceptions. Reuse compatible dependency products.
-- Commit each verified reading child; synchronize current evidence, memory, roadmaps and relevant book understanding. Keep prior task bodies and immutable history exact.
-- Route new durable facts to their canonical Knowledge owners; related reading can share a coherent fact card. Do not create one card per slice by convention or pack unrelated evidence to evade limits.
-- Remeasure every candidate against existing controls; this decomposition changes no capacity limit and does not extend ADR0118 into an unlimited allowance.
+- Original inventory, digests, files and tests stay intact. .0 retires configuration and TableScript reading. .4 narrows current overlays to .1.17-.1.19, with explicit suffix ownership. Historical fixtures and isolated diagnostics receive no complete-range credit.
+- .0/.4 disposition: one historical group complete and seventeen superseded. Current reading covers three files, five ranges, 629 fragments and 96781 bytes. The role and exact replay live in `docs/knowledge/current-supporting-grammar-dependencies.md`.
+- Check Knowledge and Toolbox before diagnosing. Preserve executable provenance and avoid running historical adapters while reading.
+- ADR0123 governs repair scope. Startup .3/.4/.5 retain their audit scope. ADR0120 records the exact historical exceptions for .2.6 and reading closeout. Reuse compatible dependency products.
+- Keep immutable history exact. Commit each verified slice with the current task, memory, roadmap, Knowledge and book. Existing capacity controls and ADR0118 remain binding.
 - Exact inventory/range replay: `docs/knowledge/supporting-source-reading-coverage.md`.
 
 ## Task Tree
@@ -335,7 +331,7 @@ from runtime signoff. Existing startup and backend repairs remain open.
   Status: `pending`
   Goal: Repair and verify supporting-source findings.
   Dependencies: Source and tool evidence. ADR0123 governs scope.
-  Children: `.2.1` through `.2.15`.
+  Children: `.2.1` through `.2.16`.
   Verification: Leaf checks first. Close the parent after designated verification.
   Commit: `pending`
 
@@ -538,11 +534,21 @@ from runtime signoff. Existing startup and backend repairs remain open.
   - [x] **LOCKSTEP** — Handbook example and adjacent repair owners.
 
 - ID: `SUPPORTING-SOURCE-READING.2.9`
-  Status: `pending`
-  Goal: Repair Rust comparison matches for nested bodies and mixed slash calls.
-  Dependencies: Public RGX only. Exact edge and function reproducers are in the grammar-drift and function audit cards.
-  Acceptance: Verify both edge starts, signatures, full bodies and following rules using the published interface.
-  Commit: `pending`
+  Status: `done`
+  Activation commit: `568f03b5eddc4bbd4168a6923e1e336ba3104bfb`.
+  Verification tier: `focused`
+  Focused checks: Matched Rust regression, 41 Rust checks, five CLI ASTs and handbook.
+  Canonical trigger: Parent and final push.
+  Claim verification: none: Exact AST and capture cases.
+  Verification: Both starts, full bodies, labels and spans pass. `.2.16` owns the direct RGX failure.
+  Commit: `SUPPORTING-SOURCE-READING.2.9: preserve complete Rust comparison bodies`.
+  Acceptance Checklist (.2.9):
+  - [x] **REPRODUCE / ISSUE** — Missing or shortened Rust comparison nodes.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The combined RGX slot loses its braced match.
+  - [x] **FIX** — Match the authored prefix and body through separate public calls.
+  - [x] **ADDRESSED (verified)** — Nested functions, both edge starts and mixed slash.
+  - [x] **NO REGRESSION** — Authored order, capture spans and malformed recovery.
+  - [x] **LOCKSTEP** — Handbook and exact dependency evidence.
 
 - ID: `SUPPORTING-SOURCE-READING.2.10`
   Status: `done`
@@ -714,6 +720,13 @@ from runtime signoff. Existing startup and backend repairs remain open.
   - [x] **NO REGRESSION** — Nonmatch, division and false-terminator controls.
   - [x] **LOCKSTEP** — Handbook and audit card.
 
+- ID: `SUPPORTING-SOURCE-READING.2.16`
+  Status: `pending`
+  Goal: Verify upstream RGX composition of label classes and braced bodies.
+  Dependency: An RGX maintainer. Public reproducers remain in the grammar-drift and function audit cards.
+  Acceptance: Hand off the cases and verify corrected public behavior. Local comparison is repaired by `.2.9`.
+  Commit: `pending`
+
 - ID: `SUPPORTING-SOURCE-READING.3`
   Status: `done`
   Activation commit: `51fa104fe3b8cff023bb9272e17e4f2a222f9ecf`.
@@ -745,7 +758,7 @@ from runtime signoff. Existing startup and backend repairs remain open.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `SUPPORTING-SOURCE-READING.2.9` | `pending` | Preserve complete Rust comparison matches through the public regex interface. |
+| 1 | `SUPPORTING-SOURCE-READING.2.3` | `pending` | Verify completed function grammar work at the canonical boundary. |
 
 ## Decisions
 
@@ -754,7 +767,7 @@ from runtime signoff. Existing startup and backend repairs remain open.
 
 ## Blockers
 
-- `.2.9` tracks the public RGX mismatch. Historical fixtures remain outside maintenance scope.
+- `.2.16` awaits an RGX maintainer. Historical fixtures remain outside maintenance scope.
 
 ## Verification Log
 

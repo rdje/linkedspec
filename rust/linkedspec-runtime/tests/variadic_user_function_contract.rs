@@ -3,7 +3,7 @@
 use linkedspec_core::compiler::compile;
 use linkedspec_core::types::CompiledSpec;
 use linkedspec_core::validation::validate;
-use linkedspec_runtime::engine::Engine;
+use linkedspec_runtime::engine::{Engine, ExecutionOptions};
 use linkedspec_runtime::source_emitter::{
     GeneratedPlanRow, classify_generated_rule_family, emit_rust_source, execute_generated_parser,
 };
@@ -32,6 +32,64 @@ fn fixture_source() -> String {
         .as_str()
         .expect("fixture spec_source")
         .to_string()
+}
+
+#[test]
+fn comparison_keeps_complete_function_and_bare_edge_bodies() {
+    let grammar = include_str!("../../../specs/spec.spec");
+    let source = r#"Root::
+fn fixed(value) { return([/(8, 2), matches(value, /word}/)]) }
+fn collect(value, ...rest) { return({{value}}) }
+Top:: Child[second].return(match_text()) { if(1) { return("inline") } return(2) }
+ I綿.return(match_text()) { if(1) { return("physical") } return(2) }
+Child: /x/
+Broken::
+fn 9invalid(value) { return(1) }
+fn unfinished(value) { return(matches(value, /}/))
+Next: /n/
+"#;
+    let actual = Engine::new(compile_source(grammar))
+        .execute_value(source, &ExecutionOptions::new())
+        .expect("evaluate the comparison grammar");
+    let paragraphs = actual.as_array().expect("comparison paragraphs");
+    let labels: Vec<_> = paragraphs
+        .iter()
+        .map(|paragraph| paragraph[0]["label"].as_str().unwrap())
+        .collect();
+    assert_eq!(labels, ["Root", "Top", "Child", "Broken", "Next"]);
+    assert_eq!(paragraphs[0].as_array().unwrap().len(), 3);
+    assert_eq!(
+        paragraphs[0][1],
+        json!({
+            "type": "function_definition", "name": "fixed", "params": "value",
+            "body": "{ return([/(8, 2), matches(value, /word}/)]) }"
+        })
+    );
+    let variadic = &paragraphs[0][2];
+    assert_eq!(variadic["name"], "collect");
+    assert_eq!(variadic["signature"]["positional_params"], json!(["value"]));
+    assert_eq!(variadic["signature"]["rest_param"], "rest");
+    assert_eq!(variadic["body"], "{ return({{value}}) }");
+    for (node, target, selector, text) in [
+        (&paragraphs[1][1], "Child", json!("second"), "inline"),
+        (&paragraphs[1][2], "I綿", Value::Null, "physical"),
+    ] {
+        assert_eq!(
+            node,
+            &json!({
+                "type": "bare_edge", "target": target, "index": selector,
+                "fluent": ".return(match_text())", "source_form": "bare",
+                "code": format!("{{ if(1) {{ return(\"{text}\") }} return(2) }}")
+            })
+        );
+    }
+    assert!(
+        paragraphs[3]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|node| { node["type"] != "function_definition" })
+    );
 }
 
 #[test]

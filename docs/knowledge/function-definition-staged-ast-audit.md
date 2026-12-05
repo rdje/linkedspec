@@ -130,9 +130,10 @@ first slash through a negative lookahead whose continuation branches contain
 an alternation. Independent inverse assertions fix the isolated lexical token.
 With the token first in the brace alternation, the isolated body also matches.
 The full function prefix with its ASCII identifier classes still produces the
-short match. Replacing those classes with `\w+` makes the probe pass, but
-changes the accepted first character. `.2.9` owns the exact comparison result
-through the public RGX interface. No dependency pins changed.
+short match. Replacing those classes with `\w+` makes the probe pass and
+also broadens the accepted first character. `.2.9` preserves the authored
+signature and body separately through the public RGX interface. `.2.16`
+retains the direct dependency reproduction.
 
 ## December 5 — grouped comma-pattern execution
 

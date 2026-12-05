@@ -180,9 +180,11 @@ The slash in `/(8, 2)` starts a division call,
 and the later slashes enclose the regex. Parsing with `spec_file` gives
 `has_brace` the exact `body` value `{ return(matches(value, /}/)) }`. Quoted
 text, escaped regex delimiters and line comments also keep their original
-text. If the declaration is missing its closing brace, the comparison parser
-can still recognize a following rule header. Rust has a separate limitation
-with nested blocks in variadic bodies. [Current parser limits](../overview/project-status.md)
+text. A declaration such as `fn collect(value, ...rest) { return({{value}}) }`
+retains the `body` value `{ return({{value}}) }` and the variadic signature.
+If the declaration is missing its closing brace, the comparison parser can
+still recognize a following rule header. Perl, Rust, Dart, Julia, and Lua
+agree on these comparison cases.
 
 ### Callable-codeblock literal and dynamic call (five-backend construction and invocation)
 

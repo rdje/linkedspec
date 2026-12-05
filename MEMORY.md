@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `c0044168d7a2b8fb2984d210ed26db79c4b13f62` — clean activation for grouped regex braces.
-- latest_completed_leaf: `SUPPORTING-SOURCE-READING.2.15`, subject `SUPPORTING-SOURCE-READING.2.15: preserve grouped regex braces in Perl helpers`.
-- active_work_unit: `SUPPORTING-SOURCE-READING.2.9` owns Rust comparison matching on nested bodies and mixed slash calls.
+- activation_commit: `568f03b5eddc4bbd4168a6923e1e336ba3104bfb` — clean activation for Rust comparison body matching.
+- latest_completed_leaf: `SUPPORTING-SOURCE-READING.2.9`, subject `SUPPORTING-SOURCE-READING.2.9: preserve complete Rust comparison bodies`.
+- active_work_unit: `SUPPORTING-SOURCE-READING.2.3` owns canonical verification of the completed function grammar repairs.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Reproduce the exact Rust comparison gaps through the published RGX API, preserving accepted labels and malformed-source recovery.
+- next_action: Prepare the function grammar parent closeout and run the canonical gate against the exact staged candidate.
 - in_flight_uncommitted: None.
-- latest_checkpoint: Supporting .2.15 repairs Perl grouped regex braces. .2.14 corrects primary execution and four comparison CLIs. .2.3 and .2.12.4 retain deferred verification.
-- current_home: `docs/tasks/SUPPORTING-SOURCE-READING.md`, `docs/knowledge/self-hosted-grammar-ast-drift.md`, and the function audit card own the Rust reproductions.
+- latest_checkpoint: Supporting .2.9 matches five CLI comparison ASTs and 41 Rust checks. .2.12.4 retains edge verification and .2.16 the upstream RGX reproduction.
+- current_home: `docs/tasks/SUPPORTING-SOURCE-READING.md` and `docs/knowledge/self-hosted-grammar-ast-drift.md` own function grammar verification.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

@@ -1,6 +1,6 @@
 ---
 id: self-hosted-grammar-ast-drift
-title: "Self-hosted grammar omits accepted syntax and loses AST fields; Perl literal interpolation is also exposed"
+title: "Self-hosted grammar fidelity repairs and remaining literal interpolation gap"
 answers:
   - "is spec.spec still relevant to current LinkedSpec"
   - "does spec.spec cover final codeblock function definitions"
@@ -13,8 +13,9 @@ answers:
   - "why is the capture_gaps directive AST value empty"
   - "does Perl interpolate sigils in double quoted action literals"
   - "what repairs own the current self hosted grammar drift"
+  - "how does Rust preserve nested bodies in comparison matches"
 date: 2026-09-13
-status: typed final-codeblock declarations, attached fluent text and optional capture projections repaired
+status: typed declarations, attached fluent text, optional captures and Rust comparison bodies repaired
 tags: [spec, self-hosting, grammar, ast, captures, lifecycle, functions, perl, literals, SUPPORTING-SOURCE-READING]
 evidence: "SUPPORTING-SOURCE-READING.1.18 establishes the dated source and parser comparisons below. SUPPORTING-SOURCE-READING.2.1 adds omission-sensitive staged definition recurrence in t/variadic_user_function_contract.t. The remaining repair owners are listed below."
 reverify: "bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/variadic_user_function_contract.t t/standalone_lifecycle_block_self_hosted_contract.t"
@@ -91,11 +92,27 @@ alone reproduces a related boundary failure on `Child { if (1) { return(1) } ret
 Changing `[ ]*` to a literal space or `\s*` matches the entire subject using
 the same named recursion. Both existing RGX library builds gave the same
 result. Replacing the canonical horizontal repetitions with simple
-alternations in an isolated copy still dropped the nested edge. The current
-repair consumes the capture on routes that find it. The .2.9 owner will verify
-the supported public dependency remedy and the complete consumer fixture.
-The December 5 ReasonBraid lookup found no visible RGX peer. This record
-retains the upstream reproduction for delivery when its maintainer is reachable.
+alternations in an isolated copy still dropped the nested edge. These are
+historical comparison failures. `.2.9` repairs LinkedSpec's match composition.
+The December 5 ReasonBraid directory had no visible RGX maintainer. `.2.16`
+retains the upstream reproduction for delivery when its owner is reachable.
+
+## Rust comparison bodies — 2026-12-05
+
+The Rust matcher compiles the authored prefix and named braced body separately
+through the public RGX API for the comparison function and bare-fluent forms.
+It combines their captures and absolute UTF-8 byte spans. Earliest start and
+authored slot order still select the match. A complete body can replace a
+shorter native match at the same start in the same slot.
+
+The exact preimage lost later paragraphs after a shortened mixed-slash body.
+The focused fixture now agrees byte for byte across five primary CLIs. It
+covers nested function and attached edge bodies, a named selector, a Unicode
+target, and the next header after an unclosed declaration. Run
+`bash tools/run_cargo_local.sh test --manifest-path rust/Cargo.toml --locked --offline -p linkedspec-runtime --test variadic_user_function_contract`
+and the same package's `--lib helpers::regex_engine` tests for slot and span
+controls. Direct RGX probes using the original combined pattern reproduce the
+underlying problem tracked in `.2.16`.
 
 ## Bare fluent selector participation — 2026-12-05
 
@@ -154,8 +171,8 @@ reduced pattern matches `collect{value}` and misses `collect{{value}}`.
 
 Replacing `[A-Za-z_]\w*` with `collect` or `\w+` matches both. The reduced
 control isolates an interaction between a preceding character class and a
-nested body. `.2.9` owns the Rust comparison repair for bare fluent and
-variadic bodies together with its cited public probes.
+nested body. `.2.9` repairs the comparison matcher by issuing independent
+prefix and body matches. `.2.16` retains the direct public reproduction.
 
 ## Perl direct function statement boundary — 2026-12-05
 

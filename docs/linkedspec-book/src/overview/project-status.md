@@ -436,21 +436,15 @@ Bare fluent nodes retain exact attached text in `code` and keep the chain
 separate from the optional selector. The worked example shows an attached
 conditional and its comparison node. [Bare child members](../user-model/rule-modes-and-parse-modes.md#bare-child-members-derive-edge-ownership)
 
-**Known self-hosted grammar fidelity gaps**
-
-| Input | Current limitation | Repair owner |
-| --- | --- | --- |
-| A bare fluent block or a variadic function body with an inner block | The Rust comparison route can omit the edge or declaration. | Supporting `.2.9` |
-| A division call before a regex literal in a function | The Rust comparison route can shorten the body and omit the next rule. | Supporting `.2.9` |
-
 Numbered captures compact absent groups. Named reads preserve the optional
 bare selector and the fixed or variadic function fields. The comparison grammar
 keeps lifecycle fluents on indented member lines and preserves their complete
 source text. Fixed and variadic function declarations preserve braces inside
 ordinary regex literals, including escaped delimiters. Explicit fluent edges
 also retain raw action text. The definition parser used by Perl and Rust keeps a
-division call and a later regex on the same line. The comparison AST agrees
-on Perl, Dart, Julia, and Lua for these declarations.
+division call and a later regex on the same line. The five comparison CLIs
+agree on the checked declarations and attached edges, including nested bodies
+and a following rule after an unclosed declaration.
 
 Perl matches grouped regex operands such as `/(a,b),c}/` in inline lifecycle
 blocks and user functions. [Regex braces in rule blocks](../dsl/action-and-lifecycle-placement.md#regex-braces-in-rule-blocks)
@@ -492,12 +486,9 @@ complete inner body. The grammar supplies body text and parsing instructions
 for the registry's later body parse. Self-hosted nodes preserve the complete
 braced body for zero-argument and rest-only declarations. A fixed empty
 signature has `params: null`. A rest-only signature has no fixed parameters,
-keeps its rest name, and has minimum arity 0. Supporting `.2.7` owns the
-separate regex-brace capture repair identified in July.
-
-Rust's `spec_file` comparison can omit a variadic declaration whose body
-contains nested braces. The same declaration executes through Rust's
-primary parser. Supporting `.2.9` owns the comparison gap.
+keeps its rest name, and has minimum arity 0. In Rust, the comparison parser
+matches the authored function signature and recursive body separately so the
+complete declaration is available to the AST projection.
 
 The retained plugin grammar similarly returns `foo { 1 + 2 }` as the mapping
 `foo` to the body string ` 1 + 2 `. Legacy callback construction belongs to the
