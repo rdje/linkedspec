@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Self-hosted grammar work resumes with typed final codeblock declarations.
+Self-hosted grammar work moves to attached blocks on bare fluent edges.
 
 ## Latest Completed Slice
 
-PERL-TRACE-UNICODE-SINK.2 removes warnings from the compiler's handler-reference rewrite.
+SUPPORTING-SOURCE-READING.2.1 preserves typed function definitions with full body source and staged spans.
 
 ## Next Action
 
-Reproduce omission of typed final-codeblock declarations under SUPPORTING-SOURCE-READING.2.1.
+Compare two attached bodies on bare fluent edges under SUPPORTING-SOURCE-READING.2.2.
 
 ## Recent Completions
 
+- SUPPORTING-SOURCE-READING.2.1 — Retains typed declaration bodies and staged provenance in the self-hosted tree.
 - PERL-TRACE-UNICODE-SINK.2 — Loads the warning-enabled compiler quietly and preserves emitted child calls.
 - PERL-TRACE-UNICODE-SINK.1 — Encodes decoded trace text for raw sinks and preserves configured consoles.
 - SESSION-STARTUP-READING.87.4 — Preserves grouped numeric values and corrects grouped-index diagnostics.
@@ -29,7 +30,6 @@ Reproduce omission of typed final-codeblock declarations under SUPPORTING-SOURCE
 - LUA-STARTUP-READING.2.4.2 — Independently verifies diagnostic sink events and quiet streams on both runtimes.
 - LUA-STARTUP-READING.2.1.25 — Dates Lua span-dispatch admission and scopes the fixture proof.
 - LUA-STARTUP-READING.2.1.24 — Dates write vivification admission and verifies the binding-state guidance.
-- LUA-STARTUP-READING.2.1.23 — Dates the former dormant consumer's admission and verifies its current commands.
 
 ## History
 

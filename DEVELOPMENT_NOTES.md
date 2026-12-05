@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-05 — preserve self-hosted typed function declarations
+
+The self-hosted grammar uses named signature fields and linked open/close
+edges for typed functions. Source slices retain nested braces and lexical
+islands. The returned shell matches the dedicated grammar's staged shape.
+Primary compilation keeps normalization and dispatch through its registry.
+
 ## 2026-12-05 — escape literal braces in the Perl handler rewrite
 
 The compiler matches handler-table braces as literal characters. The cold

@@ -3,10 +3,10 @@
 ## Metadata
 
 - Tree ID: `SUPPORTING-SOURCE-READING`
-- Status: `active` / required reading and formal startup .3.7 closeout complete; checker repaired; six grammar/literal repair roots remain open
+- Status: `active` / supporting reading, checker and typed declaration repairs complete
 - Roadmap lane: `Session required reading / SESSION-STARTUP-READING.3.7`
 - Created: `2026-09-13`
-- Last updated: `2026-09-13`
+- Last updated: `2026-12-05`
 - Owner: repo-local workflow
 - Decomposition owner: `SESSION-STARTUP-READING.3.7.0`
 
@@ -27,7 +27,7 @@ from runtime signoff. Existing startup and backend repairs remain open.
 - Current disposition under .0/.4: one historical group complete; seventeen groups explicitly superseded. Required current grammar reading is three files/five ranges/629 fragments/96781 bytes in .1.17-.1.19. Preserve every original Scope/digest, all files/tests and existing repair owners. See docs/knowledge/current-supporting-grammar-dependencies.md for role evidence and exact replay.
 - Retrieve Knowledge before interpreting source; use LinkedSpec Toolbox probes before diagnosing specification behavior. Do not classify historical syntax as a new defect by inspection alone.
 - Preserve executable/file provenance and qualified legacy versus supported behavior. Do not run historical adapters or arbitrary configuration side effects merely to read them.
-- Ordinary source repairs retain remaining startup prerequisites. ADR0120 explicitly authorizes only .2.6 before-reading checker correction with focused proof and the separate focused supporting-reading closeout. Reuse compatible dependency products; reading requires no RGX/PGEN compilation.
+- ADR0123 supersedes blanket startup reading for ordinary repairs. `.3/.4/.5` retain their separate startup audit scope. ADR0120 records the historical .2.6 and reading closeout exceptions. Reuse compatible dependency products.
 - Commit each verified reading child; synchronize current evidence, memory, roadmaps and relevant book understanding. Keep prior task bodies and immutable history exact.
 - Route new durable facts to their canonical Knowledge owners; related reading can share a coherent fact card. Do not create one card per slice by convention or pack unrelated evidence to evade limits.
 - Remeasure every candidate against existing controls; this decomposition changes no capacity limit and does not extend ADR0118 into an unlimited allowance.
@@ -334,21 +334,32 @@ from runtime signoff. Existing startup and backend repairs remain open.
 - ID: `SUPPORTING-SOURCE-READING.2`
   Status: `pending`
   Goal: Own every newly established supporting-source defect or documentation gap through repair and verification.
-  Dependencies: Each finding has exact source/tool evidence; implementation retains startup .3/.4/.5 prerequisites.
+  Dependencies: Exact source/tool evidence and scoped startup under ADR0123.
   Acceptance: Reconcile existing repair owners first; add bounded actionable nodes before new diagnostic or repair changes. Reading and logging never close a defect.
   Children: `.2.1`, `.2.2`, `.2.3`, `.2.4`, `.2.5`, `.2.6`, `.2.7`
-  Verification: .1.18 owns five grammar/literal roots with seven repair leaves plus checker drift .2.6. .1.19 reconciles the July zero-argument finding with .2.3.2 and adds the confirmed historical regex-body repair .2.7. Six grammar/literal roots/eight concrete repair leaves and the checker remain open; no source fix or defect closure.
+  Verification: .2.1 and .2.6 are complete. .1.18 and .1.19 preserve original defect intake. .2.2 owns the next repair.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.2.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `4d04114fb983b0cde8fcc16e9cc9ea3bff51a33a`.
+  Verification tier: `focused`
+  Focused checks: Matched preimage RED, Perl definition and lifecycle tests, exact five-CLI AST comparison, Unicode/mirror check and rendered/executed book example.
+  Canonical trigger: Final clean push boundary under ADR0073. Existing definition contract repaired in the diagnostic grammar.
+  Claim verification: none: Exact contract fixture results, with no new measurement.
   Goal: Preserve accepted typed final-codeblock definitions in the canonical self-hosted AST.
-  Intake owner: `.1.18` complete source reading and bounded LinkedSpec descriptor/parser/generated-source probes.
-  Confirmed evidence: spec.spec dispatch/function productions195–215 omit a typed form; dedicated user_function_definition.spec22–107 recognizes it. Six controls register one primary Perl function each; typed-final and typed-only each produce no self-hosted function node. Fixed/variadic controls remain recognized.
-  Dependencies: .1.18 owns diagnosis/intake; implementation retains SESSION-STARTUP-READING .3/.4/.5 prerequisites. Preserve existing unrelated repair owners.
-  Acceptance: Use the accepted signature/declaration contract and staged-body provenance; preserve fixed, variadic and malformed-definition behavior. Do not add a second hardcoded permanent grammar owner. Assert typed-only/fixed-plus-typed AST signature and body fidelity, primary registration and governed consumers; include omission-sensitive recurrence. Run applicable milestone proof without gratuitous unchanged dependency builds. Focused changed-surface/direct-dependent checks govern ordinary repairs; designated verification and push boundaries follow ADR 0073.
-  Verification: Confirmed open; exact dated replay and source mechanism in docs/knowledge/self-hosted-grammar-ast-drift.md.
-  Commit: `pending`
+  Dependencies: .1.18 diagnosis, ADR0032 typed declaration, ADR0123 scoped reading.
+  Acceptance: Preserve final-only signatures, staged provenance and body spans for both typed forms. Preserve fixed, variadic and malformed controls. Keep the permanent production in `specs/spec.spec` and verify primary registration.
+  Verification: `LinkedSpec::Get` reproduced both omissions at `4d04114fb`. `prove -Iperl` definition and lifecycle tests PASS. Five primary CLIs agree on the exact mixed AST. Replay, controls and implementation in `docs/knowledge/self-hosted-grammar-ast-drift.md`.
+  Commit: `SUPPORTING-SOURCE-READING.2.1: preserve self-hosted typed function declarations`.
+
+  Acceptance Checklist (.2.1):
+  - [x] **REPRODUCE / ISSUE** — Both typed forms disappear from the tree.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `specs/spec.spec` dispatch lacks the typed shell.
+  - [x] **FIX** — Emit the typed staged definition on the balanced close.
+  - [x] **ADDRESSED (verified)** — Exact staged records and source slices.
+  - [x] **NO REGRESSION** — Neighboring parts, legacy signatures and primary invocation.
+  - [x] **LOCKSTEP** — Status and pipeline example updated and rendered.
 
 - ID: `SUPPORTING-SOURCE-READING.2.2`
   Status: `pending`

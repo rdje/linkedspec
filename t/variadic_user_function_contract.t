@@ -54,6 +54,82 @@ is_deeply(
  'self-hosted grammar emits the adopted version-2 signature',
 );
 
+subtest 'self-hosted final-codeblock declarations retain staged definition records' => sub {
+ my $with_fixed_body = <<'BODY';
+
+ // A closing brace } in a slash comment
+ # Another closing brace } in a hash comment
+ if (match(value, /}/)) { return(callback()) }
+ return(cat("}", '{'))
+BODY
+ my $typed_only_body = ' return(callback()) ';
+ my $definitions = "fn apply(value, callback: codeblock) {$with_fixed_body}\n"
+  . "Root::\n fn run(callback: codeblock) {$typed_only_body}\n"
+  . "Child: /x/\n";
+
+ my $definition_parser = LinkedSpec::get_parser('user_function_definition');
+ my $dedicated_ast = $definition_parser->(\$definitions);
+ my $paragraphs = $self_hosted_parser->(\$definitions);
+ my @parts = map { @$_ } @$paragraphs;
+ is_deeply(
+  [map { $_->{type} } @parts],
+  [qw(function_definition rule function_definition rule regex)],
+  'typed definitions in the preamble and after a header preserve adjacent parts',
+ );
+
+ my @typed = grep { $_->{type} eq 'function_definition' } @parts;
+ is_deeply(\@typed, $dedicated_ast, 'both typed definitions match the dedicated staged shell exactly');
+ is_deeply(
+  [map { [$_->{name}, $_->{fixed_params}, $_->{parameter_kinds}, $_->{body_source}] } @typed],
+  [
+   ['apply', ['value'], {callback => 'codeblock'}, $with_fixed_body],
+   ['run', [], {callback => 'codeblock'}, $typed_only_body],
+  ],
+  'accepted signatures and complete inner body text survive independently of the dedicated parser',
+ );
+ for my $definition (@typed) {
+  my $span = $definition->{body_span};
+  is(
+   substr($definitions, $span->{start}, $span->{end} - $span->{start}),
+   $definition->{body_source},
+   "$definition->{name} body span addresses the exact input slice",
+  );
+ }
+
+ my $invalid = "Top::\n"
+  . "fn nonfinal(callback: codeblock, value) { return(value) }\n"
+  . "fn nested(callback: codeblock(value)) { return(1) }\n"
+  . "fn missing(: codeblock) { return(1) }\n"
+  . "fn unknown(callback: closure) { return(1) }\n"
+  . "Following: /x/\n";
+ my @invalid_parts = map { @$_ } @{$self_hosted_parser->(\$invalid)};
+ ok(!grep({ $_->{type} eq 'function_definition' } @invalid_parts), 'malformed signatures acquire no function node');
+ is($invalid_parts[-2]{label}, 'Following', 'a following rule is still visible');
+
+ my $unbalanced = "Top::\n fn unfinished(callback: codeblock) { if (1) { return(callback()) }\n";
+ is_deeply(
+  $self_hosted_parser->(\$unbalanced),
+  [[{type => 'rule', label => 'Top', top => 1, mode => ''}]],
+  'an inner closing brace does not complete an unfinished declaration',
+ );
+
+ my $program = <<'SPEC';
+fn apply(value, callback: codeblock) { return(callback(value)) }
+fn run(callback: codeblock) { return(callback()) }
+Top::
+ I { return([apply("x", {|item| return(item) }), run() { return("y") }]) }
+SPEC
+ my $primary = LinkedSpec::Get(\$program, return_descriptor => 1);
+ is_deeply(
+  [map { [@{$_}{qw(version params arity parameter_kinds)}] } @{$primary->{functions}}{qw(apply run)}],
+  [[3, [qw(value callback)], 2, {callback => 'codeblock'}], [3, ['callback'], 1, {callback => 'codeblock'}]],
+  'the primary descriptor preserves its normalized version-3 records',
+ );
+ my $primary_parser = LinkedSpec::Get(\$program);
+ my $input = '';
+ is_deeply($primary_parser->(\$input), ['x', 'y'], 'the primary runtime still invokes both kinds of declaration');
+};
+
 my $spec = $contract->{fixture}{spec_source};
 my %ctx;
 my $descriptor = LinkedSpec::Get(\$spec, return_descriptor => 1, runtime_ctx_ref => \%ctx);

@@ -14,10 +14,10 @@ answers:
   - "does Perl interpolate sigils in double quoted action literals"
   - "what repairs own the current self hosted grammar drift"
 date: 2026-09-13
-status: confirmed open; five grammar/literal repair roots and seven implementation-and-verification leaves
+status: typed final-codeblock declarations repaired; other owned findings remain
 tags: [spec, self-hosting, grammar, ast, captures, lifecycle, functions, perl, literals, SUPPORTING-SOURCE-READING]
-evidence: "SUPPORTING-SOURCE-READING.1.18 completes canonical spec.spec source reading and dedicated function grammar1–115. Six matched function comparisons, fourteen exact edge AST cases, ten exact mechanism AST cases, three descriptor selection comparisons and three primary literal controls establish the findings below. Descriptor/generated-source evidence identifies each mechanism. SUPPORTING-SOURCE-READING.2.1-.2.5 own repair; none is fixed or closed. No native matrix, gap runtime failure, dependency build or primary typed-function omission is claimed."
-reverify: "Run SUPPORTING_CURRENT_GROUP18 in supporting-source-reading-coverage.md, then the four SELF_HOSTED_* blocks below through the project-data wrapper. They assert the dated defective observations and controls, not repaired behavior; update them with evidence when the owning repairs land."
+evidence: "SUPPORTING-SOURCE-READING.1.18 establishes the dated source and parser comparisons below. SUPPORTING-SOURCE-READING.2.1 adds omission-sensitive staged definition recurrence in t/variadic_user_function_contract.t. The remaining repair owners are listed below."
+reverify: "bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/variadic_user_function_contract.t; run the other SELF_HOSTED_* blocks below for their dated observations"
 ---
 
 # Retained role and limits
@@ -29,25 +29,45 @@ historical application specs. That role is a maintenance obligation, not evidenc
 that every accepted construct is already represented faithfully.
 
 Perl's primary path still uses the bootstrap and dedicated function-definition
-grammar. All six function controls below register exactly one primary function.
-Typed-final and typed-only controls each return one dedicated definition but zero
-self-hosted function nodes. Thus this is self-description/comparison drift; it does
-not remove typed functions from the primary language. Complete self-hosted source
-reading ends at226; dedicated grammar reading currently ends at115, inside its
-malformed-definition error construction. Its remaining suffix belongs to `.1.19`.
+grammar. All six historical function controls below register exactly one primary
+function. The original typed-final and typed-only specimens each returned a dedicated
+definition and were missing from the self-hosted tree.
+
+## Typed final-codeblock repair — 2026-12-05
+
+`spec_file` dispatches the start of a final-codeblock declaration to
+`codeblock_function_definition`. Its named captures keep the optional fixed
+parameters distinct from the final parameter. The child consumes quoted strings,
+comments, regex literals and nested brace islands before its close edge emits
+the version-1 staged definition. An assignment from a bare rule name reads a
+local binding. `definition = call(codeblock_function_definition)` invokes the
+child, and `push(current, definition)` appends its completed result.
+
+The self-hosted typed node has the same `fixed_params`, `codeblock_param`,
+`parameter_kinds`, source text and spans, payload and parse intent as the dedicated
+definition shell. The primary compiler normalizes that shell to its existing
+version-3 outward signature and independently dispatches the body. `spec_file`
+returns paragraph nodes for inspection. The dated six-form RED below can still be
+replayed against `4d04114fb`. Current recurrence lives in
+`t/variadic_user_function_contract.t` and checks exact shapes, source slices,
+neighboring parts, four invalid signatures, an unfinished body and primary
+invocation of both forms.
+The focused CLI comparison feeds that mixed source, including its body islands,
+to `--spec-file specs/spec.spec --top-rule spec_file --input-file` in Perl, Rust,
+Dart, Julia and Lua. The five JSON results agree byte for byte.
 
 # Confirmed repair ownership
 
 | Owner | Observed defect | Demonstrated cause and repair boundary |
 | --- | --- | --- |
-| `.2.1` | `fn probe(value, body: codeblock)` and `fn probe(body: codeblock)` are omitted by the self-hosted AST. | Canonical dispatch/compiled descriptor has only fixed and variadic definition productions. Their parameter patterns omit the dedicated typed grammar's form. Add that accepted form and verify signature/body fidelity. |
+| `.2.1` | The original grammar dropped both final-codeblock declaration forms. | Repaired by the staged definition production above. |
 | `.2.2` | `Child[1].with() { return("a") }` and the corresponding `"b"` body produce identical nodes. | `bare_edge_fluent` captures `blkBEF` but its return action emits no body or raw source. Preserve the attached text and test differing bodies. |
 | `.2.3` | Unindexed fluents, zero-argument functions and rest-only functions shift fields. | Fixed numbered indexes follow optional captures, but the admitted runtime intentionally omits nonparticipating captures. Repair three grammar consumers; preserve runtime semantics. |
 | `.2.4` | `@capture_gaps` produces an empty directive string; the same double-quoted text also becomes empty in a primary action. | Perl literal lowering passes quoted source through, leaving host interpolation in generated code. Repair general literal fidelity and verify directive metadata, rather than only changing that grammar quote. |
 | `.2.5` | A leading space/tab makes `I.return("a")` a bare edge. | The anchored bare pattern consumes indentation and starts earlier than the unanchored lifecycle fluent. Align grammar reservation while preserving normal matcher choice. |
 
-All ids expand under [[SUPPORTING-SOURCE-READING]]. Implementation retains startup
-`.3/.4/.5` prerequisites. Implementation and focused verification share each bounded repair leaf;
+All ids expand under [[SUPPORTING-SOURCE-READING]]. Scoped startup follows ADR0123.
+Implementation and focused verification share each bounded repair leaf;
 `.2.3` has one such leaf per affected production. A separate `.2.6` owns the
 commit checker/registry capacity drift recorded in [[task-partition-capacity-registry-drift]].
 Logging and exact reproduction are not defect closure.
@@ -108,6 +128,9 @@ The four blocks intentionally assert the current defective results alongside
 positive controls. An exit0 confirms reproduction only. They create no production
 source change and require no RGX/PGEN rebuild. Generated parser text is diagnostic
 scratch, not an additional physical source-reading credit.
+
+The `SELF_HOSTED_FUNCTION_COMPARISON` block is the historical omission oracle.
+Use the pre-repair grammar for that block and the current test for repaired behavior.
 
 ```bash
 bash tools/project_data_run.sh env PERL5LIB= perl -Iperl - <<'SELF_HOSTED_FUNCTION_COMPARISON' > .linkedspec-data/scratch/support118/function_grammar_proof.json

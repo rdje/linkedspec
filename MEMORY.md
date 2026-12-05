@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `f5dde95e1f0d9ae713a2faf0d7a2de110c56456b` — clean activation for Perl compiler warnings.
-- latest_completed_leaf: `PERL-TRACE-UNICODE-SINK.2`, subject `PERL-TRACE-UNICODE-SINK.2: escape literal braces in handler rewrite`.
-- active_work_unit: `SUPPORTING-SOURCE-READING.2.1` owns typed final-codeblock declarations in the self-hosted AST.
+- activation_commit: `4d04114fb983b0cde8fcc16e9cc9ea3bff51a33a` — clean activation for self-hosted typed declarations.
+- latest_completed_leaf: `SUPPORTING-SOURCE-READING.2.1`, subject `SUPPORTING-SOURCE-READING.2.1: preserve self-hosted typed function declarations`.
+- active_work_unit: `SUPPORTING-SOURCE-READING.2.2` owns attached blocks in self-hosted bare fluent edges.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Reproduce typed final-codeblock declaration omission under SUPPORTING-SOURCE-READING.2.1 and compare the canonical self-hosted and dedicated grammar routes.
+- next_action: Reproduce attached-block loss with two distinct bodies under SUPPORTING-SOURCE-READING.2.2 and compare the explicit fluent and grouped bare controls.
 - in_flight_uncommitted: None.
-- latest_checkpoint: Perl trace .1 encodes decoded text and .2 keeps compiler loading quiet. Startup .87.4 repairs grouping, .96 bounds legacy discovery and .95/.99 preserve reducer kinds. REPO-HYGIENE.30 retires obsolete renders and .28 publishes GitHub About.
+- latest_checkpoint: Supporting .2.1 preserves both typed declarations with exact staged provenance; focused Perl and five CLI checks pass. Perl trace .1 encodes decoded text and .2 keeps compiler loading quiet. REPO-HYGIENE.30 retires obsolete renders and .28 publishes GitHub About.
 - current_home: `docs/tasks/SUPPORTING-SOURCE-READING.md` and `docs/knowledge/self-hosted-grammar-ast-drift.md` own the next grammar repair.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.

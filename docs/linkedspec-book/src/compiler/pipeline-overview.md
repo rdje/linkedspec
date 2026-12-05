@@ -622,9 +622,30 @@ This stage is still special because LinkedSpec uses a bootstrap grammar to parse
 
 Both the primary Perl parse and the self-hosted diagnostic grammar retain a
 bare edge immediately after a rule header. They also recognize the start of
-a new body line. The diagnostic tree preserves target, selector and attached
-code or fluent text for both placements. See
+a new body line. See
 [bare child members](../user-model/rule-modes-and-parse-modes.md#bare-child-members-derive-edge-ownership).
+
+Use the `spec_file` top rule to inspect final-codeblock declarations in source order.
+
+```bash
+perl -Iperl bin/linkedspec --spec-file specs/spec.spec --top-rule spec_file --input '
+fn apply(value, callback: codeblock) { return(callback(value)) }
+Root::
+ fn run(callback: codeblock) { return(callback()) }
+' | jq -c '[.[][] | select(.type == "function_definition") |
+  {name, fixed_params, codeblock_param, body_source}]'
+```
+
+```json
+[{"name":"apply","fixed_params":["value"],"codeblock_param":"callback","body_source":" return(callback(value)) "},{"name":"run","fixed_params":[],"codeblock_param":"callback","body_source":" return(callback()) "}]
+```
+
+Each node also carries `parameter_kinds`, the whole declaration span,
+and the half-open span of the exact text between the braces. Its `body_payload`
+and `body_parse_job` carry that same text and span. Nested braces and braces
+inside quoted strings, comments, and regex literals stay within the body.
+The diagnostic parse returns staged metadata. The primary compiler normalizes
+the signature to descriptor version 3 and dispatches the body job.
 
 The four self-hosted corpus inputs link to the canonical `specs/spec.spec`.
 The Unicode gate checks their resolved bytes, and the artifact gate

@@ -131,6 +131,10 @@ spec_file::
   if (num_eq(previous_members, 1)) { accept_bare = 1 }
   if (accept_bare) { push(bare_edge_plain, current) }
  }
+ -> codeblock_function_definition {
+  definition = call(codeblock_function_definition);
+  if (is_nonempty(definition)) { push(current, definition) }
+ }
  -> variadic_function_definition { push(variadic_function_definition, current) }
  -> function_definition { push(function_definition, current) }
  -> capture_gaps_directive { push(capture_gaps_directive, current) }
@@ -212,6 +216,86 @@ standalone_lifecycle_block: /(?:\G\s*|(?m:^[ \t]*))(?<blkSLB>\{(?:[^{}"']++|"(?:
  I.return(hash("type", "lifecycle", "marker", "I", "code", entry_group(0), "source_form", "bare"))
 
 # ---- user function definition: `fn name(args) { body }` ----------------------
+codeblock_function_definition: /(?m)^[ \t]*fn[ \t]+(?<name>[A-Za-z_]\w*)\s*\(\s*(?:(?<fixed_params>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s*,\s*)?(?<codeblock_param>[A-Za-z_]\w*)\s*:\s*codeblock\s*\)\s*\{/ /\}/
+ -> function_body_token
+ -> function_body_brace
+ -> codeblock_function_definition[1] {
+  definition_name = entry_named(name);
+  callback_name = entry_named(codeblock_param);
+  params = entry_named(fixed_params).split(/\s*,\s*/).trim_each().filter_nonempty();
+  kinds = { entry_named(codeblock_param) : "codeblock" };
+  parent_path = ["functions", "__pending_source_order__", "body_source"];
+  body_text = capture_slice();
+  body_span = {
+   "start" : entry_end_pos(),
+   "end" : match_start_pos(),
+   "line_start" : entry_end_line(),
+   "line_end" : match_start_line()
+  };
+  return({
+   "type" : "function_definition",
+   "kind" : "user_function_definition",
+   "version" : 1,
+   "name" : definition_name,
+   "fixed_params" : params,
+   "codeblock_param" : callback_name,
+   "parameter_kinds" : kinds,
+   "source_text" : input_slice(entry_start_pos(), -(match_end_pos(), entry_start_pos())),
+   "source_span" : {
+    "start" : entry_start_pos(),
+    "end" : match_end_pos(),
+    "line_start" : entry_start_line(),
+    "line_end" : match_end_line()
+   },
+   "body_source" : body_text,
+   "body_span" : body_span,
+   "body_payload" : {
+    "kind" : "staged_payload",
+    "version" : 1,
+    "node_kind" : "function_definition",
+    "payload_kind" : "function_body",
+    "parent_ast_path" : copy(parent_path),
+    "function_name" : definition_name,
+    "fixed_params" : copy(params),
+    "codeblock_param" : callback_name,
+    "parameter_kinds" : copy(kinds),
+    "text" : body_text,
+    "source_span" : copy(body_span),
+    "provenance" : [{ "kind" : "source_slice", "source_span" : copy(body_span) }]
+   },
+   "body_parse_job" : {
+    "kind" : "parse_job",
+    "version" : 1,
+    "job_id" : cat("parse_job:function_body:", definition_name, ":actionir-body.spec:action_block"),
+    "parent_ast_path" : parent_path,
+    "node_kind" : "function_definition",
+    "payload_kind" : "function_body",
+    "function_name" : definition_name,
+    "fixed_params" : copy(params),
+    "codeblock_param" : callback_name,
+    "parameter_kinds" : copy(kinds),
+    "text" : body_text,
+    "source_span" : copy(body_span),
+    "parser_spec_id" : "actionir-body.spec",
+    "top_rule" : "action_block",
+    "result_policy" : "replace_field",
+    "result_field" : "body_ast",
+    "failure_policy" : "fail",
+    "diagnostic_owner" : "function_body"
+   }
+  })
+ }
+ LX { return_undef() }
+
+function_body_brace: /\{/ /\}/
+ -> function_body_token
+ -> function_body_brace
+ -> function_body_brace[1] { return_undef() }
+
+# Match the body shell's quoted text, comments and regex literals before braces.
+function_body_token: /"(?:\\.|[^"])*"|'(?:\\.|[^'])*'|\/\/[^\n]*|#[^\n]*|\/(?:\\.|[^\/\\\n])+\/[A-Za-z]*/
+ I.return_undef()
+
 variadic_function_definition: /fn[ \t]+([A-Za-z_]\w*)\s*\((?:([A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s*,\s*)?\.\.\.([A-Za-z_]\w*)\)\s*(?<blkVFN>\{(?:[^{}"']++|"(?:\\.|[^"])*+"|'(?:\\.|[^'])*+'|(?&blkVFN))*+\})/
  I {
   return({

@@ -427,12 +427,12 @@ its indexed target and complete action text: the quoted brace does not end the
 block, and the inner block stays balanced. A focused parser probe verifies these
 exact AST values. Parsing that action text does not execute it.
 
-**Known self-hosted grammar fidelity gaps (September 13):** `spec.spec` remains
-useful as a tested self-description and comparison parser. Current probes show
-that its AST is incomplete for accepted typed function definitions and loses or
-misclassifies some fields. The primary Perl parser still registers both
-`fn probe(value, body: codeblock) { return(value) }` and
-`fn probe(body: codeblock) { return(1) }`; the self-hosted comparison omits them.
+The self-hosted tree now preserves `fn probe(value, body: codeblock)` and
+`fn probe(body: codeblock)` with the exact body text and source spans. The
+[compiler pipeline example](../compiler/pipeline-overview.md#stage-4-bootstrap-parse)
+shows how to inspect both declaration forms.
+
+**Known self-hosted grammar fidelity gaps**
 
 | Self-hosted input | Current limitation | Repair owner |
 | --- | --- | --- |

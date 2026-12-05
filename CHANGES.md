@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-05 — preserve self-hosted typed function declarations
+
+The self-hosted tree retains both final-codeblock declaration forms, complete
+body text, and staged source spans. The definition and lifecycle tests pass,
+and the five primary CLIs agree on the mixed source fixture.
+
 ## 2026-12-05 — escape literal braces in the Perl handler rewrite
 
 The Perl compiler loads quietly with global warnings enabled. Generated child
