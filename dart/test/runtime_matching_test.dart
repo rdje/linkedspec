@@ -209,6 +209,33 @@ void main() {
     expect(restOnly.namedCapture('blkVFN'), '{ return(items) }');
   });
 
+  test('retains participating named captures in variadic signatures', () {
+    final parser = RuntimeRegexAlternation.compile([
+      r'''fn[ \t]+([A-Za-z_]\w*)\s*\(\s*(?:(?<params>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s*,\s*)?\.\.\.(?<rest_param>[A-Za-z_]\w*)\s*\)\s*(?<blkVFN>\{(?:[^{}"']++|"(?:\\.|[^"])*+"|'(?:\\.|[^'])*+'|(?&blkVFN))*+\})''',
+    ]);
+
+    final rest = parser.consumeMatch(
+      'fn all(  ...items  ) { return(items) }',
+      0,
+    );
+    expect(rest?.captures, ['all', '', 'items', '{ return(items) }']);
+    expect(rest?.namedCapture('params'), isNull);
+    expect(rest?.namedCapture('rest_param'), 'items');
+    expect(rest?.namedCapture('blkVFN'), '{ return(items) }');
+
+    final fixed = parser.consumeMatch(
+      'fn collect(left, right, ...items) { return([left, right, items]) }',
+      0,
+    );
+    expect(fixed?.namedCapture('params'), 'left, right');
+    expect(fixed?.namedCapture('rest_param'), 'items');
+    expect(fixed?.namedCapture('blkVFN'), '{ return([left, right, items]) }');
+    expect(
+      parser.consumeMatch('fn invalid(... items) { return(items) }', 0),
+      isNull,
+    );
+  });
+
   test('keeps local and entry match registers separate', () {
     final alternation = RuntimeRegexAlternation.compile(['parent', 'child']);
     final parentMatch = alternation.consumeMatch('parent child', 0)!;

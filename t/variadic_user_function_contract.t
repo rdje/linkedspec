@@ -50,10 +50,30 @@ is_deeply(
  'self-hosted grammar preserves fixed and variadic definitions in source order',
 );
 is_deeply(
- $self_hosted_functions[2]{signature},
- $contract->{definitions}[2]{signature},
- 'self-hosted grammar emits the adopted version-2 signature',
+ [map { [$_->{version}, $_->{signature}, $_->{body}] } @self_hosted_functions[1, 2]],
+ [
+  [2, $contract->{definitions}[1]{signature}, '{ return(items) }'],
+  [2, $contract->{definitions}[2]{signature}, '{ return({ "prefix" : prefix, "items" : items }) }'],
+ ],
+ 'self-hosted grammar preserves both variadic signatures and complete bodies',
 );
+
+subtest 'self-hosted variadic definitions accept spaces inside parentheses' => sub {
+ my $program = <<'SPEC';
+fn collect_all(  ...items  ) { return(items) }
+Top::
+ I { return(collect_all()) }
+fn collect_with( left , right , ...items ) { return([left, right, items]) }
+SPEC
+ my @definitions = grep { $_->{type} eq 'function_definition' }
+  map { @$_ } @{$self_hosted_parser->(\$program)};
+ my $dedicated = LinkedSpec::get_parser('user_function_definition')->(\$program);
+ is_deeply(
+  [map { [@{$_}{qw(name version signature)}, $_->{body}] } @definitions],
+  [map { [@{$_}{qw(name version signature)}, '{' . $_->{body_source} . '}'] } @$dedicated],
+  'self-hosted nodes agree with the dedicated shell across a neighboring rule',
+ );
+};
 
 subtest 'self-hosted fixed definitions keep empty parameters separate from their bodies' => sub {
  my $program = <<'SPEC';

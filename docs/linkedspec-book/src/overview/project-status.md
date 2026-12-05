@@ -476,10 +476,15 @@ payload provenance and pending parse-job metadata. For example,
 `fn collect(...args) { return(1) }` has no fixed parameters, rest name `args`, and
 minimum arity 0; `fn zero() { return(1) }` preserves an empty parameter list and
 complete inner body. The grammar supplies body text and parsing instructions
-for the registry's later body parse. The self-hosted zero-argument
-node also preserves the complete braced body and represents the empty
-signature with `params: null`. Supporting `.2.7` owns the separate regex-brace
-capture repair identified in July.
+for the registry's later body parse. Self-hosted nodes preserve the complete
+braced body for zero-argument and rest-only declarations. A fixed empty
+signature has `params: null`. A rest-only signature has no fixed parameters,
+keeps its rest name, and has minimum arity 0. Supporting `.2.7` owns the
+separate regex-brace capture repair identified in July.
+
+Rust's `spec_file` comparison can omit a variadic declaration whose body
+contains nested braces. The same declaration executes through Rust's
+primary parser. Supporting `.2.9` owns the comparison gap.
 
 The retained plugin grammar similarly returns `foo { 1 + 2 }` as the mapping
 `foo` to the body string ` 1 + 2 `. Legacy callback construction belongs to the

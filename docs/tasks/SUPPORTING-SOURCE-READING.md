@@ -337,7 +337,7 @@ from runtime signoff. Existing startup and backend repairs remain open.
   Dependencies: Exact source/tool evidence and scoped startup under ADR0123.
   Acceptance: Reconcile existing repair owners first; add bounded actionable nodes before new diagnostic or repair changes. Reading and logging never close a defect.
   Children: `.2.1`, `.2.2`, `.2.3`, `.2.4`, `.2.5`, `.2.6`, `.2.7`, `.2.8`, `.2.9`, `.2.10`
-  Verification: .2.1, .2.2, .2.3.1, .2.3.2, .2.6 and .2.10 are complete. .2.3.3 owns rest-only captures. .2.8 and .2.9 retain their boundaries.
+  Verification: .2.1, .2.2, .2.3.1–.3, .2.6 and .2.10 have focused proof. .2.8 owns the primary Perl fluent repair.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.2.1`
@@ -390,7 +390,7 @@ from runtime signoff. Existing startup and backend repairs remain open.
   Dependencies: .1.18 owns diagnosis/intake; implementation retains SESSION-STARTUP-READING .3/.4/.5 prerequisites. Preserve existing unrelated repair owners.
   Acceptance: Each of the three production repairs commits with exact AST and direct-consumer recurrence, including primary function registration where relevant. Preserve participating-empty versus absent captures and update the book in each slice; no runtime capture semantic change. Reproducing a defect does not close it.
   Children: `.2.3.1`, `.2.3.2`, `.2.3.3`
-  Verification: Confirmed open; exact dated replay and source mechanism in docs/knowledge/self-hosted-grammar-ast-drift.md.
+  Verification: All three children have focused proof. Parent verification follows implementation under ADR0073.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.2.3.1`
@@ -436,12 +436,24 @@ from runtime signoff. Existing startup and backend repairs remain open.
   - [x] **LOCKSTEP** — Handbook example and task chronology.
 
 - ID: `SUPPORTING-SOURCE-READING.2.3.3`
-  Status: `pending`
-  Goal: Make rest-only variadic function capture access participation-safe.
-  Dependencies: Startup .3/.4/.5 complete; preceding sibling repairs committed with clean handoff where applicable.
-  Acceptance: Preserve empty fixed prefix, rest name, minimum arity zero and complete body, with fixed-prefix variadic controls; update governed mirrors. Add exact repaired AST and direct-consumer recurrence, relevant primary registration controls and public reconciliation in this same slice. Focused changed-surface/direct-dependent checks govern ordinary repairs; designated verification and push boundaries follow ADR 0073.
-  Verification: `pending`
-  Commit: `pending`
+  Status: `done`
+  Activation commit: `2c5acf0501a37101e971c142e00d99f03802418d`.
+  Verification tier: `focused`
+  Focused checks: Matched Perl and Dart RED/GREEN, exact CLI ASTs, mirror check and rendered handbook examples.
+  Canonical trigger: Parent and final push under ADR0073.
+  Claim verification: none: Exact contract cases.
+  Goal: Preserve rest-only variadic definition fields.
+  Acceptance: Retain the empty fixed prefix, rest name, minimum arity, body and fixed-prefix controls for both grammar consumers. Align the mirror and book.
+  Verification: `LinkedSpec::Get` reproduced shifted/missing captures. Shell, primary registry and five flat-body CLI ASTs PASS. .2.9 owns the Rust nested comparison gap.
+  Commit: `SUPPORTING-SOURCE-READING.2.3.3: preserve rest-only variadic captures`.
+
+  Acceptance Checklist (.2.3.3):
+  - [x] **REPRODUCE / ISSUE** — Optional capture shifts rest name and body.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `spec.spec` reads compact numbered fields.
+  - [x] **FIX** — Use named reads and the authored Dart signature prefix.
+  - [x] **ADDRESSED (verified)** — Exact rest-only and padded declarations.
+  - [x] **NO REGRESSION** — Fixed-prefix, fixed, typed and primary controls.
+  - [x] **LOCKSTEP** — Handbook AST and scope records.
 
 - ID: `SUPPORTING-SOURCE-READING.2.4`
   Status: `pending`
@@ -504,10 +516,10 @@ from runtime signoff. Existing startup and backend repairs remain open.
 
 - ID: `SUPPORTING-SOURCE-READING.2.9`
   Status: `pending`
-  Goal: Keep nested bare fluent blocks visible through the Rust comparison route.
+  Goal: Preserve Rust comparison nodes for nested edge and variadic bodies.
   Priority: P2, after the .2.3 capture repairs.
   Dependencies: Public RGX behavior only. See `docs/knowledge/self-hosted-grammar-ast-drift.md`.
-  Acceptance: Preserve nested bodies and selectors under both legal member starts. Verify the small RGX reproducer and exact comparison ASTs. Coordinate any upstream remedy through its published interface.
+  Acceptance: Preserve both edge starts, selectors and variadic signatures. Verify the public RGX reproducers and exact ASTs. Coordinate fixes through the published interface.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.2.10`
@@ -599,7 +611,7 @@ from runtime signoff. Existing startup and backend repairs remain open.
 
 - `2026-09-13` .0: Preserves historical parser-corpus use and narrows reading. Exact fixture proof and scope at `78b3ec030:docs/tasks/SUPPORTING-SOURCE-READING.md`.
 
-- `2026-09-13` .1.1: Supporting reading .1.1 completes 29 windows/24 configuration ranges: 1500 fragments/61165 bytes, 23 files through EOF and case-analysis lines 1–3 only. Exact baseline/current identity and independent 174-range coverage pass; physical reading is 1/21. Canonical path facts distinguish caller design inputs and historical templates from supported runtime proof. No new defect is demonstrated and every previous repair remains open. The director identifies these configurations as historical and limits further reading to current test/spec dependencies. Next .0 audits that reachability before remaining configuration reading; no dependency compilation or canonical gate is required for this ordinary reading slice.
+- `2026-09-13` .1.1: Completes 29 windows/24 historical configuration ranges. Exact range proof and scope at `78b3ec030:docs/tasks/SUPPORTING-SOURCE-READING.md`.
 
 - `2026-09-13` decomposition: Exact baseline/current identity and disjoint range reconstruction pass; physical reading remains 0/21. Startup .3.7.0 owns independent candidate/continuity validation and commit.
 

@@ -301,8 +301,9 @@ function_body_brace: /\{/ /\}/
 function_body_token: /"(?:\\.|[^"])*"|'(?:\\.|[^'])*'|\/\/[^\n]*|#[^\n]*|\/(?:\\.|[^\/\\\n])+\/[A-Za-z]*/
  I.return_undef()
 
-variadic_function_definition: /fn[ \t]+([A-Za-z_]\w*)\s*\((?:([A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s*,\s*)?\.\.\.([A-Za-z_]\w*)\)\s*(?<blkVFN>\{(?:[^{}"']++|"(?:\\.|[^"])*+"|'(?:\\.|[^'])*+'|(?&blkVFN))*+\})/
+variadic_function_definition: /fn[ \t]+([A-Za-z_]\w*)\s*\(\s*(?:(?<params>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s*,\s*)?\.\.\.(?<rest_param>[A-Za-z_]\w*)\s*\)\s*(?<blkVFN>\{(?:[^{}"']++|"(?:\\.|[^"])*+"|'(?:\\.|[^'])*+'|(?&blkVFN))*+\})/
  I {
+  positionals = entry_named(params).split(/\s*,\s*/).trim_each().filter_nonempty();
   return({
    "type" : "function_definition",
    "version" : 2,
@@ -310,12 +311,12 @@ variadic_function_definition: /fn[ \t]+([A-Za-z_]\w*)\s*\((?:([A-Za-z_]\w*(?:\s*
    "signature" : {
     "kind" : "callable_signature",
     "version" : 1,
-    "positional_params" : entry_group(1).split(/\s*,\s*/).trim_each().filter_nonempty(),
-    "rest_param" : entry_group(2),
-    "min_arity" : count(entry_group(1).split(/\s*,\s*/).trim_each().filter_nonempty()),
+    "positional_params" : positionals,
+    "rest_param" : entry_named(rest_param),
+    "min_arity" : count(positionals),
     "max_arity" : undef
    },
-   "body" : entry_group(3)
+   "body" : entry_named(blkVFN)
   })
  }
 

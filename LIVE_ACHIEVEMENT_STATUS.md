@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Self-hosted grammar work moves to rest-only variadic declarations.
+Primary Perl compiler work moves to the attached `with` fluent edge.
 
 ## Latest Completed Slice
 
-SUPPORTING-SOURCE-READING.2.10 keeps unsupported Perl function statements out of the caller's control flow.
+SUPPORTING-SOURCE-READING.2.3.3 preserves the rest-only signature and complete body.
 
 ## Next Action
 
-Compare rest-only and fixed-prefix captures under SUPPORTING-SOURCE-READING.2.3.3.
+Reproduce the Perl edge compile failure and resolve the admitted `with` contract under SUPPORTING-SOURCE-READING.2.8.
 
 ## Recent Completions
 
+- SUPPORTING-SOURCE-READING.2.3.3 — Preserves rest-only and fixed-prefix signatures with their bodies.
 - SUPPORTING-SOURCE-READING.2.10 — Preserves Perl caller continuation and local value-block returns.
 - SUPPORTING-SOURCE-READING.2.3.2 — Preserves fixed empty parameters and complete bodies.
 - SUPPORTING-SOURCE-READING.2.3.1 — Verifies target, selector and chain across three selector forms.
@@ -29,7 +30,6 @@ Compare rest-only and fixed-prefix captures under SUPPORTING-SOURCE-READING.2.3.
 - SESSION-STARTUP-READING.98 — Isolates scalar Array helper inputs and preserves existing Array behavior.
 - SESSION-STARTUP-READING.94 — Keeps numeric constructor inputs decimal and independent of host Array slots.
 - LUA-STARTUP-READING.2.7.3 — Retains malformed statement-control fields alongside runtime rule and function context.
-- LUA-STARTUP-READING.2.6.2 — Verifies exact harray member spans and valid container results on both runtimes.
 
 ## History
 

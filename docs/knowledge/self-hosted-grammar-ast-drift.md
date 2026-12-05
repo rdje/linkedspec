@@ -14,7 +14,7 @@ answers:
   - "does Perl interpolate sigils in double quoted action literals"
   - "what repairs own the current self hosted grammar drift"
 date: 2026-09-13
-status: typed final-codeblock declarations and attached bare fluent AST text repaired
+status: typed final-codeblock declarations, attached fluent text and optional capture projections repaired
 tags: [spec, self-hosting, grammar, ast, captures, lifecycle, functions, perl, literals, SUPPORTING-SOURCE-READING]
 evidence: "SUPPORTING-SOURCE-READING.1.18 establishes the dated source and parser comparisons below. SUPPORTING-SOURCE-READING.2.1 adds omission-sensitive staged definition recurrence in t/variadic_user_function_contract.t. The remaining repair owners are listed below."
 reverify: "bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/variadic_user_function_contract.t t/standalone_lifecycle_block_self_hosted_contract.t"
@@ -136,6 +136,44 @@ prefix and forwards its participating names to the complete match.
 `t/variadic_user_function_contract.t` verifies empty, padded-empty and
 nonempty fixed declarations and their primary registration.
 
+## Rest-only variadic capture participation — 2026-12-05
+
+Before `.2.3.3`, `fn rest(...args) { return(args) }` produced a fixed
+parameter `args` and copied `{ return(args) }` into the rest parameter name.
+Its minimum arity was 1 and its body was null. The optional fixed list was
+absent from the compact numbered captures. `spec_file` now reads the named
+parameters, rest name and braced body. It splits the fixed list once and
+derives the minimum arity from that list. Spaces inside the signature
+parentheses follow the dedicated definition shell.
+
+Dart compiles the authored prefix before the recursive body marker for both
+forms and forwards participating names. The positional adapter still
+supplies the legacy empty placeholder. The Perl recurrence compares both
+variadic shapes with the signature contract and padded declarations with the
+dedicated shell. The Dart recurrence covers participating names, an omitted
+fixed capture and the contiguous rest marker.
+
+The flat-body rest-only and fixed-prefix specimens produce byte-identical
+JSON on all five CLIs. Rust omits a variadic declaration with a nested harray
+body on both the clean `2c5acf050` grammar and the repaired grammar. The
+other four CLIs include the complete node. Rust's primary command executes
+the same declaration and returns the harray. The miss is before handler
+projection. The current and original variadic regexes match the flat body
+through `rgx_core::Regex::find_first`, but miss the nested input. Passing
+only the recursive body pattern matches both bodies.
+
+On public RGX builds `4c2c7a87b5229686` and `555fd1fe6fdc87d7`, this
+reduced pattern matches `collect{value}` and misses `collect{{value}}`.
+
+```regex
+\A[A-Za-z_]\w*(?<body>\{(?:[^{}]++|(?&body))*+\})\z
+```
+
+Replacing `[A-Za-z_]\w*` with `collect` or `\w+` matches both. The reduced
+control isolates an interaction between a preceding character class and a
+nested body. `.2.9` owns the Rust comparison repair for bare fluent and
+variadic bodies together with its cited public probes.
+
 ## Perl direct function statement boundary — 2026-12-05
 
 During zero-argument verification, `fn nested() { if (1) { return("nested") } }` made the top action
@@ -162,7 +200,7 @@ native and fresh cases live in `t/variadic_user_function_contract.t`.
 | --- | --- | --- |
 | `.2.1` | The original grammar dropped both final-codeblock declaration forms. | Repaired by the staged definition production above. |
 | `.2.2` | The original grammar returned identical nodes for distinct bare fluent bodies. | Repaired by the `code` projection above. |
-| `.2.3` | Unindexed fluents, zero-argument functions and rest-only functions shift fields. | Fixed numbered indexes follow optional captures, but the admitted runtime intentionally omits nonparticipating captures. Repair three grammar consumers; preserve runtime semantics. |
+| `.2.3` | Unindexed fluents, fixed zero-argument functions and rest-only functions shifted fields. | The three repaired grammar consumers read named fields after optional captures. The runtime still compacts nonparticipating numbered captures. |
 | `.2.4` | `@capture_gaps` produces an empty directive string; the same double-quoted text also becomes empty in a primary action. | Perl literal lowering passes quoted source through, leaving host interpolation in generated code. Repair general literal fidelity and verify directive metadata, rather than only changing that grammar quote. |
 | `.2.5` | A leading space/tab makes `I.return("a")` a bare edge. | The anchored bare pattern consumes indentation and starts earlier than the unanchored lifecycle fluent. Align grammar reservation while preserving normal matcher choice. |
 
@@ -184,8 +222,8 @@ array directly. The September comparison found these affected outputs:
   fields, and the December comparison confirms the null selector and complete chain.
 - `fn zero() { return(1) }` had params `{ return(1) }` and null body. `.2.3.2`
   verifies the named fields above.
-- `fn rest(...args) { return(1) }` has positional params `["args"]`, rest name
-  `{ return(1) }`, minimum arity1 and null body. Its intended fixed prefix is empty.
+- `fn rest(...args) { return(1) }` had positional params `["args"]`, rest name
+  `{ return(1) }`, minimum arity1 and null body. `.2.3.3` verifies the named fields above.
 
 Fixed-parameter and fixed-prefix variadic controls produce function nodes through
 both grammars. Primary descriptors register one function for all six controls,

@@ -822,13 +822,10 @@ RegExp? _compileSpecStructuralPrefix(
         caseSensitive: caseSensitive,
       );
     case _StructuralRegexKind.specFunctionDefinition:
-      final fixedBody = pattern.indexOf('(?<blkFN>');
-      return RegExp(
-        fixedBody >= 0
-            ? pattern.substring(0, fixedBody)
-            : _specVariadicFunctionPrefixPattern,
-        caseSensitive: caseSensitive,
+      final body = pattern.indexOf(
+        pattern.contains('(?<blkVFN>') ? '(?<blkVFN>' : '(?<blkFN>',
       );
+      return RegExp(pattern.substring(0, body), caseSensitive: caseSensitive);
     case _StructuralRegexKind.squareBrackets:
     case _StructuralRegexKind.ebnfReturnScalar:
     case _StructuralRegexKind.ebnfReturnArray:
@@ -2149,9 +2146,6 @@ bool _isWordCode(int code) {
 int _clampCodeUnitOffset(String input, int offset) {
   return offset.clamp(0, input.length);
 }
-
-const _specVariadicFunctionPrefixPattern =
-    r'fn[ \t]+([A-Za-z_]\w*)\s*\((?:([A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s*,\s*)?\.\.\.([A-Za-z_]\w*)\)\s*';
 
 const _lineFeed = 0x0a;
 const _carriageReturn = 0x0d;

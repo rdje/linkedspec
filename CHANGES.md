@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-05 — preserve rest-only variadic declarations
+
+The self-hosted grammar retains the rest name, empty fixed parameter list,
+minimum arity zero and complete braced body. Padded signatures match the
+dedicated shell, and fixed-prefix variadic declarations retain their shape.
+
 ## 2026-12-05 — contain unsupported Perl function control
 
 Direct statement controls in Perl functions now use the established

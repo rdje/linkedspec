@@ -158,6 +158,13 @@ collect("head")               # prefix = "head", items = []
 collect("head", "a", "b")   # prefix = "head", items = ["a", "b"]
 ```
 
+The self-hosted `spec_file` grammar returns a version-2 function node for
+`fn all_values( ...items ) { return(items) }`. Its `signature` has an empty
+`positional_params` array, the `rest_param` name `items`, `min_arity` of `0`
+and `max_arity` of `null`. The node's `body` is `{ return(items) }`, including
+both braces. For `collect(prefix, ...items)`, `positional_params` contains
+`prefix` and `min_arity` is `1`.
+
 ### Callable-codeblock literal and dynamic call (five-backend construction and invocation)
 
 ADR 0031 adopts callable literals; ADR 0032 adds a final contextual-codeblock parameter declaration:

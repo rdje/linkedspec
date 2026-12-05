@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-05 — preserve variadic capture participation
+
+Named reads keep later fields independent of the optional fixed list. Dart
+uses the authored prefix for both fixed and variadic structural matches,
+forwarding participating names and retaining the positional placeholder.
+Supporting `.2.9` covers the pre-existing Rust nested variadic comparison
+miss. The public RGX probe isolates the character-class prefix interaction.
+
 ## 2026-12-05 — contain unsupported Perl function control
 
 The Perl value-oriented function MVP rejects direct control nodes before
