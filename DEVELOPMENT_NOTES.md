@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-05 — retire superseded review books
+
+The held-file control rejects an active render. Independent allocation
+and file counts match the reviewed plan for six obsolete renders. The
+current book and sibling entries pass the post-removal inventory.
+
 ## 2026-12-05 — confirm the Rust document string-length gap
 
 The shipped grammar accepts the 100-character control and rejects the

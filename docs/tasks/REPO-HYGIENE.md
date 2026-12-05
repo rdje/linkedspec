@@ -6,7 +6,7 @@
 - Status: `active` / .24.1/.24.2 complete; remaining checker/residue work scheduled
 - Roadmap lane: `Overall roadmap — repository maintenance`
 - Created: `2026-06-16`
-- Last updated: `2026-11-18` (monitor/Rust cleanup committed; .24.1 repairs recurring fixture growth)
+- Last updated: `2026-12-05`
 - Owner: repo-local workflow
 
 ## Goal
@@ -40,7 +40,18 @@ the durable handoff state current.
 - ID: `REPO-HYGIENE`
   Status: `in_progress`
   Goal: `Repository hygiene — ignore local artifacts and safely reclaim generated caches`
-  Children: `REPO-HYGIENE.1`, `REPO-HYGIENE.2`, `REPO-HYGIENE.3`, `REPO-HYGIENE.4`, `REPO-HYGIENE.5`, `REPO-HYGIENE.6`, `REPO-HYGIENE.7`, `REPO-HYGIENE.8`, `REPO-HYGIENE.9`, `REPO-HYGIENE.10`, `REPO-HYGIENE.11`, `REPO-HYGIENE.12`, `REPO-HYGIENE.13`, `REPO-HYGIENE.14`, `REPO-HYGIENE.15`, `REPO-HYGIENE.16`, `REPO-HYGIENE.17`, `REPO-HYGIENE.18`, `REPO-HYGIENE.19`, `REPO-HYGIENE.20`, `REPO-HYGIENE.21`, `REPO-HYGIENE.22`, `REPO-HYGIENE.23`, `REPO-HYGIENE.24`, `REPO-HYGIENE.25`, `REPO-HYGIENE.26`, `REPO-HYGIENE.27`, `REPO-HYGIENE.28`, `REPO-HYGIENE.29`, `REPO-HYGIENE.30`
+  Children: `REPO-HYGIENE.1` through `REPO-HYGIENE.31`.
+
+- ID: `REPO-HYGIENE.31`
+  Status: `done`
+  Activation commit: `119ce89e7538af90717d1e30ed2329f9ac20484e`.
+  Goal: Retire obsolete December 5 review-book renders and refresh the daily record.
+  Verification tier: `focused`
+  Focused checks: Held-file refusal, independent stat, exact plan, residue and book.
+  Canonical trigger: Final clean push.
+  Claim verification: `docs/claims/REPO-HYGIENE.31.json`
+  Verification: Six reviewed roots removed. Current render identities and sibling names match.
+  Commit: `REPO-HYGIENE.31: retire superseded December 5 book renders`.
 
 - ID: `REPO-HYGIENE.30`
   Status: `done`

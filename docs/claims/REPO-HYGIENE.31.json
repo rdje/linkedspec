@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "owner": "REPO-HYGIENE.31",
+  "claims": [
+    {
+      "name": "december-five-verified-book-render-disposition",
+      "statement": "The December 5 cleanup removed six superseded mdBook renders, 540 files and 161,193,984 allocated file bytes.",
+      "scope": "The exact reviewed LinkedSpec render roots at 119ce89e. Allocation sums macOS file blocks. The current book and sibling entries were preserved.",
+      "rederive": {
+        "status": "checked",
+        "command": "mkdir -p .linkedspec-data/repo-hygiene-31 && bash tools/run_python_project_data.sh docs/checkpoints/REPO-HYGIENE.31/render_cleanup_recipe.py > .linkedspec-data/repo-hygiene-31/prune_renders.py && bash tools/run_python_project_data.sh .linkedspec-data/repo-hygiene-31/prune_renders.py. Apply only with --apply-plan and the reviewed digest.",
+        "granularity": "Exact same-volume file identities, generated layout, allocation, retained references, process liveness and residue.",
+        "result": "Independent find and /usr/bin/stat agreed on 540 files and 161,193,984 bytes. Review and apply matched plan 03f138610d29632ca7764bdb990a9f82241e40e8ae828e59a278a25026c8d4f7. Selected roots disappeared while the retained render and sibling names matched."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "The selector can remove a render while a same-user reader holds its index open.",
+        "oracle": "The --check-held-file control holds a real selected index and runs the normal inventory in a child.",
+        "red_control": "The child rejected the open lifecycle-indent render as active. After it closed, the same selector reviewed and removed the idle render."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "REPO-HYGIENE.26",
+        "reason": "The authored recipe, guard and exact observation are retained. The deleted generated files, original block allocation and historical process state cannot be replayed. The repair owner handles retained historical reader inputs."
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 # MEMORY
 
-- activation_commit: `9c25615770959d6a18da1becbef32d44dee5dd71` — clean activation for Rust long-string intake.
-- latest_completed_leaf: `SEXPR-DOCUMENT-INTEGRATION.3.0`, subject `SEXPR-DOCUMENT-INTEGRATION.3.0: track Rust long-string rejection`.
+- activation_commit: `119ce89e7538af90717d1e30ed2329f9ac20484e` — clean activation for December 5 artifact cleanup.
+- latest_completed_leaf: `REPO-HYGIENE.31`, subject `REPO-HYGIENE.31: retire superseded December 5 book renders`.
 - active_work_unit: `SUPPORTING-SOURCE-READING.2.12.4` owns canonical edge-body verification.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
 - next_action: Verify the completed Rust and Dart edge-body repairs under .2.12.4 and close the parent with receipt-bound evidence.
@@ -20,7 +20,7 @@
 - discussion_intake: November26 DBIQNP for PARSER-AUTHORING-APIS.1/.8–.10. Reuse rule/function libraries and distinguish static rule parameters from invocation values. Director prefers AST-level macro expansion for debugging and general examples. Consider frozen resolved facts, hygienic names, expansion inspection with invocation/definition origins, node construction, optional schemas, structural queries and provenance-preserving inspection. Grammar-expansion and returned ASTs retain distinct schemas. Carry this into the next authorized authoring intake; product work continues.
 - maintenance: The task evidence collection is near its byte limit. Route detailed Lua review evidence to the canonical card and recheck pressure before staging. Artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain deferred owners. Managed-wrapper setpgid remains SESSION.7-owned.
 - history_intake: On December 2 the director explicitly authorized the .2.28.1 changelog segment, manifest and catalogue pages as canonical archive records. Automatic review accepted the exact files after that authorization. Segment 4921 matches clean `22834cab8` lines 250–460 of `CHANGES.md`. Generated query output and prior proof candidates remain ignored.
-- cleanup: 2026-12-04T21:02:13Z, REPO-HYGIENE.30 retired obsolete book renders and rebuilt the manual. REPO-HYGIENE.26 owns historical reader replay before proof-tree disposal.
+- cleanup: 2026-12-05T22:31:51Z, REPO-HYGIENE.31 retired six obsolete book renders and rebuilt the manual. REPO-HYGIENE.26 owns historical reader replay before proof-tree disposal.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
 - session_health: Continue product defects with focused checks and defer independent verification until implementation finishes.
