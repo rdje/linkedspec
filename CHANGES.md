@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-05 — preserve attached bare fluent blocks
+
+The comparison AST keeps exact attached block text in `code` on bare fluent
+edges. All five CLIs agree on short-body nodes. The existing Rust nested
+recognition gap and Perl fluent `with` compile failure have separate repair owners.
+
 ## 2026-12-05 — preserve self-hosted typed function declarations
 
 The self-hosted tree retains both final-codeblock declaration forms, complete

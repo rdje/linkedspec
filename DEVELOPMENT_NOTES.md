@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-05 — preserve attached bare fluent blocks
+
+The comparison handler projects the existing `blkBEF` capture only when a
+block is present. Dart view assertions now match the authored named fields.
+Separate probes locate the Perl `with` lowering failure and the Rust nested
+recognition failure at its public RGX boundary.
+
 ## 2026-12-05 — preserve self-hosted typed function declarations
 
 The self-hosted grammar uses named signature fields and linked open/close

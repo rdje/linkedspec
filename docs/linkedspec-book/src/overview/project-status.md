@@ -432,25 +432,29 @@ The self-hosted tree now preserves `fn probe(value, body: codeblock)` and
 [compiler pipeline example](../compiler/pipeline-overview.md#stage-4-bootstrap-parse)
 shows how to inspect both declaration forms.
 
+Bare fluent nodes retain exact attached text in `code` and keep the chain
+separate from the optional selector. The worked example shows an attached
+conditional and its comparison node. [Bare child members](../user-model/rule-modes-and-parse-modes.md#bare-child-members-derive-edge-ownership)
+
 **Known self-hosted grammar fidelity gaps**
 
 | Self-hosted input | Current limitation | Repair owner |
 | --- | --- | --- |
-| `Child[1].with() { return("a") }` | Changing the attached body to `"b"` leaves the same AST; the body is lost. | Supporting `.2.2` |
-| `Child.with()` | The chain is put in the index field. | Supporting `.2.3` |
+| A bare fluent block containing an inner brace pair | The Rust comparison route can omit the whole edge. Perl, Dart, Julia, and Lua retain the matched body. | Supporting `.2.9` |
 | `fn zero() { return(1) }` | Body text shifts into the parameter field. | Supporting `.2.3` |
 | `fn rest(...args) { return(1) }` | Rest name/body and minimum arity are wrong. | Supporting `.2.3` |
 | `fn probe(value) { return(matches(value, /}/)) }` | The function body truncates at the regex brace. The dedicated parser preserves it. | Supporting `.2.7` |
 | An indented `I.return("a")` | Classified as a bare edge rather than lifecycle `I`. | Supporting `.2.5` |
 
-Typed-definition coverage belongs to supporting `.2.1`. Optional capture groups
-explain the shifted fields: absent groups are omitted from numbered capture
+Optional capture groups explain the shifted fields. Absent groups are omitted from numbered capture
 results, so the grammar must account for that established behavior. Indentation
 explains the lifecycle selection: the bare pattern starts earlier. Explicit
 fluent edges retain raw action text, and explicit/standalone brace lifecycle
-controls remain correct. These observations concern the comparison AST; they do
-not establish equivalent primary execution failures. Each repair has concrete
-implementation and verification tasks and remains open.
+controls remain correct. The table concerns comparison ASTs.
+
+The primary Perl compiler reports a host syntax error when `.with()` has an
+attached block on a bare or explicit fluent edge. Attached `.if(1)` and value-context
+`with` execute through the primary parser. Supporting `.2.8` owns the fluent-edge repair.
 
 **Known Perl string-literal fidelity gap (September 13):** a primary action
 returning `"@capture_gaps"` currently returns an empty string; returning the

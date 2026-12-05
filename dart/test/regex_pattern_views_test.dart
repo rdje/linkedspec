@@ -129,8 +129,12 @@ void main() {
         '=> Child.trim() $block',
         {'chBF': '.trim()', 'blkBF': block},
       ),
-      ('bare_edge_block', 'Child $block', {'blkBE': block}),
-      ('bare_edge_fluent', 'Child.trim() $block', {'blkBEF': block}),
+      ('bare_edge_block', 'Child $block', {'targets': 'Child', 'blkBE': block}),
+      (
+        'bare_edge_fluent',
+        'Child.trim() $block',
+        {'target': 'Child', 'chain': '.trim()', 'blkBEF': block},
+      ),
       ('lifecycle_block_line', 'LS $block', {'blkLBL': block}),
       ('lifecycle_block', 'LS $block', {'blkLB': block}),
       (
@@ -184,7 +188,13 @@ void main() {
         expect(raw.namedGroup(entry.key), entry.value);
       }
       if (name == 'bare_edge_fluent') {
-        expect(raw.groups([1, 2, 3, 4]), ['Child', null, '.trim()', block]);
+        expect(raw.groups([1, 2, 3, 4, 5]), [
+          null,
+          'Child',
+          null,
+          '.trim()',
+          block,
+        ]);
       }
       expect(compiled.seekMatch(subject, 0)!.named, named);
       final copy = RuntimeRegexAlternative.fromPattern(

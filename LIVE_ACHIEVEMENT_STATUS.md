@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Self-hosted grammar work moves to attached blocks on bare fluent edges.
+Self-hosted grammar work moves to participation-safe bare fluent captures.
 
 ## Latest Completed Slice
 
-SUPPORTING-SOURCE-READING.2.1 preserves typed function definitions with full body source and staged spans.
+SUPPORTING-SOURCE-READING.2.2 preserves attached block text in bare fluent nodes.
 
 ## Next Action
 
-Compare two attached bodies on bare fluent edges under SUPPORTING-SOURCE-READING.2.2.
+Verify the existing named-capture repair under SUPPORTING-SOURCE-READING.2.3.1.
 
 ## Recent Completions
 
+- SUPPORTING-SOURCE-READING.2.2 — Retains attached bare fluent blocks and owns separate compiler and recognition gaps.
 - SUPPORTING-SOURCE-READING.2.1 — Retains typed declaration bodies and staged provenance in the self-hosted tree.
 - PERL-TRACE-UNICODE-SINK.2 — Loads the warning-enabled compiler quietly and preserves emitted child calls.
 - PERL-TRACE-UNICODE-SINK.1 — Encodes decoded trace text for raw sinks and preserves configured consoles.
@@ -29,7 +30,6 @@ Compare two attached bodies on bare fluent edges under SUPPORTING-SOURCE-READING
 - LUA-STARTUP-READING.2.5.2 — Verifies quoted boundaries and generated quote equivalence on both runtimes.
 - LUA-STARTUP-READING.2.4.2 — Independently verifies diagnostic sink events and quiet streams on both runtimes.
 - LUA-STARTUP-READING.2.1.25 — Dates Lua span-dispatch admission and scopes the fixture proof.
-- LUA-STARTUP-READING.2.1.24 — Dates write vivification admission and verifies the binding-state guidance.
 
 ## History
 

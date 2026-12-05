@@ -14,10 +14,10 @@ answers:
   - "does Perl interpolate sigils in double quoted action literals"
   - "what repairs own the current self hosted grammar drift"
 date: 2026-09-13
-status: typed final-codeblock declarations repaired; other owned findings remain
+status: typed final-codeblock declarations and attached bare fluent AST text repaired
 tags: [spec, self-hosting, grammar, ast, captures, lifecycle, functions, perl, literals, SUPPORTING-SOURCE-READING]
 evidence: "SUPPORTING-SOURCE-READING.1.18 establishes the dated source and parser comparisons below. SUPPORTING-SOURCE-READING.2.1 adds omission-sensitive staged definition recurrence in t/variadic_user_function_contract.t. The remaining repair owners are listed below."
-reverify: "bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/variadic_user_function_contract.t; run the other SELF_HOSTED_* blocks below for their dated observations"
+reverify: "bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/variadic_user_function_contract.t t/standalone_lifecycle_block_self_hosted_contract.t"
 ---
 
 # Retained role and limits
@@ -56,12 +56,70 @@ The focused CLI comparison feeds that mixed source, including its body islands,
 to `--spec-file specs/spec.spec --top-rule spec_file --input-file` in Perl, Rust,
 Dart, Julia and Lua. The five JSON results agree byte for byte.
 
+## Primary Perl fluent `with` statement gap — 2026-12-05
+
+`.2.8` owns a compiler failure found during `.2.2` verification. For `Top::`
+followed by `Child[1].with() { return("marked") }` and `Child:` with `/a/`
+and `second=/b/`, `LinkedSpec::Get` records `rule_handler_compile` near `) {`.
+The explicit `-> Child[1].with()` twin produces the same failure.
+`BootstrapSpec::Core::_render_method_call_chain` puts the rule label into the
+helper call and attaches the block. The following lowering probe retains
+`with(Child) { return "marked" }`, which the Perl host compiler rejects.
+
+```bash
+bash tools/project_data_run.sh env PERL5LIB= perl -Iperl -MLinkedSpec -e '
+ print scalar LinkedSpec::call_spec_handler_subst("Top",
+   q{with(Child) { return("marked") }}), "\n";'
+```
+
+Substituting `.if(1)` in either edge returns `"marked"` on input `b`.
+`Child[1] { return(with(match_text()) { return("marked") }) }` also returns
+`"marked"`. The repair owner checks the admitted statement and value contracts
+before changing primary compilation. The self-hosted repair concerns the
+retained source fields in its inspection tree.
+
+## Attached blocks on bare fluents — 2026-12-05
+
+At `78b3ec030`, the authored `.spec` captures `blkBEF`. The generated
+handler returns the target, selector, chain and source form. The exact
+test distinguishes two bodies plus nested, quoted, header-rest and unindexed
+spelling. `bare_edge_fluent` now adds `code` when `blkBEF` contains a block.
+The test also covers plain and explicit edge records. The current named
+selector and chain reads come from `7186055aa`. The directly affected Dart
+regex views now assert those names and the optional `inline_bare` and selector
+positions observed through the public match API.
+
+The focused short-body fixture returns byte-identical JSON from all five
+primary CLIs with `--spec-file specs/spec.spec --top-rule spec_file`. A nested
+body is preserved by Perl, Dart, Julia and Lua. Rust drops that entire edge
+at `78b3ec030` and with the `.2.2` projection applied. Both legal member starts
+show the miss, including nested braces with no quotes or internal newlines.
+`.2.9` owns that recognition gap.
+
+The Rust miss occurs before the handler runs. An isolated rule with only the
+bare fluent pattern also misses the nested specimen. The published RGX API
+alone reproduces a related boundary failure on `Child { if (1) { return(1) } return(2) }`.
+`Regex::compile` followed by `find_first` fails to match this pattern:
+
+```regex
+\AChild[ ]*(?<block>\{(?:[^{}]++|(?&block))*\})\z
+```
+
+Changing `[ ]*` to a literal space or `\s*` matches the entire subject using
+the same named recursion. Both existing RGX library builds gave the same
+result. Replacing the canonical horizontal repetitions with simple
+alternations in an isolated copy still dropped the nested edge. The current
+repair consumes the capture on routes that find it. The .2.9 owner will verify
+the supported public dependency remedy and the complete consumer fixture.
+The December 5 ReasonBraid lookup found no visible RGX peer. This record
+retains the upstream reproduction for delivery when its maintainer is reachable.
+
 # Confirmed repair ownership
 
 | Owner | Observed defect | Demonstrated cause and repair boundary |
 | --- | --- | --- |
 | `.2.1` | The original grammar dropped both final-codeblock declaration forms. | Repaired by the staged definition production above. |
-| `.2.2` | `Child[1].with() { return("a") }` and the corresponding `"b"` body produce identical nodes. | `bare_edge_fluent` captures `blkBEF` but its return action emits no body or raw source. Preserve the attached text and test differing bodies. |
+| `.2.2` | The original grammar returned identical nodes for distinct bare fluent bodies. | Repaired by the `code` projection above. |
 | `.2.3` | Unindexed fluents, zero-argument functions and rest-only functions shift fields. | Fixed numbered indexes follow optional captures, but the admitted runtime intentionally omits nonparticipating captures. Repair three grammar consumers; preserve runtime semantics. |
 | `.2.4` | `@capture_gaps` produces an empty directive string; the same double-quoted text also becomes empty in a primary action. | Perl literal lowering passes quoted source through, leaving host interpolation in generated code. Repair general literal fidelity and verify directive metadata, rather than only changing that grammar quote. |
 | `.2.5` | A leading space/tab makes `I.return("a")` a bare edge. | The anchored bare pattern consumes indentation and starts earlier than the unanchored lifecycle fluent. Align grammar reservation while preserving normal matcher choice. |
@@ -78,10 +136,10 @@ Logging and exact reproduction are not defect closure.
 captures; an absent optional group is omitted, and subsequent values compact.
 [[rust-capture-group-helper-indexing]] records that backend-neutral contract.
 `LinkedRE::_build_match_info` preserves it, and dumped handlers access the resulting
-array directly. Consequently these self-hosted outputs are currently wrong:
+array directly. The September comparison found these affected outputs:
 
-- `Child.with()` has index `.with()` and fluent `()`; `Child[1].with()` retains
-  index `1` and fluent `.with()` correctly.
+- `Child.with()` had index `.with()` and fluent `()`. `7186055aa` now uses named
+  fields, and the December comparison confirms the null selector and complete chain.
 - `fn zero() { return(1) }` has params `{ return(1) }` and null body.
 - `fn rest(...args) { return(1) }` has positional params `["args"]`, rest name
   `{ return(1) }`, minimum arity1 and null body. Its intended fixed prefix is empty.

@@ -665,6 +665,25 @@ Child:
 Input `b` returns `"b"` and input `a` returns `null`.
 `Child[second].return(match_text())` produces the same results.
 
+A fluent conditional accepts a block after `.if(...)`.
+
+```spec
+Top::
+ Child[second].if(1) { return("marked") }
+Child:
+ /a/
+ second=/b/
+```
+
+Input `b` returns `"marked"`. The `spec_file` comparison parser preserves the
+edge's target, selector, chain, and exact block text.
+
+```json
+{"code":"{ return(\"marked\") }","fluent":".if(1)","index":"second","source_form":"bare","target":"Child","type":"bare_edge"}
+```
+
+The `code` field appears when the edge has an attached block.
+
 Perl and Lua also recognize a bare edge as the first member after the rule
 header. This example uses a named selector and a fluent action.
 

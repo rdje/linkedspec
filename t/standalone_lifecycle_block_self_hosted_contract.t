@@ -71,4 +71,70 @@ for my $marker (qw(I LS LE LX E EX IT)) {
  ok(!exists($ast->[0][1]{targets}), "$marker is never projected as a bare-edge target");
 }
 
+subtest 'bare fluent edges retain optional attached block text' => sub {
+ my $bare = {
+  type => 'bare_edge',
+  target => 'Child',
+  index => '1',
+  fluent => '.with()',
+  source_form => 'bare',
+ };
+ for my $value (qw(a b)) {
+  my $body = qq[{ return("$value") }];
+  my $ast = parse_source("Top::\n Child[1].with() $body\n");
+  is_deeply($ast->[0][1], {%$bare, code => $body}, "indexed fluent retains the $value body");
+ }
+
+ my $nested = <<'BLOCK';
+{
+ if (1) { return("}") }
+ return('{')
+}
+BLOCK
+ chomp $nested;
+ my $inline = parse_source("Top:: Child[second].with() $nested\nFollowing: /b/\n");
+ is_deeply(
+  $inline->[0][1],
+  {%$bare, index => 'second', code => $nested},
+  'header-rest member retains the named selector and complete string-aware nested block',
+ );
+ is($inline->[1][0]{label}, 'Following', 'a following paragraph remains independent');
+
+ my $unindexed = parse_source("Top::\n Child.with() $nested\n");
+ is_deeply(
+  $unindexed->[0][1],
+  {%$bare, index => undef, code => $nested},
+  'an absent selector preserves its null value and leaves the chain and block intact',
+ );
+ is_deeply(parse_source("Top::\n Child[1].with()\n")->[0][1], $bare, 'a bare fluent without a block keeps its original fields');
+ is_deeply(
+  parse_source("Top::\n Child[1].with() {}\n")->[0][1],
+  {%$bare, code => '{}'},
+  'an empty attached block retains its braces',
+ );
+
+ my $body = '{ return("control") }';
+ for my $case (['->', 'action_edge'], ['=>', 'blind_edge']) {
+  my ($operator, $type) = @$case;
+  my $edge = "$operator Child.with() $body";
+  is_deeply(
+   parse_source("Top::\n $edge\n")->[0][1],
+   {type => $type, target => 'Child', fluent => '1', raw => $edge},
+   "$type fluent keeps its complete raw source",
+  );
+ }
+ is_deeply(
+  parse_source("Top::\n Child[1] | Other $body\n")->[0][1],
+  {type => 'bare_edge', targets => 'Child[1] | Other', code => $body, source_form => 'bare'},
+  'a grouped bare edge retains its shared block field',
+ );
+
+ for my $member ('Child[1]', '-> Child[1]') {
+  my $source = "Top::\n $member.if(1) { return(\"marked\") }\nChild:\n /a/\n second=/b/\n";
+  my $runtime = LinkedSpec::Get(\$source);
+  my $input = 'b';
+  is($runtime->(\$input), 'marked', "$member primary parser executes the attached conditional");
+ }
+};
+
 done_testing();

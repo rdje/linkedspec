@@ -3,7 +3,7 @@
 ## Metadata
 
 - Tree ID: `SUPPORTING-SOURCE-READING`
-- Status: `active` / supporting reading, checker and typed declaration repairs complete
+- Status: `active` / reading complete, grammar repairs ongoing
 - Roadmap lane: `Session required reading / SESSION-STARTUP-READING.3.7`
 - Created: `2026-09-13`
 - Last updated: `2026-12-05`
@@ -336,8 +336,8 @@ from runtime signoff. Existing startup and backend repairs remain open.
   Goal: Own every newly established supporting-source defect or documentation gap through repair and verification.
   Dependencies: Exact source/tool evidence and scoped startup under ADR0123.
   Acceptance: Reconcile existing repair owners first; add bounded actionable nodes before new diagnostic or repair changes. Reading and logging never close a defect.
-  Children: `.2.1`, `.2.2`, `.2.3`, `.2.4`, `.2.5`, `.2.6`, `.2.7`
-  Verification: .2.1 and .2.6 are complete. .1.18 and .1.19 preserve original defect intake. .2.2 owns the next repair.
+  Children: `.2.1`, `.2.2`, `.2.3`, `.2.4`, `.2.5`, `.2.6`, `.2.7`, `.2.8`, `.2.9`
+  Verification: .2.1, .2.2 and .2.6 are complete. .2.3.1 owns named capture reconciliation. .2.8 and .2.9 own the primary Perl and Rust findings.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.2.1`
@@ -362,14 +362,25 @@ from runtime signoff. Existing startup and backend repairs remain open.
   - [x] **LOCKSTEP** — Status and pipeline example updated and rendered.
 
 - ID: `SUPPORTING-SOURCE-READING.2.2`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `78b3ec030534b0a2bb1f9c06a85bd98fbe87be77`.
+  Verification tier: `focused`
+  Focused checks: Matched RED, Perl self-hosted and primary controls, Dart same-line and regex views, five CLI short-body ASTs, nested comparison and exact book example.
+  Canonical trigger: Final clean push under ADR0073. Diagnostic AST fidelity and directly affected expectations.
+  Claim verification: none: Exact contract cases and distinguishing controls.
   Goal: Preserve optional attached blocks in self-hosted bare fluent edges.
-  Intake owner: `.1.18` complete source reading and bounded LinkedSpec descriptor/parser/generated-source probes.
-  Confirmed evidence: spec.spec171 captures blkBEF but172 returns no body/raw field. Two indexed bare fluent inputs differing in attached return text produce identical ASTs. Explicit action/blind fluents preserve raw text and grouped bare blocks preserve code.
-  Dependencies: .1.18 owns diagnosis/intake; implementation retains SESSION-STARTUP-READING .3/.4/.5 prerequisites. Preserve existing unrelated repair owners.
-  Acceptance: Preserve complete string-aware nested block text and existing target/chain semantics; consume the established canonical AST contract rather than silently dropping syntax. Compare at least two different bodies and absent-body, explicit fluent and grouped-block controls; cover indexed/unindexed forms jointly with .2.3 and update public examples. Focused changed-surface/direct-dependent checks govern ordinary repairs; designated verification and push boundaries follow ADR 0073.
-  Verification: Confirmed open; exact dated replay and source mechanism in docs/knowledge/self-hosted-grammar-ast-drift.md.
-  Commit: `pending`
+  Dependencies: .1.18 diagnosis, scoped startup under ADR0123, exact named-capture and primary edge controls.
+  Acceptance: Retain exact nested block text, selectors and fluent chains. Compare two bodies plus absent, unindexed, header-rest, explicit and grouped controls. Verify the supported primary edge, Dart regex views and book example.
+  Verification: `LinkedSpec::Get` and `prove -Iperl` reproduce the four preimage omissions. Focused Perl and Dart checks PASS. Five CLIs match short-body bytes. Exact evidence in `docs/knowledge/self-hosted-grammar-ast-drift.md`.
+  Commit: `SUPPORTING-SOURCE-READING.2.2: preserve attached bare fluent blocks`.
+
+  Acceptance Checklist (.2.2):
+  - [x] **REPRODUCE / ISSUE** — Four attached bodies omit `code`.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The generated `specs/spec.spec` handler drops the captured `blkBEF`.
+  - [x] **FIX** — Emit the optional capture in `code`.
+  - [x] **ADDRESSED (verified)** — Exact body recurrences PASS on supported matches.
+  - [x] **NO REGRESSION** — Plain, grouped, explicit and primary conditional controls.
+  - [x] **LOCKSTEP** — Handbook example and bounded status updated.
 
 - ID: `SUPPORTING-SOURCE-READING.2.3`
   Status: `pending`
@@ -457,6 +468,22 @@ from runtime signoff. Existing startup and backend repairs remain open.
   Verification: Confirmed open by four matched current comparisons: fixed and fixed-prefix variadic bodies with /}/ both truncate at the regex brace in spec.spec; quoted-brace twins and all four dedicated body strings remain exact. The self-hosted monolithic body regex protects quotes/nested braces but has no regex token boundary; dedicated linked regex_literal shields it. Existing July evidence is retained in function-definition-staged-ast-audit; .1.19 records exact replay there.
   Commit: `pending`
 
+- ID: `SUPPORTING-SOURCE-READING.2.8`
+  Status: `pending`
+  Goal: Keep attached `with` at Perl fluent edges out of invalid host Perl.
+  Priority: P2, after the current self-hosted grammar repairs.
+  Evidence: Bare and explicit attached `with` fail in generated `Top` compilation. `.if(1)` and value-context `with` pass. See `docs/knowledge/self-hosted-grammar-ast-drift.md`.
+  Acceptance: Follow the admitted edge/helper contract. Lower accepted forms or return a typed diagnostic at the appropriate boundary. Verify both ownership forms, contextual value and structured fluent controls.
+  Commit: `pending`
+
+- ID: `SUPPORTING-SOURCE-READING.2.9`
+  Status: `pending`
+  Goal: Keep nested bare fluent blocks visible through the Rust comparison route.
+  Priority: P2, after the .2.3 capture repairs.
+  Dependencies: Public RGX behavior only. See `docs/knowledge/self-hosted-grammar-ast-drift.md`.
+  Acceptance: Preserve nested bodies and selectors under both legal member starts. Verify the small RGX reproducer and exact comparison ASTs. Coordinate any upstream remedy through its published interface.
+  Commit: `pending`
+
 - ID: `SUPPORTING-SOURCE-READING.3`
   Status: `done`
   Activation commit: `51fa104fe3b8cff023bb9272e17e4f2a222f9ecf`.
@@ -513,10 +540,10 @@ from runtime signoff. Existing startup and backend repairs remain open.
 
 ## Verification Log
 
-- `2026-09-13` .1: Supporting reading .1 and startup .3.7 close under ADR0120 after the exact checker correction at1d6e8fe51. Independent reconstruction preserves all158 original sources/174 ranges: required reading629 fragments/96,781 bytes, historical reading1,500/61,165 and explicit omissions23,484/806,310. Three reading commits/five required ranges/nineteen windows retain exact source, activation and node evidence. Six grammar/literal repair roots/nine pending nodes remain unchanged; only the checker defect is repaired. Current registry limits remain fixed. PNT continues at startup .3.8 for the160 conformance/test/Unicode entries; later source reading, formal book/policy prerequisites and canonical boundaries remain.
-- `2026-09-13` .2.6: Supporting .2.6 applies the exact director-approved task checker correction under ADR0120: existing aggregate ceilings92,000 lines/10,485,760 bytes and all three member/file limits now agree with the real registry on every run. Original source produces four agreement errors; applied source passes syntax,37 self-tests,50 detached registry cases and actual partition validation. Registry limits and runtime sources remain unchanged. Six grammar/literal repair roots remain open. Required supporting reading and its independent audit are complete; authorized focused parent closeout follows separately, then startup .3.8.
-- `2026-09-13` .3: Independent committed coverage/source/repair audit and exact proposed-checker syntax/37+50 controls pass; no parent closure or production change.
-- `2026-09-13` .1.19: Supporting .1.19 reads two complete windows/255 fragments/8134 bytes and finishes user_function_definition.spec. All three required grammar groups are physically read: five ranges/629 fragments/96781 bytes. The unchanged dedicated AST fixture passes 44 assertions; six exact signature/body/payload/job controls pass. Four matched body comparisons confirm the July self-hosted regex-brace truncation finding; new .2.7 owns its repair, while the older zero-argument audit is linked to .2.3.2. Six grammar/literal repair roots with eight repair leaves and the separate checker owner .2.6 remain open. All original sources, exclusions and earlier repair evidence remain; next .3 independently reconciles supporting reading and routes startup continuation.
+- `2026-09-13` .1: ADR0120 closes supporting reading with exact scope reconciliation. Full verification record at `78b3ec030:docs/tasks/SUPPORTING-SOURCE-READING.md`.
+- `2026-09-13` .2.6: ADR0120 repairs checker agreement. Full verification record at `78b3ec030:docs/tasks/SUPPORTING-SOURCE-READING.md`.
+- `2026-09-13` .3: Independent audit and exact checker proposal controls pass.
+- `2026-09-13` .1.19: Dedicated grammar reading completes and .2.7 owns regex-brace capture. Exact evidence and scope at `78b3ec030:docs/tasks/SUPPORTING-SOURCE-READING.md`.
 
 - `2026-09-13` .1.18: Supporting .1.18 completes ten windows/two required ranges: 195 fragments/62203 bytes, finishing spec.spec and reading user_function_definition.spec1–115. Six function comparisons, fourteen edge AST cases, ten mechanism AST cases, three selection comparisons and three literal controls establish five grammar/literal repair roots with seven concrete repair leaves: typed self-description, attached blocks, optional captures, Perl literal fidelity and lifecycle precedence. Primary typed functions remain registered; no repair is closed. Two of three required grammar groups are read (374 fragments/88647 bytes); .1.19 retains 255 fragments/8134 bytes. Historical exclusions, all original sources/tests and earlier repair owners remain intact. Next .1.19 finishes the dedicated function grammar.
 
