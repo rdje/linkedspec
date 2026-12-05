@@ -319,8 +319,8 @@ variadic_function_definition: /fn[ \t]+([A-Za-z_]\w*)\s*\((?:([A-Za-z_]\w*(?:\s*
   })
  }
 
-function_definition: /fn[ \t]+([A-Za-z_]\w*)\s*\(([A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)?\)\s*(?<blkFN>\{(?:[^{}"']++|"(?:\\.|[^"])*+"|'(?:\\.|[^'])*+'|(?&blkFN))*+\})/
- I.return(hash("type", "function_definition", "name", entry_group(0), "params", entry_group(1), "body", entry_group(2)))
+function_definition: /fn[ \t]+([A-Za-z_]\w*)\s*\(\s*(?<params>[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)?\s*\)\s*(?<blkFN>\{(?:[^{}"']++|"(?:\\.|[^"])*+"|'(?:\\.|[^'])*+'|(?&blkFN))*+\})/
+ I.return(hash("type", "function_definition", "name", entry_group(0), "params", entry_named(params), "body", entry_named(blkFN)))
 
 # ---- split / mark marker: `@capture_slice`, `@capture_from_here`, `@move_pos`, `@mark(name)`
 split_marker: /@[ \t]*(?:capture_slice|capture_from_here|move_pos|mark[ \t]*\([ \t]*(\w+)[ \t]*\))/

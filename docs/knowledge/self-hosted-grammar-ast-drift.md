@@ -125,6 +125,34 @@ and named selectors at the header boundary and exercises each primary
 selection. The focused five-CLI comparison retains the same three shapes
 and the neighboring attached body.
 
+## Fixed function parameter participation — 2026-12-05
+
+The pre-repair `fn zero()` node put its body in `params` and carried `null`
+in `body`. The handler used positional fields after the optional parameter
+capture. Named `params` and `blkFN` now preserve `null` for empty parameters
+and the complete braced body. Padded empty signatures follow the dedicated
+shell's whitespace convention. The Dart adapter compiles the authored fixed
+prefix and forwards its participating names to the complete match.
+`t/variadic_user_function_contract.t` verifies empty, padded-empty and
+nonempty fixed declarations and their primary registration.
+
+## Perl conditional returns in user functions — 2026-12-05
+
+`.2.10` owns a primary Perl defect found during zero-argument verification.
+With `fn nested() { if (1) { return("nested") } }`, the top action
+`I { return(["left", nested(), "right"]) }` returns `"nested"` as the entire
+parser result. Assignment and `cat` callers show the same premature return.
+A plain function body `return("plain")` preserves the calling array.
+
+`LinkedSpec::Get` preserves the whole staged body and its nested RETURN in
+the descriptor. The emitted caller places the conditional in a Perl `do`
+block. Its host `return` exits the surrounding parser handler. With `if (0)`
+followed by `return("fallthrough")`, the staged AST includes both statements,
+but emitted code uses the unsupported helper fallback and produces a null
+element. The repair belongs in the user-function lowering at
+`perl/LinkedSpec/ActionIR/MethodLowering.pm`, with matched caller-continuation
+and function-return controls.
+
 # Confirmed repair ownership
 
 | Owner | Observed defect | Demonstrated cause and repair boundary |
@@ -151,7 +179,8 @@ array directly. The September comparison found these affected outputs:
 
 - `Child.with()` had index `.with()` and fluent `()`. `7186055aa` now uses named
   fields, and the December comparison confirms the null selector and complete chain.
-- `fn zero() { return(1) }` has params `{ return(1) }` and null body.
+- `fn zero() { return(1) }` had params `{ return(1) }` and null body. `.2.3.2`
+  verifies the named fields above.
 - `fn rest(...args) { return(1) }` has positional params `["args"]`, rest name
   `{ return(1) }`, minimum arity1 and null body. Its intended fixed prefix is empty.
 

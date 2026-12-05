@@ -822,10 +822,11 @@ RegExp? _compileSpecStructuralPrefix(
         caseSensitive: caseSensitive,
       );
     case _StructuralRegexKind.specFunctionDefinition:
+      final fixedBody = pattern.indexOf('(?<blkFN>');
       return RegExp(
-        pattern.contains('(?<blkVFN>')
-            ? _specVariadicFunctionPrefixPattern
-            : _specFunctionPrefixPattern,
+        fixedBody >= 0
+            ? pattern.substring(0, fixedBody)
+            : _specVariadicFunctionPrefixPattern,
         caseSensitive: caseSensitive,
       );
     case _StructuralRegexKind.squareBrackets:
@@ -1371,7 +1372,7 @@ final class _StructuralRegExp implements Pattern {
 
   _StructuralRegExpMatch? _matchSpecFunction(String input, int start) {
     final variadic = pattern.contains('(?<blkVFN>');
-    final prefix = _specPrefix!.matchAsPrefix(input, start);
+    final prefix = _specPrefix!.matchAsPrefix(input, start) as RegExpMatch?;
     if (prefix == null) {
       return null;
     }
@@ -1400,7 +1401,11 @@ final class _StructuralRegExp implements Pattern {
       start,
       blockEnd,
       groups,
-      named: {variadic ? 'blkVFN' : 'blkFN': block},
+      named: {
+        for (final name in prefix.groupNames)
+          if (prefix.namedGroup(name) case final String capture) name: capture,
+        variadic ? 'blkVFN' : 'blkFN': block,
+      },
     );
   }
 
@@ -2145,8 +2150,6 @@ int _clampCodeUnitOffset(String input, int offset) {
   return offset.clamp(0, input.length);
 }
 
-const _specFunctionPrefixPattern =
-    r'fn[ \t]+([A-Za-z_]\w*)\s*\(([A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)?\)\s*';
 const _specVariadicFunctionPrefixPattern =
     r'fn[ \t]+([A-Za-z_]\w*)\s*\((?:([A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s*,\s*)?\.\.\.([A-Za-z_]\w*)\)\s*';
 

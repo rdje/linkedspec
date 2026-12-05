@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-05 — preserve fixed empty parameter captures
+
+The canonical fixed rule uses named reads after the optional parameter list.
+Dart compiles the fixed prefix from that rule and forwards its named captures.
+Primary conditional return failures have P1 owner supporting .2.10.
+
 ## 2026-12-05 — reconcile bare fluent capture history
 
 `7186055aa` already supplies named target, selector and chain reads. The

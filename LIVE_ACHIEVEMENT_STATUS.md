@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Self-hosted grammar work moves to zero-argument fixed definitions.
+Perl user-function work moves to function-local conditional returns.
 
 ## Latest Completed Slice
 
-SUPPORTING-SOURCE-READING.2.3.1 verifies named captures for complete bare fluent chains.
+SUPPORTING-SOURCE-READING.2.3.2 preserves complete bodies on fixed zero-argument declarations.
 
 ## Next Action
 
-Compare zero and nonempty fixed function signatures under SUPPORTING-SOURCE-READING.2.3.2.
+Reproduce conditional function return escape under SUPPORTING-SOURCE-READING.2.10.
 
 ## Recent Completions
 
+- SUPPORTING-SOURCE-READING.2.3.2 — Preserves fixed empty parameters and complete bodies.
 - SUPPORTING-SOURCE-READING.2.3.1 — Verifies target, selector and chain across three selector forms.
 - SUPPORTING-SOURCE-READING.2.2 — Retains attached bare fluent blocks and owns separate compiler and recognition gaps.
 - SUPPORTING-SOURCE-READING.2.1 — Retains typed declaration bodies and staged provenance in the self-hosted tree.
@@ -29,7 +30,6 @@ Compare zero and nonempty fixed function signatures under SUPPORTING-SOURCE-READ
 - LUA-STARTUP-READING.2.7.3 — Retains malformed statement-control fields alongside runtime rule and function context.
 - LUA-STARTUP-READING.2.6.2 — Verifies exact harray member spans and valid container results on both runtimes.
 - LUA-STARTUP-READING.2.5.2 — Verifies quoted boundaries and generated quote equivalence on both runtimes.
-- LUA-STARTUP-READING.2.4.2 — Independently verifies diagnostic sink events and quiet streams on both runtimes.
 
 ## History
 

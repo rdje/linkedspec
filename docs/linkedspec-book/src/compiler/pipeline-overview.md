@@ -625,6 +625,20 @@ bare edge immediately after a rule header. They also recognize the start of
 a new body line. See
 [bare child members](../user-model/rule-modes-and-parse-modes.md#bare-child-members-derive-edge-ownership).
 
+A zero-argument fixed definition carries `null` in `params` and the complete
+braced source in `body`. Spaces inside the empty parentheses give the same
+shape. The dedicated definition shell registers an empty positional list.
+
+```spec
+fn zero() { return(1) }
+Top::
+ I { return(zero()) }
+```
+
+```json
+{"body":"{ return(1) }","name":"zero","params":null,"type":"function_definition"}
+```
+
 Use the `spec_file` top rule to inspect final-codeblock declarations in source order.
 
 ```bash

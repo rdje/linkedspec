@@ -441,7 +441,6 @@ conditional and its comparison node. [Bare child members](../user-model/rule-mod
 | Self-hosted input | Current limitation | Repair owner |
 | --- | --- | --- |
 | A bare fluent block containing an inner brace pair | The Rust comparison route can omit the whole edge. Perl, Dart, Julia, and Lua retain the matched body. | Supporting `.2.9` |
-| `fn zero() { return(1) }` | Body text shifts into the parameter field. | Supporting `.2.3` |
 | `fn rest(...args) { return(1) }` | Rest name/body and minimum arity are wrong. | Supporting `.2.3` |
 | `fn probe(value) { return(matches(value, /}/)) }` | The function body truncates at the regex brace. The dedicated parser preserves it. | Supporting `.2.7` |
 | An indented `I.return("a")` | Classified as a bare edge rather than lifecycle `I`. | Supporting `.2.5` |
@@ -455,6 +454,10 @@ controls remain correct. The table concerns comparison ASTs.
 The primary Perl compiler reports a host syntax error when `.with()` has an
 attached block on a bare or explicit fluent edge. Attached `.if(1)` and value-context
 `with` execute through the primary parser. Supporting `.2.8` owns the fluent-edge repair.
+
+A conditional return inside a Perl user function can exit the calling parser.
+An untaken condition followed by a tail return can yield a null value.
+Supporting `.2.10` owns function return isolation.
 
 **Known Perl string-literal fidelity gap (September 13):** a primary action
 returning `"@capture_gaps"` currently returns an empty string; returning the
@@ -472,11 +475,11 @@ fixed-plus-rest and final-codeblock signatures together with body/source spans,
 payload provenance and pending parse-job metadata. For example,
 `fn collect(...args) { return(1) }` has no fixed parameters, rest name `args`, and
 minimum arity 0; `fn zero() { return(1) }` preserves an empty parameter list and
-complete inner body. The grammar returns body text and parsing instructions;
-the registry performs the later body parse. These controls do not execute the
-function bodies. The self-hosted zero-argument and regex-body gaps were already
-identified in July; their dedicated-parser counterparts working today does not
-close the separate self-description repairs.
+complete inner body. The grammar supplies body text and parsing instructions
+for the registry's later body parse. The self-hosted zero-argument
+node also preserves the complete braced body and represents the empty
+signature with `params: null`. Supporting `.2.7` owns the separate regex-brace
+capture repair identified in July.
 
 The retained plugin grammar similarly returns `foo { 1 + 2 }` as the mapping
 `foo` to the body string ` 1 + 2 `. Legacy callback construction belongs to the

@@ -143,7 +143,11 @@ void main() {
         {'chLF': '.trim()', 'blkLF': block},
       ),
       ('standalone_lifecycle_block', block, {'blkSLB': block}),
-      ('function_definition', 'fn value(arg) $block', {'blkFN': block}),
+      (
+        'function_definition',
+        'fn value(arg) $block',
+        {'params': 'arg', 'blkFN': block},
+      ),
       (
         'variadic_function_definition',
         'fn value(arg, ...rest) $block',

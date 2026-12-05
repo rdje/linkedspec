@@ -54,6 +54,39 @@ is_deeply(
  'self-hosted grammar emits the adopted version-2 signature',
 );
 
+subtest 'self-hosted fixed definitions keep empty parameters separate from their bodies' => sub {
+ my $program = <<'SPEC';
+fn zero() { return(1) }
+fn padded(  ) { return("}") }
+Top::
+ I { return([zero(), padded(), pair_values("a", "b")]) }
+fn pair_values(left, right) { return(cat(left, right)) }
+SPEC
+ my @definitions = grep { $_->{type} eq 'function_definition' }
+  map { @$_ } @{$self_hosted_parser->(\$program)};
+ is_deeply(
+  \@definitions,
+  [
+   {type => 'function_definition', name => 'zero', params => undef, body => '{ return(1) }'},
+   {type => 'function_definition', name => 'padded', params => undef, body => '{ return("}") }'},
+   {type => 'function_definition', name => 'pair_values', params => 'left, right', body => '{ return(cat(left, right)) }'},
+  ],
+  'fixed definitions preserve both empty signatures, the nonempty list, and complete block text',
+ );
+
+ my $dedicated = LinkedSpec::get_parser('user_function_definition')->(\$program);
+ is_deeply(
+  [map { [$_->{name}, $_->{params}, $_->{arity}] } @$dedicated],
+  [['zero', [], 0], ['padded', [], 0], ['pair_values', [qw(left right)], 2]],
+  'the dedicated definition shell returns the corresponding positional lists',
+ );
+ my $descriptor = LinkedSpec::Get(\$program, return_descriptor => 1);
+ is_deeply($descriptor->{functions}{zero}{params}, [], 'primary registration retains the zero-argument signature');
+ my $runtime = LinkedSpec::Get(\$program);
+ my $input = '';
+ is_deeply($runtime->(\$input), [1, '}', 'ab'], 'the primary compiler executes all three registered functions');
+};
+
 subtest 'self-hosted final-codeblock declarations retain staged definition records' => sub {
  my $with_fixed_body = <<'BODY';
 

@@ -336,8 +336,8 @@ from runtime signoff. Existing startup and backend repairs remain open.
   Goal: Own every newly established supporting-source defect or documentation gap through repair and verification.
   Dependencies: Exact source/tool evidence and scoped startup under ADR0123.
   Acceptance: Reconcile existing repair owners first; add bounded actionable nodes before new diagnostic or repair changes. Reading and logging never close a defect.
-  Children: `.2.1`, `.2.2`, `.2.3`, `.2.4`, `.2.5`, `.2.6`, `.2.7`, `.2.8`, `.2.9`
-  Verification: .2.1, .2.2, .2.3.1 and .2.6 are complete. .2.3.2 owns fixed zero-argument captures. .2.8 and .2.9 own the primary Perl and Rust findings.
+  Children: `.2.1`, `.2.2`, `.2.3`, `.2.4`, `.2.5`, `.2.6`, `.2.7`, `.2.8`, `.2.9`, `.2.10`
+  Verification: .2.1, .2.2, .2.3.1, .2.3.2 and .2.6 are complete. .2.10 owns the next primary Perl repair. .2.3.3, .2.8 and .2.9 retain their boundaries.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.2.1`
@@ -415,12 +415,25 @@ from runtime signoff. Existing startup and backend repairs remain open.
   - [x] **LOCKSTEP** — Handbook example and task chronology.
 
 - ID: `SUPPORTING-SOURCE-READING.2.3.2`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `b24353b102040b50565da6ca4a64d8f3da8f4a9f`.
+  Verification tier: `focused`
+  Focused checks: Historical RED, Perl definition and Dart view tests, five CLI ASTs, book.
+  Canonical trigger: Final clean push under ADR0073.
+  Claim verification: none: Exact contract cases.
   Goal: Make fixed zero-argument function capture access participation-safe.
-  Dependencies: Startup .3/.4/.5 complete; preceding sibling repairs committed with clean handoff where applicable.
-  Acceptance: Preserve fn zero() name, empty parameters and full body along with nonempty fixed-parameter controls; update governed mirrors. Add exact repaired AST and direct-consumer recurrence, relevant primary registration controls and public reconciliation in this same slice. Focused changed-surface/direct-dependent checks govern ordinary repairs; designated verification and push boundaries follow ADR 0073.
-  Verification: Pending repair. .1.19 reconciles this .1.18-confirmed self-hosted gap with the already-recorded STAGED-LINKED-PARSING.5.2 July2 audit; no first-discovery claim. The dedicated grammar has correct zero-argument named captures and exact body provenance, verified by its unchanged fixture and current controls.
-  Commit: `pending`
+  Dependencies: Scoped startup under ADR0123, .2.3.1 clean handoff, .1.19 and STAGED-LINKED-PARSING.5.2 diagnosis.
+  Acceptance: Preserve the empty and nonempty fixed signatures and complete bodies. Verify primary registration, governed mirrors and book.
+  Verification: `LinkedSpec::Get` RED in preimage, `prove -Iperl`, Dart analysis/tests and five CLI ASTs PASS. .2.10 owns primary return escape.
+  Commit: `SUPPORTING-SOURCE-READING.2.3.2: preserve fixed empty parameter captures`.
+
+  Acceptance Checklist (.2.3.2):
+  - [x] **REPRODUCE / ISSUE** — Zero arguments put body text in `params`.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `specs/spec.spec` read numbered positions after an optional capture.
+  - [x] **FIX** — Use named reads and route the authored Dart prefix.
+  - [x] **ADDRESSED (verified)** — Empty, padded-empty and nonempty fixed nodes.
+  - [x] **NO REGRESSION** — Primary registration, quoted body and typed controls.
+  - [x] **LOCKSTEP** — Handbook example and task chronology.
 
 - ID: `SUPPORTING-SOURCE-READING.2.3.3`
   Status: `pending`
@@ -497,6 +510,14 @@ from runtime signoff. Existing startup and backend repairs remain open.
   Acceptance: Preserve nested bodies and selectors under both legal member starts. Verify the small RGX reproducer and exact comparison ASTs. Coordinate any upstream remedy through its published interface.
   Commit: `pending`
 
+- ID: `SUPPORTING-SOURCE-READING.2.10`
+  Status: `pending`
+  Goal: Keep Perl user-function conditional returns inside their invocation.
+  Priority: P1, next after .2.3.2.
+  Evidence: Conditional returns escape the caller or lose the function's tail value. Exact emitted forms in `docs/knowledge/self-hosted-grammar-ast-drift.md`.
+  Acceptance: Preserve caller continuation and function-local returns for taken and untaken branches. Exercise primary and freshly emitted execution and existing straight-line and argument controls.
+  Commit: `pending`
+
 - ID: `SUPPORTING-SOURCE-READING.3`
   Status: `done`
   Activation commit: `51fa104fe3b8cff023bb9272e17e4f2a222f9ecf`.
@@ -560,9 +581,9 @@ from runtime signoff. Existing startup and backend repairs remain open.
 
 - `2026-09-13` .1.18: Completes canonical grammar reading and assigns repair owners. Full comparative evidence and coverage at `78b3ec030:docs/tasks/SUPPORTING-SOURCE-READING.md`.
 
-- `2026-09-13` .1.17: Supporting .1.17 reads seven complete windows/two required ranges: 179 fragments/26444 bytes, completing pplugin.spec and spec.spec lines1–146. The exact AST probe preserves paragraph grouping, named/anonymous regex nodes, indexed action targets, nested braces and a quoted closing brace; the plugin grammar returns body text without loading the legacy adapter. Unicode/mirror verification passes 806 ranges/9 positive/8 negative/2 distinct pairs. One of three current grammar groups is read; 450 fragments/70337 bytes remain in .1.18-.1.19. Historical .1.1, seventeen superseded groups, all original ranges/sources/tests and existing repair owners remain exact. Next .1.18 continues the self-hosted grammar and function-definition prefix.
+- `2026-09-13` .1.17: Reads the paragraph and plugin grammars. Exact AST probe, source ranges and exclusions at `78b3ec030:docs/tasks/SUPPORTING-SOURCE-READING.md`.
 
-- `2026-09-13` .4: Supporting .4 applies the director’s current-project boundary to historical spec/config/Perl application bundles. Three grammar inputs retain current language or compatibility roles: spec.spec, user_function_definition.spec and pplugin.spec. Their descriptors compile with no blocked or compatibility rules and no legacy adapter load. Required reading is three groups/five ranges/629 fragments/96781 bytes; seventeen original groups are superseded without reading credit, and completed historical .1.1 remains exact. All 158 files, regression fixtures, original ranges and repair owners remain. Next .1.17 reads only its two required grammar ranges; no dependency build or canonical CI is claimed.
+- `2026-09-13` .4: Limits current supporting reading to three grammar inputs. Exact role evidence and exclusions at `78b3ec030:docs/tasks/SUPPORTING-SOURCE-READING.md`.
 
 - `2026-09-13` .0: Supporting .0 records conf and TableScript as historical Lispish application data, retaining their existing narrow parser-corpus use. The exact focused Phase 0 subtest passes six assertions over 53 conf/23 TableScript/7 EBNF inputs; no obsolete application consumer or dependency build runs. Further manual reading of conf and TableScript data is retired under .1.2-.1.7, with no deletion or reading credit; completed .1.1 and the original 158-file/174-range inventory remain exact. Required supporting code is now 77 files/88 ranges/17291 fragments/673899 bytes in 14 pending groups. Next .1.17 reads shipped backend-neutral specs, followed by EBNF and the remaining legacy-code review. Every prior defect owner and later startup obligation remains.
 
