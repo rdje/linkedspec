@@ -56,10 +56,22 @@ binding. The outer `return` returns the block's result from the edge.
 
 Rust and Dart also accept this structured edge. An attached block after a
 generic explicit fluent edge call such as `-> Child[1].with() { ... }`
-produces a source error at that edge. Dart also diagnoses the block when
-the fluent call starts on a continued line. Supported action-edge
+produces a source error at that edge. Both runtimes also diagnose a
+block attached to a fluent call on a continued line. Supported action-edge
 `.when(...)` branches keep their blocks. A standalone block on its own
 line still defines an initial lifecycle action.
+
+A plain dotted continuation can follow its edge on the next line. Input
+`b` returns `"b"` through the selected child regex.
+
+```spec
+Top::
+ -> Child[1]
+  .return(match_text())
+Child:
+ /a/
+ /b/
+```
 
 **Structured style** places calls inside a lifecycle block:
 

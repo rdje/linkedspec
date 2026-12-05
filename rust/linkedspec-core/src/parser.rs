@@ -340,7 +340,7 @@ fn parse_inline_body(
             handle_unrecognized_remainder(&mut elements, &trimmed, remaining_origin_i + 1)?;
             break;
         };
-        check_fluent_edge_block(&element, &remainder)?;
+        check_fluent_block_remainder(&element, &remainder)?;
         // The remainder can start on a consumed block's closing line, while
         // the caller's cursor must stay beyond every fully consumed line.
         *i = (*i).max(element_i);
@@ -459,7 +459,7 @@ fn parse_body_elements(lines: &SourceLines<'_>, i: &mut usize) -> Result<Vec<Bod
             remaining_origin_i + 1,
             elements.is_empty(),
         )? {
-            check_fluent_edge_block(&element, &rest)?;
+            check_fluent_block_remainder(&element, &rest)?;
             *i = (*i).max(element_i);
             remaining_origin_i = block_remainder_origin(remaining_origin_i, element_i, &rest);
             elements.push(element);
@@ -488,14 +488,15 @@ fn parse_body_elements(lines: &SourceLines<'_>, i: &mut usize) -> Result<Vec<Bod
 
 // Dedicated attached controls already consume their blocks. Validate generic
 // fluent remainders only during body collection, so block-boundary lookahead
-// can still recognize the edge after a preceding code block.
-fn check_fluent_edge_block(element: &BodyElement, remainder: &str) -> Result<()> {
+// can still recognize an edge or continuation after a preceding code block.
+fn check_fluent_block_remainder(element: &BodyElement, remainder: &str) -> Result<()> {
     if !remainder.trim_start().starts_with('{') {
         return Ok(());
     }
-    let fluent_chain = match &element.kind {
+    let (fluent_chain, context) = match &element.kind {
         BodyElementKind::ActionEdge { fluent_chain, .. }
-        | BodyElementKind::BlindEdge { fluent_chain, .. } => fluent_chain,
+        | BodyElementKind::BlindEdge { fluent_chain, .. } => (fluent_chain, "fluent edge method"),
+        BodyElementKind::FluentChain { calls } => (calls, "fluent method"),
         _ => return Ok(()),
     };
     let Some(call) = fluent_chain.last() else {
@@ -504,7 +505,7 @@ fn check_fluent_edge_block(element: &BodyElement, remainder: &str) -> Result<()>
     Err(LinkedSpecError::Parse {
         line: element.line,
         message: format!(
-            "attached block after fluent edge method '.{}' needs a structured edge block",
+            "attached block after {context} '.{}' needs a structured edge block",
             call.method
         ),
     })
@@ -1785,6 +1786,30 @@ Done:
             matches!(&body[1].kind, BodyElementKind::CodeBlock { lifecycle, .. } if lifecycle == "I")
         );
         assert_eq!(body[1].line, 2);
+    }
+
+    #[test]
+    fn reject_detached_blocks_after_dotted_fluent_continuations() {
+        for (start, line) in [
+            (
+                "Top::\n I { value = \"outer\" }\n -> Child[1]\n  .with() { return(value) }",
+                4,
+            ),
+            ("Top:: -> Child[1]\n .with() { return(value) }", 2),
+        ] {
+            let source = format!("{start}\nChild: /a/ /b/\n");
+            let error =
+                parse_spec(&source).expect_err("continuation must not become initialization");
+            let LinkedSpecError::Parse {
+                line: error_line,
+                message,
+            } = error
+            else {
+                panic!("expected a source parser diagnostic, got {error:?}");
+            };
+            assert_eq!(error_line, line);
+            assert!(message.contains("fluent method '.with'"));
+        }
     }
 
     #[test]

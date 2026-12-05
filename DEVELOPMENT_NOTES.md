@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-05 — check Rust standalone fluent remainders
+
+A rejected continuation still reaches the standalone fluent parser. The
+body remainder check now diagnoses its brace suffix using the method's
+physical line. Existing explicit edge messages and normal continuation
+collection remain intact.
+
 ## 2026-12-05 — check Dart edge and continuation remainders
 
 The body readers diagnose brace suffixes after explicit edges and

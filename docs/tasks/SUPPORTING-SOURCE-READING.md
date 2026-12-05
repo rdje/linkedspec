@@ -337,7 +337,7 @@ from runtime signoff. Existing startup and backend repairs remain open.
   Dependencies: Exact source/tool evidence and scoped startup under ADR0123.
   Acceptance: Reconcile existing repair owners first; add bounded actionable nodes before new diagnostic or repair changes. Reading and logging never close a defect.
   Children: `.2.1`, `.2.2`, `.2.3`, `.2.4`, `.2.5`, `.2.6`, `.2.7`, `.2.8`, `.2.9`, `.2.10`, `.2.11`, `.2.12`
-  Verification: .2.1, .2.2, .2.3.1–.3, .2.6, .2.8, .2.10 and .2.12.1–.2 have focused proof. .2.12.3 owns the Rust continuation.
+  Verification: .2.1, .2.2, .2.3.1–.3, .2.6, .2.8, .2.10 and .2.12.1–.3 have focused proof. .2.11 owns the next Perl repair.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.2.1`
@@ -568,7 +568,8 @@ from runtime signoff. Existing startup and backend repairs remain open.
   Priority: P1, after .2.8. Split implementation by backend.
   Evidence: Both ASTs detach the `.with()` and unknown-method bodies. See `docs/knowledge/fluent-edge-block-ownership.md`.
   Acceptance: Retain ownership or reject before execution. Verify both method controls and independent initialization.
-  Children: `.2.12.1`, `.2.12.2`, `.2.12.3`
+  Children: `.2.12.1`, `.2.12.2`, `.2.12.3`, `.2.12.4`
+  Verification: Implementation checks passed. .2.12.4 owns canonical verification after supporting implementation.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.2.12.1`
@@ -612,11 +613,30 @@ from runtime signoff. Existing startup and backend repairs remain open.
   - [x] **LOCKSTEP** — Handbook examples and the Rust continuation owner.
 
 - ID: `SUPPORTING-SOURCE-READING.2.12.3`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `fae35c0ddff8bdcdace95a877d937476028008d8`.
+  Verification tier: `focused`
+  Focused checks: Matched Rust parser RED/GREEN, rebuilt CLI, exact continued handbook example and rustfmt.
+  Canonical trigger: .2.12.4 and final push under ADR0073.
+  Claim verification: none: Exact parser and CLI cases.
   Goal: Reject detached Rust blocks after a dotted edge continuation.
-  Priority: P1, after the Dart repair.
-  Evidence: `-> Child[1]` then `.with() { ... }` still initializes before dispatch at `4544895ad`. See the fluent-edge ownership card.
   Acceptance: Preserve legal multiline chains and independent initializers with exact native and CLI recurrence.
+  Verification: `LinkedSpec::Get` provides the Perl ownership comparator. Rust's native typed AST and rebuilt CLI prove both continuation layouts and the valid chain. PASS.
+  Commit: `SUPPORTING-SOURCE-READING.2.12.3: reject detached Rust continuation blocks`.
+
+  Acceptance Checklist (.2.12.3):
+  - [x] **REPRODUCE / ISSUE** — Continued `.with()` executes a detached initializer.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The standalone fluent fallback leaves a block remainder.
+  - [x] **FIX** — Reuse the body remainder check for that fallback.
+  - [x] **ADDRESSED (verified)** — Source method/line and CLI rejection.
+  - [x] **NO REGRESSION** — Plain continuation, previous edge diagnosis and separate initialization.
+  - [x] **LOCKSTEP** — Handbook example and deferred canonical owner.
+
+- ID: `SUPPORTING-SOURCE-READING.2.12.4`
+  Status: `pending`
+  Goal: Verify completed attached-edge ownership repairs under ADR0073.
+  Dependencies: .2.12.1–.3 complete. Defer until supporting implementation finishes.
+  Acceptance: Run receipt-bound canonical verification and reconcile the parent evidence before closeout.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.3`
@@ -650,24 +670,12 @@ from runtime signoff. Existing startup and backend repairs remain open.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `SUPPORTING-SOURCE-READING.2.12.3` | `pending` | Stop Rust's dotted continuation from running the attached block as initialization. |
+| 1 | `SUPPORTING-SOURCE-READING.2.11` | `pending` | Lower the admitted standalone Perl contextual helper through value discard. |
 
 ## Decisions
 
-- `2026-09-13` .1: Use the already granted ADR0120 focused supporting .1/startup .3.7 closeout; do not request the same permission again. Preserve separate reading completion, explicit historical omissions and six open grammar/literal repair roots.
-- `2026-09-13` .2.6: Director replies “Granted” to the complete two-action proposal at693e11e48. ADR0120 records this exact before-reading checker correction and focused correction/reading-parent exceptions; no later blanket waiver.
-- `2026-09-13` .3: Prepare the exact two-action proposal before asking: .2.6 checker correction before remaining reading with focused proof; supporting .1/startup .3.7 read-only parent closeout with focused proof. Existing ceilings and all later requirements remain.
-- `2026-09-13` director asks whether spec.spec remains relevant: current source still loads it as a comparison parser and maintains canonical fixtures. Retain its self-description/grammar-evolution role under existing ADR0012; the primary Perl bootstrap plus dedicated function grammar remain distinct. The engineer recommends verified coverage and repairs for measured drift rather than treating policy alone as completeness proof. No removal, primary-parser migration or activity pivot is requested. The director replies “ok”, accepting this retained, verified self-description role.
-
-- `2026-09-13` .4: The director explains the historical spec/optional Lispish configuration/separate Perl AST-consumer flow and explicitly prioritizes current LinkedSpec. Retain current grammar dependencies, fixtures/tests and all repairs; omit irrelevant manual historical reading. No legacy application restoration is authorized or required.
-
-- `2026-09-13` .0 provenance intake: The director explains that old application specs modeled work activities, spec.spec attempted self-description, and tclite.spec returned ASTs executed by a now-absent separate Perl script. The tclite owner SUPPORTING-SOURCE-READING.1.18 retains that history without a current interpreter claim.
-
-- `2026-09-13` .0: Director background identifies .conf, .tk and TableScript .ts as Lispish-era application inputs and clarifies their limited relevance to current LinkedSpec. Current 53-conf/23-TableScript smoke remains useful but does not require further manual application-data reading. Retire .1.2-.1.7, preserve original evidence and every source/test, and prioritize current authored grammar.
-
-- `2026-09-13` director clarification during .1.1: These configurations belong to historical Perl-only handwritten LinkedSpec and no longer apply to FSMGEN; further reading is warranted only where current LinkedSpec specs/tests require them. .0 owns dependency evidence and explicit scope disposition before remaining configuration reading. Existing .1.1 physical evidence remains valid.
-
-- `2026-09-13`: Freeze 21 groups/174 ranges within existing controls. Earlier startup records provide no exact completed baseline-range credit for these 158 files; all remain physically unread in this lane.
+- ADR0012 preserves the comparison grammar's self-description role. ADR0120 records the exact historical focused exceptions for .2.6 and the supporting reading closeout.
+- The director's September scope and provenance decisions are preserved at `78b3ec030:docs/tasks/SUPPORTING-SOURCE-READING.md` and in the owner's reading nodes.
 
 ## Blockers
 
