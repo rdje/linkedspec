@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Primary Perl compiler work moves to standalone explicit and bound `with` callbacks.
+Self-hosted grammar work moves to indented lifecycle fluents.
 
 ## Latest Completed Slice
 
-SUPPORTING-SOURCE-READING.2.11 runs standalone contextual `with` blocks and discards their results.
+SUPPORTING-SOURCE-READING.2.13 invokes explicit and bound callbacks in standalone `with` calls.
 
 ## Next Action
 
-Verify and lower explicit and bound callbacks in the standalone form under SUPPORTING-SOURCE-READING.2.13.
+Reproduce the indented lifecycle match ordering and repair its grammar under SUPPORTING-SOURCE-READING.2.5.
 
 ## Recent Completions
 
+- SUPPORTING-SOURCE-READING.2.13 — Preserves callback effects and restoration through statement discard.
 - SUPPORTING-SOURCE-READING.2.11 — Preserves scoped effects in standalone contextual `with` calls.
 - SUPPORTING-SOURCE-READING.2.12.3 — Diagnoses detached Rust continuation blocks at the method line.
 - SUPPORTING-SOURCE-READING.2.12.2 — Diagnoses Dart detached blocks on explicit edges and dotted continuations.
@@ -29,7 +30,6 @@ Verify and lower explicit and bound callbacks in the standalone form under SUPPO
 - PERL-TRACE-UNICODE-SINK.1 — Encodes decoded trace text for raw sinks and preserves configured consoles.
 - SESSION-STARTUP-READING.87.4 — Preserves grouped numeric values and corrects grouped-index diagnostics.
 - SESSION-STARTUP-READING.96 — Skips generated storage and chooses deterministic legacy name matches.
-- SESSION-STARTUP-READING.99 — Preserves the original JSON kinds through Perl array reductions.
 
 ## History
 

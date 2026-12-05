@@ -337,7 +337,7 @@ from runtime signoff. Existing startup and backend repairs remain open.
   Dependencies: Exact source/tool evidence and scoped startup under ADR0123.
   Acceptance: Reconcile existing repair owners first; add bounded actionable nodes before new diagnostic or repair changes. Reading and logging never close a defect.
   Children: `.2.1`, `.2.2`, `.2.3`, `.2.4`, `.2.5`, `.2.6`, `.2.7`, `.2.8`, `.2.9`, `.2.10`, `.2.11`, `.2.12`, `.2.13`
-  Verification: .2.1, .2.2, .2.3.1–.3, .2.6, .2.8, .2.10, .2.11 and .2.12.1–.3 have focused proof. .2.13 owns the next Perl repair.
+  Verification: .2.1, .2.2, .2.3.1–.3, .2.6, .2.8, .2.10, .2.11, .2.12.1–.3 and .2.13 have focused proof. .2.5 owns lifecycle indentation.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.2.1`
@@ -386,9 +386,9 @@ from runtime signoff. Existing startup and backend repairs remain open.
   Status: `pending`
   Goal: Repair optional-capture assumptions in canonical self-hosted AST fields.
   Intake owner: `.1.18` complete source reading and bounded LinkedSpec descriptor/parser/generated-source probes.
-  Confirmed evidence: Numbered captures intentionally compact nonparticipating groups. Generated bare_edge_fluent/fixed/variadic handlers use fixed indexes after optional groups: Child.with() shifts chain into index, fn zero() shifts body into params, fn rest(...args) shifts rest/body and invents one fixed parameter. Indexed/fixed-prefix controls and all six primary registration controls succeed.
+  Confirmed evidence: Compact numbered captures shifted three optional fields. Exact preimages, controls and repaired forms are in `docs/knowledge/self-hosted-grammar-ast-drift.md`.
   Dependencies: .1.18 owns diagnosis/intake; implementation retains SESSION-STARTUP-READING .3/.4/.5 prerequisites. Preserve existing unrelated repair owners.
-  Acceptance: Each of the three production repairs commits with exact AST and direct-consumer recurrence, including primary function registration where relevant. Preserve participating-empty versus absent captures and update the book in each slice; no runtime capture semantic change. Reproducing a defect does not close it.
+  Acceptance: Each repair verifies exact AST and direct consumers, including relevant primary registration. Keep capture participation semantics and update the handbook in each slice.
   Children: `.2.3.1`, `.2.3.2`, `.2.3.3`
   Verification: All three children have focused proof. Parent verification follows implementation under ADR0073.
   Commit: `pending`
@@ -459,9 +459,9 @@ from runtime signoff. Existing startup and backend repairs remain open.
   Status: `pending`
   Goal: Repair Perl string-literal fidelity exposed by the self-hosted capture_gaps directive.
   Intake owner: `.1.18` complete source reading and bounded LinkedSpec descriptor/parser/generated-source probes.
-  Confirmed evidence: The directive node has an empty directive value. ValueExpr::_lower_primitive_literal_expr passes quoted text through; generated Perl contains return "@capture_gaps" and interpolates it. Primary double-quoted literal control returns empty; single-quoted control preserves @capture_gaps and ordinary double-quoted text remains intact. This extends beyond grammar metadata; no gap-runtime execution failure is claimed.
+  Confirmed evidence: ValueExpr passes quoted literals to host interpolation. The directive and primary double-quoted control lose `@capture_gaps`. Exact quote controls and scope are in the grammar-drift card.
   Dependencies: .1.18 owns diagnosis/intake; implementation retains SESSION-STARTUP-READING .3/.4/.5 prerequisites. Preserve existing unrelated repair owners.
-  Acceptance: Use the backend-neutral string contract; preserve sigils, quotes, backslashes and supported escapes through the responsible literal/aggregate lowering surfaces. Do not close the general defect by changing only one grammar quote. Add exact returned-value and AST recurrence for both quote styles, sigils and escape controls; test affected self-hosted directive and applicable runtime/generated paths, compare the neutral contract, and reconcile public limitations. Focused changed-surface/direct-dependent checks govern ordinary repairs; designated verification and push boundaries follow ADR 0073.
+  Acceptance: Use the backend-neutral string contract; preserve sigils, quotes, backslashes and supported escapes through the responsible literal/aggregate lowering surfaces. Do not close the general defect by changing only one grammar quote. Add exact returned-value and AST recurrence for both quote styles, sigils and escape controls; test affected self-hosted directive and applicable runtime/generated paths, compare the neutral contract, and reconcile public limitations.
   Verification: Confirmed open; exact dated replay and source mechanism in docs/knowledge/self-hosted-grammar-ast-drift.md.
   Commit: `pending`
 
@@ -469,7 +469,7 @@ from runtime signoff. Existing startup and backend repairs remain open.
   Status: `pending`
   Goal: Reserve lifecycle fluents at indented physical member boundaries.
   Intake owner: `.1.18` complete source reading and bounded LinkedSpec descriptor/parser/generated-source probes.
-  Confirmed evidence: LinkedRE::or and compiled descriptor candidates prove unindented I.return has equal start7 and lifecycle wins authored order. Space/tab variants give lifecycle start8 versus bare-edge start7, so bare wins earliest-start selection. lifecycle_fluent187 lacks the indentation-consuming line prefix of bare_edge_fluent171. Explicit/standalone brace controls succeed.
+  Confirmed evidence: `LinkedRE::or` gives unindented `I.return` an authored-order tie at offset 7. A space or tab moves only the lifecycle match to offset 8. The grammar-drift card retains both candidates and the brace controls.
   Dependencies: .1.18 owns diagnosis/intake; implementation retains SESSION-STARTUP-READING .3/.4/.5 prerequisites. Preserve existing unrelated repair owners.
   Acceptance: Repair the canonical grammar and governed mirrors while retaining normal earliest-start/authored-order choice semantics; include all reserved lifecycle markers, supported indentation, fluent spacing and genuine bare-edge labels. Assert exact marker/chain/body identity for unindented, space and tab cases; cover multiline/nested/string controls and neighboring bare members, then run applicable grammar-consumer proof and reconcile the book. Focused changed-surface/direct-dependent checks govern ordinary repairs; designated verification and push boundaries follow ADR 0073.
   Verification: Confirmed open; exact dated replay and source mechanism in docs/knowledge/self-hosted-grammar-ast-drift.md.
@@ -652,12 +652,24 @@ from runtime signoff. Existing startup and backend repairs remain open.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.2.13`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `1bf7087751bf5608cc2264994a7c8e3c0cc034f6`.
+  Verification tier: `focused`
+  Focused checks: Matched Perl RED/GREEN, computed-read controls, codegen diagnostics and native/fresh rendered handbook example.
+  Canonical trigger: Final clean push under ADR0073.
+  Claim verification: none: Exact return, effect and diagnostic cases.
   Goal: Lower standalone Perl `with` calls with explicit and bound callbacks.
-  Priority: P2, after .2.11.
-  Evidence: `with("literal", {|item|return(item)})` and its bound-callback equivalent both retain `RAW_PERL`.
-  Acceptance: Preserve callback invocation and caller effects before discarding the result. Verify native and emitted code and existing computed reads.
-  Commit: `pending`
+  Acceptance: Preserve both call surfaces, ordered effects and the restored callback. Verify native and emitted code and computed reads.
+  Verification: `LinkedSpec::Get` preimage reaches raw failure. Exact callback cases and computed-read fences PASS.
+  Commit: `SUPPORTING-SOURCE-READING.2.13: discard explicit with callback results`.
+
+  Acceptance Checklist (.2.13):
+  - [x] **REPRODUCE / ISSUE** — Explicit and bound standalone callbacks fall through to raw Perl.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The discard scanner and precheck select only contextual forms.
+  - [x] **FIX** — Select typed with calls and validate operands in the statement route.
+  - [x] **ADDRESSED (verified)** — Helper and receiver callbacks run once with scope restoration.
+  - [x] **NO REGRESSION** — Contextual forms, malformed calls and computed-read boundaries.
+  - [x] **LOCKSTEP** — Handbook example and task records.
 
 - ID: `SUPPORTING-SOURCE-READING.3`
   Status: `done`
@@ -690,7 +702,7 @@ from runtime signoff. Existing startup and backend repairs remain open.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `SUPPORTING-SOURCE-READING.2.13` | `pending` | Lower explicit and bound `with` callbacks in standalone Perl statements. |
+| 1 | `SUPPORTING-SOURCE-READING.2.5` | `pending` | Preserve indented lifecycle fluents in the self-hosted grammar. |
 
 ## Decisions
 

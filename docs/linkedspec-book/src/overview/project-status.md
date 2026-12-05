@@ -455,9 +455,9 @@ attached `.with()` block on a fluent edge. Attached `.if(1)` remains a
 control statement. A structured edge can call `with(match_text())` as a
 value expression. [Fluent and block forms](../dsl/fluent-and-block-forms.md)
 
-Perl runs standalone contextual `with` blocks and discards their results.
-Supporting `.2.13` owns the explicit and bound callback forms in that
-statement position. [Contextual blocks](../dsl/values-containers-and-flow-helpers.md)
+Perl runs contextual, explicit and bound callbacks in standalone `with`
+calls and discards their results. The caller retains the callback's effects
+and regains its prior `value` binding. [Contextual blocks](../dsl/values-containers-and-flow-helpers.md)
 
 Rust and Dart diagnose a block after a generic explicit fluent edge or
 dotted continuation before execution. Supported attached action-edge

@@ -7,7 +7,7 @@ answers:
   - "why do Rust and Dart run attached explicit fluent blocks before a match"
   - "why does standalone with fall back to raw Perl"
 date: 2026-12-05
-status: edge diagnostics and Perl contextual discard repaired; standalone explicit callbacks remain tracked
+status: edge diagnostics and Perl standalone with calls repaired, with canonical edge proof tracked separately
 tags: [perl, rust, dart, fluent, edge, codeblock, SUPPORTING-SOURCE-READING]
 evidence: "SUPPORTING-SOURCE-READING.2.8 records the repaired diagnostic; .2.11 and .2.12 own the separate defects below."
 reverify: "bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/rule_local_cursor_perl_execution.t t/deferred_with_contract.t"
@@ -81,11 +81,20 @@ reject native, descriptor and emitted compilation. The corrected test
 captures these errors and inspects the raw expression and unresolved names
 through the direct rewrite owner, which runs before handler compilation.
 
-Explicit and bound callback values passed to a standalone `with` still
-produce `RAW_PERL`. `with("literal", {|item|return(item)})` and
-`callback = {|item|return(item)}; with("literal", callback)` isolate both
-forms in the codegen inspector. Supporting `.2.13` owns them with their
-current value-context contract and callback invocation rules.
+Explicit and bound callback values originally produced `RAW_PERL` in a
+standalone `with`. `with("literal", {|item|return(item)})` and
+`callback = {|item|return(item)}; with("literal", callback)` isolate the
+preimage. Receiver forms show the same gap. Supporting `.2.13` selects
+these typed calls for value discard. Its helper precheck validates the
+ordinary operands at this statement boundary. The existing callable
+lowerer evaluates and invokes the callback and restores the scoped slot.
+The contextual restriction on computed result reads is unchanged.
+
+The focused test invokes inline and bound forms on both call surfaces.
+It observes operand effects before the callback and calls the restored
+binding again after the standalone calls. Codegen probes preserve the
+unknown-operand and missing-callback diagnostics. The handbook example
+executes in native and freshly emitted Perl.
 
 ## Detached explicit fluent blocks in Rust and Dart — 2026-12-05
 

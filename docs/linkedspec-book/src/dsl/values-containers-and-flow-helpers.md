@@ -731,6 +731,25 @@ Top::
 The result is `["ab","outer"]`. Each block's return stays local. The writes
 to `seen` remain visible, and the original `value` binding is restored.
 
+A standalone Perl `with` also accepts an explicit or bound callback value.
+It passes the supplied value to the callback, keeps its effects, and discards
+its result. A bound callback remains available after the call finishes.
+
+```spec
+Top::
+ I {
+  seen = "";
+  value = {|item| seen = cat(seen, item); return("discard") };
+  with("a", value);
+  "b".with({|item| seen = cat(seen, item); return("discard") });
+  third = value("c");
+  return([seen, third])
+ }
+```
+
+The result is `["abc","discard"]`. The standalone calls append `a` and `b`.
+The last invocation uses the restored callback and stores its result in `third`.
+
 ### Scalar numeric helpers in codeblocks
 
 Perl callable bodies support the scalar numeric helpers, their word and symbol call aliases, and numeric receiver methods. Their argument and result rules are the same as [numeric value helpers](value-container-flow-helper-reference.md#numeric-value-helpers): comparisons return numeric `1`/`0`; invalid numeric input or arity returns `undef`.

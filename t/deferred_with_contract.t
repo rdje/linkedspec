@@ -98,5 +98,38 @@ SPEC
     }
 };
 
+subtest 'standalone with invokes explicit and bound callbacks before discarding' => sub {
+    my $program = <<'SPEC';
+Top::
+ I {
+  seen = "";
+  value = {|item| seen = cat(seen, item); return("local") };
+  with({ seen = cat(seen, "1"); "a" }, {|item| seen = cat(seen, item); return("local") });
+  with("b", value);
+  "c".with({|item| seen = cat(seen, item); return("local") });
+  "d".with(value);
+  again = value("e");
+  return([seen, again])
+ }
+SPEC
+
+    my $parser = LinkedSpec::Get(\$program);
+    ok(ref($parser) eq 'CODE', 'standalone callback calls compile') or return;
+    my $input = 'x';
+    is_deeply($parser->(\$input), ['1abcde', 'local'], 'native calls restore the bound callback and keep effects');
+    my $descriptor = LinkedSpec::Get(\$program, return_descriptor => 1);
+    my $rewrite = $descriptor->{spec}{Top}{meta}{action_rewriter};
+    is($rewrite->{raw_perl_dependency_count}, 0, 'standalone callback calls need no raw Perl');
+    is_deeply($rewrite->{unresolved_helpers}, [], 'standalone callback calls keep typed helper ownership');
+
+    my $source = LinkedSpec::emit_generated_source(\$program, source_identity => 'standalone-with-callable.spec');
+    my $loaded = eval "package LinkedSpec::StandaloneWithCallableGenerated; $source; 1";
+    ok($loaded, 'standalone callback calls emit valid code') or diag($@);
+    if ($loaded) {
+        is_deeply(LinkedSpec::StandaloneWithCallableGenerated::Execute(\$input), ['1abcde', 'local'],
+            'emitted calls keep the bound callback and ordered effects');
+    }
+};
+
 done_testing() unless caller;
 1;

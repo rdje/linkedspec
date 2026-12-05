@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-05 — admit callback values through standalone with
+
+Typed with calls use the existing value-discard route. Its helper precheck
+validates callback operands while the existing value lowerer owns
+invocation and scope. The computed-read admission stays contextual.
+
 ## 2026-12-05 — select standalone contextual with in ActionIR
 
 The value-drop scanner recognizes contextual blocks on typed helper and

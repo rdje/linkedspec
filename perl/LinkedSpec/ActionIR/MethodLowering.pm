@@ -3430,9 +3430,24 @@ sub _lower_dropped_value_statement {
  my $ast_node = _parse_method_value_ast_expr($trimmed, $deps);
  return undef unless ref($ast_node) eq 'HASH' && ($ast_node->{kind} // '') ne 'raw_perl';
 
- my $unknown = _actionir_ast_first_unknown_value_call_name($ast_node, $deps);
- return _actionir_ast_unsupported_helper_expr($unknown)
-  if defined($unknown) && length($unknown);
+ my @operands = ($ast_node);
+ if (($ast_node->{kind} // '') eq 'call' && ($ast_node->{name} // '') eq 'with') {
+  my $args = $ast_node->{args};
+  my $contract = _contextual_codeblock_contract($deps, 'helper', 'with');
+  if (LinkedSpec::CallableContract::accepts_argument_count($contract, $#$args)) {
+   # Standalone with accepts callback operands through its value lowerer.
+   # The computed-read precheck retains its narrower contextual contract.
+   @operands = @$args;
+   my $final = $operands[-1];
+   pop @operands if ref($final) eq 'HASH'
+    && ($final->{kind} // '') =~ /\A(?:block_value|codeblock_argument)\z/o;
+  }
+ }
+ for my $operand (@operands) {
+  my $unknown = _actionir_ast_first_unknown_value_call_name($operand, $deps);
+  return _actionir_ast_unsupported_helper_expr($unknown)
+   if defined($unknown) && length($unknown);
+ }
 
  my $lowered = _lower_method_value_expr($trimmed, $deps);
  return undef unless defined($lowered) && length($lowered);

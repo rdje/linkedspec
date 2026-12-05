@@ -630,7 +630,7 @@ while ($code =~ /\b(?<expr>filter_match\s*(?<PAREN>\((?:[^\(\)\"\']++|\"(?:\\.|[
  return \@events
 }
 
-sub _is_contextual_with_statement {
+sub _is_with_statement {
  my ($source) = @_;
  return 0 unless $source =~ /\bwith\s*\(/o;
  my $node = LinkedSpec::OwnerDispatch::dispatch_owner_call(
@@ -638,15 +638,10 @@ sub _is_contextual_with_statement {
  );
  return 0 unless ref($node) eq 'HASH';
 
- my $calls = [];
- $calls = [$node] if ($node->{kind} // '') eq 'call';
- $calls = $node->{calls} if ($node->{kind} // '') eq 'fluent_chain';
- for my $call (@$calls) {
-  next unless ($call->{method} // $call->{name} // '') eq 'with';
-  my $final = $call->{args}[-1];
-  return 1 if ref($final) eq 'HASH' && ($final->{kind} // '') eq 'block_value';
- }
- return 0
+ my $kind = $node->{kind} // '';
+ return ($node->{name} // '') eq 'with' if $kind eq 'call';
+ return 0 unless $kind eq 'fluent_chain';
+ return scalar grep { ($_->{method} // '') eq 'with' } @{$node->{calls}}
 }
 
 sub _scan_contract_value_drop_statement {
@@ -671,7 +666,7 @@ sub _scan_contract_value_drop_statement {
    next;
   }
   if ($trimmed =~ /^(?:$literal_receiver_re)\s*\.\s*(?:$receiver_method_re)\s*\(\s*\)\z/so
-      || _is_contextual_with_statement($trimmed)) {
+      || _is_with_statement($trimmed)) {
    push @events, LinkedSpec::ActionIR::ScannerCore::_record_statement_source_event({raw => $trimmed, args => {expr => $trimmed}}, $frame);
   }
  }
