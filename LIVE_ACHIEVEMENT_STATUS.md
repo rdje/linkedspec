@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Primary parser work moves to Rust explicit fluent edge body ownership.
+Primary parser work moves to Dart explicit fluent edge body ownership.
 
 ## Latest Completed Slice
 
-SUPPORTING-SOURCE-READING.2.8 diagnoses attached contextual `with` before Perl handler emission.
+SUPPORTING-SOURCE-READING.2.12.1 stops a Rust fluent edge block from becoming initialization.
 
 ## Next Action
 
-Reproduce the Rust detached body and preserve edge ownership under SUPPORTING-SOURCE-READING.2.12.1.
+Reproduce the Dart detached body and preserve edge ownership under SUPPORTING-SOURCE-READING.2.12.2.
 
 ## Recent Completions
 
+- SUPPORTING-SOURCE-READING.2.12.1 — Reports an explicit fluent edge's unowned block at the Rust source line.
 - SUPPORTING-SOURCE-READING.2.8 — Diagnoses unsupported contextual edge blocks with source location.
 - SUPPORTING-SOURCE-READING.2.3.3 — Preserves rest-only and fixed-prefix signatures with their bodies.
 - SUPPORTING-SOURCE-READING.2.10 — Preserves Perl caller continuation and local value-block returns.
@@ -29,7 +30,6 @@ Reproduce the Rust detached body and preserve edge ownership under SUPPORTING-SO
 - SESSION-STARTUP-READING.95 — Produces numeric Array indexes from selected decimal text while preserving selected Booleans.
 - REPO-HYGIENE.30 — Retired 14 idle renders after reader and open-file checks.
 - SESSION-STARTUP-READING.98 — Isolates scalar Array helper inputs and preserves existing Array behavior.
-- SESSION-STARTUP-READING.94 — Keeps numeric constructor inputs decimal and independent of host Array slots.
 
 ## History
 

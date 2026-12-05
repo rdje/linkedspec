@@ -7,7 +7,7 @@ answers:
   - "why do Rust and Dart run attached explicit fluent blocks before a match"
   - "why does standalone with fall back to raw Perl"
 date: 2026-12-05
-status: Perl edge diagnostic repaired; standalone calls and detached edge bodies have separate repair owners
+status: Perl and Rust edge diagnostics repaired, with Perl standalone calls and Dart body ownership tracked separately
 tags: [perl, rust, dart, fluent, edge, codeblock, SUPPORTING-SOURCE-READING]
 evidence: "SUPPORTING-SOURCE-READING.2.8 records the repaired diagnostic; .2.11 and .2.12 own the separate defects below."
 reverify: "bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/rule_local_cursor_perl_execution.t t/deferred_with_contract.t"
@@ -83,3 +83,18 @@ the target. A remaining block after a generic chain returns to the
 paragraph scanner as an independent item. The Rust bare twin retains its
 edge and reports the unsupported `with` invocation. The Dart bare twin
 is retained as raw source and fails validation.
+
+Rust `.2.12.1` checks for the same-line braced remainder at both body
+collection entry points. It identifies the last parsed fluent call and
+the physical edge line before returning a source error. The lookahead
+that finds a preceding block's closing brace still recognizes the edge
+as a boundary. This preserves a targeted diagnostic when a preceding
+initializer and the edge share the header line. Explicit blind edges
+use the same check. Dedicated `.when` blocks and independently authored
+initialization continue through the existing parser paths.
+
+`rust/linkedspec-core/src/parser.rs` contains focused regressions for the
+explicit action, header-rest, adjacent-initializer and blind cases. The
+primary CLI rejects both original detached bodies during compilation.
+The structured `with` example and `.when` and separate initializer
+controls still execute. Dart `.2.12.2` owns its remaining case.

@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-05 — keep Rust fluent edge blocks out of initialization
+
+Rust rejects a braced same-line remainder after a generic explicit fluent
+edge and reports its source line. Supported attached control branches and
+separate initialization remain valid.
+
 ## 2026-12-05 — diagnose contextual with on fluent edges
 
 Perl diagnoses an attached `.with()` block during edge normalization and

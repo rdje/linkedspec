@@ -340,6 +340,7 @@ fn parse_inline_body(
             handle_unrecognized_remainder(&mut elements, &trimmed, remaining_origin_i + 1)?;
             break;
         };
+        check_fluent_edge_block(&element, &remainder)?;
         // The remainder can start on a consumed block's closing line, while
         // the caller's cursor must stay beyond every fully consumed line.
         *i = (*i).max(element_i);
@@ -458,6 +459,7 @@ fn parse_body_elements(lines: &SourceLines<'_>, i: &mut usize) -> Result<Vec<Bod
             remaining_origin_i + 1,
             elements.is_empty(),
         )? {
+            check_fluent_edge_block(&element, &rest)?;
             *i = (*i).max(element_i);
             remaining_origin_i = block_remainder_origin(remaining_origin_i, element_i, &rest);
             elements.push(element);
@@ -482,6 +484,30 @@ fn parse_body_elements(lines: &SourceLines<'_>, i: &mut usize) -> Result<Vec<Bod
     }
 
     Ok(elements)
+}
+
+// Dedicated attached controls already consume their blocks. Validate generic
+// fluent remainders only during body collection, so block-boundary lookahead
+// can still recognize the edge after a preceding code block.
+fn check_fluent_edge_block(element: &BodyElement, remainder: &str) -> Result<()> {
+    if !remainder.trim_start().starts_with('{') {
+        return Ok(());
+    }
+    let fluent_chain = match &element.kind {
+        BodyElementKind::ActionEdge { fluent_chain, .. }
+        | BodyElementKind::BlindEdge { fluent_chain, .. } => fluent_chain,
+        _ => return Ok(()),
+    };
+    let Some(call) = fluent_chain.last() else {
+        return Ok(());
+    };
+    Err(LinkedSpecError::Parse {
+        line: element.line,
+        message: format!(
+            "attached block after fluent edge method '.{}' needs a structured edge block",
+            call.method
+        ),
+    })
 }
 
 // Preserve the existing lifecycle-I Raw carrier. Other suffix errors belong to
@@ -1715,6 +1741,50 @@ Done:
             }
             _ => panic!("expected ActionEdge"),
         }
+    }
+
+    #[test]
+    fn reject_detached_fluent_edge_blocks_at_the_authored_line() {
+        for (start, line, method) in [
+            ("Top::\n -> Child[1].with() { return(value) }", 2, "with"),
+            (
+                "Top:: -> Child[1].does_not_exist() { return(value) }",
+                1,
+                "does_not_exist",
+            ),
+            (
+                "Top:: I { value = \"outer\" } -> Child.with() {\n return(value)\n}",
+                1,
+                "with",
+            ),
+            ("Top::AND\n => Child.with() { return(value) }", 2, "with"),
+        ] {
+            let source = format!("{start}\nChild: /a/ /b/\n");
+            let error =
+                parse_spec(&source).expect_err("edge block must stay out of initialization");
+            let LinkedSpecError::Parse {
+                line: error_line,
+                message,
+            } = error
+            else {
+                panic!("expected a source parser diagnostic, got {error:?}");
+            };
+            assert_eq!(error_line, line);
+            assert!(message.contains(&format!("fluent edge method '.{method}'")));
+        }
+    }
+
+    #[test]
+    fn standalone_initialization_after_fluent_edge_on_next_line() {
+        let source = "Top:: -> Child.return(match_text())\n { value = \"outer\" }\nChild: /b/";
+        let parsed = parse_spec(source).expect("separate-line initialization remains valid");
+        let body = &parsed.rules[0].body;
+        assert_eq!(body.len(), 2);
+        assert!(matches!(&body[0].kind, BodyElementKind::ActionEdge { .. }));
+        assert!(
+            matches!(&body[1].kind, BodyElementKind::CodeBlock { lifecycle, .. } if lifecycle == "I")
+        );
+        assert_eq!(body[1].line, 2);
     }
 
     #[test]

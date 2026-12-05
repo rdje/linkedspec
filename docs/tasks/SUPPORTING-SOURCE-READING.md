@@ -337,7 +337,7 @@ from runtime signoff. Existing startup and backend repairs remain open.
   Dependencies: Exact source/tool evidence and scoped startup under ADR0123.
   Acceptance: Reconcile existing repair owners first; add bounded actionable nodes before new diagnostic or repair changes. Reading and logging never close a defect.
   Children: `.2.1`, `.2.2`, `.2.3`, `.2.4`, `.2.5`, `.2.6`, `.2.7`, `.2.8`, `.2.9`, `.2.10`, `.2.11`, `.2.12`
-  Verification: .2.1, .2.2, .2.3.1–.3, .2.6, .2.8 and .2.10 have focused proof. .2.12.1 owns the next Rust parser repair.
+  Verification: .2.1, .2.2, .2.3.1–.3, .2.6, .2.8, .2.10 and .2.12.1 have focused proof. .2.12.2 owns the next Dart parser repair.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.2.1`
@@ -572,10 +572,24 @@ from runtime signoff. Existing startup and backend repairs remain open.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.2.12.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `e270ae0c680fddc181698094b73942c3e0cc4f8b`.
+  Verification tier: `focused`
+  Focused checks: Matched parser RED/GREEN, rebuilt primary CLI, attached and independent controls, rustfmt and rendered book.
+  Canonical trigger: Parent and final push under ADR0073.
+  Claim verification: none: Exact parser and CLI cases.
   Goal: Keep Rust explicit fluent edge remainders out of initial lifecycle execution.
   Acceptance: Verify the two detached-body specimens, attached controls and independent initialization.
-  Commit: `pending`
+  Verification: `LinkedSpec::Get` provides the Perl ownership comparator. Rust's native typed AST and CLI reproduce detachment. Exact source errors and direct CLI controls PASS.
+  Commit: `SUPPORTING-SOURCE-READING.2.12.1: reject detached Rust fluent edge blocks`.
+
+  Acceptance Checklist (.2.12.1):
+  - [x] **REPRODUCE / ISSUE** — Rust executes the remainder as an initializer.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Body collection reinterprets an edge's unconsumed brace suffix.
+  - [x] **FIX** — Diagnose that suffix at both collection entry points.
+  - [x] **ADDRESSED (verified)** — Physical line, action and blind controls.
+  - [x] **NO REGRESSION** — `.when`, structured value and separate initialization.
+  - [x] **LOCKSTEP** — Handbook status and exact direct CLI examples.
 
 - ID: `SUPPORTING-SOURCE-READING.2.12.2`
   Status: `pending`

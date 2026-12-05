@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-05 — check Rust fluent remainders during body collection
+
+Both body-entry loops check the edge remainder before it can become a
+lifecycle item. Block-boundary lookahead still recognizes the candidate
+edge after a preceding initializer. The parser reports the actual method
+and line before runtime invocation.
+
 ## 2026-12-05 — keep contextual with out of fluent label injection
 
 The bootstrap preserves the terminal attached method for RuleIR. The

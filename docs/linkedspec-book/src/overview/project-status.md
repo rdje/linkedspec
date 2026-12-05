@@ -456,8 +456,10 @@ control statement. A structured edge can call `with(match_text())` as a
 value expression. [Fluent and block forms](../dsl/fluent-and-block-forms.md)
 
 Supporting `.2.11` owns standalone contextual `with` statements in Perl.
-Supporting `.2.12` owns explicit fluent edge bodies that Rust and Dart can
-detach and execute during rule initialization.
+Rust diagnoses a same-line block after a generic explicit fluent edge
+before execution. Supported attached action-edge controls and separate
+initialization still parse. Supporting `.2.12.2` owns the remaining Dart
+case, which can run the detached block during rule initialization.
 
 Perl diagnoses direct function statement controls before emission. Returned
 conditional value blocks keep their returns local to the function result.
