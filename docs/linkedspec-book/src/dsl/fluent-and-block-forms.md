@@ -54,11 +54,12 @@ Child:
 Input `b` returns `"b!"`. The `with` block reads `b` in its scoped `value`
 binding. The outer `return` returns the block's result from the edge.
 
-Rust also accepts this structured edge. An attached block after a generic
-explicit fluent edge call such as `-> Child[1].with() { ... }` produces a
-source error at that edge. Supported action-edge `.when(...)` branches
-keep their attached blocks. A standalone block on its own line still
-defines an initial lifecycle action.
+Rust and Dart also accept this structured edge. An attached block after a
+generic explicit fluent edge call such as `-> Child[1].with() { ... }`
+produces a source error at that edge. Dart also diagnoses the block when
+the fluent call starts on a continued line. Supported action-edge
+`.when(...)` branches keep their blocks. A standalone block on its own
+line still defines an initial lifecycle action.
 
 **Structured style** places calls inside a lifecycle block:
 

@@ -337,7 +337,7 @@ from runtime signoff. Existing startup and backend repairs remain open.
   Dependencies: Exact source/tool evidence and scoped startup under ADR0123.
   Acceptance: Reconcile existing repair owners first; add bounded actionable nodes before new diagnostic or repair changes. Reading and logging never close a defect.
   Children: `.2.1`, `.2.2`, `.2.3`, `.2.4`, `.2.5`, `.2.6`, `.2.7`, `.2.8`, `.2.9`, `.2.10`, `.2.11`, `.2.12`
-  Verification: .2.1, .2.2, .2.3.1–.3, .2.6, .2.8, .2.10 and .2.12.1 have focused proof. .2.12.2 owns the next Dart parser repair.
+  Verification: .2.1, .2.2, .2.3.1–.3, .2.6, .2.8, .2.10 and .2.12.1–.2 have focused proof. .2.12.3 owns the Rust continuation.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.2.1`
@@ -568,7 +568,7 @@ from runtime signoff. Existing startup and backend repairs remain open.
   Priority: P1, after .2.8. Split implementation by backend.
   Evidence: Both ASTs detach the `.with()` and unknown-method bodies. See `docs/knowledge/fluent-edge-block-ownership.md`.
   Acceptance: Retain ownership or reject before execution. Verify both method controls and independent initialization.
-  Children: `.2.12.1`, `.2.12.2`
+  Children: `.2.12.1`, `.2.12.2`, `.2.12.3`
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.2.12.1`
@@ -592,9 +592,31 @@ from runtime signoff. Existing startup and backend repairs remain open.
   - [x] **LOCKSTEP** — Handbook status and exact direct CLI examples.
 
 - ID: `SUPPORTING-SOURCE-READING.2.12.2`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `4544895ad59251ac197931e456ebf82d02cb8552`.
+  Verification tier: `focused`
+  Focused checks: Matched Dart RED/GREEN, parser and suffix controls, direct CLI examples, format, analysis and book.
+  Canonical trigger: Parent and final push under ADR0073.
+  Claim verification: none: Exact parser and CLI cases.
   Goal: Keep Dart explicit fluent edge remainders out of initial lifecycle execution.
-  Acceptance: Verify the two detached-body specimens, attached controls and independent initialization.
+  Acceptance: Verify both original specimens, dotted continuations, attached controls and independent initialization.
+  Verification: `LinkedSpec::Get` provides the Perl ownership comparator. Dart native AST and CLI reproduce detachment. Exact source diagnostics and CLI controls PASS.
+  Commit: `SUPPORTING-SOURCE-READING.2.12.2: reject detached Dart fluent edge blocks`.
+
+  Acceptance Checklist (.2.12.2):
+  - [x] **REPRODUCE / ISSUE** — An orphaned block runs during initialization.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Dart's body reader reparses a fluent brace suffix as a lifecycle block.
+  - [x] **FIX** — Check explicit tails and standalone continuations before collecting them.
+  - [x] **ADDRESSED (verified)** — Source errors and no CLI invocation.
+  - [x] **NO REGRESSION** — Structured, `.when` and independent initialization controls.
+  - [x] **LOCKSTEP** — Handbook examples and the Rust continuation owner.
+
+- ID: `SUPPORTING-SOURCE-READING.2.12.3`
+  Status: `pending`
+  Goal: Reject detached Rust blocks after a dotted edge continuation.
+  Priority: P1, after the Dart repair.
+  Evidence: `-> Child[1]` then `.with() { ... }` still initializes before dispatch at `4544895ad`. See the fluent-edge ownership card.
+  Acceptance: Preserve legal multiline chains and independent initializers with exact native and CLI recurrence.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.3`
@@ -628,7 +650,7 @@ from runtime signoff. Existing startup and backend repairs remain open.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `BACKEND-INTEGRATION-GUIDES.2.2` | `pending` | Director-authorized integration activity: Rust setup/native consumer passes; add Lispish/deployment, then other guides and final .7. Normal RGX/PGEN builds are authorized. Resume conformance .1.35 afterward. |
+| 1 | `SUPPORTING-SOURCE-READING.2.12.3` | `pending` | Stop Rust's dotted continuation from running the attached block as initialization. |
 
 ## Decisions
 
@@ -653,22 +675,7 @@ from runtime signoff. Existing startup and backend repairs remain open.
 
 ## Verification Log
 
-- `2026-09-13` .1: ADR0120 closes supporting reading with exact scope reconciliation. Full verification record at `78b3ec030:docs/tasks/SUPPORTING-SOURCE-READING.md`.
-- `2026-09-13` .2.6: ADR0120 repairs checker agreement. Full verification record at `78b3ec030:docs/tasks/SUPPORTING-SOURCE-READING.md`.
-- `2026-09-13` .3: Independent audit and exact checker proposal controls pass.
-- `2026-09-13` .1.19: Dedicated grammar reading completes and .2.7 owns regex-brace capture. Exact evidence and scope at `78b3ec030:docs/tasks/SUPPORTING-SOURCE-READING.md`.
-
-- `2026-09-13` .1.18: Completes canonical grammar reading and assigns repair owners. Full comparative evidence and coverage at `78b3ec030:docs/tasks/SUPPORTING-SOURCE-READING.md`.
-
-- `2026-09-13` .1.17: Reads the paragraph and plugin grammars. Exact AST probe, source ranges and exclusions at `78b3ec030:docs/tasks/SUPPORTING-SOURCE-READING.md`.
-
-- `2026-09-13` .4: Limits current supporting reading to three grammar inputs. Exact role evidence and exclusions at `78b3ec030:docs/tasks/SUPPORTING-SOURCE-READING.md`.
-
-- `2026-09-13` .0: Preserves historical parser-corpus use and narrows reading. Exact fixture proof and scope at `78b3ec030:docs/tasks/SUPPORTING-SOURCE-READING.md`.
-
-- `2026-09-13` .1.1: Completes 29 windows/24 historical configuration ranges. Exact range proof and scope at `78b3ec030:docs/tasks/SUPPORTING-SOURCE-READING.md`.
-
-- `2026-09-13` decomposition: Exact baseline/current identity and disjoint range reconstruction pass; physical reading remains 0/21. Startup .3.7.0 owns independent candidate/continuity validation and commit.
+- Current checks are recorded on their task nodes. Exact September probes and coverage are preserved at `78b3ec030:docs/tasks/SUPPORTING-SOURCE-READING.md`.
 
 ## Commit Log
 

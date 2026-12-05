@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Primary parser work moves to Dart explicit fluent edge body ownership.
+Primary parser work moves to the Rust dotted edge continuation.
 
 ## Latest Completed Slice
 
-SUPPORTING-SOURCE-READING.2.12.1 stops a Rust fluent edge block from becoming initialization.
+SUPPORTING-SOURCE-READING.2.12.2 stops Dart fluent edge blocks from becoming initialization.
 
 ## Next Action
 
-Reproduce the Dart detached body and preserve edge ownership under SUPPORTING-SOURCE-READING.2.12.2.
+Preserve the Rust dotted continuation's ownership under SUPPORTING-SOURCE-READING.2.12.3.
 
 ## Recent Completions
 
+- SUPPORTING-SOURCE-READING.2.12.2 — Diagnoses Dart detached blocks on explicit edges and dotted continuations.
 - SUPPORTING-SOURCE-READING.2.12.1 — Reports an explicit fluent edge's unowned block at the Rust source line.
 - SUPPORTING-SOURCE-READING.2.8 — Diagnoses unsupported contextual edge blocks with source location.
 - SUPPORTING-SOURCE-READING.2.3.3 — Preserves rest-only and fixed-prefix signatures with their bodies.
@@ -29,7 +30,6 @@ Reproduce the Dart detached body and preserve edge ownership under SUPPORTING-SO
 - SESSION-STARTUP-READING.99 — Preserves the original JSON kinds through Perl array reductions.
 - SESSION-STARTUP-READING.95 — Produces numeric Array indexes from selected decimal text while preserving selected Booleans.
 - REPO-HYGIENE.30 — Retired 14 idle renders after reader and open-file checks.
-- SESSION-STARTUP-READING.98 — Isolates scalar Array helper inputs and preserves existing Array behavior.
 
 ## History
 

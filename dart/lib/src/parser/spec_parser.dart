@@ -407,6 +407,7 @@ List<BodyElement>? _parseInlineBody(
       }
       break;
     }
+    _checkFluentBlockRemainder(parsed);
     if (elementCursor.index > cursor.index) {
       cursor.index = elementCursor.index;
     }
@@ -535,6 +536,7 @@ List<BodyElement> _parseBodyElements(List<String> lines, _LineCursor cursor) {
       break;
     }
 
+    _checkFluentBlockRemainder(parsed);
     if (elementCursor.index > cursor.index) {
       cursor.index = elementCursor.index;
     }
@@ -556,6 +558,28 @@ List<BodyElement> _parseBodyElements(List<String> lines, _LineCursor cursor) {
   }
 
   return elements;
+}
+
+// Dedicated attached controls already own their blocks. Check this only
+// during body collection so continuation lookahead can still find the edge.
+void _checkFluentBlockRemainder(_ParsedElement parsed) {
+  if (!parsed.remainder.trimLeft().startsWith('{')) {
+    return;
+  }
+  final calls = switch (parsed.element.kind) {
+    ActionEdgeBodyElementKind(:final fluentChain) => fluentChain,
+    BlindEdgeBodyElementKind(:final fluentChain) => fluentChain,
+    FluentChainBodyElementKind(:final calls) => calls,
+    _ => const <FluentCall>[],
+  };
+  if (calls.isEmpty) {
+    return;
+  }
+  throw SpecParseException(
+    line: parsed.element.line,
+    message:
+        "attached block after fluent method '.${calls.last.method}' needs a structured edge or lifecycle block",
+  );
 }
 
 // Compact recursive-observation negatives carry a header-shaped suffix after I.

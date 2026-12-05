@@ -7,7 +7,7 @@ answers:
   - "why do Rust and Dart run attached explicit fluent blocks before a match"
   - "why does standalone with fall back to raw Perl"
 date: 2026-12-05
-status: Perl and Rust edge diagnostics repaired, with Perl standalone calls and Dart body ownership tracked separately
+status: Perl, Rust and Dart edge diagnostics repaired, with Perl standalone calls and the Rust continuation tracked separately
 tags: [perl, rust, dart, fluent, edge, codeblock, SUPPORTING-SOURCE-READING]
 evidence: "SUPPORTING-SOURCE-READING.2.8 records the repaired diagnostic; .2.11 and .2.12 own the separate defects below."
 reverify: "bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/rule_local_cursor_perl_execution.t t/deferred_with_contract.t"
@@ -97,4 +97,22 @@ initialization continue through the existing parser paths.
 explicit action, header-rest, adjacent-initializer and blind cases. The
 primary CLI rejects both original detached bodies during compilation.
 The structured `with` example and `.when` and separate initializer
-controls still execute. Dart `.2.12.2` owns its remaining case.
+controls still execute.
+
+Dart `.2.12.2` applies the block-remainder check in the two body readers.
+It also recognizes a standalone fluent-chain node, which is the fallback
+after a dotted continuation's leftover block makes the edge continuation
+collector decline it. This covers multiline arguments and an explicit
+edge written as `-> Child[1]` followed by `.with() { return(value) }`.
+`dart/test/spec_parser_test.dart` checks the physical edge or continued
+method line. The primary command rejects all three detached-body layouts
+during compilation. The same source-level controls as the Rust slice
+continue to execute.
+
+At `4544895ad`, Rust still detaches a block placed after a dotted edge
+continuation and executes it as initialization. With `value = "outer"`
+set before the edge and `return([value, match_text()])` inside the block,
+the native command again returns `["outer",null]`. The continuation
+collector declines a chain with a brace remainder, then the body parser
+sees a standalone fluent chain followed by a lifecycle block. Supporting
+`.2.12.3` owns that Rust path.

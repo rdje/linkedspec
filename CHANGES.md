@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-05 — keep Dart fluent edge blocks out of initialization
+
+Dart rejects an unowned braced fluent remainder on an explicit edge or
+dotted continuation. The parser reports the authored line before
+invocation. Structured edges and independent initialization still run.
+
 ## 2026-12-05 — keep Rust fluent edge blocks out of initialization
 
 Rust rejects a braced same-line remainder after a generic explicit fluent

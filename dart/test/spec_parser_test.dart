@@ -134,6 +134,50 @@ Done:
     expect(lifecycle.code, contains('set(out, "fallback")'));
   });
 
+  test('rejects detached fluent edge blocks at the authored line', () {
+    for (final (start, line, method) in [
+      ('Top::\n -> Child[1].with() { return(value) }', 2, 'with'),
+      (
+        'Top:: -> Child[1].does_not_exist() { return(value) }',
+        1,
+        'does_not_exist',
+      ),
+      (
+        'Top:: I { value = "outer" } -> Child.with() {\n return(value)\n}',
+        1,
+        'with',
+      ),
+      ('Top::AND\n => Child.with() { return(value) }', 2, 'with'),
+      ('Top::\n -> Child.with(\n  "x"\n ) { return(value) }', 2, 'with'),
+      ('Top::\n -> Child[1]\n  .with() { return(value) }', 3, 'with'),
+    ]) {
+      expect(
+        () => parseSpec('$start\nChild: /a/ /b/\n'),
+        throwsA(
+          isA<SpecParseException>()
+              .having((error) => error.line, 'edge line', line)
+              .having(
+                (error) => error.message,
+                'method',
+                contains("fluent method '.$method'"),
+              ),
+        ),
+      );
+    }
+  });
+
+  test('retains a separate initializer after a fluent edge', () {
+    final spec = parseSpec(
+      'Top:: -> Child.return(match_text())\n { value = "outer" }\nChild: /b/',
+    );
+    final body = spec.topRule!.body;
+    expect(body, hasLength(2));
+    expect(body.first.kind, isA<ActionEdgeBodyElementKind>());
+    final initializer = body.last.kind as CodeBlockBodyElementKind;
+    expect(initializer.lifecycle, 'I');
+    expect(body.last.line, 2);
+  });
+
   test('parses lifecycle compact fluent chains as code blocks', () {
     final compact = parseSpec(r'''
 Top::
