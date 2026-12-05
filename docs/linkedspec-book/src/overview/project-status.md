@@ -442,7 +442,6 @@ conditional and its comparison node. [Bare child members](../user-model/rule-mod
 | --- | --- | --- |
 | A bare fluent block or a variadic function body with an inner block | The Rust comparison route can omit the edge or declaration. | Supporting `.2.9` |
 | A division call before a regex literal in a function | The Rust comparison route can shorten the body and omit the next rule. | Supporting `.2.9` |
-| A regex operand `/(a,b),c}/` in Perl action code | A function can return `null` and an inline lifecycle block can fail validation. The comparison grammar preserves the body. | Supporting `.2.15` |
 
 Numbered captures compact absent groups. Named reads preserve the optional
 bare selector and the fixed or variadic function fields. The comparison grammar
@@ -452,6 +451,9 @@ ordinary regex literals, including escaped delimiters. Explicit fluent edges
 also retain raw action text. The definition parser used by Perl and Rust keeps a
 division call and a later regex on the same line. The comparison AST agrees
 on Perl, Dart, Julia, and Lua for these declarations.
+
+Perl matches grouped regex operands such as `/(a,b),c}/` in inline lifecycle
+blocks and user functions. [Regex braces in rule blocks](../dsl/action-and-lifecycle-placement.md#regex-braces-in-rule-blocks)
 
 The Perl compiler reports `unsupported_contextual_edge_helper` for an
 attached `.with()` block on a fluent edge. Attached `.if(1)` remains a

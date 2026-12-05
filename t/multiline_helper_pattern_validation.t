@@ -366,6 +366,26 @@ subtest 'grouped pattern recognition preserves numeric and host interpretations'
  }
 };
 
+subtest 'inline lifecycle keeps literal braces in grouped patterns' => sub {
+ my $source = <<'SPEC';
+Top:: I { return([matches("a,b,c}", /(a,b),c}/), "a,b,c}".matches(/(a,b),(c})/), matches("a,b,c", /(a,b),c}/), /(8, 2)]) }
+Next: /x/
+SPEC
+ my %context;
+ my $parser = LinkedSpec::Get(\$source, runtime_ctx_ref => \%context);
+ my $input = 'x';
+ my $expected = [1, 1, 0, 4];
+ is_deeply($parser ? $parser->(\$input) : undef, $expected, 'literal braces, mismatching input and division agree');
+ is($context{last_error}, undef, 'the inline rule has no validation or action error');
+
+ my $emitted = eval { LinkedSpec::emit_generated_source(\$source, source_identity => 'grouped-regex-brace.spec') };
+ my $loaded = defined($emitted) ? eval("package GroupedBraceGenerated; $emitted; 1") : undef;
+ ok($loaded, 'generated source emits and loads') or diag($@);
+ my $execute = GroupedBraceGenerated->can('Execute');
+ my $generated_input = 'x';
+ is_deeply($execute ? $execute->(\$generated_input) : undef, $expected, 'the generated parser agrees');
+};
+
 subtest 'final slash calls before physical-line-ending block closers' => sub {
  my @cases = (
   ['compact', 'I {out=/(14,2)}'],

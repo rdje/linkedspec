@@ -333,11 +333,10 @@ from runtime signoff. Existing startup and backend repairs remain open.
 
 - ID: `SUPPORTING-SOURCE-READING.2`
   Status: `pending`
-  Goal: Own every newly established supporting-source defect or documentation gap through repair and verification.
-  Dependencies: Exact source/tool evidence and scoped startup under ADR0123.
-  Acceptance: Reconcile existing repair owners first; add bounded actionable nodes before new diagnostic or repair changes. Reading and logging never close a defect.
+  Goal: Repair and verify supporting-source findings.
+  Dependencies: Source and tool evidence. ADR0123 governs scope.
   Children: `.2.1` through `.2.15`.
-  Verification: Focused proof is recorded on the repair leaves. Parent and deferred verification follow the corresponding implementation work.
+  Verification: Leaf checks first. Close the parent after designated verification.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.2.1`
@@ -587,12 +586,10 @@ from runtime signoff. Existing startup and backend repairs remain open.
 
 - ID: `SUPPORTING-SOURCE-READING.2.12`
   Status: `pending`
-  Goal: Keep explicit attached edge bodies out of the Rust and Dart initial lifecycle.
-  Priority: P1, after .2.8. Split implementation by backend.
-  Evidence: Both ASTs detach the `.with()` and unknown-method bodies. See `docs/knowledge/fluent-edge-block-ownership.md`.
-  Acceptance: Retain ownership or reject before execution. Verify both method controls and independent initialization.
-  Children: `.2.12.1`, `.2.12.2`, `.2.12.3`, `.2.12.4`
-  Verification: Implementation checks passed. .2.12.4 owns canonical verification after supporting implementation.
+  Goal: Verify Rust and Dart edge-body ownership and independent initialization.
+  Evidence: `docs/knowledge/fluent-edge-block-ownership.md`.
+  Children: `.2.12.1` through `.2.12.4`.
+  Verification: Focused proof complete. `.2.12.4` remains deferred until implementation finishes.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.2.12.1`
@@ -701,11 +698,21 @@ from runtime signoff. Existing startup and backend repairs remain open.
   - [x] **LOCKSTEP** — Handbook, function audit card and task records.
 
 - ID: `SUPPORTING-SOURCE-READING.2.15`
-  Status: `pending`
-  Goal: Execute Perl grouped regex operands containing commas and braces.
-  Priority: P1. The activation produces null for `/(a,b),c}/` in a function and rejects the inline lifecycle twin.
-  Acceptance: Preserve the literal through validation and lowering with exact matches and division controls.
-  Commit: `pending`
+  Status: `done`
+  Activation commit: `c0044168d7a2b8fb2984d210ed26db79c4b13f62`.
+  Verification tier: `focused`
+  Focused checks: Matched Perl lifecycle and function regressions, native/fresh book values and render.
+  Canonical trigger: Final clean push.
+  Claim verification: none: Exact values and diagnostics.
+  Verification: Perl 87 checks pass. Both handbook routes return `[1,1,4]`.
+  Commit: `SUPPORTING-SOURCE-READING.2.15: preserve grouped regex braces in Perl helpers`.
+  Acceptance Checklist (.2.15):
+  - [x] **REPRODUCE / ISSUE** — Grouped brace patterns fail validation or return null.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The operand guard rejects a literal brace.
+  - [x] **FIX** — Accept a brace that closes no scanned brace pair.
+  - [x] **ADDRESSED (verified)** — Inline, receiver, function and generated calls.
+  - [x] **NO REGRESSION** — Nonmatch, division and false-terminator controls.
+  - [x] **LOCKSTEP** — Handbook and audit card.
 
 - ID: `SUPPORTING-SOURCE-READING.3`
   Status: `done`
@@ -738,7 +745,7 @@ from runtime signoff. Existing startup and backend repairs remain open.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `SUPPORTING-SOURCE-READING.2.15` | `pending` | Repair Perl execution of grouped regex operands containing commas and braces. |
+| 1 | `SUPPORTING-SOURCE-READING.2.9` | `pending` | Preserve complete Rust comparison matches through the public regex interface. |
 
 ## Decisions
 
@@ -747,15 +754,15 @@ from runtime signoff. Existing startup and backend repairs remain open.
 
 ## Blockers
 
-- None for current authored-spec reading. Historical fixture/application behavior stays outside current maintenance scope. Existing failures, repair prerequisites, capacity controls and dependency reuse retain their owners.
+- `.2.9` tracks the public RGX mismatch. Historical fixtures remain outside maintenance scope.
 
 ## Verification Log
 
-- Current checks are recorded on their task nodes. Exact September probes and coverage are preserved at `78b3ec030:docs/tasks/SUPPORTING-SOURCE-READING.md`.
+- Current checks are on the leaves. See the September snapshot above for earlier probes.
 
 ## Commit Log
 
-- Current subjects and activation commits are recorded on their task nodes. Exact September entries are preserved at `78b3ec030:docs/tasks/SUPPORTING-SOURCE-READING.md`.
+- Subjects and activation commits are on the leaves. The September snapshot preserves earlier entries.
 
 ## Changelog
 

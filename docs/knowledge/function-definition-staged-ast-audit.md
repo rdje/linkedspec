@@ -9,13 +9,14 @@ answers:
   - "how should zero-arg function definitions parse"
   - "how should regex braces in function bodies be tested"
   - "why can a division call before a regex truncate a function body"
+  - "how does Perl preserve a literal brace after a grouped regex comma"
   - "what function definition variation matrix is required"
   - "what did STAGED-LINKED-PARSING.5.2 audit"
 date: 2026-07-02
 status: current
 tags: [architecture, staged-parsing, user-functions, ast, source-provenance, language-neutral]
-evidence: "The July STAGED-LINKED-PARSING.5.2 audit and ADR 0017 record the function node shape, exact provenance, and wrapper harness. Supporting .2.3.2 and .2.3.3 repair optional fields. Supporting .2.7 preserves braces in ordinary regex literals and keeps adjacent rules visible after an unclosed declaration. Supporting .2.14 guards the end of a parenthesized regex candidate so division can precede a later regex in the dedicated and comparison grammars."
-reverify: "PERL5LIB= bash tools/project_data_run.sh prove -Iperl t/variadic_user_function_contract.t"
+evidence: "The July STAGED-LINKED-PARSING.5.2 audit and ADR 0017 record the function node shape, exact provenance, and wrapper harness. Supporting .2.3.2 and .2.3.3 repair optional fields. Supporting .2.7 preserves regex braces and recovery after an unclosed declaration. Supporting .2.14 preserves division before a later pattern in the definition shell. Supporting .2.15 keeps literal closing braces within complete grouped regex operands in Perl helper calls."
+reverify: "PERL5LIB= bash tools/project_data_run.sh prove -Iperl t/variadic_user_function_contract.t t/multiline_helper_pattern_validation.t"
 ---
 
 The focused function-definition AST harness should not make `function_definition` itself
@@ -135,10 +136,17 @@ through the public RGX interface. No dependency pins changed.
 
 ## December 5 — grouped comma-pattern execution
 
-The dedicated and comparison grammars preserve the complete body of
+At `c0044168d`, the dedicated and comparison grammars preserved the complete body of
 `fn comma(value) { return(matches(value, /(a,b),c}/)) }`. With the activation
 definition grammar, a root returning `[comma("a,b,c}"), quantifier("}")]`
 returns `[null,1]`, where `quantifier` uses `/(?:}){1}/`. A root containing
 `I { return(matches("a,b,c}", /(a,b),c}/)) }` fails Perl validation at the
 closing brace. These sites are outside the definition-shell correction.
-Supporting `.2.15` owns the primary parser and action lowering repair.
+
+`MethodExpr::_pattern_stays_in_operand` located the complete regex but rejected
+its lone `}` while checking whether the token crossed a helper argument boundary.
+Both `/(a,b),c}/` and `/(a,b),(c})/` therefore produced an empty helper-pattern
+range. `.2.15` treats that brace as pattern text in a recognized helper operand.
+A brace matching a scanned opener still closes its pair, and an unmatched
+parenthesis or bracket still rejects the candidate. The earlier division and
+false-terminator controls remain in `t/multiline_helper_pattern_validation.t`.

@@ -144,7 +144,7 @@ SPEC
 subtest 'division cannot consume the opening slash of a later pattern' => sub {
  my $program = <<'SPEC';
 Top::
- I { return([divide_then_match("word}"), divide_nested("]}", "extra"), quantified("}")]) }
+ I { return([divide_then_match("word}"), divide_nested("]}", "extra"), grouped("a,b,c}"), quantified("}")]) }
 fn divide_then_match(value) { return([/(8, 2), matches(value, /word}/)]) }
 fn divide_nested(value, ...rest) { return([/(num_add(4, 4), 2), matches(value, /]}/)]) }
 fn grouped(value) { return(matches(value, /(a,b),c}/)) }
@@ -172,7 +172,7 @@ SPEC
  SKIP: {
   skip 'requires a compiled parser', 1 unless ref($parser) eq 'CODE';
   my $input = '';
-  is_deeply($parser->(\$input), [[4, 1], [4, 1], 1], 'division and both pattern forms execute');
+  is_deeply($parser->(\$input), [[4, 1], [4, 1], 1, 1], 'division and grouped patterns execute');
  }
 };
 

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Perl action parsing work moves to grouped regex operands containing commas.
+Rust comparison work moves to nested body and mixed slash recognition.
 
 ## Latest Completed Slice
 
-SUPPORTING-SOURCE-READING.2.14 preserves a division call before a regex in Perl function bodies.
+SUPPORTING-SOURCE-READING.2.15 preserves literal braces in Perl grouped regex operands.
 
 ## Next Action
 
-Trace grouped regex selection through Perl validation and function lowering under SUPPORTING-SOURCE-READING.2.15.
+Resolve the exact Rust comparison reproductions through the RGX public interface under SUPPORTING-SOURCE-READING.2.9.
 
 ## Recent Completions
 
+- SUPPORTING-SOURCE-READING.2.15 — Preserves grouped regex braces in inline lifecycle blocks and functions.
 - SUPPORTING-SOURCE-READING.2.14 — Preserves complete function bodies with division before a regex.
 - SUPPORTING-SOURCE-READING.2.7 — Preserves regex tokens and the later rule after an unclosed declaration.
 - SUPPORTING-SOURCE-READING.2.5 — Keeps lifecycle source and marker ownership at indented member starts.
@@ -28,7 +29,6 @@ Trace grouped regex selection through Perl validation and function lowering unde
 - SUPPORTING-SOURCE-READING.2.3.2 — Preserves fixed empty parameters and complete bodies.
 - SUPPORTING-SOURCE-READING.2.3.1 — Verifies target, selector and chain across three selector forms.
 - SUPPORTING-SOURCE-READING.2.2 — Retains attached bare fluent blocks and owns separate compiler and recognition gaps.
-- SUPPORTING-SOURCE-READING.2.1 — Retains typed declaration bodies and staged provenance in the self-hosted tree.
 - SESSION-STARTUP-READING.87.4 — Preserves grouped numeric values and corrects grouped-index diagnostics.
 
 ## History

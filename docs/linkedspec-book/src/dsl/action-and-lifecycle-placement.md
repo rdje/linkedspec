@@ -566,6 +566,19 @@ perl bin/linkedspec --spec-file examples/regex-brace-blocks.spec --input x
 
 It returns `[1,1,1,1,0,4,"é🦀}"]`. The first four patterns match, the fifth does not, and `/(8, 2)` is
 numeric division rather than a regex literal. Perl predicates retain their existing `1`/`0` representation.
+
+Perl also preserves literal closing braces after a comma in a grouped regex.
+The brace in `/(a,b),c}/` follows the first group. The brace in `/(a,b),(c})/`
+is inside the second group. Both patterns match `a,b,c}`.
+
+```spec
+Top:: I { return([comma("a,b,c}"), matches("a,b,c}", /(a,b),(c})/), /(8, 2)]) }
+fn comma(value) { return(matches(value, /(a,b),c}/)) }
+```
+
+This example returns `[1,1,4]` through the primary Perl command and the
+generated parser.
+
 Run the same file with Rust:
 
 ```sh

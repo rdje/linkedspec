@@ -247,6 +247,9 @@ sub _pattern_stays_in_operand {
    next;
   }
   if (exists $closer{$char}) { push @closers, $closer{$char}; next }
+  # A bare brace can be regex text inside this helper operand. An enclosing
+  # action block can only close after the helper's parentheses close.
+  if ($char eq '}' && (!@closers || $closers[-1] ne '}')) { next }
   return 0 if $char =~ /[\)\]\}]/o && (!@closers || pop(@closers) ne $char);
  }
  return 1;

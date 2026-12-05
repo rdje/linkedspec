@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-05 — retain literal braces inside a helper pattern
+
+The Perl operand check accepts a closing brace without a corresponding
+scanned opener as pattern text. It still rejects unmatched parentheses and
+brackets. The function audit card records the exact preimage and recurrence.
+
 ## 2026-12-05 — guard the closing slash of a parenthesized candidate
 
 The definition shell checks the continuation before accepting a closing slash.
