@@ -12,21 +12,18 @@
 
 ## Goal
 
-Read every currently required supporting-source range and current delta, preserving
-original baseline coverage, explicit historical exclusions, comprehension and finding ownership. Reading is distinct
-from runtime signoff. Existing startup and backend repairs remain open.
+Preserve current reading, baseline coverage, historical exclusions and repair ownership. Runtime signoff remains separate.
 
 ## Scope and acceptance
 
 - Baseline `baeb984e36a94a15951cd23d4c52def5064cdaca`; planning activation `735f0337883baef5ac4422976879d09725e0e8ea`.
-- Exact selectors: prefixes `conf/`, `tablescript/`, `noncore/`, `specs/`, `ebnf/`.
-- All 158 baseline modes/blobs/current bytes are unchanged: 25,612 LF delimiters, 25,613 fragments, 964,256 bytes; no empty or binary member.
-- Twenty-one groups contain 174 disjoint inclusive line ranges, bounded by 1500 fragments /65536 bytes each. Smaller output windows remain mandatory.
-- Original inventory, digests, files and tests stay intact. .0 retires configuration and TableScript reading. .4 narrows current overlays to .1.17-.1.19, with explicit suffix ownership. Historical fixtures and isolated diagnostics receive no complete-range credit.
-- .0/.4 disposition: one historical group complete and seventeen superseded. Current reading covers three files, five ranges, 629 fragments and 96781 bytes. The role and exact replay live in `docs/knowledge/current-supporting-grammar-dependencies.md`.
-- Check Knowledge and Toolbox before diagnosing. Preserve executable provenance and avoid running historical adapters while reading.
-- ADR0123 governs repair scope. Startup .3/.4/.5 retain their audit scope. ADR0120 records the exact historical exceptions for .2.6 and reading closeout. Reuse compatible dependency products.
-- Keep immutable history exact. Commit each verified slice with the current task, memory, roadmap, Knowledge and book. Existing capacity controls and ADR0118 remain binding.
+- Selectors: `conf/`, `tablescript/`, `noncore/`, `specs/`, `ebnf/`. Baseline modes/blobs/bytes intact: 158 nonempty text files, 25,612 LFs, 25,613 fragments, 964,256 bytes.
+- Original inventory, digests, files and tests stay intact. Twenty-one groups, 174 disjoint inclusive ranges, cap 1500 fragments/65536 bytes per group, smaller read windows required.
+- .0 retires configuration and TableScript reading. .4 keeps .1.17-.1.19 with suffix ownership. One historical group complete, seventeen superseded. Fixtures and isolated probes earn no range credit.
+- Current reading: three files, five ranges, 629 fragments/96781 bytes. Roles and replay: `docs/knowledge/current-supporting-grammar-dependencies.md`.
+- Use Knowledge and Toolbox. Preserve executable provenance, avoid historical adapter execution and reuse compatible dependency outputs.
+- ADR0123 scopes repairs. Startup .3/.4/.5 retain audit scope. ADR0120 records .2.6/reading closeout exceptions.
+- Preserve immutable history and ADR0118 capacity bounds. Commit each slice with task, memory, roadmap, Knowledge and book.
 - Exact inventory/range replay: `docs/knowledge/supporting-source-reading-coverage.md`.
 
 ## Task Tree
@@ -378,12 +375,15 @@ from runtime signoff. Existing startup and backend repairs remain open.
   - [x] **LOCKSTEP** — Handbook example and bounded status updated.
 
 - ID: `SUPPORTING-SOURCE-READING.2.3`
-  Status: `pending`
-  Goal: Verify optional-capture repairs in self-hosted ASTs and primary registration.
-  Dependencies: `.1.18` intake and startup .3/.4/.5. See the grammar-drift card for exact preimages and controls.
-  Children: `.2.3.1`, `.2.3.2`, `.2.3.3`
-  Verification: Children have focused proof. Verify the capture and function grammar repairs together after `.2.7/.2.14`, under ADR0073.
-  Commit: `pending`
+  Status: `done`
+  Activation commit: `c09b4c27b9db99026c3d4fbe316c3add28796573`.
+  Verification tier: `canonical`
+  Focused checks: Fields, registration, five CLI ASTs, historical replay and mutation controls.
+  Canonical trigger: Parent closeout under ADR0073.
+  Claim verification: none: Exact contract cases.
+  Children: `.2.3.1` through `.2.3.5`.
+  Verification: `bash tools/run_ci_local.sh` binds the staged closeout after .2.7, .2.14, .2.15 and .2.9.
+  Commit: `SUPPORTING-SOURCE-READING.2.3: verify function grammar compatibility`.
 
 - ID: `SUPPORTING-SOURCE-READING.2.3.1`
   Status: `done`
@@ -447,11 +447,25 @@ from runtime signoff. Existing startup and backend repairs remain open.
   - [x] **NO REGRESSION** — Fixed-prefix, fixed, typed and primary controls.
   - [x] **LOCKSTEP** — Handbook AST and scope records.
 
+- ID: `SUPPORTING-SOURCE-READING.2.3.4`
+  Status: `done`
+  Claim verification: none: Exact Git source identity controls.
+  Issue: `tools/test_reference_scope.py` rejected Lua interpreter and Dart matcher bytes at stale pins.
+  Fix: `verify_objectives.py` verifies the parent and bytes of Lua `16d0a894c` and each Dart matcher successor through `c0044168d`.
+  Verification: Reference scope, original image restoration and rejected mutations.
+  Commit: Included in parent `.2.3` canonical closeout.
+
+- ID: `SUPPORTING-SOURCE-READING.2.3.5`
+  Status: `done`
+  Claim verification: none: Exact contract cases.
+  Issue: Phase 0 expects pre-`b1aa4fd17` Array helpers and pre-`568f03b5e` regex plan.
+  Verification: Guarded source, native/emitted values, fifteen regex groups and exact prior fixture inverse.
+  Commit: Included in parent `.2.3` canonical closeout.
+
 - ID: `SUPPORTING-SOURCE-READING.2.4`
   Status: `pending`
-  Goal: Repair Perl literal fidelity exposed by `@capture_gaps` under the neutral string contract.
-  Dependencies: `.1.18` intake and startup .3/.4/.5. Product deferral remains.
-  Acceptance: Preserve sigils, quotes, backslashes and supported escapes for both quote styles in directive, aggregate, runtime and emitted values. Exact controls, cause and contract are in the grammar-drift card.
+  Goal: Preserve sigils, quotes, backslashes and supported escapes for both Perl quote styles across directive, aggregate, runtime and emitted values.
+  Dependencies: Deferred. `.1.18`, startup .3/.4/.5 and the grammar-drift card's `@capture_gaps` controls.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.2.5`
@@ -593,9 +607,8 @@ from runtime signoff. Existing startup and backend repairs remain open.
 - ID: `SUPPORTING-SOURCE-READING.2.12`
   Status: `pending`
   Goal: Verify Rust and Dart edge-body ownership and independent initialization.
-  Evidence: `docs/knowledge/fluent-edge-block-ownership.md`.
   Children: `.2.12.1` through `.2.12.4`.
-  Verification: Focused proof complete. `.2.12.4` remains deferred until implementation finishes.
+  Verification: Focused evidence in `docs/knowledge/fluent-edge-block-ownership.md`. Full proof in .2.12.4.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.2.12.1`
@@ -758,12 +771,12 @@ from runtime signoff. Existing startup and backend repairs remain open.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `SUPPORTING-SOURCE-READING.2.3` | `pending` | Verify completed function grammar work at the canonical boundary. |
+| 1 | `SUPPORTING-SOURCE-READING.2.12.4` | `pending` | Close the focused edge-body repairs with canonical verification. |
 
 ## Decisions
 
-- ADR0012 preserves the comparison grammar's self-description role. ADR0120 records the exact historical focused exceptions for .2.6 and the supporting reading closeout.
-- The director's September scope and provenance decisions are preserved at `78b3ec030:docs/tasks/SUPPORTING-SOURCE-READING.md` and in the owner's reading nodes.
+- ADR0012 preserves comparison self-description. ADR0120 records .2.6 and reading closeout exceptions.
+- September scope and provenance: `78b3ec030:docs/tasks/SUPPORTING-SOURCE-READING.md` and the reading nodes.
 
 ## Blockers
 
@@ -771,12 +784,12 @@ from runtime signoff. Existing startup and backend repairs remain open.
 
 ## Verification Log
 
-- Current checks are on the leaves. See the September snapshot above for earlier probes.
+- Current checks on leaves, earlier probes in the September snapshot.
 
 ## Commit Log
 
-- Subjects and activation commits are on the leaves. The September snapshot preserves earlier entries.
+- Subjects and activations on leaves, earlier entries in the September snapshot.
 
 ## Changelog
 
-- The September reading and checker chronology is preserved at `78b3ec030:docs/tasks/SUPPORTING-SOURCE-READING.md`.
+- September reading and checker chronology in the snapshot above.

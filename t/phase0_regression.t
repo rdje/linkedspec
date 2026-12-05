@@ -15950,12 +15950,12 @@ my ($total, $scaled, $floor_value, $bucket, $bounded);};
     );
     is(
         LinkedSpec::call_spec_handler_subst('Top', q{set(Top, joined_keys, join_values(", ", sorted_keys(meta)))}),
-        q{$joined_keys = do { my $__ls_join_values = [sort keys %meta]; defined($__ls_join_values) ? join(", ", @{$__ls_join_values}) : $__ls_join_values }},
+        q{$joined_keys = do { my $__ls_join_values = [sort keys %meta]; defined($__ls_join_values) ? join(", ", ref($__ls_join_values) ? @{$__ls_join_values} : ()) : $__ls_join_values }},
         'assign helper accepts join_values(delimiter, projected-array-expression) source lowering'
     );
     is(
         LinkedSpec::RuleIR::EmitContext::_lower_flow_composite_expr(q{str_eq(join_values(", ", sorted_keys(meta)), "kind, source")}),
-        q{do { my $__ls_str_cmp_lhs = do { my $__ls_join_values = [sort keys %meta]; defined($__ls_join_values) ? join(", ", @{$__ls_join_values}) : $__ls_join_values }; my $__ls_str_cmp_rhs = "kind, source"; ($__ls_str_cmp_lhs eq $__ls_str_cmp_rhs) ? 1 : 0 }},
+        q{do { my $__ls_str_cmp_lhs = do { my $__ls_join_values = [sort keys %meta]; defined($__ls_join_values) ? join(", ", ref($__ls_join_values) ? @{$__ls_join_values} : ()) : $__ls_join_values }; my $__ls_str_cmp_rhs = "kind, source"; ($__ls_str_cmp_lhs eq $__ls_str_cmp_rhs) ? 1 : 0 }},
         'join_values(...) over projected arrays composes inside flow comparisons'
     );
     is(
@@ -36712,7 +36712,7 @@ subtest 'emit_context_lowers_contains_value_helpers' => sub {
     );
     is(
         LinkedSpec::RuleIR::EmitContext::_lower_flow_composite_expr('contains(sorted_keys(meta), "kind")'),
-        'do { my $__ls_contains_array = [sort keys %meta]; my $__ls_contains_needle = "kind"; defined($__ls_contains_array) ? ((defined($__ls_contains_needle) ? scalar(grep { defined($_) && $_ eq $__ls_contains_needle } @{$__ls_contains_array}) : scalar(grep { !defined($_) } @{$__ls_contains_array})) ? 1 : 0) : 0 }',
+        'do { my $__ls_contains_array = [sort keys %meta]; my $__ls_contains_needle = "kind"; ref($__ls_contains_array) ? ((defined($__ls_contains_needle) ? scalar(grep { defined($_) && $_ eq $__ls_contains_needle } @{$__ls_contains_array}) : scalar(grep { !defined($_) } @{$__ls_contains_array})) ? 1 : 0) : 0 }',
         'contains(...) composes inside flow conditions over projected arrays'
     );
     is(
@@ -47132,9 +47132,11 @@ subtest 'spec_format_terse_2_3_5_1_array_receiver_value_chains' => sub {
 
     like($L->('return(items.sorted().drop_front(2).first())'), qr/sort .* \@items.*__ls_first/s,
         'array receiver chain lowers through sorted/drop_front/first helper contracts');
-    like($L->('return(items.drop_back().join_values("|"))'), qr/join\("\|", \@\{\$__ls_join_values\}\)/,
+    like($L->('return(items.drop_back().join_values("|"))'),
+        qr/join\("\|", ref\(\$__ls_join_values\) \? \@\{\$__ls_join_values\} : \(\)\)/,
         'receiver-dot join_values keeps the documented delimiter-first helper contract');
-    like($L->('return(items.filter_nonempty().lowercase_each().join_values(","))'), qr/LinkedSpec::UnicodeCaseMapping::lowercase\(\$_\).*join\(",", \@\{\$__ls_join_values\}\)/s,
+    like($L->('return(items.filter_nonempty().lowercase_each().join_values(","))'),
+        qr/LinkedSpec::UnicodeCaseMapping::lowercase\(\$_\).*join\(",", ref\(\$__ls_join_values\) \? \@\{\$__ls_join_values\} : \(\)\)/s,
         'filter/transform receiver chains lower as array-valued helper composition');
     like($L->('return(items.push_back("a"))'),
         qr/return do \{ require LinkedSpec::BindingRuntime; \$items = LinkedSpec::BindingRuntime::array_end_mutation\(\$items, "items", "push_back", "a"\) \}/,
@@ -47266,7 +47268,7 @@ subtest 'spec_format_terse_2_3_5_3_string_receiver_value_chains' => sub {
     like($L->('return(name.trim().starts_with("node"))'), qr/__ls_trim.*__ls_starts_with_value/s,
         'string predicate terminals lower as scalar values');
     like($L->('return(name.trim().split("-").trim_each().join_values("|"))'),
-        qr/__ls_split_value.*__ls_array_pipeline_source.*join\("\|", \@\{\$__ls_join_values\}\)/s,
+        qr/__ls_split_value.*__ls_array_pipeline_source.*join\("\|", ref\(\$__ls_join_values\) \? \@\{\$__ls_join_values\} : \(\)\)/s,
         'split receiver chains bridge into array receiver helper composition');
     is(evaluate_lowered_json($L->('return("abcdef".substr(1,3).uppercase())'), q{}),
         q#{"value":"BCD","warnings":[]}#,
@@ -49058,7 +49060,7 @@ subtest 'multiline regex helper validation' => sub {
     my $test_path = File::Spec->catfile($Bin, 'multiline_helper_pattern_validation.t');
     my ($exit_code, $out, $err) = run_perl_test_file_in_subprocess($test_path);
     is($exit_code, 0, 'multiline helper validation consumer passes') or diag($err || $out);
-    like($out, qr/^1\.\.14$/m, 'all fourteen regression groups finish');
+    like($out, qr/^1\.\.15$/m, 'all fifteen regression groups finish');
     unlike($out, qr/^not ok\b/m, 'consumer has no failing group');
 };
 

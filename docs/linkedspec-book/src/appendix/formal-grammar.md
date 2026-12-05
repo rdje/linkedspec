@@ -186,6 +186,10 @@ If the declaration is missing its closing brace, the comparison parser can
 still recognize a following rule header. Perl, Rust, Dart, Julia, and Lua
 agree on these comparison cases.
 
+To inspect these declarations, use `--spec-file specs/spec.spec --top-rule spec_file`
+and pass the source to inspect with `--input-file`. The output groups the
+function-definition nodes with the surrounding rule paragraphs.
+
 ### Callable-codeblock literal and dynamic call (five-backend construction and invocation)
 
 ADR 0031 adopts callable literals; ADR 0032 adds a final contextual-codeblock parameter declaration:

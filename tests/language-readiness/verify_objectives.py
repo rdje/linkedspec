@@ -260,6 +260,16 @@ PHASE0_RUNTIME_SUBTESTS = (
     'compiler_pipeline_records_structured_runtime_parser_failure_for_missing_top_rule_descriptor_entry',
     'emit_context_canonical_action_ir_ignores_line_comment_semicolon_fragmentation',
 )
+PHASE0_ASSERTION_OWNER = 'SUPPORTING-SOURCE-READING.2.3.5'
+PHASE0_ASSERTION_ACTIVATION = 'a81be13032715fb67530939940058426e89982f5'
+PHASE0_ASSERTION_AFTER = 'fe4d839ff69bb8dda5cdc2e2f7523f7f78ead25f5300dc06afa8975a7210cf92'
+PHASE0_ASSERTION_SUBTESTS = (
+    'emit_context_lowers_method_contracts_for_capture_and_structured_return_values',
+    'emit_context_lowers_contains_value_helpers',
+    'spec_format_terse_2_3_5_1_array_receiver_value_chains',
+    'spec_format_terse_2_3_5_3_string_receiver_value_chains',
+    'multiline regex helper validation',
+)
 # Authored source-identity declarations for already committed product work.
 # These do not replace any historical execution or claim current runtime parity.
 PRODUCT_IMAGE_COMMIT = 'e00770976328a86ec59590bdacd3c1a7aae80c5f'
@@ -1341,6 +1351,26 @@ def owned_dart_matching_successor_stage(read=None):
          '7186055aa77af3dd78ef0b014495b75755738d25',
          'ab42a605f852db41b9709cf710f64c7a7d0621a6851105805dce3be003de95b3',
          '12d952adba2d2b04916971adf7d39eab01fbc23f57e70eabb89d4fc3fc094e95'),
+        ('SUPPORTING-SOURCE-READING.2.3.2', 'b24353b102040b50565da6ca4a64d8f3da8f4a9f',
+         'e5e429c85ec798948f27bff645162c9f62ddcfff',
+         '12d952adba2d2b04916971adf7d39eab01fbc23f57e70eabb89d4fc3fc094e95',
+         '55295cac556f4c25d0c06449f745b91f1f968aa4ed5bfe07bf185d27f1503aa8'),
+        ('SUPPORTING-SOURCE-READING.2.3.3', '2c5acf0501a37101e971c142e00d99f03802418d',
+         '291e2e00de822ab47b96418524018af8c565c6f4',
+         '55295cac556f4c25d0c06449f745b91f1f968aa4ed5bfe07bf185d27f1503aa8',
+         '6e34d151706d4d5772ed216d927e8dcbd73123a960bf686b3bbe6e95cb95f945'),
+        ('SUPPORTING-SOURCE-READING.2.5', 'def6cf5029654d97cc10d05475d7f4cc6f4ead65',
+         '67e3a45f06de85404f9f43945634c252ad8e01b7',
+         '6e34d151706d4d5772ed216d927e8dcbd73123a960bf686b3bbe6e95cb95f945',
+         '10c0602824370898f997fadf836f27474c0414d2bf752ef394047ea63d6085cf'),
+        ('SUPPORTING-SOURCE-READING.2.7', '67e3a45f06de85404f9f43945634c252ad8e01b7',
+         '6c707affb68cb3a3237f16b19e0e8613fd609b35',
+         '10c0602824370898f997fadf836f27474c0414d2bf752ef394047ea63d6085cf',
+         'f21a7d359cc03f4f8a3423ffec928eab41d4ac2caeccb70966086512637e57ad'),
+        ('SUPPORTING-SOURCE-READING.2.14', '6c707affb68cb3a3237f16b19e0e8613fd609b35',
+         'c0044168d7a2b8fb2984d210ed26db79c4b13f62',
+         'f21a7d359cc03f4f8a3423ffec928eab41d4ac2caeccb70966086512637e57ad',
+         '5c72999f343cce45e053f53b6ba892824685d626e0c60a0b259733958c030f1e'),
     )
 
     class MatchingStage(_IMAGE_MODULE.SourceBackedCIStage):
@@ -1354,7 +1384,7 @@ def owned_dart_matching_successor_stage(read=None):
                 source_stage='committed matcher successors above the Pattern image',
                 scope='Source identities only; no historical runtime replay or broader regex admission')
 
-    current_activation = '7186055aa77af3dd78ef0b014495b75755738d25'
+    current_activation = 'c0044168d7a2b8fb2984d210ed26db79c4b13f62'
     data = dict(version=1, owner='DART-STARTUP-READING.2.17.3',
         activation_commit=PRODUCT_IMAGE_COMMIT,
         sources=[dict(path=name, before_sha256=transitions[0][3],
@@ -1769,6 +1799,8 @@ LUA_AUDIT_TRANSITIONS = (
          'cfde5b4a66cdde0769a6b9d20478561280ae2d192dddb2389975abe77f1a2691'),
         ('42f638cdb1292f6970cb3a872607e4a4b452d939', '4d42063a8923b0b6b89169be1cef9943b6561f9a',
          'f825e62362f25ac927390ed1647a9f510bf837617d798295f687ee27c86ed614'),
+        ('7b716959809b3f6a3c90a49fe1a252bde6b70c04', '16d0a894c06c7678696ac0fc22caf6505aae4b34',
+         '6c52fc921f6a8c93343e739b8e41e6099e63f1e93fccf522cb5bd7bbd4736e04'),
     )),
     ('lua/src/linkedspec/compiled_spec.lua',
      '9615ba900b620694926d24cccd8f4f2c08853fb498968dd5458bd14e33079ff8', (
@@ -2886,18 +2918,35 @@ def verify_rust_numeric_evolution(source, contents, historical_hash, read=None):
             "scope": "exact numeric source image; original historical and signed-selector results unchanged; fresh runtime/readiness compatibility is separately retained"}
 
 
-def _phase0_runtime_fixture_inverse(actual, committed):
+def _phase0_subtest_inverse(actual, committed, subtests, stage):
     restored = actual
-    for name in PHASE0_RUNTIME_SUBTESTS:
+    for name in subtests:
         pattern = (rb"^subtest '" + re.escape(name.encode()) +
                    rb"' => sub \{\n.*?^\};\n")
         old = re.findall(pattern, committed, re.MULTILINE | re.DOTALL)
         new = re.findall(pattern, actual, re.MULTILINE | re.DOTALL)
         require(len(old) == len(new) == 1 and old[0] != new[0],
-                'Phase0 runtime fixture group anchor')
+                f'Phase0 {stage} fixture group anchor')
         restored = restored.replace(new[0], old[0], 1)
-    require(restored == committed, 'Phase0 runtime fixture inverse mismatch')
+    require(restored == committed, f'Phase0 {stage} fixture inverse mismatch')
     return restored
+
+
+def phase0_assertion_fixture_reader(read, images):
+    """Restore the prior complete fixture beneath the guarded helper assertions."""
+    actual = read(PHASE0_FIXTURE)
+    require(digest(actual) == PHASE0_ASSERTION_AFTER,
+            'unreviewed current Phase0 assertion fixture')
+    committed = images.image(PHASE0_ASSERTION_ACTIVATION, PHASE0_FIXTURE, PHASE0_RUNTIME_AFTER)
+    restored = _phase0_subtest_inverse(actual, committed, PHASE0_ASSERTION_SUBTESTS, 'assertion')
+
+    def prior_stage(name):
+        return restored if name == PHASE0_FIXTURE else read(name)
+
+    return prior_stage, dict(owner=PHASE0_ASSERTION_OWNER, path=PHASE0_FIXTURE,
+        prior_commit=PHASE0_ASSERTION_ACTIVATION, preserved_committed_sha256=digest(committed),
+        actual_current_sha256=digest(actual), subtests=list(PHASE0_ASSERTION_SUBTESTS),
+        scope='Guarded Array helper source assertions and exact multiline regex group count')
 
 
 def phase0_runtime_fixture_reader(read, images):
@@ -2906,27 +2955,13 @@ def phase0_runtime_fixture_reader(read, images):
     require(digest(actual) == PHASE0_RUNTIME_AFTER,
             'unreviewed current Phase0 runtime fixture')
     committed = images.image(PHASE0_HANDLER_COMMIT, PHASE0_FIXTURE, PHASE0_HANDLER_AFTER)
-    restored = _phase0_runtime_fixture_inverse(actual, committed)
+    restored = _phase0_subtest_inverse(actual, committed, PHASE0_RUNTIME_SUBTESTS, 'runtime')
     def prior_stage(name):
         return restored if name == PHASE0_FIXTURE else read(name)
     return prior_stage, dict(owner='DART-STARTUP-READING.2.24.2', path=PHASE0_FIXTURE,
         prior_commit=PHASE0_HANDLER_COMMIT, preserved_committed_sha256=digest(committed),
         actual_current_sha256=digest(actual), subtests=list(PHASE0_RUNTIME_SUBTESTS),
         scope='Nine runtime/comment fixture repairs only; exact older two/twenty/six stages and all historical results retained')
-
-
-def _phase0_handler_fixture_inverse(actual, committed):
-    restored = actual
-    for name in PHASE0_HANDLER_SUBTESTS:
-        pattern = (rb"^subtest '" + re.escape(name.encode()) +
-                   rb"' => sub \{\n.*?^\};\n")
-        old = re.findall(pattern, committed, re.MULTILINE | re.DOTALL)
-        new = re.findall(pattern, actual, re.MULTILINE | re.DOTALL)
-        require(len(old) == len(new) == 1 and old[0] != new[0],
-                'Phase0 handler fixture group anchor')
-        restored = restored.replace(new[0], old[0], 1)
-    require(restored == committed, 'Phase0 handler fixture inverse mismatch')
-    return restored
 
 
 def phase0_handler_fixture_reader(read, images):
@@ -2937,7 +2972,7 @@ def phase0_handler_fixture_reader(read, images):
     committed = images.image(PHASE0_HANDLER_PARENT, PHASE0_FIXTURE, PHASE0_HANDLER_BEFORE)
     reviewed = images.image(PHASE0_HANDLER_COMMIT, PHASE0_FIXTURE, PHASE0_HANDLER_AFTER)
     require(actual == reviewed, 'Phase0 handler committed image mismatch')
-    restored = _phase0_handler_fixture_inverse(actual, committed)
+    restored = _phase0_subtest_inverse(actual, committed, PHASE0_HANDLER_SUBTESTS, 'handler')
     def prior_stage(name):
         return restored if name == PHASE0_FIXTURE else read(name)
     return prior_stage, dict(owner=PHASE0_HANDLER_OWNER,
@@ -2987,16 +3022,18 @@ def phase0_value_fixture_reader(read, images, expected_table=PHASE0_VALUE_SHA256
 
 
 def phase0_fixture_reader(read, images, expected_table=PHASE0_FIXTURE_SHA256):
-    prior, runtime_evolution = phase0_runtime_fixture_reader(read, images)
+    prior, assertion_evolution = phase0_assertion_fixture_reader(read, images)
+    prior, runtime_evolution = phase0_runtime_fixture_reader(prior, images)
     prior, handler_evolution = phase0_handler_fixture_reader(prior, images)
     prior, value_evolution = phase0_value_fixture_reader(prior, images)
     effective, previous = _prior_phase0_fixture_reader(prior, images, expected_table)
     return effective, dict(previous, value_calibration=value_evolution,
         prior_fixture_sha256=previous['actual_current_sha256'],
-        actual_current_sha256=runtime_evolution['actual_current_sha256'],
+        actual_current_sha256=assertion_evolution['actual_current_sha256'],
+        current_assertions=assertion_evolution,
         runtime_diagnostics=runtime_evolution,
         handler_compilation=handler_evolution,
-        source_stage='actual current runtime fixture; exact nine-group and two-group inverses, then twenty-assertion and six-assertion inverses and committed image admission')
+        source_stage='actual current fixture; five assertion groups, nine runtime groups, two handler groups, twenty values and six initial assertions restored to committed images')
 
 
 def _prior_phase0_fixture_reader(read, images, expected_table=PHASE0_FIXTURE_SHA256):
@@ -3044,7 +3081,8 @@ def _prior_phase0_fixture_reader(read, images, expected_table=PHASE0_FIXTURE_SHA
 
 
 def falsify_phase0_fixture(images):
-    prior, _ = phase0_runtime_fixture_reader(read_relative, images)
+    prior, _ = phase0_assertion_fixture_reader(read_relative, images)
+    prior, _ = phase0_runtime_fixture_reader(prior, images)
     prior, _ = phase0_handler_fixture_reader(prior, images)
     read, _ = phase0_value_fixture_reader(prior, images)
     raw = read(PHASE0_FIXTURE_TABLE)
@@ -3087,7 +3125,8 @@ def falsify_phase0_fixture(images):
 
 
 def falsify_phase0_value_fixture(images):
-    prior, _ = phase0_runtime_fixture_reader(read_relative, images)
+    prior, _ = phase0_assertion_fixture_reader(read_relative, images)
+    prior, _ = phase0_runtime_fixture_reader(prior, images)
     prior, _ = phase0_handler_fixture_reader(prior, images)
     raw = prior(PHASE0_VALUE_TABLE)
     data = _IMAGE_MODULE.strict_json(gzip.decompress(raw))
@@ -3129,7 +3168,8 @@ def falsify_phase0_value_fixture(images):
 
 
 def falsify_phase0_handler_fixture(images):
-    read, _ = phase0_runtime_fixture_reader(read_relative, images)
+    prior, _ = phase0_assertion_fixture_reader(read_relative, images)
+    read, _ = phase0_runtime_fixture_reader(prior, images)
     actual = read(PHASE0_FIXTURE)
     committed = images.image(PHASE0_HANDLER_PARENT, PHASE0_FIXTURE, PHASE0_HANDLER_BEFORE)
     rejected = []
@@ -3155,7 +3195,7 @@ def falsify_phase0_handler_fixture(images):
             ('inverse-duplicate-anchor', actual + anchor + b'};\n', 'Phase0 handler fixture group anchor'),
             ('inverse-unchanged-groups', committed, 'Phase0 handler fixture group anchor')):
         try:
-            _phase0_handler_fixture_inverse(value, committed)
+            _phase0_subtest_inverse(value, committed, PHASE0_HANDLER_SUBTESTS, 'handler')
         except ValueError as error:
             require(str(error) == expected, 'unrelated handler inverse rejection: ' + label)
             rejected.append(label)
@@ -3165,7 +3205,8 @@ def falsify_phase0_handler_fixture(images):
 
 
 def falsify_phase0_runtime_fixture(images):
-    actual = read_relative(PHASE0_FIXTURE)
+    prior, _ = phase0_assertion_fixture_reader(read_relative, images)
+    actual = prior(PHASE0_FIXTURE)
     committed = images.image(PHASE0_HANDLER_COMMIT, PHASE0_FIXTURE, PHASE0_HANDLER_AFTER)
     rejected = []
     for label, value in (
@@ -3181,7 +3222,7 @@ def falsify_phase0_runtime_fixture(images):
         require(value != actual, 'ineffective runtime fixture corruption: ' + label)
         try:
             phase0_runtime_fixture_reader(
-                lambda name: value if name == PHASE0_FIXTURE else read_relative(name), images)
+                lambda name: value if name == PHASE0_FIXTURE else prior(name), images)
         except ValueError as error:
             require(str(error) == 'unreviewed current Phase0 runtime fixture',
                     'unrelated runtime fixture rejection: ' + label)
@@ -3195,12 +3236,31 @@ def falsify_phase0_runtime_fixture(images):
             ('inverse-duplicate-anchor', actual + anchor + b'};\n', 'Phase0 runtime fixture group anchor'),
             ('inverse-unchanged-groups', committed, 'Phase0 runtime fixture group anchor')):
         try:
-            _phase0_runtime_fixture_inverse(value, committed)
+            _phase0_subtest_inverse(value, committed, PHASE0_RUNTIME_SUBTESTS, 'runtime')
         except ValueError as error:
             require(str(error) == expected, 'unrelated runtime inverse rejection: ' + label)
             rejected.append(label)
         else:
             raise ValueError('runtime fixture inverse corruption admitted: ' + label)
+    return rejected
+
+
+def falsify_phase0_assertion_fixture(images):
+    prior, _ = phase0_assertion_fixture_reader(read_relative, images)
+    actual = read_relative(PHASE0_FIXTURE)
+    rejected = []
+    for label, value in (('source-appended', actual + b'# unreviewed\n'),
+                         ('source-missing', b''),
+                         ('prior-committed-stage', prior(PHASE0_FIXTURE))):
+        try:
+            phase0_assertion_fixture_reader(
+                lambda name: value if name == PHASE0_FIXTURE else read_relative(name), images)
+        except ValueError as error:
+            require(str(error) == 'unreviewed current Phase0 assertion fixture',
+                    'unrelated Phase0 assertion fixture rejection: ' + label)
+            rejected.append(label)
+        else:
+            raise ValueError('Phase0 assertion fixture corruption admitted: ' + label)
     return rejected
 
 
@@ -3957,6 +4017,7 @@ def falsify(report):
             "phase0_value_fixture_mutations_rejected": falsify_phase0_value_fixture(images),
             "phase0_handler_fixture_mutations_rejected": falsify_phase0_handler_fixture(images),
             "phase0_runtime_fixture_mutations_rejected": falsify_phase0_runtime_fixture(images),
+            "phase0_assertion_fixture_mutations_rejected": falsify_phase0_assertion_fixture(images),
             "ram_preflight_ci_mutations_rejected": ram_controls,
             "generated_artifact_ci_mutations_rejected": policy_controls,
             "monitor_retention_ci_mutations_rejected": monitor_controls,

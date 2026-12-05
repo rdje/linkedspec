@@ -10,6 +10,17 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-05 — close function grammar verification
+
+The parent closeout covers the named capture repairs, complete function
+bodies and primary registration. The canonical receipt binds the exact
+staged candidate. Historical source replay verifies the Git parents and
+bytes of Lua diagnostic commit `16d0a894c` and five Dart matcher commits,
+restores the original source images and rejects altered inputs.
+Phase 0 verifies guarded Perl Array lowering and the fifteen-group
+multiline regex plan. The historical audit restores the exact earlier
+Phase 0 fixture before replaying its existing source stages.
+
 ## 2026-12-05 — match Rust comparison prefixes and braced suffixes separately
 
 The matcher composes RGX captures for the authored structural patterns and

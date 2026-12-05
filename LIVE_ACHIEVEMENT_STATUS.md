@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-The completed function grammar repairs move to canonical verification.
+The completed edge-body repairs move to canonical verification.
 
 ## Latest Completed Slice
 
-SUPPORTING-SOURCE-READING.2.9 preserves full Rust comparison bodies and following rules.
+SUPPORTING-SOURCE-READING.2.3 completes canonical verification of the function grammar repairs.
 
 ## Next Action
 
-Verify the completed function grammar repairs at the canonical boundary under SUPPORTING-SOURCE-READING.2.3.
+Verify Rust and Dart edge-body ownership under SUPPORTING-SOURCE-READING.2.12.4.
 
 ## Recent Completions
 
+- SUPPORTING-SOURCE-READING.2.3 — Verifies function captures, complete bodies and primary registration at the canonical boundary.
 - SUPPORTING-SOURCE-READING.2.9 — Preserves nested and mixed slash comparison bodies on Rust.
 - SUPPORTING-SOURCE-READING.2.15 — Preserves grouped regex braces in inline lifecycle blocks and functions.
 - SUPPORTING-SOURCE-READING.2.14 — Preserves complete function bodies with division before a regex.
@@ -28,7 +29,6 @@ Verify the completed function grammar repairs at the canonical boundary under SU
 - SUPPORTING-SOURCE-READING.2.3.3 — Preserves rest-only and fixed-prefix signatures with their bodies.
 - SUPPORTING-SOURCE-READING.2.10 — Preserves Perl caller continuation and local value-block returns.
 - SUPPORTING-SOURCE-READING.2.3.2 — Preserves fixed empty parameters and complete bodies.
-- SUPPORTING-SOURCE-READING.2.3.1 — Verifies target, selector and chain across three selector forms.
 - SESSION-STARTUP-READING.87.4 — Preserves grouped numeric values and corrects grouped-index diagnostics.
 
 ## History
