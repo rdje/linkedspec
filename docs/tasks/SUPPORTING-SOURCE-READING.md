@@ -336,8 +336,8 @@ from runtime signoff. Existing startup and backend repairs remain open.
   Goal: Own every newly established supporting-source defect or documentation gap through repair and verification.
   Dependencies: Exact source/tool evidence and scoped startup under ADR0123.
   Acceptance: Reconcile existing repair owners first; add bounded actionable nodes before new diagnostic or repair changes. Reading and logging never close a defect.
-  Children: `.2.1`, `.2.2`, `.2.3`, `.2.4`, `.2.5`, `.2.6`, `.2.7`, `.2.8`, `.2.9`, `.2.10`
-  Verification: .2.1, .2.2, .2.3.1–.3, .2.6 and .2.10 have focused proof. .2.8 owns the primary Perl fluent repair.
+  Children: `.2.1`, `.2.2`, `.2.3`, `.2.4`, `.2.5`, `.2.6`, `.2.7`, `.2.8`, `.2.9`, `.2.10`, `.2.11`, `.2.12`
+  Verification: .2.1, .2.2, .2.3.1–.3, .2.6, .2.8 and .2.10 have focused proof. .2.12.1 owns the next Rust parser repair.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.2.1`
@@ -507,12 +507,24 @@ from runtime signoff. Existing startup and backend repairs remain open.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.2.8`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `291e2e00de822ab47b96418524018af8c565c6f4`.
+  Verification tier: `focused`
+  Focused checks: Matched edge RED/GREEN, selected Perl consumers, native and fresh handbook example, rejected emission and render.
+  Canonical trigger: Final clean push under ADR0073.
+  Claim verification: none: Exact diagnostic and return cases.
   Goal: Keep attached `with` at Perl fluent edges out of invalid host Perl.
-  Priority: P2, after the current self-hosted grammar repairs.
-  Evidence: Bare and explicit attached `with` fail in generated `Top` compilation. `.if(1)` and value-context `with` pass. See `docs/knowledge/self-hosted-grammar-ast-drift.md`.
-  Acceptance: Follow the admitted edge/helper contract. Lower accepted forms or return a typed diagnostic at the appropriate boundary. Verify both ownership forms, contextual value and structured fluent controls.
-  Commit: `pending`
+  Acceptance: Diagnose bare and explicit edges before emission while preserving attached controls and structured value use.
+  Verification: `LinkedSpec::Get` preimage emits host syntax errors. Typed rule, target and line checks, value controls and emission PASS.
+  Commit: `SUPPORTING-SOURCE-READING.2.8: diagnose contextual with on fluent edges`.
+
+  Acceptance Checklist (.2.8):
+  - [x] **REPRODUCE / ISSUE** — Attached `with` reaches host syntax failure.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The bootstrap renderer injects a label into a contextual value helper.
+  - [x] **FIX** — Retain the attached method and diagnose it in edge normalization.
+  - [x] **ADDRESSED (verified)** — Action and blind, bare and explicit, with exact line and target.
+  - [x] **NO REGRESSION** — Attached `if` and structured value execution.
+  - [x] **LOCKSTEP** — Handbook example and adjacent repair owners.
 
 - ID: `SUPPORTING-SOURCE-READING.2.9`
   Status: `pending`
@@ -541,6 +553,35 @@ from runtime signoff. Existing startup and backend repairs remain open.
   - [x] **ADDRESSED (verified)** — Native and freshly emitted callers continue.
   - [x] **NO REGRESSION** — Returned value blocks and the original mixed marker control.
   - [x] **LOCKSTEP** — Exact formal grammar example and bounded status.
+
+- ID: `SUPPORTING-SOURCE-READING.2.11`
+  Status: `pending`
+  Goal: Lower standalone Perl contextual `with` through value discard.
+  Priority: P2, after .2.8.
+  Evidence: Structured `with("literal") { return(value) }` emits raw Perl. Rust and Dart preserve caller effects. See `docs/knowledge/fluent-edge-block-ownership.md`.
+  Acceptance: Preserve attached and parenthesized forms, local returns and caller effects in native and emitted code.
+  Commit: `pending`
+
+- ID: `SUPPORTING-SOURCE-READING.2.12`
+  Status: `pending`
+  Goal: Keep explicit attached edge bodies out of the Rust and Dart initial lifecycle.
+  Priority: P1, after .2.8. Split implementation by backend.
+  Evidence: Both ASTs detach the `.with()` and unknown-method bodies. See `docs/knowledge/fluent-edge-block-ownership.md`.
+  Acceptance: Retain ownership or reject before execution. Verify both method controls and independent initialization.
+  Children: `.2.12.1`, `.2.12.2`
+  Commit: `pending`
+
+- ID: `SUPPORTING-SOURCE-READING.2.12.1`
+  Status: `pending`
+  Goal: Keep Rust explicit fluent edge remainders out of initial lifecycle execution.
+  Acceptance: Verify the two detached-body specimens, attached controls and independent initialization.
+  Commit: `pending`
+
+- ID: `SUPPORTING-SOURCE-READING.2.12.2`
+  Status: `pending`
+  Goal: Keep Dart explicit fluent edge remainders out of initial lifecycle execution.
+  Acceptance: Verify the two detached-body specimens, attached controls and independent initialization.
+  Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.3`
   Status: `done`
@@ -617,38 +658,8 @@ from runtime signoff. Existing startup and backend repairs remain open.
 
 ## Commit Log
 
-- `2026-09-13` .1: `SUPPORTING-SOURCE-READING.1 - close audited supporting reading under explicit focused grant`; activation 1d6e8fe51c63b2f9797698cd750ee032d274344f; startup .3.8 follows clean handoff and zero-byte brief.
-- `2026-09-13` .2.6: `SUPPORTING-SOURCE-READING.2.6 - align task checker with approved registry and prevent limit drift`; activation 693e11e48168aba753b179b88cdb6800d4b06513; separate supporting parent closeout follows clean handoff.
-- `2026-09-13` .3: `SUPPORTING-SOURCE-READING.3 - independently audit reading and prepare bounded unblock proposal`; activation 51fa104fe3b8cff023bb9272e17e4f2a222f9ecf; scoped disposition remains pending after clean audit landing.
-- `2026-09-13` .1.19: `SUPPORTING-SOURCE-READING.1.19 - complete dedicated function grammar reading and reconcile body fidelity`; activation 7a3f0b8aa1e649d74be405e822eb462227eb26be; next .3 after focused proof, empty brief and clean handoff.
-
-- `2026-09-13` .1.18: `SUPPORTING-SOURCE-READING.1.18 - audit self-hosted grammar fidelity and own five repairs`; activation cf36237dccb500dc8a39c21786c484f0a9ee679b; next .1.19 after focused proof, empty brief and clean handoff.
-
-- `2026-09-13` .1.17: `SUPPORTING-SOURCE-READING.1.17 - read current grammar paragraph and plugin body parsing`; activation 4f2508fd5695231cbae98ebef27c8223170a4149; next .1.18 after focused proof, empty brief and clean handoff.
-
-- `2026-09-13` .4: `SUPPORTING-SOURCE-READING.4 - focus supporting reading on current grammar dependencies`; activation 5faaf61b9a5c56f18a01dde2c655f176b2828d19; next .1.17 required grammar ranges after all focused checks, clean handoff and empty brief.
-
-- `2026-09-13` .0: `SUPPORTING-SOURCE-READING.0 - reconcile historical Lispish inputs with current corpus use`; activation 0e3423a19addad30c8f932b1f23fb270e22f1677; next .1.17 authored specs after clean proof and empty brief.
-
-- `2026-09-13` .1.1: `SUPPORTING-SOURCE-READING.1.1 - read legacy configuration data and templates`; activation d806aa674f8b0ae8202b78e3f8b40a1b898ede2a; next .0 dependency audit after clean proof and empty brief.
-
-- `2026-09-13`: Decomposition lands with `SESSION-STARTUP-READING.3.7.0`; current Git identifies its commit.
+- Current subjects and activation commits are recorded on their task nodes. Exact September entries are preserved at `78b3ec030:docs/tasks/SUPPORTING-SOURCE-READING.md`.
 
 ## Changelog
 
-- `2026-09-13` .1: Close required supporting reading with independent exact source/commit/repair reconciliation; continue authorized startup .3.8.
-- `2026-09-13` .2.6: Correct duplicate task-limit enforcement and add recurring real-registry agreement; all existing ceilings and other repairs remain.
-- `2026-09-13` .3: Complete independent supporting audit and publish exact blocker correction/proof; keep all source/history and seven repair roots.
-- `2026-09-13` .1.19: Complete the three current grammar groups, preserve historical scope and give the earlier self-hosted regex-body defect a concrete repair owner; no source change or defect closure.
-
-- `2026-09-13` .1.18: Complete self-hosted grammar reading, root-cause five fidelity defects and own seven concrete implementation-and-verification leaves; retain source, historical evidence and every earlier repair.
-
-- `2026-09-13` .1.17: Read the first required current grammar group; retain exact original inventory, historical exclusions and all defects.
-
-- `2026-09-13` .4: Preserve historical inventories and narrow further reading to three evidenced current grammar inputs; retain all tests and repair ownership.
-
-- `2026-09-13` .0: Reconcile historical Lispish provenance and current smoke coverage; supersede six further fixture-reading groups and prioritize current grammar, with no source/test change or omitted-byte credit.
-
-- `2026-09-13` .1.1: Read first exact configuration group; preserve historical source, all repair nodes and remaining reading obligations.
-
-- `2026-09-13`: Define supporting-source reading ownership without changing source bytes or granting reading credit.
+- The September reading and checker chronology is preserved at `78b3ec030:docs/tasks/SUPPORTING-SOURCE-READING.md`.

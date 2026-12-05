@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-05 — diagnose contextual with on fluent edges
+
+Perl diagnoses an attached `.with()` block during edge normalization and
+reports the rule, target and line. Structured value calls and attached
+conditional edges retain their execution behavior.
+
 ## 2026-12-05 — preserve rest-only variadic declarations
 
 The self-hosted grammar retains the rest name, empty fixed parameter list,

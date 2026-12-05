@@ -1,0 +1,85 @@
+---
+id: fluent-edge-block-ownership
+title: "Attached blocks on fluent rule edges"
+answers:
+  - "why does Perl reject with on a fluent edge"
+  - "how can a fluent edge pass matched text to with"
+  - "why do Rust and Dart run attached explicit fluent blocks before a match"
+  - "why does standalone with fall back to raw Perl"
+date: 2026-12-05
+status: Perl edge diagnostic repaired; standalone calls and detached edge bodies have separate repair owners
+tags: [perl, rust, dart, fluent, edge, codeblock, SUPPORTING-SOURCE-READING]
+evidence: "SUPPORTING-SOURCE-READING.2.8 records the repaired diagnostic; .2.11 and .2.12 own the separate defects below."
+reverify: "bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/rule_local_cursor_perl_execution.t t/deferred_with_contract.t"
+---
+
+# Attached blocks on fluent rule edges
+
+## Primary Perl attached `with` diagnosis — 2026-12-05
+
+`.2.8` repairs a compiler failure found during `.2.2` verification. For `Top::`
+followed by `Child[1].with() { return("marked") }` and `Child:` with `/a/`
+and `second=/b/`, the preimage `LinkedSpec::Get` records `rule_handler_compile`
+near `) {`. The explicit `-> Child[1].with()` twin and both blind forms
+produce the same failure.
+`BootstrapSpec::Core::_render_method_call_chain` puts the rule label into the
+helper call and attaches the block. The following lowering probe retains
+`with(Child) { return "marked" }`, which the Perl host compiler rejects.
+
+```bash
+bash tools/project_data_run.sh env PERL5LIB= perl -Iperl -MLinkedSpec -e '
+ print scalar LinkedSpec::call_spec_handler_subst("Top",
+   q{with(Child) { return("marked") }}), "\n";'
+```
+
+Substituting `.if(1)` in either edge returns `"marked"` on input `b`.
+`Child[1] { return(with(match_text()) { return("marked") }) }` also returns
+`"marked"`. The bootstrap captures the terminal method from the existing
+parsed chain. Edge normalization reports `unsupported_contextual_edge_helper`
+with rule, target and source line when `with` owns the attached block.
+`t/rule_local_cursor_perl_execution.t` covers both edge kinds, both spellings,
+named and numeric selectors, header rest, and valid block controls. The
+self-hosted inspection tree continues to retain the authored source fields.
+
+An edge head names a rule and optional regex slot. For input `b`, the
+structured body `return([Child, retv, match_text(), with(Child) { return(value) }])`
+in the fixture above returns `[null,null,"b",null]`. The implicit scope
+label supplied by the fluent renderer does not supply a contextual value.
+The portable callable contract admits helper or value receiver `with`.
+The structured edge can supply `match_text()` explicitly.
+
+## Standalone Perl contextual calls — 2026-12-05
+
+Supporting `.2.11` owns standalone contextual `with` in structured actions.
+`I { with("literal") { return(value) }; return("tail") }` produces `RAW_PERL`
+in the codegen inspector. The parenthesized contextual form also falls
+through. The `value_drop_statement` scanner does not select these forms.
+The existing value-context lowerer handles the same block in a return or
+assignment. Running the following through Rust and Dart evaluates the
+block, discards its result, and returns `["beforeliteral","outer"]`.
+
+```spec
+Top::
+ I {
+  value = "outer";
+  kept = "before";
+  with("literal") { kept = cat(kept, value); return("inner") };
+  return([kept, value])
+ }
+```
+
+## Detached explicit fluent blocks in Rust and Dart — 2026-12-05
+
+Supporting `.2.12` owns a separate source-ownership defect. The typed
+AST from each native parser contains an `action_edge` with the fluent
+method and a null block, followed by an initial lifecycle node for the
+same-line remainder. The explicit `-> Child[1].with()` and
+`-> Child[1].does_not_exist()` forms both run that block before a match.
+With `I { value = "outer" }` before the edge and
+`{ return([value, match_text()]) }` following the method, both engines
+return `["outer",null]` on input `b`. The original explicit-edge branches
+recognize dedicated attached control chains and blocks immediately after
+the target. A remaining block after a generic chain returns to the
+paragraph scanner as an independent item. The Rust bare twin retains its
+edge and reports the unsupported `with` invocation. The Dart bare twin
+is retained as raw source and fails validation.

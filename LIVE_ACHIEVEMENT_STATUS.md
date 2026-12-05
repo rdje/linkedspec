@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Primary Perl compiler work moves to the attached `with` fluent edge.
+Primary parser work moves to Rust explicit fluent edge body ownership.
 
 ## Latest Completed Slice
 
-SUPPORTING-SOURCE-READING.2.3.3 preserves the rest-only signature and complete body.
+SUPPORTING-SOURCE-READING.2.8 diagnoses attached contextual `with` before Perl handler emission.
 
 ## Next Action
 
-Reproduce the Perl edge compile failure and resolve the admitted `with` contract under SUPPORTING-SOURCE-READING.2.8.
+Reproduce the Rust detached body and preserve edge ownership under SUPPORTING-SOURCE-READING.2.12.1.
 
 ## Recent Completions
 
+- SUPPORTING-SOURCE-READING.2.8 — Diagnoses unsupported contextual edge blocks with source location.
 - SUPPORTING-SOURCE-READING.2.3.3 — Preserves rest-only and fixed-prefix signatures with their bodies.
 - SUPPORTING-SOURCE-READING.2.10 — Preserves Perl caller continuation and local value-block returns.
 - SUPPORTING-SOURCE-READING.2.3.2 — Preserves fixed empty parameters and complete bodies.
@@ -29,7 +30,6 @@ Reproduce the Perl edge compile failure and resolve the admitted `with` contract
 - REPO-HYGIENE.30 — Retired 14 idle renders after reader and open-file checks.
 - SESSION-STARTUP-READING.98 — Isolates scalar Array helper inputs and preserves existing Array behavior.
 - SESSION-STARTUP-READING.94 — Keeps numeric constructor inputs decimal and independent of host Array slots.
-- LUA-STARTUP-READING.2.7.3 — Retains malformed statement-control fields alongside runtime rule and function context.
 
 ## History
 

@@ -56,27 +56,10 @@ The focused CLI comparison feeds that mixed source, including its body islands,
 to `--spec-file specs/spec.spec --top-rule spec_file --input-file` in Perl, Rust,
 Dart, Julia and Lua. The five JSON results agree byte for byte.
 
-## Primary Perl fluent `with` statement gap — 2026-12-05
+## Fluent edge block ownership — 2026-12-05
 
-`.2.8` owns a compiler failure found during `.2.2` verification. For `Top::`
-followed by `Child[1].with() { return("marked") }` and `Child:` with `/a/`
-and `second=/b/`, `LinkedSpec::Get` records `rule_handler_compile` near `) {`.
-The explicit `-> Child[1].with()` twin produces the same failure.
-`BootstrapSpec::Core::_render_method_call_chain` puts the rule label into the
-helper call and attaches the block. The following lowering probe retains
-`with(Child) { return "marked" }`, which the Perl host compiler rejects.
-
-```bash
-bash tools/project_data_run.sh env PERL5LIB= perl -Iperl -MLinkedSpec -e '
- print scalar LinkedSpec::call_spec_handler_subst("Top",
-   q{with(Child) { return("marked") }}), "\n";'
-```
-
-Substituting `.if(1)` in either edge returns `"marked"` on input `b`.
-`Child[1] { return(with(match_text()) { return("marked") }) }` also returns
-`"marked"`. The repair owner checks the admitted statement and value contracts
-before changing primary compilation. The self-hosted repair concerns the
-retained source fields in its inspection tree.
+[[fluent-edge-block-ownership]] records the Perl diagnostic and owns the
+separate standalone-call and detached-block cases.
 
 ## Attached blocks on bare fluents — 2026-12-05
 

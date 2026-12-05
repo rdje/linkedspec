@@ -37,6 +37,23 @@ An actual empty Hash remains countable: `{}.copy().count_keys()` yields0.
   .return(hash("kind", "field_list", "fields", copy(parts)));
 ```
 
+In Perl, attaching a block to `.with()` on a fluent rule edge reports
+`unsupported_contextual_edge_helper`. The edge target identifies a rule
+and selector. Use a structured edge to pass the matched text as the value.
+
+```spec
+Top::
+ -> Child[1] {
+  return(with(match_text()) { return(cat(value, "!")) })
+ }
+Child:
+ /a/
+ second=/b/
+```
+
+Input `b` returns `"b!"`. The `with` block reads `b` in its scoped `value`
+binding. The outer `return` returns the block's result from the edge.
+
 **Structured style** places calls inside a lifecycle block:
 
 ```text

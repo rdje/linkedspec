@@ -205,6 +205,7 @@ sub _capture_method_call_chain {
  }
  $info->{match_hash}{CHAIN} = substr($source, $chain_start, $chain_end - $chain_start);
  $info->{match_hash}{BLOCK} = $block;
+ $info->{match_hash}{ATTACHED_METHOD} = defined($block) ? $calls->[-1]{method} : undef;
  $info->{match} = substr($source, $start, $end - $start);
  pos($$string) = $end;
  return 1
@@ -815,6 +816,7 @@ sub _build_method_empty_action_code_block_rule {
      authored_selector => $selector->{authored_selector},
      block => defined($block) && length($block) ? 1 : 0,
      fluent => $chain,
+     attached_method => $info->{match_hash}{ATTACHED_METHOD},
      source_form => 'explicit',
      line => $line,
     },
@@ -989,6 +991,7 @@ sub _build_method_empty_blind_code_block_rule {
   handler=> sub {
    my ($info, undef, $string, $dispatch_state) = @_;
    return undef unless _capture_method_call_chain($info, $string, 0);
+   my $line = _line_number_for_match($string, $info);
    my ($call, $chain, $block) = @{$$info{match_hash}}{qw/CALL CHAIN BLOCK/};
    my $code = _render_method_call_chain($dispatch_state->{current_rule_label}, $chain, $block);
    return undef unless defined $code;
@@ -1012,7 +1015,9 @@ sub _build_method_empty_blind_code_block_rule {
      regex_index => undef,
      block => defined($block) && length($block) ? 1 : 0,
      fluent => $chain,
+     attached_method => $info->{match_hash}{ATTACHED_METHOD},
      source_form => 'explicit',
+     line => $line,
     },
    }]
   },
@@ -1184,6 +1189,7 @@ sub _build_bare_edge_fluent_rule {
     source_form => 'bare',
     has_block => defined($block) && length($block) ? 1 : 0,
     fluent => $chain,
+    attached_method => $info->{match_hash}{ATTACHED_METHOD},
     action_code => $action_code,
     blind_code => "\$$dispatch_state->{current_rule_label} = call($target);\n" . $blind_tail,
    }]

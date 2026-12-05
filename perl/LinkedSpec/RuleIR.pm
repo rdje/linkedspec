@@ -823,8 +823,21 @@ sub _normalize_rule_ir_edges {
  my @resolved_edges;
  my @resolved_slot_edges;
  for my $edge (@{$rule_ir->{edge_sequence} || []}) {
-  if (ref($edge->{bare_edge}) eq 'HASH') {
-   my $bare = $edge->{bare_edge};
+  my $bare = $edge->{bare_edge};
+  my $source_edge = $bare // $edge;
+  if (($source_edge->{attached_method} // '') eq 'with') {
+   # A fluent rule edge supplies a scope label. Contextual with needs a value.
+   my $target = $bare ? $bare->{targets}[0] : $edge;
+   die _rule_ir_diagnostic(
+    code => 'unsupported_contextual_edge_helper',
+    summary => "Rule '$label' uses '.with()' with an attached block on a fluent edge",
+    detail => 'Use a structured edge block with an explicit value, such as with(match_text()) { ... }',
+    rule_label => $label,
+    target => $bare ? $target->{label} : $target->{target},
+    line => $target->{line},
+   )
+  }
+  if (ref($bare) eq 'HASH') {
    my $targets = ref($bare->{targets}) eq 'ARRAY' ? $bare->{targets} : [];
    for my $target (@$targets) {
     my $resolved = $ownership eq 'action'

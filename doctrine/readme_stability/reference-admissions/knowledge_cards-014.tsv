@@ -1,3 +1,4 @@
+docs/knowledge/fluent-edge-block-ownership.md	SUPPORTING-SOURCE-READING.2.8	65787451120d6a4ee9d4357bd1c6715753cf24c033ea52d1c37eb40a25dd62ef
 docs/knowledge/julia-compact-argument-source.md	JULIA-STARTUP-READING.2.20.2	bfb8036a426e38402ef60a5ac4184d26c551e2584581e8fa5818d9b47ff7961b
 docs/knowledge/julia-lifecycle-regex-brace-validation.md	JULIA-STARTUP-READING.2.21.2	fd082297451d4fc5963d6dc55b246edb88f9b8487033c5882ee4e8cfd1c2e1fe
 docs/knowledge/julia-outer-regex-brace-collection.md	JULIA-STARTUP-READING.2.17.1	86767ecf3f9b6c20c3661db01b42733d7133419abf6f7b0ecda4d101911ac968

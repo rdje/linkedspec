@@ -69,7 +69,7 @@ docs/knowledge/scanner-rule-family-architecture.md	TYPE-REFERENCE-BOOK.1.2.20.1.
 docs/knowledge/selected-consumer-fixed-input-capsule.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	03c23cead35a6b0a13c2747759876d9c7fca1416478d7913df9c3617e8442861
 docs/knowledge/selected-consumer-proof-input-closure-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	a3f5a799876ffbb57cc57f67a978f22d914b010fec86906b0e7d89c8dcb2a0b3
 docs/knowledge/selective-end-to-end-parser-observability.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	19591a8f7233770185826575dd1b0bec7c05e549855166a9afbcfb23437a3ccf
-docs/knowledge/self-hosted-grammar-ast-drift.md	SUPPORTING-SOURCE-READING.2.3.3	de6763e53e9d3f5b270c49f610be2e0a30e4ba2bb773e5f9a7b2aa52a712923e
+docs/knowledge/self-hosted-grammar-ast-drift.md	SUPPORTING-SOURCE-READING.2.8	10ce304c79b4a08c29f9e8d1319dca40c66a7fb37cb761884dd85c1811836c0e
 docs/knowledge/self-hosted-rule-label-physical-boundaries.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	94d1b2905b4c11ba5e1338a0a458933c8c222e586dcf7e1fbd0190701d72c3e7
 docs/knowledge/semantic-call-signature-and-container-projection-gaps.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	99f4dd304b7ae7d4fc8c469d463ba2db73d493f1964551980c71458e8d3a01b5
 docs/knowledge/semantic-grouped-edge-source-correlation-gaps.md	DART-STARTUP-READING.2.22.1	35781096d6843ff39992421c9485dc0ef2eb79e2a8672176804b4467e27756cd

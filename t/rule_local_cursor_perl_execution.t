@@ -384,6 +384,37 @@ subtest 'indexed bare action bodies retain the written target slot' => sub {
  }
 };
 
+subtest 'attached with on fluent edges reports a DSL diagnostic before emission' => sub {
+ my $child = "\nChild:\n /a/\n second=/b/\n";
+ for my $case (
+  ['bare action', "Top::\n Child[1].with() { return(value) }", 2],
+  ['explicit action', "Top::\n -> Child[second].set(seen, 1).with() { return(value) }", 2],
+  ['header-rest action', 'Top:: Child[1] . with ( ) { return(value) }', 1],
+  ['bare blind', "Top::AND\n Child.with() { return(value) }", 2],
+  ['explicit blind', "Top::AND\n => Child.with() { return(value) }", 2],
+ ) {
+  my ($name, $start, $line) = @$case;
+  my ($parser, undef, $context) = run_live($start.$child, 'b');
+  ok(!defined($parser), "$name rejects the contextual fluent form");
+  my $error = $context->{last_error} // {};
+  is_deeply(
+   [@{$error}{qw(type code stage rule_label target line)}],
+   ['compiler_pipeline', 'unsupported_contextual_edge_helper', 'normalize_edges', 'Top', 'Child', $line],
+   "$name reports the authored edge before handler compilation",
+  );
+  like($error->{detail} // '', qr/with\(match_text\(\)\)/, "$name points to the structured value form");
+ }
+
+ for my $prefix ('', '-> ') {
+  my $fluent = "Top::\n ${prefix}Child[1].if(1) { return(match_text()) }$child";
+  my (undef, $result) = run_live($fluent, 'b');
+  is($result, 'b', "${prefix}attached conditional retains its edge and selector");
+  my $structured = "Top::\n ${prefix}Child[1] { return(with(match_text()) { return(cat(value, \"!\")) }) }$child";
+  my (undef, $scoped) = run_live($structured, 'b');
+  is($scoped, 'b!', "${prefix}structured edge still reads the scoped value");
+ }
+};
+
 subtest 'header-rest bare members preserve the body edge and source line' => sub {
  my $rules = "\r\nChild:\r\n /a/\r\n second=/b/\r\nOther: /c/\r\n";
  for my $case (

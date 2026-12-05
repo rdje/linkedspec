@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-05 — keep contextual with out of fluent label injection
+
+The bootstrap preserves the terminal attached method for RuleIR. The
+normalizer diagnoses contextual `with` at the rule-edge boundary before
+the label-injected source reaches the host compiler. Separate owners cover
+Perl standalone value discard and Rust/Dart detached explicit edge bodies.
+
 ## 2026-12-05 — preserve variadic capture participation
 
 Named reads keep later fields independent of the optional fixed list. Dart

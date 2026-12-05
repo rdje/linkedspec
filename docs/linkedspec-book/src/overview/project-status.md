@@ -441,19 +441,23 @@ conditional and its comparison node. [Bare child members](../user-model/rule-mod
 | Self-hosted input | Current limitation | Repair owner |
 | --- | --- | --- |
 | A bare fluent block containing an inner brace pair | The Rust comparison route can omit the whole edge. Perl, Dart, Julia, and Lua retain the matched body. | Supporting `.2.9` |
-| `fn rest(...args) { return(1) }` | Rest name/body and minimum arity are wrong. | Supporting `.2.3` |
 | `fn probe(value) { return(matches(value, /}/)) }` | The function body truncates at the regex brace. The dedicated parser preserves it. | Supporting `.2.7` |
 | An indented `I.return("a")` | Classified as a bare edge rather than lifecycle `I`. | Supporting `.2.5` |
 
-Optional capture groups explain the shifted fields. Absent groups are omitted from numbered capture
-results, so the grammar must account for that established behavior. Indentation
-explains the lifecycle selection: the bare pattern starts earlier. Explicit
-fluent edges retain raw action text, and explicit/standalone brace lifecycle
+Numbered captures compact absent groups. Named reads preserve the optional
+bare selector and the fixed or variadic function fields. Indentation affects
+lifecycle selection because the bare pattern starts earlier. Explicit fluent
+edges retain raw action text, and explicit and standalone brace lifecycle
 controls remain correct. The table concerns comparison ASTs.
 
-The primary Perl compiler reports a host syntax error when `.with()` has an
-attached block on a bare or explicit fluent edge. Attached `.if(1)` and value-context
-`with` execute through the primary parser. Supporting `.2.8` owns the fluent-edge repair.
+The Perl compiler reports `unsupported_contextual_edge_helper` for an
+attached `.with()` block on a fluent edge. Attached `.if(1)` remains a
+control statement. A structured edge can call `with(match_text())` as a
+value expression. [Fluent and block forms](../dsl/fluent-and-block-forms.md)
+
+Supporting `.2.11` owns standalone contextual `with` statements in Perl.
+Supporting `.2.12` owns explicit fluent edge bodies that Rust and Dart can
+detach and execute during rule initialization.
 
 Perl diagnoses direct function statement controls before emission. Returned
 conditional value blocks keep their returns local to the function result.
