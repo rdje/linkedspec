@@ -2,6 +2,8 @@ package LinkedSpec::Trace;
 
 use 5.010;
 use LinkedSpec::OwnerDispatch ();
+use PerlIO ();
+use utf8 ();
 
 #------------------------------------------------------------------------------
 # Package : LinkedSpec::Trace
@@ -192,11 +194,19 @@ sub _trace_write_raw {
   $mode = 'mirror';
  }
 
- print $payload unless $mode eq 'route';
+ # Character payloads are UTF-8 at byte sinks. A caller-owned text layer
+ # still encodes the original characters through its configured encoding.
+ my $is_text = utf8::is_utf8($payload);
+ my $bytes = $payload;
+ utf8::encode($bytes) if $is_text;
+ unless ($mode eq 'route') {
+  my $console_encodes_text = $is_text && grep { $_ eq 'utf8' } PerlIO::get_layers(select());
+  print($console_encodes_text ? $payload : $bytes);
+ }
 
  if (defined($path) && length($path) && ($mode eq 'route' || $mode eq 'mirror')) {
-  if (open(my $log_fh, '>>', $path)) {
-   print $log_fh $payload;
+  if (open(my $log_fh, '>>:raw', $path)) {
+   print $log_fh $bytes;
    close($log_fh);
   }
  }

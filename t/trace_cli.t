@@ -2,6 +2,7 @@
 use strict;
 use warnings;
 use Test::More;
+use Encode qw(encode);
 
 use File::Basename qw(dirname);
 use File::Spec;
@@ -11,11 +12,29 @@ use Symbol qw(gensym);
 
 sub _slurp {
  my ($path) = @_;
- open(my $fh, '<', $path) or die "cannot read '$path': $!";
+ open(my $fh, '<:raw', $path) or die "cannot read '$path': $!";
  local $/;
  my $content = <$fh>;
  close($fh);
  return defined($content) ? $content : '';
+}
+
+sub _capture_native_console {
+ my ($layer, $work) = @_;
+ my ($bytes, @warnings) = ('');
+ open my $console, '>' . $layer, \$bytes or die "Cannot open trace console: $!";
+ my $previous = select $console;
+ my ($ok, $error);
+ {
+  local $^W = 1;
+  local $SIG{__WARN__} = sub { push @warnings, @_ };
+  $ok = eval { $work->(); 1 };
+  $error = $@;
+ }
+ select $previous;
+ close $console or die "Cannot close trace console: $!";
+ die $error unless $ok;
+ return ($bytes, \@warnings);
 }
 
 sub _write_text {
@@ -169,6 +188,74 @@ subtest 'falsey successful values and no-match remain successful' => sub {
   is($stdout, $expected, 'result retains its canonical JSON value');
   is($stderr, '', 'successful result has no error heading');
  }
+};
+
+subtest 'native trace preserves Unicode across route and mirror sinks' => sub {
+ local @INC = ($perl_lib, @INC);
+ require LinkedSpec;
+
+ my $temporary = tempdir(CLEANUP => 1);
+ my $trace_path = File::Spec->catfile($temporary, 'unicode.trace');
+ my $unicode = "wide \x{6f22} \x{1f642}";
+ my $accent = "accent \x{e9}";
+ utf8::upgrade($accent);
+ my $wide_bytes = encode('UTF-8', $unicode);
+ my $accent_bytes = encode('UTF-8', $accent);
+
+ for my $case (['route', ':raw'], ['mirror', ':raw'], ['mirror', ':encoding(UTF-8)']) {
+  my ($mode, $layer) = @$case;
+  subtest "$mode with $layer console" => sub {
+   LinkedSpec::configure_trace(
+    trace_level => 'high', trace_emoji => 0, trace_log_file => $trace_path,
+    trace_log_mode => $mode, trace_reset_log => 1);
+   my ($console, $warnings) = _capture_native_console($layer, sub {
+    LinkedSpec::log_output('high', $unicode);
+    LinkedSpec::log_output('high', $accent);
+   });
+   my $file = _slurp($trace_path);
+   is_deeply($warnings, [], 'trace output emits no wide character warning');
+   like($file, qr/\Q$wide_bytes\E\n/, 'file contains the exact wide UTF-8 bytes');
+   like($file, qr/\Q$accent_bytes\E\n/, 'file encodes decoded Latin text as UTF-8');
+   is($console, $mode eq 'mirror' ? $file : '', 'selected console follows the configured route');
+  };
+ }
+
+ subtest 'byte payloads append without re-encoding' => sub {
+  my $before = _slurp($trace_path);
+  LinkedSpec::configure_trace(trace_log_mode => 'route', trace_emoji => 0);
+  my ($console, $warnings) = _capture_native_console(':raw', sub {
+   LinkedSpec::log_dump($wide_bytes, {level => 'high'});
+   LinkedSpec::log_output('high', 'ASCII tail');
+  });
+  my $file = _slurp($trace_path);
+  is(substr($file, 0, length($before)), $before, 'the previous trace bytes remain in place');
+  my $appended = substr($file, length($before));
+  like($appended, qr/\Q$wide_bytes\E\n/, 'pre-encoded text keeps its original bytes');
+  like($appended, qr/ASCII tail\n\z/, 'ASCII output keeps its trailing newline');
+  is($console, '', 'appending to a routed trace stays off the console');
+  is_deeply($warnings, [], 'append emits no warning');
+ };
+
+ subtest 'console emoji and quiet reset' => sub {
+  LinkedSpec::configure_trace(trace_log_mode => 'stdout', trace_emoji => 1);
+  my $before = _slurp($trace_path);
+  my ($console, $warnings) = _capture_native_console(':raw', sub {
+   LinkedSpec::log_output('high', 'trace compass');
+  });
+  my $compass_bytes = encode('UTF-8', "\x{1f9ed} trace compass");
+  like($console, qr/\Q$compass_bytes\E\n\z/, 'console encodes the trace emoji');
+  is_deeply($warnings, [], 'stdout emits no warning');
+  is(_slurp($trace_path), $before, 'stdout mode leaves the trace file alone');
+
+  LinkedSpec::configure_trace(quiet => 1, trace_log_mode => 'mirror', trace_reset_log => 1);
+  ($console, $warnings) = _capture_native_console(':raw', sub {
+   LinkedSpec::log_output('high', $unicode);
+  });
+  is($console, '', 'quiet does not mirror a suppressed event');
+  is(_slurp($trace_path), '', 'reset truncates the file even when quiet');
+  is_deeply($warnings, [], 'quiet emits no warning');
+ };
+
 };
 
 done_testing();

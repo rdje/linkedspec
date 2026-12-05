@@ -275,6 +275,7 @@ Pass these in the `Get(\$spec, KEY => VALUE, …)` / `get_parser($name, KEY => V
   emit the entire compiler path before the runtime event of interest. For a focused execution question, build the
   parser first with tracing quiet, then call `LinkedSpec::configure_trace(...)` immediately before execution, or
   use the exact dedicated probe/test. Do not route an unbounded bootstrap debug stream to the conversation.
+- Perl trace files and byte-oriented consoles receive decoded trace text as UTF-8. A caller-owned console encoding layer handles its own conversion.
 - **Generated handler branches:** Perl generated handlers now emit debug-level
   `DECISION generated_handler_branch:<handler_kind>:<rule>:<branch>` lines for non-repetition match/miss, acode
   index dispatch, AND sequence checks, bcode child-call dispatch, child-result checks, and REP loop decisions.

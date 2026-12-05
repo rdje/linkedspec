@@ -571,6 +571,23 @@ Key options:
 - `trace_log_file` — file path for trace output (when not set, output goes to the console)
 - `trace_log_mode` — output routing: `stdout` (console only), `route` (file only), or `mirror` (both)
 
+Perl writes decoded Unicode trace text as UTF-8 to a routed file and to a
+byte-oriented console. A console with a caller-provided encoding layer uses
+that layer. In `route` mode this example writes the character `漢` to the trace
+file and leaves the console quiet.
+
+```perl
+use LinkedSpec ();
+
+LinkedSpec::configure_trace(
+  trace_level => 'high',
+  trace_log_file => '.linkedspec-data/unicode-trace-example.log',
+  trace_log_mode => 'route',
+  trace_reset_log => 1,
+);
+LinkedSpec::log_output('high', "parsed \x{6f22}");
+```
+
 ### `trace_enter($topic, $details, $level)`
 
 Emits a structured entry trace event. Returns a scope hashref to pass to `trace_exit`.

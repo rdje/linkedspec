@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-05 — encode native Perl trace text at byte sinks
+
+The Perl writer encodes character payloads into a copy for raw file and
+console sinks. A selected text layer accepts the original characters. The
+native regression joins the existing trace CLI suite. Compiler brace warnings
+under `-w` reproduce before trace setup and have a separate .2 owner.
+
 ## 2026-12-05 — lower grouped Perl numeric values
 
 Startup .87.4 uses typed ordinary lowering for the existing numeric calls
