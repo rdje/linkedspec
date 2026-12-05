@@ -713,6 +713,24 @@ return(" a-b ".trim().with() { return(value.split("-")) }.count());
 On Perl, Rust, Dart, Julia, and Lua (available PUC5.5.1/LuaJIT), ordinary immediate contextual helper and receiver results support direct brackets: `with(" a,b "){return(split(value,","))}[-1].trim().uppercase()` yields `"B"`, and `with("x",{return({"n":[false]})})["n"][0].copy()` yields `false`. The equivalent receiver form is `"x".with(){return({"n":[false]})}["n"][0]`. Selectors run after the outer scoped value restores; missing-path selectors still run, and compatible consumers follow the selected actual kind. On Perl, direct helper indexing here is for immediate contextual blocks; save an explicit/bound final callback result in a working binding before indexing it. Rust, Dart, Julia, and Lua retain their existing direct reads from explicit/bound callback results under their existing method rules. Delayed and registered callback bodies retain their existing vocabulary.
 
 `with() { ... }` binds that scoped `value` to `undef`. Receiver `.with() { ... }` evaluates its receiver first, exposes that receiver value through the same scoped `value` binding, and yields the block result; the yielded result can be the terminal value or can feed later compatible receiver-family links. The binding is local to the block, so an outer working variable named `value` is visible again after the `with` expression finishes. Ordinary Perl, Rust, Dart, Julia and Lua (available PUC5.5.1/LuaJIT) support Hash-result continuations from helper `with` and literal/named/capture-derived receivers: `.sorted_values()` yields an Array whose selected entries keep their kinds, as the `false` example shows; `.sorted_keys().join_values(",")` joins keys in order, and `.count_keys().add(1)` resumes numeric methods. Signed selected String entries can continue with `.uppercase()`. Array/Hash-only consumers after a scalar block result yield undef and skip their operand effects. Rust, Dart, Julia and Lua distinguish distinct nested callbacks from active recursion: `with("outer") {return(with("inner") {return(value)})}` yields `"inner"` and restores the prior outer binding. In those four runtimes, passing a bound callback through helper or receiver `with` retains its name for real-cycle rejection. In Lua, an existing opaque callback expression such as `coalesce(cb,cb)` also retains real-cycle rejection, and anonymous callback bodies retain callable-specific unknown-helper diagnostics. Perl also closes helper/receiver and accepted `if(true,cb,cb)` callback cycles with the originating callback name. The block is not a closure, assignable value, returnable value, or delayed callback. It runs in the caller's current action/runtime context: captures, `retv`, cursor state, helper/function visibility, and ordinary working-variable side effects are the same as the call site. Only the working binding `value` is portable as the scoped block parameter in this MVP; mutations to other variable names persist after `with` returns. Bare `with { ... }`, explicit receiver `.with(value) { ... }`, and treating an ordinary `{ statements }` value as a general delayed callback are not current portable surfaces; explicit delayed callbacks use `{|params| ...}`.
+In ordinary Perl actions, a standalone contextual `with` call evaluates its
+value and block once, then discards the block result. It accepts both attached
+and parenthesized contextual blocks in helper and value-receiver forms.
+
+```spec
+Top::
+ I {
+  value = "outer";
+  seen = "";
+  with("a") { seen = cat(seen, value); return("discard") };
+  "b".with({ seen = cat(seen, value); return("discard") });
+  return([seen, value])
+ }
+```
+
+The result is `["ab","outer"]`. Each block's return stays local. The writes
+to `seen` remain visible, and the original `value` binding is restored.
+
 ### Scalar numeric helpers in codeblocks
 
 Perl callable bodies support the scalar numeric helpers, their word and symbol call aliases, and numeric receiver methods. Their argument and result rules are the same as [numeric value helpers](value-container-flow-helper-reference.md#numeric-value-helpers): comparisons return numeric `1`/`0`; invalid numeric input or arity returns `undef`.

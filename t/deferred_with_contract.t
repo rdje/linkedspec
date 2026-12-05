@@ -63,5 +63,40 @@ is(refaddr($bindings{value}), refaddr(\$value), 'error restores caller slot iden
 is(refaddr($presence{value}), refaddr(\$present), 'error restores presence slot identity');
 is($present, 1, 'error preserves caller presence');
 
+subtest 'standalone contextual with discards its result after one evaluation' => sub {
+    my $program = <<'SPEC';
+Top::
+ I {
+  value = "outer";
+  seen = "";
+  with({ seen = cat(seen, "1"); "a" }) {
+   seen = cat(seen, value);
+   return("local");
+   seen = cat(seen, "unreachable");
+  };
+  with("b", { seen = cat(seen, value); return("local") });
+  "c".with() { seen = cat(seen, value); return("local") };
+  "d".with({ seen = cat(seen, value); return("local") });
+  with() { seen = cat(seen, is_undefined(value)); return("local") };
+  return([seen, value])
+ }
+SPEC
+
+    my $parser = LinkedSpec::Get(\$program);
+    ok(ref($parser) eq 'CODE', 'standalone contextual calls compile') or return;
+    my $input = 'x';
+    is_deeply($parser->(\$input), ['1abcd1', 'outer'], 'native calls keep ordered effects and restore value');
+    my $descriptor = LinkedSpec::Get(\$program, return_descriptor => 1);
+    is($descriptor->{spec}{Top}{meta}{action_rewriter}{raw_perl_dependency_count}, 0, 'standalone calls need no raw Perl');
+
+    my $source = LinkedSpec::emit_generated_source(\$program, source_identity => 'standalone-with.spec');
+    my $loaded = eval "package LinkedSpec::StandaloneWithGenerated; $source; 1";
+    ok($loaded, 'standalone contextual calls emit valid code') or diag($@);
+    if ($loaded) {
+        is_deeply(LinkedSpec::StandaloneWithGenerated::Execute(\$input), ['1abcd1', 'outer'],
+            'emitted calls keep the same scope and effects');
+    }
+};
+
 done_testing() unless caller;
 1;

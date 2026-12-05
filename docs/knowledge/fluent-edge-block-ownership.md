@@ -7,7 +7,7 @@ answers:
   - "why do Rust and Dart run attached explicit fluent blocks before a match"
   - "why does standalone with fall back to raw Perl"
 date: 2026-12-05
-status: Perl, Rust and Dart edge diagnostics repaired, with Perl standalone calls tracked separately
+status: edge diagnostics and Perl contextual discard repaired; standalone explicit callbacks remain tracked
 tags: [perl, rust, dart, fluent, edge, codeblock, SUPPORTING-SOURCE-READING]
 evidence: "SUPPORTING-SOURCE-READING.2.8 records the repaired diagnostic; .2.11 and .2.12 own the separate defects below."
 reverify: "bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/rule_local_cursor_perl_execution.t t/deferred_with_contract.t"
@@ -50,13 +50,14 @@ The structured edge can supply `match_text()` explicitly.
 
 ## Standalone Perl contextual calls — 2026-12-05
 
-Supporting `.2.11` owns standalone contextual `with` in structured actions.
-`I { with("literal") { return(value) }; return("tail") }` produces `RAW_PERL`
-in the codegen inspector. The parenthesized contextual form also falls
-through. The `value_drop_statement` scanner does not select these forms.
-The existing value-context lowerer handles the same block in a return or
-assignment. Running the following through Rust and Dart evaluates the
-block, discards its result, and returns `["beforeliteral","outer"]`.
+Supporting `.2.11` repairs standalone contextual `with` in structured
+actions. The preimage codegen inspector produced `RAW_PERL` for the
+attached and parenthesized forms. The value-drop scanner now recognizes
+the typed contextual block in a standalone helper call or receiver
+chain. The existing lowerer runs the block within its normal scoped
+binding and drops the result. The following returns
+`["beforeliteral","outer"]` through the same ordinary helper semantics
+as the Rust and Dart controls.
 
 ```spec
 Top::
@@ -67,6 +68,24 @@ Top::
   return([kept, value])
  }
 ```
+
+`t/deferred_with_contract.t` checks both spellings and both call surfaces,
+including an operand effect, a local return, the optional empty value and
+the caller's restored binding. The exact standalone book example also
+runs from freshly emitted Perl. Excess arguments retain the existing
+unsupported-helper diagnostic without host fallback.
+
+The computed-read exclusion test previously exited on an uncaught emission
+error in the bound callback case. On the committed scanner, both exclusions
+reject native, descriptor and emitted compilation. The corrected test
+captures these errors and inspects the raw expression and unresolved names
+through the direct rewrite owner, which runs before handler compilation.
+
+Explicit and bound callback values passed to a standalone `with` still
+produce `RAW_PERL`. `with("literal", {|item|return(item)})` and
+`callback = {|item|return(item)}; with("literal", callback)` isolate both
+forms in the codegen inspector. Supporting `.2.13` owns them with their
+current value-context contract and callback invocation rules.
 
 ## Detached explicit fluent blocks in Rust and Dart — 2026-12-05
 

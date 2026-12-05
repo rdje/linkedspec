@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `fae35c0ddff8bdcdace95a877d937476028008d8` — clean activation for the Rust continuation diagnostic.
-- latest_completed_leaf: `SUPPORTING-SOURCE-READING.2.12.3`, subject `SUPPORTING-SOURCE-READING.2.12.3: reject detached Rust continuation blocks`.
-- active_work_unit: `SUPPORTING-SOURCE-READING.2.11` owns standalone contextual `with` in Perl.
+- activation_commit: `84d23e1441c55cdd18a38811218218d8d95e5db9` — clean activation for Perl contextual discard.
+- latest_completed_leaf: `SUPPORTING-SOURCE-READING.2.11`, subject `SUPPORTING-SOURCE-READING.2.11: lower standalone contextual with`.
+- active_work_unit: `SUPPORTING-SOURCE-READING.2.13` owns standalone explicit and bound `with` callbacks in Perl.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Reproduce .2.11 through Perl native and emitted code. Route attached and parenthesized contextual statements through value discard.
+- next_action: Reproduce .2.13 in native and emitted Perl. Reuse scoped callback invocation and preserve existing computed-read boundaries.
 - in_flight_uncommitted: None.
-- latest_checkpoint: Supporting .2.12.1–.3 diagnose detached Rust and Dart edge blocks. .2.12.4 owns deferred canonical proof. .2.9 owns Rust nested recognition. REPO-HYGIENE.30 retires obsolete renders and .28 publishes GitHub About.
+- latest_checkpoint: Supporting .2.11 verifies contextual discard. .2.12.4 owns deferred edge proof and .2.9 Rust nested recognition. REPO-HYGIENE.30 retires obsolete renders and .28 publishes GitHub About.
 - current_home: `docs/tasks/SUPPORTING-SOURCE-READING.md` and `docs/knowledge/fluent-edge-block-ownership.md` own standalone Perl contextual calls.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.

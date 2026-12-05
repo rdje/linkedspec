@@ -336,8 +336,8 @@ from runtime signoff. Existing startup and backend repairs remain open.
   Goal: Own every newly established supporting-source defect or documentation gap through repair and verification.
   Dependencies: Exact source/tool evidence and scoped startup under ADR0123.
   Acceptance: Reconcile existing repair owners first; add bounded actionable nodes before new diagnostic or repair changes. Reading and logging never close a defect.
-  Children: `.2.1`, `.2.2`, `.2.3`, `.2.4`, `.2.5`, `.2.6`, `.2.7`, `.2.8`, `.2.9`, `.2.10`, `.2.11`, `.2.12`
-  Verification: .2.1, .2.2, .2.3.1–.3, .2.6, .2.8, .2.10 and .2.12.1–.3 have focused proof. .2.11 owns the next Perl repair.
+  Children: `.2.1`, `.2.2`, `.2.3`, `.2.4`, `.2.5`, `.2.6`, `.2.7`, `.2.8`, `.2.9`, `.2.10`, `.2.11`, `.2.12`, `.2.13`
+  Verification: .2.1, .2.2, .2.3.1–.3, .2.6, .2.8, .2.10, .2.11 and .2.12.1–.3 have focused proof. .2.13 owns the next Perl repair.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.2.1`
@@ -555,12 +555,24 @@ from runtime signoff. Existing startup and backend repairs remain open.
   - [x] **LOCKSTEP** — Exact formal grammar example and bounded status.
 
 - ID: `SUPPORTING-SOURCE-READING.2.11`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `84d23e1441c55cdd18a38811218218d8d95e5db9`.
+  Verification tier: `focused`
+  Focused checks: Matched Perl RED/GREEN, contextual and computed-read controls, fresh handbook execution and render.
+  Canonical trigger: Final clean push under ADR0073.
+  Claim verification: none: Exact return, effect and diagnostic cases.
   Goal: Lower standalone Perl contextual `with` through value discard.
-  Priority: P2, after .2.8.
-  Evidence: Structured `with("literal") { return(value) }` emits raw Perl. Rust and Dart preserve caller effects. See `docs/knowledge/fluent-edge-block-ownership.md`.
-  Acceptance: Preserve attached and parenthesized forms, local returns and caller effects in native and emitted code.
-  Commit: `pending`
+  Acceptance: Preserve both spellings and call surfaces, local returns and caller effects in native and emitted code.
+  Verification: `LinkedSpec::Get` preimage fails to compile. Native/emitted and repaired preimage error checks PASS.
+  Commit: `SUPPORTING-SOURCE-READING.2.11: lower standalone contextual with`.
+
+  Acceptance Checklist (.2.11):
+  - [x] **REPRODUCE / ISSUE** — Standalone contextual `with` reaches raw Perl.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The value-drop scanner omits contextual calls.
+  - [x] **FIX** — Select the typed call or receiver chain for existing discard lowering.
+  - [x] **ADDRESSED (verified)** — Scoped effects and return behavior in native and emitted code.
+  - [x] **NO REGRESSION** — Value-context, dynamic callback and malformed arity controls.
+  - [x] **LOCKSTEP** — Handbook example and explicit-callback repair owner.
 
 - ID: `SUPPORTING-SOURCE-READING.2.12`
   Status: `pending`
@@ -639,6 +651,14 @@ from runtime signoff. Existing startup and backend repairs remain open.
   Acceptance: Run receipt-bound canonical verification and reconcile the parent evidence before closeout.
   Commit: `pending`
 
+- ID: `SUPPORTING-SOURCE-READING.2.13`
+  Status: `pending`
+  Goal: Lower standalone Perl `with` calls with explicit and bound callbacks.
+  Priority: P2, after .2.11.
+  Evidence: `with("literal", {|item|return(item)})` and its bound-callback equivalent both retain `RAW_PERL`.
+  Acceptance: Preserve callback invocation and caller effects before discarding the result. Verify native and emitted code and existing computed reads.
+  Commit: `pending`
+
 - ID: `SUPPORTING-SOURCE-READING.3`
   Status: `done`
   Activation commit: `51fa104fe3b8cff023bb9272e17e4f2a222f9ecf`.
@@ -670,7 +690,7 @@ from runtime signoff. Existing startup and backend repairs remain open.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `SUPPORTING-SOURCE-READING.2.11` | `pending` | Lower the admitted standalone Perl contextual helper through value discard. |
+| 1 | `SUPPORTING-SOURCE-READING.2.13` | `pending` | Lower explicit and bound `with` callbacks in standalone Perl statements. |
 
 ## Decisions
 

@@ -10,6 +10,15 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-05 — select standalone contextual with in ActionIR
+
+The value-drop scanner recognizes contextual blocks on typed helper and
+receiver calls. Existing `with` lowering owns scope, argument validity and
+local returns. The new path preserves statement source framing. Explicit
+and bound callback values remain owned by supporting .2.13.
+The preimage computed-read exclusions fail compilation. Their test now
+catches emission errors and inspects raw dependencies before compilation.
+
 ## 2026-12-05 — check Rust standalone fluent remainders
 
 A rejected continuation still reaches the standalone fluent parser. The

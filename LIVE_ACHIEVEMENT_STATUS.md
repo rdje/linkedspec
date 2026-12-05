@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Primary Perl compiler work moves to standalone contextual `with` calls.
+Primary Perl compiler work moves to standalone explicit and bound `with` callbacks.
 
 ## Latest Completed Slice
 
-SUPPORTING-SOURCE-READING.2.12.3 stops Rust dotted continuations from detaching their blocks.
+SUPPORTING-SOURCE-READING.2.11 runs standalone contextual `with` blocks and discards their results.
 
 ## Next Action
 
-Lower contextual `with` statements through value discard under SUPPORTING-SOURCE-READING.2.11.
+Verify and lower explicit and bound callbacks in the standalone form under SUPPORTING-SOURCE-READING.2.13.
 
 ## Recent Completions
 
+- SUPPORTING-SOURCE-READING.2.11 — Preserves scoped effects in standalone contextual `with` calls.
 - SUPPORTING-SOURCE-READING.2.12.3 — Diagnoses detached Rust continuation blocks at the method line.
 - SUPPORTING-SOURCE-READING.2.12.2 — Diagnoses Dart detached blocks on explicit edges and dotted continuations.
 - SUPPORTING-SOURCE-READING.2.12.1 — Reports an explicit fluent edge's unowned block at the Rust source line.
@@ -29,7 +30,6 @@ Lower contextual `with` statements through value discard under SUPPORTING-SOURCE
 - SESSION-STARTUP-READING.87.4 — Preserves grouped numeric values and corrects grouped-index diagnostics.
 - SESSION-STARTUP-READING.96 — Skips generated storage and chooses deterministic legacy name matches.
 - SESSION-STARTUP-READING.99 — Preserves the original JSON kinds through Perl array reductions.
-- SESSION-STARTUP-READING.95 — Produces numeric Array indexes from selected decimal text while preserving selected Booleans.
 
 ## History
 

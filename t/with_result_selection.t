@@ -7,6 +7,7 @@ use Scalar::Util qw(reftype);
 use LinkedSpec ();
 use LinkedSpec::ActionIR::AST::Parser ();
 use LinkedSpec::ActionIR::MethodLowering ();
+use LinkedSpec::RuleIR::EmitContext ();
 
 # TYPE-REFERENCE-BOOK.1.2.23.3.32.1 — immediate contextual helper result reads.
 my $json = JSON::PP->new->canonical->allow_nonref;
@@ -23,10 +24,17 @@ sub routes {
  my %context; my ($native, $native_error);
  eval {
   my $parser = LinkedSpec::Get(\$source, runtime_ctx_ref => \%context);
-  my $input = 'x'; $native = $parser->(\$input); 1;
+  my $input = 'x';
+  $native = $parser->(\$input) if ref($parser) eq 'CODE';
+  1;
  } or $native_error = $@;
  $native_error ||= $context{last_error}{detail};
- my $emission = LinkedSpec::emit_generated_source(\$source, source_identity => 'with-result-selection.spec');
+ my ($emission, $emit_error);
+ eval {
+  $emission = LinkedSpec::emit_generated_source(\$source, source_identity => 'with-result-selection.spec');
+  1;
+ } or $emit_error = $@;
+ return ([native => $native, $native_error], [fresh => undef, $emit_error]) if defined($emit_error);
  my $package = 'LinkedSpec::WithResultSelection' . ++$sequence;
  my ($fresh, $fresh_error);
  my $loaded = eval "package $package; $emission; 1";
@@ -99,21 +107,25 @@ for my $case (
  };
 }
 for my $case (
- ['bound final helper boundary', q{Top:: I {cb={|item|return([item])};return(with("yes",cb)[0]);}}, []],
- ['malformed helper role boundary', q{Top:: I {return(with("x","extra"){return(["yes"])}[0]);}}, ['return']],
+ ['bound final helper boundary', q{cb={|item|return([item])};return(with("yes",cb)[0]);}, []],
+ ['malformed helper role boundary', q{return(with("x","extra"){return(["yes"])}[0]);}, ['return']],
 ) {
  next unless selected($case->[0]);
  subtest $case->[0] => sub {
-  for my $row (routes($case->[1])) {
+  my $program = 'Top:: I {'.$case->[1].'}';
+  for my $row (routes($program)) {
    my ($route, $value, $error) = @$row;
    is($value, undef, "$route unsupported source has no value");
-   like(defined($error) ? "$error" : '', qr/syntax error/, "$route keeps old compile-error boundary");
+   my $detail = detail($error);
+   like(defined($detail) ? "$detail" : '', qr/syntax error/, "$route keeps old compile-error boundary");
   }
-  my $descriptor = LinkedSpec::Get(\$case->[1], return_descriptor => 1);
-  my $metadata = $descriptor->{spec}{Top}{meta}{action_rewriter};
-  is($metadata->{raw_perl_dependency_count}, 1, 'old raw dependency stays');
-  is_deeply($metadata->{unresolved_helpers}, $case->[2], 'old helper diagnostics stay');
-  ok(!$metadata->{language_agnostic_action_ir_ready}, 'excluded source stays unready');
+  my %context;
+  my $descriptor = LinkedSpec::Get(\$program, return_descriptor => 1, runtime_ctx_ref => \%context);
+  ok(!defined($descriptor), 'excluded source does not publish a descriptor');
+  is($context{last_error}{stage}, 'rule_handler_compile', 'descriptor keeps the compilation boundary');
+  my (undef, $diagnostics) = LinkedSpec::RuleIR::EmitContext::_rewrite_action_code_with_diagnostics('Top', $case->[1]);
+  is(scalar @{$diagnostics->{raw_perl_expression_dependencies}}, 1, 'old raw dependency stays');
+  is_deeply($diagnostics->{unresolved_helpers}, $case->[2], 'old helper diagnostics stay');
  };
 }
 for my $case (
