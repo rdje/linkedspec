@@ -337,7 +337,7 @@ from runtime signoff. Existing startup and backend repairs remain open.
   Dependencies: Exact source/tool evidence and scoped startup under ADR0123.
   Acceptance: Reconcile existing repair owners first; add bounded actionable nodes before new diagnostic or repair changes. Reading and logging never close a defect.
   Children: `.2.1`, `.2.2`, `.2.3`, `.2.4`, `.2.5`, `.2.6`, `.2.7`, `.2.8`, `.2.9`
-  Verification: .2.1, .2.2 and .2.6 are complete. .2.3.1 owns named capture reconciliation. .2.8 and .2.9 own the primary Perl and Rust findings.
+  Verification: .2.1, .2.2, .2.3.1 and .2.6 are complete. .2.3.2 owns fixed zero-argument captures. .2.8 and .2.9 own the primary Perl and Rust findings.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.2.1`
@@ -394,12 +394,25 @@ from runtime signoff. Existing startup and backend repairs remain open.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.2.3.1`
-  Status: `pending`
+  Status: `done`
+  Activation commit: `0dffbca0d3a08c0090e01575757a11d9fa395db4`.
+  Verification tier: `focused`
+  Focused checks: Matched historical preimage, Perl self-hosted and primary chain tests, five short-body CLI ASTs, exact handbook example.
+  Canonical trigger: Final clean push under ADR0073. Recurrence for the existing named capture repair.
+  Claim verification: none: Exact historical and current fixture ASTs.
   Goal: Make bare fluent target/index/chain capture access participation-safe.
-  Dependencies: Startup .3/.4/.5 complete; preceding sibling repairs committed with clean handoff where applicable.
-  Acceptance: Preserve the admitted zero-based participating-capture runtime contract. Assert exact fields with and without numeric/named indexes and chained calls; keep .2.2 block text. Add exact repaired AST and direct-consumer recurrence, relevant primary registration controls and public reconciliation in this same slice. Focused changed-surface/direct-dependent checks govern ordinary repairs; designated verification and push boundaries follow ADR 0073.
-  Verification: `pending`
-  Commit: `pending`
+  Dependencies: Scoped startup under ADR0123, .2.2 clean handoff, named capture implementation at `7186055aa`.
+  Acceptance: Preserve participating-capture semantics and exact targets, selectors, chained calls and attached blocks. Assert primary selection and synchronize the book.
+  Verification: `LinkedSpec::Get` reproduced the field shift at `0f77d0dc1`. `prove -Iperl` and the five-CLI comparison PASS for absent, numeric and named selectors. `7186055aa` supplied the production implementation.
+  Commit: `SUPPORTING-SOURCE-READING.2.3.1: verify bare fluent named captures`.
+
+  Acceptance Checklist (.2.3.1):
+  - [x] **REPRODUCE / ISSUE** — An omitted selector shifted the chain into `index`.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — The old `specs/spec.spec` handler used compact numbered captures.
+  - [x] **FIX** — Verified named reads from `7186055aa` and added recurrence.
+  - [x] **ADDRESSED (verified)** — Exact three selector shapes with the whole chain.
+  - [x] **NO REGRESSION** — Primary selected-slot return and attached body controls.
+  - [x] **LOCKSTEP** — Handbook example and task chronology.
 
 - ID: `SUPPORTING-SOURCE-READING.2.3.2`
   Status: `pending`
@@ -545,7 +558,7 @@ from runtime signoff. Existing startup and backend repairs remain open.
 - `2026-09-13` .3: Independent audit and exact checker proposal controls pass.
 - `2026-09-13` .1.19: Dedicated grammar reading completes and .2.7 owns regex-brace capture. Exact evidence and scope at `78b3ec030:docs/tasks/SUPPORTING-SOURCE-READING.md`.
 
-- `2026-09-13` .1.18: Supporting .1.18 completes ten windows/two required ranges: 195 fragments/62203 bytes, finishing spec.spec and reading user_function_definition.spec1–115. Six function comparisons, fourteen edge AST cases, ten mechanism AST cases, three selection comparisons and three literal controls establish five grammar/literal repair roots with seven concrete repair leaves: typed self-description, attached blocks, optional captures, Perl literal fidelity and lifecycle precedence. Primary typed functions remain registered; no repair is closed. Two of three required grammar groups are read (374 fragments/88647 bytes); .1.19 retains 255 fragments/8134 bytes. Historical exclusions, all original sources/tests and earlier repair owners remain intact. Next .1.19 finishes the dedicated function grammar.
+- `2026-09-13` .1.18: Completes canonical grammar reading and assigns repair owners. Full comparative evidence and coverage at `78b3ec030:docs/tasks/SUPPORTING-SOURCE-READING.md`.
 
 - `2026-09-13` .1.17: Supporting .1.17 reads seven complete windows/two required ranges: 179 fragments/26444 bytes, completing pplugin.spec and spec.spec lines1–146. The exact AST probe preserves paragraph grouping, named/anonymous regex nodes, indexed action targets, nested braces and a quoted closing brace; the plugin grammar returns body text without loading the legacy adapter. Unicode/mirror verification passes 806 ranges/9 positive/8 negative/2 distinct pairs. One of three current grammar groups is read; 450 fragments/70337 bytes remain in .1.18-.1.19. Historical .1.1, seventeen superseded groups, all original ranges/sources/tests and existing repair owners remain exact. Next .1.18 continues the self-hosted grammar and function-definition prefix.
 

@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-05 — reconcile bare fluent capture history
+
+`7186055aa` already supplies named target, selector and chain reads. The
+parent revision shows why a missing numbered capture shifted the chain.
+Current regression covers the header boundary and primary slot selection.
+
 ## 2026-12-05 — preserve attached bare fluent blocks
 
 The comparison handler projects the existing `blkBEF` capture only when a

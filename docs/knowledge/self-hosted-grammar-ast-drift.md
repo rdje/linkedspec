@@ -114,6 +114,17 @@ the supported public dependency remedy and the complete consumer fixture.
 The December 5 ReasonBraid lookup found no visible RGX peer. This record
 retains the upstream reproduction for delivery when its maintainer is reachable.
 
+## Bare fluent selector participation — 2026-12-05
+
+The named-capture implementation landed in `7186055aa`. A replay on its
+parent `0f77d0dc1` put `.if(1).return(match_text()).endif()` in `index` and `()`
+in `fluent` for unindexed `Child`. The current node carries `null` in `index`
+and the complete chain in `fluent`. The recurrence in
+`t/standalone_lifecycle_block_self_hosted_contract.t` checks absent, numeric,
+and named selectors at the header boundary and exercises each primary
+selection. The focused five-CLI comparison retains the same three shapes
+and the neighboring attached body.
+
 # Confirmed repair ownership
 
 | Owner | Observed defect | Demonstrated cause and repair boundary |

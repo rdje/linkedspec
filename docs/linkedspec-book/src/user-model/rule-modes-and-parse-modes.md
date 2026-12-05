@@ -684,6 +684,19 @@ edge's target, selector, chain, and exact block text.
 
 The `code` field appears when the edge has an attached block.
 
+When a bare edge omits selector brackets, the comparison AST uses `null` for
+`index`. The `fluent` field keeps the whole call sequence and its arguments.
+
+```spec
+Top:: Child.if(1).return(match_text()).endif()
+Child:
+ /a/
+```
+
+```json
+{"fluent":".if(1).return(match_text()).endif()","index":null,"source_form":"bare","target":"Child","type":"bare_edge"}
+```
+
 Perl and Lua also recognize a bare edge as the first member after the rule
 header. This example uses a named selector and a fluent action.
 

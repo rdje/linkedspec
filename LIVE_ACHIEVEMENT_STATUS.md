@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Self-hosted grammar work moves to participation-safe bare fluent captures.
+Self-hosted grammar work moves to zero-argument fixed definitions.
 
 ## Latest Completed Slice
 
-SUPPORTING-SOURCE-READING.2.2 preserves attached block text in bare fluent nodes.
+SUPPORTING-SOURCE-READING.2.3.1 verifies named captures for complete bare fluent chains.
 
 ## Next Action
 
-Verify the existing named-capture repair under SUPPORTING-SOURCE-READING.2.3.1.
+Compare zero and nonempty fixed function signatures under SUPPORTING-SOURCE-READING.2.3.2.
 
 ## Recent Completions
 
+- SUPPORTING-SOURCE-READING.2.3.1 — Verifies target, selector and chain across three selector forms.
 - SUPPORTING-SOURCE-READING.2.2 — Retains attached bare fluent blocks and owns separate compiler and recognition gaps.
 - SUPPORTING-SOURCE-READING.2.1 — Retains typed declaration bodies and staged provenance in the self-hosted tree.
 - PERL-TRACE-UNICODE-SINK.2 — Loads the warning-enabled compiler quietly and preserves emitted child calls.
@@ -29,7 +30,6 @@ Verify the existing named-capture repair under SUPPORTING-SOURCE-READING.2.3.1.
 - LUA-STARTUP-READING.2.6.2 — Verifies exact harray member spans and valid container results on both runtimes.
 - LUA-STARTUP-READING.2.5.2 — Verifies quoted boundaries and generated quote equivalence on both runtimes.
 - LUA-STARTUP-READING.2.4.2 — Independently verifies diagnostic sink events and quiet streams on both runtimes.
-- LUA-STARTUP-READING.2.1.25 — Dates Lua span-dispatch admission and scopes the fixture proof.
 
 ## History
 

@@ -137,4 +137,23 @@ BLOCK
  }
 };
 
+subtest 'bare fluent selector participation preserves the whole chain' => sub {
+ my $chain = '.if(1).return(match_text()).endif()';
+ for my $fixture (['Child', undef, 'a'], ['Child[1]', '1', 'b'], ['Child[second]', 'second', 'b']) {
+  my ($target, $selector, $expected) = @$fixture;
+  my $source = "Top:: $target$chain\nChild:\n /a/\n second=/b/\n";
+  is_deeply(
+   parse_source($source)->[0][1],
+   {
+    type => 'bare_edge', target => 'Child', index => $selector,
+    fluent => $chain, source_form => 'bare',
+   },
+   "$target preserves its selector and complete chain at the header boundary",
+  );
+  my $runtime = LinkedSpec::Get(\$source);
+  my $input = $expected;
+  is($runtime->(\$input), $expected, "$target executes the selected regex slot through the primary parser");
+ }
+};
+
 done_testing();

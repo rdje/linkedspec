@@ -12,6 +12,12 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-05 — verify named captures on bare fluent edges
+
+The existing named captures preserve the full fluent chain when the selector
+is absent, numeric, or named. Focused coverage checks all three comparison
+nodes and their selected-slot behavior in the Perl primary parser.
+
 ## 2026-12-05 — preserve attached bare fluent blocks
 
 The comparison AST keeps exact attached block text in `code` on bare fluent

@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `78b3ec030534b0a2bb1f9c06a85bd98fbe87be77` — clean activation for bare fluent blocks.
-- latest_completed_leaf: `SUPPORTING-SOURCE-READING.2.2`, subject `SUPPORTING-SOURCE-READING.2.2: preserve attached bare fluent blocks`.
-- active_work_unit: `SUPPORTING-SOURCE-READING.2.3.1` owns named captures on self-hosted bare fluent edges.
+- activation_commit: `0dffbca0d3a08c0090e01575757a11d9fa395db4` — clean activation for bare fluent captures.
+- latest_completed_leaf: `SUPPORTING-SOURCE-READING.2.3.1`, subject `SUPPORTING-SOURCE-READING.2.3.1: verify bare fluent named captures`.
+- active_work_unit: `SUPPORTING-SOURCE-READING.2.3.2` owns fixed zero-argument function captures.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Reconcile .2.3.1 with the named capture repair in 7186055aa and verify target, selector and chain with absent, named and numeric selectors.
+- next_action: Reproduce the zero-argument fixed body and parameter shift under .2.3.2. Compare the dedicated definition shell and fixed nonempty control.
 - in_flight_uncommitted: None.
-- latest_checkpoint: Supporting .2.2 retains attached bare fluent text. .2.8 owns Perl edge `with` lowering and .2.9 owns the Rust nested-recognition gap. .2.1 typed declarations and native Perl trace .1/.2 are focused-checked. REPO-HYGIENE.30 retires obsolete renders and .28 publishes GitHub About.
+- latest_checkpoint: Supporting .2.3.1 verifies the existing named fluent captures and .2.2 retains attached text. .2.8 owns Perl edge `with` lowering and .2.9 owns Rust nested recognition. .2.1 typed declarations focused-checked. REPO-HYGIENE.30 retires obsolete renders and .28 publishes GitHub About.
 - current_home: `docs/tasks/SUPPORTING-SOURCE-READING.md` and `docs/knowledge/self-hosted-grammar-ast-drift.md` own the next grammar repair.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
