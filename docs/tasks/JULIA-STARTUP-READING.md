@@ -1026,28 +1026,38 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.2`
-  Status: `pending`
-  Goal: Preserve complete authored attached-switch content and diagnose invalid branch structure.
-  Dependencies: .1.4 diagnostic intake; source repairs retain startup .3/.4/.5.
-  Evidence: ActionParser906 extracts only cases/default and replaces each earlier default; ActionContracts871 prefers that projection over the complete retained body. Runtime Interpreter3110 selects only extracted branches. Five controlled sources reproduce lost diagnostics/content and last-default replacement across native, normalized SpecFile, generated-plan and in-process emitted-module routes. A process-local full-body visitor restores lost diagnostics in ten asserted before/after cases; no repository source changed.
-  Reading update .1.5: CallableContract already traverses the complete retained body and extracted branches; eight native normalization controls pass. Repair must target the actual parser/resolver/runtime gap without weakening contextual-block normalization. Replay: docs/knowledge/julia-generic-final-codeblock-gap.md.
+  Status: `active`
+  Goal: Preserve complete attached switch bodies and validate branch structure.
+  Dependencies: .1.4 and startup .3/.4/.5.
+  Evidence: Original five-case and causal replay in `docs/knowledge/julia-attached-switch-body-omission.md`.
+  Reading update .1.5: Callable normalization is covered separately in `docs/knowledge/julia-generic-final-codeblock-gap.md`.
   Children: .2.2.1 resolves and implements complete-body/duplicate-default validation; .2.2.2 closes carrier and public evidence.
-  Acceptance: Preserve valid first-match/default and marker-switch behavior; resolve non-branch placement and duplicate-default diagnostics against the current control contract and exact Perl oracle before implementation. No authored statement may silently disappear from semantic accounting.
-  Verification: `pending` repair; intake evidence: docs/knowledge/julia-attached-switch-body-omission.md.
+  Acceptance: Preserve statement order, first match, fallback and valid marker forms. Reject malformed branch structure.
+  Verification: .2.2.1 passes focused checks.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.2.1`
-  Status: `pending`
-  Goal: Resolve and repair attached-switch body coverage and duplicate-default handling.
-  Dependencies: Startup .3/.4/.5; complete parser/validation/runtime reading; .1.4 intake committed.
-  Acceptance: Establish the exact normative rule and reference behavior for leading/interleaved/trailing non-branches, duplicate defaults, nested switches and empty/malformed bodies. Add RED/GREEN diagnostic/source-span and no-side-effect controls; require complete source coverage or explicit rejection while preserving valid attached/marker and lazy value-form controls. Keep eager switch validation distinct from deferred callable dependencies.
-  Verification: `pending`
-  Commit: `pending`
+  Status: `done`
+  Activation commit: `972250074775ab5dad2a8f4fa625e5a3e9489733`.
+  Verification tier: `focused`
+  Focused checks: Switch fixture, direct parser/resolver/runtime tests, Julia CLI, Perl reference and book.
+  Canonical trigger: Carrier closeout .2.2.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Use the complete switch body in parsing, resolution and execution. Preserve valid controls and reject malformed headers or duplicate defaults before effects.
+  Verification: 80 assertions pass after 27 RED and 29 passing baseline controls. Direct225, Perl107, Julia CLI and book pass. Details in the parent card.
+  Commit: `JULIA-STARTUP-READING.2.2.1: preserve complete attached switch bodies`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Native parser and execution replay.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Extracted branches omit body statements.
+  - [x] **FIX** — Group statements and branches from the retained AST.
+  - [x] **ADDRESSED (verified)** — Fixture and file CLI pass.
+  - [x] **NO REGRESSION** — Direct225 and Perl107 pass.
+  - [x] **LOCKSTEP** — Handbook, Knowledge and live records.
 
 - ID: `JULIA-STARTUP-READING.2.2.2`
-  Status: `pending`
+  Status: `deferred`
   Goal: Verify repaired attached-switch invariants across supported carriers and public claims.
-  Dependencies: .2.2.1; source-reading/policy prerequisites.
+  Dependencies: .2.2.1. Resume broader verification after product repairs.
   Acceptance: Cover native, normalized/reconstructed and caller-constructed state, generated-plan validation/execution and independently loaded emitted output; reject invalid structure before effects. Run direct-dependent control suites and required admission proof, preserve valid first-match/default behavior, and reconcile book/Knowledge against the exact tested routes.
   Verification: `pending`
   Commit: `pending`
@@ -2013,11 +2023,11 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 
 ## Current Frontier
 
-Julia entry coverage has focused verification. Independent carrier verification remains .2.17.2-owned.
+Attached switches pass focused checks under .2.2.1. Independent carrier verification remains tracked under .2.2.2 and .2.17.2.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `LUA-STARTUP-READING.2.19.4.5` | `pending` | Admit shared entry explanation cases. |
+| 1 | `JULIA-STARTUP-READING.2.1.1` | `pending` | Reject retired selectors inside callable bodies. |
 
 ## Decisions
 

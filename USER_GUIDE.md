@@ -689,9 +689,10 @@ must not disappear when the switch also contains cases. For example, with `resul
 initially0, `switch(1) { case(1) { result = 7 }; result = 8 }` leaves8. In a plain
 marker branch, following statements belong to that branch until `endcase` or the
 next branch. A single default remains fallback; duplicate defaults and malformed
-branch headers are invalid. Dart preserves these complete-body semantics on its focused native/reconstructed/
-generated routes; Perl now rejects malformed headers and duplicate defaults before
-normal construction or source emission. Callable bodies retain their deferred rules;
+branch headers are invalid. Dart has focused native, reconstructed and generated
+checks for these complete-body semantics. Julia has focused native and file CLI
+checks. Perl rejects malformed headers and duplicate defaults before normal
+construction or source emission. Callable bodies retain their deferred rules;
 Perl callable assignments inside attached branches now use their typed writer,
 so `case(1) { cb = {|| return(missing()) }; result = 7 }` constructs an inert
 record and leaves7. Invocation uses live caller bindings and restores parameters;

@@ -871,15 +871,24 @@ function _visit_expr!(resolver::_ActionContractResolver, expr::ActionExpr)
     elseif expr isa ActionControlSwitchExpr
         _record_control_contract!(resolver, expr.keyword, expr.canonical_keyword, expr.source, expr.source_span, expr.args)
         _visit_args!(resolver, expr.args)
-        if !isempty(expr.cases) || expr.default_case !== nothing
+        if expr.body !== nothing
+            _, issue = _action_attached_switch_layout(expr.body)
+            if issue !== nothing
+                push!(resolver.diagnostics, ActionContractDiagnostic(
+                    code = issue.code,
+                    message = "$(issue.code): $(issue.source)",
+                    source = issue.source,
+                    source_span = issue.span,
+                ))
+            end
+            _visit_block!(resolver, expr.body)
+        else
             for item in expr.cases
                 _visit_expr!(resolver, item)
             end
             if expr.default_case !== nothing
                 _visit_expr!(resolver, expr.default_case)
             end
-        elseif expr.body !== nothing
-            _visit_block!(resolver, expr.body)
         end
     elseif expr isa ActionControlCaseExpr
         _record_control_contract!(resolver, expr.keyword, expr.canonical_keyword, expr.source, expr.source_span, expr.args)

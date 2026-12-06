@@ -2560,31 +2560,22 @@ the AST unchanged. The selector and contract-resolution limitations below concer
 separate visitors and remain open. Evidence:
 `docs/knowledge/julia-generic-final-codeblock-gap.md`.
 
-**Known Julia limitation — attached-switch body coverage:** Julia can retain a
-statement in the full AST body while excluding it from the branches visited by
-contract resolution and runtime selection. A later default replaces an earlier one.
-For example, inside a working edge handler:
+**Julia attached-switch bodies — focused repair passing:** The contract resolver
+and runtime use the complete parsed body. Statements outside attached branch
+braces run in order, and plain marker branches retain their statements through
+`endcase` or the next branch. The first matching case owns dispatch, with a single
+default as fallback. This edge action now returns `8`:
 
 ```text
 result = 0
-switch(1) {
-    default() { mystery_probe(1) }
-    default() { result = 9 }
-}
+switch(1) { case(1) { result = 7 }; result = 8 }
 return(result)
 ```
 
-Julia currently returns 9 with no resolver diagnostic; the earlier unknown call
-has disappeared from the extracted branch model. Five controlled sources reproduce
-this mechanism on native, reconstructed, generated-plan and freshly included emitted
-routes. A process-local full-body visitor restores the missing diagnostics.
-Emitted modules were loaded in the same process; this is not independent child-process proof.
-
-The same source reports a lazy handler compilation error on Perl. Both backends
-skip the tested non-branch statements, so the repair first needs an exact rule for
-allowed body structure. Julia .2.2.1/.2.2.2 own that reconciliation, implementation
-and carrier/public verification after startup prerequisites. No runtime repair is
-claimed. Exact examples and replay:
+Duplicate defaults and malformed branch headers produce `duplicate_switch_default`
+or `invalid_switch_branch` during action parsing, with an authored Unicode-scalar
+range. The native switch suite and file CLI have focused verification. Broader
+carrier verification belongs to `JULIA-STARTUP-READING.2.2.2`. Exact examples and replay:
 `docs/knowledge/julia-attached-switch-body-omission.md`.
 
 **Known Julia validation gap — selectors inside callable bodies:** an ordinary

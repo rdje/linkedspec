@@ -30,6 +30,11 @@ end
 
 _ActionSwitchBranches() = _ActionSwitchBranches(ActionExpr[], nothing)
 
+struct _ActionSwitchSegment
+    branch::Union{Nothing,ActionControlCaseExpr,ActionControlDefaultExpr}
+    statements::Vector{ActionStatement}
+end
+
 struct _ActionSeparator
     index::Int
     length::Int
@@ -842,10 +847,7 @@ function _action_parse_control_head(
         if first_arg === nothing
             return nothing
         end
-        branches = attached === nothing ? _ActionSwitchBranches() : _action_parse_switch_branches(
-            _action_slice(full_source, attached.open_index, attached.close_index + 1),
-            full_start + attached.open_index,
-        )
+        branches = body === nothing ? _ActionSwitchBranches() : _action_parse_switch_branches(body)
         return ActionControlSwitchExpr(
             source = full_source,
             source_span = ActionSourceSpan(full_start, full_stop),
@@ -902,41 +904,95 @@ function _action_parse_control_head(
     return nothing
 end
 
-function _action_parse_switch_branches(source::String, start::Int)
-    if !_action_outer_delimiter_is_balanced(source, '{', '}')
-        return _ActionSwitchBranches()
+function _action_parse_switch_branches(body::ActionBlock)
+    segments, issue = _action_attached_switch_layout(body)
+    if issue !== nothing
+        throw(ActionParseException(
+            code = issue.code,
+            source_span = issue.span,
+            message = "$(issue.code): $(issue.source)",
+        ))
     end
-    payload = _action_slice(source, 1, _action_len(source) - 1)
-    payload_start = start + 1
     cases = ActionExpr[]
     default_case = nothing
-    index = 0
-    while index < _action_len(payload)
-        chars = collect(payload)
-        while index < length(chars) && (isspace(chars[index + 1]) || chars[index + 1] == ';')
-            index += 1
+    for segment in segments
+        if segment.branch isa ActionControlCaseExpr
+            push!(cases, segment.branch)
+        elseif segment.branch isa ActionControlDefaultExpr
+            default_case = segment.branch
         end
-        if index >= _action_len(payload)
-            break
-        end
-        open = _action_find_top_level_open_brace(payload, index)
-        if open === nothing
-            break
-        end
-        close = _action_find_matching_delimiter(payload, open, '{', '}')
-        if close === nothing
-            break
-        end
-        expr_text = _action_slice(payload, index, close + 1)
-        expr = parse_action_expression(expr_text, payload_start + index)
-        if expr isa ActionControlCaseExpr
-            push!(cases, expr)
-        elseif expr isa ActionControlDefaultExpr
-            default_case = expr
-        end
-        index = close + 1
     end
     return _ActionSwitchBranches(cases, default_case)
+end
+
+function _action_attached_switch_layout(body::ActionBlock)
+    segments = _ActionSwitchSegment[]
+    current = _ActionSwitchSegment(nothing, ActionStatement[])
+    nested_markers = ActionControlSwitchExpr[]
+    has_default = false
+    for statement in body.statements
+        expr = statement.expr
+        if expr isa ActionControlSwitchExpr && expr.body === nothing &&
+                isempty(expr.cases) && expr.default_case === nothing
+            push!(nested_markers, expr)
+            push!(current.statements, statement)
+        elseif !isempty(nested_markers)
+            if expr isa ActionControlMarkerExpr && expr.canonical_keyword == "endswitch"
+                pop!(nested_markers)
+            end
+            push!(current.statements, statement)
+        elseif expr isa ActionControlCaseExpr || expr isa ActionControlDefaultExpr
+            is_case = expr isa ActionControlCaseExpr
+            if length(expr.args) != (is_case ? 1 : 0)
+                return segments, _action_switch_issue("invalid_switch_branch", expr)
+            end
+            if !is_case
+                if has_default
+                    return segments, _action_switch_issue("duplicate_switch_default", expr)
+                end
+                has_default = true
+            end
+            _action_append_switch_segment!(segments, current)
+            if expr.body === nothing
+                current = _ActionSwitchSegment(expr, ActionStatement[])
+            else
+                push!(segments, _ActionSwitchSegment(expr, expr.body.statements))
+                current = _ActionSwitchSegment(nothing, ActionStatement[])
+            end
+        elseif expr isa ActionControlMarkerExpr && expr.canonical_keyword == "endcase"
+            _action_append_switch_segment!(segments, current)
+            current = _ActionSwitchSegment(nothing, ActionStatement[])
+        elseif expr isa ActionCallExpr && expr.name in ("case", "default")
+            header = expr.source
+            if expr.trailing_block_arg && !isempty(expr.args)
+                block_source = last(expr.args).value.source
+                if endswith(header, block_source)
+                    header_stop = _action_len(header) - _action_len(block_source)
+                    header = String(rstrip(_action_slice(header, 0, header_stop)))
+                end
+            end
+            return segments, _action_switch_issue("invalid_switch_branch", expr, header)
+        else
+            push!(current.statements, statement)
+        end
+    end
+    if !isempty(nested_markers)
+        return segments, _action_switch_issue("invalid_switch_branch", first(nested_markers))
+    end
+    _action_append_switch_segment!(segments, current)
+    return segments, nothing
+end
+
+function _action_append_switch_segment!(segments, segment)
+    if segment.branch !== nothing || !isempty(segment.statements)
+        push!(segments, segment)
+    end
+    return nothing
+end
+
+function _action_switch_issue(code, expr, source = expr.source)
+    start = expr.source_span.start
+    return (code = code, source = source, span = ActionSourceSpan(start, start + _action_len(source)))
 end
 
 function _action_parse_call(text::String, start::Int)
@@ -1835,7 +1891,7 @@ function _action_next_non_whitespace_index(text::String, start::Int)
 end
 
 function _action_starts_attached_branch_continuation(text::String, index::Int)
-    for keyword in ("elseif", "elif", "else", "otherwise")
+    for keyword in ("elseif", "elif", "else", "otherwise", "case", "default")
         if !_action_startswith_at(text, keyword, index)
             continue
         end

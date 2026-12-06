@@ -1,6 +1,6 @@
 ---
 id: julia-attached-switch-body-omission
-title: Julia attached-switch extraction can omit authored content and replace an earlier default
+title: Julia attached switches preserve the complete body and reject duplicate defaults
 answers:
   - can Julia attached switch silently discard a trailing statement
   - does Julia reject duplicate default blocks
@@ -8,18 +8,39 @@ answers:
   - which task owns Julia attached-switch body validation
   - why was an E-only Perl switch probe inconclusive
 date: 2026-09-11
-status: confirmed current limitation; repair pending
+status: native repair focused-verified; broader carrier proof deferred
 tags: [julia, switch, actionir, validation, generated-source, startup]
-evidence: "JULIA-STARTUP-READING.1.4 reads ActionContracts767-1128 and ActionParser1-1138; five asserted native/reconstructed/generated-plan/in-process emitted cases and ten causal resolver cases isolate projected-body omission. Five same-source Perl reference cases qualify the normative boundary; no source fix or full gate."
-reverify: "Run the JULIA_SWITCH_REPLAY recipe below from the repository root; all probe files and logs remain project-local."
+evidence: "JULIA-STARTUP-READING.2.2.1 verifies 26 authored switch cases and side-effect controls. The 80 assertions pass after 27 failures on the original code. Direct 225 assertions, the normal file CLI and the 107-assertion Perl oracle pass."
+reverify: "bash tools/run_julia_project_data.sh --project=julia --startup-file=no --history-file=no julia/test/attached_switch_body_test.jl && perl tools/check_attached_switch_reference.pl"
 ---
 
-# Mechanism and current outcomes
+## December 6 repair
 
-`julia/src/action/ActionParser.jl:906` extracts recognized case/default branches from an attached switch,
-ignores other body expressions and overwrites an earlier default. The AST also retains the complete body.
-`julia/src/action/ActionContracts.jl:871` visits the extracted branches when any exist, otherwise the retained body.
-`julia/src/runtime/Interpreter.jl:3110` selects only the extracted first matching case or final default.
+Julia now derives its branch descriptions and execution layout from the parsed
+body. Ordinary statements outside attached braces run in authored order. Plain
+marker branches own their following statements until `endcase` or the next branch.
+Case expressions are evaluated lazily after the selector runs once. A default
+written before later cases remains a fallback until the last case is considered.
+The contract resolver visits the complete body, including unselected branches.
+
+Duplicate defaults and malformed branch headers report `duplicate_switch_default`
+or `invalid_switch_branch` during action parsing. The diagnostic identifies a
+half-open Unicode-scalar range. Native runtime admission checks the layout before
+evaluating the selector. The existing statement evaluator handles rule returns,
+and the value evaluator keeps returns local to their value block.
+
+The current Perl reference confirms the canonical 26-case fixture and the
+ordinary-statement rule in `USER_GUIDE.md`. The Julia suite covers it and
+selector, ordinary statement, fallback and invalid-source controls. The normal
+Julia file CLI returns `8` for a trailing assignment and rejects a duplicate
+default during compilation. `.2.2.2` owns broader carrier verification.
+
+## Original September 11 mechanism and outcomes
+
+`julia/src/action/ActionParser.jl:906` extracted recognized case/default branches from an attached switch,
+ignored other body expressions and overwrote an earlier default. The AST also retained the complete body.
+`julia/src/action/ActionContracts.jl:871` visited the extracted branches when any existed. Otherwise it visited
+the retained body. `julia/src/runtime/Interpreter.jl:3110` selected the extracted first match or final default.
 The runtime windows are diagnostic reads, not advance reading credit.
 
 All examples wrap the listed body in `switch(1) { BODY }`, initialize `result = 0`, then `return(result)`
@@ -46,12 +67,12 @@ visit the retained full body. Ten before/after assertions change diagnostic rows
 valid first case stays clear. This isolates the lost semantic traversal; it is a diagnostic intervention,
 not a production repair, and does not change runtime selection or any repository source.
 
-# Repair boundary and reference qualification
+# Original repair boundary and reference qualification
 
-Pending `JULIA-STARTUP-READING.2.2.1` must establish the precise control contract for leading/interleaved/trailing
-non-branches, duplicate defaults and malformed/nested bodies, then ensure complete semantic accounting or an
-explicit diagnostic with source spans. Perl also skips the tested non-branch forms, so this intake does not
-invent a blanket rejection rule. Duplicate-default behavior differs between Julia and Perl as shown above.
+The original intake assigned `JULIA-STARTUP-READING.2.2.1` the rules for ordinary statement placement,
+duplicate defaults, and malformed or nested bodies. It required complete semantic accounting or a diagnostic
+with source spans. At that revision, Perl also skipped the tested non-branch forms and handled duplicate
+defaults differently. The December 6 section records the current contract and reference checks.
 `.2.2.2` owns caller-constructed/reconstructed/generated/emitted proof and public reconciliation after repair.
 Both remain behind startup `.3/.4/.5` and complete relevant source reading. Existing valid attached, marker and
 lazy value switches must remain supported. Dart's separate finding is [[dart-attached-switch-body-omission]].
@@ -71,7 +92,7 @@ The unmodified Action AST parser and Action contract resolver testsets from `jul
 74 and 40 assertions after extraction with their six helper definitions. Total: 596 existing assertions.
 This is focused reading proof, not a complete Julia component gate, canonical CI, or a dependency build.
 
-# Replay
+# Replay on the historical source
 
 The following three probes plus the Python oracle are self-contained. Replay creates only managed scratch:
 

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Repair Julia attached-switch body validation.
+Repair Julia callable-body validation of retired selectors.
 
 ## Latest Completed Slice
 
-DART-STARTUP-READING.2.21.1 keeps native raw-query rejection evidence serializable and detached.
+JULIA-STARTUP-READING.2.2.1 preserves complete attached switch bodies and rejects malformed branches.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.2.1 replays missing attached-switch statements and duplicate defaults.
+JULIA-STARTUP-READING.2.1.1 replays retired selectors inside explicit and contextual callable bodies.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.2.1 — Preserves complete switch bodies and rejects duplicate defaults.
 - DART-STARTUP-READING.2.21.1 — Detaches JSON rejection evidence and handles unsupported native values.
 - SUPPORTING-SOURCE-READING.2.16.3 — Records the private RGX return receipt and exact LinkedSpec adoption commit.
 - SUPPORTING-SOURCE-READING.2.16.2 — Adopts the published RGX fix and verifies the normal matcher.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.2.1 replays missing attached-switch statements and dupli
 - SUPPORTING-SOURCE-READING.2.3 — Verifies function captures, complete bodies and primary registration at the canonical boundary.
 - SUPPORTING-SOURCE-READING.2.9 — Preserves nested and mixed slash comparison bodies on Rust.
 - SUPPORTING-SOURCE-READING.2.15 — Preserves grouped regex braces in inline lifecycle blocks and functions.
-- SUPPORTING-SOURCE-READING.2.14 — Preserves complete function bodies with division before a regex.
 
 ## History
 

@@ -3216,26 +3216,8 @@ function _execute_runtime_action_statement_at!(
             )
         end
         return selection.next_index
-    elseif expr isa ActionControlSwitchExpr && (!isempty(expr.cases) || expr.default_case !== nothing)
-        body = _select_runtime_switch_body(
-            engine,
-            expr,
-            context,
-            rule_label,
-            current_edge,
-        )
-        if body !== nothing
-            result = _execute_runtime_action_block!(
-                engine,
-                body,
-                context,
-                rule_label,
-                current_edge,
-            )
-            if result !== nothing
-                throw(result)
-            end
-        end
+    elseif expr isa ActionControlSwitchExpr
+        _execute_runtime_switch_statement!(engine, expr, context, rule_label, current_edge)
         return index
     elseif (expr isa ActionControlIfExpr && expr.branch_role == "elseif") ||
            expr isa ActionControlElseExpr || expr isa ActionControlCaseExpr ||
@@ -3379,19 +3361,70 @@ function _select_runtime_switch_body(engine, expr, context, rule_label, current_
         if !(item isa ActionControlCaseExpr)
             continue
         end
-        candidate = item.match isa ActionVariableExpr ? item.match.name :
-            _evaluate_runtime_action_expr!(
-                engine,
-                item.match,
-                context,
-                rule_label,
-                current_edge,
-            )
-        if _runtime_string(candidate) == _runtime_string(selector)
+        if _runtime_switch_case_matches(engine, item, selector, context, rule_label, current_edge)
             return item.body
         end
     end
     return expr.default_case isa ActionControlDefaultExpr ? expr.default_case.body : nothing
+end
+
+function _runtime_switch_case_matches(engine, branch, selector, context, rule_label, current_edge)
+    candidate = branch.match isa ActionVariableExpr ? branch.match.name :
+        _evaluate_runtime_action_expr!(engine, branch.match, context, rule_label, current_edge)
+    return _runtime_string(candidate) == _runtime_string(selector)
+end
+
+function _execute_runtime_switch_statement!(engine, expr, context, rule_label, current_edge)
+    _execute_runtime_switch!(engine, expr, context, rule_label, current_edge) do statements
+        return _execute_runtime_action_statement_range!(
+            engine, statements, 1, length(statements) + 1, context, rule_label, current_edge,
+        )
+    end
+    return nothing
+end
+
+function _execute_runtime_switch!(execute, engine, expr, context, rule_label, current_edge)
+    if expr.body === nothing
+        body = _select_runtime_switch_body(engine, expr, context, rule_label, current_edge)
+        return body === nothing ? nothing : execute(body.statements)
+    end
+
+    segments, issue = _action_attached_switch_layout(expr.body)
+    if issue !== nothing
+        throw(RuntimeInterpreterException("$(issue.code): $(issue.source)"))
+    end
+    selector = _evaluate_runtime_action_expr!(engine, expr.source_expr, context, rule_label, current_edge)
+    last_case = findlast(segment -> segment.branch isa ActionControlCaseExpr, segments)
+    matched = false
+    pending_default = nothing
+    for (index, segment) in enumerate(segments)
+        branch = segment.branch
+        run = branch === nothing
+        if branch isa ActionControlCaseExpr
+            run = !matched && _runtime_switch_case_matches(
+                engine, branch, selector, context, rule_label, current_edge,
+            )
+            matched = matched || run
+        elseif branch isa ActionControlDefaultExpr
+            if last_case !== nothing && index < last_case
+                pending_default = segment
+            else
+                run = !matched
+                matched = true
+            end
+        end
+        if run
+            flow = execute(segment.statements)
+            flow === nothing || return flow
+        end
+        # A default before later cases remains a fallback until the last case.
+        if index == last_case && !matched && pending_default !== nothing
+            matched = true
+            flow = execute(pending_default.statements)
+            flow === nothing || return flow
+        end
+    end
+    return nothing
 end
 
 function _select_runtime_marker_if_chain(
@@ -3690,28 +3723,22 @@ function _execute_runtime_value_statements!(
             end
             index = selection.next_index + 1
             continue
-        elseif expr isa ActionControlSwitchExpr && (!isempty(expr.cases) || expr.default_case !== nothing)
-            body = _select_runtime_switch_body(
-                engine,
-                expr,
-                context,
-                rule_label,
-                current_edge,
-            )
-            if body !== nothing
-                flow = _execute_runtime_value_statements!(
+        elseif expr isa ActionControlSwitchExpr
+            flow = _execute_runtime_switch!(engine, expr, context, rule_label, current_edge) do statements
+                branch_flow = _execute_runtime_value_statements!(
                     engine,
-                    body.statements,
+                    statements,
                     1,
-                    length(body.statements) + 1,
+                    length(statements) + 1,
                     context,
                     rule_label,
                     current_edge;
                     final_expression_yields = false,
                 )
-                if flow.returned
-                    return flow
-                end
+                return branch_flow.returned ? branch_flow : nothing
+            end
+            if flow !== nothing
+                return flow
             end
             if is_last && final_expression_yields
                 return _RuntimeValueBlockFlow(true, nothing)
@@ -4246,19 +4273,7 @@ function _evaluate_runtime_structured_control!(engine, expr, context, rule_label
     elseif expr isa ActionControlWhileExpr && expr.body !== nothing
         _execute_runtime_attached_while!(engine, expr, context, rule_label, current_edge)
     elseif expr isa ActionControlSwitchExpr
-        body = _select_runtime_switch_body(engine, expr, context, rule_label, current_edge)
-        if body !== nothing
-            result = _execute_runtime_action_block!(
-                engine,
-                body,
-                context,
-                rule_label,
-                current_edge,
-            )
-            if result !== nothing
-                throw(result)
-            end
-        end
+        _execute_runtime_switch_statement!(engine, expr, context, rule_label, current_edge)
     end
     return nothing
 end

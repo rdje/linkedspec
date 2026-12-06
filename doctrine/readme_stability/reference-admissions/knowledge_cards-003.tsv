@@ -75,7 +75,7 @@ docs/knowledge/julia-anonymous-capture-boundary-helpers.md	TYPE-REFERENCE-BOOK.1
 docs/knowledge/julia-arithmetic-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f30758bd0bfdca210756db46c6d6f1e63cf44600fc44d9aaa08ef0e5ac39edfd
 docs/knowledge/julia-array-pipeline-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.79.4	cf70223378d543f2c4e74abb9387b28218ef610b36466bc19769b5b4e44c10f6
 docs/knowledge/julia-array-transform-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.78.4	a1ca5f851b7d438310542b8d70c9350c52b646d67abec56bfc665d3ba48c2729
-docs/knowledge/julia-attached-switch-body-omission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	e4386a9341e9579f1981898a85a0c045d56a645d074ec337f3462496e3d5b1d5
+docs/knowledge/julia-attached-switch-body-omission.md	JULIA-STARTUP-READING.2.2.1	f7c3f9813e4647347d3b5b1e468bbf411308196162d600cbd87c121e399c8e6e
 docs/knowledge/julia-backend-interpreter-first-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b204ef5ce3af8df088a7f95f4c6db32e5fad4024c4db97a2bcb8d5a08e2a6035
 docs/knowledge/julia-backend-scaffold-package.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	64f632b802b8448c3100836bf9f2d92ef9d1de3b2e3de7863fb84ade6ffaf0d4
 docs/knowledge/julia-blind-fluent-parent-push.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	42a2f847da6f4cc7258aebf9300909598f8b4244186632f019c30f9e6ac3c67e

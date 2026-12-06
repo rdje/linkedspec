@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-06 — preserve complete Julia attached switch bodies
+
+Parsing, resolution and execution share the retained switch body. The authored
+switch fixture passes 80 assertions after 27 baseline failures. Direct 225 and
+Perl 107 assertions pass. The normal Julia file CLI returns `8` for a trailing
+assignment and rejects duplicate defaults. Broader carrier proof stays open.
+
 ## 2026-12-06 — detach native Dart semantic query rejection evidence
 
 The rejection path snapshots plain JSON evidence for `page.after_id` and the
