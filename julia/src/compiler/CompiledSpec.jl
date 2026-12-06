@@ -1753,6 +1753,13 @@ function _compile_action_payload(; role, element::BodyElement, code, function_re
         end
         rethrow()
     end
+    contracts = resolve_action_block_contracts(ast; function_registry = function_registry)
+    for diagnostic in contracts.diagnostics
+        if diagnostic.helper_name == "input_slice" &&
+                diagnostic.code in ("helper_arity_mismatch", "input_slice_receiver_unsupported")
+            throw(CompiledSpecException("$(diagnostic.message) at line $(element.line)"))
+        end
+    end
     return CompiledActionPayload(
         role = role,
         line = element.line,
@@ -1760,7 +1767,7 @@ function _compile_action_payload(; role, element::BodyElement, code, function_re
         code = code,
         lifecycle = lifecycle,
         action_ast = ast,
-        contracts = resolve_action_block_contracts(ast; function_registry = function_registry),
+        contracts = contracts,
     )
 end
 

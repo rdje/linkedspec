@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Enforce Julia input_slice arity.
+Repair Julia array and string bounds at large counts.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.1.1 rejects retired selectors in Julia callable bodies.
+JULIA-STARTUP-READING.2.11.1 enforces two positional input_slice arguments before effects.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.11.1 replays invalid input_slice arities and checks operand effects.
+JULIA-STARTUP-READING.2.10.1 replays array and string helpers with large valid widths.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.11.1 — Rejects invalid input_slice signatures before operand effects.
 - JULIA-STARTUP-READING.2.1.1 — Rejects retired selectors inside explicit and contextual callable bodies.
 - JULIA-STARTUP-READING.2.2.1 — Preserves complete switch bodies and rejects duplicate defaults.
 - DART-STARTUP-READING.2.21.1 — Detaches JSON rejection evidence and handles unsupported native values.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.11.1 replays invalid input_slice arities and checks oper
 - REPO-HYGIENE.31 — Retires six superseded book renders with an exact reviewed plan.
 - SEXPR-DOCUMENT-INTEGRATION.3.0 — Confirms the Rust long-string rejection and schedules the shared grammar repair.
 - SUPPORTING-SOURCE-READING.2.3 — Verifies function captures, complete bodies and primary registration at the canonical boundary.
-- SUPPORTING-SOURCE-READING.2.9 — Preserves nested and mixed slash comparison bodies on Rust.
 
 ## History
 

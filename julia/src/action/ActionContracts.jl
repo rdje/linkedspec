@@ -727,6 +727,7 @@ function _visit_expr!(resolver::_ActionContractResolver, expr::ActionExpr)
             source_span = expr.source_span,
             surface = "function",
             args = expr.args,
+            trailing_block = expr.trailing_block_arg,
         )
         _visit_args!(resolver, expr.args)
     elseif expr isa ActionRecognitionCheckpointExpr ||
@@ -923,6 +924,7 @@ function _resolve_helper_call!(
     source_span,
     surface,
     args,
+    trailing_block = false,
 )
     positional_arg_count = _positional_arg_count(args)
     keyword_arg_count = _keyword_arg_count(args)
@@ -1003,6 +1005,20 @@ function _resolve_helper_call!(
         return nothing
     end
     canonical_name = canonical_action_helper_name(name)
+    if canonical_name == "input_slice"
+        issue = _input_slice_signature_issue(args;
+            receiver = surface == "receiver_method", trailing_block = trailing_block)
+        if issue !== nothing
+            push!(resolver.diagnostics, ActionContractDiagnostic(
+                code = issue.code,
+                message = issue.message,
+                helper_name = canonical_name,
+                source = source,
+                source_span = source_span,
+            ))
+            return nothing
+        end
+    end
     push!(
         resolver.contracts,
         ActionResolvedContract(
@@ -1017,6 +1033,22 @@ function _resolve_helper_call!(
         ),
     )
     return nothing
+end
+
+const _INPUT_SLICE_POSITIONAL_SIGNATURE = "exactly 2 positional arguments"
+
+function _input_slice_signature_issue(args; receiver = false, trailing_block = false)
+    if receiver
+        return (code = "input_slice_receiver_unsupported",
+            message = "input_slice_receiver_unsupported: unsupported runtime fluent method '.input_slice'",
+            actual_arity = nothing)
+    end
+    actual = _positional_arg_count(args)
+    actual == 2 && length(args) == 2 && !trailing_block && return nothing
+    return (code = "helper_arity_mismatch",
+        message = "helper_arity_mismatch: helper_name=input_slice actual_arity=$actual " *
+            "expected_arity=\"$_INPUT_SLICE_POSITIONAL_SIGNATURE\"",
+        actual_arity = actual)
 end
 
 function _record_control_contract!(

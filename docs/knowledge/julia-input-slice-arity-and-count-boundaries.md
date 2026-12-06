@@ -1,6 +1,6 @@
 ---
 id: julia-input-slice-arity-and-count-boundaries
-title: Julia input slicing clips integer widths safely but accepts wrong arity and throws on large floats
+title: Julia input_slice enforces two positional arguments and clips integer widths safely
 answers:
   - "does Julia input_slice overflow at a large integer width"
   - "does Julia input_slice require two arguments"
@@ -9,13 +9,36 @@ answers:
   - "why does Perl input_slice with a large floating width return ab"
   - "which task owns Julia input slice arity"
 date: 2026-09-11
-status: confirmed-open arity and numeric conversion; integer clipping confirmed
+status: native arity repaired with focused proof; broader carriers and floating conversion remain open
 tags: [julia, perl, input-slice, arity, numeric, startup]
-evidence: "JULIA-STARTUP-READING.1.18; activation d1af4b90f1f52b0b821d6078f55b9076840061b9; 174 Julia assertions across fourteen native/reconstructed controls and44 Perl assertions across eight Get comparisons plus host-cause controls. Julia .2.11 owns arity, .2.9 numeric conversion, and startup .60.2 count coercion review."
-reverify: "Run the managed Julia and Perl assertion fences below; expected results describe current defects, not desired behavior."
+evidence: "JULIA-STARTUP-READING.2.11.1 verifies native and restored malformed-call rejection and defensive runtime admission. Arity79, direct139, Perl17 and neutral checks pass. .2.9 and startup .60.2 retain numeric conversion ownership."
+reverify: "bash tools/run_julia_project_data.sh --project=julia --startup-file=no --history-file=no julia/test/input_slice_arity_test.jl"
 ---
 
-# Three separate input-slicing boundaries
+## December 6 arity repair
+
+Julia enforces `input_slice(start, width)` with exactly two positional arguments
+and reports `helper_arity_mismatch` for zero, one, surplus or keyword arguments.
+The contract resolver identifies the bad call during action compilation. The
+native runtime repeats signature validation before evaluating operands. An
+`input_slice` receiver reports `input_slice_receiver_unsupported` before receiver
+or chain effects. An attached block retains the existing callable-contract error.
+Ordinary value blocks passed inside the two parentheses remain valid operands.
+
+The seven valid fixture cases cover Unicode, clipping a large integer width,
+whole-input reads via `input_text()`, method continuation and left-to-right,
+once-only operand effects. The new suite exercises native and JSON-restored
+SpecFile input and separately injected native runtime calls. Broader carrier
+proof stays with `.2.11.2`. The actual compiler and built-in runtime share
+`_input_slice_signature_issue` in `julia/src/action/ActionContracts.jl`.
+
+The cursor-result test used the old one-argument `input_slice(0).count()`
+fallback. An isolated replay of exact pre-repair `9f7fec59e` source returned
+`[0, null]` for the one-argument call and `input_slice(0, input_len()).count()`.
+The migrated test uses the documented two-argument form and keeps its existing
+wrong-kind result guard. The arity suite now owns rejection of the old form.
+
+## Original September 11 input-slicing boundaries
 
 All sources use Top:: -> Done with return(expression), Done: /x/, input xabc.
 Native and SpecFile-JSON Julia agree, with empty helper-resolution diagnostics.
@@ -72,7 +95,7 @@ Neutral logical26, typed231 and write105 mutations pass. No source or test file
 changes; fresh Julia generated/emitted/CLI reproduction of the new boundary cases
 remains pending. Existing carrier tests do not extend that claim.
 
-## Exact Julia replay
+## Exact Julia replay on the historical source
 
 ```bash
 bash tools/run_julia_project_data.sh --project=julia --startup-file=no --history-file=no - <<'JULIA_SLICE18_ASSERT'
@@ -102,7 +125,7 @@ end
 JULIA_SLICE18_ASSERT
 ```
 
-## Exact Perl reference and host-cause replay
+## Historical Perl reference and host-cause replay
 
 ```bash
 bash tools/project_data_run.sh perl -Iperl -Mstrict -Mwarnings -MJSON::PP -MLinkedSpec -MTest::More - <<'PERL_SLICE18_ASSERT'

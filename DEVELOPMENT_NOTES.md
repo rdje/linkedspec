@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-06 — enforce the Julia input_slice signature
+
+Action compilation and native runtime share the signature check. Native and
+JSON-restored fixtures pass all 79 assertions after 27 baseline failures.
+The focused cursor, typed-source and Perl checks pass. An exact baseline replay
+confirms the result guard used by the migrated two-argument cursor test.
+
 ## 2026-12-06 — reject retired selectors in Julia callable bodies
 
 Structural validation visits both callable body types. Ten initially accepted

@@ -470,6 +470,11 @@ The diagnostic names the helper and rule and records the actual positional
 count and expected `exactly 2 positional arguments`. Whole-input reads use
 `input_text()`.
 
+Julia checks the same two-positional signature while compiling action payloads
+and repeats the check before runtime operands execute. Julia also rejects the
+receiver form before receiver or method effects. Calling `input_slice(1, 2)`
+and then applying a method to its result remains supported.
+
 Examples on input `xabc`:
 
 | Expression | Result |

@@ -1305,27 +1305,37 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.11`
-  Status: `pending`
+  Status: `active`
   Goal: Enforce the documented two-argument input_slice signature before operand effects.
   Dependencies: Startup .3/.4/.5; .1.18 intake; coordinate Dart .2.15 and FUTURE-PARITY-BACKLOG.5.
-  Evidence: Interpreter8183-8215 returns whole input for zero arguments, defaults one to the suffix and ignores operands after the second. ActionContracts995-1009 records counts without enforcing this signature. Native/reconstructed sources accept zero/one/three arguments and ignore an extra print. Perl Get leaves these malformed calls raw and reports late generated-handler failure. Exact controls: docs/knowledge/julia-input-slice-arity-and-count-boundaries.md.
+  Evidence: Original and current controls in `docs/knowledge/julia-input-slice-arity-and-count-boundaries.md`.
   Children: .2.11.1 arity authority and repair; .2.11.2 carrier/public recurrence.
   Acceptance: Preserve input_text() and valid input_slice(start, length); reject malformed positional/keyword/block forms before effects with early structured diagnostics. Do not admit undocumented overloads or copy Perl's late error. Numeric conversion stays .2.9; safe typed integer clipping is separate from .2.10 array/string overflow.
-  Verification: `pending` repair.
+  Verification: .2.11.1 passes focused checks.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.11.1`
-  Status: `pending`
-  Goal: Repair Julia input_slice arity at the shared validation boundary.
-  Dependencies: Startup prerequisites; .1.18 committed; coordinate Dart .2.15.1 reference/arity review.
-  Acceptance: Inventory direct/helper/receiver and reconstructed call shapes. Add independent RED/GREEN zero/one/three/keyword/block cases and valid two-argument effect-order controls. Use one authority for compile and defensive runtime validation; coordinate reference late rejection with the existing helper-arity owner.
-  Verification: `pending`
-  Commit: `pending`
+  Status: `done`
+  Activation commit: `9f7fec59e594305e29d0e5f03aa5d2884393bc3a`.
+  Verification tier: `focused`
+  Focused checks: Native/restored arity, effect order, receiver/block, typed-source and cursor suites, Perl reference and book.
+  Canonical trigger: Carrier closeout .2.11.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Enforce two positional arguments and function-only syntax before operand effects. Preserve typed range behavior.
+  Verification: 79 pass after 27 RED and 46 controls. Direct139, Perl17 and neutral pass. Baseline verifies the migrated valid reader check.
+  Commit: `JULIA-STARTUP-READING.2.11.1: enforce the input_slice signature`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Native malformed calls accept or evaluate operands.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Interpreter defaults or ignores malformed counts.
+  - [x] **FIX** — Shared compile/runtime signature check.
+  - [x] **ADDRESSED (verified)** — Both carriers and defensive native checks pass.
+  - [x] **NO REGRESSION** — Valid values, effect order and cursor checks pass.
+  - [x] **LOCKSTEP** — Handbook, Knowledge and live records.
 
 - ID: `JULIA-STARTUP-READING.2.11.2`
-  Status: `pending`
+  Status: `deferred`
   Goal: Prove input_slice arity through supported carriers and align public teaching.
-  Dependencies: .2.11.1 and startup prerequisites.
+  Dependencies: .2.11.1. Resume broader verification after product repairs.
   Acceptance: Verify native, reconstructed, generated-plan, fresh emitted and primary CLI positive/negative routes; preserve valid typed clipping and source-location results, run designated canonical public/admission proof and update book/Knowledge. Keep cross-backend count coercion under startup .60.2 rather than choosing a host fallback silently.
   Verification: `pending`
   Commit: `pending`
@@ -2033,11 +2043,11 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 
 ## Current Frontier
 
-Callable selectors .2.1.1 and attached switches .2.2.1 pass focused checks. Carrier proof remains tracked separately.
+Callable selectors .2.1.1, attached switches .2.2.1 and input_slice arity .2.11.1 pass focused checks. Carrier proof remains tracked separately.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.11.1` | `pending` | Enforce the documented input_slice arity. |
+| 1 | `JULIA-STARTUP-READING.2.10.1` | `pending` | Repair Julia array and string bounds at large counts. |
 
 ## Decisions
 

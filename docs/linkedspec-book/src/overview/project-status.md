@@ -2381,12 +2381,13 @@ parser execution uses valid rule-local modes, and the removed global parser-mode
 option remains unsupported. Exact replay:
 `docs/knowledge/julia-selected-slot-mode-validation-gap.md`.
 
-**Known Julia limitation — input_slice argument handling:** use the documented
-`input_slice(start, length)` or `input_text()` for the whole input. Julia currently
-also accepts zero/one arguments and silently ignores a third argument, including
-its side effects. Perl instead fails late in its generated handler for those
-malformed calls. Julia `.2.11.1/.2` own consistent early validation and carrier
-proof, coordinated with the existing reference/helper-arity review.
+**Julia input_slice argument handling — focused repair passing:** Use two
+positional arguments for `input_slice(start, length)` and `input_text()` for the
+whole input. Julia reports malformed call shapes during action compilation and
+checks the signature again before runtime operand evaluation. For input `"xabc"`,
+`input_slice(1, 2).uppercase()` returns `"AB"`. Missing, extra and keyword
+arguments report `helper_arity_mismatch`. Using `input_slice` as a receiver
+method reports `input_slice_receiver_unsupported`. `.2.11.2` owns broader proof.
 
 Typed `input_slice` safely clips the large integer width `9223372036854775807`:
 on `"xabc"`, start 1 returns `"abc"`, and start 4 returns empty text. This positive

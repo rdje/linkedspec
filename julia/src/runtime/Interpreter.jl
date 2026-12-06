@@ -4724,6 +4724,8 @@ function _evaluate_runtime_call!(
                 helper_name,
             )
     elseif helper_name == "input_slice"
+        _validate_runtime_input_slice_signature!(engine, call.args, context, rule_label;
+            trailing_block = call.trailing_block_arg)
         return _call_runtime_input_slice!(
             engine,
             args,
@@ -6039,6 +6041,12 @@ function _evaluate_runtime_receiver_mutation_chain!(
     rule_label,
     current_edge,
 )
+    for call in expr.continuation
+        if canonical_action_helper_name(call.method) == "input_slice"
+            _validate_runtime_input_slice_signature!(engine, call.args, context, rule_label;
+                receiver = true)
+        end
+    end
     receiver = expr.receiver
     if !_runtime_binding_present(context, receiver.name)
         message = "map_leaves! receiver binding '$(receiver.name)' does not exist"
@@ -6264,6 +6272,10 @@ function _evaluate_runtime_fluent_chain!(
     # scalar min/max overloads retain their ordinary operands.
     for call in chain.calls
         helper_name = canonical_action_helper_name(call.method)
+        if helper_name == "input_slice"
+            _validate_runtime_input_slice_signature!(engine, call.args, context, rule_label;
+                receiver = true)
+        end
         if helper_name in _RUNTIME_LOGICAL_HELPER_NAMES && (
             any(arg -> !(arg isa ActionPositionalArgument), call.args) ||
             (helper_name == "not" ? !isempty(call.args) : isempty(call.args))
@@ -9523,10 +9535,30 @@ function _runtime_codeunit_slice(input::String, start_codeunit::Int, end_codeuni
     return String(chars[start_char + 1:end_char])
 end
 
+function _validate_runtime_input_slice_signature!(
+    engine, args, context, rule_label; receiver = false, trailing_block = false,
+)
+    issue = _input_slice_signature_issue(args; receiver, trailing_block)
+    issue === nothing && return nothing
+    detail = "$(issue.message) rule_label=$rule_label"
+    throw(RuntimeInterpreterException(
+        detail;
+        diagnostic = _runtime_context_diagnostic(
+            engine,
+            context;
+            stage = issue.code,
+            summary = "Julia input_slice signature validation failed",
+            detail = detail,
+            rule_label = rule_label,
+            code = issue.code,
+            helper_name = "input_slice",
+            actual_arity = issue.actual_arity,
+            expected_arity = receiver ? nothing : _INPUT_SLICE_POSITIONAL_SIGNATURE,
+        ),
+    ))
+end
+
 function _call_runtime_input_slice!(engine, args, context, rule_label, current_edge)
-    if isempty(args)
-        return _typed_source_text(context, rule_label, "input_slice")
-    end
     start_value = _evaluate_runtime_action_expr!(
         engine,
         args[1],
@@ -9537,18 +9569,14 @@ function _call_runtime_input_slice!(engine, args, context, rule_label, current_e
     start_char = something(_runtime_nonnegative_int(start_value), 0)
     input_length = _typed_source_length(context)
     input_length === nothing && return nothing
-    width = if length(args) >= 2
-        width_value = _evaluate_runtime_action_expr!(
-            engine,
-            args[2],
-            context,
-            rule_label,
-            current_edge,
-        )
-        something(_runtime_nonnegative_int(width_value), input_length)
-    else
-        input_length - start_char
-    end
+    width_value = _evaluate_runtime_action_expr!(
+        engine,
+        args[2],
+        context,
+        rule_label,
+        current_edge,
+    )
+    width = something(_runtime_nonnegative_int(width_value), input_length)
     return _typed_source_slice(
         context,
         start_char,

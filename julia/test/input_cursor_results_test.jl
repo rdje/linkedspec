@@ -78,7 +78,7 @@ end
  @testset "Reader counts and legacy malformed bound flat results" begin
   check_input_cursor_action(raw"""
  thunk={|| return([false,["tail"]])};
- return([input_text().count(),input_len().count_keys(),input_text().with() {return(value)}.count(),thunk()[0],thunk()[-1][0].uppercase(),thunk()[9].count(),thunk()["missing"].count(),flat([1])[9].count(),input_text("ignored").count(),input_slice(0).count()]);
-""",JSON3.read(raw"""[[null,null,null,false,"TAIL",0,0,0,0,0]]""",Any))
+ return([input_text().count(),input_len().count_keys(),input_text().with() {return(value)}.count(),thunk()[0],thunk()[-1][0].uppercase(),thunk()[9].count(),thunk()["missing"].count(),flat([1])[9].count(),input_text("ignored").count(),input_slice(0,input_len()).count()]);
+""",JSON3.read(raw"""[[null,null,null,false,"TAIL",0,0,0,0,null]]""",Any))
  end
 end
