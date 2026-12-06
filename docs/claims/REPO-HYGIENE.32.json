@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "owner": "REPO-HYGIENE.32",
+  "claims": [
+    {
+      "name": "december-six-superseded-render-disposition",
+      "statement": "The cleanup removed 24 superseded mdBook render roots, 2,160 files and 643,993,600 allocated file bytes.",
+      "scope": "The exact LinkedSpec render roots selected at 0c24ea396. The current render, named retained renders and sibling names were preserved. Bytes are sums of file blocks.",
+      "rederive": {
+        "status": "checked",
+        "command": "mkdir -p .linkedspec-data/repo-hygiene-32 && bash tools/run_python_project_data.sh docs/checkpoints/REPO-HYGIENE.32/render_cleanup_recipe.py > .linkedspec-data/repo-hygiene-32/prune_renders.py && bash tools/run_python_project_data.sh .linkedspec-data/repo-hygiene-32/prune_renders.py. Apply only with --apply-plan and the reviewed digest.",
+        "granularity": "Exact generated render roots and files, same-volume allocation, reader and liveness checks, and retained and removed identities.",
+        "result": "Independent find and stat agreed on 2,160 files and 643,993,600 bytes. Plan and apply shared digest ff21aa71b1d2f294fbe3cb4d94470d7d59c14ded40ef40604bd0feb056c15fcf. All plan roots were absent afterwards and the other names in their parents matched."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "An obsolete render can be selected for removal while a reader holds its index open.",
+        "oracle": "The held-file control opens a real selected render index and invokes the ordinary planner.",
+        "red_control": "The planner refused the open Perl bare-array index as active. The closed index participated in the subsequent reviewed idle plan."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "REPO-HYGIENE.26",
+        "reason": "The exact selector, guard and outcome are retained. The deleted generated render bytes, historical allocation and process liveness cannot be replayed."
+      }
+    },
+    {
+      "name": "rgx-repro-build-package-disposition",
+      "statement": "Package-scoped Cargo cleanup removed 64 RGX repro build paths with 91,611,136 allocated file bytes counted once per file identity.",
+      "scope": "The standalone user-requested RGX reproduction package only. The primary Rust CLI, RGX libraries used in the report, replay transcript and original authored repro remain available.",
+      "rederive": {
+        "status": "checked",
+        "command": "bash tools/run_python_project_data.sh docs/checkpoints/REPO-HYGIENE.32/prune_probe_build.py. Apply only with --apply-plan and the reviewed digest. The recipe runs the package-scoped Cargo dry run first.",
+        "granularity": "Exact regular file paths, link groups, allocation, active-file refusal, and residue after the normal Cargo cleanup.",
+        "result": "An independent find and stat count agreed on 64 paths and 91,611,136 allocated bytes after deduplicating file identities. Reviewed and applied plan efbd4969f43c93fc9e61578784effe1769b905285e8370acfd403c2541dec7db. Cargo confirmed 64 removed files. Retained hashes, the normal Rust document parse and the recorded RGX repro output matched."
+      },
+      "falsify": {
+        "status": "checked",
+        "hypothesis": "The repro package can be selected for cleanup while its executable is open.",
+        "oracle": "Hold the actual Cargo-built reproduce binary open and run the same package cleanup planner.",
+        "red_control": "The planner refused the owned binary as active. With the descriptor closed, the guarded plan matched and the package cleanup succeeded."
+      },
+      "durability": {
+        "status": "gap",
+        "repair_owner": "REPO-HYGIENE.26",
+        "reason": "The report, build declaration, exact cleanup recipe and outcome remain. The deleted Cargo outputs, old file identities, original blocks and process state are absent."
+      }
+    }
+  ]
+}

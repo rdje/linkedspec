@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `a5f840a87d6e07a2ffc248198e5af7988808d014` — clean activation for RGX follow-up.
-- latest_completed_leaf: `SUPPORTING-SOURCE-READING.2.16.2.1`, subject `SUPPORTING-SOURCE-READING.2.16.2.1: record RGX repair commitment`.
+- activation_commit: `0c24ea3960fe2a9bb2e5e7f527913212f2011934` — clean activation for the requested artifact cleanup.
+- latest_completed_leaf: `REPO-HYGIENE.32`, subject `REPO-HYGIENE.32: reclaim superseded local review outputs`.
 - active_work_unit: `DART-STARTUP-READING.2.21.1` owns Dart native raw-query rejection for host values.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Select the safe cleanup requested December 6 under REPO-HYGIENE, then repair Dart native rejection.
+- next_action: Reproduce and repair native Dart rejection responses that retain non-JSON caller values.
 - in_flight_uncommitted: None.
 - latest_checkpoint: S-expression .3 and Supporting .2.12.4 are canonically verified. RGX accepted the private report and reports a passing candidate. On December 6 the director authorized .2.16.2 to adopt the exact pushed fix, then verify and remove the temporary workaround.
 - current_home: `docs/tasks/DART-STARTUP-READING.md` records .2.21's native raw-query reproduction and .2.21.1 repair boundary.
@@ -20,7 +20,7 @@
 - discussion_intake: November26 DBIQNP for PARSER-AUTHORING-APIS.1/.8–.10. Reuse rule/function libraries and distinguish static rule parameters from invocation values. Director prefers AST-level macro expansion for debugging and general examples. Consider frozen resolved facts, hygienic names, expansion inspection with invocation/definition origins, node construction, optional schemas, structural queries and provenance-preserving inspection. Grammar-expansion and returned ASTs retain distinct schemas. Carry this into the next authorized authoring intake; product work continues.
 - maintenance: The task evidence collection is near its byte limit. Route detailed Lua review evidence to the canonical card and recheck pressure before staging. Artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain deferred owners. Managed-wrapper setpgid remains SESSION.7-owned.
 - history_intake: On December 2 the director explicitly authorized the .2.28.1 changelog segment, manifest and catalogue pages as canonical archive records. Automatic review accepted the exact files after that authorization. Segment 4921 matches clean `22834cab8` lines 250–460 of `CHANGES.md`. Generated query output and prior proof candidates remain ignored.
-- cleanup: 2026-12-05T22:31:51Z, REPO-HYGIENE.31 retired six obsolete book renders. December 6 director request reports 142.3 GB total, 82.2 GB mixed project data. Re-measure safe removals. .26 owns historical reader replay before proof-tree disposal.
+- cleanup: 2026-12-06T08:03:15Z, REPO-HYGIENE.32 removed 735,604,736 allocated bytes from renders and the standalone repro build. .26 owns historical reader replay before further proof-tree disposal.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
 - session_health: Continue product defects with focused checks and defer independent verification until implementation finishes.

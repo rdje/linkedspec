@@ -6,7 +6,7 @@
 - Status: `active` / .24.1/.24.2 complete; remaining checker/residue work scheduled
 - Roadmap lane: `Overall roadmap — repository maintenance`
 - Created: `2026-06-16`
-- Last updated: `2026-12-05`
+- Last updated: `2026-12-06`
 - Owner: repo-local workflow
 
 ## Goal
@@ -23,24 +23,27 @@ the durable handoff state current.
 
 ## Acceptance Criteria
 
-- `.gitignore` has entries for `*.swp`, `.DS_Store`, `git_message_brief.txt`, and `.claude/projects/`.
-- `perl/.PPlugin.pm.swp` and `git_message_brief.txt` are removed from the index (`--cached`).
-- `rgx` remains tracked as a submodule/gitlink, and `.gitmodules` carries the intended local-dirt ignore policy so
-  nested submodule worktree dirt does not dirty the parent status.
-- Historical `.1` acceptance: `MEMORY.md latest_commit` was updated under the then-current convention. ADR `0065`
-  / `MEMORY-COMMIT-POINTER-ENFORCEMENT.0-.1` supersede that self-referential name/comparison with
-  `activation_commit == HEAD` before commit and `HEAD^1` afterward; Git owns current identity.
-- Focused validation passes (memory-arch self-check, perl -c).
-- Live docs updated.
-- Generated build/book artifacts are deleted only when they are rebuildable and safe to remove.
-- Committed per `COMMIT.md`.
+- Preserve live repo ownership, ignored generated output and the RGX gitlink.
+- Verify safe removal and update live docs through `COMMIT.md`.
+- Earlier setup and acceptance: `0c24ea396:docs/tasks/REPO-HYGIENE.md`.
 
 ## Task Tree
 
 - ID: `REPO-HYGIENE`
   Status: `in_progress`
   Goal: `Repository hygiene — ignore local artifacts and safely reclaim generated caches`
-  Children: `REPO-HYGIENE.1` through `REPO-HYGIENE.31`.
+  Children: `REPO-HYGIENE.1` through `REPO-HYGIENE.32`.
+
+- ID: `REPO-HYGIENE.32`
+  Status: `done`
+  Activation commit: `0c24ea3960fe2a9bb2e5e7f527913212f2011934`.
+  Goal: Address the renewed 142.3 GB cleanup request with exact disposable targets.
+  Verification tier: `focused`
+  Focused checks: Identity and liveness guards, independent allocation count, residue and book.
+  Canonical trigger: Final clean push.
+  Claim verification: `docs/claims/REPO-HYGIENE.32.json`
+  Verification: Removed 24 superseded renders and the isolated repro build, 735,604,736 allocated bytes. Current book, Rust CLI and retained evidence pass.
+  Commit: `REPO-HYGIENE.32: reclaim superseded local review outputs`.
 
 - ID: `REPO-HYGIENE.31`
   Status: `done`

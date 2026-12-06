@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-06 — verify requested artifact cleanup
+
+The render selector and Cargo cleanup both refused a held-open file.
+Independent file metadata matched each removal plan. The Cargo accounting
+counts internal hardlinks once. The current book, primary Rust CLI and
+retained RGX repro passed their checks. Historical scratch stays under .26.
+
 ## 2026-12-06 — confirm the RGX handoff
 
 The director chose private ReasonBraid delivery. RGX accepted ownership
