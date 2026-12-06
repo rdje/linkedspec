@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-06 — adopt the verified RGX fix
+
+Git updates LinkedSpec's embedded RGX checkout to the exact upstream fix.
+The Rust matcher uses the normal combined and individual slot routes for
+nested bodies. Focused tests retain the absolute capture spans, both member
+positions, five CLI projections and document grammar behavior.
+
 ## 2026-12-06 — verify the exact published RGX revision
 
 The remote RGX `main` ref exposed `bd49eab4` after the private handoff.

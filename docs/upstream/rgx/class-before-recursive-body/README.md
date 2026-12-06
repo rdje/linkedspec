@@ -106,14 +106,12 @@ should keep their expected results, and the process should exit `0`.
 | Vendor publication | RGX confirmed publication in `msg_01a24a7de29473d184051910bc0b4748`. The remote `main` ref independently returned `bd49eab4bcedd40c051837fec8d673cc5e49978a` at 08:34:56 UTC on December 6. |
 | Independent verification | The exact published revision passed public bootstrap and the locked standalone replay. Both previously missing full spans and all seven controls matched, with exit `0`. |
 | Director acknowledgement | Received in the December 6 session. |
-| Next follow-up | Confirm the exact pin exception under the updated `AGENTS.md`, then report the verified LinkedSpec adoption commit to RGX. |
-| Temporary workaround | `SUPPORTING-SOURCE-READING.2.9` |
+| LinkedSpec adoption | `SUPPORTING-SOURCE-READING.2.16.2` uses Git to pin the exact published fix. The comparison matcher now uses the authored expression for the whole match. |
+| Next follow-up | Send the verified LinkedSpec adoption commit to RGX when it lands. |
+| Temporary workaround | `SUPPORTING-SOURCE-READING.2.9`, retired after downstream verification. |
 
-The newer `AGENTS.md` reasserts the pin restriction. Automatic review also
-rejected a fetch into the existing embedded RGX checkout. The isolated
-verification used a fresh clone at the exact fix hash and the same Cargo
-lockfile as the original failed run. The updated checkout and gitlink
-require confirmation of the narrow exception. After adoption, remove the
-split matching path and rerun the Rust function and regex-engine tests,
-the five primary CLI comparison cases, and canonical CI. Keep the report open
-through upstream verification and removal.
+The isolated verification used a fresh clone at the exact fix hash and the
+same Cargo lockfile as the original failed run. On December 6 the director
+confirmed that Git-managed dependency updates are within the LinkedSpec
+scope. The retired workaround's Rust function and regex-engine tests, five
+primary CLI comparisons and canonical gate govern the downstream closeout.

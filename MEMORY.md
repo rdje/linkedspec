@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `7a81c462a0a16bb0b5f85ca08b5c2df45a6c3636` — clean activation for published RGX verification.
-- latest_completed_leaf: `SUPPORTING-SOURCE-READING.2.16.2.2`, subject `SUPPORTING-SOURCE-READING.2.16.2.2: verify the published RGX reproducer`.
-- active_work_unit: `DART-STARTUP-READING.2.21.1` owns Dart native raw-query rejection for host values.
+- activation_commit: `7f526d665b49f931b361cf57d80c96b61f06ca28` — clean activation for RGX adoption.
+- latest_completed_leaf: `SUPPORTING-SOURCE-READING.2.16.2`, subject `SUPPORTING-SOURCE-READING.2.16.2: adopt the published RGX recursive match fix`.
+- active_work_unit: `SUPPORTING-SOURCE-READING.2.16.3` owns return delivery of the verified LinkedSpec result.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Reproduce and repair native Dart rejection responses that retain non-JSON caller values.
+- next_action: Send RGX the verified LinkedSpec adoption commit through the private ReasonBraid thread.
 - in_flight_uncommitted: None.
-- latest_checkpoint: S-expression .3 and Supporting .2.12.4 are canonically verified. Published RGX `bd49eab4bcedd40c051837fec8d673cc5e49978a` passes the exact standalone repro. `.2.16.2` owns adoption and matcher removal, pending confirmation of the narrow pin exception under the updated `AGENTS.md`.
+- latest_checkpoint: Supporting .2.16.2 adopts RGX `bd49eab4bcedd40c051837fec8d673cc5e49978a` and retires the split matcher with canonical verification. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/tasks/DART-STARTUP-READING.md` records .2.21's native raw-query reproduction and .2.21.1 repair boundary.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.

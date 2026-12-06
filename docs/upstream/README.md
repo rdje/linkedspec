@@ -21,6 +21,6 @@ Verify the vendor's public fix against the original reproducer, follow the
 project's dependency-adoption rules, remove the workaround, and verify the
 affected LinkedSpec entry points before closing the report.
 
-## Open reports
+## Resolved reports
 
 - [RGX recursive match loss after a character class](rgx/class-before-recursive-body/README.md)

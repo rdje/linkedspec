@@ -34,7 +34,6 @@
 
 pub mod regex_engine {
     use rgx_core::Regex;
-    use std::cmp::Reverse;
     use std::collections::HashMap;
 
     /// Per-alternative metadata for capture group extraction from the combined regex.
@@ -62,104 +61,6 @@ pub mod regex_engine {
         }
     }
 
-    /// The authored prefix and braced suffix of a self-hosted comparison rule.
-    /// RGX can lose the suffix or return a shorter match when the two parts
-    /// include both a label class and a recursive body in one regex.
-    struct BracedPattern {
-        prefix: Regex,
-        prefix_info: AltInfo,
-        body: Regex,
-        body_info: AltInfo,
-        line_start_only: bool,
-    }
-
-    impl BracedPattern {
-        fn compile(pattern: &str) -> Option<Self> {
-            let (prefix, body, line_start_only) = if pattern.starts_with(r"fn[ \t]+") {
-                let marker = pattern
-                    .find(r"(?P<blkFN>\{")
-                    .or_else(|| pattern.find(r"(?P<blkVFN>\{"))?;
-                let (prefix, body) = pattern.split_at(marker);
-                (prefix.to_owned(), body.to_owned(), false)
-            } else if pattern.starts_with(r"(?m:(?:^|(?P<inline_bare>\G)") {
-                let (prefix, body) = pattern.split_once(r"(?:\s*(?P<blkBEF>")?;
-                let body = body.strip_suffix(r"))?[ \t]*(?=\r?$))")?;
-                let body = format!(r"(?m:\s*(?P<blkBEF>{body})[ \t]*(?=\r?$))");
-                (format!("{prefix})"), body, true)
-            } else {
-                return None;
-            };
-
-            let prefix = Regex::compile(&prefix).ok()?;
-            let body = Regex::compile(&format!(r"\A(?:{body})")).ok()?;
-            Some(Self {
-                prefix_info: AltInfo::new(&prefix, 1),
-                body_info: AltInfo::new(&body, 1),
-                prefix,
-                body,
-                line_start_only,
-            })
-        }
-
-        fn match_in(
-            &self,
-            input: &str,
-            position: usize,
-            index: usize,
-            consume: bool,
-        ) -> Option<MatchResult> {
-            let mut cursor = position;
-            loop {
-                let remaining = &input[cursor..];
-                let prefix = if consume {
-                    let prefix = self.prefix.find_first_at(remaining, 0)?;
-                    (prefix.start == 0).then_some(prefix)?
-                } else {
-                    self.prefix.find_first(remaining)?
-                };
-                let start = cursor + prefix.start;
-                let body_start = cursor + prefix.end;
-                let body_input = &input[body_start..];
-                if let Some(body) = self.body.find_first_at(body_input, 0) {
-                    let end = body_start + body.end;
-                    let (prefix_groups, mut captures, mut capture_spans) =
-                        extract_groups(&self.prefix, remaining, &self.prefix_info, 1, cursor);
-                    let (body_groups, body_captures, body_spans) =
-                        extract_groups(&self.body, body_input, &self.body_info, 1, body_start);
-                    captures.extend(body_captures);
-                    capture_spans.extend(body_spans);
-                    let mut groups = vec![input[start..end].to_owned()];
-                    groups.extend(prefix_groups.into_iter().skip(1));
-                    groups.extend(body_groups.into_iter().skip(1));
-                    let mut named = extract_named(&self.prefix, remaining, &self.prefix_info, 1);
-                    named.extend(extract_named(&self.body, body_input, &self.body_info, 1));
-                    return Some(MatchResult {
-                        index,
-                        start,
-                        end,
-                        groups,
-                        captures,
-                        capture_spans,
-                        named,
-                    });
-                }
-
-                if consume {
-                    return None;
-                }
-                // Retry a bare-member prefix at the next physical line. A new
-                // slice mid-line would create a false start or header boundary.
-                let rejected = &input[start..];
-                cursor = start
-                    + if self.line_start_only {
-                        rejected.find('\n')? + 1
-                    } else {
-                        rejected.chars().next()?.len_utf8()
-                    };
-            }
-        }
-    }
-
     /// A compiled alternation of multiple regex patterns.
     ///
     /// All patterns are combined into a single top-level alternation
@@ -174,8 +75,6 @@ pub mod regex_engine {
         slot_regexes: Vec<Regex>,
         /// Per-alternative group metadata for capture extraction.
         alt_infos: Vec<AltInfo>,
-        /// Full-body candidates for the affected authored comparison patterns.
-        braced_patterns: Vec<(usize, BracedPattern)>,
     }
 
     impl CompiledAlternation {
@@ -194,7 +93,6 @@ pub mod regex_engine {
                     combined_regex: None,
                     slot_regexes: Vec::new(),
                     alt_infos: Vec::new(),
-                    braced_patterns: Vec::new(),
                 });
             }
 
@@ -207,7 +105,6 @@ pub mod regex_engine {
             // and collect named capture names.
             let mut alt_infos: Vec<AltInfo> = Vec::with_capacity(patterns.len());
             let mut slot_regexes: Vec<Regex> = Vec::with_capacity(patterns.len());
-            let mut braced_patterns = Vec::new();
             let mut group_offset: usize = 1; // start after group 0 (full match)
 
             for (i, pat) in normalized_patterns.iter().enumerate() {
@@ -217,9 +114,6 @@ pub mod regex_engine {
                 group_offset += info.group_count;
                 alt_infos.push(info);
                 slot_regexes.push(re);
-                if let Some(braced) = BracedPattern::compile(pat) {
-                    braced_patterns.push((i, braced));
-                }
             }
 
             // Build the combined regex with one non-capturing wrapper per
@@ -237,7 +131,6 @@ pub mod regex_engine {
                 combined_regex: Some(combined_regex),
                 slot_regexes,
                 alt_infos,
-                braced_patterns,
             })
         }
 
@@ -254,7 +147,7 @@ pub mod regex_engine {
         ///
         /// Returns `None` if no alternative matches anywhere in the input after `pos`.
         pub fn seek_match(&self, input: &str, pos: usize) -> Option<MatchResult> {
-            self.select_match(input, pos, false)
+            self.match_combined(input, pos, false)
         }
 
         /// Match in **consume mode** — must match at exactly `pos` (\G-anchored).
@@ -265,18 +158,7 @@ pub mod regex_engine {
         ///
         /// Returns `None` if no alternative matches at exactly `pos`.
         pub fn consume_match(&self, input: &str, pos: usize) -> Option<MatchResult> {
-            self.select_match(input, pos, true)
-        }
-
-        fn select_match(&self, input: &str, pos: usize, consume: bool) -> Option<MatchResult> {
-            let braced = self
-                .braced_patterns
-                .iter()
-                .filter_map(|(index, pattern)| pattern.match_in(input, pos, *index, consume));
-            self.match_combined(input, pos, consume)
-                .into_iter()
-                .chain(braced)
-                .min_by_key(match_order)
+            self.match_combined(input, pos, true)
         }
 
         fn match_combined(&self, input: &str, pos: usize, consume: bool) -> Option<MatchResult> {
@@ -338,24 +220,6 @@ pub mod regex_engine {
             slot_index: usize,
             consume: bool,
         ) -> Option<MatchResult> {
-            let braced = self
-                .braced_patterns
-                .iter()
-                .find(|(index, _)| *index == slot_index)
-                .and_then(|(index, pattern)| pattern.match_in(input, pos, *index, consume));
-            self.match_regex_slot(input, pos, slot_index, consume)
-                .into_iter()
-                .chain(braced)
-                .min_by_key(match_order)
-        }
-
-        fn match_regex_slot(
-            &self,
-            input: &str,
-            pos: usize,
-            slot_index: usize,
-            consume: bool,
-        ) -> Option<MatchResult> {
             let regex = self.slot_regexes.get(slot_index)?;
             let info = self.alt_infos.get(slot_index)?;
             let remaining = &input[pos..];
@@ -377,12 +241,6 @@ pub mod regex_engine {
                 named,
             })
         }
-    }
-
-    fn match_order(matched: &MatchResult) -> (usize, usize, Reverse<usize>) {
-        // Preserve earliest start and authored order. Within the same slot,
-        // a complete braced match can replace a shorter native match.
-        (matched.start, matched.index, Reverse(matched.end))
     }
 
     fn normalize_pattern_syntax(pattern: &str) -> String {

@@ -53,8 +53,10 @@ Startup uses the targeted-reading and 2–5 minute recovery guidance in `SESSION
   integrates with RGX only: use RGX's published integration document, public APIs
   and contracts. RGX owns all transitive dependency preparation; LinkedSpec must
   not carry a separate PGEN build procedure or consult its internals. Do not inspect,
-  analyze or modify their implementation, reconstruct internal build procedures, or
-  change submodule pins. Source access is not authorization. Reproduce problems through
+  analyze or manually modify their implementation, or reconstruct internal build
+  procedures. Use Git to update LinkedSpec's submodule checkout and gitlink to an
+  approved upstream revision. Manual upstream source changes require separate PR
+  authorization. Reproduce problems through
   RGX's public interface and report them to RGX. Remove implementation-derived
   dependency assumptions from maintained knowledge and plans; historical observations
   do not override this boundary. Normal documented builds and reuse of their outputs

@@ -98,8 +98,9 @@ The December 6 standalone report preserves both public API reproductions and
 the observed controls in `docs/upstream/rgx/class-before-recursive-body/`.
 RGX published `bd49eab4bcedd40c051837fec8d673cc5e49978a`. The exact
 revision passes both original cases and all seven controls through the
-standalone public API. `.2.16.2` owns adoption and retirement of the
-temporary split matcher.
+standalone public API. `.2.16.2` adopts it through Git and retires the
+temporary split matcher. The original comparison cases still exercise
+full body text, captures, source positions and malformed recovery.
 
 ## Rust comparison bodies — 2026-12-05
 

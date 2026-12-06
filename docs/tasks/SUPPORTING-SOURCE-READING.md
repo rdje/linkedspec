@@ -328,7 +328,7 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
   Status: `pending`
   Goal: Repair and verify supporting-source findings.
   Dependencies: Source and tool evidence. ADR0123 governs scope.
-  Children: `.2.1` through `.2.16`.
+  Children: `.2.1` through `.2.17`.
   Verification: Leaf checks first. Close the parent after designated verification.
   Commit: `pending`
 
@@ -739,9 +739,9 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
 - ID: `SUPPORTING-SOURCE-READING.2.16`
   Status: `active`
   Goal: Obtain and verify the RGX fix for character classes before recursive bodies.
-  Children: `.2.16.1`, `.2.16.2`.
+  Children: `.2.16.1`, `.2.16.2`, `.2.16.3`.
   Acceptance: Track acknowledgement and commitment. Retire the temporary `.2.9` workaround after upstream verification.
-  Commit: `pending`
+  Commit: `.2.16.2` closes adoption. `.2.16.3` owns return delivery.
 
 - ID: `SUPPORTING-SOURCE-READING.2.16.1`
   Status: `done`
@@ -755,11 +755,17 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
   Commit: `SUPPORTING-SOURCE-READING.2.16.1: prepare RGX recursive match report`.
 
 - ID: `SUPPORTING-SOURCE-READING.2.16.2`
-  Status: `active`
+  Status: `done`
+  Activation commit: `7f526d665b49f931b361cf57d80c96b61f06ca28`.
+  Verification tier: `canonical`
+  Focused checks: Standalone RGX match cases, Rust matching/functions, five comparison CLIs and book.
+  Canonical trigger: Dependency pin and matcher removal.
+  Claim verification: none: Exact contract cases.
   Goal: Verify the pushed RGX fix and remove the temporary matcher.
   Children: `.2.16.2.1`, `.2.16.2.2`.
-  Dependency: Confirm the exact pin exception under the updated `AGENTS.md` before adoption and canonical proof.
-  Commit: `pending`
+  Authority: Director clarified Git-managed submodule updates on December 6. Adopt `bd49eab4bcedd40c051837fec8d673cc5e49978a`.
+  Verification: Exact repro, 33 regex and eight function tests, five comparison CLIs, six document suites and canonical CI.
+  Commit: `SUPPORTING-SOURCE-READING.2.16.2: adopt the published RGX recursive match fix`.
 
 - ID: `SUPPORTING-SOURCE-READING.2.16.2.1`
   Status: `done`
@@ -781,6 +787,18 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
   Claim verification: none: Exact contract cases.
   Verification: Published `bd49eab4bcedd40c051837fec8d673cc5e49978a` passes both full spans and all seven controls.
   Commit: `SUPPORTING-SOURCE-READING.2.16.2.2: verify the published RGX reproducer`.
+
+- ID: `SUPPORTING-SOURCE-READING.2.16.3`
+  Status: `pending`
+  Goal: Send the verified LinkedSpec adoption commit and result to RGX privately.
+  Commit: `pending`
+
+- ID: `SUPPORTING-SOURCE-READING.2.17`
+  Status: `deferred`
+  Goal: Make offline emitted-host verification use reproducible dependencies.
+  Reproduce: `tools/probe_staged_diagnostic_carriers.sh` cannot resolve a fresh host with only yanked `pin-project-lite` 0.2.17 cached.
+  Next: Verify with a fresh project cache after the Dart product fix. Until then, fetch a compatible release locally.
+  Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.3`
   Status: `done`
@@ -805,7 +823,7 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
   Verification tier: `focused`
   Focused checks: Canonical role/dependency reconciliation and exact reference/range/source audits; prior evidence/task/history preservation; relevant existing probes when needed; memory, Knowledge, histories, book and normal doctrines.
   Canonical trigger: Read-only director-scoped reading relevance audit; no source/test/dependency/gate change or repair closeout.
-  Verification: Supporting .4 applies the director’s current-project boundary to historical spec/config/Perl application bundles. Three grammar inputs retain current language or compatibility roles: spec.spec, user_function_definition.spec and pplugin.spec. Their descriptors compile with no blocked or compatibility rules and no legacy adapter load. Required reading is three groups/five ranges/629 fragments/96781 bytes; seventeen original groups are superseded without reading credit, and completed historical .1.1 remains exact. All 158 files, regression fixtures, original ranges and repair owners remain. Next .1.17 reads only its two required grammar ranges; no dependency build or canonical CI is claimed. Exact role/range replay: docs/knowledge/current-supporting-grammar-dependencies.md. Initial/current quarantine membership matches all 49 paths (35 modules/13 plugins/ledger); the historical 36-module statement was an overcount, not a missing file.
+  Verification: Three current grammar groups and 629 fragments remain in scope. Exact descriptor, quarantine and preservation evidence is in `7f526d66:docs/tasks/SUPPORTING-SOURCE-READING.md`.
   Candidate proof: The three-descriptor probe passes without adapter load. The complete preservation results remain in `5878c09c8:docs/tasks/SUPPORTING-SOURCE-READING.md`.
   Commit: `SUPPORTING-SOURCE-READING.4 - focus supporting reading on current grammar dependencies`
 
@@ -813,7 +831,7 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `SUPPORTING-SOURCE-READING.2.16.2` | `active` | Confirm pin authority, adopt and verify. |
+| 1 | `SUPPORTING-SOURCE-READING.2.16.3` | `pending` | Send the verified adoption result to RGX. |
 
 ## Decisions
 
@@ -822,7 +840,7 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
 
 ## Blockers
 
-- `.2.16.2` awaits pin authority. Exact published proof is in `docs/upstream/rgx/class-before-recursive-body/README.md`.
+- Public RGX proof is retained in `docs/upstream/rgx/class-before-recursive-body/README.md`.
 
 ## Verification Log
 

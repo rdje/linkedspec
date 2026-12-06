@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Repair Dart native raw-query rejection for host values.
+Return the verified LinkedSpec adoption result to RGX.
 
 ## Latest Completed Slice
 
-SUPPORTING-SOURCE-READING.2.16.2.2 verifies the published RGX fix through the standalone repro.
+SUPPORTING-SOURCE-READING.2.16.2 adopts the published RGX fix and retires the temporary matcher.
 
 ## Next Action
 
-Repair Dart native rejection under DART-STARTUP-READING.2.21.1. RGX adoption awaits confirmation of the exact pin exception.
+Send the adoption result privately under SUPPORTING-SOURCE-READING.2.16.3. Dart native rejection is the next product repair.
 
 ## Recent Completions
 
+- SUPPORTING-SOURCE-READING.2.16.2 — Adopts the published RGX fix and verifies the normal matcher.
 - SUPPORTING-SOURCE-READING.2.16.2.2 — Verifies the published RGX fix and all seven controls in isolation.
 - REPO-HYGIENE.32 — Reclaims about 702 MiB in superseded local review outputs.
 - SUPPORTING-SOURCE-READING.2.16.2.1 — Records RGX ownership and the reported candidate checks.
@@ -29,7 +30,6 @@ Repair Dart native rejection under DART-STARTUP-READING.2.21.1. RGX adoption awa
 - SUPPORTING-SOURCE-READING.2.14 — Preserves complete function bodies with division before a regex.
 - SUPPORTING-SOURCE-READING.2.7 — Preserves regex tokens and the later rule after an unclosed declaration.
 - SUPPORTING-SOURCE-READING.2.5 — Keeps lifecycle source and marker ownership at indented member starts.
-- SUPPORTING-SOURCE-READING.2.13 — Preserves callback effects and restoration through statement discard.
 
 ## History
 

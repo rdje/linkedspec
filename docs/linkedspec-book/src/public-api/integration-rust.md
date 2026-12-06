@@ -138,7 +138,7 @@ the exact nested checkout are also required.
 
 Use RGX's published downstream build interface. Its integration contract is
 `rgx/docs/INTEGRATION.md` inside LinkedSpec, also available in the
-[pinned RGX integration guide](https://github.com/rdje/rgx/blob/f6e5acdc99720349d1e3ecef9f821f365c4db19c/docs/INTEGRATION.md).
+[pinned RGX integration guide](https://github.com/rdje/rgx/blob/bd49eab4bcedd40c051837fec8d673cc5e49978a/docs/INTEGRATION.md).
 RGX owns preparation of its dependencies. Applications should not reproduce
 PGEN's internal generation steps or modify either submodule.
 
@@ -163,9 +163,12 @@ stop before building the application and preserve its exit status and full log.
 An intermediate progress message is not the overall command result. Report a
 failure against RGX's published interface with the exact dependency revision;
 do not repair it by editing submodule code or inventing another bootstrap recipe.
-LinkedSpec now pins RGX `f6e5acdc99720349d1e3ecef9f821f365c4db19c`, which
-corrects ARCHOGEN LS-004's observed bootstrap behavior: a missing prerequisite
-stops preparation with failure before later steps or misleading seed-success text.
+LinkedSpec pins RGX `bd49eab4bcedd40c051837fec8d673cc5e49978a`. This revision
+preserves full recursive matches after character classes, including nested
+function and fluent-edge bodies in the Rust comparison parser. The earlier
+pin `f6e5acdc99720349d1e3ecef9f821f365c4db19c` corrected ARCHOGEN LS-004's
+bootstrap behavior. A missing prerequisite stops preparation before later
+steps or misleading seed-success text.
 Two isolated failure checks, fresh successful preparation and two prepared reuse
 checks verified the published interface. Native word, historical Lispish and
 strict document consumers are checked separately after rebuilding LinkedSpec.
