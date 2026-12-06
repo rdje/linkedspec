@@ -1,6 +1,6 @@
 ---
 id: julia-progressive-authority-boundary-gaps
-title: Julia progressive nesting can widen grants and its identity patterns admit a final LF
+title: Julia progressive host identities require complete matching, with nested authority tracked separately
 answers:
   - does Julia nested progressive dispatch preserve parent effective authority
   - can a Julia progressive child dispatch after its local remaining budget reaches zero
@@ -9,14 +9,41 @@ answers:
   - do Julia progressive top rule and fingerprint patterns use complete matching
   - which repair owns Julia progressive nested authority and pattern validation
   - does Julia enforce direct progressive result and diagnostic limits
-date: 2026-09-11
-status: confirmed-open; startup .37 and Julia .2.5 own repairs
+date: 2026-12-07
+status: verified-focused host identities; authored options and nested authority remain open
 tags: [julia, progressive, authority, budgets, patterns, startup]
-evidence: "JULIA-STARTUP-READING.1.12 reads all1367 BoundedChildParseAuthority lines; native30 nested/14 direct/20 pattern assertions and12 neutral pattern outcomes pass. Existing authority210/carrier62 and neutral116/public60 pass without covering the gaps."
-reverify: "Run the native and neutral managed blocks below; these assert pre-repair observations, not desired acceptance."
+evidence: "JULIA-STARTUP-READING.2.5.1; 40 host identity assertions, five RED and 35 controls at da0452d4c, all 102 carrier assertions pass. Authored option gap .2.5.3 and startup .37 retain ownership."
+reverify: "bash tools/run_julia_project_data.sh --project=julia --startup-file=no --history-file=no julia/test/progressive_span_dispatch_contract_test.jl"
 ---
 
-# Exact observed boundaries
+# Progressive host identity validation
+
+Julia `.2.5.1` matches complete parser IDs, top names and `sha256:` fingerprints
+against the existing neutral shapes. Registry construction reports the original
+configuration errors for malformed values. Direct dispatch rejects a malformed
+ID or top before lookup, callbacks or budget use. Exact valid values, including
+`expr:2-v1` and `_Expr2`, still select the registered callback. The checked
+suffixes are LF, CRLF, embedded LF, extra punctuation and Unicode. Broader
+carrier verification stays in `.2.5.2`.
+
+## Authored options
+
+`_action_progressive_dispatch_assignment` still uses dollar-anchored checks
+for authored `dispatch_span` IDs and top names. The normal Julia compiler accepted
+both `dispatch_span("expr-v1<LF>", "Expr", span)` and
+`dispatch_span("expr-v1", "Expr<LF>", span)` where `<LF>` represents an actual
+line break inside the quote. The valid control also compiled. To reverify,
+replace the two quoted arguments in `JULIA_PROGRESSIVE_AUTHORED_SOURCE` in
+`julia/test/progressive_span_dispatch_contract_test.jl` and run the same
+`parse_spec` / `validate_spec` / `compile_spec` sequence. `.2.5.3` owns early
+compiler rejection with the existing literal diagnostics.
+
+## Historical observed boundaries
+
+Startup `.37` retains nested authority and source-detail work. The native and
+neutral transcript below records the `.1.12` baseline, including the 20 native
+and 12 neutral pattern assertions before the host fix. The 210 authority and
+62 carrier controls were the prior checkpoint.
 
 Activation: `f9d5b78553cb3e9b5441ede8e0cf2bdec89fc033`.
 `julia/src/runtime/BoundedChildParseAuthority.jl:410` checks request lifetime;

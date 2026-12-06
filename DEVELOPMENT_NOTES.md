@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-07 — validate complete Julia progressive host identities
+
+Progressive registry and dispatch match the whole field using the same allowed
+characters as the neutral schema. All 102 carrier assertions pass. A separate
+compile probe reproduced trailing newlines in authored `dispatch_span` operands.
+
 ## 2026-12-06 — validate Julia recognition tokens before child dispatch
 
 `recognize_once` shares the token check used by staging, before explicit child

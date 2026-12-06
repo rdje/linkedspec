@@ -1332,11 +1332,11 @@ function _validated_strings(values, context::String; allow_empty::Bool = false)
 end
 
 _valid_parser_id(value::String) =
-    occursin(r"^[a-z][a-z0-9]*(?:[._:-][a-z0-9]+)*$", value)
+    occursin(r"\A[a-z][a-z0-9]*(?:[._:-][a-z0-9]+)*\z", value)
 _valid_top_rule(value::String) =
-    occursin(r"^[A-Za-z_][A-Za-z0-9_]*$", value)
+    occursin(r"\A[A-Za-z_][A-Za-z0-9_]*\z", value)
 _valid_fingerprint(value::String) =
-    occursin(r"^sha256:[0-9a-f]{64}$", value)
+    occursin(r"\Asha256:[0-9a-f]{64}\z", value)
 
 _is_offset_field(key::String) = key == "offset" ||
     key == "start" ||

@@ -1132,28 +1132,48 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.5`
-  Status: `pending`
-  Goal: Enforce complete progressive parser identity, top-rule and fingerprint patterns.
+  Status: `active`
+  Goal: Validate complete progressive identities, top names and fingerprints.
   Dependencies: Startup .3/.4/.5; .1.12 diagnostic intake.
-  Evidence: BoundedChildParseAuthority1334-1339 uses dollar-anchored occursin for three fields. Each accepts a final LF; constructor and dispatch controls preserve it through a callback while neutral fullmatch rejects it. Native20 and neutral12 pattern assertions isolate this host-authority boundary without claiming authored or emitted reproduction.
-  Children: .2.5.1 complete matching; .2.5.2 supported-boundary recurrence and public evidence.
-  Acceptance: Preserve exact neutral identities, valid static operands and registry lookup; malformed syntax must fail at the owning boundary. MCP .2.4 is a separate validator owner; startup .37 retains nested inheritance and diagnostic review.
-  Verification: `pending` repair; exact replay in docs/knowledge/julia-progressive-authority-boundary-gaps.md.
+  Evidence: `docs/knowledge/julia-progressive-authority-boundary-gaps.md`.
+  Children: .2.5.1 host validation; .2.5.2 carrier proof; .2.5.3 authored validation.
+  Acceptance: Preserve neutral shapes, lookup and diagnostics. MCP .2.4 and startup .37 retain their separate owners.
+  Verification: .2.5.1 focused. .2.5.2 and .2.5.3 open.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.5.1`
-  Status: `pending`
-  Goal: Reject progressive identity/top/fingerprint terminal newlines using complete matching.
-  Dependencies: Startup .3/.4/.5; .1.12 committed; all relevant source read.
-  Acceptance: Add independently justified RED/GREEN tests for exact valid strings, final LF, CRLF, embedded newlines, extra punctuation and Unicode suffixes at registry configuration and private dispatch. Preserve the neutral pattern strings and diagnostic owner; do not normalize away invalid authored or host input.
+  Status: `done`
+  Activation commit: `da0452d4c4ecea6eb645b840e29eee0554f259d2`.
+  Dependencies: Startup and .1.12.
+  Verification tier: `focused`
+  Focused checks: Registry/dispatch RED/GREEN, Julia and neutral progressive contracts, book.
+  Canonical trigger: .2.5.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Match whole host fields with original diagnostics.
+  Verification: 5 RED/35 controls. Julia102, neutral and book pass. Replay in parent card.
+  Commit: `JULIA-STARTUP-READING.2.5.1: validate complete progressive host identities`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Final LF passes three host checks.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Partial matches in progressive authority.
+  - [x] **FIX** — Match complete fields.
+  - [x] **ADDRESSED (verified)** — Reject before lookup and callback.
+  - [x] **NO REGRESSION** — Valid selection and budgets pass.
+  - [x] **LOCKSTEP** — Book, Knowledge and live records.
+
+- ID: `JULIA-STARTUP-READING.2.5.2`
+  Status: `deferred`
+  Goal: Verify progressive identities across carriers after implementation.
+  Dependencies: .2.5.1; startup prerequisites.
+  Acceptance: Reconcile static ActionIR validation, host registry construction, direct dispatch and reconstructed/generated/emitted routes with precise boundary-specific diagnostics. Retain valid private authority, ordinary carrier tests and the independent authority matrix; run designated canonical admission/public proof and update book/Knowledge without widening the private API.
   Verification: `pending`
   Commit: `pending`
 
-- ID: `JULIA-STARTUP-READING.2.5.2`
+- ID: `JULIA-STARTUP-READING.2.5.3`
   Status: `pending`
-  Goal: Verify repaired progressive identity boundaries across supported carriers and claims.
-  Dependencies: .2.5.1; startup prerequisites.
-  Acceptance: Reconcile static ActionIR validation, host registry construction, direct dispatch and reconstructed/generated/emitted routes with precise boundary-specific diagnostics. Retain valid private authority, ordinary carrier tests and the independent authority matrix; run designated canonical admission/public proof and update book/Knowledge without widening the private API.
+  Goal: Reject newline-suffixed authored dispatch_span identifiers.
+  Dependencies: .2.5.1.
+  Evidence: Parent card, authored options.
+  Acceptance: Validate complete literals with existing compile diagnostics.
   Verification: `pending`
   Commit: `pending`
 
@@ -2115,11 +2135,11 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 
 ## Current Frontier
 
-Julia .2.1.1, .2.2.1, .2.6.1, .2.7.1, .2.10.1, .2.11.1, .2.12.1, .2.13.1 and .2.13.3 pass focused checks.
+Julia .2.1.1, .2.2.1, .2.5.1, .2.6.1, .2.7.1, .2.10.1, .2.11.1, .2.12.1, .2.13.1 and .2.13.3 pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.5.1` | `pending` | Validate whole progressive identities and fingerprints. |
+| 1 | `JULIA-STARTUP-READING.2.5.3` | `pending` | Validate whole authored dispatch_span identifiers. |
 
 ## Decisions
 

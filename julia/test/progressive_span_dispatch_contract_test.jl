@@ -307,6 +307,79 @@ Child:: I { span = hash("source_id", "input", "start", 0, "end", 1, "provenance"
         end
     end
 
+    @testset "Progressive host identities must match the complete value" begin
+        authority = JuliaProgressiveCarrierAuthority
+        ceilings = authority.ProgressiveCeilings(
+            source_detail = authority.ProgressiveNone,
+            policy_modes = ["fail-only"],
+            max_steps = 4,
+            max_result_nodes = 4,
+            max_diagnostic_bytes = 128,
+        )
+        parser_id = "expr:2-v1"
+        top_rule = "_Expr2"
+        fingerprint = JULIA_PROGRESSIVE_FINGERPRINT
+        calls = Ref(0)
+        function entry(; id = parser_id, top = top_rule, digest = fingerprint)
+            return authority.ProgressiveRegistryEntry(
+                parser_id = id,
+                allowed_top_rules = ["Other", top],
+                fingerprint = digest,
+                compiled_authority = request -> begin
+                    calls[] += 1
+                    Dict("id" => request.parser_id, "top" => request.top_rule,
+                         "digest" => request.fingerprint)
+                end,
+                capabilities = ["parse"],
+                ceilings = ceilings,
+            )
+        end
+        registry = authority.ProgressiveRegistry(entries = [entry()])
+        token = authority.ProgressiveCancellationToken()
+        invocation = authority.start_invocation(registry, authority.ProgressiveInvocationConfig(
+            sources = Dict("input" => "abc"),
+            source_id = "input",
+            cancellation_token = token,
+            clock = authority.ProgressiveClock(() -> 0),
+            deadline_tick = 10,
+            remaining_steps = 4,
+            max_depth = 1,
+            max_calls = 1,
+        ))
+        request(; id = parser_id, top = top_rule) = authority.ProgressiveDispatchArguments(
+            origin = "progressive-identity-contract",
+            parser_id = id,
+            top_rule = top,
+            span = Dict("source_id" => "input", "start" => 0, "end" => 1, "provenance" => "fixture"),
+            caller_capabilities = ["parse"],
+            required_capabilities = ["parse"],
+            caller_ceilings = ceilings,
+            child_token = token,
+            cost = 1,
+        )
+
+        for suffix in ("\n", "\r\n", "\nextra", "!", "é")
+            @test_throws authority.ProgressiveConfigurationException entry(id = parser_id * suffix)
+            @test_throws authority.ProgressiveConfigurationException entry(top = top_rule * suffix)
+            @test_throws authority.ProgressiveConfigurationException entry(digest = fingerprint * suffix)
+            _julia_progressive_expect_code(
+                () -> authority.dispatch(invocation, request(id = parser_id * suffix)),
+                "progressive_parser_identity_invalid",
+            )
+            _julia_progressive_expect_code(
+                () -> authority.dispatch(invocation, request(top = top_rule * suffix)),
+                "progressive_top_rule_invalid",
+            )
+        end
+        @test calls[] == 0
+        @test authority.total_calls(invocation) == 0
+        @test authority.remaining_steps(invocation) == 4
+        @test authority.dispatch(invocation, request()) == Dict(
+            "id" => parser_id, "top" => top_rule, "digest" => fingerprint,
+        )
+        @test calls[] == 1
+    end
+
     @testset "live recognition transaction rejects defensively" begin
         source = raw"""Top::
  I {

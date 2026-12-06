@@ -2461,10 +2461,12 @@ cost and result-node limits reject the tested over-limit inputs; they do not est
 correct inheritance. Diagnostic bytes are capped, while source-detail review stays
 with `.37.2`.
 
-Progressive parser IDs, top-rule names and fingerprints also accept a forbidden
-final newline in the private registry/dispatch API. The neutral validator rejects
-it. Julia `.2.5.1/.2.5.2` own complete matching and supported-route proof. These
-private callback probes do not claim fresh authored or emitted reproduction.
+Julia `.2.5.1` validates complete IDs, top names and fingerprints at the private
+progressive registry and dispatch boundaries. A final newline in a lookup ID
+reports `progressive_parser_identity_invalid` before the callback or step charge.
+The host registry can still use IDs such as `expr:2-v1`. Quoted `dispatch_span`
+operands with an actual trailing newline still pass action compilation.
+Julia `.2.5.3` owns that compiler repair, and `.2.5.2` owns broader carrier proof.
 Exact examples, outcomes and replay: `docs/knowledge/julia-progressive-authority-boundary-gaps.md`.
 
 The narrow function-body path dispatches `actionir-body.spec` / `action_block`,

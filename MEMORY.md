@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `3f1c3061e34968e38fbc689446edcc38476f9d39` — clean activation for Julia recognition attempt validation.
-- latest_completed_leaf: `JULIA-STARTUP-READING.2.7.1`, subject `JULIA-STARTUP-READING.2.7.1: validate recognition attempts before child dispatch`.
-- active_work_unit: `JULIA-STARTUP-READING.2.5.1` owns Julia progressive identity validation.
+- activation_commit: `da0452d4c4ecea6eb645b840e29eee0554f259d2` — clean activation for Julia progressive host identity validation.
+- latest_completed_leaf: `JULIA-STARTUP-READING.2.5.1`, subject `JULIA-STARTUP-READING.2.5.1: validate complete progressive host identities`.
+- active_work_unit: `JULIA-STARTUP-READING.2.5.3` owns authored progressive identifiers.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Recur the progressive registry and dispatch identity probes and require complete identity, top and fingerprint values.
+- next_action: Recur actual trailing newlines in authored dispatch_span literals and enforce complete parser and top rule matching during compilation.
 - in_flight_uncommitted: None.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
-- current_home: `docs/knowledge/julia-progressive-authority-boundary-gaps.md` owns the next reproduction. Broader Julia .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2 and .2.2.2 and Dart .2.21.2 are tracked separately.
+- current_home: `docs/knowledge/julia-progressive-authority-boundary-gaps.md` owns the next reproduction. Broader Julia .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2 and .2.2.2 and Dart .2.21.2 are tracked separately.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

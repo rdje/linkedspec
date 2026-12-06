@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Validate complete Julia progressive parser identities and fingerprints.
+Validate authored Julia progressive `dispatch_span` identifiers.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.7.1 validates recognition attempts before child dispatch.
+JULIA-STARTUP-READING.2.5.1 validates complete progressive host identities.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.5.1 replays progressive identity, top and fingerprint validation.
+JULIA-STARTUP-READING.2.5.3 repairs newline-suffixed authored progressive identifiers.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.5.1 — Rejects malformed progressive host IDs, tops and fingerprints.
 - JULIA-STARTUP-READING.2.7.1 — Rejects invalid recognition attempts before child dispatch.
 - JULIA-STARTUP-READING.2.6.1 — Preserves the observer's original failure and stack through action calls.
 - JULIA-STARTUP-READING.2.13.3 — Rejects newline-suffixed authored `parse_job` identifiers during compilation.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.5.1 replays progressive identity, top and fingerprint va
 - SUPPORTING-SOURCE-READING.2.16.2.2 — Verifies the published RGX fix and all seven controls in isolation.
 - REPO-HYGIENE.32 — Reclaims about 702 MiB in superseded local review outputs.
 - SUPPORTING-SOURCE-READING.2.16.2.1 — Records RGX ownership and the reported candidate checks.
-- SUPPORTING-SOURCE-READING.2.16.1 — Prepares the self-contained RGX report and tracks removal of the temporary matcher.
 
 ## History
 
