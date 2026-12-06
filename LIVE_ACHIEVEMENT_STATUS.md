@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Repair Dart native raw-query rejection for host values.
+Check which generated artifacts can be safely reclaimed after the December 6 request.
 
 ## Latest Completed Slice
 
-SEXPR-DOCUMENT-INTEGRATION.3 completes canonical verification of the long-string repair.
+SUPPORTING-SOURCE-READING.2.16.1 prepares the reproducible RGX report. Public submission awaits authorization.
 
 ## Next Action
 
-Repair Dart native raw-query rejection and preserve ordinary JSON behavior under DART-STARTUP-READING.2.21.1.
+Complete the scoped artifact cleanup, then repair Dart native raw-query rejection under DART-STARTUP-READING.2.21.1.
 
 ## Recent Completions
 
+- SUPPORTING-SOURCE-READING.2.16.1 — Prepares the self-contained RGX report and tracks removal of the temporary matcher.
 - SEXPR-DOCUMENT-INTEGRATION.3 — Verifies the long-string repair at the canonical boundary.
 - SEXPR-DOCUMENT-INTEGRATION.3.1 — Preserves long quoted strings and adds native recurrence.
 - SUPPORTING-SOURCE-READING.2.12.4 — Verifies attached-edge diagnostics and independent initialization.
@@ -29,7 +30,6 @@ Repair Dart native raw-query rejection and preserve ordinary JSON behavior under
 - SUPPORTING-SOURCE-READING.2.11 — Preserves scoped effects in standalone contextual `with` calls.
 - SUPPORTING-SOURCE-READING.2.12.3 — Diagnoses detached Rust continuation blocks at the method line.
 - SUPPORTING-SOURCE-READING.2.12.2 — Diagnoses Dart detached blocks on explicit edges and dotted continuations.
-- SUPPORTING-SOURCE-READING.2.12.1 — Reports an explicit fluent edge's unowned block at the Rust source line.
 
 ## History
 

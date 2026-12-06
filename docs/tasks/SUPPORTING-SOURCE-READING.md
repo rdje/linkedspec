@@ -737,10 +737,27 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
   - [x] **LOCKSTEP** — Handbook and audit card.
 
 - ID: `SUPPORTING-SOURCE-READING.2.16`
+  Status: `active`
+  Goal: Obtain and verify the RGX fix for character classes before recursive bodies.
+  Children: `.2.16.1`, `.2.16.2`.
+  Acceptance: Track acknowledgement and commitment. Retire the temporary `.2.9` workaround after upstream verification.
+  Commit: `pending`
+
+- ID: `SUPPORTING-SOURCE-READING.2.16.1`
+  Status: `done`
+  Activation commit: `5878c09c86fbceec012cee9174e3ca5a063aabb0`.
+  Verification tier: `focused`
+  Focused checks: Standalone public RGX repro, distinguishing controls and book.
+  Canonical trigger: No runtime change. Final push and .2.16.2 retirement require canonical proof.
+  Claim verification: none: Exact match results, no new measurement.
+  Goal: Prepare and track a self-contained report and vendor workflow.
+  Verification: Two builds and Cargo reproduce both misses with seven passing controls. The report records the delivery blocker.
+  Commit: `SUPPORTING-SOURCE-READING.2.16.1: prepare RGX recursive match report`.
+
+- ID: `SUPPORTING-SOURCE-READING.2.16.2`
   Status: `pending`
-  Goal: Verify upstream RGX composition of label classes and braced bodies.
-  Dependency: An RGX maintainer. Public reproducers remain in the grammar-drift and function audit cards.
-  Acceptance: Hand off the cases and verify corrected public behavior. Local comparison is repaired by `.2.9`.
+  Goal: Submit the report, follow up through acknowledgement and vendor commitment, then verify the vendor fix and remove the temporary workaround.
+  Dependency: Public submission authorization, vendor fix, authorized adoption and canonical proof.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.3`
@@ -752,7 +769,7 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
   Goal: Independently reconcile all supporting-source reading evidence and route the next required action; preserve separate formal parent-closeout requirements.
   Dependencies: Required .1.17-.1.19 reading children committed; .0/.4 scope dispositions committed; every finding repair-owned.
   Acceptance: Audit all original baseline/current bytes by required reading, completed historical reading or explicit omission; reconstruct exact Required reading scope coverage, comprehension and commits/activations. Preserve repairs, applicable closeout verification and later startup obligations; omitted bytes receive no reading credit.
-  Verification: Independent exact committed-source/original-scope audit passes: 158 files/174 original ranges; required629/96781, historical1500/61165, omitted23484/806310 fragments/bytes; three activation-correct reading commits/five required ranges/nineteen windows and seven open roots/ten pending repair nodes. The exact one-file .2.6 proposal preserves registry limits and passes syntax,37 self-tests and50 isolated registry cases; the unchanged original fails four registry-agreement checks. Canonical audit/proposal and replays: supporting-reading-closeout-audit and task-partition-capacity-registry-drift Knowledge cards. No parent is closed, code changed or approval assumed. Preserve2482 prior files byte-exact, earlier evidence in three updated cards,2624/2628 prior task nodes and all94 book limitation headings; four intended current owner/audit nodes change, no new ID. Three published recipes and the exact patch match tested scratch. Knowledge1144/9127; memory60; histories421/41938 and351/40865 lines/bytes. Rendered book and task metadata pass at104 files/87995 lines/9380030 bytes before this result annotation; normal doctrines govern audit-only landing.
+  Verification: Original 158-file/174-range audit and 37 self-tests/50 registry controls pass. Four old registry checks fail as intended. Exact results, publication custody and source preservation remain in `5878c09c8:docs/tasks/SUPPORTING-SOURCE-READING.md` and the supporting-reading-closeout-audit card.
   Commit: `SUPPORTING-SOURCE-READING.3 - independently audit reading and prepare bounded unblock proposal`
 
 - ID: `SUPPORTING-SOURCE-READING.4`
@@ -767,14 +784,14 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
   Focused checks: Canonical role/dependency reconciliation and exact reference/range/source audits; prior evidence/task/history preservation; relevant existing probes when needed; memory, Knowledge, histories, book and normal doctrines.
   Canonical trigger: Read-only director-scoped reading relevance audit; no source/test/dependency/gate change or repair closeout.
   Verification: Supporting .4 applies the director’s current-project boundary to historical spec/config/Perl application bundles. Three grammar inputs retain current language or compatibility roles: spec.spec, user_function_definition.spec and pplugin.spec. Their descriptors compile with no blocked or compatibility rules and no legacy adapter load. Required reading is three groups/five ranges/629 fragments/96781 bytes; seventeen original groups are superseded without reading credit, and completed historical .1.1 remains exact. All 158 files, regression fixtures, original ranges and repair owners remain. Next .1.17 reads only its two required grammar ranges; no dependency build or canonical CI is claimed. Exact role/range replay: docs/knowledge/current-supporting-grammar-dependencies.md. Initial/current quarantine membership matches all 49 paths (35 modules/13 plugins/ledger); the historical 36-module statement was an overcount, not a missing file.
-  Candidate proof: 2480 prior files remain byte-exact; two mutable cards preserve earlier evidence with declared current-state and historical-replay updates. Preserve 2599/2617 prior task nodes; eighteen intended scope/owner nodes change and only .4 is new. All repair nodes, completed reading and 92 prior book limitation headings remain exact. Exact current scope and dated .0 replay pass; asserted three-descriptor probe passes without adapter load. Knowledge is 1141 facts/9106 keys; memory is 60 lines; history roots pass at 395/36994 and 325/36257 lines/bytes. Rendered book and all normal doctrine hooks govern focused landing.
+  Candidate proof: The three-descriptor probe passes without adapter load. The complete preservation results remain in `5878c09c8:docs/tasks/SUPPORTING-SOURCE-READING.md`.
   Commit: `SUPPORTING-SOURCE-READING.4 - focus supporting reading on current grammar dependencies`
 
 ## Current Frontier
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `SUPPORTING-SOURCE-READING.2.16` | `pending` | Public RGX reproduction awaits its maintainer. |
+| 1 | `SUPPORTING-SOURCE-READING.2.16.2` | `pending` | Submit the prepared report and track the fix. |
 
 ## Decisions
 
@@ -783,7 +800,7 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
 
 ## Blockers
 
-- `.2.16` awaits an RGX maintainer. Historical fixtures remain outside maintenance scope.
+- Automatic review rejected the RGX issue submission. `.2.16.2` owns delivery, acknowledgement and removal. See `docs/upstream/rgx/class-before-recursive-body/README.md`.
 
 ## Verification Log
 

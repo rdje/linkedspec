@@ -1,0 +1,112 @@
+# RGX loses valid recursive matches after a character class
+
+`rgx_core::Regex::compile` accepts a pattern that puts a character class before
+a named recursive brace group. `find_first` then returns no match for a balanced
+nested subject. Changing only that prefix to a literal makes the full match
+succeed. Two reduced examples exercise the same observable boundary with a
+space class and an identifier-start class.
+
+Maintainers, please acknowledge the report, confirm whether these two forms
+share a cause, and identify the intended fix or owning maintainer.
+
+## Affected build and impact
+
+| Item | Observed value |
+| --- | --- |
+| RGX integration revision | `f6e5acdc99720349d1e3ecef9f821f365c4db19c` |
+| API | Rust `rgx-core`, default features, `Regex::compile` and `Regex::find_first` |
+| Host | macOS 27.2.1 (`26B131`), Apple arm64 |
+| Toolchain | Rust 1.95.0 (`59807616e`), Cargo 1.95.0 (`f2d3ce0bd`) |
+
+In LinkedSpec, this showed up in the Rust self-hosted grammar comparison. Valid
+nested fluent edges disappeared from the parsed structure, and some function
+bodies were omitted or shortened. Other backend outputs and the isolated body
+match confirmed the authored nesting. A downstream parser can silently lose a
+valid construct if it treats the RGX result as absence of the construct.
+
+LinkedSpec temporarily matches the exact authored header and recursive body
+separately, then combines their captures and absolute UTF-8 byte positions.
+Using `\w+` in place of `[A-Za-z_]\w*` is an experimental control and would
+broaden the allowed identifier syntax. The reproducer exercises only the
+public API and leaves the internal RGX cause for the maintainer to establish.
+
+## Reproduce
+
+Run the following from the directory containing `Cargo.toml` and `main.rs`.
+Use Rust and Cargo 1.95 or later and the normal RGX bootstrap prerequisites.
+The commands create a fresh run directory and use RGX's documented downstream
+path dependency and bootstrap. [RGX integration guide](https://github.com/rdje/rgx/blob/f6e5acdc99720349d1e3ecef9f821f365c4db19c/docs/INTEGRATION.md)
+
+```bash
+set -eu
+root=$(git rev-parse --show-toplevel 2>/dev/null || pwd -P)
+mkdir -p "$root/.linkedspec-data/vendor-issues"
+work=$(mktemp -d "$root/.linkedspec-data/vendor-issues/rgx-recursive.XXXXXX")
+cp Cargo.toml main.rs "$work/"
+cd "$work"
+mkdir -p vendor build/cargo-home build/target build/tmp
+git clone --no-checkout https://github.com/rdje/rgx.git vendor/rgx
+git -C vendor/rgx checkout --detach f6e5acdc99720349d1e3ecef9f821f365c4db19c
+export CARGO_HOME="$PWD/build/cargo-home"
+export CARGO_TARGET_DIR="$PWD/build/target"
+export TMPDIR="$PWD/build/tmp"
+make -C vendor/rgx bootstrap
+cargo run --quiet --bin reproduce
+```
+
+For a prepared RGX checkout, the same package accepts it at `vendor/rgx`.
+The reproducer exits `1` when any match differs from the expected full byte
+span or expected absence. It exits `0` when all cases agree.
+
+The nested edge input is `Child { if (1) { return(1) } return(2) }`.
+
+```regex
+\AChild[ ]*(?<block>\{(?:[^{}]++|(?&block))*\})\z
+```
+
+The nested function input is `collect{{value}}`.
+
+```regex
+\A[A-Za-z_]\w*(?<body>\{(?:[^{}]++|(?&body))*+\})\z
+```
+
+The program compares end-exclusive byte spans.
+
+## Expected and observed results
+
+Every pattern compiled. The two class-plus-nesting cases returned no match.
+All seven controls returned their expected results.
+
+| Case | Expected | Observed |
+| --- | --- | --- |
+| `edge/class-nested` | `Some((0, 40))` | `None` |
+| `edge/literal-space` | `Some((0, 40))` | `Some((0, 40))` |
+| `edge/whitespace` | `Some((0, 40))` | `Some((0, 40))` |
+| `function/class-flat` | `Some((0, 14))` | `Some((0, 14))` |
+| `function/class-nested` | `Some((0, 16))` | `None` |
+| `function/literal-nested` | `Some((0, 16))` | `Some((0, 16))` |
+| `function/word-nested` | `Some((0, 16))` | `Some((0, 16))` |
+| `function/invalid-label` | `None` | `None` |
+| `function/unclosed-body` | `None` | `None` |
+
+Two local RGX builds and a standalone Cargo replay with the prepared RGX
+checkout produced identical results with exit status `1`.
+To verify a fix, run the same program against the corrected RGX revision.
+Both nested class cases should match the entire input, the seven controls
+should keep their expected results, and the process should exit `0`.
+
+## LinkedSpec tracking
+
+| Field | Status |
+| --- | --- |
+| Report owner | `SUPPORTING-SOURCE-READING.2.16.1` |
+| Follow-up and workaround removal | `SUPPORTING-SOURCE-READING.2.16.2` |
+| Vendor issue | Public submission rejected by automatic review on December 6. Awaiting authorization for an RGX-only submission. |
+| Vendor acknowledgement and repair commitment | Pending |
+| Director acknowledgement | Notified in the December 6 session. Acknowledgement pending. |
+| Temporary workaround | `SUPPORTING-SOURCE-READING.2.9` |
+
+After the original reproducer passes on an authorized RGX revision, remove
+the split matching path and rerun the Rust function and regex-engine tests,
+the five primary CLI comparison cases, and canonical CI. Keep the report open
+through upstream verification and removal.

@@ -186,6 +186,12 @@ If the declaration is missing its closing brace, the comparison parser can
 still recognize a following rule header. Perl, Rust, Dart, Julia, and Lua
 agree on these comparison cases.
 
+Rust temporarily matches the declaration or edge header and its recursive
+body separately. This preserves nested structures when RGX misses a valid
+match after a character class. The standalone reproducer is in
+`docs/upstream/rgx/class-before-recursive-body/`. Its acceptance checks guide
+removal of the temporary matcher after the upstream fix is verified.
+
 To inspect these declarations, use `--spec-file specs/spec.spec --top-rule spec_file`
 and pass the source to inspect with `--input-file`. The output groups the
 function-definition nodes with the surrounding rule paragraphs.

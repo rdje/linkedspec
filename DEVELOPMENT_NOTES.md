@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-06 — track the temporary RGX workaround
+
+The public API reproducer observes the same two misses in two local builds
+and a standalone Cargo replay. Automatic review rejected the public issue
+submission. `.2.16.2` owns delivery, acknowledgement, vendor commitment and
+removal of the split matcher after verification.
+
 ## 2026-12-06 — close long-string verification
 
 The canonical gate executes the shared long-string recurrence in all six

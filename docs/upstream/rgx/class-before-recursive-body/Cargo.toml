@@ -1,0 +1,16 @@
+[package]
+name = "rgx-recursive-body-repro"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.95"
+publish = false
+
+[[bin]]
+name = "reproduce"
+path = "main.rs"
+
+[dependencies]
+rgx-core = { path = "vendor/rgx/rgx-core" }
+
+[workspace]
+exclude = ["vendor/rgx"]

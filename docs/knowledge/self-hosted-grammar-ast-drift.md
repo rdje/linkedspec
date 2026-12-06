@@ -94,8 +94,10 @@ the same named recursion. Both existing RGX library builds gave the same
 result. Replacing the canonical horizontal repetitions with simple
 alternations in an isolated copy still dropped the nested edge. These are
 historical comparison failures. `.2.9` repairs LinkedSpec's match composition.
-The December 5 ReasonBraid directory had no visible RGX maintainer. `.2.16`
-retains the upstream reproduction for delivery when its owner is reachable.
+The December 6 standalone report preserves both public API reproductions and
+the observed controls in `docs/upstream/rgx/class-before-recursive-body/`.
+`.2.16.2` tracks delivery, acknowledgement, vendor commitment and retirement
+of the temporary split matcher after upstream verification.
 
 ## Rust comparison bodies — 2026-12-05
 

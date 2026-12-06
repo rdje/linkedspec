@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `a8af71b9cfdc5685a51d1b0b160c8843a460d7a7` — clean activation for canonical long-string verification.
-- latest_completed_leaf: `SEXPR-DOCUMENT-INTEGRATION.3`, subject `SEXPR-DOCUMENT-INTEGRATION.3: verify long quoted strings`.
+- activation_commit: `5878c09c86fbceec012cee9174e3ca5a063aabb0` — clean activation for the RGX report.
+- latest_completed_leaf: `SUPPORTING-SOURCE-READING.2.16.1`, subject `SUPPORTING-SOURCE-READING.2.16.1: prepare RGX recursive match report`.
 - active_work_unit: `DART-STARTUP-READING.2.21.1` owns Dart native raw-query rejection for host values.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Reproduce and repair native Dart rejection responses that retain non-JSON caller values.
+- next_action: Select the safe cleanup requested December 6 under REPO-HYGIENE, then repair Dart native rejection.
 - in_flight_uncommitted: None.
-- latest_checkpoint: S-expression .3 closes canonical long-string verification. Supporting .2.12.4 closes edge-body verification and .2.16 retains the upstream RGX reproduction.
+- latest_checkpoint: S-expression .3 and Supporting .2.12.4 are canonically verified. Supporting .2.16.2 owns RGX delivery, follow-up and removal of the temporary workaround. Public submission awaits authorization.
 - current_home: `docs/tasks/DART-STARTUP-READING.md` records .2.21's native raw-query reproduction and .2.21.1 repair boundary.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
@@ -20,7 +20,7 @@
 - discussion_intake: November26 DBIQNP for PARSER-AUTHORING-APIS.1/.8–.10. Reuse rule/function libraries and distinguish static rule parameters from invocation values. Director prefers AST-level macro expansion for debugging and general examples. Consider frozen resolved facts, hygienic names, expansion inspection with invocation/definition origins, node construction, optional schemas, structural queries and provenance-preserving inspection. Grammar-expansion and returned ASTs retain distinct schemas. Carry this into the next authorized authoring intake; product work continues.
 - maintenance: The task evidence collection is near its byte limit. Route detailed Lua review evidence to the canonical card and recheck pressure before staging. Artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain deferred owners. Managed-wrapper setpgid remains SESSION.7-owned.
 - history_intake: On December 2 the director explicitly authorized the .2.28.1 changelog segment, manifest and catalogue pages as canonical archive records. Automatic review accepted the exact files after that authorization. Segment 4921 matches clean `22834cab8` lines 250–460 of `CHANGES.md`. Generated query output and prior proof candidates remain ignored.
-- cleanup: 2026-12-05T22:31:51Z, REPO-HYGIENE.31 retired six obsolete book renders and rebuilt the manual. REPO-HYGIENE.26 owns historical reader replay before proof-tree disposal.
+- cleanup: 2026-12-05T22:31:51Z, REPO-HYGIENE.31 retired six obsolete book renders. December 6 director request reports 142.3 GB total, 82.2 GB mixed project data. Re-measure safe removals. .26 owns historical reader replay before proof-tree disposal.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
 - session_health: Continue product defects with focused checks and defer independent verification until implementation finishes.

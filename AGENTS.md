@@ -59,6 +59,9 @@ Startup uses the targeted-reading and 2–5 minute recovery guidance in `SESSION
   dependency assumptions from maintained knowledge and plans; historical observations
   do not override this boundary. Normal documented builds and reuse of their outputs
   are permitted. This rule overrides contrary older reading or dependency task plans.
+- **Vendor defects** follow `docs/upstream/README.md`. Track every report and
+  acknowledgement, notify the vendor and director, and own removal of each
+  temporary workaround after upstream verification.
 - **No change without an owning task-tree leaf first** (`docs/TASK_TREE_README.md`;
   doctrine: `docs/decisions/0001-task-tree-and-commit-doctrine.md`).
 - **Keep `README.md` a bounded stable landing page** (`README_POLICY.md`, ADR `0063`). Route changing detail to
