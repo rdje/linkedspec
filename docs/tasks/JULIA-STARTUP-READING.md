@@ -1387,28 +1387,48 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.13`
-  Status: `pending`
-  Goal: Align staged registry and cache identity validation with the complete neutral patterns.
+  Status: `active`
+  Goal: Align staged host identities with the neutral patterns.
   Dependencies: Startup .3/.4/.5; .1.21 diagnostic intake.
-  Evidence: StagedAstEnrichment619-626 uses dollar-anchored occursin, admitting trailing LF in parser/top/digest fields and rejecting neutral-valid digit-led components. Registry construction omits pattern checks for nondefault allowed tops. Six malformed snapshots freeze and dispatch; four malformed cache fields hash successfully. Exact36 Julia/14 neutral assertions live in docs/knowledge/julia-staged-registry-pattern-boundaries.md.
-  Children: .2.13.1 pattern/all-top repair; .2.13.2 supported-boundary recurrence.
-  Acceptance: Reject complete malformed identities and every invalid allowed top before callback execution while preserving neutral-valid digit components, valid selected defaults, deterministic identity/cache behavior and frozen caller authority. Do not conflate this private host boundary with MCP .2.4 or progressive .2.5.
-  Verification: `pending` repair; no new authored or generated/emitted malformed reproduction claimed.
+  Evidence: `docs/knowledge/julia-staged-registry-pattern-boundaries.md`.
+  Children: .2.13.1 host repair; .2.13.2 carrier proof; .2.13.3 authored repair.
+  Acceptance: Reject malformed identities before dispatch. Preserve valid IDs, defaults, cache identity and frozen authority. MCP .2.4 and progressive .2.5 are separate.
+  Verification: .2.13.1 focused. .2.13.2 broader.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.13.1`
-  Status: `pending`
-  Goal: Use complete neutral-equivalent staged patterns and validate all allowed tops.
-  Dependencies: Startup prerequisites and .1.21 committed.
-  Acceptance: Add independent RED/GREEN trailing LF/CRLF, embedded newline, digit-led component, invalid nondefault top and valid identity/digest controls. Validate snapshot, direct resolution, options, job and cache boundaries at their owning diagnostics before callback execution. Preserve exact existing fixture digests and lookup ordering; no trimming or silent normalization of malformed fields.
+  Status: `done`
+  Activation commit: `0464344d469b8441624773aa269a2af9e80ae765`.
+  Dependencies: Startup and .1.21.
+  Verification tier: `focused`
+  Focused checks: Host identity RED/GREEN, staged Julia/neutral contracts, book.
+  Canonical trigger: .2.13.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Validate whole fields and all tops with phase-specific diagnostics.
+  Verification: 21 RED/7 controls, then all 519 Julia assertions, neutral contract and book pass.
+  Commit: `JULIA-STARTUP-READING.2.13.1: align staged host identity validation`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Invalid fields and rejected valid IDs.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Partial regex checks and unchecked tops.
+  - [x] **FIX** — Whole-field matching and all-top validation.
+  - [x] **ADDRESSED (verified)** — Correct diagnostics before callbacks.
+  - [x] **NO REGRESSION** — Digests, defaults and lookup order pass.
+  - [x] **LOCKSTEP** — Book, Knowledge and live records.
+
+- ID: `JULIA-STARTUP-READING.2.13.2`
+  Status: `deferred`
+  Goal: Verify staged validation across carriers after product repairs.
+  Dependencies: .2.13.1 and startup prerequisites.
+  Acceptance: Recur registry/cache/current-depth and native/restored/generated/emitted seed rejection before callback with neutral-valid controls. Check peer validators, own proven defects and align the book after canonical proof.
   Verification: `pending`
   Commit: `pending`
 
-- ID: `JULIA-STARTUP-READING.2.13.2`
+- ID: `JULIA-STARTUP-READING.2.13.3`
   Status: `pending`
-  Goal: Recur staged validation through supported host seed and runtime carriers.
-  Dependencies: .2.13.1 and startup prerequisites.
-  Acceptance: Prove private registry/cache/current-depth and fresh native/reconstructed/generated-plan/emitted seed rejection before callback entry, with exact neutral-valid identity controls. Census corresponding backend validators without assuming parity, route confirmed defects to owners, update public limitations and run designated canonical admission/public proof.
+  Goal: Reject newline-suffixed authored parse_job options.
+  Dependencies: .2.13.1.
+  Evidence: Same card, authored options.
+  Acceptance: Whole-field compile checks preserve literal grammar and diagnostics.
   Verification: `pending`
   Commit: `pending`
 
@@ -2063,11 +2083,11 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 
 ## Current Frontier
 
-Callable selectors .2.1.1, switches .2.2.1, bounds .2.10.1, input_slice .2.11.1 and selected slots .2.12.1 pass focused checks.
+Julia .2.1.1, .2.2.1, .2.10.1, .2.11.1, .2.12.1 and .2.13.1 pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.13.1` | `pending` | Align staged identity patterns and validate all allowed tops. |
+| 1 | `JULIA-STARTUP-READING.2.13.3` | `pending` | Validate authored parse_job options completely. |
 
 ## Decisions
 

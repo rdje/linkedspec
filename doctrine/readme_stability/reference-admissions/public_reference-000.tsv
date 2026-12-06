@@ -29,7 +29,7 @@ docs/linkedspec-book/src/dsl/values-containers-and-flow-helpers.md	SUPPORTING-SO
 docs/linkedspec-book/src/index.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0a129e808fb3fb6b21787091bc31a081d060c1ac0edc44f9645171a0ef254b23
 docs/linkedspec-book/src/overview/design-rationale.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	7f6cdde29a314bfbe0cbf740f2b9f8478848f5b7e9138ac2fd768468587e10f6
 docs/linkedspec-book/src/overview/documentation-layers.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	575cf2ce303ca06292dd7a734ccf9f5f709f45ecd1b974c0d7663915bfc2b1ee
-docs/linkedspec-book/src/overview/project-status.md	JULIA-STARTUP-READING.2.12.1	2a1133a0726d100b4e2f55755fe77a96b23355e3a1ae1ac6e26207411036fb8e
+docs/linkedspec-book/src/overview/project-status.md	JULIA-STARTUP-READING.2.13.1	d82d6b7b931c6c2ab8da6aab92b755d31717e3f8b8975d98cb5cd7ce52953640
 docs/linkedspec-book/src/overview/what-is-linkedspec.md	REPO-HYGIENE.28	7cdfddc3a66452712b7afdcc4300153ddeb38411be456bf5b9c4c4b3d4d10234
 docs/linkedspec-book/src/public-api/descriptor-introspection.md	LUA-STARTUP-READING.2.1.12	f1b5ded6f4a81eed91140e0bc45de5dbbad44578ed6041d2a80285cae80229a2
 docs/linkedspec-book/src/public-api/get-and-get-parser.md	SESSION-STARTUP-READING.96	4989429d7f5b387e7ba3c7d87ee5374948938cd2810285d7f3ba79a55c1dd2fd

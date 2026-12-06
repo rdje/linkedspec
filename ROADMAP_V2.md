@@ -1,6 +1,6 @@
 # ROADMAP V2
 
-December 6 frontier. The long-string, fluent edge and function grammar repairs have canonical proof. `SUPPORTING-SOURCE-READING.2.16.2` adopts the published [RGX recursive match fix](docs/upstream/rgx/class-before-recursive-body/README.md) and retires the temporary Rust matcher. Dart `.2.21.1` and Julia `.2.2.1`, `.2.1.1`, `.2.11.1`, `.2.10.1` and `.2.12.1` pass focused checks. `JULIA-STARTUP-READING.2.13.1` follows for staged identities.
+December 6 frontier. The long-string, fluent edge and function grammar repairs have canonical proof. `SUPPORTING-SOURCE-READING.2.16.2` adopts the published [RGX recursive match fix](docs/upstream/rgx/class-before-recursive-body/README.md) and retires the temporary Rust matcher. Dart `.2.21.1` and Julia `.2.2.1`, `.2.1.1`, `.2.11.1`, `.2.10.1`, `.2.12.1` and `.2.13.1` pass focused checks. `JULIA-STARTUP-READING.2.13.3` follows for authored staged options.
 
 November29 frontier. Julia suffix2.19, compact arguments2.20 and regex braces2.21 have supported-route admission. Rust .97 fixes ordinary suffixes. Lua .2.2.2 verifies the complete component on PUC 5.4.8 and LuaJIT. Lua .2.8.25 repairs prefix positions and makes the classifier an offline build output. Invocation active-path validation is next. Independent carrier verification retains its task owners.
 

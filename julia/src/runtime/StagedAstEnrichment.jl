@@ -621,13 +621,12 @@ function _staged_parse_versions(value, component::AbstractString)
 end
 
 _staged_valid_parser_identity(value::AbstractString) =
-    occursin(r"^[a-z][a-z0-9]*(?:[._:/-][a-z][a-z0-9]*)*$", value)
+    occursin(r"\A[a-z][a-z0-9]*(?:[._:/-][a-z0-9]+)*\z", value)
 
-_staged_valid_top_rule(value::AbstractString) =
-    occursin(r"^[A-Za-z_][A-Za-z0-9_]*$", value)
+_staged_valid_top_rule(value::AbstractString) = _is_identifier(value)
 
 _staged_valid_digest(value::AbstractString) =
-    occursin(r"^sha256:[0-9a-f]{64}$", value)
+    occursin(r"\Asha256:[0-9a-f]{64}\z", value)
 
 function _staged_source_detail_rank(value::AbstractString)
     rank = findfirst(==(value), _STAGED_SOURCE_DETAILS)
@@ -868,6 +867,8 @@ function _freeze_staged_registry(snapshot, compiled_authorities::AbstractDict)
         )
         default_top_rule in allowed_top_rules ||
             throw(_staged_snapshot_exception("default_top_rule"))
+        all(_staged_valid_top_rule, allowed_top_rules) ||
+            throw(_staged_snapshot_exception("allowed_top_rules"))
         entries[resolved_spec_id] = _StagedRegistryEntry(
             resolved_spec_id,
             callback,

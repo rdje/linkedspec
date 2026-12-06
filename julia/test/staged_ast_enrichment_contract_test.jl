@@ -1318,6 +1318,114 @@ Child:: I { marker = parse_job(entry_text(), hash("node_kind", "expression", "pa
               "staged_registry_snapshot_invalid"
     end
 
+    @testset "Staged host identity validation covers the complete value" begin
+        snapshot = JULIA_STAGED_ENRICHMENT_CONTRACT["resolution_snapshot"]
+        calls = Ref(0)
+        function child(_request, _context)
+            calls[] += 1
+            return LinkedSpecJulia._staged_child_success(Dict("kind" => "ok"))
+        end
+        callbacks = Dict{String,Function}(
+            entry["compiled_authority"] => child for entry in snapshot["entries"]
+        )
+        registry = LinkedSpecJulia._freeze_staged_registry(snapshot, callbacks)
+        snapshot_error_type = LinkedSpecJulia.StagedAstEnrichmentException
+
+        first_entry = first(snapshot["entries"])
+        for (field, value) in (
+            ("resolved_spec_id", first_entry["resolved_spec_id"] * "\n"),
+            ("content_digest", first_entry["content_digest"] * "\n"),
+            ("import_graph_fingerprint", first_entry["import_graph_fingerprint"] * "\r\n"),
+            ("default_top_rule", "Expr\n"),
+            ("allowed_top_rules", ["Expr", "unused-top"]),
+            ("allowed_top_rules", ["Expr", "Value\n"]),
+        )
+            invalid = deepcopy(snapshot)
+            entry = first(invalid["entries"])
+            entry[field] = value
+            field == "default_top_rule" && push!(entry["allowed_top_rules"], value)
+            error = _julia_staged_enrichment_capture(() ->
+                LinkedSpecJulia._freeze_staged_registry(invalid, callbacks))
+            @test error isa snapshot_error_type
+            @test error isa snapshot_error_type && to_json(error) == Dict(
+                "code" => "staged_registry_snapshot_invalid",
+                "phase" => "prepare",
+                "snapshot_component" => field,
+            )
+        end
+
+        for identity in ("expr\n", "expr\r\n", "ex\npr")
+            error = _julia_staged_enrichment_capture(() ->
+                LinkedSpecJulia._resolve_staged_pre_registered(
+                    registry;
+                    declaring_spec_id = "grammar/main.spec",
+                    parser_spec_id = identity,
+                    job_id = "contract:full-identity",
+                ))
+            @test error isa snapshot_error_type && to_json(error) == Dict(
+                "code" => "staged_parser_identity_invalid",
+                "phase" => "resolve",
+                "origin" => "post_ast",
+                "parser_spec_id" => identity,
+            )
+        end
+
+        options = _julia_staged_enrichment_options()
+        marker = _julia_staged_enrichment_marker("x", 0, "replace_marker", nothing, "fail")
+        invalid_options = copy(options)
+        invalid_options["declaring_spec_id"] *= "\n"
+        option_error = _julia_staged_enrichment_capture(() ->
+            LinkedSpecJulia._enrich_staged_current_depth(registry, marker, invalid_options))
+        @test option_error isa snapshot_error_type && to_json(option_error) == Dict(
+            "code" => "staged_registry_snapshot_invalid",
+            "phase" => "prepare",
+            "snapshot_component" => "declaring_spec_id",
+        )
+
+        for (field, invalid, code, phase) in (
+            ("parser_spec_id", "expr\n", "staged_parser_identity_invalid", "resolve"),
+            ("top_rule", "Expr\n", "staged_top_rule_invalid", "prepare"),
+        )
+            invalid_marker = deepcopy(marker)
+            invalid_marker["staged_parse_job_v2"][field] = invalid
+            error = _julia_staged_enrichment_capture(() ->
+                LinkedSpecJulia._enrich_staged_current_depth(registry, invalid_marker, options))
+            @test _julia_staged_enrichment_error_code(error) == code
+            @test error isa snapshot_error_type && to_json(error)["phase"] == phase
+        end
+        @test calls[] == 0
+
+        base_fields = first(JULIA_STAGED_ENRICHMENT_CONTRACT["cache_cases"])["fields"]
+        for field in ("normalized_spec_id", "content_digest", "import_graph_fingerprint", "top_rule")
+            fields = copy(base_fields)
+            fields[field] *= "\n"
+            error = _julia_staged_enrichment_capture(() -> LinkedSpecJulia._staged_cache_identity(fields))
+            @test error isa snapshot_error_type && to_json(error) == Dict(
+                "code" => "staged_cache_identity_invalid",
+                "phase" => "compile",
+                "job_id" => "<cache-identity>",
+                "resolved_spec_id" => fields["normalized_spec_id"],
+                "cache_component" => field,
+            )
+        end
+
+        for identity in ("expr:1", "expr/2.spec")
+            typed_snapshot = deepcopy(snapshot)
+            first(typed_snapshot["aliases"])["authored_id"] = identity
+            typed_marker = deepcopy(marker)
+            typed_marker["staged_parse_job_v2"]["parser_spec_id"] = identity
+            outcome = try
+                typed_registry = LinkedSpecJulia._freeze_staged_registry(typed_snapshot, callbacks)
+                LinkedSpecJulia._enrich_staged_current_depth(typed_registry, typed_marker, options).ast
+            catch error
+                error isa snapshot_error_type || rethrow()
+                to_json(error)
+            end
+            @test outcome == Dict("kind" => "ok")
+        end
+        @test calls[] == 2
+    end
+
     @testset "job, cache, and typed current-depth order identities are exact" begin
         for row in JULIA_STAGED_ENRICHMENT_CONTRACT["job_id_cases"]
             fields = deepcopy(row)

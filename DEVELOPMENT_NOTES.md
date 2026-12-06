@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-06 — align Julia staged host identity validation
+
+The Julia staged registry and cache match complete neutral identifiers and
+validate every allowed top before dispatch. The existing diagnostic boundaries
+retain their fields and the frozen selectors now accept `expr:1` and
+`expr/2.spec`. All 519 Julia assertions and the neutral contract pass.
+
 ## 2026-12-06 — validate Julia selected-slot modes before matching
 
 `match_runtime_regex_slot` keeps slot and cursor diagnostic precedence, then

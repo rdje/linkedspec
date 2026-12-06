@@ -1,19 +1,68 @@
 ---
 id: julia-staged-registry-pattern-boundaries
-title: Julia staged registry pattern validation diverges from the neutral authority
+title: Julia staged registry validates complete neutral identities and allowed top rules
 answers:
   - "does Julia staged registry reject trailing newlines in identities and digests"
   - "does Julia staged registry validate every allowed top rule"
   - "does Julia staged parser identity accept digit-led path components"
   - "which task owns Julia staged registry pattern repairs"
-date: 2026-09-11
-status: confirmed private boundary defects; JULIA-STARTUP-READING.2.13 repair pending
+date: 2026-12-06
+status: verified-focused
 tags: [julia, staged-parsing, registry, identity, validation, startup]
-evidence: "JULIA-STARTUP-READING.1.21; activation bd95e0fee7556b5e41d7899b7fcb437a2e3f0028; StagedAstEnrichment489-1988 read physically in six untruncated windows."
-reverify: "Run the exact managed recipes below; source coverage is independently reconstructed by julia-startup-reading-coverage."
+evidence: "JULIA-STARTUP-READING.2.13.1; 28 new assertions (21 baseline RED, seven controls), all 519 pass with the fix, neutral staged contract passes."
+reverify: "bash tools/run_julia_project_data.sh --project=julia --startup-file=no --history-file=no julia/test/staged_ast_enrichment_contract_test.jl"
 ---
 
 # Staged registry validation boundaries
+
+The host staged registry uses whole-string matching for parser IDs and
+`sha256:` digests. Top-rule names share the Julia spec identifier predicate.
+Registry construction checks every allowed top after validating the default
+and its membership. An unused `bad-top` fails at snapshot preparation, and a
+trailing newline in a lookup ID fails at resolution. The registry accepts the
+neutral IDs `expr:1` and `expr/2.spec` as logical selectors for frozen entries.
+
+The focused suite verifies snapshot, options, resolution, job and cache
+diagnostics, callback counts and exact compatible digests in the existing
+consumer. It covers the existing valid carrier fixtures. `.2.13.2` owns
+broader malformed-input carrier proof. The narrow function-body registry,
+progressive dispatch and MCP have separate validation contracts.
+
+## Authored options
+
+Julia `.2.13.3` owns a separate compiler defect. `_action_staged_parse_job_options`
+in `julia/src/action/ActionParser.jl` still uses dollar-anchored regexes. An
+actual newline before the closing quote in either `spec` or `top` compiles and
+appears intact in the inert marker. The repaired host boundary rejects it when
+it prepares the staged job. Early rejection needs the compiler's existing
+option-specific diagnostic before a marker can be emitted. This observation
+does not establish any failure in the narrow function-body or progressive DSL.
+
+```julia
+using LinkedSpecJulia
+for (spec_id, top) in [("expr", "Expr"), ("expr\n", "Expr"), ("expr", "Expr\n")]
+    source = """
+    Top::
+      /([^;]+);/
+      E {
+        marker = parse_job(match_group(0), hash("node_kind", "expression", "payload_kind", "embedded_expression", "spec", "$spec_id", "top", "$top", "result_policy", "replace_marker", "on_error", "fail"))
+        return(marker)
+      }
+    """
+    compiled = compile_spec(parse_spec(source))
+    sidecar = runtime_parse(LinkedSpecRuntimeEngine(compiled), "x;").value["staged_parse_job_v2"]
+    println(repr(sidecar["parser_spec_id"]), " ", repr(sidecar["top_rule"]))
+end
+```
+
+Through `tools/run_julia_project_data.sh --project=julia`, the three rows print
+`"expr" "Expr"`, `"expr\n" "Expr"` and `"expr" "Expr\n"` with the host repair
+present. The Julia interpolation puts a newline in the actual DSL source.
+
+## Historical baseline from `.1.21`
+
+At activation `bd95e0fee7556b5e41d7899b7fcb437a2e3f0028`, the intake read
+`StagedAstEnrichment.jl` lines 489–1988 in six untruncated windows.
 
 The existing [[julia-staged-ast-enrichment-current-depth-authority]] and
 [[julia-staged-ast-enrichment-recursive-authority]] remain the architecture owners.

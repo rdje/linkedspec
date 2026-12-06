@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-06 — align Julia staged host identity validation
+
+Julia validates whole staged IDs and digests and checks every allowed top rule.
+
 ## 2026-12-06 — validate Julia selected-slot modes before matching
 
 Julia rejects malformed low-level selected-slot modes even on a regex miss.

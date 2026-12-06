@@ -2361,14 +2361,15 @@ This positive control does not resolve the separately tracked Rust/Dart call-cou
 failures. Source conclusions, exact byte table and focused replay:
 `docs/knowledge/julia-staged-diagnostic-byte-boundaries.md`.
 
-**Known Julia limitation — staged registry validation:** a trailing newline in a
-host-supplied parser identity, digest or top name can pass validation and reach a
-callback. Invalid unused allowed top names also escape snapshot validation. In the
-opposite direction, the predicate rejects neutral-valid identities `expr:1` and
-`expr/2.spec`. Julia `.2.13.1/.2` own complete pattern alignment, every allowed top,
-and recurrence through supported host boundaries. These measurements concern the
-private registry/cache/current-depth APIs; they do not claim new malformed-input
-reproductions in authored or generated parsers. Exact evidence and replay:
+**Julia staged registry validation — focused repair passing:** parser IDs,
+digests and rule names must match the complete field. A lookup for `"expr\n"`
+reports `staged_parser_identity_invalid`. An unused allowed top `bad-top` makes
+the snapshot invalid during preparation. `expr:1` and `expr/2.spec` are valid
+logical IDs for caller-frozen entries. The focused checks cover the host
+registry, options, jobs and cache. Julia `.2.13.2` owns broader malformed-input
+carrier verification. Quoted authored `parse_job` options can still put a
+trailing newline in an inert marker. Julia `.2.13.3` owns the compiler check.
+Exact replay:
 `docs/knowledge/julia-staged-registry-pattern-boundaries.md`.
 
 **Julia selected-slot modes — focused repair passing:** `match_runtime_regex_slot`
@@ -3454,7 +3455,7 @@ and applies every result/failure policy. A separate private breadth-first entryp
 detached returned markers by exact stitch path, enforces active lineage and non-resetting resources, expires safe
 points, and projects direct/ordered-derived child locations. An opaque host-only seed starts a new registry/cache/
 recursive authority per native, reconstructed, generated-plan, or independently included emitted execution and
-enriches only after the complete parent value. The consumer is 491/491 and runs once in ordinary/canonical
+enriches only after the complete parent value. The admission ran 491 assertions, and the consumer runs once in ordinary/canonical
 discovery. Shared Lua `.14.7.7.0-.4` now freeze, implement, and admit one stable Lua-5.1 source and its exclusive inert marker,
 live-range-proven typed provenance, caller-frozen pure resolver/cache, complete-depth target reservation/order/
 isolation, detached stitching, every policy, breadth-first recurrence, strict lineage/shared resources, expiring

@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Align Julia staged identity validation with the neutral contract.
+Validate authored Julia `parse_job` options completely.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.12.1 validates selected-slot modes before matching.
+JULIA-STARTUP-READING.2.13.1 validates staged host identities and all allowed tops.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.13.1 tests staged identity boundaries and every allowed top.
+JULIA-STARTUP-READING.2.13.3 repairs newline-suffixed authored staged options.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.13.1 — Aligns staged host identity validation with the neutral patterns.
 - JULIA-STARTUP-READING.2.12.1 — Rejects malformed selected-slot modes on hits and misses.
 - JULIA-STARTUP-READING.2.10.1 — Clips large array and string widths safely.
 - JULIA-STARTUP-READING.2.11.1 — Rejects invalid input_slice signatures before operand effects.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.13.1 tests staged identity boundaries and every allowed 
 - SEXPR-DOCUMENT-INTEGRATION.3 — Verifies the long-string repair at the canonical boundary.
 - SEXPR-DOCUMENT-INTEGRATION.3.1 — Preserves long quoted strings and adds native recurrence.
 - SUPPORTING-SOURCE-READING.2.12.4 — Verifies attached-edge diagnostics and independent initialization.
-- REPO-HYGIENE.31 — Retires six superseded book renders with an exact reviewed plan.
 
 ## History
 
