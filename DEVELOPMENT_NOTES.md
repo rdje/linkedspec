@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-06 — verify the exact published RGX revision
+
+The remote RGX `main` ref exposed `bd49eab4` after the private handoff.
+An exact isolated clone passed the public bootstrap and the locked
+nine-case Cargo repro. The updated submodule policy and automatic review
+require clarifying the scope of the embedded checkout update.
+
 ## 2026-12-06 — verify requested artifact cleanup
 
 The render selector and Cargo cleanup both refused a held-open file.

@@ -2,7 +2,7 @@ USER_GUIDE.md	DART-STARTUP-READING.2.1.4	e624add6dc2e915157c597485d4627b110a2972
 dart/README.md	DART-STARTUP-READING.2.6	9a92d7a396a9d80da57770e8cb053060581b80fcb80d2a8b203c85e2c1b826ce
 docs/linkedspec-book/src/SUMMARY.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c03d98fa7402249761b77e240abcd7a8f634566088f6ea49640d1019f6736a6c
 docs/linkedspec-book/src/appendix/backend-handoff.md	LUA-STARTUP-READING.2.1.25	c5a16fe5fb8d1866ef544788da810f3838e1e88280ce3db2a995eb73b318120f
-docs/linkedspec-book/src/appendix/formal-grammar.md	SUPPORTING-SOURCE-READING.2.16.2.1	8805b70933957d7f2619aad9ee30eaa262af7128f6d182bb1eb8f4d6c46e0b60
+docs/linkedspec-book/src/appendix/formal-grammar.md	SUPPORTING-SOURCE-READING.2.16.2.2	91f94ea077dcdf8de081904013d60bfbef3ef602732a5026f247202da6faf4b7
 docs/linkedspec-book/src/appendix/helper-contract-catalog.md	SESSION-STARTUP-READING.95	91b68f926f81e53030702cc74e366945d0dee7c59033efc39d6cf3ea7619b26b
 docs/linkedspec-book/src/appendix/runtime-semantics.md	TYPE-REFERENCE-BOOK.1.2.23.4.28	83c58b939ff8f33fc4cc5f891790f161edf022f0f2d0b6ba49335685c5129907
 docs/linkedspec-book/src/architecture/owner-tree.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b6d390a59b5ed6f91da6a544e6a5bf85f63251a25a1cf6dfc6c73cd8849aa575
