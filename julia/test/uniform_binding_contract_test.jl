@@ -189,6 +189,42 @@ end
         )
     end
 
+    @testset "retired selectors reject inside callable bodies" begin
+        for (surface, identifier, initial) in [("array", "items", "[]"), ("hash", "meta", "{}")]
+            retired = "$surface($identifier)" # selector-rejection fixture
+            programs = (
+                "callback = {|| return($retired) }; return(7)",
+                "callback = {|| return($retired) }; return(callback())",
+                "return(with(7) { return($retired) })",
+                "callback = {|$identifier| nested = {|| return($retired) }; return(nested()) }; return(7)",
+                "if(false) { callback = {|| return($retired) } }; return(7)",
+            )
+            for action in programs
+                _expect_uniform_binding_selector_compile_error(
+                    _uniform_binding_action_source("$identifier = $initial; $action"),
+                    surface,
+                    identifier,
+                )
+            end
+        end
+    end
+
+    @testset "callable constructors and deferred helpers stay valid" begin
+        source = _uniform_binding_action_source(raw"""
+items = ["x"];
+meta = { "key": 7 };
+callback = {|item| return(array(copy(item))) };
+unused = {|| return(mystery_probe(1)) };
+return([callback(items), with(7) { return(hash("key", copy(meta)["key"])) }, [items]])
+""")
+        compiled = _compile_uniform_binding_source(source)
+        @test runtime_execute(LinkedSpecRuntimeEngine(compiled), "xx").value == Any[
+            Any[Any["x"]],
+            Dict{String,Any}("key" => 7),
+            Any[Any["x"]],
+        ]
+    end
+
     @testset "generated boundaries reject caller-constructed selector AST" begin
         invalid = _uniform_binding_compiled_with_selector_payload()
         plan = build_generated_rule_plan(invalid)

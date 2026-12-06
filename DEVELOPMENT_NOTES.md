@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-06 — reject retired selectors in Julia callable bodies
+
+Structural validation visits both callable body types. Ten initially accepted
+programs now fail compilation with the exact retired-selector diagnostic.
+Uniform-binding and callable consumer suites pass 82 and 482 assertions.
+Broader generated and reconstructed proof stays open.
+
 ## 2026-12-06 — preserve complete Julia attached switch bodies
 
 Parsing, resolution and execution share the retained switch body. The authored

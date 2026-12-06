@@ -1,21 +1,35 @@
 ---
 id: julia-callable-selector-validation-gap
-title: Julia skips retired-selector validation inside explicit and contextual callable bodies
+title: Julia rejects retired selectors inside explicit and contextual callable bodies
 answers:
   - does Julia reject aggregate selectors inside callable codeblocks
   - why can Julia array name or hash name compile inside a deferred body
   - do generated Julia parsers retain the callable selector validation gap
   - which task fixes Julia callable-body selector validation
 date: 2026-09-11
-status: confirmed defect; JULIA-STARTUP-READING.2.1 repair pending
+status: native repair focused-verified; broader carrier proof deferred
 tags: [julia, callable, selector, validation, compiler, generated, startup]
-evidence: "JULIA-STARTUP-READING.1.3 reads ActionAst 965-1698 and ActionContracts 1-766, then isolates the skipped callable-body branch. Twenty controlled Julia outcomes establish native/reconstructed/generated-plan/in-process emitted-module acceptance of forbidden selectors and their rejection after diagnostic-only body descent. All four exact array-source Perl Get controls reject. Existing uniform-binding 61 and focused projection/alias 8 pass; the gap remains unfixed."
-reverify:
-  - "Run the repository-managed causal reproduction below; it changes only this diagnostic process."
-  - "bash tools/run_julia_project_data.sh --project=julia -e 'using LinkedSpecJulia, JSON3, Test; const REPO_ROOT=pwd(); include(\"julia/test/uniform_binding_contract_test.jl\")'"
+evidence: "JULIA-STARTUP-READING.2.1.1 restores structural descent through callable bodies. Ten initially accepted invalid programs now produce the exact compiler diagnostic. The 82 uniform-binding and 482 direct callable assertions pass."
+reverify: "bash tools/run_julia_project_data.sh --project=julia -e 'using LinkedSpecJulia, JSON3, Test; const REPO_ROOT=pwd(); include(\"julia/test/uniform_binding_contract_test.jl\"); include(\"julia/test/callable_codeblock_literal_contract_test.jl\")'"
 ---
 
-# Observed defect
+## December 6 repair
+
+`find_removed_aggregate_selector` now visits the typed body of explicit
+`ActionCodeblockLiteralExpr` and contextual `ActionCodeblockArgumentExpr` nodes.
+The existing compile validation reports `aggregate_selector_removed` with the
+family, identifier and replacement. The visitor is structural. Callable bodies
+retain deferred helper execution and valid argument and binding behavior.
+
+The native regressions cover both selector families in unused, invoked,
+contextual, nested parameterized and dead codeblocks. The valid test confirms
+computed array construction, hash construction from a key/value pair, literal
+arrays and an unused callback containing an unknown helper. The first draft
+used a single computed hash argument where a key/value pair was required.
+The corrected positive control also passes on the original code. Reconstructed,
+compiled-injection and emitted rejection proof remains under `.2.1.2`.
+
+## Original September 11 observation
 
 At source baseline `baeb984e36a94a15951cd23d4c52def5064cdaca`, Julia rejects
 ordinary `array(items)` and `hash(items)` before execution. Put the same form inside
@@ -79,7 +93,7 @@ Supporting diagnostic ranges receive no advance numeric reading credit.
 [[julia-aggregate-selector-compile-rejection]] retains the original milestone
 as historical proof with this current limitation prominently attached.
 
-# Causal reproduction
+# Causal reproduction on the historical source
 
 Run with `bash tools/run_julia_project_data.sh --project=julia <script>` after
 saving this code to a repository-managed scratch path. The intervention applies

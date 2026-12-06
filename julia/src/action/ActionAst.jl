@@ -1209,9 +1209,8 @@ function find_removed_aggregate_selector(expr::ActionExpr)
         return nothing
     elseif expr isa ActionBlockValueExpr
         return find_removed_aggregate_selector(expr.block)
-    elseif expr isa ActionCodeblockLiteralExpr || expr isa ActionCodeblockArgumentExpr ||
-           expr isa ActionCodeblockLiteralErrorExpr
-        return nothing
+    elseif expr isa ActionCodeblockLiteralExpr || expr isa ActionCodeblockArgumentExpr
+        return find_removed_aggregate_selector(expr.body_ast)
     elseif expr isa ActionControlIfExpr
         selector = find_removed_aggregate_selector(expr.condition)
         selector === nothing && (selector = _find_removed_aggregate_selector_in_args(expr.args))

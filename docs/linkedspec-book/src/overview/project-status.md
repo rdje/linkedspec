@@ -2578,11 +2578,10 @@ range. The native switch suite and file CLI have focused verification. Broader
 carrier verification belongs to `JULIA-STARTUP-READING.2.2.2`. Exact examples and replay:
 `docs/knowledge/julia-attached-switch-body-omission.md`.
 
-**Known Julia validation gap — selectors inside callable bodies:** an ordinary
-`array(items)` or `hash(items)` rejects as a retired selector. The same invalid
-form currently compiles inside explicit or contextual callable blocks, including
-an unused block. Native, reconstructed, generated-plan and separately included
-emitted modules all retain this gap. For example:
+**Julia callable-body selector validation — focused repair passing:** Native
+compilation rejects retired `array(items)` and `hash(items)` selectors inside
+explicit and contextual callable bodies, including unused and nested blocks.
+This program reports `aggregate_selector_removed` before execution:
 
 ```text
 # Invalid authored syntax: the retired selector must be rejected.
@@ -2591,12 +2590,10 @@ callback = {|| return(array(items)) }
 return(callback())
 ```
 
-Julia currently returns `[[]]` here; compilation should reject the retired form.
-Twenty controlled outcomes isolate the visitor's skipped callable-body branch:
-diagnostic-only body descent rejects the forbidden forms and preserves valid
-computed constructors. Source files remain unchanged. Pending Julia .2.1.1/.2.1.2
-own structural validation, carrier coverage and claim checks after startup
-prerequisites. Evidence and replay are in
+Computed arguments remain valid. For example, with `items = ["x"]`, a callback
+that returns `array(copy(items))` returns `[["x"]]` when invoked. Normal helper
+resolution and execution inside callable bodies retain their deferred behavior.
+`JULIA-STARTUP-READING.2.1.2` owns broader carrier verification. Evidence and replay are in
 `docs/knowledge/julia-callable-selector-validation-gap.md`.
 
 Native source strings and host-created semantic indexes remain supported; MCP

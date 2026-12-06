@@ -1001,26 +1001,36 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.1`
-  Status: `pending`
+  Status: `active`
   Goal: Reject removed aggregate selectors inside explicit and contextual callable bodies before execution.
   Dependencies: Startup .3/.4/.5; .1.3 preserves the exact current defect and reference controls.
   Children: .2.1.1, .2.1.2
   Acceptance: Preserve deferred execution and binding semantics while applying structural selector retirement recursively through every callable body and all compiled/generated entry routes. Do not weaken the existing selector contract or treat alias tests as repair proof.
-  Verification: Pending repair; .1.3 proves both array/hash direct controls reject, while inert/called/contextual callable forms compile across all four measured carriers. Twenty asserted outcomes isolate body descent as causal; both computed controls remain valid. Perl Get rejects all four array sources. Existing uniform-binding61 remains green. Exact mechanisms/replay: docs/knowledge/julia-callable-selector-validation-gap.md.
+  Verification: .1.3 intake and .2.1.1 focused proof are in `docs/knowledge/julia-callable-selector-validation-gap.md`.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.1.1`
-  Status: `pending`
-  Goal: Repair structural selector descent through literal and contextual codeblock bodies.
-  Dependencies: Startup .3/.4/.5; exact .1.3 diagnostic intake committed.
-  Acceptance: Read the complete normalization/validation path first. Traverse typed callable bodies for forbidden structural selectors without executing them or promoting deferred helper dependencies. Cover array/hash, nested literals, unused/dead bodies, parameters, valid literal/computed constructors and precise source diagnostics with RED/GREEN tests; preserve unrelated late-bound behavior.
-  Verification: `pending`
-  Commit: `pending`
+  Status: `done`
+  Activation commit: `906732a30f14bc29483dc744f5271e6a027a9d7c`.
+  Verification tier: `focused`
+  Focused checks: Native selector RED/GREEN, callable and neutral binding tests, book.
+  Canonical trigger: Carrier closeout .2.1.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Traverse typed callable bodies for retired selectors. Preserve deferred helpers, parameters and valid constructors.
+  Verification: Ten RED become exact compile rejections. Uniform-binding82, callable482 and neutral contract pass.
+  Commit: `JULIA-STARTUP-READING.2.1.1: reject retired selectors inside callable bodies`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Native compile accepts ten invalid uses.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — ActionAst visitor skips callable bodies.
+  - [x] **FIX** — Recurse into typed body_ast.
+  - [x] **ADDRESSED (verified)** — Both selector shapes fail compilation.
+  - [x] **NO REGRESSION** — Valid constructors and deferred helpers pass.
+  - [x] **LOCKSTEP** — Handbook, Knowledge and live records.
 
 - ID: `JULIA-STARTUP-READING.2.1.2`
-  Status: `pending`
+  Status: `deferred`
   Goal: Close reconstructed/generated selector validation and public claim coverage after the visitor repair.
-  Dependencies: .2.1.1; source-reading and policy prerequisites.
+  Dependencies: .2.1.1. Resume broader verification after product repairs.
   Acceptance: Prove native, normalized SpecFile, caller-constructed compiled state, generated-plan validation/execution and independently loaded emitted routes reject forbidden callable-body selectors before effects. Preserve valid deferred callbacks and source-v2 identity, run direct-dependent selector/callable/contextual suites plus appropriate admission proof, and reconcile the book/Knowledge claim against actual coverage.
   Verification: `pending`
   Commit: `pending`
@@ -2023,11 +2033,11 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 
 ## Current Frontier
 
-Attached switches pass focused checks under .2.2.1. Independent carrier verification remains tracked under .2.2.2 and .2.17.2.
+Callable selectors .2.1.1 and attached switches .2.2.1 pass focused checks. Carrier proof remains tracked separately.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.1.1` | `pending` | Reject retired selectors inside callable bodies. |
+| 1 | `JULIA-STARTUP-READING.2.11.1` | `pending` | Enforce the documented input_slice arity. |
 
 ## Decisions
 

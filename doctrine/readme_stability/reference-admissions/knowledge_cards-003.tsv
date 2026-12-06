@@ -69,7 +69,7 @@ docs/knowledge/julia-action-ast-parser.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	61e404
 docs/knowledge/julia-action-edge-child-push.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	184c5ca9c3cfee0ad70f3c781b8da32f627fda7f61b3a54607141225ba62211f
 docs/knowledge/julia-actionir-contract-resolver.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	03c48f0d0165824fb9df6f6fcf79ebd66da44d535e7db627f65114329d2716a6
 docs/knowledge/julia-active-edge-body-candidate-ownership.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c84f83ee57956166a5f527eb66ce3ebdf5a53e1e2a0b77d4c2e059747e938080
-docs/knowledge/julia-aggregate-selector-compile-rejection.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b422ca53e3a677cba8aae5e3ed20d2f76b969f63d721387b5c9e9ca5a0097488
+docs/knowledge/julia-aggregate-selector-compile-rejection.md	JULIA-STARTUP-READING.2.1.1	8dadca206f84199aa0320239ae576cf97bc802c82294ab3c626e8146d7a4017b
 docs/knowledge/julia-and-required-dependency-steps.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	ef2ebd5508e602e8b3ec66082a791159019f960d1230b0f1867b899008728b92
 docs/knowledge/julia-anonymous-capture-boundary-helpers.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	76cf8f526e10aa2b84abd7a4e8f74825271edfa851cd2c7e0447e858174db339
 docs/knowledge/julia-arithmetic-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f30758bd0bfdca210756db46c6d6f1e63cf44600fc44d9aaa08ef0e5ac39edfd
@@ -88,7 +88,7 @@ docs/knowledge/julia-callable-codeblock-dynamic-invocation.md	TYPE-REFERENCE-BOO
 docs/knowledge/julia-callable-codeblock-literal-state.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	20d4b52d02c9fd903a9c890297758111b0f535daa22da258fea630beda81b388
 docs/knowledge/julia-callable-key-count-preservation.md	TYPE-REFERENCE-BOOK.1.2.23.3.75.6.5	47f135b80fe1f074c25df7d102eda9f36549b192896372f92d5324a409e21df1
 docs/knowledge/julia-callable-pipeline-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.79.6.4	e3cd3347053a740a25ae2d1fc1fb0ad4796ace72b752b481914bd5b8edbff303
-docs/knowledge/julia-callable-selector-validation-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	715f264cd6dcefd803b103e6cd16f416d64f088cf996023d3f5cd0f58a0c33c4
+docs/knowledge/julia-callable-selector-validation-gap.md	JULIA-STARTUP-READING.2.1.1	289d307b7d823a3fd3736db45c600643fbf7546e7a3ff191f9b4a67ce15060d0
 docs/knowledge/julia-callback-helper-recursion-identity-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b93c6b821bba9105f8aa144d702198505e11fd9473c51d918f9ff2cd412568fd
 docs/knowledge/julia-canonical-primary-cli-trace.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	374208f60b9e93245cf4f39ed6300907d038dde46ee5ad77cbd591fc77628600
 docs/knowledge/julia-canonical-set-result-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	e0f7a9d0a843179e11223cdfe85760bcfb7e80c2f15d940cf33755885298dea9
