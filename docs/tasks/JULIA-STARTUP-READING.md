@@ -432,8 +432,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Canonical trigger: `none` — ordinary source-reading and repair intake; no source, public contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
   Exact closed detail: docs/knowledge/julia-staged-registry-pattern-boundaries.md.
-  Knowledge: Existing staged current-depth/recursive cards retain architecture and dated history. Bounded docs/knowledge/julia-staged-registry-pattern-boundaries.md owns full source-reading conclusions and exact diagnostic replay.
-  Findings: New .2.13 owns trailing-LF admission, neutral-valid digit-component rejection and missing nondefault allowed-top validation. Six malformed host snapshots freeze and dispatch; four malformed cache fields hash. This is private registry/current-depth proof, not fresh authored/emitted malformed reproduction. All prior repairs remain open.
+  Findings: .2.13 owns the host gaps reproduced in the card. The exact narrative below preserves the original notes.
   Commit: `JULIA-STARTUP-READING.1.21 - read staged resolution and own registry pattern validation`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.21`.
@@ -1393,7 +1392,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Evidence: `docs/knowledge/julia-staged-registry-pattern-boundaries.md`.
   Children: .2.13.1 host repair; .2.13.2 carrier proof; .2.13.3 authored repair.
   Acceptance: Reject malformed identities before dispatch. Preserve valid IDs, defaults, cache identity and frozen authority. MCP .2.4 and progressive .2.5 are separate.
-  Verification: .2.13.1 focused. .2.13.2 broader.
+  Verification: Host .2.13.1 and authored .2.13.3 focused. Broader .2.13.2 open.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.13.1`
@@ -1424,13 +1423,23 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.13.3`
-  Status: `pending`
-  Goal: Reject newline-suffixed authored parse_job options.
+  Status: `done`
+  Activation commit: `01ef62e3151c10be4325fda775c1e5e1549b7187`.
   Dependencies: .2.13.1.
-  Evidence: Same card, authored options.
-  Acceptance: Whole-field compile checks preserve literal grammar and diagnostics.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Authored RED/GREEN, Julia/neutral staged contracts, book.
+  Canonical trigger: .2.13.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Validate whole literals before marker lowering.
+  Verification: 12 RED, then Julia531, neutral and book pass. Replay in the parent card.
+  Commit: `JULIA-STARTUP-READING.2.13.3: validate complete authored parse_job identifiers`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Quoted option LF and CRLF compile.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Partial action parser patterns.
+  - [x] **FIX** — Match complete compile-time identifiers.
+  - [x] **ADDRESSED (verified)** — Six fields reject both suffixes.
+  - [x] **NO REGRESSION** — Staged fixtures pass.
+  - [x] **LOCKSTEP** — Book, Knowledge and live records.
 
 - ID: `JULIA-STARTUP-READING.2.14`
   Status: `done`
@@ -2083,11 +2092,11 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 
 ## Current Frontier
 
-Julia .2.1.1, .2.2.1, .2.10.1, .2.11.1, .2.12.1 and .2.13.1 pass focused checks.
+Julia .2.1.1, .2.2.1, .2.10.1, .2.11.1, .2.12.1, .2.13.1 and .2.13.3 pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.13.3` | `pending` | Validate authored parse_job options completely. |
+| 1 | `JULIA-STARTUP-READING.2.6.1` | `pending` | Preserve observer exceptions through action calls. |
 
 ## Decisions
 
@@ -2203,7 +2212,7 @@ Julia .2.1.1, .2.2.1, .2.10.1, .2.11.1, .2.12.1 and .2.13.1 pass focused checks.
 
 - `2026-09-11` .1.22: Julia .1.22 completes StagedAstEnrichment/Declaration and reads UnicodeCaseMapping1-343: 22/52 groups, 31,425 fragments /1,137,243 bytes and twenty-nine complete files. Existing casing39/typed127/staged491 assertions pass657 plus selection1; private diagnostic/call51 and neutral Unicode/typed231/staged123/public129 checks pass. Three diagnostic-byte overruns now have .2.14 repair ownership coordinated with Dart .2.17.1; maximum call exhaustion correctly rejects. All prior repairs, source, history and ADR0115 controls remain. Julia .1.23 is next; no full component/canonical gate or dependency build.
 
-- `2026-09-11` .1.21: Julia .1.21 reads StagedAstEnrichment489-1988: 21/52 groups, 29,925 fragments /1,087,600 bytes and twenty-seven complete files. Existing staged491, diagnostic Julia36/neutral14 and neutral123/public129 checks pass. Registry/cache patterns admit trailing LF, reject valid digit-led parser components and omit nondefault top validation; .2.13 owns repair. No source or prior repair changes; history and ADR0115 controls remain. Julia .1.22 is next; no full component/canonical gate or dependency build.
+- `2026-09-11` .1.21: Staged registry intake; exact record and replay in the .2.13 Knowledge card.
 
 - `2026-09-11` .1.20: Julia .1.20 completes RecognitionTransaction, SemanticObservation and SourceLocation and reads StagedAstEnrichment1-488: 20/52 groups, 28,425 fragments /1,031,542 bytes and twenty-seven complete files. Existing recognition207/typed127/observation66/routes51/staged491 assertions pass (942 plus helper-selection1); neutral typed231, semantic6/20/128 and staged123/public129 pass. Two isolated-harness omissions are corrected by the saved complete dependency-order recipe. No new defect is established; all prior repairs, source, history and ADR0115 controls remain. Julia .1.21 is next; no full component/canonical gate or dependency build.
 - `2026-09-11` .1.19: Julia .1.19 completes Interpreter and Matching and reads RecognitionTransaction1-821: 19/52 groups, 26,925 fragments /983,846 bytes and twenty-four complete files. Existing matching60/diagnostics7/slots121/recognition207/gap319 assertions pass (714 plus selection1); low-level selected-slot mode diagnostic28 isolates miss-before-validation. New .2.12 owns mode preflight; startup .38 retains transaction misuse census despite the positive Julia invalidation guard. Neutral recognition138/250/58 and gap63/public34 pass. All prior repairs, source, history and ADR0115 controls remain. Julia .1.20 is next; no full component/canonical gate or dependency build.

@@ -431,6 +431,12 @@ capabilities are validated statically. Literal/transformed text, dynamic capture
 residual direct/nested/receiver/append/indexed calls, and recognition-reachable declarations reject before
 execution. `parse_job` is not added to the ordinary helper registry.
 
+Julia checks each identifier against the complete quoted value. For example,
+`"top", "Expr"` selects `Expr`. An actual line break before that value's
+closing quote reports `staged_top_rule_invalid` during compilation. A trailing
+line break in `spec` reports `staged_parser_identity_invalid`. The same full
+check applies to `node_kind`, `payload_kind`, `into` and required capability names.
+
 The provenance path retains native evidence instead of trying to rediscover it. PCRE2's ovector supplies exact
 capture byte boundaries. An unexported weak-key side table stores participating ranges in the same compact order
 as `entry_group` and `match_group`; runtime match fields, the outward matching module, and ordinary matching JSON

@@ -1172,6 +1172,31 @@ Child:: I { marker = parse_job(entry_text(), hash("node_kind", "expression", "pa
         )
     end
 
+    @testset "Authored parse_job identifiers must match the complete literal" begin
+        source = JULIA_STAGED_ENRICHMENT_AUTHORED_SOURCE
+        for suffix in ("\n", "\r\n")
+            for (name, value, code) in (
+                ("spec", "expr-v1", "staged_parser_identity_invalid"),
+                ("top", "Expr", "staged_top_rule_invalid"),
+                ("node_kind", "expression", "staged_parse_job_options_required"),
+                ("payload_kind", "embedded_expression", "staged_parse_job_options_required"),
+                ("into", "expression_ast", "staged_result_target_invalid"),
+            )
+                malformed = replace(source, "\"$name\", \"$value\"" => "\"$name\", \"$value$suffix\"")
+                expected = ArgumentError("LINKEDSPEC_STAGED_AST_ENRICHMENT_ERROR:$code")
+                @test_throws expected _julia_staged_enrichment_compile(malformed)
+            end
+
+            malformed_capability = replace(
+                source,
+                "\"on_error\", \"fail\"" => "\"on_error\", \"fail\", " *
+                    "\"required_capabilities\", array(\"typed-source-location-v1$suffix\")",
+            )
+            expected = ArgumentError("LINKEDSPEC_STAGED_AST_ENRICHMENT_ERROR:staged_parse_job_options_required")
+            @test_throws expected _julia_staged_enrichment_compile(malformed_capability)
+        end
+    end
+
     @testset "caller-frozen registry resolves and narrows without ambient authority" begin
         inert = (_request, _context) ->
             LinkedSpecJulia._staged_child_success(Dict{String,Any}("kind" => "ok"))

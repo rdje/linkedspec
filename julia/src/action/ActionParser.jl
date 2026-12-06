@@ -1353,9 +1353,8 @@ function _action_staged_parse_job_options(expr::ActionExpr)
     result_policy = required_string("result_policy")
     into = optional_string("into")
     on_error = required_string("on_error")
-    identifier_pattern = r"^[a-z][a-z0-9_]*$"
-    parser_identity_pattern = r"^[a-z][a-z0-9]*(?:[._:-][a-z0-9]+)*$"
-    field_pattern = r"^[A-Za-z_][A-Za-z0-9_]*$"
+    identifier_pattern = r"\A[a-z][a-z0-9_]*\z"
+    parser_identity_pattern = r"\A[a-z][a-z0-9]*(?:[._:-][a-z0-9]+)*\z"
     if !occursin(identifier_pattern, node_kind) ||
             !occursin(identifier_pattern, payload_kind)
         _action_staged_parse_job_invalid("staged_parse_job_options_required")
@@ -1363,7 +1362,7 @@ function _action_staged_parse_job_options(expr::ActionExpr)
     occursin(parser_identity_pattern, spec) || _action_staged_parse_job_invalid(
         "staged_parser_identity_invalid",
     )
-    if top !== nothing && !occursin(field_pattern, top)
+    if top !== nothing && !_is_identifier(top)
         _action_staged_parse_job_invalid("staged_top_rule_invalid")
     end
     result_policy in (
@@ -1374,7 +1373,7 @@ function _action_staged_parse_job_options(expr::ActionExpr)
     ) || _action_staged_parse_job_invalid("staged_result_policy_invalid")
     on_error in ("fail", "keep_text", "diagnostic_node") ||
         _action_staged_parse_job_invalid("staged_failure_policy_invalid")
-    target_is_valid = into !== nothing && occursin(field_pattern, into)
+    target_is_valid = into !== nothing && _is_identifier(into)
     if (result_policy == "replace_marker" && into !== nothing) ||
             (result_policy != "replace_marker" && !target_is_valid)
         _action_staged_parse_job_invalid("staged_result_target_invalid")

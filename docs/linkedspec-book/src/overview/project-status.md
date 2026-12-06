@@ -2367,8 +2367,8 @@ reports `staged_parser_identity_invalid`. An unused allowed top `bad-top` makes
 the snapshot invalid during preparation. `expr:1` and `expr/2.spec` are valid
 logical IDs for caller-frozen entries. The focused checks cover the host
 registry, options, jobs and cache. Julia `.2.13.2` owns broader malformed-input
-carrier verification. Quoted authored `parse_job` options can still put a
-trailing newline in an inert marker. Julia `.2.13.3` owns the compiler check.
+carrier verification. Julia `.2.13.3` also rejects newline-suffixed authored
+`parse_job` identifiers during compilation, before lowering a marker.
 Exact replay:
 `docs/knowledge/julia-staged-registry-pattern-boundaries.md`.
 

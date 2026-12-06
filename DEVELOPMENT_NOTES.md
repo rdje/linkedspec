@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-06 — validate complete authored Julia parse_job identifiers
+
+Action compilation checks entire quoted values for parser, top, result target,
+node, payload and capability identifiers. All 12 former failures now report
+their existing option-specific diagnostics for LF and CRLF. All 531 staged
+Julia assertions pass.
+
 ## 2026-12-06 — align Julia staged host identity validation
 
 The Julia staged registry and cache match complete neutral identifiers and

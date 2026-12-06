@@ -9,7 +9,7 @@ answers:
 date: 2026-12-06
 status: verified-focused
 tags: [julia, staged-parsing, registry, identity, validation, startup]
-evidence: "JULIA-STARTUP-READING.2.13.1; 28 new assertions (21 baseline RED, seven controls), all 519 pass with the fix, neutral staged contract passes."
+evidence: "JULIA-STARTUP-READING.2.13.1/.2.13.3; 28 host assertions (21 RED), 12 authored LF/CRLF RED, all 531 Julia assertions and the neutral contract pass."
 reverify: "bash tools/run_julia_project_data.sh --project=julia --startup-file=no --history-file=no julia/test/staged_ast_enrichment_contract_test.jl"
 ---
 
@@ -30,13 +30,18 @@ progressive dispatch and MCP have separate validation contracts.
 
 ## Authored options
 
-Julia `.2.13.3` owns a separate compiler defect. `_action_staged_parse_job_options`
-in `julia/src/action/ActionParser.jl` still uses dollar-anchored regexes. An
-actual newline before the closing quote in either `spec` or `top` compiles and
-appears intact in the inert marker. The repaired host boundary rejects it when
-it prepares the staged job. Early rejection needs the compiler's existing
-option-specific diagnostic before a marker can be emitted. This observation
-does not establish any failure in the narrow function-body or progressive DSL.
+Julia `.2.13.3` requires whole-literal validation in
+`_action_staged_parse_job_options`. The existing option-specific diagnostic
+now fires during compilation for LF- and CRLF-suffixed `node_kind`,
+`payload_kind`, `spec`, `top`, `into` and required capability names. The
+12 new compiler cases failed on clean activation `01ef62e31` and pass with
+the change. Valid source, markers and enrichment continue through the existing
+carrier checks. The narrow function-body and progressive parsers have separate
+validators.
+
+Before this repair, an actual newline before the closing quote in either
+`spec` or `top` appeared intact in the inert marker. This first narrow probe
+uses the compiler and SDK execution directly:
 
 ```julia
 using LinkedSpecJulia
@@ -56,13 +61,20 @@ end
 ```
 
 Through `tools/run_julia_project_data.sh --project=julia`, the three rows print
-`"expr" "Expr"`, `"expr\n" "Expr"` and `"expr" "Expr\n"` with the host repair
-present. The Julia interpolation puts a newline in the actual DSL source.
+`"expr" "Expr"`, `"expr\n" "Expr"` and `"expr" "Expr\n"` on the compiler
+preimage with the host repair present. The Julia interpolation puts a newline
+in the actual DSL source. The current checked reproduction is the authored
+literal testset in `julia/test/staged_ast_enrichment_contract_test.jl`.
 
 ## Historical baseline from `.1.21`
 
 At activation `bd95e0fee7556b5e41d7899b7fcb437a2e3f0028`, the intake read
 `StagedAstEnrichment.jl` lines 489–1988 in six untruncated windows.
+The recorded checkpoint was 21/52 groups, 29,925 fragments and 1,087,600 bytes
+across twenty-seven finished files. Staged491, diagnostic Julia36/neutral14
+and neutral123/public129 passed. The intake preserved source, earlier repairs,
+history and ADR0115 controls. `.1.22` followed without a component/canonical
+gate or dependency build. The prior task summary remains in `01ef62e31`.
 
 The existing [[julia-staged-ast-enrichment-current-depth-authority]] and
 [[julia-staged-ast-enrichment-recursive-authority]] remain the architecture owners.

@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `0464344d469b8441624773aa269a2af9e80ae765` — clean activation for Julia staged host identity validation.
-- latest_completed_leaf: `JULIA-STARTUP-READING.2.13.1`, subject `JULIA-STARTUP-READING.2.13.1: align staged host identity validation`.
-- active_work_unit: `JULIA-STARTUP-READING.2.13.3` owns Julia authored staged options.
+- activation_commit: `01ef62e3151c10be4325fda775c1e5e1549b7187` — clean activation for Julia authored staged options.
+- latest_completed_leaf: `JULIA-STARTUP-READING.2.13.3`, subject `JULIA-STARTUP-READING.2.13.3: validate complete authored parse_job identifiers`.
+- active_work_unit: `JULIA-STARTUP-READING.2.6.1` owns Julia semantic observer error propagation.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Recur the authored newline probes and require complete compile-time validation of parse_job option literals.
+- next_action: Replay Julia action-mediated observer failures, identify the translating catches and preserve exact caller exceptions.
 - in_flight_uncommitted: None.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
-- current_home: `docs/knowledge/julia-staged-registry-pattern-boundaries.md` owns the next reproduction. Broader Julia .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2 and .2.2.2 and Dart .2.21.2 are tracked separately.
+- current_home: `docs/knowledge/julia-semantic-observer-action-failure-wrapping.md` owns the next reproduction. Broader Julia .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2 and .2.2.2 and Dart .2.21.2 are tracked separately.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

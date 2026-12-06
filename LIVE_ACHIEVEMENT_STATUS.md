@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Validate authored Julia `parse_job` options completely.
+Preserve semantic observer errors through Julia action-mediated calls.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.13.1 validates staged host identities and all allowed tops.
+JULIA-STARTUP-READING.2.13.3 validates complete authored `parse_job` identifiers.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.13.3 repairs newline-suffixed authored staged options.
+JULIA-STARTUP-READING.2.6.1 replays lost semantic observer error identity.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.13.3 — Rejects newline-suffixed authored `parse_job` identifiers during compilation.
 - JULIA-STARTUP-READING.2.13.1 — Aligns staged host identity validation with the neutral patterns.
 - JULIA-STARTUP-READING.2.12.1 — Rejects malformed selected-slot modes on hits and misses.
 - JULIA-STARTUP-READING.2.10.1 — Clips large array and string widths safely.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.13.3 repairs newline-suffixed authored staged options.
 - SUPPORTING-SOURCE-READING.2.16.1 — Prepares the self-contained RGX report and tracks removal of the temporary matcher.
 - SEXPR-DOCUMENT-INTEGRATION.3 — Verifies the long-string repair at the canonical boundary.
 - SEXPR-DOCUMENT-INTEGRATION.3.1 — Preserves long quoted strings and adds native recurrence.
-- SUPPORTING-SOURCE-READING.2.12.4 — Verifies attached-edge diagnostics and independent initialization.
 
 ## History
 
