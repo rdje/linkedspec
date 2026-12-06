@@ -1356,6 +1356,10 @@ example, `slice([1,2,3],1,9223372036854775807)` returns `[2,3]` and
 routes. See [Dart slice clipping](values-containers-and-flow-helpers.md#current-dart-slice-clipping)
 for Unicode and whole-input examples and the remaining admission scope.
 
+Julia also clips before constructing the end index. For a count of
+`9223372036854775807`, `drop_front([1,2], count)` returns `[]` and
+`[1,2].slice(1, count)` returns `[2]`. Array helpers return detached results.
+
 Array helpers are pure value helpers unless you use `set(...)` to store their result. For example, `sorted(parts)` does not sort `parts` in place. This is intentional: the rule text says when a working container changes.
 
 Array receiver-dot value chains are accepted for the same pure array helpers. The receiver is the first helper argument, except `join_values`, where `items.join_values(delim)` maps to the canonical `join_values(delim, items)` contract. The named mutating end methods `items.push_back(value)`, `items.push_front(value)`, `items.pop_back()`, and `items.pop_front()` return independent updated arrays; pop discards the removed element, and a continuation such as `.count()` consumes the update. An array-yielding expression-valued block can be the receiver too: `{ [3, 1, 2] }.sorted().join_values(",")`.

@@ -2408,13 +2408,12 @@ own literal, conversion and arithmetic repair with explicit supported limits;
 this does not promise arbitrary precision. Decimal-versus-scientific string
 spelling remains separately owned by startup `.55.2`.
 
-**Known Julia limitation — large slice counts:** with the valid integer count
-`9223372036854775807`, `drop_front([1,2], count)` throws a bounds error, while
-`slice([1,2], 1, count)` returns `[]` and `substr("ab", 1, count)` returns empty text.
-Perl returns `[]`, `[2]` and `"b"`, respectively. Count `2` works on both runtimes.
-Julia `.2.10.1/.2` own safe bounds arithmetic. These numeric and range failures
-are confirmed on native and reconstructed Julia sources; fresh generated/emitted
-Julia proof remains pending. Exact comparisons and replay:
+**Julia large slice counts — focused repair passing:** With the valid integer
+count `9223372036854775807`, `drop_front([1,2], count)` returns `[]`,
+`slice([1,2], 1, count)` returns `[2]`, and `substr("ab", 1, count)` returns `"b"`.
+Julia clips widths before building array or character indices. Native and
+JSON-restored controls pass. `.2.10.2` owns broader carrier verification and
+`.2.9` owns out-of-range numeric conversion. Exact comparisons and replay:
 `docs/knowledge/julia-large-number-and-slice-boundaries.md`.
 
 **Known Julia limitation — distinct callbacks can look recursive:** nested helper

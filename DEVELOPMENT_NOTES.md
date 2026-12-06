@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-06 — clip Julia array and string bounds before addition
+
+`drop_front` checks its count before forming an index. Array `slice` and
+character `substr` bound widths by the remaining length. The 144 native and
+restored assertions, 91 related assertions and six Perl reference assertions
+pass. The substring catalog now agrees with the existing explicit-null fixture.
+
 ## 2026-12-06 — enforce the Julia input_slice signature
 
 Action compilation and native runtime share the signature check. Native and

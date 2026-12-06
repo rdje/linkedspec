@@ -1278,28 +1278,37 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.10`
-  Status: `pending`
+  Status: `active`
   Goal: Make Julia array/string range arithmetic safe at large valid counts.
   Dependencies: Startup .3/.4/.5; .1.17 diagnostic intake; coordinate startup .60.2.
-  Evidence: Interpreter6863 adds count+1 before clipping in drop_front;6879/7114 add start+width before clipping in slice/substr. Int maximum wraps: drop_front throws BoundsError, while slice([1,2],1,max) returns [] and substr(ab,1,max) returns empty text. Perl Get returns [],[2],b respectively; ordinary count2 controls agree.
+  Evidence: Original and current tests in `docs/knowledge/julia-large-number-and-slice-boundaries.md`.
   Children: .2.10.1 range repair; .2.10.2 carrier/public recurrence.
   Acceptance: Bound counts before arithmetic/index construction, preserve zero-based starts, exact-end/beyond-end results, omitted counts, Unicode characters and source nonmutation. Inventory adjacent take/drop/slice helpers and integer conversion without silently saturating diagnostics; numeric representation remains .2.9.
-  Verification: `pending` repair; exact paired replay lives in docs/knowledge/julia-large-number-and-slice-boundaries.md.
-  Additional evidence: Reading .1.18 confirms typed input_slice clips width before addition at1420, preserving large-Int controls. Float-to-Int conversion remains .2.9; this positive typed route must remain intact.
+  Verification: .2.10.1 passes focused checks. Float conversion stays under .2.9.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.10.1`
-  Status: `pending`
-  Goal: Repair overflow-safe drop_front, array slice and substring bounds.
-  Dependencies: Startup .3/.4/.5; .1.17 committed; related source fully read.
-  Acceptance: Add RED/GREEN cases for ordinary/zero/omitted/negative/fractional counts, endpoint starts, Int endpoints and out-of-range numeric conversion. Clip or compare before addition, keep character-aware substring behavior, and prove helper/receiver source immutability. Retain exact errors where invalid values are contractually rejected.
-  Verification: `pending`
-  Commit: `pending`
+  Status: `done`
+  Activation commit: `fe96c8f8899d8d9408a4ad4268169619020dd211`.
+  Verification tier: `focused`
+  Focused checks: Native/restored RED/GREEN, substring, typed input slices, Perl and book.
+  Canonical trigger: Carrier closeout .2.10.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Clip counts before adding indices. Preserve Unicode, detachment, ordinary defaults and conversion errors.
+  Verification: 144 pass after 17 RED and 118 controls. Direct91, Perl6 and book pass. Corrected stale catalog null-width text against the existing substring fixture.
+  Commit: `JULIA-STARTUP-READING.2.10.1: clip array and string bounds before addition`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Native range errors and empty results.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Interpreter adds before clipping.
+  - [x] **FIX** — Check drop count and clip slice widths.
+  - [x] **ADDRESSED (verified)** — Native and restored values pass.
+  - [x] **NO REGRESSION** — Adjacent helpers and typed input slice pass.
+  - [x] **LOCKSTEP** — Handbook, Knowledge and live records.
 
 - ID: `JULIA-STARTUP-READING.2.10.2`
-  Status: `pending`
+  Status: `deferred`
   Goal: Verify range behavior across Julia carriers and portable examples.
-  Dependencies: .2.10.1; startup .60.2 equivalent-backend census.
+  Dependencies: .2.10.1 and startup .60.2. Resume broader verification after product repairs.
   Acceptance: Run independent helper/receiver native/reconstructed/generated/emitted/CLI controls, including empty and Unicode inputs. Compare supported reference ranges, preserve all earlier numeric findings and update book/Knowledge with canonical public/admission proof before closure.
   Verification: `pending`
   Commit: `pending`
@@ -2043,11 +2052,11 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 
 ## Current Frontier
 
-Callable selectors .2.1.1, attached switches .2.2.1 and input_slice arity .2.11.1 pass focused checks. Carrier proof remains tracked separately.
+Callable selectors .2.1.1, switches .2.2.1, bounds .2.10.1 and input_slice .2.11.1 pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.10.1` | `pending` | Repair Julia array and string bounds at large counts. |
+| 1 | `JULIA-STARTUP-READING.2.12.1` | `pending` | Validate selected-slot match mode before matching. |
 
 ## Decisions
 

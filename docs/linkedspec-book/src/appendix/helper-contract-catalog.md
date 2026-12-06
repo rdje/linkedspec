@@ -557,8 +557,14 @@ Complete text/regex domains, contextual use and portable admission remain separa
 - **Returns**: scalar
 - **Behavior**: Returns a substring of `value` starting at zero-based `start`. When `length` is supplied,
   returns at most that many characters; when omitted, returns from `start` through the end.
-- **Edge cases**: Returns undef if `value` or `start` is undef. Perl/Rust also return undef for an explicitly supplied undef length; an omitted length still selects through the end. Negative or non-integer `start` is normalized
-  to `0`; negative or non-integer `length` is normalized to `0`. Rust native/restored/plan controls retain eager operand order and these null/fractional boundaries; dedicated named-target regex mutation stays separate. Dart also normalizes fractional numeric offsets to zero, while preserving its current explicit-null-width-as-omitted and Boolean-offset-as-invalid-zero conventions. Julia also treats an explicit null width as omitted, but retains its current Boolean offset1. Lua on available PUC5.5.1/LuaJIT preserves the same null-width-as-omitted/Bool-invalid0 conventions as Dart. Lua now clips a large positive width before addition: `substr("abc",1,9223372036854775807)` gives `"bc"` on both hosts; Dart/Julia large-slice arithmetic has separate open owners. These input domains differ across backends and remain scheduled for reconciliation before portable admission; large-slice overflow remains separately tracked. Other backend domain/admission checks remain open.
+- **Edge cases**: Returns undef if `value` or `start` is undef. In the verified optional-argument forms,
+  an explicitly supplied undef length returns undef and an omitted length selects through the end.
+  Negative or fractional `start` and `length` are normalized to `0`. See the
+  [optional argument controls](../dsl/value-container-flow-helper-reference.md#scalar-normalization-helpers)
+  for Boolean offsets and the verified runtime scope. Dart, Julia and the available PUC Lua and LuaJIT
+  hosts clip a large positive width before addition. `substr("abc",1,9223372036854775807)` gives `"bc"`.
+  Julia clips by characters, so `substr("a🙂é",1,9223372036854775807)` gives `"🙂é"`.
+  Out-of-range Julia numeric conversion retains a separate repair owner.
 - **Example**: over `/(\S+)/`, `substr(entry_group(0), 1, 3)` on `abcdef` → `["bcd"]`.
 
 ### `substr(target, pattern, replacement, flags)` / `regex_subst(...)`

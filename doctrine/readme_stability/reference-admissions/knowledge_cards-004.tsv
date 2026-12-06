@@ -14,7 +14,7 @@ docs/knowledge/julia-implicit-blind-iteration-collections.md	TYPE-REFERENCE-BOOK
 docs/knowledge/julia-index-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b66a5c6c15684f94597e26a14024a17df686b33a0c7c454fe31fda76c5175d9a
 docs/knowledge/julia-input-slice-arity-and-count-boundaries.md	JULIA-STARTUP-READING.2.11.1	a3e3daf99e2db37be0950faed858ff3086d85dc0033229728dc59cff583cb76f
 docs/knowledge/julia-key-count-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.75.4	02863e45a7a14621769d9819e0f385b4b37daad18080806e9b6e57b3a24e7561
-docs/knowledge/julia-large-number-and-slice-boundaries.md	JULIA-STARTUP-READING.2.21.1	21cb006158a82f4168625f74a6c775f3beb42554195d1e4543c830ab83e98e6f
+docs/knowledge/julia-large-number-and-slice-boundaries.md	JULIA-STARTUP-READING.2.10.1	28df7c2707c232c352c29cb0bbbc671c20de52689f639eb0cbdd6dc056571d97
 docs/knowledge/julia-length-result-guards.md	TYPE-REFERENCE-BOOK.1.2.23.3.75.4	d8e484ca8e070643606e7c151b37ede2b1675b3913dad33dd664d9ff6ef5cd84
 docs/knowledge/julia-lexical-result-source-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	54c3835cb1a0a01c8bacc1d7d3bc36f88640a212053d921dc9bfbab4de85a5d9
 docs/knowledge/julia-live-recognition-progress.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	99e88650093684cd11362049dfc7730086f555624c19dc29247b88637826b0ad

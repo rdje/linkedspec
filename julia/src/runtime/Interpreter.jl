@@ -8200,8 +8200,8 @@ function _call_runtime_array_drop(values, front::Bool)
     count = _runtime_nonnegative_int(length(values) >= 2 ? values[2] : nothing)
     count = count === nothing ? 1 : count
     if front
-        start = min(length(items) + 1, count + 1)
-        return items[start:end]
+        count >= length(items) && return Any[]
+        return items[count + 1:end]
     end
     stop = max(0, length(items) - count)
     return items[1:stop]
@@ -8216,7 +8216,7 @@ function _call_runtime_array_slice(values)
     if start >= length(items)
         return Any[]
     end
-    stop = min(length(items), start + width)
+    stop = start + min(width, length(items) - start)
     return items[start + 1:stop]
 end
 
@@ -8463,7 +8463,7 @@ function _call_runtime_substr(values)
     if start >= length(chars)
         return ""
     end
-    stop = width === nothing ? length(chars) : min(length(chars), start + width)
+    stop = width === nothing ? length(chars) : start + min(width, length(chars) - start)
     return String(chars[start + 1:stop])
 end
 

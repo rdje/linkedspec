@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Repair Julia array and string bounds at large counts.
+Validate Julia selected-slot matching modes.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.11.1 enforces two positional input_slice arguments before effects.
+JULIA-STARTUP-READING.2.10.1 clips Julia array and string bounds before arithmetic.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.10.1 replays array and string helpers with large valid widths.
+JULIA-STARTUP-READING.2.12.1 replays invalid selected-slot modes on hits and misses.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.10.1 — Clips large array and string widths safely.
 - JULIA-STARTUP-READING.2.11.1 — Rejects invalid input_slice signatures before operand effects.
 - JULIA-STARTUP-READING.2.1.1 — Rejects retired selectors inside explicit and contextual callable bodies.
 - JULIA-STARTUP-READING.2.2.1 — Preserves complete switch bodies and rejects duplicate defaults.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.10.1 replays array and string helpers with large valid w
 - SUPPORTING-SOURCE-READING.2.12.4 — Verifies attached-edge diagnostics and independent initialization.
 - REPO-HYGIENE.31 — Retires six superseded book renders with an exact reviewed plan.
 - SEXPR-DOCUMENT-INTEGRATION.3.0 — Confirms the Rust long-string rejection and schedules the shared grammar repair.
-- SUPPORTING-SOURCE-READING.2.3 — Verifies function captures, complete bodies and primary registration at the canonical boundary.
 
 ## History
 

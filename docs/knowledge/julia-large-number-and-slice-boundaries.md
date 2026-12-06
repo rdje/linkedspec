@@ -1,6 +1,6 @@
 ---
 id: julia-large-number-and-slice-boundaries
-title: Julia wraps integer arithmetic loses large finite results and overflows slice bounds
+title: Julia clips array and string bounds before addition while numeric conversion remains open
 answers:
   - "can Julia numeric helpers wrap signed integers"
   - "why does Julia adding zero to a large finite number return nothing"
@@ -9,13 +9,33 @@ answers:
   - "why does Julia substr return empty for a large valid width"
   - "which tasks own Julia numeric and slicing boundary repairs"
 date: 2026-09-11
-status: confirmed-open
+status: bounds repair focused-verified; numeric arithmetic and broader carriers remain open
 tags: [julia, numeric, overflow, slice, bounds, scalar-text, startup]
-evidence: "JULIA-STARTUP-READING.1.17; activation 975c78a30550f875a24ef17f29ad4e9bd77ff61d; 128 native/reconstructed assertions and 64 Perl assertions across 16 Get controls; .2.9/.2.10 repair ownership"
-reverify: "Run the managed Julia and Perl fences below; compare exact pre-repair values/kinds and stage boundaries."
+evidence: "JULIA-STARTUP-READING.2.10.1 repairs drop_front, slice and substr at large supported counts. New native/restored suite passes 144 assertions; directly related suites pass 91. Current Perl reference passes six assertions."
+reverify: "bash tools/run_julia_project_data.sh --project=julia --startup-file=no --history-file=no julia/test/slice_bounds_test.jl"
 ---
 
-# Numeric and bounds failures beyond the finite fixture
+## December 6 bounds repair
+
+`drop_front` returns an empty Array when its count covers the source. Array
+`slice` and character `substr` clip widths against the remaining suffix before
+adding the start. With width `9223372036854775807`, `slice([1,2], 1, width)`
+returns `[2]` and `substr("a🙂é", 1, width)` returns `"🙂é"`.
+
+The focused suite verifies direct and receiver calls, maximum and adjacent counts,
+omitted and invalid counts, Unicode, end and empty boundaries, and source
+detachment. Its baseline recorded 118 passing assertions, 14 wrong results and
+three native drop exceptions that stopped those rows before reconstruction.
+The repaired suite completes all 144 assertions, including both routes for the
+drop controls. The optional substring and typed input slice suites pass 91 more.
+The existing optional-argument fixture confirms that explicit null width
+returns null. The helper catalog now reflects that result.
+
+Float-to-integer conversion for unrepresentable counts remains under `.2.9`.
+The controls retain the existing conversion error. `.2.10.2` owns broader
+carrier verification.
+
+## Original September 11 numeric and bounds failures
 
 All cases use input x and the same zero-regex Top action edge to Done's /x/.
 Native and SpecFile-JSON Julia agree. Perl Get generates and executes each parser,
@@ -71,7 +91,7 @@ and uniform 11/7/6/8 also pass; their finite cases do not cover these magnitudes
 The initial probe used only integer spelling for 1e20, so compile rejection hid
 runtime normalization; the decimal and numeric-string controls separate the causes.
 
-## Exact Julia replay
+## Exact Julia replay on the historical source
 
 ```bash
 bash tools/run_julia_project_data.sh --project=julia --startup-file=no --history-file=no - <<'JULIA_BOUNDARY_ASSERT17'
