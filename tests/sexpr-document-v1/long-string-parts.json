@@ -1,0 +1,8 @@
+[
+  {"text": "a", "repeat": 100},
+  {"text": "a", "repeat": 128},
+  {"text": "a", "repeat": 4096},
+  {"text": "αβ", "repeat": 300},
+  {"text": "\\\"\\\\", "repeat": 160},
+  {"text": "line one\r\nline two\\\nline three", "repeat": 1}
+]

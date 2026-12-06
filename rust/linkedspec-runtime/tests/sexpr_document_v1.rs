@@ -4,11 +4,13 @@ use linkedspec_core::validation::validate;
 use linkedspec_runtime::RuntimeDiagnosticOutputExecutionError;
 use linkedspec_runtime::engine::{Engine, ExecutionOptions};
 use linkedspec_runtime::spec_parser::parse_spec_with_user_functions;
-use serde_json::Value;
+use serde_json::{Value, json};
 
 const SOURCE: &str = include_str!("../../../specs/SExprDocumentV1.spec");
 const CONTRACT: &str = include_str!("../../../tests/sexpr-document-v1/contract.json");
 const ENTRY_PREFIX: &str = include_str!("../../../tests/sexpr-document-v1/entry-prefix.json");
+const LONG_STRING_PARTS: &str =
+    include_str!("../../../tests/sexpr-document-v1/long-string-parts.json");
 
 fn render_node(node: &Value) -> String {
     if node["kind"] == "list" {
@@ -85,4 +87,24 @@ fn authored_document_contract_roundtrips_and_reuses_one_engine_after_rejection()
             );
         }
     }
+
+    let parts: Value = serde_json::from_str(LONG_STRING_PARTS).unwrap();
+    let items = parts
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|part| {
+            let count = usize::try_from(part["repeat"].as_u64().unwrap()).unwrap();
+            let text = part["text"].as_str().unwrap().repeat(count);
+            json!({"kind": "string", "lexeme": format!("\"{text}\"")})
+        })
+        .collect::<Vec<_>>();
+    let form = json!({"kind": "list", "items": items});
+    assert_eq!(
+        engine
+            .execute_value(&render_node(&form), &options)
+            .expect("long quoted strings parse"),
+        json!({"format": "linkedspec-sexpr-v1", "forms": [form]}),
+        "long quoted strings retain their complete lexemes"
+    );
 }

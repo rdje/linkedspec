@@ -49,4 +49,16 @@ for _, row in ipairs(cases) do
     same_json(linkedspec.runtime_parse(engine, reuse.input).value, reuse.expected, row.id .. ": independent input after rejection")
   end
 end
+
+local parts = json.decode(read_file("tests/sexpr-document-v1/long-string-parts.json"))
+local form = json.harray({ kind = "list", items = json.array({}) })
+for index, part in ipairs(parts) do
+  form.items[index] = json.harray({
+    kind = "string", lexeme = '"' .. string.rep(part.text, part["repeat"]) .. '"',
+  })
+end
+same_json(linkedspec.runtime_parse(engine, render_node(form)).value,
+  json.harray({ format = "linkedspec-sexpr-v1", forms = json.array({ form }) }),
+  "long quoted strings retain their complete lexemes")
+
 print("SExprDocumentV1: 37 base + 14 prefix cases, 27 round trips and 24 post-rejection reuse checks PASS")

@@ -73,4 +73,28 @@ void main() {
       }
     });
   }
+
+  test('long quoted strings retain their complete lexemes', () {
+    final parts =
+        jsonDecode(
+              File(
+                '../tests/sexpr-document-v1/long-string-parts.json',
+              ).readAsStringSync(),
+            )
+            as List;
+    final form = {
+      'kind': 'list',
+      'items': [
+        for (final part in parts)
+          {
+            'kind': 'string',
+            'lexeme': '"${(part['text'] as String) * (part['repeat'] as int)}"',
+          },
+      ],
+    };
+    expect(engine.parse(renderNode(form)).value, {
+      'format': 'linkedspec-sexpr-v1',
+      'forms': [form],
+    });
+  });
 }

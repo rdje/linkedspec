@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `8ead77b20b1bc6eecbf08ef3a892a1afd5e03cfe` — clean activation for edge-body verification.
-- latest_completed_leaf: `SUPPORTING-SOURCE-READING.2.12.4`, subject `SUPPORTING-SOURCE-READING.2.12.4: verify fluent edge body ownership`.
-- active_work_unit: `SEXPR-DOCUMENT-INTEGRATION.3` owns valid long quoted strings in the shared document grammar.
+- activation_commit: `cbacbe88f4cc3ff22dda0c325e3dad1a2e7a2831` — clean activation for long-string repair.
+- latest_completed_leaf: `SEXPR-DOCUMENT-INTEGRATION.3.1`, subject `SEXPR-DOCUMENT-INTEGRATION.3.1: preserve long quoted strings`.
+- active_work_unit: `SEXPR-DOCUMENT-INTEGRATION.3` owns canonical long-string verification.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Add long-string recurrence and repair the shared document grammar across the five backends.
+- next_action: Verify the shared long-string repair at the canonical boundary under .3.
 - in_flight_uncommitted: None.
-- latest_checkpoint: Supporting .2.12.4 closes edge-body verification. .2.3 closes function grammar verification. .2.16 retains the upstream RGX reproduction.
-- current_home: `docs/tasks/SEXPR-DOCUMENT-INTEGRATION.md` and `docs/knowledge/sexpr-document-design.md` retain the Rust long-string reproduction and coverage gap.
+- latest_checkpoint: S-expression .3.1 passes the six-runtime contract and Rust file checks. Supporting .2.12.4 closes edge-body verification and .2.16 retains the upstream RGX reproduction.
+- current_home: `docs/tasks/SEXPR-DOCUMENT-INTEGRATION.md` and `docs/knowledge/sexpr-document-design.md` retain the reproduction and new long-string recurrence.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

@@ -47,7 +47,7 @@ docs/linkedspec-book/src/specs-and-corpora/ebnf-spec-walkthrough.md	TYPE-REFEREN
 docs/linkedspec-book/src/specs-and-corpora/lispish-spec-walkthrough.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	06cc2056aaddd80631878f99b75922c062f3e441562eed9233592cbae60d3c55
 docs/linkedspec-book/src/specs-and-corpora/portmap-spec-walkthrough.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	01dab1b4c29b4085e69aac5bed1de8e66256b1dfaa34ce3c56c3f43d1ad0fd95
 docs/linkedspec-book/src/specs-and-corpora/pplugin-spec-walkthrough.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	ddd3d22ccd28927c24e2a34db15f0bee2a940f6a8c3518252af402b7d7eb6b33
-docs/linkedspec-book/src/specs-and-corpora/sexpr-document-v1.md	SEXPR-DOCUMENT-INTEGRATION.3.0	cde37e1bac425be41f4dce4190addc72580db32ceaac89a2dc3868b32c8ac4cc
+docs/linkedspec-book/src/specs-and-corpora/sexpr-document-v1.md	SEXPR-DOCUMENT-INTEGRATION.3.1	c8aed7a295536477266aea0ecc84259b16e3ea4d7f9827c8aeb024e1f9dd3978
 docs/linkedspec-book/src/specs-and-corpora/shipped-specs-and-corpora.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	bd1667dd99133f5c6541eb9d6e127e8c529c05823b1e20829e78674d44ecad13
 docs/linkedspec-book/src/specs-and-corpora/tablegrep-spec-walkthrough.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	dfbe3a28ec0e9edb53d0ccd2af5a36c4bfb5521a258e7a7d1afd22b135edc982
 docs/linkedspec-book/src/user-model/blind-calls-and-parser-orchestration.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0ce7d3a854393ba7c06549b7d31ae2ea490fc1e73bc21030aa71bbfee2b8e223

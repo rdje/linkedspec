@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-06 — preserve long document strings
+
+The reported string pattern uses possessive plain runs separated by escaped
+units. Stock Rust rejects the new native recurrence. The fixed grammar passes
+all six runtime suites and native verification of accepted files, relocation
+and atomic rejection of an unterminated long string.
+
 ## 2026-12-06 — close fluent edge ownership verification
 
 Rust and Dart reject blocks attached to unsupported fluent edge calls at

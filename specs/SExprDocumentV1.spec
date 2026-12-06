@@ -31,7 +31,7 @@ LX { exit_now(1) }
 # The comment body runs to a line ending or EOF without a backend-specific anchor.
 Trivia: /[ \t\r\n\f\x0B]+|;[^\r\n]*(?:\r\n|\r|\n)?/
 
-String: /"((?:[^"\\]|\\[\s\S])*)"/
+String: /"[^"\\]*+(?:\\[\s\S][^"\\]*+)*+"/
 I.return(hash("kind", "string", "lexeme", entry_text()))
 
 Atom: /[^ \t\r\n\f\x0B()\[\]{}";]+/

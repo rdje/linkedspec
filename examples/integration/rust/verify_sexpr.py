@@ -24,9 +24,11 @@ def main():
     grammar = root / "specs/SExprDocumentV1.spec"
     contract_path = root / "tests/sexpr-document-v1/contract.json"
     prefix_path = root / "tests/sexpr-document-v1/entry-prefix.json"
+    long_parts_path = root / "tests/sexpr-document-v1/long-string-parts.json"
+    protected_inputs = (binary, grammar, contract_path, prefix_path, long_parts_path)
     scratch = Path(os.environ.get("LINKEDSPEC_SCRATCH_ROOT", root / ".linkedspec-data/scratch"))
     scratch.mkdir(parents=True, exist_ok=True)
-    for path in (binary, grammar, contract_path, prefix_path, scratch):
+    for path in (*protected_inputs, scratch):
         if path.stat().st_dev != root.stat().st_dev:
             parser.error(f"verification inputs and workspace must share the repository volume: {path}")
     contract = json.loads(contract_path.read_text(encoding="utf-8"))
@@ -39,7 +41,15 @@ def main():
     rejected = [case for case in cases if case["outcome"] == "reject"]
     assert (len(accepted), len(rejected)) == (27, 24)
     original_hashes = {path: hashlib.sha256(path.read_bytes()).hexdigest()
-                       for path in (binary, grammar, contract_path, prefix_path)}
+                       for path in protected_inputs}
+    long_parts = json.loads(long_parts_path.read_text(encoding="utf-8"))
+    long_lexemes = [f'"{part["text"] * part["repeat"]}"' for part in long_parts]
+    long_document = {
+        "format": contract["format"],
+        "forms": [{"kind": "list", "items": [
+            {"kind": "string", "lexeme": lexeme} for lexeme in long_lexemes
+        ]}],
+    }
     checks = []
     with tempfile.TemporaryDirectory(prefix="rust-sexpr-", dir=scratch) as temporary:
         workspace = Path(temporary)
@@ -74,9 +84,17 @@ def main():
             checks.append(label)
 
         files = {case["id"]: fixture(case["id"] + ".sexp", case["input"]) for case in cases}
-        run("27 authored documents / one engine", binary,
-            ["--grammar", grammar, *(files[case["id"]] for case in accepted)],
-            expected=[case["expected"] for case in accepted])
+        long_file = fixture("long-strings.sexp", "(" + " ".join(long_lexemes) + ")\n")
+        accepted_files = [files[case["id"]] for case in accepted] + [long_file]
+        accepted_values = [case["expected"] for case in accepted] + [long_document]
+        run("authored documents and long strings / one engine", binary,
+            ["--grammar", grammar, *accepted_files], expected=accepted_values)
+        longest = max(long_lexemes, key=len)
+        unterminated = fixture("unterminated-long-string.sexp", "(valid)\n(" + longest[:-1] + ")\n")
+        run("unterminated long string / no partial value", binary,
+            ["--grammar", grammar, unterminated], failure=True,
+            error_fields={"type": "document_parse_error", "input": str(unterminated),
+                          "cause": {"type": "runtime_exit_now", "status": 1}})
         published = fixture("published-document.sexp", '(v 1 "1")\n(done)\n')
         run("published file example", binary, ["--grammar", grammar, published], expected=[{
             "format": "linkedspec-sexpr-v1", "forms": [
@@ -151,8 +169,8 @@ def main():
             [files[good["id"]], files["empty"]], expected=[good["expected"], {"format": contract["format"], "forms": []}])
         moved = workspace / "relocated application 雪"
         bundle.rename(moved)
-        run("relocated / all authored valid files", moved / binary.name,
-            [files[case["id"]] for case in accepted], expected=[case["expected"] for case in accepted])
+        run("relocated / authored valid files and long strings", moved / binary.name,
+            accepted_files, expected=accepted_values)
         assert hashlib.sha256((moved / binary.name).read_bytes()).hexdigest() == original_hashes[binary]
         assert hashlib.sha256((moved / "specs/SExprDocumentV1.spec").read_bytes()).hexdigest() == original_hashes[grammar]
         # A caller-owned copy cannot replace a missing executable-relative asset.

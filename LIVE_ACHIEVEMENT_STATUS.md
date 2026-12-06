@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Repair long quoted strings in the shared s-expression document grammar.
+The completed long-string repair moves to canonical verification.
 
 ## Latest Completed Slice
 
-SUPPORTING-SOURCE-READING.2.12.4 verifies Rust and Dart fluent edge-body ownership.
+SEXPR-DOCUMENT-INTEGRATION.3.1 preserves long quoted strings across the supported runtimes.
 
 ## Next Action
 
-Verify long-string fixtures and repair the grammar under SEXPR-DOCUMENT-INTEGRATION.3.
+Verify the shared document grammar at the canonical boundary under SEXPR-DOCUMENT-INTEGRATION.3.
 
 ## Recent Completions
 
+- SEXPR-DOCUMENT-INTEGRATION.3.1 — Preserves long quoted strings and adds native recurrence.
 - SUPPORTING-SOURCE-READING.2.12.4 — Verifies attached-edge diagnostics and independent initialization.
 - REPO-HYGIENE.31 — Retires six superseded book renders with an exact reviewed plan.
 - SEXPR-DOCUMENT-INTEGRATION.3.0 — Confirms the Rust long-string rejection and schedules the shared grammar repair.
@@ -29,7 +30,6 @@ Verify long-string fixtures and repair the grammar under SEXPR-DOCUMENT-INTEGRAT
 - SUPPORTING-SOURCE-READING.2.12.2 — Diagnoses Dart detached blocks on explicit edges and dotted continuations.
 - SUPPORTING-SOURCE-READING.2.12.1 — Reports an explicit fluent edge's unowned block at the Rust source line.
 - SUPPORTING-SOURCE-READING.2.8 — Diagnoses unsupported contextual edge blocks with source location.
-- SUPPORTING-SOURCE-READING.2.3.3 — Preserves rest-only and fixed-prefix signatures with their bodies.
 
 ## History
 

@@ -41,4 +41,17 @@ end
             end
         end
     end
+
+    @testset "long quoted strings retain their complete lexemes" begin
+        parts = JSON3.read(
+            read(joinpath(REPO_ROOT, "tests", "sexpr-document-v1", "long-string-parts.json"), String),
+        )
+        items = [
+            Dict("kind" => "string", "lexeme" => "\"" * repeat(part.text, part.repeat) * "\"")
+            for part in parts
+        ]
+        form = Dict("kind" => "list", "items" => items)
+        @test runtime_parse(engine, _sexpr_v1_render(form)).value ==
+              Dict("format" => "linkedspec-sexpr-v1", "forms" => [form])
+    end
 end

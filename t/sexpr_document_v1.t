@@ -63,6 +63,22 @@ for my $case (@cases) {
     };
 }
 
+subtest 'long quoted strings retain their complete lexemes' => sub {
+    my $parts = $json->decode(read_text("$Bin/../tests/sexpr-document-v1/long-string-parts.json"));
+    my $form = {
+        kind => 'list',
+        items => [map {
+            {kind => 'string', lexeme => '"' . ($_->{text} x $_->{repeat}) . '"'}
+        } @$parts],
+    };
+    my $input = render_node($form);
+    my $value = eval { $parser->(\$input) };
+    is($@, '', 'long quoted strings parse');
+    is($json->encode($value), $json->encode({
+        format => 'linkedspec-sexpr-v1', forms => [$form],
+    }), 'exact tagged document');
+};
+
 subtest 'EOF alone cannot establish full recognition' => sub {
     my $unsafe = $source;
     my $removed = ($unsafe =~ s/ -> Invalid \{ exit_now\(1\) \}\n//g);

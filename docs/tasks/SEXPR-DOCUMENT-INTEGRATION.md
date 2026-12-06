@@ -6,7 +6,7 @@
 - Status: `active`
 - Roadmap lane: `Native integration / ARCHOGEN and SEMULITH document reports`
 - Created: `2026-09-23`
-- Last updated: `2026-12-05`
+- Last updated: `2026-12-06`
 - Owner: repo-local workflow
 - Intake owners: `SESSION-STARTUP-READING.83.2.3` and `.83.3`
 
@@ -80,9 +80,9 @@ and admitted native files for ARCHOGEN/LS-002 and LS-003 and SEMULITH/LS-002.
 - ID: `SEXPR-DOCUMENT-INTEGRATION.3`
   Status: `pending`
   Goal: Accept valid long quoted strings through the shipped complete-document grammar.
-  Children: `.3.0`
-  Dependencies: Begin after SUPPORTING-SOURCE-READING.2.12.4.
+  Children: `.3.0`, `.3.1`
   Acceptance: Preserve exact 100-, 128- and 4096-character lexemes, Unicode, escapes and multiline input. Retain malformed-input rejection and verify all backends.
+  Verification: Run canonical CI after the focused repair.
   Commit: `pending`
 
 - ID: `SEXPR-DOCUMENT-INTEGRATION.3.0`
@@ -97,20 +97,32 @@ and admitted native files for ARCHOGEN/LS-002 and LS-003 and SEMULITH/LS-002.
   Evidence: The proposed grammar returned exact 128- and 4096-character lexemes on the same Rust CLI. Both Rust verifiers share 51 cases with a longest quoted lexeme of 11 characters.
   Commit: `SEXPR-DOCUMENT-INTEGRATION.3.0: track Rust long-string rejection`.
 
+- ID: `SEXPR-DOCUMENT-INTEGRATION.3.1`
+  Status: `done`
+  Activation commit: `cbacbe88f4cc3ff22dda0c325e3dad1a2e7a2831`.
+  Verification tier: `focused`
+  Focused checks: Matched Rust RED/GREEN, six runtime suites, native file verifier and book.
+  Canonical trigger: Parent `.3` and final clean push.
+  Claim verification: none: Exact parse and rejection cases.
+  Goal: Adopt the verified quoted-string pattern and extend native recurrence from shared authored input parts.
+  Verification: `bin/linkedspec` routes confirm the pattern. Stock Rust fails the new recurrence. Six native suites and the file verifier pass.
+  Commit: `SEXPR-DOCUMENT-INTEGRATION.3.1: preserve long quoted strings`.
+
+  Acceptance Checklist (.3.1):
+  - [x] **REPRODUCE / ISSUE** — Stock Rust rejects the 128-character string.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Repetition in the document grammar's `String` pattern triggers the rejection.
+  - [x] **FIX** — Use possessive plain runs and escaped units.
+  - [x] **ADDRESSED (verified)** — Exact long lexemes across six runtimes.
+  - [x] **NO REGRESSION** — Native files, malformed long input and relocation pass.
+  - [x] **LOCKSTEP** — Handbook and shared authored recurrence.
+
 ## Current Frontier
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `SEXPR-DOCUMENT-INTEGRATION.3` | `pending` | Repair the confirmed Rust long-string rejection after edge-body verification. |
-
-## Decisions
-
-- `2026-09-23`: Activate from clean `77d7b3db1`; its canonical receipt, post-commit pointer check and zero-byte brief are verified.
-- `2026-09-23`: The startup root is exactly 8,000 lines. Keep its stable intake IDs and delegate the remaining semantic work here, following the existing separate execution-tree pattern. No history is removed, no partition infrastructure is changed and no ceiling is increased.
-- `2026-09-23`: Keep the old `lispish_file` consumer independently usable. The new consumer returns the grammar's tagged native value without reconstructing token kinds or imposing the old adapter's depth limit.
-- `2026-09-23`: The final admission leaf owns formal startup-parent closeout. Its technical prerequisites remain every completed implementation committed at a clean boundary; delivery .1 is an ordinary focused example/test/documentation leaf.
+| 1 | `SEXPR-DOCUMENT-INTEGRATION.3` | `pending` | Close the focused long-string repair with canonical verification. |
 
 ## History
 
-Original status, verification and commit chronology: `9c2561577:docs/tasks/SEXPR-DOCUMENT-INTEGRATION.md`.
+Original decisions, status, verification and commit chronology: `9c2561577:docs/tasks/SEXPR-DOCUMENT-INTEGRATION.md`.
 RGX bootstrap and downstream acceptance retain their separate owners.
