@@ -341,6 +341,12 @@ examples and ownership are in the entry-consistency card above.
 form whose second operand is exactly a statically named `call(Rule)`. The call is not evaluated before the
 checkpoint; it runs once inside the transaction and keeps the familiar explicit child-dispatch spelling.
 
+Julia validates the token before entering that child. A missing token reports
+`recognition_token_expected` without a child-entry or selected-slot event.
+A second attempt on a staged token reports `recognition_attempt_count` before
+the second child would run. A committed or rolled-back token also fails before
+child entry. A valid action-edge attempt uses the same authored child selection.
+
 The return from `recognize_once` is a strict match boolean, not the child payload. The payload stays staged in the
 token until `recognition_commit`, so a successful child result of `false`, `0`, an empty string, or `undef` remains
 distinguishable from no match. Commit invalidates the token before exposing the payload. Rollback is statement-only;

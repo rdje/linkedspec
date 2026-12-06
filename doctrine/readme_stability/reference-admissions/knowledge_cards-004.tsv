@@ -60,7 +60,7 @@ docs/knowledge/julia-reading-commit-closeout-audit.md	TYPE-REFERENCE-BOOK.1.2.20
 docs/knowledge/julia-reading-history-capacity-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	7560fd849edf15f05f887b7317d526eb8d9aa404f3d70f72a081c6c94a000862
 docs/knowledge/julia-reading-history-capacity-proposal.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	e1ba0fe806d8ea5b3b4279c5f20f51fcfd9a189fe93edc7268ad14c9ed3ca418
 docs/knowledge/julia-receiver-string-bridge-guards.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	54af89bd1109850431a30f4e98f9a6dc713301c0563d90280eedfaa8863b1247
-docs/knowledge/julia-recognition-attempt-preflight-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	9cd2aada414deb35b55022a886cc24380f124f6787a6da6dd26804d9dc6f0f9b
+docs/knowledge/julia-recognition-attempt-preflight-gap.md	JULIA-STARTUP-READING.2.7.1	559b890a5e7d53a90a4bd73cff76ea29b93d3cbe0a43d66a0084f181290bb56b
 docs/knowledge/julia-recognition-effect-integration-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6b9aa2442e2c23c945b935a817a1cb45aa7fd36c81cc7ab4c5fc6163db4fd6c9
 docs/knowledge/julia-recognition-transaction-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	92a996dbb4ebd7d3d0ada412af6a62971ae518850983f1d383dcf7199f6ddab7
 docs/knowledge/julia-recognition-transaction-dormant-red.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	36b405b1c4c6492cdcdc2a22b1aae069ef443f884652d3b8cba8cad3980c4f39

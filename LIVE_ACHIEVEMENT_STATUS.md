@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Validate Julia recognition attempt authority before child dispatch.
+Validate complete Julia progressive parser identities and fingerprints.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.6.1 preserves semantic observer errors through action calls.
+JULIA-STARTUP-READING.2.7.1 validates recognition attempts before child dispatch.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.7.1 validates recognition attempts before executing the child.
+JULIA-STARTUP-READING.2.5.1 replays progressive identity, top and fingerprint validation.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.7.1 — Rejects invalid recognition attempts before child dispatch.
 - JULIA-STARTUP-READING.2.6.1 — Preserves the observer's original failure and stack through action calls.
 - JULIA-STARTUP-READING.2.13.3 — Rejects newline-suffixed authored `parse_job` identifiers during compilation.
 - JULIA-STARTUP-READING.2.13.1 — Aligns staged host identity validation with the neutral patterns.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.7.1 validates recognition attempts before executing the 
 - REPO-HYGIENE.32 — Reclaims about 702 MiB in superseded local review outputs.
 - SUPPORTING-SOURCE-READING.2.16.2.1 — Records RGX ownership and the reported candidate checks.
 - SUPPORTING-SOURCE-READING.2.16.1 — Prepares the self-contained RGX report and tracks removal of the temporary matcher.
-- SEXPR-DOCUMENT-INTEGRATION.3 — Verifies the long-string repair at the canonical boundary.
 
 ## History
 

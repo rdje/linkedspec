@@ -1127,27 +1127,41 @@ function _runtime_recognition_token(
 end
 
 function _runtime_recognition_attempt!(
+    engine::LinkedSpecRuntimeEngine,
+    expr::ActionRecognizeOnceExpr,
     context::_RuntimeExecutionContext,
     rule_label::String,
-    slot::String;
-    matched::Bool,
-    payload,
+    current_edge,
 )
     frame = _runtime_recognition_frame(context, rule_label)
     token = _runtime_recognition_token(
         context,
         frame,
-        slot,
+        expr.token,
         "$rule_label:recognize_once",
     )
-    return RecognitionTransaction.attempt!(
+    RecognitionTransaction._preflight_attempt!(
+        context.recognition_authority,
+        frame.authority_frame,
+        token.authority_token,
+    )
+
+    edge_selects_child = current_edge !== nothing && current_edge.target.label == expr.rule
+    child = _with_runtime_recognition_progress_scope(context, rule_label) do
+        edge_selects_child ?
+            _execute_runtime_action_edge_child!(engine, current_edge, context) :
+            _execute_runtime_rule!(engine, expr.rule, 0, context)
+    end
+    matched = RecognitionTransaction.attempt!(
         context.recognition_authority,
         frame.authority_frame,
         token.authority_token;
-        matched = matched,
-        payload = payload,
+        matched = child.matched,
+        payload = child.value,
         state = _runtime_recognition_frame_state(context, rule_label),
     )
+    context.retv = child.value
+    return matched
 end
 
 function _runtime_recognition_commit!(
@@ -4152,21 +4166,7 @@ function _evaluate_runtime_action_expr!(
             "in rule '$rule_label'",
         ))
     elseif expr isa ActionRecognizeOnceExpr
-        target_index = current_edge !== nothing &&
-            current_edge.target.label == expr.rule ? current_edge.target.index : 0
-        child = _with_runtime_recognition_progress_scope(context, rule_label) do
-            current_edge !== nothing && current_edge.target.label == expr.rule ?
-                _execute_runtime_action_edge_child!(engine, current_edge, context) :
-                _execute_runtime_rule!(engine, expr.rule, target_index, context)
-        end
-        context.retv = child.value
-        return _runtime_recognition_attempt!(
-            context,
-            rule_label,
-            expr.token;
-            matched = child.matched,
-            payload = child.value,
-        )
+        return _runtime_recognition_attempt!(engine, expr, context, rule_label, current_edge)
     elseif expr isa ActionObserveRecognitionExpr
         _assert_runtime_receiver_mutation_writable!(
             engine,

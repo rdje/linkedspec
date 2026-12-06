@@ -2425,16 +2425,12 @@ reconstructed sources agree; fresh generated/emitted defect reproduction remains
 pending. The separate `map_leaves!` receiver-write guard remains unchanged.
 Exact examples and replay: `docs/knowledge/julia-callback-helper-recursion-identity-gap.md`.
 
-**Known Julia limitation — recognition checks happen after the child runs:**
-`recognize_once(tx, call(Child))` enters Child before checking whether `tx` exists
-and still permits an attempt. A missing token therefore produces a child slot
-event before `recognition_token_expected`. Repeating an attempt, including after
-commit, runs the child again before reporting the token error. A one-character
-Child on input `xx` proves both matches at positions 1 and 2. A valid checkpoint,
-single attempt and commit returns `ok` with only the first child match.
-Julia `.2.7.1/.2.7.2` own validation before child execution and static-sequence/carrier
-verification. Native and generated-plan conveniences agree; fresh emitted routes
-and enabled trace behavior remain unmeasured. Exact replay:
+**Julia recognition attempt validation — focused repair passing:**
+`recognize_once(tx, call(Child))` validates the token before entering `Child`.
+Missing, repeated and post-terminal attempts preserve the existing diagnostic
+without another child slot or cursor advance. A valid attempt remains a strict
+match boolean, and commit can still return a falsey child payload. Julia `.2.7.2`
+owns static-sequence reconciliation and broader carrier verification. Exact replay:
 `docs/knowledge/julia-recognition-attempt-preflight-gap.md`.
 
 **Julia observer errors inside action calls — focused repair passing:** when

@@ -1,23 +1,45 @@
 ---
 id: julia-recognition-attempt-preflight-gap
-title: Julia validates recognition tokens after executing their requested child
+title: Julia validates recognition tokens before executing their requested child
 answers:
   - "does Julia validate a recognition token before child execution"
   - "can Julia recognize_once run a child with a missing token"
   - "does Julia execute a second child before rejecting a repeated recognition attempt"
   - "what happens when Julia recognize_once uses a committed token"
   - "which task owns Julia recognition attempt preflight"
-date: 2026-09-11
-status: confirmed-open
+date: 2026-12-06
+status: verified-focused
 tags: [julia, recognition, transaction, token, observation, JULIA-STARTUP-READING]
-evidence: "JULIA-STARTUP-READING.1.15; activation 867f5cc8be3699fbd0cab40fd3c02988d97a6258; Interpreter3856-3871 and1039-1075; RecognitionTransaction770-801; 80 assertions across16 source/route combinations"
-reverify: "Run JULIA_TOKEN_PREFLIGHT15 below; assertions describe pre-repair child execution before rejection."
+evidence: "JULIA-STARTUP-READING.2.7.1; direct baseline 12 failures and 38 controls at 3f1c3061e. All 300 recognition, 234 progress and 30 observation assertions pass after repair."
+reverify: "bash tools/run_julia_project_data.sh --project=julia --startup-file=no --history-file=no julia/test/recognition_transaction_contract_test.jl"
 ---
 
-# Attempt checks follow child execution
+# Recognition attempt validation precedes child execution
 
-`ActionRecognizeOnceExpr` dispatches the requested child, assigns `context.retv`,
-and only then calls `_runtime_recognition_attempt!`. That adapter first looks up
+`recognize_once` looks up and validates its token before entering the requested
+child. The check shares ownership and status validation with `attempt!`.
+It consumes no attempt on success. Invalid staged or wrong-owner uses still
+restore and invalidate through the existing authority. After valid dispatch,
+`attempt!` stages the match and payload, and the caller records the child value.
+
+The focused checks use an AND child matching one `x` per call. A missing token
+produces no Child event. A repeated attempt or use after commit or rollback adds
+no second Child event. Native enabled trace and validated plans preserve the
+original diagnostics. A matching child can still commit `false`, and the miss
+path still rolls back. The authored action-edge tests show that a valid
+attempt selects Child once, while a missing token leaves only the prior Top
+slot observation. Authority tests verify cursor, boundary and marks for valid
+preflight and invalid staged, terminal and wrong-invocation calls.
+
+Static sequence validation and broader carrier checks stay under `.2.7.2`.
+
+## Historical baseline from `.1.15`
+
+At activation `867f5cc8be3699fbd0cab40fd3c02988d97a6258`, the intake proved
+80 assertions across 16 combinations. The diagnostic below pins that baseline.
+
+`ActionRecognizeOnceExpr` dispatched the requested child, assigned `context.retv`,
+and only then called `_runtime_recognition_attempt!`. That adapter first looked up
 the token slot, then the private authority checks token ownership/status and
 whether an attempt already happened. These checks run too late to prevent an
 invalid request from entering the child.

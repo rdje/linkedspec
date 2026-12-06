@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-06 — validate Julia recognition tokens before child dispatch
+
+`recognize_once` shares the token check used by staging, before explicit child
+dispatch. Valid preflight consumes no attempt. Invalid staged and wrong-owner
+tokens retain the authority's original invalidation and restoration semantics.
+
 ## 2026-12-06 — preserve Julia semantic observer failures through action calls
 
 Julia consults the invocation-local observer failure before action and rule

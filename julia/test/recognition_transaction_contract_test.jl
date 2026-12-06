@@ -784,6 +784,114 @@ end
         @test runtime_parse(LinkedSpecRuntimeEngine(ordinary), "a").value == "ok"
     end
 
+    @testset "Attempt preflight preserves valid state and restores invalid staged state" begin
+        authority = _julia_recognition_authority("input.spec")
+        frame = JuliaRecognitionTransaction.enter_invocation(
+            authority;
+            rule = "Top",
+            origin = "preflight",
+            state = _julia_recognition_initial_state(),
+        )
+        snapshot = _julia_recognition_frame_state(authority, frame)
+        token = JuliaRecognitionTransaction.checkpoint(authority, frame, "preflight")
+        @test JuliaRecognitionTransaction._preflight_attempt!(authority, frame, token) === nothing
+        @test _julia_recognition_frame_state(authority, frame) == snapshot
+        @test JuliaRecognitionTransaction.attempt!(
+            authority, frame, token;
+            matched = true, payload = false, state = _julia_recognition_staged_state(),
+        )
+        _julia_recognition_expect_diagnostic(
+            "recognition_attempt_count",
+            () -> JuliaRecognitionTransaction._preflight_attempt!(authority, frame, token),
+            Dict("rule" => "Top", "origin" => "preflight", "count" => 2),
+        )
+        @test _julia_recognition_frame_state(authority, frame) == snapshot
+        _julia_recognition_expect_diagnostic(
+            "recognition_token_reused",
+            () -> JuliaRecognitionTransaction._preflight_attempt!(authority, frame, token),
+            Dict("rule" => "Top", "origin" => "preflight", "operation" => "attempt"),
+        )
+        @test _julia_recognition_frame_state(authority, frame) == snapshot
+
+        token = JuliaRecognitionTransaction.checkpoint(authority, frame, "preflight")
+        child = JuliaRecognitionTransaction.enter_invocation(
+            authority;
+            rule = "Child",
+            origin = "wrong owner",
+            state = _julia_recognition_staged_state(),
+        )
+        child_snapshot = _julia_recognition_frame_state(authority, child)
+        _julia_recognition_expect_diagnostic(
+            "recognition_cross_invocation",
+            () -> JuliaRecognitionTransaction._preflight_attempt!(authority, child, token),
+            Dict("rule" => "Child", "origin" => "wrong owner"),
+        )
+        @test _julia_recognition_frame_state(authority, child) == child_snapshot
+        @test _julia_recognition_frame_state(authority, frame) == snapshot
+        JuliaRecognitionTransaction.leave_invocation!(authority, child)
+        JuliaRecognitionTransaction.leave_invocation!(authority, frame)
+    end
+
+    @testset "Recognition attempt validates its token before child execution" begin
+        checkpoint = "tx = recognition_checkpoint(); "
+        attempt = "matched = recognize_once(tx, call(Child)); "
+        commit = "value = recognition_commit(tx); "
+        rollback = "recognition_rollback(tx); "
+        call = "return(recognize_once(tx, call(Child)))"
+        lifecycle = "Top::\n I"
+        action_edge = "Top::AND\n /p/ -> Child"
+        matched_body = checkpoint * attempt * "return(recognition_commit(tx))"
+        cases = (
+            ("matched", lifecycle, matched_body, "xx", [1], 1, nothing, false),
+            ("miss", lifecycle, checkpoint * attempt * rollback * "return(\"miss\")", "y", Int[], 0, nothing, "miss"),
+            ("missing", lifecycle, call, "xx", Int[], 0, "recognition_token_expected", nothing),
+            ("repeated", lifecycle, checkpoint * attempt * call, "xx", [1], 1, "recognition_attempt_count", nothing),
+            ("committed", lifecycle, checkpoint * attempt * commit * call, "xx", [1], 1, "recognition_token_expected", nothing),
+            ("rolled back", lifecycle, checkpoint * attempt * rollback * call, "xx", [1], 0, "recognition_token_expected", nothing),
+            ("selected action edge", action_edge, matched_body, "pxx", [2], 2, nothing, false),
+            ("missing on action edge", action_edge, call, "pxx", Int[], 1, "recognition_token_expected", nothing),
+        )
+        for (name, parent, body, input, slots, cursor, diagnostic, expected) in cases
+            @testset "$name" begin
+                source = "$parent { $body }\nChild::AND\n /x/\n E { return(false) }\n"
+                _, compiled = _julia_recognition_compile(source)
+                engine = LinkedSpecRuntimeEngine(compiled)
+                plan = build_generated_rule_plan(compiled)
+                trace = IOBuffer()
+                routes = (
+                    sink -> runtime_parse_with_trace(
+                        engine, input, trace_config_enabled(LinkedSpecTraceDebug);
+                        stdout_io = trace, semantic_observation_sink = sink,
+                    ).value,
+                    sink -> execute_generated_parser_v2(
+                        compiled, plan, input, "recognition-transaction/attempt-preflight.spec";
+                        semantic_observation_sink = sink,
+                    ),
+                )
+                for (run, error_type) in zip(routes, (RuntimeInterpreterException, GeneratedSourceException))
+                    events = RuntimeSemanticObservationEvent[]
+                    result = try
+                        run(event -> push!(events, event))
+                    catch error
+                        error
+                    end
+                    @test [event.position for event in events if
+                           event.event_kind == RuntimeSemanticRegexSlotSelected &&
+                           event.rule_label == "Child"] == slots
+                    @test count(event -> event.event_kind == RuntimeSemanticRuleResult, events) ==
+                          (diagnostic === nothing ? 1 : 0)
+                    if diagnostic === nothing
+                        @test result === expected
+                    else
+                        @test result isa error_type
+                        @test occursin("LINKEDSPEC_RECOGNITION_TRANSACTION_ERROR:$diagnostic", sprint(showerror, result))
+                    end
+                end
+                @test occursin("<- julia_runtime:rule rule=Top cursor=$cursor\n", String(take!(trace)))
+            end
+        end
+    end
+
     @testset "independently loaded emitted module uses the same runtime" begin
         _, compiled = _julia_recognition_compile(
             JULIA_RECOGNITION_AUTHORED_SOURCE,

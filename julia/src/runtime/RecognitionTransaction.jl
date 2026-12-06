@@ -767,17 +767,12 @@ function _token_for_operation(
     return state
 end
 
-"""Perform the token's one allowed attempt and stage its frame state."""
-function attempt!(
+function _attempt_token_state!(
     authority::RecognitionTransactionAuthority,
-    frame,
-    token;
-    matched::Bool,
-    payload,
-    state::RecognitionFrameState,
+    frame::_InvocationState,
+    token,
 )
-    frame_state = _frame_for_authority(authority, frame)
-    token_state = _token_for_operation(authority, frame_state, token, "attempt")
+    token_state = _token_for_operation(authority, frame, token, "attempt")
     if token_state.status != _ActiveUnattempted
         count = token_state.attempt_count + 1
         rule = token_state.rule
@@ -792,7 +787,26 @@ function attempt!(
             ),
         )
     end
+    return token_state
+end
 
+"""Reject invalid attempts before a caller enters the requested child."""
+function _preflight_attempt!(authority::RecognitionTransactionAuthority, frame, token)
+    _attempt_token_state!(authority, _frame_for_authority(authority, frame), token)
+    return nothing
+end
+
+"""Perform the token's one allowed attempt and stage its frame state."""
+function attempt!(
+    authority::RecognitionTransactionAuthority,
+    frame,
+    token;
+    matched::Bool,
+    payload,
+    state::RecognitionFrameState,
+)
+    frame_state = _frame_for_authority(authority, frame)
+    token_state = _attempt_token_state!(authority, frame_state, token)
     frame_state.frame_state = _copy_state(state)
     token_state.attempt_count = 1
     token_state.matched = matched

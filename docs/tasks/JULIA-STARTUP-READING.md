@@ -1196,26 +1196,37 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.7`
-  Status: `pending`
-  Goal: Validate recognition attempt authority before executing the child.
+  Status: `active`
+  Goal: Validate recognition attempts before child dispatch.
   Dependencies: Startup .3/.4/.5; .1.15 diagnostic intake.
-  Evidence: Interpreter3856-3871 invokes the child before _runtime_recognition_attempt! looks up the token at1062 and RecognitionTransaction.attempt! checks its state. Missing tokens emit a child slot before recognition_token_expected; repeated attempts emit a second slot before recognition_attempt_count; post-commit attempts emit a second slot before recognition_token_expected. Four public native/generated-plan direct/traced routes agree.
+  Evidence: `docs/knowledge/julia-recognition-attempt-preflight-gap.md`.
   Children: .2.7.1 attempt preflight; .2.7.2 static-sequence and carrier recurrence.
-  Acceptance: A missing, terminal or already-attempted token must not enter its requested child or emit that child's observations. Preserve valid falsey payloads, exactly one attempt, diagnostic precedence, existing rollback/unwind and no duplicate child execution. Effect closure .2.3 and startup .38 stale-snapshot restoration remain distinct owners.
-  Verification: `pending` repair; docs/knowledge/julia-recognition-attempt-preflight-gap.md owns80 exact diagnostic assertions and the bounded source mechanism.
+  Acceptance: Reject invalid tokens before child entry. Preserve falsey payloads, one attempt, diagnostics and unwind. Effect closure .2.3 and startup .38 are separate.
+  Verification: .2.7.1 focused. .2.7.2 broader.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.7.1`
-  Status: `pending`
-  Goal: Move recognition attempt validation ahead of child dispatch without consuming authority twice.
-  Dependencies: Startup .3/.4/.5; .1.15 committed; relevant source fully read.
-  Acceptance: Design one private preflight/attempt protocol covering missing, active-unattempted, staged, terminal and wrong-owner tokens. Add RED/GREEN assertions of child non-entry and unchanged event/cursor/mark state for rejected attempts; preserve valid child match/miss/falsey commit and primary errors. Reconcile implicit action-edge child memoization before selecting the implementation.
-  Verification: `pending`
-  Commit: `pending`
+  Status: `done`
+  Activation commit: `3f1c3061e34968e38fbc689446edcc38476f9d39`.
+  Dependencies: Startup and .1.15.
+  Verification tier: `focused`
+  Focused checks: Native/plan RED/GREEN, token state, repetition, observation, neutral and book.
+  Canonical trigger: .2.7.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Reject invalid attempts before execution. Preserve valid staging and edge memoization.
+  Verification: 12 RED/38 controls. Recognition300, progress234 and observation30 pass. Neutral and book pass. Replay in parent card.
+  Commit: `JULIA-STARTUP-READING.2.7.1: validate recognition attempts before child dispatch`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Invalid tokens still enter children.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Interpreter stages after dispatch.
+  - [x] **FIX** — Reuse authority checks before dispatch.
+  - [x] **ADDRESSED (verified)** — Invalid tokens cause no child effects.
+  - [x] **NO REGRESSION** — Valid values, marks and cursor pass.
+  - [x] **LOCKSTEP** — Book, Knowledge and live records.
 
 - ID: `JULIA-STARTUP-READING.2.7.2`
-  Status: `pending`
-  Goal: Close authored token-sequence and supported-carrier claims after attempt preflight repair.
+  Status: `deferred`
+  Goal: Verify authored sequences and all carriers after product repairs.
   Dependencies: .2.7.1; startup prerequisites.
   Acceptance: Reconcile the primary static linear-token requirement and defensive runtime checks for missing/repeated/post-terminal attempts. Verify native, reconstructed, generated-plan and fresh isolated emitted direct/traced routes, including action-edge calls and enabled observation/trace ordering. Retain neutral diagnostics and valid sequences; run designated canonical public/admission proof and update Knowledge/book without broadening transaction effects or changing terminal restoration ownership.
   Verification: `pending`
@@ -2104,11 +2115,11 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 
 ## Current Frontier
 
-Julia .2.1.1, .2.2.1, .2.6.1, .2.10.1, .2.11.1, .2.12.1, .2.13.1 and .2.13.3 pass focused checks.
+Julia .2.1.1, .2.2.1, .2.6.1, .2.7.1, .2.10.1, .2.11.1, .2.12.1, .2.13.1 and .2.13.3 pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.7.1` | `pending` | Validate attempt authority before child dispatch. |
+| 1 | `JULIA-STARTUP-READING.2.5.1` | `pending` | Validate whole progressive identities and fingerprints. |
 
 ## Decisions
 
