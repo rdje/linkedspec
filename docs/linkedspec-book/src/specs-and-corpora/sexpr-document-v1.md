@@ -170,11 +170,11 @@ compiled engine. The same suites assemble a document from
 `tests/sexpr-document-v1/long-string-parts.json` and compare every complete
 quoted lexeme. This covers 100-, 128- and 4,096-character ASCII strings,
 Unicode, repeated escapes, and multiline text. Perl also checks ActionIR
-readiness, the rejecting-edge mutation
-and the entry-prefix guard mutation. The canonical local gate runs this driver. The separate native Rust
-file verifier consumes all 51 cases and the long-string document as real files.
-It checks atomic rejection of an unterminated long string, UTF-8, multiple
-inputs, packaged assets and relocation. The integration guides also
+readiness and exercises mutations of the rejecting edge and entry-prefix guard.
+The canonical local gate runs this driver. The native Rust file verifier
+consumes all 51 cases and parses the long-string document again after relocating
+the application bundle. It checks atomic rejection of an unterminated long
+string, UTF-8, multiple inputs and packaged assets. The integration guides also
 provide public-loader replay commands: all 51 cases and 29 process groups run
 on each of the six runtime routes, including typed rejection, grammar UTF-8 and
 relative paths. These text-argument checks complement the Rust file checks;

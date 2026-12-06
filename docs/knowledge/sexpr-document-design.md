@@ -13,6 +13,7 @@ answers:
   - where is the native complete s-expression file consumer
   - how does sexpr_file report a rejected document and locate its grammar
   - what tests cover the Rust complete document grammar's long-string repair
+  - why did the historic objective audit reject the native long-string tests
 date: 2026-12-06
 status: native delivery admitted and long quoted strings verified across six runtimes
 tags: [s-expression, grammar, token-kind, validation, compatibility]
@@ -48,7 +49,13 @@ Its plain runs consume only characters other than quote and backslash.
 Escape units consume a backslash and the following character.
 `entry_text()` returns the complete quoted spelling. All six native
 runtime suites now build a long-string document from the same authored
-parts and compare the tagged lexemes exactly. `.3` owns canonical closeout.
+parts and compare the tagged lexemes exactly. `.3` binds this recurrence
+to the canonical receipt for the shared grammar.
+The historical objective audit initially rejected Dart's changed test source.
+The Dart, Julia and Lua test hashes in the objective checkpoint match the
+repair commit's first parent. `.3` admits those three exact test successors
+and keeps the prior sources for historical checks. Mutating any successor
+still fails the audit.
 
 Production .83.2.2 consumes all 37 authored cases across Perl/Rust/Dart/Julia/PUC Lua/LuaJIT,
 with 21 token-spelling round trips and 16 same-engine recovery checks per route.

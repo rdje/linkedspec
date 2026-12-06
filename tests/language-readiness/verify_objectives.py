@@ -323,10 +323,25 @@ PRODUCT_FIRST_IMAGES = (
      'e2a343f059c2837dba157605e2e74d6b2c2ae2fb91aeb8bc27814ea704a7589b',
      'cbc7cf2aeed28ddcdfd62636a9814ae3c31e1b7c8e3c9b5181a2f2cffb3d1cf0'),
 )
+SEXPR_STRING_REPAIR = 'a8af71b9cfdc5685a51d1b0b160c8843a460d7a7'
+SEXPR_STRING_PREDECESSOR = 'cbacbe88f4cc3ff22dda0c325e3dad1a2e7a2831'
+SEXPR_STRING_FIRST_IMAGES = (
+    ('dart/test/sexpr_document_v1_test.dart', SEXPR_STRING_PREDECESSOR,
+     'd9f894bb807afbe04d22bd5bdcfe6e8c7e240cda6d03bb865b6e87ae1ee74fed',
+     '59ccf749820e250170aec348365b51a69228332f7f9a920a9dca573c16bebfff'),
+    ('julia/test/sexpr_document_v1_test.jl', SEXPR_STRING_PREDECESSOR,
+     '5cc6236377eaea944d5e5466c80e651c917a5272754d770400fd26ed766eec32',
+     '3f388d1c290addad66e85ab0d098f589264a751242526fe1d70cfc65f0862493'),
+    ('lua/test/sexpr_document_v1_test.lua', SEXPR_STRING_PREDECESSOR,
+     '2ebd290a9ddb7f10c1ead3177f7b6eecc3e259e903ddd9ff9b3d84df7ffb79ab',
+     'd0a380be5c1a30d5248782d9c087755beb61e4c6670e36e22b052909205e52dd'),
+)
 _IMAGE_MODULE = None
 
 
-def product_first_image_admissions(records=PRODUCT_FIRST_IMAGES):
+def product_first_image_admissions(records=PRODUCT_FIRST_IMAGES, *,
+                                   owner='DART-STARTUP-READING.2.24.2',
+                                   revision=PRODUCT_IMAGE_COMMIT):
     # Feed authored declarations to the existing validated data interface.
     # Serialization stays in memory; no generated table or snapshot is retained.
     protected = set(RUST_NUMERIC_IMAGES) | {
@@ -335,8 +350,7 @@ def product_first_image_admissions(records=PRODUCT_FIRST_IMAGES):
     }
     require(not {row[0] for row in records} & protected,
             'product first image crosses existing evolution')
-    data = dict(schema_version=1, owner='DART-STARTUP-READING.2.24.2',
-        activation_commit=PRODUCT_IMAGE_COMMIT,
+    data = dict(schema_version=1, owner=owner, activation_commit=revision,
         images=[dict(path=name, historical_sha256=before, prior_revision=prior,
                      prior_sha256=before, current_sha256=after)
                 for name, prior, before, after in records])
@@ -454,6 +468,10 @@ def current_image_admissions(read):
     require(additional.data['owner'] == CURRENT_SUCCESSOR_OWNER, 'additional image admission owner mismatch')
     baseline = _IMAGE_MODULE.AdditionalImageAdmissions(layered, additional)
     baseline = _IMAGE_MODULE.AdditionalImageAdmissions(baseline, product_first_image_admissions())
+    sexpr_strings = product_first_image_admissions(
+        SEXPR_STRING_FIRST_IMAGES, owner='SEXPR-DOCUMENT-INTEGRATION.3',
+        revision=SEXPR_STRING_REPAIR)
+    baseline = _IMAGE_MODULE.AdditionalImageAdmissions(baseline, sexpr_strings)
     return CurrentProductImageAdmissions(baseline)
 
 

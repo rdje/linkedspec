@@ -3,7 +3,7 @@
 ## Metadata
 
 - Tree ID: `SEXPR-DOCUMENT-INTEGRATION`
-- Status: `active`
+- Status: `done`
 - Roadmap lane: `Native integration / ARCHOGEN and SEMULITH document reports`
 - Created: `2026-09-23`
 - Last updated: `2026-12-06`
@@ -12,10 +12,8 @@
 
 ## Goal
 
-Preserve ADR0124's complete, kind-preserving document contract. The original
-grammar landed at `77d7b3db1b65a2c83072447a6aec77456ca7aede`. .1 and .2 delivered
-and admitted native files for ARCHOGEN/LS-002 and LS-003 and SEMULITH/LS-002.
-.3 owns ARCHWRIGHT's long-string report.
+Deliver and verify ADR0124's typed document grammar and native file integration.
+.1 and .2 close the original reports. .3 verifies the ARCHWRIGHT long-string repair.
 
 ## Non-Goals
 
@@ -31,7 +29,7 @@ and admitted native files for ARCHOGEN/LS-002 and LS-003 and SEMULITH/LS-002.
 ## Task Tree
 
 - ID: `SEXPR-DOCUMENT-INTEGRATION`
-  Status: `active`
+  Status: `done`
   Goal: Preserve native complete-document parsing.
   Children: `.1`, `.2`, `.3`
 
@@ -78,12 +76,17 @@ and admitted native files for ARCHOGEN/LS-002 and LS-003 and SEMULITH/LS-002.
   - [x] **LOCKSTEP** — The five guides, shared book, ADR, report register, roadmap and continuity agree. Downstream application acceptance and upstream RGX work remain separately owned.
 
 - ID: `SEXPR-DOCUMENT-INTEGRATION.3`
-  Status: `pending`
-  Goal: Accept valid long quoted strings through the shipped complete-document grammar.
+  Status: `done`
+  Activation commit: `a8af71b9cfdc5685a51d1b0b160c8843a460d7a7`.
+  Verification tier: `canonical`
+  Focused checks: Rust RED/GREEN, six native routes, file proof, historical audit.
+  Canonical trigger: Shared grammar parent closeout.
+  Claim verification: none: Exact contract cases.
+  Goal: Verify long quoted strings in the shared document grammar.
   Children: `.3.0`, `.3.1`
-  Acceptance: Preserve exact 100-, 128- and 4096-character lexemes, Unicode, escapes and multiline input. Retain malformed-input rejection and verify all backends.
-  Verification: Run canonical CI after the focused repair.
-  Commit: `pending`
+  Audit repair: Reproduce native test image drift; preserve exact Git predecessors and reject modified successors.
+  Verification: `bash tools/run_ci_local.sh` binds the focused repair and native recurrence.
+  Commit: `SEXPR-DOCUMENT-INTEGRATION.3: verify long quoted strings`.
 
 - ID: `SEXPR-DOCUMENT-INTEGRATION.3.0`
   Status: `done`
@@ -120,7 +123,7 @@ and admitted native files for ARCHOGEN/LS-002 and LS-003 and SEMULITH/LS-002.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `SEXPR-DOCUMENT-INTEGRATION.3` | `pending` | Close the focused long-string repair with canonical verification. |
+| 1 | `SEXPR-DOCUMENT-INTEGRATION.3` | `done` | Long-string repair and verification complete. |
 
 ## History
 

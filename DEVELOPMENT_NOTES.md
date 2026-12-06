@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-06 — close long-string verification
+
+The canonical gate executes the shared long-string recurrence in all six
+native runtimes. The Rust file verifier also checks the relocated bundle
+and atomic rejection. The receipt binds the independent parent closeout.
+The historical objective audit binds the changed Dart, Julia and Lua
+test sources to `.3.1` and checks each original test at its Git predecessor.
+
 ## 2026-12-06 — preserve long document strings
 
 The reported string pattern uses possessive plain runs separated by escaped

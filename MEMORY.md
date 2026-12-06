@@ -1,18 +1,18 @@
 # MEMORY
 
-- activation_commit: `cbacbe88f4cc3ff22dda0c325e3dad1a2e7a2831` — clean activation for long-string repair.
-- latest_completed_leaf: `SEXPR-DOCUMENT-INTEGRATION.3.1`, subject `SEXPR-DOCUMENT-INTEGRATION.3.1: preserve long quoted strings`.
-- active_work_unit: `SEXPR-DOCUMENT-INTEGRATION.3` owns canonical long-string verification.
+- activation_commit: `a8af71b9cfdc5685a51d1b0b160c8843a460d7a7` — clean activation for canonical long-string verification.
+- latest_completed_leaf: `SEXPR-DOCUMENT-INTEGRATION.3`, subject `SEXPR-DOCUMENT-INTEGRATION.3: verify long quoted strings`.
+- active_work_unit: `DART-STARTUP-READING.2.21.1` owns Dart native raw-query rejection for host values.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Verify the shared long-string repair at the canonical boundary under .3.
+- next_action: Reproduce and repair native Dart rejection responses that retain non-JSON caller values.
 - in_flight_uncommitted: None.
-- latest_checkpoint: S-expression .3.1 passes the six-runtime contract and Rust file checks. Supporting .2.12.4 closes edge-body verification and .2.16 retains the upstream RGX reproduction.
-- current_home: `docs/tasks/SEXPR-DOCUMENT-INTEGRATION.md` and `docs/knowledge/sexpr-document-design.md` retain the reproduction and new long-string recurrence.
+- latest_checkpoint: S-expression .3 closes canonical long-string verification. Supporting .2.12.4 closes edge-body verification and .2.16 retains the upstream RGX reproduction.
+- current_home: `docs/tasks/DART-STARTUP-READING.md` records .2.21's native raw-query reproduction and .2.21.1 repair boundary.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
 - other_product_homes: docs/knowledge/dart-large-number-helper-corruption.md; docs/knowledge/dart-helper-unicode-order-gap.md; docs/knowledge/dart-slice-end-overflow.md. Use Knowledge Map if a path/query changed; do not excavate old live chronology.
-- canonical_boundary: Supporting .2.12.4 binds edge ownership to canonical proof. Lua switch .2.7.2, carrier .2.24.6, shared parity .54.3 and Julia selector .2.23.2 retain separate verification.
+- canonical_boundary: S-expression .3 binds the long-string repair to canonical proof. Lua switch .2.7.2, carrier .2.24.6, shared parity .54.3 and Julia selector .2.23.2 retain separate verification.
 - deferred_verification: Lua .2.7.2, .2.8 even proof leaves through .28, .2.9.2/.2.10.2/.2.11.2/.2.12.2/.2.19.3/.2.20.2/.2.21.2/.2.22.2, .2.28.3/.2.29.3 and .2.32.2 through .2.35.2. Julia2.17.2/2.22.3/2.23.2/2.24.2; Dart2.22.2/2.23.2/70.3 and older native admission leaves retain owners; startup54.3/full3.2/51.1 remain.
 - deferred_decisions: Hard caps settled and native/carrier adoption complete under shared2.17.3; canonical receipt governs landing. Mixed2.12.4 and Entry3.2.3.1 retain nonblocking questions.
 - secondary_findings: Lua .2.8.29 owns two private fixture bounds. DART2.30 owns node charge27 versus peer1; DART2.27/ SPEC…7.2.2.1 retain their prior secondary owners.
