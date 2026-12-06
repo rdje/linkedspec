@@ -73,6 +73,15 @@ Child:
  /b/
 ```
 
+The initializer supplies the first item in the returned array. On input
+`b`, Rust and Dart return `["outer","b"]`.
+
+```spec
+Top:: -> Child[1].return(array(value, match_text()))
+ { value = "outer" }
+Child: /a/ /b/
+```
+
 **Structured style** places calls inside a lifecycle block:
 
 ```text

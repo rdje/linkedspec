@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-The completed edge-body repairs move to canonical verification.
+Repair long quoted strings in the shared s-expression document grammar.
 
 ## Latest Completed Slice
 
-REPO-HYGIENE.31 retires six superseded book renders and updates the daily record.
+SUPPORTING-SOURCE-READING.2.12.4 verifies Rust and Dart fluent edge-body ownership.
 
 ## Next Action
 
-Verify Rust and Dart edge-body ownership under SUPPORTING-SOURCE-READING.2.12.4.
+Verify long-string fixtures and repair the grammar under SEXPR-DOCUMENT-INTEGRATION.3.
 
 ## Recent Completions
 
+- SUPPORTING-SOURCE-READING.2.12.4 — Verifies attached-edge diagnostics and independent initialization.
 - REPO-HYGIENE.31 — Retires six superseded book renders with an exact reviewed plan.
 - SEXPR-DOCUMENT-INTEGRATION.3.0 — Confirms the Rust long-string rejection and schedules the shared grammar repair.
 - SUPPORTING-SOURCE-READING.2.3 — Verifies function captures, complete bodies and primary registration at the canonical boundary.
@@ -29,7 +30,6 @@ Verify Rust and Dart edge-body ownership under SUPPORTING-SOURCE-READING.2.12.4.
 - SUPPORTING-SOURCE-READING.2.12.1 — Reports an explicit fluent edge's unowned block at the Rust source line.
 - SUPPORTING-SOURCE-READING.2.8 — Diagnoses unsupported contextual edge blocks with source location.
 - SUPPORTING-SOURCE-READING.2.3.3 — Preserves rest-only and fixed-prefix signatures with their bodies.
-- SUPPORTING-SOURCE-READING.2.10 — Preserves Perl caller continuation and local value-block returns.
 
 ## History
 

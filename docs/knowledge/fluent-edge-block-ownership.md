@@ -6,8 +6,8 @@ answers:
   - "how can a fluent edge pass matched text to with"
   - "why do Rust and Dart run attached explicit fluent blocks before a match"
   - "why does standalone with fall back to raw Perl"
-date: 2026-12-05
-status: edge diagnostics and Perl standalone with calls repaired, with canonical edge proof tracked separately
+date: 2026-12-06
+status: edge diagnostics and Perl standalone with calls repaired, with Rust and Dart edge proof complete
 tags: [perl, rust, dart, fluent, edge, codeblock, SUPPORTING-SOURCE-READING]
 evidence: "SUPPORTING-SOURCE-READING.2.8 records the repaired diagnostic; .2.11 and .2.12 own the separate defects below."
 reverify: "bash tools/project_data_run.sh env PERL5LIB= prove -q -Iperl t/rule_local_cursor_perl_execution.t t/deferred_with_contract.t"
@@ -149,3 +149,8 @@ remainder check. It reports the continued method's line from either
 edge layout. Indexed and plain multiline chains without a block retain
 the existing collection and dispatch path. The earlier same-line
 diagnostic and independent initialization still pass the focused checks.
+
+`.2.12.4` verifies the same-line and continued diagnostics at the authored
+line in Rust and Dart. Both primary CLIs also execute structured edges,
+plain continuations and a separate initializer. With input `b`, the book's
+separate initializer example returns `["outer","b"]`.

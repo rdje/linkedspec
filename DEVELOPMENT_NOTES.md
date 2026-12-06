@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-06 — close fluent edge ownership verification
+
+Rust and Dart reject blocks attached to unsupported fluent edge calls at
+their authored line. Native CLI checks verify structured and continued edges
+and the handbook's separate initializer. The canonical receipt binds the
+edge-body parent closeout.
+
 ## 2026-12-05 — retire superseded review books
 
 The held-file control rejects an active render. Independent allocation

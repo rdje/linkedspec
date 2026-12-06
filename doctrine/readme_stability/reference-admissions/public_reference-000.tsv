@@ -22,7 +22,7 @@ docs/linkedspec-book/src/dsl/action-model-and-helper-surface.md	TYPE-REFERENCE-B
 docs/linkedspec-book/src/dsl/actionir-lowering-mental-model.md	DART-STARTUP-READING.2.24.2	d0cd90527b94e0b9365a7f4919713fb8fe9335fc58d8415e0d55b44189ea8279
 docs/linkedspec-book/src/dsl/capture-marks-and-source-locations.md	LUA-STARTUP-READING.2.1.25	44cf994cf63c1da13e85858732a16b4632a88e77a2f9bdcff00ae098004c1e79
 docs/linkedspec-book/src/dsl/declaration-helper-reference.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	3a3e2430de60f898ac2167d47612e1378f4f49e478cee8576816da28d9d4641a
-docs/linkedspec-book/src/dsl/fluent-and-block-forms.md	SUPPORTING-SOURCE-READING.2.12.3	c356f821622c16889d35e3a9e64128d3d2c7aae89414dcbd5ced1114381c2b22
+docs/linkedspec-book/src/dsl/fluent-and-block-forms.md	SUPPORTING-SOURCE-READING.2.12.4	1806d719f88a862781082dc0ebb9c20e58f1492cee56bc3be2dcd31d60e001d4
 docs/linkedspec-book/src/dsl/source-boundary-helper-reference.md	LUA-STARTUP-READING.2.13.3	89f6494d8379276465e0fc5064995eb073b50dd22997243bfa399113dbe9c003
 docs/linkedspec-book/src/dsl/value-container-flow-helper-reference.md	SESSION-STARTUP-READING.87.4	917ebbb042ec5247bb4d900558cfa79784115f69e26e4436dcaaf0c3e5f2ef9c
 docs/linkedspec-book/src/dsl/values-containers-and-flow-helpers.md	SUPPORTING-SOURCE-READING.2.13	bca1acc0cf2f1ed25a46b539ddc557d16e599de1e4ac71a3ea964c2110b95a74

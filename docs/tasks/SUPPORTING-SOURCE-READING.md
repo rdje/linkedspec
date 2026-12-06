@@ -6,7 +6,7 @@
 - Status: `active` / reading complete, grammar repairs ongoing
 - Roadmap lane: `Session required reading / SESSION-STARTUP-READING.3.7`
 - Created: `2026-09-13`
-- Last updated: `2026-12-05`
+- Last updated: `2026-12-06`
 - Owner: repo-local workflow
 - Decomposition owner: `SESSION-STARTUP-READING.3.7.0`
 
@@ -605,11 +605,11 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
   - [x] **LOCKSTEP** — Handbook example and explicit-callback repair owner.
 
 - ID: `SUPPORTING-SOURCE-READING.2.12`
-  Status: `pending`
+  Status: `done`
   Goal: Verify Rust and Dart edge-body ownership and independent initialization.
   Children: `.2.12.1` through `.2.12.4`.
-  Verification: Focused evidence in `docs/knowledge/fluent-edge-block-ownership.md`. Full proof in .2.12.4.
-  Commit: `pending`
+  Verification: Focused evidence in `docs/knowledge/fluent-edge-block-ownership.md`. Canonical proof in .2.12.4.
+  Commit: Closed with `.2.12.4`.
 
 - ID: `SUPPORTING-SOURCE-READING.2.12.1`
   Status: `done`
@@ -672,11 +672,14 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
   - [x] **LOCKSTEP** — Handbook example and deferred canonical owner.
 
 - ID: `SUPPORTING-SOURCE-READING.2.12.4`
-  Status: `pending`
-  Goal: Verify completed attached-edge ownership repairs under ADR0073.
-  Dependencies: .2.12.1–.3 complete. Defer until supporting implementation finishes.
-  Acceptance: Run receipt-bound canonical verification and reconcile the parent evidence before closeout.
-  Commit: `pending`
+  Status: `done`
+  Activation commit: `8ead77b20b1bc6eecbf08ef3a892a1afd5e03cfe`.
+  Verification tier: `canonical`
+  Focused checks: Rust/Dart parser and primary CLI ownership, controls and book.
+  Canonical trigger: Parent closeout under ADR0073.
+  Claim verification: none: Exact contract cases.
+  Verification: 27 Rust and five Dart tests. Five exact CLI cases per backend. `bash tools/run_ci_local.sh` binds the closeout.
+  Commit: `SUPPORTING-SOURCE-READING.2.12.4: verify fluent edge body ownership`.
 
 - ID: `SUPPORTING-SOURCE-READING.2.13`
   Status: `done`
@@ -771,7 +774,7 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `SUPPORTING-SOURCE-READING.2.12.4` | `pending` | Close the focused edge-body repairs with canonical verification. |
+| 1 | `SUPPORTING-SOURCE-READING.2.16` | `pending` | Public RGX reproduction awaits its maintainer. |
 
 ## Decisions
 
