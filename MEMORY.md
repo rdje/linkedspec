@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `01ef62e3151c10be4325fda775c1e5e1549b7187` — clean activation for Julia authored staged options.
-- latest_completed_leaf: `JULIA-STARTUP-READING.2.13.3`, subject `JULIA-STARTUP-READING.2.13.3: validate complete authored parse_job identifiers`.
-- active_work_unit: `JULIA-STARTUP-READING.2.6.1` owns Julia semantic observer error propagation.
+- activation_commit: `cd079f3d9e4f21f72fd577e247ba8301b2ac65ae` — clean activation for Julia observer error propagation.
+- latest_completed_leaf: `JULIA-STARTUP-READING.2.6.1`, subject `JULIA-STARTUP-READING.2.6.1: preserve semantic observer failures through action calls`.
+- active_work_unit: `JULIA-STARTUP-READING.2.7.1` owns Julia recognition attempt validation.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Replay Julia action-mediated observer failures, identify the translating catches and preserve exact caller exceptions.
+- next_action: Replay rejected recognition attempts and validate token authority before child dispatch.
 - in_flight_uncommitted: None.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
-- current_home: `docs/knowledge/julia-semantic-observer-action-failure-wrapping.md` owns the next reproduction. Broader Julia .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2 and .2.2.2 and Dart .2.21.2 are tracked separately.
+- current_home: `docs/knowledge/julia-recognition-attempt-preflight-gap.md` owns the next reproduction. Broader Julia .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2 and .2.2.2 and Dart .2.21.2 are tracked separately.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
@@ -19,7 +19,7 @@
 - discussion: PARSER-AUTHORING-APIS.8–.12/closure6 stay deferred. Canonical docs/knowledge/parser-authoring-dbinp-intake.md owns the service/AST agenda; prefer coherent native APIs with no additional mandatory file, optional manifests only after a worked flow proves need.
 - discussion_intake: November26 DBIQNP for PARSER-AUTHORING-APIS.1/.8–.10. Reuse rule/function libraries and distinguish static rule parameters from invocation values. Director prefers AST-level macro expansion for debugging and general examples. Consider frozen resolved facts, hygienic names, expansion inspection with invocation/definition origins, node construction, optional schemas, structural queries and provenance-preserving inspection. Grammar-expansion and returned ASTs retain distinct schemas. Carry this into the next authorized authoring intake; product work continues.
 - maintenance: The task evidence collection is near its byte limit. Route detailed Lua review evidence to the canonical card and recheck pressure before staging. Artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain deferred owners. Managed-wrapper setpgid remains SESSION.7-owned.
-- history_intake: On December 2 the director explicitly authorized the .2.28.1 changelog segment, manifest and catalogue pages as canonical archive records. Automatic review accepted the exact files after that authorization. Segment 4921 matches clean `22834cab8` lines 250–460 of `CHANGES.md`. Generated query output and prior proof candidates remain ignored.
+- history_intake: Rollover 4919 matches clean `cd079f3d9:CHANGES.md` lines 252–459 exactly. Generated proof and query output remain ignored. The December 2 authorization and exact segment 4921 verification remain in the preceding pointer history.
 - cleanup: 2026-12-06T08:03:15Z, REPO-HYGIENE.32 removed 735,604,736 allocated bytes from renders and the standalone repro build. .26 owns historical reader replay before further proof-tree disposal.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.

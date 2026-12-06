@@ -303,9 +303,7 @@ function execute_generated_parser_v2(
             _semantic_observation_failure = semantic_observation_failure,
         ).value
     catch error
-        if semantic_observation_failure !== nothing &&
-                semantic_observation_failure.raised &&
-                semantic_observation_failure.error === error
+        if _is_runtime_semantic_observation_failure(semantic_observation_failure, error)
             rethrow()
         end
         error isa GeneratedSourceException && rethrow()

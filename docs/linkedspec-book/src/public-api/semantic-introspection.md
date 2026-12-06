@@ -2439,7 +2439,13 @@ after `RuntimeParseResult` construction. A throw or immediate exit has no final 
 Semantic observation, operational trace, and diagnostic output may coexist in one invocation. They are separate
 channels: installing the semantic sink does not change result/cursor values, trace bytes/events, diagnostic events,
 or native failure behavior. A sink exception unwinds as the exact caller object through ordinary, traced, and
-validated generated-plan calls. When no sink is present, both emission helpers return before allocating an event;
+validated generated-plan calls. When a sink throws at a `Child` slot selected during
+`I { return(call(Child)) }`, the same object and callback stack reach the caller.
+That slot is the last event delivered, and an enabled trace closes the parse with
+`error=semantic_observation_sink`. A sink that throws during the final result has
+already received that event, and the invocation raises the failure in place of a result.
+
+When no sink is present, both emission helpers return before allocating an event;
 the slot path also avoids scalar conversion and the final path avoids SHA-256. Warmed focused checks measure zero
 allocation at those omission helpers.
 

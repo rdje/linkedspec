@@ -199,6 +199,9 @@ end
 _RuntimeSemanticObservationFailure() =
     _RuntimeSemanticObservationFailure(false, nothing)
 
+_is_runtime_semantic_observation_failure(failure, error) =
+    failure !== nothing && failure.raised && failure.error === error
+
 struct RuntimeLifecycleEvent
     rule_label::String
     lifecycle::String
@@ -653,13 +656,13 @@ function _leave_runtime_recognition_invocation!(
     rule_label::String,
     ;
     result,
-    error,
+    failed::Bool,
     has_recognition_structure::Bool,
 )
     frame = _runtime_recognition_frame(context, rule_label)
     actual = _runtime_recognition_frame_state(context, rule_label)
     restored = isempty(frame.tokens) ? actual : first(values(frame.tokens)).snapshot
-    leave_error = nothing
+    leave_failed = false
     try
         RecognitionTransaction.set_frame_state!(
             context.recognition_authority,
@@ -670,22 +673,22 @@ function _leave_runtime_recognition_invocation!(
             context.recognition_authority,
             frame.authority_frame,
         )
-    catch caught
-        leave_error = caught
-        error === nothing && rethrow()
+    catch
+        leave_failed = true
+        failed || rethrow()
     finally
         if frame.observation_scope !== nothing
-            terminal_error = error === nothing ? leave_error : error
+            aborted = failed || leave_failed
             # Pure coordinators have no matching structure that can miss;
             # normal completion is observed independently of nullable payload.
-            accepted = terminal_error === nothing && result !== nothing &&
+            accepted = !aborted && result !== nothing &&
                 (result.matched || !has_recognition_structure)
             frame.observation_scope.completion = _RuntimeRecursiveObservationCompletion(
                 frame.identity,
                 frame.entry_codeunit,
                 frame.selected_match,
                 accepted ? RecognitionTransaction.state_cursor(actual) : nothing,
-                terminal_error !== nothing ? "aborted" : accepted ? "accepted" : "failed",
+                aborted ? "aborted" : accepted ? "accepted" : "failed",
                 nothing,
             )
         end
@@ -1804,9 +1807,7 @@ function runtime_parse(
             "matched=$(parse_result.matched) cursor=$(parse_result.cursor_codeunit)"
         return parse_result
     catch error
-        if semantic_observation_failure !== nothing &&
-                semantic_observation_failure.raised &&
-                semantic_observation_failure.error === error
+        if _is_runtime_semantic_observation_failure(semantic_observation_failure, error)
             trace_exit_details = "error=semantic_observation_sink"
             rethrow()
         elseif error isa _RuntimeDiagnosticOutputSinkFailure
@@ -2034,7 +2035,7 @@ function _execute_runtime_rule!(
     end
 
     terminal_result = nothing
-    terminal_error = nothing
+    terminal_failed = false
     try
         init_return = _execute_runtime_lifecycle!(engine, rule, "I", context)
         if init_return !== nothing
@@ -2065,15 +2066,20 @@ function _execute_runtime_rule!(
             )
             return terminal_result
         catch error
-            if error isa _RuntimeActionReturn
+            if error isa _RuntimeActionReturn && !_is_runtime_semantic_observation_failure(
+                context.semantic_observation_failure, error,
+            )
                 terminal_result = _runtime_returned(error.value; accepted = error.accepted)
                 return terminal_result
             end
             rethrow()
         end
     catch error
-        if error isa RuntimeInterpreterException
-            terminal_error = _with_runtime_diagnostic(
+        terminal_failed = true
+        if error isa RuntimeInterpreterException && !_is_runtime_semantic_observation_failure(
+            context.semantic_observation_failure, error,
+        )
+            throw(_with_runtime_diagnostic(
                 error,
                 _runtime_context_diagnostic(
                     engine,
@@ -2083,10 +2089,8 @@ function _execute_runtime_rule!(
                     detail = error.message,
                     rule_label = label,
                 ),
-            )
-            throw(terminal_error)
+            ))
         end
-        terminal_error = error
         rethrow()
     finally
         if generated_family !== nothing && context.generated_source_identity !== nothing
@@ -2108,7 +2112,7 @@ function _execute_runtime_rule!(
                 context,
                 label;
                 result = terminal_result,
-                error = terminal_error,
+                failed = terminal_failed,
                 has_recognition_structure = !isempty(rule.regex_patterns) ||
                     !isempty(rule.action_edges) || !isempty(rule.blind_edges),
             )
@@ -2171,7 +2175,7 @@ function _execute_runtime_blind_rule!(
                 entry_regex_index = entry_regex_index,
                 uses_and_execution = uses_and_execution,
                 implicit_iteration_results = uses_and_execution ? implicit_iteration_results : nothing,
-            ))
+            ), context)
             if matched.nexted
                 matched_any = true
                 if context.cursor_codeunit == before
@@ -2233,9 +2237,11 @@ function _execute_runtime_blind_rule!(
                 uses_and_execution = uses_and_execution,
                 implicit_iteration_results = iteration_results,
                 return_iteration_value = true,
-            ))
+            ), context)
         catch failure
-            failure isa _RuntimeBlindIterationReturn || rethrow()
+            failure isa _RuntimeBlindIterationReturn && !_is_runtime_semantic_observation_failure(
+                context.semantic_observation_failure, failure,
+            ) || rethrow()
             returned_iteration_value = true
             explicit_iteration_value = failure.value
             _RuntimeNextableBool(true, false)
@@ -2425,7 +2431,7 @@ function _execute_runtime_regex_rule!(
                 and_sequence = and_required_steps !== nothing &&
                     (length(rule.regex_patterns) > 1 || length(and_required_steps) > 1),
                 and_required_steps = and_required_steps,
-            ))
+            ), context)
             if matched.nexted
                 matched_any = true
                 if context.cursor_codeunit == before
@@ -2512,9 +2518,11 @@ function _execute_runtime_regex_rule!(
                 collect_and_group_value = and_iteration_values !== nothing,
                 match_preselected = capture_gaps,
                 preselected_match = selected_match,
-            ))
+            ), context)
         catch failure
-            failure isa _RuntimeAndGroupReturn || rethrow()
+            failure isa _RuntimeAndGroupReturn && !_is_runtime_semantic_observation_failure(
+                context.semantic_observation_failure, failure,
+            ) || rethrow()
             group_value = failure.value
             _RuntimeNextableBool(true, false)
         end
@@ -3129,7 +3137,9 @@ function _execute_runtime_action_block!(
         end
         return nothing
     catch error
-        if error isa _RuntimeActionReturn
+        if _is_runtime_semantic_observation_failure(context.semantic_observation_failure, error)
+            rethrow()
+        elseif error isa _RuntimeActionReturn
             return error
         elseif error isa _RuntimeActionNext || error isa RuntimeInterpreterException ||
                error isa RuntimeExitNow || error isa _RuntimeDiagnosticOutputSinkFailure ||
@@ -5177,7 +5187,9 @@ function _execute_runtime_codeblock_value!(
             )
             return flow.returned ? _runtime_copy(flow.value) : nothing
         catch error
-            if error isa _RuntimeActionReturn
+            if error isa _RuntimeActionReturn && !_is_runtime_semantic_observation_failure(
+                context.semantic_observation_failure, error,
+            )
                 return _runtime_copy(error.value)
             end
             rethrow()
@@ -6248,7 +6260,9 @@ function _evaluate_runtime_receiver_mutation_leaf!(
                 current_edge,
             ))
         catch error
-            if error isa _RuntimeActionReturn
+            if error isa _RuntimeActionReturn && !_is_runtime_semantic_observation_failure(
+                context.semantic_observation_failure, error,
+            )
                 return _runtime_copy(error.value)
             end
             rethrow()
@@ -10467,11 +10481,13 @@ function _runtime_as_hash(value)
     )
 end
 
-function _runtime_nextable_bool(callback)
+function _runtime_nextable_bool(callback, context::_RuntimeExecutionContext)
     try
         return _RuntimeNextableBool(Bool(callback()), false)
     catch error
-        if error isa _RuntimeActionNext
+        if error isa _RuntimeActionNext && !_is_runtime_semantic_observation_failure(
+            context.semantic_observation_failure, error,
+        )
             return _RuntimeNextableBool(false, true)
         end
         rethrow()

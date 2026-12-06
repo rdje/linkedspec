@@ -2437,17 +2437,13 @@ verification. Native and generated-plan conveniences agree; fresh emitted routes
 and enabled trace behavior remain unmeasured. Exact replay:
 `docs/knowledge/julia-recognition-attempt-preflight-gap.md`.
 
-**Known Julia limitation — observer errors inside action calls:** if
-`I { return(call(Child)) }` enters a child with a regex, and the semantic observer
-throws at that child’s selected-slot event, the enclosing action replaces the
-caller’s exception with `RuntimeInterpreterException`. Validated generated plans
-translate it again into `GeneratedSourceException`. Direct Top callbacks, blind
-child dispatch and final-result callbacks preserve the original object in the
-measured controls. Nonthrowing callbacks still return the expected `ok` value.
-Julia `.2.6.1/.2.6.2` own passthrough repair and broader route verification. These
-probes use native and generated-plan conveniences with tracing disabled; enabled
-trace closure, callback backtraces and fresh emitted defect reproduction remain
-pending. Exact sources, outcomes and replay:
+**Julia observer errors inside action calls — focused repair passing:** when
+`I { return(call(Child)) }` reaches a child slot and the observer throws, Julia
+preserves the caller's error object and callback stack. Validated generated
+plans do the same, and enabled native traces close normally on the error.
+Focused checks cover lifecycle, edge, control and callback paths, as well as
+recognition cleanup. Julia `.2.6.2` owns loaded, reconstructed and emitted failure
+verification. Exact sources and replay:
 `docs/knowledge/julia-semantic-observer-action-failure-wrapping.md`.
 
 Each execution context creates fresh stores and source/recognition authority.

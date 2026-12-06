@@ -8,10 +8,80 @@ struct JuliaRuntimeObservationCallerFailure <: Exception
     id::String
 end
 
+Base.@noinline function _throw_julia_observer_failure(error)
+    throw(error)
+end
+
 function _julia_runtime_observation_compile(source::AbstractString)
     spec = parse_spec(source)
     validate_spec(spec)
     return compile_spec(spec)
+end
+
+@testset "Julia observation errors survive action-mediated child calls" begin
+    child = "Child:\n /x/\n E { return(\"ok\") }\n"
+    cases = (
+        ("lifecycle", "Top:: I { return(call(Child)) }\n", "x"),
+        ("edge", "Top::\n /p/ -> Top { return(call(Child)) }\n", "px"),
+        ("attached control", "Top:: I { if(true) { return(call(Child)) } }\n", "x"),
+        ("contextual callback", "Top:: I { return(with(\"seed\") { return(call(Child)) }) }\n", "x"),
+        ("function argument", "fn ident(value) { return(value) }\n" *
+         "Top:: I { return(ident(call(Child))) }\n", "x"),
+        ("recognition cleanup", "Top:: I { tx = recognition_checkpoint(); " *
+         "recognize_once(tx, call(Child)); recognition_rollback(tx); return(\"ok\") }\n", "x"),
+    )
+    for (name, parent, input) in cases
+        @testset "$name" begin
+            compiled = compile_spec(parse_spec_with_staged_user_function_definitions(parent * child))
+            engine = LinkedSpecRuntimeEngine(compiled)
+            plan = build_generated_rule_plan(compiled)
+            @test runtime_parse(engine, input).value == "ok"
+
+            trace = IOBuffer()
+            routes = (
+                sink -> runtime_parse_with_trace(
+                    engine, input, trace_config_enabled(LinkedSpecTraceDebug);
+                    stdout_io = trace, semantic_observation_sink = sink,
+                ),
+                sink -> execute_generated_parser_v2(
+                    compiled, plan, input, "semantic-observation/action-call.spec";
+                    semantic_observation_sink = sink,
+                ),
+            )
+            for run in routes
+                for (failure_kind, failure) in (
+                    (RuntimeSemanticRegexSlotSelected, JuliaRuntimeObservationCallerFailure(name)),
+                    (RuntimeSemanticRegexSlotSelected, RuntimeInterpreterException("caller-owned failure")),
+                    (RuntimeSemanticRegexSlotSelected, LinkedSpecJulia._RuntimeActionReturn("caller-owned return")),
+                    (RuntimeSemanticRegexSlotSelected, LinkedSpecJulia._RuntimeActionNext()),
+                    (RuntimeSemanticRegexSlotSelected, nothing),
+                    (RuntimeSemanticRuleResult, JuliaRuntimeObservationCallerFailure("final result")),
+                )
+                    events = RuntimeSemanticObservationEvent[]
+                    caught, frames = try
+                        run() do event
+                            push!(events, event)
+                            if event.event_kind == failure_kind &&
+                                    (failure_kind == RuntimeSemanticRuleResult || event.rule_label == "Child")
+                                _throw_julia_observer_failure(failure)
+                            end
+                            return nothing
+                        end
+                        nothing, []
+                    catch error
+                        error, stacktrace(catch_backtrace())
+                    end
+                    @test caught === failure
+                    @test any(frame -> frame.func == :_throw_julia_observer_failure, frames)
+                    expected_rules = name == "edge" ? ["Top", "Child"] : ["Child"]
+                    failure_kind == RuntimeSemanticRuleResult && push!(expected_rules, "Top")
+                    @test [event.rule_label for event in events] == expected_rules
+                    @test !isempty(events) && last(events).event_kind == failure_kind
+                end
+            end
+            @test count("<- julia_runtime:parse error=semantic_observation_sink", String(take!(trace))) == 6
+        end
+    end
 end
 
 function _julia_runtime_observation_expected_events()

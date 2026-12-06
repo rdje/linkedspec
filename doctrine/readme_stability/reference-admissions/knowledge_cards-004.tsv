@@ -99,7 +99,7 @@ docs/knowledge/julia-semantic-call-core-projection.md	TYPE-REFERENCE-BOOK.1.2.20
 docs/knowledge/julia-semantic-call-staged-projection-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	e0daecfc00719023ca38f41f5461f4a11974feae167e3d7ef396626c6d421f91
 docs/knowledge/julia-semantic-introspection-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	efa5f64a7967a9fd0944e97281827d2686c865e5351faf88e35f13293bfc4a7d
 docs/knowledge/julia-semantic-introspection-authority-map.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	730fd329fa0e2ae62f8473a92640dae3a403e625c92c7353bcde8c57f2933c4e
-docs/knowledge/julia-semantic-observer-action-failure-wrapping.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	c275f86f13ddd10ec9e4b8b2f2efad249e600a3412abbb0248d3233bf2a436fc
+docs/knowledge/julia-semantic-observer-action-failure-wrapping.md	JULIA-STARTUP-READING.2.6.1	7b56f441ebb4f877a6c85a5eb10e7fbd5d4fe020cc295eb784bb1e1bdc75ed12
 docs/knowledge/julia-semantic-query-authority-map.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6085096487848c92c78fccfe7b773db5ca2514f4bfe655eaede4752aefb280f0
 docs/knowledge/julia-semantic-query-kernel.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	e80e744e194af15197c826734a0ba81ff5fd8ba7d5d0da545f9dd7024b3b9d19
 docs/knowledge/julia-semantic-query-public-api.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	e27b53fafdaa524571ffff5d891655694716ddc444a6972a35ba9eb85f58dc59

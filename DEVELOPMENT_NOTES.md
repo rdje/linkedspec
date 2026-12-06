@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-06 — preserve Julia semantic observer failures through action calls
+
+Julia consults the invocation-local observer failure before action and rule
+catches interpret it as parser control flow or translate it into a diagnostic.
+Recognition cleanup tracks failure independently of the thrown value, including
+`nothing`. Native tracing and generated plans preserve the callback stack.
+
 ## 2026-12-06 — validate complete authored Julia parse_job identifiers
 
 Action compilation checks entire quoted values for parser, top, result target,

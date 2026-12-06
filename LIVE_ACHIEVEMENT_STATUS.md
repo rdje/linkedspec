@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Preserve semantic observer errors through Julia action-mediated calls.
+Validate Julia recognition attempt authority before child dispatch.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.13.3 validates complete authored `parse_job` identifiers.
+JULIA-STARTUP-READING.2.6.1 preserves semantic observer errors through action calls.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.6.1 replays lost semantic observer error identity.
+JULIA-STARTUP-READING.2.7.1 validates recognition attempts before executing the child.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.6.1 — Preserves the observer's original failure and stack through action calls.
 - JULIA-STARTUP-READING.2.13.3 — Rejects newline-suffixed authored `parse_job` identifiers during compilation.
 - JULIA-STARTUP-READING.2.13.1 — Aligns staged host identity validation with the neutral patterns.
 - JULIA-STARTUP-READING.2.12.1 — Rejects malformed selected-slot modes on hits and misses.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.6.1 replays lost semantic observer error identity.
 - SUPPORTING-SOURCE-READING.2.16.2.1 — Records RGX ownership and the reported candidate checks.
 - SUPPORTING-SOURCE-READING.2.16.1 — Prepares the self-contained RGX report and tracks removal of the temporary matcher.
 - SEXPR-DOCUMENT-INTEGRATION.3 — Verifies the long-string repair at the canonical boundary.
-- SEXPR-DOCUMENT-INTEGRATION.3.1 — Preserves long quoted strings and adds native recurrence.
 
 ## History
 

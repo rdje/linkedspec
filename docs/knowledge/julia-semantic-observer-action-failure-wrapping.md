@@ -1,19 +1,47 @@
 ---
 id: julia-semantic-observer-action-failure-wrapping
-title: Julia action child calls replace semantic observer exceptions
+title: Julia action child calls preserve original semantic observer failures
 answers:
   - "does Julia preserve semantic observer failures inside action child calls"
   - "why does Julia wrap a semantic callback as RuntimeInterpreterException"
   - "why does a generated Julia parser translate an observer exception"
   - "which task owns Julia semantic callback exception identity loss"
-date: 2026-09-11
-status: confirmed-open
+date: 2026-12-06
+status: verified-focused
 tags: [julia, semantic-introspection, observation, callback, errors, JULIA-STARTUP-READING]
-evidence: "JULIA-STARTUP-READING.1.14; Interpreter1616-3115; SourceEmitter285-319; six source/event cases through four public routes; repair .2.6.1/.2.6.2"
-reverify: "Run the managed JULIA_OBSERVER_ACTION14 fence below; assertions describe the current pre-repair boundary."
+evidence: "JULIA-STARTUP-READING.2.6.1; 170 RED and 130 controls at cd079f3d9, then all 300 focused callback assertions pass on native traced runtime and validated generated plans."
+reverify: "bash tools/run_julia_project_data.sh --project=julia --startup-file=no --history-file=no -e 'using LinkedSpecJulia, JSON3, Test; const REPO_ROOT = pwd(); include(\"julia/test/semantic_index_runtime_observation_test.jl\")'"
 ---
 
-# Semantic callback identity is lost inside action child calls
+# Semantic callback failures inside action child calls
+
+Julia `.2.6.1` checks the invocation-local observer failure before action,
+rule and loop catches can interpret it as parser control flow or translate it
+into a diagnostic. Those catches rethrow the original value and backtrace.
+Recognition cleanup tracks whether rule execution threw separately from the
+thrown value. A callback that throws `nothing` can unwind an open checkpoint
+without losing the original failure to a cleanup error.
+
+The focused test covers lifecycle, authored edge, attached control,
+contextual `with`, a user function argument, and recognition cleanup. Native
+traces close with `error=semantic_observation_sink` and validated generated
+plans preserve the same exception object and callback stack. A slot callback
+failure stops later events. A final callback failure follows the final event.
+The focused checks include caller-owned `RuntimeInterpreterException`, ordinary
+host errors and private control-shaped thrown values. Direct parser-state calls
+from an active user function remain governed by the existing function fence.
+Loaded, reconstructed and newly emitted error-path recurrence stays in `.2.6.2`.
+
+Existing native and generated/emitted observation assertions pass (66 and 51),
+along with recursive observation (30), diagnostic output (82) and the neutral
+semantic contract. The first targeted route invocation omitted the query
+fixture's digest helper. The replay loaded the exact
+`_semantic_query_kernel_digest` definition from
+`julia/test/semantic_index_query_kernel_test.jl`, then included the four suites
+in order: native observation, generated observation routes, recursive
+observation and diagnostic output.
+
+## Historical baseline from `.1.14`
 
 At clean activation `ef676281fa8841dedcfaf5f3951d009d4088a95a`, the Julia
 runtime marks the original observer exception at Interpreter2716-2729.

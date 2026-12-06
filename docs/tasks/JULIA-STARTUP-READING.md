@@ -1158,28 +1158,40 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.6`
-  Status: `pending`
-  Goal: Preserve original semantic observer failures through action-mediated child execution.
+  Status: `active`
+  Goal: Preserve semantic observer errors through action calls.
   Dependencies: Startup .3/.4/.5; .1.14 diagnostic intake.
-  Evidence: Interpreter2716 marks the original callback error, but action-block catch2873 omits marked semantic failure passthrough. Native parse returns RuntimeInterpreterException and validated generated plans return GeneratedSourceException for a Child slot callback thrown inside Top I return(call(Child)); direct, blind-child and final-result controls preserve identity.
+  Evidence: `docs/knowledge/julia-semantic-observer-action-failure-wrapping.md`.
   Children: .2.6.1 nested catch repair; .2.6.2 supported-route recurrence and public evidence.
-  Acceptance: Preserve exact caller error identity and original callback backtrace, ordinary action diagnostics, trace closure, result/event ordering and no-sink fast path. Reuse the existing semantic failure authority rather than creating another public API. Dart .2.8 remains its separate backend repair owner.
-  Verification: `pending` repair; exact diagnostic and limitations belong to docs/knowledge/julia-semantic-observer-action-failure-wrapping.md.
+  Acceptance: Preserve original error, stack, trace closure, events, ordinary diagnostics and no-sink path. Dart .2.8 is separate.
+  Verification: .2.6.1 focused. .2.6.2 broader.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.6.1`
-  Status: `pending`
-  Goal: Repair semantic callback passthrough at all intervening Julia action catches.
-  Dependencies: Startup .3/.4/.5; .1.14 committed; relevant source fully read.
-  Acceptance: Inventory child calls nested in lifecycle, edge, function, callable and control blocks; add independently justified RED/GREEN controls for callback failures at slot and final seams. Preserve ordinary action error translation, control transfers, output sink behavior and detached observation data. Prove exact caller object and callback backtrace propagation without broad suppression.
-  Verification: `pending`
-  Commit: `pending`
+  Status: `done`
+  Activation commit: `cd079f3d9e4f21f72fd577e247ba8301b2ac65ae`.
+  Dependencies: Startup and .1.14.
+  Verification tier: `focused`
+  Focused checks: Action callback RED/GREEN, observation/diagnostic contracts, neutral and book.
+  Canonical trigger: .2.6.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Preserve identity/backtrace through action, rule and recognition cleanup.
+  Verification: 170 RED/130 controls, then 300 pass. Observer117, recursive30, diagnostic82, neutral and book pass. Replay in card.
+  Commit: `JULIA-STARTUP-READING.2.6.1: preserve semantic observer failures through action calls`.
+  Continuity: Changelog 4919 matches clean activation lines 252–459 byte for byte.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Child observer errors replaced or consumed.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Interpreter catches miss observer authority.
+  - [x] **FIX** — Reuse invocation marker and track failed cleanup explicitly.
+  - [x] **ADDRESSED (verified)** — Original value and stack propagate.
+  - [x] **NO REGRESSION** — Adjacent events, diagnostics and cleanup pass.
+  - [x] **LOCKSTEP** — Book, Knowledge and live records.
 
 - ID: `JULIA-STARTUP-READING.2.6.2`
-  Status: `pending`
-  Goal: Recur repaired callback composition through every supported Julia carrier.
+  Status: `deferred`
+  Goal: Verify callback failures across carriers after implementation.
   Dependencies: .2.6.1; startup prerequisites.
-  Acceptance: Verify native, loaded/reconstructed, validated generated-plan and fresh isolated emitted direct/traced routes. Require actual enabled trace closure, failure identity/backtrace, successful values/events and unchanged no-sink behavior. Run designated canonical admission/public proof and reconcile book and Knowledge claims without generated-format or semantic-contract widening.
+  Acceptance: Recur loaded/reconstructed/emitted direct and traced failures, original stacks, events and no-sink controls. Align Knowledge and book after canonical proof. Preserve generated format and semantic contract.
   Verification: `pending`
   Commit: `pending`
 
@@ -2092,11 +2104,11 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 
 ## Current Frontier
 
-Julia .2.1.1, .2.2.1, .2.10.1, .2.11.1, .2.12.1, .2.13.1 and .2.13.3 pass focused checks.
+Julia .2.1.1, .2.2.1, .2.6.1, .2.10.1, .2.11.1, .2.12.1, .2.13.1 and .2.13.3 pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.6.1` | `pending` | Preserve observer exceptions through action calls. |
+| 1 | `JULIA-STARTUP-READING.2.7.1` | `pending` | Validate attempt authority before child dispatch. |
 
 ## Decisions
 
