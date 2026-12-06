@@ -1,12 +1,12 @@
 # MEMORY
 
-- activation_commit: `5878c09c86fbceec012cee9174e3ca5a063aabb0` — clean activation for the RGX report.
-- latest_completed_leaf: `SUPPORTING-SOURCE-READING.2.16.1`, subject `SUPPORTING-SOURCE-READING.2.16.1: prepare RGX recursive match report`.
+- activation_commit: `a5f840a87d6e07a2ffc248198e5af7988808d014` — clean activation for RGX follow-up.
+- latest_completed_leaf: `SUPPORTING-SOURCE-READING.2.16.2.1`, subject `SUPPORTING-SOURCE-READING.2.16.2.1: record RGX repair commitment`.
 - active_work_unit: `DART-STARTUP-READING.2.21.1` owns Dart native raw-query rejection for host values.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
 - next_action: Select the safe cleanup requested December 6 under REPO-HYGIENE, then repair Dart native rejection.
 - in_flight_uncommitted: None.
-- latest_checkpoint: S-expression .3 and Supporting .2.12.4 are canonically verified. Supporting .2.16.2 owns RGX delivery, follow-up and removal of the temporary workaround. Public submission awaits authorization.
+- latest_checkpoint: S-expression .3 and Supporting .2.12.4 are canonically verified. RGX accepted the private report and reports a passing candidate. On December 6 the director authorized .2.16.2 to adopt the exact pushed fix, then verify and remove the temporary workaround.
 - current_home: `docs/tasks/DART-STARTUP-READING.md` records .2.21's native raw-query reproduction and .2.21.1 repair boundary.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.

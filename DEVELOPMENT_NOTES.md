@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-06 — confirm the RGX handoff
+
+The director chose private ReasonBraid delivery. RGX accepted ownership
+and reports the nine-case reproducer and 21 API smoke tests passing.
+The directed receipts and follow-up are in the report. The temporary
+matcher stays until the pushed revision passes LinkedSpec's checks.
+
 ## 2026-12-06 — track the temporary RGX workaround
 
 The public API reproducer observes the same two misses in two local builds

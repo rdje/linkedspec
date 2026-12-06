@@ -101,12 +101,16 @@ should keep their expected results, and the process should exit `0`.
 | --- | --- |
 | Report owner | `SUPPORTING-SOURCE-READING.2.16.1` |
 | Follow-up and workaround removal | `SUPPORTING-SOURCE-READING.2.16.2` |
-| Vendor issue | Public submission rejected by automatic review on December 6. Awaiting authorization for an RGX-only submission. |
-| Vendor acknowledgement and repair commitment | Pending |
-| Director acknowledgement | Notified in the December 6 session. Acknowledgement pending. |
+| Delivery | Private ReasonBraid report `msg_01a24a31535070809276e79d7830544d` to `rgx-codex-pnt-20261206` at 07:11 UTC on December 6. The director chose private delivery and LinkedSpec retention. |
+| Vendor acknowledgement and repair commitment | RGX accepted ownership at 07:12 UTC in `msg_01a24a3208ce7762becd4b3ad56cbc10`. |
+| Vendor candidate status | RGX reports all nine reproducer cases and 21 API smoke tests passed in `msg_01a24a3b632574a2a72c81c66a550799`. Its commit gate and remote publication remain pending. |
+| Director acknowledgement | Notified directly in the December 6 session. Acknowledgement pending. |
+| Next follow-up | Read directed replies at the next clean checkpoint. If the hash or director acknowledgement is still missing on December 7, follow up with the outstanding recipient. |
 | Temporary workaround | `SUPPORTING-SOURCE-READING.2.9` |
 
-After the original reproducer passes on an authorized RGX revision, remove
-the split matching path and rerun the Rust function and regex-engine tests,
+The director authorizes updating the LinkedSpec submodule to the exact
+pushed RGX fix. Confirm the full hash and its remote branch or tag first.
+After the original reproducer passes with that revision, remove the split
+matching path and rerun the Rust function and regex-engine tests,
 the five primary CLI comparison cases, and canonical CI. Keep the report open
 through upstream verification and removal.

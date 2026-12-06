@@ -45,7 +45,7 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
   Scope: Current corpus/spec/test/tool references, historical conf/TableScript provenance, exact focused corpus extraction, and retirement of further historical fixture reading while preserving every source/test and original range.
   Acceptance: Distinguish retained Lispish smoke-test inputs from obsolete application requirements; honor the director’s relevance clarification by ending further manual conf/TableScript reading. Preserve all source/tests, original inventory and completed evidence; mark omitted reading superseded without credit, prioritize current authored grammar, and synchronize tasks/Knowledge/roadmaps/book.
   Verification: Supporting .0 records conf and TableScript as historical Lispish application data, retaining their existing narrow parser-corpus use. The exact focused Phase 0 subtest passes six assertions over 53 conf/23 TableScript/7 EBNF inputs; no obsolete application consumer or dependency build runs. Further manual reading of conf and TableScript data is retired under .1.2-.1.7, with no deletion or reading credit; completed .1.1 and the original 158-file/174-range inventory remain exact. Required supporting code is now 77 files/88 ranges/17291 fragments/673899 bytes in 14 pending groups. Next .1.17 reads shipped backend-neutral specs, followed by EBNF and the remaining legacy-code review. Every prior defect owner and later startup obligation remains. Exact source/reference and scope replay: docs/knowledge/legacy-configuration-source-contracts.md. Focused corpus block and six helper bodies are copied byte-exact; full test-source SHA-256 6b7fc16ee751ab02f2ae06109cfe4fb2516aa29b22c7a5ba3b2f77827a98a82a. No complete-input/AST-content validation or full CI is claimed.
-  Candidate proof: 2480 prior files remain byte-exact; two mutable Knowledge cards preserve earlier evidence with declared current-state updates and the explicit superseded-status extension to tree replay. Preserve 2605/2617 prior task nodes; twelve intended scope/order/provenance nodes change, no new ID, all repair nodes and completed .1.1 remain exact. All 92 prior book limitation headings remain. Exact new audit/extraction recipes and successful six-assertion TAP agree; memory is 60 lines, Knowledge 1140 facts/9099 keys, histories 389/35965 and 319/35219 lines/bytes. Rendered book and all nine doctrine hooks govern focused landing.
+  Candidate proof: Exact inventory, six corpus assertions and preserved tasks/book pass. Full audit and original sizing are unchanged in `5878c09c8:docs/tasks/SUPPORTING-SOURCE-READING.md`.
   Commit: `SUPPORTING-SOURCE-READING.0 - reconcile historical Lispish inputs with current corpus use`
 
 - ID: `SUPPORTING-SOURCE-READING.1`
@@ -755,10 +755,22 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
   Commit: `SUPPORTING-SOURCE-READING.2.16.1: prepare RGX recursive match report`.
 
 - ID: `SUPPORTING-SOURCE-READING.2.16.2`
-  Status: `pending`
-  Goal: Submit the report, follow up through acknowledgement and vendor commitment, then verify the vendor fix and remove the temporary workaround.
-  Dependency: Public submission authorization, vendor fix, authorized adoption and canonical proof.
+  Status: `active`
+  Goal: Verify the pushed RGX fix and remove the temporary matcher.
+  Children: `.2.16.2.1`.
+  Dependency: RGX's pushed hash, director-authorized pin update and canonical proof.
   Commit: `pending`
+
+- ID: `SUPPORTING-SOURCE-READING.2.16.2.1`
+  Status: `done`
+  Activation commit: `a5f840a87d6e07a2ffc248198e5af7988808d014`.
+  Verification tier: `focused`
+  Focused checks: Directed ReasonBraid send, receipt, vendor response and book.
+  Canonical trigger: Parent fix adoption and final push.
+  Claim verification: none: Delivery and reported status, no measurement.
+  Goal: Record private vendor delivery, acknowledgement and pending publication.
+  Verification: RGX accepted ownership and reports both misses fixed. Private receipts and follow-up are in the report.
+  Commit: `SUPPORTING-SOURCE-READING.2.16.2.1: record RGX repair commitment`.
 
 - ID: `SUPPORTING-SOURCE-READING.3`
   Status: `done`
@@ -791,7 +803,7 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `SUPPORTING-SOURCE-READING.2.16.2` | `pending` | Submit the prepared report and track the fix. |
+| 1 | `SUPPORTING-SOURCE-READING.2.16.2` | `active` | Await the pushed RGX fix and verify adoption. |
 
 ## Decisions
 
@@ -800,7 +812,7 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
 
 ## Blockers
 
-- Automatic review rejected the RGX issue submission. `.2.16.2` owns delivery, acknowledgement and removal. See `docs/upstream/rgx/class-before-recursive-body/README.md`.
+- RGX acknowledged and reports green candidate checks. `.2.16.2` awaits the pushed commit. See `docs/upstream/rgx/class-before-recursive-body/README.md`.
 
 ## Verification Log
 

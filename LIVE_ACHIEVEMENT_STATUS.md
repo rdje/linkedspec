@@ -6,7 +6,7 @@ Check which generated artifacts can be safely reclaimed after the December 6 req
 
 ## Latest Completed Slice
 
-SUPPORTING-SOURCE-READING.2.16.1 prepares the reproducible RGX report. Public submission awaits authorization.
+SUPPORTING-SOURCE-READING.2.16.2.1 records RGX's private acknowledgement and passing candidate. Its pushed fix is pending.
 
 ## Next Action
 
@@ -14,6 +14,7 @@ Complete the scoped artifact cleanup, then repair Dart native raw-query rejectio
 
 ## Recent Completions
 
+- SUPPORTING-SOURCE-READING.2.16.2.1 — Records RGX ownership and the reported candidate checks.
 - SUPPORTING-SOURCE-READING.2.16.1 — Prepares the self-contained RGX report and tracks removal of the temporary matcher.
 - SEXPR-DOCUMENT-INTEGRATION.3 — Verifies the long-string repair at the canonical boundary.
 - SEXPR-DOCUMENT-INTEGRATION.3.1 — Preserves long quoted strings and adds native recurrence.
@@ -29,7 +30,6 @@ Complete the scoped artifact cleanup, then repair Dart native raw-query rejectio
 - SUPPORTING-SOURCE-READING.2.13 — Preserves callback effects and restoration through statement discard.
 - SUPPORTING-SOURCE-READING.2.11 — Preserves scoped effects in standalone contextual `with` calls.
 - SUPPORTING-SOURCE-READING.2.12.3 — Diagnoses detached Rust continuation blocks at the method line.
-- SUPPORTING-SOURCE-READING.2.12.2 — Diagnoses Dart detached blocks on explicit edges and dotted continuations.
 
 ## History
 

@@ -96,8 +96,9 @@ alternations in an isolated copy still dropped the nested edge. These are
 historical comparison failures. `.2.9` repairs LinkedSpec's match composition.
 The December 6 standalone report preserves both public API reproductions and
 the observed controls in `docs/upstream/rgx/class-before-recursive-body/`.
-`.2.16.2` tracks delivery, acknowledgement, vendor commitment and retirement
-of the temporary split matcher after upstream verification.
+RGX acknowledged the private report and committed to a fix. `.2.16.2` tracks
+the pushed revision and retirement of the temporary split matcher after
+upstream verification.
 
 ## Rust comparison bodies — 2026-12-05
 

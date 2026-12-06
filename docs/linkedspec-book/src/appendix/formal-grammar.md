@@ -189,8 +189,9 @@ agree on these comparison cases.
 Rust temporarily matches the declaration or edge header and its recursive
 body separately. This preserves nested structures when RGX misses a valid
 match after a character class. The standalone reproducer is in
-`docs/upstream/rgx/class-before-recursive-body/`. Its acceptance checks guide
-removal of the temporary matcher after the upstream fix is verified.
+`docs/upstream/rgx/class-before-recursive-body/`. The RGX maintainer has
+accepted the report. The temporary matcher can be removed after the pushed
+fix passes the reproducer and LinkedSpec's comparison checks.
 
 To inspect these declarations, use `--spec-file specs/spec.spec --top-rule spec_file`
 and pass the source to inspect with `--input-file`. The output groups the
