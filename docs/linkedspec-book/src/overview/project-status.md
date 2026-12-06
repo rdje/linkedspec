@@ -2774,22 +2774,14 @@ correlation and recurrence. The complete reproduction uses these same rule decla
 all eight controls. No fresh other-backend, emitted, reconstructed or MCP result is claimed.
 Earlier limitations and their owners remain intact.
 
-**Known Dart limitation — native semantic rejection evidence:** `SemanticIndex.queryNeutral`
-accepts a native `Object?` request. An invalid `page.after_id` containing a caller object can
-be rejected while that object remains in the returned response. If the object implements
-`toJson`, changing it after the query changes the existing response's later JSON serialization.
-A plain object or `double.nan` instead leaves a rejected response that fails JSON encoding.
+**Dart native semantic rejection evidence — focused repair passing:** `SemanticIndex.queryNeutral`
+returns detached JSON evidence. A rejected cursor or unsupported contract value containing
+host objects, nonfinite numbers, non-string map keys, or cycles produces `null` in the
+respective evidence field. The diagnostics and all 26 malformed JSON cases retain their
+behavior. Changing caller-owned data leaves an existing response's serialization stable.
 
-Eight native controls cover four defective non-JSON cases and four passing JSON controls.
-Ordinary nested JSON maps/lists are copied: changing the input list after rejection leaves
-the returned evidence unchanged. Integer cursors are rejected with stable evidence; a null
-cursor succeeds. The typed request's `String?` cursor cannot represent these host objects,
-and these probes do not establish an MCP defect. They concern error-response detachment,
-with no parser execution involved.
-
-`DART-STARTUP-READING.2.21` and its two children own safe native admission/rejection,
-immutability and serialization recurrence, and a census of public value constructors
-sharing the copy helpers. Existing malformed JSON behavior must remain compatible.
+`DART-STARTUP-READING.2.21.1` verifies both evidence fields and the original native probe.
+Broader carrier verification and the public constructor census belong to `.2.21.2`.
 
 **Dart semantic call sources — focused repair passing; array traversal remains limited:**
 `.2.20.1` excludes the exact parsed same-line matcher literal and preceding header from typed action call

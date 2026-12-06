@@ -2180,23 +2180,34 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
   Commit: `pending`
 
 - ID: `DART-STARTUP-READING.2.21`
-  Status: `pending`
-  Goal: Keep native raw-query rejection responses detached and serializable when callers supply values outside the JSON domain.
-  Dependencies: startup .3/.4/.5; preserve exact valid and malformed JSON request/response contracts.
+  Status: `active`
+  Goal: Keep rejected native queries serializable and detached.
+  Dependencies: startup .3/.4/.5.
   Children: `.2.21.1`, `.2.21.2`.
-  Verification: .1.31 eight native queryNeutral cursor controls confirm two caller-object mutations changing existing rejected response serialization, one plain object retained by identity with encoding failure, and a NaN cursor encoding failure. Four ordinary JSON controls remain detached/serializable. The error path echoes raw after_id through helpers that copy maps/lists but retain other values. No typed-request or MCP reproduction is claimed.
+  Verification: .1.31's eight cursor probes and exact root cause are in `docs/knowledge/dart-semantic-native-rejection-immutability-gap.md`.
 
 - ID: `DART-STARTUP-READING.2.21.1`
-  Status: `pending`
-  Goal: Admit or reject native raw-request evidence before it can retain arbitrary host values in an immutable response.
-  Acceptance: Pin the native non-JSON boundary explicitly and choose a typed rejection or safe plain diagnostic representation without invoking caller serialization/stringification hooks. Preserve existing JSON invalid-cursor evidence, response fields, privacy ceilings, deterministic serialization and all 26 malformed JSON boundaries. Cover direct/nested mutable objects, plain objects and nonfinite values; coordinate shared copy-helper behavior before edits.
-  Verification: `pending` repair; .1.31 owns the exact eight-case public-native reproduction and four passing JSON controls.
-  Commit: `pending`
+  Status: `done`
+  Activation commit: `e73ed3388f1ad07d45c37b2f75db56bbc3d58f3a`.
+  Verification tier: `focused`
+  Focused checks: Native rejection RED/GREEN, 26 JSON cases, semantic/MCP suites, analysis, format and book.
+  Canonical trigger: Constructor and carrier closeout .2.21.2, final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Detach JSON evidence and use null for non-JSON evidence. Preserve diagnostics, privacy and ordinary JSON cases.
+  Verification: 17 RED to GREEN, original eight-case replay and 55 focused tests pass. Commands and limits in the parent card.
+  Commit: `DART-STARTUP-READING.2.21.1: detach native semantic query rejection evidence`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Native `queryNeutral` echoed unsafe evidence.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Raw fields reach response copy helpers.
+  - [x] **FIX** — Snapshot plain JSON evidence.
+  - [x] **ADDRESSED (verified)** — 17 RED to GREEN.
+  - [x] **NO REGRESSION** — All 26 malformed JSON checks pass.
+  - [x] **LOCKSTEP** — Handbook, Knowledge and live records.
 
 - ID: `DART-STARTUP-READING.2.21.2`
-  Status: `pending`
+  Status: `deferred`
   Goal: Prove native semantic response immutability and document the supported input domain.
-  Dependencies: .2.21.1.
+  Dependencies: .2.21.1. Resume broader verification after product repairs.
   Acceptance: Assert caller mutation cannot change returned response values or serialized bytes; rejected evidence must not retain caller object identity. Census public diagnostic/page/record/value constructors sharing the same helpers and own each supported-surface discrepancy. Keep native host-object handling distinct from standard JSON/MCP transport; test supported typed/raw/MCP routes without inventing JSON representations for host objects. Update book/Knowledge and run canonical proof at the public closeout boundary.
   Verification: `pending`
   Commit: `pending`
@@ -2618,7 +2629,7 @@ reading-closeout owner; this separate bounded tree owns its decomposition and re
 
 ## Current Frontier
 
-Shared2.17.3 closes hard-cap adoption; exact canonical receipt governs landing. From clean HEAD activate product2.22.1; MEMORY.md owns the next action. Deferred work stays deferred under24.
+Dart .2.21.1 passes focused checks. Carrier proof .2.21.2 is deferred. MEMORY.md routes the Julia switch repair.
 
 ## Decisions
 

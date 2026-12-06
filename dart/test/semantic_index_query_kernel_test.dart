@@ -273,6 +273,104 @@ void main() {
     }
   });
 
+  group('native rejection evidence', () {
+    final nonJson = <String, Object? Function(_CallerEvidence)>{
+      'caller object': (caller) => caller,
+      'nested caller object': (caller) => {
+        'items': [caller],
+      },
+      'plain object': (_) => Object(),
+      'nonfinite number': (_) => double.nan,
+      'nested infinity': (_) => [double.infinity, double.negativeInfinity],
+      'non-string key': (caller) =>
+          Map<Object, Object?>.identity()..[caller] = 1,
+      'cyclic list': (_) {
+        final items = <Object?>[];
+        return items..add(items);
+      },
+      'cyclic map': (_) {
+        final object = <String, Object?>{};
+        return object..['self'] = object;
+      },
+    };
+
+    for (final entry in nonJson.entries) {
+      for (final field in ['after_id', 'contract']) {
+        test('omits ${entry.key} from rejected $field evidence', () {
+          final caller = _CallerEvidence();
+          final value = entry.value(caller);
+          final request = _cloneMap(_requestFor('graph_list_rules'));
+          if (field == 'after_id') {
+            (request['page']! as Map<String, Object?>)['after_id'] = value;
+          } else {
+            request['contract'] = value;
+          }
+
+          final response = _indexFor('graph').queryNeutral(request);
+          final diagnostic = response.diagnostics.single;
+          expect(response.ok, isFalse);
+          expect(response.page.afterId, isNull);
+          if (field == 'after_id') {
+            expect(diagnostic.code, 'semantic_query_invalid');
+            expect(diagnostic.fields, {'reason': 'after_id'});
+          } else {
+            expect(diagnostic.code, 'semantic_query_contract_unsupported');
+            expect(diagnostic.fields, {
+              'requested': null,
+              'supported': ['linkedspec-semantic-query-v1'],
+            });
+          }
+
+          final before = jsonEncode(response.toJson());
+          caller.value = 2;
+          expect(jsonEncode(response.toJson()), before);
+          expect(caller.hookCalls, 0);
+        });
+      }
+    }
+
+    test('preserves ordinary JSON evidence when it is invalid as a field', () {
+      final index = _indexFor('graph');
+      final items = <Object?>[1, -0.0, null, 'é'];
+      final evidence = {'items': items};
+      final cursorRequest = _cloneMap(_requestFor('graph_list_rules'));
+      (cursorRequest['page']! as Map<String, Object?>)['after_id'] = evidence;
+      final cursor = index.queryNeutral(cursorRequest);
+      final requested = index.queryNeutral(
+        _cloneMap(_requestFor('graph_list_rules'))..['contract'] = evidence,
+      );
+
+      final before = jsonEncode([cursor.toJson(), requested.toJson()]);
+      items.add(2);
+      expect(jsonEncode([cursor.toJson(), requested.toJson()]), before);
+      expect(cursor.page.afterId, {
+        'items': [1, -0.0, null, 'é'],
+      });
+      expect(requested.diagnostics.single.fields['requested'], {
+        'items': [1, -0.0, null, 'é'],
+      });
+      expect(
+        () => ((cursor.page.afterId! as Map)['items'] as List).add(3),
+        throwsUnsupportedError,
+      );
+    });
+
+    test(
+      'omits non-JSON cursor evidence after an earlier validation error',
+      () {
+        final request = _cloneMap(_requestFor('graph_list_rules'))
+          ..remove('direction');
+        (request['page']! as Map<String, Object?>)['after_id'] = Object();
+        final response = _indexFor('graph').queryNeutral(request);
+        expect(response.diagnostics.single.fields, {
+          'reason': 'request_fields',
+        });
+        expect(response.page.afterId, isNull);
+        expect(jsonDecode(jsonEncode(response.toJson())), response.toJson());
+      },
+    );
+  });
+
   test('both-direction traversal is breadth-first and depth bounded', () {
     final response = _indexFor('graph').query(
       SemanticQuery(
@@ -354,6 +452,31 @@ void main() {
       isNot(contains('SemanticIndexQueryKernelTestAccess')),
     );
   });
+}
+
+final class _CallerEvidence {
+  var value = 1;
+  var hookCalls = 0;
+
+  Map<String, Object?> toJson() {
+    hookCalls++;
+    return {'value': value};
+  }
+
+  @override
+  String toString() {
+    hookCalls++;
+    return 'caller evidence';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    hookCalls++;
+    return identical(this, other);
+  }
+
+  @override
+  int get hashCode => identityHashCode(this);
 }
 
 final Map<String, Object?> _contract =

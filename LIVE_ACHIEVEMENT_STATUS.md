@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Repair Dart native semantic-query rejection evidence.
+Repair Julia attached-switch body validation.
 
 ## Latest Completed Slice
 
-SUPPORTING-SOURCE-READING.2.16.3 returns the verified LinkedSpec adoption result privately to RGX.
+DART-STARTUP-READING.2.21.1 keeps native raw-query rejection evidence serializable and detached.
 
 ## Next Action
 
-DART-STARTUP-READING.2.21.1 repairs raw rejection evidence for host values while preserving ordinary JSON cursor diagnostics.
+JULIA-STARTUP-READING.2.2.1 replays missing attached-switch statements and duplicate defaults.
 
 ## Recent Completions
 
+- DART-STARTUP-READING.2.21.1 — Detaches JSON rejection evidence and handles unsupported native values.
 - SUPPORTING-SOURCE-READING.2.16.3 — Records the private RGX return receipt and exact LinkedSpec adoption commit.
 - SUPPORTING-SOURCE-READING.2.16.2 — Adopts the published RGX fix and verifies the normal matcher.
 - SUPPORTING-SOURCE-READING.2.16.2.2 — Verifies the published RGX fix and all seven controls in isolation.
@@ -29,7 +30,6 @@ DART-STARTUP-READING.2.21.1 repairs raw rejection evidence for host values while
 - SUPPORTING-SOURCE-READING.2.9 — Preserves nested and mixed slash comparison bodies on Rust.
 - SUPPORTING-SOURCE-READING.2.15 — Preserves grouped regex braces in inline lifecycle blocks and functions.
 - SUPPORTING-SOURCE-READING.2.14 — Preserves complete function bodies with division before a regex.
-- SUPPORTING-SOURCE-READING.2.7 — Preserves regex tokens and the later rule after an unclosed declaration.
 
 ## History
 

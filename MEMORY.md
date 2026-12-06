@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `741eb7240a7d7d6bed70d19b3af60d1408199d78` — clean activation for RGX return delivery.
-- latest_completed_leaf: `SUPPORTING-SOURCE-READING.2.16.3`, subject `SUPPORTING-SOURCE-READING.2.16.3: return the verified RGX adoption result`.
-- active_work_unit: `DART-STARTUP-READING.2.21.1` owns the native raw semantic-query rejection repair.
+- activation_commit: `e73ed3388f1ad07d45c37b2f75db56bbc3d58f3a` — clean activation for Dart query rejection.
+- latest_completed_leaf: `DART-STARTUP-READING.2.21.1`, subject `DART-STARTUP-READING.2.21.1: detach native semantic query rejection evidence`.
+- active_work_unit: `JULIA-STARTUP-READING.2.2.1` owns attached-switch body coverage and duplicate-default repair.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Sanitize raw Dart semantic-query rejection evidence and preserve ordinary JSON cursor diagnostics.
+- next_action: Replay Julia's attached-switch cases and repair omission of authored statements and duplicate-default handling.
 - in_flight_uncommitted: None.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
-- current_home: `docs/tasks/DART-STARTUP-READING.md` records .2.21's native raw-query reproduction and .2.21.1 repair boundary.
+- current_home: `docs/knowledge/julia-attached-switch-body-omission.md` owns the Julia reproduction. Dart .2.21.1 has 55 focused tests; .2.21.2 retains broader proof.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

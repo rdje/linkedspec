@@ -1,6 +1,6 @@
 ---
 id: dart-semantic-native-rejection-immutability-gap
-title: Native non-JSON cursors can make Dart semantic rejection responses mutable or unencodable
+title: Dart semantic rejection evidence is detached plain JSON
 answers:
   - "can Dart queryNeutral retain an invalid caller object in its response"
   - "why does a rejected Dart semantic query change after caller mutation"
@@ -8,15 +8,47 @@ answers:
   - "does the Dart native semantic rejection gap reproduce through MCP"
   - "which task owns Dart semantic non-JSON rejection evidence"
 date: 2026-09-10
-status: confirmed native non-JSON rejection boundary; repair pending behind startup prerequisites
+status: native rejection repaired and focused-verified; broader constructor and carrier proof deferred
 tags: [dart, semantic-query, native-api, immutability, diagnostics, json, startup-reading]
-evidence: "DART-STARTUP-READING.1.31 reads semantic_index.dart 400-1231 and semantic_query.dart 1-668 from clean 3f21f3b084fbbd8c51ce2387ed8cc1c5bb6ffa3b. Eight native raw-query controls confirm four defective non-JSON cases and four detached JSON controls. DART-STARTUP-READING.2.21 and two children own admission/rejection, recurrence and public closeout."
-reverify: "Run both managed reproduction blocks below; bash tools/run_python_project_data.sh tools/check_semantic_introspection_contract.py; cd dart && bash ../tools/run_dart_project_data.sh test test/semantic_index_source_foundation_test.dart test/semantic_index_compilation_foundation_test.dart test/semantic_index_query_kernel_test.dart"
+evidence: ".1.31 confirmed four native failures and four JSON controls. DART-STARTUP-READING.2.21.1 repairs cursor and unsupported-contract evidence in queryNeutral. The original eight cases and 55 selected tests pass, with 17 new native regression cases failing before the repair."
+reverify: "Run the current focused commands below. The earlier reproduction blocks describe a historical checkout."
 ---
 
-A native caller can put values outside the standard JSON domain into the
-`Object?` request accepted by `SemanticIndex.queryNeutral`. The validator rejects
-these cursors, but its returned error envelope can still retain the caller's
+## December 6 repair
+
+`SemanticIndex.queryNeutral` reports `null` for rejected cursor evidence or
+an unsupported contract value that cannot be represented as plain JSON. It
+keeps ordinary JSON evidence detached and retains the original diagnostic
+code and shape. Before the repair, the unsupported-contract diagnostic also
+echoed caller values. Ordinary cyclic maps and lists triggered stack overflow
+in both evidence fields, and non-string map keys reached `toString`.
+
+`semantic_query.dart` snapshots evidence using Dart's encoder with an explicit
+conversion callback that rejects unsupported values. Decoding the snapshot
+gives the existing response constructors a plain value. A string type check
+precedes contract equality. This closes the native rejection paths in .2.21.1.
+The constructor census and broader carrier proof remain owned by .2.21.2.
+
+The original eight-case probe now gives four repaired host-input responses
+and four compatible JSON responses. The expanded checks cover both evidence
+fields, nonfinite values, non-string keys, cycles, and early rejection. They
+also compare response serialization after input mutation and preserve all
+26 malformed JSON outcomes. The focused run passes all 55 tests below.
+
+```bash
+(cd dart && bash ../tools/run_dart_project_data.sh test --concurrency=1 \
+  test/semantic_index_query_kernel_test.dart \
+  test/semantic_introspection_dart_admission_test.dart \
+  test/mcp_server_dart_dispatch_test.dart \
+  test/mcp_server_dart_admission_test.dart)
+bash tools/run_python_project_data.sh tools/check_semantic_introspection_contract.py
+```
+
+## Original September 10 reproduction
+
+Before the repair, a native caller could put values outside the standard JSON domain into the
+`Object?` request accepted by `SemanticIndex.queryNeutral`. Its validator rejected
+these cursors while the returned error envelope could retain the caller's
 object or a nonfinite number. That breaks response detachment/serializability
 at this native rejection boundary.
 

@@ -930,6 +930,24 @@ return the same `SemanticQueryResponse` shape and enter the same validator/evalu
 aggregates are immutable; `toJson()` returns fresh detached data, so caller mutation cannot alter the index or a
 later response.
 
+A rejected raw query preserves ordinary JSON evidence in `page.after_id`.
+Dart uses `null` for cursor evidence containing a host object, a nonfinite
+number, a non-string map key, or a cycle. The unsupported-contract response
+applies the same rule to `diagnostics[0].fields.requested`. The original
+diagnostic code and response fields still identify the rejection.
+
+```dart
+final request = SemanticQuery(operation: SemanticQueryOperation.list).toJson();
+final page = request['page']! as Map<String, Object?>;
+page['after_id'] = {'items': [1]};
+print(index.queryNeutral(request).page.afterId); // {items: [1]}
+
+page['after_id'] = double.nan;
+final invalid = index.queryNeutral(request);
+print(invalid.page.afterId); // null
+print(invalid.diagnostics.single.fields['reason']); // after_id
+```
+
 Dart explains every successful entry selection, including single-rule specs
 and specs with user-defined functions. The decision identifies the selected
 rule, and its two ordered steps give the selection basis and selected rule ID.

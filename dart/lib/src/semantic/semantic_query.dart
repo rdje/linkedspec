@@ -505,14 +505,14 @@ _validateSemanticQueryRequest(SemanticSnapshot snapshot, Object? requestValue) {
     );
   }
   final contract = requestValue['contract'];
-  if (contract != _semanticQueryId) {
+  if (contract is! String || contract != _semanticQueryId) {
     return _semanticQueryValidationError(
       _semanticNeutralEmptyQueryResponse(
         snapshot,
         requestValue,
         _semanticQueryDiagnostic(
           'semantic_query_contract_unsupported',
-          requested: contract,
+          requested: _semanticRejectedEvidence(contract),
         ),
       ),
     );
@@ -779,7 +779,7 @@ _validateSemanticQueryRequest(SemanticSnapshot snapshot, Object? requestValue) {
 
   return (
     request: SemanticQuery(
-      contract: contract as String,
+      contract: contract,
       operation: operation,
       subjects: subjects,
       recordKinds: recordKinds,
@@ -1432,6 +1432,20 @@ SemanticQueryResponse _semanticEmptyQueryResponse(
   diagnostic: diagnostic,
 );
 
+Object? _semanticRejectedEvidence(Object? value) {
+  try {
+    // Take a plain JSON snapshot without calling a host object's toJson.
+    return jsonDecode(
+      jsonEncode(
+        value,
+        toEncodable: (_) => throw const FormatException('Expected plain JSON'),
+      ),
+    );
+  } on JsonUnsupportedObjectError {
+    return null;
+  }
+}
+
 SemanticQueryResponse _semanticNeutralEmptyQueryResponse(
   SemanticSnapshot snapshot,
   Object? request,
@@ -1441,7 +1455,7 @@ SemanticQueryResponse _semanticNeutralEmptyQueryResponse(
   if (request is Map && request['page'] is Map) {
     final page = request['page']! as Map;
     if (page.containsKey('after_id')) {
-      afterId = _detachedPlainValue(page['after_id']);
+      afterId = _semanticRejectedEvidence(page['after_id']);
     }
   }
   return _semanticRejectedQueryResponse(

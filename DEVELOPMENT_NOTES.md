@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-06 — detach native Dart semantic query rejection evidence
+
+The rejection path snapshots plain JSON evidence for `page.after_id` and the
+unsupported contract diagnostic. Seventeen new cases fail on the original
+implementation and pass with the repair. The original eight cases and 55
+focused tests pass. Constructor and broader carrier verification remain open.
+
 ## 2026-12-06 — return the verified RGX adoption result
 
 The private reply linked the vendor's publication to LinkedSpec adoption
