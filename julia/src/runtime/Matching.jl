@@ -190,11 +190,11 @@ function match_runtime_regex_slot(
     input_text = String(input)
     cursor = _checked_codeunit_offset(input_text, codeunit_cursor)
     start_index = _codeunit_offset_to_string_index(input_text, cursor)
+    mode = _normalize_parse_mode(parse_mode)
     alternative = alternation.alternatives[zero_based_index + 1]
     raw_match = match(alternative.regex, input_text, start_index)
     raw_match === nothing && return nothing
 
-    mode = _normalize_parse_mode(parse_mode)
     if mode == ConsumeParseMode && raw_match.offset - 1 != cursor
         return nothing
     end

@@ -1350,28 +1350,39 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.12`
-  Status: `pending`
-  Goal: Validate selected-slot matching mode independently of regex success.
+  Status: `active`
+  Goal: Reject invalid selected-slot modes before matching.
   Dependencies: Startup .3/.4/.5; .1.19 diagnostic intake.
-  Evidence: Exported match_runtime_regex_slot in Matching175-205 matches first and returns nothing on miss before _normalize_parse_mode. Both scan and integer7 therefore reject for input x but silently miss for y with pattern x. Ordinary runtime_match rejects both inputs; four valid seek/consume controls remain correct. docs/knowledge/julia-selected-slot-mode-validation-gap.md preserves28 assertions.
+  Evidence: `docs/knowledge/julia-selected-slot-mode-validation-gap.md`.
   Children: .2.12.1 preflight repair; .2.12.2 direct-dependent/public proof.
-  Acceptance: Invalid mode names/kinds fail before regex execution on every valid selected slot, preserving legitimate no-match, seek/consume behavior, authored slot identity and established index/cursor diagnostic precedence. This low-level matcher parameter is separate from the removed global engine/CLI parse mode.
-  Verification: `pending` repair.
+  Acceptance: Preserve valid misses, authored slots, rule-local modes and index/cursor precedence. The mode argument belongs to the low-level matcher.
+  Verification: Focused .2.12.1, broader .2.12.2 open.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.12.1`
-  Status: `pending`
-  Goal: Normalize the low-level selected-slot mode before matching.
-  Dependencies: Startup prerequisites and .1.19 committed.
-  Acceptance: Add independent RED/GREEN invalid-name and invalid-kind hit/miss cases, empty input and valid-mode controls. Establish index/cursor precedence from existing matcher contracts, then reuse the shared normalizer before matching; preserve every valid regex and structural identity result.
-  Verification: `pending`
-  Commit: `pending`
+  Status: `done`
+  Activation commit: `3ccd69e2bcac12b97c049bb514f4362e34b38866`.
+  Dependencies: Startup and .1.19.
+  Verification tier: `focused`
+  Focused checks: Matcher RED/GREEN, duplicate slots, Julia/LuaJIT cursor, book.
+  Canonical trigger: .2.12.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Preserve diagnostics and valid outcomes. Correct the stale cursor test's zero-group expectations.
+  Verification: Matcher25 after 4 RED/21 controls. Slot121/cursor104 pass. Four stale zero-group assertions reproduced on clean activation. LuaJIT/book pass.
+  Commit: `JULIA-STARTUP-READING.2.12.1: validate selected-slot modes before matching`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Invalid mode silently misses.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Regex ran before mode check.
+  - [x] **FIX** — Move the shared validator before matching.
+  - [x] **ADDRESSED (verified)** — Both mode errors are deterministic.
+  - [x] **NO REGRESSION** — Slot/cursor behavior and offsets pass.
+  - [x] **LOCKSTEP** — Book, Knowledge and live records.
 
 - ID: `JULIA-STARTUP-READING.2.12.2`
-  Status: `pending`
-  Goal: Recur matching preflight and its callers without reintroducing global mode.
+  Status: `deferred`
+  Goal: Verify supported matcher carriers after product repairs.
   Dependencies: .2.12.1 and startup prerequisites.
-  Acceptance: Prove exported ordinary/selected matcher agreement, duplicate authored slots, compiled rule-local seek/consume callers and existing generated/emitted carriers. Reconcile matching documentation and tests; run designated canonical proof only where public/admission scope requires it. Keep the parser/CLI global mode removal intact.
+  Acceptance: Recur direct ordinary/selected agreement, duplicate slots, rule-local seek/consume and generated/emitted carriers. Reconcile the book and run designated canonical proof where required. Preserve global engine/CLI mode removal.
   Verification: `pending`
   Commit: `pending`
 
@@ -2052,11 +2063,11 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 
 ## Current Frontier
 
-Callable selectors .2.1.1, switches .2.2.1, bounds .2.10.1 and input_slice .2.11.1 pass focused checks.
+Callable selectors .2.1.1, switches .2.2.1, bounds .2.10.1, input_slice .2.11.1 and selected slots .2.12.1 pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.12.1` | `pending` | Validate selected-slot match mode before matching. |
+| 1 | `JULIA-STARTUP-READING.2.13.1` | `pending` | Align staged identity patterns and validate all allowed tops. |
 
 ## Decisions
 

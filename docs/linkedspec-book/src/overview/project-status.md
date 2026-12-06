@@ -2371,14 +2371,11 @@ private registry/cache/current-depth APIs; they do not claim new malformed-input
 reproductions in authored or generated parsers. Exact evidence and replay:
 `docs/knowledge/julia-staged-registry-pattern-boundaries.md`.
 
-**Known Julia limitation — low-level selected-slot mode validation:** with pattern
-`x`, `match_runtime_regex_slot` rejects mode `"scan"` when input is `"x"`, but returns
-a normal miss on `"y"`. A non-mode integer has the same input-dependent behavior.
-The ordinary matcher rejects both malformed modes on either input. Julia `.2.12.1/.2`
-own validation before regex execution and direct-dependent proof. Valid seek/consume
-controls remain correct. This concerns the exported low-level matching API; normal
-parser execution uses valid rule-local modes, and the removed global parser-mode
-option remains unsupported. Exact replay:
+**Julia selected-slot modes — focused repair passing:** `match_runtime_regex_slot`
+rejects invalid mode names and values before matching, even on a miss or empty
+input. Authored indices, UTF-8 offsets and rule-local `seek` and `consume` retain
+their behavior. This is the exported low-level matching API. Julia `.2.12.2`
+owns broader carrier verification. Exact replay:
 `docs/knowledge/julia-selected-slot-mode-validation-gap.md`.
 
 **Julia input_slice argument handling — focused repair passing:** Use two

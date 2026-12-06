@@ -650,6 +650,12 @@ alternation. Compiled action edges translate parent alternative indices into
 target-rule/child-index identity, so cross-target trace remains
 `First#0`, `Second#0`.
 
+The selected-slot matcher validates the authored slot index and UTF-8 cursor,
+then checks the mode before running the regex. For one slot containing `x`,
+`match_runtime_regex_slot(alternation, 0, "y"; parse_mode = "seek")` returns
+`nothing`. Passing `"scan"` raises `RuntimeRegexException` on the same input,
+including when the input is empty. This mode is a low-level Julia API argument.
+
 Julia validates those typed action-edge references after compile and at runtime,
 emission, and generated-plan boundaries. Descriptors and emitted modules publish
 the slot-contract identity; emitted v2 source still reconstructs canonical

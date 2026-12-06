@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Validate Julia selected-slot matching modes.
+Align Julia staged identity validation with the neutral contract.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.10.1 clips Julia array and string bounds before arithmetic.
+JULIA-STARTUP-READING.2.12.1 validates selected-slot modes before matching.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.12.1 replays invalid selected-slot modes on hits and misses.
+JULIA-STARTUP-READING.2.13.1 tests staged identity boundaries and every allowed top.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.12.1 — Rejects malformed selected-slot modes on hits and misses.
 - JULIA-STARTUP-READING.2.10.1 — Clips large array and string widths safely.
 - JULIA-STARTUP-READING.2.11.1 — Rejects invalid input_slice signatures before operand effects.
 - JULIA-STARTUP-READING.2.1.1 — Rejects retired selectors inside explicit and contextual callable bodies.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.12.1 replays invalid selected-slot modes on hits and mis
 - SEXPR-DOCUMENT-INTEGRATION.3.1 — Preserves long quoted strings and adds native recurrence.
 - SUPPORTING-SOURCE-READING.2.12.4 — Verifies attached-edge diagnostics and independent initialization.
 - REPO-HYGIENE.31 — Retires six superseded book renders with an exact reviewed plan.
-- SEXPR-DOCUMENT-INTEGRATION.3.0 — Confirms the Rust long-string rejection and schedules the shared grammar repair.
 
 ## History
 

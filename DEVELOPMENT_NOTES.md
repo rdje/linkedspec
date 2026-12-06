@@ -10,6 +10,14 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-06 — validate Julia selected-slot modes before matching
+
+`match_runtime_regex_slot` keeps slot and cursor diagnostic precedence, then
+shares mode normalization with the ordinary matcher before calling the regex.
+The focused regression distinguishes invalid modes from valid misses.
+The adjacent cursor test now expects an empty result for zero `AND{,3}` groups,
+as the clean activation and the Lua cursor contract already do.
+
 ## 2026-12-06 — clip Julia array and string bounds before addition
 
 `drop_front` checks its count before forming an index. Array `slice` and

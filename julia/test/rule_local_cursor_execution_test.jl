@@ -180,7 +180,13 @@ end
             prefix = startswith(header, "Top::") ? "" : "Root::\n I { return(\"unused\") }\n\n"
             source = prefix * header * "\n /x/ -> Top { return(\"hit\") }\n"
             case_id = String(row["id"])
-            expected = if row["cursor_policy"] != "seek"
+            allows_zero_consuming_iterations = case_id in (
+                "word_and_upper_open_body",
+                "word_and_upper_open_top",
+            )
+            expected = if allows_zero_consuming_iterations
+                Any[]
+            elseif row["cursor_policy"] != "seek"
                 nothing
             elseif case_id in (
                 "default_body",
@@ -208,7 +214,8 @@ end
                     @test actual == expected
                 catch error
                     error isa RuntimeInterpreterException || rethrow()
-                    @test row["cursor_policy"] == "consume" &&
+                    @test !allows_zero_consuming_iterations &&
+                          row["cursor_policy"] == "consume" &&
                           occursin("expected at least", error.message)
                 end
             end
