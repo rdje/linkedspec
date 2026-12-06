@@ -165,8 +165,10 @@ failure against RGX's published interface with the exact dependency revision;
 do not repair it by editing submodule code or inventing another bootstrap recipe.
 LinkedSpec pins RGX `bd49eab4bcedd40c051837fec8d673cc5e49978a`. This revision
 preserves full recursive matches after character classes, including nested
-function and fluent-edge bodies in the Rust comparison parser. The earlier
-pin `f6e5acdc99720349d1e3ecef9f821f365c4db19c` corrected ARCHOGEN LS-004's
+function and fluent-edge bodies in the Rust comparison parser. The vendor
+report at `docs/upstream/rgx/class-before-recursive-body/README.md` records
+LinkedSpec's verified adoption commit and private handoff. The earlier pin
+`f6e5acdc99720349d1e3ecef9f821f365c4db19c` corrected ARCHOGEN LS-004's
 bootstrap behavior. A missing prerequisite stops preparation before later
 steps or misleading seed-success text.
 Two isolated failure checks, fresh successful preparation and two prepared reuse

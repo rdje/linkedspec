@@ -37,7 +37,7 @@ docs/linkedspec-book/src/public-api/integration-dart.md	DART-STARTUP-READING.2.2
 docs/linkedspec-book/src/public-api/integration-julia.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b6c42ff4d60e18bd17beca4a27546276f15098d18a3370de5418f59f6d2559d0
 docs/linkedspec-book/src/public-api/integration-lua.md	LUA-STARTUP-READING.2.7.3	6b3818cfd6630aa0534b71b09c83991532b0e9ca55cbd71441ad982656b2c9ca
 docs/linkedspec-book/src/public-api/integration-perl.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b84f9af084b3750d719ed71f1edd2bafabea41349bff43ea1508e2eaead9af74
-docs/linkedspec-book/src/public-api/integration-rust.md	SUPPORTING-SOURCE-READING.2.16.2	ad83054266e8b516734721fa85485bc46ac45a520aa543ff18c516602a5df986
+docs/linkedspec-book/src/public-api/integration-rust.md	SUPPORTING-SOURCE-READING.2.16.3	a957f57f353d16e507ca607eaad19b8a73ee9c1b166718c2d45b66deb7a06306
 docs/linkedspec-book/src/public-api/integration.md	LUA-STARTUP-READING.2.3.2	b707048024addf7702807fcc36d20c9d074ce1e25802c188c534a01e3e11fe2f
 docs/linkedspec-book/src/public-api/native-spec-loading.md	LUA-STARTUP-READING.2.1.15	eddbf32de00f16c72f0332d8f01a0b5118760b5beadd34502c1e83cfc48a8124
 docs/linkedspec-book/src/public-api/plugin-registry.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	fe00a325064037455df8ffcdc611d5838df9001c5783a350c7900b1ab62ccff9

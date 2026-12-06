@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-06 — return the verified RGX adoption result
+
+The private reply linked the vendor's publication to LinkedSpec adoption
+`741eb7240` and its committed canonical receipt. The upstream report records
+the queued message and verification result.
+
 ## 2026-12-06 — adopt the verified RGX fix
 
 Git updates LinkedSpec's embedded RGX checkout to the exact upstream fix.

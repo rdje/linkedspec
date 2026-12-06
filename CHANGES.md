@@ -12,6 +12,10 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-06 — return the verified RGX adoption result
+
+LinkedSpec sent RGX the adoption commit and supporting verification privately.
+
 ## 2026-12-06 — adopt the published RGX recursive match fix
 
 LinkedSpec pins RGX `bd49eab4` and retires the temporary Rust split matcher.

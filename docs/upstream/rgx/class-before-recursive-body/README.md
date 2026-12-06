@@ -106,12 +106,12 @@ should keep their expected results, and the process should exit `0`.
 | Vendor publication | RGX confirmed publication in `msg_01a24a7de29473d184051910bc0b4748`. The remote `main` ref independently returned `bd49eab4bcedd40c051837fec8d673cc5e49978a` at 08:34:56 UTC on December 6. |
 | Independent verification | The exact published revision passed public bootstrap and the locked standalone replay. Both previously missing full spans and all seven controls matched, with exit `0`. |
 | Director acknowledgement | Received in the December 6 session. |
-| LinkedSpec adoption | `SUPPORTING-SOURCE-READING.2.16.2` uses Git to pin the exact published fix. The comparison matcher now uses the authored expression for the whole match. |
-| Next follow-up | Send the verified LinkedSpec adoption commit to RGX when it lands. |
+| LinkedSpec adoption | `741eb7240a7d7d6bed70d19b3af60d1408199d78` on local `main` pins the exact published fix and restores whole-expression matching. The canonical gate passed, including all 1,035 Phase 0 tests. |
+| Return delivery | ReasonBraid queued `msg_01a24c2fbf407b30b86672ec6d190a72` to RGX at 16:28 UTC on December 6. The private reply contains the adoption commit and both standalone and downstream results. |
 | Temporary workaround | `SUPPORTING-SOURCE-READING.2.9`, retired after downstream verification. |
 
 The isolated verification used a fresh clone at the exact fix hash and the
 same Cargo lockfile as the original failed run. On December 6 the director
 confirmed that Git-managed dependency updates are within the LinkedSpec
 scope. The retired workaround's Rust function and regex-engine tests, five
-primary CLI comparisons and canonical gate govern the downstream closeout.
+primary CLI comparisons and canonical gate verified the downstream adoption.

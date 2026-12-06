@@ -737,11 +737,11 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
   - [x] **LOCKSTEP** — Handbook and audit card.
 
 - ID: `SUPPORTING-SOURCE-READING.2.16`
-  Status: `active`
+  Status: `done`
   Goal: Obtain and verify the RGX fix for character classes before recursive bodies.
   Children: `.2.16.1`, `.2.16.2`, `.2.16.3`.
   Acceptance: Track acknowledgement and commitment. Retire the temporary `.2.9` workaround after upstream verification.
-  Commit: `.2.16.2` closes adoption. `.2.16.3` owns return delivery.
+  Commit: `.2.16.2` verified adoption. `.2.16.3` returned the result.
 
 - ID: `SUPPORTING-SOURCE-READING.2.16.1`
   Status: `done`
@@ -789,15 +789,21 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
   Commit: `SUPPORTING-SOURCE-READING.2.16.2.2: verify the published RGX reproducer`.
 
 - ID: `SUPPORTING-SOURCE-READING.2.16.3`
-  Status: `pending`
-  Goal: Send the verified LinkedSpec adoption commit and result to RGX privately.
-  Commit: `pending`
+  Status: `done`
+  Activation commit: `741eb7240a7d7d6bed70d19b3af60d1408199d78`.
+  Verification tier: `focused`
+  Focused checks: Directed reply receipt, exact Gitlink, committed receipt and book.
+  Canonical trigger: Technical closeout verified in .2.16.2. This leaf records delivery.
+  Claim verification: none: Delivery receipt.
+  Verification: Private RGX reply queued. Receipt and adoption hash are in the report.
+  Commit: `SUPPORTING-SOURCE-READING.2.16.3: return the verified RGX adoption result`.
 
 - ID: `SUPPORTING-SOURCE-READING.2.17`
   Status: `deferred`
   Goal: Make offline emitted-host verification use reproducible dependencies.
   Reproduce: `tools/probe_staged_diagnostic_carriers.sh` cannot resolve a fresh host with only yanked `pin-project-lite` 0.2.17 cached.
-  Next: Verify with a fresh project cache after the Dart product fix. Until then, fetch a compatible release locally.
+  Next: Verify with a fresh cache after the Dart fix. Local fetch of 0.2.19 restored the gate.
+  Claim verification: none: Exact dependency resolution result.
   Commit: `pending`
 
 - ID: `SUPPORTING-SOURCE-READING.3`
@@ -806,9 +812,7 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
   Verification tier: `focused`
   Focused checks: Independent original/required/historical coverage and reading-commit/source/repair reconciliation; exact current capacity and checker proposal controls; preservation, Knowledge, memory, histories, book and normal doctrines.
   Canonical trigger: Ordinary read-only audit/proposal leaf; no reading parent closes. Parent closeout and checker implementation remain pending their existing verification/prerequisite requirements. No production source, registry or gate changes.
-  Goal: Independently reconcile all supporting-source reading evidence and route the next required action; preserve separate formal parent-closeout requirements.
-  Dependencies: Required .1.17-.1.19 reading children committed; .0/.4 scope dispositions committed; every finding repair-owned.
-  Acceptance: Audit all original baseline/current bytes by required reading, completed historical reading or explicit omission; reconstruct exact Required reading scope coverage, comprehension and commits/activations. Preserve repairs, applicable closeout verification and later startup obligations; omitted bytes receive no reading credit.
+  Goal: Reconcile required and historical reading, exact omissions, commits and repair owners. Full acceptance and dependencies are in `741eb7240:docs/tasks/SUPPORTING-SOURCE-READING.md`.
   Verification: Original 158-file/174-range audit and 37 self-tests/50 registry controls pass. Four old registry checks fail as intended. Exact results, publication custody and source preservation remain in `5878c09c8:docs/tasks/SUPPORTING-SOURCE-READING.md` and the supporting-reading-closeout-audit card.
   Commit: `SUPPORTING-SOURCE-READING.3 - independently audit reading and prepare bounded unblock proposal`
 
@@ -831,7 +835,7 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `SUPPORTING-SOURCE-READING.2.16.3` | `pending` | Send the verified adoption result to RGX. |
+| 1 | `SUPPORTING-SOURCE-READING.2.16.3` | `done` | Result sent. Dart .2.21.1 is the next product repair. |
 
 ## Decisions
 
@@ -840,7 +844,7 @@ Preserve current reading, baseline coverage, historical exclusions and repair ow
 
 ## Blockers
 
-- Public RGX proof is retained in `docs/upstream/rgx/class-before-recursive-body/README.md`.
+- None for RGX. The report retains the proof and private receipt.
 
 ## Verification Log
 
