@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `13627299303045f2bb4f9963a48e3c75c2c1602b` — clean activation for Rust filtered matcher positions.
-- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.8.4.3`, subject `JULIA-STARTUP-READING.2.16.8.4.3: correlate filtered Rust matcher positions`.
-- active_work_unit: `JULIA-STARTUP-READING.2.16.8.4.4` owns Rust direct slot observations.
+- activation_commit: `9f4edcb611a9eabf371cbcd5414d204460f1bd8c` — clean activation for Rust direct slot observations.
+- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.8.4.4`, subject `JULIA-STARTUP-READING.2.16.8.4.4: admit exact Rust direct slot observations`.
+- active_work_unit: `JULIA-STARTUP-READING.2.16.8.4.5` owns Rust structural slot observations.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Retain the exact matcher selected by Rust direct edges and preserve authored dispatch queries. Structural and grouped slots remain .4.5/.4.6.
+- next_action: Admit eligible structural Rust slots and preserve partial-match shape evidence. Grouped declarations and named selectors follow in .4.6/.4.7.
 - in_flight_uncommitted: None.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/julia-semantic-static-correlation-gaps.md` and `docs/knowledge/perl-semantic-runtime-observation.md` own .2.16.8. Julia tree .2.16.1/.3-.7/.8.1-.2/.8.6-.9/.9.1-.9 pass focused checks. Startup .27.1 owns completed-result parity, .14.2 owns Perl result isolation, and Julia .2.16.10 owns repeated Perl LX after .27.1. Broader Julia .2.16.2, .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2 and .2.2.2 and Dart .2.21.2 are tracked separately.

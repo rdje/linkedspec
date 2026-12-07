@@ -99,6 +99,8 @@ pub(crate) struct SemanticStaticProjection {
     pub(crate) relations: Vec<SemanticRelation>,
     #[serde(skip)]
     pub(super) compiled_regex_slot_ids: BTreeMap<String, BTreeMap<usize, String>>,
+    #[serde(skip)]
+    pub(super) direct_edge_slot_ids: BTreeMap<String, String>,
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -141,8 +143,18 @@ struct EdgeProjection<'a> {
     ownership: &'static str,
     target: &'a str,
     target_index: Option<usize>,
+    direct_target_index: Option<usize>,
     has_block: bool,
     value_shape: Value,
+}
+
+struct SlotSelection<'a> {
+    edge_id: String,
+    target: &'a str,
+    slot_index: usize,
+    order: usize,
+    source: Option<String>,
+    indexed: bool,
 }
 
 pub(super) struct BuildInput<'a> {
@@ -207,6 +219,7 @@ fn build_compiled(
         records: Vec::new(),
         relations: Vec::new(),
         compiled_regex_slot_ids: BTreeMap::new(),
+        direct_edge_slot_ids: BTreeMap::new(),
     };
     let definition_order = parsed
         .rules
@@ -238,7 +251,7 @@ fn build_compiled(
     projection.records.push(source_record());
 
     let mut record_sources = BTreeMap::<String, Option<String>>::new();
-    let mut indexed_selections = Vec::new();
+    let mut selections = Vec::new();
     for (rule_order, compiled_rule) in compiled.rules.iter().enumerate() {
         let parsed_rule = parsed
             .rules
@@ -423,26 +436,40 @@ fn build_compiled(
                     Vec::new(),
                 ));
             }
-            if let Some(slot) = edge.target_index {
-                indexed_selections.push((edge_id, edge.target, slot, edge_order, source));
+            if let Some(slot_index) = edge.target_index.or(edge.direct_target_index) {
+                selections.push(SlotSelection {
+                    edge_id,
+                    target: edge.target,
+                    slot_index,
+                    order: edge_order,
+                    source,
+                    indexed: edge.target_index.is_some(),
+                });
             }
         }
     }
 
-    for (edge_id, target, slot, order, source) in indexed_selections {
-        if let Some(target_slot_id) = projection
+    for selection in selections {
+        let Some(target_slot_id) = projection
             .compiled_regex_slot_ids
-            .get(target)
-            .and_then(|slots| slots.get(&slot))
-        {
+            .get(selection.target)
+            .and_then(|slots| slots.get(&selection.slot_index))
+        else {
+            continue;
+        };
+        if selection.indexed {
             projection.relations.push(relation(
                 "selects_regex",
-                &edge_id,
+                &selection.edge_id,
                 target_slot_id,
-                order,
-                source,
+                selection.order,
+                selection.source,
                 Vec::new(),
             ));
+        } else {
+            projection
+                .direct_edge_slot_ids
+                .insert(selection.edge_id, target_slot_id.clone());
         }
     }
 
@@ -486,6 +513,7 @@ fn build_failed(
         records: Vec::new(),
         relations: Vec::new(),
         compiled_regex_slot_ids: BTreeMap::new(),
+        direct_edge_slot_ids: BTreeMap::new(),
     };
     let scans = if let Some(parsed) = parsed {
         scan_rules(context.source_text, parsed)?
@@ -740,6 +768,10 @@ fn project_edges<'a>(
             ownership: "action",
             target: scanned.target,
             target_index: scanned.target_index,
+            direct_target_index: edge
+                .selector_kind
+                .is_unindexed()
+                .then_some(edge.child_regex_idx),
             has_block: edge.code.is_some(),
             value_shape: block_return_shape(edge.code.as_ref()),
         });
@@ -760,6 +792,7 @@ fn project_edges<'a>(
             ownership: "blind",
             target: scanned.target,
             target_index: None,
+            direct_target_index: None,
             has_block: edge.code.is_some(),
             value_shape: block_return_shape(edge.code.as_ref()),
         });

@@ -919,9 +919,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Scope: `julia/test/unicode_rule_label_negative_isolation_test.jl` lines 219-456; `julia/test/unicode_rule_label_routes_test.jl` lines 1-163; `julia/test/uniform_binding_contract_test.jl` lines 1-465; `julia/test/variadic_user_function_contract_test.jl` lines 1-181; `julia/test/write_vivification_contract_test.jl` lines 1-453
   Baseline evidence: 1500 fragments / 55360 bytes; ordered range SHA-256 `d1dc28e662a03774d9df789ad105aba2c9eb250aa94e24cc999e19eca54d05a3`.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Completes eight-negative trust/role/artifact matrix, source-token boundary and selector/loader/primary redaction tests, plus adjacent-grammar isolation and parser/validator routes. Binding tests reject retired selectors in dead and unused contexts and constructed generated state, while native/generated mutations retain detached updates and static rule precedence. Variadic v1/v2 unions, left-to-right arguments, fresh rest arrays and rejection cases retain typed signatures through generated plans and emitted-payload reconstruction. Write prefix covers frozen AST/spans, eleven ordered successes and sixteen structural failures; expression-failure consumer remains partial through453.
-  Knowledge: Append current boundaries to Unicode preflight, Julia binding, variadic and write homes; write home retains exact selected replay. Qualify the historical variadic independently-emitted wording with the actual payload reconstruction mechanism.
-  Findings: No new runtime defect or prior repair closure. Existing binding/callable/identifier and all other repairs retain their owners. Partial write expression-failure test is excluded from this execution.
+  Findings: No new defect or repair closure. Exact Unicode, binding, variadic and write boundaries remain in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.51 - complete Unicode binding and variadic consumer reading`
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.51`.
@@ -1882,13 +1880,27 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge updated. .4.6 owns grouped declarations.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.4.4`
-  Status: `active`
+  Status: `done`
   Goal: Admit Rust direct-edge slot events through exact compiled evidence.
   Dependencies: .4.3. Before .2.16.2.
-  Evidence: Top -> Child returns 7 on x and emits Child[0]; the indexed-only observation rejects it.
+  Activation commit: `9f4edcb611a9eabf371cbcd5414d204460f1bd8c`.
+  Verification tier: `focused`
+  Focused checks: Native direct and indexed events, frozen queries and book.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Preserve direct dispatch queries and admit only the exact compiled slot.
+  Verification: Baseline observation RED. Five focused tests, neutral contract and seven book assertions PASS.
+  Commit: `JULIA-STARTUP-READING.2.16.8.4.4: admit exact Rust direct slot observations`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Native direct action emits Child[0]; observed index rejects it.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Observation uses indexed relations alone.
+  - [x] **FIX** — Retain exact direct action slot evidence privately.
+  - [x] **ADDRESSED (verified)** — Both anchored and edge-only direct observations pass.
+  - [x] **NO REGRESSION** — Static dispatch, misses and wrong-slot rejection pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated. .4.7 owns named selectors.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.4.5`
-  Status: `pending`
+  Status: `active`
   Goal: Admit genuine Rust structural slot observations.
   Dependencies: .4.4. Before .2.16.2.
   Evidence: Regex-only AND on ab returns "done" and emits Top[0]/[1]. The graph has no action edge for these valid structural matches.
@@ -1898,6 +1910,12 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Goal: Project each Rust regex declaration on shared physical lines.
   Dependencies: .4.5. Before .2.16.2.
   Evidence: `Top -> Child[1]` over `Child:OR /a/ /b/` returns 7 on b and emits Child[1]. The index publishes one slot and rejects the observation. Separate-line control publishes both slots and derives the index. `scan_member` takes the first parsed regex only. Exact source, flags and edge ownership need grouped controls.
+
+- ID: `JULIA-STARTUP-READING.2.16.8.4.7`
+  Status: `pending`
+  Goal: Project Rust's typed named action selectors and exact resolved slots.
+  Dependencies: .4.6. Before .2.16.2. Coordinate startup .70.1.
+  Evidence: `Child[second]` in the named-selector book example emits Child[1] and returns 7. The graph labels it direct and rejects its event; numeric twin Child[1] passes. The source heuristic accepts numeric selectors only.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.5`
   Status: `pending`

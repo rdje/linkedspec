@@ -250,7 +250,7 @@ fn main() {
 }
 ```
 
-### Direct edges in Perl and Lua observations
+### Direct edges in Perl, Lua, and Rust observations
 
 ```spec
 Top::|
@@ -261,7 +261,7 @@ Child:OR
  /y/
 ```
 
-Perl and Lua return `7` on input `x` and record selection of `Child[0]`. Input `y`
+Perl, Lua, and Rust return `7` on input `x` and record selection of `Child[0]`. Input `y`
 misses because this direct edge uses Child's default matcher. The static
 semantic query keeps the authored direct edge and its `dispatches_to` relation.
 The observed snapshot uses the compiler's resolved slot, so the slot record

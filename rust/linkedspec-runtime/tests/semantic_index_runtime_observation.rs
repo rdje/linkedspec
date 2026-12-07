@@ -701,6 +701,93 @@ fn filtered_matchers_preserve_static_and_observed_compiled_positions() {
 }
 
 #[test]
+fn direct_edge_observations_require_the_exact_compiled_matcher() {
+    let mut edge_query = SemanticQuery::new(SemanticQueryOperation::Relations);
+    edge_query.subjects = vec!["edge:rule:Top:0".into()];
+    edge_query.budget.max_depth = 1;
+    let mut edge_record_query = SemanticQuery::new(SemanticQueryOperation::Get);
+    edge_record_query.subjects.clone_from(&edge_query.subjects);
+    let mut events_query = SemanticQuery::new(SemanticQueryOperation::List);
+    events_query.record_kinds = vec!["event".into()];
+    events_query.source.detail = SemanticSourceDetail::Text;
+
+    for (edges, input, result, slot_shape) in [
+        (" /x/ -> Child { return(7) }", "x", json!(7), Some("number")),
+        (" -> Child { return(7) }", "x", json!(7), Some("number")),
+        (" -> Child { return(7) }", "y", Value::Null, None),
+        (
+            " -> Child { return(\"first\") }\n -> Child[0] { return(7) }",
+            "x",
+            json!("first"),
+            Some("unknown"),
+        ),
+    ] {
+        let source = format!("Top::|\n{edges}\nChild:OR\n /x/\n /y/\nOther:OR /a/\n");
+        let parsed = parse_spec_with_user_functions(&source).expect("parse direct edge");
+        validate(&parsed).expect("validate direct edge");
+        let engine = Engine::new(compile(&parsed).expect("compile direct edge"));
+        let (actual, events) = observed(|options| {
+            engine
+                .execute_value(input, options)
+                .expect("execute direct edge")
+        });
+        assert_eq!(actual, result);
+        assert_eq!(events.len(), if slot_shape.is_some() { 2 } else { 1 });
+
+        let base = SemanticIndex::from_utf8(
+            source.as_bytes(),
+            SemanticIndexOptions::new("direct-observation.spec", SemanticSourceDetail::Text),
+        )
+        .expect("construct direct edge index");
+        let edge = base.query(&edge_query);
+        assert!(edge.ok);
+        assert_eq!(edge.relations.len(), 1);
+        assert_eq!(edge.relations[0].kind, "dispatches_to");
+        assert_eq!(edge.relations[0].to_id, "rule:Child");
+        let edge_record = base.query(&edge_record_query);
+        assert!(edge_record.ok);
+        assert_eq!(edge_record.records[0].facts["source_form"], "direct");
+
+        if let Some(slot_shape) = slot_shape {
+            assert_eq!(events[0].rule_label, "Top");
+            assert_eq!(events[0].target_rule.as_deref(), Some("Child"));
+            assert_eq!(events[0].regex_index, Some(0));
+            let observed = base
+                .with_execution_observation(&events)
+                .expect("derive direct observation");
+            let response = observed.query(&events_query);
+            assert!(response.ok);
+            assert_eq!(response.records[0].facts["value_shape"]["kind"], slot_shape);
+            let selected = response.records[0].source.as_ref().expect("target source");
+            assert_eq!(selected.excerpt.as_deref(), Some("/x/"));
+
+            for (owner, target, index) in [
+                ("Top", "Child", 1),
+                ("Top", "Other", 0),
+                ("Child", "Child", 0),
+            ] {
+                let mut wrong = events.clone();
+                wrong[0].rule_label = owner.into();
+                wrong[0].target_rule = Some(target.into());
+                wrong[0].regex_index = Some(index);
+                let error = base
+                    .with_execution_observation(&wrong)
+                    .expect_err("reject unrelated slot selection");
+                assert_eq!(error.code, "semantic_index_invalid_observation");
+            }
+        } else {
+            let derived = base
+                .with_execution_observation(&events)
+                .expect("derive completed miss");
+            let response = derived.query(&events_query);
+            assert!(response.ok);
+            assert_eq!(response.records.len(), 1);
+            assert_eq!(response.records[0].facts["event_kind"], "rule_result");
+        }
+    }
+}
+
+#[test]
 fn failed_execution_never_claims_a_completed_rule_result() {
     let (options, events) = observing_options();
     let options = options.with_entry_rule("Missing");

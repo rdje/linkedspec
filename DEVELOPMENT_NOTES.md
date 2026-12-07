@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-07 — admit Rust direct slot observations
+
+Direct action edges retain their resolved compiled target as private evidence.
+Shared direct and indexed selections contribute compatible shapes. Native
+observations reject wrong owners, sibling slots and unrelated rules.
+
 ## 2026-12-07 — correlate filtered Rust matcher positions
 
 The private compiled-position map preserves public structural order and rejects

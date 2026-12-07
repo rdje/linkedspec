@@ -76,12 +76,13 @@ pub(super) fn build(
         .filter_map(|item| item.name.as_ref().map(|name| (name.clone(), item.clone())))
         .collect::<BTreeMap<_, _>>();
     let mut edges_by_selection: BTreeMap<_, Vec<_>> = BTreeMap::new();
-    for selection in static_projection
+    let indexed_selections = static_projection
         .relations
         .iter()
         .filter(|item| item.kind == "selects_regex")
-    {
-        let Some(edge) = record_by_id.get(&selection.from_id) else {
+        .map(|item| (&item.from_id, &item.to_id));
+    for (edge_id, slot_id) in indexed_selections.chain(&static_projection.direct_edge_slot_ids) {
+        let Some(edge) = record_by_id.get(edge_id) else {
             continue;
         };
         if edge.kind != "edge" {
@@ -91,7 +92,7 @@ pub(super) fn build(
             continue;
         };
         edges_by_selection
-            .entry((owner_id.clone(), selection.to_id.clone()))
+            .entry((owner_id.clone(), slot_id.clone()))
             .or_default()
             .push(edge);
     }

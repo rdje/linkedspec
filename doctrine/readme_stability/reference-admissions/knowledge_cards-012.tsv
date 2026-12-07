@@ -24,7 +24,7 @@ docs/knowledge/rust-semantic-introspection-admission.md	TYPE-REFERENCE-BOOK.1.2.
 docs/knowledge/rust-semantic-introspection-authority-map.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	bc2f319dd0cf4e2eca78866a553adee25264104e1db6a0550eb2f56e4894ade0
 docs/knowledge/rust-semantic-query-evaluator.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	100f04900699bbc1e24dcdf9bb094821a8aec4ac8091abe072d56b6816138a1e
 docs/knowledge/rust-semantic-repeated-binding-identity-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	7e147fe259d6d42c2d2f3f86cfddc91132fbe5e0bb9bba22eadcda2a4ccd44a4
-docs/knowledge/rust-semantic-runtime-observation.md	JULIA-STARTUP-READING.2.16.8.4.2	bfd4861df28bf8771435d0f84d37fc0debf22182d52888bc65d165292b7f7c48
+docs/knowledge/rust-semantic-runtime-observation.md	JULIA-STARTUP-READING.2.16.8.4.4	31ddb97b269e19207fbbc1aed0a0d6fa9134fa6c384ad07f281669d170b2f847
 docs/knowledge/rust-semantic-static-projection.md	JULIA-STARTUP-READING.2.16.8.4.3	7b06ec5c1682fec9806dbc2d53480bf75fc7ff949ef421364fc6725c3933f654
 docs/knowledge/rust-simple-spec-structural-owners.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2ab56ad83f7d27c985ea7e580c327af9896ec83ff2b55daf21474db234bea220
 docs/knowledge/rust-single-index-read-bypasses-typed-binding.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	165ee61113c72f339b4541d17ce39dd1eacb5702ad33c1b0ef54252959f3d7e6

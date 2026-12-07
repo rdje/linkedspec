@@ -8,6 +8,8 @@ answers:
   - "does a semantic query execute the Rust parser"
   - "where does exact Rust runtime regex slot identity come from"
   - "how does Rust infer compatible observed action and lifecycle shapes"
+  - "how does Rust observe the exact matcher on a direct action edge"
+  - "why does a Rust named selector appear direct in semantic observations"
   - "how is the Rust semantic runtime input identity hashed"
   - "are Rust semantic observations separate from trace and diagnostics"
   - "does a Rust observer panic preserve exact identity"
@@ -93,6 +95,28 @@ but fails static projection because `project_regex_slots` compares the
 filtered `/y/` row to the compiled `/x/` at position 0. `.4.4` owns direct
 edges whose real slot events lack an indexed relation. `.4.5` owns structural
 self-slot events from regex-only AND rules.
+
+## December 7 direct action slot observations
+
+At `9f4edcb61`, `/x/ -> Child { return(7) }` with `Child:OR` and `/x/`,
+`/y/` on separate lines returns 7 and emits `Top` selecting `Child[0]`.
+The public index reports the authored rule dispatch, but the observation
+builder formerly required a `selects_regex` relation. `.2.16.8.4.4` retains
+the exact compiled child matcher for each direct action edge in the private
+projection. It joins that evidence to a published slot. Indexed and direct
+edges sharing a slot both contribute to shape inference. The public direct
+edge and its `dispatches_to` relation remain stable.
+
+`direct_edge_observations_require_the_exact_compiled_matcher` exercises
+anchored and edge-only selection, the edge-only miss, shared-slot shape
+disagreement, and rejection of forged owners, siblings, and other targets.
+
+The named-selector book example exercises a separate gap owned by `.4.7`.
+`Child[second]` and `Child[1]` both return 7 on `y` and emit `Child[1]`.
+The named edge appears direct with no selection and its observation is
+rejected. The numeric twin has an indexed relation and derives successfully.
+`explicit_target_index` accepts only numeric text. The compiler already
+retains the selector kind and exact resolved target index.
 
 ## September 7 complete event/sink definition reading
 
