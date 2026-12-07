@@ -200,6 +200,10 @@ local function result_candidates(records, result_rule, fail)
       shapes[#shapes + 1] = required_shape(edge, fail, "Blind edge has no value shape")
     end
   end
+  if result_rule.facts.is_repetition and result_rule.facts.edge_ownership == "none" and not has_exit then
+    -- Matching a structural repetition alone does not establish a returned collection.
+    shapes[#shapes + 1] = static_projection._common_value_shape({})
+  end
   return shapes, has_exit, action_may_preempt_exit
 end
 
@@ -232,13 +236,14 @@ function M.derive(projection, events, evidence, fail)
     invalid(fail, "Observed final result does not belong to the selected entry rule")
   end
   local result_shapes, has_exit, action_may_preempt_exit = result_candidates(projection.records, result_rule, fail)
-  local minimum_entry_selections = 0
-  if result_rule.facts.edge_ownership == "action" then
+  local ordered_step_count = evidence.ordered_step_counts[result_rule.id] or 0
+  local slots_per_iteration = math.max(1, ordered_step_count)
+  local minimum_iterations = 0
+  if result_rule.facts.edge_ownership ~= "blind" then
     if result_rule.facts.is_repetition then
-      minimum_entry_selections = result_rule.facts.rep_min
-    elseif not has_exit or result_rule.facts.family == "and" then
-      -- A non-repeating choice can run E even when it selects no slot.
-      minimum_entry_selections = 1
+      minimum_iterations = result_rule.facts.rep_min
+    elseif ordered_step_count > 0 or (not has_exit and result_rule.facts.edge_ownership == "action") then
+      minimum_iterations = 1
     end
   end
 
@@ -266,21 +271,25 @@ function M.derive(projection, events, evidence, fail)
       end
       local selections = edges_by_selection[selecting_rule.id]
       local edges = selections ~= nil and selections[slot.id] or nil
-      if edges == nil then
+      local structural = selecting_rule.id == slot.owner_id and evidence.structural_slots[slot.id]
+      if edges == nil and not structural then
         invalid(fail, "Observed selecting rule '" .. event.rule_label ..
           "' does not select regex slot '" .. event.target_rule .. "[" .. event.regex_index .. "]'")
       end
       name = "slot selected"
       source = slot.source == json.null and nil or slot.source
       local slot_shapes = {}
-      for offset, edge in ipairs(edges) do
+      for offset, edge in ipairs(edges or {}) do
         slot_shapes[offset] = required_shape(edge, fail, "Observed selection edge has no value shape")
+      end
+      if structural and edges ~= nil then
+        slot_shapes[#slot_shapes + 1] = static_projection._common_value_shape({})
       end
       shape = static_projection._common_value_shape(slot_shapes)
       evidence_id = slot.id
       if selecting_rule.id == result_rule.id then
         entry_selections = entry_selections + 1
-        if action_may_preempt_exit then result_shapes[#result_shapes + 1] = shape end
+        if action_may_preempt_exit and edges ~= nil then result_shapes[#result_shapes + 1] = shape end
       end
     else
       if index ~= #observed then
@@ -288,9 +297,10 @@ function M.derive(projection, events, evidence, fail)
       end
       name = "rule result"
       source = result_rule.source == json.null and nil or result_rule.source
-      -- A final event also describes runs that stop below the required minimum.
+      -- A final event can describe a miss within an ordered match.
+      local possible_iterations = math.floor(entry_selections / slots_per_iteration)
       result_shape = static_projection._common_value_shape(
-        entry_selections >= minimum_entry_selections and result_shapes or {}
+        possible_iterations >= minimum_iterations and result_shapes or {}
       )
       shape = result_shape
       evidence_id = result_rule.id

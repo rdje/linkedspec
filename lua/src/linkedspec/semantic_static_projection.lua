@@ -1,15 +1,15 @@
 -- Package-private immutable static semantic projection.
 --
--- This module consumes only the source map and the parsed/compiled/entry
--- authorities already retained by semantic_index. It reparses only an exact
--- retained staged function-body payload to recover typed ActionIR after proving
--- sidecar equality; it never reparses the .spec, compiles, selects, plans,
--- emits, loads, executes, traces, or observes anything.
+-- This module consumes the source map and parsed, compiled, and entry
+-- authorities retained by semantic_index. It recovers typed ActionIR from a
+-- staged function-body payload after proving sidecar equality. Structural
+-- slot evidence follows the same ordered steps as native matching.
 
 local action_ast = require("linkedspec.action_ast")
 local action_contracts = require("linkedspec.action_contracts")
 local action_parser = require("linkedspec.action_parser")
 local json = require("linkedspec.json")
+local regex_slot_selection = require("linkedspec.regex_slot_selection")
 local regex_source_ranges = require("linkedspec.regex_source_ranges")
 local spec_ast = require("linkedspec.spec_ast")
 
@@ -675,6 +675,55 @@ end
 
 local function rule_id(label)
   return "rule:" .. escape_name(label)
+end
+
+local function structural_observation_evidence(compiled, slot_ids_by_rule)
+  local indexed_entries = {}
+  for _, label in ipairs(compiled.compiled_rule_order) do
+    for _, dependency in ipairs(compiled.rules_by_label[label].dependency_refs) do
+      if (dependency.index or 0) > 0 then
+        local entries = indexed_entries[dependency.label]
+        if entries == nil then
+          entries = {}
+          indexed_entries[dependency.label] = entries
+        end
+        entries[dependency.index] = true
+      end
+    end
+  end
+
+  local structural_slots = json.harray()
+  local ordered_step_counts = json.harray()
+  for _, label in ipairs(compiled.compiled_rule_order) do
+    local rule = compiled.rules_by_label[label]
+    if #rule.blind_edges == 0 then
+      local id = rule_id(label)
+      local slots = slot_ids_by_rule[id]
+      local action_indices = {}
+      for _, edge in ipairs(rule.action_edges) do action_indices[edge.regex_index] = true end
+      local function retain(index)
+        local slot_id = slots[index + 1]
+        if type(slot_id) == "string" and not action_indices[index] then
+          structural_slots[slot_id] = true
+        end
+      end
+
+      if rule.mode_metadata.is_and then
+        local steps = regex_slot_selection.and_required_steps(rule)
+        ordered_step_counts[id] = #steps
+        for _, step in ipairs(steps) do
+          if step.action == nil then retain(step.regex_index) end
+        end
+      elseif #rule.action_edges == 0 then
+        for _, slot in ipairs(rule.regex_slots) do retain(slot.regex_index) end
+      elseif rule.capture_gaps == nil then
+        -- With action edges, ordinary choice only tries outgoing matchers.
+        -- Positive entry selectors can still test an exact structural slot.
+        for index in pairs(indexed_entries[label] or {}) do retain(index) end
+      end
+    end
+  end
+  return structural_slots, ordered_step_counts
 end
 
 local function spec_name(logical_name)
@@ -2251,9 +2300,12 @@ local function build_compiled(context)
     relations = relations,
   }), context.fail)
   -- Native event ordinals include matchers filtered out of the public graph.
+  local structural_slots, ordered_step_counts = structural_observation_evidence(compiled, slot_ids_by_rule)
   FROZEN_STATE[projection].observation_evidence = freeze(json.harray({
     compiled_slots = slot_ids_by_rule,
     direct_slots = direct_slots,
+    structural_slots = structural_slots,
+    ordered_step_counts = ordered_step_counts,
   }), context.fail)
   return projection
 end

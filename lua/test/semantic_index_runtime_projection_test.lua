@@ -450,7 +450,10 @@ local function check_observed_shapes(label, source, input, cursor, value, slot_s
   check_equal(json.encode(runtime_result.value), value, label .. " native value")
   check_equal(runtime_result.cursor_char_offset, cursor, label .. " native cursor")
 
-  local index = linkedspec.semantic_index(source, base_options):with_execution_observation(events)
+  local static = linkedspec.semantic_index(source, base_options)
+  local accepted, index = pcall(static.with_execution_observation, static, events)
+  check_equal(accepted, true, label .. " accepted observation")
+  if not accepted then return end
   local response = index:query(request)
   check_equal(response.ok, true, label .. " observed query")
   check_equal(#response.records, #slot_shapes + 2, label .. " observed record count")
@@ -646,6 +649,102 @@ check_equal(hidden_result.value, 7, "filtered parent native value")
 check_equal(observation.to_json(hidden_events[1]).regex_index, 0, "filtered parent native slot")
 check_equal(#hidden_base:query(selects_request).relations, 0, "filtered parent has no public slot selection")
 capture_derivation_error(hidden_base, hidden_events, "filtered parent cannot acquire a sibling's source")
+
+local structural_and = [=[
+Top::AND
+ /a/
+ /b/
+ E { return("done") }
+]=]
+check_observed_shapes("structural AND", structural_and, "ab", 2, '"done"', { "unknown", "unknown" }, "string")
+check_observed_shapes("partial structural AND", structural_and, "a", 1, "null", { "unknown" }, "unknown")
+check_observed_shapes("missed structural AND", structural_and, "z", 0, "null", {}, "unknown")
+
+local repeated_structural_and = structural_and:gsub("::AND", "::AND{2}")
+check_observed_shapes("complete repeated structural AND", repeated_structural_and,
+  "abab", 4, '"done"', { "unknown", "unknown", "unknown", "unknown" }, "string")
+check_observed_shapes("incomplete repeated structural AND", repeated_structural_and,
+  "ab", 2, "null", { "unknown", "unknown" }, "unknown")
+
+local sparse_and = [=[
+Top::AND
+ /a/
+ /b/
+ -> Top[1] { return("done") }
+ E { return("done") }
+]=]
+check_observed_shapes("sparse AND", sparse_and, "ab", 2, '"done"', { "unknown", "string" }, "string")
+check_observed_shapes("incomplete sparse AND", sparse_and, "a", 1, "null", { "unknown" }, "unknown")
+
+local structural_or = structural_and:gsub("::AND", "::|")
+check_observed_shapes("structural choice", structural_or, "b", 1, '"done"', { "unknown" }, "string")
+check_observed_shapes("empty choice with exit", structural_or, "z", 0, '"done"', {}, "string")
+check_observed_shapes("structural repeat without return", "Top::OR{2}\n /a/\n",
+  "aa", 2, "null", { "unknown", "unknown" }, "unknown")
+
+check_observed_shapes("structural child entry", [=[
+Top::|
+ -> Child[1]
+Child:OR
+ /a/
+ /b/
+ -> Child[0] { return("edge") }
+ E { return("exit") }
+]=], "bb", 2, '"exit"', { "unknown", "unknown" }, "unknown")
+
+local _, structural_events = capture_events(structural_and, "ab")
+local structural_base = linkedspec.semantic_index(structural_and, base_options)
+local structural_ok, structural = pcall(
+  structural_base.with_execution_observation, structural_base, structural_events
+)
+check_equal(structural_ok, true, "structural event sources available")
+if structural_ok then
+  local records = structural:query(event_source_request).records
+  check_equal(records[1].source.excerpt, "/a/", "first structural matcher source")
+  check_equal(records[2].source.excerpt, "/b/", "second structural matcher source")
+  local evidence = structural:query(linkedspec.semantic_query_request("relations", {
+    subjects = { "execution:0" },
+    relation_kinds = { "observed_as" },
+  })).relations
+  check_same_json(evidence[1].evidence_ids, json.array({ "regex:rule:Top:0" }),
+    "first structural slot evidence")
+  check_same_json(evidence[2].evidence_ids, json.array({ "regex:rule:Top:1" }),
+    "second structural slot evidence")
+end
+
+local inactive_choice = [=[
+Top::|
+ /a/
+ /b/
+ -> Top[0] { return("edge") }
+]=]
+local inactive_base = linkedspec.semantic_index(inactive_choice, base_options)
+local _, inactive_events = capture_events(inactive_choice, "a")
+capture_derivation_error(inactive_base, {
+  observation.regex_slot_selected("Top", "Top", 1, 1),
+  inactive_events[2],
+}, "body choice rejects an inactive structural declaration")
+
+local cross_rule_and = [=[
+Top::AND
+ /h/
+ /x/ -> Child[0] { cursor_pos() }
+ /k/
+ /y/ -> Other[0] { return("done") }
+Child:OR /a/
+Other:OR /b/
+]=]
+local cross_rule_base = linkedspec.semantic_index(cross_rule_and, base_options)
+local _, cross_rule_events = capture_events(cross_rule_and, "ab")
+capture_derivation_error(cross_rule_base, {
+  observation.regex_slot_selected("Top", "Top", 0, 1),
+  cross_rule_events[#cross_rule_events],
+}, "ordered cross-rule edges reject an inactive structural declaration")
+
+capture_derivation_error(direct_base, {
+  observation.regex_slot_selected("Top", "Other", 0, 1),
+  direct_events[2],
+}, "structural slot rejects a foreign owner")
 
 check_equal(linkedspec.with_execution_observation, nil, "root has no detached derivation function")
 check_equal(linkedspec.semantic_runtime_projection, nil, "root exposes no runtime projection")

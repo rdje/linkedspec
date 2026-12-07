@@ -13,6 +13,7 @@ answers:
   - "which genuine Lua slot events are rejected by the observation projector"
   - "how does Lua observe a slot selected by a direct edge"
   - "does Lua observation use compiled or public slot ordinals"
+  - "how does Lua observe structural AND matches and incomplete groups"
   - "does Lua observed-index derivation mutate the base index"
   - "what records and relations does Lua observed-index derivation add"
   - "what is the Lua runtime_events response digest"
@@ -39,7 +40,7 @@ The boundary rejects ambiguous/host-metatable/sparse sequences and non-event val
 contract v1, exact slot/result kinds and nullable fields, nonempty valid-UTF-8 labels, finite nonnegative integral
 positions and slot indices, exactly one successful final result last, the selected entry rule, and an exact
 lowercase `input:sha256:` identity with 64 hex digits. Each slot must map from its executing rule through an owned
-indexed or compiler-resolved direct edge to the named target rule and slot. Failed or
+edge or eligible structural self match to the named target rule and slot. Failed or
 already-observed bases plus foreign, reordered, duplicate-final, wrong-entry, missing-slot, and unrelated-edge
 sequences reject as protected `semantic_index_invalid_observation` errors at stage `execution_observation`.
 Six original missing-field fixtures supplied a table where they intended to omit a field. Repair
@@ -73,7 +74,12 @@ The same native probe found three independent topology rejections:
   exact compiled-position map and uses it for observation lookup. Filtered indexes have no published slot and
   cannot bind to a different source. Public slot IDs keep authored structural order.
 - `.2.16.8.3.5` owns a regex-only `Top::AND` with `/a/`, `/b/`, and `E { return("done") }`. Native input
-  `ab` returns `"done"` and emits both self slots. Static topology has no selecting edge for these slots.
+  `ab` returns `"done"` and emits both self slots. At `edb1b22b3`, those events were rejected, while an
+  input missing both slots returned null and the projector still reported the declared exit's string shape.
+  Structural evidence now uses the native ordered steps, the action-free choice catalogue and positive child
+  entry selectors. The structural match is evidence for its source, with unknown action shape. Ordered
+  groups contribute their required slot count before a concrete final shape can be reported. Sparse actions,
+  nested entries, incomplete repetitions and inactive-declaration rejections are covered on both hosts.
 
 The derived projection sets `snapshot.has_execution=true`, adds canonical `execution:0`, ordered
 `event:execution:0:N` records, and one `observed_as` relation per event. Relation evidence points to the selected

@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-07 — observe eligible Lua structural slots
+
+Lua projection reuses native ordered-step selection and retains the
+structural matchers reachable in choice and indexed entry. Both hosts
+pass exact slot-source, partial-match and inactive-declaration checks.
+
 ## 2026-12-07 — correlate compiled Lua slot observations
 
 Lua freezes compiled-position evidence already used for static relations.

@@ -3708,10 +3708,10 @@ A slot event must include its contract ID, rule label, target rule and regex ind
 its status and input identity. An event missing a required field is rejected with
 `semantic_index_invalid_observation` at `execution_observation`.
 
-A slot event identifies a compiled matcher. It must map to a published slot selected by an owned indexed or
-direct edge. The event uses that slot's source and the compatible edges' common shape. The final event uses
-entry-rule source and evidence. Its shape compares default, action and lifecycle returns, and can be `unknown`
-when required selections are absent. The new projection adds canonical `execution:0`, ordered
+A slot event maps its compiled matcher to a published slot reached by an owned edge or an eligible structural
+match. Structural matches contribute an `unknown` value shape. The final event uses entry-rule source and
+evidence. Its shape compares default, action and lifecycle returns, with `unknown` if the observed selections
+fall below the required matches. The new projection adds canonical `execution:0`, ordered
 `event:execution:0:N` records, and one `observed_as` relation per event, then sets `has_execution=true`.
 
 The method materializes the base projection exactly once and recursively freezes the derived projection through
@@ -3723,7 +3723,7 @@ byte-identical.
 
 For canonical `runtime.spec` over `ab\n`, typed `query` and raw-neutral `query_neutral` both retain the exact
 `runtime_events` response digest
-`36897041c6f71b95b577ce7b38f42d3649c6adffc6c37c069944a90f6eb65887`. The derivation suite passes 435
+`36897041c6f71b95b577ce7b38f42d3649c6adffc6c37c069944a90f6eb65887`. The derivation suite passes 563
 assertions on each Lua ABI. Generated-plan and emitted observation propagation is described next; derivation itself
 does not change generated-source v2/format 2, semantic rollout, native admission, or any governance ledger.
 

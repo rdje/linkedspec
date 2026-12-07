@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Reconcile Lua observed slot identity on both hosts.
+Reconcile Rust static and observed result shapes.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.16.8.3.4 correlates native Lua matcher positions across filtering.
+JULIA-STARTUP-READING.2.16.8.3.5 admits structural Lua slot events on both hosts.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.16.8.3.5 admits genuine Lua structural slot observations.
+JULIA-STARTUP-READING.2.16.8.4 checks Rust static and observed shapes through native results.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.16.8.3.5 — Admits eligible Lua structural matchers and reconciles partial ordered results.
 - JULIA-STARTUP-READING.2.16.8.3.4 — Binds Lua slot observations to compiled positions across filtering.
 - JULIA-STARTUP-READING.2.16.8.3.3 — Accepts exact Lua direct slot events and rejects unrelated selectors.
 - JULIA-STARTUP-READING.2.16.8.3.2 — Reconciles compatible Lua returns and slot shapes on both hosts.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.16.8.3.5 admits genuine Lua structural slot observations
 - JULIA-STARTUP-READING.2.16.9.8 — Retains Lua and LuaJIT regex-only AND miss values and cursors after LX.
 - JULIA-STARTUP-READING.2.16.9.7 — Retains Dart regex-only AND miss values and cursors after LX.
 - REPO-HYGIENE.33 — Retires superseded December 7 review books after held-file and identity checks.
-- JULIA-STARTUP-READING.2.16.9.3 — Retains Julia regex-only AND miss values and cursors after LX.
 
 ## History
 

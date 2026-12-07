@@ -771,9 +771,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Scope: `julia/test/runtests.jl` lines 965-2464
   Baseline evidence: 1500 fragments / 52753 bytes; ordered range SHA-256 `d79c2761894f3f3b212f8a4f4abb45f297e44ca874be01c7dfe17a4581e7b1b2`.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Completes primary failure/trace sinks and phase ordering, typed action parsing/canonical contracts, fixed-arity registry fixtures and immutable stitching, legacy staged ordering/cache identity, compiled rule/dependency/descriptor state, staged function projection and execution, PCRE alternative/capture/register behavior, rule dispatch/lifecycle/recursion and typed value/capture fixtures. Staged descriptors begin with helper-constructed neutral dictionaries, not execution of the function-definition parser. String/numeric helper source2345–2464 remains a partial testset, including eager logical evaluation, diagnostics and explicit exit assertions.
-  Knowledge: Append dated evidence to primary CLI failure/trace, ActionIR resolver, user registry, staged descriptor, runtime matching, interpreter and core-value homes. Interpreter home carries the exact bounded replay; existing projection, selector, switch, matching and numeric limitations stay qualified.
-  Findings: No new confirmed defect or closure. Neutral-shaped dictionaries do not independently prove the spec-defined function-shell producer. Representative nested-write cases are complemented by neutral105 mutation checks; they do not replace complete runtime admission. All prior repairs retain startup gates; no full component/canonical run or dependency build.
+  Findings: Exact primary/runtime reading, consumer boundaries and partial helper coverage are in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.42 - read staged and interpreter test boundaries`
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.42`.
@@ -1724,6 +1722,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Goal: Reconcile Lua static and observed shape evidence on both hosts.
   Dependencies: .8.1/.2.
   Children: .3.1 static defaults, .3.2 observed shapes, .3.3-.3.5 observed slot identity.
+  Verification: All implementation children pass focused checks on both Lua hosts. Broader proof belongs to .2.16.2.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.3.1`
   Status: `done`
@@ -1808,13 +1807,28 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.3.5`
-  Status: `active`
+  Status: `done`
   Goal: Admit genuine Lua structural slot events.
   Dependencies: .3.4. Before .2.16.2.
-  Evidence: Regex-only AND on ab returns "done" and emits Top[0]/[1]; absent edge relations reject both.
+  Evidence: Regex-only and sparse AND, regex-only choice, and indexed child entry emit structural slots. A missed AND can incorrectly report its exit shape without either required match.
+  Activation commit: `edb1b22b3bfc052a67b582fe89a60406ca2befe2`.
+  Verification tier: `focused`
+  Focused checks: Native structural events, inactive-slot rejection, partial groups, frozen responses and book on both hosts.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Structural events bind only to exact eligible self slots. Incomplete groups report conservative final shapes.
+  Verification: Per host, 12 RED/54 controls, 128 added assertions, 2,525 focused assertions and 9 book assertions. Neutral contract and rendered book pass.
+  Commit: `JULIA-STARTUP-READING.2.16.8.3.5: observe eligible Lua structural slots`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Structural events reject and misses inherit an exit shape.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Only action-edge selections and counts were considered.
+  - [x] **FIX** — Reuse ordered steps and freeze eligible structural slots.
+  - [x] **ADDRESSED (verified)** — Exact slot sources and conservative final shapes follow native paths.
+  - [x] **NO REGRESSION** — Inactive slots reject and frozen queries pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.4`
-  Status: `pending`
+  Status: `active`
   Goal: Recur and repair Rust default/observed shape gaps.
   Dependencies: .8.1/.2.
 

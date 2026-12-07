@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `bec27ea34d1e57f5b2f80c890dd04564a68208fd` — clean activation for compiled Lua slot observations.
-- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.8.3.4`, subject `JULIA-STARTUP-READING.2.16.8.3.4: correlate compiled Lua slot observations`.
-- active_work_unit: `JULIA-STARTUP-READING.2.16.8.3.5` owns genuine Lua structural slot events.
+- activation_commit: `edb1b22b3bfc052a67b582fe89a60406ca2befe2` — clean activation for Lua structural slot observations.
+- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.8.3.5`, subject `JULIA-STARTUP-READING.2.16.8.3.5: observe eligible Lua structural slots`.
+- active_work_unit: `JULIA-STARTUP-READING.2.16.8.4` owns Rust static and observed shape evidence.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Admit exact structural Lua slots on both hosts and preserve rejection of inactive or unrelated matchers.
+- next_action: Reproduce Rust default and observed shape disagreement through native queries. Lua children .2.16.8.3.1-.3.5 pass focused proof on both hosts.
 - in_flight_uncommitted: None.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/julia-semantic-static-correlation-gaps.md` and `docs/knowledge/perl-semantic-runtime-observation.md` own .2.16.8. Julia tree .2.16.1/.3-.7/.8.1-.2/.8.6-.9/.9.1-.9 pass focused checks. Startup .27.1 owns completed-result parity, .14.2 owns Perl result isolation, and Julia .2.16.10 owns repeated Perl LX after .27.1. Broader Julia .2.16.2, .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2 and .2.2.2 and Dart .2.21.2 are tracked separately.
