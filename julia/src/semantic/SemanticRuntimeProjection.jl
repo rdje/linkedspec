@@ -132,24 +132,8 @@ function _build_semantic_runtime_projection(
             "Observed final result does not belong to the selected entry rule",
         ))
     end
-    result_shape = _required_semantic_observation_shape(
-        result_rule,
-        "Final result rule has no value shape",
-    )
-
-    push!(records, _semantic_static_record(
-        id = _SEMANTIC_EXECUTION_ID,
-        kind = "execution",
-        name = "caller observation",
-        owner_id = _SEMANTIC_SPEC_ID,
-        order = 0,
-        source = nothing,
-        facts = Dict{String,Any}(
-            "input_identity" => input_identity,
-            "status" => "succeeded",
-            "result_shape" => result_shape,
-        ),
-    ))
+    result_shapes, action_may_preempt_exit = _semantic_observation_result_candidates(result_rule, records)
+    result_shape = first(result_shapes)
 
     for (offset, event) in enumerate(observation)
         order = offset - 1
@@ -197,6 +181,9 @@ function _build_semantic_runtime_projection(
             name = "slot selected"
             source = record_by_id[slot_id]["source"]
             value_shape = _semantic_static_common_shape(shapes)
+            if action_may_preempt_exit && event.rule_label == result_event.rule_label
+                push!(result_shapes, value_shape)
+            end
             evidence_id = slot_id
         else
             if offset != length(observation)
@@ -206,6 +193,7 @@ function _build_semantic_runtime_projection(
             end
             name = "rule result"
             source = result_rule["source"]
+            result_shape = _semantic_static_common_shape(result_shapes)
             value_shape = result_shape
             evidence_id = result_rule["id"]
         end
@@ -235,6 +223,20 @@ function _build_semantic_runtime_projection(
         ))
     end
 
+    push!(records, _semantic_static_record(
+        id = _SEMANTIC_EXECUTION_ID,
+        kind = "execution",
+        name = "caller observation",
+        owner_id = _SEMANTIC_SPEC_ID,
+        order = 0,
+        source = nothing,
+        facts = Dict{String,Any}(
+            "input_identity" => input_identity,
+            "status" => "succeeded",
+            "result_shape" => result_shape,
+        ),
+    ))
+
     _semantic_static_canonicalize!(records, relations)
     return _semantic_static_projection(
         SemanticSnapshot(
@@ -249,6 +251,32 @@ function _build_semantic_runtime_projection(
         relations;
         compiled_slot_ids = static_projection.compiled_slot_ids,
     )
+end
+
+function _semantic_observation_result_candidates(result_rule, records)
+    shapes = Dict{String,Any}[_required_semantic_observation_shape(
+        result_rule,
+        "Final result rule has no value shape",
+    )]
+    owner = result_rule["id"]
+    has_exit = false
+    for record in records
+        if record["kind"] == "lifecycle" && record["owner_id"] == owner
+            push!(shapes, _required_semantic_observation_shape(record, "Lifecycle has no value shape"))
+            has_exit |= record["name"] == "E"
+        end
+    end
+
+    action_may_preempt_exit = has_exit && !result_rule["facts"]["is_repetition"]
+    if action_may_preempt_exit
+        for record in records
+            # Blind edges can return without emitting any slot selection.
+            if record["kind"] == "edge" && record["owner_id"] == owner && record["facts"]["ownership"] == "blind"
+                push!(shapes, _required_semantic_observation_shape(record, "Blind edge has no value shape"))
+            end
+        end
+    end
+    return shapes, action_may_preempt_exit
 end
 
 function _validate_semantic_observation_event(

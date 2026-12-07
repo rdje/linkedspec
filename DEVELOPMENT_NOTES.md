@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-07 — infer Julia observed lifecycle result shapes
+
+The observed projector checks possible lifecycle and early action results
+against the static default. The shared graph remains a default-shape fixture.
+Counterpart projection and native AND miss precedence have separate owners.
+
 ## 2026-12-07 — infer Julia rule shapes across action branches
 
 The static projector reuses the common-shape helper for action-derived

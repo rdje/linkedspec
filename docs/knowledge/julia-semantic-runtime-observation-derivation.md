@@ -17,7 +17,7 @@ date: 2026-07-23
 status: current immutable observed-index derivation; generated/emitted propagation and parent composition complete
 tags: [julia, semantic-introspection, runtime, observation, query, immutability, topology]
 evidence: julia/src/semantic/SemanticRuntimeProjection.jl; julia/src/semantic/SemanticCompilationOutcome.jl; julia/src/semantic/SemanticIndex.jl; julia/src/LinkedSpecJulia.jl; julia/test/semantic_index_runtime_projection_test.jl; docs/tasks/FUTURE-PARITY-BACKLOG.md leaf .10.6.6.2
-last_verified: 2026-07-26
+last_verified: 2026-12-07
 reverify:
   - "bash tools/run_julia_project_data.sh --project=julia -e 'using LinkedSpecJulia, JSON3, Test; const REPO_ROOT=pwd(); include(\"julia/test/semantic_index_runtime_observation_test.jl\"); include(\"julia/test/semantic_index_runtime_projection_test.jl\")'"
   - "rg -n 'with_execution_observation|_build_semantic_runtime_projection|observed_as|semantic_index_invalid_observation' julia/src/semantic/SemanticRuntimeProjection.jl julia/test/semantic_index_runtime_projection_test.jl"
@@ -37,8 +37,10 @@ bases plus empty, non-event, malformed, foreign, reordered, duplicate-final, wro
 unrelated-edge sequences reject as `semantic_index_invalid_observation` at stage `execution_observation`.
 
 Authority is limited to the recursively immutable private static projection. Slot source comes from the selected
-regex-slot record and slot value shape from the selecting edge; final source and result shape come from the
-selected static rule. Derivation does not parse, validate or compile source, execute a parser, enable trace,
+regex-slot record and slot value shape comes from agreement across compatible edges. Final source comes from the
+selected rule. The observed result shape checks its default shape against possible lifecycle and early action
+exits. It remains unknown when their shapes disagree. See [[julia-semantic-static-correlation-gaps]].
+Derivation does not parse, validate or compile source, execute a parser, enable trace,
 install a sink, hash new input, read a path/environment, or inspect runtime/compiler/host objects. It validates the
 identity already present in the caller's typed final event.
 

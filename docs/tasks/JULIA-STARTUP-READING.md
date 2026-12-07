@@ -874,9 +874,9 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Scope: `julia/test/semantic_index_runtime_observation_routes_test.jl` lines 150-489; `julia/test/semantic_index_runtime_observation_test.jl` lines 1-419; `julia/test/semantic_index_runtime_projection_test.jl` lines 1-356; `julia/test/semantic_index_source_foundation_test.jl` lines 1-276; `julia/test/semantic_index_static_graph_test.jl` lines 1-109
   Baseline evidence: 1500 fragments / 55751 bytes; ordered range SHA-256 `b2596c830b8fb70487cc84a152f0eae9f76231e65eb8c3c50913b3a90446ead5`.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Capture locks two ordered slot events and one successful final event, exact Unicode scalar positions/input digest, direct/loaded/reconstructed/generated routes, trace/diagnostic independence, warmed absent-sink helper allocations and direct callback identity. Routes execute fresh emitted modules and an isolated host, preserving values, trace, diagnostic events, format and exit-without-final behavior. Projection validates24 malformed sequences, static selecting-edge ownership and failed/already-observed base rejection, then freezes a detached derived snapshot. Source tests cover UTF-8 byte/scalar/CRLF/combining coordinates, disclosure ceilings, copied input, invalid options/ranges/needles and detached errors. Static-graph1–109 defines helpers and starts the12/14/7 fixture; its suffix is unread.
-  Knowledge: Append complete consumer evidence to direct capture, generated routes, runtime derivation and semantic source/compilation authority homes. Runtime derivation records the exact five-suite509 replay and both neutral commands. Existing action-observer and budget qualifications remain authoritative.
-  Findings: No new confirmed runtime defect or closure. Direct callback fixtures do not exercise the known child-inside-action failure .2.6. Warmed helper zero-allocation assertions do not measure total runtime overhead. Source foundation now reports a failed-compilation snapshot for invalid grammar; its source accessors still work, so the historical source-only/no-parser stage is not the current constructor behavior. A mistaken .py generated-checker path was rejected before execution; Knowledge retrieval identified the existing .pl checker, which passes. No source change or extra reading credit follows.
+  Comprehension: Read event capture, emitted routes, immutable projection and source-coordinate consumers. The static graph remains partial through line109.
+  Knowledge: `docs/knowledge/julia-semantic-runtime-observation-derivation.md` retains the exact 509-assertion replay and linked owners.
+  Findings: No new defect or closure. The narrative epoch below preserves all source, allocation and callback proof qualifications.
   Commit: `JULIA-STARTUP-READING.1.46 - read runtime observation and source consumers`
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.46`.
@@ -892,7 +892,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Scope: `julia/test/semantic_index_static_graph_test.jl` lines 110-239; `julia/test/semantic_index_static_remaining_test.jl` lines 1-327; `julia/test/semantic_introspection_julia_admission_test.jl` lines 1-689; `julia/test/source_boundary_compatibility_aliases_test.jl` lines 1-289; `julia/test/source_emitter_test.jl` lines 1-65
   Baseline evidence: 1500 fragments / 56328 bytes; ordered range SHA-256 `c57322277e4b0d44f2c613ee1dc3f75dfccae9985a505bfed82556e25366a9c9`.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Graph checks12/14/7 identity, authored Child slots distinct from compiled Top parent matchers, exact source evidence, neutral repetition, canonical relations and frozen/detached storage. Remaining targets cover privacy4/3, failed6/4, runtime-static7/8, repeated lifecycle occurrences and fallback diagnostics. Private source references retain correlation data; public query applies disclosure ceilings. Admission executes twelve ordered roles once, constructs runtime observations through direct/loaded/reconstructed/generated/emitted/isolated/traced routes and checks all twenty hashes plus detached/private response boundaries. Seven aliases resolve to canonical contracts and execute normal/reversed Unicode capture fixtures across five carriers. Emitter1–65 defines host helpers and begins a family fixture only.
+  Comprehension: Read the graph and remaining projections, twelve native admission roles, seven source aliases and the emitter prefix. The narrative epoch below preserves exact topology, carrier coverage and source policy.
   Knowledge: Append reading and exact replay to static projection, semantic admission and source compatibility-alias homes. Admission home distinguishes its historical rollout from current neutral9/0 and6/0; current source rollout remains14/0/231. Preserve every earlier causal repair qualification.
   Findings: No new confirmed defect or closure. Static fixture success does not cover known mixed-slot .2.16, entry .2.17 or authored-selector .2.18 counterexamples. Admission repetition/isolation and source-token guards do not prove universal non-execution; action-observer .2.6 and budget .82 stay open. Alias arities0/1 are contract-resolution metadata checks, not runtime acceptance of both arities. The emitted payload is decoded to normalized SpecFile before reconstruction; emitted execution also runs actual loaded modules.
   Commit: `JULIA-STARTUP-READING.1.47 - read static admission and source alias consumers`
@@ -1576,9 +1576,9 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Goal: Correlate public structural slots with typed compiled occurrences.
   Dependencies: Startup .3/.4/.5 and .1.28.
   Evidence: `docs/knowledge/julia-semantic-static-correlation-gaps.md`.
-  Children: .1 static, .2 carrier proof, .3 same-line, .4 observed IDs, .5 slot shapes, .6 action shapes, .7 lifecycle shapes.
+  Children: .1 static, .2 carriers, .3 same-line, .4 observed IDs, .5 slot shapes, .6 action shapes, .7 lifecycle shapes, .8 peers, .9 AND misses.
   Acceptance: Preserve authored source, runtime indices and public record identities.
-  Verification: .1/.3-.6 focused. .2 follows .7.
+  Verification: .1/.3-.7 focused. .2 follows .8/.9.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.16.1`
@@ -1602,7 +1602,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 - ID: `JULIA-STARTUP-READING.2.16.2`
   Status: `deferred`
   Goal: Recur mixed-slot semantic construction through supported carriers and transport.
-  Dependencies: .2.16.1/.3-.7 and startup prerequisites.
+  Dependencies: .2.16.1/.3-.9 and startup prerequisites.
   Acceptance: Prove typed/raw-neutral, reconstructed/generated/observed and MCP routes, census counterparts, sync book/Knowledge and run canonical public proof.
   Verification: `pending`
   Commit: `pending`
@@ -1684,10 +1684,37 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.7`
-  Status: `pending`
-  Goal: Reconcile lifecycle result precedence and shared frozen shape evidence.
+  Status: `done`
+  Activation commit: `4ae6dd9cdf57f3cd15ba3d01ee8231f327dd265b`.
   Dependencies: .2.16.6.
-  Acceptance: Prove actual exits and update the graph authority before shared migration. See mixed-slot Knowledge card.
+  Verification tier: `focused`
+  Focused checks: Native lifecycle results, static defaults, frozen queries, neutral and book.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Separate observed result evidence from static default shapes.
+  Verification: 4 RED. 48 new and 1953 direct Julia assertions. Frozen graph stays exact.
+  Commit: `JULIA-STARTUP-READING.2.16.7: reconcile observed lifecycle result shapes`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Early returns inherit the default shape.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Observation copies one static fact.
+  - [x] **FIX** — Compare compatible lifecycle and action shapes.
+  - [x] **ADDRESSED (verified)** — Ambiguous results report unknown.
+  - [x] **NO REGRESSION** — Native outcomes and frozen responses pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
+
+- ID: `JULIA-STARTUP-READING.2.16.8`
+  Status: `pending`
+  Goal: Restore cross-backend parity for conservative semantic shapes.
+  Dependencies: .2.16.7.
+  Acceptance: Recur and repair Perl/Lua projection errors, then census Rust and Dart. See mixed-slot Knowledge card.
+  Verification: `pending`
+  Commit: `pending`
+
+- ID: `JULIA-STARTUP-READING.2.16.9`
+  Status: `pending`
+  Goal: Reconcile non-repeating AND miss lifecycle behavior across runtimes.
+  Dependencies: .2.16.7 and the Perl handler contract.
+  Acceptance: Prove LX/fallthrough/E reachability and retained miss values. See mixed-slot Knowledge card.
   Verification: `pending`
   Commit: `pending`
 
@@ -2254,7 +2281,8 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.16.7` | `pending` | Reconcile lifecycle result authority with the frozen graph. |
+| 1 | `JULIA-STARTUP-READING.2.16.9` | `pending` | Reconcile native AND miss behavior. |
+| 2 | `JULIA-STARTUP-READING.2.16.8` | `pending` | Restore observed shape parity. |
 
 ## Decisions
 

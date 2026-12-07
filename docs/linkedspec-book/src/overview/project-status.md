@@ -2317,10 +2317,12 @@ Julia reports `unknown` when compatible selecting edges disagree on a slot
 event's value shape. A shape shared by all compatible edges stays visible.
 Julia also checks agreement across action branches for whole-rule result
 shapes. Explicit repetition retains its array shape with unknown elements
-when action branches disagree. Julia `.2.16.7` owns the lifecycle precedence
-cases. In the shared graph example, a match returns a string and a miss
-reaches the array-valued exit lifecycle. The frozen shape still describes both
-as arrays.
+when action branches disagree. Observed Julia results now report unknown
+when an early action or lifecycle return conflicts with the default shape.
+The shared graph retains the exit lifecycle's array as its static default.
+Matched Perl and Lua observations have the same shape defect tracked under
+`.2.16.8`. Native AND miss behavior differs across these runtimes and is
+tracked under `.2.16.9`.
 
 **Julia entry explanations:** Julia returns the selected rule and two ordered
 steps for every successful entry selection. This includes single-rule specs

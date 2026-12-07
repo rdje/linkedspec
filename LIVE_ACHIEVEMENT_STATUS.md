@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Reconcile Julia lifecycle result precedence with frozen semantic shape evidence.
+Reconcile native AND miss lifecycle behavior across runtimes.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.16.6 infers rule shapes across all action branches.
+JULIA-STARTUP-READING.2.16.7 separates observed result shapes from static lifecycle defaults.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.16.7 replays the frozen graph and checks lifecycle shape authority.
+JULIA-STARTUP-READING.2.16.9 replays native AND misses and traces LX/E reachability.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.16.7 — Projects only the observed result shape supported by compatible exits.
 - JULIA-STARTUP-READING.2.16.6 — Infers action-derived rule results from all branch shapes.
 - JULIA-STARTUP-READING.2.16.3 — Publishes separate same-line regex slots with their exact authored token spans.
 - JULIA-STARTUP-READING.2.16.5 — Reports only shapes shared by all edges compatible with a slot event.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.16.7 replays the frozen graph and checks lifecycle shape
 - JULIA-STARTUP-READING.2.12.1 — Rejects malformed selected-slot modes on hits and misses.
 - JULIA-STARTUP-READING.2.10.1 — Clips large array and string widths safely.
 - JULIA-STARTUP-READING.2.11.1 — Rejects invalid input_slice signatures before operand effects.
-- JULIA-STARTUP-READING.2.1.1 — Rejects retired selectors inside explicit and contextual callable bodies.
 
 ## History
 

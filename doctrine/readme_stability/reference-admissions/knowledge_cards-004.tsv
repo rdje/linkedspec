@@ -106,11 +106,11 @@ docs/knowledge/julia-semantic-query-public-api.md	TYPE-REFERENCE-BOOK.1.2.20.1.1
 docs/knowledge/julia-semantic-query-traversal.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	57082401f2758232752053ccadc060eac43ceb8929ea19ed7636bc5b1c5599f8
 docs/knowledge/julia-semantic-regex-call-source-gap.md	SESSION-STARTUP-READING.97	a1973daa5f2b1750535bd50ddc543a182d0adb326dee727f6add75c6561747a2
 docs/knowledge/julia-semantic-runtime-observation-authority-map.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	5c66aadf1b2a2406a78d9b71bd5f5438e12211f50f3de992c43324c4e69b4bb0
-docs/knowledge/julia-semantic-runtime-observation-derivation.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6841ecc80f232a2e2a0121875dbc0fb9942d1791fefd939829ac8911e31faeff
+docs/knowledge/julia-semantic-runtime-observation-derivation.md	JULIA-STARTUP-READING.2.16.7	b19f17dc69103bc50ab68d822195168d52033d9675aca3d2229b2a554cada4f5
 docs/knowledge/julia-semantic-runtime-observation-direct-capture.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	382191f710347c3bbf03643d30dac296f66384a8362409c8f431055fdf7b0937
 docs/knowledge/julia-semantic-runtime-observation-generated-routes.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	aeb30b6b11a57214eb061535aac5677674e8f2b84a0d23dbeca37c809c43f77a
 docs/knowledge/julia-semantic-staged-generated-projection.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	29324885b26123034af1a71e00de9804d1ba25a13a929d1b110b8673cda42a2a
-docs/knowledge/julia-semantic-static-correlation-gaps.md	JULIA-STARTUP-READING.2.16.6	9749bf58540a231620c72534a757f6e6c869afce50ea60dbba09aff74ff3538c
+docs/knowledge/julia-semantic-static-correlation-gaps.md	JULIA-STARTUP-READING.2.16.7	e2442f08d4857a6f67fe9c674cd0c39163519f19ca6d5ad90c2d4c29416cff3d
 docs/knowledge/julia-semantic-static-projection-plan.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d2aae7f051fdc8503593086364e54372ff7bd5299ac9c49ac64f5b43fa017486
 docs/knowledge/julia-shipped-corpus-smoke-split.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	1d7f64b43d1354e67fb9757e62e9c01080db1dc2096ae0ffefcccc6f890b80d9
 docs/knowledge/julia-source-value-authority-reading.md	JULIA-STARTUP-READING.2.20.1.1	e110bb7300601c7e35c28651405a326db903eef12d614f28613eeb33b97b8a19

@@ -2542,7 +2542,8 @@ reordered, duplicate-final, failed, malformed, wrong-entry, unrelated-edge, and 
 
 Derivation reads only the recursively immutable static projection. Slot source comes from the selected structural
 slot, and a slot event reports a concrete value shape only when every compatible selecting edge has that shape.
-Final source and result shape come from the selected static rule. No host result value,
+Final source comes from the selected static rule. Julia compares the rule's default shape with possible lifecycle
+and action exits. It reports `unknown` when their shapes disagree. No host result value,
 parser, compiler, runtime context, trace, diagnostic sink, semantic sink, path, environment, or new input hash is
 available to the derivation. The caller's already-recorded input identity is validated but never recomputed.
 
@@ -2640,6 +2641,37 @@ query = SemanticQuery(SemanticQueryGetOperation; subjects = ("rule:Top",))
 rule = only(to_json(semantic_query(index, query))["records"])
 shape = rule["facts"]["value_shape"]
 @assert shape["kind"] == "array" && shape["element"]["kind"] == "unknown"
+```
+
+An action can return before the exit lifecycle in a non-repeating rule.
+The static rule keeps its declared default shape. The observed execution
+and final event report `unknown` if that default and the observed action
+provide different shape evidence.
+
+```julia
+using LinkedSpecJulia
+
+source = """
+Top::|
+ /x/ -> Child[0] { return(7) }
+ E { return(["default"]) }
+Child::
+ /x/
+"""
+base = semantic_index(source; logical_name = "observed-exit.spec",
+                      source_detail_ceiling = SemanticSourceNoneDetail)
+compiled = compile_spec(parse_spec_with_staged_user_function_definitions(source))
+events = RuntimeSemanticObservationEvent[]
+result = runtime_execute(LinkedSpecRuntimeEngine(compiled), "x";
+                         semantic_observation_sink = event -> push!(events, event))
+observed = with_execution_observation(base, events)
+rule_query = SemanticQuery(SemanticQueryGetOperation; subjects = ("rule:Top",))
+run_query = SemanticQuery(SemanticQueryListOperation; record_kinds = ("execution",))
+rule = only(to_json(semantic_query(base, rule_query))["records"])
+execution = only(to_json(semantic_query(observed, run_query))["records"])
+@assert result.value == 7
+@assert rule["facts"]["value_shape"]["kind"] == "array"
+@assert execution["facts"]["result_shape"]["kind"] == "unknown"
 ```
 
 For canonical `ab\n`, typed and raw-neutral query produce the exact twentieth response digest

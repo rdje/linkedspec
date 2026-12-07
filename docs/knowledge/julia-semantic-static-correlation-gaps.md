@@ -14,8 +14,9 @@ answers:
   - why can Julia report the first edge's return shape for another edge
   - why can Julia report a string rule result after a numeric action returned
   - why does the frozen semantic graph report an exit lifecycle array for a matching action
+  - why do Perl and Julia disagree on E after an AND action rule misses
 date: 2026-12-07
-status: mixed slot identity and action-derived shapes repaired; lifecycle precedence scheduled
+status: Julia slot and lifecycle shape repairs pass focused checks; counterpart projection and AND misses scheduled
 tags: [julia, semantic-introspection, regex-slots, entry-selection, source-correlation, startup-reading]
 evidence: "JULIA-STARTUP-READING.1.28 at clean 76a5299483e47b6494e8353c9b040b504be03760 reads SemanticQuery1371-1587, SemanticRuntimeProjection1-329 and SemanticStaticProjection1-954. Seven typed/runtime/public controls pass67 assertions. Julia .2.16.1/.2 owns mixed-slot correlation and .2.17.1/.2 owns entry explanation contract/implementation; startup .23 retains failure-class census."
 reverify: "Run the December 7 static and observation commands below. The original managed controls describe their historical checkout."
@@ -146,22 +147,48 @@ assertions. It preserves homogeneous alternatives, the frozen responses,
 and an E block overriding the result of explicit OR repetition. The
 neutral oracle and book example pass.
 
-### Remaining lifecycle precedence and frozen graph mismatch
+### December 7 observed lifecycle shape repair
 
-.2.16.7 owns a separate lifecycle error. The canonical
+.2.16.7 owns the observed lifecycle error. The canonical
 `capability_conformance/semantic_introspection/graph.spec` returns the scalar
-`"first"` on native inputs a and aa, and `["done"]` on z. All three are
-published as array-of-string in the static graph and observed final event.
-Matching non-repeating action returns exit before E. The miss reaches E.
-Julia's projector applies the first known E shape to the whole rule.
+`"first"` on native inputs a and aa. Before the repair, its final event reported
+the default array-of-string from the static rule. ADR 0049 distinguishes the
+rule's default shape from an execution's result shape. The static graph
+validly describes the declared E default. Matching non-repeating actions can
+return earlier. Their possible shapes now participate in the observed result.
 
-The same audit finds a distinct early-exit case. Add `I { return(true) }`
-to the mixed pipe or explicit OR example above. Native execution returns true
-before a selection. The old rule and observed shapes came from edges.
-`LE { return(true) }` in the explicit OR case similarly exits with a boolean
-before collection. Ordinary E after explicit repetition still overrides
-its collected values. Establish the language authority and frozen contract
-impact before changing any shared record or response digest.
+`I { return(true) }` can exit before a selection and
+`LE { return(true) }` before repetition collection. Blind actions may also
+preempt E without producing a slot event. The observation projector checks
+possible early actions and lifecycle shapes against the rule's default.
+Disagreement yields unknown in the execution and final event. The v1 event
+does not identify the terminal statement. An agreeing shape remains visible,
+including an E override after successful explicit repetition.
+
+The independent four baseline failures cover matching graph events and early
+I/LE exits. The 48 new assertions and 1,953 existing focused Julia assertions
+pass. The static fixture and twenty neutral query digests stay exact. The book
+example runs with a numeric action and an array-shaped default.
+
+### Remaining counterpart projection and native AND miss defects
+
+.2.16.8 owns counterpart projection. On the exact graph and input a, reference
+Perl, PUC Lua 5.4.8 and LuaJIT all return `"first"` and publish an observed
+array. With `Top::|`, action edges `/x/ -> Child[0] { return("one") }` and
+`/y/ -> Child[1] { return(7) }`, and Child's separate `/x/` and `/y/` slots,
+Perl and PUC Lua return 7 on y and publish string. Their active projections
+copy the static default or first known action shape. Rust/Dart source uses
+the equivalent static inference. Their normal-route recurrence remains part
+of .2.16.8, with both Lua hosts covered by the final proof.
+
+.2.16.9 owns the native miss. On the graph and input z, Perl returns null,
+and Julia and both Lua hosts return `["done"]`. Perl's
+`_emit_and_acode_seq_handler` exits through LX or `return undef` when a required
+match fails. Julia's `_execute_runtime_regex_rule!` and Lua's interpreter
+run E after the unsuccessful LX path falls through. Audit the direct AND
+family and other admitted hosts before changing native results. The mdBook's
+lifecycle section identifies LX as the local failure hook. The static default
+fixture is independent of this runtime repair.
 
 ## Conditional entry explanations at the reading checkpoint
 
