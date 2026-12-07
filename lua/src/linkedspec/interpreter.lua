@@ -6537,7 +6537,8 @@ execute_rule = function(engine, label, entry_index, ctx, entry_slot)
         end)
         if not attempt.nexted then
           if not attempt.value and execution_policy.uses_and_execution
-            and not execution_policy.uses_blind_dispatch and #rule.action_edges > 0 then
+            and not execution_policy.uses_blind_dispatch
+            and (#rule.action_edges > 0 or #rule.regex_patterns > 0) then
             lifecycle(engine, rule, "LX", ctx, accumulator, matched_any)
             return rule_result(matched_any, json.null)
           end

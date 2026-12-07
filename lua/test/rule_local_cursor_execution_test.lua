@@ -424,6 +424,7 @@ end
 do
   local edge = ' /x/ -> Top[0] { return("action") }\n'
   local ordered = ' /x/ -> Top[0] { set(flag, true) }\n /y/ -> Top[1] { return("action") }\n'
+  local regex_only = ' /x/\n /y/\n'
   local exit = ' E { return("exit") }\n'
   local cases = {
     {"first required slot", "Top::AND\n" .. edge .. exit, "z", json.null, false, 0, {}},
@@ -434,6 +435,17 @@ do
      "z", "local-miss", true, 0, {"LX"}},
     {"explicit action result", "Top::AND\n" .. ordered .. exit, "xy", "action", true, 2, {}},
     {"repetition finalization", "Top::OR{2}\n" .. edge .. exit, "xx", "exit", true, 2, {"E"}},
+    {"single structural slot miss", "Top::AND\n /x/\n" .. exit,
+     "z", json.null, false, 0, {}},
+    {"later structural slot miss", "Top::AND\n" .. regex_only .. exit,
+     "x", json.null, false, 1, {}},
+    {"structural LX fallthrough", "Top::AND\n LX { set(flag, true) }\n" .. regex_only .. exit,
+     "x", json.null, false, 1, {"LX"}},
+    {"explicit structural LX result", 'Top::AND\n LX { return("local-miss") }\n' .. regex_only .. exit,
+     "x", "local-miss", true, 1, {"LX"}},
+    {"completed structural rule", "Top::AND\n" .. regex_only .. exit,
+     "xy", "exit", true, 2, {"E"}},
+    {"coordinator finalization", "Top::AND\n" .. exit, "z", "exit", true, 0, {"E"}},
   }
   local unpack_case = table.unpack or unpack
   for _, case in ipairs(cases) do

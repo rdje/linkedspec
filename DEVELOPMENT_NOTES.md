@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-07 — finish Lua regex-only AND misses at LX
+
+Both Lua hosts reproduce 12 structural miss failures and pass all 168 focused
+assertions after repair. Explicit LX and E on completed or coordinator paths
+retain their results in native and generated execution.
+
 ## 2026-12-07 — finish Dart regex-only AND misses at LX
 
 Dart's shared interpreter keeps an unsuccessful structural AND attempt

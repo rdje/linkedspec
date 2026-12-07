@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `efa61521f517da203e954f1cd8d79b2d2061fb53` — clean activation for Dart regex-only AND misses.
-- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.9.7`, subject `JULIA-STARTUP-READING.2.16.9.7: finish Dart regex-only AND misses at LX`.
-- active_work_unit: `JULIA-STARTUP-READING.2.16.9.8` owns Lua regex-only AND misses.
+- activation_commit: `9d6a307a49a63c6040358cb2c5ec638453974b39` — clean activation for Lua regex-only AND misses.
+- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.9.8`, subject `JULIA-STARTUP-READING.2.16.9.8: finish Lua regex-only AND misses at LX`.
+- active_work_unit: `JULIA-STARTUP-READING.2.16.9.9` owns the Rust single-slot regex-only AND miss.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Recur the single and ordered Lua regex-only misses on PUC Lua and LuaJIT, then preserve LX and the completed-match controls.
+- next_action: Recur the Rust single-slot regex-only miss in the native and generated executors, then preserve LX and the ordered/completed controls.
 - in_flight_uncommitted: None.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
-- current_home: `docs/knowledge/julia-semantic-static-correlation-gaps.md` owns remaining .2.16.9.4/.8/.9 and counterpart projection .2.16.8. Julia tree .2.16.1/.3-.7/.9.1-.3/.9.5-.7 pass focused checks. LINKEDSPEC startup .27.1 owns completed-result parity and .14.2 owns Perl's result isolation. Broader Julia .2.16.2, .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2 and .2.2.2 and Dart .2.21.2 are tracked separately.
+- current_home: `docs/knowledge/julia-semantic-static-correlation-gaps.md` owns remaining .2.16.9.4/.9 and counterpart projection .2.16.8. Julia tree .2.16.1/.3-.7/.9.1-.3/.9.5-.8 pass focused checks. LINKEDSPEC startup .27.1 owns completed-result parity and .14.2 owns Perl's result isolation. Broader Julia .2.16.2, .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2 and .2.2.2 and Dart .2.21.2 are tracked separately.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.

@@ -19,10 +19,11 @@ answers:
   - why does Rust finish a single-slot AND action miss at LX
   - why does a Julia regex-only AND miss finish at LX
   - why does a Dart regex-only AND miss finish at LX
+  - why do Lua and LuaJIT finish regex-only AND misses at LX
   - can a Perl regex-adjacent lifecycle leak another parser's result
   - why does Perl LX fallthrough report a missing required-slot identity
 date: 2026-12-07
-status: Julia slot and observed shape, Dart/Julia regex-only misses and Rust/Dart/Julia/Lua AND action misses pass focused checks
+status: Julia slot and observed shape, Dart/Julia/Lua regex-only misses and Rust/Dart/Julia/Lua AND action misses pass focused checks
 tags: [julia, semantic-introspection, regex-slots, entry-selection, source-correlation, startup-reading]
 evidence: "JULIA-STARTUP-READING.1.28 at clean 76a5299483e47b6494e8353c9b040b504be03760 reads SemanticQuery1371-1587, SemanticRuntimeProjection1-329 and SemanticStaticProjection1-954. Seven typed/runtime/public controls pass67 assertions. Julia .2.16.1/.2 owns mixed-slot correlation and .2.17.1/.2 owns entry explanation contract/implementation; startup .23 retains failure-class census."
 reverify: "Run the December 7 static and observation commands below. The original managed controls describe their historical checkout."
@@ -292,9 +293,15 @@ regexes. A failed second slot retains cursor 1. Explicit LX, E after
 completion, coordinator E and minimum misses pass. All 41 focused tests
 pass, and the primary command runs both outcomes of the book example.
 
-At `078e77022`, PUC Lua and LuaJIT return `"exit"` for both regex-only
-misses. Rust returns `"exit"` on the single-slot specimen and null on
-the ordered miss. Leaves .8 and .9 own those repairs respectively.
+.2.16.9.8 confirms the two Lua regex-only misses at `9d6a307a4`.
+PUC Lua and LuaJIT each return `"exit"` at the preimage. After LX the
+shared interpreter now returns the local miss on a failed required regex.
+Both hosts record 12 failures and 156 passing assertions at the preimage,
+then pass all 168 through native and generated execution. They run the
+book example with null on x and `"exit"` on xy.
+
+Rust at `078e77022` returns `"exit"` for the single regex-only miss and
+null for the ordered miss. Leaf .9 owns that single-slot repair.
 
 For completed paths, `Top::AND` with `/x/ -> Top[0] { set(flag, true) }`
 and `E { return("exit") }` returns `[]` in Perl and `"exit"` in Rust, Dart,

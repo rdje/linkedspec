@@ -254,7 +254,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact owned physical reading and baseline reconstruction; existing staged registry/descriptor/trace/function-shell, MCP stdio and variadic suites; neutral staged/public and MCP governance; Knowledge, memory, histories, rendered book, preservation and normal doctrines.
   Canonical trigger: `none` — ordinary reading and factual reconciliation; no executable, contract, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: McpWire completes iterative container/token scanning, decoded duplicate-key and Unicode checks, exact integer versus fraction/exponent reconstruction, strict safe-id validation, bounded chunk framing/drain/recovery, final EOF handling, pre-emission cancellation and sanitized IO release. StagedParserRegistry normalizes and lexically sorts legacy string paths, runs fixed built-in resolve/load/compile/execute phases, records cache identity without retaining a plan cache, validates fixed/variadic/final-codeblock metadata and immutably stitches body_ast. UserFunctionDefinitionParser1-231 compiles and executes the checked-in definition spec with attributed trace/error phases, routes neutral projection/stitching and begins ancestor file search behind a locked default-parser cache; final helper suffix remains .1.12.
+  Comprehension: MCP wire scanning and staged registry loading retain separate validation authority. See the exact archived narrative.
   Knowledge: Reconcile narrow v1 staged registry with already admitted general v2; update current stdio and function-shell evidence while retaining dated admission counts. Exact focused replay is in docs/knowledge/julia-staged-function-body-registry.md.
   Findings: No new confirmed defect or repair closure. Initial focused harness omitted CORPUS_ROOT; affected trace and function-parser groups pass after supplying the existing constant. Source and all prior repairs remain unchanged.
   Commit: `JULIA-STARTUP-READING.1.11 - read wire and staged function parser paths`.
@@ -272,7 +272,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact bounded source/range reconstruction; existing progressive authority and admitted carrier suites, native nested/direct/pattern probes and independent neutral pattern comparison; progressive/public governance; Knowledge, memory, histories, rendered book, preservation and normal doctrines.
   Canonical trigger: `none` — ordinary reading and repair intake; no executable, contract, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Function-parser suffix terminates ancestor search and checks whitespace-only unmatched remainder. BoundedChildParseAuthority defines immutable logical registry entries, copied source snapshots, execution seeds and invocation-local state, typed same-source views/rebasing/expiry, cancellation identity and absolute deadline, shared calls/depth/steps and strictly decreasing repeated spans. It intersects fresh caller grants with entry ceilings and detaches bounded results; nested arguments bypass inherited effective grants and local remaining steps. Three dollar-anchored identity patterns accept final LF. Interpreter1-115 introduces RuntimeDiagnostic fields and begins its normalization constructor; all execution bodies remain unread.
+  Comprehension: Function parsing and bound child execution retain their own source and authority. See the exact archived narrative.
   Knowledge: New julia-progressive-authority-boundary-gaps card stores complete64-assertion native and12-outcome neutral replay. Existing progressive authority and function-shell facts reconcile exact current source and limitations.
   Findings: Startup .37.1/.37.2 retain nested inheritance and source-detail review; new .2.5.1/.2.5.2 own progressive identity/top/fingerprint matching. Direct cost/result/diagnostic caps work in tested controls. Julia showerror quotes a thrown string; the first diagnostic-prefix expectation was corrected from the Dart spelling after inspecting actual output. No repair or authored/emitted gap reproduction is claimed.
   Commit: `JULIA-STARTUP-READING.1.12 - read child authority and own boundary repairs`.
@@ -1716,7 +1716,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Dependencies: .2.16.7 and the Perl handler contract.
   Children: .1/.2/.5/.6 action misses, .3/.7-.9 regex-only misses, .4 Perl LX.
   Acceptance: Prove LX/E reachability and cursor behavior through normal routes.
-  Verification: .1-.3/.5-.7 focused. .4/.8/.9 remain.
+  Verification: .1-.3/.5-.8 focused. .4/.9 remain.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.16.9.1`
@@ -1841,10 +1841,23 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.9.8`
-  Status: `pending`
-  Goal: End Lua regex-only AND misses at LX on both ABIs.
+  Status: `done`
+  Activation commit: `9d6a307a49a63c6040358cb2c5ec638453974b39`.
+  Verification tier: `focused`
+  Focused checks: Native/generated structural misses on both ABIs, neutral and book.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
   Dependencies: .2/.3.
   Acceptance: Prove both misses, explicit LX and a successful rule.
+  Verification: 12 RED/156 passing per ABI. All 168 pass per ABI after repair.
+  Commit: `JULIA-STARTUP-READING.2.16.9.8: finish Lua regex-only AND misses at LX`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Both hosts finalize failed required regexes.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Only action misses had a local exit.
+  - [x] **FIX** — End the structural miss after LX.
+  - [x] **ADDRESSED (verified)** — Both engines preserve miss and cursor.
+  - [x] **NO REGRESSION** — Explicit LX and completed/coordinator E pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.9.9`
   Status: `pending`
@@ -2415,9 +2428,8 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.16.9.8` | `pending` | Repair Lua regex-only AND misses. |
-| 2 | `JULIA-STARTUP-READING.2.16.9.9` | `pending` | Repair the Rust single-slot regex-only miss. |
-| 3 | `JULIA-STARTUP-READING.2.16.9.4` | `pending` | Repair Perl LX fallthrough diagnostics. |
+| 1 | `JULIA-STARTUP-READING.2.16.9.9` | `pending` | Repair the Rust single-slot regex-only miss. |
+| 2 | `JULIA-STARTUP-READING.2.16.9.4` | `pending` | Repair Perl LX fallthrough diagnostics. |
 
 ## Decisions
 
