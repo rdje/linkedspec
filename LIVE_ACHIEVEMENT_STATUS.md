@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Keep separate Perl regex source ranges when declarations share a line.
+Reconcile Lua static and observed value shapes on both hosts.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.16.8.8 correlates retained Perl regex slots with their compiled positions.
+JULIA-STARTUP-READING.2.16.8.9 retains separate Perl regex occurrences on shared lines.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.16.8.9 repairs missing Perl slots when regex declarations share a line.
+JULIA-STARTUP-READING.2.16.8.3 reproduces Lua shape discrepancies on PUC Lua and LuaJIT.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.16.8.9 — Publishes separate Perl regex ranges for declarations sharing a line.
 - JULIA-STARTUP-READING.2.16.8.8 — Correlates compiled and published Perl regex indices across filtered matchers.
 - JULIA-STARTUP-READING.2.16.8.7 — Keeps Perl named regex source and resolved selection in static and observed queries.
 - JULIA-STARTUP-READING.2.16.8.6 — Admits native direct-edge slot events while preserving static queries and topology validation.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.16.8.9 repairs missing Perl slots when regex declaration
 - JULIA-STARTUP-READING.2.16.9.5 — Retains Dart AND action miss values and cursors after LX.
 - JULIA-STARTUP-READING.2.16.9.2 — Retains Lua AND action miss values and cursors after LX on both hosts.
 - JULIA-STARTUP-READING.2.16.9.1 — Retains Julia AND action miss values and cursors after LX.
-- JULIA-STARTUP-READING.2.16.7 — Projects only the observed result shape supported by compatible exits.
 
 ## History
 

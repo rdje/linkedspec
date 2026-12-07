@@ -622,9 +622,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction; native validator/trace and callable-codeblock consumers, direct-dependent neutral proof and targeted controls as warranted; Knowledge, prior-source/task/history preservation, memory, book and normal doctrines.
   Canonical trigger: `none` — ordinary source-reading evidence; no source, contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Verbatim .1.33 field: docs/knowledge/julia-null-selector-and-identifier-validation-gaps.md.
-  Knowledge: Verbatim .1.33 field: docs/knowledge/julia-null-selector-and-identifier-validation-gaps.md.
-  Findings: New .2.23.1/.2 own null named-selector identity/compatibility audit and supported carriers, coordinated with Dart .2.23. New .2.24.1/.2 own complete function/parameter identifiers and namespace recurrence. Preserve .2.1/.2.8 and all other repairs; native trace invalid config preserves selected file. Initial whole-descriptor Top lookup was a harness KeyError, resolved by inspecting actual keys and using the public rule descriptor; final runtime proof completes.
+  Selector and identifier findings: docs/knowledge/julia-null-selector-and-identifier-validation-gaps.md. Reading below.
   Commit: `JULIA-STARTUP-READING.1.33 - complete validator and trace reading and own identity validation gaps`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.33`.
@@ -640,9 +638,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction; named-mark, diagnostic, callable, duplicate-slot and gap consumers with direct-dependent neutral proof; exact governed change-history rollover, Knowledge, prior-source/task/history preservation, memory, book and normal doctrines.
   Canonical trigger: `none` — ordinary source-reading evidence and governed rollover within existing limits; no source, contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Verbatim .1.34 field: docs/knowledge/julia-contract-consumer-reading.md.
-  Knowledge: docs/knowledge/julia-contract-consumer-reading.md preserves exact ranges,1017 existing/12 actual-literal assertions and213-line history reconstruction. Four prior consumer cards gain dated append-only qualification; named-mark reconstruction is distinguished from actual emitted loading.
-  Findings: Verbatim .1.34 field: docs/knowledge/julia-contract-consumer-reading.md.
+  Consumer findings and controls: docs/knowledge/julia-contract-consumer-reading.md. Reading below.
   Commit: `JULIA-STARTUP-READING.1.34 - read contract consumers and preserve callable diagnostic coverage`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.34`.
@@ -1734,7 +1730,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.3`
-  Status: `pending`
+  Status: `active`
   Goal: Reconcile Lua static and observed shape evidence on both hosts.
   Dependencies: .8.1/.2.
 
@@ -1809,10 +1805,24 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.9`
-  Status: `active`
+  Status: `done`
   Goal: Project separate Perl regex slots authored on the same line.
   Dependencies: .8.7/.8. Repair before .2.16.2.
   Evidence: docs/knowledge/perl-semantic-runtime-observation.md.
+  Activation commit: `b75a9f3a51b13f11a8edb165ce4a7ccf977a5a93`.
+  Verification tier: `focused`
+  Focused checks: LinkedSpec::Get, exact token ranges, Perl queries, slot identity and book.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Verification: 12 RED/12 controls, 30 corrected assertions, 147 groups and 10 book/bootstrap assertions PASS.
+  Commit: `JULIA-STARTUP-READING.2.16.8.9: retain Perl regex slots on shared lines`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Same-line declarations lose slot records.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Static scanning takes one matcher per member.
+  - [x] **FIX** — Retain bootstrap token positions and apply slot filtering per token.
+  - [x] **ADDRESSED (verified)** — Observations resolve exact separate ranges.
+  - [x] **NO REGRESSION** — Native results, frozen queries and prior excerpts pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.9`
   Status: `active`

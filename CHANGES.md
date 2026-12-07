@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-07 — retain Perl regex slots on shared lines
+
+Perl static queries and observations now give distinct source ranges to
+regex declarations sharing a rule header or body line.
+
 ## 2026-12-07 — correlate filtered Perl regex slots
 
 Perl static selections and observed events now use the compiler's slot

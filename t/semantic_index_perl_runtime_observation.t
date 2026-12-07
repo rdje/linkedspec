@@ -4,6 +4,7 @@ use warnings;
 use utf8;
 
 use Digest::SHA qw(sha256_hex);
+use Encode qw(encode);
 use File::Spec;
 use File::Temp qw(tempdir);
 use FindBin qw($Bin);
@@ -786,6 +787,58 @@ SPEC
    @{$derived->query($runtime)->{records}};
   is($selected->{source}{excerpt}, '/y/', "$name observation resolves the structural source");
   is_deeply(shape_kinds($selected->{facts}{value_shape}), ['number'], "$name preserves the selecting action shape");
+ }
+};
+
+subtest 'shared source lines retain each compiled regex occurrence' => sub {
+ my @cases = (
+  ['anonymous and named', "Child:OR\n /x/ second=/y/", '[second]', 'y', 1, ['/x/', 'second=/y/']],
+  ['compact names', "Child:OR\n first=/x/second=/y/", '[second]', 'y', 1, ['first=/x/', 'second=/y/']],
+  ['header declarations', 'Child:OR /x/ second=/y/', '[second]', 'y', 1, ['/x/', 'second=/y/']],
+  ['after initializer', "Child:OR\n I { set(flag, matches(\"x\", /x/)) } /x/ second=/y/ # bad=/z/",
+   '[second]', 'y', 1, ['/x/', 'second=/y/']],
+  ['after multiline initializer', "Child:OR\r\n I {\r\n set(flag,true)\r\n } /x/ second=/y/",
+   '[second]', 'y', 1, ['/x/', 'second=/y/']],
+  ['beside a cross-rule matcher', "Child:OR\n /x/ /a/ -> Other[0] { return(4) }",
+   '[0]', 'x', 0, ['/x/']],
+ );
+ my ($get_case) = grep { $_->{id} eq 'graph_duplicate_regex_text' } @{$contract->{query_cases}};
+ foreach my $case (@cases) {
+  my ($name, $child, $selector, $input, $ordinal, $excerpts) = @$case;
+  my $spec = "# pr\x{e9}face\nTop::|\n -> Child$selector { return(7) }\n\n$child\n\nOther:OR\n /a/\n";
+  utf8::upgrade($spec);
+  my $index = LinkedSpec::semantic_index(
+   \$spec,
+   logical_name => 'shared-source-line.spec',
+   source_detail_ceiling => 'text',
+  );
+  my $list = clone_plain($get_case->{request});
+  $list->{operation} = 'list';
+  $list->{subjects} = [];
+  $list->{record_kinds} = ['regex_slot'];
+  my @slots = grep { $_->{owner_id} eq 'rule:Child' } @{$index->query($list)->{records}};
+  my @actual = map { [$_->{source}{excerpt}, @{$_->{source}{span}}{qw(start_byte end_byte)}] } @slots;
+  my @expected = map {
+   my $character = rindex($spec, $_);
+   my $start = length(encode('UTF-8', substr($spec, 0, $character)));
+   [$_, $start, $start + length(encode('UTF-8', $_))]
+  } @$excerpts;
+  is_deeply(\@actual, \@expected, "$name projects the exact source bytes for each slot");
+
+  my $parser = LinkedSpec::Get(\$spec);
+  my @events;
+  is($parser->(\$input, {semantic_observation_sink => sub { push @events, $_[0] }}),
+   7, "$name preserves the native result");
+  is_deeply([@{$events[0]}{qw(target_rule regex_index position)}],
+   ['Child', $ordinal, 1], "$name preserves the compiled slot identity");
+  my $derived = eval { $index->with_execution_observation(\@events) };
+  ok($derived, "$name derives an observed index") or do { diag($@); next };
+  my $runtime = clone_plain($runtime_case->{request});
+  $runtime->{source}{detail} = 'text';
+  my ($selected) = grep { ($_->{facts}{event_kind} // '') eq 'regex_slot_selected' }
+   @{$derived->query($runtime)->{records}};
+  is_deeply([$selected->{source}{excerpt}, @{$selected->{source}{span}}{qw(start_byte end_byte)}],
+   $expected[$ordinal], "$name observation resolves the exact slot range");
  }
 };
 

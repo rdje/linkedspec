@@ -130,10 +130,12 @@ sub create {
  );
  my $runtime_ctx = {};
  my $entry_selection;
+ my %regex_source_tokens;
  my %compile_options = (
   return_descriptor => 1,
   runtime_ctx_ref => $runtime_ctx,
   _entry_selection_ref => \$entry_selection,
+  _regex_source_tokens => \%regex_source_tokens,
  );
  $compile_options{top_rule} = $top_rule if defined $top_rule;
  my $descriptor = LinkedSpec::OwnerDispatch::dispatch_owner_call(
@@ -182,6 +184,7 @@ sub create {
   descriptor => $descriptor,
   compilation_error => $compilation_error,
   entry_selection => $entry_selection,
+  regex_source_tokens => \%regex_source_tokens,
   slot_evidence => $slot_evidence,
  );
 

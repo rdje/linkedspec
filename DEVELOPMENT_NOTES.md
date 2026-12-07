@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-07 — retain Perl regex slots on shared lines
+
+Semantic construction records exact regex token spans during ordinary
+bootstrap parsing. Perl projects those spans in compiled order and keeps
+full-member excerpts for single leading matchers.
+
 ## 2026-12-07 — correlate filtered Perl regex slots
 
 Private compiled-slot evidence retains the prefilter ordinal. Static

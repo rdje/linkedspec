@@ -96,7 +96,9 @@ sub _build_compiled {
   my $rule = ref($descriptor->{spec}{$label}) eq 'HASH' ? $descriptor->{spec}{$label} : {};
   my $rule_meta = ref($rule->{meta}) eq 'HASH' ? $rule->{meta} : {};
   my $section = $args{scan}{by_label}{$label};
-  $components{$label} = _compiled_components($label, $rule_meta, $section);
+  $components{$label} = _compiled_components(
+   $label, $rule_meta, $section, $args{source_text}, $args{regex_source_tokens}{$label} || [],
+  );
  }
  my $call_projection = LinkedSpec::SemanticCallProjection::build(
   %args,
@@ -462,7 +464,7 @@ sub _build_failed {
 }
 
 sub _compiled_components {
- my ($label, $rule_meta, $section) = @_;
+ my ($label, $rule_meta, $section, $source_text, $regex_tokens) = @_;
  $section = { members => [] } unless ref($section) eq 'HASH';
  my @edge_members = grep { ref($_->{edge}) eq 'HASH' } @{$section->{members} || []};
  my @resolved = ref($rule_meta->{resolved_edges}) eq 'ARRAY' ? @{$rule_meta->{resolved_edges}} : ();
@@ -489,22 +491,9 @@ sub _compiled_components {
   };
  }
 
- my @regex_members = grep { ref($_->{regex}) eq 'HASH' } @{$section->{members} || []};
- my $complete_slot_order = @regex_members == ($rule_meta->{regex_count} // 0);
- my @regex_slots;
- foreach my $index (0 .. $#regex_members) {
-  my $member = $regex_members[$index];
-  my $edge = $member->{edge};
-  next if ref($edge) eq 'HASH'
-   && !(defined($edge->{target}) && $edge->{target} eq $label && defined($edge->{selector}));
-  push @regex_slots, {
-   order => scalar(@regex_slots),
-   compiled_index => $complete_slot_order ? $index : undef,
-   pattern => $member->{regex}{pattern},
-   flags => $member->{regex}{flags},
-   range => $member->{range},
-  };
- }
+ my $regex_slots = _compiled_regex_slots(
+  $label, $section->{members}, $source_text, $regex_tokens, $rule_meta->{regex_count} // 0,
+ );
 
  my %marker_order;
  my @lifecycles;
@@ -523,10 +512,46 @@ sub _compiled_components {
  return {
   header => $section->{header},
   is_marker => $section->{is_marker} ? 1 : 0,
-  regex_slots => \@regex_slots,
+  regex_slots => $regex_slots,
   edges => \@edges,
   lifecycles => \@lifecycles,
  }
+}
+
+sub _compiled_regex_slots {
+ my ($label, $members, $source_text, $tokens, $compiled_count) = @_;
+ my $complete_slot_order = @$tokens == $compiled_count;
+ my @slots;
+ my $member_index = 0;
+ for my $index (0 .. $#$tokens) {
+  my $token = $tokens->[$index];
+  my $end = $token->{end};
+  my $line_end = index($source_text, "\n", $end);
+  $line_end = length($source_text) if $line_end < 0;
+  my $tail = substr($source_text, $end, $line_end - $end);
+  my $edge = $tail =~ /\A[ \t]*(?:->|=>)/ ? _edge_fields($tail, 0) : undef;
+  next if $edge && !($edge->{target} eq $label && defined $edge->{selector});
+
+  ++$member_index while $member_index < @$members
+   && $members->[$member_index]{range}{end} <= $token->{start};
+  my $member = $members->[$member_index];
+  my $range = { start => $token->{start}, end => $end };
+  my $flags = '';
+  # A single leading matcher keeps the full member as its source excerpt.
+  if ($member && $member->{regex} && $member->{range}{start} == $token->{start}
+    && ($index == $#$tokens || $tokens->[$index + 1]{start} >= $member->{range}{end})) {
+   $range = $member->{range};
+   $flags = $member->{regex}{flags};
+  }
+  push @slots, {
+   order => scalar(@slots),
+   compiled_index => $complete_slot_order ? $index : undef,
+   pattern => $token->{pattern},
+   flags => $flags,
+   range => $range,
+  };
+ }
+ return \@slots
 }
 
 sub _add_entry_explanation {

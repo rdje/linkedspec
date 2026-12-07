@@ -359,6 +359,21 @@ return(hash("kind", "name", "value", name));
 
 Prefer those forms over raw Perl assignment, push, and return statements in new examples.
 
+### Multiple Perl matchers on one line
+
+```spec
+Top::|
+ -> Child[second] { return(7) }
+
+Child:OR /x/ second=/y/
+```
+
+Input `y` selects `Child[1]` and returns `7`. The static slot records have
+separate byte ranges for `/x/` and `second=/y/`. The captured slot event
+resolves to the same `second=/y/` range. These ranges also apply when the
+two declarations share a rule-body line. A regex operand inside a lifecycle
+block stays in the block's expression.
+
 ## Method-chain action edges
 
 Short helper-only action edges can be written as method chains.

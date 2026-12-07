@@ -17,7 +17,7 @@ answers:
   - "how does Perl derive an observed result or shared slot shape"
   - "why can a Perl direct edge produce a rejected native observation"
 date: 2026-12-07
-status: observed shapes and direct, named, and filtered slot correlation pass focused checks
+status: observed shapes and direct, named, filtered, and same-line slot correlation pass focused checks
 tags: [perl, semantic-introspection, runtime, observation, immutability, generated-source, trace, diagnostics]
 evidence: perl/LinkedSpec/RuntimeSemanticObservation.pm; perl/LinkedSpec/SemanticRuntimeProjection.pm; perl/LinkedSpec/HandlerVariantEmitter.pm; perl/LinkedSpec/Compiler.pm; t/semantic_index_perl_runtime_observation.t; FUTURE-PARITY-BACKLOG.10.3.5
 reverify: bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/semantic_index_perl_runtime_observation.t
@@ -143,9 +143,16 @@ that matcher fails with a typed diagnostic.
 
 ### Multiple matchers on one line
 
-Putting `/x/ second=/y/` on one physical line in Child keeps both compiled
-slots and native selection of `Child[1]` on y. The static source scan records
-one member for the line and publishes x only. Derivation rejects the genuine
-slot 1 event. With the declarations on separate lines, both records appear
-and derivation succeeds after .8.7. Leaf `.2.16.8.9` owns separate source
-occurrences for declarations sharing a line.
+At `b75a9f3a5`, putting `/x/ second=/y/` on one physical line in Child
+kept both compiled slots and native selection of `Child[1]` on y. The
+static source scan recorded one member for the line and published x only.
+It also skipped regexes in a rule header and after a lifecycle block.
+Derivation rejected the genuine slot 1 event.
+
+`.2.16.8.9` collects regex token positions during the ordinary bootstrap
+parse requested by semantic construction. It correlates them in compiler
+order and maps character offsets to exact UTF-8 bytes. Multiple tokens use
+separate ranges. A single leading matcher keeps the full member excerpt.
+An immediately attached cross-rule action filters only its own matcher.
+Focused proof covers packed named slots, headers, lifecycle operands,
+CRLF, a Unicode prefix and a standalone matcher beside a filtered one.

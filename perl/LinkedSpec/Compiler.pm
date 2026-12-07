@@ -1325,8 +1325,11 @@ sub run_get_pipeline {
  _trace_log_output(DUMP_LOW, "Starting spec file parsing", "Attempting to parse .spec file content");
  my $parse_error = '';
  pos($$compile_spec_content_ref) = 0 if ref($compile_spec_content_ref) eq 'SCALAR';
+ my @bootstrap_options = ref($option->{_regex_source_tokens}) eq 'HASH'
+  ? (undef, $option->{_regex_source_tokens})
+  : ();
  my $bootstrap_parse_eval_ok = eval {
-  ($parse_success, $retv, $parse_error) = $bootstrap_parse->($compile_spec_content_ref);
+  ($parse_success, $retv, $parse_error) = $bootstrap_parse->($compile_spec_content_ref, @bootstrap_options);
   1;
  };
  my $bootstrap_parse_error = $@;
