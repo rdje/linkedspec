@@ -167,7 +167,7 @@ number, input `x` returns `null` at cursor 1. Its one slot event has number
 shape, and the final event has `unknown` shape. Input `xx` completes the
 repetition and has an observed result shape of an array of numbers.
 
-### Direct edges in Perl observations
+### Direct edges in Perl and Lua observations
 
 ```spec
 Top::|
@@ -178,12 +178,14 @@ Child:OR
  /y/
 ```
 
-Perl returns `7` on input `x` and records selection of `Child[0]`. Input `y`
+Perl and Lua return `7` on input `x` and record selection of `Child[0]`. Input `y`
 misses because this direct edge uses Child's default matcher. The static
 semantic query keeps the authored direct edge and its `dispatches_to` relation.
 The observed snapshot uses the compiler's resolved slot, so the slot record
 has number shape and `Child`'s `/x/` source. The index rejects a slot event
-when it cannot correlate the selected slot with its published source.
+when it cannot correlate the selected slot with its published source. For
+example, a slot event claiming that this edge selected `Child[1]` is rejected
+even though that slot exists.
 
 ### Filtered matcher positions in Perl observations
 

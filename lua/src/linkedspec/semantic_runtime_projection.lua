@@ -1,7 +1,8 @@
 -- Package-private immutable observed-runtime projection for Lua semantic
--- introspection. This module receives exactly one detached static projection
--- and exact protected event handles. It never receives source/compiler/runtime
--- authority and never parses, compiles, executes, hashes, traces, or reads IO.
+-- introspection. This module receives one detached static projection, its
+-- slot evidence, and exact protected event handles. It never receives
+-- source/compiler/runtime authority and never parses, compiles, executes,
+-- hashes, traces, or reads IO.
 
 local json = require("linkedspec.json")
 local observation = require("linkedspec.semantic_observation")
@@ -141,7 +142,7 @@ local function required_shape(value, fail, message)
   return shape
 end
 
-local function maps_for(projection)
+local function maps_for(projection, evidence)
   local record_by_id = {}
   local rule_by_name = {}
   for _, item in ipairs(projection.records) do
@@ -165,23 +166,28 @@ local function maps_for(projection)
     end
   end
   local edges_by_selection = {}
+  local function add_selection(edge_id, slot_id)
+    local edge = record_by_id[edge_id]
+    if edge == nil or edge.kind ~= "edge" or type(edge.owner_id) ~= "string" then return end
+    local selections = edges_by_selection[edge.owner_id]
+    if selections == nil then
+      selections = {}
+      edges_by_selection[edge.owner_id] = selections
+    end
+    local edges = selections[slot_id]
+    if edges == nil then
+      edges = {}
+      selections[slot_id] = edges
+    end
+    edges[#edges + 1] = edge
+  end
+
+  for edge_id, slot_id in pairs(evidence.direct_slots) do
+    add_selection(edge_id, slot_id)
+  end
   for _, item in ipairs(projection.relations) do
-    if item.kind == "selects_regex" then
-      local edge = record_by_id[item.from_id]
-      if edge ~= nil and edge.kind == "edge" and type(edge.owner_id) == "string" and
-          type(item.to_id) == "string" then
-        local selections = edges_by_selection[edge.owner_id]
-        if selections == nil then
-          selections = {}
-          edges_by_selection[edge.owner_id] = selections
-        end
-        local edges = selections[item.to_id]
-        if edges == nil then
-          edges = {}
-          selections[item.to_id] = edges
-        end
-        edges[#edges + 1] = edge
-      end
+    if item.kind == "selects_regex" and type(item.to_id) == "string" then
+      add_selection(item.from_id, item.to_id)
     end
   end
   return record_by_id, rule_by_name, slot_by_rule, edges_by_selection
@@ -211,7 +217,7 @@ local function result_candidates(records, result_rule, fail)
   return shapes, has_exit, action_may_preempt_exit
 end
 
-function M.derive(projection, events, fail)
+function M.derive(projection, events, evidence, fail)
   if type(projection) ~= "table" or type(projection.snapshot) ~= "table" or
       projection.snapshot.state ~= "compiled" or projection.snapshot.has_execution ~= false then
     invalid(fail, "Execution observations require a compiled static semantic snapshot")
@@ -226,7 +232,7 @@ function M.derive(projection, events, fail)
     invalid(fail, "Completed execution observation must contain exactly one final rule result")
   end
 
-  local record_by_id, rule_by_name, slot_by_rule, edges_by_selection = maps_for(projection)
+  local record_by_id, rule_by_name, slot_by_rule, edges_by_selection = maps_for(projection, evidence)
   local final = observed[#observed]
   local result_rule = rule_by_name[final.rule_label]
   if result_rule == nil then

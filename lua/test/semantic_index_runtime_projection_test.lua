@@ -523,6 +523,72 @@ Child:
  I { return("sub") }
 ]=], "x", 0, "7", {}, "unknown")
 
+local direct_source = [=[
+Top::|
+ -> Child { return(7) }
+
+Child:OR
+ /x/
+ /y/
+
+Other:
+ /x/
+]=]
+local direct_base = linkedspec.semantic_index(direct_source, base_options)
+local direct_result, direct_events = capture_events(direct_source, "x")
+check_equal(direct_result.value, 7, "direct native value")
+check_equal(direct_result.cursor_char_offset, 1, "direct native cursor")
+check_equal(#direct_events, 2, "direct native event count")
+local direct_slot = observation.to_json(direct_events[1])
+check_equal(direct_slot.rule_label, "Top", "direct native selecting rule")
+check_equal(direct_slot.target_rule, "Child", "direct native target rule")
+check_equal(direct_slot.regex_index, 0, "direct native slot index")
+
+local direct_edge = direct_base:query(linkedspec.semantic_query_request("get", {
+  subjects = { "edge:rule:Top:0" },
+})).records[1]
+check_equal(direct_edge.facts.source_form, "direct", "direct static edge form")
+check_equal(direct_edge.facts.target_shape.kind, "rule", "direct static target shape")
+local direct_relations = direct_base:query(linkedspec.semantic_query_request("relations", {
+  subjects = { direct_edge.id },
+  relation_kinds = { "dispatches_to", "selects_regex" },
+})).relations
+check_equal(#direct_relations, 1, "direct edge has one public relation")
+check_equal(direct_relations[1].kind, "dispatches_to", "direct public dispatch")
+check_equal(direct_relations[1].to_id, "rule:Child", "direct public target")
+
+local direct_ok, direct_index = pcall(direct_base.with_execution_observation, direct_base, direct_events)
+check_equal(direct_ok, true, "direct native observation accepted")
+if direct_ok then
+  local direct_records = direct_index:query(linkedspec.semantic_query_request("list", {
+    record_kinds = { "execution", "event" },
+    source = { detail = "text" },
+  })).records
+  check_equal(#direct_records, 3, "direct observed record count")
+  check_equal(direct_records[2].source.excerpt, "/x/", "direct observed matcher source")
+  check_equal(direct_records[2].facts.value_shape.kind, "number", "direct observed slot shape")
+  check_equal(direct_records[3].facts.value_shape.kind, "number", "direct observed final shape")
+  local evidence = direct_index:query(linkedspec.semantic_query_request("relations", {
+    subjects = { "execution:0" },
+    relation_kinds = { "observed_as" },
+  })).relations
+  check_same_json(evidence[1].evidence_ids, json.array({ "regex:rule:Child:0" }), "direct observed slot evidence")
+end
+for _, target in ipairs({ { "Top", "Child", 1 }, { "Top", "Other", 0 }, { "Other", "Child", 0 } }) do
+  local owner, label, slot = target[1], target[2], target[3]
+  capture_derivation_error(direct_base, {
+    observation.regex_slot_selected(owner, label, slot, 1),
+    direct_events[2],
+  }, "direct edge rejects " .. owner .. " selecting " .. label .. "[" .. slot .. "]")
+end
+
+check_observed_shapes("direct and indexed edges share a slot", [=[
+Top::|
+ -> Child { return("one") }
+ -> Child[0] { return(7) }
+Child:OR /x/
+]=], "x", 1, '"one"', { "unknown" }, "unknown")
+
 check_equal(linkedspec.with_execution_observation, nil, "root has no detached derivation function")
 check_equal(linkedspec.semantic_runtime_projection, nil, "root exposes no runtime projection")
 check_equal(linkedspec._event_for_testing, nil, "root exposes no malformed-event constructor")

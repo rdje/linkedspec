@@ -6,14 +6,15 @@ Reconcile Lua observed slot identity on both hosts.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.16.8.3.2 reconciles Lua observed slot and final shapes.
+JULIA-STARTUP-READING.2.16.8.3.3 admits native Lua direct-edge slot events.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.16.8.3.3 repairs Lua observation of the exact slot used by a direct edge.
+JULIA-STARTUP-READING.2.16.8.3.4 correlates Lua native slot ordinals across filtered parent matchers.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.16.8.3.3 — Accepts exact Lua direct slot events and rejects unrelated selectors.
 - JULIA-STARTUP-READING.2.16.8.3.2 — Reconciles compatible Lua returns and slot shapes on both hosts.
 - JULIA-STARTUP-READING.2.16.8.3.1 — Reports common Lua static defaults and retains repetition arrays on both hosts.
 - JULIA-STARTUP-READING.2.16.8.9 — Publishes separate Perl regex ranges for declarations sharing a line.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.16.8.3.3 repairs Lua observation of the exact slot used 
 - REPO-HYGIENE.33 — Retires superseded December 7 review books after held-file and identity checks.
 - JULIA-STARTUP-READING.2.16.9.3 — Retains Julia regex-only AND miss values and cursors after LX.
 - JULIA-STARTUP-READING.2.16.9.6 — Retains Rust single-slot AND action miss values and cursors after LX.
-- JULIA-STARTUP-READING.2.16.9.5 — Retains Dart AND action miss values and cursors after LX.
 
 ## History
 

@@ -1768,13 +1768,28 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge updated. Topology repairs have separate owners.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.3.3`
-  Status: `active`
+  Status: `done`
   Goal: Accept Lua native direct-edge slot events.
   Dependencies: .3.2. Before .2.16.2.
   Evidence: `Top -> Child` on x returns 7 and emits Child[0]; the indexed-only lookup rejects it on both hosts.
+  Activation commit: `10cd13ba472d600ba777c3b510be2cb9a3fe7796`.
+  Verification tier: `focused`
+  Focused checks: Native slot identities, compatible shapes, public and frozen queries, book on both hosts.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Observe the resolved direct slot, preserve authored graph, and reject siblings and unrelated owners.
+  Verification: Per host, 2 RED/32 controls, 39 corrected assertions, 2,224 focused assertions and 6 book assertions. Neutral contract and rendered book pass.
+  Commit: `JULIA-STARTUP-READING.2.16.8.3.3: admit Lua direct slot observations`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Native direct slot events fail observation.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Only indexed relations supplied slot evidence.
+  - [x] **FIX** — Freeze compiled direct slot bindings alongside the public graph.
+  - [x] **ADDRESSED (verified)** — Direct slots derive exact source and compatible shapes.
+  - [x] **NO REGRESSION** — Foreign slots reject and frozen queries pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.3.4`
-  Status: `pending`
+  Status: `active`
   Goal: Correlate Lua compiled positions across filtered slots.
   Dependencies: .3.3. Before .2.16.2.
   Evidence: Selecting Child[1] after a filtered cross-rule parent returns 7; lookup by public ordinal rejects it.

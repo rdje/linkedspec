@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-07 — admit Lua direct slot observations
+
+Lua retains the compiler-resolved direct slot alongside the frozen
+graph. Native derivation on both hosts resolves it and compares its
+shape with indexed edges that select the same slot.
+
 ## 2026-12-07 — reconcile Lua observed result shapes
 
 Typed Lua observations compare all compatible edge shapes and reconcile

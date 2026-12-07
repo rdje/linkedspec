@@ -524,6 +524,7 @@ local function project_edges(scan, compiled, fail)
         ownership = "action",
         target = source_edge.target,
         target_index = source_edge.target_index,
+        compiled_target_index = edge.child_regex_index,
         parent_regex_index = edge.parent_regex_index,
         has_block = edge.code ~= nil,
         value_shape = action_block_shape(edge.action_payload and edge.action_payload.action_ast),
@@ -2199,11 +2200,12 @@ local function build_compiled(context)
           "dispatches_to", edge_id, target_rule_id, edge_order, edge_source
         )
       end
-      if edge.target_index ~= nil then
+      if edge.compiled_target_index ~= nil then
         slot_selections[#slot_selections + 1] = {
           edge_id = edge_id,
           target_rule_id = target_rule_id,
-          target_index = edge.target_index,
+          target_index = edge.compiled_target_index,
+          indexed = edge.target_index ~= nil,
           order = edge_order,
           source = edge_source,
         }
@@ -2211,13 +2213,18 @@ local function build_compiled(context)
     end
   end
 
+  local direct_slots = json.harray()
   for _, selection in ipairs(slot_selections) do
     local target_slots = slot_ids_by_rule[selection.target_rule_id]
     local target_id = target_slots and target_slots[selection.target_index]
     if target_id ~= nil then
-      relations[#relations + 1] = relation(
-        "selects_regex", selection.edge_id, target_id, selection.order, selection.source
-      )
+      if selection.indexed then
+        relations[#relations + 1] = relation(
+          "selects_regex", selection.edge_id, target_id, selection.order, selection.source
+        )
+      else
+        direct_slots[selection.edge_id] = target_id
+      end
     end
   end
 
@@ -2234,12 +2241,17 @@ local function build_compiled(context)
     source_detail_ceiling = context.source_detail_ceiling,
     content_digest_available = context.source_detail_ceiling == "text",
   })
-  return freeze(json.harray({
+  local projection = freeze(json.harray({
     snapshot = snapshot,
     source_refs = source_refs,
     records = records,
     relations = relations,
   }), context.fail)
+  -- Direct edges retain their authored rule target in the public graph.
+  FROZEN_STATE[projection].observation_evidence = freeze(json.harray({
+    direct_slots = direct_slots,
+  }), context.fail)
+  return projection
 end
 
 local function scan_edge_ownership(scan)
@@ -2452,11 +2464,16 @@ function M.build(options)
   return build_failed(options)
 end
 
-function M.materialize(projection, fail)
-  if FROZEN_STATE[projection] == nil then
+function M.materialize(projection, fail, include_observation_evidence)
+  local state = FROZEN_STATE[projection]
+  if state == nil then
     correlation_fail(fail, "Semantic index has no valid static projection", "projection")
   end
-  return thaw(projection)
+  local result = thaw(projection)
+  if include_observation_evidence then
+    return result, thaw(state.observation_evidence)
+  end
+  return result
 end
 
 -- Package-private finalizer for projections derived from one detached static

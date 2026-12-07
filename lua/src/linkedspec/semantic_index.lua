@@ -696,14 +696,14 @@ function INDEX_METHODS.locate_exact(value, needle, after_byte)
   return INDEX_METHODS.source_span_for_bytes(value, start_byte, end_byte)
 end
 
-local function materialize_static_projection(state)
-  return load_static_projector().materialize(state.static_projection, fail)
+local function materialize_static_projection(state, include_observation_evidence)
+  return load_static_projector().materialize(state.static_projection, fail, include_observation_evidence)
 end
 
 function INDEX_METHODS.with_execution_observation(value, events)
   local state = index_state(value)
-  local projection = materialize_static_projection(state)
-  local derived_projection = load_runtime_projector().derive(projection, events, fail)
+  local projection, evidence = materialize_static_projection(state, true)
+  local derived_projection = load_runtime_projector().derive(projection, events, evidence, fail)
   local result = setmetatable({}, INDEX_MT)
   INDEX_STATE[result] = {
     source = state.source,

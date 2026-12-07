@@ -11,6 +11,7 @@ answers:
   - "where do Lua observed event source and value shape come from"
   - "why can a Lua observed result differ from the static default shape"
   - "which genuine Lua slot events are rejected by the observation projector"
+  - "how does Lua observe a slot selected by a direct edge"
   - "does Lua observed-index derivation mutate the base index"
   - "what records and relations does Lua observed-index derivation add"
   - "what is the Lua runtime_events response digest"
@@ -36,14 +37,14 @@ mutates the base. The same implementation and projection bytes run on PUC Lua an
 The boundary rejects ambiguous/host-metatable/sparse sequences and non-event values. It validates observation
 contract v1, exact slot/result kinds and nullable fields, nonempty valid-UTF-8 labels, finite nonnegative integral
 positions and slot indices, exactly one successful final result last, the selected entry rule, and an exact
-lowercase `input:sha256:` identity with 64 hex digits. Each slot must map from its executing static rule through
-one owned edge and `selects_regex` relation to the named target rule and authored zero-based slot. Failed or
+lowercase `input:sha256:` identity with 64 hex digits. Each slot must map from its executing rule through an owned
+indexed or compiler-resolved direct edge to the named target rule and slot. Failed or
 already-observed bases plus foreign, reordered, duplicate-final, wrong-entry, missing-slot, and unrelated-edge
 sequences reject as protected `semantic_index_invalid_observation` errors at stage `execution_observation`.
 Six original missing-field fixtures supplied a table where they intended to omit a field. Repair
 `LUA-STARTUP-READING.2.34.1` removes those keys explicitly and preserves the distinct false, null and table controls.
 
-Authority is exactly one fresh detached materialization of the immutable static projection plus detached JSON
+Authority is one fresh detached materialization of the immutable static projection and its slot evidence, plus detached JSON
 from each protected event. Slot source comes from the selected regex-slot record. The slot shape comes from
 agreement among compatible edges. Final source comes from the selected static entry rule. The final shape compares
 its static default with lifecycle returns and, where an action can preempt `E`, compatible action returns.
@@ -61,8 +62,10 @@ ABIs in the focused runtime projection test, including early `I`, `LE`, and blin
 
 The same native probe found three independent topology rejections:
 
-- `.2.16.8.3.3` owns `Top -> Child` with a return of 7 for `x`. Typed `Child[0]` is rejected because the
-  direct edge publishes a rule dispatch without `selects_regex`.
+- `.2.16.8.3.3` owns `Top -> Child` with a return of 7 for `x`. Typed `Child[0]` was rejected because the
+  direct edge publishes a rule dispatch without `selects_regex`. The repair freezes the resolved slot
+  from `CompiledActionEdge.child_regex_index` alongside the graph. Derivation uses this private mapping
+  and preserves the direct public graph. Indexed and direct edges sharing a slot both supply shape evidence.
 - `.2.16.8.3.4` owns `Top -> Child[1]` with a filtered cross-rule parent at compiled slot 0. Typed `Child[1]`
   for `y` is rejected because the public structural slot is numbered 0.
 - `.2.16.8.3.5` owns a regex-only `Top::AND` with `/a/`, `/b/`, and `E { return("done") }`. Native input
