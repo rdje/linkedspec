@@ -13,8 +13,9 @@ answers:
   - why does Julia observation reject a real mixed regex slot event
   - why can Julia report the first edge's return shape for another edge
   - why can Julia report a string rule result after a numeric action returned
+  - why does the frozen semantic graph report an exit lifecycle array for a matching action
 date: 2026-12-07
-status: mixed and same-line slot identity and shared-target shapes repaired; whole-rule repair scheduled
+status: mixed slot identity and action-derived shapes repaired; lifecycle precedence scheduled
 tags: [julia, semantic-introspection, regex-slots, entry-selection, source-correlation, startup-reading]
 evidence: "JULIA-STARTUP-READING.1.28 at clean 76a5299483e47b6494e8353c9b040b504be03760 reads SemanticQuery1371-1587, SemanticRuntimeProjection1-329 and SemanticStaticProjection1-954. Seven typed/runtime/public controls pass67 assertions. Julia .2.16.1/.2 owns mixed-slot correlation and .2.17.1/.2 owns entry explanation contract/implementation; startup .23 retains failure-class census."
 reverify: "Run the December 7 static and observation commands below. The original managed controls describe their historical checkout."
@@ -127,16 +128,40 @@ related assertions. It exercises scalar and nested array shapes, source
 preservation and the frozen twentieth response. No broader carrier admission
 is implied.
 
-### Remaining whole-rule result shape defect
+### December 7 whole-rule action shape repair
 
-.2.16.6 owns the rule result. Run Top with `/x/ -> Child[0] { return("one") }`
+.2.16.6 owns action-derived rule shapes. Run Top with `/x/ -> Child[0] { return("one") }`
 and `/y/ -> Child[1] { return(7) }`; put `/c/` and `/d/` on separate lines
 in Child. Input y returns 7 and its selected slot event reports number.
-The execution record's result shape and final rule event still say string,
-as on x. `_semantic_static_rule_value_shape` uses the first known edge shape
-and `_build_semantic_runtime_projection` copies that rule shape. Distinct slots
-rule out the shared-target cause. Audit rule family, repetition, lifecycle
-returns and frozen carriers before changing the static inference.
+At `d428b3d73`, the static rule, execution result shape and final rule event
+said string, as on x. Distinct slots rule out the shared-target cause.
+`_semantic_static_rule_value_shape` now applies the common-shape helper
+to all action branches. Static and observed shapes agree. Conflicting or
+unknown branches give unknown. For explicit OR repetition, the array remains
+and its element shape becomes unknown when branches differ.
+
+The observation replay above reports 18 failures and 55 controls at
+`d428b3d73`. The repaired path passes 73 new and 2,120 existing focused
+assertions. It preserves homogeneous alternatives, the frozen responses,
+and an E block overriding the result of explicit OR repetition. The
+neutral oracle and book example pass.
+
+### Remaining lifecycle precedence and frozen graph mismatch
+
+.2.16.7 owns a separate lifecycle error. The canonical
+`capability_conformance/semantic_introspection/graph.spec` returns the scalar
+`"first"` on native inputs a and aa, and `["done"]` on z. All three are
+published as array-of-string in the static graph and observed final event.
+Matching non-repeating action returns exit before E. The miss reaches E.
+Julia's projector applies the first known E shape to the whole rule.
+
+The same audit finds a distinct early-exit case. Add `I { return(true) }`
+to the mixed pipe or explicit OR example above. Native execution returns true
+before a selection. The old rule and observed shapes came from edges.
+`LE { return(true) }` in the explicit OR case similarly exits with a boolean
+before collection. Ordinary E after explicit repetition still overrides
+its collected values. Establish the language authority and frozen contract
+impact before changing any shared record or response digest.
 
 ## Conditional entry explanations at the reading checkpoint
 

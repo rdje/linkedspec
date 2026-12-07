@@ -2617,6 +2617,31 @@ both events name the same selecting rule and child slot. The observed value
 shape is `unknown`, and both events keep Child slot 0 as evidence. If the
 two actions return 7 and 9, both observed shapes are `number`.
 
+Whole-rule action shapes also require agreement across branches. A
+single-choice rule with string and numeric branches has shape `unknown`.
+An explicit repetition with those branches has shape `array` with
+`unknown` elements. The execution record and final rule event carry the
+same inferred rule shape.
+
+```julia
+using LinkedSpecJulia
+
+source = """
+Top::OR{2}
+ /x/ -> Child[0] { return("one") }
+ /y/ -> Child[1] { return(7) }
+Child::
+ /c/
+ /d/
+"""
+index = semantic_index(source; logical_name = "action-shapes.spec",
+                       source_detail_ceiling = SemanticSourceNoneDetail)
+query = SemanticQuery(SemanticQueryGetOperation; subjects = ("rule:Top",))
+rule = only(to_json(semantic_query(index, query))["records"])
+shape = rule["facts"]["value_shape"]
+@assert shape["kind"] == "array" && shape["element"]["kind"] == "unknown"
+```
+
 For canonical `ab\n`, typed and raw-neutral query produce the exact twentieth response digest
 `36897041c6f71b95b577ce7b38f42d3649c6adffc6c37c069944a90f6eb65887`. The new derivation suite passes 157
 assertions; all eleven semantic suites compose at 1,286 and complete Julia reaches 8,828 package assertions plus

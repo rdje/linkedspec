@@ -2315,8 +2315,12 @@ including named Unicode duplicates. Runtime observations use the same
 compiled-slot mapping to find the exact public occurrence and source.
 Julia reports `unknown` when compatible selecting edges disagree on a slot
 event's value shape. A shape shared by all compatible edges stays visible.
-Whole-rule results can still inherit the first declared edge's shape when
-execution takes a differently shaped branch. Julia `.2.16.6` owns that repair.
+Julia also checks agreement across action branches for whole-rule result
+shapes. Explicit repetition retains its array shape with unknown elements
+when action branches disagree. Julia `.2.16.7` owns the lifecycle precedence
+cases. In the shared graph example, a match returns a string and a miss
+reaches the array-valued exit lifecycle. The frozen shape still describes both
+as arrays.
 
 **Julia entry explanations:** Julia returns the selected rule and two ordered
 steps for every successful entry selection. This includes single-rule specs

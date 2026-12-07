@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Derive sound whole-rule result shapes in Julia semantic queries.
+Reconcile Julia lifecycle result precedence with frozen semantic shape evidence.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.16.3 preserves separate source ranges for same-line structural regexes.
+JULIA-STARTUP-READING.2.16.6 infers rule shapes across all action branches.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.16.6 audits rule-family, lifecycle and query evidence for inconsistent result shapes.
+JULIA-STARTUP-READING.2.16.7 replays the frozen graph and checks lifecycle shape authority.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.16.6 — Infers action-derived rule results from all branch shapes.
 - JULIA-STARTUP-READING.2.16.3 — Publishes separate same-line regex slots with their exact authored token spans.
 - JULIA-STARTUP-READING.2.16.5 — Reports only shapes shared by all edges compatible with a slot event.
 - JULIA-STARTUP-READING.2.16.4 — Preserves exact observed slot evidence across filtered compiled indices.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.16.6 audits rule-family, lifecycle and query evidence fo
 - JULIA-STARTUP-READING.2.10.1 — Clips large array and string widths safely.
 - JULIA-STARTUP-READING.2.11.1 — Rejects invalid input_slice signatures before operand effects.
 - JULIA-STARTUP-READING.2.1.1 — Rejects retired selectors inside explicit and contextual callable bodies.
-- JULIA-STARTUP-READING.2.2.1 — Preserves complete switch bodies and rejects duplicate defaults.
 
 ## History
 

@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-07 — infer Julia rule shapes across action branches
+
+The static projector reuses the common-shape helper for action-derived
+results. The observed execution and final event consume the same fact.
+The lifecycle and shared fixture discrepancy has its own task.
+
 ## 2026-12-07 — preserve Julia regex slots sharing a line
 
 Semantic construction records scalar token columns in the existing staged

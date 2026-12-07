@@ -262,6 +262,61 @@ end
         end
     end
 
+    @testset "Whole-rule shape reflects all action branches" begin
+        rule_request = SemanticQuery(SemanticQueryGetOperation; subjects = ("rule:Top",))
+        observed_request = SemanticQuery(
+            SemanticQueryListOperation;
+            record_kinds = ("execution", "event"),
+        )
+        function shape_kind(shape)
+            element = shape["element"]
+            return (shape["kind"], element === nothing ? nothing : element["kind"])
+        end
+        for (label, mode, expressions, lifecycle, runs, expected_shape) in (
+            ("default alternatives", "", ("\"one\"", "7"), "",
+             (("x", "one"), ("y", 7)), ("unknown", nothing)),
+            ("pipe alternatives", "|", ("7", "\"one\""), "",
+             (("x", 7), ("y", "one")), ("unknown", nothing)),
+            ("dynamic alternative", "|", ("match_text()", "7"), "",
+             (("x", "x"), ("y", 7)), ("unknown", nothing)),
+            ("agreeing pipe", "|", ("7", "9"), "",
+             (("x", 7), ("y", 9)), ("number", nothing)),
+            ("mixed explicit repetition", "OR{2}", ("\"one\"", "7"), "",
+             (("xy", ["one", 7]),), ("array", "unknown")),
+            ("agreeing explicit repetition", "OR{2}", ("7", "9"), "",
+             (("xy", [7, 9]),), ("array", "number")),
+            ("exit overrides explicit repetition", "OR{2}", ("\"one\"", "7"),
+             " E { return(\"override\") }\n", (("xy", "override"),), ("string", nothing)),
+        )
+            @testset "$label" begin
+                left, right = expressions
+                source = "Top::$mode\n /x/ -> Child[0] { return($left) }\n" *
+                         " /y/ -> Child[1] { return($right) }\n" * lifecycle * "Child::\n /c/\n /d/\n"
+                base = semantic_index(source; logical_name = "action-rule-shape.spec",
+                                      source_detail_ceiling = SemanticSourceNoneDetail)
+                compiled = _julia_runtime_observation_compile(source)
+                rule = only(to_json(semantic_query(base, rule_request))["records"])
+                static_shape = rule["facts"]["value_shape"]
+                @test shape_kind(static_shape) == expected_shape
+                for (input, expected_result) in runs
+                    run, events = _julia_runtime_observation_capture() do sink
+                        runtime_execute(LinkedSpecRuntimeEngine(compiled), input;
+                                        semantic_observation_sink = sink)
+                    end
+                    @test run.value == expected_result
+                    @test last(events).event_kind == RuntimeSemanticRuleResult
+                    observed = with_execution_observation(base, events)
+                    typed = semantic_query(observed, observed_request)
+                    @test typed == semantic_query_neutral(observed, to_json(observed_request))
+                    records = to_json(typed)["records"]
+                    @test shape_kind(first(records)["facts"]["result_shape"]) == expected_shape
+                    @test shape_kind(last(records)["facts"]["value_shape"]) == expected_shape
+                    @test !semantic_snapshot(base).has_execution
+                end
+            end
+        end
+    end
+
     @testset "malformed foreign reordered and duplicate-final events reject" begin
         base = _julia_runtime_projection_base()
         valid = _julia_runtime_projection_events()

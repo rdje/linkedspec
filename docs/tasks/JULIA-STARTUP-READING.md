@@ -1547,11 +1547,11 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 
 - ID: `JULIA-STARTUP-READING.2.15`
   Status: `pending`
-  Goal: Correlate semantic calls to their typed action source without regex-prefix decoys.
-  Dependencies: Startup .3/.4/.5 and .1.26 diagnostic intake.
-  Evidence: SemanticCallProjection1436-1447 rejects regex starts followed by parenthesis or whitespace. Public queries for /(trim(x))/, /(?:trim(x))/ and / trim(x)/ assign the matcher substring trim(x) to the real trim(" x ") call; /trim(x)/ is a positive control. The action-owner cursor scans the whole authored member. Exact twelve-control/92-assertion typed/runtime and public-query recurrence is in docs/knowledge/julia-semantic-regex-call-source-gap.md.
-  Children: .2.15.1 implementation and independent correlation proof; .2.15.2 supported-route and public closeout.
-  Acceptance: Derive call occurrences from typed/authored action boundaries or complete lexical state; exclude every matcher/string/comment decoy without breaking nested call order or scalar/byte coordinates. Preserve dated wrong-source evidence and existing fixture identities. No source repair before startup prerequisites.
+  Goal: Correlate calls with their typed action source.
+  Dependencies: Startup .3/.4/.5 and .1.26.
+  Evidence: Twelve cases and 92 assertions in `docs/knowledge/julia-semantic-regex-call-source-gap.md`.
+  Children: .1 repair and .2 carrier/public proof.
+  Acceptance: Preserve nested call order, exact byte/scalar source and frozen fixtures while excluding unrelated text.
   Verification: `pending` repair.
   Commit: `pending`
 
@@ -1559,7 +1559,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Status: `pending`
   Goal: Repair Julia semantic call and binding source correlation.
   Dependencies: Startup prerequisites and .1.26 committed.
-  Acceptance: Independent RED/GREEN queries compare actual typed RHS source with returned byte/scalar spans across grouped/noncapturing/whitespace/escaped/character-class regex starts, strings/comments, nested and repeated calls, functions and action/blind owners. Retain positive /trim(x)/ handling and reject ambiguous ownership; do not silently bless the observed matcher ranges.
+  Acceptance: Exact RHS byte/scalar spans across matcher, string and comment decoys. Preserve nested/repeated calls, function and edge ownership and the ordinary /trim(x)/ control.
   Verification: `pending`
   Commit: `pending`
 
@@ -1567,7 +1567,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Status: `pending`
   Goal: Recur exact semantic source evidence through supported Julia carriers and transport.
   Dependencies: .2.15.1 and startup prerequisites.
-  Acceptance: Verify native typed/raw-neutral queries, supported reconstructed/generated routes, source ceilings and MCP with independent authored-byte expectations. Census counterpart scanners without assumed parity; coordinate Dart .2.20 and startup .67. Update book/Knowledge and run designated canonical public proof before closing this repair.
+  Acceptance: Prove typed/raw-neutral, reconstructed/generated, source ceilings and MCP with authored bytes. Census counterparts, coordinate Dart .2.20/startup .67 and run canonical public proof.
   Verification: `pending`
   Commit: `pending`
 
@@ -1576,9 +1576,9 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Goal: Correlate public structural slots with typed compiled occurrences.
   Dependencies: Startup .3/.4/.5 and .1.28.
   Evidence: `docs/knowledge/julia-semantic-static-correlation-gaps.md`.
-  Children: .1 static, .2 carrier proof, .3 same-line, .4 observed IDs, .5 slot shapes, .6 rule shapes.
+  Children: .1 static, .2 carrier proof, .3 same-line, .4 observed IDs, .5 slot shapes, .6 action shapes, .7 lifecycle shapes.
   Acceptance: Preserve authored source, runtime indices and public record identities.
-  Verification: .1/.3-.5 focused. .2 follows .6.
+  Verification: .1/.3-.6 focused. .2 follows .7.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.16.1`
@@ -1602,7 +1602,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 - ID: `JULIA-STARTUP-READING.2.16.2`
   Status: `deferred`
   Goal: Recur mixed-slot semantic construction through supported carriers and transport.
-  Dependencies: .2.16.1/.3-.6 and startup prerequisites.
+  Dependencies: .2.16.1/.3-.7 and startup prerequisites.
   Acceptance: Prove typed/raw-neutral, reconstructed/generated/observed and MCP routes, census counterparts, sync book/Knowledge and run canonical public proof.
   Verification: `pending`
   Commit: `pending`
@@ -1665,10 +1665,29 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.6`
-  Status: `pending`
-  Goal: Report sound static and observed whole-rule result shapes.
+  Status: `done`
+  Activation commit: `d428b3d73c547125a6c861be391792876364d4d8`.
   Dependencies: .2.16.5.
-  Acceptance: Audit default/OR, repetition, lifecycle and frozen shape contracts. See mixed-slot Knowledge card.
+  Verification tier: `focused`
+  Focused checks: Native rule results, static/observed shapes, frozen queries, neutral and book.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Derive action result shapes across alternatives.
+  Verification: 18 RED/55 controls; 73 new and 2120 direct Julia assertions. Lifecycle audit routes to .7.
+  Commit: `JULIA-STARTUP-READING.2.16.6: infer rule shapes across action branches`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Rule evidence claims the first action shape.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Static rule shape discards alternatives.
+  - [x] **FIX** — Reuse conservative agreement across action branches.
+  - [x] **ADDRESSED (verified)** — Scalar and repetition evidence is sound.
+  - [x] **NO REGRESSION** — Native results, frozen responses and E control pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
+
+- ID: `JULIA-STARTUP-READING.2.16.7`
+  Status: `pending`
+  Goal: Reconcile lifecycle result precedence and shared frozen shape evidence.
+  Dependencies: .2.16.6.
+  Acceptance: Prove actual exits and update the graph authority before shared migration. See mixed-slot Knowledge card.
   Verification: `pending`
   Commit: `pending`
 
@@ -2235,7 +2254,7 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.16.6` | `pending` | Audit and repair whole-rule value-shape inference. |
+| 1 | `JULIA-STARTUP-READING.2.16.7` | `pending` | Reconcile lifecycle result authority with the frozen graph. |
 
 ## Decisions
 

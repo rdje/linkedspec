@@ -1217,13 +1217,7 @@ function _semantic_static_rule_value_shape(
             return lifecycle.value_shape
         end
     end
-    element = _semantic_static_value_shape("unknown")
-    for edge in edges
-        if edge.value_shape["kind"] != "unknown"
-            element = edge.value_shape
-            break
-        end
-    end
+    element = _semantic_static_common_shape(Dict{String,Any}[edge.value_shape for edge in edges])
     return repetition ? _semantic_static_array_shape(element) : element
 end
 
