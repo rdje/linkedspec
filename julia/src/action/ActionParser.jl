@@ -1258,7 +1258,7 @@ function _action_progressive_dispatch_assignment(
         ArgumentError("progressive_parser_identity_literal_required"),
     )
     parser_id = parser_operand.value
-    occursin(r"^[a-z][a-z0-9]*(?:[._:-][a-z0-9]+)*$", parser_id) || throw(
+    BoundedChildParseAuthority._valid_parser_id(parser_id) || throw(
         ArgumentError("progressive_parser_identity_invalid"),
     )
     top_operand = value.args[2].value
@@ -1266,7 +1266,7 @@ function _action_progressive_dispatch_assignment(
         ArgumentError("progressive_top_rule_literal_required"),
     )
     top_rule = top_operand.value
-    occursin(r"^[A-Za-z_][A-Za-z0-9_]*$", top_rule) || throw(
+    BoundedChildParseAuthority._valid_top_rule(top_rule) || throw(
         ArgumentError("progressive_top_rule_invalid"),
     )
     span_operand = value.args[3].value

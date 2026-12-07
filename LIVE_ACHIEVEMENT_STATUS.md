@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Validate authored Julia progressive `dispatch_span` identifiers.
+Validate complete Julia MCP handles and source-reference digests.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.5.1 validates complete progressive host identities.
+JULIA-STARTUP-READING.2.5.3 validates complete progressive authored identifiers.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.5.3 repairs newline-suffixed authored progressive identifiers.
+JULIA-STARTUP-READING.2.4.1 replays malformed MCP handles and digest values.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.5.3 — Rejects malformed progressive IDs and top names during action compilation.
 - JULIA-STARTUP-READING.2.5.1 — Rejects malformed progressive host IDs, tops and fingerprints.
 - JULIA-STARTUP-READING.2.7.1 — Rejects invalid recognition attempts before child dispatch.
 - JULIA-STARTUP-READING.2.6.1 — Preserves the observer's original failure and stack through action calls.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.5.3 repairs newline-suffixed authored progressive identi
 - SUPPORTING-SOURCE-READING.2.16.2 — Adopts the published RGX fix and verifies the normal matcher.
 - SUPPORTING-SOURCE-READING.2.16.2.2 — Verifies the published RGX fix and all seven controls in isolation.
 - REPO-HYGIENE.32 — Reclaims about 702 MiB in superseded local review outputs.
-- SUPPORTING-SOURCE-READING.2.16.2.1 — Records RGX ownership and the reported candidate checks.
 
 ## History
 

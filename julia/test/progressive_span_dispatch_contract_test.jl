@@ -307,6 +307,25 @@ Child:: I { span = hash("source_id", "input", "start", 0, "end", 1, "provenance"
         end
     end
 
+    @testset "Authored progressive identities must match the complete literal" begin
+        operands = "\"expr-v1\", \"Expr\""
+        for suffix in ("\n", "\r\n")
+            bad_parser_id = replace(JULIA_PROGRESSIVE_AUTHORED_SOURCE,
+                operands => "\"expr-v1$suffix\", \"Expr\"")
+            bad_top_rule = replace(JULIA_PROGRESSIVE_AUTHORED_SOURCE,
+                operands => "\"expr-v1\", \"Expr$suffix\"")
+            @test_throws ArgumentError("progressive_parser_identity_invalid") _julia_progressive_compile(bad_parser_id)
+            @test_throws ArgumentError("progressive_top_rule_invalid") _julia_progressive_compile(bad_top_rule)
+        end
+        valid = replace(JULIA_PROGRESSIVE_AUTHORED_SOURCE, operands => "\"expr:2-v1\", \"_Expr2\"")
+        _, valid_compiled = _julia_progressive_compile(valid)
+        valid_payload = only(compiled_rule(valid_compiled, "Top").lifecycle_action_payloads)
+        declaration = only(_julia_progressive_objects_with_kind(
+            to_json(valid_payload.action_ast), "progressive_dispatch_span",
+        ))
+        @test (declaration["parser_id"], declaration["top_rule"]) == ("expr:2-v1", "_Expr2")
+    end
+
     @testset "Progressive host identities must match the complete value" begin
         authority = JuliaProgressiveCarrierAuthority
         ceilings = authority.ProgressiveCeilings(

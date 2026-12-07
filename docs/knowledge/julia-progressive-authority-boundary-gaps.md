@@ -1,6 +1,6 @@
 ---
 id: julia-progressive-authority-boundary-gaps
-title: Julia progressive host identities require complete matching, with nested authority tracked separately
+title: Julia progressive host and authored identities require complete matching
 answers:
   - does Julia nested progressive dispatch preserve parent effective authority
   - can a Julia progressive child dispatch after its local remaining budget reaches zero
@@ -10,9 +10,9 @@ answers:
   - which repair owns Julia progressive nested authority and pattern validation
   - does Julia enforce direct progressive result and diagnostic limits
 date: 2026-12-07
-status: verified-focused host identities; authored options and nested authority remain open
+status: verified-focused host and authored identities; nested authority remains open
 tags: [julia, progressive, authority, budgets, patterns, startup]
-evidence: "JULIA-STARTUP-READING.2.5.1; 40 host identity assertions, five RED and 35 controls at da0452d4c, all 102 carrier assertions pass. Authored option gap .2.5.3 and startup .37 retain ownership."
+evidence: "JULIA-STARTUP-READING.2.5.1/.2.5.3; five host RED at da0452d4c and four authored RED at 05127590e; 107 progressive and 531 staged Julia assertions pass. Startup .37 retains nested authority."
 reverify: "bash tools/run_julia_project_data.sh --project=julia --startup-file=no --history-file=no julia/test/progressive_span_dispatch_contract_test.jl"
 ---
 
@@ -28,15 +28,19 @@ carrier verification stays in `.2.5.2`.
 
 ## Authored options
 
-`_action_progressive_dispatch_assignment` still uses dollar-anchored checks
-for authored `dispatch_span` IDs and top names. The normal Julia compiler accepted
-both `dispatch_span("expr-v1<LF>", "Expr", span)` and
-`dispatch_span("expr-v1", "Expr<LF>", span)` where `<LF>` represents an actual
-line break inside the quote. The valid control also compiled. To reverify,
-replace the two quoted arguments in `JULIA_PROGRESSIVE_AUTHORED_SOURCE` in
-`julia/test/progressive_span_dispatch_contract_test.jl` and run the same
-`parse_spec` / `validate_spec` / `compile_spec` sequence. `.2.5.3` owns early
-compiler rejection with the existing literal diagnostics.
+Julia `.2.5.3` makes `_action_progressive_dispatch_assignment` use the host's
+complete identifier predicates. Both fields now reject LF and CRLF during
+compilation with their existing specific diagnostics. The valid `expr:2-v1`
+and `_Expr2` operands still appear verbatim in the typed ActionIR declaration.
+
+At `05127590e`, the compiler accepted both `dispatch_span("expr-v1<LF>", "Expr", span)`
+and `dispatch_span("expr-v1", "Expr<LF>", span)`, where `<LF>` represents an actual
+line break inside the quote. The invalid cases should raise during the ordinary
+`parse_spec` / `validate_spec` / `compile_spec` sequence. Reverify with the
+authored-literal testset in `julia/test/progressive_span_dispatch_contract_test.jl`.
+The positive control now uses its own compiled fixture so the later fixed-ID
+registry cases use their original source. On clean activation, those controls
+pass alongside exactly four authored failures.
 
 ## Historical observed boundaries
 
@@ -44,6 +48,13 @@ Startup `.37` retains nested authority and source-detail work. The native and
 neutral transcript below records the `.1.12` baseline, including the 20 native
 and 12 neutral pattern assertions before the host fix. The 210 authority and
 62 carrier controls were the prior checkpoint.
+
+Group `.1.12` completed the function-parser suffix and bounded child authority
+and read Interpreter through line 115. The checkpoint was 12/52 groups,
+16,425 fragments, 647,482 bytes and 22 complete files. Native64/neutral12 and
+progressive116/public60 passed. The intake preserved source, existing repairs,
+earlier evidence and ADR0115 controls. `.1.13` followed without a component or
+canonical gate or dependency build. Exact task history is held at `05127590e`.
 
 Activation: `f9d5b78553cb3e9b5441ede8e0cf2bdec89fc033`.
 `julia/src/runtime/BoundedChildParseAuthority.jl:410` checks request lifetime;

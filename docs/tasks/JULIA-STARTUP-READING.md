@@ -1138,7 +1138,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Evidence: `docs/knowledge/julia-progressive-authority-boundary-gaps.md`.
   Children: .2.5.1 host validation; .2.5.2 carrier proof; .2.5.3 authored validation.
   Acceptance: Preserve neutral shapes, lookup and diagnostics. MCP .2.4 and startup .37 retain their separate owners.
-  Verification: .2.5.1 focused. .2.5.2 and .2.5.3 open.
+  Verification: Host .2.5.1 and authored .2.5.3 focused. Broader .2.5.2 open.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.5.1`
@@ -1164,18 +1164,28 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Status: `deferred`
   Goal: Verify progressive identities across carriers after implementation.
   Dependencies: .2.5.1; startup prerequisites.
-  Acceptance: Reconcile static ActionIR validation, host registry construction, direct dispatch and reconstructed/generated/emitted routes with precise boundary-specific diagnostics. Retain valid private authority, ordinary carrier tests and the independent authority matrix; run designated canonical admission/public proof and update book/Knowledge without widening the private API.
+  Acceptance: Recur static, host registry, direct and reconstructed/generated/emitted checks with exact diagnostics. Preserve private scope and valid authorities. Align book and Knowledge after canonical proof.
   Verification: `pending`
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.5.3`
-  Status: `pending`
-  Goal: Reject newline-suffixed authored dispatch_span identifiers.
+  Status: `done`
+  Activation commit: `05127590ee4c7ec2cc8858f81b83fa66ad0b6cb4`.
   Dependencies: .2.5.1.
-  Evidence: Parent card, authored options.
-  Acceptance: Validate complete literals with existing compile diagnostics.
-  Verification: `pending`
-  Commit: `pending`
+  Verification tier: `focused`
+  Focused checks: Compiler RED/GREEN, progressive/staged consumers, neutral and book.
+  Canonical trigger: .2.5.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Check complete quoted parser IDs and tops during lowering.
+  Verification: 4 RED/103 controls. Progressive107, staged531, neutral and book pass.
+  Commit: `JULIA-STARTUP-READING.2.5.3: validate complete authored progressive identifiers`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Quoted LF/CRLF compiles.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Partial action parser patterns.
+  - [x] **FIX** — Reuse complete host identifier checks.
+  - [x] **ADDRESSED (verified)** — Both fields diagnose during compilation.
+  - [x] **NO REGRESSION** — Valid typed operands and carriers pass.
+  - [x] **LOCKSTEP** — Book, Knowledge and live records.
 
 - ID: `JULIA-STARTUP-READING.2.6`
   Status: `active`
@@ -2135,11 +2145,11 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 
 ## Current Frontier
 
-Julia .2.1.1, .2.2.1, .2.5.1, .2.6.1, .2.7.1, .2.10.1, .2.11.1, .2.12.1, .2.13.1 and .2.13.3 pass focused checks.
+Julia .2.1.1, .2.2.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, .2.12.1, .2.13.1 and .2.13.3 pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.5.3` | `pending` | Validate whole authored dispatch_span identifiers. |
+| 1 | `JULIA-STARTUP-READING.2.4.1` | `pending` | Validate complete MCP handles and digests. |
 
 ## Decisions
 
@@ -2265,7 +2275,7 @@ Julia .2.1.1, .2.2.1, .2.5.1, .2.6.1, .2.7.1, .2.10.1, .2.11.1, .2.12.1, .2.13.1
 - `2026-09-11` .1.15: Julia .1.15 reads Interpreter3116-4615: 15/52 groups, 20,925 fragments /794,451 bytes and twenty-two complete files. Existing marker1/control6/function9/cursor17/progressive62/staged491/recognition207 assertions pass (793 plus selection1); token preflight diagnostic80 proves child execution before missing/repeated/post-commit rejection across four public routes. Neutral progressive116/public60, staged123/public129 and recognition138/250/58 pass. New .2.7.1/.2.7.2 own preflight and static-sequence/carrier recurrence; all prior repairs, source, history and ADR0115 controls remain. Julia .1.16 is next; no full component/canonical gate or dependency build.
 - `2026-09-11` .1.14: Julia .1.14 reads Interpreter1616-3115: 14/52 groups, 19,425 fragments /743,537 bytes and twenty-two complete files. Existing rule39/control6/emitter65/capture66 assertions pass (176 plus selection1); the 108-assertion public observer diagnostic isolates action-child exception identity loss across four routes. Neutral semantic6/20/128, rollout9/0 and admission6/0 pass. New .2.6.1/.2.6.2 own passthrough repair and supported-route recurrence; all prior repairs, source, evidence and ADR0115 controls remain. Julia .1.15 is next; no full component/canonical gate or dependency build.
 - `2026-09-11` .1.13: Julia .1.13 reads Interpreter116-1615: 13/52 groups, 17,925 fragments /694,012 bytes and twenty-two complete files. Existing diagnostics7/typed127/recognition207/observation30/gap319/options53 assertions pass (743); neutral typed231 and recognition138/250/58 pass. Runtime state, recognition/gap adapters and typed projections reconcile with Knowledge while effect repair .2.3 remains open. Governed notes rollover preserves213 lines/12898 bytes as segment4979; prior history and ADR0115 limits remain unchanged. Julia .1.14 is next; no full component/canonical gate or dependency build.
-- `2026-09-11` .1.12: Julia .1.12 completes UserFunctionDefinitionParser and BoundedChildParseAuthority and reads Interpreter through115: 12/52 groups, 16,425 fragments /647,482 bytes and twenty-two complete files. Existing authority210/carrier62 and native64 diagnostic assertions pass; neutral pattern12 and progressive116/public60 pass. Startup .37.1/.37.2 retain nested grant/budget and diagnostic review; Julia .2.5.1/.2.5.2 own progressive pattern full matching. Direct cost/result/diagnostic limits work in the measured controls. All source, earlier evidence, repairs and ADR0115 controls remain. Julia .1.13 is next; no full component/canonical gate or dependency build.
+- `2026-09-11` .1.12: Progressive authority intake; exact record and replay are linked from the .2.5 Knowledge card.
 - `2026-09-11` .1.11: Julia .1.11 completes McpWire and StagedParserRegistry and reads UserFunctionDefinitionParser through 231: 11/52 groups, 14,925 fragments /601,796 bytes and twenty complete files. Existing registry39/descriptor28/trace28/function-parser7/stdio170/variadic55 assertions pass (327 total); neutral staged123/public129 and MCP35/10/10/76 pass. Narrow function-body adapter and general-v2 authority remain separate; source-driven shell parsing and strict wire framing reconcile with Knowledge. All source, prior evidence, repairs and ADR0115 controls remain. Julia .1.12 is next; no full component/canonical gate or dependency build.
 - `2026-09-11` .1.10: Julia .1.10 completes McpContract, McpContractRuntime and McpServer, and reads McpWire through 55: 10/52 groups, 13,425 fragments /549,293 bytes and eighteen complete files. Existing MCP binding53/dispatch145/stdio170 pass (368 assertions); native pattern20 and order12 diagnostics plus neutral pattern8 outcomes isolate the documented boundaries. Pending Julia .2.4.1/.2.4.2 own full-pattern matching; startup .36 retains validation precedence. Generator and neutral transport35/10/10/76 remain green. All source, prior evidence, repairs and ADR0115 controls remain. Julia .1.11 is next; no full component/canonical gate or dependency build.
 - `2026-09-11` .1.9: Julia .1.9 reads McpContract lines 373-1002: 9/52 groups, 11,925 fragments /484,254 bytes and fifteen complete files. Check-only generation confirms 120,030 source bytes; independent decoding verifies the 82,882-byte bundle digest. Existing binding tests pass 53 assertions and neutral transport passes 35 frames /10 raw inputs /10 lifecycle cases /76 rejected mutations. Generated schema, frame and policy data reconcile with their neutral authority. All source, prior evidence, repairs and ADR0115 controls remain. Julia .1.10 is next; no full component/canonical gate or dependency build.

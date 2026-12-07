@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-07 — validate complete authored Julia progressive identifiers
+
+Action compilation uses the private progressive registry's identifier predicates
+for `dispatch_span` parser IDs and top names. Both LF and CRLF cases keep their
+existing compiler diagnostics.
+
 ## 2026-12-07 — validate complete Julia progressive host identities
 
 Progressive registry and dispatch match the whole field using the same allowed

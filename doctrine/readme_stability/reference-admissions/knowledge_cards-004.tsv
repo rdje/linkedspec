@@ -47,7 +47,7 @@ docs/knowledge/julia-primary-cli-failure-trace-routing.md	TYPE-REFERENCE-BOOK.1.
 docs/knowledge/julia-primary-cli-mechanism-audit.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	736e8d25757f9ff8de076aa2488fedc523fb8c65aace179d4dbd6b3763207351
 docs/knowledge/julia-primary-cli-native-execution-canonical-json.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	e58b9e31ec6aacfe4107ee8e90f20c29f46ef3b8f99e6fffbbbb1adbe702f048
 docs/knowledge/julia-primary-cli-process-conformance.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	d9d61ee182bf839dcaeb7e8d3a69df4c97e85b6dba1e0bfbb7d7dd8c078ea14c
-docs/knowledge/julia-progressive-authority-boundary-gaps.md	JULIA-STARTUP-READING.2.5.1	7eb96e6f18aea32a58579077aaaf6816e80bf2e87389bdd8497322256fc4e48c
+docs/knowledge/julia-progressive-authority-boundary-gaps.md	JULIA-STARTUP-READING.2.5.3	bc1d70ab154579d2bd54ced524bb022aa0ccbf89b407c8405388dc016e816c1d
 docs/knowledge/julia-progressive-parent-state-test-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	b456785271b5f20565ca825ba1d4335d0eaa7720b833948456a21c70f2a0e423
 docs/knowledge/julia-progressive-span-dispatch-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f6f0bf4bad7e01a40b6e099f519d8a029435e0d628a383c853efd3ffef55c032
 docs/knowledge/julia-progressive-span-dispatch-authority.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6ae78446bbdd1823403cba3ca63368cc70112b32754514ed1be2ee8115213b20

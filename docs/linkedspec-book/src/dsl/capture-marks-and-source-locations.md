@@ -861,6 +861,11 @@ The executable neutral authority remains the cross-backend source of truth. The 
 value = dispatch_span("expr-v1", "Expr", span)
 ```
 
+Julia validates the entire quoted parser ID and top rule during compilation.
+An actual line break before the closing quote of `"Expr"` reports
+`progressive_top_rule_invalid`. The parser ID reports
+`progressive_parser_identity_invalid` for the same malformed spelling.
+
 In Perl, this reserved assignment owns one `PROGRESSIVE_DISPATCH_SPAN` node and
 no generic `ASSIGN`. If reachable inside uncommitted recognition, it rejects with
 `recognition_effect_forbidden` and effect `parser_registry_or_staged_dispatch`.
