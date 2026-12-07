@@ -1,7 +1,7 @@
 # MEMORY
 
-- activation_commit: `078e77022ce3f542ceb22fd4979d17dd37f7b963` — clean activation for Julia regex-only AND misses.
-- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.9.3`, subject `JULIA-STARTUP-READING.2.16.9.3: finish Julia regex-only AND misses at LX`.
+- activation_commit: `825c4b4a08d1e397b560129dacd49535f60ec98e` — clean activation for the December 7 artifact cleanup.
+- latest_completed_leaf: `REPO-HYGIENE.33`, subject `REPO-HYGIENE.33: retire superseded December 7 review books`.
 - active_work_unit: `JULIA-STARTUP-READING.2.16.9.7` owns Dart regex-only AND misses.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
 - next_action: Recur the single and ordered Dart regex-only misses in native and generated execution, then preserve LX and the completed-match controls.
@@ -20,7 +20,7 @@
 - discussion_intake: November26 DBIQNP for PARSER-AUTHORING-APIS.1/.8–.10. Reuse rule/function libraries and distinguish static rule parameters from invocation values. Director prefers AST-level macro expansion for debugging and general examples. Consider frozen resolved facts, hygienic names, expansion inspection with invocation/definition origins, node construction, optional schemas, structural queries and provenance-preserving inspection. Grammar-expansion and returned ASTs retain distinct schemas. Carry this into the next authorized authoring intake; product work continues.
 - maintenance: The task evidence collection is near its byte limit. Use the canonical card for detail and the indexed reader for exact archived narratives. Artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain deferred owners. Managed-wrapper setpgid remains SESSION.7-owned.
 - history_intake: Engineering-notes rollover 4912 matches `ba668591e:DEVELOPMENT_NOTES.md` lines 247–459 exactly. Catalogue, indexed reader and bytes verified. Earlier exact history checks remain in prior pointers.
-- cleanup: 2026-12-06T08:03:15Z, REPO-HYGIENE.32 removed 735,604,736 allocated bytes from renders and the standalone repro build. .26 owns historical reader replay before further proof-tree disposal.
+- cleanup: 2026-12-07T08:31:17Z, REPO-HYGIENE.33 removed 23 superseded renders totaling 618,954,752 allocated file bytes. .26 owns historical reader replay before further proof-tree disposal.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.
 - history: Exact older checkpoint hashes/counts and qualified producer epochs remain in the preceding committed MEMORY.md versions, canonical cards and task-trees. This pointer is overwrite-only, not a cumulative log.
 - session_health: Continue product defects with focused checks and defer independent verification until implementation finishes.

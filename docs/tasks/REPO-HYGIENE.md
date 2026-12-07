@@ -32,7 +32,19 @@ the durable handoff state current.
 - ID: `REPO-HYGIENE`
   Status: `in_progress`
   Goal: `Repository hygiene — ignore local artifacts and safely reclaim generated caches`
-  Children: `REPO-HYGIENE.1` through `REPO-HYGIENE.32`.
+  Children: `REPO-HYGIENE.1` through `REPO-HYGIENE.33`.
+
+- ID: `REPO-HYGIENE.33`
+  Status: `done`
+  Activation commit: `825c4b4a08d1e397b560129dacd49535f60ec98e`.
+  Goal: Retire idle superseded review books on December 7.
+  Acceptance: Use exact generated roots, retained-reader and liveness guards, then prove absence and current-book preservation.
+  Verification tier: `focused`
+  Focused checks: Held-file refusal, independent allocation count, residue and book.
+  Canonical trigger: Final clean push.
+  Claim verification: `docs/claims/REPO-HYGIENE.33.json`
+  Verification: Removed 23 idle renders. Current book and sibling entries pass.
+  Commit: `REPO-HYGIENE.33: retire superseded December 7 review books`.
 
 - ID: `REPO-HYGIENE.32`
   Status: `done`

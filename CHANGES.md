@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-07 — retire superseded December 7 review books
+
+Removed 23 idle generated mdBook renders. The current book and the other
+entries in each reviewed directory remain available.
+
 ## 2026-12-07 — finish Julia regex-only AND misses at LX
 
 Julia now treats a missing required regex as a local miss in a non-repeating

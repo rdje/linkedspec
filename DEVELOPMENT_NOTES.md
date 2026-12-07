@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-07 — retire superseded December 7 review books
+
+The held-file check refused a live render. Independent allocation matches
+the idle removal plan. All 23 selected roots are absent, and the current
+render and sibling inventory pass. Rust `.bin` files under incremental
+are compiler caches. Named proof trees retain their existing reader review.
+
 ## 2026-12-07 — finish Julia regex-only AND misses at LX
 
 The structural matcher already reports an incomplete AND attempt. Its
