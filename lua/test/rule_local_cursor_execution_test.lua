@@ -421,6 +421,38 @@ Y:
   )
 end
 
+do
+  local edge = ' /x/ -> Top[0] { return("action") }\n'
+  local ordered = ' /x/ -> Top[0] { set(flag, true) }\n /y/ -> Top[1] { return("action") }\n'
+  local exit = ' E { return("exit") }\n'
+  local cases = {
+    {"first required slot", "Top::AND\n" .. edge .. exit, "z", json.null, false, 0, {}},
+    {"later required slot", "Top::AND\n" .. ordered .. exit, "x", json.null, false, 1, {}},
+    {"LX fallthrough", "Top::AND\n" .. edge .. " LX { set(flag, true) }\n" .. exit,
+     "z", json.null, false, 0, {"LX"}},
+    {"explicit LX result", "Top::AND\n" .. edge .. ' LX { return("local-miss") }\n' .. exit,
+     "z", "local-miss", true, 0, {"LX"}},
+    {"explicit action result", "Top::AND\n" .. ordered .. exit, "xy", "action", true, 2, {}},
+    {"repetition finalization", "Top::OR{2}\n" .. edge .. exit, "xx", "exit", true, 2, {"E"}},
+  }
+  local unpack_case = table.unpack or unpack
+  for _, case in ipairs(cases) do
+    local label, source, input, value, matched, offset, expected_hooks = unpack_case(case)
+    local compiled = compile_source(source)
+    local native = linkedspec.runtime_parse(linkedspec.runtime_engine(compiled), input)
+    check_equal(native.value, value, label .. " native result")
+    check_equal(native.matched, matched, label .. " native match")
+    check_equal(native.cursor_char_offset, offset, label .. " cursor")
+    local hooks = {}
+    for _, event in ipairs(native.lifecycle_events) do hooks[#hooks + 1] = event.lifecycle end
+    check_same_json(json.array(hooks), json.array(expected_hooks), label .. " lifecycle hooks")
+    local generated = linkedspec.execute_generated_parser_v2(
+      compiled, linkedspec.build_generated_rule_plan(compiled), input, "and-lx.spec"
+    )
+    check_equal(generated, value, label .. " generated result")
+  end
+end
+
 if #failures == 0 then
   io.stdout:write("rule-local cursor execution: ", assertions, " assertions passed\n")
 else

@@ -17,7 +17,7 @@ answers:
   - why do Perl and Julia disagree on E after an AND action rule misses
   - why does Perl LX fallthrough report a missing required-slot identity
 date: 2026-12-07
-status: Julia slot, observed shape and AND action miss repairs pass focused checks; peer and other AND cases scheduled
+status: Julia slot and observed shape and Julia/Lua AND action miss repairs pass focused checks
 tags: [julia, semantic-introspection, regex-slots, entry-selection, source-correlation, startup-reading]
 evidence: "JULIA-STARTUP-READING.1.28 at clean 76a5299483e47b6494e8353c9b040b504be03760 reads SemanticQuery1371-1587, SemanticRuntimeProjection1-329 and SemanticStaticProjection1-954. Seven typed/runtime/public controls pass67 assertions. Julia .2.16.1/.2 owns mixed-slot correlation and .2.17.1/.2 owns entry explanation contract/implementation; startup .23 retains failure-class census."
 reverify: "Run the December 7 static and observation commands below. The original managed controls describe their historical checkout."
@@ -183,7 +183,8 @@ the equivalent static inference. Their normal-route recurrence remains part
 of .2.16.8, with both Lua hosts covered by the final proof.
 
 .2.16.9 owns the native miss. On the graph and input z, Perl returns null,
-and Julia at `a5ec72a8c` and both Lua hosts return `["done"]`. Perl's
+and Julia at `a5ec72a8c` and both Lua hosts at `14f1a9de7` return
+`["done"]`. Perl's
 `_emit_and_acode_seq_handler` exits through LX or `return undef` when a required
 match fails. Julia's `_execute_runtime_regex_rule!` and Lua's interpreter
 run E after the unsuccessful LX path falls through. Audit the direct AND
@@ -204,13 +205,31 @@ OR repetition E controls still pass.
 
 The focused rule-local execution suite observes 12 failures and 18 controls,
 then passes all 30 new and 129 existing cursor/slot assertions. Its
-same-volume driver runs the mdBook example. The exact counterpart miss
-remains under .2.16.9.2.
+same-volume driver runs the mdBook example.
 
 The neutral cursor checker initially rejected the unowned test
 `julia/test/selected_slot_mode_test.jl`, already tracked at `0464344d4`
 with direct `parse_mode` cases. This leaf restores the existing Julia
 migration inventory so the cursor checker can verify the repair.
+
+### December 7 Lua AND action miss repair and peer census
+
+.2.16.9.2 ports the same required-slot miss to the shared Lua interpreter.
+It checks the failed attempt before folding in earlier accepted state,
+runs LX and returns null if the hook falls through. Each ABI observes
+12 failures at `14f1a9de7` and then passes 138 focused assertions with
+native and generated execution. Both also return null on the graph miss.
+
+.2.16.9.5 owns Dart. The ordinary primary command returns `["done"]` on
+the graph and `"exit"` for the first-slot miss in
+`Top::AND` with `/x/ -> Top[0] { return("action") }` and
+`E { return("exit") }`. Its interpreter runs E when LX falls through.
+
+.2.16.9.6 owns Rust. The primary command returns null for the ordered graph
+miss but `"exit"` on that single-slot specimen. Native and generated
+acode code paths return before E when `is_and_acode_seq` is true and an
+ordered sequence is incomplete. That flag requires multiple steps, so
+the single-action miss can fall through to E.
 
 ### Separate AND completion and Perl LX findings
 

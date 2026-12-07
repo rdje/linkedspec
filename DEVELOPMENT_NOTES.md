@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-07 — finish Lua AND action misses at LX
+
+The shared Lua interpreter checks the required-slot attempt before folding
+in accepted state. Native/generated checks pass on both ABIs. Dart and
+Rust action misses have distinct native repair owners.
+
 ## 2026-12-07 — finish Julia AND action misses at LX
 
 The shared native and generated execution path now ends an ordered action

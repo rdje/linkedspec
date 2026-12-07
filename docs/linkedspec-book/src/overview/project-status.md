@@ -2321,9 +2321,10 @@ when action branches disagree. Observed Julia results now report unknown
 when an early action or lifecycle return conflicts with the default shape.
 The shared graph retains the exit lifecycle's array as its static default.
 Matched Perl and Lua observations have the same shape defect tracked under
-`.2.16.8`. Julia's non-repeating AND action misses now stop at `LX`. A later
-required-slot miss retains its cursor. `.2.16.9` tracks counterpart handlers
-and the remaining AND completion cases.
+`.2.16.8`. Julia, PUC Lua and LuaJIT now stop non-repeating AND action
+misses at `LX` and retain the cursor after a later required-slot miss.
+`.2.16.9` tracks the Dart misses, the Rust single-action miss and other
+AND completion cases.
 
 **Julia entry explanations:** Julia returns the selected rule and two ordered
 steps for every successful entry selection. This includes single-rule specs

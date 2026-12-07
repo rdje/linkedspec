@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `a5ec72a8cefc2f8e050cdb43b73012615208c6f3` — clean activation for Julia AND action misses.
-- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.9.1`, subject `JULIA-STARTUP-READING.2.16.9.1: finish AND action misses at LX`.
-- active_work_unit: `JULIA-STARTUP-READING.2.16.9.2` owns counterpart AND action misses.
+- activation_commit: `14f1a9de7a42fc8b3f0eb82257febe1e8d48b9dc` — clean activation for Lua AND action misses.
+- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.9.2`, subject `JULIA-STARTUP-READING.2.16.9.2: finish Lua AND action misses at LX`.
+- active_work_unit: `JULIA-STARTUP-READING.2.16.9.5` owns Dart AND action misses.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Recur Lua AND action misses with the bounded Julia cases, then port the terminal LX path and census Rust/Dart.
+- next_action: Recur first and later required-slot misses in Dart's normal and generated paths, then preserve the local LX result and cursor.
 - in_flight_uncommitted: None.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
-- current_home: `docs/knowledge/julia-semantic-static-correlation-gaps.md` owns .2.16.9.2-.4 and counterpart projection .2.16.8. Julia .2.16.1/.3-.7/.9.1 pass focused checks. Broader Julia .2.16.2, .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2 and .2.2.2 and Dart .2.21.2 are tracked separately.
+- current_home: `docs/knowledge/julia-semantic-static-correlation-gaps.md` owns .2.16.9.3-.6 and counterpart projection .2.16.8. Julia .2.16.1/.3-.7/.9.1-.2 pass focused checks. Broader Julia .2.16.2, .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2 and .2.2.2 and Dart .2.21.2 are tracked separately.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
