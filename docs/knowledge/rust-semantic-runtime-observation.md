@@ -10,6 +10,7 @@ answers:
   - "how does Rust infer compatible observed action and lifecycle shapes"
   - "how does Rust observe the exact matcher on a direct action edge"
   - "why does a Rust named selector appear direct in semantic observations"
+  - "how does Rust observe structural matcher slots and incomplete AND groups"
   - "how is the Rust semantic runtime input identity hashed"
   - "are Rust semantic observations separate from trace and diagnostics"
   - "does a Rust observer panic preserve exact identity"
@@ -117,6 +118,33 @@ The named edge appears direct with no selection and its observation is
 rejected. The numeric twin has an indexed relation and derives successfully.
 `explicit_target_index` accepts only numeric text. The compiler already
 retains the selector kind and exact resolved target index.
+
+## December 8 structural slot observations
+
+At `a4e19501a`, `Top::AND` with `/a/`, `/b/` and an `E` return emits two
+structural events and returns `"done"` on `ab`. The old projection rejects
+the events and reports the E shape for a complete miss on `z`. `.4.5` uses
+the native `and_required_steps`, whole choice catalogues without actions,
+and positive compiled child entry selectors for mixed choice. Evidence
+attaches only to published slots eligible for a same-rule match.
+
+Structural events carry exact slot source and an unknown action shape.
+The final shape requires enough entry events for the ordered steps and
+declared minimum. Partial matches on `a` and the second group of `aba`
+for `AND{2}` retain their source and report `unknown`.
+`structural_observations_follow_native_slots_and_ordered_completion`
+also exercises inactive choice, sparse actions, and a nested indexed entry.
+
+`.2.16.11` owns a separate completion drift after startup `.27.1`. On
+`bb`, `Top::|` dispatches `-> Child[1]` to `Child:OR` with `/a/`, `/b/`,
+`-> Child[0] { return("edge") }` and `E { return("exit") }`. Compare that
+edge to `-> Child[1] { return(call(Child)) }`. Rust returns null then
+`"exit"`; PUC Lua and LuaJIT return `"exit"` in both cases; Perl returns
+null in both. Rust retains the child value in `retv` and requires its own
+return channel. Lua's ordinary completion calls `finish_value` with
+`ctx.retv` as fallback. Perl `dump_parser_source` retains both slot rows
+but builds the Child body matcher from `/a/` alone. Its `rep_acode` miss
+returns undef below the minimum before the emitted `E` can run.
 
 ## September 7 complete event/sink definition reading
 

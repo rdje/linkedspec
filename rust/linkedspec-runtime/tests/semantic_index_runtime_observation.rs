@@ -764,7 +764,7 @@ fn direct_edge_observations_require_the_exact_compiled_matcher() {
             for (owner, target, index) in [
                 ("Top", "Child", 1),
                 ("Top", "Other", 0),
-                ("Child", "Child", 0),
+                ("Other", "Child", 0),
             ] {
                 let mut wrong = events.clone();
                 wrong[0].rule_label = owner.into();
@@ -785,6 +785,116 @@ fn direct_edge_observations_require_the_exact_compiled_matcher() {
             assert_eq!(response.records[0].facts["event_kind"], "rule_result");
         }
     }
+}
+
+#[test]
+fn structural_observations_follow_native_slots_and_ordered_completion() {
+    let ordered = "Top::AND\n /a/\n /b/\n E { return(\"done\") }\n";
+    let repeated = ordered.replace("Top::AND", "Top::AND{2}");
+    let choice = ordered.replace("Top::AND", "Top::|");
+    let sparse_action = "Top::AND\n /a/\n /b/\n -> Top[1] { return(7) }\n";
+    let indexed_entry = "Top::|\n -> Child[1] { return(call(Child)) }\nChild:OR\n /a/\n /b/\n -> Child[0] { return(\"edge\") }\n E { return(\"exit\") }\n";
+    let mut request = SemanticQuery::new(SemanticQueryOperation::List);
+    request.record_kinds = vec!["execution".into(), "event".into()];
+    request.source.detail = SemanticSourceDetail::Text;
+    let a = ("/a/", "unknown");
+    let b = ("/b/", "unknown");
+    let mut actual = Vec::new();
+    let mut expected = Vec::new();
+    for (source, input, value, slots, final_shape) in [
+        (ordered, "ab", json!("done"), &[a, b][..], "string"),
+        (ordered, "a", Value::Null, &[a], "unknown"),
+        (ordered, "z", Value::Null, &[], "unknown"),
+        (
+            repeated.as_str(),
+            "abab",
+            json!("done"),
+            &[a, b, a, b],
+            "string",
+        ),
+        (&repeated, "aba", Value::Null, &[a, b, a], "unknown"),
+        (&choice, "b", json!("done"), &[b], "string"),
+        (&choice, "z", json!("done"), &[], "string"),
+        (
+            sparse_action,
+            "ab",
+            json!(7),
+            &[a, ("/b/", "number")],
+            "number",
+        ),
+        (indexed_entry, "bb", json!("exit"), &[b, b], "unknown"),
+    ] {
+        let parsed = parse_spec_with_user_functions(source).expect("parse structural slots");
+        validate(&parsed).expect("validate structural slots");
+        let engine = Engine::new(compile(&parsed).expect("compile structural slots"));
+        let (result, events) = observed(|options| {
+            engine
+                .execute_value(input, options)
+                .expect("execute structural slots")
+        });
+        assert_eq!(result, value, "native result on {input:?} in {source}");
+        assert_eq!(events.len(), slots.len() + 1);
+        let base = SemanticIndex::from_utf8(
+            source.as_bytes(),
+            SemanticIndexOptions::new("structural-observation.spec", SemanticSourceDetail::Text),
+        )
+        .expect("construct structural index");
+        let derived = base.with_execution_observation(&events);
+        actual.push(
+            derived
+                .map(|index| {
+                    let response = index.query(&request);
+                    assert!(response.ok);
+                    assert_eq!(response.records.len(), slots.len() + 2);
+                    let records = &response.records;
+                    let shapes = records[1..records.len() - 1]
+                        .iter()
+                        .map(|record| {
+                            (
+                                record.source.as_ref().unwrap().excerpt.clone().unwrap(),
+                                shape_kind_path(&record.facts["value_shape"]),
+                            )
+                        })
+                        .collect::<Vec<_>>();
+                    let execution_shape = shape_kind_path(&records[0].facts["result_shape"]);
+                    let result_shape =
+                        shape_kind_path(&records.last().unwrap().facts["value_shape"]);
+                    (shapes, execution_shape, result_shape)
+                })
+                .map_err(|error| error.message),
+        );
+        let slot_shapes = slots
+            .iter()
+            .map(|(source, shape)| (source.to_string(), shape.to_string()))
+            .collect();
+        expected.push(Ok((
+            slot_shapes,
+            final_shape.to_string(),
+            final_shape.to_string(),
+        )));
+    }
+    assert_eq!(actual, expected);
+
+    let inactive = "Top::|\n /a/\n /b/\n -> Top[0] { return(7) }\n";
+    let parsed = parse_spec_with_user_functions(inactive).expect("parse inactive declaration");
+    validate(&parsed).expect("validate inactive declaration");
+    let engine = Engine::new(compile(&parsed).expect("compile inactive declaration"));
+    let (result, mut events) = observed(|options| {
+        engine
+            .execute_value("a", options)
+            .expect("execute active choice")
+    });
+    assert_eq!(result, json!(7));
+    events[0].regex_index = Some(1);
+    let index = SemanticIndex::from_utf8(
+        inactive.as_bytes(),
+        SemanticIndexOptions::new("inactive-observation.spec", SemanticSourceDetail::Text),
+    )
+    .expect("construct inactive declaration index");
+    let error = index
+        .with_execution_observation(&events)
+        .expect_err("reject inactive structural declaration");
+    assert_eq!(error.code, "semantic_index_invalid_observation");
 }
 
 #[test]

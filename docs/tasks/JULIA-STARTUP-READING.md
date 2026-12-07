@@ -935,9 +935,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Scope: `julia/test/write_vivification_contract_test.jl` lines 454-659; `julia/test_dormant/progressive_span_dispatch_authority_test.jl` lines 1-853
   Baseline evidence: 1059 fragments / 41043 bytes; ordered range SHA-256 `37a0286dea1b9ed8e5dfb7388ef5fd0ce9c0f0899819a13bcdb103ba4bc13e9c`.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Completes write injected-error identity, noncreating reads, actual initial/RHS/result/binding mutations, invocation absence/null, malformed-carrier boundaries and fresh emitted-module/CLI execution. Progressive authority derives all view/grant/cancellation/chain/execution rows and26 diagnostic contexts; nested scalar rebasing, shared resource charges, retained-view/request expiry, copied registry/result inputs and finite/node/UTF8 limits are exercised. Authority discovery remains dormant and private; final-path carrier is admitted despite the old source comment describing its former RED stage.
-  Knowledge: New progressive-parent-state-test-gap card owns exact observation mechanism and probe. Append write and progressive authority/carrier reading boundaries; write home retains full678 replay. Existing nested-grant and pattern repairs stay qualified.
-  Findings: Four authority execution-row assertions compare a fixture copy never supplied to dispatch, so they cannot detect runtime parent-state mutation. New .2.27 owns actual supported-carrier state snapshots and mutation rejection controls after startup prerequisites. Separate admitted native cursor_char_offset0 proof remains valid. No runtime corruption, new authority defect or prior repair closure is inferred.
+  Findings: .2.27 owns the parent-state coverage gap. Exact authority and evidence remain in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.52 - finish Julia source reading and own parent-state test gap`
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.52`.
@@ -1529,7 +1527,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Goal: Correlate public structural slots with typed compiled occurrences.
   Dependencies: Startup .3/.4/.5 and .1.28.
   Evidence: `docs/knowledge/julia-semantic-static-correlation-gaps.md`.
-  Children: .1 static, .2 carriers, .3 same-line, .4 observed IDs, .5 slot shapes, .6 action shapes, .7 lifecycle shapes, .8 peers, .9 AND misses, .10 repeated Perl LX.
+  Children: .1 static, .2 carriers, .3 same-line, .4 observed IDs, .5 slot shapes, .6 action shapes, .7 lifecycle shapes, .8 peers, .9 AND misses, .10 repeated Perl LX, .11 child returns.
   Acceptance: Preserve authored source, runtime indices and public record identities.
   Verification: .1/.3-.7 focused. .2 follows .8/.9.
   Commit: `pending`
@@ -1900,13 +1898,27 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge updated. .4.7 owns named selectors.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.4.5`
-  Status: `active`
+  Status: `done`
   Goal: Admit genuine Rust structural slot observations.
   Dependencies: .4.4. Before .2.16.2.
-  Evidence: Regex-only AND on ab returns "done" and emits Top[0]/[1]. The graph has no action edge for these valid structural matches.
+  Activation commit: `a4e19501af81481b510d7004d319d3d1b017baa6`.
+  Verification tier: `focused`
+  Focused checks: Native structural events, frozen graph and query, book.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Observe eligible structure, preserve exact slot source, and keep partial results conservative.
+  Verification: Eight RED and one control. Eight focused tests, neutral contract and twelve book assertions PASS.
+  Commit: `JULIA-STARTUP-READING.2.16.8.4.5: observe eligible Rust structural slots`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Native structural events fail derivation. An empty miss inherits E shape.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Only selectors contribute topology; minimum counts ignore ordered groups.
+  - [x] **FIX** — Retain eligible own slots and native ordered step counts.
+  - [x] **ADDRESSED (verified)** — Sources, sparse actions, indexed entry and partial groups agree.
+  - [x] **NO REGRESSION** — Foreign and inactive selection rejection, direct edges and frozen responses pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.4.6`
-  Status: `pending`
+  Status: `active`
   Goal: Project each Rust regex declaration on shared physical lines.
   Dependencies: .4.5. Before .2.16.2.
   Evidence: `Top -> Child[1]` over `Child:OR /a/ /b/` returns 7 on b and emits Child[1]. The index publishes one slot and rejects the observation. Separate-line control publishes both slots and derives the index. `scan_member` takes the first parsed regex only. Exact source, flags and edge ownership need grouped controls.
@@ -2190,6 +2202,14 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Dependencies: SESSION-STARTUP-READING.27.1 establishes phase and return authority.
   Priority / scheduling: After the .27.1 phase contract.
   Acceptance: Preserve minimum, cursor, completed values and native/emitted agreement. Exact omission in the mixed-slot Knowledge card.
+
+- ID: `JULIA-STARTUP-READING.2.16.11`
+  Status: `deferred`
+  Goal: Reconcile child return authority after a positive structural entry selector.
+  Dependencies: SESSION-STARTUP-READING.27.1 establishes lifecycle and return authority.
+  Priority / scheduling: After .27.1, before lifecycle carrier signoff.
+  Evidence: `docs/knowledge/rust-semantic-runtime-observation.md` records paired Perl/Rust/two-Lua controls and the Perl matching and Lua fallback sources.
+  Acceptance: Preserve the incoming slot, explicit caller return and backend parity through native and emitted paths.
 
 - ID: `JULIA-STARTUP-READING.2.17`
   Status: `active`

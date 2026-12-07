@@ -1302,9 +1302,9 @@ A completed run can return null after a miss. Execution errors end without a fin
 
 `with_execution_observation` validates the v1 contract, exact final entry event, slot topology and input identity.
 It resolves compiled slot indices to [published regex slots](../dsl/action-and-lifecycle-placement.md#filtered-matcher-positions-in-perl-lua-and-rust-observations) and rejects unpublished positions.
-Indexed and [direct edges](../dsl/action-and-lifecycle-placement.md#direct-edges-in-perl-lua-and-rust-observations) contribute compatible slot shapes. Final shapes compare the static default
-and possible early returns, with `unknown` when required selections are absent. The frozen projection adds
-execution and event records with `observed_as` relations. Queries return detached records.
+Indexed and [direct edges](../dsl/action-and-lifecycle-placement.md#direct-edges-in-perl-lua-and-rust-observations) contribute compatible slot shapes. Eligible [structural matches](../dsl/action-and-lifecycle-placement.md#structural-slot-observations-in-lua-and-rust) carry `unknown` action shapes.
+Final shapes compare the static default and possible early returns, with `unknown` if required slots or ordered groups
+are incomplete. The frozen projection adds detached execution and event records with `observed_as` relations.
 
 Direct, loaded, reconstructed-plan, generated-plan, source-emitter, traced, and untraced option-bearing routes all
 use the same authoritative slot/result seams. With no sink, they allocate no events or input digest. If a sink

@@ -137,14 +137,23 @@ pub(super) fn build(
             result_shapes.push(required_shape(edge, "Blind edge has no value shape")?);
         }
     }
-    let minimum_entry_slots = if result_rule.facts["edge_ownership"] == "action" {
-        if repetition {
-            result_rule.facts["rep_min"].as_u64().unwrap_or_default()
-        } else if !has_exit || result_rule.facts["family"] == "and" {
-            1
-        } else {
-            0
-        }
+    let ordered_step_count = static_projection
+        .ordered_step_counts
+        .get(&result_rule.id)
+        .copied()
+        .unwrap_or_default();
+    let slots_per_iteration = ordered_step_count.max(1);
+    let minimum_iterations = if matches!(
+        result_rule.facts["edge_ownership"].as_str(),
+        Some("blind" | "mixed")
+    ) {
+        0
+    } else if repetition {
+        result_rule.facts["rep_min"].as_u64().unwrap_or_default()
+    } else if ordered_step_count > 0
+        || (!has_exit && result_rule.facts["edge_ownership"] == "action")
+    {
+        1
     } else {
         0
     };
@@ -177,21 +186,27 @@ pub(super) fn build(
                         "Observed regex slot '{target_rule}[{regex_index}]' does not exist in the semantic index"
                     )));
                 };
-                let Some(edges) = edges_by_selection.get(&(rule.id.clone(), slot.id.clone()))
-                else {
+                let edges = edges_by_selection.get(&(rule.id.clone(), slot.id.clone()));
+                let structural = slot.owner_id.as_deref() == Some(rule.id.as_str())
+                    && static_projection.structural_slot_ids.contains(&slot.id);
+                if edges.is_none() && !structural {
                     return Err(invalid(format!(
                         "Observed selecting rule '{}' does not select regex slot '{target_rule}[{regex_index}]'",
                         event.rule_label
                     )));
-                };
-                let shapes = edges
-                    .iter()
+                }
+                let mut shapes = edges
+                    .into_iter()
+                    .flatten()
                     .map(|edge| required_shape(edge, "Observed selection edge has no value shape"))
                     .collect::<Result<Vec<_>, _>>()?;
+                if structural {
+                    shapes.push(value_shape("unknown"));
+                }
                 let slot_shape = common_shape(shapes.into_iter());
                 if rule.id == result_rule.id {
                     entry_slots += 1;
-                    if action_may_preempt_exit {
+                    if action_may_preempt_exit && edges.is_some() {
                         result_shapes.push(slot_shape.clone());
                     }
                 }
@@ -208,7 +223,7 @@ pub(super) fn build(
                         "Rule-result event must be the final observation event",
                     ));
                 }
-                if entry_slots >= minimum_entry_slots {
+                if (entry_slots / slots_per_iteration) as u64 >= minimum_iterations {
                     result_shape = common_shape(result_shapes.drain(..));
                 }
                 (

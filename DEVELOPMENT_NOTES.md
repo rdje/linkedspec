@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-08 — observe eligible Rust structural slots
+
+Structural evidence follows the native AND steps, action-free choice and
+compiled positive entry selectors. The observed index distinguishes
+structural source evidence from action returns and counts required ordered groups.
+
 ## 2026-12-07 — admit Rust direct slot observations
 
 Direct action edges retain their resolved compiled target as private evidence.

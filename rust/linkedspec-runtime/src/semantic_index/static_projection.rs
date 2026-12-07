@@ -4,6 +4,7 @@ use super::{
     SemanticEntrySelection, SemanticGeneratedPlanInput, SemanticIndexError, SemanticSnapshot,
     SemanticSourceMap, SemanticSourceSpan, call_projection,
 };
+use crate::engine::and_required_steps;
 use linkedspec_core::ast::{BodyElement, BodyElementKind, CallableSignature, RuleMode, SpecFile};
 use linkedspec_core::error::PortableDiagnostic;
 use linkedspec_core::expr::{Arg, CodeBlock, Expr};
@@ -101,6 +102,10 @@ pub(crate) struct SemanticStaticProjection {
     pub(super) compiled_regex_slot_ids: BTreeMap<String, BTreeMap<usize, String>>,
     #[serde(skip)]
     pub(super) direct_edge_slot_ids: BTreeMap<String, String>,
+    #[serde(skip)]
+    pub(super) structural_slot_ids: BTreeSet<String>,
+    #[serde(skip)]
+    pub(super) ordered_step_counts: BTreeMap<String, usize>,
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -220,6 +225,8 @@ fn build_compiled(
         relations: Vec::new(),
         compiled_regex_slot_ids: BTreeMap::new(),
         direct_edge_slot_ids: BTreeMap::new(),
+        structural_slot_ids: BTreeSet::new(),
+        ordered_step_counts: BTreeMap::new(),
     };
     let definition_order = parsed
         .rules
@@ -472,6 +479,7 @@ fn build_compiled(
                 .insert(selection.edge_id, target_slot_id.clone());
         }
     }
+    add_structural_observation_evidence(&mut projection, compiled);
 
     projection.relations.push(relation(
         "contains",
@@ -501,6 +509,54 @@ fn build_compiled(
     Ok(projection)
 }
 
+fn add_structural_observation_evidence(
+    projection: &mut SemanticStaticProjection,
+    compiled: &CompiledSpec,
+) {
+    let mut indexed_entries = BTreeMap::<&str, BTreeSet<usize>>::new();
+    for edge in compiled.rules.iter().flat_map(|rule| &rule.acode_dispatch) {
+        if edge.child_regex_idx > 0 {
+            indexed_entries
+                .entry(&edge.child_label)
+                .or_default()
+                .insert(edge.child_regex_idx);
+        }
+    }
+
+    for rule in &compiled.rules {
+        if !rule.bcode_dispatch.is_empty() {
+            continue;
+        }
+        let slots = &projection.compiled_regex_slot_ids[&rule.label];
+        let candidates = if rule.mode.is_and() {
+            let steps = and_required_steps(rule);
+            projection
+                .ordered_step_counts
+                .insert(rule_id(&rule.label), steps.len());
+            steps.into_iter().map(|step| step.regex_index).collect()
+        } else if rule.acode_dispatch.is_empty() {
+            slots.keys().copied().collect()
+        } else {
+            // Choice normally selects an outgoing action. A positive entry
+            // selector can also match an exact local slot before that choice.
+            indexed_entries
+                .remove(rule.label.as_str())
+                .unwrap_or_default()
+        };
+        let action_indices = rule
+            .acode_dispatch
+            .iter()
+            .map(|edge| edge.regex_idx)
+            .collect::<BTreeSet<_>>();
+        projection.structural_slot_ids.extend(
+            candidates
+                .difference(&action_indices)
+                .filter_map(|index| slots.get(index))
+                .cloned(),
+        );
+    }
+}
+
 fn build_failed(
     context: &ProjectionContext<'_>,
     snapshot: SemanticSnapshot,
@@ -514,6 +570,8 @@ fn build_failed(
         relations: Vec::new(),
         compiled_regex_slot_ids: BTreeMap::new(),
         direct_edge_slot_ids: BTreeMap::new(),
+        structural_slot_ids: BTreeSet::new(),
+        ordered_step_counts: BTreeMap::new(),
     };
     let scans = if let Some(parsed) = parsed {
         scan_rules(context.source_text, parsed)?

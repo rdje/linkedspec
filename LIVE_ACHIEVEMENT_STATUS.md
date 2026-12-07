@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Reconcile Rust structural slot observations with eligible matcher routes.
+Project Rust regex declarations that share a source line.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.16.8.4.4 admits Rust direct-edge slot events.
+JULIA-STARTUP-READING.2.16.8.4.5 admits eligible Rust structural slot events.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.16.8.4.5 projects genuine Rust structural slot events.
+JULIA-STARTUP-READING.2.16.8.4.6 restores Rust same-line regex slot coverage.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.16.8.4.5 — Admits Rust structural slots and reconciles partial ordered results.
 - JULIA-STARTUP-READING.2.16.8.4.4 — Accepts exact Rust direct slot events while preserving authored dispatch queries.
 - JULIA-STARTUP-READING.2.16.8.4.3 — Correlates compiled Rust matcher positions to public slots across filtering.
 - JULIA-STARTUP-READING.2.16.8.4.2 — Reconciles Rust observed action and lifecycle shapes and insufficient entry evidence.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.16.8.4.5 projects genuine Rust structural slot events.
 - JULIA-STARTUP-READING.2.16.8.6 — Admits native direct-edge slot events while preserving static queries and topology validation.
 - JULIA-STARTUP-READING.2.16.8.2 — Uses compatible lifecycle and slot evidence for Perl observed value shapes.
 - JULIA-STARTUP-READING.2.16.8.1 — Reports conservative Perl defaults for mixed action branches and keeps repetition arrays.
-- JULIA-STARTUP-READING.2.16.9.4 — Preserves the Perl miss and cursor while preventing a false slot-identity diagnostic.
 
 ## History
 

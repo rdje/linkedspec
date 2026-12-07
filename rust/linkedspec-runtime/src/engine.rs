@@ -130,8 +130,8 @@ fn structural_slot_identity(rule: &CompiledRule, dispatch_index: usize) -> (&str
 /// both the regex catalog and the action table: repeated references to one
 /// pattern must consume separate matches and dispatch separate actions.
 #[derive(Clone, Copy)]
-struct AndRequiredStep {
-    regex_index: usize,
+pub(crate) struct AndRequiredStep {
+    pub(crate) regex_index: usize,
     action_index: Option<usize>,
 }
 
@@ -149,7 +149,7 @@ impl AndRequiredStep {
     }
 }
 
-fn and_required_steps(rule: &CompiledRule) -> Vec<AndRequiredStep> {
+pub(crate) fn and_required_steps(rule: &CompiledRule) -> Vec<AndRequiredStep> {
     if !rule.mode.is_and() {
         return Vec::new();
     }
