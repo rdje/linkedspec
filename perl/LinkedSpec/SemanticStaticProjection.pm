@@ -470,11 +470,16 @@ sub _compiled_components {
   my $descriptor_edge = $resolved[$index];
   my $member = $edge_members[$index];
   my $source_edge = ref($member) eq 'HASH' ? $member->{edge} : {};
+  my $selector = $source_edge->{selector};
+  my $target_index;
+  if (defined $selector) {
+   $target_index = $selector =~ /\A\d+\z/ ? 0 + $selector : $descriptor_edge->{regex_index};
+  }
   push @edges, {
    order => $index,
    ownership => $descriptor_edge->{ownership},
    target => $descriptor_edge->{target},
-   target_index => $source_edge->{target_index},
+   target_index => $target_index,
    compiled_target_index => $descriptor_edge->{regex_index},
    has_block => $descriptor_edge->{block} ? 1 : 0,
    value_shape => ref($member) eq 'HASH' ? _infer_return_shape($member->{text}) : _value_shape('unknown'),
@@ -488,7 +493,7 @@ sub _compiled_components {
   next unless ref($member->{regex}) eq 'HASH';
   my $edge = $member->{edge};
   next if ref($edge) eq 'HASH'
-   && !(defined($edge->{target}) && $edge->{target} eq $label && defined($edge->{target_index}));
+   && !(defined($edge->{target}) && $edge->{target} eq $label && defined($edge->{selector}));
   push @regex_slots, {
    order => scalar(@regex_slots),
    pattern => $member->{regex}{pattern},
@@ -704,7 +709,7 @@ sub _finish_member {
  return unless ref($rule) eq 'HASH' && ref($member) eq 'HASH';
  my $text = substr($source_text, $member->{start}, $member->{end} - $member->{start});
  my $regex = _leading_regex($text);
- my $edge = _edge_fields($text);
+ my $edge = _edge_fields($text, $regex && defined($regex->{name}) ? $regex->{end} : 0);
  my $action_block = _edge_action_block($text, $member->{start}, $edge);
  my $lifecycle_marker;
  $lifecycle_marker = $1 if $text =~ /\A(?:\s*)(I|E|EX|IT|LX|LS|LE)\s*\{/s;
@@ -721,22 +726,24 @@ sub _finish_member {
 
 sub _leading_regex {
  my ($text) = @_;
- return undef unless $text =~ /\A\s*\/((?:\\.|[^\/])*)\/([A-Za-z]*)/s;
- return { pattern => $1, flags => $2 // '' }
+ return undef unless $text =~ /\A\s*(?:([^ \t=\r\n{}()\[\]\/"']+)[ \t]*=[ \t]*)?\/((?:\\.|[^\/])*)\/([A-Za-z]*)/s;
+ return { name => $1, pattern => $2, flags => $3 // '', end => $+[0] }
 }
 
 sub _edge_fields {
- my ($text) = @_;
- if ($text =~ /(?:->|=>)\s*(\w+)(?:\s*\[\s*(\d+)\s*\])?/s) {
+ my ($text, $start) = @_;
+ pos($text) = $start;
+ if ($text =~ /(->|=>)\s*(\w+)(?:\s*\[\s*([^\]\s]+)\s*\])?/sg) {
   return {
-   target => $1,
-   target_index => defined($2) ? 0 + $2 : undef,
-   ownership => index($&, '->') >= 0 ? 'action' : 'blind',
+   target => $2,
+   selector => $3,
+   ownership => $1 eq '->' ? 'action' : 'blind',
    target_end => $+[0],
   }
  }
+ return undef if $start;
  if ($text =~ /\A\s*(\w+)\b/s && $text !~ /\A\s*(?:I|E|EX|IT|LX|LS|LE)\s*\{/s) {
-  return { target => $1, target_index => undef, ownership => undef, target_end => $+[0] }
+  return { target => $1, selector => undef, ownership => undef, target_end => $+[0] }
  }
  return undef
 }

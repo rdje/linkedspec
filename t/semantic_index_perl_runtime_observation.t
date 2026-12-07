@@ -666,4 +666,59 @@ SPEC
   'semantic_index_invalid_observation', 'a filtered target mismatch is structured');
 };
 
+subtest 'named matchers preserve compiled selections and exact source' => sub {
+ my $unicode_name = "e\x{301}";
+ my @cases = (
+  ['cross-rule name', "Top::|\n /x/ -> Child[second] { return(7) }\n\nChild:OR\n /x/\n second = /y/\n",
+   'y', 'Child', 1, 'y', 'second = /y/'],
+  ['distinct Unicode names with duplicate patterns',
+   "Top::|\n -> Child[$unicode_name] { return(7) }\n\nChild:OR\n \x{e9}=/x/\n $unicode_name = /x/\n",
+   'x', 'Child', 1, 'x', "$unicode_name = /x/"],
+  ['same-line self selection', "Top::|\n name=/y/ -> Top[name] { return(7) }\n",
+   'y', 'Top', 0, 'y', 'name=/y/ -> Top[name] { return(7) }'],
+  ['separate self selection', "Top::|\n name=/y/\n -> Top[name] { return(7) }\n",
+   'y', 'Top', 0, 'y', 'name=/y/'],
+ );
+ my ($get_case) = grep { $_->{id} eq 'graph_duplicate_regex_text' } @{$contract->{query_cases}};
+ my ($relations_case) = grep { $_->{id} eq 'graph_reverse_dispatch' } @{$contract->{query_cases}};
+ foreach my $case (@cases) {
+  my ($name, $spec, $input, $target, $ordinal, $pattern, $excerpt) = @$case;
+  my $index = LinkedSpec::semantic_index(
+   \$spec,
+   logical_name => 'named-slot.spec',
+   source_detail_ceiling => 'text',
+  );
+  my $edge_id = 'edge:rule:Top:0';
+  my $slot_id = "regex:rule:$target:$ordinal";
+  my $get = clone_plain($get_case->{request});
+  $get->{subjects} = [$edge_id, $slot_id];
+  my %records = map { $_->{id} => $_ } @{$index->query($get)->{records}};
+  is($records{$edge_id}{facts}{source_form}, 'indexed', "$name edge retains selector form");
+  is($records{$slot_id}{facts}{pattern}, $pattern, "$name projects the compiled matcher");
+  is($records{$slot_id}{source}{excerpt}, $excerpt, "$name publishes the authored slot source");
+
+  my $relations = clone_plain($relations_case->{request});
+  $relations->{subjects} = [$edge_id];
+  $relations->{direction} = 'outgoing';
+  $relations->{relation_kinds} = ['selects_regex'];
+  is_deeply([map { $_->{to_id} } @{$index->query($relations)->{relations}}],
+   [$slot_id], "$name relation resolves the target slot");
+
+  my @events;
+  my $parser = LinkedSpec::Get(\$spec);
+  is($parser->(\$input, {semantic_observation_sink => sub { push @events, $_[0] }}),
+   7, "$name preserves the native result");
+  is_deeply([@{$events[0]}{qw(target_rule regex_index position)}],
+   [$target, $ordinal, 1], "$name preserves the native selection");
+  my $derived = eval { $index->with_execution_observation(\@events) };
+  ok($derived, "$name derives an observed index") or do { diag($@); next };
+  my $runtime = clone_plain($runtime_case->{request});
+  $runtime->{source}{detail} = 'text';
+  my ($observed) = grep { ($_->{facts}{event_kind} // '') eq 'regex_slot_selected' }
+   @{$derived->query($runtime)->{records}};
+  is($observed->{source}{excerpt}, $excerpt, "$name observation resolves the exact source");
+  is_deeply(shape_kinds($observed->{facts}{value_shape}), ['number'], "$name observation retains action shape");
+ }
+};
+
 done_testing;

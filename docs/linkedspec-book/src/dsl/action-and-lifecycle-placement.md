@@ -299,9 +299,26 @@ Name:AND
 ```
 
 `Name[2]` follows authored position; `Name[value]` follows stable exact identity if declarations are reordered.
-Both retain their authored selector kind across all five backends and six runtime routes. This language/runtime
-contract is current; outward descriptor, semantic, MCP, and CLI schemas remain intentionally unchanged and do not
-expose the selector syntax. The dot before a fluent method chain remains mandatory after every selector form.
+Both retain their authored selector kind across all five backends and six runtime routes. The dot before a fluent
+method chain remains mandatory after every selector form.
+
+In Perl semantic queries, numeric and named selectors both produce an `indexed`
+edge related to its resolved slot. At `text` source detail, the slot and edge
+excerpts show the exact authored name. For example:
+
+```spec
+Top::|
+ -> Child[second] { return(7) }
+
+Child:OR
+ /x/
+ second = /y/
+```
+
+Input `y` returns `7`. The edge selects `regex:rule:Child:1` and the slot
+observation retains `second = /y/` as source. Reordering the declarations
+moves the slot's ordinal while `Child[second]` still targets the same named
+matcher. The response uses the existing v1 records and relations.
 
 Use an action edge when:
 

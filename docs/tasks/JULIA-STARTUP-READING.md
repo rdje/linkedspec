@@ -590,9 +590,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction; existing Unicode classifier/routes and original frontend testsets with exact helper selection; eighteen lexical controls, neutral Unicode regeneration; prior-task/source/history preservation, Knowledge, memory, book and normal doctrines.
   Canonical trigger: `none` — ordinary source-reading evidence; no source, contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Completes named/ordinary regex, action/blind/bare edge, lifecycle, capture/split/conditional/fluent member dispatch; attached conditions and block remainder origins; standalone I normalization; brace/parenthesis/quote/regex helper roles and byte/scalar substring handling. Body fluents discard returned suffixes, compact extraction counts literal parentheses, and outer brace scanning lacks regex state. EOF preserves source for downstream balance rejection. Unicode17 contract metadata and all806 XID_Continue ranges from ASCII digits through E01EF are read; the closing delimiter and classifier functions after822 are unread.
-  Knowledge: New docs/knowledge/julia-spec-lexical-boundary-defects.md preserves exact18-case116-assertion replay, positive EOF boundaries and1979 existing assertions. Parser and Unicode facts gain dated evidence; .2.19 source-loss evidence and shared .52.2/.54.3 are extended without erasing prior claims.
-  Findings: .2.19/.2.19.1 now cover lower body-fluent adapter loss and empty/partial methods; new .2.20.1/.2 own compact argument lexical state and .2.21.1/.2 own outer regex braces/downstream balance/public proof. No new missing-brace acceptance defect: both EOF twins reject. All prior Julia/shared/startup repairs remain pending; no CLI/MCP/emitted or fresh counterpart diagnostic result is claimed.
+  Lexical findings and controls: docs/knowledge/julia-spec-lexical-boundary-defects.md. Reading below.
   Commit: `JULIA-STARTUP-READING.1.31 - complete parser reading and own literal boundary repairs`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.31`.
@@ -1693,7 +1691,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Status: `active`
   Goal: Restore cross-backend parity for conservative semantic shapes.
   Dependencies: .2.16.7.
-  Children: .1/.2 Perl shapes, .3 Lua, .4 Rust, .5 Dart, .6 Perl direct edges, .7/.8 Perl slot projection.
+  Children: .1/.2 Perl shapes, .3 Lua, .4 Rust, .5 Dart, .6 Perl direct edges, .7-.9 Perl slot projection.
   Acceptance: Reconcile peer shapes against direct results and typed observations.
   Verification: `pending`
   Commit: `pending`
@@ -1773,15 +1771,35 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.7`
-  Status: `active`
+  Status: `done`
   Goal: Project Perl's named regex slots and authored selectors.
   Dependencies: .8.6. Repair before .2.16.2.
   Evidence: docs/knowledge/perl-semantic-runtime-observation.md.
+  Activation commit: `9c9ffbe8547f1ef8ee1a457e1543403ddebde696`.
+  Verification tier: `focused`
+  Focused checks: LinkedSpec::Get, static and runtime named queries, frozen responses and book.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Verification: 20 RED/8 controls, 36 corrected assertions, 133 groups and 11 book assertions PASS.
+  Commit: `JULIA-STARTUP-READING.2.16.8.7: project Perl named regex selections`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Named slots vanish from the Perl graph.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Static scanning misses named syntax.
+  - [x] **FIX** — Retain named declarations and use resolved ordinals.
+  - [x] **ADDRESSED (verified)** — Queries and events identify exact named source.
+  - [x] **NO REGRESSION** — Native results, numeric selectors and frozen responses pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.8`
-  Status: `pending`
+  Status: `active`
   Goal: Correlate Perl compiled slots after filtering cross-rule parent matchers.
   Dependencies: .8.6/.7. Repair before .2.16.2.
+  Evidence: docs/knowledge/perl-semantic-runtime-observation.md.
+
+- ID: `JULIA-STARTUP-READING.2.16.8.9`
+  Status: `pending`
+  Goal: Project separate Perl regex slots authored on the same line.
+  Dependencies: .8.7/.8. Repair before .2.16.2.
   Evidence: docs/knowledge/perl-semantic-runtime-observation.md.
 
 - ID: `JULIA-STARTUP-READING.2.16.9`

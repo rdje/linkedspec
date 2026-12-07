@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-07 — project Perl named regex selections
+
+Perl recognizes named declarations in static source and uses the compiled
+ordinal for named selectors. Focused proof distinguishes Unicode names
+that share a regex pattern. Task `.2.16.8.9` tracks adjacent declarations.
+
 ## 2026-12-07 — admit exact Perl direct slot observations
 
 The Perl index retains private compiler-resolved direct slot ids when

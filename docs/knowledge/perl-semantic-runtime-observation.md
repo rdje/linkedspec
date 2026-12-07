@@ -17,7 +17,7 @@ answers:
   - "how does Perl derive an observed result or shared slot shape"
   - "why can a Perl direct edge produce a rejected native observation"
 date: 2026-12-07
-status: observed shapes and direct edge correlation verified with focused checks
+status: observed shapes, direct edges, and named selectors verified with focused checks
 tags: [perl, semantic-introspection, runtime, observation, immutability, generated-source, trace, diagnostics]
 evidence: perl/LinkedSpec/RuntimeSemanticObservation.pm; perl/LinkedSpec/SemanticRuntimeProjection.pm; perl/LinkedSpec/HandlerVariantEmitter.pm; perl/LinkedSpec/Compiler.pm; t/semantic_index_perl_runtime_observation.t; FUTURE-PARITY-BACKLOG.10.3.5
 reverify: bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/semantic_index_perl_runtime_observation.t
@@ -109,15 +109,31 @@ produce the same accepted slot, number shape and `/x/` source. A sibling,
 unrelated target or filtered matcher with shifted public ordering still
 returns the structured invalid-observation error.
 
-Two source projection gaps need separate repairs. With `second=/y/` in
-Child and `-> Child[second]`, parsing y returns 7 and emits Child slot 1.
-The Perl static scanner's `_leading_regex` only accepts a leading slash,
-and `_edge_fields` only recognizes numeric bracket selectors. The named
-slot is absent from the query graph and observation cannot resolve it.
-`.2.16.8.7` owns named slots and selectors.
+### Named slots and selectors
+
+At `9c9ffbe85`, `second=/y/` in Child with `-> Child[second]` returned 7 and
+emitted Child slot 1. The Perl scanner's `_leading_regex` accepted only a
+leading slash. `_edge_fields` saw only numeric bracket selectors. The
+named slot was missing in the static graph, and derivation rejected it.
+
+`.2.16.8.7` scans named declarations and uses the compiler-resolved slot for
+the written named selector. The graph exposes the existing `indexed` form
+and exact source ranges. A named declaration by itself does not become an
+edge. The focused case with duplicate `/x/` patterns and distinct Unicode
+spellings `é` and `e` followed by U+0301 resolves the latter to slot 1.
+Separate and same-line self-edges retain the same shape and target source.
+
+### Filtered compiled slots
 
 With Child's `/x/ -> Other[0] { return(5) }` before `/y/`, direct dispatch
 on x returns 7 and emits Child slot 0. The compiled slots are x then y.
 `_compiled_components` excludes the cross-rule matcher and numbers the
 remaining y as public slot 0. Reusing the raw compiled ordinal would give
 the observation y's source. `.2.16.8.8` owns exact correlation after filtering.
+
+Putting `/x/ second=/y/` on one physical line in Child keeps both compiled
+slots and native selection of `Child[1]` on y. The static source scan records
+one member for the line and publishes x only. Derivation rejects the genuine
+slot 1 event. With the declarations on separate lines, both records appear
+and derivation succeeds after .8.7. Leaf `.2.16.8.9` owns separate source
+occurrences for declarations sharing a line.
