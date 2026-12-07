@@ -588,6 +588,119 @@ fn observed_result_shapes_consider_compatible_returns() {
 }
 
 #[test]
+fn filtered_matchers_preserve_static_and_observed_compiled_positions() {
+    let mut slot_query = SemanticQuery::new(SemanticQueryOperation::List);
+    slot_query.record_kinds.push("regex_slot".into());
+    slot_query.source.detail = SemanticSourceDetail::Text;
+    let mut edge_query = SemanticQuery::new(SemanticQueryOperation::Relations);
+    edge_query.subjects.push("edge:rule:Top:0".into());
+    edge_query.budget.max_depth = 1;
+    let mut event_query = SemanticQuery::new(SemanticQueryOperation::Get);
+    event_query.subjects.push("event:execution:0:0".into());
+    event_query.source.detail = SemanticSourceDetail::Text;
+    let mut evidence_query = edge_query.clone();
+    evidence_query.subjects = vec!["execution:0".into()];
+
+    for (compiled_index, input, published_slot) in [
+        (0, "x", None),
+        (1, "y", Some("regex:rule:Child:0")),
+        (2, "z", Some("regex:rule:Child:1")),
+    ] {
+        let source = format!(
+            "Top::|\n -> Child[{compiled_index}] {{ return(7) }}\n\
+             Child:OR\n /x/ -> Other[0] {{ return(5) }}\n /y/\n /z/\nOther:OR /a/\n"
+        );
+        let parsed = parse_spec_with_user_functions(&source).expect("parse filtered matcher case");
+        validate(&parsed).expect("validate filtered matcher case");
+        let compiled = compile(&parsed).expect("compile filtered matcher case");
+        assert_eq!(
+            compiled.find("Child").unwrap().regex_patterns,
+            ["x", "y", "z"]
+        );
+        let engine = Engine::new(compiled);
+        let (result, mut events) = observed(|options| {
+            engine
+                .execute_value(input, options)
+                .expect("execute indexed edge")
+        });
+        assert_eq!(result, json!(7));
+        assert_eq!(events.len(), 2);
+        assert_eq!(events[0].target_rule.as_deref(), Some("Child"));
+        assert_eq!(events[0].regex_index, Some(compiled_index));
+
+        let index = SemanticIndex::from_utf8(
+            source.as_bytes(),
+            SemanticIndexOptions::new("filtered-matcher.spec", SemanticSourceDetail::Text),
+        )
+        .expect("a filtered matcher must not prevent static index construction");
+        let slots = index.query(&slot_query);
+        assert!(slots.ok);
+        let child_slots = slots
+            .records
+            .iter()
+            .filter(|row| row.owner_id.as_deref() == Some("rule:Child"));
+        let child_slots = child_slots
+            .map(|row| (row.id.as_str(), row.order, row.facts["pattern"].as_str()))
+            .collect::<Vec<_>>();
+        assert_eq!(
+            child_slots,
+            [
+                ("regex:rule:Child:0", 0, Some("y")),
+                ("regex:rule:Child:1", 1, Some("z")),
+            ]
+        );
+
+        let relations = index.query(&edge_query);
+        assert!(relations.ok);
+        assert!(
+            relations
+                .relations
+                .iter()
+                .any(|row| { row.kind == "dispatches_to" && row.to_id == "rule:Child" })
+        );
+        let selections = relations
+            .relations
+            .iter()
+            .filter(|row| row.kind == "selects_regex");
+        assert_eq!(
+            selections.map(|row| row.to_id.as_str()).collect::<Vec<_>>(),
+            published_slot.into_iter().collect::<Vec<_>>()
+        );
+
+        if let Some(slot_id) = published_slot {
+            let observed = index
+                .with_execution_observation(&events)
+                .expect("derive retained slot");
+            let response = observed.query(&event_query);
+            assert!(response.ok);
+            let event = &response.records[0];
+            assert_eq!(event.facts["value_shape"]["kind"], "number");
+            let excerpt = event
+                .source
+                .as_ref()
+                .and_then(|source| source.excerpt.as_deref());
+            assert_eq!(excerpt, Some(format!("/{input}/").as_str()));
+            let evidence = observed.query(&evidence_query);
+            assert!(evidence.ok);
+            assert!(
+                evidence
+                    .relations
+                    .iter()
+                    .any(|row| row.kind == "observed_as"
+                        && row.to_id == "event:execution:0:0"
+                        && row.evidence_ids == [slot_id])
+            );
+
+            events[0].regex_index = Some(compiled_index - 1);
+        }
+        let error = index
+            .with_execution_observation(&events)
+            .expect_err("reject hidden or wrong compiled matcher");
+        assert_eq!(error.code, "semantic_index_invalid_observation");
+    }
+}
+
+#[test]
 fn failed_execution_never_claims_a_completed_rule_result() {
     let (options, events) = observing_options();
     let options = options.with_entry_rule("Missing");

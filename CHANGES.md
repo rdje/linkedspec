@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-07 — correlate filtered Rust matcher positions
+
+Rust static edges and observed slots now resolve through compiled positions
+when a preceding matcher is filtered from the public index.
+
 ## 2026-12-07 — reconcile Rust observed result shapes
 
 Rust observed queries compare compatible action and lifecycle returns.

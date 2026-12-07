@@ -1296,11 +1296,12 @@ assert!(runtime_index.snapshot().has_execution);
 ```
 
 `RuntimeSemanticObservationEvent` has a closed `regex_slot_selected` / `rule_result` kind vocabulary. Slot events
-carry executing rule, authored target rule, zero-based slot index, and post-match Unicode-scalar position. The final
+carry executing rule, target rule, zero-based compiled slot index, and post-match Unicode-scalar position. The final
 entry event carries position, `succeeded` status and `input:sha256:<lowercase hex>` over the exact UTF-8 input.
 A completed run can return null after a miss. Execution errors end without a final event.
 
 `with_execution_observation` validates the v1 contract, exact final entry event, slot topology and input identity.
+It resolves compiled slot indices to [published regex slots](../dsl/action-and-lifecycle-placement.md#filtered-matcher-positions-in-perl-lua-and-rust-observations) and rejects unpublished positions.
 Slot shapes compare compatible selecting edges. Final shapes compare the static default and possible early
 returns, with `unknown` when required selections are absent. The new frozen projection adds execution and event
 records with `observed_as` relations. Each query returns detached records.

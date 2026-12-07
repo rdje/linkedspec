@@ -887,9 +887,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Scope: `julia/test/staged_ast_enrichment_contract_test.jl` lines 800-2299
   Baseline evidence: 1500 fragments / 62034 bytes; ordered range SHA-256 `392dad07b63af70a34619bae3739bda164187fd9ee28bf749e065de702af0a4c`.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Completes four-carrier fresh-seed execution, typed direct/derived provenance and invalid annotation checks; frozen resolution/narrowing, callback binding and logical cache identities; complete-depth target preflight, four stitching/three failure policies, fresh sibling contexts, noncached child failures, finite/cyclic/live-key result checks and private/registered consumer boundaries. Breadth-first callbacks inherit lineage, share cumulative resources and map returned markers through all stitch destinations. Recursive-denial test begins2205 and remains partial through2299.
-  Knowledge: New staged-result-isolation-test-gap card records exact source mechanism, aliased control and actual eight-result mutation replay. Qualify the carrier card's historical cross-result claim and append bounded source/test evidence to marker, current-depth and recursive homes. Recursive home records the fifteen-testset450 replay; no incomplete denial suffix is executed.
-  Findings: Confirmed test-coverage gap at staged consumer859–861: mutating deepcopy(first(all_values)) cannot detect aliases among returned values. It passes eight deliberately shared results. Actual AST roots are distinct and direct mutations preserve all seven siblings in the controlled eight-result fixture. New .2.26 owns direct-result, nested/fresh-execution and counterpart coverage after startup prerequisites. No runtime aliasing defect or prior repair closure is inferred. Diagnostic-byte .2.14, registry .2.13 and recognition .2.3 qualifications remain.
+  Findings: .2.26 owns the staged-result isolation coverage gap. Exact authority and evidence remain in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.49 - read staged authority and own isolation test gap`
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.49`.
@@ -905,9 +903,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Scope: `julia/test/staged_ast_enrichment_contract_test.jl` lines 2300-2568; `julia/test/standalone_lifecycle_block_contract_test.jl` lines 1-155; `julia/test/typed_source_location_contract_test.jl` lines 1-449; `julia/test/unicode_rule_label_classifier_test.jl` lines 1-62; `julia/test/unicode_rule_label_identity_routes_test.jl` lines 1-347; `julia/test/unicode_rule_label_negative_isolation_test.jl` lines 1-218
   Baseline evidence: 1500 fragments / 54647 bytes; ordered range SHA-256 `b7206b21f4f0cb2923ecb0a75f76189431cf6bfea386809d800c7c51a1fc21f5`.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Completes cumulative staged call/node/step denials and ephemeral safe-point/direct-or-derived source projection tests; truncation sentinel fixtures do not close diagnostic-byte .2.14. Lifecycle twins compare normalization/provenance and execute native/reconstructed/generated plans, with emitted-source nonemptiness only. Typed values cover scalar/byte coordinates, copied authority, four diagnostics, actual projection-row mutation and three carriers. Unicode identity adds exact ten-label order/keys, fresh emitted host, strict loading, primary commands and diagnostic/trace identity. Negative external AST matrix is read through its first complete testset, then token tests partially through218.
-  Knowledge: Append exact bounded evidence to recursive staged, lifecycle audit, source-value and Unicode preflight homes; source-value home retains the complete focused replay.
-  Findings: No new runtime defect or repair closure. Permanent result-isolation .2.26 and prior lexical, selector, registry and diagnostic gaps remain open; partial negative-isolation suite is excluded from execution.
+  Findings: No new defect or repair closure. Exact staged, lifecycle, source-value and Unicode evidence is in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.50 - complete staged source and Unicode identity reading`
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.50`.
@@ -1866,13 +1862,27 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge updated. Topology repairs have owners.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.4.3`
-  Status: `active`
+  Status: `done`
   Goal: Restore Rust static and observed correlation across filtered matchers.
   Dependencies: .4.2. Before .2.16.2.
-  Evidence: Native Child[1] on y returns 7. Compiled Child has x,y. Static correlation compares the retained y with compiled position 0 and rejects the index.
+  Activation commit: `13627299303045f2bb4f9963a48e3c75c2c1602b`.
+  Verification tier: `focused`
+  Focused checks: Native slots, exact static and runtime queries, and book.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Preserve dense public order and prove static and observed slots against compiled positions.
+  Verification: Baseline construction RED after native controls. Three native route cases, five focused tests, neutral contract and five book assertions PASS.
+  Commit: `JULIA-STARTUP-READING.2.16.8.4.3: correlate filtered Rust matcher positions`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Native parser returns 7 but static construction fails after a filtered matcher.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Static correlation uses dense public order to read compiled positions.
+  - [x] **FIX** — Retain exact compiled declaration indices for published slots.
+  - [x] **ADDRESSED (verified)** — Indexed edges and observations agree on `/y/` and `/z/`.
+  - [x] **NO REGRESSION** — Reject hidden and wrong positions. Frozen models and digest pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated. .4.6 owns grouped declarations.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.4.4`
-  Status: `pending`
+  Status: `active`
   Goal: Admit Rust direct-edge slot events through exact compiled evidence.
   Dependencies: .4.3. Before .2.16.2.
   Evidence: Top -> Child returns 7 on x and emits Child[0]; the indexed-only observation rejects it.
@@ -1882,6 +1892,12 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Goal: Admit genuine Rust structural slot observations.
   Dependencies: .4.4. Before .2.16.2.
   Evidence: Regex-only AND on ab returns "done" and emits Top[0]/[1]. The graph has no action edge for these valid structural matches.
+
+- ID: `JULIA-STARTUP-READING.2.16.8.4.6`
+  Status: `pending`
+  Goal: Project each Rust regex declaration on shared physical lines.
+  Dependencies: .4.5. Before .2.16.2.
+  Evidence: `Top -> Child[1]` over `Child:OR /a/ /b/` returns 7 on b and emits Child[1]. The index publishes one slot and rejects the observation. Separate-line control publishes both slots and derives the index. `scan_member` takes the first parsed regex only. Exact source, flags and edge ownership need grouped controls.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.5`
   Status: `pending`

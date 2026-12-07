@@ -97,6 +97,8 @@ pub(crate) struct SemanticStaticProjection {
     pub(crate) source_refs: BTreeMap<String, SemanticSourceReference>,
     pub(crate) records: Vec<SemanticRecord>,
     pub(crate) relations: Vec<SemanticRelation>,
+    #[serde(skip)]
+    pub(super) compiled_regex_slot_ids: BTreeMap<String, BTreeMap<usize, String>>,
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -124,6 +126,7 @@ struct ScannedMember<'a> {
 struct ScannedRegex<'a> {
     pattern: &'a str,
     flags: String,
+    line: usize,
 }
 
 #[derive(Debug)]
@@ -203,6 +206,7 @@ fn build_compiled(
         source_refs: BTreeMap::new(),
         records: Vec::new(),
         relations: Vec::new(),
+        compiled_regex_slot_ids: BTreeMap::new(),
     };
     let definition_order = parsed
         .rules
@@ -234,6 +238,7 @@ fn build_compiled(
     projection.records.push(source_record());
 
     let mut record_sources = BTreeMap::<String, Option<String>>::new();
+    let mut indexed_selections = Vec::new();
     for (rule_order, compiled_rule) in compiled.rules.iter().enumerate() {
         let parsed_rule = parsed
             .rules
@@ -283,10 +288,12 @@ fn build_compiled(
         ));
 
         let regex_slots = project_regex_slots(scan, compiled_rule)?;
-        for (slot_order, (member, regex)) in regex_slots.iter().enumerate() {
+        let mut compiled_slot_ids = BTreeMap::new();
+        for (slot_order, (compiled_index, member, regex)) in regex_slots.iter().enumerate() {
             let slot_id = format!("regex:{id}:{slot_order}");
             let source = register_source(&mut projection, context, &slot_id, member.range)?;
             record_sources.insert(slot_id.clone(), Some(source.clone()));
+            compiled_slot_ids.insert(*compiled_index, slot_id.clone());
             projection.records.push(record(
                 &slot_id,
                 "regex_slot",
@@ -303,6 +310,9 @@ fn build_compiled(
                 }),
             ));
         }
+        projection
+            .compiled_regex_slot_ids
+            .insert(compiled_rule.label.clone(), compiled_slot_ids);
 
         for (edge_order, edge) in edges.iter().enumerate() {
             let edge_id = format!("edge:{id}:{edge_order}");
@@ -414,16 +424,25 @@ fn build_compiled(
                 ));
             }
             if let Some(slot) = edge.target_index {
-                let target_slot_id = format!("regex:{target_rule_id}:{slot}");
-                projection.relations.push(relation(
-                    "selects_regex",
-                    &edge_id,
-                    &target_slot_id,
-                    edge_order,
-                    source,
-                    Vec::new(),
-                ));
+                indexed_selections.push((edge_id, edge.target, slot, edge_order, source));
             }
+        }
+    }
+
+    for (edge_id, target, slot, order, source) in indexed_selections {
+        if let Some(target_slot_id) = projection
+            .compiled_regex_slot_ids
+            .get(target)
+            .and_then(|slots| slots.get(&slot))
+        {
+            projection.relations.push(relation(
+                "selects_regex",
+                &edge_id,
+                target_slot_id,
+                order,
+                source,
+                Vec::new(),
+            ));
         }
     }
 
@@ -466,6 +485,7 @@ fn build_failed(
         source_refs: BTreeMap::new(),
         records: Vec::new(),
         relations: Vec::new(),
+        compiled_regex_slot_ids: BTreeMap::new(),
     };
     let scans = if let Some(parsed) = parsed {
         scan_rules(context.source_text, parsed)?
@@ -750,9 +770,16 @@ fn project_edges<'a>(
 fn project_regex_slots<'a>(
     scan: &'a ScannedRule<'a>,
     compiled: &CompiledRule,
-) -> Result<Vec<(&'a ScannedMember<'a>, &'a ScannedRegex<'a>)>, SemanticIndexError> {
-    let slots = scan
-        .members
+) -> Result<Vec<(usize, &'a ScannedMember<'a>, &'a ScannedRegex<'a>)>, SemanticIndexError> {
+    // The scanner retains the first regex on a physical member line. Its
+    // compiled position is independent of which matchers the graph publishes.
+    let mut first_slot_by_line = BTreeMap::new();
+    for slot in &compiled.regex_slots {
+        first_slot_by_line
+            .entry(slot.line)
+            .or_insert(slot.regex_index);
+    }
+    scan.members
         .iter()
         .filter_map(|member| {
             let regex = member.regex.as_ref()?;
@@ -763,17 +790,27 @@ fn project_regex_slots<'a>(
                     .any(|edge| edge.target == compiled.label && edge.target_index.is_some());
             retained.then_some((member, regex))
         })
-        .collect::<Vec<_>>();
-    for (index, (_, regex)) in slots.iter().enumerate() {
-        if compiled.regex_patterns.get(index).map(String::as_str) != Some(regex.pattern) {
-            return Err(correlation_error(
-                "authored and compiled regex-slot identities differ",
-                &compiled.label,
-            )
-            .with_field("slot", index));
-        }
-    }
-    Ok(slots)
+        .map(|(member, regex)| {
+            let index = first_slot_by_line
+                .get(&regex.line)
+                .copied()
+                .ok_or_else(|| {
+                    correlation_error(
+                        "authored regex slot has no compiled declaration",
+                        &compiled.label,
+                    )
+                    .with_field("line", regex.line)
+                })?;
+            if compiled.regex_patterns.get(index).map(String::as_str) != Some(regex.pattern) {
+                return Err(correlation_error(
+                    "authored and compiled regex-slot identities differ",
+                    &compiled.label,
+                )
+                .with_field("slot", index));
+            }
+            Ok((index, member, regex))
+        })
+        .collect()
 }
 
 fn project_lifecycles<'a>(
@@ -849,6 +886,7 @@ fn scan_member<'a>(
         BodyElementKind::Regex { pattern, .. } => Some(ScannedRegex {
             pattern,
             flags: leading_regex_flags(text),
+            line: element.line,
         }),
         _ => None,
     });

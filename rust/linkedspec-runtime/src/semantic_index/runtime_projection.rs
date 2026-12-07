@@ -75,18 +75,6 @@ pub(super) fn build(
         .filter(|item| item.kind == "rule")
         .filter_map(|item| item.name.as_ref().map(|name| (name.clone(), item.clone())))
         .collect::<BTreeMap<_, _>>();
-    let slot_by_key = static_projection
-        .records
-        .iter()
-        .filter(|item| item.kind == "regex_slot")
-        .filter_map(|item| {
-            let owner = item
-                .owner_id
-                .as_ref()
-                .and_then(|owner_id| record_by_id.get(owner_id))?;
-            Some(((owner.name.clone()?, item.order), item.clone()))
-        })
-        .collect::<BTreeMap<_, _>>();
     let mut edges_by_selection: BTreeMap<_, Vec<_>> = BTreeMap::new();
     for selection in static_projection
         .relations
@@ -178,7 +166,12 @@ pub(super) fn build(
                     .as_ref()
                     .expect("slot event schema was validated");
                 let regex_index = event.regex_index.expect("slot event schema was validated");
-                let Some(slot) = slot_by_key.get(&(target_rule.clone(), regex_index)) else {
+                let Some(slot) = static_projection
+                    .compiled_regex_slot_ids
+                    .get(target_rule)
+                    .and_then(|slots| slots.get(&regex_index))
+                    .and_then(|slot_id| record_by_id.get(slot_id))
+                else {
                     return Err(invalid(format!(
                         "Observed regex slot '{target_rule}[{regex_index}]' does not exist in the semantic index"
                     )));

@@ -10,6 +10,8 @@ answers:
   - "does Rust semantic static projection leak CompiledSpec or paths"
   - "what proves Rust graph privacy failed and runtime-static semantics"
   - "can Rust explain entry selection for a single rule or a spec with functions"
+  - "how does Rust correlate filtered compiled matchers to public regex slots"
+  - "why does Rust omit regex declarations that share a source line"
 date: 2026-09-07
 status: current private static foundation consumed through admitted public static/runtime query
 tags: [rust, semantic-introspection, records, relations, source-map, diagnostics, privacy, immutability]
@@ -107,3 +109,22 @@ Disagreement yields unknown. Explicit repetition keeps its array, and a
 known `E` return still supplies the static default. Run the
 `static_rule_default_considers_every_action_branch` test in the native
 `semantic_index_runtime_observation` suite to reverify the nine cases.
+
+## December 7 filtered and grouped matchers
+
+At `136272993`, the parser returns 7 for `Top -> Child[1]` on `y` if
+`Child` has `/x/ -> Other[0]` followed by `/y/`. The public constructor
+fails while comparing retained `/y/` to compiled position 0. The private
+projection now binds each published slot to its compiled declaration row.
+Indexed edges and observed events reuse that binding. Public slot order
+stays dense. Hidden and wrong positions have no valid observation evidence.
+The focused test `filtered_matchers_preserve_static_and_observed_compiled_positions`
+in `semantic_index_runtime_observation` checks native and public behavior.
+
+`JULIA-STARTUP-READING.2.16.8.4.6` owns the grouped declaration gap. Use
+`Top::|\n -> Child[1] { return(7) }\nChild:OR /a/ /b/\n` and input `b`.
+Both the grouped form and a separate-line control return 7 and emit
+`Child[1]`. The grouped form publishes one slot and no indexed selection,
+then rejects the native event. The separate-line form publishes both slots
+and derives the observed index. `scan_member` retains only the first
+parsed regex per physical line, omitting later declarations and their spans.

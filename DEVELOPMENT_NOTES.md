@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-07 — correlate filtered Rust matcher positions
+
+The private compiled-position map preserves public structural order and rejects
+hidden or mismatched slot observations. The same-line declaration omission
+has a paired native control and repair owner `.2.16.8.4.6`.
+
 ## 2026-12-07 — reconcile Rust observed result shapes
 
 Rust observations now compare compatible slot and final return evidence.
