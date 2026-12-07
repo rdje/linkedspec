@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-07 — reconcile Lua default action shapes
+
+Static rule projection reuses full-descriptor shape agreement. PUC Lua
+and LuaJIT each reproduced five incorrect shapes, then passed direct
+native, query, frozen response and runnable book checks.
+
 ## 2026-12-07 — retain Perl regex slots on shared lines
 
 Semantic construction records exact regex token spans during ordinary

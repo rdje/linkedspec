@@ -427,6 +427,42 @@ for _, case in ipairs(entry_fixtures.cases) do
   end
 end
 
+local default_shape_request = linkedspec.semantic_query_request("get", { subjects = { "rule:Top" } })
+local unpack_case = table.unpack or unpack
+for _, case in ipairs({
+  { "mixed choice", "|", '"one"', "7", "y", "7", { "unknown" } },
+  { "same choice", "|", "1", "7", "y", "7", { "number" } },
+  { "unsupported second action", "|", '"one"', "match_text()", "y", '"y"', { "unknown" } },
+  { "unsupported first action", "|", "match_text()", "7", "y", "7", { "unknown" } },
+  { "different nested actions", "|", '[["one"]]', "[[7]]", "y", "[[7]]", { "unknown" } },
+  { "same nested actions", "|", "[[1]]", "[[7]]", "y", "[[7]]", { "array", "array", "number" } },
+  { "mixed repetition", "OR{2}", '"one"', "7", "yy", "[7,7]", { "array", "unknown" } },
+  { "same repetition", "OR{2}", "1", "7", "yy", "[7,7]", { "array", "number" } },
+  { "known exit", "OR{2}", '"one"', "7", "yy", '["done"]', { "array", "string" },
+    ' E { return(["done"]) }\n' },
+}) do
+  local label, mode, first, second, input, expected_value, shape_kinds, exit = unpack_case(case)
+  local source = ("Top::%s\n /x/ -> Top[0] { return(%s) }\n /y/ -> Top[1] { return(%s) }\n")
+    :format(mode, first, second) .. (exit or "")
+  local parsed = linkedspec.parse_spec(source)
+  linkedspec.validate_spec(parsed)
+  local engine = linkedspec.runtime_engine(linkedspec.compile_spec(parsed))
+  local result = linkedspec.runtime_parse(engine, input)
+  check_equal(json.encode(result.value), expected_value, label .. " native value")
+  check_equal(result.cursor_char_offset, #input, label .. " native cursor")
+
+  local index = linkedspec.semantic_index(source, options("action-shapes.spec", "none"))
+  local response = index:query(default_shape_request)
+  check_equal(response.ok, true, label .. " static query")
+  local shape = response.records[1].facts.value_shape
+  local actual_kinds = {}
+  while shape ~= json.null do
+    actual_kinds[#actual_kinds + 1] = shape.kind
+    shape = shape.element
+  end
+  check_equal(table.concat(actual_kinds, "/"), table.concat(shape_kinds, "/"), label .. " default shape")
+end
+
 local implementation = read_file("lua/src/linkedspec/semantic_static_projection.lua")
 for _, forbidden in ipairs({
   'require("linkedspec.spec_parser")',

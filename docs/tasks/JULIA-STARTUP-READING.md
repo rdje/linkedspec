@@ -690,9 +690,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact owned source reconstruction; complete MCP binding/dispatch/stdio/admission consumers and neutral direct-dependent proof; Knowledge, prior evidence, memory, histories, rendered book and normal doctrines.
   Canonical trigger: `none` — ordinary source reading without production or contract changes.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Admission completes12 exact roles, all20 native identity/digest cases, raw inputs, real capacity/expiry, unavailable states, policy and hostile I/O; marker checks for two private seams compose with actual focused dispatch/stdio execution. Dispatch covers copied authorization, policy/default/partial precedence, request immutability, bounded entropy/clock/collision failures, cancellation and opacity. Stdio prefix defines chunked/failing I/O, canonical/raw framing and pre-emission seam; source after229 remains unread.
-  Knowledge: Three existing MCP cards retain direct pointers to this task's Reading evidence .1.37 section. All68 new checkpoint lines are preserved there byte-exact, SHA1197c7e2f1564872268a6d2dbd3f863ed2adc9404d9ba791c558207ec595c7ce; all prior card bytes remain unchanged.
-  Findings: No new confirmed defect or closure. Julia .2.1-.2.25, shared precedence .36/budget .82, book search .41.9 and all prior repairs remain pending. Finite identity equality and single-failure fixtures retain their bounded scope. Normal commit initially failed Knowledge aggregate72065/72000 while eight other doctrines passed. Checkpoint detail belongs to layer B; exact relocation plus three retrieval pointers reaches72000 with unchanged limits. .5 owns the finite remaining-activity capacity plan.
+  Findings: Admission and dispatch coverage and the exact Knowledge capacity correction are in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.37 - complete MCP admission and dispatch consumer reading`
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.37`.
@@ -708,9 +706,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Scope: `julia/test/mcp_server_julia_stdio_test.jl` lines 230-656; `julia/test/progressive_span_dispatch_contract_test.jl` lines 1-437; `julia/test/punctuation_light_zero_arg_contract_test.jl` lines 1-167; `julia/test/recognition_transaction_contract_test.jl` lines 1-469
   Baseline evidence: 1500 fragments / 57682 bytes; ordered range SHA-256 `afac43325ace4e0249c3a282589951a82f6ad188d8a17ade2ee865d12972bcd8`.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Stdio covers neutral raw classes, exact lexical IDs/numbers, frame limits/recovery, canonical chunked responses, cancellation and sanitized hostile I/O while retaining caller ownership. Progressive proves dedicated logical AST, defensive transaction exclusion and fresh native/reconstructed/generated/independently included emitted authority. Punctuation compares semantic aliases and emitted-payload reconstruction. Recognition prefix covers private invocation/generation isolation, detached marks, falsey positive tokens, state restoration, escapes and missing attempts; repeated-attempt setup ends at469.
-  Knowledge: Dated evidence appends to julia-mcp-strict-stdio, julia-progressive-span-dispatch-admission, julia-facade-action-model-reading and julia-recognition-transaction-admission; their existing bytes and historical admission counts remain intact. The progressive home holds the exact combined replay and current neutral counts.
-  Findings: No new confirmed defect or closure. Julia .2.3/.2.7 effect and preflight, .2.4/.2.5 patterns, shared .36/.37/.82 and all prior repairs remain. The emitted route distinction and private-authority test limits remain explicit. No full component/canonical gate or dependency build.
+  Findings: Exact stdio, progressive, punctuation and recognition evidence is in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.38 - read stdio progressive and recognition consumers`
   Additional dependency (.1.37): .5 must resolve exhausted Knowledge capacity before activation.
 
@@ -1733,6 +1729,33 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Status: `active`
   Goal: Reconcile Lua static and observed shape evidence on both hosts.
   Dependencies: .8.1/.2.
+  Children: .3.1 static defaults, .3.2 execution observations.
+
+- ID: `JULIA-STARTUP-READING.2.16.8.3.1`
+  Status: `done`
+  Goal: Derive Lua rule defaults from agreement across edge shapes.
+  Dependencies: .8.1/.2.
+  Activation commit: `5d61bc44bcc4ad2788220d7aa5ac6c4b9c59d443`.
+  Verification tier: `focused`
+  Focused checks: Native values, public rule queries, frozen responses and book on both hosts.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Preserve exact homogeneous descriptors, repetition arrays and known E defaults.
+  Verification: Per host, 5 RED/31 controls, 36 corrected assertions, 2,016 focused assertions and 4 book assertions. Neutral contract and rendered book pass.
+  Commit: `JULIA-STARTUP-READING.2.16.8.3.1: reconcile Lua default action shapes`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Lua advertises string for a choice that can return a number.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Static rule projection takes the first known edge shape.
+  - [x] **FIX** — Compare complete edge descriptors before wrapping repetition.
+  - [x] **ADDRESSED (verified)** — Mixed, unknown and nested cases use conservative defaults.
+  - [x] **NO REGRESSION** — Native outcomes, known E and frozen responses pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
+
+- ID: `JULIA-STARTUP-READING.2.16.8.3.2`
+  Status: `active`
+  Goal: Reconcile Lua observed slot and final shapes with compatible execution paths.
+  Dependencies: .3.1.
+  Acceptance: Complete typed observations retain exact slot identity and report unknown for unresolved result alternatives.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.4`
   Status: `pending`

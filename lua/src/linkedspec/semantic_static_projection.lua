@@ -651,13 +651,9 @@ local function rule_value_shape(repetition, edges, lifecycles)
       return lifecycle.value_shape
     end
   end
-  local element = value_shape("unknown")
-  for _, edge in ipairs(edges) do
-    if edge.value_shape.kind ~= "unknown" then
-      element = edge.value_shape
-      break
-    end
-  end
+  local shapes = {}
+  for index, edge in ipairs(edges) do shapes[index] = edge.value_shape end
+  local element = common_shape(shapes)
   return repetition and array_shape(element) or element
 end
 

@@ -84,6 +84,45 @@ An AND rule whose actions select increasing, distinct slots of the same rule
 still consumes its complete local regex sequence, including structural slots
 that have no action block.
 
+### Default result shapes in Lua
+
+A static rule query reports a default result shape from its compiled action
+blocks. When branch shapes differ or a branch's shape is unknown, the common
+shape is `unknown`. An explicit repetition still has an `array` shape.
+A known `E` return supplies the rule's default directly.
+
+```lua
+local linkedspec = require("linkedspec")
+
+local request = linkedspec.semantic_query_request("get", { subjects = { "rule:Top" } })
+local function default_shape(mode, second, exit)
+  local source = ([=[
+Top::%s
+ /x/ -> Top[0] { return("one") }
+ /y/ -> Top[1] { return(%s) }
+%s
+]=]):format(mode, second, exit or "")
+  local index = linkedspec.semantic_index(source, {
+    logical_name = "action-shapes.spec",
+    source_detail_ceiling = "none",
+  })
+  return index:query(request).records[1].facts.value_shape
+end
+
+assert(default_shape("|", "7").kind == "unknown")
+assert(default_shape("|", '"two"').kind == "string")
+
+local mixed = default_shape("OR{2}", "7")
+assert(mixed.kind == "array" and mixed.element.kind == "unknown")
+
+local declared = default_shape("OR{2}", "7", ' E { return(["done"]) }')
+assert(declared.kind == "array" and declared.element.kind == "string")
+```
+
+In the mixed choice, input `x` returns `"one"` and input `y` returns `7`.
+The mixed repetition returns `[7, 7]` for `yy`. With the shown `E` block,
+the same input returns `["done"]`.
+
 ### Direct edges in Perl observations
 
 ```spec

@@ -12,6 +12,7 @@ answers:
   - "how must Lua normalize the failed semantic fixture"
   - "how must Lua distinguish repeated semantic lifecycle occurrences"
   - "how must Lua infer semantic return value shapes"
+  - "does Lua infer a rule default from the first known action"
   - "which Lua task implements the compiled static graph"
   - "does Lua now implement the private semantic graph projection"
   - "how many Lua semantic graph records relations and source references are retained"
@@ -87,9 +88,16 @@ Lifecycle projection is occurrence-based rather than marker-keyed. Compiled life
 authored lifecycle members sequentially. Repeated `E` blocks therefore retain distinct ids `...:E:0` and
 `...:E:1`, authored order, source, and independently inferred shapes. Static shape inference reads only the typed
 ActionIR: string, number, boolean, null, array, and harray literals may produce conservative neutral shapes; mixed
-or unsupported expressions remain `unknown`. An `E` return shape owns the rule result when known; otherwise the
-first known action-edge shape is wrapped in an array only for a neutral repeating rule. Host runtime values are
-never shape authority.
+or unsupported expressions remain `unknown`. A known `E` return supplies the static rule default. Otherwise
+the default uses the common descriptor across edge shapes, including nested element, key and value descriptors.
+Different or unsupported alternatives reduce the common shape to `unknown`. A neutral repeating rule wraps
+that shape in an array. Host runtime values supply independent controls for the inferred behavior.
+
+On clean `5d61bc44b`, a compact Lua choice between `return("one")` and `return(7)` returned `7` for `y`
+while its static rule record reported `string`. The old `rule_value_shape` stopped at the first known edge.
+`JULIA-STARTUP-READING.2.16.8.3.1` reuses `common_shape` to compare complete descriptors and retains known
+`E` defaults and the repetition array. Reverify with `lua/test/semantic_index_static_graph_test.lua` under
+`tools/run_lua_project_data.sh` on PUC Lua and LuaJIT. Execution observations are owned by `.2.16.8.3.2`.
 
 The failed foundation remains unchanged at native `bare_edge_target_undefined` / `normalize_edges`, with
 `rule_label=Top` and `target=Missing`. Only private projection maps it to `unknown_rule_reference` / `compile`,
