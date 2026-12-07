@@ -385,6 +385,97 @@ Y: /y/ E { return("y") }
       'x',
     );
   });
+
+  group('local exit for a required AND action slot', () {
+    const edge = ' /x/ -> Top[0] { return("action") }\n';
+    const ordered =
+        ' /x/ -> Top[0] { set(flag, true) }\n'
+        ' /y/ -> Top[1] { return("action") }\n';
+    const exit = ' E { return("exit") }\n';
+    const cases = [
+      ('first miss', 'Top::AND\n$edge$exit', 'z', null, false, 0, <String>[]),
+      (
+        'later miss',
+        'Top::AND\n$ordered$exit',
+        'x',
+        null,
+        false,
+        1,
+        <String>[],
+      ),
+      (
+        'LX fallthrough',
+        'Top::AND\n$edge LX { set(flag, true) }\n$exit',
+        'z',
+        null,
+        false,
+        0,
+        ['LX'],
+      ),
+      (
+        'explicit LX result',
+        'Top::AND\n$edge LX { return("local-miss") }\n$exit',
+        'z',
+        'local-miss',
+        true,
+        0,
+        ['LX'],
+      ),
+      (
+        'explicit action result',
+        'Top::AND\n$ordered$exit',
+        'xy',
+        'action',
+        true,
+        2,
+        <String>[],
+      ),
+      (
+        'repetition finalization',
+        'Top::OR{2}\n$edge$exit',
+        'xx',
+        'exit',
+        true,
+        2,
+        ['E'],
+      ),
+    ];
+    for (final (label, source, input, value, matched, cursor, hooks) in cases) {
+      test('$label in native execution', () {
+        final compiled = compileSpec(parseSpec(source));
+        final result = LinkedSpecRuntimeEngine(compiled).parse(input);
+        expect(
+          {
+            'value': result.value,
+            'matched': result.matched,
+            'cursor': result.cursorCharOffset,
+            'hooks': result.lifecycleEvents
+                .map((event) => event.lifecycle)
+                .toList(),
+          },
+          {
+            'value': value,
+            'matched': matched,
+            'cursor': cursor,
+            'hooks': hooks,
+          },
+        );
+      });
+
+      test('$label in generated execution', () {
+        final compiled = compileSpec(parseSpec(source));
+        expect(
+          executeGeneratedParserV2(
+            compiled,
+            buildGeneratedRulePlan(compiled),
+            input,
+            'rule-local-cursor/and-lx.spec',
+          ),
+          value,
+        );
+      });
+    }
+  });
 }
 
 List<Map<String, Object?>> _rows(String name) {

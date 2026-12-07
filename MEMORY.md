@@ -1,13 +1,13 @@
 # MEMORY
 
-- activation_commit: `14f1a9de7a42fc8b3f0eb82257febe1e8d48b9dc` — clean activation for Lua AND action misses.
-- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.9.2`, subject `JULIA-STARTUP-READING.2.16.9.2: finish Lua AND action misses at LX`.
-- active_work_unit: `JULIA-STARTUP-READING.2.16.9.5` owns Dart AND action misses.
+- activation_commit: `e9fadb8db2c62230fc779a70c7c87d1b0a32f88a` — clean activation for Dart AND action misses.
+- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.9.5`, subject `JULIA-STARTUP-READING.2.16.9.5: finish Dart AND action misses at LX`.
+- active_work_unit: `JULIA-STARTUP-READING.2.16.9.6` owns the Rust single-action AND miss.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Recur first and later required-slot misses in Dart's normal and generated paths, then preserve the local LX result and cursor.
+- next_action: Recur the single-action Rust AND miss natively and in generated execution, then preserve LX and the ordered-miss controls.
 - in_flight_uncommitted: None.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
-- current_home: `docs/knowledge/julia-semantic-static-correlation-gaps.md` owns .2.16.9.3-.6 and counterpart projection .2.16.8. Julia .2.16.1/.3-.7/.9.1-.2 pass focused checks. Broader Julia .2.16.2, .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2 and .2.2.2 and Dart .2.21.2 are tracked separately.
+- current_home: `docs/knowledge/julia-semantic-static-correlation-gaps.md` owns remaining .2.16.9.3/.4/.6 and counterpart projection .2.16.8. Julia tree .2.16.1/.3-.7/.9.1/.9.2/.9.5 pass focused checks. Broader Julia .2.16.2, .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2 and .2.2.2 and Dart .2.21.2 are tracked separately.
 - quantifier_home: docs/knowledge/dart-regex-quantifier-literal-corruption.md; unchanged80 GREEN after29 RED/51 controls, selected88/analysis/format and Perl6 PASS. Original6/book source and69 preservation controls PASS; broader2.16.2 deferred.
 - receiver_home: docs/knowledge/dart-input-slice-boundary-gaps.md; checkpoint8b72c83ecc88, focused new Perl19/Dart17 and direct57/84. Typed receiver rejection preserves raw compatibility; parent/all-backend2.15.2 stays open.
 - eager_output_home: docs/knowledge/perl-actionir-ast-block-value-lowering.md; typed diagnostic operands repaired by2296a4eb7. Full scoped counts/producers remain in the canonical card, task-tree and Git history.
@@ -18,7 +18,7 @@
 - secondary_findings: Lua .2.8.29 owns two private fixture bounds. DART2.30 owns node charge27 versus peer1; DART2.27/ SPEC…7.2.2.1 retain their prior secondary owners.
 - discussion: PARSER-AUTHORING-APIS.8–.12/closure6 stay deferred. Canonical docs/knowledge/parser-authoring-dbinp-intake.md owns the service/AST agenda; prefer coherent native APIs with no additional mandatory file, optional manifests only after a worked flow proves need.
 - discussion_intake: November26 DBIQNP for PARSER-AUTHORING-APIS.1/.8–.10. Reuse rule/function libraries and distinguish static rule parameters from invocation values. Director prefers AST-level macro expansion for debugging and general examples. Consider frozen resolved facts, hygienic names, expansion inspection with invocation/definition origins, node construction, optional schemas, structural queries and provenance-preserving inspection. Grammar-expansion and returned ASTs retain distinct schemas. Carry this into the next authorized authoring intake; product work continues.
-- maintenance: The task evidence collection is near its byte limit. Route detailed Lua review evidence to the canonical card and recheck pressure before staging. Artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain deferred owners. Managed-wrapper setpgid remains SESSION.7-owned.
+- maintenance: The task evidence collection is near its byte limit. Use the canonical card for detail and the indexed reader for exact archived narratives. Artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain deferred owners. Managed-wrapper setpgid remains SESSION.7-owned.
 - history_intake: Engineering-notes rollover 4912 matches `ba668591e:DEVELOPMENT_NOTES.md` lines 247–459 exactly. Catalogue, indexed reader and bytes verified. Earlier exact history checks remain in prior pointers.
 - cleanup: 2026-12-06T08:03:15Z, REPO-HYGIENE.32 removed 735,604,736 allocated bytes from renders and the standalone repro build. .26 owns historical reader replay before further proof-tree disposal.
 - boundaries: Other Git repositories strictly read-only; RGX/PGEN black boxes through published RGX integration only. No history rewrite/push without existing publication prerequisites and authority.

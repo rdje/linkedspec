@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Reconcile Dart AND action miss lifecycle behavior.
+Reconcile the Rust single-action AND miss lifecycle.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.16.9.2 ends Lua non-repeating AND action misses at LX on both ABIs.
+JULIA-STARTUP-READING.2.16.9.5 ends Dart non-repeating AND action misses at LX.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.16.9.5 replays first and later required-slot failures on Dart.
+JULIA-STARTUP-READING.2.16.9.6 checks the single-slot Rust miss with ordered misses as controls.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.16.9.5 — Retains Dart AND action miss values and cursors after LX.
 - JULIA-STARTUP-READING.2.16.9.2 — Retains Lua AND action miss values and cursors after LX on both hosts.
 - JULIA-STARTUP-READING.2.16.9.1 — Retains Julia AND action miss values and cursors after LX.
 - JULIA-STARTUP-READING.2.16.7 — Projects only the observed result shape supported by compatible exits.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.16.9.5 replays first and later required-slot failures on
 - JULIA-STARTUP-READING.2.6.1 — Preserves the observer's original failure and stack through action calls.
 - JULIA-STARTUP-READING.2.13.3 — Rejects newline-suffixed authored `parse_job` identifiers during compilation.
 - JULIA-STARTUP-READING.2.13.1 — Aligns staged host identity validation with the neutral patterns.
-- JULIA-STARTUP-READING.2.12.1 — Rejects malformed selected-slot modes on hits and misses.
 
 ## History
 

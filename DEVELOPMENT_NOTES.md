@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-07 — finish Dart AND action misses at LX
+
+Native and generated Dart retain the required-slot failure after LX. The
+suite exposes six failures at the preimage. Fifty focused tests pass after
+the fix, including repetition controls. The Rust single-slot repair is next.
+
 ## 2026-12-07 — finish Lua AND action misses at LX
 
 The shared Lua interpreter checks the required-slot attempt before folding

@@ -15,9 +15,10 @@ answers:
   - why can Julia report a string rule result after a numeric action returned
   - why does the frozen semantic graph report an exit lifecycle array for a matching action
   - why do Perl and Julia disagree on E after an AND action rule misses
+  - why does Dart finish an AND action miss at LX
   - why does Perl LX fallthrough report a missing required-slot identity
 date: 2026-12-07
-status: Julia slot and observed shape and Julia/Lua AND action miss repairs pass focused checks
+status: Julia slot and observed shape and Dart/Julia/Lua AND action miss repairs pass focused checks
 tags: [julia, semantic-introspection, regex-slots, entry-selection, source-correlation, startup-reading]
 evidence: "JULIA-STARTUP-READING.1.28 at clean 76a5299483e47b6494e8353c9b040b504be03760 reads SemanticQuery1371-1587, SemanticRuntimeProjection1-329 and SemanticStaticProjection1-954. Seven typed/runtime/public controls pass67 assertions. Julia .2.16.1/.2 owns mixed-slot correlation and .2.17.1/.2 owns entry explanation contract/implementation; startup .23 retains failure-class census."
 reverify: "Run the December 7 static and observation commands below. The original managed controls describe their historical checkout."
@@ -220,16 +221,32 @@ runs LX and returns null if the hook falls through. Each ABI observes
 12 failures at `14f1a9de7` and then passes 138 focused assertions with
 native and generated execution. Both also return null on the graph miss.
 
-.2.16.9.5 owns Dart. The ordinary primary command returns `["done"]` on
-the graph and `"exit"` for the first-slot miss in
-`Top::AND` with `/x/ -> Top[0] { return("action") }` and
-`E { return("exit") }`. Its interpreter runs E when LX falls through.
-
 .2.16.9.6 owns Rust. The primary command returns null for the ordered graph
-miss but `"exit"` on that single-slot specimen. Native and generated
+miss but `"exit"` on the single-slot specimen below. Native and generated
 acode code paths return before E when `is_and_acode_seq` is true and an
 ordered sequence is incomplete. That flag requires multiple steps, so
 the single-action miss can fall through to E.
+
+### December 7 Dart AND action miss repair
+
+.2.16.9.5 replays the ordinary primary command at `e9fadb8db`. It returns
+`["done"]` on the graph miss and `"exit"` for input z in `Top::AND` with
+`/x/ -> Top[0] { return("action") }` and `E { return("exit") }`.
+`LinkedSpecRuntimeEngine._executeRegexRule` ran E after falling through LX.
+It now ends the miss after LX for a non-repeating AND action rule. An
+explicit LX return keeps its value. A first miss stays at cursor 0, and a
+later miss retains the consumed prefix with cursor 1. Generated-v2 invokes
+the same corrected branch. The primary CLI returns null on both specimens.
+
+The focused suite observes six failures and eleven checks passing at the
+preimage. After repair, fifty tests pass, including twelve new cases and
+the existing repetition and minimum-miss suites. The book example returns
+null on x and `"action"` on xy through the primary command.
+
+```bash
+cd dart
+bash ../tools/run_dart_project_data.sh test test/rule_local_cursor_execution_test.dart test/minimum_miss_routes_test.dart test/repeated_and_group_results_test.dart
+```
 
 ### Separate AND completion and Perl LX findings
 

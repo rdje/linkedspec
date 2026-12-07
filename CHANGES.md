@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-07 — finish Dart AND action misses at LX
+
+Dart returns null after a required slot misses in a non-repeating AND action
+rule unless LX supplies a result. An already consumed prefix stays consumed.
+
 ## 2026-12-07 — finish Lua AND action misses at LX
 
 On PUC Lua and LuaJIT, a non-repeating AND action miss now finishes at LX

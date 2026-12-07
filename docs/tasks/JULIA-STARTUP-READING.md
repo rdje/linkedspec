@@ -92,7 +92,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact bounded reading and baseline identity; focused native ActionIR/parser tests and entrypoint smoke through managed Julia; Knowledge, memory, histories, rendered book, scope/whitespace and normal doctrines.
   Canonical trigger: `none` — ordinary reading evidence with no source, contract, dependency, gate or infrastructure change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: The two five-line commands delegate to one native module; its 37 includes assemble tracing, source/action parsing, compiled/runtime authorities, generated source, semantic projection/query and MCP before native loading/CLI. Stable status helpers retain repo-relative entrypoint data. The ActionAst prefix defines typed source spans, statements/calls, recognition and progressive operations, inert staged text/options declarations, variable/access/write nodes, aggregates and explicit/contextual callable bodies, scalar/nested assignments, receiver mutation/continuation and control nodes. Immediate vector copies do not imply recursive AST immutability; tuple-backed staged sequences retain typed logical data. The switch struct continues in .1.3. Separately inspected punctuation proof removes source metadata for alias AST equality, preserves exclusions/known contains drift and reconstructs emitted JSON without independent emitted-module execution.
+  Comprehension: Both commands delegate to the native facade. The typed ActionAst prefix distinguishes immediate vector copies from immutable staged sequences. See the exact archived narrative and the facade card.
   Knowledge: Reconciled action AST/parser, frontend JSON, helper contracts and receiver-arity facts; current boundary is docs/knowledge/julia-facade-action-model-reading.md. The parser fact now labels its original structural-only stage historical.
   Findings: No new runtime defect. Preserve FUTURE-PARITY-BACKLOG.5 contains-arity ownership and extend existing startup .41.7 to README lines 964–965; no unmanaged command ran.
   Commit: `JULIA-STARTUP-READING.1.2 - read facade and typed action model`.
@@ -110,7 +110,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact bounded reading/baseline identity; native AST JSON and contract-resolution controls through managed Julia; Knowledge, memory, histories, rendered book, scope/whitespace and normal doctrines.
   Canonical trigger: `none` — ordinary reading evidence; no source, public contract, dependency, gate or infrastructure change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: ActionAst completes switch/case/default/raw nodes, recursively searches structural expressions for retired one-bare-variable selectors, and emits fresh JSON for every typed family with exact optional fields, callable source_text/signature/body and receiver mutation continuation. Its selector visitor skips explicit/contextual callable bodies, creating the confirmed .2.1 gap. ActionContracts defines typed resolution/diagnostic output, public entrypoints, canonical numeric/control/source-boundary aliases and helper-family sets; the visitor prefix distinguishes grammar-owned intrinsics from ordinary helper calls. The fluent visitor and remaining resolver continue in .1.4. Supporting compiler/emitter and contract-visitor ranges were inspected only for diagnosis and receive no advance credit.
+  Comprehension: Typed ActionAst JSON preserves callable bodies. The retired-selector visitor skips those bodies. The contracts visitor distinguishes grammar-owned intrinsics from helper calls. See the exact archived narrative.
   Knowledge: Reconciled selector retirement, action contract resolution and staged marker facts; docs/knowledge/julia-callable-selector-validation-gap.md owns exact causal evidence and replay. Original selector admission is now explicitly historical with its current limitation.
   Findings: Confirmed callable-body selector validation defect owns pending .2.1/.2.1.1/.2.1.2; no repair or broader backend conclusion.
   Commit: `JULIA-STARTUP-READING.1.3 - read action projection and own callable selector gap`.
@@ -128,7 +128,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact owned reading and baseline identity; native contract/parser direct-dependent controls through managed Julia; Knowledge, memory, histories, rendered book, source/evidence preservation and normal doctrines.
   Canonical trigger: `none` — ordinary reading evidence; no source, contract, dependency, gate or infrastructure change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: ActionContracts completes structural set/push/set-key/nested-write traversal, eager containers/blocks/control bodies, deferred callable dependencies, fixed/variadic registered-call arity and keyword rejection, callable-binding priority and canonical helper families. Its attached-switch visitor prefers extracted branches over the retained body. ActionParser1-1138 covers typed Unicode diagnostics, statement precedence and bare-next context, the sole map_leaves! receiver grammar, brace/callable fixed-rest classification, literals, typed attached controls, helper/static-recognition calls and the nested-access prefix. Switch branch extraction discards non-branches and replaces earlier defaults. Parser suffix and consumers remain for later children; supporting runtime/Perl diagnostics receive no advance credit.
+  Comprehension: ActionContracts checks typed helper and registered-call authority. The parser extracts switch branches, dropping non-branches and earlier defaults. See the exact archived narrative and switch card.
   Knowledge: Current contract/callable claims reconciled; docs/knowledge/julia-attached-switch-body-omission.md records exact mechanism, outcomes, caveats and self-contained replay.
   Findings: Pending .2.2/.2.2.1/.2.2.2 own switch repair; existing .2.1 selector and startup .27 lifecycle owners remain. Current pointers also correct stale pre-approval capacity wording without altering historical evidence.
   Commit: `JULIA-STARTUP-READING.1.4 - read contracts and own attached switch omission`.
@@ -1716,7 +1716,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Dependencies: .2.16.7 and the Perl handler contract.
   Children: .1 Julia, .2 Lua plus census, .3 remaining AND outcomes, .4 Perl LX, .5 Dart, .6 Rust.
   Acceptance: Prove LX/E reachability and cursor behavior through normal routes.
-  Verification: .1/.2 focused. .3-.6 remain.
+  Verification: .1/.2/.5 focused. .3/.4/.6 remain.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.16.9.1`
@@ -1769,10 +1769,23 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Acceptance: Keep the miss and eliminate its false slot-identity error.
 
 - ID: `JULIA-STARTUP-READING.2.16.9.5`
-  Status: `pending`
-  Goal: Repair Dart single and ordered AND action misses.
+  Status: `done`
+  Activation commit: `e9fadb8db2c62230fc779a70c7c87d1b0a32f88a`.
+  Verification tier: `focused`
+  Focused checks: Native/generated required slots, cursor, CLI, neutral and book.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
   Dependencies: .1/.2.
   Acceptance: Preserve explicit LX and consumed cursor.
+  Verification: 6 RED/11 passing at preimage. 50 focused tests pass after repair.
+  Commit: `JULIA-STARTUP-READING.2.16.9.5: finish Dart AND action misses at LX`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Dart reports E's value on a required-slot miss.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — `_executeRegexRule` falls through to E.
+  - [x] **FIX** — Retain the local miss after LX.
+  - [x] **ADDRESSED (verified)** — Native and generated paths keep miss and cursor.
+  - [x] **NO REGRESSION** — Explicit action/LX and repetition E pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.9.6`
   Status: `pending`
@@ -2343,8 +2356,8 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.16.9.5` | `pending` | Repair Dart AND action misses. |
-| 2 | `JULIA-STARTUP-READING.2.16.9.6` | `pending` | Repair the Rust single-action AND miss. |
+| 1 | `JULIA-STARTUP-READING.2.16.9.6` | `pending` | Repair the Rust single-action AND miss. |
+| 2 | `JULIA-STARTUP-READING.2.16.9.3` | `pending` | Reconcile remaining AND completion paths. |
 
 ## Decisions
 
