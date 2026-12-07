@@ -3,8 +3,8 @@
 struct _McpContractError <: Exception end
 
 const _MCP_REF_PREFIX = "#/\$defs/"
-const _MCP_HANDLE_PATTERN = r"^[A-Za-z0-9_-]{43}$"
-const _MCP_DIGEST_PATTERN = r"^sha256:[0-9a-f]{64}$"
+const _MCP_HANDLE_PATTERN = r"\A[A-Za-z0-9_-]{43}\z"
+const _MCP_DIGEST_PATTERN = r"\Asha256:[0-9a-f]{64}\z"
 const _MCP_URI_PATTERN = r"^[A-Za-z][A-Za-z0-9+.-]*:"
 
 function _mcp_initialize_bundle()

@@ -35,6 +35,35 @@
         end
     end
 
+    @testset "Handle and source digest patterns match the complete value" begin
+        handle = repeat("A", 41) * "_-"
+        digest = "sha256:" * repeat("a1", 32)
+        reference = Dict{String,Any}(
+            "content_digest" => digest,
+            "excerpt" => nothing,
+            "logical_name" => nothing,
+            "provenance_ids" => Any[],
+            "source_id" => nothing,
+            "span" => nothing,
+        )
+        @test LinkedSpecJulia._mcp_validate_named("handle", handle)
+        @test LinkedSpecJulia._mcp_valid_handle(handle)
+        @test LinkedSpecJulia._mcp_validate_named("sourceReference", reference)
+        for suffix in ("\n", "\r\n", "\nA", "X", "é")
+            @test !LinkedSpecJulia._mcp_validate_named("handle", handle * suffix)
+            @test !LinkedSpecJulia._mcp_valid_handle(handle * suffix)
+            reference["content_digest"] = digest * suffix
+            @test !LinkedSpecJulia._mcp_validate_named("sourceReference", reference)
+        end
+        @test !LinkedSpecJulia._mcp_validate_named("handle", handle[1:21] * "\n" * handle[23:end])
+        reference["content_digest"] = digest[1:32] * "\n" * digest[34:end]
+        @test !LinkedSpecJulia._mcp_validate_named("sourceReference", reference)
+        reference["content_digest"] = nothing
+        @test LinkedSpecJulia._mcp_validate_named("sourceReference", reference)
+        @test LinkedSpecJulia._mcp_validate_string("mcp+fixture://source/record",
+            Dict("format" => "uri")) === nothing
+    end
+
     @testset "top-level schema classifies the canonical corpus exactly" begin
         accepted = (
             "discover_request",

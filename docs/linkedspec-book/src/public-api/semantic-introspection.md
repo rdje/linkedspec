@@ -4379,6 +4379,13 @@ revoke_handle!(server, handle)
 shutdown_mcp!(server)
 ```
 
+The decoded server checks the entire handle before looking up an index. A
+handle of 43 valid characters followed by LF returns JSON-RPC `-32602`
+(`Invalid params`). A well-formed handle with no available index receives the
+ordinary `linkedspec_mcp_handle_unavailable` tool result. A non-null source
+digest also matches its whole value, including exactly 64 lowercase hex digits
+after `sha256:`.
+
 For strict untrusted-byte admission, register indexes first and then enter the blocking borrowed-stream loop:
 
 ```julia

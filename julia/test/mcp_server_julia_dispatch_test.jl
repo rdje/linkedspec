@@ -341,6 +341,24 @@ end
         @test query_calls[] == 3
     end
 
+    @testset "Malformed handles are invalid params before lookup" begin
+        validation_server = _mcp_test_server(UInt8(0x44))
+        for frame in ("capabilities_call_request", "query_call_request")
+            request = _mcp_test_frame(frame)
+            handle = request["params"]["arguments"]["handle"]
+            for suffix in ("\n", "\r\n", "X", "é")
+                _mcp_test_with_handle!(request, handle * suffix)
+                response = dispatch_mcp(validation_server, request, _mcp_test_authorization())
+                @test response == Dict(
+                    "id" => request["id"],
+                    "jsonrpc" => "2.0",
+                    "error" => Dict("code" => -32602, "message" => "Invalid params"),
+                )
+            end
+        end
+        shutdown_mcp!(validation_server)
+    end
+
     @testset "unavailable states, validation, capacity, and shutdown are safe" begin
         expected_unavailable = _mcp_test_with_julia_identity!(
             _mcp_test_frame("handle_unavailable_response"),

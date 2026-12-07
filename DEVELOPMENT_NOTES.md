@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-07 — validate complete Julia MCP handles and digests
+
+The frozen Julia runtime uses absolute regex boundaries for handles and
+source-reference digests. Both decoded tools reject final LF as invalid params.
+The generated binding re-verifies byte for byte, and URI validation uses its
+existing prefix check.
+
 ## 2026-12-07 — validate complete authored Julia progressive identifiers
 
 Action compilation uses the private progressive registry's identifier predicates

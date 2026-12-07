@@ -1,19 +1,44 @@
 ---
 id: julia-mcp-pattern-terminal-newline-gap
-title: Julia MCP schema patterns accept a forbidden trailing newline
+title: Julia MCP schema patterns validate complete handles and source digests
 answers:
   - does Julia MCP reject a handle with a trailing newline
   - why does Julia return handle unavailable instead of invalid params for a malformed MCP handle
   - do Julia MCP handle and digest patterns use complete matching
   - which repair owns Julia MCP pattern terminal newline handling
-date: 2026-09-11
-status: confirmed-open; repair owned by JULIA-STARTUP-READING.2.4
+date: 2026-12-07
+status: verified-focused
 tags: [julia, mcp, schema, patterns, validation, startup]
-evidence: "JULIA-STARTUP-READING.1.10 reads McpContractRuntime and McpServer. Native/public20 assertions show a trailing LF passes handle/sourceReference digest patterns; decoded and stdio malformed-handle responses are handle_unavailable. Eight neutral SchemaRuntime outcomes reject every nonempty suffix. Existing binding53/dispatch145/stdio170 pass without covering the gap."
-reverify: "Run the managed native and neutral replay blocks below."
+evidence: "JULIA-STARTUP-READING.2.4.1; four RED/224 passing assertions before repair at e963c389d, then 75 binding, 153 decoded and 170 stdio assertions pass. Neutral wire contract, binding byte freshness and admission pass."
+reverify: "bash tools/run_julia_project_data.sh --project=julia --startup-file=no --history-file=no -e 'using LinkedSpecJulia, JSON3, Test; const REPO_ROOT = pwd(); include(\"julia/test/mcp_contract_julia_binding_test.jl\"); include(\"julia/test/mcp_server_julia_dispatch_test.jl\")'"
 ---
 
-# Exact mechanism and repair ownership
+# Complete handle and source digest validation
+
+Julia `.2.4.1` uses absolute start/end regex boundaries for its two frozen
+schema patterns. An otherwise valid handle ending in LF now receives
+JSON-RPC `-32602` before lookup in both decoded tools. A reference with a
+malformed digest fails the schema check. Valid handle alphabet and length,
+64 lowercase hexadecimal digest digits and a null source digest are covered.
+The URI scheme prefix check and the original binding bytes pass their checks.
+
+The four baseline failures distinguish both direct validators plus the decoded
+capabilities and query tools. Additional controls cover CRLF, embedded LF,
+extra ASCII and Unicode. Existing strict-stdio cases still pass, and `.2.4.2`
+owns broader malformed-input wire recurrence. Shared metadata-error ordering
+stays under startup `.36`.
+
+## Tracked binding follow-up
+
+`git ls-files -- julia/src/mcp/McpContract.jl` still lists the generated Julia
+binding. The check-only `tools/generate_julia_mcp_contract.py` confirms the file
+is fully derived from the canonical MCP inputs. The package currently includes
+it at load time, so moving it out of Git requires a clean-checkout build to
+materialize it into ignored project-local storage before the runtime loads.
+`TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6` owns this candidate, its producer and consumer
+inventory, and bounded migration under the parent artifact task's deferred schedule.
+
+## Historical baseline from `.1.10`
 
 Activation: `9431f6c8aeac4b95933c3683b5fa77bf5054acb0`.
 `julia/src/mcp/McpContractRuntime.jl:6-7` defines dollar-anchored handle/digest expressions;
@@ -43,7 +68,7 @@ competing metadata errors are separately owned by startup `.36`; no new duplicat
 precedence owner is created. Existing Julia MCP suites pass 53/145/170 (368 assertions),
 which preserves their finite evidence without closing this uncovered boundary.
 
-# Native and public reproduction
+# Historical native and public reproduction
 
 These assertions lock the observed defect for diagnosis, not desired repaired behavior.
 

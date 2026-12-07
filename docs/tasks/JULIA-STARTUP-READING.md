@@ -1106,26 +1106,38 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.4`
-  Status: `pending`
-  Goal: Make Julia MCP schema pattern matching enforce the exact frozen string boundary.
+  Status: `active`
+  Goal: Match complete Julia MCP handles and source digests.
   Dependencies: Startup .3/.4/.5; .1.10 intake committed.
-  Evidence: The handle and content-digest schema patterns use occursin with a terminal dollar anchor. A trailing LF passes both patterns, while the neutral validator rejects it. Public decoded and stdio calls with a 43-character handle plus LF return handle_unavailable instead of invalid_params; the separate host handle validator rejects its length. Exact replay is in docs/knowledge/julia-mcp-pattern-terminal-newline-gap.md.
+  Evidence: `docs/knowledge/julia-mcp-pattern-terminal-newline-gap.md`.
   Children: .2.4.1 complete-match repair; .2.4.2 public/carrier recurrence.
-  Acceptance: Preserve the normative schema/generator bytes and implement complete pattern matching for both frozen patterns. Reject malformed handles before lookup, preserve valid values and URI-prefix semantics, and keep error precedence ownership separate under startup .36.
-  Verification: `pending` repair; .1.10 has native/public20 and independent-neutral8 diagnostic outcomes.
+  Acceptance: Reject malformed handles before lookup. Preserve frozen schemas, valid fields and URI-prefix behavior. Startup .36 owns precedence.
+  Verification: .2.4.1 focused. .2.4.2 broader.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.4.1`
-  Status: `pending`
-  Goal: Repair both Julia MCP pattern boundaries with independent negative controls.
-  Dependencies: .2.4; startup reading and policy prerequisites.
-  Acceptance: Add RED/GREEN controls for exact valid strings, terminal LF/CRLF, extra ASCII, non-ASCII and embedded line breaks. Reconcile the neutral full-match authority and source length/alphabet requirements; ensure handles and digest-bearing sourceReference values agree across the runtime validator and applicable host APIs. Do not regenerate or weaken expected schemas to accept the defect.
-  Verification: `pending`
-  Commit: `pending`
+  Status: `done`
+  Activation commit: `e963c389d3801cd74ba7b023eace833fede17e75`.
+  Dependencies: .2.4 and startup prerequisites.
+  Verification tier: `focused`
+  Focused checks: Schema/decoded RED/GREEN, stdio, binding bytes, neutral, admission and book.
+  Canonical trigger: .2.4.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Whole-field validation for both frozen lexical patterns.
+  Verification: 4 RED/224 controls. Binding75, decoded153 and stdio170 pass. Neutral/admission/book pass.
+  Follow-up: TYPE-REFERENCE-BOOK.1.2.23.4.45.3.6 owns the tracked Julia MCP binding migration under its deferred artifact schedule.
+  Commit: `JULIA-STARTUP-READING.2.4.1: validate complete MCP handles and source digests`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Final LF passes handle and digest checks.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Partial matches in frozen MCP runtime.
+  - [x] **FIX** — Match complete fields at runtime.
+  - [x] **ADDRESSED (verified)** — Both decoded calls report invalid params.
+  - [x] **NO REGRESSION** — Valid values, routing and binding bytes pass.
+  - [x] **LOCKSTEP** — Book, Knowledge and live records.
 
 - ID: `JULIA-STARTUP-READING.2.4.2`
-  Status: `pending`
-  Goal: Prove repaired pattern handling through decoded and stdio MCP and close public claims.
+  Status: `deferred`
+  Goal: Verify malformed-input wire behavior after implementation.
   Dependencies: .2.4.1; startup reading and policy prerequisites.
   Acceptance: Use public requests with valid, unknown and malformed handles; prove invalid_params precedes lookup/native dispatch for malformed input, exact decoded/wire response identity, valid registration/revocation behavior and digest-schema rejection. Run direct-dependent binding/dispatch/stdio, neutral/admission and required canonical boundary proof; update Knowledge/book without closing startup .36 or unrelated defects.
   Verification: `pending`
@@ -2145,11 +2157,11 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
 
 ## Current Frontier
 
-Julia .2.1.1, .2.2.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, .2.12.1, .2.13.1 and .2.13.3 pass focused checks.
+Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, .2.12.1, .2.13.1 and .2.13.3 pass focused checks.
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.4.1` | `pending` | Validate complete MCP handles and digests. |
+| 1 | `JULIA-STARTUP-READING.2.16.1` | `pending` | Correlate mixed structural and parent regex slots. |
 
 ## Decisions
 

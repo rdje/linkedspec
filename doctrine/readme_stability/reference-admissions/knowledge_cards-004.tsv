@@ -26,7 +26,7 @@ docs/knowledge/julia-lossless-child-carrier-readiness.md	TYPE-REFERENCE-BOOK.1.2
 docs/knowledge/julia-marker-switch-chain-selection.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	dd8b1d37b03ece0ed7a81b468804a2ae34f2cd1e6a14b584faf408d7efd35b8b
 docs/knowledge/julia-mcp-decoded-server.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	2b3aba91da0985a3db6f9e84f6cb6e46f9bb6d389b363fc4d779d12aa6f2a6ef
 docs/knowledge/julia-mcp-implementation-admission.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	796b38d8ec1b6b44f6ff8b7b9b70a58c1f76c33145a56e2e61a50b0f2c6c65b9
-docs/knowledge/julia-mcp-pattern-terminal-newline-gap.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	7f74ecf5e72f49056e6fcde82160f4de5b5df1c199791b42cf63c93dd31d6460
+docs/knowledge/julia-mcp-pattern-terminal-newline-gap.md	JULIA-STARTUP-READING.2.4.1	849edb007f8b412953dd451d2d3c0224ca0b087db629effed441d34b454b2f6e
 docs/knowledge/julia-mcp-strict-stdio.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	36ea9f894cb8edd17242619626f3d3bbb2f61b8a93a60b0bb749376b6d1c7970
 docs/knowledge/julia-mdbook-usage-status.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	61c071ac2a08bf1f6bcd61c37be73bf7a03962fd78d044219215630ef757e670
 docs/knowledge/julia-middle-corpus-batch.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	6df59adeef2db78fd3935e427cdfd563a7797219dd5380b6f9b21a5680977300

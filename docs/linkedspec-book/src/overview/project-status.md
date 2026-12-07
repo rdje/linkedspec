@@ -2485,19 +2485,16 @@ Runtime loading verifies the embedded bundle digest. Host registration binds opa
 handles to immutable native indexes, caller authorization, expiry and lower-only
 query budgets. Evidence: `docs/knowledge/julia-mcp-decoded-server.md`.
 
-**Known Julia limitation — MCP pattern matching:** a 43-character handle followed
-by a newline (for example, `"A"` repeated 43 times plus `"\n"`) passes schema
-validation and receives `linkedspec_mcp_handle_unavailable`. The malformed string
-should receive JSON-RPC invalid-params error `-32602`; the neutral validator and
-host handle-length check reject it. A trailing CRLF or extra ASCII character is
-already rejected. Direct digest-schema validation has the same final-LF gap.
-Julia `.2.4.1/.2.4.2` own complete matching and decoded/stdio regression proof.
-Exact reproduction: `docs/knowledge/julia-mcp-pattern-terminal-newline-gap.md`.
+**Julia MCP pattern matching — focused repair passing:** decoded capabilities
+and query calls reject a handle with a trailing newline as JSON-RPC `-32602`
+before lookup. Non-null source-reference digests also use whole-value matching.
+Julia `.2.4.2` owns broader malformed-input wire verification. Exact replay:
+`docs/knowledge/julia-mcp-pattern-terminal-newline-gap.md`.
 
 Six paired decoded/stdio requests also confirm the previously owned metadata-error
 ordering difference in Julia. Startup `.36` remains its shared repair owner.
 Evidence: `docs/knowledge/perl-mcp-validation-error-order-drift.md`.
-These passing finite suites do not close either defect or grant full Julia signoff.
+Metadata-error ordering and broader Julia verification remain open.
 
 Corpus execution validates all 105 current fixtures before selecting requested
 names or an offset/limit window. Named results retain caller order; a failing
