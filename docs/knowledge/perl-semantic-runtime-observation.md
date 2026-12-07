@@ -17,7 +17,7 @@ answers:
   - "how does Perl derive an observed result or shared slot shape"
   - "why can a Perl direct edge produce a rejected native observation"
 date: 2026-12-07
-status: observed shapes, direct edges, and named selectors verified with focused checks
+status: observed shapes and direct, named, and filtered slot correlation pass focused checks
 tags: [perl, semantic-introspection, runtime, observation, immutability, generated-source, trace, diagnostics]
 evidence: perl/LinkedSpec/RuntimeSemanticObservation.pm; perl/LinkedSpec/SemanticRuntimeProjection.pm; perl/LinkedSpec/HandlerVariantEmitter.pm; perl/LinkedSpec/Compiler.pm; t/semantic_index_perl_runtime_observation.t; FUTURE-PARITY-BACKLOG.10.3.5
 reverify: bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/semantic_index_perl_runtime_observation.t
@@ -128,8 +128,20 @@ Separate and same-line self-edges retain the same shape and target source.
 With Child's `/x/ -> Other[0] { return(5) }` before `/y/`, direct dispatch
 on x returns 7 and emits Child slot 0. The compiled slots are x then y.
 `_compiled_components` excludes the cross-rule matcher and numbers the
-remaining y as public slot 0. Reusing the raw compiled ordinal would give
-the observation y's source. `.2.16.8.8` owns exact correlation after filtering.
+remaining y as public slot 0. At `adbc5934b`, the explicit `Child[0]`
+control accepted the genuine x event and attached `/y/` as source.
+`Child[1]` on y produced a relation to a nonexistent public slot and
+derivation rejected its genuine compiled slot 1 event. With the parent
+matcher after y, a direct edge selected compiled slot 0 but was rejected.
+
+`.2.16.8.8` records each retained slot's compiled ordinal before filtering
+and publishes the structural IDs in retained order. Both indexed relations
+and runtime events resolve through that private correlation. A retained
+slot remains observable when an earlier or later parent matcher is filtered.
+An edge to an unreported matcher reports its rule dispatch. Observation of
+that matcher fails with a typed diagnostic.
+
+### Multiple matchers on one line
 
 Putting `/x/ second=/y/` on one physical line in Child keeps both compiled
 slots and native selection of `Child[1]` on y. The static source scan records

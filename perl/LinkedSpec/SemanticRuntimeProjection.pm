@@ -15,7 +15,7 @@ use LinkedSpec::RuntimeSemanticObservation ();
 use LinkedSpec::SemanticStaticProjection ();
 
 sub build {
- my ($static, $observation, $direct_slot_targets) = @_;
+ my ($static, $observation, $slot_evidence) = @_;
  _invalid('Static semantic projection is unavailable') unless ref($static) eq 'HASH';
  _invalid('Execution observation must be an array reference') unless ref($observation) eq 'ARRAY';
  _invalid('Execution observation must contain at least one event') unless @$observation;
@@ -27,13 +27,7 @@ sub build {
  my %record_by_id = map { $_->{id} => $_ } @{$static->{records} || []};
  my %rule_by_name = map { $_->{name} => $_ }
   grep { ($_->{kind} // '') eq 'rule' && defined($_->{name}) } @{$static->{records} || []};
- my %slot_by_key;
- foreach my $slot (grep { ($_->{kind} // '') eq 'regex_slot' } @{$static->{records} || []}) {
-  my $owner = $record_by_id{$slot->{owner_id}};
-  next unless ref($owner) eq 'HASH' && defined($owner->{name});
-  $slot_by_key{$owner->{name} . "\0" . $slot->{order}} = $slot;
- }
- my %slot_for_edge = %$direct_slot_targets;
+ my %slot_for_edge = %{$slot_evidence->{direct_slot_targets}};
  foreach my $relation (grep { ($_->{kind} // '') eq 'selects_regex' } @{$static->{relations} || []}) {
   $slot_for_edge{$relation->{from_id}} = $relation->{to_id};
  }
@@ -87,7 +81,8 @@ sub build {
    my $rule = $rule_by_name{$event->{rule_label}};
    _invalid("Observed selecting rule '$event->{rule_label}' does not exist in the semantic index")
     unless ref($rule) eq 'HASH';
-   my $slot = $slot_by_key{$event->{target_rule} . "\0" . $event->{regex_index}};
+   my $slot_id = $slot_evidence->{compiled_slot_ids}{$event->{target_rule} . "\0" . $event->{regex_index}};
+   my $slot = defined($slot_id) ? $record_by_id{$slot_id} : undef;
    _invalid(
     "Observed regex slot '"
      . $event->{target_rule}

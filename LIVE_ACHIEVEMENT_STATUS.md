@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Reconcile compiled and published Perl slots after filtering cross-rule parent matchers.
+Keep separate Perl regex source ranges when declarations share a line.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.16.8.7 publishes Perl named matcher and selector evidence in semantic queries.
+JULIA-STARTUP-READING.2.16.8.8 correlates retained Perl regex slots with their compiled positions.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.16.8.8 repairs Perl slot correlation after cross-rule matcher filtering.
+JULIA-STARTUP-READING.2.16.8.9 repairs missing Perl slots when regex declarations share a line.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.16.8.8 — Correlates compiled and published Perl regex indices across filtered matchers.
 - JULIA-STARTUP-READING.2.16.8.7 — Keeps Perl named regex source and resolved selection in static and observed queries.
 - JULIA-STARTUP-READING.2.16.8.6 — Admits native direct-edge slot events while preserving static queries and topology validation.
 - JULIA-STARTUP-READING.2.16.8.2 — Uses compatible lifecycle and slot evidence for Perl observed value shapes.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.16.8.8 repairs Perl slot correlation after cross-rule ma
 - JULIA-STARTUP-READING.2.16.9.2 — Retains Lua AND action miss values and cursors after LX on both hosts.
 - JULIA-STARTUP-READING.2.16.9.1 — Retains Julia AND action miss values and cursors after LX.
 - JULIA-STARTUP-READING.2.16.7 — Projects only the observed result shape supported by compatible exits.
-- JULIA-STARTUP-READING.2.16.6 — Infers action-derived rule results from all branch shapes.
 
 ## History
 

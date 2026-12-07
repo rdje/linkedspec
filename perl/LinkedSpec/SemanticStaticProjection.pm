@@ -169,6 +169,9 @@ sub _build_compiled {
 
   foreach my $slot (@{$component->{regex_slots}}) {
    my $slot_id = "regex:$rule_id:$slot->{order}";
+   if (defined $slot->{compiled_index}) {
+    $args{slot_evidence}{compiled_slot_ids}{$label . "\0" . $slot->{compiled_index}} = $slot_id;
+   }
    my $source = _register_source(
     \%source_refs,
     "source_ref:$slot_id",
@@ -277,19 +280,17 @@ sub _build_compiled {
    push @relations, _relation(
     'dispatches_to', $edge_id, $target_rule_id, $edge->{order}, "source_ref:$edge_id", [],
    ) unless $target_rule_id eq $rule_id && defined($edge->{target_index});
+   next unless defined $edge->{compiled_target_index};
+   my $slot_id = $args{slot_evidence}{compiled_slot_ids}{
+    $edge->{target} . "\0" . $edge->{compiled_target_index}
+   };
+   next unless defined $slot_id;
    if (defined $edge->{target_index}) {
-    my $slot_id = "regex:$target_rule_id:$edge->{target_index}";
     push @relations, _relation(
      'selects_regex', $edge_id, $slot_id, $edge->{order}, "source_ref:$edge_id", [],
     );
-   } elsif (defined $edge->{compiled_target_index}) {
-    my $target = $components{$edge->{target}};
-    my $index = $edge->{compiled_target_index};
-    # Published slot ordinals can shift when the source projection omits a matcher.
-    if (@{$target->{regex_slots}} == $target->{compiled_slot_count}
-      && exists $target->{regex_slots}[$index]) {
-     $args{direct_slot_targets}{$edge_id} = "regex:$target_rule_id:$index";
-    }
+   } else {
+    $args{slot_evidence}{direct_slot_targets}{$edge_id} = $slot_id;
    }
   }
  }
@@ -488,14 +489,17 @@ sub _compiled_components {
   };
  }
 
+ my @regex_members = grep { ref($_->{regex}) eq 'HASH' } @{$section->{members} || []};
+ my $complete_slot_order = @regex_members == ($rule_meta->{regex_count} // 0);
  my @regex_slots;
- foreach my $member (@{$section->{members} || []}) {
-  next unless ref($member->{regex}) eq 'HASH';
+ foreach my $index (0 .. $#regex_members) {
+  my $member = $regex_members[$index];
   my $edge = $member->{edge};
   next if ref($edge) eq 'HASH'
    && !(defined($edge->{target}) && $edge->{target} eq $label && defined($edge->{selector}));
   push @regex_slots, {
    order => scalar(@regex_slots),
+   compiled_index => $complete_slot_order ? $index : undef,
    pattern => $member->{regex}{pattern},
    flags => $member->{regex}{flags},
    range => $member->{range},
@@ -518,7 +522,6 @@ sub _compiled_components {
 
  return {
   header => $section->{header},
-  compiled_slot_count => $rule_meta->{regex_count} // 0,
   is_marker => $section->{is_marker} ? 1 : 0,
   regex_slots => \@regex_slots,
   edges => \@edges,

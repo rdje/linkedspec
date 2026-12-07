@@ -2325,7 +2325,8 @@ repetition arrays. Its observed slots and final results report `unknown`
 when compatible shapes disagree. Finals also need enough selection evidence.
 Perl also correlates direct-edge observations with the compiler's resolved
 slot. Named matchers on separate lines are visible in Perl static and
-observed queries. Filtered slots, multiple matchers on one line, and other
+observed queries. Retained structural slots keep their exact sources when
+a cross-rule matcher is filtered. Multiple matchers on one line and other
 backend shape checks remain under `.2.16.8`.
 Rust, Dart, Julia, PUC Lua and LuaJIT stop non-repeating AND action
 misses at `LX` and retain the cursor after a later required-slot miss.

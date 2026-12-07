@@ -102,6 +102,28 @@ The observed snapshot uses the compiler's resolved slot, so the slot record
 has number shape and `Child`'s `/x/` source. The index rejects a slot event
 when it cannot correlate the selected slot with its published source.
 
+### Filtered matcher positions in Perl observations
+
+```spec
+Top::|
+ -> Child[1] { return(7) }
+
+Child:OR
+ /x/ -> Other[0] { return(5) }
+ /y/
+
+Other:OR
+ /a/
+```
+
+On input `y`, Perl returns `7` and captures compiled slot `Child[1]`.
+The public graph gives the structural `/y/` slot ID `regex:rule:Child:0`.
+The `/x/` matcher consumes a compiled position but is filtered from the
+public structural slots. The indexed edge relation and the observed
+slot source both resolve to `/y/`. If `Top` selects `Child[0]` instead,
+the static query reports the rule dispatch and the observed index rejects
+the unreported matcher with `semantic_index_invalid_observation`.
+
 ## Rule paragraph members
 
 A rule paragraph can contain several kinds of members:

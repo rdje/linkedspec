@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-07 — correlate filtered Perl regex slots
+
+Private compiled-slot evidence retains the prefilter ordinal. Static
+relations and observed events map it to the retained public slot. An
+unreported matcher cannot inherit a sibling's source or shape.
+
 ## 2026-12-07 — project Perl named regex selections
 
 Perl recognizes named declarations in static source and uses the compiled

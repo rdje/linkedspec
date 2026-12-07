@@ -606,9 +606,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction; native function-shell projection, original frontend validation and direct-dependent callable/staged controls; Knowledge reconciliation, prior-source/task/history preservation, memory, book and normal doctrines.
   Canonical trigger: `none` — ordinary source-reading evidence; no source, contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Completes scalar-bounded Unicode binary search, exact whole-label and character-safe prefix APIs; spec-returned function output normalization, fixed/variadic/final-codeblock unions, scalar text/spans, copying/path/job normalization and newline-preserving stripping. Validator prefix preserves traced/quiet ordering, portable diagnostics, rule labels/slots, registry parameters/reservations, raw syntax, lifecycle balance and gap eligibility. Edge-structure suffix after640 remains unread.
-  Knowledge: docs/knowledge/julia-function-projection-metadata-gaps.md records exact118 diagnostic and2536 existing assertions; projection, validator, Unicode and lexical facts gain dated append-only reconciliations.
-  Findings: New .2.22.1-.3 own Boolean numeric metadata, payload versions, source-derived line bounds/provenance and supported-carrier proof. Distinct downstream balance .2.21.3 is required by existing .2.21.2. Keep shared .54.3 and all prior repair owners. Ordinary source-parser metadata remains a valid control; no counterpart/CLI/MCP/emitted or semantic-index diagnostic outcome is claimed.
+  Metadata findings and controls: docs/knowledge/julia-function-projection-metadata-gaps.md. Reading below.
   Commit: `JULIA-STARTUP-READING.1.32 - complete function projection reading and own metadata validation gaps`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.32`.
@@ -1791,13 +1789,27 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.8`
-  Status: `active`
+  Status: `done`
   Goal: Correlate Perl compiled slots after filtering cross-rule parent matchers.
   Dependencies: .8.6/.7. Repair before .2.16.2.
   Evidence: docs/knowledge/perl-semantic-runtime-observation.md.
+  Activation commit: `adbc5934bbe772bf8e67a9e175e469b356df8e41`.
+  Verification tier: `focused`
+  Focused checks: LinkedSpec::Get, compiled-slot topology, frozen queries and book.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Verification: 6 RED/10 controls, 20 repaired assertions, 133 groups and 9 book assertions PASS.
+  Commit: `JULIA-STARTUP-READING.2.16.8.8: correlate filtered Perl regex slots`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Filtered matchers shift public slot IDs.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Static and observed relations use raw indices.
+  - [x] **FIX** — Retain and map the compiler's exact slot ordinal.
+  - [x] **ADDRESSED (verified)** — Retained source matches the native selection.
+  - [x] **NO REGRESSION** — Native results, frozen queries and topology checks pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.9`
-  Status: `pending`
+  Status: `active`
   Goal: Project separate Perl regex slots authored on the same line.
   Dependencies: .8.7/.8. Repair before .2.16.2.
   Evidence: docs/knowledge/perl-semantic-runtime-observation.md.

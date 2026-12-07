@@ -721,4 +721,72 @@ subtest 'named matchers preserve compiled selections and exact source' => sub {
  }
 };
 
+subtest 'compiled matcher indexes survive filtering in the public graph' => sub {
+ my $before = "/x/ -> Other[0] { return(5) }\n /y/";
+ my $after = "/y/\n /x/ -> Other[0] { return(5) }";
+ my @cases = (
+  ['selected surviving slot', '[1]', $before, 'y', 1, 1],
+  ['selected hidden matcher', '[0]', $before, 'x', 0, 0],
+  ['direct surviving slot', '', $after, 'y', 0, 1],
+ );
+ my ($get_case) = grep { $_->{id} eq 'graph_duplicate_regex_text' } @{$contract->{query_cases}};
+ my ($relations_case) = grep { $_->{id} eq 'graph_reverse_dispatch' } @{$contract->{query_cases}};
+ foreach my $case (@cases) {
+  my ($name, $selector, $body, $input, $compiled_index, $published) = @$case;
+  my $spec = <<"SPEC";
+Top::|
+ -> Child$selector { return(7) }
+
+Child:OR
+ $body
+
+Other:OR
+ /a/
+SPEC
+  my $index = LinkedSpec::semantic_index(
+   \$spec,
+   logical_name => 'filtered-slot.spec',
+   source_detail_ceiling => 'text',
+  );
+  my $get = clone_plain($get_case->{request});
+  $get->{operation} = 'list';
+  $get->{subjects} = [];
+  $get->{record_kinds} = ['regex_slot'];
+  my @slots = grep { $_->{owner_id} eq 'rule:Child' } @{$index->query($get)->{records}};
+  is_deeply([map { [$_->{id}, $_->{source}{excerpt}] } @slots],
+   [['regex:rule:Child:0', '/y/']], "$name keeps the structural slot at public ordinal zero");
+
+  my $relations = clone_plain($relations_case->{request});
+  $relations->{subjects} = ['edge:rule:Top:0'];
+  $relations->{direction} = 'outgoing';
+  $relations->{relation_kinds} = ['dispatches_to', 'selects_regex'];
+  my @expected = (['dispatches_to', 'rule:Child']);
+  push @expected, ['selects_regex', 'regex:rule:Child:0'] if $published && length($selector);
+  is_deeply([map { [$_->{kind}, $_->{to_id}] } @{$index->query($relations)->{relations}}],
+   \@expected, "$name static topology uses the matching public slot when indexed");
+
+  my @events;
+  my $parser = LinkedSpec::Get(\$spec);
+  is($parser->(\$input, {semantic_observation_sink => sub { push @events, $_[0] }}),
+   7, "$name preserves the native result");
+  is_deeply([@{$events[0]}{qw(target_rule regex_index position)}],
+   ['Child', $compiled_index, 1], "$name keeps the compiler's ordinal in the event");
+  my $derived = eval { $index->with_execution_observation(\@events) };
+  if (!$published) {
+   my $error = $@;
+   ok(!$derived, "$name cannot borrow the surviving slot's source");
+   is(ref($error) && $error->can('code') ? $error->code : undef,
+    'semantic_index_invalid_observation', "$name rejection is structured");
+   next;
+  }
+  ok($derived, "$name derives an observed index") or do { diag($@); next };
+  my $runtime = clone_plain($runtime_case->{request});
+  $runtime->{source}{detail} = 'text';
+  my ($selected) = grep { ($_->{facts}{event_kind} // '') eq 'regex_slot_selected' }
+   @{$derived->query($runtime)->{records}};
+  is($selected->{source}{excerpt}, '/y/', "$name observation resolves the structural source");
+  is_deeply(shape_kinds($selected->{facts}{value_shape}), ['number'], "$name preserves the selecting action shape");
+ }
+};
+
 done_testing;
