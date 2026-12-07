@@ -1697,8 +1697,8 @@ impl GeneratedPlanExecutor<'_> {
         }
 
         if !is_rep
-            && (is_and_acode_seq || (rule.mode.is_and() && !rule.acode_dispatch.is_empty()))
-            && matches < and_acode_seq_len.max(1)
+            && rule.mode.is_and()
+            && matches < and_acode_seq_len.max(usize::from(!rule.acode_dispatch.is_empty()))
         {
             ctx.restore_return_value(caller_return);
             saved_match.restore(ctx);
@@ -4282,8 +4282,8 @@ impl Engine {
         }
 
         if !is_rep
-            && (is_and_acode_seq || (rule.mode.is_and() && !rule.acode_dispatch.is_empty()))
-            && matches < and_acode_seq_len.max(1)
+            && rule.mode.is_and()
+            && matches < and_acode_seq_len.max(usize::from(!rule.acode_dispatch.is_empty()))
         {
             ctx.restore_return_value(caller_return);
             saved_match.restore(ctx);

@@ -470,16 +470,16 @@ fn descriptor_v1_and_generated_source_v2_share_rule_local_policy() {
 const AND_ACTION_EDGE: &str = " /x/ -> Top[0] { return(\"action\") }\n";
 const EXIT_VALUE: &str = " E { return(\"exit\") }\n";
 
-fn assert_action_rule_exit(source: &str, input: &str, value: Value, hooks: &[&str]) {
+fn assert_rule_exit(source: &str, input: &str, value: Value, hooks: &[&str]) {
     let compiled = compile_source(source);
-    let serialized = serde_json::to_string(&compiled).expect("serialize action rule");
+    let serialized = serde_json::to_string(&compiled).expect("serialize cursor fixture");
     let plan = [GeneratedPlanRow {
         label: "Top",
         family: classify_generated_rule_family(compiled.top_rule().unwrap()).contract_name(),
     }];
     let engine = Engine::new(compiled);
     let [(native, native_hooks), (generated, generated_hooks)] = [false, true].map(|generated| {
-        let trace_path = temp_path("and-action-exit").with_extension("log");
+        let trace_path = temp_path("and-exit").with_extension("log");
         let trace_config = TraceConfig::enabled(TraceLevel::MEDIUM)
             .with_trace_file(trace_path.clone())
             .with_reset_file(true);
@@ -489,15 +489,15 @@ fn assert_action_rule_exit(source: &str, input: &str, value: Value, hooks: &[&st
                 &plan,
                 input,
                 trace_config,
-                "and-action-exit.spec",
+                "and-exit.spec",
                 GENERATED_SOURCE_CONTRACT,
             )
             .map_err(|error| error.to_string())
         } else {
             engine.execute_value_with_trace(input, &ExecutionOptions::new(), trace_config)
         };
-        let trace = fs::read_to_string(&trace_path).expect("read action exit trace");
-        fs::remove_file(trace_path).expect("remove action exit trace");
+        let trace = fs::read_to_string(&trace_path).expect("read rule exit trace");
+        fs::remove_file(trace_path).expect("remove rule exit trace");
         let hooks = trace
             .lines()
             .filter_map(|line| {
@@ -505,16 +505,16 @@ fn assert_action_rule_exit(source: &str, input: &str, value: Value, hooks: &[&st
                     .map(|(_, details)| details.to_owned())
             })
             .collect::<Vec<_>>();
-        (result.expect("execute action rule"), hooks)
+        (result.expect("execute cursor fixture"), hooks)
     });
     let generated_untraced = execute_generated_parser_v2(
         &serialized,
         &plan,
         input,
-        "and-action-exit.spec",
+        "and-exit.spec",
         GENERATED_SOURCE_CONTRACT,
     )
-    .expect("execute untraced generated action rule");
+    .expect("execute untraced generated cursor fixture");
     assert_eq!(
         (&native, &generated, &generated_untraced),
         (&value, &value, &value),
@@ -533,13 +533,13 @@ fn assert_action_rule_exit(source: &str, input: &str, value: Value, hooks: &[&st
 #[test]
 fn single_and_action_miss_skips_finalization() {
     let source = format!("Top::AND\n{AND_ACTION_EDGE}{EXIT_VALUE}");
-    assert_action_rule_exit(&source, "z", Value::Null, &[]);
+    assert_rule_exit(&source, "z", Value::Null, &[]);
 }
 
 #[test]
 fn single_and_action_lx_fallthrough_skips_finalization() {
     let source = format!("Top::AND\n{AND_ACTION_EDGE} LX {{ set(flag, true) }}\n{EXIT_VALUE}");
-    assert_action_rule_exit(&source, "z", Value::Null, &["phase=LX pos=0"]);
+    assert_rule_exit(&source, "z", Value::Null, &["phase=LX pos=0"]);
 }
 
 #[test]
@@ -547,13 +547,38 @@ fn and_action_exit_preserves_required_prefix_and_explicit_returns() {
     let ordered = format!(
         "Top::AND\n /x/ -> Top[0] {{ set(flag, true) }}\n /y/ -> Top[1] {{ return(\"action\") }}\n LX {{ set(flag, true) }}\n{EXIT_VALUE}"
     );
-    assert_action_rule_exit(&ordered, "x", Value::Null, &["phase=LX pos=1"]);
-    assert_action_rule_exit(&ordered, "xy", json!("action"), &[]);
+    assert_rule_exit(&ordered, "x", Value::Null, &["phase=LX pos=1"]);
+    assert_rule_exit(&ordered, "xy", json!("action"), &[]);
 
     let returning_lx =
         format!("Top::AND\n{AND_ACTION_EDGE} LX {{ return(\"local-miss\") }}\n{EXIT_VALUE}");
-    assert_action_rule_exit(&returning_lx, "z", json!("local-miss"), &["phase=LX pos=0"]);
+    assert_rule_exit(&returning_lx, "z", json!("local-miss"), &["phase=LX pos=0"]);
 
     let repeated = format!("Top::OR{{2}}\n{AND_ACTION_EDGE}{EXIT_VALUE}");
-    assert_action_rule_exit(&repeated, "xx", json!("exit"), &["phase=E pos=2"]);
+    assert_rule_exit(&repeated, "xx", json!("exit"), &["phase=E pos=2"]);
+}
+
+#[test]
+fn single_and_regex_miss_skips_finalization() {
+    let source = format!("Top::AND\n /x/\n{EXIT_VALUE}");
+    assert_rule_exit(&source, "z", Value::Null, &[]);
+}
+
+#[test]
+fn single_and_regex_lx_fallthrough_skips_finalization() {
+    let source = format!("Top::AND\n LX {{ set(flag, true) }}\n /x/\n{EXIT_VALUE}");
+    assert_rule_exit(&source, "z", Value::Null, &["phase=LX pos=0"]);
+}
+
+#[test]
+fn regex_only_and_exit_preserves_required_prefix_and_finalization() {
+    let ordered = format!("Top::AND\n LX {{ set(flag, true) }}\n /x/\n /y/\n{EXIT_VALUE}");
+    assert_rule_exit(&ordered, "x", Value::Null, &["phase=LX pos=1"]);
+    assert_rule_exit(&ordered, "xy", json!("exit"), &["phase=E pos=2"]);
+
+    let returning_lx = format!("Top::AND\n LX {{ return(\"local-miss\") }}\n /x/\n{EXIT_VALUE}");
+    assert_rule_exit(&returning_lx, "z", json!("local-miss"), &["phase=LX pos=0"]);
+
+    let coordinator = format!("Top::AND\n{EXIT_VALUE}");
+    assert_rule_exit(&coordinator, "z", json!("exit"), &["phase=E pos=0"]);
 }

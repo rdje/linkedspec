@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-07 — finish Rust regex-only AND misses at LX
+
+Native and generated Rust now require the compiled number of AND steps at
+the existing local exit. A slot-free coordinator still reaches E. Two
+focused tests reproduce the single-slot failure across three routes.
+
 ## 2026-12-07 — finish Lua regex-only AND misses at LX
 
 Both Lua hosts reproduce 12 structural miss failures and pass all 168 focused

@@ -1716,7 +1716,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Dependencies: .2.16.7 and the Perl handler contract.
   Children: .1/.2/.5/.6 action misses, .3/.7-.9 regex-only misses, .4 Perl LX.
   Acceptance: Prove LX/E reachability and cursor behavior through normal routes.
-  Verification: .1-.3/.5-.8 focused. .4/.9 remain.
+  Verification: .1-.3/.5-.9 focused. .4 remains.
   Commit: `pending`
 
 - ID: `JULIA-STARTUP-READING.2.16.9.1`
@@ -1860,10 +1860,23 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.9.9`
-  Status: `pending`
-  Goal: End the single regex-only Rust AND miss at LX.
+  Status: `done`
+  Activation commit: `d7d68b9889af382077969bc826dabe7d23920713`.
+  Verification tier: `focused`
+  Focused checks: Native/generated structural misses, cursor, CLI, neutral and book.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
   Dependencies: .3/.6.
   Acceptance: Preserve the ordered miss and completed match through both executors.
+  Verification: 2 RED/10 passing at preimage. 25 focused tests pass.
+  Commit: `JULIA-STARTUP-READING.2.16.9.9: finish Rust regex-only AND misses at LX`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — A single structural miss reaches E.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Only the sequence and action paths stop.
+  - [x] **FIX** — Compare with the required AND step count.
+  - [x] **ADDRESSED (verified)** — Both engines retain the local miss.
+  - [x] **NO REGRESSION** — Ordered, explicit and coordinator controls pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.17`
   Status: `active`
@@ -2428,8 +2441,8 @@ Julia .2.1.1, .2.2.1, .2.4.1, .2.5.1, .2.5.3, .2.6.1, .2.7.1, .2.10.1, .2.11.1, 
 
 | Order | Leaf | Status | Why next |
 | --- | --- | --- | --- |
-| 1 | `JULIA-STARTUP-READING.2.16.9.9` | `pending` | Repair the Rust single-slot regex-only miss. |
-| 2 | `JULIA-STARTUP-READING.2.16.9.4` | `pending` | Repair Perl LX fallthrough diagnostics. |
+| 1 | `JULIA-STARTUP-READING.2.16.9.4` | `pending` | Repair Perl LX fallthrough diagnostics. |
+| 2 | `JULIA-STARTUP-READING.2.16.8` | `pending` | Reconcile observed shape evidence in peer runtimes. |
 
 ## Decisions
 

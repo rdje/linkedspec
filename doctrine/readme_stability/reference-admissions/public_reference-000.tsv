@@ -17,7 +17,7 @@ docs/linkedspec-book/src/development/documentation-workflow.md	REPO-HYGIENE.30	0
 docs/linkedspec-book/src/development/local-ci-and-regression.md	LUA-STARTUP-READING.2.1.23	cfae1dabb978524f3455fe63d26eebe99d3f0547cd9e69003b7970c9c8d77c5d
 docs/linkedspec-book/src/development/macos-rust-launch-latency.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	fa7d0935c2f9ee4a3b9f2a0ab30ff1ac9efdbac5b899e362eec7c5e637e162d0
 docs/linkedspec-book/src/development/regression-fixtures.md	PERL-TRACE-UNICODE-SINK.2	4f14736b6398814f58830da04ecd9107ad161dbf4a28d5a67988a419c452429e
-docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md	JULIA-STARTUP-READING.2.16.9.8	65081b51aa63a1fed286298aa500b11e5ecb27d07e7a791714ba722c21fbae0f
+docs/linkedspec-book/src/dsl/action-and-lifecycle-placement.md	JULIA-STARTUP-READING.2.16.9.9	e4f7d02638733f702cc239e8f4dd625e986479cec09b84ecf962323ba361ecc1
 docs/linkedspec-book/src/dsl/action-model-and-helper-surface.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	f72bd0aafa79c016a81ef37c8bbc24973cd55ae1ac8fa5bb39484af04a1ebfe3
 docs/linkedspec-book/src/dsl/actionir-lowering-mental-model.md	DART-STARTUP-READING.2.24.2	d0cd90527b94e0b9365a7f4919713fb8fe9335fc58d8415e0d55b44189ea8279
 docs/linkedspec-book/src/dsl/capture-marks-and-source-locations.md	JULIA-STARTUP-READING.2.5.3	864fea6ccb888ef52135484ed128d0c32638e5473575dd67e1f81917646cd0fa
@@ -29,7 +29,7 @@ docs/linkedspec-book/src/dsl/values-containers-and-flow-helpers.md	SUPPORTING-SO
 docs/linkedspec-book/src/index.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	0a129e808fb3fb6b21787091bc31a081d060c1ac0edc44f9645171a0ef254b23
 docs/linkedspec-book/src/overview/design-rationale.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	7f6cdde29a314bfbe0cbf740f2b9f8478848f5b7e9138ac2fd768468587e10f6
 docs/linkedspec-book/src/overview/documentation-layers.md	TYPE-REFERENCE-BOOK.1.2.20.1.10	575cf2ce303ca06292dd7a734ccf9f5f709f45ecd1b974c0d7663915bfc2b1ee
-docs/linkedspec-book/src/overview/project-status.md	JULIA-STARTUP-READING.2.16.9.8	d15d485d72021acc3c1a209db4c202e8e2704655fdd605229355404ef281fd25
+docs/linkedspec-book/src/overview/project-status.md	JULIA-STARTUP-READING.2.16.9.9	91c1dfd9c666ad1c5091e4cb5d2b926d3a2f27028daf06906039d0bfabb7089c
 docs/linkedspec-book/src/overview/what-is-linkedspec.md	REPO-HYGIENE.28	7cdfddc3a66452712b7afdcc4300153ddeb38411be456bf5b9c4c4b3d4d10234
 docs/linkedspec-book/src/public-api/descriptor-introspection.md	LUA-STARTUP-READING.2.1.12	f1b5ded6f4a81eed91140e0bc45de5dbbad44578ed6041d2a80285cae80229a2
 docs/linkedspec-book/src/public-api/get-and-get-parser.md	SESSION-STARTUP-READING.96	4989429d7f5b387e7ba3c7d87ee5374948938cd2810285d7f3ba79a55c1dd2fd

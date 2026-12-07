@@ -20,10 +20,11 @@ answers:
   - why does a Julia regex-only AND miss finish at LX
   - why does a Dart regex-only AND miss finish at LX
   - why do Lua and LuaJIT finish regex-only AND misses at LX
+  - why does Rust finish a single regex-only AND miss at LX
   - can a Perl regex-adjacent lifecycle leak another parser's result
   - why does Perl LX fallthrough report a missing required-slot identity
 date: 2026-12-07
-status: Julia slot and observed shape, Dart/Julia/Lua regex-only misses and Rust/Dart/Julia/Lua AND action misses pass focused checks
+status: Julia slot and observed shape and Rust/Dart/Julia/Lua regex-only and action AND misses pass focused checks
 tags: [julia, semantic-introspection, regex-slots, entry-selection, source-correlation, startup-reading]
 evidence: "JULIA-STARTUP-READING.1.28 at clean 76a5299483e47b6494e8353c9b040b504be03760 reads SemanticQuery1371-1587, SemanticRuntimeProjection1-329 and SemanticStaticProjection1-954. Seven typed/runtime/public controls pass67 assertions. Julia .2.16.1/.2 owns mixed-slot correlation and .2.17.1/.2 owns entry explanation contract/implementation; startup .23 retains failure-class census."
 reverify: "Run the December 7 static and observation commands below. The original managed controls describe their historical checkout."
@@ -300,8 +301,13 @@ Both hosts record 12 failures and 156 passing assertions at the preimage,
 then pass all 168 through native and generated execution. They run the
 book example with null on x and `"exit"` on xy.
 
-Rust at `078e77022` returns `"exit"` for the single regex-only miss and
-null for the ordered miss. Leaf .9 owns that single-slot repair.
+.2.16.9.9 confirms the Rust single regex-only miss at `d7d68b988`.
+The ordered miss already returns null, but the single slot reaches E.
+Both native and generated executors now compare against the compiled AND
+step count. A single required slot is incomplete at zero matches, and a
+coordinator with no required steps still reaches E. Two tests reproduce
+the failure across three routes at the preimage. Ordered, explicit LX,
+completed and coordinator controls pass before and after the repair.
 
 For completed paths, `Top::AND` with `/x/ -> Top[0] { set(flag, true) }`
 and `E { return("exit") }` returns `[]` in Perl and `"exit"` in Rust, Dart,

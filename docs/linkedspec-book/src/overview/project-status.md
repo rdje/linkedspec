@@ -2323,9 +2323,9 @@ The shared graph retains the exit lifecycle's array as its static default.
 Matched Perl and Lua observations have the same shape defect tracked under
 `.2.16.8`. Rust, Dart, Julia, PUC Lua and LuaJIT stop non-repeating AND action
 misses at `LX` and retain the cursor after a later required-slot miss.
-Dart, Julia, PUC Lua and LuaJIT also stop regex-only AND misses at `LX`.
-The single-slot Rust miss and Perl's non-returning `LX` diagnostic have separate
-repair owners under `.2.16.9`. `SESSION-STARTUP-READING.27.1` owns
+Rust, Dart, Julia, PUC Lua and LuaJIT also stop regex-only AND misses at `LX`.
+`.2.16.9.4` owns Perl's non-returning `LX` diagnostic.
+`SESSION-STARTUP-READING.27.1` owns
 remaining differences on completed paths.
 
 **Julia entry explanations:** Julia returns the selected rule and two ordered

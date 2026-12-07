@@ -1059,8 +1059,8 @@ Top::AND
 On these runtimes, input `x` stops after the first slot and returns null at cursor 1.
 Input `xy` returns `"action"` at cursor 2.
 
-Dart, Julia, PUC Lua and LuaJIT apply the same miss path to a non-repeating
-AND rule whose required regexes have no action edges:
+Rust, Dart, Julia, PUC Lua and LuaJIT apply the same miss path to a
+non-repeating AND rule whose required regexes have no action edges:
 
 ```text
 Top::AND
