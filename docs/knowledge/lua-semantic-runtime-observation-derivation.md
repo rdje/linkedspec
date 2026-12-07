@@ -12,6 +12,7 @@ answers:
   - "why can a Lua observed result differ from the static default shape"
   - "which genuine Lua slot events are rejected by the observation projector"
   - "how does Lua observe a slot selected by a direct edge"
+  - "does Lua observation use compiled or public slot ordinals"
   - "does Lua observed-index derivation mutate the base index"
   - "what records and relations does Lua observed-index derivation add"
   - "what is the Lua runtime_events response digest"
@@ -66,8 +67,11 @@ The same native probe found three independent topology rejections:
   direct edge publishes a rule dispatch without `selects_regex`. The repair freezes the resolved slot
   from `CompiledActionEdge.child_regex_index` alongside the graph. Derivation uses this private mapping
   and preserves the direct public graph. Indexed and direct edges sharing a slot both supply shape evidence.
-- `.2.16.8.3.4` owns `Top -> Child[1]` with a filtered cross-rule parent at compiled slot 0. Typed `Child[1]`
-  for `y` is rejected because the public structural slot is numbered 0.
+- `.2.16.8.3.4` owns `Top -> Child[1]` with a filtered cross-rule parent at compiled slot 0. At `bec27ea34`,
+  both hosts rejected native `Child[1]` for `y` and `Child[2]` for `z`. Each accepted the wrong event with the
+  lower public ordinal instead. Static projection already had the right edge targets. The repair freezes that
+  exact compiled-position map and uses it for observation lookup. Filtered indexes have no published slot and
+  cannot bind to a different source. Public slot IDs keep authored structural order.
 - `.2.16.8.3.5` owns a regex-only `Top::AND` with `/a/`, `/b/`, and `E { return("done") }`. Native input
   `ab` returns `"done"` and emits both self slots. Static topology has no selecting edge for these slots.
 

@@ -589,6 +589,64 @@ Top::|
 Child:OR /x/
 ]=], "x", 1, '"one"', { "unknown" }, "unknown")
 
+local filtered_source = [=[
+Top::|
+ -> Child[%s] { return(7) }
+Child:OR
+ /x/ -> Other[0] { return(5) }
+ /y/
+ /z/
+Other:OR /a/
+]=]
+local selects_request = linkedspec.semantic_query_request("relations", {
+  subjects = { "edge:rule:Top:0" },
+  relation_kinds = { "selects_regex" },
+})
+local event_source_request = linkedspec.semantic_query_request("list", {
+  record_kinds = { "event" },
+  source = { detail = "text" },
+})
+for _, case in ipairs({ { 1, "y" }, { 2, "z" } }) do
+  local compiled_index, input = case[1], case[2]
+  local label = "filtered slot " .. compiled_index
+  local slot_id = "regex:rule:Child:" .. (compiled_index - 1)
+  local source = filtered_source:format(compiled_index)
+  local filtered_base = linkedspec.semantic_index(source, base_options)
+  local result, events = capture_events(source, input)
+  check_equal(result.value, 7, label .. " native value")
+  check_equal(result.cursor_char_offset, 1, label .. " native cursor")
+  check_equal(observation.to_json(events[1]).regex_index, compiled_index, label .. " native position")
+  local selection = filtered_base:query(selects_request).relations
+  check_equal(#selection, 1, label .. " static selection count")
+  check_equal(selection[1].to_id, slot_id, label .. " static selection id")
+
+  local accepted, filtered = pcall(filtered_base.with_execution_observation, filtered_base, events)
+  check_equal(accepted, true, label .. " native observation accepted")
+  if accepted then
+    local records = filtered:query(event_source_request).records
+    check_equal(#records, 2, label .. " observed record count")
+    check_equal(records[1].source.excerpt, "/" .. input .. "/", label .. " exact observed source")
+    check_equal(records[1].facts.value_shape.kind, "number", label .. " observed slot shape")
+    local evidence = filtered:query(linkedspec.semantic_query_request("relations", {
+      subjects = { "execution:0" },
+      relation_kinds = { "observed_as" },
+    })).relations
+    check_same_json(evidence[1].evidence_ids, json.array({ slot_id }), label .. " observed slot evidence")
+  end
+  capture_derivation_error(filtered_base, {
+    observation.regex_slot_selected("Top", "Child", compiled_index - 1, 1),
+    events[2],
+  }, label .. " rejects public ordinal as compiled index")
+end
+
+local hidden_source = filtered_source:format(0)
+local hidden_base = linkedspec.semantic_index(hidden_source, base_options)
+local hidden_result, hidden_events = capture_events(hidden_source, "x")
+check_equal(hidden_result.value, 7, "filtered parent native value")
+check_equal(observation.to_json(hidden_events[1]).regex_index, 0, "filtered parent native slot")
+check_equal(#hidden_base:query(selects_request).relations, 0, "filtered parent has no public slot selection")
+capture_derivation_error(hidden_base, hidden_events, "filtered parent cannot acquire a sibling's source")
+
 check_equal(linkedspec.with_execution_observation, nil, "root has no detached derivation function")
 check_equal(linkedspec.semantic_runtime_projection, nil, "root exposes no runtime projection")
 check_equal(linkedspec._event_for_testing, nil, "root exposes no malformed-event constructor")

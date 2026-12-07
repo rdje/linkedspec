@@ -755,9 +755,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Scope: `julia/test/rule_local_cursor_execution_test.jl` lines 110-288; `julia/test/rule_local_cursor_normalization_test.jl` lines 1-198; `julia/test/rule_local_cursor_option_removal_test.jl` lines 1-159; `julia/test/runtests.jl` lines 1-964
   Baseline evidence: 1500 fragments / 52739 bytes; ordered range SHA-256 `34807cdd7369669c856af84f11fcbfb01556a57b857e7dd2fec82541c1126e01`.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Execution completes eight parent/child fixtures, two structural cases, all36 family spellings and normalized/generated routes; fresh checks preserve AND consumption and compact-pipe OR classification. Normalization reads18 edges/six ownership sets, typed bare provenance, exact portable diagnostics and JSON roundtrips. Removed globals fail before malformed source/missing input while low-level match primitives and top-rule survive. Main1–964 reads package includes/helpers, Unicode/scalars, CLI loading/canonical output and a partial failure/trace testset; only complete main testsets1–904 execute in the bounded harness.
-  Knowledge: Append exact reading and focused replay to cursor execution/normalization/option-removal and primary CLI execution homes. History-capacity home records clean-source rollover and exact old-manifest/archive/query preservation. Earlier dated claims and all repair evidence remain.
-  Findings: No new confirmed defect or closure. Main suite inclusion does not grant unread consumer coverage; its failure/trace testset is incomplete at964. All existing Julia/shared repairs remain open and startup-gated; no full component/canonical run or dependency build.
+  Findings: Exact cursor, CLI, bounded testset and history rollover evidence is in the archived narrative.
   Commit: `JULIA-STARTUP-READING.1.41 - read cursor and primary CLI test boundaries`
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.41`.
@@ -1789,13 +1787,28 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.3.4`
-  Status: `active`
+  Status: `done`
   Goal: Correlate Lua compiled positions across filtered slots.
   Dependencies: .3.3. Before .2.16.2.
-  Evidence: Selecting Child[1] after a filtered cross-rule parent returns 7; lookup by public ordinal rejects it.
+  Evidence: Native Child[1] for y and Child[2] for z both return 7 but are rejected. A synthetic Child[0] is accepted as y by the same wrong lookup.
+  Activation commit: `bec27ea34d1e57f5b2f80c890dd04564a68208fd`.
+  Verification tier: `focused`
+  Focused checks: Native slot observations, source and shape queries, wrong-slot rejection and book on both hosts.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Acceptance: Observe compiled retained slots at their public records and reject attempts to use filtered ordinals.
+  Verification: Per host, 4 RED/18 controls, 38 corrected assertions, 2,262 focused assertions and 7 book assertions. Neutral contract and rendered book pass.
+  Commit: `JULIA-STARTUP-READING.2.16.8.3.4: correlate compiled Lua slot observations`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Native slots reject and wrong ordinals borrow sources.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Observation uses public slot order.
+  - [x] **FIX** — Retain and use the exact compiled-position lookup.
+  - [x] **ADDRESSED (verified)** — Filtered positions cannot bind to surviving records.
+  - [x] **NO REGRESSION** — Native values, direct edges and frozen responses pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.3.5`
-  Status: `pending`
+  Status: `active`
   Goal: Admit genuine Lua structural slot events.
   Dependencies: .3.4. Before .2.16.2.
   Evidence: Regex-only AND on ab returns "done" and emits Top[0]/[1]; absent edge relations reject both.

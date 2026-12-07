@@ -151,20 +151,6 @@ local function maps_for(projection, evidence)
       rule_by_name[item.name] = item
     end
   end
-  local slot_by_rule = {}
-  for _, item in ipairs(projection.records) do
-    if item.kind == "regex_slot" then
-      local owner = record_by_id[item.owner_id]
-      if owner ~= nil and type(owner.name) == "string" and finite_integer(item.order) then
-        local slots = slot_by_rule[owner.name]
-        if slots == nil then
-          slots = {}
-          slot_by_rule[owner.name] = slots
-        end
-        slots[item.order] = item
-      end
-    end
-  end
   local edges_by_selection = {}
   local function add_selection(edge_id, slot_id)
     local edge = record_by_id[edge_id]
@@ -190,7 +176,7 @@ local function maps_for(projection, evidence)
       add_selection(item.from_id, item.to_id)
     end
   end
-  return record_by_id, rule_by_name, slot_by_rule, edges_by_selection
+  return record_by_id, rule_by_name, edges_by_selection
 end
 
 local function result_candidates(records, result_rule, fail)
@@ -232,7 +218,7 @@ function M.derive(projection, events, evidence, fail)
     invalid(fail, "Completed execution observation must contain exactly one final rule result")
   end
 
-  local record_by_id, rule_by_name, slot_by_rule, edges_by_selection = maps_for(projection, evidence)
+  local record_by_id, rule_by_name, edges_by_selection = maps_for(projection, evidence)
   local final = observed[#observed]
   local result_rule = rule_by_name[final.rule_label]
   if result_rule == nil then
@@ -270,8 +256,10 @@ function M.derive(projection, events, evidence, fail)
         invalid(fail, "Observed selecting rule '" .. event.rule_label ..
           "' does not exist in the semantic index")
       end
-      local slots = slot_by_rule[event.target_rule]
-      local slot = slots ~= nil and slots[event.regex_index] or nil
+      local target_rule = rule_by_name[event.target_rule]
+      local slots = target_rule ~= nil and evidence.compiled_slots[target_rule.id] or nil
+      local slot_id = slots ~= nil and slots[event.regex_index + 1] or nil
+      local slot = type(slot_id) == "string" and record_by_id[slot_id] or nil
       if slot == nil then
         invalid(fail, "Observed regex slot '" .. event.target_rule .. "[" .. event.regex_index ..
           "]' does not exist in the semantic index")

@@ -2031,7 +2031,7 @@ local function build_compiled(context)
   local records = json.array()
   local relations = json.array()
   local record_sources = {}
-  local slot_ids_by_rule = {}
+  local slot_ids_by_rule = json.harray()
   local slot_selections = {}
   local definition_order = json.array()
   local compiled_order = json.array()
@@ -2092,12 +2092,15 @@ local function build_compiled(context)
       })
     )
 
-    local slot_ids = {}
+    local slot_ids = json.array()
     slot_ids_by_rule[id] = slot_ids
+    for position = 1, #compiled_rule.regex_patterns do
+      slot_ids[position] = json.null
+    end
     for slot_offset, slot in ipairs(slots) do
       local slot_order = slot_offset - 1
       local slot_id = "regex:" .. id .. ":" .. slot_order
-      slot_ids[slot.compiled_index] = slot_id
+      slot_ids[slot.compiled_index + 1] = slot_id
       local slot_source = register_source(source_refs, slot_id, slot.range, context)
       record_sources[slot_id] = slot_source
       records[#records + 1] = record(
@@ -2216,8 +2219,8 @@ local function build_compiled(context)
   local direct_slots = json.harray()
   for _, selection in ipairs(slot_selections) do
     local target_slots = slot_ids_by_rule[selection.target_rule_id]
-    local target_id = target_slots and target_slots[selection.target_index]
-    if target_id ~= nil then
+    local target_id = target_slots and target_slots[selection.target_index + 1]
+    if type(target_id) == "string" then
       if selection.indexed then
         relations[#relations + 1] = relation(
           "selects_regex", selection.edge_id, target_id, selection.order, selection.source
@@ -2247,8 +2250,9 @@ local function build_compiled(context)
     records = records,
     relations = relations,
   }), context.fail)
-  -- Direct edges retain their authored rule target in the public graph.
+  -- Native event ordinals include matchers filtered out of the public graph.
   FROZEN_STATE[projection].observation_evidence = freeze(json.harray({
+    compiled_slots = slot_ids_by_rule,
     direct_slots = direct_slots,
   }), context.fail)
   return projection

@@ -1,10 +1,10 @@
 # MEMORY
 
-- activation_commit: `10cd13ba472d600ba777c3b510be2cb9a3fe7796` — clean activation for Lua direct slot observations.
-- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.8.3.3`, subject `JULIA-STARTUP-READING.2.16.8.3.3: admit Lua direct slot observations`.
-- active_work_unit: `JULIA-STARTUP-READING.2.16.8.3.4` owns Lua compiled slot mapping across filtered matchers.
+- activation_commit: `bec27ea34d1e57f5b2f80c890dd04564a68208fd` — clean activation for compiled Lua slot observations.
+- latest_completed_leaf: `JULIA-STARTUP-READING.2.16.8.3.4`, subject `JULIA-STARTUP-READING.2.16.8.3.4: correlate compiled Lua slot observations`.
+- active_work_unit: `JULIA-STARTUP-READING.2.16.8.3.5` owns genuine Lua structural slot events.
 - run_state: PNT in progress. Defects and feature work take priority over deferred maintenance.
-- next_action: Correlate compiled Lua ordinals with published matcher slots on both hosts. Structural slots remain .3.5.
+- next_action: Admit exact structural Lua slots on both hosts and preserve rejection of inactive or unrelated matchers.
 - in_flight_uncommitted: None.
 - latest_checkpoint: RGX adoption `741eb7240` pins `bd49eab4`, retires the split matcher with canonical verification and has a private return receipt. S-expression .3 and Supporting .2.12.4 are canonically verified.
 - current_home: `docs/knowledge/julia-semantic-static-correlation-gaps.md` and `docs/knowledge/perl-semantic-runtime-observation.md` own .2.16.8. Julia tree .2.16.1/.3-.7/.8.1-.2/.8.6-.9/.9.1-.9 pass focused checks. Startup .27.1 owns completed-result parity, .14.2 owns Perl result isolation, and Julia .2.16.10 owns repeated Perl LX after .27.1. Broader Julia .2.16.2, .2.4.2, .2.5.2, .2.7.2, .2.6.2, .2.13.2, .2.12.2, .2.10.2, .2.11.2, .2.1.2 and .2.2.2 and Dart .2.21.2 are tracked separately.
@@ -19,6 +19,7 @@
 - discussion: PARSER-AUTHORING-APIS.8–.12/closure6 stay deferred. Canonical docs/knowledge/parser-authoring-dbinp-intake.md owns the service/AST agenda; prefer coherent native APIs with no additional mandatory file, optional manifests only after a worked flow proves need.
 - discussion_intake: November26 DBIQNP for PARSER-AUTHORING-APIS.1/.8–.10. Reuse rule/function libraries and distinguish static rule parameters from invocation values. Director prefers AST-level macro expansion for debugging and general examples. Consider frozen resolved facts, hygienic names, expansion inspection with invocation/definition origins, node construction, optional schemas, structural queries and provenance-preserving inspection. Grammar-expansion and returned ASTs retain distinct schemas. Carry this into the next authorized authoring intake; product work continues.
 - discussion_intake_2026_12_07: DBIQNP keeps structured formats first. Native programming-language front ends are a long-term question. Evaluate parser-directed token modes, scoped disambiguation and rollback, and prove source provenance with a real AST consumer. A Clang-backed consumer and native front-end generation are distinct possible later directions.
+- corpus_intake: Chipdoc's read-only `LINKEDSPEC.md` manifest offers IP-XACT, CMSIS-SVD and OpenTitan Hjson examples for later `STRUCTURED-TEXT-FORMAT-PROGRAM.2.1/.2.4` intake. Received ReasonBraid `msg_01a25176d8287743aab7428b7c30ae31`, replied `msg_01a2517be8447503bc53dd66697ca15c`. Keep XML syntax and versioned schema expectations distinct. OpenTitan register and testplan examples share Hjson syntax. Candidate inputs and peer validation claims await active corpus review.
 - maintenance: The task evidence collection is near its byte limit. Use the canonical card for detail and the indexed reader for exact archived narratives. Artifact45.3/3.6/3.4, hygiene24.3/.4, SUPPORTING2.4/TOOLBOX52.3 retain deferred owners. Managed-wrapper setpgid remains SESSION.7-owned.
 - history_intake: Engineering-notes rollover 4912 matches `ba668591e:DEVELOPMENT_NOTES.md` lines 247–459 exactly. Catalogue, indexed reader and bytes verified. Earlier exact history checks remain in prior pointers.
 - cleanup: 2026-12-07T08:31:17Z, REPO-HYGIENE.33 removed 23 superseded renders totaling 618,954,752 allocated file bytes. .26 owns historical reader replay before further proof-tree disposal.

@@ -187,7 +187,7 @@ when it cannot correlate the selected slot with its published source. For
 example, a slot event claiming that this edge selected `Child[1]` is rejected
 even though that slot exists.
 
-### Filtered matcher positions in Perl observations
+### Filtered matcher positions in Perl and Lua observations
 
 ```spec
 Top::|
@@ -201,13 +201,15 @@ Other:OR
  /a/
 ```
 
-On input `y`, Perl returns `7` and captures compiled slot `Child[1]`.
+On input `y`, Perl and Lua return `7` and capture compiled slot `Child[1]`.
 The public graph gives the structural `/y/` slot ID `regex:rule:Child:0`.
 The `/x/` matcher consumes a compiled position but is filtered from the
 public structural slots. The indexed edge relation and the observed
 slot source both resolve to `/y/`. If `Top` selects `Child[0]` instead,
 the static query reports the rule dispatch and the observed index rejects
 the unreported matcher with `semantic_index_invalid_observation`.
+A caller-supplied event using public ordinal 0 also fails for the original
+specification. Observation ordinals refer to compiled matcher positions.
 
 ## Rule paragraph members
 
