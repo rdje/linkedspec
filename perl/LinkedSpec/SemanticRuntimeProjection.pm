@@ -15,7 +15,7 @@ use LinkedSpec::RuntimeSemanticObservation ();
 use LinkedSpec::SemanticStaticProjection ();
 
 sub build {
- my ($static, $observation) = @_;
+ my ($static, $observation, $direct_slot_targets) = @_;
  _invalid('Static semantic projection is unavailable') unless ref($static) eq 'HASH';
  _invalid('Execution observation must be an array reference') unless ref($observation) eq 'ARRAY';
  _invalid('Execution observation must contain at least one event') unless @$observation;
@@ -33,11 +33,15 @@ sub build {
   next unless ref($owner) eq 'HASH' && defined($owner->{name});
   $slot_by_key{$owner->{name} . "\0" . $slot->{order}} = $slot;
  }
- my %shapes_for_selection;
+ my %slot_for_edge = %$direct_slot_targets;
  foreach my $relation (grep { ($_->{kind} // '') eq 'selects_regex' } @{$static->{relations} || []}) {
-  my $edge = $record_by_id{$relation->{from_id}};
+  $slot_for_edge{$relation->{from_id}} = $relation->{to_id};
+ }
+ my %shapes_for_selection;
+ foreach my $edge_id (keys %slot_for_edge) {
+  my $edge = $record_by_id{$edge_id};
   next unless ref($edge) eq 'HASH' && ($edge->{kind} // '') eq 'edge';
-  push @{$shapes_for_selection{$edge->{owner_id} . "\0" . $relation->{to_id}}},
+  push @{$shapes_for_selection{$edge->{owner_id} . "\0" . $slot_for_edge{$edge_id}}},
    $edge->{facts}{value_shape};
  }
 

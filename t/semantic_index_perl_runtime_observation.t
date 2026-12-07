@@ -572,4 +572,98 @@ SPEC
  }
 };
 
+subtest 'compiled direct edges authorize their exact observed slot' => sub {
+ my $spec = <<'SPEC';
+Top::|
+ /x/ -> Child { return(7) }
+ E { return(["done"]) }
+
+Child:OR
+ /x/
+ /y/
+
+Other:OR
+ /z/
+SPEC
+ my $index = LinkedSpec::semantic_index(
+  \$spec,
+  logical_name => 'direct-slot.spec',
+  source_detail_ceiling => 'text',
+ );
+ my ($relations_case) = grep { $_->{id} eq 'graph_reverse_dispatch' } @{$contract->{query_cases}};
+ my $relations_request = clone_plain($relations_case->{request});
+ $relations_request->{subjects} = ['edge:rule:Top:0'];
+ $relations_request->{direction} = 'outgoing';
+ $relations_request->{relation_kinds} = ['dispatches_to', 'selects_regex'];
+ is_deeply(
+  [map { [$_->{kind}, $_->{to_id}] } @{$index->query($relations_request)->{relations}}],
+  [['dispatches_to', 'rule:Child']],
+  'static query retains the authored direct edge',
+ );
+ my $generated = load_generated_source(LinkedSpec::emit_generated_source(
+  \$spec, source_identity => 'semantic-introspection/direct-slot.spec',
+ ), 'DirectSlot');
+ my $indexed = $spec;
+ $indexed =~ s/-> Child \{/-> Child[0] {/;
+ my $indexed_index = LinkedSpec::semantic_index(
+  \$indexed,
+  logical_name => 'indexed-slot.spec',
+  source_detail_ceiling => 'text',
+ );
+ my @native_events;
+ foreach my $route (
+  ['native', LinkedSpec::Get(\$spec), $index],
+  ['generated', $generated->{execute}, $index],
+  ['indexed control', LinkedSpec::Get(\$indexed), $indexed_index],
+ ) {
+  my ($name, $parser, $base) = @$route;
+  my $input = 'x';
+  my @events;
+  is_deeply($parser->(\$input, {semantic_observation_sink => sub { push @events, $_[0] }}), 7, "$name returns the action result");
+  is(pos($input), 1, "$name retains the exact cursor");
+  if ($name eq 'native') {
+   @native_events = @events;
+  } else {
+   is_deeply(event_rows(\@events), event_rows(\@native_events), "$name emits the exact native events");
+  }
+  my $derived = eval { $base->with_execution_observation(\@events) };
+  ok($derived, "$name slot derives an observed index") or do { diag($@); next };
+  my $request = clone_plain($runtime_case->{request});
+  $request->{source}{detail} = 'text';
+  my $response = $derived->query($request);
+  my ($slot) = grep { ($_->{facts}{event_kind} // '') eq 'regex_slot_selected' } @{$response->{records}};
+  is_deeply(shape_kinds($slot->{facts}{value_shape}), ['number'], "$name slot uses the direct action shape");
+  like($slot->{source}{excerpt}, qr{^\s*/x/\s*$}, "$name slot retains the exact target source");
+ }
+ foreach my $case (['sibling', 'Child', 1], ['unrelated', 'Other', 0]) {
+  my ($name, $target, $slot) = @$case;
+  my @events = @native_events;
+  $events[0] = bless {%{$events[0]}, target_rule => $target, regex_index => $slot}, ref($events[0]);
+  my $ok = eval { $index->with_execution_observation(\@events); 1 };
+  my $error = $@;
+  ok(!$ok, "$name slot cannot use the direct edge's authority");
+  is(ref($error) && $error->can('code') ? $error->code : undef,
+   'semantic_index_invalid_observation', "$name rejection is structured");
+ }
+
+ my $filtered = $spec;
+ $filtered =~ s{Child:OR\n /x/}{Child:OR\n /x/ -> Other[0] { return(5) }};
+ my $filtered_index = LinkedSpec::semantic_index(
+  \$filtered,
+  logical_name => 'filtered-slot.spec',
+  source_detail_ceiling => 'text',
+ );
+ my $parser = LinkedSpec::Get(\$filtered);
+ my $input = 'x';
+ my @events;
+ is_deeply($parser->(\$input, {semantic_observation_sink => sub { push @events, $_[0] }}),
+  7, 'a filtered target matcher still supports native dispatch');
+ is_deeply(event_rows(\@events), event_rows(\@native_events), 'the compiler still reports Child slot zero');
+ my $ok = eval { $filtered_index->with_execution_observation(\@events); 1 };
+ my $error = $@;
+ ok(!$ok, 'a filtered target matcher cannot bind to the surviving sibling');
+ is(ref($error) && $error->can('code') ? $error->code : undef,
+  'semantic_index_invalid_observation', 'a filtered target mismatch is structured');
+};
+
 done_testing;

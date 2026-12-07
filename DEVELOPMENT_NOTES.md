@@ -10,6 +10,13 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-07 — admit exact Perl direct slot observations
+
+The Perl index retains private compiler-resolved direct slot ids when
+published target slots cover the compiled sequence. Runtime derivation uses
+those ids alongside indexed relations. Named and filtered slot coverage
+remain owned by `.2.16.8.7` and `.2.16.8.8`.
+
 ## 2026-12-07 — reconcile Perl observed result shapes
 
 Slot observations combine compatible selecting edge shapes. Final shape uses

@@ -17,7 +17,7 @@ answers:
   - "how does Perl derive an observed result or shared slot shape"
   - "why can a Perl direct edge produce a rejected native observation"
 date: 2026-12-07
-status: observed shape repair verified with focused checks and direct edge correlation still open
+status: observed shapes and direct edge correlation verified with focused checks
 tags: [perl, semantic-introspection, runtime, observation, immutability, generated-source, trace, diagnostics]
 evidence: perl/LinkedSpec/RuntimeSemanticObservation.pm; perl/LinkedSpec/SemanticRuntimeProjection.pm; perl/LinkedSpec/HandlerVariantEmitter.pm; perl/LinkedSpec/Compiler.pm; t/semantic_index_perl_runtime_observation.t; FUTURE-PARITY-BACKLOG.10.3.5
 reverify: bash tools/project_data_run.sh env PERL5LIB= prove -Iperl t/semantic_index_perl_runtime_observation.t
@@ -90,9 +90,34 @@ Observed shapes stay unknown when this evidence is insufficient or disagrees.
 
 For `Top::|` with `/x/ -> Child { return(7) }`, an array-valued E, and
 `Child:OR` with `/x/`, input x returns 7 and emits `Top` selecting `Child[0]`
-at position 1. `with_execution_observation` rejects the event even though the
-target slot exists. The static edge is direct and has `dispatches_to` with no
-`selects_regex` relation. The runtime projector currently requires the latter
-relation. Adding `[0]` gives the same native result and event, and derivation
-succeeds. `.2.16.8.6` owns correlation of those genuine direct dispatches and
-rejection of unrelated slots.
+at position 1. At `b3f94fcd9`, `with_execution_observation` rejected the event
+even though the target slot existed. The direct static edge had only
+`dispatches_to`, while the runtime projector required `selects_regex`. Adding
+`[0]` gave the same native result and event, and derivation succeeded.
+
+At `b3f94fcd9` the `return_descriptor` probe identifies `Child[0]` in both
+`resolved_edges` and `dependency_refs` for the direct edge. Adding `/y/` as
+Child's second slot leaves the direct dispatch bound to slot 0. Input `y`
+misses. Binding every child slot to the direct edge would admit a sibling
+that the compiler did not select.
+
+`.2.16.8.6` retains the compiler-resolved direct slot in private index state
+when published target slots cover the compiled sequence. Runtime derivation
+applies that evidence alongside authored indexed edges. The public static
+projection keeps its direct edge. Native and independently emitted parsers
+produce the same accepted slot, number shape and `/x/` source. A sibling,
+unrelated target or filtered matcher with shifted public ordering still
+returns the structured invalid-observation error.
+
+Two source projection gaps need separate repairs. With `second=/y/` in
+Child and `-> Child[second]`, parsing y returns 7 and emits Child slot 1.
+The Perl static scanner's `_leading_regex` only accepts a leading slash,
+and `_edge_fields` only recognizes numeric bracket selectors. The named
+slot is absent from the query graph and observation cannot resolve it.
+`.2.16.8.7` owns named slots and selectors.
+
+With Child's `/x/ -> Other[0] { return(5) }` before `/y/`, direct dispatch
+on x returns 7 and emits Child slot 0. The compiled slots are x then y.
+`_compiled_components` excludes the cross-rule matcher and numbers the
+remaining y as public slot 0. Reusing the raw compiled ordinal would give
+the observation y's source. `.2.16.8.8` owns exact correlation after filtering.

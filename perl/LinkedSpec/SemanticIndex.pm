@@ -172,6 +172,7 @@ sub create {
   content_digest_available => $source_detail_ceiling eq 'text' ? 1 : 0,
  };
  my $content_digest = 'sha256:' . sha256_hex($source_bytes);
+ my %direct_slot_targets;
  my $static_projection = LinkedSpec::SemanticStaticProjection::build(
   source_text => $source_text,
   source_map => $source_map,
@@ -181,6 +182,7 @@ sub create {
   descriptor => $descriptor,
   compilation_error => $compilation_error,
   entry_selection => $entry_selection,
+  direct_slot_targets => \%direct_slot_targets,
  );
 
  my $token = 0;
@@ -198,6 +200,7 @@ sub create {
   descriptor_authority => $state_name eq 'compiled' ? $descriptor : undef,
   static_projection => $static_projection,
   query_projection => $static_projection,
+  direct_slot_targets => \%direct_slot_targets,
   top_rule => defined($top_rule) ? "$top_rule" : undef,
  };
  return $self
@@ -255,6 +258,7 @@ sub with_execution_observation {
   'build',
   _clone_plain_data($state->{static_projection}),
   $observation,
+  _clone_plain_data($state->{direct_slot_targets}),
  );
  my $token = 0;
  my $derived = bless \$token, __PACKAGE__;

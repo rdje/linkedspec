@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Reconcile Perl slot observations with direct-edge dispatch.
+Reconcile Perl named matcher and selector evidence in semantic queries.
 
 ## Latest Completed Slice
 
-JULIA-STARTUP-READING.2.16.8.2 reconciles Perl observed slot and result shapes.
+JULIA-STARTUP-READING.2.16.8.6 links Perl direct-edge observations to the compiler's exact slot.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.16.8.6 repairs rejection of a real slot event emitted by an unindexed Perl edge.
+JULIA-STARTUP-READING.2.16.8.7 repairs missing Perl named slot and selector evidence.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.16.8.6 — Admits native direct-edge slot events while preserving static queries and topology validation.
 - JULIA-STARTUP-READING.2.16.8.2 — Uses compatible lifecycle and slot evidence for Perl observed value shapes.
 - JULIA-STARTUP-READING.2.16.8.1 — Reports conservative Perl defaults for mixed action branches and keeps repetition arrays.
 - JULIA-STARTUP-READING.2.16.9.4 — Preserves the Perl miss and cursor while preventing a false slot-identity diagnostic.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.16.8.6 repairs rejection of a real slot event emitted by
 - JULIA-STARTUP-READING.2.16.7 — Projects only the observed result shape supported by compatible exits.
 - JULIA-STARTUP-READING.2.16.6 — Infers action-derived rule results from all branch shapes.
 - JULIA-STARTUP-READING.2.16.3 — Publishes separate same-line regex slots with their exact authored token spans.
-- JULIA-STARTUP-READING.2.16.5 — Reports only shapes shared by all edges compatible with a slot event.
 
 ## History
 

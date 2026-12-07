@@ -12,6 +12,11 @@ immutable and repository-local; new accepted slices are prepended here as comple
 
 The stale task-tree artifact2 reference was corrected after preserving whole publication2 and its actual readonly0; canonical verification was deliberately superseded143. Publication3 and artifact4 bind the corrected candidate; prior outputs stay frozen.
 
+## 2026-12-07 — admit exact Perl direct slot observations
+
+Perl accepts slot observations from direct edges when the resolved compiler
+slot can be correlated with published source evidence.
+
 ## 2026-12-07 — reconcile Perl observed result shapes
 
 Perl's derived execution and slot records now use compatible action and

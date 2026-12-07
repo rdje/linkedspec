@@ -84,6 +84,24 @@ An AND rule whose actions select increasing, distinct slots of the same rule
 still consumes its complete local regex sequence, including structural slots
 that have no action block.
 
+### Direct edges in Perl observations
+
+```spec
+Top::|
+ /x/ -> Child { return(7) }
+
+Child:OR
+ /x/
+ /y/
+```
+
+Perl returns `7` on input `x` and records selection of `Child[0]`. Input `y`
+misses because this direct edge uses Child's default matcher. The static
+semantic query keeps the authored direct edge and its `dispatches_to` relation.
+The observed snapshot uses the compiler's resolved slot, so the slot record
+has number shape and `Child`'s `/x/` source. The index rejects a slot event
+when it cannot correlate the selected slot with its published source.
+
 ## Rule paragraph members
 
 A rule paragraph can contain several kinds of members:

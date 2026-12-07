@@ -282,6 +282,14 @@ sub _build_compiled {
     push @relations, _relation(
      'selects_regex', $edge_id, $slot_id, $edge->{order}, "source_ref:$edge_id", [],
     );
+   } elsif (defined $edge->{compiled_target_index}) {
+    my $target = $components{$edge->{target}};
+    my $index = $edge->{compiled_target_index};
+    # Published slot ordinals can shift when the source projection omits a matcher.
+    if (@{$target->{regex_slots}} == $target->{compiled_slot_count}
+      && exists $target->{regex_slots}[$index]) {
+     $args{direct_slot_targets}{$edge_id} = "regex:$target_rule_id:$index";
+    }
    }
   }
  }
@@ -467,6 +475,7 @@ sub _compiled_components {
    ownership => $descriptor_edge->{ownership},
    target => $descriptor_edge->{target},
    target_index => $source_edge->{target_index},
+   compiled_target_index => $descriptor_edge->{regex_index},
    has_block => $descriptor_edge->{block} ? 1 : 0,
    value_shape => ref($member) eq 'HASH' ? _infer_return_shape($member->{text}) : _value_shape('unknown'),
    range => ref($member) eq 'HASH' ? $member->{range} : undef,
@@ -504,6 +513,7 @@ sub _compiled_components {
 
  return {
   header => $section->{header},
+  compiled_slot_count => $rule_meta->{regex_count} // 0,
   is_marker => $section->{is_marker} ? 1 : 0,
   regex_slots => \@regex_slots,
   edges => \@edges,

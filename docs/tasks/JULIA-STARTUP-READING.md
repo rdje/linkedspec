@@ -558,9 +558,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction; existing source emitter and four semantic source/outcome/static suites; seven independent typed/runtime/public selector controls; neutral semantic/generated contracts; prior-task/source/history preservation, Knowledge, memory, book and normal doctrines.
   Canonical trigger: `none` — ordinary source-reading evidence; no source, contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Finished static scanning, facts, source references and freezing. Read the emitter contract, ten families, authority forwarding and reconstruction, with the AST span/signature prefix. Full evidence remains in the narrative epoch below.
-  Knowledge: `docs/knowledge/julia-semantic-authored-selector-gap.md` retains seven sources and99 assertions.
-  Findings: .2.18 owns three unindexed false positives and four controls. Exact scope and limitations are in the narrative epoch below.
+  Selector findings and controls: docs/knowledge/julia-semantic-authored-selector-gap.md. Reading below.
   Commit: `JULIA-STARTUP-READING.1.29 - complete semantic and emitter reading and own selector projection`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.29`.
@@ -576,9 +574,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Focused checks: Exact source/range reconstruction; three unchanged frontend testsets with exact helper selection and adjacent standalone-lifecycle suite/neutral contract; eight suffix controls and four return comparisons; prior-task/source/history preservation, Knowledge, memory, book and normal doctrines.
   Canonical trigger: `none` — ordinary source-reading evidence; no source, contract, format, infrastructure or dependency change.
   Acceptance: Physically read every owned byte, inspect current deltas, reconcile Knowledge and own confirmed repairs; record comprehension and relevant focused proof before commit. Do not count truncated output or unread consumer suffixes.
-  Comprehension: Completes typed SpecFile/function/staged-job/rule/body/selector representation and JSON projection/reconstruction. Authored selector kind/value remain distinct from resolved index; integer JSON fields explicitly reject Bool, optional fields preserve defaults/nulls, and source identity defaults inline. Parser prefix owns Unicode-label header/edge scans, numeric/named/invalid selectors, shared grouped selectors, explicit/bare/blind distinctions, trace scope cleanup, bounded modes and inline/body collection. Conditional raw-remainder retention loses unsupported suffixes; single-element dispatcher body and remaining scanners are unread.
-  Knowledge: New docs/knowledge/julia-parser-member-suffix-loss.md preserves exact suffix/return controls and original test selection. Frontend AST/parser/validation facts gain dated comprehension and limitations while preserving historical evidence.
-  Findings: New .2.19.1/.2 owns both inline/body suffix-retention paths and supported-route/public proof. Three unsupported suffix cases survive default/strict validation after source loss; three raw controls reject and plain/comment controls pass. Four paired controls establish correct early explicit-return behavior after one harness expectation was corrected. Prior .2.18 and every Julia/shared/startup repair remain pending; no other-backend, CLI or MCP recurrence is claimed.
+  Suffix-retention findings and controls: docs/knowledge/julia-parser-member-suffix-loss.md. Reading below.
   Commit: `JULIA-STARTUP-READING.1.30 - read frontend state and own discarded member suffixes`.
 
   Narrative epoch: `GENERATED-TASK-INDEX.0`; exact accepted source via `bash tools/run_python_project_data.sh tools/read_task_narrative.py --tree JULIA-STARTUP-READING --epoch GENERATED-TASK-INDEX.0 --id JULIA-STARTUP-READING.1.30`.
@@ -1697,7 +1693,7 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Status: `active`
   Goal: Restore cross-backend parity for conservative semantic shapes.
   Dependencies: .2.16.7.
-  Children: .1 Perl default, .2 Perl observations, .3 Lua, .4 Rust, .5 Dart, .6 Perl direct-edge correlation.
+  Children: .1/.2 Perl shapes, .3 Lua, .4 Rust, .5 Dart, .6 Perl direct edges, .7/.8 Perl slot projection.
   Acceptance: Reconcile peer shapes against direct results and typed observations.
   Verification: `pending`
   Commit: `pending`
@@ -1757,9 +1753,35 @@ startup reading prerequisites. Startup .3.5 remains the reading-closeout owner.
   Dependencies: .8.1/.2.
 
 - ID: `JULIA-STARTUP-READING.2.16.8.6`
-  Status: `active`
+  Status: `done`
   Goal: Accept genuine Perl direct-edge slot events without losing topology validation.
   Dependencies: .8.2. Repair before .2.16.2.
+  Evidence: docs/knowledge/perl-semantic-runtime-observation.md.
+  Activation commit: `b3f94fcd979c4b7527d3bc47720ad74389d5ee85`.
+  Verification tier: `focused`
+  Focused checks: LinkedSpec::Get, emitted source, static and runtime queries, book.
+  Canonical trigger: .2.16.2 and final push.
+  Claim verification: none: Exact behavior assertions.
+  Verification: 2 RED/21 controls, 27 repaired assertions, 131 focused groups and 7 book assertions PASS.
+  Commit: `JULIA-STARTUP-READING.2.16.8.6: admit exact Perl direct slot observations`.
+  Acceptance Checklist:
+  - [x] **REPRODUCE / ISSUE** — Genuine direct-edge events are rejected.
+  - [x] **ROOT CAUSE (WHY + WHERE)** — Only indexed relations grant authority.
+  - [x] **FIX** — Retain compiler-resolved direct slot evidence.
+  - [x] **ADDRESSED (verified)** — Native and emitted events derive exact facts.
+  - [x] **NO REGRESSION** — Static queries and unrelated-slot rejection pass.
+  - [x] **LOCKSTEP** — Book and Knowledge updated.
+
+- ID: `JULIA-STARTUP-READING.2.16.8.7`
+  Status: `active`
+  Goal: Project Perl's named regex slots and authored selectors.
+  Dependencies: .8.6. Repair before .2.16.2.
+  Evidence: docs/knowledge/perl-semantic-runtime-observation.md.
+
+- ID: `JULIA-STARTUP-READING.2.16.8.8`
+  Status: `pending`
+  Goal: Correlate Perl compiled slots after filtering cross-rule parent matchers.
+  Dependencies: .8.6/.7. Repair before .2.16.2.
   Evidence: docs/knowledge/perl-semantic-runtime-observation.md.
 
 - ID: `JULIA-STARTUP-READING.2.16.9`

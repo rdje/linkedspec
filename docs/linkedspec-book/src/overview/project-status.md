@@ -2323,8 +2323,9 @@ The shared graph retains the exit lifecycle's array as its static default.
 Perl also reconciles action branches in the static default and keeps explicit
 repetition arrays. Its observed slots and final results report `unknown`
 when compatible shapes disagree. Finals also need enough selection evidence.
-Perl direct-edge slot correlation and other backend shape checks remain
-under `.2.16.8`.
+Perl also correlates direct-edge observations with the compiler's resolved
+slot. Named and filtered slot correlation and other backend shape checks
+remain under `.2.16.8`.
 Rust, Dart, Julia, PUC Lua and LuaJIT stop non-repeating AND action
 misses at `LX` and retain the cursor after a later required-slot miss.
 Rust, Dart, Julia, PUC Lua and LuaJIT also stop regex-only AND misses at `LX`.
