@@ -1215,7 +1215,8 @@ final class LinkedSpecRuntimeEngine {
           if (loopExit != null) {
             return _returned(loopExit.value, accepted: matchedAny);
           }
-          if (usesAndExecution && rule.actionEdges.isNotEmpty) {
+          if (usesAndExecution &&
+              (rule.actionEdges.isNotEmpty || rule.regexPatterns.isNotEmpty)) {
             return _RuleResult(matched: matchedAny, value: null);
           }
         }

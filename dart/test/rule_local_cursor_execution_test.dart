@@ -386,11 +386,12 @@ Y: /y/ E { return("y") }
     );
   });
 
-  group('local exit for a required AND action slot', () {
+  group('local exit for a required AND slot', () {
     const edge = ' /x/ -> Top[0] { return("action") }\n';
     const ordered =
         ' /x/ -> Top[0] { set(flag, true) }\n'
         ' /y/ -> Top[1] { return("action") }\n';
+    const regexOnly = ' /x/\n /y/\n';
     const exit = ' E { return("exit") }\n';
     const cases = [
       ('first miss', 'Top::AND\n$edge$exit', 'z', null, false, 0, <String>[]),
@@ -437,6 +438,60 @@ Y: /y/ E { return("y") }
         'exit',
         true,
         2,
+        ['E'],
+      ),
+      (
+        'single structural slot miss',
+        'Top::AND\n /x/\n$exit',
+        'z',
+        null,
+        false,
+        0,
+        <String>[],
+      ),
+      (
+        'later structural slot miss',
+        'Top::AND\n$regexOnly$exit',
+        'x',
+        null,
+        false,
+        1,
+        <String>[],
+      ),
+      (
+        'structural LX fallthrough',
+        'Top::AND\n LX { set(flag, true) }\n$regexOnly$exit',
+        'x',
+        null,
+        false,
+        1,
+        ['LX'],
+      ),
+      (
+        'explicit structural LX result',
+        'Top::AND\n LX { return("local-miss") }\n$regexOnly$exit',
+        'x',
+        'local-miss',
+        true,
+        1,
+        ['LX'],
+      ),
+      (
+        'completed structural rule',
+        'Top::AND\n$regexOnly$exit',
+        'xy',
+        'exit',
+        true,
+        2,
+        ['E'],
+      ),
+      (
+        'coordinator finalization',
+        'Top::AND\n$exit',
+        'z',
+        'exit',
+        true,
+        0,
         ['E'],
       ),
     ];

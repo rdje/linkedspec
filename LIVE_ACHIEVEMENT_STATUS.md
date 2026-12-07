@@ -2,18 +2,19 @@
 
 ## Current Activity
 
-Reconcile Dart regex-only AND misses.
+Reconcile regex-only AND misses on both Lua hosts.
 
 ## Latest Completed Slice
 
-REPO-HYGIENE.33 removes 23 idle superseded book renders and refreshes the daily cleanup record.
+JULIA-STARTUP-READING.2.16.9.7 ends Dart regex-only AND misses at LX.
 
 ## Next Action
 
-JULIA-STARTUP-READING.2.16.9.7 replays Dart single and ordered regex-only misses.
+JULIA-STARTUP-READING.2.16.9.8 replays single and ordered regex-only misses on PUC Lua and LuaJIT.
 
 ## Recent Completions
 
+- JULIA-STARTUP-READING.2.16.9.7 — Retains Dart regex-only AND miss values and cursors after LX.
 - REPO-HYGIENE.33 — Retires superseded December 7 review books after held-file and identity checks.
 - JULIA-STARTUP-READING.2.16.9.3 — Retains Julia regex-only AND miss values and cursors after LX.
 - JULIA-STARTUP-READING.2.16.9.6 — Retains Rust single-slot AND action miss values and cursors after LX.
@@ -29,7 +30,6 @@ JULIA-STARTUP-READING.2.16.9.7 replays Dart single and ordered regex-only misses
 - JULIA-STARTUP-READING.2.4.1 — Rejects malformed handles and source digests at the MCP schema boundary.
 - JULIA-STARTUP-READING.2.5.3 — Rejects malformed progressive IDs and top names during action compilation.
 - JULIA-STARTUP-READING.2.5.1 — Rejects malformed progressive host IDs, tops and fingerprints.
-- JULIA-STARTUP-READING.2.7.1 — Rejects invalid recognition attempts before child dispatch.
 
 ## History
 

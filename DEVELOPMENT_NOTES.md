@@ -10,6 +10,12 @@ immutable and repository-local; new dated records are prepended here and remain 
 - Check rollover pressure: `perl tools/roll_document_history.pl --surface engineering_notes --check`
 - Apply required rollover: `perl tools/roll_document_history.pl --surface engineering_notes --apply`
 
+## 2026-12-07 — finish Dart regex-only AND misses at LX
+
+Dart's shared interpreter keeps an unsuccessful structural AND attempt
+after LX. Six tests fail at the preimage. Forty-one focused tests pass,
+including successful E, coordinator and repetition minimum controls.
+
 ## 2026-12-07 — retire superseded December 7 review books
 
 The held-file check refused a live render. Independent allocation matches
